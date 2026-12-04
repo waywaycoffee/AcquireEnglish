@@ -1,0 +1,1068 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ADV-CLAUSE-REDUCTION-LIVE",
+    "title": "副词从句简化（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-adverbial-clause-reduction（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ADV-REDUCTION",
+      "title": "Unit 19 从句简化：副词从句",
+      "order": 19,
+      "point_ids": [
+        "G-ADVERBIAL-CLAUSE-REDUCTION"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "code": "ADVERBIAL-CLAUSE-REDUCTION",
+      "title": "副词从句简化",
+      "stage": "senior",
+      "cefr": "B2",
+      "grade": "高一—高三",
+      "category": "nonfinite",
+      "summary": "while/after/before/on + -ing、because 删连接词、although 可保留、悬垂分词。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "时间从句：when / while / after / before",
+          "body_md": "时间状语从句简化，**连接词保留还是删除**要看是哪一个：\n\n- **when / while** 可以保留：\n  **While cooking**, she heard a knock.\n  **When young**, he liked swimming.（be 省略）\n- **after / before** 通常删掉，靠 -ing / having done 表示先后：\n  **After finishing** the work, he went home.\n  **Before going** to bed, he read a book.\n- **on + -ing** 表示“一……就……”：\n  **On arriving** at the station, he called his mother.\n\n**注意主语一致**：简化后 -ing 的动作必须是主句主语做的。\n- 错：~~After finishing the work, the money was paid.~~\n- 对：After finishing the work, **he** was paid.",
+          "examples": [
+            {
+              "en": "While cooking, she heard a knock.",
+              "zh": "做饭时她听到敲门声。"
+            },
+            {
+              "en": "After finishing the work, he went home.",
+              "zh": "做完工作后他回家了。"
+            },
+            {
+              "en": "On arriving at the station, he called his mother.",
+              "zh": "一到车站他就给妈妈打了电话。"
+            }
+          ],
+          "pitfall": "before / after 后面不能跟动词原形：~~Before go to bed~~ → Before going to bed。"
+        },
+        {
+          "title": "原因、条件、让步：谁能保留，谁必须删",
+          "body_md": "**原因从句**：because / since / as 简化后**要删掉**，只留 -ing：\n- Because he was ill → **Being ill**, he stayed at home.\n- 错：~~Because being ill, he stayed at home.~~\n\n**让步从句**：although / though **可以保留**，后面直接跟形容词或分词：\n- **Although tired**, he kept working.\n- **Though built** long ago, the bridge is still in use.\n\n**条件从句**有两个固定短语：\n- **If possible**, I will come tomorrow.\n- **If necessary**, call me at once.\n\n**被动关系**用 -ed：\n- **Built** in 1990, the school has a long history.（学校是被建的）",
+          "examples": [
+            {
+              "en": "Being ill, he stayed at home.",
+              "zh": "因为病了，他待在家里。"
+            },
+            {
+              "en": "Although tired, he kept working.",
+              "zh": "虽然累，他还是继续工作。"
+            },
+            {
+              "en": "Built in 1990, the school has a long history.",
+              "zh": "这所学校建于 1990 年，历史悠久。"
+            }
+          ],
+          "pitfall": "because 和 although 的待遇相反：because 必须删，although 可以留。"
+        },
+        {
+          "title": "悬垂分词：一句话就能查出来的错",
+          "body_md": "简化后的 -ing / -ed 短语，**逻辑主语必须等于主句主语**：\n\n- ✔ **Walking** along the street, **I** met an old friend.（我走）\n- ✘ ~~**Walking** along the street, **a car** hit him.~~（车不会“走”）\n- ✘ ~~**Having finished** the work, **the money** was paid.~~（钱不会“完成工作”）\n\n**改法有两种**：\n1. 换主句主语：Walking along the street, **he** was hit by a car.\n2. 保留从句主语（独立主格）：**It being** rainy, the match was put off.\n\n**考试里的判断技巧**：读一遍“谁在做这个 -ing 动作”，说不通就是悬垂分词。",
+          "examples": [
+            {
+              "en": "Walking along the street, I met an old friend.",
+              "zh": "沿街走时我遇到一位老朋友。"
+            },
+            {
+              "en": "Walking along the street, he was hit by a car.",
+              "zh": "他沿街走时被车撞了。"
+            },
+            {
+              "en": "It being rainy, the match was put off.",
+              "zh": "因为下雨，比赛推迟了。"
+            }
+          ],
+          "pitfall": "被动语态的主句很容易写出悬垂分词，因为“做事的人”常常没出现在主句里。"
+        }
+      ],
+      "level_ids": [
+        "L-ACR-1",
+        "L-ACR-2",
+        "L-ACR-3",
+        "L-ACR-4",
+        "L-ACR-5"
+      ],
+      "legacy_id": "grammar-adverbial-clause-reduction",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-ACR-1",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：时间从句、原因与让步、悬垂分词",
+      "item_ids": []
+    },
+    {
+      "id": "L-ACR-2",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "order": 2,
+      "kind": "drill",
+      "title": "时间与让步从句简化选择",
+      "item_ids": [
+        "IT-ACR-01",
+        "IT-ACR-02",
+        "IT-ACR-03",
+        "IT-ACR-04",
+        "IT-ACR-05",
+        "IT-ACR-06",
+        "IT-ACR-07",
+        "IT-ACR-08"
+      ]
+    },
+    {
+      "id": "L-ACR-3",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-ACR-09",
+        "IT-ACR-10",
+        "IT-ACR-11",
+        "IT-ACR-12",
+        "IT-ACR-13",
+        "IT-ACR-14",
+        "IT-ACR-15",
+        "IT-ACR-16"
+      ]
+    },
+    {
+      "id": "L-ACR-4",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "order": 4,
+      "kind": "apply",
+      "title": "整句改写与 on + -ing",
+      "item_ids": [
+        "IT-ACR-17",
+        "IT-ACR-18",
+        "IT-ACR-19",
+        "IT-ACR-20",
+        "IT-ACR-21",
+        "IT-ACR-22"
+      ]
+    },
+    {
+      "id": "L-ACR-5",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-ACR-23",
+        "IT-ACR-24",
+        "IT-ACR-25",
+        "IT-ACR-26",
+        "IT-ACR-27",
+        "IT-ACR-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-ACR-2",
+          "L-ACR-3",
+          "L-ACR-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-ACR-01",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ the room, he found the window open.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Entering"
+          },
+          {
+            "id": "b",
+            "text": "Entered"
+          },
+          {
+            "id": "c",
+            "text": "To enter"
+          },
+          {
+            "id": "d",
+            "text": "Enter"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "he 主动走进，用 -ing。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-ACR-02",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "After {{b1}} the work, he went home.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "finishing",
+            "cue": "after + -ing"
+          }
+        ]
+      },
+      "explanation": "after 后面接动名词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-03",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ in 1990, the school has trained many teachers.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Building"
+          },
+          {
+            "id": "b",
+            "text": "Built"
+          },
+          {
+            "id": "c",
+            "text": "To build"
+          },
+          {
+            "id": "d",
+            "text": "Build"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "学校是被建造的，用过去分词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-ACR-04",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "While ___ in the kitchen, she heard a knock.",
+        "options": [
+          {
+            "id": "a",
+            "text": "cooked"
+          },
+          {
+            "id": "b",
+            "text": "cooking"
+          },
+          {
+            "id": "c",
+            "text": "cook"
+          },
+          {
+            "id": "d",
+            "text": "to cook"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "she 主动做饭，用 -ing；while 可以保留。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-05",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "{{b1}} ill, he didn't come to school.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Being",
+            "cue": "be 动词 → being"
+          }
+        ]
+      },
+      "explanation": "because he was ill → Being ill。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-ACR-06",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "Although ___, he kept working.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tired"
+          },
+          {
+            "id": "b",
+            "text": "tiring"
+          },
+          {
+            "id": "c",
+            "text": "tiredness"
+          },
+          {
+            "id": "d",
+            "text": "be tired"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "although 可以保留，后面直接跟形容词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-ACR-07",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "On {{b1}} at the station, he called his mother.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "arriving",
+            "cue": "on + -ing"
+          }
+        ]
+      },
+      "explanation": "on + -ing 表示“一……就……”。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-08",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ possible, I will come tomorrow.",
+        "options": [
+          {
+            "id": "a",
+            "text": "If"
+          },
+          {
+            "id": "b",
+            "text": "When"
+          },
+          {
+            "id": "c",
+            "text": "Though"
+          },
+          {
+            "id": "d",
+            "text": "Because"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "If possible 是固定简化形式。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "condition"
+      ]
+    },
+    {
+      "id": "IT-ACR-09",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "Entered the room, he found the window open.",
+        "error_span": [
+          0,
+          7
+        ],
+        "correct": "Entering"
+      },
+      "explanation": "he 是主动走进，用 -ing。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-ACR-10",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "After finished the work, he went home.",
+        "error_span": [
+          6,
+          14
+        ],
+        "correct": "finishing"
+      },
+      "explanation": "after 后面接动名词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-11",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "Building in 1990, the school has a long history.",
+        "error_span": [
+          0,
+          8
+        ],
+        "correct": "Built"
+      },
+      "explanation": "学校是被建造的，用过去分词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-ACR-12",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "Although he tired, he kept working.",
+        "error_span": [
+          9,
+          17
+        ],
+        "correct": "tired"
+      },
+      "explanation": "although 后面的主语和 be 一起删掉。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-ACR-13",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处连接词多余，改正它。",
+      "payload": {
+        "sentence": "Because being ill, he stayed at home.",
+        "error_span": [
+          0,
+          17
+        ],
+        "correct": "Being ill"
+      },
+      "explanation": "because 简化后要删掉，只留 -ing。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-ACR-14",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "On"
+          },
+          {
+            "id": "t2",
+            "text": "arriving"
+          },
+          {
+            "id": "t3",
+            "text": "at"
+          },
+          {
+            "id": "t4",
+            "text": "the"
+          },
+          {
+            "id": "t5",
+            "text": "station"
+          },
+          {
+            "id": "t6",
+            "text": "he"
+          },
+          {
+            "id": "t7",
+            "text": "called"
+          },
+          {
+            "id": "t8",
+            "text": "his"
+          },
+          {
+            "id": "t9",
+            "text": "mother"
+          },
+          {
+            "id": "t10",
+            "text": "arrive"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9"
+          ]
+        ],
+        "zh": "一到车站，他就给妈妈打了电话。"
+      },
+      "explanation": "on + -ing 表示“一……就……”。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-15",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Being"
+          },
+          {
+            "id": "t2",
+            "text": "ill"
+          },
+          {
+            "id": "t3",
+            "text": "he"
+          },
+          {
+            "id": "t4",
+            "text": "didn't"
+          },
+          {
+            "id": "t5",
+            "text": "come"
+          },
+          {
+            "id": "t6",
+            "text": "to"
+          },
+          {
+            "id": "t7",
+            "text": "school"
+          },
+          {
+            "id": "t8",
+            "text": "Because"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "因为病了，他没来上学。"
+      },
+      "explanation": "because 要删掉；because he was ill → Being ill。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-ACR-16",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Although"
+          },
+          {
+            "id": "t2",
+            "text": "tired"
+          },
+          {
+            "id": "t3",
+            "text": "he"
+          },
+          {
+            "id": "t4",
+            "text": "kept"
+          },
+          {
+            "id": "t5",
+            "text": "working"
+          },
+          {
+            "id": "t6",
+            "text": "was"
+          },
+          {
+            "id": "t7",
+            "text": "being"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "虽然很累，他仍继续工作。"
+      },
+      "explanation": "although 保留，后面直接跟形容词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-ACR-17",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化这个时间从句。",
+      "payload": {
+        "source": "When he saw the teacher, he stood up.",
+        "instruction": "改成 -ing 短语",
+        "answers": [
+          "Seeing the teacher, he stood up."
+        ]
+      },
+      "explanation": "when he saw → Seeing，时间关系由 -ing 承担。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-ACR-18",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 5,
+      "stem": "简化这个原因从句（注意否定）。",
+      "payload": {
+        "source": "Because she didn't know the way, she asked a policeman.",
+        "instruction": "改成 -ing 短语",
+        "answers": [
+          "Not knowing the way, she asked a policeman."
+        ]
+      },
+      "explanation": "否定分词：Not knowing。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-ACR-19",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "{{b1}} his homework, he went to bed.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Having finished",
+            "cue": "先完成"
+          }
+        ]
+      },
+      "explanation": "先完成作业再睡觉，用 having done。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-ACR-20",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ from the hill, the village looks beautiful.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seen"
+          },
+          {
+            "id": "b",
+            "text": "Seeing"
+          },
+          {
+            "id": "c",
+            "text": "See"
+          },
+          {
+            "id": "d",
+            "text": "To see"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "村庄是被看的，用 Seen。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-ACR-21",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ reading the letter, she smiled.",
+        "options": [
+          {
+            "id": "a",
+            "text": "While"
+          },
+          {
+            "id": "b",
+            "text": "During"
+          },
+          {
+            "id": "c",
+            "text": "For"
+          },
+          {
+            "id": "d",
+            "text": "Since"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "while + -ing 表示“在读信的时候”；during 是介词，后面不能直接接 -ing 短语。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-ACR-22",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 -ing 短语开头。",
+      "payload": {
+        "zh": "听到这个消息，他们都跳了起来。",
+        "answers": [
+          "Hearing the news, they all jumped up."
+        ],
+        "required_tokens": [
+          "Hearing"
+        ],
+        "forbid_tokens": [
+          "Heard"
+        ]
+      },
+      "explanation": "they 主动听到，用 Hearing。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-ACR-23",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "下面哪一句的简化是错的？",
+      "payload": {
+        "sentence": "选出错误的一句。",
+        "options": [
+          {
+            "id": "a",
+            "text": "While cooking, she heard a knock."
+          },
+          {
+            "id": "b",
+            "text": "Built in 1990, the school is old."
+          },
+          {
+            "id": "c",
+            "text": "Entered the room, he found the window open."
+          },
+          {
+            "id": "d",
+            "text": "Having finished the work, he went home."
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "走进房间的是 he（主动），要用 Entering。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "dangling"
+      ]
+    },
+    {
+      "id": "IT-ACR-24",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处悬垂分词，改正它。",
+      "payload": {
+        "sentence": "Walking along the street, a car hit him.",
+        "error_span": [
+          26,
+          39
+        ],
+        "correct": "he was hit by a car"
+      },
+      "explanation": "走路的只能是 he，主句主语要能接住 Walking。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "dangling"
+      ]
+    },
+    {
+      "id": "IT-ACR-25",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 having done 开头。",
+      "payload": {
+        "zh": "写完作业后，他去睡觉了。",
+        "answers": [
+          "Having finished his homework, he went to bed."
+        ],
+        "required_tokens": [
+          "Having finished"
+        ],
+        "forbid_tokens": [
+          "Finished his homework"
+        ]
+      },
+      "explanation": "先写完再睡觉，用 Having finished。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-ACR-26",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "{{b1}} hard, you will succeed.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Working",
+            "cue": "条件简化"
+          }
+        ]
+      },
+      "explanation": "If you work hard → Working hard。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "condition"
+      ]
+    },
+    {
+      "id": "IT-ACR-27",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ he was tired, he kept working.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Although"
+          },
+          {
+            "id": "b",
+            "text": "However"
+          },
+          {
+            "id": "c",
+            "text": "Because"
+          },
+          {
+            "id": "d",
+            "text": "So"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "让步从句用 Although 引导。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-ACR-28",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "Before go to bed, he read a book.",
+        "error_span": [
+          7,
+          9
+        ],
+        "correct": "going"
+      },
+      "explanation": "before 后面接动名词。",
+      "tags": [
+        "error_kind:adv_clause_reduction",
+        "time"
+      ]
+    }
+  ]
+}

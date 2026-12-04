@@ -1,0 +1,1056 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-NOUN-CLAUSE-LIVE",
+    "title": "名词从句（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-noun-clause（chapter-12）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-NOUN-CLAUSE",
+      "title": "Unit 8 从句：名词从句",
+      "order": 8,
+      "point_ids": [
+        "G-NOUN-CLAUSE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-NOUN-CLAUSE",
+      "code": "NOUN-CLAUSE",
+      "title": "名词从句",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "九年级—高一",
+      "category": "clause",
+      "summary": "主语/宾语/表语/同位语从句，连接词 that / whether / 疑问词，从句内陈述语序。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "名词从句：把一整句话当一个名词",
+          "body_md": "名词能站的位置，从句都能站：\n\n- **主语从句**：**That he passed the exam** surprised us.\n- **宾语从句**：I know **that he is right**.\n- **表语从句**：The question is **whether we should go**.\n- **同位语从句**：The news **that we won the game** excited us.\n\n连接词只有三类：\n\n1. **that**——陈述句变的，本身不作成分、没意义；\n2. **whether / if**——一般疑问句变的，意思是“是否”；\n3. **what / where / when / how / who…**——特殊疑问句变的，疑问词在从句里充当成分。",
+          "examples": [
+            {
+              "en": "That he passed the exam surprised us.",
+              "zh": "他通过考试这件事让我们很惊讶。"
+            },
+            {
+              "en": "I know that he is right.",
+              "zh": "我知道他是对的。"
+            },
+            {
+              "en": "The question is whether we should go.",
+              "zh": "问题是我们该不该去。"
+            }
+          ],
+          "pitfall": "主语从句、同位语从句里的 that 不能省；只有宾语从句的 that 可以省。"
+        },
+        {
+          "title": "从句里必须是陈述语序",
+          "body_md": "疑问句变从句时，**只搬连接词，不倒装**：\n\n- Where does he live? → I don't know **where he lives**.\n- What is his name? → Tell me **what his name is**.\n- How can I get there? → Can you tell me **how I can get there**?\n\n常见错误就是把主句的疑问语序带进从句：~~I don't know where does he live.~~\n\n另外三个硬规则：\n\n- **whether … or not** 只能用 whether，不能用 if；\n- 介词后、句首主语位置也只能用 whether；\n- 从句作主语太长时用 it 作形式主语：**It** is important **that we learn English well**.",
+          "examples": [
+            {
+              "en": "I don't know where he lives.",
+              "zh": "我不知道他住在哪儿。"
+            },
+            {
+              "en": "I don't know whether he will come or not.",
+              "zh": "我不知道他是否会来。"
+            },
+            {
+              "en": "It is important that we learn English well.",
+              "zh": "我们把英语学好很重要。"
+            }
+          ],
+          "pitfall": "whether 和 if 不是处处能换：句首、介词后、与 or not 连用时只能用 whether。"
+        },
+        {
+          "title": "同位语从句 vs 定语从句：看 that 作不作成分",
+          "body_md": "两个句子长得一样，判断只看一点：**that 在从句里有没有充当成分**。\n\n- 同位语从句：that 不作成分，只起连接作用，说明前面名词的**内容**\n  The news **that we won the game** excited us.（that 后面 we won the game 已完整）\n- 定语从句：that 作主语或宾语，修饰前面名词\n  The news **that he told me** was false.（that 作 told 的宾语）\n\n常带同位语从句的名词：news / fact / idea / hope / belief / doubt / promise / message。\n一个快速判断：把 that 去掉，句子仍完整 → 同位语从句；缺成分 → 定语从句。",
+          "examples": [
+            {
+              "en": "The news that we won the game excited us.",
+              "zh": "我们赢了比赛这个消息让我们很兴奋。"
+            },
+            {
+              "en": "The news that he told me was false.",
+              "zh": "他告诉我的那个消息是假的。"
+            },
+            {
+              "en": "I have no idea whether he will come.",
+              "zh": "我不知道他会不会来。"
+            }
+          ],
+          "pitfall": "同位语从句的 that 不能换成 which；能换成 which 的一定是定语从句。"
+        }
+      ],
+      "level_ids": [
+        "L-NC-1",
+        "L-NC-2",
+        "L-NC-3",
+        "L-NC-4",
+        "L-NC-5"
+      ],
+      "legacy_id": "grammar-noun-clause",
+      "source_ref": "chapter-12",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-NC-1",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：四种位置、陈述语序、同位语辨析",
+      "item_ids": []
+    },
+    {
+      "id": "L-NC-2",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "连接词选择：that / whether / 疑问词",
+      "item_ids": [
+        "IT-NC-01",
+        "IT-NC-02",
+        "IT-NC-03",
+        "IT-NC-04",
+        "IT-NC-05",
+        "IT-NC-06",
+        "IT-NC-07",
+        "IT-NC-08"
+      ]
+    },
+    {
+      "id": "L-NC-3",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-NC-09",
+        "IT-NC-10",
+        "IT-NC-11",
+        "IT-NC-12",
+        "IT-NC-13",
+        "IT-NC-14",
+        "IT-NC-15",
+        "IT-NC-16"
+      ]
+    },
+    {
+      "id": "L-NC-4",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句子合并、形式主语与同位语从句",
+      "item_ids": [
+        "IT-NC-17",
+        "IT-NC-18",
+        "IT-NC-19",
+        "IT-NC-20",
+        "IT-NC-21",
+        "IT-NC-22"
+      ]
+    },
+    {
+      "id": "L-NC-5",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-NC-23",
+        "IT-NC-24",
+        "IT-NC-25",
+        "IT-NC-26",
+        "IT-NC-27",
+        "IT-NC-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-NC-2",
+          "L-NC-3",
+          "L-NC-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-NC-01",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "___ he will come is not sure.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Whether"
+          },
+          {
+            "id": "b",
+            "text": "If"
+          },
+          {
+            "id": "c",
+            "text": "That"
+          },
+          {
+            "id": "d",
+            "text": "What"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "从句在句首作主语时只能用 whether，不能用 if。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_at_head"
+      ]
+    },
+    {
+      "id": "IT-NC-02",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "I don't know ___ he will come or not.",
+        "options": [
+          {
+            "id": "a",
+            "text": "if"
+          },
+          {
+            "id": "b",
+            "text": "whether"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "what"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "与 or not 连用时只能用 whether。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_or_not"
+      ]
+    },
+    {
+      "id": "IT-NC-03",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用合适的连接词填空。",
+      "payload": {
+        "template": "I think {{b1}} she is right.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "that",
+            "cue": "陈述句变宾语从句"
+          }
+        ]
+      },
+      "explanation": "陈述句变宾语从句用 that，口语中可省略。",
+      "tags": [
+        "error_kind:noun_clause",
+        "that_object"
+      ]
+    },
+    {
+      "id": "IT-NC-04",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "The question is ___ we can finish it on time.",
+        "options": [
+          {
+            "id": "a",
+            "text": "that"
+          },
+          {
+            "id": "b",
+            "text": "whether"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "which"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "表语从句表示“是否”，用 whether；that 不表示疑问。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_predicative"
+      ]
+    },
+    {
+      "id": "IT-NC-05",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用合适的连接词填空。",
+      "payload": {
+        "template": "Do you know {{b1}} he lives?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "where",
+            "cue": "问地点"
+          }
+        ]
+      },
+      "explanation": "问地点用 where，注意从句内用陈述语序 he lives。",
+      "tags": [
+        "error_kind:noun_clause",
+        "wh_word"
+      ]
+    },
+    {
+      "id": "IT-NC-06",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "___ she said made us happy.",
+        "options": [
+          {
+            "id": "a",
+            "text": "That"
+          },
+          {
+            "id": "b",
+            "text": "What"
+          },
+          {
+            "id": "c",
+            "text": "Which"
+          },
+          {
+            "id": "d",
+            "text": "Whether"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "said 后缺宾语，用 what 既作连接词又作 said 的宾语。",
+      "tags": [
+        "error_kind:noun_clause",
+        "what_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-07",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "It is said ___ the film is wonderful.",
+        "options": [
+          {
+            "id": "a",
+            "text": "what"
+          },
+          {
+            "id": "b",
+            "text": "whether"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "which"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "It is said that… 是固定句型，that 引导主语从句。",
+      "tags": [
+        "error_kind:noun_clause",
+        "that_it_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-08",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用合适的连接词填空。",
+      "payload": {
+        "template": "The reason is {{b1}} he was ill.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "that",
+            "cue": "说明原因的内容"
+          }
+        ]
+      },
+      "explanation": "表语从句陈述一件事，用 that。",
+      "tags": [
+        "error_kind:noun_clause",
+        "that_predicative"
+      ]
+    },
+    {
+      "id": "IT-NC-09",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "I wonder what time is it now.",
+        "error_span": [
+          19,
+          24
+        ],
+        "correct": "it is"
+      },
+      "explanation": "宾语从句要用陈述语序：what time it is。",
+      "tags": [
+        "error_kind:noun_clause",
+        "word_order"
+      ]
+    },
+    {
+      "id": "IT-NC-10",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处连接词错误，改正它。",
+      "payload": {
+        "sentence": "He asked me if I had finished the work or not.",
+        "error_span": [
+          12,
+          14
+        ],
+        "correct": "whether"
+      },
+      "explanation": "与 or not 连用时只能用 whether。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_or_not"
+      ]
+    },
+    {
+      "id": "IT-NC-11",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处连接词错误，改正它。",
+      "payload": {
+        "sentence": "The question is that we should go.",
+        "error_span": [
+          16,
+          20
+        ],
+        "correct": "whether"
+      },
+      "explanation": "句意是“该不该去”，表语从句用 whether。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_predicative"
+      ]
+    },
+    {
+      "id": "IT-NC-12",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处连接词错误，改正它。",
+      "payload": {
+        "sentence": "It is a pity what you missed the train.",
+        "error_span": [
+          13,
+          17
+        ],
+        "correct": "that"
+      },
+      "explanation": "从句成分完整，只缺连接词，用 that；what 必须充当成分。",
+      "tags": [
+        "error_kind:noun_clause",
+        "that_it_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-13",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处连接词错误，改正它。",
+      "payload": {
+        "sentence": "I don't understand that he means.",
+        "error_span": [
+          19,
+          23
+        ],
+        "correct": "what"
+      },
+      "explanation": "means 后缺宾语，用 what 作宾语。",
+      "tags": [
+        "error_kind:noun_clause",
+        "what_object"
+      ]
+    },
+    {
+      "id": "IT-NC-14",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "said"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "What"
+          },
+          {
+            "id": "t4",
+            "text": "he"
+          },
+          {
+            "id": "t5",
+            "text": "true"
+          },
+          {
+            "id": "t6",
+            "text": "that"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t2",
+            "t5"
+          ]
+        ],
+        "zh": "他说的话是真的。"
+      },
+      "explanation": "what 引导主语从句并在从句里作 said 的宾语。",
+      "tags": [
+        "error_kind:noun_clause",
+        "what_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-15",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "know"
+          },
+          {
+            "id": "t2",
+            "text": "whether"
+          },
+          {
+            "id": "t3",
+            "text": "I"
+          },
+          {
+            "id": "t4",
+            "text": "don't"
+          },
+          {
+            "id": "t5",
+            "text": "come"
+          },
+          {
+            "id": "t6",
+            "text": "he"
+          },
+          {
+            "id": "t7",
+            "text": "will"
+          },
+          {
+            "id": "t8",
+            "text": "does"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t2",
+            "t6",
+            "t7",
+            "t5"
+          ]
+        ],
+        "zh": "我不知道他是否会来。"
+      },
+      "explanation": "whether 引导宾语从句，从句用陈述语序；does 是干扰项。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_object"
+      ]
+    },
+    {
+      "id": "IT-NC-16",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "news"
+          },
+          {
+            "id": "t2",
+            "text": "we"
+          },
+          {
+            "id": "t3",
+            "text": "The"
+          },
+          {
+            "id": "t4",
+            "text": "that"
+          },
+          {
+            "id": "t5",
+            "text": "won"
+          },
+          {
+            "id": "t6",
+            "text": "game"
+          },
+          {
+            "id": "t7",
+            "text": "the"
+          },
+          {
+            "id": "t8",
+            "text": "which"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t4",
+            "t2",
+            "t5",
+            "t7",
+            "t6"
+          ]
+        ],
+        "zh": "我们赢了比赛这个消息……（同位语从句）"
+      },
+      "explanation": "news 后接同位语从句用 that，不用 which。",
+      "tags": [
+        "error_kind:noun_clause",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NC-17",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把两个句子合并成含宾语从句的一句。",
+      "payload": {
+        "source": "Where does he live? I don't know.",
+        "instruction": "用 I don't know 作主句合并",
+        "answers": [
+          "I don't know where he lives."
+        ]
+      },
+      "explanation": "疑问句变宾语从句：去掉 does，动词还原 lives，用陈述语序。",
+      "tags": [
+        "error_kind:noun_clause",
+        "word_order"
+      ]
+    },
+    {
+      "id": "IT-NC-18",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 it 作形式主语改写句子。",
+      "payload": {
+        "source": "That she passed the exam surprised us.",
+        "instruction": "用 it 作形式主语",
+        "answers": [
+          "It surprised us that she passed the exam."
+        ]
+      },
+      "explanation": "主语从句后置，用 it 占主语位置。",
+      "tags": [
+        "error_kind:noun_clause",
+        "it_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-19",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用合适的连接词填空。",
+      "payload": {
+        "template": "It is important {{b1}} we should learn English well.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "that",
+            "cue": "陈述一件事"
+          }
+        ]
+      },
+      "explanation": "It is + adj. + that 从句，用 that。",
+      "tags": [
+        "error_kind:noun_clause",
+        "it_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-20",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用合适的连接词填空。",
+      "payload": {
+        "template": "I have no idea {{b1}} he will come.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "whether",
+            "cue": "表示“是否”"
+          }
+        ]
+      },
+      "explanation": "idea 后接同位语从句，表示“是否”用 whether。",
+      "tags": [
+        "error_kind:noun_clause",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NC-21",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "The idea ___ we can travel by plane is exciting.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "that"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "whether"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "同位语从句说明 idea 的内容，用 that，不能用 which。",
+      "tags": [
+        "error_kind:noun_clause",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NC-22",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "把两个句子合并成含主语从句的一句。",
+      "payload": {
+        "source": "He is honest. It is known to us all.",
+        "instruction": "用 That 引导主语从句合并",
+        "answers": [
+          "That he is honest is known to us all.",
+          "It is known to us all that he is honest."
+        ]
+      },
+      "explanation": "陈述句变主语从句加 that；也可用 it 作形式主语。",
+      "tags": [
+        "error_kind:noun_clause",
+        "that_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-23",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "___ we need most is more time.",
+        "options": [
+          {
+            "id": "a",
+            "text": "That"
+          },
+          {
+            "id": "b",
+            "text": "What"
+          },
+          {
+            "id": "c",
+            "text": "Which"
+          },
+          {
+            "id": "d",
+            "text": "It"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "need 后缺宾语，用 what 引导主语从句。",
+      "tags": [
+        "error_kind:noun_clause",
+        "what_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-24",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "I doubt ___ he can finish the work on time.",
+        "options": [
+          {
+            "id": "a",
+            "text": "that"
+          },
+          {
+            "id": "b",
+            "text": "whether"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "which"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "doubt 后表示“怀疑是否”，用 whether。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_object"
+      ]
+    },
+    {
+      "id": "IT-NC-25",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "Can you tell me how can I get to the station?",
+        "error_span": [
+          20,
+          25
+        ],
+        "correct": "I can"
+      },
+      "explanation": "宾语从句用陈述语序：how I can get to the station。",
+      "tags": [
+        "error_kind:noun_clause",
+        "word_order"
+      ]
+    },
+    {
+      "id": "IT-NC-26",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用宾语从句。",
+      "payload": {
+        "zh": "我不知道他明天是否会来。",
+        "answers": [
+          "I don't know whether he will come tomorrow.",
+          "I don't know if he will come tomorrow."
+        ],
+        "required_tokens": [
+          "whether"
+        ],
+        "forbid_tokens": [
+          "will he"
+        ]
+      },
+      "explanation": "whether/if 引导宾语从句，从句用陈述语序 he will come。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_object"
+      ]
+    },
+    {
+      "id": "IT-NC-27",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用主语从句。",
+      "payload": {
+        "zh": "他所说的话很重要。",
+        "answers": [
+          "What he said is very important."
+        ],
+        "required_tokens": [
+          "What",
+          "said"
+        ],
+        "forbid_tokens": [
+          "That he"
+        ]
+      },
+      "explanation": "said 缺宾语，用 what 引导主语从句。",
+      "tags": [
+        "error_kind:noun_clause",
+        "what_subject"
+      ]
+    },
+    {
+      "id": "IT-NC-28",
+      "point_id": "G-NOUN-CLAUSE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的连接词填空。",
+      "payload": {
+        "sentence": "It is still unknown ___ he will join us.",
+        "options": [
+          {
+            "id": "a",
+            "text": "that"
+          },
+          {
+            "id": "b",
+            "text": "whether"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "which"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "unknown 表示“是否”不确定，用 whether 引导主语从句。",
+      "tags": [
+        "error_kind:noun_clause",
+        "whether_subject"
+      ]
+    }
+  ]
+}

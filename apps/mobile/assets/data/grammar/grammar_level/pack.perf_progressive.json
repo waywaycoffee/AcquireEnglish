@@ -1,0 +1,1066 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PERF-PROGRESSIVE-LIVE",
+    "title": "现在完成进行时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：现在完成进行时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PERF-PROGRESSIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PERF-PROGRESSIVE",
+      "code": "TENSE-PERF-PROGRESSIVE",
+      "title": "现在完成进行时",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "高二",
+      "category": "tense",
+      "summary": "have/has been doing、for 与 since、状态动词限制、过程与结果的分工。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "现在完成进行时 = have / has been doing：一直做到现在",
+          "body_md": "结构：**have / has + been + 动词 -ing**。\n\n它表示**从过去开始、一直持续到现在（并且可能继续）**的动作：\n- I **have been learning** English for five years.\n- She **has been waiting** for two hours.\n- It **has been raining** since morning.\n\n**和现在完成时的分工**\n- 现在完成时强调**结果/数量**：I **have written** three letters.（写了三封）\n- 现在完成进行时强调**过程/持续**：I **have been writing** letters all morning.（一上午都在写）\n\n**for + 时间段**，**since + 时间点**：for two hours / since 2010 / since he left。",
+          "examples": [
+            {
+              "en": "I have been learning English for five years.",
+              "zh": "我学英语已经五年了。"
+            },
+            {
+              "en": "She has been waiting for two hours.",
+              "zh": "她已经等了两个小时。"
+            },
+            {
+              "en": "It has been raining since morning.",
+              "zh": "从早上起一直在下雨。"
+            }
+          ],
+          "pitfall": "been 不能漏：~~I have learning English~~ 要写 have been learning。"
+        },
+        {
+          "title": "哪些动词不能这么用",
+          "body_md": "表示**状态、心理、拥有**的动词一般不用进行时，所以也不用完成进行时：\n\n- know、like、love、want、need、believe、understand、belong、have（拥有）\n- ✔ I **have known** him for ten years.\n- ✘ ~~I have been knowing him for ten years.~~\n\n**可以用的典型动词**：learn、wait、work、live、study、rain、read、write、prepare、look for。\n\n**注意 live / work / study 两种都行，意思略有差别**：\n- I **have lived** here for ten years.（住了十年，客观陈述）\n- I **have been living** here for ten years.（十年一直住这儿，强调持续）",
+          "examples": [
+            {
+              "en": "I have known him for ten years.",
+              "zh": "我认识他十年了。"
+            },
+            {
+              "en": "He has been working here since 2020.",
+              "zh": "他从 2020 年起一直在这里工作。"
+            },
+            {
+              "en": "She has been looking for her keys all morning.",
+              "zh": "她一上午都在找钥匙。"
+            }
+          ],
+          "pitfall": "know / have（拥有）这类状态动词不能用完成进行时，要用现在完成时。"
+        },
+        {
+          "title": "疑问、否定与常见时间标志",
+          "body_md": "**疑问**：把 have / has 提前\n- **How long have** you **been studying** here?\n- **Has** it **been raining** long?\n\n**否定**：have / has 后面加 not\n- He **hasn't been feeling** well recently.\n\n**高频标志**：for + 时间段、since + 时间点、all morning / all day、How long…、these days、recently。\n\n**回答 How long 时两种时态都可以**，但强调“还在继续”时用完成进行时：\n- —How long have you been waiting? —For half an hour.",
+          "examples": [
+            {
+              "en": "How long have you been studying here?",
+              "zh": "你在这里学习多久了？"
+            },
+            {
+              "en": "Has it been raining long?",
+              "zh": "雨下很久了吗？"
+            },
+            {
+              "en": "He hasn't been feeling well recently.",
+              "zh": "他最近一直不太舒服。"
+            }
+          ],
+          "pitfall": "How long 后面不能借 do：~~How long do you been waiting?~~"
+        }
+      ],
+      "level_ids": [
+        "L-PCP-1",
+        "L-PCP-2",
+        "L-PCP-3",
+        "L-PCP-4",
+        "L-PCP-5"
+      ],
+      "legacy_id": "grammar-perf-progressive",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PCP-1",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PCP-2",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PCP-01",
+        "IT-PCP-02",
+        "IT-PCP-03",
+        "IT-PCP-04",
+        "IT-PCP-05",
+        "IT-PCP-06",
+        "IT-PCP-07",
+        "IT-PCP-08"
+      ]
+    },
+    {
+      "id": "L-PCP-3",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PCP-09",
+        "IT-PCP-10",
+        "IT-PCP-11",
+        "IT-PCP-12",
+        "IT-PCP-13",
+        "IT-PCP-14",
+        "IT-PCP-15",
+        "IT-PCP-16"
+      ]
+    },
+    {
+      "id": "L-PCP-4",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PCP-17",
+        "IT-PCP-18",
+        "IT-PCP-19",
+        "IT-PCP-20",
+        "IT-PCP-21",
+        "IT-PCP-22"
+      ]
+    },
+    {
+      "id": "L-PCP-5",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PCP-23",
+        "IT-PCP-24",
+        "IT-PCP-25",
+        "IT-PCP-26",
+        "IT-PCP-27",
+        "IT-PCP-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PCP-2",
+          "L-PCP-3",
+          "L-PCP-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PCP-01",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ English for five years.",
+        "options": [
+          {
+            "id": "a",
+            "text": "learn"
+          },
+          {
+            "id": "b",
+            "text": "have been learning"
+          },
+          {
+            "id": "c",
+            "text": "learned"
+          },
+          {
+            "id": "d",
+            "text": "am learning"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "for five years + 一直持续 → have been learning。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-02",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} for two hours.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "has been waiting",
+            "cue": "(wait)"
+          }
+        ]
+      },
+      "explanation": "she 用 has been + waiting。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-03",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "It ___ since morning.",
+        "options": [
+          {
+            "id": "a",
+            "text": "rains"
+          },
+          {
+            "id": "b",
+            "text": "has been raining"
+          },
+          {
+            "id": "c",
+            "text": "rained"
+          },
+          {
+            "id": "d",
+            "text": "is raining"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "since morning 提示持续到现在。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-04",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "They ___ in this city since 2010.",
+        "options": [
+          {
+            "id": "a",
+            "text": "live"
+          },
+          {
+            "id": "b",
+            "text": "have been living"
+          },
+          {
+            "id": "c",
+            "text": "lived"
+          },
+          {
+            "id": "d",
+            "text": "are living"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "since 2010 + 持续 → have been living。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-05",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} here since he graduated.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "has been working",
+            "cue": "(work)"
+          }
+        ]
+      },
+      "explanation": "since + 从句，用完成进行时。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "since"
+      ]
+    },
+    {
+      "id": "IT-PCP-06",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "How long ___ you been studying here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "have"
+          },
+          {
+            "id": "b",
+            "text": "has"
+          },
+          {
+            "id": "c",
+            "text": "do"
+          },
+          {
+            "id": "d",
+            "text": "are"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "you 对应 have，且已倒装。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PCP-07",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "My eyes are red because I {{b1}} all night.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "have been reading",
+            "cue": "(read)"
+          }
+        ]
+      },
+      "explanation": "一晚上一直在读 → have been reading。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-08",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "She ___ for the bus for twenty minutes.",
+        "options": [
+          {
+            "id": "a",
+            "text": "waited"
+          },
+          {
+            "id": "b",
+            "text": "has been waiting"
+          },
+          {
+            "id": "c",
+            "text": "waits"
+          },
+          {
+            "id": "d",
+            "text": "is waiting"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "for twenty minutes + 持续到现在。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-09",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I have been learn English for five years.",
+        "error_span": [
+          12,
+          17
+        ],
+        "correct": "learning"
+      },
+      "explanation": "have been 后面必须是 -ing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-10",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She has been wait for two hours.",
+        "error_span": [
+          13,
+          17
+        ],
+        "correct": "waiting"
+      },
+      "explanation": "been 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-11",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He has been worked here since 2020.",
+        "error_span": [
+          12,
+          18
+        ],
+        "correct": "working"
+      },
+      "explanation": "完成进行时用 -ing，不用过去分词。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-12",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "They have been live here since 2010.",
+        "error_span": [
+          15,
+          19
+        ],
+        "correct": "living"
+      },
+      "explanation": "been 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-13",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "It has been rain since morning.",
+        "error_span": [
+          12,
+          16
+        ],
+        "correct": "raining"
+      },
+      "explanation": "been 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-14",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "have"
+          },
+          {
+            "id": "t3",
+            "text": "been"
+          },
+          {
+            "id": "t4",
+            "text": "learning"
+          },
+          {
+            "id": "t5",
+            "text": "English"
+          },
+          {
+            "id": "t6",
+            "text": "for"
+          },
+          {
+            "id": "t7",
+            "text": "five"
+          },
+          {
+            "id": "t8",
+            "text": "years"
+          },
+          {
+            "id": "t9",
+            "text": "learn"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "我学英语已经五年了。"
+      },
+      "explanation": "have been + learning。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-15",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "She"
+          },
+          {
+            "id": "t2",
+            "text": "has"
+          },
+          {
+            "id": "t3",
+            "text": "been"
+          },
+          {
+            "id": "t4",
+            "text": "waiting"
+          },
+          {
+            "id": "t5",
+            "text": "for"
+          },
+          {
+            "id": "t6",
+            "text": "two"
+          },
+          {
+            "id": "t7",
+            "text": "hours"
+          },
+          {
+            "id": "t8",
+            "text": "waited"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "她已经等了两小时。"
+      },
+      "explanation": "has been waiting。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-16",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "He"
+          },
+          {
+            "id": "t2",
+            "text": "has"
+          },
+          {
+            "id": "t3",
+            "text": "been"
+          },
+          {
+            "id": "t4",
+            "text": "reading"
+          },
+          {
+            "id": "t5",
+            "text": "since"
+          },
+          {
+            "id": "t6",
+            "text": "morning"
+          },
+          {
+            "id": "t7",
+            "text": "read"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "他从早上起就在看书。"
+      },
+      "explanation": "since + 时间点。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "since"
+      ]
+    },
+    {
+      "id": "IT-PCP-17",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用现在完成进行时改写。",
+      "payload": {
+        "source": "He started to work here in 2020.",
+        "instruction": "用 since 2020 改写",
+        "answers": [
+          "He has been working here since 2020."
+        ]
+      },
+      "explanation": "started → has been working。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PCP-18",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 5,
+      "stem": "用现在完成进行时改写原因。",
+      "payload": {
+        "source": "She is tired because she has cleaned the house.",
+        "instruction": "改成完成进行时",
+        "answers": [
+          "She is tired because she has been cleaning the house."
+        ]
+      },
+      "explanation": "强调一上午一直在打扫 → has been cleaning。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PCP-19",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的词。",
+      "payload": {
+        "template": "How long {{b1}} you been waiting?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "have",
+            "cue": "疑问句"
+          }
+        ]
+      },
+      "explanation": "you 对应 have。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PCP-20",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My hands are dirty because I ___ the car.",
+        "options": [
+          {
+            "id": "a",
+            "text": "washed"
+          },
+          {
+            "id": "b",
+            "text": "have been washing"
+          },
+          {
+            "id": "c",
+            "text": "wash"
+          },
+          {
+            "id": "d",
+            "text": "am washing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "手上还脏，说明一直在洗 → have been washing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-21",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ three letters since morning.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has been writing"
+          },
+          {
+            "id": "b",
+            "text": "has written"
+          },
+          {
+            "id": "c",
+            "text": "wrote"
+          },
+          {
+            "id": "d",
+            "text": "writes"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "强调数量结果用现在完成时。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "result_vs_process"
+      ]
+    },
+    {
+      "id": "IT-PCP-22",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他们从 2015 年起就住在这里。",
+        "answers": [
+          "They have been living here since 2015."
+        ],
+        "required_tokens": [
+          "have been living",
+          "since"
+        ],
+        "forbid_tokens": [
+          "lived since"
+        ]
+      },
+      "explanation": "since + 时间点，用完成进行时。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PCP-23",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "She ___ for three hours, but she hasn't finished the report.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has written"
+          },
+          {
+            "id": "b",
+            "text": "has been writing"
+          },
+          {
+            "id": "c",
+            "text": "wrote"
+          },
+          {
+            "id": "d",
+            "text": "writes"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "还没写完，强调过程 → has been writing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "result_vs_process"
+      ]
+    },
+    {
+      "id": "IT-PCP-24",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "I have been knowing him for ten years.",
+        "error_span": [
+          2,
+          19
+        ],
+        "correct": "have known"
+      },
+      "explanation": "know 是状态动词，不用完成进行时。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "state_verb"
+      ]
+    },
+    {
+      "id": "IT-PCP-25",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 5,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "自从上周以来，他一直在准备考试。",
+        "answers": [
+          "He has been preparing for the exam since last week."
+        ],
+        "required_tokens": [
+          "has been preparing",
+          "since"
+        ],
+        "forbid_tokens": [
+          "prepared since"
+        ]
+      },
+      "explanation": "since last week + 持续 → has been preparing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PCP-26",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "It {{b1}} since last night.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "has been snowing",
+            "cue": "(snow)"
+          }
+        ]
+      },
+      "explanation": "it 用 has been + snowing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PCP-27",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "How many books ___ you read this month?",
+        "options": [
+          {
+            "id": "a",
+            "text": "have"
+          },
+          {
+            "id": "b",
+            "text": "has"
+          },
+          {
+            "id": "c",
+            "text": "did"
+          },
+          {
+            "id": "d",
+            "text": "are"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "问数量用现在完成时，you 对应 have。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "result_vs_process"
+      ]
+    },
+    {
+      "id": "IT-PCP-28",
+      "point_id": "G-PERF-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He has been work here for two years.",
+        "error_span": [
+          12,
+          16
+        ],
+        "correct": "working"
+      },
+      "explanation": "been 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_perf_progressive",
+        "basic"
+      ]
+    }
+  ]
+}

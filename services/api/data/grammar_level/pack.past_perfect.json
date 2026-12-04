@@ -1,0 +1,1104 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PAST-PERFECT-LIVE",
+    "title": "过去完成时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：过去完成时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PAST-PERFECT"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PAST-PERFECT",
+      "code": "TENSE-PAST-PERFECT",
+      "title": "过去完成时",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "高一",
+      "category": "tense",
+      "summary": "had + 过去分词、by the time 与 before/after、与现在完成时的分工、过去分词错误。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "过去完成时 = had + 过去分词：过去的过去",
+          "body_md": "结构：**had + 过去分词**（所有人称都用 had）。\n\n它表示**在过去某个时间点之前已经完成的动作**，即“过去的过去”：\n- **When I got to the station**, the train **had left**.（火车先走，我到后到）\n- **By the time we arrived**, the film **had begun**.\n- He told me that he **had read** the book before.\n\n**判断口诀**：句子里先有一个过去动作作参照点，更早的那个用 had done。\n\n**常见时间标志**：by the time、before、after、already、yet、never、It was the first time that…",
+          "examples": [
+            {
+              "en": "When I got to the station, the train had left.",
+              "zh": "我到车站时火车已经开走了。"
+            },
+            {
+              "en": "By the time we arrived, the film had begun.",
+              "zh": "我们到时电影已经开始了。"
+            },
+            {
+              "en": "She said she had seen the film before.",
+              "zh": "她说她以前看过这部电影。"
+            }
+          ],
+          "pitfall": "只有一个过去动作时不要用 had done；had done 必须有另一个过去时间作参照。"
+        },
+        {
+          "title": "by the time / before / after 的固定搭配",
+          "body_md": "**by the time + 过去时，主句用 had done**：\n- **By the time** he **came**, we **had finished** the work.\n\n**before / after 两边都可以是过去时，但更早的那个常写成 had done**：\n- **After** he **had eaten** dinner, he went out.\n- He **had finished** his homework **before** dinner.\n\n**注意：after / before 引导从句时，主句也可以用一般过去时**，因为连词已经表明先后：\n- After he finished dinner, he went out.（也对）\n- 但 **by the time** 后面几乎总配 had done。\n\n**It was the first time that + had done**：\n- It was the first time that I **had been** there.",
+          "examples": [
+            {
+              "en": "By the time he came, we had finished the work.",
+              "zh": "他来到时我们已经完成工作了。"
+            },
+            {
+              "en": "After he had eaten dinner, he went out.",
+              "zh": "吃完晚饭后他出去了。"
+            },
+            {
+              "en": "It was the first time that I had been there.",
+              "zh": "那是我第一次去那里。"
+            }
+          ],
+          "pitfall": "by the time 后面别用将来时；主句也不是 will have done（那是将来完成时）。"
+        },
+        {
+          "title": "和现在完成时的分工，以及两个高频错",
+          "body_md": "**现在完成时 vs 过去完成时**\n- 现在完成时：以**现在**为参照——I **have finished** the work.（现在完成了）\n- 过去完成时：以**过去**为参照——I **had finished** the work before he came.\n\n**过去分词不要写错**\n- go → went → **gone**（不是 ~~had went~~）\n- begin → began → **begun**\n- eat → ate → **eaten**\n- see → saw → **seen**\n- write → wrote → **written**\n\n**两个高频错**\n1. 用过去式代替过去分词：~~had went~~ / ~~had began~~\n2. 该用 had 的地方用了一般过去时：~~When I arrived, he already left.~~ → had already left",
+          "examples": [
+            {
+              "en": "I have finished the work.",
+              "zh": "我（现在）已完成工作。"
+            },
+            {
+              "en": "I had finished the work before he came.",
+              "zh": "他来之前我就完成了工作。"
+            },
+            {
+              "en": "He had gone home before I called.",
+              "zh": "我打电话前他已经回家了。"
+            }
+          ],
+          "pitfall": "had 后面必须跟过去分词，不能跟过去式：had went / had began 都是错的。"
+        }
+      ],
+      "level_ids": [
+        "L-PD-1",
+        "L-PD-2",
+        "L-PD-3",
+        "L-PD-4",
+        "L-PD-5"
+      ],
+      "legacy_id": "grammar-past-perfect",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PD-1",
+      "point_id": "G-PAST-PERFECT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PD-2",
+      "point_id": "G-PAST-PERFECT",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PD-01",
+        "IT-PD-02",
+        "IT-PD-03",
+        "IT-PD-04",
+        "IT-PD-05",
+        "IT-PD-06",
+        "IT-PD-07",
+        "IT-PD-08"
+      ]
+    },
+    {
+      "id": "L-PD-3",
+      "point_id": "G-PAST-PERFECT",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PD-09",
+        "IT-PD-10",
+        "IT-PD-11",
+        "IT-PD-12",
+        "IT-PD-13",
+        "IT-PD-14",
+        "IT-PD-15",
+        "IT-PD-16"
+      ]
+    },
+    {
+      "id": "L-PD-4",
+      "point_id": "G-PAST-PERFECT",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PD-17",
+        "IT-PD-18",
+        "IT-PD-19",
+        "IT-PD-20",
+        "IT-PD-21",
+        "IT-PD-22"
+      ]
+    },
+    {
+      "id": "L-PD-5",
+      "point_id": "G-PAST-PERFECT",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PD-23",
+        "IT-PD-24",
+        "IT-PD-25",
+        "IT-PD-26",
+        "IT-PD-27",
+        "IT-PD-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PD-2",
+          "L-PD-3",
+          "L-PD-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PD-01",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "When I got to the station, the train ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "left"
+          },
+          {
+            "id": "b",
+            "text": "had left"
+          },
+          {
+            "id": "c",
+            "text": "has left"
+          },
+          {
+            "id": "d",
+            "text": "leaves"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "火车先走，用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-02",
+      "point_id": "G-PAST-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} his homework before dinner.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "had finished",
+            "cue": "(finish)"
+          }
+        ]
+      },
+      "explanation": "晚饭前已完成 → had finished。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-03",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "By the time we arrived, the film ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "began"
+          },
+          {
+            "id": "b",
+            "text": "had begun"
+          },
+          {
+            "id": "c",
+            "text": "begins"
+          },
+          {
+            "id": "d",
+            "text": "has begun"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "by the time + 过去时，主句用 had done。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "by_the_time"
+      ]
+    },
+    {
+      "id": "IT-PD-04",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "She told me that she ___ the book before.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "had read"
+          },
+          {
+            "id": "c",
+            "text": "reads"
+          },
+          {
+            "id": "d",
+            "text": "has read"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "主句是过去时，更早的动作要用 had done。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "reported"
+      ]
+    },
+    {
+      "id": "IT-PD-05",
+      "point_id": "G-PAST-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "After he {{b1}} dinner, he went out.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "had eaten",
+            "cue": "(eat)"
+          }
+        ]
+      },
+      "explanation": "eat 的过去分词是 eaten。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "participle"
+      ]
+    },
+    {
+      "id": "IT-PD-06",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ him before we met at the party.",
+        "options": [
+          {
+            "id": "a",
+            "text": "never saw"
+          },
+          {
+            "id": "b",
+            "text": "had never seen"
+          },
+          {
+            "id": "c",
+            "text": "never see"
+          },
+          {
+            "id": "d",
+            "text": "have never seen"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "见面之前从未见过 → had never seen。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-07",
+      "point_id": "G-PAST-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "They {{b1}} when we arrived.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "hadn't left",
+            "cue": "(not leave)"
+          }
+        ]
+      },
+      "explanation": "否定：had not + 过去分词。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PD-08",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "It was the first time that I ___ there.",
+        "options": [
+          {
+            "id": "a",
+            "text": "have been"
+          },
+          {
+            "id": "b",
+            "text": "had been"
+          },
+          {
+            "id": "c",
+            "text": "was"
+          },
+          {
+            "id": "d",
+            "text": "am"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It was the first time that + had done。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "first_time"
+      ]
+    },
+    {
+      "id": "IT-PD-09",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "When I arrived, he already left.",
+        "error_span": [
+          19,
+          31
+        ],
+        "correct": "had already left"
+      },
+      "explanation": "两个过去动作，更早的用 had done。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-10",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词错误，改正它。",
+      "payload": {
+        "sentence": "She had went home before I called.",
+        "error_span": [
+          8,
+          12
+        ],
+        "correct": "gone"
+      },
+      "explanation": "go 的过去分词是 gone。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "participle"
+      ]
+    },
+    {
+      "id": "IT-PD-11",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "By the time he came, we finished the work.",
+        "error_span": [
+          24,
+          32
+        ],
+        "correct": "had finished"
+      },
+      "explanation": "by the time 主句用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "by_the_time"
+      ]
+    },
+    {
+      "id": "IT-PD-12",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "He told me he has seen the film.",
+        "error_span": [
+          14,
+          22
+        ],
+        "correct": "had seen"
+      },
+      "explanation": "主句过去时，从句用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "reported"
+      ]
+    },
+    {
+      "id": "IT-PD-13",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词错误，改正它。",
+      "payload": {
+        "sentence": "After he had ate dinner, he went out.",
+        "error_span": [
+          13,
+          16
+        ],
+        "correct": "eaten"
+      },
+      "explanation": "eat 的过去分词是 eaten。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "participle"
+      ]
+    },
+    {
+      "id": "IT-PD-14",
+      "point_id": "G-PAST-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "When"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "got"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "the"
+          },
+          {
+            "id": "t6",
+            "text": "station"
+          },
+          {
+            "id": "t7",
+            "text": "the"
+          },
+          {
+            "id": "t8",
+            "text": "train"
+          },
+          {
+            "id": "t9",
+            "text": "had"
+          },
+          {
+            "id": "t10",
+            "text": "already"
+          },
+          {
+            "id": "t11",
+            "text": "left"
+          },
+          {
+            "id": "t12",
+            "text": "has"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9",
+            "t10",
+            "t11"
+          ]
+        ],
+        "zh": "我到车站时火车已经开走了。"
+      },
+      "explanation": "参照点是 got，更早的动作 had left。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-15",
+      "point_id": "G-PAST-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "He"
+          },
+          {
+            "id": "t2",
+            "text": "went"
+          },
+          {
+            "id": "t3",
+            "text": "to"
+          },
+          {
+            "id": "t4",
+            "text": "bed"
+          },
+          {
+            "id": "t5",
+            "text": "after"
+          },
+          {
+            "id": "t6",
+            "text": "he"
+          },
+          {
+            "id": "t7",
+            "text": "had"
+          },
+          {
+            "id": "t8",
+            "text": "finished"
+          },
+          {
+            "id": "t9",
+            "text": "his"
+          },
+          {
+            "id": "t10",
+            "text": "homework"
+          },
+          {
+            "id": "t11",
+            "text": "finish"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9",
+            "t10"
+          ]
+        ],
+        "zh": "他做完作业才去睡觉。"
+      },
+      "explanation": "after 从句用 had finished。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-16",
+      "point_id": "G-PAST-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "She"
+          },
+          {
+            "id": "t2",
+            "text": "said"
+          },
+          {
+            "id": "t3",
+            "text": "she"
+          },
+          {
+            "id": "t4",
+            "text": "had"
+          },
+          {
+            "id": "t5",
+            "text": "read"
+          },
+          {
+            "id": "t6",
+            "text": "the"
+          },
+          {
+            "id": "t7",
+            "text": "book"
+          },
+          {
+            "id": "t8",
+            "text": "before"
+          },
+          {
+            "id": "t9",
+            "text": "reads"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "她说她以前读过这本书。"
+      },
+      "explanation": "宾语从句用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "reported"
+      ]
+    },
+    {
+      "id": "IT-PD-17",
+      "point_id": "G-PAST-PERFECT",
+      "type": "transform",
+      "difficulty": 5,
+      "stem": "把两个句子合并成一句（用 when）。",
+      "payload": {
+        "source": "He left. Then I arrived.",
+        "instruction": "用 when 合并，突出先后",
+        "answers": [
+          "When I arrived, he had already left."
+        ]
+      },
+      "explanation": "我到达时他已离开 → had already left。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PD-18",
+      "point_id": "G-PAST-PERFECT",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "把句子改成过去完成时（加 before noon）。",
+      "payload": {
+        "source": "She has finished the work.",
+        "instruction": "改成过去完成时",
+        "answers": [
+          "She had finished the work before noon."
+        ]
+      },
+      "explanation": "以过去时间为参照，用 had finished。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PD-19",
+      "point_id": "G-PAST-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里第一个词的正确形式填空。",
+      "payload": {
+        "template": "By the time the police {{b1}}, the thief had run away.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "arrived",
+            "cue": "(arrive)"
+          }
+        ]
+      },
+      "explanation": "by the time 从句用一般过去时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "by_the_time"
+      ]
+    },
+    {
+      "id": "IT-PD-20",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I realized I ___ my keys at home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "left"
+          },
+          {
+            "id": "b",
+            "text": "had left"
+          },
+          {
+            "id": "c",
+            "text": "have left"
+          },
+          {
+            "id": "d",
+            "text": "leave"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "意识到之前已经忘带 → had left。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-21",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "It was the first time he ___ a plane.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has taken"
+          },
+          {
+            "id": "b",
+            "text": "had taken"
+          },
+          {
+            "id": "c",
+            "text": "took"
+          },
+          {
+            "id": "d",
+            "text": "takes"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It was the first time that + had done。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "first_time"
+      ]
+    },
+    {
+      "id": "IT-PD-22",
+      "point_id": "G-PAST-PERFECT",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "等我到那儿时，他们已经走了。",
+        "answers": [
+          "When I got there, they had already left."
+        ],
+        "required_tokens": [
+          "had already left"
+        ],
+        "forbid_tokens": [
+          "already left"
+        ]
+      },
+      "explanation": "过去参照点 + 更早动作 → had left。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PD-23",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "By last year, he ___ in the factory for ten years.",
+        "options": [
+          {
+            "id": "a",
+            "text": "worked"
+          },
+          {
+            "id": "b",
+            "text": "had worked"
+          },
+          {
+            "id": "c",
+            "text": "has worked"
+          },
+          {
+            "id": "d",
+            "text": "works"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "by last year 是过去参照点，用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "by_the_time"
+      ]
+    },
+    {
+      "id": "IT-PD-24",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处分词错误，改正它。",
+      "payload": {
+        "sentence": "When we got to the cinema, the film had began.",
+        "error_span": [
+          40,
+          45
+        ],
+        "correct": "begun"
+      },
+      "explanation": "begin 的过去分词是 begun。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "participle"
+      ]
+    },
+    {
+      "id": "IT-PD-25",
+      "point_id": "G-PAST-PERFECT",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他告诉我他已经完成了工作。",
+        "answers": [
+          "He told me that he had finished the work."
+        ],
+        "required_tokens": [
+          "had finished"
+        ],
+        "forbid_tokens": [
+          "has finished"
+        ]
+      },
+      "explanation": "宾语从句随主句用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "reported"
+      ]
+    },
+    {
+      "id": "IT-PD-26",
+      "point_id": "G-PAST-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} the film before we talked about it.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "hadn't seen",
+            "cue": "(not see)"
+          }
+        ]
+      },
+      "explanation": "否定：hadn't + seen。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PD-27",
+      "point_id": "G-PAST-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "After she ___ the letter, she went out.",
+        "options": [
+          {
+            "id": "a",
+            "text": "wrote"
+          },
+          {
+            "id": "b",
+            "text": "had written"
+          },
+          {
+            "id": "c",
+            "text": "writes"
+          },
+          {
+            "id": "d",
+            "text": "is writing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "先写后出门，用过去完成时。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PD-28",
+      "point_id": "G-PAST-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词错误，改正它。",
+      "payload": {
+        "sentence": "He had went to school before I got up.",
+        "error_span": [
+          7,
+          11
+        ],
+        "correct": "gone"
+      },
+      "explanation": "go 的过去分词是 gone。",
+      "tags": [
+        "error_kind:tense_past_perfect",
+        "participle"
+      ]
+    }
+  ]
+}

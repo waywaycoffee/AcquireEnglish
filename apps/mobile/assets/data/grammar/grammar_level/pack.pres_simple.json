@@ -1,0 +1,1018 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PRES-SIMPLE-LIVE",
+    "title": "一般现在时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：一般现在时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PRES-SIMPLE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PRES-SIMPLE",
+      "code": "TENSE-PRES-SIMPLE",
+      "title": "一般现在时",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "初一",
+      "category": "tense",
+      "summary": "be 与实义动词、三单 -s 规则、do/does 的否定与疑问、频率副词位置。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "一般现在时：习惯、事实、现在的状态",
+          "body_md": "**三件事用一般现在时**：习惯（每天/经常）、客观事实、现在的状态。\n\n**be 动词**：I **am** / he, she, it **is** / you, we, they **are**\n- She **is** a teacher.  They **are** my friends.\n\n**实义动词**：主语是第三人称单数（he / she / it / 一个人名 / 一个东西）时，动词加 -s / -es：\n- I **play** basketball. → He **plays** basketball.\n- watch → watch**es**，go → go**es**，study → stud**ies**，have → **has**\n\n**频率副词**：always / usually / often / sometimes / never，放在实义动词前、be 动词后：\n- He **often** goes to the library.  He **is** often late.",
+          "examples": [
+            {
+              "en": "She is a teacher.",
+              "zh": "她是老师。"
+            },
+            {
+              "en": "He plays basketball every day.",
+              "zh": "他每天打篮球。"
+            },
+            {
+              "en": "The sun rises in the east.",
+              "zh": "太阳从东方升起。"
+            }
+          ],
+          "pitfall": "第三人称单数最容易漏 -s：He go → He goes。"
+        },
+        {
+          "title": "否定与疑问：借 do / does，动词回原形",
+          "body_md": "一般现在时的否定和疑问要**借 do / does**，借了之后动词**回到原形**：\n\n**否定**\n- I / you / we / they **don't** play.\n- he / she / it **doesn't** play.（不是 doesn't plays）\n\n**疑问**\n- **Do** you like coffee? — Yes, I do. / No, I don't.\n- **Does** she like coffee? — Yes, she does.\n- **特殊疑问**：**What does** he want?  **Where do** they live?\n\n**be 动词不走这条路**：直接提前或加 not——**Is** she a teacher? She **isn't** a teacher.",
+          "examples": [
+            {
+              "en": "He doesn't play football.",
+              "zh": "他不踢足球。"
+            },
+            {
+              "en": "Does she like coffee?",
+              "zh": "她喜欢咖啡吗？"
+            },
+            {
+              "en": "Where do they live?",
+              "zh": "他们住在哪里？"
+            }
+          ],
+          "pitfall": "doesn't / does 后面不能再用三单形式：doesn't plays、Does she likes 都是错的。"
+        },
+        {
+          "title": "三单变化规则与高频时间标志",
+          "body_md": "**三单 -s 的五条规则**\n1. 一般加 -s：work → works\n2. 以 s / x / sh / ch / o 结尾加 -es：miss → misses，fix → fixes，watch → watches，go → goes\n3. 辅音字母 + y，变 y 为 i 加 -es：study → studies，carry → carries\n4. 元音字母 + y 直接加 -s：play → plays，buy → buys\n5. 特殊：have → has，be → is\n\n**高频时间标志**：every day / on Sundays / usually / often / sometimes / never / once a week / in the morning。\n\n**客观真理永远用一般现在时**：The earth **goes** around the sun.",
+          "examples": [
+            {
+              "en": "He watches TV on Sundays.",
+              "zh": "他周日看电视。"
+            },
+            {
+              "en": "She studies English every day.",
+              "zh": "她每天学英语。"
+            },
+            {
+              "en": "The earth goes around the sun.",
+              "zh": "地球绕着太阳转。"
+            }
+          ],
+          "pitfall": "study 的三单是 studies，不是 studys；play 的是 plays，不是 plaies。"
+        }
+      ],
+      "level_ids": [
+        "L-PS-1",
+        "L-PS-2",
+        "L-PS-3",
+        "L-PS-4",
+        "L-PS-5"
+      ],
+      "legacy_id": "grammar-pres-simple",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PS-1",
+      "point_id": "G-PRES-SIMPLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PS-2",
+      "point_id": "G-PRES-SIMPLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PS-01",
+        "IT-PS-02",
+        "IT-PS-03",
+        "IT-PS-04",
+        "IT-PS-05",
+        "IT-PS-06",
+        "IT-PS-07",
+        "IT-PS-08"
+      ]
+    },
+    {
+      "id": "L-PS-3",
+      "point_id": "G-PRES-SIMPLE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PS-09",
+        "IT-PS-10",
+        "IT-PS-11",
+        "IT-PS-12",
+        "IT-PS-13",
+        "IT-PS-14",
+        "IT-PS-15",
+        "IT-PS-16"
+      ]
+    },
+    {
+      "id": "L-PS-4",
+      "point_id": "G-PRES-SIMPLE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PS-17",
+        "IT-PS-18",
+        "IT-PS-19",
+        "IT-PS-20",
+        "IT-PS-21",
+        "IT-PS-22"
+      ]
+    },
+    {
+      "id": "L-PS-5",
+      "point_id": "G-PRES-SIMPLE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PS-23",
+        "IT-PS-24",
+        "IT-PS-25",
+        "IT-PS-26",
+        "IT-PS-27",
+        "IT-PS-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PS-2",
+          "L-PS-3",
+          "L-PS-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PS-01",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My sister ___ to school by bus.",
+        "options": [
+          {
+            "id": "a",
+            "text": "go"
+          },
+          {
+            "id": "b",
+            "text": "goes"
+          },
+          {
+            "id": "c",
+            "text": "going"
+          },
+          {
+            "id": "d",
+            "text": "gone"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "my sister 是三单，go → goes。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-02",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "They ___ football after school.",
+        "options": [
+          {
+            "id": "a",
+            "text": "plays"
+          },
+          {
+            "id": "b",
+            "text": "play"
+          },
+          {
+            "id": "c",
+            "text": "is playing"
+          },
+          {
+            "id": "d",
+            "text": "played"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "they 是复数，用原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "plural"
+      ]
+    },
+    {
+      "id": "IT-PS-03",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} TV every evening.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "watches",
+            "cue": "(watch)"
+          }
+        ]
+      },
+      "explanation": "watch 以 ch 结尾，三单加 -es。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-04",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ she like music?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do"
+          },
+          {
+            "id": "b",
+            "text": "Does"
+          },
+          {
+            "id": "c",
+            "text": "Is"
+          },
+          {
+            "id": "d",
+            "text": "Are"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "she + 实义动词 like，疑问借 does。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-05",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ like carrots.",
+        "options": [
+          {
+            "id": "a",
+            "text": "doesn't"
+          },
+          {
+            "id": "b",
+            "text": "don't"
+          },
+          {
+            "id": "c",
+            "text": "isn't"
+          },
+          {
+            "id": "d",
+            "text": "not"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "he 用 doesn't。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PS-06",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "The sun {{b1}} in the east.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "rises",
+            "cue": "(rise)"
+          }
+        ]
+      },
+      "explanation": "客观真理用一般现在时，三单加 -s。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "fact"
+      ]
+    },
+    {
+      "id": "IT-PS-07",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My parents ___ in Guangzhou.",
+        "options": [
+          {
+            "id": "a",
+            "text": "lives"
+          },
+          {
+            "id": "b",
+            "text": "live"
+          },
+          {
+            "id": "c",
+            "text": "is living"
+          },
+          {
+            "id": "d",
+            "text": "lived"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "parents 是复数，用原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "plural"
+      ]
+    },
+    {
+      "id": "IT-PS-08",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} English every morning.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "studies",
+            "cue": "(study)"
+          }
+        ]
+      },
+      "explanation": "辅音 + y 变 i 加 -es。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-09",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He go to school by bike.",
+        "error_span": [
+          3,
+          5
+        ],
+        "correct": "goes"
+      },
+      "explanation": "三单要加 -es。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-10",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She doesn't likes tea.",
+        "error_span": [
+          12,
+          17
+        ],
+        "correct": "like"
+      },
+      "explanation": "doesn't 后面用原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PS-11",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "Does he plays basketball?",
+        "error_span": [
+          8,
+          13
+        ],
+        "correct": "play"
+      },
+      "explanation": "Does 后面用原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-12",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "My brother studys very hard.",
+        "error_span": [
+          11,
+          17
+        ],
+        "correct": "studies"
+      },
+      "explanation": "辅音 + y 变 i 加 -es。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-13",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "They doesn't live here.",
+        "error_span": [
+          5,
+          12
+        ],
+        "correct": "don't"
+      },
+      "explanation": "they 用 don't。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PS-14",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "He"
+          },
+          {
+            "id": "t2",
+            "text": "plays"
+          },
+          {
+            "id": "t3",
+            "text": "basketball"
+          },
+          {
+            "id": "t4",
+            "text": "every"
+          },
+          {
+            "id": "t5",
+            "text": "day"
+          },
+          {
+            "id": "t6",
+            "text": "play"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "他每天打篮球。"
+      },
+      "explanation": "every day 是习惯，用一般现在时三单。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-15",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Does"
+          },
+          {
+            "id": "t2",
+            "text": "she"
+          },
+          {
+            "id": "t3",
+            "text": "like"
+          },
+          {
+            "id": "t4",
+            "text": "coffee"
+          },
+          {
+            "id": "t5",
+            "text": "likes"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ]
+        ],
+        "zh": "她喜欢咖啡吗？"
+      },
+      "explanation": "Does 后面用原形 like。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-16",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "earth"
+          },
+          {
+            "id": "t3",
+            "text": "goes"
+          },
+          {
+            "id": "t4",
+            "text": "around"
+          },
+          {
+            "id": "t5",
+            "text": "the"
+          },
+          {
+            "id": "t6",
+            "text": "sun"
+          },
+          {
+            "id": "t7",
+            "text": "go"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "地球绕着太阳转。"
+      },
+      "explanation": "客观真理用一般现在时。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "fact"
+      ]
+    },
+    {
+      "id": "IT-PS-17",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "transform",
+      "difficulty": 2,
+      "stem": "把句子改成第三人称单数。",
+      "payload": {
+        "source": "I play the piano every day.",
+        "instruction": "主语改为 He",
+        "answers": [
+          "He plays the piano every day."
+        ]
+      },
+      "explanation": "play → plays。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PS-18",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把句子改成否定句。",
+      "payload": {
+        "source": "She goes to school by bus.",
+        "instruction": "改成否定",
+        "answers": [
+          "She doesn't go to school by bus."
+        ]
+      },
+      "explanation": "借用 doesn't，动词回原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PS-19",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把句子改成一般疑问句。",
+      "payload": {
+        "source": "They live in Beijing.",
+        "instruction": "改成一般疑问句",
+        "answers": [
+          "Do they live in Beijing?"
+        ]
+      },
+      "explanation": "they 用 Do 提前。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-20",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入正确的词。",
+      "payload": {
+        "template": "What {{b1}} he want for his birthday?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "does",
+            "cue": "特殊疑问"
+          }
+        ]
+      },
+      "explanation": "he + 实义动词，特殊疑问借 does。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-21",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ late for class.",
+        "options": [
+          {
+            "id": "a",
+            "text": "never is"
+          },
+          {
+            "id": "b",
+            "text": "is never"
+          },
+          {
+            "id": "c",
+            "text": "never be"
+          },
+          {
+            "id": "d",
+            "text": "be never"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "频率副词放在 be 动词后。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "adverb_order"
+      ]
+    },
+    {
+      "id": "IT-PS-22",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "我妈妈每天六点起床。",
+        "answers": [
+          "My mother gets up at six every day."
+        ],
+        "required_tokens": [
+          "gets",
+          "every day"
+        ],
+        "forbid_tokens": [
+          "get up at six every day"
+        ]
+      },
+      "explanation": "my mother 是三单，get → gets。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PS-23",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My father ___ newspapers in the morning.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "reads"
+          },
+          {
+            "id": "c",
+            "text": "reading"
+          },
+          {
+            "id": "d",
+            "text": "is read"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "my father 三单，read → reads。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "third_person"
+      ]
+    },
+    {
+      "id": "IT-PS-24",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "Does your sister has a bike?",
+        "error_span": [
+          17,
+          20
+        ],
+        "correct": "have"
+      },
+      "explanation": "Does 后面用原形 have。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-25",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他们周日不打篮球。",
+        "answers": [
+          "They don't play basketball on Sundays."
+        ],
+        "required_tokens": [
+          "don't",
+          "play"
+        ],
+        "forbid_tokens": [
+          "doesn't play"
+        ]
+      },
+      "explanation": "they 用 don't，动词原形。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PS-26",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "Water {{b1}} at 100 degrees.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "boils",
+            "cue": "(boil)"
+          }
+        ]
+      },
+      "explanation": "客观事实，三单加 -s。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "fact"
+      ]
+    },
+    {
+      "id": "IT-PS-27",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "How often ___ she go swimming?",
+        "options": [
+          {
+            "id": "a",
+            "text": "do"
+          },
+          {
+            "id": "b",
+            "text": "does"
+          },
+          {
+            "id": "c",
+            "text": "is"
+          },
+          {
+            "id": "d",
+            "text": "are"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "she + 实义动词 go，用 does。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PS-28",
+      "point_id": "G-PRES-SIMPLE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "改成一般疑问句并保持三单。",
+      "payload": {
+        "source": "He has two brothers.",
+        "instruction": "改成一般疑问句",
+        "answers": [
+          "Does he have two brothers?"
+        ]
+      },
+      "explanation": "has 借 does 后回原形 have。",
+      "tags": [
+        "error_kind:tense_pres_simple",
+        "question"
+      ]
+    }
+  ]
+}

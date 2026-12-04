@@ -1,0 +1,1028 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PAST-SIMPLE-LIVE",
+    "title": "一般过去时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：一般过去时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PAST-SIMPLE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PAST-SIMPLE",
+      "code": "TENSE-PAST-SIMPLE",
+      "title": "一般过去时",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "初二",
+      "category": "tense",
+      "summary": "-ed 与不规则过去式、was/were、did 的否定与疑问、过去时间状语。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "一般过去时：过去某个时间发生的事",
+          "body_md": "**结构**：主语 + 动词过去式（不分人称，全部一样）。\n- I **went** there yesterday.  She **went** there yesterday.\n\n**be 动词**：I / he / she / it **was**，you / we / they **were**\n- He **was** tired.  They **were** happy.\n\n**规则动词 -ed**：work → worked，play → played，watch → watched\n**不规则动词要背**：go → went，see → saw，have → had，do → did，eat → ate，take → took，buy → bought，come → came，get → got，write → wrote，read → read（同形），put → put（同形）。",
+          "examples": [
+            {
+              "en": "I went to the park yesterday.",
+              "zh": "昨天我去了公园。"
+            },
+            {
+              "en": "She was ill last week.",
+              "zh": "上周她生病了。"
+            },
+            {
+              "en": "We played football after school.",
+              "zh": "放学后我们踢了足球。"
+            }
+          ],
+          "pitfall": "过去式后面不再加 -ed：~~He wented~~ 不存在，went 本身就是过去式。"
+        },
+        {
+          "title": "否定与疑问：did 出场，动词回原形",
+          "body_md": "**否定**：didn't + 动词原形\n- I **didn't go** to school yesterday.（不是 didn't went）\n\n**疑问**：Did + 主语 + 动词原形\n- **Did** you **see** him? — Yes, I did. / No, I didn't.\n- **Where did** you **go** last night?\n\n**be 动词不借 did**：\n- He **wasn't** at home.  **Was** he at home?\n- ~~He didn't was at home.~~ ✘",
+          "examples": [
+            {
+              "en": "I didn't go to school yesterday.",
+              "zh": "昨天我没去上学。"
+            },
+            {
+              "en": "Did you see him?",
+              "zh": "你见到他了吗？"
+            },
+            {
+              "en": "Was he at home?",
+              "zh": "他在家吗？"
+            }
+          ],
+          "pitfall": "did / didn't 后面必须是原形：Did you saw it? 是错的。"
+        },
+        {
+          "title": "时间标志和 -ed 的拼写规则",
+          "body_md": "**高频时间标志**：yesterday、last night / week / year、ago（two days ago）、in 2010、just now、when I was young。\n\n**-ed 拼写四规则**\n1. 一般加 -ed：play → played\n2. 以 e 结尾只加 -d：live → lived\n3. 辅音 + y，变 y 为 i 加 -ed：study → studied，carry → carried\n4. 重读闭音节双写末尾字母：stop → stopped，plan → planned\n\n**used to do** 表示过去的习惯：I **used to** play the piano.（以前常弹）\n\n注意：**一般过去时不和 now / every day 这类现在时间词连用**。",
+          "examples": [
+            {
+              "en": "I studied English two years ago.",
+              "zh": "两年前我学过英语。"
+            },
+            {
+              "en": "He stopped the car.",
+              "zh": "他停下了车。"
+            },
+            {
+              "en": "I used to play the piano.",
+              "zh": "我以前常弹钢琴。"
+            }
+          ],
+          "pitfall": "study 的过去式是 studied，不是 studyed；stop 是 stopped，不是 stoped。"
+        }
+      ],
+      "level_ids": [
+        "L-PA-1",
+        "L-PA-2",
+        "L-PA-3",
+        "L-PA-4",
+        "L-PA-5"
+      ],
+      "legacy_id": "grammar-past-simple",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PA-1",
+      "point_id": "G-PAST-SIMPLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PA-2",
+      "point_id": "G-PAST-SIMPLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PA-01",
+        "IT-PA-02",
+        "IT-PA-03",
+        "IT-PA-04",
+        "IT-PA-05",
+        "IT-PA-06",
+        "IT-PA-07",
+        "IT-PA-08"
+      ]
+    },
+    {
+      "id": "L-PA-3",
+      "point_id": "G-PAST-SIMPLE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PA-09",
+        "IT-PA-10",
+        "IT-PA-11",
+        "IT-PA-12",
+        "IT-PA-13",
+        "IT-PA-14",
+        "IT-PA-15",
+        "IT-PA-16"
+      ]
+    },
+    {
+      "id": "L-PA-4",
+      "point_id": "G-PAST-SIMPLE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PA-17",
+        "IT-PA-18",
+        "IT-PA-19",
+        "IT-PA-20",
+        "IT-PA-21",
+        "IT-PA-22"
+      ]
+    },
+    {
+      "id": "L-PA-5",
+      "point_id": "G-PAST-SIMPLE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PA-23",
+        "IT-PA-24",
+        "IT-PA-25",
+        "IT-PA-26",
+        "IT-PA-27",
+        "IT-PA-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PA-2",
+          "L-PA-3",
+          "L-PA-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PA-01",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ to the park yesterday.",
+        "options": [
+          {
+            "id": "a",
+            "text": "go"
+          },
+          {
+            "id": "b",
+            "text": "went"
+          },
+          {
+            "id": "c",
+            "text": "goes"
+          },
+          {
+            "id": "d",
+            "text": "going"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "yesterday 提示过去，go → went。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-02",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "They ___ happy at the party.",
+        "options": [
+          {
+            "id": "a",
+            "text": "was"
+          },
+          {
+            "id": "b",
+            "text": "were"
+          },
+          {
+            "id": "c",
+            "text": "are"
+          },
+          {
+            "id": "d",
+            "text": "is"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "they 用 were。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "be"
+      ]
+    },
+    {
+      "id": "IT-PA-03",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} TV last night.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "watched",
+            "cue": "(watch)"
+          }
+        ]
+      },
+      "explanation": "规则动词加 -ed。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "regular"
+      ]
+    },
+    {
+      "id": "IT-PA-04",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ you see him yesterday?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do"
+          },
+          {
+            "id": "b",
+            "text": "Did"
+          },
+          {
+            "id": "c",
+            "text": "Was"
+          },
+          {
+            "id": "d",
+            "text": "Were"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "过去疑问借 Did。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PA-05",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ come to school yesterday.",
+        "options": [
+          {
+            "id": "a",
+            "text": "didn't"
+          },
+          {
+            "id": "b",
+            "text": "doesn't"
+          },
+          {
+            "id": "c",
+            "text": "wasn't"
+          },
+          {
+            "id": "d",
+            "text": "don't"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "过去否定用 didn't。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PA-06",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "We {{b1}} a good time last Sunday.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "had",
+            "cue": "(have)"
+          }
+        ]
+      },
+      "explanation": "have 的过去式是 had。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-07",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My father ___ me a bike last year.",
+        "options": [
+          {
+            "id": "a",
+            "text": "buy"
+          },
+          {
+            "id": "b",
+            "text": "bought"
+          },
+          {
+            "id": "c",
+            "text": "buys"
+          },
+          {
+            "id": "d",
+            "text": "buying"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "buy → bought。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-08",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} the book two days ago.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "read",
+            "cue": "(read)"
+          }
+        ]
+      },
+      "explanation": "read 的过去式同形，仍写 read。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-09",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I didn't went to school yesterday.",
+        "error_span": [
+          9,
+          13
+        ],
+        "correct": "go"
+      },
+      "explanation": "didn't 后面用原形。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PA-10",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "Did you saw him last night?",
+        "error_span": [
+          8,
+          11
+        ],
+        "correct": "see"
+      },
+      "explanation": "Did 后面用原形。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PA-11",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She studyed English last year.",
+        "error_span": [
+          4,
+          11
+        ],
+        "correct": "studied"
+      },
+      "explanation": "辅音 + y 变 i 加 -ed。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "regular"
+      ]
+    },
+    {
+      "id": "IT-PA-12",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "They was at home yesterday.",
+        "error_span": [
+          5,
+          8
+        ],
+        "correct": "were"
+      },
+      "explanation": "they 用 were。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "be"
+      ]
+    },
+    {
+      "id": "IT-PA-13",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He goed to Beijing last week.",
+        "error_span": [
+          3,
+          7
+        ],
+        "correct": "went"
+      },
+      "explanation": "go 的过去式是 went。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-14",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "went"
+          },
+          {
+            "id": "t3",
+            "text": "to"
+          },
+          {
+            "id": "t4",
+            "text": "the"
+          },
+          {
+            "id": "t5",
+            "text": "park"
+          },
+          {
+            "id": "t6",
+            "text": "yesterday"
+          },
+          {
+            "id": "t7",
+            "text": "go"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "昨天我去了公园。"
+      },
+      "explanation": "yesterday → went。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-15",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "She"
+          },
+          {
+            "id": "t2",
+            "text": "didn't"
+          },
+          {
+            "id": "t3",
+            "text": "come"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "school"
+          },
+          {
+            "id": "t6",
+            "text": "came"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "她昨天没来学校。"
+      },
+      "explanation": "didn't + 原形 come。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PA-16",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "We"
+          },
+          {
+            "id": "t2",
+            "text": "were"
+          },
+          {
+            "id": "t3",
+            "text": "very"
+          },
+          {
+            "id": "t4",
+            "text": "tired"
+          },
+          {
+            "id": "t5",
+            "text": "last"
+          },
+          {
+            "id": "t6",
+            "text": "night"
+          },
+          {
+            "id": "t7",
+            "text": "was"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "昨晚我们很累。"
+      },
+      "explanation": "we 用 were。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "be"
+      ]
+    },
+    {
+      "id": "IT-PA-17",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改成否定句。",
+      "payload": {
+        "source": "She went to the zoo yesterday.",
+        "instruction": "改成否定",
+        "answers": [
+          "She didn't go to the zoo yesterday."
+        ]
+      },
+      "explanation": "借用 didn't，went 回原形 go。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PA-18",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改成一般疑问句。",
+      "payload": {
+        "source": "They watched a film last night.",
+        "instruction": "改成一般疑问句",
+        "answers": [
+          "Did they watch a film last night?"
+        ]
+      },
+      "explanation": "Did 提前，watched 回原形。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PA-19",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "transform",
+      "difficulty": 2,
+      "stem": "用 ago 改写。",
+      "payload": {
+        "source": "I saw him two days ago.",
+        "instruction": "保持句意，强调过去",
+        "answers": [
+          "I saw him two days ago."
+        ]
+      },
+      "explanation": "ago 搭配一般过去时。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "time_marker"
+      ]
+    },
+    {
+      "id": "IT-PA-20",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入正确的词。",
+      "payload": {
+        "template": "Where {{b1}} you go last Sunday?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "did",
+            "cue": "特殊疑问"
+          }
+        ]
+      },
+      "explanation": "过去特殊疑问用 did。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PA-21",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ in Beijing when he was young.",
+        "options": [
+          {
+            "id": "a",
+            "text": "lives"
+          },
+          {
+            "id": "b",
+            "text": "lived"
+          },
+          {
+            "id": "c",
+            "text": "is living"
+          },
+          {
+            "id": "d",
+            "text": "live"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "when he was young 是过去。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "time_marker"
+      ]
+    },
+    {
+      "id": "IT-PA-22",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "上周末我和朋友踢了足球。",
+        "answers": [
+          "I played football with my friends last weekend."
+        ],
+        "required_tokens": [
+          "played",
+          "last weekend"
+        ],
+        "forbid_tokens": [
+          "play football last weekend"
+        ]
+      },
+      "explanation": "last weekend → played。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PA-23",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My mother ___ a cake for my birthday.",
+        "options": [
+          {
+            "id": "a",
+            "text": "make"
+          },
+          {
+            "id": "b",
+            "text": "made"
+          },
+          {
+            "id": "c",
+            "text": "makes"
+          },
+          {
+            "id": "d",
+            "text": "making"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "生日已过，make → made。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-24",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He didn't was at home yesterday.",
+        "error_span": [
+          3,
+          13
+        ],
+        "correct": "wasn't"
+      },
+      "explanation": "be 动词直接加 not，不借 did。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "be"
+      ]
+    },
+    {
+      "id": "IT-PA-25",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他昨天没做作业。",
+        "answers": [
+          "He didn't do his homework yesterday."
+        ],
+        "required_tokens": [
+          "didn't",
+          "do"
+        ],
+        "forbid_tokens": [
+          "didn't did"
+        ]
+      },
+      "explanation": "didn't + 原形 do。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PA-26",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "The train {{b1}} at eight o'clock this morning.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "left",
+            "cue": "(leave)"
+          }
+        ]
+      },
+      "explanation": "leave 的过去式是 left。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PA-27",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ to the cinema last night.",
+        "options": [
+          {
+            "id": "a",
+            "text": "go"
+          },
+          {
+            "id": "b",
+            "text": "went"
+          },
+          {
+            "id": "c",
+            "text": "have gone"
+          },
+          {
+            "id": "d",
+            "text": "am going"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "last night 用一般过去时。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "time_marker"
+      ]
+    },
+    {
+      "id": "IT-PA-28",
+      "point_id": "G-PAST-SIMPLE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "改成一般疑问句。",
+      "payload": {
+        "source": "She had lunch at school.",
+        "instruction": "改成一般疑问句",
+        "answers": [
+          "Did she have lunch at school?"
+        ]
+      },
+      "explanation": "had 借 did 后回原形 have。",
+      "tags": [
+        "error_kind:tense_past_simple",
+        "question"
+      ]
+    }
+  ]
+}

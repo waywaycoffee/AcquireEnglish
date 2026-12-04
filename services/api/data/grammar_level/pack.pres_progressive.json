@@ -1,0 +1,1046 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PRES-PROGRESSIVE-LIVE",
+    "title": "现在进行时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：现在进行时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PRES-PROGRESSIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PRES-PROGRESSIVE",
+      "code": "TENSE-PRES-PROGRESSIVE",
+      "title": "现在进行时",
+      "stage": "junior",
+      "cefr": "A1",
+      "grade": "七年级上",
+      "category": "tense",
+      "summary": "be + doing 的构成与用法、-ing 拼写规则、否定疑问、与一般现在时的分工。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "现在进行时 = be + doing：正在发生的事",
+          "body_md": "结构：**am / is / are + 动词 -ing**。它只讲三件事：\n\n1. **说话这一刻正在做**：Look! He **is running**.\n2. **现阶段一直在做**（不一定此刻）：I **am reading** a novel these days.\n3. **即将发生的安排**（多与 go / come / leave 连用）：We **are leaving** tomorrow.\n\n**标志词**：now、right now、at the moment、Look!、Listen!、these days。\n\n**注意**：be 动词随主语变，动词本身永远 -ing，不能再加 -s：\n- ✔ He **is playing** football.\n- ✘ ~~He is plays football.~~ / ~~He playing football.~~",
+          "examples": [
+            {
+              "en": "Look! The boys are playing football.",
+              "zh": "看！男孩们正在踢足球。"
+            },
+            {
+              "en": "She is reading a book now.",
+              "zh": "她现在正在读书。"
+            },
+            {
+              "en": "We are leaving tomorrow.",
+              "zh": "我们明天出发。"
+            }
+          ],
+          "pitfall": "最常见的错是漏掉 be，或把动词又加 -s：is play / is plays 都不对。"
+        },
+        {
+          "title": "-ing 的拼写规则",
+          "body_md": "四种情况，覆盖初高中全部考点：\n\n1. **一般直接加 -ing**：play → playing、read → reading、study → studying\n2. **以不发音 e 结尾，去 e 加 -ing**：make → making、write → writing、take → taking\n3. **重读闭音节，双写末尾字母**：run → running、swim → swimming、sit → sitting、begin → beginning、get → getting\n4. **ie 结尾变 y**：lie → lying、die → dying、tie → tying\n\n**易错清单**\n- writeing ✘ → writing ✔\n- runing ✘ → running ✔\n- lieing ✘ → lying ✔\n- see → seeing（不是 seiing）",
+          "examples": [
+            {
+              "en": "He is writing a letter.",
+              "zh": "他正在写信。"
+            },
+            {
+              "en": "They are swimming in the pool.",
+              "zh": "他们正在池子里游泳。"
+            },
+            {
+              "en": "The dog is lying on the floor.",
+              "zh": "狗躺在地板上。"
+            }
+          ],
+          "pitfall": "双写只发生在“重读闭音节”，visit → visiting 不双写。"
+        },
+        {
+          "title": "否定、疑问，以及和一般现在时的分工",
+          "body_md": "**否定**：be 后面加 not\n- She **is not (isn't)** sleeping.\n- They **are not (aren't)** playing.\n\n**疑问**：be 提到句首\n- **Is** he working now? — Yes, he is. / No, he isn't.\n- **What are** you doing?\n\n**一般现在时 vs 现在进行时**\n- 一般现在时讲**习惯、事实**：He **plays** football every day.\n- 现在进行时讲**此刻正在**：He **is playing** football now.\n\n**这几个动词一般不用进行时**（表示状态而非动作）：like、know、want、need、believe、have（拥有）。\n- ✔ I **know** the answer. / ✘ ~~I am knowing the answer.~~",
+          "examples": [
+            {
+              "en": "She isn't sleeping.",
+              "zh": "她没在睡觉。"
+            },
+            {
+              "en": "What are you doing?",
+              "zh": "你在做什么？"
+            },
+            {
+              "en": "He plays football every day, but now he is playing basketball.",
+              "zh": "他每天踢足球，但现在在打篮球。"
+            }
+          ],
+          "pitfall": "疑问句别再借 do：~~Do you are listening?~~ 要写 Are you listening?"
+        }
+      ],
+      "level_ids": [
+        "L-PRG-1",
+        "L-PRG-2",
+        "L-PRG-3",
+        "L-PRG-4",
+        "L-PRG-5"
+      ],
+      "legacy_id": "grammar-pres-progressive",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PRG-1",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PRG-2",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PRG-01",
+        "IT-PRG-02",
+        "IT-PRG-03",
+        "IT-PRG-04",
+        "IT-PRG-05",
+        "IT-PRG-06",
+        "IT-PRG-07",
+        "IT-PRG-08"
+      ]
+    },
+    {
+      "id": "L-PRG-3",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PRG-09",
+        "IT-PRG-10",
+        "IT-PRG-11",
+        "IT-PRG-12",
+        "IT-PRG-13",
+        "IT-PRG-14",
+        "IT-PRG-15",
+        "IT-PRG-16"
+      ]
+    },
+    {
+      "id": "L-PRG-4",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PRG-17",
+        "IT-PRG-18",
+        "IT-PRG-19",
+        "IT-PRG-20",
+        "IT-PRG-21",
+        "IT-PRG-22"
+      ]
+    },
+    {
+      "id": "L-PRG-5",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PRG-23",
+        "IT-PRG-24",
+        "IT-PRG-25",
+        "IT-PRG-26",
+        "IT-PRG-27",
+        "IT-PRG-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PRG-2",
+          "L-PRG-3",
+          "L-PRG-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PRG-01",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "Look! The boys ___ football.",
+        "options": [
+          {
+            "id": "a",
+            "text": "play"
+          },
+          {
+            "id": "b",
+            "text": "are playing"
+          },
+          {
+            "id": "c",
+            "text": "played"
+          },
+          {
+            "id": "d",
+            "text": "is playing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "Look! 提示此刻正在，复数主语用 are playing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-02",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} a book now.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "is reading",
+            "cue": "(read) she"
+          }
+        ]
+      },
+      "explanation": "she + is + reading。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-03",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "Listen! Someone ___ at the door.",
+        "options": [
+          {
+            "id": "a",
+            "text": "knocks"
+          },
+          {
+            "id": "b",
+            "text": "is knocking"
+          },
+          {
+            "id": "c",
+            "text": "knocked"
+          },
+          {
+            "id": "d",
+            "text": "are knocking"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "Listen! 提示此刻正在，someone 作单数。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-04",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空（注意拼写）。",
+      "payload": {
+        "template": "They {{b1}} in the pool at the moment.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "are swimming",
+            "cue": "(swim)"
+          }
+        ]
+      },
+      "explanation": "swim 重读闭音节，双写 m。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-05",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ TV every evening.",
+        "options": [
+          {
+            "id": "a",
+            "text": "watches"
+          },
+          {
+            "id": "b",
+            "text": "is watching"
+          },
+          {
+            "id": "c",
+            "text": "watched"
+          },
+          {
+            "id": "d",
+            "text": "watch"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "every evening 是习惯，用一般现在时。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "contrast"
+      ]
+    },
+    {
+      "id": "IT-PRG-06",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "It ___ outside now.",
+        "options": [
+          {
+            "id": "a",
+            "text": "rains"
+          },
+          {
+            "id": "b",
+            "text": "is raining"
+          },
+          {
+            "id": "c",
+            "text": "rained"
+          },
+          {
+            "id": "d",
+            "text": "rain"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "now 提示正在进行。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-07",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "I {{b1}} a letter to my friend now.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "am writing",
+            "cue": "(write)"
+          }
+        ]
+      },
+      "explanation": "write 去 e 加 -ing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-08",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ you listening to me?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do"
+          },
+          {
+            "id": "b",
+            "text": "Are"
+          },
+          {
+            "id": "c",
+            "text": "Is"
+          },
+          {
+            "id": "d",
+            "text": "Does"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "现在进行时的疑问句把 are 提前。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PRG-09",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She is run in the park.",
+        "error_span": [
+          7,
+          10
+        ],
+        "correct": "running"
+      },
+      "explanation": "be 后面必须是 -ing，且 run 要双写。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-10",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "They are play basketball.",
+        "error_span": [
+          9,
+          13
+        ],
+        "correct": "playing"
+      },
+      "explanation": "are 后面接 -ing 形式。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-11",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He is lie on the bed.",
+        "error_span": [
+          6,
+          9
+        ],
+        "correct": "lying"
+      },
+      "explanation": "lie → lying（ie 变 y）。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-12",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "Look! The bus come.",
+        "error_span": [
+          14,
+          18
+        ],
+        "correct": "is coming"
+      },
+      "explanation": "Look! 提示正在进行，且要补 be 动词。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-13",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She is make a cake now.",
+        "error_span": [
+          7,
+          11
+        ],
+        "correct": "making"
+      },
+      "explanation": "make 去 e 加 -ing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-14",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "They"
+          },
+          {
+            "id": "t2",
+            "text": "are"
+          },
+          {
+            "id": "t3",
+            "text": "reading"
+          },
+          {
+            "id": "t4",
+            "text": "in"
+          },
+          {
+            "id": "t5",
+            "text": "the"
+          },
+          {
+            "id": "t6",
+            "text": "classroom"
+          },
+          {
+            "id": "t7",
+            "text": "read"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "他们正在教室里读书。"
+      },
+      "explanation": "are + reading，read 是干扰项。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-15",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Look"
+          },
+          {
+            "id": "t2",
+            "text": "the"
+          },
+          {
+            "id": "t3",
+            "text": "boy"
+          },
+          {
+            "id": "t4",
+            "text": "is"
+          },
+          {
+            "id": "t5",
+            "text": "running"
+          },
+          {
+            "id": "t6",
+            "text": "runs"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "看！那个男孩在跑。"
+      },
+      "explanation": "Look! 后用现在进行时。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-16",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "am"
+          },
+          {
+            "id": "t3",
+            "text": "doing"
+          },
+          {
+            "id": "t4",
+            "text": "my"
+          },
+          {
+            "id": "t5",
+            "text": "homework"
+          },
+          {
+            "id": "t6",
+            "text": "now"
+          },
+          {
+            "id": "t7",
+            "text": "do"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "现在我正在写作业。"
+      },
+      "explanation": "am + doing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-17",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把句子改成现在进行时（时间状语改为 now）。",
+      "payload": {
+        "source": "He plays football every day.",
+        "instruction": "改成现在进行时",
+        "answers": [
+          "He is playing football now."
+        ]
+      },
+      "explanation": "习惯 → 此刻：is playing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PRG-18",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 2,
+      "stem": "把句子改成否定句。",
+      "payload": {
+        "source": "They are watching TV.",
+        "instruction": "改成否定句",
+        "answers": [
+          "They are not watching TV.",
+          "They aren't watching TV."
+        ]
+      },
+      "explanation": "be 后面加 not。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PRG-19",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的词。",
+      "payload": {
+        "template": "What {{b1}} you doing now?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "are",
+            "cue": "疑问句"
+          }
+        ]
+      },
+      "explanation": "you 对应 are。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PRG-20",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "The girl ___ in the room. Don't disturb her.",
+        "options": [
+          {
+            "id": "a",
+            "text": "studies"
+          },
+          {
+            "id": "b",
+            "text": "is studying"
+          },
+          {
+            "id": "c",
+            "text": "studied"
+          },
+          {
+            "id": "d",
+            "text": "study"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "她此刻正在学习，用现在进行时。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-21",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "Listen! The birds ___ in the tree.",
+        "options": [
+          {
+            "id": "a",
+            "text": "sing"
+          },
+          {
+            "id": "b",
+            "text": "are singing"
+          },
+          {
+            "id": "c",
+            "text": "sang"
+          },
+          {
+            "id": "d",
+            "text": "is singing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "Listen! 提示正在进行，复数用 are。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-22",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他正在打电话。",
+        "answers": [
+          "He is making a phone call.",
+          "He is talking on the phone."
+        ],
+        "required_tokens": [
+          "is"
+        ],
+        "forbid_tokens": [
+          "call"
+        ]
+      },
+      "explanation": "现在进行时：is making / is talking。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PRG-23",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "Look! The children ___ in the garden.",
+        "options": [
+          {
+            "id": "a",
+            "text": "play"
+          },
+          {
+            "id": "b",
+            "text": "are playing"
+          },
+          {
+            "id": "c",
+            "text": "plays"
+          },
+          {
+            "id": "d",
+            "text": "played"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "Look! + 复数主语 → are playing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-24",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处拼写错误，改正它。",
+      "payload": {
+        "sentence": "She is writeing a letter.",
+        "error_span": [
+          7,
+          15
+        ],
+        "correct": "writing"
+      },
+      "explanation": "write 去 e 加 -ing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "spelling"
+      ]
+    },
+    {
+      "id": "IT-PRG-25",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "我们正在等公交车。",
+        "answers": [
+          "We are waiting for the bus."
+        ],
+        "required_tokens": [
+          "are waiting"
+        ],
+        "forbid_tokens": [
+          "wait"
+        ]
+      },
+      "explanation": "wait for the bus，用现在进行时。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PRG-26",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "Be quiet! The baby {{b1}}.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "is sleeping",
+            "cue": "(sleep)"
+          }
+        ]
+      },
+      "explanation": "the baby 是单数，用 is sleeping。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PRG-27",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ he working now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Is"
+          },
+          {
+            "id": "b",
+            "text": "Does"
+          },
+          {
+            "id": "c",
+            "text": "Are"
+          },
+          {
+            "id": "d",
+            "text": "Do"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "现在进行时疑问句：Is + he + doing。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PRG-28",
+      "point_id": "G-PRES-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "The students is listening to the teacher.",
+        "error_span": [
+          13,
+          15
+        ],
+        "correct": "are"
+      },
+      "explanation": "students 是复数，用 are。",
+      "tags": [
+        "error_kind:tense_pres_progressive",
+        "agreement"
+      ]
+    }
+  ]
+}

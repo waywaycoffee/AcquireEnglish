@@ -1,0 +1,1082 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-MOOD-LIVE",
+    "title": "虚拟语气（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-mood（chapter-09）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-MOOD",
+      "title": "Unit 11 语气：虚拟语气",
+      "order": 11,
+      "point_ids": [
+        "G-MOOD"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-MOOD",
+      "code": "SUBJUNCTIVE-MOOD",
+      "title": "虚拟语气",
+      "stage": "senior",
+      "cefr": "B2",
+      "grade": "高一—高二",
+      "category": "modal",
+      "summary": "if 虚拟三个时间、省略 if 的倒装、wish、suggest/necessary 后的 (should) do。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "虚拟语气就是“说反了”：时态往过去推一格",
+          "body_md": "陈述事实用正常时态；与事实相反，就把时态**整体往前推一格**：\n\n| 与什么相反 | if 从句 | 主句 |\n|---|---|---|\n| 现在 | 一般过去时（be 用 were） | would / could / might + 动词原形 |\n| 过去 | had + 过去分词 | would have + 过去分词 |\n| 将来 | 一般过去时 / were to do / should do | would + 动词原形 |\n\n例：\n\n- If I **were** you, I **would accept** the offer.（现在不是）\n- If he **had left** earlier, he **would have caught** the train.（过去没早走）\n\n铁律：if 虚拟里的 be **一律用 were**，不管主语是第几人称。",
+          "examples": [
+            {
+              "en": "If I were you, I would accept the offer.",
+              "zh": "如果我是你，我会接受这个提议。"
+            },
+            {
+              "en": "If he had left earlier, he would have caught the train.",
+              "zh": "如果他早点走，就赶上火车了。"
+            },
+            {
+              "en": "If it rained tomorrow, we would stay at home.",
+              "zh": "万一明天下雨，我们就待在家里。"
+            }
+          ],
+          "pitfall": "最常见的错法是“半虚拟”：从句用过去式，主句却用 would have done。两边时态必须配套。"
+        },
+        {
+          "title": "省略 if 就要倒装",
+          "body_md": "if 从句里有 **were / had / should** 时，可以省略 if，把它们提到句首：\n\n- **Were** I you, I would ask for help. = If I were you…\n- **Had** he arrived earlier, he could have seen her. = If he had arrived earlier…\n- **Should** it rain tomorrow, we would stay at home. = If it should rain…\n\n注意三点：\n\n1. 只有 were / had / should 能提前，普通动词不行（~~Studied he harder~~ 是错的）；\n2. 提前后**不能再加 if**；\n3. 主句结构不变，仍然是 would / could / might + 动词原形。",
+          "examples": [
+            {
+              "en": "Were I you, I would ask for help.",
+              "zh": "如果我是你，我会求助。"
+            },
+            {
+              "en": "Had he arrived earlier, he could have seen her.",
+              "zh": "如果他早到一点，就能见到她了。"
+            },
+            {
+              "en": "Should it rain tomorrow, we would stay at home.",
+              "zh": "万一明天下雨，我们就待在家里。"
+            }
+          ],
+          "pitfall": "Had he arrived 不能写成 Had he arrived, if…，倒装和 if 只能留一个。"
+        },
+        {
+          "title": "三个固定句型：wish / (should) do / It's time",
+          "body_md": "**1. wish + 从句**（表示做不到的愿望，时态同样往前推）\n- I wish I **were** taller.（现在）\n- I wish I **had taken** his advice.（过去）\n- I wish it **would** stop raining.（将来，希望改变）\n\n**2. suggest / demand / insist / order / It is necessary(important) that + (should) do**\n- The teacher suggested that we **(should) start** at once.\n- It is necessary that he **(should) hand** in the report.\n  这里用动词原形，不加 -s、不用过去式。\n\n**3. It's (high) time sb did sth**\n- It's time we **went** home.（该回家了）",
+          "examples": [
+            {
+              "en": "I wish I had taken his advice.",
+              "zh": "我真希望当初听了他的建议。"
+            },
+            {
+              "en": "The teacher suggested that we start at once.",
+              "zh": "老师建议我们立刻开始。"
+            },
+            {
+              "en": "It's time we went home.",
+              "zh": "我们该回家了。"
+            }
+          ],
+          "pitfall": "suggest 表示“建议”才用 (should) do；表示“暗示、表明”时用正常时态。"
+        }
+      ],
+      "level_ids": [
+        "L-MD-1",
+        "L-MD-2",
+        "L-MD-3",
+        "L-MD-4",
+        "L-MD-5"
+      ],
+      "legacy_id": "grammar-mood",
+      "source_ref": "chapter-09",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-MD-1",
+      "point_id": "G-MOOD",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：三个时间、省略 if 倒装、wish 与 (should) do",
+      "item_ids": []
+    },
+    {
+      "id": "L-MD-2",
+      "point_id": "G-MOOD",
+      "order": 2,
+      "kind": "drill",
+      "title": "if 虚拟与 wish 的时态选择",
+      "item_ids": [
+        "IT-MD-01",
+        "IT-MD-02",
+        "IT-MD-03",
+        "IT-MD-04",
+        "IT-MD-05",
+        "IT-MD-06",
+        "IT-MD-07",
+        "IT-MD-08"
+      ]
+    },
+    {
+      "id": "L-MD-3",
+      "point_id": "G-MOOD",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-MD-09",
+        "IT-MD-10",
+        "IT-MD-11",
+        "IT-MD-12",
+        "IT-MD-13",
+        "IT-MD-14",
+        "IT-MD-15",
+        "IT-MD-16"
+      ]
+    },
+    {
+      "id": "L-MD-4",
+      "point_id": "G-MOOD",
+      "order": 4,
+      "kind": "apply",
+      "title": "改写、倒装与固定句型",
+      "item_ids": [
+        "IT-MD-17",
+        "IT-MD-18",
+        "IT-MD-19",
+        "IT-MD-20",
+        "IT-MD-21",
+        "IT-MD-22"
+      ]
+    },
+    {
+      "id": "L-MD-5",
+      "point_id": "G-MOOD",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-MD-23",
+        "IT-MD-24",
+        "IT-MD-25",
+        "IT-MD-26",
+        "IT-MD-27",
+        "IT-MD-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-MD-2",
+          "L-MD-3",
+          "L-MD-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-MD-01",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "If I ___ you, I would accept the offer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "am"
+          },
+          {
+            "id": "b",
+            "text": "was"
+          },
+          {
+            "id": "c",
+            "text": "were"
+          },
+          {
+            "id": "d",
+            "text": "will be"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "if 虚拟中 be 一律用 were，不看人称。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_present"
+      ]
+    },
+    {
+      "id": "IT-MD-02",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "If it ___ tomorrow, we would stay at home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "rains"
+          },
+          {
+            "id": "b",
+            "text": "rained"
+          },
+          {
+            "id": "c",
+            "text": "will rain"
+          },
+          {
+            "id": "d",
+            "text": "has rained"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "与将来相反：从句用一般过去时，主句 would + 原形。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_future"
+      ]
+    },
+    {
+      "id": "IT-MD-03",
+      "point_id": "G-MOOD",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的助动词。",
+      "payload": {
+        "template": "If he had left earlier, he {{b1}} have caught the train.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "would",
+            "cue": "would have done"
+          }
+        ]
+      },
+      "explanation": "与过去相反：主句用 would have + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-04",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "If she ___ harder, she would have passed.",
+        "options": [
+          {
+            "id": "a",
+            "text": "worked"
+          },
+          {
+            "id": "b",
+            "text": "had worked"
+          },
+          {
+            "id": "c",
+            "text": "works"
+          },
+          {
+            "id": "d",
+            "text": "would work"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "与过去相反：从句用 had + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-05",
+      "point_id": "G-MOOD",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的形式。",
+      "payload": {
+        "template": "I wish I {{b1}} taller.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "were",
+            "cue": "be 动词"
+          }
+        ]
+      },
+      "explanation": "wish 表示与现在相反，用过去式，be 用 were。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-06",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I wish I ___ his advice last year.",
+        "options": [
+          {
+            "id": "a",
+            "text": "took"
+          },
+          {
+            "id": "b",
+            "text": "take"
+          },
+          {
+            "id": "c",
+            "text": "had taken"
+          },
+          {
+            "id": "d",
+            "text": "would take"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "wish 表示与过去相反，用 had + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-07",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "It's time we ___ home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "go"
+          },
+          {
+            "id": "b",
+            "text": "went"
+          },
+          {
+            "id": "c",
+            "text": "will go"
+          },
+          {
+            "id": "d",
+            "text": "have gone"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It's time sb did sth，从句用一般过去时。",
+      "tags": [
+        "error_kind:subjunctive",
+        "its_time"
+      ]
+    },
+    {
+      "id": "IT-MD-08",
+      "point_id": "G-MOOD",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入动词的正确形式（不加 should）。",
+      "payload": {
+        "template": "The teacher suggested that we {{b1}} at once.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "start",
+            "cue": "suggest + (should) do"
+          }
+        ]
+      },
+      "explanation": "suggest 表示建议，从句用动词原形。",
+      "tags": [
+        "error_kind:subjunctive",
+        "should_do"
+      ]
+    },
+    {
+      "id": "IT-MD-09",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "If I was you, I would not do that.",
+        "error_span": [
+          5,
+          8
+        ],
+        "correct": "were"
+      },
+      "explanation": "if 虚拟中 be 用 were。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_present"
+      ]
+    },
+    {
+      "id": "IT-MD-10",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "If he studied harder, he would have passed the exam.",
+        "error_span": [
+          6,
+          13
+        ],
+        "correct": "had studied"
+      },
+      "explanation": "主句是 would have done，从句必须是 had done，两边要配套。",
+      "tags": [
+        "error_kind:subjunctive",
+        "mixed"
+      ]
+    },
+    {
+      "id": "IT-MD-11",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "If it will rain tomorrow, we would stay at home.",
+        "error_span": [
+          6,
+          15
+        ],
+        "correct": "rained"
+      },
+      "explanation": "与将来相反用一般过去时，不用 will。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_future"
+      ]
+    },
+    {
+      "id": "IT-MD-12",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "I wish I can fly.",
+        "error_span": [
+          9,
+          12
+        ],
+        "correct": "could"
+      },
+      "explanation": "wish 从句时态要往前推：can → could。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-13",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "He suggested that we went there by bus.",
+        "error_span": [
+          21,
+          25
+        ],
+        "correct": "go"
+      },
+      "explanation": "suggest 表示建议，从句用动词原形 go。",
+      "tags": [
+        "error_kind:subjunctive",
+        "should_do"
+      ]
+    },
+    {
+      "id": "IT-MD-14",
+      "point_id": "G-MOOD",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "you"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "If"
+          },
+          {
+            "id": "t4",
+            "text": "were"
+          },
+          {
+            "id": "t5",
+            "text": "would"
+          },
+          {
+            "id": "t6",
+            "text": "tell"
+          },
+          {
+            "id": "t7",
+            "text": "the truth"
+          },
+          {
+            "id": "t8",
+            "text": "was"
+          },
+          {
+            "id": "t9",
+            "text": "I"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t2",
+            "t4",
+            "t1",
+            "t9",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "如果我是你，我会说实话。"
+      },
+      "explanation": "if 虚拟 be 用 were，主句 would + 原形；was 是干扰项。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_present"
+      ]
+    },
+    {
+      "id": "IT-MD-15",
+      "point_id": "G-MOOD",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "wish"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "studied"
+          },
+          {
+            "id": "t4",
+            "text": "harder"
+          },
+          {
+            "id": "t5",
+            "text": "I"
+          },
+          {
+            "id": "t6",
+            "text": "had"
+          },
+          {
+            "id": "t7",
+            "text": "have"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t5",
+            "t6",
+            "t3",
+            "t4"
+          ]
+        ],
+        "zh": "我真希望我当初更努力些。"
+      },
+      "explanation": "wish 表示与过去相反用 had studied。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-16",
+      "point_id": "G-MOOD",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "earlier"
+          },
+          {
+            "id": "t2",
+            "text": "If"
+          },
+          {
+            "id": "t3",
+            "text": "left"
+          },
+          {
+            "id": "t4",
+            "text": "he"
+          },
+          {
+            "id": "t5",
+            "text": "had"
+          },
+          {
+            "id": "t6",
+            "text": "would"
+          },
+          {
+            "id": "t7",
+            "text": "caught"
+          },
+          {
+            "id": "t8",
+            "text": "have"
+          },
+          {
+            "id": "t9",
+            "text": "the bus"
+          },
+          {
+            "id": "t10",
+            "text": "has"
+          },
+          {
+            "id": "t11",
+            "text": "he"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t4",
+            "t5",
+            "t3",
+            "t1",
+            "t11",
+            "t6",
+            "t8",
+            "t7",
+            "t9"
+          ]
+        ],
+        "zh": "如果他早点出发，就赶上公交车了。"
+      },
+      "explanation": "与过去相反：had left … would have caught。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-17",
+      "point_id": "G-MOOD",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用虚拟语气改写句子（与现在相反）。",
+      "payload": {
+        "source": "I don't have enough time, so I can't finish it.",
+        "instruction": "用 if 虚拟改写",
+        "answers": [
+          "If I had enough time, I would finish it."
+        ]
+      },
+      "explanation": "现在没有时间 → 从句 had，主句 would + 原形。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_present"
+      ]
+    },
+    {
+      "id": "IT-MD-18",
+      "point_id": "G-MOOD",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用虚拟语气改写句子（与过去相反）。",
+      "payload": {
+        "source": "He didn't take my advice, so he failed.",
+        "instruction": "用 if 虚拟改写",
+        "answers": [
+          "If he had taken my advice, he wouldn't have failed."
+        ]
+      },
+      "explanation": "过去没听 → had taken … wouldn't have failed。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-19",
+      "point_id": "G-MOOD",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入正确的助动词。",
+      "payload": {
+        "template": "If I {{b1}} known the answer, I would have told you.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "had",
+            "cue": "与过去相反"
+          }
+        ]
+      },
+      "explanation": "与过去相反：从句 had + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-20",
+      "point_id": "G-MOOD",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入动词的正确形式。",
+      "payload": {
+        "template": "I would rather you {{b1}} tomorrow.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "came",
+            "cue": "would rather + 从句"
+          }
+        ]
+      },
+      "explanation": "would rather sb did sth，用一般过去时表将来。",
+      "tags": [
+        "error_kind:subjunctive",
+        "would_rather"
+      ]
+    },
+    {
+      "id": "IT-MD-21",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ I you, I would ask for help.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Were"
+          },
+          {
+            "id": "b",
+            "text": "Was"
+          },
+          {
+            "id": "c",
+            "text": "If"
+          },
+          {
+            "id": "d",
+            "text": "Am"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "省略 if 后 were 提前，构成倒装。",
+      "tags": [
+        "error_kind:subjunctive",
+        "inversion"
+      ]
+    },
+    {
+      "id": "IT-MD-22",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ he arrived earlier, he could have seen her.",
+        "options": [
+          {
+            "id": "a",
+            "text": "If"
+          },
+          {
+            "id": "b",
+            "text": "Had"
+          },
+          {
+            "id": "c",
+            "text": "Has"
+          },
+          {
+            "id": "d",
+            "text": "Have"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "省略 if，had 提前构成倒装；不能同时保留 If。",
+      "tags": [
+        "error_kind:subjunctive",
+        "inversion"
+      ]
+    },
+    {
+      "id": "IT-MD-23",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "If you had listened to me, you ___ into trouble.",
+        "options": [
+          {
+            "id": "a",
+            "text": "wouldn't get"
+          },
+          {
+            "id": "b",
+            "text": "wouldn't have got"
+          },
+          {
+            "id": "c",
+            "text": "didn't get"
+          },
+          {
+            "id": "d",
+            "text": "won't get"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "与过去相反，主句用 would have + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    },
+    {
+      "id": "IT-MD-24",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "I wish I have more free time.",
+        "error_span": [
+          9,
+          13
+        ],
+        "correct": "had"
+      },
+      "explanation": "wish 与现在相反用一般过去时。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-25",
+      "point_id": "G-MOOD",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 if 虚拟。",
+      "payload": {
+        "zh": "如果我是你，我就接受这个建议。",
+        "answers": [
+          "If I were you, I would accept the advice."
+        ],
+        "required_tokens": [
+          "were",
+          "would"
+        ],
+        "forbid_tokens": [
+          "was",
+          "will"
+        ]
+      },
+      "explanation": "if 虚拟 be 用 were；主句 would + 原形。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_present"
+      ]
+    },
+    {
+      "id": "IT-MD-26",
+      "point_id": "G-MOOD",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 wish。",
+      "payload": {
+        "zh": "我真希望我昨天早点来。",
+        "answers": [
+          "I wish I had come earlier yesterday."
+        ],
+        "required_tokens": [
+          "wish",
+          "had come"
+        ],
+        "forbid_tokens": [
+          "came earlier"
+        ]
+      },
+      "explanation": "与过去相反用 had + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "wish"
+      ]
+    },
+    {
+      "id": "IT-MD-27",
+      "point_id": "G-MOOD",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "It is necessary that he ___ the report at once.",
+        "options": [
+          {
+            "id": "a",
+            "text": "hands in"
+          },
+          {
+            "id": "b",
+            "text": "hand in"
+          },
+          {
+            "id": "c",
+            "text": "handed in"
+          },
+          {
+            "id": "d",
+            "text": "will hand in"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It is necessary that sb (should) do，用动词原形。",
+      "tags": [
+        "error_kind:subjunctive",
+        "should_do"
+      ]
+    },
+    {
+      "id": "IT-MD-28",
+      "point_id": "G-MOOD",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处虚拟语气错误，改正它。",
+      "payload": {
+        "sentence": "Had he studied hard, he would passed the exam.",
+        "error_span": [
+          24,
+          36
+        ],
+        "correct": "would have passed"
+      },
+      "explanation": "与过去相反的主句是 would have + 过去分词。",
+      "tags": [
+        "error_kind:subjunctive",
+        "if_past"
+      ]
+    }
+  ]
+}

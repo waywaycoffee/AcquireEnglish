@@ -1,0 +1,1032 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PRES-PERFECT-LIVE",
+    "title": "现在完成时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：现在完成时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PRES-PERFECT"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PRES-PERFECT",
+      "code": "TENSE-PRES-PERFECT",
+      "title": "现在完成时",
+      "stage": "junior",
+      "cefr": "B1",
+      "grade": "初三",
+      "category": "tense",
+      "summary": "have/has + 过去分词、for 与 since、already/yet/ever/never、与一般过去时的分工。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "现在完成时 = have / has + 过去分词：过去发生，影响现在",
+          "body_md": "**结构**：I / you / we / they **have** + 过去分词；he / she / it **has** + 过去分词。\n\n**两个核心用法**\n1. **到现在为止已完成，结果还在影响现在**：I **have lost** my keys.（现在进不去门）\n2. **从过去持续到现在**：He **has lived** here for ten years.（现在还住这儿）\n\n**过去分词**：规则动词 -ed（worked、played）；不规则要背——go → gone，see → seen，eat → eaten，write → written，do → done，be → been，take → taken，buy → bought。",
+          "examples": [
+            {
+              "en": "I have lost my keys.",
+              "zh": "我把钥匙丢了（现在还没找到）。"
+            },
+            {
+              "en": "She has lived here for ten years.",
+              "zh": "她在这里住了十年。"
+            },
+            {
+              "en": "We have finished the work.",
+              "zh": "我们已经完成工作了。"
+            }
+          ],
+          "pitfall": "has / have 后面必须是过去分词：~~I have went~~ 应为 have gone。"
+        },
+        {
+          "title": "for 与 since、already / yet / ever / never",
+          "body_md": "**for + 一段时间**，**since + 时间点**\n- for three years / for a long time\n- since 2015 / since last week / since he left\n\n**already**（肯定句，已经）、**yet**（否定/疑问，还/已经）\n- I **have already** finished it.\n- I **haven't** finished it **yet**.\n- **Have** you finished it **yet**?\n\n**ever**（曾经，多用于疑问）、**never**（从未）\n- **Have** you **ever been** to Beijing?\n- I **have never seen** such a big fish.",
+          "examples": [
+            {
+              "en": "I have known him for five years.",
+              "zh": "我认识他五年了。"
+            },
+            {
+              "en": "She has been ill since Monday.",
+              "zh": "她从周一起就病了。"
+            },
+            {
+              "en": "Have you ever been to Beijing?",
+              "zh": "你去过北京吗？"
+            }
+          ],
+          "pitfall": "since 后面跟时间点，不能跟“一段时间”：~~since three years~~ 应为 for three years。"
+        },
+        {
+          "title": "和一般过去时的分工：有没有明确的过去时间",
+          "body_md": "**判断关键：句子里有没有明确的过去时间点**\n- 有 yesterday / last week / in 2010 / two days ago / just now → **一般过去时**\n  - I **saw** him yesterday.（✘ have seen him yesterday）\n- 没有明确过去时间，强调“对现在的影响” → **现在完成时**\n  - I **have seen** the film.（知道内容了）\n\n**中文“了”不等于完成时**，要看时间状语。\n\n**现在完成时不能和明确过去时间连用**，这是最高频的错误。\n\n**have gone to vs have been to**\n- He **has gone to** Shanghai.（去了，人还在那儿）\n- He **has been to** Shanghai.（去过，人已回来）",
+          "examples": [
+            {
+              "en": "I saw him yesterday.",
+              "zh": "我昨天见到他了。"
+            },
+            {
+              "en": "I have seen the film.",
+              "zh": "我看过这部电影。"
+            },
+            {
+              "en": "He has gone to Shanghai.",
+              "zh": "他去上海了（还没回来）。"
+            }
+          ],
+          "pitfall": "现在完成时 + yesterday / last week / ago 一律是错的。"
+        }
+      ],
+      "level_ids": [
+        "L-PC-1",
+        "L-PC-2",
+        "L-PC-3",
+        "L-PC-4",
+        "L-PC-5"
+      ],
+      "legacy_id": "grammar-pres-perfect",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PC-1",
+      "point_id": "G-PRES-PERFECT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PC-2",
+      "point_id": "G-PRES-PERFECT",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PC-01",
+        "IT-PC-02",
+        "IT-PC-03",
+        "IT-PC-04",
+        "IT-PC-05",
+        "IT-PC-06",
+        "IT-PC-07",
+        "IT-PC-08"
+      ]
+    },
+    {
+      "id": "L-PC-3",
+      "point_id": "G-PRES-PERFECT",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PC-09",
+        "IT-PC-10",
+        "IT-PC-11",
+        "IT-PC-12",
+        "IT-PC-13",
+        "IT-PC-14",
+        "IT-PC-15",
+        "IT-PC-16"
+      ]
+    },
+    {
+      "id": "L-PC-4",
+      "point_id": "G-PRES-PERFECT",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PC-17",
+        "IT-PC-18",
+        "IT-PC-19",
+        "IT-PC-20",
+        "IT-PC-21",
+        "IT-PC-22"
+      ]
+    },
+    {
+      "id": "L-PC-5",
+      "point_id": "G-PRES-PERFECT",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PC-23",
+        "IT-PC-24",
+        "IT-PC-25",
+        "IT-PC-26",
+        "IT-PC-27",
+        "IT-PC-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PC-2",
+          "L-PC-3",
+          "L-PC-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PC-01",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ my homework already.",
+        "options": [
+          {
+            "id": "a",
+            "text": "finish"
+          },
+          {
+            "id": "b",
+            "text": "have finished"
+          },
+          {
+            "id": "c",
+            "text": "finished"
+          },
+          {
+            "id": "d",
+            "text": "am finishing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "already + 现在完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PC-02",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "She ___ here for ten years.",
+        "options": [
+          {
+            "id": "a",
+            "text": "lives"
+          },
+          {
+            "id": "b",
+            "text": "has lived"
+          },
+          {
+            "id": "c",
+            "text": "lived"
+          },
+          {
+            "id": "d",
+            "text": "is living"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "for ten years 持续到现在。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "for_since"
+      ]
+    },
+    {
+      "id": "IT-PC-03",
+      "point_id": "G-PRES-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} to Beijing twice.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "has been",
+            "cue": "(be)"
+          }
+        ]
+      },
+      "explanation": "have/has + 过去分词，he 用 has been。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PC-04",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "They ___ the film yet.",
+        "options": [
+          {
+            "id": "a",
+            "text": "didn't see"
+          },
+          {
+            "id": "b",
+            "text": "haven't seen"
+          },
+          {
+            "id": "c",
+            "text": "don't see"
+          },
+          {
+            "id": "d",
+            "text": "aren't seeing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "yet 用于否定完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "yet"
+      ]
+    },
+    {
+      "id": "IT-PC-05",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ you ever been to Shanghai?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Did"
+          },
+          {
+            "id": "b",
+            "text": "Have"
+          },
+          {
+            "id": "c",
+            "text": "Are"
+          },
+          {
+            "id": "d",
+            "text": "Do"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "ever 用于现在完成时疑问。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PC-06",
+      "point_id": "G-PRES-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "I {{b1}} him for five years.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "have known",
+            "cue": "(know)"
+          }
+        ]
+      },
+      "explanation": "know 是状态动词，用现在完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "state_verb"
+      ]
+    },
+    {
+      "id": "IT-PC-07",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ a new bike.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has bought"
+          },
+          {
+            "id": "b",
+            "text": "have bought"
+          },
+          {
+            "id": "c",
+            "text": "boughts"
+          },
+          {
+            "id": "d",
+            "text": "is buy"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "he 用 has + bought。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PC-08",
+      "point_id": "G-PRES-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "We {{b1}} in this city since 2018.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "have lived",
+            "cue": "(live)"
+          }
+        ]
+      },
+      "explanation": "since 2018 + 持续，用现在完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "for_since"
+      ]
+    },
+    {
+      "id": "IT-PC-09",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I have went to the park.",
+        "error_span": [
+          7,
+          11
+        ],
+        "correct": "gone"
+      },
+      "explanation": "go 的过去分词是 gone。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "irregular"
+      ]
+    },
+    {
+      "id": "IT-PC-10",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "She has live here for ten years.",
+        "error_span": [
+          8,
+          12
+        ],
+        "correct": "lived"
+      },
+      "explanation": "has 后面用过去分词。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PC-11",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I have seen him yesterday.",
+        "error_span": [
+          2,
+          11
+        ],
+        "correct": "saw"
+      },
+      "explanation": "yesterday 用一般过去时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "vs_past"
+      ]
+    },
+    {
+      "id": "IT-PC-12",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He has been ill since three days.",
+        "error_span": [
+          16,
+          32
+        ],
+        "correct": "for three days"
+      },
+      "explanation": "一段时间用 for。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "for_since"
+      ]
+    },
+    {
+      "id": "IT-PC-13",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "They hasn't finished the work.",
+        "error_span": [
+          5,
+          11
+        ],
+        "correct": "haven't"
+      },
+      "explanation": "they 用 haven't。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PC-14",
+      "point_id": "G-PRES-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "have"
+          },
+          {
+            "id": "t3",
+            "text": "finished"
+          },
+          {
+            "id": "t4",
+            "text": "my"
+          },
+          {
+            "id": "t5",
+            "text": "homework"
+          },
+          {
+            "id": "t6",
+            "text": "finish"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "我已经完成作业了。"
+      },
+      "explanation": "have + 过去分词。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PC-15",
+      "point_id": "G-PRES-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "She"
+          },
+          {
+            "id": "t2",
+            "text": "has"
+          },
+          {
+            "id": "t3",
+            "text": "lived"
+          },
+          {
+            "id": "t4",
+            "text": "here"
+          },
+          {
+            "id": "t5",
+            "text": "for"
+          },
+          {
+            "id": "t6",
+            "text": "ten"
+          },
+          {
+            "id": "t7",
+            "text": "years"
+          },
+          {
+            "id": "t8",
+            "text": "live"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "她在这里住了十年。"
+      },
+      "explanation": "for + 一段时间。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "for_since"
+      ]
+    },
+    {
+      "id": "IT-PC-16",
+      "point_id": "G-PRES-PERFECT",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Have"
+          },
+          {
+            "id": "t2",
+            "text": "you"
+          },
+          {
+            "id": "t3",
+            "text": "ever"
+          },
+          {
+            "id": "t4",
+            "text": "been"
+          },
+          {
+            "id": "t5",
+            "text": "to"
+          },
+          {
+            "id": "t6",
+            "text": "Beijing"
+          },
+          {
+            "id": "t7",
+            "text": "be"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "你去过北京吗？"
+      },
+      "explanation": "ever 用于完成时疑问。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PC-17",
+      "point_id": "G-PRES-PERFECT",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "把句子改成现在完成时。",
+      "payload": {
+        "source": "He went to Shanghai.",
+        "instruction": "改成现在完成时（人还没回来）",
+        "answers": [
+          "He has gone to Shanghai."
+        ]
+      },
+      "explanation": "have gone to 表示人还在那边。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "gone_been"
+      ]
+    },
+    {
+      "id": "IT-PC-18",
+      "point_id": "G-PRES-PERFECT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改成否定句。",
+      "payload": {
+        "source": "She has finished her homework.",
+        "instruction": "改成否定",
+        "answers": [
+          "She hasn't finished her homework."
+        ]
+      },
+      "explanation": "has 后面加 not。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PC-19",
+      "point_id": "G-PRES-PERFECT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改成一般疑问句。",
+      "payload": {
+        "source": "They have seen the film.",
+        "instruction": "改成一般疑问句",
+        "answers": [
+          "Have they seen the film?"
+        ]
+      },
+      "explanation": "Have 提到句首。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PC-20",
+      "point_id": "G-PRES-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的词。",
+      "payload": {
+        "template": "How long {{b1}} you been in China?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "have",
+            "cue": "特殊疑问"
+          }
+        ]
+      },
+      "explanation": "you 用 have。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PC-21",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ this book three times.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "have read"
+          },
+          {
+            "id": "c",
+            "text": "am reading"
+          },
+          {
+            "id": "d",
+            "text": "reads"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "三次到现在为止，用现在完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PC-22",
+      "point_id": "G-PRES-PERFECT",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "我们已经学过 1000 个单词了。",
+        "answers": [
+          "We have learned 1000 words."
+        ],
+        "required_tokens": [
+          "have learned"
+        ],
+        "forbid_tokens": [
+          "have learn"
+        ]
+      },
+      "explanation": "have + learned。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PC-23",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "My father ___ to Guangzhou twice.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has gone"
+          },
+          {
+            "id": "b",
+            "text": "has been"
+          },
+          {
+            "id": "c",
+            "text": "went"
+          },
+          {
+            "id": "d",
+            "text": "goes"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "去过两次，人已回来，用 has been。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "gone_been"
+      ]
+    },
+    {
+      "id": "IT-PC-24",
+      "point_id": "G-PRES-PERFECT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I have bought a bike last week.",
+        "error_span": [
+          2,
+          13
+        ],
+        "correct": "bought"
+      },
+      "explanation": "last week 用一般过去时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "vs_past"
+      ]
+    },
+    {
+      "id": "IT-PC-25",
+      "point_id": "G-PRES-PERFECT",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他还没写完作业。",
+        "answers": [
+          "He hasn't finished his homework yet."
+        ],
+        "required_tokens": [
+          "hasn't",
+          "yet"
+        ],
+        "forbid_tokens": [
+          "didn't finish yet"
+        ]
+      },
+      "explanation": "否定完成时 + yet。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PC-26",
+      "point_id": "G-PRES-PERFECT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "She {{b1}} never been to the sea.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "has",
+            "cue": "(have)"
+          }
+        ]
+      },
+      "explanation": "she 用 has。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PC-27",
+      "point_id": "G-PRES-PERFECT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "It is the first time that I ___ here.",
+        "options": [
+          {
+            "id": "a",
+            "text": "come"
+          },
+          {
+            "id": "b",
+            "text": "have come"
+          },
+          {
+            "id": "c",
+            "text": "came"
+          },
+          {
+            "id": "d",
+            "text": "am coming"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It is the first time that + 现在完成时。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "first_time"
+      ]
+    },
+    {
+      "id": "IT-PC-28",
+      "point_id": "G-PRES-PERFECT",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "改成现在完成时，保留 since。",
+      "payload": {
+        "source": "She started teaching in 2010.",
+        "instruction": "用 since 2010 改写",
+        "answers": [
+          "She has taught since 2010."
+        ]
+      },
+      "explanation": "started → has taught since 2010。",
+      "tags": [
+        "error_kind:tense_pres_perfect",
+        "for_since"
+      ]
+    }
+  ]
+}

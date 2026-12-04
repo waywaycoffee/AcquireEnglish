@@ -1,0 +1,1064 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-COORDINATE-LIVE",
+    "title": "对等连接词与对等从句（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-coordinate-clause（chapter-15）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-COORDINATE",
+      "title": "Unit 15 对等连接词与对等从句",
+      "order": 15,
+      "point_ids": [
+        "G-COORDINATE-CLAUSE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-COORDINATE-CLAUSE",
+      "code": "COORDINATION-AND-PARALLEL",
+      "title": "对等连接词与对等从句",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "初三—高二",
+      "category": "syntax",
+      "summary": "and/but/or/so 与书面 for、关联连词与就近原则、平行结构与逗号拼接。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "四个基本连接词：and / but / or / so",
+          "body_md": "对等连接词连接的是**地位相等**的两部分：词和词、短语和短语、句子和句子。\n\n- **and** 并列、递进：He is tall **and** strong.\n- **but** 转折：He is old **but** strong.\n- **or** 选择：Tea **or** coffee?\n- **so** 结果：It rained, **so** we stayed at home.\n\n书面语里还有一个表原因的 **for**（比 because 正式，且不能放句首）：\n- He must be out, **for** the light is off.\n\n**标点规则**：连接两个完整句子时，前面要有逗号；用逗号直接接两个句子（comma splice）是典型错误。\n- 错：~~He was tired, he went to bed early.~~\n- 对：He was tired, **so** he went to bed early. / He was tired**;** he went to bed early.",
+          "examples": [
+            {
+              "en": "He is old but strong.",
+              "zh": "他年纪大了，但很强壮。"
+            },
+            {
+              "en": "It rained, so we stayed at home.",
+              "zh": "下雨了，所以我们待在家里。"
+            },
+            {
+              "en": "He must be out, for the light is off.",
+              "zh": "他一定出去了，因为灯是关着的。"
+            }
+          ],
+          "pitfall": "so 与 because、but 与 although 不能在同一句里同时出现。"
+        },
+        {
+          "title": "关联连词：成对出现，还有“就近原则”",
+          "body_md": "成对使用，前后结构必须对称：\n\n- **both … and …**：Both Tom **and** Jim **are** here.（谓语用复数）\n- **either … or …**：Either you **or** he **is** right.（就近）\n- **neither … nor …**：Neither he **nor** I **am** free.（就近）\n- **not only … but also …**：Not only he but also his parents **have** been there.（就近）\n- **not … but …**：He is **not** a teacher **but** a doctor.\n\n**就近原则**：either…or / neither…nor / not only…but also 连接主语时，谓语跟着**离它最近的那个主语**变。\n\n**not only 放句首**要部分倒装（Not only **can** he sing…），这条放到倒装那一关再练。",
+          "examples": [
+            {
+              "en": "Both Tom and Jim are here.",
+              "zh": "汤姆和吉姆都在。"
+            },
+            {
+              "en": "Either you or he is right.",
+              "zh": "不是你对，就是他对。"
+            },
+            {
+              "en": "Not only he but also his parents have been to Beijing.",
+              "zh": "不仅他，他父母也去过北京。"
+            }
+          ],
+          "pitfall": "neither…nor 本身已是否定，不能再加 not：~~Neither he nor I am not free.~~"
+        },
+        {
+          "title": "对等结构要同级：平行结构",
+          "body_md": "连接词两边必须是**同一种语法成分**：\n\n- 名词配名词：I like **apples**, **oranges** and **bananas**.\n- 动名词配动名词：I like **singing** and **dancing**.（不是 ~~singing and to dance~~）\n- 形容词配形容词：She is **clever** and **hardworking**.\n- 句子配句子：**He opened the door** and **walked in**.（主语相同时可共用主语）\n\n三个以上并列时，前面用逗号，最后用 and/or 连接：A, B **and** C。\n\n**做选择题的抓手**：先看连接词两边“长得像不像”，不同类就是错的。",
+          "examples": [
+            {
+              "en": "I like singing and dancing.",
+              "zh": "我喜欢唱歌和跳舞。"
+            },
+            {
+              "en": "She is clever and hardworking.",
+              "zh": "她既聪明又勤奋。"
+            },
+            {
+              "en": "He opened the door and walked in.",
+              "zh": "他打开门走了进去。"
+            }
+          ],
+          "pitfall": "把不定式、动名词、名词混着并列（to swim and running）是最常见的平行结构错误。"
+        }
+      ],
+      "level_ids": [
+        "L-CO-1",
+        "L-CO-2",
+        "L-CO-3",
+        "L-CO-4",
+        "L-CO-5"
+      ],
+      "legacy_id": "grammar-coordinate-clause",
+      "source_ref": "chapter-15",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-CO-1",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：四个基本连接词、关联连词、平行结构",
+      "item_ids": []
+    },
+    {
+      "id": "L-CO-2",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基本连接词与关联连词",
+      "item_ids": [
+        "IT-CO-01",
+        "IT-CO-02",
+        "IT-CO-03",
+        "IT-CO-04",
+        "IT-CO-05",
+        "IT-CO-06",
+        "IT-CO-07",
+        "IT-CO-08"
+      ]
+    },
+    {
+      "id": "L-CO-3",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-CO-09",
+        "IT-CO-10",
+        "IT-CO-11",
+        "IT-CO-12",
+        "IT-CO-13",
+        "IT-CO-14",
+        "IT-CO-15",
+        "IT-CO-16"
+      ]
+    },
+    {
+      "id": "L-CO-4",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 4,
+      "kind": "apply",
+      "title": "合并句子、就近原则与选择",
+      "item_ids": [
+        "IT-CO-17",
+        "IT-CO-18",
+        "IT-CO-19",
+        "IT-CO-20",
+        "IT-CO-21",
+        "IT-CO-22"
+      ]
+    },
+    {
+      "id": "L-CO-5",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-CO-23",
+        "IT-CO-24",
+        "IT-CO-25",
+        "IT-CO-26",
+        "IT-CO-27",
+        "IT-CO-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-CO-2",
+          "L-CO-3",
+          "L-CO-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-CO-01",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "He is tall, ___ his brother is short.",
+        "options": [
+          {
+            "id": "a",
+            "text": "and"
+          },
+          {
+            "id": "b",
+            "text": "but"
+          },
+          {
+            "id": "c",
+            "text": "or"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "前后意思相反，用 but。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-02",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "填入一个连接词。",
+      "payload": {
+        "template": "Would you like tea {{b1}} coffee?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "or",
+            "cue": "选择"
+          }
+        ]
+      },
+      "explanation": "二选一用 or。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-03",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "It was raining, ___ we stayed at home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "but"
+          },
+          {
+            "id": "b",
+            "text": "or"
+          },
+          {
+            "id": "c",
+            "text": "so"
+          },
+          {
+            "id": "d",
+            "text": "for"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "前因后果，用 so。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-04",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ my father ___ my mother are teachers.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both; and"
+          },
+          {
+            "id": "b",
+            "text": "Either; or"
+          },
+          {
+            "id": "c",
+            "text": "Neither; nor"
+          },
+          {
+            "id": "d",
+            "text": "Not only; but also"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "谓语是 are，说明两个人都算，用 both…and。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-05",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入与 neither 搭配的词。",
+      "payload": {
+        "template": "Neither Tom {{b1}} his friends were invited.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "nor",
+            "cue": "neither…nor"
+          }
+        ]
+      },
+      "explanation": "neither 与 nor 成对使用。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-06",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Not only he but also I ___ interested in it.",
+        "options": [
+          {
+            "id": "a",
+            "text": "is"
+          },
+          {
+            "id": "b",
+            "text": "am"
+          },
+          {
+            "id": "c",
+            "text": "are"
+          },
+          {
+            "id": "d",
+            "text": "be"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "就近原则：离谓语最近的是 I，用 am。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-07",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Either you or he ___ to blame.",
+        "options": [
+          {
+            "id": "a",
+            "text": "are"
+          },
+          {
+            "id": "b",
+            "text": "is"
+          },
+          {
+            "id": "c",
+            "text": "am"
+          },
+          {
+            "id": "d",
+            "text": "be"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "就近原则：he 是单数，用 is。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-08",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "He is not a teacher ___ a doctor.",
+        "options": [
+          {
+            "id": "a",
+            "text": "and"
+          },
+          {
+            "id": "b",
+            "text": "or"
+          },
+          {
+            "id": "c",
+            "text": "but"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "not…but… 表示“不是……而是……”。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-09",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Both Tom and his brother is good at maths.",
+        "error_span": [
+          25,
+          27
+        ],
+        "correct": "are"
+      },
+      "explanation": "both…and 连接主语，谓语用复数。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-10",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处双重否定，改正它。",
+      "payload": {
+        "sentence": "Neither he nor I am not free today.",
+        "error_span": [
+          17,
+          23
+        ],
+        "correct": "am"
+      },
+      "explanation": "neither…nor 已含否定，不能再加 not。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-11",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处平行结构错误，改正它。",
+      "payload": {
+        "sentence": "I like apples, oranges and to eat bananas.",
+        "error_span": [
+          27,
+          41
+        ],
+        "correct": "bananas"
+      },
+      "explanation": "并列的应是三个名词，不能用不定式。",
+      "tags": [
+        "error_kind:coordination",
+        "parallel"
+      ]
+    },
+    {
+      "id": "IT-CO-12",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处标点/连接错误，改正它。",
+      "payload": {
+        "sentence": "He was tired, he went to bed early.",
+        "error_span": [
+          12,
+          21
+        ],
+        "correct": ", so he went"
+      },
+      "explanation": "两个完整句子不能只用逗号连接，要加连接词 so。",
+      "tags": [
+        "error_kind:coordination",
+        "comma_splice"
+      ]
+    },
+    {
+      "id": "IT-CO-13",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Either you or I are wrong.",
+        "error_span": [
+          16,
+          19
+        ],
+        "correct": "am"
+      },
+      "explanation": "就近原则：I 对应 am。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-14",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "is"
+          },
+          {
+            "id": "t2",
+            "text": "He"
+          },
+          {
+            "id": "t3",
+            "text": "both"
+          },
+          {
+            "id": "t4",
+            "text": "clever"
+          },
+          {
+            "id": "t5",
+            "text": "and"
+          },
+          {
+            "id": "t6",
+            "text": "hardworking"
+          },
+          {
+            "id": "t7",
+            "text": "but"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "他既聪明又勤奋。"
+      },
+      "explanation": "both…and… 连接两个形容词。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-15",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "you"
+          },
+          {
+            "id": "t2",
+            "text": "Either"
+          },
+          {
+            "id": "t3",
+            "text": "or"
+          },
+          {
+            "id": "t4",
+            "text": "I"
+          },
+          {
+            "id": "t5",
+            "text": "am"
+          },
+          {
+            "id": "t6",
+            "text": "wrong"
+          },
+          {
+            "id": "t7",
+            "text": "are"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "不是你错了，就是我错了。"
+      },
+      "explanation": "either…or 就近原则，I 后接 am。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-16",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "like"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "singing"
+          },
+          {
+            "id": "t4",
+            "text": "and"
+          },
+          {
+            "id": "t5",
+            "text": "dancing"
+          },
+          {
+            "id": "t6",
+            "text": "to dance"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "我喜欢唱歌和跳舞。"
+      },
+      "explanation": "平行结构：singing and dancing，不能混不定式。",
+      "tags": [
+        "error_kind:coordination",
+        "parallel"
+      ]
+    },
+    {
+      "id": "IT-CO-17",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 neither…nor 合并成一句。",
+      "payload": {
+        "source": "He doesn't like tea. He doesn't like coffee.",
+        "instruction": "合并为一句",
+        "answers": [
+          "He likes neither tea nor coffee.",
+          "He doesn't like either tea or coffee."
+        ]
+      },
+      "explanation": "neither…nor 表“两者都不”；也可用 not…either…or。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-18",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 not only…but also 合并成一句。",
+      "payload": {
+        "source": "She can sing. She can also dance.",
+        "instruction": "合并为一句",
+        "answers": [
+          "She can not only sing but also dance.",
+          "She not only can sing but also can dance."
+        ]
+      },
+      "explanation": "not only…but also 连接两个动词短语，注意结构对称。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-19",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入一个词。",
+      "payload": {
+        "template": "{{b1}} Tom and Jim are good friends.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Both",
+            "cue": "两者都"
+          }
+        ]
+      },
+      "explanation": "both…and 连接并列主语，谓语用复数。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-20",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "The room is small ___ comfortable.",
+        "options": [
+          {
+            "id": "a",
+            "text": "and"
+          },
+          {
+            "id": "b",
+            "text": "but"
+          },
+          {
+            "id": "c",
+            "text": "or"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "small 与 comfortable 是转折关系。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-21",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "He must be ill, ___ he looks so pale.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so"
+          },
+          {
+            "id": "b",
+            "text": "but"
+          },
+          {
+            "id": "c",
+            "text": "for"
+          },
+          {
+            "id": "d",
+            "text": "or"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "for 在书面语里引出原因，且不能放句首。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-22",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "她既不喜欢咖啡也不喜欢茶。",
+        "answers": [
+          "She likes neither coffee nor tea.",
+          "She doesn't like either coffee or tea."
+        ],
+        "required_tokens": [
+          "neither",
+          "nor"
+        ],
+        "forbid_tokens": [
+          "not like neither"
+        ]
+      },
+      "explanation": "neither…nor 本身否定，不再加 not。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-23",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Neither of the answers are correct.",
+        "error_span": [
+          23,
+          26
+        ],
+        "correct": "is"
+      },
+      "explanation": "neither of + 复数名词作主语，谓语用单数。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-24",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Not only he but also his parents ___ been to Beijing.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has"
+          },
+          {
+            "id": "b",
+            "text": "have"
+          },
+          {
+            "id": "c",
+            "text": "is"
+          },
+          {
+            "id": "d",
+            "text": "was"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "就近原则：parents 是复数，用 have。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-CO-25",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他不仅是我的老师，也是我的朋友。",
+        "answers": [
+          "He is not only my teacher but also my friend."
+        ],
+        "required_tokens": [
+          "not only",
+          "but also"
+        ],
+        "forbid_tokens": [
+          "both",
+          "and my friend"
+        ]
+      },
+      "explanation": "not only…but also 连接两个名词短语。",
+      "tags": [
+        "error_kind:coordination",
+        "correlative"
+      ]
+    },
+    {
+      "id": "IT-CO-26",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入一个连接词。",
+      "payload": {
+        "template": "It was raining hard, {{b1}} we had to stay indoors.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "so",
+            "cue": "结果"
+          }
+        ]
+      },
+      "explanation": "前因后果用 so。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-27",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连接词。",
+      "payload": {
+        "sentence": "Would you like to go now ___ later?",
+        "options": [
+          {
+            "id": "a",
+            "text": "and"
+          },
+          {
+            "id": "b",
+            "text": "or"
+          },
+          {
+            "id": "c",
+            "text": "but"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "now 与 later 是选择关系。",
+      "tags": [
+        "error_kind:coordination",
+        "basic_conj"
+      ]
+    },
+    {
+      "id": "IT-CO-28",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Neither Tom nor his friends is coming.",
+        "error_span": [
+          28,
+          30
+        ],
+        "correct": "are"
+      },
+      "explanation": "就近原则：friends 是复数，用 are。",
+      "tags": [
+        "error_kind:coordination",
+        "proximity"
+      ]
+    }
+  ]
+}

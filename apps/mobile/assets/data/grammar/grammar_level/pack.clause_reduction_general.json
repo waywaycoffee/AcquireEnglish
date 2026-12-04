@@ -1,0 +1,1099 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-REDUCTION-GENERAL-LIVE",
+    "title": "从句简化通则（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-clause-reduction-general（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-REDUCTION",
+      "title": "Unit 16 从句简化：通则",
+      "order": 16,
+      "point_ids": [
+        "G-CLAUSE-REDUCTION-GENERAL"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-CLAUSE-REDUCTION-GENERAL",
+      "code": "CLAUSE-REDUCTION-GENERAL",
+      "title": "从句简化通则",
+      "stage": "senior",
+      "cefr": "B2",
+      "grade": "高一—高三",
+      "category": "nonfinite",
+      "summary": "删连接词与主语、be 省略、主动 -ing / 被动 -ed、having done、独立主格与简化边界。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "从句简化的三条通则",
+          "body_md": "一个从句由“**连接词 + 主语 + 动词**”组成。简化就是把它压缩成短语：\n\n**第 1 步：删连接词**\n- When he was young → When young / Young…\n- Because he was ill → Being ill\n\n**第 2 步：处理主语**\n- 从句主语与主句主语**相同** → 删掉：\n  Because **he** was ill, **he** stayed at home. → Being ill, he stayed at home.\n- 从句主语是**泛指**（people / we / you）→ 也可删。\n- 主语**不同且特指** → 不能删，保留主语，形成“独立主格”：\n  **It being** rainy, the match was put off.\n\n**第 3 步：动词降级**\n- be 动词 → 直接省略：when he **was** young → when young\n- 主动 → **-ing**：because he **worked** hard → working hard\n- 被动 → **-ed**：because it **was built** in 1990 → built in 1990",
+          "examples": [
+            {
+              "en": "Being ill, he stayed at home.",
+              "zh": "因为病了，他待在家里。"
+            },
+            {
+              "en": "Built in 1990, the bridge is still in use.",
+              "zh": "这座桥建于 1990 年，至今仍在使用。"
+            },
+            {
+              "en": "It being rainy, the match was put off.",
+              "zh": "因为下雨，比赛推迟了。"
+            }
+          ],
+          "pitfall": "简化后 -ing / -ed 的逻辑主语必须能对上主句主语，否则就是“悬垂分词”。"
+        },
+        {
+          "title": "什么时候要保留 having done",
+          "body_md": "简化不只看主动被动，还看**时间关系**：\n\n- 两个动作**同时**发生 → 用 -ing：**Walking** down the street, I met Tom.\n- 从句动作**先完成**，再到主句动作 → 用 **having done**：\n  **Having finished** his homework, he went out to play.\n- 被动且先完成 → **having been done**（口语常简化为 -ed）：\n  **Having been warned**, he was still careless.\n\n比较：\n- **Opening** the door, he walked in.（开门和走进几乎同时）\n- **Having opened** the door, he walked in.（先开门，再走进）\n\n还有一类用**不定式**：序数词 / 最高级 / 唯一 后面的定语从句，简化成 to do：\n- He is the first person **to arrive**.",
+          "examples": [
+            {
+              "en": "Having finished his homework, he went out to play.",
+              "zh": "写完作业后，他出去玩了。"
+            },
+            {
+              "en": "Opening the door, he walked in.",
+              "zh": "他打开门走了进去。"
+            },
+            {
+              "en": "She is the first person to arrive.",
+              "zh": "她是第一个到的人。"
+            }
+          ],
+          "pitfall": "把“先发生”的动作写成 -ing，会让读者以为是同时发生的；这时必须用 having done。"
+        },
+        {
+          "title": "简化的边界：这些情况不要简化",
+          "body_md": "简化是“可选”的，不是必须的。以下情况保留从句更安全：\n\n1. **主语不同且特指**，又不想用独立主格：\n   Because **his mother** was ill, he stayed at home.（不要写成 Being ill, he stayed at home——那变成他病了）\n\n2. **需要保留明确的逻辑关系**时（尤其是 although 之外的连词）：\n   - although / though **可以**保留：Although tired, he kept working.\n   - because / since / as 简化后**要删掉**：Being tired, he stopped.\n\n3. **从句是 if 条件、且主语不同**时，别硬简化。\n\n**判断题的抓手**：先找 -ing 的逻辑主语，再看它能不能和主句主语对上；对不上就是错的。",
+          "examples": [
+            {
+              "en": "Although tired, he kept working.",
+              "zh": "虽然累，他还是继续工作。"
+            },
+            {
+              "en": "Because his mother was ill, he stayed at home.",
+              "zh": "因为母亲病了，他待在家里。"
+            },
+            {
+              "en": "The man standing at the door is my uncle.",
+              "zh": "站在门口的那个人是我叔叔。"
+            }
+          ],
+          "pitfall": "although 可以保留，because 不能保留（~~Because being ill~~ 是错的）。"
+        }
+      ],
+      "level_ids": [
+        "L-CR-1",
+        "L-CR-2",
+        "L-CR-3",
+        "L-CR-4",
+        "L-CR-5"
+      ],
+      "legacy_id": "grammar-clause-reduction-general",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-CR-1",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：三条通则、having done、简化的边界",
+      "item_ids": []
+    },
+    {
+      "id": "L-CR-2",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 2,
+      "kind": "drill",
+      "title": "主动与被动、完成式选择",
+      "item_ids": [
+        "IT-CR-01",
+        "IT-CR-02",
+        "IT-CR-03",
+        "IT-CR-04",
+        "IT-CR-05",
+        "IT-CR-06",
+        "IT-CR-07",
+        "IT-CR-08"
+      ]
+    },
+    {
+      "id": "L-CR-3",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-CR-09",
+        "IT-CR-10",
+        "IT-CR-11",
+        "IT-CR-12",
+        "IT-CR-13",
+        "IT-CR-14",
+        "IT-CR-15",
+        "IT-CR-16"
+      ]
+    },
+    {
+      "id": "L-CR-4",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 4,
+      "kind": "apply",
+      "title": "改写与独立主格",
+      "item_ids": [
+        "IT-CR-17",
+        "IT-CR-18",
+        "IT-CR-19",
+        "IT-CR-20",
+        "IT-CR-21",
+        "IT-CR-22"
+      ]
+    },
+    {
+      "id": "L-CR-5",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-CR-23",
+        "IT-CR-24",
+        "IT-CR-25",
+        "IT-CR-26",
+        "IT-CR-27",
+        "IT-CR-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-CR-2",
+          "L-CR-3",
+          "L-CR-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-CR-01",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ from the moon, the earth looks blue.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seeing"
+          },
+          {
+            "id": "b",
+            "text": "Seen"
+          },
+          {
+            "id": "c",
+            "text": "To see"
+          },
+          {
+            "id": "d",
+            "text": "See"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "地球是“被看”，用过去分词 Seen。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-02",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ the news, she burst into tears.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Heard"
+          },
+          {
+            "id": "b",
+            "text": "Hearing"
+          },
+          {
+            "id": "c",
+            "text": "To hear"
+          },
+          {
+            "id": "d",
+            "text": "Hear"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "she 是“听到”的主动方，用 -ing。",
+      "tags": [
+        "error_kind:reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-CR-03",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空（注意否定）。",
+      "payload": {
+        "template": "{{b1}} what to say, he kept silent.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Not knowing",
+            "cue": "not + -ing"
+          }
+        ]
+      },
+      "explanation": "否定的分词把 not 放在最前面。",
+      "tags": [
+        "error_kind:reduction",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-CR-04",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ the work, he went home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Finishing"
+          },
+          {
+            "id": "b",
+            "text": "Having finished"
+          },
+          {
+            "id": "c",
+            "text": "Finished"
+          },
+          {
+            "id": "d",
+            "text": "To finish"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "先完成工作，再回家，用 having done。",
+      "tags": [
+        "error_kind:reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-CR-05",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "The bridge {{b1}} in 1990 is still in use.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "built",
+            "cue": "be + 过去分词"
+          }
+        ]
+      },
+      "explanation": "桥是“被建”，用过去分词 built。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-06",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出逻辑主语一致的句子。",
+      "payload": {
+        "sentence": "下面哪一句是对的？",
+        "options": [
+          {
+            "id": "a",
+            "text": "Walking in the street, a car hit him."
+          },
+          {
+            "id": "b",
+            "text": "Walking in the street, he was hit by a car."
+          },
+          {
+            "id": "c",
+            "text": "Walked in the street, a car hit him."
+          },
+          {
+            "id": "d",
+            "text": "To walk in the street, a car hit him."
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "-ing 的逻辑主语必须是主句主语 he。",
+      "tags": [
+        "error_kind:reduction",
+        "dangling"
+      ]
+    },
+    {
+      "id": "IT-CR-07",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "下面哪一句不能简化成 -ing 短语？",
+      "payload": {
+        "sentence": "选出不能简化的一句。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because he was ill, he stayed at home."
+          },
+          {
+            "id": "b",
+            "text": "Because his mother was ill, he stayed at home."
+          },
+          {
+            "id": "c",
+            "text": "When he was young, he liked swimming."
+          },
+          {
+            "id": "d",
+            "text": "After he finished the work, he went home."
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "从句主语 his mother 与主句主语 he 不同且特指，不能直接删。",
+      "tags": [
+        "error_kind:reduction",
+        "boundary"
+      ]
+    },
+    {
+      "id": "IT-CR-08",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "She is the first person {{b1}} at the meeting.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to arrive",
+            "cue": "序数词 + to do"
+          }
+        ]
+      },
+      "explanation": "序数词后的定语从句简化成不定式。",
+      "tags": [
+        "error_kind:reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-CR-09",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "Walked along the road, I met an old friend.",
+        "error_span": [
+          0,
+          6
+        ],
+        "correct": "Walking"
+      },
+      "explanation": "I 是主动走，用 -ing。",
+      "tags": [
+        "error_kind:reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-CR-10",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The window breaking by the boy was repaired.",
+        "error_span": [
+          11,
+          19
+        ],
+        "correct": "broken"
+      },
+      "explanation": "窗户是被打破的，用过去分词。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-11",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "Not know what to do, he asked for help.",
+        "error_span": [
+          0,
+          8
+        ],
+        "correct": "Not knowing"
+      },
+      "explanation": "否定分词用 Not + -ing。",
+      "tags": [
+        "error_kind:reduction",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-CR-12",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "The man stands at the door is my teacher.",
+        "error_span": [
+          8,
+          14
+        ],
+        "correct": "standing"
+      },
+      "explanation": "定语从句简化：who stands → standing。",
+      "tags": [
+        "error_kind:reduction",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-CR-13",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处悬垂分词，改正它。",
+      "payload": {
+        "sentence": "Standing at the top of the hill, the city looks beautiful.",
+        "error_span": [
+          0,
+          8
+        ],
+        "correct": "Seen"
+      },
+      "explanation": "城市是“被看”，而且看的人不是城市，要用 Seen。",
+      "tags": [
+        "error_kind:reduction",
+        "dangling"
+      ]
+    },
+    {
+      "id": "IT-CR-14",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "from"
+          },
+          {
+            "id": "t2",
+            "text": "Seen"
+          },
+          {
+            "id": "t3",
+            "text": "the"
+          },
+          {
+            "id": "t4",
+            "text": "top"
+          },
+          {
+            "id": "t5",
+            "text": "of"
+          },
+          {
+            "id": "t6",
+            "text": "the"
+          },
+          {
+            "id": "t7",
+            "text": "hill"
+          },
+          {
+            "id": "t8",
+            "text": "the"
+          },
+          {
+            "id": "t9",
+            "text": "city"
+          },
+          {
+            "id": "t10",
+            "text": "looks"
+          },
+          {
+            "id": "t11",
+            "text": "beautiful"
+          },
+          {
+            "id": "t12",
+            "text": "Seeing"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9",
+            "t10",
+            "t11"
+          ]
+        ],
+        "zh": "从山顶看，这座城市很美。"
+      },
+      "explanation": "城市是被看的对象，用 Seen。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-15",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Having"
+          },
+          {
+            "id": "t2",
+            "text": "read"
+          },
+          {
+            "id": "t3",
+            "text": "the"
+          },
+          {
+            "id": "t4",
+            "text": "book"
+          },
+          {
+            "id": "t5",
+            "text": "I"
+          },
+          {
+            "id": "t6",
+            "text": "wrote"
+          },
+          {
+            "id": "t7",
+            "text": "a"
+          },
+          {
+            "id": "t8",
+            "text": "report"
+          },
+          {
+            "id": "t9",
+            "text": "Reading"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "读完这本书后，我写了篇报告。"
+      },
+      "explanation": "先读后写，用 Having read。",
+      "tags": [
+        "error_kind:reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-CR-16",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "man"
+          },
+          {
+            "id": "t3",
+            "text": "standing"
+          },
+          {
+            "id": "t4",
+            "text": "at"
+          },
+          {
+            "id": "t5",
+            "text": "the"
+          },
+          {
+            "id": "t6",
+            "text": "door"
+          },
+          {
+            "id": "t7",
+            "text": "is"
+          },
+          {
+            "id": "t8",
+            "text": "my"
+          },
+          {
+            "id": "t9",
+            "text": "uncle"
+          },
+          {
+            "id": "t10",
+            "text": "stands"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9"
+          ]
+        ],
+        "zh": "站在门口的那个人是我叔叔。"
+      },
+      "explanation": "who stands → standing，作后置定语。",
+      "tags": [
+        "error_kind:reduction",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-CR-17",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化这个状语从句。",
+      "payload": {
+        "source": "When he was young, he liked swimming.",
+        "instruction": "保留 When，删掉 be 动词",
+        "answers": [
+          "When young, he liked swimming."
+        ]
+      },
+      "explanation": "be 动词直接省略，主语相同时一并删掉。",
+      "tags": [
+        "error_kind:reduction",
+        "be_drop"
+      ]
+    },
+    {
+      "id": "IT-CR-18",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化这个状语从句。",
+      "payload": {
+        "source": "Because she was tired, she went to bed early.",
+        "instruction": "改成 -ing 短语",
+        "answers": [
+          "Being tired, she went to bed early."
+        ]
+      },
+      "explanation": "because 删掉，she was tired → Being tired。",
+      "tags": [
+        "error_kind:reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-CR-19",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "{{b1}} his homework, he went out to play.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Having finished",
+            "cue": "先完成"
+          }
+        ]
+      },
+      "explanation": "先做完作业再出去玩，用 having done。",
+      "tags": [
+        "error_kind:reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-CR-20",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ in 1990, the bridge is still in use.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Building"
+          },
+          {
+            "id": "b",
+            "text": "Built"
+          },
+          {
+            "id": "c",
+            "text": "To build"
+          },
+          {
+            "id": "d",
+            "text": "Build"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "桥是被建造的，用过去分词。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-21",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ the answer, he raised his hand.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Knowing"
+          },
+          {
+            "id": "b",
+            "text": "Known"
+          },
+          {
+            "id": "c",
+            "text": "To know"
+          },
+          {
+            "id": "d",
+            "text": "Know"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "he 主动知道答案，用 -ing。",
+      "tags": [
+        "error_kind:reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-CR-22",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用分词短语开头。",
+      "payload": {
+        "zh": "看到这个消息，她哭了起来。",
+        "answers": [
+          "Seeing the news, she burst into tears."
+        ],
+        "required_tokens": [
+          "Seeing"
+        ],
+        "forbid_tokens": [
+          "Saw"
+        ]
+      },
+      "explanation": "she 主动看到，用 Seeing。",
+      "tags": [
+        "error_kind:reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-CR-23",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ raining hard, we stayed at home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "It being"
+          },
+          {
+            "id": "b",
+            "text": "Being"
+          },
+          {
+            "id": "c",
+            "text": "Been"
+          },
+          {
+            "id": "d",
+            "text": "It was"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "从句主语 it 与主句主语 we 不同，要保留 it，构成独立主格。",
+      "tags": [
+        "error_kind:reduction",
+        "absolute"
+      ]
+    },
+    {
+      "id": "IT-CR-24",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处主语缺失，改正它。",
+      "payload": {
+        "sentence": "Being ill, the meeting was put off.",
+        "error_span": [
+          0,
+          5
+        ],
+        "correct": "He being"
+      },
+      "explanation": "病因是“他”，与主句主语 the meeting 不同，要保留 he。",
+      "tags": [
+        "error_kind:reduction",
+        "absolute"
+      ]
+    },
+    {
+      "id": "IT-CR-25",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 having done 开头。",
+      "payload": {
+        "zh": "做完作业后，他出去玩了。",
+        "answers": [
+          "Having finished his homework, he went out to play."
+        ],
+        "required_tokens": [
+          "Having finished"
+        ],
+        "forbid_tokens": [
+          "Finished his homework"
+        ]
+      },
+      "explanation": "先完成作业，用 Having finished。",
+      "tags": [
+        "error_kind:reduction",
+        "perfect"
+      ]
+    },
+    {
+      "id": "IT-CR-26",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "The books {{b1}} by him are very popular.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "written",
+            "cue": "be + 过去分词"
+          }
+        ]
+      },
+      "explanation": "书是被写的，用过去分词。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-27",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "简化后应填入什么形式？",
+      "payload": {
+        "sentence": "___ from the moon, the earth looks like a blue ball.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seeing"
+          },
+          {
+            "id": "b",
+            "text": "Seen"
+          },
+          {
+            "id": "c",
+            "text": "To see"
+          },
+          {
+            "id": "d",
+            "text": "See"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "地球是被看的，用 Seen。",
+      "tags": [
+        "error_kind:reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-CR-28",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处悬垂分词，改正它。",
+      "payload": {
+        "sentence": "Having finished the work, the money was paid to him.",
+        "error_span": [
+          26,
+          51
+        ],
+        "correct": "he received the money"
+      },
+      "explanation": "完成工作的是 he，主句主语必须能接住 having finished。",
+      "tags": [
+        "error_kind:reduction",
+        "dangling"
+      ]
+    }
+  ]
+}

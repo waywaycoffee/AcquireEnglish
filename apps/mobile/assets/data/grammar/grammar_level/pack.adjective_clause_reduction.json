@@ -1,0 +1,1084 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ADJ-CLAUSE-REDUCTION-LIVE",
+    "title": "形容词从句简化（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-adjective-clause-reduction（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ADJ-REDUCTION",
+      "title": "Unit 17 从句简化：形容词从句",
+      "order": 17,
+      "point_ids": [
+        "G-ADJECTIVE-CLAUSE-REDUCTION"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "code": "ADJECTIVE-CLAUSE-REDUCTION",
+      "title": "形容词从句简化",
+      "stage": "senior",
+      "cefr": "B2",
+      "grade": "高一—高三",
+      "category": "nonfinite",
+      "summary": "删关系词与 be、who is doing → doing、which was done → done、序数词后用 to do。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "定语从句怎么简化：删关系词 + 删 be",
+          "body_md": "定语从句（关系从句）简化的固定套路：\n\n**第 1 步**：找到关系词 who / which / that；\n**第 2 步**：关系词后面如果是 **be 动词**，关系词和 be 一起删；\n**第 3 步**：留下的动词变成分词——主动 **-ing**，被动 **-ed**。\n\n例：\n- the man **who is standing** at the door → the man **standing** at the door\n- the book **which was written** by him → the book **written** by him\n- the girl **who sings** well → the girl **singing** well\n\n**简化后必须只剩分词短语**，不能再留 who / which / that：\n- 错：~~the man who standing at the door~~\n- 对：the man standing at the door",
+          "examples": [
+            {
+              "en": "The man standing at the door is my uncle.",
+              "zh": "站在门口的那个人是我叔叔。"
+            },
+            {
+              "en": "The book written by him is popular.",
+              "zh": "他写的那本书很受欢迎。"
+            },
+            {
+              "en": "The girl singing on the stage is my sister.",
+              "zh": "在台上唱歌的女孩是我妹妹。"
+            }
+          ],
+          "pitfall": "把关系词留着、只把 be 删掉，是最常见的错法。"
+        },
+        {
+          "title": "主动还是被动：看名词和动词谁对谁",
+          "body_md": "判断标准只有一条：**被修饰的名词是动作的发出者，还是承受者？**\n\n- 发出者（主动）→ **-ing**：\n  the boy **playing** football（男孩踢球）\n  the people **living** next door（人们住隔壁）\n- 承受者（被动）→ **-ed**：\n  the car **made** in Japan（车被制造）\n  the problem **discussed** at the meeting（问题被讨论）\n\n**短的分词可以前置**，长的一般后置：\n- a **sleeping** baby（前置，习惯说法）\n- the students **sitting in the back row**（后置）\n\n**不能简化的情况**：关系词是 **whose** 时不能这样简化，因为简化后没法表达“谁的”：\n- the house **whose windows face south**（不能变成分词短语）",
+          "examples": [
+            {
+              "en": "The people living next door are friendly.",
+              "zh": "住在隔壁的人很友好。"
+            },
+            {
+              "en": "The car made in Japan is expensive.",
+              "zh": "日本制造的那辆车很贵。"
+            },
+            {
+              "en": "The house whose windows face south is warm.",
+              "zh": "窗户朝南的那栋房子很暖和。"
+            }
+          ],
+          "pitfall": "别用 -ing 修饰“被……”的名词：~~the letter writing by Tom~~ 应为 written。"
+        },
+        {
+          "title": "什么时候用不定式 to do",
+          "body_md": "三类名词后面的定语从句，习惯上简化成 **to do**：\n\n1. **序数词**：the first / the second …\n   - He was the first man **to arrive**.\n2. **最高级**：the best / the only / the last\n   - She is the only person **to know** the answer.\n   - This is the best way **to solve** the problem.\n3. **不定代词 + 需要做的事**：\n   - I have something **to say**. / There is nothing **to worry** about.\n\n注意：这类 to do 表示“要去做 / 该做”，和 -ing（正在做）、-ed（被做）分工不同。\n- the man **to meet** you（要去见你的人）\n- the man **meeting** you（正在见你的人）\n- the man **met** by you（被你见到的人）",
+          "examples": [
+            {
+              "en": "He was the first man to arrive.",
+              "zh": "他是第一个到的人。"
+            },
+            {
+              "en": "She is the only person to know the answer.",
+              "zh": "她是唯一知道答案的人。"
+            },
+            {
+              "en": "There is nothing to worry about.",
+              "zh": "没有什么可担心的。"
+            }
+          ],
+          "pitfall": "序数词后面不能写 -ing 或 -ed；the first arriving 是错的。"
+        }
+      ],
+      "level_ids": [
+        "L-AR-1",
+        "L-AR-2",
+        "L-AR-3",
+        "L-AR-4",
+        "L-AR-5"
+      ],
+      "legacy_id": "grammar-adjective-clause-reduction",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-AR-1",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：删关系词与 be、主被动、to do 三情形",
+      "item_ids": []
+    },
+    {
+      "id": "L-AR-2",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 2,
+      "kind": "drill",
+      "title": "关系词删除与主被动选择",
+      "item_ids": [
+        "IT-AR-01",
+        "IT-AR-02",
+        "IT-AR-03",
+        "IT-AR-04",
+        "IT-AR-05",
+        "IT-AR-06",
+        "IT-AR-07",
+        "IT-AR-08"
+      ]
+    },
+    {
+      "id": "L-AR-3",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-AR-09",
+        "IT-AR-10",
+        "IT-AR-11",
+        "IT-AR-12",
+        "IT-AR-13",
+        "IT-AR-14",
+        "IT-AR-15",
+        "IT-AR-16"
+      ]
+    },
+    {
+      "id": "L-AR-4",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 4,
+      "kind": "apply",
+      "title": "整句改写与前置分词",
+      "item_ids": [
+        "IT-AR-17",
+        "IT-AR-18",
+        "IT-AR-19",
+        "IT-AR-20",
+        "IT-AR-21",
+        "IT-AR-22"
+      ]
+    },
+    {
+      "id": "L-AR-5",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-AR-23",
+        "IT-AR-24",
+        "IT-AR-25",
+        "IT-AR-26",
+        "IT-AR-27",
+        "IT-AR-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-AR-2",
+          "L-AR-3",
+          "L-AR-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-AR-01",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The man ___ at the door is my uncle.",
+        "options": [
+          {
+            "id": "a",
+            "text": "stands"
+          },
+          {
+            "id": "b",
+            "text": "standing"
+          },
+          {
+            "id": "c",
+            "text": "who standing"
+          },
+          {
+            "id": "d",
+            "text": "stood"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "who is standing 简化成 standing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-02",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The book ___ by him is very popular.",
+        "options": [
+          {
+            "id": "a",
+            "text": "writing"
+          },
+          {
+            "id": "b",
+            "text": "written"
+          },
+          {
+            "id": "c",
+            "text": "wrote"
+          },
+          {
+            "id": "d",
+            "text": "write"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "书是“被写”，用过去分词 written。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-03",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "The girl {{b1}} on the stage is my sister.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "singing",
+            "cue": "who is singing"
+          }
+        ]
+      },
+      "explanation": "女孩主动唱歌，用 -ing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-04",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "The car {{b1}} in Japan is expensive.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "made",
+            "cue": "which was made"
+          }
+        ]
+      },
+      "explanation": "车是被制造的，用过去分词。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-05",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Do you know the boy ___ football over there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "played"
+          },
+          {
+            "id": "b",
+            "text": "playing"
+          },
+          {
+            "id": "c",
+            "text": "plays"
+          },
+          {
+            "id": "d",
+            "text": "to play"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "男孩主动踢球，用 -ing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-06",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He is the only person ___ the exam.",
+        "options": [
+          {
+            "id": "a",
+            "text": "passing"
+          },
+          {
+            "id": "b",
+            "text": "passed"
+          },
+          {
+            "id": "c",
+            "text": "to pass"
+          },
+          {
+            "id": "d",
+            "text": "pass"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "the only 后面的定语从句简化成 to do。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-AR-07",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "There is nothing {{b1}} about.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to worry",
+            "cue": "不定式作定语"
+          }
+        ]
+      },
+      "explanation": "nothing to worry about：不定式修饰不定代词。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-AR-08",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "下面哪种关系词不能这样简化？",
+      "payload": {
+        "sentence": "选出不能简化成 -ing / -ed 的关系词。",
+        "options": [
+          {
+            "id": "a",
+            "text": "who"
+          },
+          {
+            "id": "b",
+            "text": "which"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "whose"
+          }
+        ],
+        "correct_option_ids": [
+          "d"
+        ]
+      },
+      "explanation": "whose 表示“谁的”，简化成分词后无法表达所属关系。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "boundary"
+      ]
+    },
+    {
+      "id": "IT-AR-09",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "The man who standing there is my father.",
+        "error_span": [
+          8,
+          20
+        ],
+        "correct": "standing"
+      },
+      "explanation": "简化后不能再留 who。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "leftover_relative"
+      ]
+    },
+    {
+      "id": "IT-AR-10",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The letter writing by Tom was long.",
+        "error_span": [
+          11,
+          18
+        ],
+        "correct": "written"
+      },
+      "explanation": "信是被写的，用过去分词。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-11",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "The girl sings in the room is my sister.",
+        "error_span": [
+          9,
+          14
+        ],
+        "correct": "singing"
+      },
+      "explanation": "who sings → singing，不能保留谓语形式。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "leftover_relative"
+      ]
+    },
+    {
+      "id": "IT-AR-12",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "This is the book which written by Lu Xun.",
+        "error_span": [
+          17,
+          30
+        ],
+        "correct": "written"
+      },
+      "explanation": "关系词和 be 要一起删，只删 be 是错的。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "leftover_relative"
+      ]
+    },
+    {
+      "id": "IT-AR-13",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "The first man arrived was Tom.",
+        "error_span": [
+          14,
+          21
+        ],
+        "correct": "to arrive"
+      },
+      "explanation": "序数词后用不定式。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-AR-14",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "student"
+          },
+          {
+            "id": "t3",
+            "text": "reading"
+          },
+          {
+            "id": "t4",
+            "text": "a"
+          },
+          {
+            "id": "t5",
+            "text": "book"
+          },
+          {
+            "id": "t6",
+            "text": "is"
+          },
+          {
+            "id": "t7",
+            "text": "my"
+          },
+          {
+            "id": "t8",
+            "text": "friend"
+          },
+          {
+            "id": "t9",
+            "text": "reads"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "正在读书的那个学生是我的朋友。"
+      },
+      "explanation": "who is reading → reading。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-15",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "book"
+          },
+          {
+            "id": "t3",
+            "text": "written"
+          },
+          {
+            "id": "t4",
+            "text": "by"
+          },
+          {
+            "id": "t5",
+            "text": "him"
+          },
+          {
+            "id": "t6",
+            "text": "is"
+          },
+          {
+            "id": "t7",
+            "text": "very"
+          },
+          {
+            "id": "t8",
+            "text": "popular"
+          },
+          {
+            "id": "t9",
+            "text": "writing"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "由他写的这本书很受欢迎。"
+      },
+      "explanation": "书是被写的，用 written。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-16",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "She"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "the"
+          },
+          {
+            "id": "t4",
+            "text": "only"
+          },
+          {
+            "id": "t5",
+            "text": "person"
+          },
+          {
+            "id": "t6",
+            "text": "to"
+          },
+          {
+            "id": "t7",
+            "text": "know"
+          },
+          {
+            "id": "t8",
+            "text": "the"
+          },
+          {
+            "id": "t9",
+            "text": "answer"
+          },
+          {
+            "id": "t10",
+            "text": "knowing"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9"
+          ]
+        ],
+        "zh": "她是唯一知道答案的人。"
+      },
+      "explanation": "the only + 名词 + to do。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-AR-17",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化句中的定语从句。",
+      "payload": {
+        "source": "The boy who is playing basketball is my brother.",
+        "instruction": "删关系词与 be",
+        "answers": [
+          "The boy playing basketball is my brother."
+        ]
+      },
+      "explanation": "who is playing → playing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-18",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化句中的定语从句。",
+      "payload": {
+        "source": "The bridge which was built in 1990 is still in use.",
+        "instruction": "删关系词与 be",
+        "answers": [
+          "The bridge built in 1990 is still in use."
+        ]
+      },
+      "explanation": "which was built → built。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-19",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "The people {{b1}} next door are very friendly.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "living",
+            "cue": "who live"
+          }
+        ]
+      },
+      "explanation": "people 主动住在隔壁，用 -ing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-20",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The problem ___ at the meeting is important.",
+        "options": [
+          {
+            "id": "a",
+            "text": "discussing"
+          },
+          {
+            "id": "b",
+            "text": "discussed"
+          },
+          {
+            "id": "c",
+            "text": "discuss"
+          },
+          {
+            "id": "d",
+            "text": "to discuss"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "问题是被讨论的，用过去分词。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-21",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is looking at a ___ baby.",
+        "options": [
+          {
+            "id": "a",
+            "text": "slept"
+          },
+          {
+            "id": "b",
+            "text": "sleeping"
+          },
+          {
+            "id": "c",
+            "text": "sleep"
+          },
+          {
+            "id": "d",
+            "text": "to sleep"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "宝宝主动睡，用 -ing；短的分词可前置。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-22",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "被邀请参加聚会的客人都到了。",
+        "answers": [
+          "The guests invited to the party have all arrived."
+        ],
+        "required_tokens": [
+          "invited"
+        ],
+        "forbid_tokens": [
+          "inviting"
+        ]
+      },
+      "explanation": "客人是被邀请的，用过去分词 invited。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-23",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的一句。",
+      "payload": {
+        "sentence": "下面哪一句是正确的？",
+        "options": [
+          {
+            "id": "a",
+            "text": "The man who standing there is my father."
+          },
+          {
+            "id": "b",
+            "text": "The man standing there is my father."
+          },
+          {
+            "id": "c",
+            "text": "The man stands there is my father."
+          },
+          {
+            "id": "d",
+            "text": "The man is standing there is my father."
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "简化后不能保留 who，也不能保留谓语形式。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "leftover_relative"
+      ]
+    },
+    {
+      "id": "IT-AR-24",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The students studied in the classroom are from Class Two.",
+        "error_span": [
+          13,
+          20
+        ],
+        "correct": "studying"
+      },
+      "explanation": "学生主动学习，用 -ing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-25",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "站在门口的那位女士是我的老师。",
+        "answers": [
+          "The woman standing at the door is my teacher."
+        ],
+        "required_tokens": [
+          "standing"
+        ],
+        "forbid_tokens": [
+          "who standing"
+        ]
+      },
+      "explanation": "who is standing → standing，且不留 who。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    },
+    {
+      "id": "IT-AR-26",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "This is the best way {{b1}} the problem.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to solve",
+            "cue": "最高级 + to do"
+          }
+        ]
+      },
+      "explanation": "the best way to do sth。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "infinitive"
+      ]
+    },
+    {
+      "id": "IT-AR-27",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The languages ___ in Canada include English and French.",
+        "options": [
+          {
+            "id": "a",
+            "text": "speaking"
+          },
+          {
+            "id": "b",
+            "text": "spoken"
+          },
+          {
+            "id": "c",
+            "text": "speak"
+          },
+          {
+            "id": "d",
+            "text": "to speak"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "语言是被说的，用过去分词。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "passive"
+      ]
+    },
+    {
+      "id": "IT-AR-28",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处简化错误，改正它。",
+      "payload": {
+        "sentence": "The girl danced on the stage is my cousin.",
+        "error_span": [
+          9,
+          15
+        ],
+        "correct": "dancing"
+      },
+      "explanation": "女孩主动跳舞，用 -ing。",
+      "tags": [
+        "error_kind:adj_clause_reduction",
+        "active"
+      ]
+    }
+  ]
+}

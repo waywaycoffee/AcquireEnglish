@@ -1,0 +1,1049 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-NOUN-CLAUSE-REDUCTION-LIVE",
+    "title": "名词从句简化（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-noun-clause-reduction（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-NOUN-REDUCTION",
+      "title": "Unit 18 从句简化：名词从句",
+      "order": 18,
+      "point_ids": [
+        "G-NOUN-CLAUSE-REDUCTION"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-NOUN-CLAUSE-REDUCTION",
+      "code": "NOUN-CLAUSE-REDUCTION",
+      "title": "名词从句简化",
+      "stage": "senior",
+      "cefr": "B2",
+      "grade": "高一—高三",
+      "category": "nonfinite",
+      "summary": "that 从句变动名词短语、know/believe sb to be、suggest/insist on doing、同位语从句的边界。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "that 从句 → 动名词短语",
+          "body_md": "名词从句简化最常见的一条路：**整句变成一个动名词短语**，可以当主语、宾语、表语。\n\n**规则**：that 删掉，从句的主语变成**所有格**（his / Tom's），动词变成 **-ing**。\n\n- **That he came late** made us worried.\n  → **His coming late** made us worried.\n- **That she passed the exam** surprised us.\n  → **Her passing the exam** surprised us.\n\n**几个细节**\n1. 主语是人称代词时用所有格：his / her / their / our；\n2. 否定把 not 放在动名词前：**His not coming** disappointed us.\n3. 从句主语是普通名词时可用普通格或所有格：Tom's coming / Tom coming（考试多用所有格）。",
+          "examples": [
+            {
+              "en": "His coming late made us worried.",
+              "zh": "他迟到让我们很担心。"
+            },
+            {
+              "en": "Her passing the exam surprised us.",
+              "zh": "她通过考试让我们很惊讶。"
+            },
+            {
+              "en": "His not coming disappointed everyone.",
+              "zh": "他没来让所有人失望。"
+            }
+          ],
+          "pitfall": "不能用宾格当主语：~~Him coming late made us worried.~~ 要写 His。"
+        },
+        {
+          "title": "动词 + that 从句 → 动词 + 宾语 + to be / to do",
+          "body_md": "有些动词后面的 that 从句可以压成“**宾语 + to be / to do**”：\n\n- I **know** that he is honest. → I **know him to be** honest.\n- I **believe** that he is right. → I **believe him to be** right.\n- They **consider** that he is a good teacher. → They **consider him to be** a good teacher.\n- We **found** that the room was empty. → We **found the room to be** empty.\n\n**这个句型的关键**：原从句的主语变成主句动词的宾语（用**宾格** him，不是 he）。\n\n**not 的位置**：I believe him **not to be** right.（否定放在 to 前）\n\n**还有一类用 to do**：\n- She **ordered** that we should leave. → She **ordered us to leave**.",
+          "examples": [
+            {
+              "en": "I know him to be honest.",
+              "zh": "我知道他是诚实的。"
+            },
+            {
+              "en": "I believe him to be right.",
+              "zh": "我相信他是对的。"
+            },
+            {
+              "en": "They consider him to be a good teacher.",
+              "zh": "他们认为他是好老师。"
+            }
+          ],
+          "pitfall": "say / tell 不能这样用：~~I said him to be tired.~~ 只能说 I said that he was tired."
+        },
+        {
+          "title": "不能简化的三种情况",
+          "body_md": "名词从句简化有明确边界，踩到就只能保留从句：\n\n**1. say / tell 类动词**\n- I said that he was tired. ✔（不能变成 I said him to be tired）\n\n**2. 同位语从句**\nthe fact / the news / the idea / the possibility **that** … 里的 that 是“内容说明”，不能删也不能改成动名词：\n- The fact **that he lied** surprised us. ✔\n- ~~The fact his lying surprised us.~~ ✘\n\n**3. 从句主语与主句无关、又不打算改成所有格时**，硬简化学会变得别扭。\n\n另外记住一个高频句型：**It is + 形容词 + for sb + to do**，sb 用**宾格**：\n- It is necessary **for us** to start now.",
+          "examples": [
+            {
+              "en": "The fact that he lied surprised us.",
+              "zh": "他撒谎这件事让我们惊讶。"
+            },
+            {
+              "en": "I said that he was tired.",
+              "zh": "我说过他累了。"
+            },
+            {
+              "en": "It is necessary for us to start now.",
+              "zh": "我们有必要现在开始。"
+            }
+          ],
+          "pitfall": "同位语从句的 that 是“内容标记”，删掉句子就不通了。"
+        }
+      ],
+      "level_ids": [
+        "L-NR-1",
+        "L-NR-2",
+        "L-NR-3",
+        "L-NR-4",
+        "L-NR-5"
+      ],
+      "legacy_id": "grammar-noun-clause-reduction",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-NR-1",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：动名词化、动词 + 宾语 + to be、简化的边界",
+      "item_ids": []
+    },
+    {
+      "id": "L-NR-2",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 2,
+      "kind": "drill",
+      "title": "动名词主语与 to be 结构",
+      "item_ids": [
+        "IT-NR-01",
+        "IT-NR-02",
+        "IT-NR-03",
+        "IT-NR-04",
+        "IT-NR-05",
+        "IT-NR-06",
+        "IT-NR-07",
+        "IT-NR-08"
+      ]
+    },
+    {
+      "id": "L-NR-3",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-NR-09",
+        "IT-NR-10",
+        "IT-NR-11",
+        "IT-NR-12",
+        "IT-NR-13",
+        "IT-NR-14",
+        "IT-NR-15",
+        "IT-NR-16"
+      ]
+    },
+    {
+      "id": "L-NR-4",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 4,
+      "kind": "apply",
+      "title": "整句改写与同位语从句",
+      "item_ids": [
+        "IT-NR-17",
+        "IT-NR-18",
+        "IT-NR-19",
+        "IT-NR-20",
+        "IT-NR-21",
+        "IT-NR-22"
+      ]
+    },
+    {
+      "id": "L-NR-5",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-NR-23",
+        "IT-NR-24",
+        "IT-NR-25",
+        "IT-NR-26",
+        "IT-NR-27",
+        "IT-NR-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-NR-2",
+          "L-NR-3",
+          "L-NR-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-NR-01",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ late made his teacher angry.",
+        "options": [
+          {
+            "id": "a",
+            "text": "That he came"
+          },
+          {
+            "id": "b",
+            "text": "His coming"
+          },
+          {
+            "id": "c",
+            "text": "He came"
+          },
+          {
+            "id": "d",
+            "text": "Him coming"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "that 从句简化：主语用所有格 + 动名词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-02",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "I know him {{b1}} honest.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to be",
+            "cue": "know sb to be"
+          }
+        ]
+      },
+      "explanation": "know that he is → know him to be。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "to_be"
+      ]
+    },
+    {
+      "id": "IT-NR-03",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I believe him ___ right.",
+        "options": [
+          {
+            "id": "a",
+            "text": "be"
+          },
+          {
+            "id": "b",
+            "text": "to be"
+          },
+          {
+            "id": "c",
+            "text": "being"
+          },
+          {
+            "id": "d",
+            "text": "is"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "believe sb to be + 形容词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "to_be"
+      ]
+    },
+    {
+      "id": "IT-NR-04",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的所有格。",
+      "payload": {
+        "template": "{{b1}} coming late made us worried.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "His",
+            "cue": "he 的所有格"
+          }
+        ]
+      },
+      "explanation": "从句主语 he 简化后要用所有格 His。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-05",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She insisted on ___ the bill.",
+        "options": [
+          {
+            "id": "a",
+            "text": "pay"
+          },
+          {
+            "id": "b",
+            "text": "paying"
+          },
+          {
+            "id": "c",
+            "text": "to pay"
+          },
+          {
+            "id": "d",
+            "text": "paid"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "insist on + 动名词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-06",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The fact ___ he lied surprised us.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "what"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "why"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "同位语从句用 that，且不能删除。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NR-07",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词填空。",
+      "payload": {
+        "template": "I suggest {{b1}} there by bus.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "going",
+            "cue": "suggest + doing"
+          }
+        ]
+      },
+      "explanation": "suggest 后面接动名词，不接不定式。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-08",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ the exam made his parents happy.",
+        "options": [
+          {
+            "id": "a",
+            "text": "He passed"
+          },
+          {
+            "id": "b",
+            "text": "His passing"
+          },
+          {
+            "id": "c",
+            "text": "Him passing"
+          },
+          {
+            "id": "d",
+            "text": "That his passing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "That he passed → His passing。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-09",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处格错误，改正它。",
+      "payload": {
+        "sentence": "He coming late made his teacher angry.",
+        "error_span": [
+          0,
+          2
+        ],
+        "correct": "His"
+      },
+      "explanation": "动名词的逻辑主语用所有格。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-10",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处格错误，改正它。",
+      "payload": {
+        "sentence": "I believe he to be right.",
+        "error_span": [
+          10,
+          12
+        ],
+        "correct": "him"
+      },
+      "explanation": "简化后从句主语变成宾语，用宾格。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "to_be"
+      ]
+    },
+    {
+      "id": "IT-NR-11",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "She insisted on to pay the bill.",
+        "error_span": [
+          13,
+          22
+        ],
+        "correct": "on paying"
+      },
+      "explanation": "介词 on 后面接动名词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-12",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "I suggest to go there by bus.",
+        "error_span": [
+          10,
+          15
+        ],
+        "correct": "going"
+      },
+      "explanation": "suggest 后接动名词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-13",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "His failed the exam surprised us.",
+        "error_span": [
+          4,
+          10
+        ],
+        "correct": "failing"
+      },
+      "explanation": "动名词作主语用 -ing。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-14",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "His"
+          },
+          {
+            "id": "t2",
+            "text": "coming"
+          },
+          {
+            "id": "t3",
+            "text": "late"
+          },
+          {
+            "id": "t4",
+            "text": "made"
+          },
+          {
+            "id": "t5",
+            "text": "us"
+          },
+          {
+            "id": "t6",
+            "text": "worried"
+          },
+          {
+            "id": "t7",
+            "text": "He"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "他迟到让我们很担心。"
+      },
+      "explanation": "That he came late → His coming late。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-15",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "believe"
+          },
+          {
+            "id": "t3",
+            "text": "him"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "be"
+          },
+          {
+            "id": "t6",
+            "text": "right"
+          },
+          {
+            "id": "t7",
+            "text": "he"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "我相信他是对的。"
+      },
+      "explanation": "believe sb to be + 形容词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "to_be"
+      ]
+    },
+    {
+      "id": "IT-NR-16",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "suggest"
+          },
+          {
+            "id": "t3",
+            "text": "going"
+          },
+          {
+            "id": "t4",
+            "text": "there"
+          },
+          {
+            "id": "t5",
+            "text": "by"
+          },
+          {
+            "id": "t6",
+            "text": "bus"
+          },
+          {
+            "id": "t7",
+            "text": "to go"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "我建议坐公交车去那里。"
+      },
+      "explanation": "suggest doing sth。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-17",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化这个主语从句。",
+      "payload": {
+        "source": "That he passed the exam surprised us.",
+        "instruction": "改成动名词短语作主语",
+        "answers": [
+          "His passing the exam surprised us."
+        ]
+      },
+      "explanation": "That he passed → His passing。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_subject"
+      ]
+    },
+    {
+      "id": "IT-NR-18",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "简化这个宾语从句。",
+      "payload": {
+        "source": "I know that he is honest.",
+        "instruction": "改成 know sb to be",
+        "answers": [
+          "I know him to be honest."
+        ]
+      },
+      "explanation": "that he is → him to be。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "to_be"
+      ]
+    },
+    {
+      "id": "IT-NR-19",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入正确的所有格。",
+      "payload": {
+        "template": "The teacher insisted on {{b1}} reading the text aloud.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "our",
+            "cue": "we 的所有格"
+          }
+        ]
+      },
+      "explanation": "insist on one's doing sth。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-20",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "It is important ___ us to learn English well.",
+        "options": [
+          {
+            "id": "a",
+            "text": "of"
+          },
+          {
+            "id": "b",
+            "text": "for"
+          },
+          {
+            "id": "c",
+            "text": "to"
+          },
+          {
+            "id": "d",
+            "text": "with"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "It is + 形容词 + for sb + to do。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "for_to_do"
+      ]
+    },
+    {
+      "id": "IT-NR-21",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The news ___ he won the prize is true.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "what"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "where"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "同位语从句用 that，不能省略。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NR-22",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他没能来使大家很失望。",
+        "answers": [
+          "His not coming disappointed everyone."
+        ],
+        "required_tokens": [
+          "His not coming"
+        ],
+        "forbid_tokens": [
+          "Him not coming"
+        ]
+      },
+      "explanation": "否定动名词：not 放在 -ing 前，主语用所有格。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-NR-23",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "下面哪一句不能这样简化？",
+      "payload": {
+        "sentence": "选出不能用“动词 + 宾语 + to be”改写的一句。",
+        "options": [
+          {
+            "id": "a",
+            "text": "I know that he is honest."
+          },
+          {
+            "id": "b",
+            "text": "He said that he was tired."
+          },
+          {
+            "id": "c",
+            "text": "I believe that he is right."
+          },
+          {
+            "id": "d",
+            "text": "They consider that he is a good teacher."
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "say 类动词不能接 sb to be，只能保留 that 从句。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "boundary"
+      ]
+    },
+    {
+      "id": "IT-NR-24",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "His not come made us worried.",
+        "error_span": [
+          4,
+          12
+        ],
+        "correct": "not coming"
+      },
+      "explanation": "否定动名词用 not + -ing。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-NR-25",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用动名词作宾语。",
+      "payload": {
+        "zh": "我建议早点出发。",
+        "answers": [
+          "I suggest starting early."
+        ],
+        "required_tokens": [
+          "suggest starting"
+        ],
+        "forbid_tokens": [
+          "suggest to start"
+        ]
+      },
+      "explanation": "suggest 后面接动名词。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-26",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入一个词。",
+      "payload": {
+        "template": "The possibility {{b1}} he will win is small.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "that",
+            "cue": "同位语从句"
+          }
+        ]
+      },
+      "explanation": "possibility 后面的同位语从句用 that 引导。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "appositive"
+      ]
+    },
+    {
+      "id": "IT-NR-27",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She insisted on ___ the truth.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tell"
+          },
+          {
+            "id": "b",
+            "text": "telling"
+          },
+          {
+            "id": "c",
+            "text": "to tell"
+          },
+          {
+            "id": "d",
+            "text": "told"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "insist on doing sth。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "gerund_object"
+      ]
+    },
+    {
+      "id": "IT-NR-28",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处格错误，改正它。",
+      "payload": {
+        "sentence": "It is necessary for we to start now.",
+        "error_span": [
+          20,
+          22
+        ],
+        "correct": "us"
+      },
+      "explanation": "for 后面要用宾格。",
+      "tags": [
+        "error_kind:noun_clause_reduction",
+        "for_to_do"
+      ]
+    }
+  ]
+}

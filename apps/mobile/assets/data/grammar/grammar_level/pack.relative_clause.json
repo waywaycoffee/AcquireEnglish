@@ -1,0 +1,1065 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-RELATIVE-CLAUSE-LIVE",
+    "title": "定语从句（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-relative-clause（chapter-14）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-RELATIVE-CLAUSE",
+      "title": "Unit 9 从句：定语从句",
+      "order": 9,
+      "point_ids": [
+        "G-RELATIVE-CLAUSE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-RELATIVE-CLAUSE",
+      "code": "RELATIVE-CLAUSE",
+      "title": "定语从句",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "九年级—高一",
+      "category": "clause",
+      "summary": "关系代词与关系副词的选择、限制性/非限制性、that 的使用清单、介词 + which。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "关系词必须在从句里当成分",
+          "body_md": "定语从句 = 先行词 + 关系词 + 从句。判断只做一件事：**把先行词代回从句，看缺什么成分**。\n\n| 从句缺的成分 | 用哪个关系词 |\n|---|---|\n| 缺主语（指人） | who / that |\n| 缺宾语（指人） | whom / who / that（可省） |\n| 缺主语或宾语（指物） | which / that（作宾语可省） |\n| 缺定语（“……的”） | whose |\n\n从句**不缺主宾**、只缺时间/地点/原因状语时，才用关系副词：\n\n- the day **when** we met / the house **where** we lived / the reason **why** he was late",
+          "examples": [
+            {
+              "en": "The man who is talking to my father is our teacher.",
+              "zh": "和我父亲说话的那个人是我们的老师。"
+            },
+            {
+              "en": "This is the house where we lived last year.",
+              "zh": "这就是我们去年住过的房子。"
+            },
+            {
+              "en": "The girl whose hair is long is my cousin.",
+              "zh": "那个长头发的女孩是我表妹。"
+            }
+          ],
+          "pitfall": "判断 where 还是 which：从句里 lived 后面没有 in，就说明 in 已经由 where 承担，用 where；若写了 lived in，就用 which/that。"
+        },
+        {
+          "title": "限制性 vs 非限制性：逗号一加，that 就出局",
+          "body_md": "两种写法意思不同：\n\n- **限制性**（无逗号）：删掉从句，句子意思就变了\n  The students **who passed the exam** got prizes.（只有通过的那部分学生）\n- **非限制性**（有逗号）：从句只是补充说明，删掉不影响主干\n  My brother, **who is a doctor**, lives in Beijing.\n\n三条硬规则：\n\n1. 逗号后**不能用 that**，指人用 who，指物用 which；\n2. 逗号后**关系词不能省略**；\n3. 非限制性从句不能修饰整个句子的“唯一”对象时随意加逗号（My only brother, who… 会显得还有别的兄弟）。",
+          "examples": [
+            {
+              "en": "My brother, who is a doctor, lives in Beijing.",
+              "zh": "我哥哥是医生，他住在北京。"
+            },
+            {
+              "en": "The students who passed the exam got prizes.",
+              "zh": "通过考试的学生得到了奖品。"
+            },
+            {
+              "en": "The book, which I bought last week, is very useful.",
+              "zh": "我上周买的那本书很有用。"
+            }
+          ],
+          "pitfall": "写着逗号还用 that，是这一章最高频的扣分点。"
+        },
+        {
+          "title": "只有 that / 不能用 that 的清单",
+          "body_md": "**只能用 that**（不能用 which/who）：\n\n- 先行词是 all / everything / anything / nothing / little / much\n- 先行词被序数词、最高级、the only、the very 修饰\n- 先行词既有人又有物\n\n**不能用 that**：\n\n- 逗号后的非限制性从句\n- 介词后面（in which / with whom，不能说 in that）\n\n另外两个高频结构：\n\n- **the reason why he was late**（why 作原因状语）vs **the reason that he gave**（gave 缺宾语，用 that/which）\n- **the way (that/in which) he speaks**，the way 后面不用 how",
+          "examples": [
+            {
+              "en": "This is the best film that I have ever seen.",
+              "zh": "这是我看过的最好的电影。"
+            },
+            {
+              "en": "Everything that he said is true.",
+              "zh": "他说的一切都是真的。"
+            },
+            {
+              "en": "This is the pen with which I wrote the letter.",
+              "zh": "这就是我用来写那封信的笔。"
+            }
+          ],
+          "pitfall": "the way how 是错的；the reason why 和 the reason that 取决于从句缺不缺宾语。"
+        }
+      ],
+      "level_ids": [
+        "L-RC-1",
+        "L-RC-2",
+        "L-RC-3",
+        "L-RC-4",
+        "L-RC-5"
+      ],
+      "legacy_id": "grammar-relative-clause",
+      "source_ref": "chapter-14",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-RC-1",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：关系词作成分、限制性/非限制性、that 清单",
+      "item_ids": []
+    },
+    {
+      "id": "L-RC-2",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "关系词选择：who / which / whose / where / when",
+      "item_ids": [
+        "IT-RC-01",
+        "IT-RC-02",
+        "IT-RC-03",
+        "IT-RC-04",
+        "IT-RC-05",
+        "IT-RC-06",
+        "IT-RC-07",
+        "IT-RC-08"
+      ]
+    },
+    {
+      "id": "L-RC-3",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-RC-09",
+        "IT-RC-10",
+        "IT-RC-11",
+        "IT-RC-12",
+        "IT-RC-13",
+        "IT-RC-14",
+        "IT-RC-15",
+        "IT-RC-16"
+      ]
+    },
+    {
+      "id": "L-RC-4",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句子合并、介词 + which、非限制性",
+      "item_ids": [
+        "IT-RC-17",
+        "IT-RC-18",
+        "IT-RC-19",
+        "IT-RC-20",
+        "IT-RC-21",
+        "IT-RC-22"
+      ]
+    },
+    {
+      "id": "L-RC-5",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-RC-23",
+        "IT-RC-24",
+        "IT-RC-25",
+        "IT-RC-26",
+        "IT-RC-27",
+        "IT-RC-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-RC-2",
+          "L-RC-3",
+          "L-RC-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-RC-01",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "The man ___ is talking to my father is our teacher.",
+        "options": [
+          {
+            "id": "a",
+            "text": "who"
+          },
+          {
+            "id": "b",
+            "text": "which"
+          },
+          {
+            "id": "c",
+            "text": "whose"
+          },
+          {
+            "id": "d",
+            "text": "where"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "先行词 the man 指人，从句缺主语，用 who。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_pronoun"
+      ]
+    },
+    {
+      "id": "IT-RC-02",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "The book, ___ is very interesting, was written by him.",
+        "options": [
+          {
+            "id": "a",
+            "text": "that"
+          },
+          {
+            "id": "b",
+            "text": "which"
+          },
+          {
+            "id": "c",
+            "text": "who"
+          },
+          {
+            "id": "d",
+            "text": "what"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "逗号后的非限制性从句不能用 that，指物用 which。",
+      "tags": [
+        "error_kind:relative_clause",
+        "non_restrictive"
+      ]
+    },
+    {
+      "id": "IT-RC-03",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用正确的关系词填空。",
+      "payload": {
+        "template": "The girl {{b1}} hair is long is my cousin.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "whose",
+            "cue": "表示“……的”"
+          }
+        ]
+      },
+      "explanation": "从句缺定语，用 whose。",
+      "tags": [
+        "error_kind:relative_clause",
+        "whose"
+      ]
+    },
+    {
+      "id": "IT-RC-04",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "This is the house ___ we lived last year.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "that"
+          },
+          {
+            "id": "c",
+            "text": "where"
+          },
+          {
+            "id": "d",
+            "text": "who"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "lived 后面没有介词 in，缺地点状语，用 where。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-05",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用正确的关系词填空。",
+      "payload": {
+        "template": "I still remember the day {{b1}} we first met.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "when",
+            "cue": "表示时间"
+          }
+        ]
+      },
+      "explanation": "从句缺时间状语，用 when。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-06",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "Everything ___ he said is true.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "that"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "who"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "先行词是 everything 时只能用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "that_only"
+      ]
+    },
+    {
+      "id": "IT-RC-07",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "He is the only person ___ can help you.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "who"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "whose"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "先行词被 the only 修饰时只能用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "that_only"
+      ]
+    },
+    {
+      "id": "IT-RC-08",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用正确的关系词填空。",
+      "payload": {
+        "template": "This is the reason {{b1}} he was late.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "why",
+            "cue": "表示原因"
+          }
+        ]
+      },
+      "explanation": "从句 he was late 成分完整，缺原因状语，用 why。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-09",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "The man who he is standing there is my uncle.",
+        "error_span": [
+          8,
+          14
+        ],
+        "correct": "who"
+      },
+      "explanation": "关系词 who 本身作从句主语，后面不能再加 he。",
+      "tags": [
+        "error_kind:relative_clause",
+        "double_subject"
+      ]
+    },
+    {
+      "id": "IT-RC-10",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "This is the book who I bought yesterday.",
+        "error_span": [
+          17,
+          20
+        ],
+        "correct": "which"
+      },
+      "explanation": "先行词 the book 指物，用 which。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_pronoun"
+      ]
+    },
+    {
+      "id": "IT-RC-11",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "The house which we lived last year is old.",
+        "error_span": [
+          10,
+          15
+        ],
+        "correct": "where"
+      },
+      "explanation": "lived 后没有 in，缺地点状语，用 where。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-12",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "I know a girl which father is a doctor.",
+        "error_span": [
+          14,
+          19
+        ],
+        "correct": "whose"
+      },
+      "explanation": "从句缺定语“……的”，用 whose。",
+      "tags": [
+        "error_kind:relative_clause",
+        "whose"
+      ]
+    },
+    {
+      "id": "IT-RC-13",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "The film, that I saw last night, was boring.",
+        "error_span": [
+          10,
+          14
+        ],
+        "correct": "which"
+      },
+      "explanation": "逗号后的非限制性从句不能用 that，改 which。",
+      "tags": [
+        "error_kind:relative_clause",
+        "non_restrictive"
+      ]
+    },
+    {
+      "id": "IT-RC-14",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "who"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "The"
+          },
+          {
+            "id": "t4",
+            "text": "man"
+          },
+          {
+            "id": "t5",
+            "text": "standing"
+          },
+          {
+            "id": "t6",
+            "text": "my"
+          },
+          {
+            "id": "t7",
+            "text": "uncle"
+          },
+          {
+            "id": "t8",
+            "text": "which"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t2",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "站在那里的那个人是我叔叔。"
+      },
+      "explanation": "who 作从句主语，which 是干扰项。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_pronoun"
+      ]
+    },
+    {
+      "id": "IT-RC-15",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "book"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "This"
+          },
+          {
+            "id": "t4",
+            "text": "that"
+          },
+          {
+            "id": "t5",
+            "text": "bought"
+          },
+          {
+            "id": "t6",
+            "text": "is"
+          },
+          {
+            "id": "t7",
+            "text": "yesterday"
+          },
+          {
+            "id": "t8",
+            "text": "who"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t6",
+            "t1",
+            "t4",
+            "t2",
+            "t5",
+            "t7"
+          ]
+        ],
+        "zh": "这就是我昨天买的那本书。"
+      },
+      "explanation": "先行词 book 指物，关系代词用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_pronoun"
+      ]
+    },
+    {
+      "id": "IT-RC-16",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "hair"
+          },
+          {
+            "id": "t2",
+            "text": "The"
+          },
+          {
+            "id": "t3",
+            "text": "girl"
+          },
+          {
+            "id": "t4",
+            "text": "whose"
+          },
+          {
+            "id": "t5",
+            "text": "long"
+          },
+          {
+            "id": "t6",
+            "text": "is"
+          },
+          {
+            "id": "t7",
+            "text": "my"
+          },
+          {
+            "id": "t8",
+            "text": "cousin"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t3",
+            "t4",
+            "t1",
+            "t6",
+            "t5",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "那个长头发的女孩是我表妹。"
+      },
+      "explanation": "whose hair 作从句主语的一部分。",
+      "tags": [
+        "error_kind:relative_clause",
+        "whose"
+      ]
+    },
+    {
+      "id": "IT-RC-17",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把两句合并成含定语从句的一句。",
+      "payload": {
+        "source": "I met a boy. He can speak French.",
+        "instruction": "用 who 合并",
+        "answers": [
+          "I met a boy who can speak French."
+        ]
+      },
+      "explanation": "He 指人作主语，用 who 连接。",
+      "tags": [
+        "error_kind:relative_clause",
+        "combine"
+      ]
+    },
+    {
+      "id": "IT-RC-18",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把两句合并成含定语从句的一句。",
+      "payload": {
+        "source": "I know a girl. Her father is a doctor.",
+        "instruction": "用 whose 合并",
+        "answers": [
+          "I know a girl whose father is a doctor."
+        ]
+      },
+      "explanation": "Her father → whose father，whose 作定语。",
+      "tags": [
+        "error_kind:relative_clause",
+        "whose"
+      ]
+    },
+    {
+      "id": "IT-RC-19",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入正确的介词（与 which 搭配）。",
+      "payload": {
+        "template": "This is the pen {{b1}} which I wrote the letter.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "with",
+            "cue": "write with a pen"
+          }
+        ]
+      },
+      "explanation": "write with a pen，介词 with 提到 which 前。",
+      "tags": [
+        "error_kind:relative_clause",
+        "prep_which"
+      ]
+    },
+    {
+      "id": "IT-RC-20",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用正确的关系词填空。",
+      "payload": {
+        "template": "I'll never forget the day {{b1}} I joined the army.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "when",
+            "cue": "表示时间"
+          }
+        ]
+      },
+      "explanation": "从句成分完整，缺时间状语，用 when。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-21",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "My brother, ___ is a doctor, lives in Beijing.",
+        "options": [
+          {
+            "id": "a",
+            "text": "that"
+          },
+          {
+            "id": "b",
+            "text": "who"
+          },
+          {
+            "id": "c",
+            "text": "which"
+          },
+          {
+            "id": "d",
+            "text": "whose"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "逗号后的非限制性从句指人用 who，不能用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "non_restrictive"
+      ]
+    },
+    {
+      "id": "IT-RC-22",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "把关系代词改成“介词 + which”。",
+      "payload": {
+        "source": "The house which we live in is old.",
+        "instruction": "改写成 in which 结构",
+        "answers": [
+          "The house in which we live is old."
+        ]
+      },
+      "explanation": "live in the house → the house in which we live。",
+      "tags": [
+        "error_kind:relative_clause",
+        "prep_which"
+      ]
+    },
+    {
+      "id": "IT-RC-23",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "This is the best film ___ I have ever seen.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "that"
+          },
+          {
+            "id": "c",
+            "text": "what"
+          },
+          {
+            "id": "d",
+            "text": "who"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "先行词被最高级修饰时只能用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "that_only"
+      ]
+    },
+    {
+      "id": "IT-RC-24",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "There is nothing ___ can stop him.",
+        "options": [
+          {
+            "id": "a",
+            "text": "which"
+          },
+          {
+            "id": "b",
+            "text": "what"
+          },
+          {
+            "id": "c",
+            "text": "that"
+          },
+          {
+            "id": "d",
+            "text": "who"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "先行词是 nothing 时只能用 that。",
+      "tags": [
+        "error_kind:relative_clause",
+        "that_only"
+      ]
+    },
+    {
+      "id": "IT-RC-25",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处关系词错误，改正它。",
+      "payload": {
+        "sentence": "The man which is talking to my father is our teacher.",
+        "error_span": [
+          8,
+          13
+        ],
+        "correct": "who"
+      },
+      "explanation": "先行词 the man 指人，作从句主语用 who。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_pronoun"
+      ]
+    },
+    {
+      "id": "IT-RC-26",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用定语从句。",
+      "payload": {
+        "zh": "我昨天买的那本书很有趣。",
+        "answers": [
+          "The book that I bought yesterday is very interesting."
+        ],
+        "required_tokens": [
+          "that",
+          "bought"
+        ],
+        "forbid_tokens": [
+          "who"
+        ]
+      },
+      "explanation": "先行词 book 指物，作 bought 的宾语，用 that/which。",
+      "tags": [
+        "error_kind:relative_clause",
+        "combine"
+      ]
+    },
+    {
+      "id": "IT-RC-27",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用定语从句。",
+      "payload": {
+        "zh": "这就是我们去年住过的房子。",
+        "answers": [
+          "This is the house where we lived last year."
+        ],
+        "required_tokens": [
+          "where"
+        ],
+        "forbid_tokens": [
+          "which we lived in"
+        ]
+      },
+      "explanation": "live 后无介词，缺地点状语，用 where。",
+      "tags": [
+        "error_kind:relative_clause",
+        "relative_adverb"
+      ]
+    },
+    {
+      "id": "IT-RC-28",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的关系词填空。",
+      "payload": {
+        "sentence": "The reason ___ he gave was not true.",
+        "options": [
+          {
+            "id": "a",
+            "text": "why"
+          },
+          {
+            "id": "b",
+            "text": "that"
+          },
+          {
+            "id": "c",
+            "text": "where"
+          },
+          {
+            "id": "d",
+            "text": "when"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "gave 缺宾语，从句缺宾语用 that/which；why 只在从句成分完整时用。",
+      "tags": [
+        "error_kind:relative_clause",
+        "why_vs_that"
+      ]
+    }
+  ]
+}

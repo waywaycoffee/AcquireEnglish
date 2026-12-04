@@ -1,0 +1,1076 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ADVERBIAL-CLAUSE-LIVE",
+    "title": "状语从句（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-adverbial-clause（chapter-13）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ADVERBIAL-CLAUSE",
+      "title": "Unit 10 从句：状语从句",
+      "order": 10,
+      "point_ids": [
+        "G-ADVERBIAL-CLAUSE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-ADVERBIAL-CLAUSE",
+      "code": "ADVERBIAL-CLAUSE",
+      "title": "状语从句",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "八年级下—高一",
+      "category": "clause",
+      "summary": "时间/条件/原因/让步/结果状语从句，主将从现，because-so 与 although-but 不连用。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "状语从句按“连词”分类",
+          "body_md": "状语从句修饰整个主句，连词一换，逻辑关系就换：\n\n| 类型 | 常用连词 |\n|---|---|\n| 时间 | when / while / as / before / after / until / as soon as |\n| 条件 | if / unless / as long as |\n| 原因 | because / since / as |\n| 让步 | although / though / even if / while |\n| 结果 | so … that / such … that |\n| 目的 | so that / in order that |\n\n三个易混点：\n\n- **when** 可指时间点也可指时间段；**while** 只指“在……期间”，常接进行时；\n- **until** 肯定句表示“一直到”，否定句 **not … until** 表示“直到……才”；\n- **unless** = if not，本身已含否定，不能再加 don't。",
+          "examples": [
+            {
+              "en": "I will call you when I arrive.",
+              "zh": "我到了就给你打电话。"
+            },
+            {
+              "en": "He didn't go to bed until he finished his homework.",
+              "zh": "他直到做完作业才睡。"
+            },
+            {
+              "en": "Unless you hurry, you will be late.",
+              "zh": "除非你快点，否则你会迟到。"
+            }
+          ],
+          "pitfall": "unless 后面再加 don't，就变成双重否定，意思反了。"
+        },
+        {
+          "title": "主将从现：时间/条件从句里不用 will",
+          "body_md": "主句是将来时，**时间状语从句和条件状语从句要用一般现在时**表将来：\n\n- I **will call** you when I **arrive**.（不是 when I will arrive）\n- We **will start** as soon as the rain **stops**.\n- If it **rains** tomorrow, we **will stay** at home.\n\n适用连词：when / before / after / until / as soon as / if / unless。\n\n两个例外要记清：\n\n- 从句**表示意愿**时可以用 will：If you **will** help me, I can finish it.（你愿意帮我的话）\n- 宾语从句不受这条限制：I don't know when he **will** come.（这里 when 引导的是宾语从句）",
+          "examples": [
+            {
+              "en": "I will call you when I arrive.",
+              "zh": "我到了就给你打电话。"
+            },
+            {
+              "en": "We will start as soon as the rain stops.",
+              "zh": "雨一停我们就出发。"
+            },
+            {
+              "en": "If it rains tomorrow, we will stay at home.",
+              "zh": "如果明天下雨，我们就待在家里。"
+            }
+          ],
+          "pitfall": "when 引导宾语从句时可以带 will；只有引导时间状语从句才用一般现在时。"
+        },
+        {
+          "title": "四个高频禁区",
+          "body_md": "**1. because 和 so 只能留一个**\n~~Because he was ill, so he didn't come.~~ → Because he was ill, he didn't come.\n\n**2. although / though 和 but 只能留一个**\n~~Although he was tired, but he kept working.~~ → Although he was tired, he kept working.\n\n**3. so + 形容词/副词 + that；such + 名词短语 + that**\n- The box is **so heavy** that I can't carry it.\n- It was **such a hot day** that we stayed indoors.\n- 名词前有 many / much / few / little 时仍用 so：so many people that…\n\n**4. not … until 的语序**\nHe **didn't** go to bed **until** he finished his homework.（直到……才）",
+          "examples": [
+            {
+              "en": "Because he was ill, he didn't come.",
+              "zh": "因为他病了，所以没来。"
+            },
+            {
+              "en": "The box is so heavy that I can't carry it.",
+              "zh": "这个箱子太重了，我搬不动。"
+            },
+            {
+              "en": "It was such a hot day that we stayed indoors.",
+              "zh": "那天太热了，我们待在室内。"
+            }
+          ],
+          "pitfall": "so 后面直接跟名词是错的：so a hot day 不成立，要么 so hot a day，要么 such a hot day。"
+        }
+      ],
+      "level_ids": [
+        "L-AC-1",
+        "L-AC-2",
+        "L-AC-3",
+        "L-AC-4",
+        "L-AC-5"
+      ],
+      "legacy_id": "grammar-adverbial-clause",
+      "source_ref": "chapter-13",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-AC-1",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：五类连词、主将从现、四个禁区",
+      "item_ids": []
+    },
+    {
+      "id": "L-AC-2",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "连词选择：时间 / 条件 / 原因 / 让步 / 结果",
+      "item_ids": [
+        "IT-AC-01",
+        "IT-AC-02",
+        "IT-AC-03",
+        "IT-AC-04",
+        "IT-AC-05",
+        "IT-AC-06",
+        "IT-AC-07",
+        "IT-AC-08"
+      ]
+    },
+    {
+      "id": "L-AC-3",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-AC-09",
+        "IT-AC-10",
+        "IT-AC-11",
+        "IT-AC-12",
+        "IT-AC-13",
+        "IT-AC-14",
+        "IT-AC-15",
+        "IT-AC-16"
+      ]
+    },
+    {
+      "id": "L-AC-4",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句子合并、so…that、unless 改写",
+      "item_ids": [
+        "IT-AC-17",
+        "IT-AC-18",
+        "IT-AC-19",
+        "IT-AC-20",
+        "IT-AC-21",
+        "IT-AC-22"
+      ]
+    },
+    {
+      "id": "L-AC-5",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-AC-23",
+        "IT-AC-24",
+        "IT-AC-25",
+        "IT-AC-26",
+        "IT-AC-27",
+        "IT-AC-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-AC-2",
+          "L-AC-3",
+          "L-AC-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-AC-01",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "I will call you ___ I arrive in Beijing.",
+        "options": [
+          {
+            "id": "a",
+            "text": "when"
+          },
+          {
+            "id": "b",
+            "text": "while"
+          },
+          {
+            "id": "c",
+            "text": "until"
+          },
+          {
+            "id": "d",
+            "text": "because"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "指“到达的那一刻”，用 when；arrive 是瞬间动作，不用 while。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-AC-02",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "___ it rains tomorrow, we will stay at home.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Although"
+          },
+          {
+            "id": "b",
+            "text": "If"
+          },
+          {
+            "id": "c",
+            "text": "Because"
+          },
+          {
+            "id": "d",
+            "text": "Until"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "表示条件，用 If；注意从句用一般现在时 rains。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "condition"
+      ]
+    },
+    {
+      "id": "IT-AC-03",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入合适的连词。",
+      "payload": {
+        "template": "He didn't go to bed {{b1}} he finished his homework.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "until",
+            "cue": "not … until"
+          }
+        ]
+      },
+      "explanation": "not … until 表示“直到……才”。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "until"
+      ]
+    },
+    {
+      "id": "IT-AC-04",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "___ he is young, he knows a lot.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because"
+          },
+          {
+            "id": "b",
+            "text": "Although"
+          },
+          {
+            "id": "c",
+            "text": "Unless"
+          },
+          {
+            "id": "d",
+            "text": "So"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "前后是让步关系，用 Although，且后面不能再加 but。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-AC-05",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入合适的词完成结果状语从句。",
+      "payload": {
+        "template": "She was so tired {{b1}} she fell asleep at once.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "that",
+            "cue": "so … that"
+          }
+        ]
+      },
+      "explanation": "so + 形容词 + that 引导结果状语从句。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    },
+    {
+      "id": "IT-AC-06",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "It was ___ a hot day that we stayed indoors.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so"
+          },
+          {
+            "id": "b",
+            "text": "such"
+          },
+          {
+            "id": "c",
+            "text": "very"
+          },
+          {
+            "id": "d",
+            "text": "too"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "such + a + 形容词 + 名词 + that；so 后面不能直接跟名词短语。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    },
+    {
+      "id": "IT-AC-07",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "填入合适的连词。",
+      "payload": {
+        "template": "We stayed at home {{b1}} it was raining hard.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "because",
+            "cue": "表示原因"
+          }
+        ]
+      },
+      "explanation": "表示原因用 because，且主句不能再加 so。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-AC-08",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "I'll wait here ___ you come back.",
+        "options": [
+          {
+            "id": "a",
+            "text": "until"
+          },
+          {
+            "id": "b",
+            "text": "if"
+          },
+          {
+            "id": "c",
+            "text": "although"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "“一直等到你回来”用 until。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "until"
+      ]
+    },
+    {
+      "id": "IT-AC-09",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "I will call you when I will get home.",
+        "error_span": [
+          23,
+          31
+        ],
+        "correct": "get"
+      },
+      "explanation": "时间状语从句用一般现在时表将来（主将从现）。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-10",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "He has lived here since he has come to the city.",
+        "error_span": [
+          27,
+          35
+        ],
+        "correct": "came"
+      },
+      "explanation": "since 引导的时间状语从句用一般过去时。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "since_clause"
+      ]
+    },
+    {
+      "id": "IT-AC-11",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "We will start as soon as the rain will stop.",
+        "error_span": [
+          34,
+          43
+        ],
+        "correct": "stops"
+      },
+      "explanation": "as soon as 引导时间状语从句，用一般现在时表将来。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-12",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "As soon as I will arrive, I will call you.",
+        "error_span": [
+          13,
+          24
+        ],
+        "correct": "arrive"
+      },
+      "explanation": "主句已用将来时，时间状语从句改用一般现在时。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-13",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处双重否定错误，改正它。",
+      "payload": {
+        "sentence": "Until you don't finish your homework, you can't watch TV.",
+        "error_span": [
+          10,
+          22
+        ],
+        "correct": "finish"
+      },
+      "explanation": "until 本身表示“直到”，从句不用否定；本句更自然的是 Not … until 结构。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "until"
+      ]
+    },
+    {
+      "id": "IT-AC-14",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "call"
+          },
+          {
+            "id": "t2",
+            "text": "as soon as"
+          },
+          {
+            "id": "t3",
+            "text": "I"
+          },
+          {
+            "id": "t4",
+            "text": "will"
+          },
+          {
+            "id": "t5",
+            "text": "you"
+          },
+          {
+            "id": "t6",
+            "text": "arrive"
+          },
+          {
+            "id": "t7",
+            "text": "will arrive"
+          },
+          {
+            "id": "t8",
+            "text": "I"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t5",
+            "t2",
+            "t8",
+            "t6"
+          ]
+        ],
+        "zh": "我一到就给你打电话。"
+      },
+      "explanation": "主句用 will call，as soon as 从句用 arrive；will arrive 是干扰项。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-15",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "tired"
+          },
+          {
+            "id": "t2",
+            "text": "kept"
+          },
+          {
+            "id": "t3",
+            "text": "Although"
+          },
+          {
+            "id": "t4",
+            "text": "he"
+          },
+          {
+            "id": "t5",
+            "text": "working"
+          },
+          {
+            "id": "t6",
+            "text": "was"
+          },
+          {
+            "id": "t7",
+            "text": "but"
+          },
+          {
+            "id": "t8",
+            "text": "he"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t6",
+            "t1",
+            "t8",
+            "t2",
+            "t5"
+          ]
+        ],
+        "zh": "虽然他很累，但他继续工作。"
+      },
+      "explanation": "Although 与 but 只能留一个，这里留 Although。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-AC-16",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "heavy"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "The"
+          },
+          {
+            "id": "t4",
+            "text": "box"
+          },
+          {
+            "id": "t5",
+            "text": "so"
+          },
+          {
+            "id": "t6",
+            "text": "that"
+          },
+          {
+            "id": "t7",
+            "text": "can't"
+          },
+          {
+            "id": "t8",
+            "text": "I"
+          },
+          {
+            "id": "t9",
+            "text": "lift"
+          },
+          {
+            "id": "t10",
+            "text": "it"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t2",
+            "t5",
+            "t1",
+            "t6",
+            "t8",
+            "t7",
+            "t9",
+            "t10"
+          ]
+        ],
+        "zh": "这个箱子太重了，我搬不动。"
+      },
+      "explanation": "so + 形容词 + that 引导结果状语从句。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    },
+    {
+      "id": "IT-AC-17",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把两句合并成含原因状语从句的一句。",
+      "payload": {
+        "source": "He didn't come. He was ill.",
+        "instruction": "用 because 合并",
+        "answers": [
+          "He didn't come because he was ill."
+        ]
+      },
+      "explanation": "原因从句用 because，主句不再加 so。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-AC-18",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把两句合并成含结果状语从句的一句。",
+      "payload": {
+        "source": "The box is very heavy. I can't carry it.",
+        "instruction": "用 so … that 合并",
+        "answers": [
+          "The box is so heavy that I can't carry it."
+        ]
+      },
+      "explanation": "very → so，后接 that 引导结果从句。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    },
+    {
+      "id": "IT-AC-19",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入合适的连词。",
+      "payload": {
+        "template": "{{b1}} he is old, he works hard.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Although",
+            "cue": "表示让步"
+          }
+        ]
+      },
+      "explanation": "让步关系用 Although，主句不加 but。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-AC-20",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入合适的连词。",
+      "payload": {
+        "template": "I will wait here {{b1}} you come back.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "until",
+            "cue": "表示“直到”"
+          }
+        ]
+      },
+      "explanation": "until 引导时间状语从句。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "until"
+      ]
+    },
+    {
+      "id": "IT-AC-21",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "It was ___ fine weather that we went out.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so"
+          },
+          {
+            "id": "b",
+            "text": "such"
+          },
+          {
+            "id": "c",
+            "text": "very"
+          },
+          {
+            "id": "d",
+            "text": "too"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "weather 是不可数名词，用 such + 形容词 + 名词 + that。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    },
+    {
+      "id": "IT-AC-22",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 unless 改写句子，句意不变。",
+      "payload": {
+        "source": "If you don't hurry, you will be late.",
+        "instruction": "用 unless 改写",
+        "answers": [
+          "Unless you hurry, you will be late."
+        ]
+      },
+      "explanation": "unless = if not，改写后从句要用肯定形式。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "condition"
+      ]
+    },
+    {
+      "id": "IT-AC-23",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "He didn't go to bed ___ he finished the work.",
+        "options": [
+          {
+            "id": "a",
+            "text": "when"
+          },
+          {
+            "id": "b",
+            "text": "until"
+          },
+          {
+            "id": "c",
+            "text": "while"
+          },
+          {
+            "id": "d",
+            "text": "as soon as"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "not … until 表示“直到……才”。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "until"
+      ]
+    },
+    {
+      "id": "IT-AC-24",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的连词填空。",
+      "payload": {
+        "sentence": "___ you work harder, you won't pass the exam.",
+        "options": [
+          {
+            "id": "a",
+            "text": "If"
+          },
+          {
+            "id": "b",
+            "text": "Unless"
+          },
+          {
+            "id": "c",
+            "text": "Although"
+          },
+          {
+            "id": "d",
+            "text": "Because"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "unless = if not，与后面的 won't 呼应。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "condition"
+      ]
+    },
+    {
+      "id": "IT-AC-25",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处时态错误，改正它。",
+      "payload": {
+        "sentence": "We will go out if it will not rain tomorrow.",
+        "error_span": [
+          21,
+          34
+        ],
+        "correct": "doesn't rain"
+      },
+      "explanation": "条件状语从句用一般现在时表将来。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-26",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用时间状语从句。",
+      "payload": {
+        "zh": "我一到北京就给你打电话。",
+        "answers": [
+          "I will call you as soon as I arrive in Beijing."
+        ],
+        "required_tokens": [
+          "as soon as",
+          "arrive"
+        ],
+        "forbid_tokens": [
+          "will arrive"
+        ]
+      },
+      "explanation": "as soon as 从句用一般现在时 arrive。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "main_future_sub_present"
+      ]
+    },
+    {
+      "id": "IT-AC-27",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用让步状语从句。",
+      "payload": {
+        "zh": "虽然他很累，但他继续工作。",
+        "answers": [
+          "Although he was tired, he kept working."
+        ],
+        "required_tokens": [
+          "Although",
+          "kept"
+        ],
+        "forbid_tokens": [
+          "but"
+        ]
+      },
+      "explanation": "Although 与 but 不能同时出现。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-AC-28",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "It is ___ an interesting book that I read it twice.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so"
+          },
+          {
+            "id": "b",
+            "text": "such"
+          },
+          {
+            "id": "c",
+            "text": "very"
+          },
+          {
+            "id": "d",
+            "text": "too"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "such + an + 形容词 + 名词 + that。",
+      "tags": [
+        "error_kind:adverbial_clause",
+        "result"
+      ]
+    }
+  ]
+}

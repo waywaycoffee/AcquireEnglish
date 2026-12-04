@@ -1,0 +1,1065 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PAST-PROGRESSIVE-LIVE",
+    "title": "过去进行时（1 点 / 5 关 / 28 题）",
+    "edition": "时态拆分包：过去进行时",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "动词时态（拆分版）",
+      "order": 2,
+      "point_ids": [
+        "G-PAST-PROGRESSIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PAST-PROGRESSIVE",
+      "code": "TENSE-PAST-PROGRESSIVE",
+      "title": "过去进行时",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "八年级下",
+      "category": "tense",
+      "summary": "was/were + doing、when 与 while 的搭配、否定与疑问、与一般过去时的区别。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "过去进行时 = was / were + doing：那一刻正在做",
+          "body_md": "结构：**was / were + 动词 -ing**（I / he / she / it 用 was，you / we / they 用 were）。\n\n它讲的是**过去某个时间点正在进行的动作**：\n- **At eight last night** I **was doing** my homework.\n- **At this time yesterday** they **were playing** football.\n- **When I saw him**, he **was listening** to music.\n\n**标志词**：at eight last night、at that time、at this time yesterday、then、when + 一般过去时。\n\n**和一般过去时的区别**\n- 一般过去时讲**做完了/发生了**：I **read** a book last night.\n- 过去进行时讲**当时正在做**：I **was reading** at eight last night.",
+          "examples": [
+            {
+              "en": "At eight last night I was doing my homework.",
+              "zh": "昨晚八点我正在写作业。"
+            },
+            {
+              "en": "They were playing football at this time yesterday.",
+              "zh": "昨天这个时候他们正在踢足球。"
+            },
+            {
+              "en": "When I saw him, he was listening to music.",
+              "zh": "我看见他时，他正在听音乐。"
+            }
+          ],
+          "pitfall": "was/were 的选择只看主语，与动作无关；~~They was playing~~ 是错的。"
+        },
+        {
+          "title": "when 与 while 的搭配",
+          "body_md": "**while** 后面通常接**进行时**（强调“在……的过程中”）：\n- **While she was cooking**, the phone rang.\n- **While I was walking** home, I met Tom.\n\n**when** 后面常接**一般过去时**（一个突然发生的动作）：\n- I was doing my homework **when the lights went out**.\n- **When the teacher came in**, the students were talking.\n\n**一句话记住**：长动作（进行时）配短动作（一般过去时）。\n- 长：was cooking / were playing；短：rang / came in / went out\n\n**两个动作同时进行**时两边都可以用过去进行时：\n- While I **was reading**, she **was writing**.",
+          "examples": [
+            {
+              "en": "While she was cooking, the phone rang.",
+              "zh": "她做饭时电话响了。"
+            },
+            {
+              "en": "I was doing my homework when the lights went out.",
+              "zh": "我正在写作业，灯突然灭了。"
+            },
+            {
+              "en": "While I was reading, she was writing.",
+              "zh": "我看书的时候她在写字。"
+            }
+          ],
+          "pitfall": "while 后面不接一般过去时的瞬间动作：~~While the phone rang~~ 不自然。"
+        },
+        {
+          "title": "否定、疑问与常见错误",
+          "body_md": "**否定**：was / were 后面加 not\n- He **wasn't sleeping** at that time.\n- They **weren't playing** games.\n\n**疑问**：was / were 提到句首\n- **Was** it raining when you went out?\n- **What were** you doing at nine yesterday?\n\n**三个高频错误**\n1. 只写 doing 不写 was/were：~~I doing my homework.~~\n2. was/were 用错：~~They was playing.~~\n3. 疑问句语序没倒：~~What you were doing?~~",
+          "examples": [
+            {
+              "en": "He wasn't sleeping at that time.",
+              "zh": "他当时没在睡觉。"
+            },
+            {
+              "en": "Was it raining when you went out?",
+              "zh": "你出门时在下雨吗？"
+            },
+            {
+              "en": "What were you doing at nine yesterday?",
+              "zh": "昨天九点你在做什么？"
+            }
+          ],
+          "pitfall": "疑问句里 was/were 必须在主语前面，别借 did。"
+        }
+      ],
+      "level_ids": [
+        "L-PPA-1",
+        "L-PPA-2",
+        "L-PPA-3",
+        "L-PPA-4",
+        "L-PPA-5"
+      ],
+      "legacy_id": "grammar-past-progressive",
+      "source_ref": "tense-split",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PPA-1",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PPA-2",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础选择",
+      "item_ids": [
+        "IT-PPA-01",
+        "IT-PPA-02",
+        "IT-PPA-03",
+        "IT-PPA-04",
+        "IT-PPA-05",
+        "IT-PPA-06",
+        "IT-PPA-07",
+        "IT-PPA-08"
+      ]
+    },
+    {
+      "id": "L-PPA-3",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PPA-09",
+        "IT-PPA-10",
+        "IT-PPA-11",
+        "IT-PPA-12",
+        "IT-PPA-13",
+        "IT-PPA-14",
+        "IT-PPA-15",
+        "IT-PPA-16"
+      ]
+    },
+    {
+      "id": "L-PPA-4",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "order": 4,
+      "kind": "apply",
+      "title": "句型转换",
+      "item_ids": [
+        "IT-PPA-17",
+        "IT-PPA-18",
+        "IT-PPA-19",
+        "IT-PPA-20",
+        "IT-PPA-21",
+        "IT-PPA-22"
+      ]
+    },
+    {
+      "id": "L-PPA-5",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PPA-23",
+        "IT-PPA-24",
+        "IT-PPA-25",
+        "IT-PPA-26",
+        "IT-PPA-27",
+        "IT-PPA-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PPA-2",
+          "L-PPA-3",
+          "L-PPA-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PPA-01",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "I ___ my homework at eight last night.",
+        "options": [
+          {
+            "id": "a",
+            "text": "did"
+          },
+          {
+            "id": "b",
+            "text": "was doing"
+          },
+          {
+            "id": "c",
+            "text": "do"
+          },
+          {
+            "id": "d",
+            "text": "am doing"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "过去某时间点正在做 → was doing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-02",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "They {{b1}} football at this time yesterday.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "were playing",
+            "cue": "(play)"
+          }
+        ]
+      },
+      "explanation": "they 用 were + playing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-03",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "While she ___ dinner, the phone rang.",
+        "options": [
+          {
+            "id": "a",
+            "text": "cooked"
+          },
+          {
+            "id": "b",
+            "text": "was cooking"
+          },
+          {
+            "id": "c",
+            "text": "cooks"
+          },
+          {
+            "id": "d",
+            "text": "is cooking"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "while 引导的长动作，用过去进行时。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "while"
+      ]
+    },
+    {
+      "id": "IT-PPA-04",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "When I saw him, he ___ to music.",
+        "options": [
+          {
+            "id": "a",
+            "text": "listened"
+          },
+          {
+            "id": "b",
+            "text": "was listening"
+          },
+          {
+            "id": "c",
+            "text": "listens"
+          },
+          {
+            "id": "d",
+            "text": "listen"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "看见他时他正在听音乐。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "when"
+      ]
+    },
+    {
+      "id": "IT-PPA-05",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "It {{b1}} when we left home.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "was raining",
+            "cue": "(rain)"
+          }
+        ]
+      },
+      "explanation": "it 用 was + raining。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-06",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "What ___ you doing at nine yesterday?",
+        "options": [
+          {
+            "id": "a",
+            "text": "were"
+          },
+          {
+            "id": "b",
+            "text": "was"
+          },
+          {
+            "id": "c",
+            "text": "are"
+          },
+          {
+            "id": "d",
+            "text": "did"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "you 对应 were，且疑问句语序已倒。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PPA-07",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "He {{b1}} at that time.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "wasn't sleeping",
+            "cue": "(not sleep)"
+          }
+        ]
+      },
+      "explanation": "否定：was + not + -ing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PPA-08",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "The students ___ when the teacher came in.",
+        "options": [
+          {
+            "id": "a",
+            "text": "talked"
+          },
+          {
+            "id": "b",
+            "text": "were talking"
+          },
+          {
+            "id": "c",
+            "text": "talk"
+          },
+          {
+            "id": "d",
+            "text": "are talking"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "老师进来时他们正在讲话。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "when"
+      ]
+    },
+    {
+      "id": "IT-PPA-09",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I was do my homework at eight.",
+        "error_span": [
+          6,
+          8
+        ],
+        "correct": "doing"
+      },
+      "explanation": "was 后面必须是 -ing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-10",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "They was playing football.",
+        "error_span": [
+          5,
+          8
+        ],
+        "correct": "were"
+      },
+      "explanation": "they 对应 were。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "agreement"
+      ]
+    },
+    {
+      "id": "IT-PPA-11",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "She were reading a book.",
+        "error_span": [
+          4,
+          8
+        ],
+        "correct": "was"
+      },
+      "explanation": "she 对应 was。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "agreement"
+      ]
+    },
+    {
+      "id": "IT-PPA-12",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "What you were doing at that time?",
+        "error_span": [
+          5,
+          13
+        ],
+        "correct": "were you"
+      },
+      "explanation": "疑问句要把 were 提到主语前。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PPA-13",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "He wasn't sleep at that time.",
+        "error_span": [
+          10,
+          15
+        ],
+        "correct": "sleeping"
+      },
+      "explanation": "wasn't 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PPA-14",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "was"
+          },
+          {
+            "id": "t3",
+            "text": "watching"
+          },
+          {
+            "id": "t4",
+            "text": "TV"
+          },
+          {
+            "id": "t5",
+            "text": "at"
+          },
+          {
+            "id": "t6",
+            "text": "eight"
+          },
+          {
+            "id": "t7",
+            "text": "last"
+          },
+          {
+            "id": "t8",
+            "text": "night"
+          },
+          {
+            "id": "t9",
+            "text": "watch"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "昨晚八点我正在看电视。"
+      },
+      "explanation": "was + watching。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-15",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "They"
+          },
+          {
+            "id": "t2",
+            "text": "were"
+          },
+          {
+            "id": "t3",
+            "text": "playing"
+          },
+          {
+            "id": "t4",
+            "text": "basketball"
+          },
+          {
+            "id": "t5",
+            "text": "then"
+          },
+          {
+            "id": "t6",
+            "text": "played"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "他们当时正在打篮球。"
+      },
+      "explanation": "were + playing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-16",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "My"
+          },
+          {
+            "id": "t2",
+            "text": "mother"
+          },
+          {
+            "id": "t3",
+            "text": "was"
+          },
+          {
+            "id": "t4",
+            "text": "cooking"
+          },
+          {
+            "id": "t5",
+            "text": "when"
+          },
+          {
+            "id": "t6",
+            "text": "I"
+          },
+          {
+            "id": "t7",
+            "text": "got"
+          },
+          {
+            "id": "t8",
+            "text": "home"
+          },
+          {
+            "id": "t9",
+            "text": "cooked"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "我到家时妈妈正在做饭。"
+      },
+      "explanation": "长动作用过去进行时，短动作用一般过去时。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "when"
+      ]
+    },
+    {
+      "id": "IT-PPA-17",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "改成过去进行时（时间状语改为 at eight last night）。",
+      "payload": {
+        "source": "She read a book last night.",
+        "instruction": "改成过去进行时",
+        "answers": [
+          "She was reading a book at eight last night."
+        ]
+      },
+      "explanation": "read → was reading。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "transform"
+      ]
+    },
+    {
+      "id": "IT-PPA-18",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "transform",
+      "difficulty": 2,
+      "stem": "把句子改成否定句。",
+      "payload": {
+        "source": "They were playing games.",
+        "instruction": "改成否定句",
+        "answers": [
+          "They weren't playing games.",
+          "They were not playing games."
+        ]
+      },
+      "explanation": "were 后面加 not。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "negative"
+      ]
+    },
+    {
+      "id": "IT-PPA-19",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "While I {{b1}} home, I met Tom.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "was walking",
+            "cue": "(walk)"
+          }
+        ]
+      },
+      "explanation": "while 引导的长动作。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "while"
+      ]
+    },
+    {
+      "id": "IT-PPA-20",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "He ___ when the accident happened.",
+        "options": [
+          {
+            "id": "a",
+            "text": "drove"
+          },
+          {
+            "id": "b",
+            "text": "was driving"
+          },
+          {
+            "id": "c",
+            "text": "drives"
+          },
+          {
+            "id": "d",
+            "text": "drive"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "事故发生时他正在开车。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "when"
+      ]
+    },
+    {
+      "id": "IT-PPA-21",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "___ it raining when you went out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Was"
+          },
+          {
+            "id": "b",
+            "text": "Were"
+          },
+          {
+            "id": "c",
+            "text": "Is"
+          },
+          {
+            "id": "d",
+            "text": "Did"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "it 对应 was，疑问句已倒装。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PPA-22",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "那时他正在写作业。",
+        "answers": [
+          "He was doing his homework then."
+        ],
+        "required_tokens": [
+          "was doing"
+        ],
+        "forbid_tokens": [
+          "did his homework then"
+        ]
+      },
+      "explanation": "过去某时间正在做 → was doing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PPA-23",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "At this time yesterday, we ___ in the library.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "were reading"
+          },
+          {
+            "id": "c",
+            "text": "are reading"
+          },
+          {
+            "id": "d",
+            "text": "reads"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "at this time yesterday 提示过去进行时。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    },
+    {
+      "id": "IT-PPA-24",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "When the teacher came in, the students was talking.",
+        "error_span": [
+          39,
+          42
+        ],
+        "correct": "were"
+      },
+      "explanation": "students 是复数，用 were。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "agreement"
+      ]
+    },
+    {
+      "id": "IT-PPA-25",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "昨天晚上九点我正在洗澡。",
+        "answers": [
+          "I was taking a shower at nine last night."
+        ],
+        "required_tokens": [
+          "was taking"
+        ],
+        "forbid_tokens": [
+          "took a shower at nine"
+        ]
+      },
+      "explanation": "过去某时间正在做 → was taking。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "translate"
+      ]
+    },
+    {
+      "id": "IT-PPA-26",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "The children {{b1}} when it began to rain.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "were playing",
+            "cue": "(play)"
+          }
+        ]
+      },
+      "explanation": "孩子们当时正在玩。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "when"
+      ]
+    },
+    {
+      "id": "IT-PPA-27",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式。",
+      "payload": {
+        "sentence": "What ___ she doing at that moment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "was"
+          },
+          {
+            "id": "b",
+            "text": "were"
+          },
+          {
+            "id": "c",
+            "text": "is"
+          },
+          {
+            "id": "d",
+            "text": "did"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "she 对应 was。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "question"
+      ]
+    },
+    {
+      "id": "IT-PPA-28",
+      "point_id": "G-PAST-PROGRESSIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处形式错误，改正它。",
+      "payload": {
+        "sentence": "I was watched TV at that time.",
+        "error_span": [
+          6,
+          13
+        ],
+        "correct": "watching"
+      },
+      "explanation": "was 后面接 -ing。",
+      "tags": [
+        "error_kind:tense_past_progressive",
+        "basic"
+      ]
+    }
+  ]
+}

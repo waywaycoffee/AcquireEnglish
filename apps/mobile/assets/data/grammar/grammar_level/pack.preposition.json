@@ -1,0 +1,1080 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PREPOSITION-LIVE",
+    "title": "介词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-preposition（chapter-10）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-PREPOSITION",
+      "title": "Unit 14 介词",
+      "order": 14,
+      "point_ids": [
+        "G-PREPOSITION"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PREPOSITION",
+      "code": "PREPOSITION-SPACE-TIME",
+      "title": "介词",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "初一—高一",
+      "category": "preposition",
+      "summary": "空间介词、时间介词 in/on/at 与 for/since/by，以及介词后的 V-ing 与固定搭配。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "空间介词：点、面、体，还有“穿过”和“越过”",
+          "body_md": "把空间想成三种维度，介词就分得清：\n\n- **at** 一个点：at the door、at the bus stop\n- **on** 一个面（接触）：on the desk、on the wall、on the ceiling\n- **in** 一个体（包围）：in the box、in the room、in the water\n\n**上下前后**\n- under 正下方 / below 低于（不一定正下）/ over 正上方、覆盖 / above 高于\n- in front of 前面 / behind 后面 / beside、next to 旁边 / between 两者之间 / among 三者以上\n\n**穿过类**\n- **through** 从内部穿过：through the tunnel、through the forest\n- **across** 从表面横过：across the street、across the river（桥）\n- **over** 越过上方：jump over the wall",
+          "examples": [
+            {
+              "en": "The book is on the desk.",
+              "zh": "书在桌上。"
+            },
+            {
+              "en": "The train went through the tunnel.",
+              "zh": "火车穿过隧道。"
+            },
+            {
+              "en": "He sat between his two friends.",
+              "zh": "他坐在两个朋友中间。"
+            }
+          ],
+          "pitfall": "on 是接触表面，over 是悬在上方；between 只能用于两者，三者以上用 among。"
+        },
+        {
+          "title": "时间介词：in 大、on 具体、at 精确",
+          "body_md": "**1. in / on / at**\n- **in** + 年、月、季节、上午/下午/晚上：in 2024、in May、in summer、in the morning\n- **on** + 具体某天、某天的上下午：on Monday、on May 5th、on Monday morning、on a cold winter morning\n- **at** + 钟点、night、noon、weekend（英式 at the weekend）：at six、at night、at noon\n\n**2. for / since / during**\n- **for + 一段时间**：for two hours、for three years\n- **since + 时间点**：since 2010、since last week\n- **during + 名词**：during the holiday\n\n**3. by / until**\n- **by** 到……之前（完成）：Finish it **by** Friday.\n- **until** 直到……（持续）：I waited **until** six.",
+          "examples": [
+            {
+              "en": "He was born on May 5th.",
+              "zh": "他出生于 5 月 5 日。"
+            },
+            {
+              "en": "She has lived here since 2010.",
+              "zh": "她从 2010 年起就住在这里。"
+            },
+            {
+              "en": "Please finish the report by Friday.",
+              "zh": "请在周五前完成报告。"
+            }
+          ],
+          "pitfall": "“在周一早上”是 on Monday morning，不是 in；since 后面跟时间点，for 后面跟时间段。"
+        },
+        {
+          "title": "介词后面只能跟名词性的东西",
+          "body_md": "介词是“带名词的”，后面接：名词 / 代词宾格 / 动名词（V-ing）/ 名词性从句。\n\n- 动词作宾语要变 **-ing**：He is good at **swimming**. / I'm looking forward to **seeing** you.\n- 代词用宾格：between you and **me**、with **him**。\n\n**三个高频陷阱搭配**\n1. **look forward to doing**：这里的 to 是介词，不是不定式符号。\n2. **be used to doing**（习惯于）≠ used to do（过去常常）。\n3. **because of / despite / in spite of** 后面只能跟名词或 V-ing，不能跟句子：\n   - Because of the rain, we stayed at home. ✔\n   - ~~Despite of the rain~~ ✘（despite 后面不加 of）",
+          "examples": [
+            {
+              "en": "I'm looking forward to hearing from you.",
+              "zh": "期待收到你的来信。"
+            },
+            {
+              "en": "He is used to getting up early.",
+              "zh": "他习惯了早起。"
+            },
+            {
+              "en": "Because of the rain, we stayed at home.",
+              "zh": "因为下雨，我们待在家里。"
+            }
+          ],
+          "pitfall": "to 在 look forward to / be used to / pay attention to 里都是介词，后面必须接 V-ing。"
+        }
+      ],
+      "level_ids": [
+        "L-PP-1",
+        "L-PP-2",
+        "L-PP-3",
+        "L-PP-4",
+        "L-PP-5"
+      ],
+      "legacy_id": "grammar-preposition",
+      "source_ref": "chapter-10",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PP-1",
+      "point_id": "G-PREPOSITION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：空间、时间、介词后的动词形式",
+      "item_ids": []
+    },
+    {
+      "id": "L-PP-2",
+      "point_id": "G-PREPOSITION",
+      "order": 2,
+      "kind": "drill",
+      "title": "空间与时间介词选择",
+      "item_ids": [
+        "IT-PP-01",
+        "IT-PP-02",
+        "IT-PP-03",
+        "IT-PP-04",
+        "IT-PP-05",
+        "IT-PP-06",
+        "IT-PP-07",
+        "IT-PP-08"
+      ]
+    },
+    {
+      "id": "L-PP-3",
+      "point_id": "G-PREPOSITION",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PP-09",
+        "IT-PP-10",
+        "IT-PP-11",
+        "IT-PP-12",
+        "IT-PP-13",
+        "IT-PP-14",
+        "IT-PP-15",
+        "IT-PP-16"
+      ]
+    },
+    {
+      "id": "L-PP-4",
+      "point_id": "G-PREPOSITION",
+      "order": 4,
+      "kind": "apply",
+      "title": "短语互换与固定搭配",
+      "item_ids": [
+        "IT-PP-17",
+        "IT-PP-18",
+        "IT-PP-19",
+        "IT-PP-20",
+        "IT-PP-21",
+        "IT-PP-22"
+      ]
+    },
+    {
+      "id": "L-PP-5",
+      "point_id": "G-PREPOSITION",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PP-23",
+        "IT-PP-24",
+        "IT-PP-25",
+        "IT-PP-26",
+        "IT-PP-27",
+        "IT-PP-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PP-2",
+          "L-PP-3",
+          "L-PP-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PP-01",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "The book is ___ the desk.",
+        "options": [
+          {
+            "id": "a",
+            "text": "in"
+          },
+          {
+            "id": "b",
+            "text": "on"
+          },
+          {
+            "id": "c",
+            "text": "at"
+          },
+          {
+            "id": "d",
+            "text": "under"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "书和桌面接触，用 on。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-02",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "We arrived ___ Beijing at six.",
+        "options": [
+          {
+            "id": "a",
+            "text": "at"
+          },
+          {
+            "id": "b",
+            "text": "to"
+          },
+          {
+            "id": "c",
+            "text": "in"
+          },
+          {
+            "id": "d",
+            "text": "on"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "到达大城市用 arrive in，到达小地点用 arrive at。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-03",
+      "point_id": "G-PREPOSITION",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "填入一个介词。",
+      "payload": {
+        "template": "The cat is hiding {{b1}} the table.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "under",
+            "cue": "正下方"
+          }
+        ]
+      },
+      "explanation": "猫在桌子正下方，用 under。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-04",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "He was born ___ May 5th.",
+        "options": [
+          {
+            "id": "a",
+            "text": "in"
+          },
+          {
+            "id": "b",
+            "text": "at"
+          },
+          {
+            "id": "c",
+            "text": "on"
+          },
+          {
+            "id": "d",
+            "text": "for"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "具体到某一天用 on。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-05",
+      "point_id": "G-PREPOSITION",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入一个介词。",
+      "payload": {
+        "template": "I get up at six {{b1}} the morning.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "in",
+            "cue": "in the morning"
+          }
+        ]
+      },
+      "explanation": "固定搭配 in the morning。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-06",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "She has lived here ___ 2010.",
+        "options": [
+          {
+            "id": "a",
+            "text": "for"
+          },
+          {
+            "id": "b",
+            "text": "since"
+          },
+          {
+            "id": "c",
+            "text": "in"
+          },
+          {
+            "id": "d",
+            "text": "from"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "since + 时间点，for + 时间段。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-07",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "I have waited ___ two hours.",
+        "options": [
+          {
+            "id": "a",
+            "text": "since"
+          },
+          {
+            "id": "b",
+            "text": "for"
+          },
+          {
+            "id": "c",
+            "text": "during"
+          },
+          {
+            "id": "d",
+            "text": "by"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "two hours 是一段时间，用 for。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-08",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "He sat ___ his two friends.",
+        "options": [
+          {
+            "id": "a",
+            "text": "among"
+          },
+          {
+            "id": "b",
+            "text": "between"
+          },
+          {
+            "id": "c",
+            "text": "in"
+          },
+          {
+            "id": "d",
+            "text": "through"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "两者之间用 between，三者以上用 among。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-09",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处介词错误，改正它。",
+      "payload": {
+        "sentence": "He is good in English.",
+        "error_span": [
+          11,
+          13
+        ],
+        "correct": "at"
+      },
+      "explanation": "be good at 是固定搭配。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-10",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "I am looking forward to see you.",
+        "error_span": [
+          24,
+          27
+        ],
+        "correct": "seeing"
+      },
+      "explanation": "look forward to 的 to 是介词，后面接 V-ing。",
+      "tags": [
+        "error_kind:preposition",
+        "gerund_after_prep"
+      ]
+    },
+    {
+      "id": "IT-PP-11",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处介词多余，改正它。",
+      "payload": {
+        "sentence": "Despite of the rain, we went out.",
+        "error_span": [
+          0,
+          10
+        ],
+        "correct": "Despite"
+      },
+      "explanation": "despite 后面不加 of；in spite of 才带 of。",
+      "tags": [
+        "error_kind:preposition",
+        "concession"
+      ]
+    },
+    {
+      "id": "IT-PP-12",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时间介词错误，改正它。",
+      "payload": {
+        "sentence": "He has worked here for 2019.",
+        "error_span": [
+          19,
+          22
+        ],
+        "correct": "since"
+      },
+      "explanation": "2019 是时间点，要用 since。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-13",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处时间介词错误，改正它。",
+      "payload": {
+        "sentence": "In Monday morning, we have a meeting.",
+        "error_span": [
+          0,
+          2
+        ],
+        "correct": "On"
+      },
+      "explanation": "具体某天的上午用 on Monday morning。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-14",
+      "point_id": "G-PREPOSITION",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "look"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "forward"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "hearing"
+          },
+          {
+            "id": "t6",
+            "text": "from"
+          },
+          {
+            "id": "t7",
+            "text": "you"
+          },
+          {
+            "id": "t8",
+            "text": "hear"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "我期待收到你的来信。"
+      },
+      "explanation": "look forward to 后面接 V-ing；hear 是干扰项。",
+      "tags": [
+        "error_kind:preposition",
+        "gerund_after_prep"
+      ]
+    },
+    {
+      "id": "IT-PP-15",
+      "point_id": "G-PREPOSITION",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "meeting"
+          },
+          {
+            "id": "t3",
+            "text": "begins"
+          },
+          {
+            "id": "t4",
+            "text": "at"
+          },
+          {
+            "id": "t5",
+            "text": "two"
+          },
+          {
+            "id": "t6",
+            "text": "o'clock"
+          },
+          {
+            "id": "t7",
+            "text": "in"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "会议两点开始。"
+      },
+      "explanation": "具体钟点用 at。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-16",
+      "point_id": "G-PREPOSITION",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "There"
+          },
+          {
+            "id": "t2",
+            "text": "are"
+          },
+          {
+            "id": "t3",
+            "text": "some"
+          },
+          {
+            "id": "t4",
+            "text": "books"
+          },
+          {
+            "id": "t5",
+            "text": "on"
+          },
+          {
+            "id": "t6",
+            "text": "the"
+          },
+          {
+            "id": "t7",
+            "text": "table"
+          },
+          {
+            "id": "t8",
+            "text": "in"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        ],
+        "zh": "桌子上有一些书。"
+      },
+      "explanation": "书在桌面（表面接触）用 on。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-17",
+      "point_id": "G-PREPOSITION",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 because of 改写句子。",
+      "payload": {
+        "source": "Because it rained, we stayed at home.",
+        "instruction": "改成 because of + 名词",
+        "answers": [
+          "Because of the rain, we stayed at home."
+        ]
+      },
+      "explanation": "because 后面跟句子，because of 后面只能跟名词或 V-ing。",
+      "tags": [
+        "error_kind:preposition",
+        "reason"
+      ]
+    },
+    {
+      "id": "IT-PP-18",
+      "point_id": "G-PREPOSITION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入一个介词。",
+      "payload": {
+        "template": "He is interested {{b1}} science.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "in",
+            "cue": "be interested in"
+          }
+        ]
+      },
+      "explanation": "be interested in 是固定搭配。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-19",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "The train went ___ the tunnel.",
+        "options": [
+          {
+            "id": "a",
+            "text": "across"
+          },
+          {
+            "id": "b",
+            "text": "through"
+          },
+          {
+            "id": "c",
+            "text": "over"
+          },
+          {
+            "id": "d",
+            "text": "above"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "从隧道内部穿过用 through；across 是表面横过。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-20",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "There is a bridge ___ the river.",
+        "options": [
+          {
+            "id": "a",
+            "text": "on"
+          },
+          {
+            "id": "b",
+            "text": "in"
+          },
+          {
+            "id": "c",
+            "text": "over"
+          },
+          {
+            "id": "d",
+            "text": "through"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "桥在河的正上方跨过，用 over。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-21",
+      "point_id": "G-PREPOSITION",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "我同意你的看法。",
+        "answers": [
+          "I agree with you."
+        ],
+        "required_tokens": [
+          "agree with"
+        ],
+        "forbid_tokens": [
+          "agree to you"
+        ]
+      },
+      "explanation": "同意某人用 agree with；同意计划用 agree to。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-22",
+      "point_id": "G-PREPOSITION",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他擅长游泳。",
+        "answers": [
+          "He is good at swimming."
+        ],
+        "required_tokens": [
+          "good at swimming"
+        ],
+        "forbid_tokens": [
+          "good in swimming"
+        ]
+      },
+      "explanation": "be good at + V-ing。",
+      "tags": [
+        "error_kind:preposition",
+        "gerund_after_prep"
+      ]
+    },
+    {
+      "id": "IT-PP-23",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "She is afraid ___ spiders.",
+        "options": [
+          {
+            "id": "a",
+            "text": "at"
+          },
+          {
+            "id": "b",
+            "text": "of"
+          },
+          {
+            "id": "c",
+            "text": "with"
+          },
+          {
+            "id": "d",
+            "text": "for"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "be afraid of 是固定搭配。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-24",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处时间介词错误，改正它。",
+      "payload": {
+        "sentence": "Please finish the work until Friday.",
+        "error_span": [
+          23,
+          28
+        ],
+        "correct": "by"
+      },
+      "explanation": "by 表示“到……之前完成”，until 表示“一直持续到”。",
+      "tags": [
+        "error_kind:preposition",
+        "time"
+      ]
+    },
+    {
+      "id": "IT-PP-25",
+      "point_id": "G-PREPOSITION",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他坐在我旁边。",
+        "answers": [
+          "He sat beside me.",
+          "He sat next to me."
+        ],
+        "required_tokens": [
+          "beside",
+          "me"
+        ],
+        "forbid_tokens": [
+          "besides"
+        ]
+      },
+      "explanation": "beside 是“在旁边”，besides 是“除此之外”。",
+      "tags": [
+        "error_kind:preposition",
+        "space"
+      ]
+    },
+    {
+      "id": "IT-PP-26",
+      "point_id": "G-PREPOSITION",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入一个介词。",
+      "payload": {
+        "template": "She is good {{b1}} playing the piano.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "at",
+            "cue": "be good at"
+          }
+        ]
+      },
+      "explanation": "be good at doing sth。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-27",
+      "point_id": "G-PREPOSITION",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的介词。",
+      "payload": {
+        "sentence": "___ his help, we finished the work on time.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Under"
+          },
+          {
+            "id": "b",
+            "text": "With"
+          },
+          {
+            "id": "c",
+            "text": "By"
+          },
+          {
+            "id": "d",
+            "text": "In"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "with one's help 表示“在某人的帮助下”。",
+      "tags": [
+        "error_kind:preposition",
+        "collocation"
+      ]
+    },
+    {
+      "id": "IT-PP-28",
+      "point_id": "G-PREPOSITION",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "He is used to get up early.",
+        "error_span": [
+          14,
+          17
+        ],
+        "correct": "getting"
+      },
+      "explanation": "be used to doing 表示“习惯于”；used to do 才是“过去常常”。",
+      "tags": [
+        "error_kind:preposition",
+        "gerund_after_prep"
+      ]
+    }
+  ]
+}

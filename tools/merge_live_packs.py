@@ -52,8 +52,17 @@ def main() -> None:
             # 各包的标题里带「Unit 3」这类原始编号，合并后顺序会变，统一剥掉，
             # 由前端按 order 显示「单元 n / 总数」。
             title = re.sub(r"^Unit\s*\d+\s*", "", unit["title"]).strip()
+            # 同一个单元可能由多个包共同填充（时态单元就是逐点补的），
+            # 按 id 合并 point_ids，位置取首次出现的顺序。
+            existing = next((u for u in merged["units"] if u["id"] == unit["id"]), None)
+            if existing is not None:
+                for pid in unit["point_ids"]:
+                    if pid not in existing["point_ids"]:
+                        existing["point_ids"].append(pid)
+                continue
             merged["units"].append({
                 **unit, "title": title, "order": len(merged["units"]) + 1,
+                "point_ids": list(unit["point_ids"]),
             })
 
     for key in ("points", "levels", "items"):

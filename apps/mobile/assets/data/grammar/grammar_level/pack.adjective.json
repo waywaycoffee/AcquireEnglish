@@ -1,0 +1,1076 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ADJECTIVE-LIVE",
+    "title": "形容词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-adjective（chapter-07）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ADJECTIVE",
+      "title": "Unit 12 形容词",
+      "order": 12,
+      "point_ids": [
+        "G-ADJECTIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-ADJECTIVE",
+      "code": "ADJECTIVE-POSITION-DEGREE",
+      "title": "形容词",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "初二—高一",
+      "category": "morphology",
+      "summary": "形容词的两个位置与只能作补语的词、堆叠顺序、比较级与最高级。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "形容词的两个位置：名词短语里，或 be / 感官动词后面",
+          "body_md": "形容词主要出现在两个位置：\n\n1. **名词短语里**（定语）：a **kind** teacher、two **red** apples；\n2. **补语位置**（表语）：She is **kind**. / The soup tastes **delicious**.\n\n有一部分形容词**只能作补语**，不能直接放在名词前：\n\n- afraid、asleep、awake、alive、alone、ashamed、ill、well（身体健康）\n\n所以要说 **a sleeping baby**，不能说 ~~an asleep baby~~；说 **a sick man**，不说 ~~an ill man~~（ill 作定语只表示“坏的”，如 ill news）。\n\n还有一批形容词后面固定跟某个介词：afraid **of**、good **at**、interested **in**、worried **about**、full **of**、similar **to**。",
+          "examples": [
+            {
+              "en": "She is afraid of the dark.",
+              "zh": "她怕黑。"
+            },
+            {
+              "en": "The baby is asleep.",
+              "zh": "宝宝睡着了。"
+            },
+            {
+              "en": "He is good at maths.",
+              "zh": "他擅长数学。"
+            }
+          ],
+          "pitfall": "afraid / asleep / alone 这类词不能放名词前；“一个睡着的婴儿”是 a sleeping baby。"
+        },
+        {
+          "title": "形容词扎堆时的顺序",
+          "body_md": "一个名词前堆了几个形容词，顺序大致是：\n\n**限定词 → 数量 → 评价 → 大小 → 形状 → 新旧 → 颜色 → 国籍 → 材料 → 名词**\n\n- a **lovely little round old brown Chinese wooden** table\n- two **big new** houses\n\n平时很少堆到这么长，常见的是两三个词，记住“**大小在新旧前、颜色在国籍前、材料紧贴名词**”就够应付考试。\n\n另外，修饰 **something / anything / nothing / everything** 时，形容词要**后置**：something **important**、nothing **new**。",
+          "examples": [
+            {
+              "en": "a small round wooden table",
+              "zh": "一张小圆木桌"
+            },
+            {
+              "en": "two big new houses",
+              "zh": "两栋新大房子"
+            },
+            {
+              "en": "I have something important to say.",
+              "zh": "我有重要的事要说。"
+            }
+          ],
+          "pitfall": "不能说 a wooden small round table；材料类形容词永远贴着名词。"
+        },
+        {
+          "title": "比较级与最高级：谁跟谁比、比到什么程度",
+          "body_md": "**1. 形式**\n- 单音节、部分双音节加 -er / -est：tall → taller → tallest；easy → easier → easiest\n- 多音节用 more / most：interesting → more interesting → most interesting\n- 不规则：good/well → better → best；bad → worse → worst；many/much → more → most；little → less → least\n\n**2. 句式**\n- A is **taller than** B.\n- A is **as tall as** B.（原级）\n- A is **the tallest** of the three. / A is the tallest **in** his class.\n\n**3. 修饰与递进**\n- 比较级前可以加 much / far / a lot / even / a little 表示程度，**不能用 very**：much taller ✔ / ~~very taller~~ ✘\n- the + 比较级, the + 比较级：**The more** you read, **the more** you know.",
+          "examples": [
+            {
+              "en": "He is much taller than his brother.",
+              "zh": "他比他弟弟高得多。"
+            },
+            {
+              "en": "This is the most interesting book I have ever read.",
+              "zh": "这是我读过的最有趣的书。"
+            },
+            {
+              "en": "The more you practise, the better you become.",
+              "zh": "练得越多，进步越大。"
+            }
+          ],
+          "pitfall": "比较级不能加 very，也不能既加 -er 又加 more（~~more taller~~）。than 后面接代词时，口语可用 me，书面考试用 I。"
+        }
+      ],
+      "level_ids": [
+        "L-AJ-1",
+        "L-AJ-2",
+        "L-AJ-3",
+        "L-AJ-4",
+        "L-AJ-5"
+      ],
+      "legacy_id": "grammar-adjective",
+      "source_ref": "chapter-07",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-AJ-1",
+      "point_id": "G-ADJECTIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：两个位置、堆叠顺序、比较级与最高级",
+      "item_ids": []
+    },
+    {
+      "id": "L-AJ-2",
+      "point_id": "G-ADJECTIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "位置、顺序与比较级基础",
+      "item_ids": [
+        "IT-AJ-01",
+        "IT-AJ-02",
+        "IT-AJ-03",
+        "IT-AJ-04",
+        "IT-AJ-05",
+        "IT-AJ-06",
+        "IT-AJ-07",
+        "IT-AJ-08"
+      ]
+    },
+    {
+      "id": "L-AJ-3",
+      "point_id": "G-ADJECTIVE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-AJ-09",
+        "IT-AJ-10",
+        "IT-AJ-11",
+        "IT-AJ-12",
+        "IT-AJ-13",
+        "IT-AJ-14",
+        "IT-AJ-15",
+        "IT-AJ-16"
+      ]
+    },
+    {
+      "id": "L-AJ-4",
+      "point_id": "G-ADJECTIVE",
+      "order": 4,
+      "kind": "apply",
+      "title": "最高级与比较级互改、后置形容词",
+      "item_ids": [
+        "IT-AJ-17",
+        "IT-AJ-18",
+        "IT-AJ-19",
+        "IT-AJ-20",
+        "IT-AJ-21",
+        "IT-AJ-22"
+      ]
+    },
+    {
+      "id": "L-AJ-5",
+      "point_id": "G-ADJECTIVE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-AJ-23",
+        "IT-AJ-24",
+        "IT-AJ-25",
+        "IT-AJ-26",
+        "IT-AJ-27",
+        "IT-AJ-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-AJ-2",
+          "L-AJ-3",
+          "L-AJ-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-AJ-01",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is afraid ___ the dark.",
+        "options": [
+          {
+            "id": "a",
+            "text": "of"
+          },
+          {
+            "id": "b",
+            "text": "from"
+          },
+          {
+            "id": "c",
+            "text": "at"
+          },
+          {
+            "id": "d",
+            "text": "about"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "afraid 后面固定用 of。",
+      "tags": [
+        "error_kind:adjective",
+        "adj_prep"
+      ]
+    },
+    {
+      "id": "IT-AJ-02",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "下面哪个形容词不能放在名词前？",
+      "payload": {
+        "sentence": "选出只能作补语的形容词：___",
+        "options": [
+          {
+            "id": "a",
+            "text": "asleep"
+          },
+          {
+            "id": "b",
+            "text": "happy"
+          },
+          {
+            "id": "c",
+            "text": "careful"
+          },
+          {
+            "id": "d",
+            "text": "quiet"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "asleep / awake / alive / afraid 这类词只能作补语。",
+      "tags": [
+        "error_kind:adjective",
+        "predicative_only"
+      ]
+    },
+    {
+      "id": "IT-AJ-03",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出顺序正确的表达。",
+      "payload": {
+        "sentence": "一张小圆木桌：a ___ table",
+        "options": [
+          {
+            "id": "a",
+            "text": "small round wooden"
+          },
+          {
+            "id": "b",
+            "text": "round small wooden"
+          },
+          {
+            "id": "c",
+            "text": "wooden small round"
+          },
+          {
+            "id": "d",
+            "text": "small wooden round"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "顺序是大小—形状—材料，材料贴着名词。",
+      "tags": [
+        "error_kind:adjective",
+        "order"
+      ]
+    },
+    {
+      "id": "IT-AJ-04",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is ___ than her sister.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tall"
+          },
+          {
+            "id": "b",
+            "text": "taller"
+          },
+          {
+            "id": "c",
+            "text": "more tall"
+          },
+          {
+            "id": "d",
+            "text": "tallest"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "单音节形容词加 -er，不用 more。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-05",
+      "point_id": "G-ADJECTIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入正确的比较级形式。",
+      "payload": {
+        "template": "This book is {{b1}} interesting than that one.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "more",
+            "cue": "interesting 是多音节"
+          }
+        ]
+      },
+      "explanation": "多音节形容词用 more + 原级。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-06",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "This is ___ film I have ever seen.",
+        "options": [
+          {
+            "id": "a",
+            "text": "best"
+          },
+          {
+            "id": "b",
+            "text": "the best"
+          },
+          {
+            "id": "c",
+            "text": "the better"
+          },
+          {
+            "id": "d",
+            "text": "better"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "最高级前要加 the。",
+      "tags": [
+        "error_kind:adjective",
+        "superlative"
+      ]
+    },
+    {
+      "id": "IT-AJ-07",
+      "point_id": "G-ADJECTIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入一个词，表示“得多”。",
+      "payload": {
+        "template": "He is {{b1}} older than me.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "much",
+            "cue": "修饰比较级"
+          }
+        ]
+      },
+      "explanation": "比较级前用 much / far / a lot 表示程度，不能用 very。",
+      "tags": [
+        "error_kind:adjective",
+        "degree"
+      ]
+    },
+    {
+      "id": "IT-AJ-08",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The ___ you read, the ___ you know.",
+        "options": [
+          {
+            "id": "a",
+            "text": "more; more"
+          },
+          {
+            "id": "b",
+            "text": "much; much"
+          },
+          {
+            "id": "c",
+            "text": "most; most"
+          },
+          {
+            "id": "d",
+            "text": "many; many"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "the + 比较级, the + 比较级，表示“越……越……”。",
+      "tags": [
+        "error_kind:adjective",
+        "the_more"
+      ]
+    },
+    {
+      "id": "IT-AJ-09",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处比较级错误，改正它。",
+      "payload": {
+        "sentence": "She is more taller than me.",
+        "error_span": [
+          7,
+          18
+        ],
+        "correct": "taller"
+      },
+      "explanation": "taller 已经是比较级，不能再加 more。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-10",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处形容词位置错误，改正它。",
+      "payload": {
+        "sentence": "The asleep baby is crying.",
+        "error_span": [
+          4,
+          10
+        ],
+        "correct": "sleeping"
+      },
+      "explanation": "asleep 只能作补语，作定语要用 sleeping。",
+      "tags": [
+        "error_kind:adjective",
+        "predicative_only"
+      ]
+    },
+    {
+      "id": "IT-AJ-11",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处介词错误，改正它。",
+      "payload": {
+        "sentence": "He is afraid from dogs.",
+        "error_span": [
+          13,
+          17
+        ],
+        "correct": "of"
+      },
+      "explanation": "afraid of 是固定搭配。",
+      "tags": [
+        "error_kind:adjective",
+        "adj_prep"
+      ]
+    },
+    {
+      "id": "IT-AJ-12",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处最高级错误，改正它。",
+      "payload": {
+        "sentence": "This is the most easy question.",
+        "error_span": [
+          12,
+          21
+        ],
+        "correct": "easiest"
+      },
+      "explanation": "easy 是双音节词，最高级用 easiest，不加 most。",
+      "tags": [
+        "error_kind:adjective",
+        "superlative"
+      ]
+    },
+    {
+      "id": "IT-AJ-13",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处程度修饰错误，改正它。",
+      "payload": {
+        "sentence": "My sister is very taller than me.",
+        "error_span": [
+          13,
+          17
+        ],
+        "correct": "much"
+      },
+      "explanation": "比较级不能用 very 修饰，要用 much。",
+      "tags": [
+        "error_kind:adjective",
+        "degree"
+      ]
+    },
+    {
+      "id": "IT-AJ-14",
+      "point_id": "G-ADJECTIVE",
+      "type": "sentence_build",
+      "difficulty": 4,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "big"
+          },
+          {
+            "id": "t2",
+            "text": "a"
+          },
+          {
+            "id": "t3",
+            "text": "house"
+          },
+          {
+            "id": "t4",
+            "text": "old"
+          },
+          {
+            "id": "t5",
+            "text": "red"
+          },
+          {
+            "id": "t6",
+            "text": "brick"
+          },
+          {
+            "id": "t7",
+            "text": "new"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t4",
+            "t5",
+            "t6",
+            "t3"
+          ]
+        ],
+        "zh": "一座又大又旧的红砖房子"
+      },
+      "explanation": "顺序：大小—新旧—颜色—材料—名词。",
+      "tags": [
+        "error_kind:adjective",
+        "order"
+      ]
+    },
+    {
+      "id": "IT-AJ-15",
+      "point_id": "G-ADJECTIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Tom"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "taller"
+          },
+          {
+            "id": "t4",
+            "text": "than"
+          },
+          {
+            "id": "t5",
+            "text": "his"
+          },
+          {
+            "id": "t6",
+            "text": "brother"
+          },
+          {
+            "id": "t7",
+            "text": "tallest"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "汤姆比他弟弟高。"
+      },
+      "explanation": "比较级 taller + than；tallest 是干扰项。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-16",
+      "point_id": "G-ADJECTIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "This"
+          },
+          {
+            "id": "t2",
+            "text": "book"
+          },
+          {
+            "id": "t3",
+            "text": "is"
+          },
+          {
+            "id": "t4",
+            "text": "as"
+          },
+          {
+            "id": "t5",
+            "text": "interesting"
+          },
+          {
+            "id": "t6",
+            "text": "as"
+          },
+          {
+            "id": "t7",
+            "text": "that"
+          },
+          {
+            "id": "t8",
+            "text": "one"
+          },
+          {
+            "id": "t9",
+            "text": "more"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "这本书和那本一样有趣。"
+      },
+      "explanation": "as + 原级 + as，两边都用原级；中间不能出现 more。",
+      "tags": [
+        "error_kind:adjective",
+        "as_as"
+      ]
+    },
+    {
+      "id": "IT-AJ-17",
+      "point_id": "G-ADJECTIVE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用最高级改写句子。",
+      "payload": {
+        "source": "No other city in China is bigger than Shanghai.",
+        "instruction": "改成 the + 最高级",
+        "answers": [
+          "Shanghai is the biggest city in China."
+        ]
+      },
+      "explanation": "比较级 + than any other = 最高级；注意 biggest 双写 g。",
+      "tags": [
+        "error_kind:adjective",
+        "superlative"
+      ]
+    },
+    {
+      "id": "IT-AJ-18",
+      "point_id": "G-ADJECTIVE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用比较级改写句子。",
+      "payload": {
+        "source": "He is the tallest in his class.",
+        "instruction": "改成 taller than any other",
+        "answers": [
+          "He is taller than any other student in his class."
+        ]
+      },
+      "explanation": "最高级可换成“比较级 + than any other + 单数名词”。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-19",
+      "point_id": "G-ADJECTIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入正确的形式。",
+      "payload": {
+        "template": "The more you practise, the {{b1}} you will become.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "better",
+            "cue": "good 的比较级"
+          }
+        ]
+      },
+      "explanation": "the + 比较级, the + 比较级；good 的比较级是 better。",
+      "tags": [
+        "error_kind:adjective",
+        "the_more"
+      ]
+    },
+    {
+      "id": "IT-AJ-20",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的表达。",
+      "payload": {
+        "sentence": "I have ___ to tell you.",
+        "options": [
+          {
+            "id": "a",
+            "text": "important something"
+          },
+          {
+            "id": "b",
+            "text": "something important"
+          },
+          {
+            "id": "c",
+            "text": "some important thing"
+          },
+          {
+            "id": "d",
+            "text": "important anything"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "修饰 something / anything / nothing 的形容词要后置。",
+      "tags": [
+        "error_kind:adjective",
+        "postpositive"
+      ]
+    },
+    {
+      "id": "IT-AJ-21",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "There is nothing ___ with the machine.",
+        "options": [
+          {
+            "id": "a",
+            "text": "wrong"
+          },
+          {
+            "id": "b",
+            "text": "wrongly"
+          },
+          {
+            "id": "c",
+            "text": "wrongly wrong"
+          },
+          {
+            "id": "d",
+            "text": "more wrong"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "nothing wrong：形容词后置，wrong 本身就是形容词。",
+      "tags": [
+        "error_kind:adjective",
+        "postpositive"
+      ]
+    },
+    {
+      "id": "IT-AJ-22",
+      "point_id": "G-ADJECTIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "这本书比那本有趣得多。",
+        "answers": [
+          "This book is much more interesting than that one."
+        ],
+        "required_tokens": [
+          "much more interesting",
+          "than"
+        ],
+        "forbid_tokens": [
+          "very more"
+        ]
+      },
+      "explanation": "多音节用 more interesting，程度用 much 修饰。",
+      "tags": [
+        "error_kind:adjective",
+        "degree"
+      ]
+    },
+    {
+      "id": "IT-AJ-23",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is ___ of the two sisters.",
+        "options": [
+          {
+            "id": "a",
+            "text": "taller"
+          },
+          {
+            "id": "b",
+            "text": "the taller"
+          },
+          {
+            "id": "c",
+            "text": "more tall"
+          },
+          {
+            "id": "d",
+            "text": "the tallest"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "两者相比用比较级，且要加 the 特指那一个。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-24",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处比较范围错误，改正它。",
+      "payload": {
+        "sentence": "Beijing is bigger than any city in China.",
+        "error_span": [
+          23,
+          31
+        ],
+        "correct": "any other city"
+      },
+      "explanation": "同范围内比较要加 other，否则把自己也比进去了。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    },
+    {
+      "id": "IT-AJ-25",
+      "point_id": "G-ADJECTIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他比我高得多。",
+        "answers": [
+          "He is much taller than I am.",
+          "He is much taller than me."
+        ],
+        "required_tokens": [
+          "much taller",
+          "than"
+        ],
+        "forbid_tokens": [
+          "very taller"
+        ]
+      },
+      "explanation": "much 修饰比较级；口语 than me 也可。",
+      "tags": [
+        "error_kind:adjective",
+        "degree"
+      ]
+    },
+    {
+      "id": "IT-AJ-26",
+      "point_id": "G-ADJECTIVE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入一个词。",
+      "payload": {
+        "template": "This is {{b1}} most interesting book I have ever read.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "the",
+            "cue": "最高级前的冠词"
+          }
+        ]
+      },
+      "explanation": "最高级前加 the。",
+      "tags": [
+        "error_kind:adjective",
+        "superlative"
+      ]
+    },
+    {
+      "id": "IT-AJ-27",
+      "point_id": "G-ADJECTIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "It was ___ film that we all cried.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so moving"
+          },
+          {
+            "id": "b",
+            "text": "such a moving"
+          },
+          {
+            "id": "c",
+            "text": "so a moving"
+          },
+          {
+            "id": "d",
+            "text": "such moving"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "such + a/an + 形容词 + 名词 + that；so 后面直接跟形容词。",
+      "tags": [
+        "error_kind:adjective",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AJ-28",
+      "point_id": "G-ADJECTIVE",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处所有格遗漏，改正它。",
+      "payload": {
+        "sentence": "My hair is longer than my sister.",
+        "error_span": [
+          23,
+          32
+        ],
+        "correct": "my sister's"
+      },
+      "explanation": "比较对象要一致：我的头发和妹妹的头发比，不能和妹妹本人比。",
+      "tags": [
+        "error_kind:adjective",
+        "comparative"
+      ]
+    }
+  ]
+}

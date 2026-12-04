@@ -1,0 +1,1070 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ADVERB-LIVE",
+    "title": "副词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-adverb（chapter-08）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ADVERB",
+      "title": "Unit 13 副词",
+      "order": 13,
+      "point_ids": [
+        "G-ADVERB"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-ADVERB",
+      "code": "ADVERB-MANNER-DEGREE",
+      "title": "副词",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "初二—高一",
+      "category": "morphology",
+      "summary": "方式副词的位置与 well/hard/late 辨析、too/enough/so/such、修饰整句的副词。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "方式副词：修饰“怎么做”，位置有讲究",
+          "body_md": "方式副词多由形容词加 **-ly** 变成：quick → quickly、careful → carefully、happy → happily。\n\n**位置**\n- 动词后：She sings **beautifully**.\n- 有宾语时放**宾语后**：He speaks English **well**.（不是 ~~speaks well English~~）\n- 放句首或句末表示强调都可以：**Slowly** he opened the door.\n\n**几个必考的特殊形式**\n- good 是形容词，修饰动词要用 **well**：He plays football **well**.\n- **hard**（努力地）与 hardly（几乎不）意思相反：He works **hard**. / He **hardly** works.\n- **late**（晚）与 lately（最近）不同：He arrived **late**. / I haven't seen him **lately**.\n- fast、early、high、straight 形容词副词同形：He runs **fast**.",
+          "examples": [
+            {
+              "en": "She sings beautifully.",
+              "zh": "她唱得很好听。"
+            },
+            {
+              "en": "He speaks English well.",
+              "zh": "他英语说得好。"
+            },
+            {
+              "en": "He works hard but hardly talks.",
+              "zh": "他工作努力，但几乎不说话。"
+            }
+          ],
+          "pitfall": "不能用形容词代替副词（~~sings beautiful~~）；也不能把副词塞进动词和宾语中间。"
+        },
+        {
+          "title": "程度副词：too、enough、so、such 各管一段",
+          "body_md": "**1. very / quite / rather** 修饰形容词或副词，放在**前面**：very cold、quite good。\n\n**2. too** 表示“太……（以致不能）”：\n- The box is **too heavy** (for me) **to carry**.\n- too 后面跟形容词，**不能**跟名词。\n\n**3. enough** 修饰形容词 / 副词时要**后置**：\n- He is old **enough** to drive. ✔ / ~~enough old~~ ✘\n- 修饰名词时放前面：**enough money**。\n\n**4. so / such**\n- **so + 形容词 / 副词**：so heavy、so quickly\n- **such + a/an + 形容词 + 名词**：such a heavy box、such beautiful weather（不可数不加 a）\n- 结果状语：so … **that** / such … **that**\n\n**5. 修饰比较级**只能用 much / far / a lot / even / a little，不能用 very。",
+          "examples": [
+            {
+              "en": "The box is too heavy for me to carry.",
+              "zh": "这箱子太重了，我搬不动。"
+            },
+            {
+              "en": "He is old enough to drive.",
+              "zh": "他年龄够大，可以开车了。"
+            },
+            {
+              "en": "It was such a hot day that we stayed indoors.",
+              "zh": "那天太热了，我们都待在室内。"
+            }
+          ],
+          "pitfall": "enough 修饰形容词必须后置；such 后面有名词，so 后面只能是形容词或副词。"
+        },
+        {
+          "title": "修饰句子的副词：评注与连接",
+          "body_md": "有一类副词不修饰某个词，而是修饰**整句**，通常放**句首**并用逗号隔开：\n\n- **Luckily**, nobody was hurt.（评注：幸运的是）\n- **Frankly**, I don't agree.（坦白说）\n- **Unfortunately**, the train had left.\n\n另一类是**连接副词**，用来表明两句之间的逻辑：\n\n- **However**（然而）、**Therefore**（因此）、**Besides**（此外）、**Otherwise**（否则）\n- 位置：句首 + 逗号，或句中用逗号夹住。\n\n**关键区别**：however / therefore 是**副词**，不能像 but / so 那样直接连接两个句子。\n- 错：~~He was tired, however he kept working.~~\n- 对：He was tired. **However**, he kept working. / He was tired; **however**, he kept working.\n- 要保留一个逗号时，用连词：He was tired, **but** he kept working.",
+          "examples": [
+            {
+              "en": "Luckily, nobody was hurt.",
+              "zh": "幸运的是，没有人受伤。"
+            },
+            {
+              "en": "He was tired; however, he kept working.",
+              "zh": "他很累，但仍然继续工作。"
+            },
+            {
+              "en": "It rained hard; therefore, the match was put off.",
+              "zh": "雨下得很大，因此比赛推迟了。"
+            }
+          ],
+          "pitfall": "“逗号 + however + 句子”是最常见的中式写法；however 前必须是句号或分号，或者改用 but。"
+        }
+      ],
+      "level_ids": [
+        "L-AV-1",
+        "L-AV-2",
+        "L-AV-3",
+        "L-AV-4",
+        "L-AV-5"
+      ],
+      "legacy_id": "grammar-adverb",
+      "source_ref": "chapter-08",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-AV-1",
+      "point_id": "G-ADVERB",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：方式副词、程度副词、修饰句子的副词",
+      "item_ids": []
+    },
+    {
+      "id": "L-AV-2",
+      "point_id": "G-ADVERB",
+      "order": 2,
+      "kind": "drill",
+      "title": "方式副词与程度副词选择",
+      "item_ids": [
+        "IT-AV-01",
+        "IT-AV-02",
+        "IT-AV-03",
+        "IT-AV-04",
+        "IT-AV-05",
+        "IT-AV-06",
+        "IT-AV-07",
+        "IT-AV-08"
+      ]
+    },
+    {
+      "id": "L-AV-3",
+      "point_id": "G-ADVERB",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-AV-09",
+        "IT-AV-10",
+        "IT-AV-11",
+        "IT-AV-12",
+        "IT-AV-13",
+        "IT-AV-14",
+        "IT-AV-15",
+        "IT-AV-16"
+      ]
+    },
+    {
+      "id": "L-AV-4",
+      "point_id": "G-ADVERB",
+      "order": 4,
+      "kind": "apply",
+      "title": "so/such 与 too…to 互改、句首副词",
+      "item_ids": [
+        "IT-AV-17",
+        "IT-AV-18",
+        "IT-AV-19",
+        "IT-AV-20",
+        "IT-AV-21",
+        "IT-AV-22"
+      ]
+    },
+    {
+      "id": "L-AV-5",
+      "point_id": "G-ADVERB",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-AV-23",
+        "IT-AV-24",
+        "IT-AV-25",
+        "IT-AV-26",
+        "IT-AV-27",
+        "IT-AV-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-AV-2",
+          "L-AV-3",
+          "L-AV-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-AV-01",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She sings ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "beautiful"
+          },
+          {
+            "id": "b",
+            "text": "beautifully"
+          },
+          {
+            "id": "c",
+            "text": "beauty"
+          },
+          {
+            "id": "d",
+            "text": "beautify"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "修饰动词 sing 要用副词 beautifully。",
+      "tags": [
+        "error_kind:adverb",
+        "manner"
+      ]
+    },
+    {
+      "id": "IT-AV-02",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He speaks English ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "good"
+          },
+          {
+            "id": "b",
+            "text": "well"
+          },
+          {
+            "id": "c",
+            "text": "nice"
+          },
+          {
+            "id": "d",
+            "text": "fine"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "good 是形容词，修饰动词要用 well。",
+      "tags": [
+        "error_kind:adverb",
+        "well_good"
+      ]
+    },
+    {
+      "id": "IT-AV-03",
+      "point_id": "G-ADVERB",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入副词（与 hard 同形）。",
+      "payload": {
+        "template": "He works {{b1}} every day.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "hard",
+            "cue": "努力地"
+          }
+        ]
+      },
+      "explanation": "hard 本身就是副词；hardly 意为“几乎不”。",
+      "tags": [
+        "error_kind:adverb",
+        "hard_hardly"
+      ]
+    },
+    {
+      "id": "IT-AV-04",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The train arrived five minutes ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "lately"
+          },
+          {
+            "id": "b",
+            "text": "late"
+          },
+          {
+            "id": "c",
+            "text": "later"
+          },
+          {
+            "id": "d",
+            "text": "latest"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "late 是“晚”，lately 是“最近”。",
+      "tags": [
+        "error_kind:adverb",
+        "late_lately"
+      ]
+    },
+    {
+      "id": "IT-AV-05",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The box is ___ heavy for me to carry.",
+        "options": [
+          {
+            "id": "a",
+            "text": "too"
+          },
+          {
+            "id": "b",
+            "text": "very"
+          },
+          {
+            "id": "c",
+            "text": "enough"
+          },
+          {
+            "id": "d",
+            "text": "such"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "too + 形容词 + to do，表示“太……以致不能”。",
+      "tags": [
+        "error_kind:adverb",
+        "too_to"
+      ]
+    },
+    {
+      "id": "IT-AV-06",
+      "point_id": "G-ADVERB",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "填入一个词，表示“足够”。",
+      "payload": {
+        "template": "He is old {{b1}} to drive a car.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "enough",
+            "cue": "后置"
+          }
+        ]
+      },
+      "explanation": "enough 修饰形容词要后置：old enough。",
+      "tags": [
+        "error_kind:adverb",
+        "enough"
+      ]
+    },
+    {
+      "id": "IT-AV-07",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is ___ a kind girl.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so"
+          },
+          {
+            "id": "b",
+            "text": "such"
+          },
+          {
+            "id": "c",
+            "text": "very"
+          },
+          {
+            "id": "d",
+            "text": "too"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "such + a + 形容词 + 名词；so 后面不能直接跟名词。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-08",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He runs ___ faster than me.",
+        "options": [
+          {
+            "id": "a",
+            "text": "very"
+          },
+          {
+            "id": "b",
+            "text": "much"
+          },
+          {
+            "id": "c",
+            "text": "too"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "修饰比较级用 much / far / a lot，不能用 very。",
+      "tags": [
+        "error_kind:adverb",
+        "degree_cmp"
+      ]
+    },
+    {
+      "id": "IT-AV-09",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "She sings beautiful.",
+        "error_span": [
+          10,
+          19
+        ],
+        "correct": "beautifully"
+      },
+      "explanation": "修饰动词 sing 要用副词。",
+      "tags": [
+        "error_kind:adverb",
+        "manner"
+      ]
+    },
+    {
+      "id": "IT-AV-10",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "He did good in the exam.",
+        "error_span": [
+          7,
+          11
+        ],
+        "correct": "well"
+      },
+      "explanation": "修饰动词 did 要用副词 well。",
+      "tags": [
+        "error_kind:adverb",
+        "well_good"
+      ]
+    },
+    {
+      "id": "IT-AV-11",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "The room is enough big for us.",
+        "error_span": [
+          12,
+          22
+        ],
+        "correct": "big enough"
+      },
+      "explanation": "enough 修饰形容词要后置。",
+      "tags": [
+        "error_kind:adverb",
+        "enough"
+      ]
+    },
+    {
+      "id": "IT-AV-12",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "I like very much this song.",
+        "error_span": [
+          2,
+          26
+        ],
+        "correct": "like this song very much"
+      },
+      "explanation": "有宾语时方式/程度副词放宾语之后。",
+      "tags": [
+        "error_kind:adverb",
+        "manner"
+      ]
+    },
+    {
+      "id": "IT-AV-13",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处连词/副词误用，改正它。",
+      "payload": {
+        "sentence": "However he was tired, he kept working.",
+        "error_span": [
+          0,
+          7
+        ],
+        "correct": "Although"
+      },
+      "explanation": "引导让步从句要用连词 Although；However 是副词，不能引导从句。",
+      "tags": [
+        "error_kind:adverb",
+        "sentence_adv"
+      ]
+    },
+    {
+      "id": "IT-AV-14",
+      "point_id": "G-ADVERB",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "runs"
+          },
+          {
+            "id": "t2",
+            "text": "He"
+          },
+          {
+            "id": "t3",
+            "text": "very"
+          },
+          {
+            "id": "t4",
+            "text": "fast"
+          },
+          {
+            "id": "t5",
+            "text": "fastly"
+          },
+          {
+            "id": "t6",
+            "text": "much"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4"
+          ]
+        ],
+        "zh": "他跑得非常快。"
+      },
+      "explanation": "fast 形容词副词同形，没有 fastly。",
+      "tags": [
+        "error_kind:adverb",
+        "manner"
+      ]
+    },
+    {
+      "id": "IT-AV-15",
+      "point_id": "G-ADVERB",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "speaks"
+          },
+          {
+            "id": "t2",
+            "text": "She"
+          },
+          {
+            "id": "t3",
+            "text": "English"
+          },
+          {
+            "id": "t4",
+            "text": "very"
+          },
+          {
+            "id": "t5",
+            "text": "well"
+          },
+          {
+            "id": "t6",
+            "text": "good"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t3",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "她英语说得很好。"
+      },
+      "explanation": "副词放宾语 English 之后；good 是形容词。",
+      "tags": [
+        "error_kind:adverb",
+        "well_good"
+      ]
+    },
+    {
+      "id": "IT-AV-16",
+      "point_id": "G-ADVERB",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "The"
+          },
+          {
+            "id": "t2",
+            "text": "box"
+          },
+          {
+            "id": "t3",
+            "text": "is"
+          },
+          {
+            "id": "t4",
+            "text": "too"
+          },
+          {
+            "id": "t5",
+            "text": "heavy"
+          },
+          {
+            "id": "t6",
+            "text": "for"
+          },
+          {
+            "id": "t7",
+            "text": "me"
+          },
+          {
+            "id": "t8",
+            "text": "to"
+          },
+          {
+            "id": "t9",
+            "text": "carry"
+          },
+          {
+            "id": "t10",
+            "text": "it"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8",
+            "t9"
+          ]
+        ],
+        "zh": "这箱子太重了，我搬不动。"
+      },
+      "explanation": "too + 形容词 + for sb + to do。",
+      "tags": [
+        "error_kind:adverb",
+        "too_to"
+      ]
+    },
+    {
+      "id": "IT-AV-17",
+      "point_id": "G-ADVERB",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 such 改写句子。",
+      "payload": {
+        "source": "He is a very clever boy.",
+        "instruction": "改成 such + a + 形容词 + 名词",
+        "answers": [
+          "He is such a clever boy."
+        ]
+      },
+      "explanation": "very 不能直接换成 such，必须调整成 such a clever boy。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-18",
+      "point_id": "G-ADVERB",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用 too…to 改写句子。",
+      "payload": {
+        "source": "The box is so heavy that I can't carry it.",
+        "instruction": "改成 too…to 结构",
+        "answers": [
+          "The box is too heavy for me to carry.",
+          "The box is too heavy for me to carry it."
+        ]
+      },
+      "explanation": "so…that 与 too…to 可以互换：too heavy for me to carry。",
+      "tags": [
+        "error_kind:adverb",
+        "too_to"
+      ]
+    },
+    {
+      "id": "IT-AV-19",
+      "point_id": "G-ADVERB",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "填入一个词。",
+      "payload": {
+        "template": "He was {{b1}} tired that he fell asleep at once.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "so",
+            "cue": "so + 形容词 + that"
+          }
+        ]
+      },
+      "explanation": "so + 形容词 + that 引导结果状语从句。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-20",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ , nobody was hurt in the accident.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lucky"
+          },
+          {
+            "id": "b",
+            "text": "Luckily"
+          },
+          {
+            "id": "c",
+            "text": "Luck"
+          },
+          {
+            "id": "d",
+            "text": "Unlucky"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "修饰整句用副词 Luckily，放句首加逗号。",
+      "tags": [
+        "error_kind:adverb",
+        "sentence_adv"
+      ]
+    },
+    {
+      "id": "IT-AV-21",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He studied hard; ___ , he passed the exam.",
+        "options": [
+          {
+            "id": "a",
+            "text": "because"
+          },
+          {
+            "id": "b",
+            "text": "although"
+          },
+          {
+            "id": "c",
+            "text": "therefore"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "分号后用连接副词 therefore；so 是连词，不能跟在分号后。",
+      "tags": [
+        "error_kind:adverb",
+        "sentence_adv"
+      ]
+    },
+    {
+      "id": "IT-AV-22",
+      "point_id": "G-ADVERB",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他英语说得比她好。",
+        "answers": [
+          "He speaks English better than she does."
+        ],
+        "required_tokens": [
+          "better than"
+        ],
+        "forbid_tokens": [
+          "good than"
+        ]
+      },
+      "explanation": "修饰动词用 well，比较级 better + than。",
+      "tags": [
+        "error_kind:adverb",
+        "well_good"
+      ]
+    },
+    {
+      "id": "IT-AV-23",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The film was ___ that we all cried.",
+        "options": [
+          {
+            "id": "a",
+            "text": "so moving"
+          },
+          {
+            "id": "b",
+            "text": "such moving"
+          },
+          {
+            "id": "c",
+            "text": "so a moving"
+          },
+          {
+            "id": "d",
+            "text": "very moving"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "so + 形容词 + that；such 后面要有名词。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-24",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处冠词多余，改正它。",
+      "payload": {
+        "sentence": "We had such a beautiful weather yesterday.",
+        "error_span": [
+          7,
+          31
+        ],
+        "correct": "such beautiful weather"
+      },
+      "explanation": "weather 不可数，such 后面不加 a。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-25",
+      "point_id": "G-ADVERB",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文。",
+      "payload": {
+        "zh": "他跑得比我快得多。",
+        "answers": [
+          "He runs much faster than I do.",
+          "He runs much faster than me."
+        ],
+        "required_tokens": [
+          "much faster",
+          "than"
+        ],
+        "forbid_tokens": [
+          "very faster"
+        ]
+      },
+      "explanation": "much 修饰比较级；faster 修饰动词 runs。",
+      "tags": [
+        "error_kind:adverb",
+        "degree_cmp"
+      ]
+    },
+    {
+      "id": "IT-AV-26",
+      "point_id": "G-ADVERB",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "填入一个词。",
+      "payload": {
+        "template": "It was {{b1}} a hot day that we stayed indoors.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "such",
+            "cue": "such + a + 形容词 + 名词"
+          }
+        ]
+      },
+      "explanation": "有名词 day，用 such a hot day。",
+      "tags": [
+        "error_kind:adverb",
+        "so_such"
+      ]
+    },
+    {
+      "id": "IT-AV-27",
+      "point_id": "G-ADVERB",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He is ___ tired to walk any further.",
+        "options": [
+          {
+            "id": "a",
+            "text": "too"
+          },
+          {
+            "id": "b",
+            "text": "enough"
+          },
+          {
+            "id": "c",
+            "text": "very"
+          },
+          {
+            "id": "d",
+            "text": "so"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "too tired to walk：太累走不动了。",
+      "tags": [
+        "error_kind:adverb",
+        "too_to"
+      ]
+    },
+    {
+      "id": "IT-AV-28",
+      "point_id": "G-ADVERB",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处词义错误，改正它。",
+      "payload": {
+        "sentence": "He arrived lately for the meeting.",
+        "error_span": [
+          11,
+          17
+        ],
+        "correct": "late"
+      },
+      "explanation": "late 是“迟到地”，lately 是“最近”。",
+      "tags": [
+        "error_kind:adverb",
+        "late_lately"
+      ]
+    }
+  ]
+}
