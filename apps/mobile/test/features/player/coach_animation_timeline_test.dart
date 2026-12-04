@@ -31,20 +31,21 @@ void main() {
     );
   });
 
-  test('estimated mouth cues use stable closed/open beats only', () {
+  test('estimated mouth cues include wide beats for readable jaw drop', () {
     final CoachAnimationTimeline timeline = CoachAnimationTimeline.estimate(
-      'Move!',
-      const Duration(seconds: 1),
+      'Congratulations everyone',
+      const Duration(seconds: 2),
     );
     expect(timeline.cues, isNotEmpty);
     expect(
-      timeline.cues.every(
-        (CoachMouthCue cue) =>
-            cue.shape == CoachViseme.closed || cue.shape == CoachViseme.open,
-      ),
+      timeline.cues.any((CoachMouthCue cue) => cue.shape == CoachViseme.wide),
       isTrue,
     );
-    expect(timeline.cues.last.endMs, 1000);
+    expect(
+      timeline.cues.any((CoachMouthCue cue) => cue.shape == CoachViseme.closed),
+      isTrue,
+    );
+    expect(timeline.cues.last.endMs, 2000);
     final CoachAnimationTimeline short = CoachAnimationTimeline.estimate(
       '',
       Duration.zero,

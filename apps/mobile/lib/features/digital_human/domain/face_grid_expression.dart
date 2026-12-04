@@ -25,8 +25,8 @@ FaceExpression faceExpressionFor(CoachMotion motion) {
     case CoachMotion.thinking:
       return FaceExpression.think;
     case CoachMotion.speaking:
-      // Teaching talk uses the demo face so learners see an active expression,
-      // not a frozen neutral still with only mouth ticks.
+      // Default teaching talk. Prefer [speakingFaceHint] / expressionOverride
+      // for question / praise / aha lines so the face is not stuck on demo.
       return FaceExpression.demo;
     case CoachMotion.encouraging:
       return FaceExpression.empathy;
@@ -35,17 +35,52 @@ FaceExpression faceExpressionFor(CoachMotion motion) {
   }
 }
 
-/// 口型五态压到三档。rounded 归 1 档，teeth 归 2 档。
+/// Deterministic expression cue from the TTS line (no LLM).
+///
+/// Returns null to keep [faceExpressionFor] (usually `demo` while speaking).
+FaceExpression? speakingFaceHint(String text) {
+  final String t = text.trim();
+  if (t.isEmpty) return null;
+  if (RegExp(
+    r'(太棒|做得好|非常好|恭喜|Great job|Well done|Excellent|Congratulations|Nice work)',
+    caseSensitive: false,
+  ).hasMatch(t)) {
+    return FaceExpression.praise;
+  }
+  if (RegExp(
+    r'(再试|没关系|差一点|Almost|Try again|One more|Keep going)',
+    caseSensitive: false,
+  ).hasMatch(t)) {
+    return FaceExpression.empathy;
+  }
+  if (RegExp(
+    r'(所以|规律|记住|关键是|窍门|Remember|The rule|So when)',
+    caseSensitive: false,
+  ).hasMatch(t)) {
+    return FaceExpression.aha;
+  }
+  if (RegExp(r'[?？]\s*$').hasMatch(t) ||
+      RegExp(r'(吗|呢)\s*[。.!！]?\s*$').hasMatch(t) ||
+      RegExp(r'^(what|why|how|when|where|who|which|can you|do you)\b',
+              caseSensitive: false)
+          .hasMatch(t)) {
+    return FaceExpression.expect;
+  }
+  return null;
+}
+
+/// 口型五态压到三档。
+///
+/// `open` 直接上 2 档：当前 mouth1 资产张口幅度很小，若把常规音节压在 1 档，
+/// 观感会像"几乎没张嘴"。`rounded` 留在 1 档做收束/轻开，保留三档节奏。
 int faceMouthLevel(CoachViseme viseme) {
   switch (viseme) {
     case CoachViseme.closed:
       return 0;
-    case CoachViseme.open:
-      return 1;
     case CoachViseme.rounded:
       return 1;
+    case CoachViseme.open:
     case CoachViseme.wide:
-      return 2;
     case CoachViseme.teeth:
       return 2;
   }

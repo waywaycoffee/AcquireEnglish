@@ -276,6 +276,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   /// 对错反馈状态机：由评分/纠错/复述推出的一次性表情。
   FaceExpression? _coachReaction;
   Timer? _coachReactionTimer;
+  /// TTS 文案意图表情（提问/赞许/规律），避免说话全程只有 demo。
+  FaceExpression? _speechFaceHint;
   int _cleanTurnStreak = 0;
   bool _lastTurnHadCorrections = false;
 
@@ -683,7 +685,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _mouthRebased = false;
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
-    setState(() => _coachMouth = CoachViseme.open);
+    final FaceExpression? hint =
+        _coachReaction == null ? speakingFaceHint(speak) : null;
+    setState(() {
+      _coachMouth = CoachViseme.open;
+      _speechFaceHint = hint;
+    });
     // 80ms 一拍：音节内部的短闭口（约 100ms）至少要跨过一拍才看得见。
     _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
@@ -741,11 +748,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _mouthRebased = false;
     if (!mounted) {
       _coachMouth = CoachViseme.closed;
+      _speechFaceHint = null;
       return;
     }
-    if (_coachMouth != CoachViseme.closed) {
-      setState(() => _coachMouth = CoachViseme.closed);
-    }
+    setState(() {
+      _coachMouth = CoachViseme.closed;
+      _speechFaceHint = null;
+    });
   }
 
   Future<void> _restoreHistoryAndStart() async {
@@ -4250,7 +4259,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           // Show atlas as soon as the oral stage opens (not only after start).
           spriteAsset: useCartoonLips ? persona.motionAtlasPath : null,
           encouraging: _coachEncouraging,
-          expressionOverride: _coachReaction,
+          expressionOverride: _coachReaction ?? _speechFaceHint,
           thinking: avatarThinking,
           displayName: persona.displayName,
           liveVideo: liveVideo,

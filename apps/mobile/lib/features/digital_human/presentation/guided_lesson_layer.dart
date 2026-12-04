@@ -160,6 +160,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   FaceExpression? _reactionFace;
   Timer? _reactionFaceTimer;
 
+  /// TTS 文案意图表情（提问→expect、规律→aha…），讲解时别只剩 demo。
+  FaceExpression? _speechFaceHint;
+
   @override
   void initState() {
     super.initState();
@@ -264,7 +267,12 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthClockStart = null;
     _mouthTicker?.cancel();
     _mouthStartFallback?.cancel();
-    setState(() => _coachMouth = CoachViseme.open);
+    final FaceExpression? hint =
+        _reactionFace == null ? speakingFaceHint(speak) : null;
+    setState(() {
+      _coachMouth = CoachViseme.open;
+      _speechFaceHint = hint;
+    });
     // Device TTS may never emit duration — start estimated beats shortly.
     _mouthStartFallback = Timer(const Duration(milliseconds: 280), () {
       if (!mounted || !_mouthAwaitingAudio) return;
@@ -353,11 +361,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthAwaitingAudio = false;
     if (!mounted) {
       _coachMouth = CoachViseme.closed;
+      _speechFaceHint = null;
       return;
     }
-    if (_coachMouth != CoachViseme.closed) {
-      setState(() => _coachMouth = CoachViseme.closed);
-    }
+    setState(() {
+      _coachMouth = CoachViseme.closed;
+      _speechFaceHint = null;
+    });
   }
 
   Future<void> _abortSpeech() async {
@@ -1116,6 +1126,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       passed: passed,
     );
     _playScoreReaction(passed: passed || score >= 70);
+    // 先钉表情，再播反馈 TTS：弹窗盖住主脸时嘴里仍在动，关窗后表情已在脸上。
+    _flashReaction(passed: passed, score: score);
     setState(() {
       _state = DhGuideState.feedback;
       _lastScoreLabel = line;
@@ -1135,7 +1147,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       reactionMotion: reaction,
     );
     if (!mounted) return;
-    // 弹窗期间主头像被遮罩压暗，关掉之后再演一遍对错表情。
+    // 关窗后再续一次，确保学员看见主头像上的对错表情。
     _flashReaction(passed: passed, score: score);
     await _abortSpeech();
     await _advance(score: score, passed: passed);
@@ -2160,8 +2172,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final CompanionDhFace face = CompanionDhFace(
       persona: persona,
       motion: stageMotion,
-      expressionOverride: _reactionFace,
-      viseme: reaction != null ? CoachViseme.closed : mouth,
+      // 对错反应优先；否则用讲解文案意图（提问/赞许/规律），避免全程 demo。
+      expressionOverride: _reactionFace ?? _speechFaceHint,
+      // 反馈 TTS 也要张嘴；以前 reaction!=null 时强制闭口，看起来像冻住。
+      viseme: mouth,
       cartoonEnabled: useCartoonLips,
       // 大尺寸下保留呼吸/眨眼/表情，表情仍用 220ms 交叉淡入而不是硬切
       // （硬切在格与格之间就是"整张脸跳一下"）；mid 帧在这个尺寸仍会
@@ -2170,6 +2184,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       blinkEnabled: true,
       frameCrossfade: true,
       useMidFrames: false,
+      motionScale: 1.15,
     );
     final Widget stage = CompanionCircularStage(
       diameter: stageDiameter,

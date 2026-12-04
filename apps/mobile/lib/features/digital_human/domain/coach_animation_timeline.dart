@@ -134,12 +134,17 @@ class CoachAnimationTimeline {
       final _SpeechWord word = words[w];
       for (int s = 0; s < word.syllables; s++) {
         final CoachViseme shape;
-        if (s == 0 && word.syllables >= 3) {
+        // Hit wide often: level-2 mouth frames are the only ones with a
+        // readable jaw drop on current assets. Reserve rounded for endings.
+        if (s == 0 && word.syllables >= 2) {
           shape = CoachViseme.wide;
-        } else if (s == word.syllables - 1 && word.syllables >= 3) {
+        } else if (s == word.syllables - 1 && word.syllables >= 2) {
           shape = CoachViseme.rounded;
+        } else if (word.syllables == 1) {
+          // Single-syllable (incl. most CJK beats): alternate open/wide.
+          shape = (w + s).isEven ? CoachViseme.wide : CoachViseme.open;
         } else {
-          shape = CoachViseme.open;
+          shape = s.isEven ? CoachViseme.wide : CoachViseme.open;
         }
         specs.add(
           _CueSpec(

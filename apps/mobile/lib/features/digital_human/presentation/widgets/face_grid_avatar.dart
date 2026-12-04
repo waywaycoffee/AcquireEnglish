@@ -113,7 +113,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   static const Duration _instant = Duration.zero;
 
   /// 档位最短停留，低于它有概率连续两帧互相覆盖，读成抖动。
-  static const Duration _mouthMinHold = Duration(milliseconds: 100);
+  /// 略低于一拍音节，避免短 wide cue 被吞掉后整句只停在半开。
+  static const Duration _mouthMinHold = Duration(milliseconds: 70);
 
   Random _random = Random();
   Timer? _nextBlinkTimer;
@@ -203,8 +204,12 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         _scheduleNextBlink();
       }
     }
-    if (oldWidget.motion != widget.motion || oldWidget.viseme != widget.viseme) {
-      _applyMotionState();
+    if (oldWidget.motion != widget.motion ||
+        oldWidget.viseme != widget.viseme ||
+        oldWidget.expressionOverride != widget.expressionOverride) {
+      _applyMotionState(
+        force: oldWidget.expressionOverride != widget.expressionOverride,
+      );
     }
   }
 
@@ -293,7 +298,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   static const Duration _pauseNeutralDelay = Duration(milliseconds: 420);
 
   void _applyMotionState({bool force = false}) {
-    final FaceExpression nextExpr = faceExpressionFor(widget.motion);
+    final FaceExpression nextExpr =
+        widget.expressionOverride ?? faceExpressionFor(widget.motion);
     final int nextLevel = faceMouthLevel(widget.viseme).clamp(
       0,
       nextExpr.maxMouthLevel,
@@ -357,9 +363,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
         if (!mounted || pending == null) {
           return;
         }
+        final FaceExpression hold =
+            widget.expressionOverride ?? faceExpressionFor(widget.motion);
         final int now = faceMouthLevel(widget.viseme).clamp(
           0,
-          faceExpressionFor(widget.motion).maxMouthLevel,
+          hold.maxMouthLevel,
         );
         _commitMouth(now);
       });
