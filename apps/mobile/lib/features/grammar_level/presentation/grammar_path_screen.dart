@@ -6,45 +6,144 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../grammar/presentation/grammar_theme.dart';
+import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
+import 'widgets/grammar_point_knowledge.dart';
 import '../data/grammar_level_models.dart';
 import '../data/grammar_level_api.dart';
-import 'widgets/star_row.dart';
 
-/// `/grammar/path` — 蛇形闯关路径。
-///
-/// 结构照多邻国：单元横幅 → 左右摆动的圆点路径 → 下一个可玩的点浮起"开始"气泡。
-/// 数据仍是三层（grammar_point / level / item），所以一个圆点不是一个"关"，
-/// 而是"语法点"，点内 4 个小关（teach/drill/apply/boss）用小圆点表示。
-///
-/// 三个视觉要点：
-/// 1. 路径用 CustomPainter 画，圆点用 Positioned 叠在上面，位置由固定偏移序列算出；
-/// 2. 已通关的线段实心亮色，未解锁的线段走虚线；
-/// 3. 当前可玩的节点 1.0–1.06 呼吸缩放，并浮一个跳动的"开始"气泡。
+/// Main grammar destination: learning path with reference material in each node.
 class GrammarPathScreen extends ConsumerWidget {
   const GrammarPathScreen({super.key});
+
+  Future<void> _openPoint(
+    BuildContext context,
+    WidgetRef ref,
+    GrammarPointNode point,
+  ) async {
+    final String? levelId = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: GrammarTheme.bg,
+      builder: (BuildContext sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * .82,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            children: <Widget>[
+              Text(
+                point.title,
+                style: const TextStyle(
+                  color: GrammarTheme.textPrimary,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                point.summary,
+                style: const TextStyle(
+                  color: GrammarTheme.textSecondary,
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 16),
+              GrammarPointKnowledge(pointId: point.id),
+              const SizedBox(height: 20),
+              const Text(
+                '本节点关卡',
+                style: TextStyle(
+                  color: GrammarTheme.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final GrammarLevelNode level in point.levels)
+                ListTile(
+                  key: ValueKey<String>('grammar-stage-${level.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  enabled: !level.locked,
+                  leading: Icon(
+                    level.locked
+                        ? Icons.lock_outline
+                        : level.isTeach
+                        ? Icons.menu_book_rounded
+                        : level.isBoss
+                        ? Icons.emoji_events_rounded
+                        : Icons.play_circle_outline,
+                    color: level.locked
+                        ? GrammarTheme.textMuted
+                        : GrammarTheme.lime,
+                  ),
+                  title: Text(
+                    level.title,
+                    style: TextStyle(
+                      color: level.locked
+                          ? GrammarTheme.textMuted
+                          : GrammarTheme.textPrimary,
+                    ),
+                  ),
+                  subtitle: Text(
+                    level.locked
+                        ? '完成前面的关卡后解锁'
+                        : level.isTeach
+                        ? '先理解知识，再开始练习'
+                        : level.bestStars > 0
+                        ? '已获得 ${level.bestStars} 星 · 可再次挑战'
+                        : '开始挑战',
+                    style: const TextStyle(
+                      color: GrammarTheme.textMuted,
+                      fontSize: 12,
+                    ),
+                  ),
+                  onTap: level.locked
+                      ? null
+                      : () => Navigator.pop(sheetContext, level.id),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (levelId == null || !context.mounted) return;
+    await context.push('/grammar/level/$levelId');
+    if (context.mounted) ref.invalidate(grammarPathProvider);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<GrammarPath> path = ref.watch(grammarPathProvider);
     final GrammarPath? data = path.value;
-    final int stars = data == null
-        ? 0
-        : data.allPoints.fold<int>(0, (int s, GrammarPointNode p) => s + p.stars);
-
-    return Scaffold(
+    final int stars =
+        data?.allPoints.fold<int>(
+          0,
+          (int s, GrammarPointNode p) => s + p.stars,
+        ) ??
+        0;
+    return PadScaffold(
+      currentDestination: AppNavDestination.grammar,
+      showContinueLearning: false,
       backgroundColor: GrammarTheme.bg,
-      appBar: AppBar(
-        backgroundColor: GrammarTheme.bg,
-        foregroundColor: GrammarTheme.textPrimary,
-        elevation: 0,
-        title: const Text('语法闯关',
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+      topBar: PadTopBar(
+        title: '语法闯关',
+        description: '学一点 · 练一关 · 点亮学习路径',
         actions: <Widget>[
           _TopPill(
-              icon: Icons.star_rounded,
-              value: '$stars',
-              color: GrammarTheme.lime),
-          const SizedBox(width: 14),
+            icon: Icons.star_rounded,
+            value: '$stars',
+            color: GrammarTheme.lime,
+          ),
+          IconButton(
+            tooltip: '情景练习',
+            onPressed: () => context.push('/grammar/scenes'),
+            icon: const Icon(
+              Icons.travel_explore_rounded,
+              color: GrammarTheme.limeMuted,
+            ),
+          ),
         ],
       ),
       body: path.when(
@@ -53,14 +152,14 @@ class GrammarPathScreen extends ConsumerWidget {
           message: '$e',
           onRetry: () => ref.invalidate(grammarPathProvider),
         ),
-        data: (GrammarPath data) => _PathBody(
-          data: data,
-          onOpen: (GrammarPointNode point) async {
-            final GrammarLevelNode? lv = point.nextLevel;
-            if (lv == null) return;
-            await context.push('/grammar/level/${lv.id}');
-            if (context.mounted) ref.invalidate(grammarPathProvider);
+        data: (GrammarPath data) => RefreshIndicator(
+          onRefresh: () async {
+            await ref.refresh(grammarPathProvider.future);
           },
+          child: _PathBody(
+            data: data,
+            onOpen: (GrammarPointNode point) => _openPoint(context, ref, point),
+          ),
         ),
       ),
     );
@@ -69,34 +168,66 @@ class GrammarPathScreen extends ConsumerWidget {
 
 class _PathBody extends StatelessWidget {
   const _PathBody({required this.data, required this.onOpen});
-
   final GrammarPath data;
   final void Function(GrammarPointNode point) onOpen;
-
   @override
-  Widget build(BuildContext context) {
-    int index = 0;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: 48),
-      child: Column(
-        children: <Widget>[
-          const _Legend(),
-          for (final GrammarUnit unit in data.units)
-            _UnitSection(
-              unit: unit,
-              unitNo: ++index,
-              totalUnits: data.units.length,
-              onOpen: onOpen,
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ListView.builder(
+    key: const PageStorageKey<String>('grammar-learning-path'),
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: const EdgeInsets.only(bottom: 64),
+    itemCount: data.units.length + 1,
+    itemBuilder: (BuildContext context, int index) {
+      if (index == 0)
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                '${data.allPoints.length} 个知识点 · ${data.allPoints.fold<int>(0, (int count, GrammarPointNode p) => count + p.levels.length)} 关',
+                style: const TextStyle(
+                  color: GrammarTheme.textSecondary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                '点击节点，先看知识讲解，再逐关练习。',
+                style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
+              ),
+              if (data.nextPoint case final GrammarPointNode next)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      style: GrammarTheme.primaryButton,
+                      onPressed: () => onOpen(next),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text('继续学习 · ${next.title}'),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      return _UnitSection(
+        unit: data.units[index - 1],
+        unitNo: index,
+        totalUnits: data.units.length,
+        currentPointId: data.nextPoint?.id,
+        onOpen: onOpen,
+      );
+    },
+  );
 }
 
 class _TopPill extends StatelessWidget {
-  const _TopPill(
-      {required this.icon, required this.value, required this.color});
+  const _TopPill({
+    required this.icon,
+    required this.value,
+    required this.color,
+  });
 
   final IconData icon;
   final String value;
@@ -116,27 +247,13 @@ class _TopPill extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 15, color: color),
           const SizedBox(width: 4),
-          Text(value,
-              style: TextStyle(
-                  color: color, fontSize: 13, fontWeight: FontWeight.w800)),
-        ],
-      ),
-    );
-  }
-}
-
-class _Legend extends StatelessWidget {
-  const _Legend();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(20, 4, 20, 2),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text('沿着路径一步步解锁，攒星点亮整条线',
-                style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+          Text(
+            value,
+            style: TextStyle(
+              color: color,
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ],
       ),
@@ -150,6 +267,7 @@ class _UnitSection extends StatelessWidget {
     required this.unitNo,
     required this.totalUnits,
     required this.onOpen,
+    required this.currentPointId,
   });
 
   static const double nodeSize = 62.0;
@@ -159,6 +277,7 @@ class _UnitSection extends StatelessWidget {
   final GrammarUnit unit;
   final int unitNo;
   final int totalUnits;
+  final String? currentPointId;
   final void Function(GrammarPointNode point) onOpen;
 
   @override
@@ -177,21 +296,21 @@ class _UnitSection extends StatelessWidget {
         if (points.isEmpty)
           const Padding(
             padding: EdgeInsets.all(20),
-            child: Text('本单元题目待填充',
-                style:
-                    TextStyle(color: GrammarTheme.textMuted, fontSize: 12)),
+            child: Text(
+              '本单元题目待填充',
+              style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
+            ),
           )
         else
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints box) {
               return SizedBox(
-                height: topPad +
-                    rowHeight * (points.length - 1) +
-                    nodeSize +
-                    44,
+                height:
+                    topPad + rowHeight * (points.length - 1) + nodeSize + 44,
                 child: _PathCanvas(
                   width: box.maxWidth,
                   points: points,
+                  currentPointId: currentPointId,
                   onOpen: onOpen,
                 ),
               );
@@ -208,11 +327,13 @@ class _PathCanvas extends StatefulWidget {
   const _PathCanvas({
     required this.width,
     required this.points,
+    required this.currentPointId,
     required this.onOpen,
   });
 
   final double width;
   final List<GrammarPointNode> points;
+  final String? currentPointId;
   final void Function(GrammarPointNode point) onOpen;
 
   @override
@@ -242,8 +363,10 @@ class _PathCanvasState extends State<_PathCanvas>
     const double nodeSize = _UnitSection.nodeSize;
     const double rowHeight = _UnitSection.rowHeight;
     const double topPad = _UnitSection.topPad;
-    final double amplitude =
-        math.max(22.0, math.min(46.0, widget.width * 0.13));
+    final double amplitude = math.max(
+      22.0,
+      math.min(46.0, widget.width * 0.13),
+    );
 
     final List<Offset> centers = <Offset>[
       for (int i = 0; i < widget.points.length; i++)
@@ -252,11 +375,9 @@ class _PathCanvasState extends State<_PathCanvas>
           topPad + rowHeight * i + nodeSize / 2,
         ),
     ];
-    final int activeIndex = widget.points.indexWhere(
-        (GrammarPointNode p) => !p.locked && !p.mastered);
-    final int currentIndex = activeIndex < 0
-        ? widget.points.indexWhere((GrammarPointNode p) => !p.locked)
-        : activeIndex;
+    final int currentIndex = widget.points.indexWhere(
+      (GrammarPointNode p) => p.id == widget.currentPointId,
+    );
 
     return AnimatedBuilder(
       animation: _pulse,
@@ -280,13 +401,12 @@ class _PathCanvasState extends State<_PathCanvas>
                 left: centers[i].dx - 48,
                 top: centers[i].dy - nodeSize / 2,
                 child: _PathNode(
+                  key: ValueKey<String>('grammar-point-${widget.points[i].id}'),
                   point: widget.points[i],
                   size: nodeSize,
                   pulsing: i == currentIndex,
                   pulse: t,
-                  onTap: widget.points[i].locked
-                      ? null
-                      : () => widget.onOpen(widget.points[i]),
+                  onTap: () => widget.onOpen(widget.points[i]),
                 ),
               ),
             if (currentIndex >= 0)
@@ -323,22 +443,27 @@ class _StartBubble extends StatelessWidget {
                 color: GrammarTheme.lime,
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: const <BoxShadow>[
-                  BoxShadow(color: Color(0x338CFF00), blurRadius: 10)
+                  BoxShadow(color: Color(0x338CFF00), blurRadius: 10),
                 ],
               ),
-              child: const Text('开始',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Color(0xFF10130A),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800)),
+              child: const Text(
+                '开始',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFF10130A),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
             ),
             const SizedBox(height: 3),
             Container(
               width: 5,
               height: 5,
               decoration: const BoxDecoration(
-                  color: GrammarTheme.lime, shape: BoxShape.circle),
+                color: GrammarTheme.lime,
+                shape: BoxShape.circle,
+              ),
             ),
           ],
         ),
@@ -349,6 +474,7 @@ class _StartBubble extends StatelessWidget {
 
 class _PathNode extends StatelessWidget {
   const _PathNode({
+    super.key,
     required this.point,
     required this.size,
     required this.pulsing,
@@ -412,13 +538,15 @@ class _PathNode extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: Icon(icon,
-                        size: 26,
-                        color: locked
-                            ? const Color(0xFF6B7385)
-                            : (mastered
+                    child: Icon(
+                      icon,
+                      size: 26,
+                      color: locked
+                          ? const Color(0xFF6B7385)
+                          : (mastered
                                 ? const Color(0xFF10130A)
-                                : GrammarTheme.textPrimary)),
+                                : GrammarTheme.textPrimary),
+                    ),
                   ),
                 ),
               ),
@@ -431,8 +559,9 @@ class _PathNode extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color:
-                  locked ? const Color(0xFF7A8296) : GrammarTheme.textPrimary,
+              color: locked
+                  ? const Color(0xFF7A8296)
+                  : GrammarTheme.textPrimary,
               fontSize: 11.5,
               height: 1.15,
               fontWeight: FontWeight.w700,
@@ -441,16 +570,25 @@ class _PathNode extends StatelessWidget {
           if (!locked)
             Padding(
               padding: const EdgeInsets.only(top: 3),
-              child: StarRow(stars: point.stars, size: 9),
+              child: Text(
+                '${point.stars}/${point.maxStars} 星',
+                style: const TextStyle(
+                  color: GrammarTheme.textMuted,
+                  fontSize: 10,
+                ),
+              ),
             ),
           if (point.isExamKey && !locked)
             Padding(
               padding: const EdgeInsets.only(top: 2),
-              child: Text('考点',
-                  style: TextStyle(
-                      color: GrammarTheme.lime.withValues(alpha: 0.75),
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700)),
+              child: Text(
+                '考点',
+                style: TextStyle(
+                  color: GrammarTheme.lime.withValues(alpha: 0.75),
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
         ],
       ),
@@ -560,11 +698,14 @@ class _UnitBanner extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Center(
-              child: Text('$unitNo',
-                  style: const TextStyle(
-                      color: GrammarTheme.lime,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15)),
+              child: Text(
+                '$unitNo',
+                style: const TextStyle(
+                  color: GrammarTheme.lime,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -572,28 +713,37 @@ class _UnitBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text('单元 $unitNo / $totalUnits',
-                    style: const TextStyle(
-                        color: GrammarTheme.lime,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.4)),
+                Text(
+                  '单元 $unitNo / $totalUnits',
+                  style: const TextStyle(
+                    color: GrammarTheme.lime,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.4,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: GrammarTheme.textPrimary,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800)),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: GrammarTheme.textPrimary,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ],
             ),
           ),
-          Text('$mastered/$total',
-              style: const TextStyle(
-                  color: GrammarTheme.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700)),
+          Text(
+            '$mastered/$total',
+            style: const TextStyle(
+              color: GrammarTheme.textSecondary,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
       ),
     );
@@ -614,12 +764,17 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.cloud_off_rounded,
-                color: GrammarTheme.textMuted, size: 40),
+            const Icon(
+              Icons.cloud_off_rounded,
+              color: GrammarTheme.textMuted,
+              size: 40,
+            ),
             const SizedBox(height: 10),
-            Text(message,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: GrammarTheme.textSecondary)),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: GrammarTheme.textSecondary),
+            ),
             const SizedBox(height: 14),
             FilledButton(onPressed: onRetry, child: const Text('重试')),
           ],

@@ -145,8 +145,9 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       fit: StackFit.expand,
       children: <Widget>[
         scaffold,
-        const RepaintBoundary(child: EarGrindFloatingCd()),
-        const RepaintBoundary(child: CompanionDigitalHumanBall()),
+        // Both overlays return Positioned; keep them direct Stack children.
+        const EarGrindFloatingCd(),
+        const CompanionDigitalHumanBall(),
         if (tourActive) const FeatureTourOverlay(),
       ],
     );

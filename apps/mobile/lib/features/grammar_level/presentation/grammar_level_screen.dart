@@ -7,6 +7,7 @@ import '../data/grammar_level_api.dart';
 import '../data/grammar_level_models.dart';
 import 'widgets/agreement_hint.dart';
 import 'widgets/star_row.dart';
+import 'widgets/grammar_point_knowledge.dart';
 
 /// `/grammar/level/:id` — 单关作答。
 /// 讲解关直接翻卡；其余关一题一屏，交卷后由服务端算星，前端只负责呈现。
@@ -37,6 +38,16 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
         foregroundColor: GrammarTheme.textPrimary,
         title: Text(detail.value?.pointTitle ?? '语法关卡',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        actions: <Widget>[
+          if (detail.value case final GrammarLevelDetail d)
+            IconButton(
+              tooltip: '知识讲解',
+              icon: const Icon(Icons.menu_book_outlined),
+              onPressed: () => showGrammarPointKnowledge(
+                context, pointId: d.pointId, title: d.pointTitle,
+              ),
+            ),
+        ],
       ),
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -208,6 +219,8 @@ class _TeachView extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(18),
             children: <Widget>[
+              GrammarPointKnowledge(pointId: detail.pointId),
+              const SizedBox(height: 18),
               for (final TeachCard card in detail.teachCards)
                 Container(
                   margin: const EdgeInsets.only(bottom: 14),

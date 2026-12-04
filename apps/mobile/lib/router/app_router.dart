@@ -26,7 +26,7 @@ import '../features/exam/presentation/exam_session_screen.dart';
 import '../features/ear_grind/presentation/ear_grind_hub_screen.dart';
 import '../features/ear_grind/presentation/ear_grind_player_screen.dart';
 import '../features/player/presentation/ai_grammar_analysis_screen.dart';
-import '../features/grammar/presentation/grammar_hub_screen.dart';
+import '../features/grammar_level/presentation/grammar_path_screen.dart';
 import '../features/grammar/presentation/grammar_node_screen.dart';
 import '../features/grammar/presentation/grammar_scenes_screen.dart';
 import '../features/grammar/presentation/grammar_topic_screen.dart';
@@ -1280,15 +1280,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.grammar.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              final String? tabQ = state.uri.queryParameters['tab'];
-              final int tab = switch (tabQ) {
-                'graph' || 'map' || '图谱' => 1,
-                _ => 0,
-              };
-              return _railPage(
-                state,
-                GrammarHubScreen(initialTab: tab),
-              );
+              return _railPage(state, const GrammarPathScreen());
             },
           ),
         ],
