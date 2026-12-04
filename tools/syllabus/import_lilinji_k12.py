@@ -634,7 +634,9 @@ def main() -> int:
         _self_test()
         return 0
 
-    paths = list_source_paths()
+    selection = json.loads(Path(__file__).with_name("gaokao_selection.json").read_text(encoding="utf-8"))
+    retired_ids = {item["id"] for item in selection["retired"]}
+    paths = [path for path in list_source_paths() if book_id(path) not in retired_ids]
     if not paths:
         print("no vault vocab files found", file=sys.stderr)
         return 1

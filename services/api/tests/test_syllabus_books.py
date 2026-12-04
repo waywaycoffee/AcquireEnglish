@@ -44,7 +44,7 @@ def test_vault_k12_books_are_in_the_catalog():
     catalog = sb.build_catalog(kind="word", refresh=True)
     ids = {item["id"] for item in catalog["items"]}
     vault = [item for item in catalog["items"] if str(item["id"]).startswith("lilinji_")]
-    assert len(vault) >= 80  # 2026-12 精简后 lilinji 词书约 99 本，留出余量
+    assert len(vault) >= 50  # 高考精简后仍保留其他分类
     path = "2.中考/初中英语大纲词汇.xlsx"
     bid = "lilinji_" + hashlib.sha1(path.encode("utf-8")).hexdigest()[:16]
     assert bid in ids
@@ -78,7 +78,7 @@ def test_vault_k12_books_are_in_the_catalog():
         assert lid(source_path) in ids
         listed = next(item for item in catalog["items"] if item["id"] == lid(source_path))
         assert listed["wordCount"] == sb._word_count(book)
-    assert len(vault) >= 80  # 2026-12 精简后 lilinji 词书约 99 本，留出余量
+    assert len(vault) >= 50  # 高考精简后仍保留其他分类
 
 
 def test_catalog_index_counts_without_loading_word_arrays(monkeypatch, tmp_path: Path):
@@ -141,3 +141,16 @@ def test_catalog_index_counts_without_loading_word_arrays(monkeypatch, tmp_path:
     assert {item["id"]: item["wordCount"] for item in again["items"]} == {
         item["id"]: item["wordCount"] for item in catalog["items"]
     }
+
+
+def test_gaokao_selection_is_exact_and_retired_files_are_deleted():
+    selection = json.loads(
+        (Path(__file__).resolve().parents[3] / "tools/syllabus/gaokao_selection.json")
+        .read_text(encoding="utf-8")
+    )
+    items = sb.build_catalog(refresh=True)["items"]
+    assert {item["id"] for item in items if item["examTag"] == "GK"} == set(selection["kept_ids"])
+    assert len(selection["kept_ids"]) == 10
+    assert len(selection["retired"]) == 40
+    for book in selection["retired"]:
+        assert not sb.book_path(book["id"]).exists()
