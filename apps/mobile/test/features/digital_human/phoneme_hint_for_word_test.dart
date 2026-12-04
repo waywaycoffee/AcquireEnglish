@@ -1,5 +1,7 @@
-import 'package:common_learn_english/features/digital_human/domain/phoneme_hint_for_word.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:common_learn_english/features/digital_human/domain/phoneme_hint_for_word.dart';
+import 'package:common_learn_english/features/digital_human/domain/phoneme_hint_telemetry.dart';
 
 void main() {
   group('phonemesForWord 基本命中', () {
@@ -127,6 +129,71 @@ void main() {
     test('清空标点与大写', () {
       expect(phonemesForWord('  Think! '), <String>['/θ/']);
       expect(phonemesForWord("that's"), <String>['/ð/']);
+    });
+  });
+
+  group('词典优先', () {
+    tearDown(() => phonemeLexiconLookup = null);
+
+    test('表里有就直出，表外回落规则', () {
+      phonemeLexiconLookup = (String w) =>
+          w == 'father' ? <String>['/ð/', '/f/'] : null;
+      expect(phonemesForWord('father'), <String>['/ð/', '/f/']);
+      expect(phonemesForWord('think'), <String>['/θ/']);
+    });
+
+    test('表里给空列表就不出卡', () {
+      phonemeLexiconLookup = (String w) =>
+          w == 'the' ? const <String>[] : null;
+      expect(phonemesForWord('the'), isEmpty);
+    });
+  });
+
+  group('音素提示埋点', () {
+    setUp(PhonemeHintTelemetry.clear);
+    tearDown(() {
+      PhonemeHintTelemetry.clear();
+      PhonemeHintTelemetry.reporter = null;
+    });
+
+    test('曝光与点击都进环形日志并带上来源', () {
+      final List<PhonemeHintEvent> sent = <PhonemeHintEvent>[];
+      PhonemeHintTelemetry.reporter = sent.add;
+
+      PhonemeHintTelemetry.exposure(
+        word: 'father',
+        phonemes: const <String>['/ð/', '/f/'],
+        source: 'lexicon',
+        charId: 'mia',
+        surface: 'word_detail',
+      );
+      PhonemeHintTelemetry.tap(
+        word: 'father',
+        phonemes: const <String>['/ð/', '/f/'],
+        source: 'lexicon',
+        charId: 'mia',
+        surface: 'word_detail',
+        tappedPhoneme: '/ð/',
+      );
+
+      expect(sent.length, 2);
+      expect(sent.first.source, 'lexicon');
+      expect(sent.last.tappedPhoneme, '/ð/');
+      expect(PhonemeHintTelemetry.recent.length, 2);
+    });
+
+    test('超过 200 条丢弃最早的一条', () {
+      for (int i = 0; i < 205; i++) {
+        PhonemeHintTelemetry.exposure(
+          word: 'w$i',
+          phonemes: const <String>['/l/'],
+          source: 'rule',
+          charId: 'mia',
+          surface: 'test',
+        );
+      }
+      expect(PhonemeHintTelemetry.recent.length, 200);
+      expect(PhonemeHintTelemetry.recent.first.word, 'w5');
     });
   });
 }

@@ -11,6 +11,11 @@
 /// 误判藏在更深的地方。表里没有的词按主规则走，宁可漏判。
 library;
 
+/// 词典查表钩子：由 App 启动时（或测试里）注入，纯 Dart 环境保持 null。
+///
+/// 查不到返回 null，[phonemesForWord] 回落到下面的拼写规则。
+List<String>? Function(String word)? phonemeLexiconLookup;
+
 /// 浊 th。含 th 但不在表内的按清音 /θ/ 处理。
 const Set<String> _voicedTh = <String>{
   'the', 'this', 'that', 'these', 'those', 'then', 'than', 'them', 'there',
@@ -98,6 +103,12 @@ List<String> phonemesForWord(String word) {
   if (w.isEmpty) {
     return const <String>[];
   }
+  // 词典优先：CMUdict 生成的表里已算好，命中直接返回，不打规则补丁。
+  final List<String>? fromLexicon = phonemeLexiconLookup?.call(w);
+  if (fromLexicon != null) {
+    return fromLexicon;
+  }
+
   // of 的 f 读 /v/，是最容易读错的高频词，单独处理。
   if (w == 'of') {
     return const <String>['/v/'];

@@ -12,6 +12,8 @@ import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'package:window_manager/window_manager.dart';
 
 import 'constants/strings.dart';
+import 'features/digital_human/domain/phoneme_hint_for_word.dart';
+import 'features/digital_human/domain/phoneme_lexicon.dart';
 import 'features/import_course/domain/video_cover_extractor.dart';
 import 'features/player/presentation/player_backend.dart';
 import 'features/player/presentation/transcript_reader_window.dart';
@@ -46,6 +48,9 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   await EasyLocalization.ensureInitialized();
   initializeVideoPlayerBackend();
   await initHive();
+  // 单词音素表（CMUdict 离线生成）；失败时 phonemesForWord 自动回落拼写规则。
+  await PhonemeLexicon.instance.load();
+  phonemeLexiconLookup = PhonemeLexicon.instance.lookup;
   // Keep cold-start short so the 8-page 启动页 can paint instead of a black window.
   // WorkManager setup used to run here and delayed the first frame.
   await setPreferredOrientations();

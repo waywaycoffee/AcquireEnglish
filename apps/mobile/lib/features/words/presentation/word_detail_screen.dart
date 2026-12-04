@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../digital_human/presentation/widgets/word_phoneme_hint.dart';
 import '../../library/presentation/course_directory_relink.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -402,6 +403,8 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                         .read(wordBookProvider.notifier)
                         .toggleFavorite(entry.word),
                   ),
+                  const SizedBox(height: 12),
+                  WordPhonemeHint(word: entry.word),
                   WordContextProgress(word: entry.word, showDetails: true),
                   if (wordClipBadgeVisible(entry.word)) ...<Widget>[
                     const SizedBox(height: 10),

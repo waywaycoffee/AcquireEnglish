@@ -1,0 +1,216 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../settings/presentation/settings_provider.dart';
+import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../data/digital_human_catalog.dart';
+import '../../domain/phoneme_hint_for_word.dart';
+import '../../domain/phoneme_hint_telemetry.dart';
+import '../../domain/phoneme_lexicon.dart';
+import 'phoneme_demo_card.dart';
+
+/// 单词详情里的"难点音"条：只在该词命中 12 个示范音时出现。
+///
+/// 数据来源优先查 CMUdict 静态表，查不到才用拼写规则；曝光与点击都走
+/// [PhonemeHintTelemetry]，用于上线后回流核对映射质量。
+class WordPhonemeHint extends ConsumerStatefulWidget {
+  const WordPhonemeHint({
+    super.key,
+    required this.word,
+    this.surface = 'word_detail',
+    this.cardSize = 76,
+  });
+
+  final String word;
+  final String surface;
+  final double cardSize;
+
+  @override
+  ConsumerState<WordPhonemeHint> createState() => _WordPhonemeHintState();
+}
+
+class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
+  late List<String> _phonemes = phonemesForWord(widget.word);
+
+  @override
+  void initState() {
+    super.initState();
+    if (_phonemes.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) {
+          return;
+        }
+        PhonemeHintTelemetry.exposure(
+          word: widget.word,
+          phonemes: _phonemes,
+          source: _source(),
+          charId: _charId(),
+          surface: widget.surface,
+        );
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant WordPhonemeHint oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.word != widget.word) {
+      _phonemes = phonemesForWord(widget.word);
+    }
+  }
+
+  String _source() =>
+      PhonemeLexicon.instance.lookup(widget.word.toLowerCase()) == null
+          ? 'rule'
+          : 'lexicon';
+
+  String _charId() {
+    final String id = ref.read(
+      learningSettingsProvider.select(
+        (LearningSettingsState s) => s.digitalHumanId,
+      ),
+    );
+    return digitalHumanCatalog.any((DigitalHumanPersona p) => p.id == id)
+        ? id
+        : digitalHumanCatalog.first.id;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_phonemes.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final String charId = _charId();
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              const Icon(
+                Icons.record_voice_over_outlined,
+                size: 18,
+                color: AppDesignTokens.brandGreenDark,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                '这个词的难点音',
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '点一下看口型',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 14,
+            runSpacing: 12,
+            children: <Widget>[
+              for (final String ph in _phonemes)
+                _PhonemeTile(
+                  phoneme: ph,
+                  charId: charId,
+                  size: widget.cardSize,
+                  onTap: () => PhonemeHintTelemetry.tap(
+                    word: widget.word,
+                    phonemes: _phonemes,
+                    source: _source(),
+                    charId: charId,
+                    surface: widget.surface,
+                    tappedPhoneme: ph,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PhonemeTile extends StatelessWidget {
+  const _PhonemeTile({
+    required this.phoneme,
+    required this.charId,
+    required this.size,
+    required this.onTap,
+  });
+
+  final String phoneme;
+  final String charId;
+  final double size;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final double textWidth = size * 1.9;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          PhonemeDemoCard(
+            phoneme: phoneme,
+            char: charId,
+            size: size,
+            showLabel: false,
+            borderRadius: 16,
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: textWidth,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  phoneme,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '例词 ${phonemeKeyword(phoneme)}',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  phonemeHint(phoneme),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    height: 1.3,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
