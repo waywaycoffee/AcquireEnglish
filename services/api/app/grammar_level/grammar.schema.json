@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acquireenglish.local/schema/grammar-pack.v1.json",
+  "title": "GrammarPack v1",
+  "description": "语法的三层数据模型：grammar_point（语法点）→ level（关卡）→ item（题目）。关卡内含 teach 卡，题型用 oneOf 判别。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "rules", "points", "levels", "items"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "rules": { "$ref": "#/$defs/rules" },
+    "units": { "type": "array", "items": { "$ref": "#/$defs/unit" } },
+    "points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/point" } },
+    "levels": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/level" } },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item" } }
+  },
+
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pack_id": { "type": "string" },
+        "title": { "type": "string" },
+        "edition": { "type": "string", "description": "教材版本，如 人教版2024/新概念1" },
+        "author": { "type": "string" },
+        "updated_at": { "type": "string", "format": "date" }
+      }
+    },
+
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "stars", "unlock"],
+      "properties": {
+        "pass": { "$ref": "#/$defs/passRule" },
+        "stars": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["three", "two", "one"],
+          "properties": {
+            "three": { "$ref": "#/$defs/starRule" },
+            "two": { "$ref": "#/$defs/starRule" },
+            "one": { "$ref": "#/$defs/starRule" }
+          }
+        },
+        "unlock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "boss", "point"],
+          "properties": {
+            "level": { "const": "sequential", "description": "同语法点内必须按 order 顺序解锁" },
+            "boss": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["min_stars_each", "min_avg_stars"],
+              "properties": {
+                "min_stars_each": { "type": "integer", "minimum": 1, "maximum": 3 },
+                "min_avg_stars": { "type": "number", "minimum": 1, "maximum": 3 }
+              }
+            },
+            "point": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["require_prerequisites_mastered"],
+              "properties": {
+                "require_prerequisites_mastered": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wrong_item_intervals_days": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1 }
+            },
+            "max_items_per_review_session": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+
+    "passRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_accuracy", "max_wrong"],
+      "properties": {
+        "min_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_wrong": { "type": "integer", "minimum": 0 }
+      }
+    },
+
+    "starRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_wrong": { "type": "integer", "minimum": 0 },
+        "min_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_hints": { "type": "integer", "minimum": 0 }
+      },
+      "anyOf": [
+        { "required": ["max_wrong"] },
+        { "required": ["min_accuracy"] }
+      ]
+    },
+
+    "unit": {
+      "description": "仅用于路径渲染的分组（如 Unit 3 时态入门），不属于三层核心模型，可省。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "order"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1 },
+        "point_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "title", "stage", "cefr", "category", "summary", "teach_cards", "level_ids", "prerequisites"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^G-[A-Z0-9-]+$" },
+        "code": { "type": "string", "description": "对外可读编号，写进教辅/目录，如 PRES-3SG" },
+        "title": { "type": "string" },
+        "stage": { "enum": ["primary", "junior", "senior"] },
+        "cefr": { "enum": ["A1", "A2", "B1", "B2", "C1"] },
+        "grade": { "type": "string", "description": "如 七年级上 / 小学六年级" },
+        "category": {
+          "enum": ["morphology", "syntax", "tense", "voice", "modal", "nonfinite", "comparison", "preposition", "clause", "special"]
+        },
+        "summary": { "type": "string", "description": "一句话说清这个点考什么，不超过40字" },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^G-[A-Z0-9-]+$" }
+        },
+        "teach_cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/teachCard" }
+        },
+        "level_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string" }
+        },
+        "legacy_id": {
+          "type": "string",
+          "description": "对应现有 grammar_knowledge.json 的节点 id，用于老数据/埋点兼容；拆点后多个子点共享同一个 legacy_id"
+        },
+        "source_ref": { "type": "string", "description": "如 chapter-03，回源 grammar-club 章节" },
+        "is_exam_key": { "type": "boolean" },
+        "status": {
+          "enum": ["draft", "in_review", "live"],
+          "description": "内容状态；draft 的关卡可以先上线但不出现在推荐路径"
+        }
+      }
+    },
+
+    "teachCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "body_md"],
+      "properties": {
+        "title": { "type": "string" },
+        "body_md": { "type": "string" },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["en"],
+            "properties": {
+              "en": { "type": "string" },
+              "zh": { "type": "string" }
+            }
+          }
+        },
+        "pitfall": { "type": "string", "description": "中国学生典型错因，一票否决式提醒" },
+        "audio_url": { "type": "string" }
+      }
+    },
+
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "point_id", "order", "kind", "title", "item_ids"],
+      "properties": {
+        "id": { "type": "string" },
+        "point_id": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1 },
+        "kind": {
+          "enum": ["teach", "drill", "apply", "boss"],
+          "description": "teach=讲解关（item_ids 可为空）；drill=单点识别；apply=变形/构建；boss=综合关"
+        },
+        "title": { "type": "string" },
+        "item_ids": { "type": "array", "items": { "type": "string" } },
+        "pass_override": { "$ref": "#/$defs/passRule" },
+        "unlock_requires": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "level_ids": { "type": "array", "items": { "type": "string" } },
+            "min_stars": { "type": "integer", "minimum": 1, "maximum": 3 }
+          }
+        }
+      }
+    },
+
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "point_id", "type", "difficulty", "stem", "payload"],
+      "properties": {
+        "id": { "type": "string" },
+        "point_id": { "type": "string" },
+        "type": {
+          "enum": ["choice", "fill_blank", "sentence_build", "error_fix", "transform", "translate"]
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "stem": { "type": "string", "description": "题干指令，中文为主" },
+        "explanation": { "type": "string", "description": "答错后展示，讲规则而非只给答案" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "audio_url": { "type": "string" },
+        "payload": {
+          "oneOf": [
+            { "$ref": "#/$defs/payloadChoice" },
+            { "$ref": "#/$defs/payloadFillBlank" },
+            { "$ref": "#/$defs/payloadSentenceBuild" },
+            { "$ref": "#/$defs/payloadErrorFix" },
+            { "$ref": "#/$defs/payloadTransform" },
+            { "$ref": "#/$defs/payloadTranslate" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "choice" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadChoice" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "fill_blank" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadFillBlank" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "sentence_build" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadSentenceBuild" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "error_fix" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadErrorFix" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "transform" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadTransform" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "translate" } }, "required": ["type"] },
+          "then": { "properties": { "payload": { "$ref": "#/$defs/payloadTranslate" } } }
+        }
+      ]
+    },
+
+    "payloadChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["options", "correct_option_ids"],
+      "properties": {
+        "sentence": { "type": "string", "description": "带空位的完整句子，空位用 __ 表示" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text"],
+            "properties": { "id": { "type": "string" }, "text": { "type": "string" } }
+          }
+        },
+        "correct_option_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+
+    "payloadFillBlank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template", "blanks"],
+      "properties": {
+        "template": { "type": "string", "description": "用 {{b1}} 占位" },
+        "blanks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "answer"],
+            "properties": {
+              "id": { "type": "string" },
+              "answer": { "type": "string" },
+              "accept": { "type": "array", "items": { "type": "string" }, "description": "可接受的其他写法（大小写/缩写）" },
+              "hint": { "type": "string" },
+              "cue": { "type": "string", "description": "括号内提示词，如 watch" }
+            }
+          }
+        }
+      }
+    },
+
+    "payloadSentenceBuild": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "answers"],
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text"],
+            "properties": { "id": { "type": "string" }, "text": { "type": "string" } }
+          }
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "description": "允许多个正确语序，按 token id 序列给出",
+          "items": { "type": "array", "items": { "type": "string" } }
+        },
+        "zh": { "type": "string", "description": "中文句意，题面提示" }
+      }
+    },
+
+    "payloadErrorFix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sentence", "error_span", "correct"],
+      "properties": {
+        "sentence": { "type": "string" },
+        "error_span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[start,end) 字符区间，前端可高亮错处",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "correct": { "type": "string", "description": "该区间正确写法" },
+        "accept": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "payloadTransform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "instruction", "answers"],
+      "properties": {
+        "source": { "type": "string" },
+        "instruction": { "type": "string", "description": "如 改为一般疑问句 / 改为否定句" },
+        "answers": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+
+    "payloadTranslate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "answers", "required_tokens"],
+      "properties": {
+        "zh": { "type": "string" },
+        "answers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "required_tokens": {
+          "type": "array",
+          "description": "机器判题必含词/结构，防止用简单句绕开目标语法",
+          "items": { "type": "string" }
+        },
+        "forbid_tokens": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

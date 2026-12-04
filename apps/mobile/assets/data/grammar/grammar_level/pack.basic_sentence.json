@@ -1,0 +1,1016 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-BASIC-SENTENCE-LIVE",
+    "title": "基本句型及补语（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-basic-sentence-complement（chapter-01）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-BASIC-SENTENCE",
+      "title": "Unit 1 基本句型",
+      "order": 1,
+      "point_ids": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "code": "BASIC-5-PATTERNS",
+      "title": "基本句型及补语",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "七年级上",
+      "category": "syntax",
+      "summary": "五种基本句型，分清主补与宾补、双宾语与宾补。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "五种基本句型，一句话一张图",
+          "body_md": "所有英语句子都能归到五种骨架里：\n\n1. **S + V**：Birds fly.\n2. **S + V + O**：She reads books.\n3. **S + V + C**：He is a doctor.（C 说明主语）\n4. **S + V + O + O**：My mother gave me a book.\n5. **S + V + O + C**：We call him Tom.（C 说明宾语）\n\n判断顺序：先找谓语动词，再看动词后面有没有宾语，最后看剩下的成分是补充谁。",
+          "examples": [
+            {
+              "en": "The baby cried.",
+              "zh": "婴儿哭了。（S+V）"
+            },
+            {
+              "en": "My sister bought a dress.",
+              "zh": "我姐姐买了一条裙子。（S+V+O）"
+            },
+            {
+              "en": "The soup tastes good.",
+              "zh": "汤尝起来不错。（S+V+C）"
+            }
+          ],
+          "pitfall": "第 4 和第 5 种都出现「动词 + 两个东西」，区别是第二个东西是不是在说明第一个：give me a book 是双宾语，call him Tom 是宾补。"
+        },
+        {
+          "title": "补语：说明主语还是说明宾语",
+          "body_md": "补语的作用是「把意思补完整」，它和主语/宾语之间有逻辑上的等同或状态关系。\n\n**主语补足语（表语）**：放在系动词后，说明主语是什么、怎么样。\nHe is a teacher. / The leaves turn yellow.\n\n**宾语补足语**：放在宾语后，说明宾语是什么、怎么样。\nWe call him Tom. / Please keep the room clean. / The story made us laugh.\n\n检验办法：把补语和它说明的成分单独连起来读——He is a teacher / Him is Tom（错，说明是宾补）。",
+          "examples": [
+            {
+              "en": "We call him Tom.",
+              "zh": "我们叫他汤姆。（him 是宾语，Tom 是宾补）"
+            },
+            {
+              "en": "Please keep the classroom clean.",
+              "zh": "请保持教室干净。（clean 说明 classroom）"
+            }
+          ],
+          "pitfall": "把宾补当成第二个宾语，是双宾语和宾补混淆的根源。"
+        },
+        {
+          "title": "系动词后面跟形容词，不跟副词",
+          "body_md": "系动词不表示动作，而表示状态或变化，常见的有：\n\nbe / become / get / turn / look / sound / taste / smell / feel / seem / stay / keep\n\n它们后面接**形容词**作表语：The flowers smell nice. / The music sounds beautiful.\n\n对比实义动词：She looked at me angrily.（looked 是动作，用副词修饰动作）\n而 She looked angry.（looked 是系动词，用形容词说明主语状态）",
+          "examples": [
+            {
+              "en": "The music sounds beautiful.",
+              "zh": "这首音乐听起来很美。"
+            },
+            {
+              "en": "The leaves turn yellow in autumn.",
+              "zh": "树叶在秋天变黄。"
+            },
+            {
+              "en": "He became a doctor last year.",
+              "zh": "他去年成了医生。"
+            }
+          ],
+          "pitfall": "smells nicely / sounds beautifully 是最常见的系动词错误：这里是说明主语，必须用形容词。"
+        }
+      ],
+      "level_ids": [
+        "L-BSC-1",
+        "L-BSC-2",
+        "L-BSC-3",
+        "L-BSC-4",
+        "L-BSC-5"
+      ],
+      "legacy_id": "grammar-basic-sentence-complement",
+      "source_ref": "chapter-01",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-BSC-1",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：五种句型与补语",
+      "item_ids": []
+    },
+    {
+      "id": "L-BSC-2",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 2,
+      "kind": "drill",
+      "title": "认句型、认补语、认系动词",
+      "item_ids": [
+        "IT-BSC-01",
+        "IT-BSC-02",
+        "IT-BSC-03",
+        "IT-BSC-04",
+        "IT-BSC-05",
+        "IT-BSC-06",
+        "IT-BSC-07",
+        "IT-BSC-08"
+      ]
+    },
+    {
+      "id": "L-BSC-3",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-BSC-09",
+        "IT-BSC-10",
+        "IT-BSC-11",
+        "IT-BSC-12",
+        "IT-BSC-13",
+        "IT-BSC-14",
+        "IT-BSC-15",
+        "IT-BSC-16"
+      ]
+    },
+    {
+      "id": "L-BSC-4",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 4,
+      "kind": "apply",
+      "title": "补语与双宾语",
+      "item_ids": [
+        "IT-BSC-17",
+        "IT-BSC-18",
+        "IT-BSC-19",
+        "IT-BSC-20",
+        "IT-BSC-21",
+        "IT-BSC-22"
+      ]
+    },
+    {
+      "id": "L-BSC-5",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-BSC-23",
+        "IT-BSC-24",
+        "IT-BSC-25",
+        "IT-BSC-26",
+        "IT-BSC-27",
+        "IT-BSC-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-BSC-2",
+          "L-BSC-3",
+          "L-BSC-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-BSC-01",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出属于「主语 + 谓语」（S+V）的句子。",
+      "payload": {
+        "sentence": "下列哪一句只有主语和谓语？",
+        "options": [
+          {
+            "id": "a",
+            "text": "Birds fly."
+          },
+          {
+            "id": "b",
+            "text": "She reads books."
+          },
+          {
+            "id": "c",
+            "text": "He is happy."
+          },
+          {
+            "id": "d",
+            "text": "We call him Tom."
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "Birds fly 只有主语和不及物动词；其余分别带宾语、表语、宾补。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "pattern_sv"
+      ]
+    },
+    {
+      "id": "IT-BSC-02",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出属于「主语 + 谓语 + 宾语」（S+V+O）的句子。",
+      "payload": {
+        "sentence": "下列哪一句是 S+V+O？",
+        "options": [
+          {
+            "id": "a",
+            "text": "They arrived."
+          },
+          {
+            "id": "b",
+            "text": "My sister bought a dress."
+          },
+          {
+            "id": "c",
+            "text": "The cake smells nice."
+          },
+          {
+            "id": "d",
+            "text": "She gave me a pen."
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "bought 的宾语是 a dress；d 是双宾语，c 是系表结构。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "pattern_svo"
+      ]
+    },
+    {
+      "id": "IT-BSC-03",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的成分名称。",
+      "payload": {
+        "sentence": "在 He is a teacher. 中，a teacher 是什么成分？",
+        "options": [
+          {
+            "id": "a",
+            "text": "宾语"
+          },
+          {
+            "id": "b",
+            "text": "表语（主语补足语）"
+          },
+          {
+            "id": "c",
+            "text": "宾语补足语"
+          },
+          {
+            "id": "d",
+            "text": "状语"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "is 是系动词，后面的名词说明主语 he，作表语。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "subject_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-04",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "The soup tastes ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "good"
+          },
+          {
+            "id": "b",
+            "text": "well"
+          },
+          {
+            "id": "c",
+            "text": "goods"
+          },
+          {
+            "id": "d",
+            "text": "goodly"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "taste 是系动词，后面用形容词 good 说明主语 the soup。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-05",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "We call him ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tom"
+          },
+          {
+            "id": "b",
+            "text": "Tom is"
+          },
+          {
+            "id": "c",
+            "text": "Tom's"
+          },
+          {
+            "id": "d",
+            "text": "to Tom"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "call + 宾语 + 宾补，宾补用名词 Tom，不加系动词。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-06",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "My mother {{b1}} me a story every night.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "tells",
+            "cue": "tell"
+          }
+        ]
+      },
+      "explanation": "tell sb sth 是双宾语结构，主语单数用 tells。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-07",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "The music sounds {{b1}}.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "beautiful",
+            "cue": "beautiful"
+          }
+        ]
+      },
+      "explanation": "sound 是系动词，后接形容词 beautiful 作表语。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-08",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "They made the room {{b1}}.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "clean",
+            "cue": "clean"
+          }
+        ]
+      },
+      "explanation": "make + 宾语 + 形容词作宾补，说明 the room 的状态。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-09",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "She gave a book me.",
+        "error_span": [
+          9,
+          18
+        ],
+        "correct": "me a book"
+      },
+      "explanation": "give sb sth 是双宾语，间接宾语（人）在前：gave me a book。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-10",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "The flowers smell nicely.",
+        "error_span": [
+          18,
+          24
+        ],
+        "correct": "nice"
+      },
+      "explanation": "smell 是系动词，说明主语用形容词 nice，不用副词。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-11",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "We made him happily.",
+        "error_span": [
+          12,
+          19
+        ],
+        "correct": "happy"
+      },
+      "explanation": "make + 宾语 + 宾补，说明 him 的状态用形容词 happy。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-12",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处结构错误，改正它。",
+      "payload": {
+        "sentence": "My father is works in a hospital.",
+        "error_span": [
+          10,
+          18
+        ],
+        "correct": "works"
+      },
+      "explanation": "一个句子只能有一个谓语；is 和 works 不能并列，去掉 is。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_predicate"
+      ]
+    },
+    {
+      "id": "IT-BSC-13",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "He became happily when he heard the news.",
+        "error_span": [
+          10,
+          17
+        ],
+        "correct": "happy"
+      },
+      "explanation": "become 是系动词，后接形容词 happy 作表语。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-14",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "gave"
+          },
+          {
+            "id": "t2",
+            "text": "me"
+          },
+          {
+            "id": "t3",
+            "text": "My"
+          },
+          {
+            "id": "t4",
+            "text": "a"
+          },
+          {
+            "id": "t5",
+            "text": "mother"
+          },
+          {
+            "id": "t6",
+            "text": "book"
+          },
+          {
+            "id": "t7",
+            "text": "to"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t5",
+            "t1",
+            "t2",
+            "t4",
+            "t6"
+          ]
+        ],
+        "zh": "我妈妈给了我一本书。"
+      },
+      "explanation": "双宾语顺序：give + 人 + 物；to 是干扰项。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-15",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "sounds"
+          },
+          {
+            "id": "t2",
+            "text": "The"
+          },
+          {
+            "id": "t3",
+            "text": "beautifully"
+          },
+          {
+            "id": "t4",
+            "text": "music"
+          },
+          {
+            "id": "t5",
+            "text": "beautiful"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t4",
+            "t1",
+            "t5"
+          ]
+        ],
+        "zh": "这首音乐听起来很美。"
+      },
+      "explanation": "sound 是系动词，用形容词 beautiful；beautifully 是干扰项。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-16",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "call"
+          },
+          {
+            "id": "t2",
+            "text": "him"
+          },
+          {
+            "id": "t3",
+            "text": "We"
+          },
+          {
+            "id": "t4",
+            "text": "Tom"
+          },
+          {
+            "id": "t5",
+            "text": "Tom is"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t2",
+            "t4"
+          ]
+        ],
+        "zh": "我们叫他汤姆。"
+      },
+      "explanation": "call + 宾语 + 宾补，宾补不加 is；Tom is 是干扰项。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-17",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "The leaves turn {{b1}} in autumn.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "yellow",
+            "cue": "yellow"
+          }
+        ]
+      },
+      "explanation": "turn 表示“变成”，是系动词，后接形容词 yellow。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-18",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "Please keep the classroom {{b1}}.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "clean",
+            "cue": "clean"
+          }
+        ]
+      },
+      "explanation": "keep + 宾语 + 形容词作宾补。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-19",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "My aunt bought {{b1}} a new bike.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "me",
+            "cue": "I"
+          }
+        ]
+      },
+      "explanation": "buy sb sth 双宾语，人称代词用宾格 me。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-20",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "The story made us {{b1}}.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "laugh",
+            "cue": "laugh"
+          }
+        ]
+      },
+      "explanation": "make sb do sth，宾补用动词原形 laugh。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-21",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改为否定句，保持句意相反。",
+      "payload": {
+        "source": "The soup tastes good.",
+        "instruction": "改为否定句",
+        "answers": [
+          "The soup doesn't taste good.",
+          "The soup does not taste good."
+        ]
+      },
+      "explanation": "实义系动词 taste 的否定借助 doesn't，后面回原形 taste。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-22",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改为否定句，保持句意相反。",
+      "payload": {
+        "source": "She gave me a book.",
+        "instruction": "改为否定句",
+        "answers": [
+          "She didn't give me a book.",
+          "She did not give me a book."
+        ]
+      },
+      "explanation": "gave 是过去式，否定用 didn't + 原形 give。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-23",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出属于「主语 + 谓语 + 宾语 + 宾语补足语」的句子。",
+      "payload": {
+        "sentence": "下列哪一句是 S+V+O+C？",
+        "options": [
+          {
+            "id": "a",
+            "text": "We call him Tom."
+          },
+          {
+            "id": "b",
+            "text": "She gave me a book."
+          },
+          {
+            "id": "c",
+            "text": "He is a doctor."
+          },
+          {
+            "id": "d",
+            "text": "They arrived."
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "him 是宾语，Tom 补充说明 him，是宾补；b 是双宾语。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "pattern_svoc"
+      ]
+    },
+    {
+      "id": "IT-BSC-24",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的词填空。",
+      "payload": {
+        "sentence": "The cake smells ___, so I want to eat it.",
+        "options": [
+          {
+            "id": "a",
+            "text": "good"
+          },
+          {
+            "id": "b",
+            "text": "well"
+          },
+          {
+            "id": "c",
+            "text": "badly"
+          },
+          {
+            "id": "d",
+            "text": "goodly"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "smell 是系动词，说明 cake 用形容词 good。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    },
+    {
+      "id": "IT-BSC-25",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的动词填空。",
+      "payload": {
+        "sentence": "My uncle ___ us a funny story yesterday.",
+        "options": [
+          {
+            "id": "a",
+            "text": "told"
+          },
+          {
+            "id": "b",
+            "text": "said"
+          },
+          {
+            "id": "c",
+            "text": "spoke"
+          },
+          {
+            "id": "d",
+            "text": "talked"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "tell sb sth 可接双宾语；say / speak / talk 不能直接跟“人 + 事”。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-26",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处词形错误，改正它。",
+      "payload": {
+        "sentence": "The news made us happily.",
+        "error_span": [
+          17,
+          24
+        ],
+        "correct": "happy"
+      },
+      "explanation": "make + 宾语 + 宾补，说明 us 的状态用形容词 happy。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-BSC-27",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，注意双宾语结构。",
+      "payload": {
+        "zh": "他给我们讲了一个有趣的故事。",
+        "answers": [
+          "He told us an interesting story."
+        ],
+        "required_tokens": [
+          "told",
+          "us"
+        ],
+        "forbid_tokens": [
+          "said"
+        ]
+      },
+      "explanation": "tell sb sth 双宾语；said 不能带双宾语。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "double_object"
+      ]
+    },
+    {
+      "id": "IT-BSC-28",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文，注意系动词。",
+      "payload": {
+        "zh": "这首歌听起来很美。",
+        "answers": [
+          "This song sounds beautiful.",
+          "The song sounds beautiful."
+        ],
+        "required_tokens": [
+          "sounds",
+          "beautiful"
+        ],
+        "forbid_tokens": []
+      },
+      "explanation": "sound 是系动词，后接形容词 beautiful，不能用 beautifully。",
+      "tags": [
+        "error_kind:basic_sentence_pattern",
+        "linking_adjective"
+      ]
+    }
+  ]
+}

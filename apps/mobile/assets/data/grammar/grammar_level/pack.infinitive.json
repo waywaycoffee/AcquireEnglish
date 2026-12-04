@@ -1,0 +1,1037 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-INFINITIVE-LIVE",
+    "title": "不定式（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-infinitive（chapter-05）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-INFINITIVE",
+      "title": "Unit 6 非谓语：不定式",
+      "order": 6,
+      "point_ids": [
+        "G-INFINITIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-INFINITIVE",
+      "code": "INF-TO-DO",
+      "title": "不定词短语（不定式）",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "八年级下—九年级",
+      "category": "nonfinite",
+      "summary": "to do 的形式、六大成分、高频搭配与省略 to 的使役结构。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "形式只有一种：to + 动词原形",
+          "body_md": "不定式由 `to + 动词原形` 构成，**没有人称和数的变化**：\n\nto go / to be / to have done（完成式）/ to be doing（进行式）\n\n否定式把 not 放在 to 前面：**not to go**，不能说 to not go。\n\n疑问词可以和不定式连用，构成一个名词性短语：how to do it / what to say / where to go。",
+          "examples": [
+            {
+              "en": "She decided not to take the job.",
+              "zh": "她决定不接受这份工作。"
+            },
+            {
+              "en": "I don't know what to do.",
+              "zh": "我不知道该怎么办。"
+            }
+          ],
+          "pitfall": "to not do 是最常见的语序错误；否定词必须放在 to 之前。"
+        },
+        {
+          "title": "不定式在句子里能当六种成分",
+          "body_md": "1. **主语**：To learn English is important.（常用 it 作形式主语：It is important to learn English.）\n2. **宾语**：I want to go home.\n3. **宾语补足语**：My mother asked me to clean the room.\n4. **定语**：I have something to tell you.（放在名词后）\n5. **状语**：He got up early to catch the bus.（表目的）\n6. **表语**：My job is to teach English.\n\n注意第 1 种：主语太长时，用 it 占位，真正的主语移到后面，这是 K12 最常考的改写。",
+          "examples": [
+            {
+              "en": "It is important to learn English.",
+              "zh": "学英语很重要。"
+            },
+            {
+              "en": "I have something to tell you.",
+              "zh": "我有事要告诉你。"
+            },
+            {
+              "en": "He got up early to catch the bus.",
+              "zh": "他早起是为了赶公交车。"
+            }
+          ],
+          "pitfall": "something to tell you 里 to tell 修饰 something，不是宾语；判断成分先看它前面是不是名词。"
+        },
+        {
+          "title": "什么时候省略 to",
+          "body_md": "使役动词和感官动词后面接**不带 to 的不定式**：\n\n- make / let / have + sb + do：The teacher made us read the text.\n- see / hear / watch + sb + do：I saw him leave.\n\n变成被动语态时，to 要还原：He was made to clean the room.\n\n另外两个固定说法也不带 to：Why not ask the teacher? / You had better go now.",
+          "examples": [
+            {
+              "en": "The teacher made us read the text.",
+              "zh": "老师让我们读课文。"
+            },
+            {
+              "en": "He was made to clean the room.",
+              "zh": "他被要求打扫房间。"
+            },
+            {
+              "en": "Why not ask the teacher?",
+              "zh": "为什么不问老师呢？"
+            }
+          ],
+          "pitfall": "主动句 make sb do 不带 to，被动句 be made to do 必须带 to，这是改错题高频点。"
+        }
+      ],
+      "level_ids": [
+        "L-INF-1",
+        "L-INF-2",
+        "L-INF-3",
+        "L-INF-4",
+        "L-INF-5"
+      ],
+      "legacy_id": "grammar-infinitive",
+      "source_ref": "chapter-04",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-INF-1",
+      "point_id": "G-INFINITIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：形式、六大成分、省略 to",
+      "item_ids": []
+    },
+    {
+      "id": "L-INF-2",
+      "point_id": "G-INFINITIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "认形式与成分",
+      "item_ids": [
+        "IT-INF-01",
+        "IT-INF-02",
+        "IT-INF-03",
+        "IT-INF-04",
+        "IT-INF-05",
+        "IT-INF-06",
+        "IT-INF-07",
+        "IT-INF-08"
+      ]
+    },
+    {
+      "id": "L-INF-3",
+      "point_id": "G-INFINITIVE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-INF-09",
+        "IT-INF-10",
+        "IT-INF-11",
+        "IT-INF-12",
+        "IT-INF-13",
+        "IT-INF-14",
+        "IT-INF-15",
+        "IT-INF-16"
+      ]
+    },
+    {
+      "id": "L-INF-4",
+      "point_id": "G-INFINITIVE",
+      "order": 4,
+      "kind": "apply",
+      "title": "高频搭配与改写",
+      "item_ids": [
+        "IT-INF-17",
+        "IT-INF-18",
+        "IT-INF-19",
+        "IT-INF-20",
+        "IT-INF-21",
+        "IT-INF-22"
+      ]
+    },
+    {
+      "id": "L-INF-5",
+      "point_id": "G-INFINITIVE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-INF-23",
+        "IT-INF-24",
+        "IT-INF-25",
+        "IT-INF-26",
+        "IT-INF-27",
+        "IT-INF-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-INF-2",
+          "L-INF-3",
+          "L-INF-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-INF-01",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I want ___ home now.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to go"
+          },
+          {
+            "id": "b",
+            "text": "go"
+          },
+          {
+            "id": "c",
+            "text": "going"
+          },
+          {
+            "id": "d",
+            "text": "gone"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "want 后接不定式作宾语：want to go。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-02",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "It is important ___ English every day.",
+        "options": [
+          {
+            "id": "a",
+            "text": "learn"
+          },
+          {
+            "id": "b",
+            "text": "to learn"
+          },
+          {
+            "id": "c",
+            "text": "learning"
+          },
+          {
+            "id": "d",
+            "text": "learned"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "it 是形式主语，真正的主语是不定式 to learn English。",
+      "tags": [
+        "error_kind:infinitive",
+        "subject_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-03",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "My mother asked me ___ the room.",
+        "options": [
+          {
+            "id": "a",
+            "text": "clean"
+          },
+          {
+            "id": "b",
+            "text": "to clean"
+          },
+          {
+            "id": "c",
+            "text": "cleaning"
+          },
+          {
+            "id": "d",
+            "text": "cleaned"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "ask sb to do sth，不定式作宾语补足语。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-INF-04",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The teacher made us ___ the text.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "to read"
+          },
+          {
+            "id": "c",
+            "text": "reading"
+          },
+          {
+            "id": "d",
+            "text": "reads"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "make sb do sth 省略 to，用动词原形 read。",
+      "tags": [
+        "error_kind:infinitive",
+        "bare_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-05",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I have something ___ you.",
+        "options": [
+          {
+            "id": "a",
+            "text": "tell"
+          },
+          {
+            "id": "b",
+            "text": "to tell"
+          },
+          {
+            "id": "c",
+            "text": "telling"
+          },
+          {
+            "id": "d",
+            "text": "told"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "不定式修饰 something，作定语，放在名词后：something to tell you。",
+      "tags": [
+        "error_kind:infinitive",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-INF-06",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "She decided {{b1}} the job.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to take",
+            "cue": "take"
+          }
+        ]
+      },
+      "explanation": "decide 后接不定式作宾语：decide to do。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-07",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "It's time {{b1}} lunch.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to have",
+            "cue": "have"
+          }
+        ]
+      },
+      "explanation": "It's time to do sth 是固定说法。",
+      "tags": [
+        "error_kind:infinitive",
+        "fixed_pattern"
+      ]
+    },
+    {
+      "id": "IT-INF-08",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "He doesn't know how {{b1}} the machine.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to use",
+            "cue": "use"
+          }
+        ]
+      },
+      "explanation": "疑问词 how 后接不定式，构成名词性短语 how to use。",
+      "tags": [
+        "error_kind:infinitive",
+        "wh_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-09",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处结构错误，改正它。",
+      "payload": {
+        "sentence": "I want go home now.",
+        "error_span": [
+          7,
+          9
+        ],
+        "correct": "to go"
+      },
+      "explanation": "want 后必须接不定式：want to go。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-10",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "She decided to not take the job.",
+        "error_span": [
+          12,
+          18
+        ],
+        "correct": "not to"
+      },
+      "explanation": "不定式的否定式是 not to do，not 放在 to 前面。",
+      "tags": [
+        "error_kind:infinitive",
+        "negative_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-11",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处结构错误，改正它。",
+      "payload": {
+        "sentence": "The teacher made us to read the text.",
+        "error_span": [
+          20,
+          27
+        ],
+        "correct": "read"
+      },
+      "explanation": "make sb do sth 省略 to，用原形 read。",
+      "tags": [
+        "error_kind:infinitive",
+        "bare_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-12",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处结构错误，改正它。",
+      "payload": {
+        "sentence": "I have something to eating.",
+        "error_span": [
+          17,
+          26
+        ],
+        "correct": "to eat"
+      },
+      "explanation": "不定式后必须跟动词原形：to eat。",
+      "tags": [
+        "error_kind:infinitive",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-INF-13",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处结构错误，改正它。",
+      "payload": {
+        "sentence": "He asked me don't be late.",
+        "error_span": [
+          12,
+          20
+        ],
+        "correct": "not to be"
+      },
+      "explanation": "ask sb not to do sth，用不定式的否定式。",
+      "tags": [
+        "error_kind:infinitive",
+        "negative_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-14",
+      "point_id": "G-INFINITIVE",
+      "type": "sentence_build",
+      "difficulty": 1,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "want"
+          },
+          {
+            "id": "t2",
+            "text": "to"
+          },
+          {
+            "id": "t3",
+            "text": "I"
+          },
+          {
+            "id": "t4",
+            "text": "go"
+          },
+          {
+            "id": "t5",
+            "text": "home"
+          },
+          {
+            "id": "t6",
+            "text": "going"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t2",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "我想回家。"
+      },
+      "explanation": "want to do；going 是干扰项。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-15",
+      "point_id": "G-INFINITIVE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "is"
+          },
+          {
+            "id": "t2",
+            "text": "important"
+          },
+          {
+            "id": "t3",
+            "text": "It"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "learn"
+          },
+          {
+            "id": "t6",
+            "text": "English"
+          },
+          {
+            "id": "t7",
+            "text": "learning"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t2",
+            "t4",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "学英语很重要。"
+      },
+      "explanation": "It 作形式主语，真正主语是 to learn English；learning 是干扰项。",
+      "tags": [
+        "error_kind:infinitive",
+        "subject_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-16",
+      "point_id": "G-INFINITIVE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "asked"
+          },
+          {
+            "id": "t2",
+            "text": "me"
+          },
+          {
+            "id": "t3",
+            "text": "My"
+          },
+          {
+            "id": "t4",
+            "text": "to"
+          },
+          {
+            "id": "t5",
+            "text": "mother"
+          },
+          {
+            "id": "t6",
+            "text": "clean"
+          },
+          {
+            "id": "t7",
+            "text": "the"
+          },
+          {
+            "id": "t8",
+            "text": "room"
+          },
+          {
+            "id": "t9",
+            "text": "cleaning"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t5",
+            "t1",
+            "t2",
+            "t4",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "我妈妈让我打扫房间。"
+      },
+      "explanation": "ask sb to do sth；cleaning 是干扰项。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-INF-17",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "He hopes {{b1}} you soon.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to see",
+            "cue": "see"
+          }
+        ]
+      },
+      "explanation": "hope 后接不定式：hope to do。",
+      "tags": [
+        "error_kind:infinitive",
+        "object_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-18",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "Let's {{b1}} swimming this afternoon.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "go",
+            "cue": "go"
+          }
+        ]
+      },
+      "explanation": "let's do sth 省略 to，用原形 go。",
+      "tags": [
+        "error_kind:infinitive",
+        "bare_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-19",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "Why not {{b1}} the teacher?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "ask",
+            "cue": "ask"
+          }
+        ]
+      },
+      "explanation": "Why not do sth? 是固定说法，不带 to。",
+      "tags": [
+        "error_kind:infinitive",
+        "bare_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-20",
+      "point_id": "G-INFINITIVE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "She is old enough {{b1}} a car.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "to drive",
+            "cue": "drive"
+          }
+        ]
+      },
+      "explanation": "enough to do sth，不定式作结果状语。",
+      "tags": [
+        "error_kind:infinitive",
+        "adverbial"
+      ]
+    },
+    {
+      "id": "IT-INF-21",
+      "point_id": "G-INFINITIVE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "改写句子，句意不变。",
+      "payload": {
+        "source": "To learn English is important.",
+        "instruction": "用 it 作形式主语改写",
+        "answers": [
+          "It is important to learn English."
+        ]
+      },
+      "explanation": "主语太长时用 it 占位，把不定式移到句末。",
+      "tags": [
+        "error_kind:infinitive",
+        "subject_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-22",
+      "point_id": "G-INFINITIVE",
+      "type": "transform",
+      "difficulty": 5,
+      "stem": "改写句子，句意不变。",
+      "payload": {
+        "source": "I don't know what I should do.",
+        "instruction": "用“疑问词 + 不定式”改写",
+        "answers": [
+          "I don't know what to do."
+        ]
+      },
+      "explanation": "what I should do 可简化为 what to do。",
+      "tags": [
+        "error_kind:infinitive",
+        "wh_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-23",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The best way ___ English is to practise every day.",
+        "options": [
+          {
+            "id": "a",
+            "text": "learn"
+          },
+          {
+            "id": "b",
+            "text": "to learn"
+          },
+          {
+            "id": "c",
+            "text": "learning"
+          },
+          {
+            "id": "d",
+            "text": "learned"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "不定式修饰 the best way 作定语：the best way to learn English。",
+      "tags": [
+        "error_kind:infinitive",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-INF-24",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Would you like ___ with us?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to go"
+          },
+          {
+            "id": "b",
+            "text": "go"
+          },
+          {
+            "id": "c",
+            "text": "going"
+          },
+          {
+            "id": "d",
+            "text": "went"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "would like to do sth，用不定式。",
+      "tags": [
+        "error_kind:infinitive",
+        "fixed_pattern"
+      ]
+    },
+    {
+      "id": "IT-INF-25",
+      "point_id": "G-INFINITIVE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He was made ___ the room by his mother.",
+        "options": [
+          {
+            "id": "a",
+            "text": "clean"
+          },
+          {
+            "id": "b",
+            "text": "to clean"
+          },
+          {
+            "id": "c",
+            "text": "cleaning"
+          },
+          {
+            "id": "d",
+            "text": "cleaned"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "make 变被动后 to 要还原：be made to do sth。",
+      "tags": [
+        "error_kind:infinitive",
+        "passive_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-26",
+      "point_id": "G-INFINITIVE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处语序错误，改正它。",
+      "payload": {
+        "sentence": "He decided to not go there.",
+        "error_span": [
+          11,
+          17
+        ],
+        "correct": "not to"
+      },
+      "explanation": "不定式否定式是 not to do。",
+      "tags": [
+        "error_kind:infinitive",
+        "negative_infinitive"
+      ]
+    },
+    {
+      "id": "IT-INF-27",
+      "point_id": "G-INFINITIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，注意不定式。",
+      "payload": {
+        "zh": "我有很多作业要做。",
+        "answers": [
+          "I have a lot of homework to do.",
+          "I have much homework to do."
+        ],
+        "required_tokens": [
+          "to",
+          "do"
+        ],
+        "forbid_tokens": []
+      },
+      "explanation": "homework 后接不定式作定语：homework to do。",
+      "tags": [
+        "error_kind:infinitive",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-INF-28",
+      "point_id": "G-INFINITIVE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 it 作形式主语。",
+      "payload": {
+        "zh": "学英语很重要。",
+        "answers": [
+          "It is important to learn English."
+        ],
+        "required_tokens": [
+          "to",
+          "learn"
+        ],
+        "forbid_tokens": []
+      },
+      "explanation": "It is + 形容词 + to do sth 句型。",
+      "tags": [
+        "error_kind:infinitive",
+        "subject_infinitive"
+      ]
+    }
+  ]
+}

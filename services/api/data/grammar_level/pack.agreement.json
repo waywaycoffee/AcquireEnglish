@@ -1,0 +1,1050 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-AGREEMENT-LIVE",
+    "title": "主谓一致（1 点 / 4 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-subject-verb-agreement（chapter-11）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-AGREEMENT",
+      "title": "Unit 4 主谓一致",
+      "order": 4,
+      "point_ids": [
+        "G-SUBJECT-VERB-AGREEMENT"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-SUBJECT-VERB-AGREEMENT",
+      "code": "SVA-3SG",
+      "title": "主语动词一致性（主谓一致）",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "七年级上",
+      "category": "syntax",
+      "summary": "谓语单复数跟随主语中心词，覆盖名词主语、并列主语与疑问倒装。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "谓语跟着主语变",
+          "body_md": "主谓一致的核心只有一句：谓语的单复数由**主语的中心词**决定。\n\n主语是第三人称单数（he / she / it / 单个的人或物），一般现在时动词加 -s 或 -es；其余人称用原形。特殊形式：be 用 am / is / are，have 变 has。\n\n判断顺序建议：先找主语中心词，再看主语是不是单数，最后才动词变形。不要先看动词。",
+          "examples": [
+            {
+              "en": "My father works in a hospital.",
+              "zh": "我爸爸在医院工作。"
+            },
+            {
+              "en": "The students read English every morning.",
+              "zh": "学生们每天早上读英语。"
+            },
+            {
+              "en": "She has two brothers.",
+              "zh": "她有两个兄弟。"
+            }
+          ],
+          "pitfall": "中文没有动词变位，学生容易只凭语感。写句子前先圈出主语，能消掉一半错误。"
+        },
+        {
+          "title": "主语到底算一个还是多个",
+          "body_md": "名词主语要看中心词，不看修饰语：`the students` 是复数，`the student` 是单数。\n\n四种高频判定：\n\n1. **and 并列** → 复数：Tom and his brother are…\n2. **everyone / each / every / everybody** → 单数：Everyone knows…\n3. **the number of + 复数名词** → 单数：The number of students is…；而 `a number of` 是复数\n4. **neither A nor B / either A or B** → 就近原则，看离动词最近的那个\n\n另外：`news`、`maths` 形式像复数，其实当单数用。",
+          "examples": [
+            {
+              "en": "Tom and his brother play football after school.",
+              "zh": "汤姆和他哥哥放学后踢球。"
+            },
+            {
+              "en": "Everyone in our class takes the school bus.",
+              "zh": "我们班每个人都坐校车。"
+            },
+            {
+              "en": "Neither Tom nor his friends are interested in the film.",
+              "zh": "汤姆和他的朋友们对这部电影都不感兴趣。"
+            }
+          ],
+          "pitfall": "看到名词带 -s 就当复数、看到 and 就当复数，是两个最常见的过度概括。"
+        },
+        {
+          "title": "疑问句和否定句里，-s 只出现一次",
+          "body_md": "do / does 是「人称助动词」：主语单数第三人称用 does，其余用 do。\n\n关键规则：**助动词已经承担了 -s，后面的实义动词必须回到原形。**\n\n- 对：Does Tom go to school by bus?\n- 错：Does Tom goes to school by bus?\n- 对：My brother doesn't like carrots.\n- 错：My brother don't likes carrots.\n\n否定句同理：don't / doesn't 后面永远跟原形。",
+          "examples": [
+            {
+              "en": "Does your sister go to school by bike?",
+              "zh": "你妹妹骑自行车上学吗？"
+            },
+            {
+              "en": "My parents don't work in a bank.",
+              "zh": "我父母不在银行工作。"
+            }
+          ],
+          "pitfall": "「Does + 主语 + 动词」里再给动词加 -s，是改错题最高频的一类。"
+        }
+      ],
+      "level_ids": [
+        "L-SVA-1",
+        "L-SVA-2",
+        "L-SVA-3",
+        "L-SVA-4",
+        "L-SVA-5"
+      ],
+      "legacy_id": "grammar-subject-verb-agreement",
+      "source_ref": "chapter-11",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-SVA-1",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：谓语跟着主语变",
+      "item_ids": []
+    },
+    {
+      "id": "L-SVA-2",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 2,
+      "kind": "drill",
+      "title": "认一致：人称、名词与并列主语",
+      "item_ids": [
+        "IT-SVA-01",
+        "IT-SVA-02",
+        "IT-SVA-03",
+        "IT-SVA-04",
+        "IT-SVA-05",
+        "IT-SVA-06",
+        "IT-SVA-07",
+        "IT-SVA-08"
+      ]
+    },
+    {
+      "id": "L-SVA-3",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-SVA-09",
+        "IT-SVA-10",
+        "IT-SVA-11",
+        "IT-SVA-12",
+        "IT-SVA-13",
+        "IT-SVA-14",
+        "IT-SVA-15",
+        "IT-SVA-16"
+      ]
+    },
+    {
+      "id": "L-SVA-4",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 4,
+      "kind": "apply",
+      "title": "否定与疑问变形",
+      "item_ids": [
+        "IT-SVA-17",
+        "IT-SVA-18",
+        "IT-SVA-19",
+        "IT-SVA-20",
+        "IT-SVA-21",
+        "IT-SVA-22"
+      ]
+    },
+    {
+      "id": "L-SVA-5",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-SVA-23",
+        "IT-SVA-24",
+        "IT-SVA-25",
+        "IT-SVA-26",
+        "IT-SVA-27",
+        "IT-SVA-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-SVA-2",
+          "L-SVA-3",
+          "L-SVA-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-SVA-01",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "My father ___ in a hospital.",
+        "options": [
+          {
+            "id": "a",
+            "text": "work"
+          },
+          {
+            "id": "b",
+            "text": "works"
+          },
+          {
+            "id": "c",
+            "text": "working"
+          },
+          {
+            "id": "d",
+            "text": "worked"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "主语 my father 是单数第三人称，一般现在时动词加 -s：works。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-02",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "The students ___ English every morning.",
+        "options": [
+          {
+            "id": "a",
+            "text": "read"
+          },
+          {
+            "id": "b",
+            "text": "reads"
+          },
+          {
+            "id": "c",
+            "text": "reading"
+          },
+          {
+            "id": "d",
+            "text": "readed"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "中心词 students 是复数，动词用原形 read。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "plural_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-03",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "Tom and his brother ___ football after school.",
+        "options": [
+          {
+            "id": "a",
+            "text": "plays"
+          },
+          {
+            "id": "b",
+            "text": "play"
+          },
+          {
+            "id": "c",
+            "text": "playing"
+          },
+          {
+            "id": "d",
+            "text": "played"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "and 连接两个主语，整体是复数，用 play。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "compound_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-04",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "Everyone in our class ___ the school bus.",
+        "options": [
+          {
+            "id": "a",
+            "text": "take"
+          },
+          {
+            "id": "b",
+            "text": "takes"
+          },
+          {
+            "id": "c",
+            "text": "taking"
+          },
+          {
+            "id": "d",
+            "text": "took"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "everyone 视为单数，即使后面有 in our class 也不改变：takes。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "indefinite_pronoun"
+      ]
+    },
+    {
+      "id": "IT-SVA-05",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "Lily ___ the bus to school every day.",
+        "options": [
+          {
+            "id": "a",
+            "text": "takes"
+          },
+          {
+            "id": "b",
+            "text": "take"
+          },
+          {
+            "id": "c",
+            "text": "taking"
+          },
+          {
+            "id": "d",
+            "text": "took"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "Lily 是单个人名，按第三人称单数处理：takes。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-06",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "My mother {{b1}} up at six every morning.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "gets",
+            "cue": "get"
+          }
+        ]
+      },
+      "explanation": "my mother 是单数第三人称，get 变 gets。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-07",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "The children {{b1}} TV after dinner.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "watch",
+            "cue": "watch"
+          }
+        ]
+      },
+      "explanation": "children 是 child 的复数，动词用原形 watch。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "irregular_plural"
+      ]
+    },
+    {
+      "id": "IT-SVA-08",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "Does your sister {{b1}} to school by bike?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "go",
+            "cue": "go"
+          }
+        ]
+      },
+      "explanation": "does 已经承担第三人称单数，实义动词回原形：go。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "question_inversion"
+      ]
+    },
+    {
+      "id": "IT-SVA-09",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "My brother don't like carrots.",
+        "error_span": [
+          11,
+          16
+        ],
+        "correct": "doesn't"
+      },
+      "explanation": "主语 my brother 是单数第三人称，否定用 doesn't。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "negation_aux"
+      ]
+    },
+    {
+      "id": "IT-SVA-10",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Tom and his brother goes to the same school.",
+        "error_span": [
+          20,
+          24
+        ],
+        "correct": "go"
+      },
+      "explanation": "and 并列两个主语 → 复数，goes 改 go。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "compound_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-11",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "She have a new bike.",
+        "error_span": [
+          4,
+          8
+        ],
+        "correct": "has"
+      },
+      "explanation": "she 是第三人称单数，have 变 has。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "have_has"
+      ]
+    },
+    {
+      "id": "IT-SVA-12",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "My parents works in a bank.",
+        "error_span": [
+          11,
+          16
+        ],
+        "correct": "work"
+      },
+      "explanation": "中心词 parents 是复数，动词用原形 work。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "plural_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-13",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "Every student need a notebook.",
+        "error_span": [
+          14,
+          18
+        ],
+        "correct": "needs"
+      },
+      "explanation": "every + 单数名词作主语视为单数：needs。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "every_noun"
+      ]
+    },
+    {
+      "id": "IT-SVA-14",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "works"
+          },
+          {
+            "id": "t2",
+            "text": "every"
+          },
+          {
+            "id": "t3",
+            "text": "My"
+          },
+          {
+            "id": "t4",
+            "text": "in"
+          },
+          {
+            "id": "t5",
+            "text": "father"
+          },
+          {
+            "id": "t6",
+            "text": "day"
+          },
+          {
+            "id": "t7",
+            "text": "a"
+          },
+          {
+            "id": "t8",
+            "text": "hospital"
+          },
+          {
+            "id": "t9",
+            "text": "work"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t5",
+            "t1",
+            "t4",
+            "t7",
+            "t8",
+            "t2",
+            "t6"
+          ]
+        ],
+        "zh": "我爸爸每天在医院工作。"
+      },
+      "explanation": "主语 My father 单数 → works；work 是干扰项。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-15",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "play"
+          },
+          {
+            "id": "t2",
+            "text": "The"
+          },
+          {
+            "id": "t3",
+            "text": "after"
+          },
+          {
+            "id": "t4",
+            "text": "games"
+          },
+          {
+            "id": "t5",
+            "text": "children"
+          },
+          {
+            "id": "t6",
+            "text": "plays"
+          },
+          {
+            "id": "t7",
+            "text": "school"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t5",
+            "t1",
+            "t4",
+            "t3",
+            "t7"
+          ]
+        ],
+        "zh": "孩子们放学后玩游戏。"
+      },
+      "explanation": "children 是复数，用 play；plays 是干扰项。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "irregular_plural"
+      ]
+    },
+    {
+      "id": "IT-SVA-16",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句语序正确的问句。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "Does"
+          },
+          {
+            "id": "t2",
+            "text": "your"
+          },
+          {
+            "id": "t3",
+            "text": "go"
+          },
+          {
+            "id": "t4",
+            "text": "sister"
+          },
+          {
+            "id": "t5",
+            "text": "to"
+          },
+          {
+            "id": "t6",
+            "text": "school"
+          },
+          {
+            "id": "t7",
+            "text": "by"
+          },
+          {
+            "id": "t8",
+            "text": "bike"
+          },
+          {
+            "id": "t9",
+            "text": "goes"
+          }
+        ],
+        "answers": [
+          [
+            "t1",
+            "t2",
+            "t4",
+            "t3",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ]
+        ],
+        "zh": "你妹妹骑自行车上学吗？"
+      },
+      "explanation": "Does 已带 -s，后面用原形 go；goes 是干扰项。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "question_inversion"
+      ]
+    },
+    {
+      "id": "IT-SVA-17",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "按要求改写句子，保持句意不变。",
+      "payload": {
+        "source": "My sister watches TV after dinner.",
+        "instruction": "改为否定句",
+        "answers": [
+          "My sister doesn't watch TV after dinner.",
+          "My sister does not watch TV after dinner."
+        ]
+      },
+      "explanation": "watches 是第三人称单数，否定要还原：doesn't watch。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "negation_aux"
+      ]
+    },
+    {
+      "id": "IT-SVA-18",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "按要求改写句子，保持句意不变。",
+      "payload": {
+        "source": "The boys play basketball on Sundays.",
+        "instruction": "改为一般疑问句",
+        "answers": [
+          "Do the boys play basketball on Sundays?",
+          "Do the boys play basketball on Sunday?"
+        ]
+      },
+      "explanation": "主语 the boys 是复数，借助 do，位置提到句首。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "plural_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-19",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "按要求改写句子，保持句意不变。",
+      "payload": {
+        "source": "Tom goes to school by bus.",
+        "instruction": "改为一般疑问句",
+        "answers": [
+          "Does Tom go to school by bus?"
+        ]
+      },
+      "explanation": "Tom 单数 → Does 提前，goes 回原形 go。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "question_inversion"
+      ]
+    },
+    {
+      "id": "IT-SVA-20",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "按要求改写句子，保持句意不变。",
+      "payload": {
+        "source": "My parents work in a hospital.",
+        "instruction": "改为否定句",
+        "answers": [
+          "My parents don't work in a hospital.",
+          "My parents do not work in a hospital."
+        ]
+      },
+      "explanation": "主语复数 → don't + 原形，不要用 doesn't。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "plural_subject"
+      ]
+    },
+    {
+      "id": "IT-SVA-21",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里的词的正确形式填空。",
+      "payload": {
+        "template": "The little boy {{b1}} to be a doctor.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "wants",
+            "cue": "want"
+          }
+        ]
+      },
+      "explanation": "the little boy 是单数，want 变 wants。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-22",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "选出正确的助动词填空。",
+      "payload": {
+        "template": "{{b1}} your friends like music?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "Do",
+            "accept": [
+              "do"
+            ],
+            "cue": "Do / Does"
+          }
+        ]
+      },
+      "explanation": "your friends 是复数，助动词用 Do。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "question_inversion"
+      ]
+    },
+    {
+      "id": "IT-SVA-23",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "Neither Tom nor his friends ___ interested in the film.",
+        "options": [
+          {
+            "id": "a",
+            "text": "are"
+          },
+          {
+            "id": "b",
+            "text": "is"
+          },
+          {
+            "id": "c",
+            "text": "was"
+          },
+          {
+            "id": "d",
+            "text": "be"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "neither…nor 用就近原则，靠近动词的是 friends（复数）→ are。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "proximity"
+      ]
+    },
+    {
+      "id": "IT-SVA-24",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "The number of students in our school ___ about 1,200.",
+        "options": [
+          {
+            "id": "a",
+            "text": "is"
+          },
+          {
+            "id": "b",
+            "text": "are"
+          },
+          {
+            "id": "c",
+            "text": "were"
+          },
+          {
+            "id": "d",
+            "text": "be"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "the number of + 复数名词，中心词是 number（单数）→ is；a number of 才用复数。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "number_of"
+      ]
+    },
+    {
+      "id": "IT-SVA-25",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选正确的形式填空。",
+      "payload": {
+        "sentence": "Each of the boys ___ a school bag.",
+        "options": [
+          {
+            "id": "a",
+            "text": "has"
+          },
+          {
+            "id": "b",
+            "text": "have"
+          },
+          {
+            "id": "c",
+            "text": "having"
+          },
+          {
+            "id": "d",
+            "text": "had"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "each of 视为单数 → has。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "each_of"
+      ]
+    },
+    {
+      "id": "IT-SVA-26",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处主谓一致错误，改正它。",
+      "payload": {
+        "sentence": "The news are very good today.",
+        "error_span": [
+          9,
+          12
+        ],
+        "correct": "is"
+      },
+      "explanation": "news 形式是复数，但作不可数名词，谓语用单数 is。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "news_uncountable"
+      ]
+    },
+    {
+      "id": "IT-SVA-27",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，注意主谓一致。",
+      "payload": {
+        "zh": "我妈妈每天六点起床。",
+        "answers": [
+          "My mother gets up at six every day.",
+          "My mother gets up at six every morning."
+        ],
+        "required_tokens": [
+          "gets"
+        ]
+      },
+      "explanation": "主语 my mother 单数 → gets；every day 表示一般现在时。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "3sg"
+      ]
+    },
+    {
+      "id": "IT-SVA-28",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "type": "translate",
+      "difficulty": 5,
+      "stem": "翻译成英文，注意并列主语。",
+      "payload": {
+        "zh": "汤姆和他的哥哥都擅长数学。",
+        "answers": [
+          "Tom and his brother are good at math.",
+          "Tom and his brother are good at maths."
+        ],
+        "required_tokens": [
+          "are",
+          "good"
+        ]
+      },
+      "explanation": "and 并列主语 → 复数，be 用 are，不能用 is。",
+      "tags": [
+        "error_kind:subject_verb_agreement",
+        "compound_subject"
+      ]
+    }
+  ]
+}

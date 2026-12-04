@@ -1,0 +1,1033 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-ARTICLE-LIVE",
+    "title": "名词词组与冠词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-noun-phrase-article（chapter-02）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ARTICLE",
+      "title": "Unit 5 冠词",
+      "order": 5,
+      "point_ids": [
+        "G-NOUN-PHRASE-ARTICLE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-NOUN-PHRASE-ARTICLE",
+      "code": "ART-A-AN-THE",
+      "title": "名词词组与冠词",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "七年级上",
+      "category": "morphology",
+      "summary": "a/an 按音素选，the 表特指，零冠词覆盖三餐球类与固定搭配。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "a 还是 an：看读音，不看字母",
+          "body_md": "a / an 的选择只看**后面单词的第一个音素**，不看首字母。\n\n辅音音素开头 → a：a book、a university（/juː/ 是辅音）、a useful tool、a European city。\n\n元音音素开头 → an：an apple、an hour（h 不发音）、an honest boy、an English teacher、an MBA。\n\n所以 `a university` 和 `an hour` 看起来违反字母规则，其实都符合读音规则。",
+          "examples": [
+            {
+              "en": "He is an honest boy.",
+              "zh": "他是个诚实的男孩。"
+            },
+            {
+              "en": "It is a useful book.",
+              "zh": "这是一本有用的书。"
+            },
+            {
+              "en": "She waited for an hour.",
+              "zh": "她等了一个小时。"
+            }
+          ],
+          "pitfall": "按首字母填 a/an 是最高频错因；先在心里读一遍这个词。"
+        },
+        {
+          "title": "the 的三个高频理由",
+          "body_md": "定冠词表示「说话双方都确定是哪一个」。K12 阶段主要记四类：\n\n1. **再次提到**：I saw a cat. The cat was black.\n2. **独一无二**：the sun、the moon、the Great Wall。\n3. **最高级 / 序数词**：the tallest boy、the first day。\n4. **固定搭配**：play the piano（乐器）、the Browns（一家人）、the number of（……的数量）。\n\n江河、海洋、山脉、群岛也常带 the：the Yellow River、the Pacific。",
+          "examples": [
+            {
+              "en": "The sun rises in the east.",
+              "zh": "太阳从东方升起。"
+            },
+            {
+              "en": "He plays the piano very well.",
+              "zh": "他钢琴弹得很好。"
+            },
+            {
+              "en": "The Browns are having dinner now.",
+              "zh": "布朗一家正在吃晚饭。"
+            }
+          ],
+          "pitfall": "乐器要 the，球类不要 the：play the violin / play football。这两个搭配经常被混在一起考。"
+        },
+        {
+          "title": "什么时候什么都不填（零冠词）",
+          "body_md": "零冠词不是「漏了」，是本来就不该加。高频六类：\n\n- 三餐：have breakfast / lunch / dinner\n- 球类、棋类：play football / basketball / chess\n- 学科、语言：study math / speak English\n- 交通方式：by bus / by bike / on foot\n- 复数名词泛指：Books are useful.\n- 不可数名词泛指：Water is important.\n\n对比：`go to school` 是去上学（目的），`go to the school` 是去那所学校（地点）。",
+          "examples": [
+            {
+              "en": "We have breakfast at seven.",
+              "zh": "我们七点吃早饭。"
+            },
+            {
+              "en": "They play football after school.",
+              "zh": "他们放学后踢足球。"
+            },
+            {
+              "en": "He goes to school by bike every day.",
+              "zh": "他每天骑自行车上学。"
+            }
+          ],
+          "pitfall": "go to school / go to the school 只差一个 the，含义完全不同，阅读题常拿它做干扰。"
+        }
+      ],
+      "level_ids": [
+        "L-ART-1",
+        "L-ART-2",
+        "L-ART-3",
+        "L-ART-4",
+        "L-ART-5"
+      ],
+      "legacy_id": "grammar-noun-phrase-article",
+      "source_ref": "chapter-02",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-ART-1",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：a/an、the、零冠词",
+      "item_ids": []
+    },
+    {
+      "id": "L-ART-2",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "认冠词：音素、乐器、球类、独一无二",
+      "item_ids": [
+        "IT-ART-01",
+        "IT-ART-02",
+        "IT-ART-03",
+        "IT-ART-04",
+        "IT-ART-05",
+        "IT-ART-06",
+        "IT-ART-07",
+        "IT-ART-08"
+      ]
+    },
+    {
+      "id": "L-ART-3",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-ART-09",
+        "IT-ART-10",
+        "IT-ART-11",
+        "IT-ART-12",
+        "IT-ART-13",
+        "IT-ART-14",
+        "IT-ART-15",
+        "IT-ART-16"
+      ]
+    },
+    {
+      "id": "L-ART-4",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 4,
+      "kind": "apply",
+      "title": "定冠词与复数泛指",
+      "item_ids": [
+        "IT-ART-17",
+        "IT-ART-18",
+        "IT-ART-19",
+        "IT-ART-20",
+        "IT-ART-21",
+        "IT-ART-22"
+      ]
+    },
+    {
+      "id": "L-ART-5",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-ART-23",
+        "IT-ART-24",
+        "IT-ART-25",
+        "IT-ART-26",
+        "IT-ART-27",
+        "IT-ART-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-ART-2",
+          "L-ART-3",
+          "L-ART-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-ART-01",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "I have ___ apple every morning.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a"
+          },
+          {
+            "id": "b",
+            "text": "an"
+          },
+          {
+            "id": "c",
+            "text": "the"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "apple 以元音音素 /æ/ 开头，用 an。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_vowel_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-02",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "She is ___ honest girl.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a"
+          },
+          {
+            "id": "b",
+            "text": "an"
+          },
+          {
+            "id": "c",
+            "text": "the"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "honest 的 h 不发音，首音素是 /ɒ/，用 an。",
+      "tags": [
+        "error_kind:article",
+        "silent_h"
+      ]
+    },
+    {
+      "id": "IT-ART-03",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "He plays ___ piano very well.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a"
+          },
+          {
+            "id": "b",
+            "text": "an"
+          },
+          {
+            "id": "c",
+            "text": "the"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "乐器前用定冠词：play the piano。",
+      "tags": [
+        "error_kind:article",
+        "the_instrument"
+      ]
+    },
+    {
+      "id": "IT-ART-04",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "We play ___ football after school.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a"
+          },
+          {
+            "id": "b",
+            "text": "an"
+          },
+          {
+            "id": "c",
+            "text": "the"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "d"
+        ]
+      },
+      "explanation": "球类运动前不加冠词：play football。",
+      "tags": [
+        "error_kind:article",
+        "zero_sport"
+      ]
+    },
+    {
+      "id": "IT-ART-05",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "___ sun rises in the east.",
+        "options": [
+          {
+            "id": "a",
+            "text": "A"
+          },
+          {
+            "id": "b",
+            "text": "An"
+          },
+          {
+            "id": "c",
+            "text": "The"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "太阳是独一无二的事物，用 The。",
+      "tags": [
+        "error_kind:article",
+        "definite_unique"
+      ]
+    },
+    {
+      "id": "IT-ART-06",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 1,
+      "stem": "用 a / an 填空。",
+      "payload": {
+        "template": "My father is {{b1}} doctor.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "a",
+            "cue": "a / an"
+          }
+        ]
+      },
+      "explanation": "doctor 以辅音音素 /d/ 开头，用 a。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_consonant"
+      ]
+    },
+    {
+      "id": "IT-ART-07",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用 a / an 填空。",
+      "payload": {
+        "template": "It took me {{b1}} hour to finish the work.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "an",
+            "cue": "a / an"
+          }
+        ]
+      },
+      "explanation": "hour 的 h 不发音，首音素是 /aʊ/，用 an。",
+      "tags": [
+        "error_kind:article",
+        "silent_h"
+      ]
+    },
+    {
+      "id": "IT-ART-08",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用 a / an 填空。",
+      "payload": {
+        "template": "There is {{b1}} university near my home.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "a",
+            "cue": "a / an"
+          }
+        ]
+      },
+      "explanation": "university 读 /juːnɪˈvɜːsəti/，首音素是辅音 /j/，用 a。",
+      "tags": [
+        "error_kind:article",
+        "yu_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-09",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "I want to be a engineer.",
+        "error_span": [
+          13,
+          14
+        ],
+        "correct": "an"
+      },
+      "explanation": "engineer 以元音音素开头，用 an。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_vowel_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-10",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "He goes to the school by bike every day.",
+        "error_span": [
+          11,
+          21
+        ],
+        "correct": "school"
+      },
+      "explanation": "go to school 是去上学，表示目的，不加 the；加了 the 指“那所学校”。",
+      "tags": [
+        "error_kind:article",
+        "zero_institution"
+      ]
+    },
+    {
+      "id": "IT-ART-11",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "She plays the football with her brother.",
+        "error_span": [
+          10,
+          22
+        ],
+        "correct": "football"
+      },
+      "explanation": "球类运动前不加冠词：play football。",
+      "tags": [
+        "error_kind:article",
+        "zero_sport"
+      ]
+    },
+    {
+      "id": "IT-ART-12",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "I bought a umbrella yesterday.",
+        "error_span": [
+          9,
+          10
+        ],
+        "correct": "an"
+      },
+      "explanation": "umbrella 以元音音素 /ʌ/ 开头，用 an。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_vowel_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-13",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "The girl in red is a honest student.",
+        "error_span": [
+          19,
+          20
+        ],
+        "correct": "an"
+      },
+      "explanation": "honest 的 h 不发音，用 an。",
+      "tags": [
+        "error_kind:article",
+        "silent_h"
+      ]
+    },
+    {
+      "id": "IT-ART-14",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "sentence_build",
+      "difficulty": 1,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "have"
+          },
+          {
+            "id": "t2",
+            "text": "an"
+          },
+          {
+            "id": "t3",
+            "text": "I"
+          },
+          {
+            "id": "t4",
+            "text": "every"
+          },
+          {
+            "id": "t5",
+            "text": "apple"
+          },
+          {
+            "id": "t6",
+            "text": "day"
+          },
+          {
+            "id": "t7",
+            "text": "a"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t2",
+            "t5",
+            "t4",
+            "t6"
+          ]
+        ],
+        "zh": "我每天吃一个苹果。"
+      },
+      "explanation": "apple 元音音素开头用 an；a 是干扰项。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_vowel_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-15",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "plays"
+          },
+          {
+            "id": "t2",
+            "text": "the"
+          },
+          {
+            "id": "t3",
+            "text": "He"
+          },
+          {
+            "id": "t4",
+            "text": "after"
+          },
+          {
+            "id": "t5",
+            "text": "piano"
+          },
+          {
+            "id": "t6",
+            "text": "school"
+          },
+          {
+            "id": "t7",
+            "text": "a"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t1",
+            "t2",
+            "t5",
+            "t4",
+            "t6"
+          ]
+        ],
+        "zh": "他放学后弹钢琴。"
+      },
+      "explanation": "乐器前用 the；a 是干扰项。",
+      "tags": [
+        "error_kind:article",
+        "the_instrument"
+      ]
+    },
+    {
+      "id": "IT-ART-16",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "sentence_build",
+      "difficulty": 1,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "is"
+          },
+          {
+            "id": "t2",
+            "text": "a"
+          },
+          {
+            "id": "t3",
+            "text": "My"
+          },
+          {
+            "id": "t4",
+            "text": "nurse"
+          },
+          {
+            "id": "t5",
+            "text": "mother"
+          },
+          {
+            "id": "t6",
+            "text": "an"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t5",
+            "t1",
+            "t2",
+            "t4"
+          ]
+        ],
+        "zh": "我妈妈是一名护士。"
+      },
+      "explanation": "nurse 辅音音素开头用 a；an 是干扰项。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_consonant"
+      ]
+    },
+    {
+      "id": "IT-ART-17",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用 the 或 a/an 填空。",
+      "payload": {
+        "template": "{{b1}} Great Wall is famous all over the world.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "The",
+            "cue": "the / -"
+          }
+        ]
+      },
+      "explanation": "长城是独一无二的地标，用 The。",
+      "tags": [
+        "error_kind:article",
+        "definite_unique"
+      ]
+    },
+    {
+      "id": "IT-ART-18",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用 a / an 填空。",
+      "payload": {
+        "template": "This is {{b1}} useful book for beginners.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "a",
+            "cue": "a / an"
+          }
+        ]
+      },
+      "explanation": "useful 读 /ˈjuːsfəl/，首音素是辅音 /j/，用 a。",
+      "tags": [
+        "error_kind:article",
+        "yu_sound"
+      ]
+    },
+    {
+      "id": "IT-ART-19",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用 the 或 a/an 填空。",
+      "payload": {
+        "template": "{{b1}} Browns are having dinner now.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "The",
+            "cue": "the / -"
+          }
+        ]
+      },
+      "explanation": "the + 姓氏复数表示“一家人”，用 The。",
+      "tags": [
+        "error_kind:article",
+        "the_family"
+      ]
+    },
+    {
+      "id": "IT-ART-20",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用 the 或 a/an 填空。",
+      "payload": {
+        "template": "Today is {{b1}} hottest day of the year.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "the",
+            "cue": "the / -"
+          }
+        ]
+      },
+      "explanation": "最高级前用定冠词 the。",
+      "tags": [
+        "error_kind:article",
+        "the_superlative"
+      ]
+    },
+    {
+      "id": "IT-ART-21",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "把句子改为复数形式。",
+      "payload": {
+        "source": "This is an orange.",
+        "instruction": "改为复数句",
+        "answers": [
+          "These are oranges."
+        ]
+      },
+      "explanation": "this → these，is → are，an orange 的冠词在复数泛指时去掉：oranges。",
+      "tags": [
+        "error_kind:article",
+        "plural_zero"
+      ]
+    },
+    {
+      "id": "IT-ART-22",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "把句子改为复数形式。",
+      "payload": {
+        "source": "The child is playing with a toy.",
+        "instruction": "改为复数句",
+        "answers": [
+          "The children are playing with toys."
+        ]
+      },
+      "explanation": "child → children，is → are；a toy 变复数后不再需要 a。",
+      "tags": [
+        "error_kind:article",
+        "plural_zero"
+      ]
+    },
+    {
+      "id": "IT-ART-23",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "There is ___ “h” in the word “hour”.",
+        "options": [
+          {
+            "id": "a",
+            "text": "a"
+          },
+          {
+            "id": "b",
+            "text": "an"
+          },
+          {
+            "id": "c",
+            "text": "the"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "字母 h 读 /eɪtʃ/，元音音素开头，用 an。",
+      "tags": [
+        "error_kind:article",
+        "letter_name"
+      ]
+    },
+    {
+      "id": "IT-ART-24",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的冠词填空。",
+      "payload": {
+        "sentence": "___ number of the students in our class is 45.",
+        "options": [
+          {
+            "id": "a",
+            "text": "A"
+          },
+          {
+            "id": "b",
+            "text": "An"
+          },
+          {
+            "id": "c",
+            "text": "The"
+          },
+          {
+            "id": "d",
+            "text": "不填"
+          }
+        ],
+        "correct_option_ids": [
+          "c"
+        ]
+      },
+      "explanation": "the number of 表示“……的数量”，谓语用单数；a number of 才是“许多”。",
+      "tags": [
+        "error_kind:article",
+        "the_number_of"
+      ]
+    },
+    {
+      "id": "IT-ART-25",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的冠词组合填空。",
+      "payload": {
+        "sentence": "She can play ___ violin, but she can't play ___ basketball.",
+        "options": [
+          {
+            "id": "a",
+            "text": "the; the"
+          },
+          {
+            "id": "b",
+            "text": "the; 不填"
+          },
+          {
+            "id": "c",
+            "text": "不填; the"
+          },
+          {
+            "id": "d",
+            "text": "a; a"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "乐器前用 the，球类前不加冠词：the violin / basketball。",
+      "tags": [
+        "error_kind:article",
+        "instrument_vs_sport"
+      ]
+    },
+    {
+      "id": "IT-ART-26",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处冠词错误，改正它。",
+      "payload": {
+        "sentence": "My uncle is a honest man.",
+        "error_span": [
+          12,
+          13
+        ],
+        "correct": "an"
+      },
+      "explanation": "honest 的 h 不发音，首音素是 /ɒ/，用 an。",
+      "tags": [
+        "error_kind:article",
+        "silent_h"
+      ]
+    },
+    {
+      "id": "IT-ART-27",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文，注意冠词。",
+      "payload": {
+        "zh": "我每天早上去上学。",
+        "answers": [
+          "I go to school every morning.",
+          "I go to school every day."
+        ],
+        "required_tokens": [
+          "go",
+          "school"
+        ],
+        "forbid_tokens": [
+          "the school"
+        ]
+      },
+      "explanation": "go to school 表示去上学，school 前不加冠词。",
+      "tags": [
+        "error_kind:article",
+        "zero_institution"
+      ]
+    },
+    {
+      "id": "IT-ART-28",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "type": "translate",
+      "difficulty": 2,
+      "stem": "翻译成英文，注意冠词。",
+      "payload": {
+        "zh": "她是一名英语老师。",
+        "answers": [
+          "She is an English teacher."
+        ],
+        "required_tokens": [
+          "an",
+          "English"
+        ],
+        "forbid_tokens": []
+      },
+      "explanation": "English 以元音音素 /ɪ/ 开头，用 an。",
+      "tags": [
+        "error_kind:article",
+        "indefinite_vowel_sound"
+      ]
+    }
+  ]
+}
