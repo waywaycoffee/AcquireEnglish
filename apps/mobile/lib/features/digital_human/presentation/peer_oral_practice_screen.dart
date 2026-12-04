@@ -22,7 +22,9 @@ import '../../sync/data/acquire_api_client.dart';
 import '../data/livekit_peer_client.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../domain/oral_expression_diagnosis.dart';
+import '../domain/phoneme_hint_for_word.dart';
 import 'widgets/oral_diagnosis_card.dart';
+import 'widgets/word_phoneme_hint.dart';
 
 /// Commercial peer oral: lobby → match/invite → LiveKit + AI rewrite → favorite.
 class PeerOralPracticeScreen extends ConsumerStatefulWidget {
@@ -1395,15 +1397,35 @@ class _PeerOralPracticeScreenState
                         final _PeerBubble bubble = _bubbles[index];
                         if (bubble.role == 'diagnosis' &&
                             bubble.diagnosis != null) {
+                          final String demoWord = demoWordForSentence(
+                            bubble.diagnosis!.idiomaticEn,
+                          );
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 12),
-                            child: OralDiagnosisCard(
-                              diagnosis: bubble.diagnosis!,
-                              saved: _saved,
-                              onSave: () {
-                                _saveToBank(bubble.diagnosis!, notify: true);
-                                setState(() => _saved = true);
-                              },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                OralDiagnosisCard(
+                                  diagnosis: bubble.diagnosis!,
+                                  saved: _saved,
+                                  onSave: () {
+                                    _saveToBank(
+                                      bubble.diagnosis!,
+                                      notify: true,
+                                    );
+                                    setState(() => _saved = true);
+                                  },
+                                ),
+                                if (demoWord.isNotEmpty) ...<Widget>[
+                                  const SizedBox(height: 8),
+                                  WordPhonemeHint(
+                                    word: demoWord,
+                                    surface: 'peer_oral',
+                                    compact: true,
+                                    cardSize: 52,
+                                  ),
+                                ],
+                              ],
                             ),
                           );
                         }

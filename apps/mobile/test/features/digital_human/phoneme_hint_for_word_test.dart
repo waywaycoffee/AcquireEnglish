@@ -143,8 +143,7 @@ void main() {
     });
 
     test('表里给空列表就不出卡', () {
-      phonemeLexiconLookup = (String w) =>
-          w == 'the' ? const <String>[] : null;
+      phonemeLexiconLookup = (String w) => w == 'the' ? const <String>[] : null;
       expect(phonemesForWord('the'), isEmpty);
     });
   });
@@ -194,6 +193,23 @@ void main() {
       }
       expect(PhonemeHintTelemetry.recent.length, 200);
       expect(PhonemeHintTelemetry.recent.first.word, 'w5');
+    });
+  });
+
+  group('demoWordForSentence', () {
+    test('优先选带 /θ/ /ð/ 的词，而不是第一个词', () {
+      expect(demoWordForSentence('I really want to think about it.'), 'think');
+      expect(demoWordForSentence('The weather is beautiful today.'), 'weather');
+      expect(
+        demoWordForSentence('Her brother thought it was fine.'),
+        'thought',
+      );
+    });
+
+    test('纯功能词句子与空串返回空', () {
+      expect(demoWordForSentence(''), '');
+      expect(demoWordForSentence('This is a book.'), '');
+      expect(demoWordForSentence('Yes.'), '');
     });
   });
 }

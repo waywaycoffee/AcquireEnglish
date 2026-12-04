@@ -194,3 +194,49 @@ bool _isShortA(String w) {
   final int vowels = RegExp('[aeiouy]').allMatches(w).length;
   return vowels == 1;
 }
+
+/// 从一句英文里挑一个最适合做口型示范的词。
+///
+/// 用于口语对练的诊断卡：整句跟读前先看一个难点词的口型。挑法不是取第一个词，
+/// 而是按示范价值打分——句子里只要出现 /θ/ /ð/ /ʃ/ /tʃ/ 这类中文里没有的音就优先，
+/// 其次是 /f/ /v/ /r/ /l/，最后才是元音。同分取靠前的词。
+/// 挑不到返回空串，调用方按空处理。
+String demoWordForSentence(String sentence) {
+  String best = '';
+  int bestScore = _demoPriority.length;
+  for (final RegExpMatch m
+      in RegExp(r"[A-Za-z][A-Za-z']+").allMatches(sentence)) {
+    final String raw = m.group(0) ?? '';
+    if (raw.length < 3 || _demoSkipWords.contains(raw.toLowerCase())) {
+      continue;
+    }
+    final List<String> hints = phonemesForWord(raw);
+    if (hints.isEmpty) {
+      continue;
+    }
+    final int score = _demoPriority.indexOf(hints.first);
+    if (score < 0 || score >= bestScore) {
+      continue;
+    }
+    bestScore = score;
+    best = raw;
+    if (score == 0) {
+      break;
+    }
+  }
+  return best;
+}
+
+/// 只有语法功能、单独示范没有教学价值的词（the 的 /ð/ 会挤压更值得看的词）。
+const Set<String> _demoSkipWords = <String>{
+  'the', 'and', 'but', 'for', 'you', 'are', 'was', 'were', 'been', 'have',
+  'has', 'had', 'does', 'did', 'this', 'that', 'these', 'those', 'there',
+  'here', 'what', 'which', 'who', 'how', 'not', 'yes', 'just', 'very', 'its',
+  'his', 'her', 'our', 'their', 'them', 'they', 'she', 'him', 'with',
+};
+
+/// 与静态表生成脚本的 PRIORITY 保持一致，避免两端"最该示范哪个音"的判断打架。
+const List<String> _demoPriority = <String>[
+  '/θ/', '/ð/', '/ʃ/', '/tʃ/', '/f/', '/v/', '/r/', '/l/',
+  '/æ/', '/iː/', '/uː/', '/w/',
+];

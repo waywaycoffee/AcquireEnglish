@@ -28,6 +28,7 @@ import '../domain/face_grid_expression.dart';
 import '../domain/guided_lesson.dart';
 import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
+import 'widgets/word_phoneme_hint.dart';
 import 'widgets/companion_dh_face.dart';
 import 'widgets/photo_express_sheet.dart';
 
@@ -2478,6 +2479,9 @@ class _LessonSceneCard extends StatelessWidget {
         (boardFavorited?.call(focusWord.toLowerCase()) ?? false);
     final String title = lessonTitle.trim();
     final String progress = progressLabel.trim();
+    // 音素提示只在有明确目标词时出现：clipWord 优先，其次是板第一条里的词。
+    final String phonemeWord =
+        clipWord.trim().isNotEmpty ? clipWord.trim() : focusWord;
     // Kid-readable type: compact teach still uses larger body/lemma than lobby.
     final double hookSize = compact ? 14 : 13;
     final double lemmaSize = compact ? 30 : 28;
@@ -2644,6 +2648,15 @@ class _LessonSceneCard extends StatelessWidget {
                 height: 1.1,
                 fontWeight: FontWeight.w900,
               ),
+            ),
+          ],
+          if (phonemeWord.isNotEmpty) ...<Widget>[
+            SizedBox(height: compact ? 6 : 8),
+            WordPhonemeHint(
+              word: phonemeWord,
+              surface: 'guided_lesson',
+              compact: true,
+              cardSize: compact ? 44 : 52,
             ),
           ],
           SizedBox(height: compact ? 8 : 8),

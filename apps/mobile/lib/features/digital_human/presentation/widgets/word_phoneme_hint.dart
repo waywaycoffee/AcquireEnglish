@@ -23,11 +23,15 @@ class WordPhonemeHint extends ConsumerStatefulWidget {
     required this.word,
     this.surface = 'word_detail',
     this.cardSize = 76,
+    this.compact = false,
   });
 
   final String word;
   final String surface;
   final double cardSize;
+
+  /// 紧凑形态：只留音标与口型卡，去掉例词和发音部位长文本，供精讲层窄栏使用。
+  final bool compact;
 
   @override
   ConsumerState<WordPhonemeHint> createState() => _WordPhonemeHintState();
@@ -62,8 +66,9 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
     if (key.isEmpty || PhonemeLexicon.instance.lookup(key) != null) {
       return;
     }
-    final Map<String, List<String>> remote =
-        await ref.read(phonemeHintClientProvider).fetchHints(<String>[key]);
+    final Map<String, List<String>> remote = await ref
+        .read(phonemeHintClientProvider)
+        .fetchHints(<String>[key]);
     if (!mounted) {
       return;
     }
@@ -79,9 +84,8 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
     _reportExposureIfAny();
   }
 
-  static String _normalize(String word) => word
-      .toLowerCase()
-      .replaceAll(RegExp('[^a-z]'), '');
+  static String _normalize(String word) =>
+      word.toLowerCase().replaceAll(RegExp('[^a-z]'), '');
 
   void _reportExposureIfAny() {
     if (_phonemes.isEmpty) {
@@ -102,10 +106,21 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
     });
   }
 
+  void _reportTap(String phoneme, String charId) {
+    PhonemeHintTelemetry.tap(
+      word: widget.word,
+      phonemes: _phonemes,
+      source: _source(),
+      charId: charId,
+      surface: widget.surface,
+      tappedPhoneme: phoneme,
+    );
+  }
+
   String _source() =>
       PhonemeLexicon.instance.lookup(widget.word.toLowerCase()) == null
-          ? 'rule'
-          : 'lexicon';
+      ? 'rule'
+      : 'lexicon';
 
   String _charId() {
     final String id = ref.read(
@@ -124,6 +139,23 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
       return const SizedBox.shrink();
     }
     final String charId = _charId();
+    if (widget.compact) {
+      return Wrap(
+        spacing: 10,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          for (final String ph in _phonemes)
+            _PhonemeTile(
+              phoneme: ph,
+              charId: charId,
+              size: widget.cardSize,
+              compact: true,
+              onTap: () => _reportTap(ph, charId),
+            ),
+        ],
+      );
+    }
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
@@ -169,14 +201,7 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
                   phoneme: ph,
                   charId: charId,
                   size: widget.cardSize,
-                  onTap: () => PhonemeHintTelemetry.tap(
-                    word: widget.word,
-                    phonemes: _phonemes,
-                    source: _source(),
-                    charId: charId,
-                    surface: widget.surface,
-                    tappedPhoneme: ph,
-                  ),
+                  onTap: () => _reportTap(ph, charId),
                 ),
             ],
           ),
@@ -192,12 +217,14 @@ class _PhonemeTile extends StatelessWidget {
     required this.charId,
     required this.size,
     required this.onTap,
+    this.compact = false,
   });
 
   final String phoneme;
   final String charId;
   final double size;
   final VoidCallback onTap;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -215,43 +242,57 @@ class _PhonemeTile extends StatelessWidget {
             showLabel: false,
             borderRadius: 16,
           ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: textWidth,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  phoneme,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900,
-                    color: AppDesignTokens.textPrimary,
-                  ),
+          if (compact)
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Text(
+                phoneme,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: AppDesignTokens.textPrimary,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '例词 ${phonemeKeyword(phoneme)}',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: AppDesignTokens.textSecondary,
+              ),
+            )
+          else ...<Widget>[
+            const SizedBox(width: 8),
+            SizedBox(
+              width: textWidth,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    phoneme,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900,
+                      color: AppDesignTokens.textPrimary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  phonemeHint(phoneme),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    height: 1.3,
-                    color: AppDesignTokens.textSecondary,
+                  const SizedBox(height: 2),
+                  Text(
+                    '例词 ${phonemeKeyword(phoneme)}',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppDesignTokens.textSecondary,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    phonemeHint(phoneme),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      height: 1.3,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
