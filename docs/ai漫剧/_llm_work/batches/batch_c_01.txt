@@ -1,0 +1,4 @@
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/023_商战_资金链真相.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/028_重生_再见选择.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/029_穿越_借来一生.json
+D:/AcquireEnglish/docs/ai漫剧/_llm_work/agent_tasks/030_重生_考试前一晚之前.json

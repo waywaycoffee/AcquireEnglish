@@ -45,6 +45,21 @@ def main():
                 str(x.get("word") or "").strip().lower() for x in d.get("words") or [] if isinstance(x, dict)
             }
 
+    # 任务包词池兜底：部分书挂载的 wordbook JSON 未随仓库提供（悬空 book_id），
+    # 此时用词书的权威来源 = 任务包 all_words，避免误报「不在词书」。
+    task_pool = {}
+    for tp in glob.glob(os.path.join(HERE, "_llm_work", "agent_tasks", "*.json")):
+        try:
+            td = json.load(open(tp, encoding="utf-8"))
+            ws = td.get("all_words") or []
+            if ws:
+                task_pool[os.path.splitext(os.path.basename(tp))[0]] = {
+                    str(w.get("word") or "").strip().lower() for w in ws
+                    if isinstance(w, dict)
+                }
+        except Exception:
+            pass
+
     errs = []
     total_ch = 0
     for nov in idx["novels"]:
@@ -60,6 +75,9 @@ def main():
         body = text.split(marker)[0]
         total_ch += len(body)
         pool = by_id.get(nov["book_id"], set())
+        if not pool:
+            stem = os.path.splitext(nov["file"])[0]
+            pool = task_pool.get(stem, set())
 
         if BAD_EMPTY.search(body):
             errs.append((nov["file"], "空标注"))

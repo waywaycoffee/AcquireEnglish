@@ -84,8 +84,15 @@ def check(text: str) -> dict:
     for ch in chapters:
         ch_han.append(len(re.findall(r"[\u4e00-\u9fff]", ch)))
 
+    # AI 思考过程 / 提示词污染（模型把 analysis、Words to use 等元信息写进正文）
+    POLLUTION = ["Here's a thinking process", "Here is a thinking process",
+                 "Words to use:", "**Analyze User Feedback**", "**Deconstruct",
+                 "I will write carefully", "Constraint to enforce strictly",
+                 "让我思考", "思考过程如下"]
+    polluted = sum(body.count(m) for m in POLLUTION)
+
     real_n, hi_n, par_n, dup_n = len(real_list), len(hi), len(parallel), len(dup)
-    if real_n >= 1 or hi_n >= 3 or dup_n >= 5:
+    if polluted >= 1 or real_n >= 1 or hi_n >= 3 or dup_n >= 5:
         verdict = "FAIL"
     elif hi_n >= 1 or hollow >= 10 or par_n >= 2 or (ch_han and min(ch_han) < 1400):
         verdict = "WARN"
@@ -94,6 +101,7 @@ def check(text: str) -> dict:
     return {
         "verdict": verdict, "real_list": real_n, "hi_lines": hi_n,
         "parallel": par_n, "hollow": hollow, "dup_sents": dup_n,
+        "polluted": polluted,
         "min_ch_han": min(ch_han) if ch_han else 0,
         "sample": (real_list or hi or [("", "")])[0][1][:90],
         "dup_sample": dup[0][:60] if dup else "",
