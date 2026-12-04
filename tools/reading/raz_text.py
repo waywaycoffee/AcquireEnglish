@@ -65,5 +65,3 @@ def pick_title(page_text: str, fallback: str) -> str:
             if len(merged) <= 70:
                 return merged
     return best
-
-
