@@ -11,6 +11,8 @@ import 'package:hive_ce/hive.dart';
 import 'config/theme/theme_logic.dart';
 import 'config/theme/theme_ui_model.dart';
 import 'features/ai_tutor/presentation/companion_digital_human_ball.dart';
+import 'features/digital_human/data/phoneme_hint_event_reporter.dart';
+import 'features/digital_human/domain/phoneme_hint_telemetry.dart';
 import 'features/authentication/presentation/auth_session.dart';
 import 'features/ear_grind/data/ear_grind_controller.dart';
 import 'features/growth/presentation/growth_badge_host.dart';
@@ -60,10 +62,27 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     // Heavy catalog/ASR/network work waits until 内测须知 is dismissed so that
     // tap is not racing LiveKit leftovers, FGS init, or a catalog merge (ANR).
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _attachPhonemeHintReporter();
       ensureDefaultPortraitOrientation();
       sessionBetaNoticeDismissed.addListener(_onBetaNoticeDismissedForBoot);
       _onBetaNoticeDismissedForBoot();
     });
+  }
+
+  /// 把埋点队列挂到 `PhonemeHintTelemetry.reporter` 上。
+  ///
+  /// 放在首帧后：曝光可能发生在首帧之前（页面预加载），但那时丢几条无妨，
+  /// 而首帧前读 provider 会和启动期的其他初始化抢同一批依赖。
+  void _attachPhonemeHintReporter() {
+    if (PhonemeHintTelemetry.reporter != null) {
+      return;
+    }
+    try {
+      PhonemeHintTelemetry.reporter =
+          ref.read(phonemeHintEventQueueProvider).add;
+    } catch (_) {
+      // 队列建不起来就当没有埋点，不能影响界面。
+    }
   }
 
   void _onBetaNoticeDismissedForBoot() {

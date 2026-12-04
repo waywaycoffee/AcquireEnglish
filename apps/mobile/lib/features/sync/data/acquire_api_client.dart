@@ -2587,6 +2587,21 @@ class AcquireApiClient {
     );
   }
 
+  /// 音素提示埋点批量上报（`POST api/phoneme/hints/events`）。
+  ///
+  /// 未登录时服务端直接跳过并返回 200，这里不需要特判。
+  Future<void> postPhonemeHintEvents(
+    List<Map<String, Object?>> events,
+  ) async {
+    if (events.isEmpty) {
+      return;
+    }
+    await _dio.post(
+      Endpoints.phonemeHintEvents,
+      data: <String, dynamic>{'events': events},
+    );
+  }
+
   Future<OralMatchMessage> postOralMatchMessage({
     required String roomId,
     required String text,

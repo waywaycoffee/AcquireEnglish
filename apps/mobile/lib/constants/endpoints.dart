@@ -28,6 +28,7 @@ class Endpoints {
   static const String smsLogin = 'api/auth/sms/login';
   static const String wechatLogin = 'api/auth/wechat/login';
   static const String me = 'api/auth/me';
+  static const String phonemeHintEvents = 'api/phoneme/hints/events';
   static const String courses = 'api/courses';
   static const String courseQuizReading = 'api/course/quiz/reading';
   static const String examReadingParse = 'api/exam/reading/parse';

@@ -55,7 +55,34 @@ final String phonemeWord =
 - 纯 Dart 断言 66 条全过（`/tmp/phcheck/check.dart`）。
 - 服务端一致性：重算本地 2217 条，与服务端 `hints_for_word()` 0 差异。
 
-## 6. 待办
+## 6. 埋点上报（已接后端）
 
-- `services/api` 的 `5df86a20` 尚未在 ECS 部署，在线补查要等服务器拉代码重启后才真正可用；本地表已覆盖 79.3%，部署前后用户可见行为差异集中在剩余 20.7% 的词。
-- 埋点目前只落内存环形日志（200 条），未接后端上报；接入后可按 surface 看三处卡片的曝光/点击，判断哪个位置值得保留。
+App 侧：`PhonemeHintTelemetry.reporter` 在 `MyApp` 首帧后由 `_attachPhonemeHintReporter()` 挂到 `PhonemeHintEventQueue.add`。队列是纯 Dart 类，与 provider 分文件，便于单测：
+
+- 攒到 20 条或 5 秒无新增就发一次；失败整批退回队首，下一轮重试，不做指数退避（埋点丢几条不影响功能）；
+- 待发上限 60 条，超出丢最旧的，离线久了不会无限占内存；
+- 每条补 `kind`（`exposure` / `tap`），其余字段沿用 `PhonemeHintEvent.toJson()`。
+
+服务端：`POST /api/phoneme/hints/events`，一次最多 100 条，落 `learn_events`（`module=digital_human`，`event_type=phoneme_hint_exposure|phoneme_hint_tap`），复用现成的 `(user_id, created_at)` 索引，不新建表。event_id 由服务端生成，客户端重发会重复计数——埋点可接受，换取实现简单。
+
+匿名请求返回 `{"accepted": 0, "skipped": n, "reason": "anonymous"}` 且 HTTP 200，App 端不需要为未登录特判 401。
+
+按 surface 查曝光/点击：
+
+```sql
+select json_extract(payload_json, '$.surface') as surface,
+       event_type,
+       count(*) as n
+from learn_events
+where module = 'digital_human' and created_at >= date('now', '-7 day')
+group by 1, 2 order by n desc;
+```
+
+（生产是 PostgreSQL，函数换成 `payload_json::json->>'surface'`。）
+
+验证：服务端 9 条 pytest 全过（含匿名跳过、超 100 条 422、kind 白名单）；队列 4 组纯 Dart 断言 10 项全过（满批、定时、失败重投、容量上限）。
+
+## 7. 待办
+
+- `services/api` 的 `5df86a20` 与本次埋点接口都尚未在 ECS 部署，在线补查与上报要等服务器拉代码重启后才真正可用；本地表已覆盖 79.3%，部署前后用户可见行为差异集中在剩余 20.7% 的词。
+- 埋点表会随时间增长，`learn_events` 目前没有清理策略，量上来后需要加定期归档或按 module 分区。

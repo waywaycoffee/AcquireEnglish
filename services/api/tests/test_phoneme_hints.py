@@ -66,3 +66,38 @@ def test_api_rejects_too_many_words():
             json={"words": ["cat"] * 201},
         )
     assert res.status_code == 422
+
+
+def _ev(**kw):
+    base = {
+        "kind": "exposure",
+        "word": "think",
+        "phonemes": ["/θ/"],
+        "source": "lexicon",
+        "char": "emma",
+        "surface": "peer_oral",
+    }
+    base.update(kw)
+    return base
+
+
+def test_api_events_anonymous_is_skipped_not_rejected():
+    # 匿名不上报，但也不返回 401：App 端未登录时不必特判
+    with TestClient(app) as client:
+        res = client.post("/api/phoneme/hints/events", json={"events": [_ev()]})
+    assert res.status_code == 200
+    assert res.json() == {"accepted": 0, "skipped": 1, "reason": "anonymous"}
+
+
+def test_api_events_rejects_bad_payload():
+    with TestClient(app) as client:
+        too_many = client.post(
+            "/api/phoneme/hints/events", json={"events": [_ev()] * 101}
+        )
+        empty = client.post("/api/phoneme/hints/events", json={"events": []})
+        bad_kind = client.post(
+            "/api/phoneme/hints/events", json={"events": [_ev(kind="hover")]}
+        )
+    assert too_many.status_code == 422
+    assert empty.status_code == 422
+    assert bad_kind.status_code == 422
