@@ -879,7 +879,21 @@ class _SharedNovelReaderScreenState
         ],
       ),
       body: _loading && chapter == null
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const CircularProgressIndicator(
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    '正在打开漫剧章节…',
+                    style: TextStyle(color: muted),
+                  ),
+                ],
+              ),
+            )
           : _error != null && chapter == null
           ? Center(
               child: Padding(
@@ -887,11 +901,19 @@ class _SharedNovelReaderScreenState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Text(_error!, style: TextStyle(color: muted)),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: muted, height: 1.4),
+                    ),
                     const SizedBox(height: 12),
-                    TextButton(
+                    FilledButton(
                       onPressed: () => unawaited(_load()),
-                      child: Text('重试', style: TextStyle(color: accent)),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: accent,
+                        foregroundColor: AppDesignTokens.onAccent,
+                      ),
+                      child: const Text('重试'),
                     ),
                   ],
                 ),

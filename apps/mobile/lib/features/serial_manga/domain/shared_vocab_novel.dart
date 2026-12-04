@@ -53,6 +53,20 @@ class SharedNovelGenreItem {
   bool get isMissing => status == 'missing' || status.isEmpty;
 
   bool get canRead => readable || ready || chapterCount > 0;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'genre': genre,
+        'label': label,
+        'hook': hook,
+        'status': status,
+        'ready': ready,
+        'novel_id': novelId,
+        'chapter_count': chapterCount,
+        'planned_chapters': plannedChapters,
+        'title': title,
+        'error_message': errorMessage,
+        'readable': readable,
+      };
 }
 
 class SharedNovelChapterSummary {

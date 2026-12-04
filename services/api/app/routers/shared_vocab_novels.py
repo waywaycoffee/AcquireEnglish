@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import re
+import time
 from typing import Any
 from urllib.parse import unquote
 
@@ -39,6 +40,9 @@ log = logging.getLogger(__name__)
 _slots = asyncio.Semaphore(2)
 _active_workers: set[str] = set()
 _resume_lock = asyncio.Lock()
+# Catalog clients poll while novels generate; do not scan/resume on every GET.
+_RESUME_TTL_SEC = 30.0
+_resume_last_at = 0.0
 
 _GLOSS_INLINE_RE = re.compile(
     r"\*\*([A-Za-z][A-Za-z']*)\*\*(?:\s*\([^)]*\))?"
@@ -614,9 +618,16 @@ def kick_generate(novel_id: str) -> bool:
     return True
 
 
-async def resume_stale_shared_novels() -> int:
+async def resume_stale_shared_novels(*, force: bool = False) -> int:
     """Reclaim stuck generating/pending novels after API restart or worker death."""
+    global _resume_last_at
+    now = time.monotonic()
+    if not force and (now - _resume_last_at) < _RESUME_TTL_SEC:
+        return 0
     async with _resume_lock:
+        now = time.monotonic()
+        if not force and (now - _resume_last_at) < _RESUME_TTL_SEC:
+            return 0
         novels = store.list_resumable_novels()
         kicked = 0
         for novel in novels:
@@ -633,6 +644,7 @@ async def resume_stale_shared_novels() -> int:
                     novel.get("chapter_count"),
                     novel.get("target_chapters"),
                 )
+        _resume_last_at = time.monotonic()
         return kicked
 
 

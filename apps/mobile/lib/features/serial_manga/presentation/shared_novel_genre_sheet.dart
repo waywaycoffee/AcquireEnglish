@@ -7,6 +7,7 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/syllabus_book.dart';
+import '../data/shared_novel_catalog_cache.dart';
 import '../domain/shared_vocab_novel.dart';
 
 /// True when activate should show the genre sheet (no ready/generating yet).
@@ -31,11 +32,22 @@ Future<void> showSharedNovelGenreSheet(
   if (!ref.read(authSessionProvider).isLoggedIn) return;
   if (!context.mounted) return;
   if (onlyIfNoSelection) {
+    // Prefer local cache so activate is not blocked on a hung HTTPS call.
+    final List<SharedNovelGenreItem> cached =
+        await SharedNovelCatalogCache.read(book.id);
+    if (!sharedNovelNeedsGenrePrompt(cached) && cached.isNotEmpty) {
+      return;
+    }
     final List<SharedNovelGenreItem> items = await ref
         .read(acquireApiClientProvider)
         .fetchSharedNovelCatalog(bookId: book.id);
     if (!context.mounted) return;
-    if (!sharedNovelNeedsGenrePrompt(items)) return;
+    if (items.isNotEmpty) {
+      unawaited(SharedNovelCatalogCache.write(book.id, items));
+    }
+    if (!sharedNovelNeedsGenrePrompt(items.isNotEmpty ? items : cached)) {
+      return;
+    }
   }
   await showModalBottomSheet<void>(
     context: context,
@@ -74,10 +86,17 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
   }
 
   Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+    final List<SharedNovelGenreItem> cached =
+        await SharedNovelCatalogCache.read(widget.book.id);
+    if (!mounted) return;
+    if (cached.isNotEmpty) {
+      _applyCatalog(cached);
+    } else {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
     final List<SharedNovelGenreItem> items = await ref
         .read(acquireApiClientProvider)
         .fetchSharedNovelCatalog(bookId: widget.book.id);
@@ -85,10 +104,17 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
     if (items.isEmpty) {
       setState(() {
         _loading = false;
-        _error = '请稍后重试';
+        if (_items.isEmpty) {
+          _error = '漫剧题材加载较慢或暂不可用，请稍后重试';
+        }
       });
       return;
     }
+    unawaited(SharedNovelCatalogCache.write(widget.book.id, items));
+    _applyCatalog(items);
+  }
+
+  void _applyCatalog(List<SharedNovelGenreItem> items) {
     // Pre-check only genres the user (or prior enqueue) already started —
     // never auto-pick 校园 / first genre for a fresh book.
     _selected
@@ -101,6 +127,7 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
     setState(() {
       _items = items;
       _loading = false;
+      _error = null;
     });
   }
 
@@ -195,13 +222,45 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
               ),
               const SizedBox(height: 12),
               Expanded(
-                child: _loading
-                    ? const Center(child: CircularProgressIndicator())
-                    : _error != null
+                child: _loading && _items.isEmpty
                     ? Center(
-                        child: TextButton(
-                          onPressed: _load,
-                          child: Text(_error!, style: TextStyle(color: accent)),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            const CircularProgressIndicator(
+                              color: AppDesignTokens.brandGreen,
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              '正在加载题材…',
+                              style: TextStyle(color: muted),
+                            ),
+                          ],
+                        ),
+                      )
+                    : _error != null && _items.isEmpty
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                _error!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: muted, height: 1.35),
+                              ),
+                              const SizedBox(height: 12),
+                              FilledButton(
+                                onPressed: () => unawaited(_load()),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: accent,
+                                  foregroundColor: AppDesignTokens.onAccent,
+                                ),
+                                child: const Text('重试'),
+                              ),
+                            ],
+                          ),
                         ),
                       )
                     : GridView.builder(

@@ -12,6 +12,7 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
+import '../data/shared_novel_catalog_cache.dart';
 import '../domain/shared_vocab_novel.dart';
 import 'shared_novel_genre_sheet.dart';
 import 'shared_novel_reader_screen.dart';
@@ -28,13 +29,15 @@ class SerialMangaHubScreen extends ConsumerStatefulWidget {
 class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
   List<SharedNovelGenreItem> _items = const <SharedNovelGenreItem>[];
   bool _loading = true;
+  bool _refreshing = false;
   String? _error;
   Timer? _poll;
+  String? _bookId;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    unawaited(_bootstrap());
   }
 
   @override
@@ -43,11 +46,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _bootstrap() async {
     final SyllabusBook? book = ref.read(syllabusBooksProvider).activeBook;
     if (book == null) {
       if (!mounted) return;
@@ -65,22 +64,111 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
       });
       return;
     }
-    final List<SharedNovelGenreItem> items = await ref
-        .read(acquireApiClientProvider)
-        .fetchSharedNovelCatalog(bookId: book.id);
+    _bookId = book.id;
+    final List<SharedNovelGenreItem> cached =
+        await SharedNovelCatalogCache.read(book.id);
     if (!mounted) return;
-    if (items.isEmpty) {
+    if (cached.isNotEmpty) {
+      setState(() {
+        _items = cached;
+        _loading = false;
+        _error = null;
+      });
+      _schedulePollIfNeeded();
+    }
+    await _load(showSpinner: cached.isEmpty);
+  }
+
+  Future<void> _load({bool showSpinner = true}) async {
+    final SyllabusBook? book = ref.read(syllabusBooksProvider).activeBook;
+    if (book == null) {
+      if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '请稍后重试';
+        _refreshing = false;
+        _items = const <SharedNovelGenreItem>[];
+        _error = '请先在词汇页选择一本词书，再来看漫剧小说。';
       });
       return;
     }
-    setState(() {
-      _items = items;
-      _loading = false;
-    });
-    _schedulePollIfNeeded();
+    if (!ref.read(authSessionProvider).isLoggedIn) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _refreshing = false;
+        _error = '请先登录后查看共享漫剧。';
+      });
+      return;
+    }
+
+    bool useSpinner = showSpinner;
+    // Active book changed — drop stale grid before hydrate.
+    if (_bookId != book.id) {
+      _bookId = book.id;
+      final List<SharedNovelGenreItem> cached =
+          await SharedNovelCatalogCache.read(book.id);
+      if (!mounted) return;
+      if (cached.isNotEmpty) {
+        setState(() {
+          _items = cached;
+          _loading = false;
+          _error = null;
+        });
+        useSpinner = false;
+      } else {
+        setState(() {
+          _items = const <SharedNovelGenreItem>[];
+        });
+        useSpinner = true;
+      }
+    }
+
+    if (useSpinner && _items.isEmpty) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    } else {
+      setState(() {
+        _refreshing = true;
+        _error = null;
+      });
+    }
+
+    try {
+      final List<SharedNovelGenreItem> items = await ref
+          .read(acquireApiClientProvider)
+          .fetchSharedNovelCatalog(bookId: book.id);
+      if (!mounted) return;
+      if (items.isEmpty) {
+        setState(() {
+          _loading = false;
+          _refreshing = false;
+          // Keep cached shelf; only hard-fail when nothing to show.
+          if (_items.isEmpty) {
+            _error = '漫剧目录加载较慢或暂不可用，请稍后重试';
+          }
+        });
+        return;
+      }
+      unawaited(SharedNovelCatalogCache.write(book.id, items));
+      setState(() {
+        _items = items;
+        _loading = false;
+        _refreshing = false;
+        _error = null;
+      });
+      _schedulePollIfNeeded();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _refreshing = false;
+        if (_items.isEmpty) {
+          _error = '漫剧目录加载较慢或暂不可用，请稍后重试';
+        }
+      });
+    }
   }
 
   void _schedulePollIfNeeded() {
@@ -88,7 +176,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
     final bool busy = _items.any((SharedNovelGenreItem i) => i.isGenerating);
     if (!busy) return;
     _poll = Timer(const Duration(seconds: 8), () {
-      if (mounted) unawaited(_load());
+      if (mounted) unawaited(_load(showSpinner: false));
     });
   }
 
@@ -105,6 +193,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
           ),
         ),
       );
+      if (mounted) unawaited(_load(showSpinner: false));
       return;
     }
     if (item.isGenerating) {
@@ -125,14 +214,14 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
         ),
       ),
     );
-    await _load();
+    await _load(showSpinner: false);
   }
 
   Future<void> _pickMore() async {
     final SyllabusBook? book = ref.read(syllabusBooksProvider).activeBook;
     if (book == null || !mounted) return;
     await showSharedNovelGenreSheet(context, ref, book: book);
-    if (mounted) await _load();
+    if (mounted) await _load(showSpinner: false);
   }
 
   @override
@@ -162,136 +251,217 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
           ),
           IconButton(
             tooltip: '刷新',
-            onPressed: _loading ? null : () => unawaited(_load()),
+            onPressed: (_loading || _refreshing)
+                ? null
+                : () => unawaited(_load(showSpinner: _items.isEmpty)),
             icon: Icon(Icons.refresh, color: muted),
           ),
         ],
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      _error!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: muted, height: 1.4),
-                    ),
-                    const SizedBox(height: 16),
-                    if (book == null)
-                      FilledButton(
-                        onPressed: () => context.go('/vocab'),
-                        style: FilledButton.styleFrom(backgroundColor: accent),
-                        child: const Text('去选词书'),
-                      )
-                    else
-                      TextButton(
-                        onPressed: () => unawaited(_load()),
-                        child: Text('重试', style: TextStyle(color: accent)),
-                      ),
-                  ],
-                ),
+      body: _buildBody(
+        book: book,
+        ink: ink,
+        muted: muted,
+        accent: accent,
+        card: card,
+        border: border,
+        glow: glow,
+      ),
+    );
+  }
+
+  Widget _buildBody({
+    required SyllabusBook? book,
+    required Color ink,
+    required Color muted,
+    required Color accent,
+    required Color card,
+    required Color border,
+    required Color glow,
+  }) {
+    if (_loading && _items.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const CircularProgressIndicator(color: AppDesignTokens.brandGreen),
+            const SizedBox(height: 16),
+            Text(
+              '正在加载漫剧题材…',
+              style: TextStyle(color: muted),
+            ),
+          ],
+        ),
+      );
+    }
+    if (_error != null && _items.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: muted, height: 1.4),
               ),
-            )
-          : RefreshIndicator(
-              onRefresh: _load,
-              child: GridView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.35,
+              const SizedBox(height: 16),
+              if (book == null)
+                FilledButton(
+                  onPressed: () => context.go('/vocab'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  child: const Text('去选词书'),
+                )
+              else if (!ref.read(authSessionProvider).isLoggedIn)
+                FilledButton(
+                  onPressed: () => context.push('/login'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  child: const Text('去登录'),
+                )
+              else
+                FilledButton(
+                  onPressed: () => unawaited(_load(showSpinner: true)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  child: const Text('重试'),
                 ),
-                itemCount: _items.length,
-                itemBuilder: (BuildContext context, int i) {
-                  final SharedNovelGenreItem item = _items[i];
-                  final Color edge = item.canRead
-                      ? glow
-                      : item.isGenerating
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Stack(
+      children: <Widget>[
+        RefreshIndicator(
+          onRefresh: () => _load(showSpinner: false),
+          child: GridView.builder(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 1.35,
+            ),
+            itemCount: _items.length,
+            itemBuilder: (BuildContext context, int i) {
+              final SharedNovelGenreItem item = _items[i];
+              final Color edge = item.canRead
+                  ? glow
+                  : item.isGenerating
                       ? accent
                       : border;
-                  return Material(
-                    color: card,
-                    borderRadius: BorderRadius.circular(14),
-                    child: InkWell(
+              return Material(
+                color: card,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => unawaited(_openGenre(item)),
+                  child: Ink(
+                    decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
-                      onTap: () => unawaited(_openGenre(item)),
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: edge,
-                            width: item.canRead ? 1.5 : 1,
+                      border: Border.all(
+                        color: edge,
+                        width: item.canRead ? 1.5 : 1,
+                      ),
+                      boxShadow: item.canRead
+                          ? <BoxShadow>[
+                              BoxShadow(
+                                color: glow.withValues(alpha: 0.28),
+                                blurRadius: 12,
+                              ),
+                            ]
+                          : null,
+                    ),
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          item.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: item.canRead ? glow : ink,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
                           ),
-                          boxShadow: item.canRead
-                              ? <BoxShadow>[
-                                  BoxShadow(
-                                    color: glow.withValues(alpha: 0.28),
-                                    blurRadius: 12,
-                                  ),
-                                ]
-                              : null,
                         ),
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              item.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: item.canRead ? glow : ink,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 15,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              item.hook,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: muted,
-                                fontSize: 11,
-                                height: 1.25,
-                              ),
-                            ),
-                            const Spacer(),
-                            Text(
-                              item.canRead
-                                  ? (item.isGenerating
-                                      ? '已可看 ${item.chapterCount}'
-                                          '${item.plannedChapters > 0 ? '/${item.plannedChapters}' : ''} 章 · 续写中'
-                                      : '立即可看 · ${item.chapterCount} 章')
-                                  : item.isGenerating
+                        const SizedBox(height: 4),
+                        Text(
+                          item.hook,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: 11,
+                            height: 1.25,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          item.canRead
+                              ? (item.isGenerating
+                                  ? '已可看 ${item.chapterCount}'
+                                      '${item.plannedChapters > 0 ? '/${item.plannedChapters}' : ''} 章 · 续写中'
+                                  : '立即可看 · ${item.chapterCount} 章')
+                              : item.isGenerating
                                   ? '生成中…'
                                   : item.status == 'failed'
-                                  ? '生成失败 · 点此重试'
-                                  : '点此生成',
-                              style: TextStyle(
-                                color: item.canRead
-                                    ? glow
-                                    : item.isGenerating
+                                      ? '生成失败 · 点此重试'
+                                      : '点此生成',
+                          style: TextStyle(
+                            color: item.canRead
+                                ? glow
+                                : item.isGenerating
                                     ? accent
                                     : muted,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ],
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  );
-                },
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        if (_refreshing)
+          Positioned(
+            top: 8,
+            right: 16,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppDesignTokens.appWhite,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: AppDesignTokens.borderGray),
+              ),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                child: SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
               ),
             ),
+          ),
+      ],
     );
   }
 }

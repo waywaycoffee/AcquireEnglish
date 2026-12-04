@@ -122,7 +122,7 @@ async def lifespan(_: FastAPI):
     try:
         from app.routers.shared_vocab_novels import resume_stale_shared_novels
 
-        await resume_stale_shared_novels()
+        await resume_stale_shared_novels(force=True)
     except Exception:  # noqa: BLE001
         pass
     try:

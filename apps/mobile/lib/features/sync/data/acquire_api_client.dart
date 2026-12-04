@@ -4537,7 +4537,8 @@ class AcquireApiClient {
         queryParameters: <String, dynamic>{'book_id': bid},
         options: Options(
           extra: _noCache.extra,
-          receiveTimeout: const Duration(seconds: 25),
+          connectTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 12),
         ),
       );
       final Object? data = response.data;
@@ -4642,7 +4643,8 @@ class AcquireApiClient {
         '${Uri.encodeComponent(bid)}/${Uri.encodeComponent(g)}',
         options: Options(
           extra: _noCache.extra,
-          receiveTimeout: const Duration(seconds: 25),
+          connectTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 15),
         ),
       );
       final Object? data = response.data;
@@ -4669,7 +4671,8 @@ class AcquireApiClient {
         '/chapters/$chapterNum',
         options: Options(
           extra: _noCache.extra,
-          receiveTimeout: const Duration(seconds: 30),
+          connectTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 20),
         ),
       );
       final Object? data = response.data;

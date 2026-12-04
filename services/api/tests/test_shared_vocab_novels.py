@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import math
 from pathlib import Path
 
@@ -357,3 +358,20 @@ def test_lemma_occurrences_span_chapters(tmp_path: Path, monkeypatch):
     assert payload["occurrences"][0]["chapter_num"] == 1
     assert "ambition" in payload["occurrences"][0]["snippet"].lower()
     assert payload["occurrences"][1]["chapter_num"] == 2
+
+
+def test_resume_stale_shared_novels_respects_ttl(monkeypatch):
+    calls = {"n": 0}
+
+    def fake_list():
+        calls["n"] += 1
+        return []
+
+    monkeypatch.setattr(store, "list_resumable_novels", fake_list)
+    router._resume_last_at = 0.0
+    assert asyncio.run(router.resume_stale_shared_novels(force=True)) == 0
+    assert calls["n"] == 1
+    assert asyncio.run(router.resume_stale_shared_novels()) == 0
+    assert calls["n"] == 1  # TTL short-circuits second poll
+    assert asyncio.run(router.resume_stale_shared_novels(force=True)) == 0
+    assert calls["n"] == 2
