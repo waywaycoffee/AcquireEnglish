@@ -22,6 +22,7 @@ import '../../learn_loop/data/learn_loop_client.dart';
 import '../../membership/presentation/pro_member_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/word_lookup_popup.dart';
 import '../../sync/presentation/user_assets_provider.dart';
@@ -48,6 +49,20 @@ class _AiTutorPhotoChatScreenState
   bool _busy = false;
   String _status = '';
 
+  // 拍照页也是"老师在现场"的场景：识别完成必须开口，嘴型跟着真实音频走。
+  // 这里的状态机与 guided_lesson_layer 的 _beginDigitalMouth 同一套节奏，
+  // 只是那份是 State 私有方法，无法跨页面复用，所以在页面里再放一份。
+  bool _speaking = false;
+  CoachViseme _mouth = CoachViseme.closed;
+  CoachAnimationTimeline? _mouthTimeline;
+  DateTime? _mouthClock;
+  Timer? _mouthTicker;
+  Timer? _mouthStartFallback;
+  String? _mouthText;
+  bool _mouthAwaitingAudio = false;
+  bool _mouthRebased = false;
+  int _speakGen = 0;
+
   /// 0..1 while recognizing / preparing course; null = hide bar.
   double? _progress;
   int _freeUsed = 0;
@@ -60,6 +75,13 @@ class _AiTutorPhotoChatScreenState
   void initState() {
     super.initState();
     unawaited(_restoreTodayQuota());
+  }
+
+  @override
+  void dispose() {
+    _mouthTicker?.cancel();
+    _mouthStartFallback?.cancel();
+    super.dispose();
   }
 
   String get _todayKey => reviewDayKey(DateTime.now());
@@ -312,6 +334,155 @@ class _AiTutorPhotoChatScreenState
     });
   }
 
+  String _ttsLanguageFor(String text) {
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+    if (!style.speaksChinese) return 'en-US';
+    return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
+  }
+
+  /// 老师开口：音频播多久，嘴型就动多久。
+  Future<void> _sayTeacherLine(String text) async {
+    final String spoken = text.trim();
+    if (spoken.isEmpty || _speaking) return;
+    final int gen = ++_speakGen;
+    setState(() {
+      _speaking = true;
+      _mouth = CoachViseme.open;
+    });
+    _beginMouth(spoken);
+    try {
+      await ref.read(wordPronunciationServiceProvider).speak(
+        spoken,
+        language: _ttsLanguageFor(spoken),
+        // 交互场景不等云端冷启动，直接走本机 TTS。
+        preferCloud: false,
+        onAudioDuration: _rebaseMouthToDuration,
+        onAudioPosition: _onAudioPosition,
+        onTtsProgress: _onTtsWordProgress,
+      );
+    } catch (_) {
+      // 设备 TTS 不可用时保持文字提示，不阻塞拍照流程。
+    } finally {
+      if (gen == _speakGen) {
+        _endMouth();
+        if (mounted) setState(() => _speaking = false);
+      }
+    }
+  }
+
+  void _beginMouth(String text) {
+    final String speak = text.trim();
+    if (speak.isEmpty) return;
+    final Duration dur = Duration(
+      milliseconds: (speak.length * 55).clamp(800, 12000),
+    );
+    _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
+    _mouthText = speak;
+    _mouthAwaitingAudio = true;
+    _mouthClock = null;
+    _mouthRebased = false;
+    _mouthTicker?.cancel();
+    _mouthStartFallback?.cancel();
+    // 本机 TTS 可能不给时长回调，280ms 后按估算推进。
+    _mouthStartFallback = Timer(const Duration(milliseconds: 280), () {
+      if (!mounted || !_mouthAwaitingAudio) return;
+      _armMouthClock();
+    });
+  }
+
+  void _armMouthClock() {
+    if (!mounted || _mouthTimeline == null) return;
+    _mouthAwaitingAudio = false;
+    _mouthStartFallback?.cancel();
+    _mouthStartFallback = null;
+    _mouthClock = DateTime.now();
+    _mouthTicker?.cancel();
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
+      final DateTime? clock = _mouthClock;
+      final CoachAnimationTimeline? tl = _mouthTimeline;
+      if (!mounted || tl == null || clock == null) return;
+      final CoachViseme next = tl.mouthAt(
+        DateTime.now().difference(clock),
+        playing: true,
+      );
+      if (next != _mouth) {
+        setState(() => _mouth = next);
+      }
+    });
+  }
+
+  void _onTtsWordProgress(String text, int start, int end, String word) {
+    if (_mouthAwaitingAudio) _armMouthClock();
+    final CoachAnimationTimeline? tl = _mouthTimeline;
+    final DateTime? clock = _mouthClock;
+    if (tl == null || clock == null) return;
+    final int? ms = tl.msForTextOffset(start);
+    if (ms == null) return;
+    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+    if (elapsed < 150) return;
+    tl.resync(actualMs: ms, elapsedMs: elapsed);
+  }
+
+  void _rebaseMouthToDuration(Duration audioDuration) {
+    final String? text = _mouthText;
+    if (text == null || audioDuration <= Duration.zero || _mouthRebased) return;
+    _mouthRebased = true;
+    _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
+    _armMouthClock();
+  }
+
+  void _onAudioPosition(Duration pos) {
+    if (_mouthAwaitingAudio && pos > Duration.zero) _armMouthClock();
+    final CoachAnimationTimeline? tl = _mouthTimeline;
+    final DateTime? clock = _mouthClock;
+    if (tl == null || clock == null || pos <= Duration.zero) return;
+    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
+    if (elapsed < 200) return;
+    tl.resync(actualMs: pos.inMilliseconds, elapsedMs: elapsed);
+  }
+
+  void _endMouth() {
+    _mouthTicker?.cancel();
+    _mouthTicker = null;
+    _mouthStartFallback?.cancel();
+    _mouthStartFallback = null;
+    _mouthTimeline = null;
+    _mouthClock = null;
+    _mouthText = null;
+    _mouthAwaitingAudio = false;
+    _mouthRebased = false;
+    if (!mounted) {
+      _mouth = CoachViseme.closed;
+      return;
+    }
+    if (_mouth != CoachViseme.closed) {
+      setState(() => _mouth = CoachViseme.closed);
+    }
+  }
+
+  /// 识别完先说一句，把词名念出来；没说词就是"什么也没看到"。
+  String _teacherLineForPhoto(List<SceneWordLabel> words) {
+    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
+    final List<String> names = words
+        .map((SceneWordLabel w) => w.word.trim())
+        .where((String w) => w.isNotEmpty)
+        .take(3)
+        .toList(growable: false);
+    if (names.isEmpty) {
+      return style.speaksChinese
+          ? '这张照片我没有看清，换个角度再拍一次吧。'
+          : 'I could not read this photo clearly. Try another angle.';
+    }
+    final String sep = style.speaksChinese ? '、' : ', ';
+    final String tail = style.speaksChinese ? '和' : ' and ';
+    final String joined = names.length == 1
+        ? names.first
+        : '${names.take(names.length - 1).join(sep)}$tail${names.last}';
+    return style.speaksChinese
+        ? '我看到 $joined。点一下单词看卡片，收藏好就可以开课。'
+        : 'I can see $joined. Tap a word to look it up, then star the ones you want to learn.';
+  }
+
   void _kickPrefetch() {
     if (!ref.read(authSessionProvider).isLoggedIn) return;
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
@@ -441,6 +612,7 @@ class _AiTutorPhotoChatScreenState
         unawaited(_persistTodayQuota(nextUsed));
       }
       if (labels.isNotEmpty) {
+        unawaited(_sayTeacherLine(_teacherLineForPhoto(labels)));
         _kickPrefetch();
         Future<void>.delayed(const Duration(milliseconds: 600), () {
           if (mounted && _progress == 1.0 && !_busy) {
@@ -568,10 +740,15 @@ class _AiTutorPhotoChatScreenState
     final bool useCartoon =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final CoachViseme mouthViseme = !_speaking
+        ? CoachViseme.closed
+        : (_mouthTimeline != null ? _mouth : CoachViseme.open);
     final CompanionDhFace teacherFace = CompanionDhFace(
       persona: persona,
-      motion: _busy ? CoachMotion.thinking : CoachMotion.idle,
-      viseme: CoachViseme.closed,
+      motion: _speaking
+          ? CoachMotion.speaking
+          : (_busy ? CoachMotion.thinking : CoachMotion.idle),
+      viseme: mouthViseme,
       cartoonEnabled: useCartoon,
       // 弱动画机型只降幅，不整块关掉（关掉会读成静态照片）。
       motionScale: reduceMotion ? 0.35 : 1,
@@ -581,6 +758,9 @@ class _AiTutorPhotoChatScreenState
       blinkIntervalMax: reduceMotion
           ? const Duration(milliseconds: 9000)
           : const Duration(milliseconds: 6500),
+      // 72px 圆里光流中割帧会读成整脸闪一下，与精讲层同一处理。
+      frameCrossfade: true,
+      useMidFrames: false,
     );
 
     return PadScaffold(
@@ -632,16 +812,20 @@ class _AiTutorPhotoChatScreenState
             children: <Widget>[
               Center(
                 child: CompanionCircularStage(
-                  diameter: 72,
-                  captionGap: 3,
-                  ringWidth: 2.5,
-                  caption: hasWords
-                      ? '老师准备好了'
-                      : (teacherFace.usesInternalMotion
-                          ? '$personaName · 伴读数字人'
-                          : (useCartoon
-                              ? '$personaName · 数字人'
-                              : '$personaName · 伴学老师')),
+                  // 72 → 104：72px 上口型和表情差异看不出来，说话像"没动"。
+                  diameter:
+                      MediaQuery.sizeOf(context).height >= 720 ? 104 : 88,
+                  captionGap: 5,
+                  ringWidth: 3,
+                  caption: _speaking
+                      ? '老师讲解中'
+                      : hasWords
+                          ? '老师准备好了'
+                          : (teacherFace.usesInternalMotion
+                              ? '$personaName · 伴读数字人'
+                              : (useCartoon
+                                  ? '$personaName · 数字人'
+                                  : '$personaName · 伴学老师')),
                   child: teacherFace,
                 ),
               ),

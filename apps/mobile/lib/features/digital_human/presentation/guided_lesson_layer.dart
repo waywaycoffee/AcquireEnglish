@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -130,6 +131,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   bool _mouthAwaitingAudio = false;
   int _speakGen = 0;
 
+  /// 诊断：讲解层整条说话链路此前没有任何日志，失败全靠静默吞异常。
+  /// 这里只打 debug 日志，release 包不输出。
+  final DateTime _dhOpenedAt = DateTime.now();
+  Timer? _speakWatchdog;
+  String _speakSeq = '';
+  int _speakStartMs = 0;
+
+  void _dhLog(String tag, String message) {
+    if (!kDebugMode) return;
+    final int ms = DateTime.now().difference(_dhOpenedAt).inMilliseconds;
+    debugPrint('[DH +${ms}ms] $tag: $message');
+  }
+
   /// B/C: text → CosyVoice/GPU MP3 URL (memory). Survives the lesson session.
   final Map<String, String> _speechUrlCache = <String, String>{};
   final Set<String> _speechWarmInflight = <String>{};
@@ -225,6 +239,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   void dispose() {
     _mouthTicker?.cancel();
     _mouthStartFallback?.cancel();
+    _speakWatchdog?.cancel();
     _scoreReactionTimer?.cancel();
     _reactionFaceTimer?.cancel();
     _pulse.dispose();
@@ -259,6 +274,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
 
   void _armDigitalMouthClock() {
     if (!mounted || _mouthTimeline == null) return;
+    _dhLog('mouth', '时钟启动 awaitingAudio=$_mouthAwaitingAudio rebased=$_mouthRebased');
     _mouthAwaitingAudio = false;
     _mouthStartFallback?.cancel();
     _mouthStartFallback = null;
@@ -417,8 +433,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       );
       final String sid =
           '${lesson['script_id'] ?? lesson['lesson_id'] ?? ''}'.trim();
+      _dhLog('boot', '生成脚本 sid=${sid.isEmpty ? '空' : sid}');
       return sid.isEmpty ? null : sid;
-    } catch (_) {
+    } catch (e) {
+      _dhLog('boot', '生成脚本失败：$e');
       // Fall through to published seed scripts.
       return null;
     }
@@ -459,16 +477,29 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         _playbackMode = result.playbackMode;
         _state = result.degraded ? DhGuideState.degraded : DhGuideState.explaining;
       });
+      _dhLog(
+        'boot',
+        '会话就绪 degraded=${result.degraded} '
+        'playback=${result.playbackMode.isEmpty ? '-' : result.playbackMode} '
+        '段数=${script.segments.length} '
+        '首段 kind=${script.segments.isEmpty ? '-' : script.segments.first.kind} '
+        '首段旁白字数=${script.segments.isEmpty ? 0 : script.segments.first.narration.trim().length}',
+      );
+      if (script.segments.isEmpty) {
+        _dhLog('boot', '脚本没有段，讲解不会开讲');
+      }
       // Prefetch persona CosyVoice MP3s into ECS+memory cache while UI paints.
       _warmPersonaSpeechCache(script);
       unawaited(_speakNarration());
     } on GuidedLessonQuotaException catch (e) {
+      _dhLog('boot', '配额不足：${e.message}');
       if (!mounted) return;
       setState(() {
         _state = DhGuideState.pendingAnchor;
         _error = e.message;
       });
-    } catch (_) {
+    } catch (e, st) {
+      _dhLog('boot', '启动会话失败：$e\n${st.toString().split('\n').first}');
       if (!mounted) return;
       setState(() {
         _state = DhGuideState.pendingAnchor;
@@ -814,8 +845,28 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
     final int gen = ++_speakGen;
+    _speakSeq = '#$gen';
+    _speakStartMs = DateTime.now().millisecondsSinceEpoch;
     if (mounted) setState(() => _speaking = true);
     _beginDigitalMouth(spoken);
+    final Duration estimate =
+        Duration(milliseconds: (spoken.length * 55).clamp(800, 12000));
+    _dhLog(
+      'speak $_speakSeq',
+      '开始 字数=${spoken.length} 预估=${estimate.inMilliseconds}ms '
+      '旁白片段=${_shortCode(spoken)}',
+    );
+    // 保护：没有时长回调和完成回调的平台 TTS 可能永不返回，_speaking 卡住会
+    // 让后面所有段落的讲解全部跳过。超出预估两倍仍没结束时强制释放。
+    _speakWatchdog?.cancel();
+    final int rawWatchdogMs = estimate.inMilliseconds * 2 + 5000;
+    final int watchdogMs =
+        rawWatchdogMs > 45000 ? 45000 : (rawWatchdogMs < 6000 ? 6000 : rawWatchdogMs);
+    _speakWatchdog = Timer(Duration(milliseconds: watchdogMs), () {
+      if (!mounted || gen != _speakGen || !_speaking) return;
+      _dhLog('speak $_speakSeq', '超过 ${watchdogMs}ms 仍未结束，判定 TTS 未回调，强制释放');
+      unawaited(_abortSpeech());
+    });
     // C: start fetching the next beat while this one resolves/plays.
     _prefetchAround(_index);
     try {
@@ -830,24 +881,53 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       if (playUrl != null) {
         _rememberSpeechUrl(spoken, playUrl);
       } else {
+        final int t0 = DateTime.now().millisecondsSinceEpoch;
         playUrl = await _resolvePersonaSpeechUrl(spoken);
+        _dhLog(
+          'speak $_speakSeq',
+          '解析音频 ${DateTime.now().millisecondsSinceEpoch - t0}ms → '
+          '${playUrl == null ? '无（走设备 TTS）' : '有音频'}',
+        );
       }
+      _dhLog(
+        'speak $_speakSeq',
+        '调 speak() 语言=${_ttsLanguageFor(spoken)} '
+        '音频=${playUrl == null ? '设备合成' : '录音 MP3'}',
+      );
       await ref.read(wordPronunciationServiceProvider).speak(
             spoken,
             language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
             preferCloud: false,
-            onAudioDuration: _rebaseDigitalMouthToDuration,
+            onAudioDuration: (Duration d) {
+              _dhLog('speak $_speakSeq', '收到音频时长 ${d.inMilliseconds}ms');
+              _rebaseDigitalMouthToDuration(d);
+            },
             onAudioPosition: _onAudioPosition,
             onTtsProgress: _onTtsWordProgress,
           );
+      _dhLog(
+        'speak $_speakSeq',
+        'speak() 返回，耗时 ${DateTime.now().millisecondsSinceEpoch - _speakStartMs}ms',
+      );
+    } catch (e, st) {
+      _dhLog('speak $_speakSeq', 'speak() 抛错：$e\n${st.toString().split('\n').first}');
+      rethrow;
     } finally {
+      _speakWatchdog?.cancel();
+      _speakWatchdog = null;
       if (gen == _speakGen) {
         _endDigitalMouth();
         if (mounted) setState(() => _speaking = false);
       }
       _prefetchAround(_index + 1);
     }
+  }
+
+  /// 日志里只留前 12 个字，避免把整段旁白刷进控制台。
+  String _shortCode(String text) {
+    final String t = text.replaceAll('\n', ' ');
+    return t.length <= 12 ? t : '${t.substring(0, 12)}…';
   }
 
   bool _shouldAutoSpeakDemo(DhSegment seg) {
@@ -894,7 +974,10 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
   /// open mic for shadow/quiz, or auto-advance after a 示范 handoff.
   Future<void> _speakNarration({bool chain = true}) async {
     final DhSegment? seg = _current;
-    if (seg == null) return;
+    if (seg == null) {
+      _dhLog('narration', '跳过：当前段为空（index=$_index 段数=${_script?.segments.length ?? 0}）');
+      return;
+    }
     final DhQuestion? q = seg.question;
     String spoken = seg.narration.trim().isNotEmpty
         ? seg.narration.trim()
@@ -920,7 +1003,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
                 : '请看选项，选出正确答案。本关不用开口。');
       }
     }
-    if (spoken.isEmpty || _speaking) return;
+    if (spoken.isEmpty || _speaking) {
+      _dhLog(
+        'narration',
+        spoken.isEmpty
+            ? '跳过：本段没有可念文本（kind=${seg.kind}）'
+            : '跳过：上一句仍在播放中（_speaking=true）',
+      );
+      return;
+    }
+    _dhLog(
+      'narration',
+      '开讲 kind=${seg.kind} 字数=${spoken.length} '
+      'demoAudio=${seg.demoAudioUrl.trim().isEmpty ? '-' : '有'}',
+    );
     try {
       // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
       final String? recorded = (seg.kind == 'explain' || seg.kind == 'summary') &&
@@ -928,7 +1024,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           ? seg.demoAudioUrl.trim()
           : null;
       await _speakUtterance(spoken, recordedUrl: recorded);
-    } catch (_) {}
+    } catch (e, st) {
+      _dhLog('narration', '播放抛错：$e\n${st.toString().split('\n').first}');
+    }
     if (!chain || !mounted) return;
     await _continueAfterNarration(seg);
   }
@@ -2051,25 +2149,33 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             : listening
                 ? CoachMotion.listening
                 : CoachMotion.idle);
+    // 双形态舞台：讲 / 听 / 跟读时人要看脸，作答时空间要让给题干和选项。
+    // 方块头像（图 2 的做法）在 44px 上表情读不出，所以只在作答态用，
+    // 且旁边永远带一句状态文案，避免退化成装饰。
+    final bool compactStage = interactive && !_speaking && reaction == null;
+    // 讲解态 128（矮屏 104）：再大就会把场景卡挤成一条缝。
+    final double stageDiameter = compactStage
+        ? 44.0
+        : (MediaQuery.sizeOf(context).height >= 720 ? 128.0 : 104.0);
     final CompanionDhFace face = CompanionDhFace(
       persona: persona,
       motion: stageMotion,
       expressionOverride: _reactionFace,
       viseme: reaction != null ? CoachViseme.closed : mouth,
       cartoonEnabled: useCartoonLips,
-      // 76px 圆：保留呼吸/眨眼/表情，表情用 220ms 交叉淡入而不是硬切
-      // （硬切在格与格之间就是"整张脸跳一下"）；mid 帧在 76px 上会读成
-      // 整脸闪白，所以单独关掉。
+      // 大尺寸下保留呼吸/眨眼/表情，表情仍用 220ms 交叉淡入而不是硬切
+      // （硬切在格与格之间就是"整张脸跳一下"）；mid 帧在这个尺寸仍会
+      // 读成整脸闪白，所以继续关掉。
       motionEnabled: true,
       blinkEnabled: true,
       frameCrossfade: true,
       useMidFrames: false,
     );
     final Widget stage = CompanionCircularStage(
-      diameter: 76,
-      caption: stageCaption,
-      captionGap: 4,
-      ringWidth: 2.5,
+      diameter: stageDiameter,
+      caption: compactStage ? null : stageCaption,
+      captionGap: compactStage ? 0 : 6,
+      ringWidth: compactStage ? 1.6 : 3,
       ringColor: reaction != null
           ? (reaction == CoachMotion.celebrating
               ? CompanionCourseTokens.gold
@@ -2082,21 +2188,48 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       child: face,
     );
     // Face-grid packs already breathe/sway; atlas path keeps the pulse scale.
-    final Widget avatar = Center(
-      child: face.usesInternalMotion
-          ? stage
-          : AnimatedBuilder(
-              animation: _pulse,
-              builder: (BuildContext context, Widget? child) {
-                final double scale = _speaking
-                    ? 1.0 + (_pulse.value * 0.03)
-                    : listening
-                        ? 1.0 + (_pulse.value * 0.015)
-                        : 1.0;
-                return Transform.scale(scale: scale, child: child);
-              },
-              child: stage,
-            ),
+    final Widget avatarStage = face.usesInternalMotion
+        ? stage
+        : AnimatedBuilder(
+            animation: _pulse,
+            builder: (BuildContext context, Widget? child) {
+              final double scale = _speaking
+                  ? 1.0 + (_pulse.value * 0.03)
+                  : listening
+                      ? 1.0 + (_pulse.value * 0.015)
+                      : 1.0;
+              return Transform.scale(scale: scale, child: child);
+            },
+            child: stage,
+          );
+    final Widget avatar = Center(child: avatarStage);
+    // 作答态：44px 圆贴到任务卡头部，与状态文案同排。
+    final Widget headerCore = compactStage
+        ? Row(
+            children: <Widget>[
+              avatarStage,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  stageCaption,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: CompanionCourseTokens.muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          )
+        : avatar;
+    // 尺寸切换在 260ms 内插值，两个形态之间不硬跳。
+    final Widget stageHeader = AnimatedSize(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: headerCore,
     );
 
     final DhQuestion? practiceQ = seg.question;
@@ -2146,8 +2279,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                avatar,
-                const SizedBox(height: 6),
+                stageHeader,
+                SizedBox(height: compactStage ? 4 : 6),
                 if (_degraded || _state == DhGuideState.degraded) ...<Widget>[
                   Text(
                     '语音板书模式'
