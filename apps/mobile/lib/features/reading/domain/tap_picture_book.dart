@@ -517,6 +517,55 @@ class TapRazLevels {
 }
 
 /// Sequential whole-book narration helpers (prefer English page audio).
+/// Mutually exclusive TapBook reader modes (单页 / 整本 / 手工点读).
+enum TapPlaybackMode {
+  /// Page karaoke; blank canvas toggles page audio.
+  page,
+
+  /// Sequential narration across pages until the end.
+  playAll,
+
+  /// Only word hits play; blank canvas does not start page audio.
+  pointRead,
+}
+
+extension TapPlaybackModeX on TapPlaybackMode {
+  String get label => switch (this) {
+        TapPlaybackMode.page => '单页播放',
+        TapPlaybackMode.playAll => '整本播放',
+        TapPlaybackMode.pointRead => '手工点读',
+      };
+
+  String get shortLabel => switch (this) {
+        TapPlaybackMode.page => '单页',
+        TapPlaybackMode.playAll => '整本',
+        TapPlaybackMode.pointRead => '点读',
+      };
+
+  static TapPlaybackMode parse(String? raw, {TapPlaybackMode fallback = TapPlaybackMode.page}) {
+    switch ((raw ?? '').trim().toLowerCase()) {
+      case 'playall':
+      case 'play_all':
+      case 'all':
+        return TapPlaybackMode.playAll;
+      case 'pointread':
+      case 'point_read':
+      case 'point':
+        return TapPlaybackMode.pointRead;
+      case 'page':
+        return TapPlaybackMode.page;
+      default:
+        return fallback;
+    }
+  }
+
+  String get storageValue => switch (this) {
+        TapPlaybackMode.page => 'page',
+        TapPlaybackMode.playAll => 'playAll',
+        TapPlaybackMode.pointRead => 'pointRead',
+      };
+}
+
 class TapBookPlayAll {
   TapBookPlayAll._();
 

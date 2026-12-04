@@ -5,10 +5,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
+import '../../digital_human/presentation/guided_lesson_layer.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
+import '../../player/domain/pronunciation_assessment.dart';
+import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../words/presentation/vocab_preview_sheet.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 
@@ -17,8 +24,8 @@ TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
 
 enum _TapAudioKind { idle, englishPage, chinesePage, word }
 
-/// Karaoke-first TapBook reader: caption words highlight by audio clock.
-/// Canvas OCR hotspots are optional secondary (toggle「点词」).
+/// Karaoke-first TapBook reader with 单页 / 整本 / 手工点读 modes,
+/// SOE shadowing, vocab collect → FSRS, and 数字人精讲伴读课.
 class TapPictureBookReaderScreen extends ConsumerStatefulWidget {
   const TapPictureBookReaderScreen({required this.bookId, super.key});
 
@@ -37,12 +44,9 @@ class _TapPictureBookReaderScreenState
   int _pageIndex = 0;
   int _karaokeIndex = -1;
   TapPictureWord? _activeHotspotWord;
-  /// Show OCR outlines; point-read works even when this is off.
-  bool _hotspotMode = true;
+  TapPlaybackMode _mode = TapPlaybackMode.page;
   bool _playing = false;
   bool _pageSwipeEnabled = true;
-  /// Sequential EN (prefer) narration across pages until the end.
-  bool _playAll = false;
   /// True while we animate/jump to the next page during play-all.
   bool _playAllAdvancing = false;
   _TapAudioKind _audioKind = _TapAudioKind.idle;
@@ -55,6 +59,10 @@ class _TapPictureBookReaderScreenState
   StreamSubscription<Duration>? _durationSub;
   StreamSubscription<bool>? _playingSub;
   StreamSubscription<bool>? _completedSub;
+
+  bool get _playAll => _mode == TapPlaybackMode.playAll;
+  bool get _pointRead => _mode == TapPlaybackMode.pointRead;
+  bool get _hotspotOutlines => true;
 
   @override
   void initState() {
@@ -86,7 +94,19 @@ class _TapPictureBookReaderScreenState
         _position = Duration.zero;
       });
     });
+    unawaited(_bootstrapMode());
     unawaited(_load());
+  }
+
+  Future<void> _bootstrapMode() async {
+    final TapPlaybackMode saved = await TapbookProgressStore.readPlaybackMode();
+    if (!mounted) return;
+    // Don't auto-start play-all on open — land on page mode if saved was playAll.
+    setState(() {
+      _mode = saved == TapPlaybackMode.playAll
+          ? TapPlaybackMode.page
+          : saved;
+    });
   }
 
   @override
@@ -189,6 +209,11 @@ class _TapPictureBookReaderScreenState
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _prefetchOpenAssets(book);
+        if (book.pages.isNotEmpty) {
+          _syncCompanionFocus(
+            book.pages[_pageIndex.clamp(0, book.pages.length - 1)],
+          );
+        }
       });
     } catch (_) {
       if (!mounted) return;
@@ -269,10 +294,12 @@ class _TapPictureBookReaderScreenState
     // Word tap is an explicit interrupt of whole-book mode.
     if (_playAll) {
       setState(() {
-        _playAll = false;
+        _mode = TapPlaybackMode.page;
         _playAllAdvancing = false;
       });
+      unawaited(TapbookProgressStore.savePlaybackMode(TapPlaybackMode.page));
     }
+    setState(() => _activeHotspotWord = word);
     await _playUrl(url, kind: _TapAudioKind.word, word: word);
   }
 
@@ -284,36 +311,54 @@ class _TapPictureBookReaderScreenState
       return;
     }
     setState(() {
-      _playAll = false;
+      if (_mode == TapPlaybackMode.playAll) {
+        _mode = TapPlaybackMode.page;
+      }
       _playAllAdvancing = false;
     });
+    unawaited(TapbookProgressStore.savePlaybackMode(_mode));
     if (stopPlayer) {
       unawaited(_player.stop());
     }
   }
 
-  /// Start (or stop) sequential page narration from the current page.
-  Future<void> _togglePlayAll() async {
-    final TapPictureBookMedia? book = _book;
-    if (book == null || book.pages.isEmpty) return;
-    if (_playAll) {
-      _stopPlayAll(stopPlayer: true);
+  Future<void> _setMode(TapPlaybackMode next) async {
+    if (next == _mode && next != TapPlaybackMode.playAll) return;
+    if (next != TapPlaybackMode.playAll) {
+      final bool wasPlayAll = _playAll;
       setState(() {
-        _karaokeIndex = -1;
-        _activeHotspotWord = null;
-        _audioKind = _TapAudioKind.idle;
-        _playing = false;
-        _position = Duration.zero;
-        _duration = Duration.zero;
+        _mode = next;
+        _playAllAdvancing = false;
+        if (wasPlayAll) {
+          _karaokeIndex = -1;
+          _audioKind = _TapAudioKind.idle;
+          _playing = false;
+          _position = Duration.zero;
+          _duration = Duration.zero;
+        }
       });
+      unawaited(TapbookProgressStore.savePlaybackMode(next));
+      if (wasPlayAll) {
+        unawaited(_player.stop());
+      }
       return;
     }
+    unawaited(TapbookProgressStore.savePlaybackMode(TapPlaybackMode.playAll));
+    await _startPlayAll();
+  }
+
+  /// Start sequential page narration from the current page.
+  Future<void> _startPlayAll() async {
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
     final int? start = TapBookPlayAll.nextPlayablePageIndex(
       book.pages,
       fromIndex: _pageIndex,
     );
     if (start == null) {
       if (!mounted) return;
+      setState(() => _mode = TapPlaybackMode.page);
+      unawaited(TapbookProgressStore.savePlaybackMode(TapPlaybackMode.page));
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -325,7 +370,7 @@ class _TapPictureBookReaderScreenState
       );
       return;
     }
-    setState(() => _playAll = true);
+    setState(() => _mode = TapPlaybackMode.playAll);
     if (start != _pageIndex) {
       await _goToPlayAllPage(start);
     } else {
@@ -390,7 +435,7 @@ class _TapPictureBookReaderScreenState
     if (next == null) {
       if (!mounted) return;
       setState(() {
-        _playAll = false;
+        _mode = TapPlaybackMode.page;
         _playAllAdvancing = false;
         _karaokeIndex = -1;
         _activeHotspotWord = null;
@@ -399,6 +444,7 @@ class _TapPictureBookReaderScreenState
         _position = Duration.zero;
         _duration = Duration.zero;
       });
+      unawaited(TapbookProgressStore.savePlaybackMode(TapPlaybackMode.page));
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -450,8 +496,7 @@ class _TapPictureBookReaderScreenState
   }
 
   void _onPageTap(TapPicturePage page, Offset local, Size frameSize) {
-    // Always try OCR word hit first — users expect point-read without a
-    // hidden mode switch. Hotspot mode only toggles outline visibility.
+    // Always try OCR word hit first.
     if (page.words.isNotEmpty) {
       final TapPictureWord? hit = TapHotspotGeometry.wordAtPoint(
         words: page.words,
@@ -464,6 +509,8 @@ class _TapPictureBookReaderScreenState
         return;
       }
     }
+    // 手工点读: blank canvas does not start page audio.
+    if (_pointRead) return;
     final bool hasSentence =
         page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
     if (!hasSentence) return;
@@ -555,11 +602,36 @@ class _TapPictureBookReaderScreenState
     );
   }
 
-  Future<void> _openCompanionAsk() async {
+  TapPicturePage? get _currentPage {
     final TapPictureBookMedia? book = _book;
-    if (book == null || book.pages.isEmpty) return;
-    final TapPicturePage page =
-        book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    if (book == null || book.pages.isEmpty) return null;
+    return book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+  }
+
+  String get _pageEnText {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return '';
+    final String en = page.enText.trim();
+    if (en.isNotEmpty) return en;
+    return TapKaraokeClock.captionTokens(page).join(' ').trim();
+  }
+
+  void _syncCompanionFocus(TapPicturePage page) {
+    if (!ref.read(companionBallEnabledProvider)) return;
+    final ImmersiveTutorLaunchContext launch = _companionLaunchForPage(page);
+    ref.read(companionBallProvider.notifier).rememberFocus(
+          materialType: 'tapbook',
+          materialId: widget.bookId,
+          title: _book?.title ?? '',
+          excerpt: launch.contextExcerpt,
+        );
+  }
+
+  Future<void> _openCompanionAsk() async {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return;
+    await _player.pause();
+    if (!mounted) return;
     await openImmersiveTutorOrGrammar(
       context,
       ref,
@@ -567,6 +639,265 @@ class _TapPictureBookReaderScreenState
       episodeId: 'tapbook:${widget.bookId}',
       asSheet: true,
     );
+  }
+
+  Future<void> _openGuidedLesson() async {
+    final TapPictureBookMedia? book = _book;
+    final TapPicturePage? page = _currentPage;
+    if (book == null || page == null) return;
+    await _player.pause();
+    if (!mounted) return;
+    final String en = _pageEnText;
+    final String zh = page.zhText.trim();
+    final String excerpt = <String>[
+      if (en.isNotEmpty) en,
+      if (zh.isNotEmpty) zh,
+    ].join('\n');
+    final String clipped = excerpt.length > 1200
+        ? '${excerpt.substring(0, 1200)}…'
+        : excerpt;
+    await showGuidedLessonLayer(
+      context,
+      materialType: 'tapbook',
+      materialId: widget.bookId,
+      extraContext:
+          '绘本精讲《${book.title}》第 ${page.index} 页。\n'
+          '请根据下面原文生成讲解→跟读→轻提问→小结，不要用与本页无关的通用套话。\n'
+          '$clipped',
+      words: TapKaraokeClock.captionTokens(page)
+          .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
+          .take(12)
+          .toList(growable: false),
+    );
+  }
+
+  Future<void> _shadowPageOrWord({String? word}) async {
+    final String text = (word ?? _pageEnText).trim();
+    if (text.isEmpty || !mounted) return;
+    await _player.pause();
+    if (!mounted) return;
+    await showPronunciationAssessmentDialog(
+      context,
+      target: PronunciationAssessmentTarget.wordOnly(text),
+      readingPractice: true,
+      episodeId: 'tapbook:${widget.bookId}',
+    );
+  }
+
+  Future<void> _collectWord(String rawWord, {String? meaningZh}) async {
+    final TapPicturePage? page = _currentPage;
+    final TapPictureBookMedia? book = _book;
+    final String word = rawWord.trim();
+    if (page == null || book == null || word.isEmpty) return;
+    final String sentence = _pageEnText;
+    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: word,
+          episodeId: 'tapbook:${widget.bookId}',
+          course: '绘本 · ${book.title}',
+          episode: '第 ${page.index} 页',
+          time: 'p${page.index}',
+          lineKey: 'tapbook:${widget.bookId}:p${page.index}:$word',
+          sentence: sentence,
+          chinese: (meaningZh ?? page.zhText).trim(),
+        );
+    if (!ok) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '无法收藏「$word」',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
+          backgroundColor: AppDesignTokens.appWhite,
+        ),
+      );
+      return;
+    }
+    ref.read(wordBookProvider.notifier).enrollForReview(word);
+    ref.read(learningActivityProvider.notifier).recordWordSaved();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '已收藏并进入复习：$word',
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        backgroundColor: AppDesignTokens.appWhite,
+      ),
+    );
+    await showVocabPreviewSheet(context, word: word);
+  }
+
+  Future<void> _collectSentence() async {
+    final TapPicturePage? page = _currentPage;
+    final TapPictureBookMedia? book = _book;
+    final String sentence = _pageEnText;
+    if (page == null || book == null || sentence.isEmpty) return;
+    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+          rawWord: sentence,
+          episodeId: 'tapbook:${widget.bookId}',
+          course: '绘本 · ${book.title}',
+          episode: '第 ${page.index} 页',
+          time: 'p${page.index}',
+          lineKey: 'tapbook:${widget.bookId}:p${page.index}:sentence',
+          sentence: sentence,
+          chinese: page.zhText.trim(),
+          cardKind: VocabCardKind.pattern,
+        );
+    if (!ok) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '无法收藏本页句子',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
+          backgroundColor: AppDesignTokens.appWhite,
+        ),
+      );
+      return;
+    }
+    ref.read(wordBookProvider.notifier).enrollForReview(sentence);
+    ref.read(learningActivityProvider.notifier).recordSentenceSaved();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '已收藏句子并进入复习',
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        backgroundColor: AppDesignTokens.appWhite,
+      ),
+    );
+  }
+
+  Future<void> _openStudySheet() async {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return;
+    final String activeWord = _activeHotspotWord?.text.trim() ?? '';
+    final String? action = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      showDragHandle: true,
+      builder: (BuildContext ctx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  '本页学习',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: AppDesignTokens.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                ListTile(
+                  leading: Icon(
+                    Icons.auto_awesome,
+                    color: AppDesignTokens.navAccent,
+                  ),
+                  title: Text(
+                    '数字人精讲',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  subtitle: Text(
+                    '伴读课 · 讲解→跟读→提问',
+                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'guided'),
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.psychology_alt_rounded,
+                    color: AppDesignTokens.primaryBlue,
+                  ),
+                  title: Text(
+                    '随时问伴读',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'tutor'),
+                ),
+                ListTile(
+                  leading: Icon(
+                    Icons.mic_rounded,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                  title: Text(
+                    '跟读打分（本页）',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'shadow_page'),
+                ),
+                if (activeWord.isNotEmpty)
+                  ListTile(
+                    leading: Icon(
+                      Icons.record_voice_over_rounded,
+                      color: AppDesignTokens.brandGreen,
+                    ),
+                    title: Text(
+                      '跟读打分（$activeWord）',
+                      style: TextStyle(color: AppDesignTokens.textPrimary),
+                    ),
+                    onTap: () => Navigator.pop(ctx, 'shadow_word'),
+                  ),
+                ListTile(
+                  leading: Icon(
+                    Icons.bookmark_add_outlined,
+                    color: AppDesignTokens.orange,
+                  ),
+                  title: Text(
+                    '收藏本页句子 → 复习',
+                    style: TextStyle(color: AppDesignTokens.textPrimary),
+                  ),
+                  onTap: () => Navigator.pop(ctx, 'collect_sentence'),
+                ),
+                if (activeWord.isNotEmpty)
+                  ListTile(
+                    leading: Icon(
+                      Icons.star_outline_rounded,
+                      color: AppDesignTokens.orange,
+                    ),
+                    title: Text(
+                      '收藏单词 $activeWord → 复习',
+                      style: TextStyle(color: AppDesignTokens.textPrimary),
+                    ),
+                    onTap: () => Navigator.pop(ctx, 'collect_word'),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (!mounted || action == null) return;
+    switch (action) {
+      case 'guided':
+        await _openGuidedLesson();
+        break;
+      case 'tutor':
+        await _openCompanionAsk();
+        break;
+      case 'shadow_page':
+        await _shadowPageOrWord();
+        break;
+      case 'shadow_word':
+        await _shadowPageOrWord(word: activeWord);
+        break;
+      case 'collect_sentence':
+        await _collectSentence();
+        break;
+      case 'collect_word':
+        await _collectWord(
+          activeWord,
+          meaningZh: _activeHotspotWord?.meaningZh,
+        );
+        break;
+    }
   }
 
   @override
@@ -582,23 +913,33 @@ class _TapPictureBookReaderScreenState
         ),
         actions: <Widget>[
           IconButton(
+            tooltip: '数字人精讲',
+            onPressed: _book == null || _book!.pages.isEmpty
+                ? null
+                : () => unawaited(_openGuidedLesson()),
+            icon: Icon(
+              Icons.auto_awesome,
+              color: AppDesignTokens.navAccent,
+            ),
+          ),
+          IconButton(
             tooltip: '随时问伴读',
             onPressed: _book == null || _book!.pages.isEmpty
                 ? null
                 : () => unawaited(_openCompanionAsk()),
             icon: Icon(
               Icons.psychology_alt_rounded,
-              color: AppDesignTokens.navAccent,
+              color: AppDesignTokens.primaryBlue,
             ),
           ),
           IconButton(
-            tooltip: _hotspotMode ? '关闭画布点词' : '开启画布点词（次要）',
-            onPressed: () => setState(() => _hotspotMode = !_hotspotMode),
+            tooltip: '本页学习',
+            onPressed: _book == null || _book!.pages.isEmpty
+                ? null
+                : () => unawaited(_openStudySheet()),
             icon: Icon(
-              _hotspotMode ? Icons.touch_app : Icons.touch_app_outlined,
-              color: _hotspotMode
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.textSecondary,
+              Icons.more_horiz_rounded,
+              color: AppDesignTokens.textSecondary,
             ),
           ),
         ],
@@ -674,7 +1015,10 @@ class _TapPictureBookReaderScreenState
               if (!advancingPlayAll) {
                 // Manual swipe cancels whole-book mode.
                 if (_playAll) {
-                  _playAll = false;
+                  _mode = TapPlaybackMode.page;
+                  unawaited(
+                    TapbookProgressStore.savePlaybackMode(TapPlaybackMode.page),
+                  );
                 }
                 unawaited(_player.stop());
               }
@@ -694,6 +1038,7 @@ class _TapPictureBookReaderScreenState
                 TapbookProgressStore.save(bookId: widget.bookId, pageIndex: i),
               );
               final TapPicturePage page = book.pages[i];
+              _syncCompanionFocus(page);
               _prefetchPage(page);
               if (i + 1 < book.pages.length) {
                 _prefetchPage(book.pages[i + 1]);
@@ -712,7 +1057,7 @@ class _TapPictureBookReaderScreenState
               return _PageCanvas(
                 page: page,
                 activeWord: index == _pageIndex ? _activeHotspotWord : null,
-                hotspotMode: _hotspotMode,
+                hotspotMode: _hotspotOutlines || _pointRead,
                 zoomController: _zoomController,
                 onZoomInteraction: _onZoomInteraction,
                 onTapAt: (Offset local, Size size) =>
@@ -727,15 +1072,24 @@ class _TapPictureBookReaderScreenState
           playing: _playing &&
               (_audioKind == _TapAudioKind.englishPage ||
                   _audioKind == _TapAudioKind.chinesePage),
-          playAll: _playAll,
-          hotspotMode: _hotspotMode,
+          mode: _mode,
           position: _position,
           duration: _duration,
           onTogglePlay: () => unawaited(_togglePagePlayback(current)),
-          onTogglePlayAll: () => unawaited(_togglePlayAll()),
+          onSelectMode: (TapPlaybackMode m) => unawaited(_setMode(m)),
           onSeek: (double v) => unawaited(_seekPlayback(v)),
           onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
-          onToggleHotspot: () => setState(() => _hotspotMode = !_hotspotMode),
+          onLongPressWord: (int i) {
+            final List<String> tokens = TapKaraokeClock.captionTokens(current);
+            if (i < 0 || i >= tokens.length) return;
+            String meaning = '';
+            if (i < current.words.length) {
+              meaning = current.words[i].meaningZh;
+            }
+            unawaited(_collectWord(tokens[i], meaningZh: meaning));
+          },
+          onShadow: () => unawaited(_shadowPageOrWord()),
+          onCollectSentence: () => unawaited(_collectSentence()),
           onResetZoom: _resetZoom,
         ),
         SafeArea(
@@ -748,13 +1102,17 @@ class _TapPictureBookReaderScreenState
                 Text(
                   _playAll
                       ? '整本播放中 · 第 ${current.index} / ${book.pages.length} 页'
-                      : '第 ${current.index} / ${book.pages.length} 页',
+                      : (_pointRead
+                          ? '手工点读 · 第 ${current.index} / ${book.pages.length} 页'
+                          : '第 ${current.index} / ${book.pages.length} 页'),
                   style: TextStyle(
-                    color: _playAll
+                    color: (_playAll || _pointRead)
                         ? AppDesignTokens.navAccent
                         : AppDesignTokens.textSecondary,
                     fontSize: 13,
-                    fontWeight: _playAll ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight: (_playAll || _pointRead)
+                        ? FontWeight.w600
+                        : FontWeight.w400,
                   ),
                 ),
                 Text(
@@ -1051,30 +1409,32 @@ class _CaptionBar extends StatelessWidget {
     required this.page,
     required this.karaokeIndex,
     required this.playing,
-    required this.playAll,
-    required this.hotspotMode,
+    required this.mode,
     required this.position,
     required this.duration,
     required this.onTogglePlay,
-    required this.onTogglePlayAll,
+    required this.onSelectMode,
     required this.onSeek,
     required this.onTapWord,
-    required this.onToggleHotspot,
+    required this.onLongPressWord,
+    required this.onShadow,
+    required this.onCollectSentence,
     required this.onResetZoom,
   });
 
   final TapPicturePage page;
   final int karaokeIndex;
   final bool playing;
-  final bool playAll;
-  final bool hotspotMode;
+  final TapPlaybackMode mode;
   final Duration position;
   final Duration duration;
   final VoidCallback onTogglePlay;
-  final VoidCallback onTogglePlayAll;
+  final ValueChanged<TapPlaybackMode> onSelectMode;
   final ValueChanged<double> onSeek;
   final ValueChanged<int> onTapWord;
-  final VoidCallback onToggleHotspot;
+  final ValueChanged<int> onLongPressWord;
+  final VoidCallback onShadow;
+  final VoidCallback onCollectSentence;
   final VoidCallback onResetZoom;
 
   String _fmt(Duration d) {
@@ -1084,11 +1444,40 @@ class _CaptionBar extends StatelessWidget {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
+  Widget _modeChip(TapPlaybackMode value) {
+    final bool selected = mode == value;
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: ChoiceChip(
+        label: Text(value.shortLabel),
+        selected: selected,
+        onSelected: (_) => onSelectMode(value),
+        selectedColor: AppDesignTokens.navAccentSoft,
+        labelStyle: TextStyle(
+          color: selected
+              ? AppDesignTokens.navAccent
+              : AppDesignTokens.textSecondary,
+          fontSize: 12,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+        ),
+        side: BorderSide(
+          color: selected
+              ? AppDesignTokens.navAccent
+              : AppDesignTokens.borderGray,
+        ),
+        backgroundColor: AppDesignTokens.appWhite,
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
     final String zh = page.zhText;
     final bool hasAudio = TapBookPlayAll.pageHasSentenceAudio(page);
+    final bool playAll = mode == TapPlaybackMode.playAll;
     final double progress = duration.inMilliseconds <= 0
         ? 0
         : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
@@ -1103,6 +1492,17 @@ class _CaptionBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: <Widget>[
+                _modeChip(TapPlaybackMode.page),
+                _modeChip(TapPlaybackMode.playAll),
+                _modeChip(TapPlaybackMode.pointRead),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
           Row(
             children: <Widget>[
               IconButton(
@@ -1160,46 +1560,20 @@ class _CaptionBar extends StatelessWidget {
                   ],
                 ),
               ),
-              TextButton(
-                onPressed: onTogglePlayAll,
-                style: TextButton.styleFrom(
-                  foregroundColor: playAll
-                      ? AppDesignTokens.onAccent
-                      : AppDesignTokens.navAccent,
-                  backgroundColor: playAll
-                      ? AppDesignTokens.navAccent
-                      : AppDesignTokens.appWhite,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                    side: BorderSide(
-                      color: playAll
-                          ? AppDesignTokens.navAccent
-                          : AppDesignTokens.borderGray,
-                    ),
-                  ),
-                ),
-                child: Text(
-                  playAll ? '停止整本' : '整本播放',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                  ),
+              IconButton(
+                tooltip: '跟读打分',
+                onPressed: onShadow,
+                icon: Icon(
+                  Icons.mic_rounded,
+                  color: AppDesignTokens.brandGreen,
                 ),
               ),
               IconButton(
-                tooltip: hotspotMode ? '隐藏点词框' : '显示点词框',
-                onPressed: onToggleHotspot,
+                tooltip: '收藏本页句子',
+                onPressed: onCollectSentence,
                 icon: Icon(
-                  hotspotMode ? Icons.touch_app : Icons.touch_app_outlined,
-                  color: hotspotMode
-                      ? AppDesignTokens.navAccent
-                      : AppDesignTokens.textSecondary,
+                  Icons.bookmark_add_outlined,
+                  color: AppDesignTokens.orange,
                 ),
               ),
               IconButton(
@@ -1222,6 +1596,7 @@ class _CaptionBar extends StatelessWidget {
                     text: tokens[i],
                     highlighted: karaokeIndex == i,
                     onTap: () => onTapWord(i),
+                    onLongPress: () => onLongPressWord(i),
                   ),
               ],
             )
@@ -1245,6 +1620,14 @@ class _CaptionBar extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 4),
+          Text(
+            '长按单词可收藏并进入复习',
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 11,
+            ),
+          ),
         ],
       ),
     );
@@ -1256,11 +1639,13 @@ class _KaraokeWordChip extends StatelessWidget {
     required this.text,
     required this.highlighted,
     required this.onTap,
+    required this.onLongPress,
   });
 
   final String text;
   final bool highlighted;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -1271,6 +1656,7 @@ class _KaraokeWordChip extends StatelessWidget {
     );
     return InkWell(
       onTap: onTap,
+      onLongPress: onLongPress,
       borderRadius: BorderRadius.circular(6),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),

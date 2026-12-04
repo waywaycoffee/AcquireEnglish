@@ -260,4 +260,13 @@ void main() {
     expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 2), 2);
     expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 3), isNull);
   });
+
+  test('TapPlaybackMode parse and labels', () {
+    expect(TapPlaybackModeX.parse('playAll'), TapPlaybackMode.playAll);
+    expect(TapPlaybackModeX.parse('point_read'), TapPlaybackMode.pointRead);
+    expect(TapPlaybackModeX.parse('nope'), TapPlaybackMode.page);
+    expect(TapPlaybackMode.page.shortLabel, '单页');
+    expect(TapPlaybackMode.playAll.storageValue, 'playAll');
+    expect(TapPlaybackMode.pointRead.label, '手工点读');
+  });
 }

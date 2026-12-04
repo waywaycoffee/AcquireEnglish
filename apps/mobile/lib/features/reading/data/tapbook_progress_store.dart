@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/tap_picture_book.dart';
+
 /// Remembers the last opened TapBook and the page reached.
 ///
 /// Keys intentionally mirror the older `tapbook.last_book` naming so any
@@ -16,6 +18,7 @@ class TapbookProgressStore {
 
   static const String lastBookKey = 'tapbook.last_book';
   static const String pageKeyPrefix = 'tapbook.page.';
+  static const String playbackModeKey = 'tapbook.playback_mode.v1';
 
   static String pageKey(String bookId) => '$pageKeyPrefix$bookId';
 
@@ -45,5 +48,15 @@ class TapbookProgressStore {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(lastBookKey, id);
     await prefs.setInt(pageKey(id), pageIndex < 0 ? 0 : pageIndex);
+  }
+
+  static Future<TapPlaybackMode> readPlaybackMode() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return TapPlaybackModeX.parse(prefs.getString(playbackModeKey));
+  }
+
+  static Future<void> savePlaybackMode(TapPlaybackMode mode) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(playbackModeKey, mode.storageValue);
   }
 }
