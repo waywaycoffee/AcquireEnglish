@@ -13,6 +13,7 @@ import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/book_page_flip.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/domain/vocab_card_kind.dart';
 import '../../words/presentation/vocab_preview_sheet.dart';
@@ -1159,14 +1160,18 @@ class _TapPictureBookReaderScreenState
             },
             itemBuilder: (BuildContext context, int index) {
               final TapPicturePage page = book.pages[index];
-              return _PageCanvas(
-                page: page,
-                activeWord: index == _pageIndex ? _activeHotspotWord : null,
-                hotspotMode: _hotspotOutlines || _pointRead,
-                zoomController: _zoomController,
-                onZoomInteraction: _onZoomInteraction,
-                onTapAt: (Offset local, Size size) =>
-                    _onPageTap(page, local, size),
+              return BookFlipPage(
+                controller: _pageController,
+                index: index,
+                child: _PageCanvas(
+                  page: page,
+                  activeWord: index == _pageIndex ? _activeHotspotWord : null,
+                  hotspotMode: _hotspotOutlines || _pointRead,
+                  zoomController: _zoomController,
+                  onZoomInteraction: _onZoomInteraction,
+                  onTapAt: (Offset local, Size size) =>
+                      _onPageTap(page, local, size),
+                ),
               );
             },
           ),

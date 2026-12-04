@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/book_page_flip.dart';
+import '../../shared/presentation/book_paginator.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/novel_reader_prefs.dart';
@@ -53,7 +55,14 @@ class _SharedNovelReaderScreenState
   Set<String> _clozeLemmas = <String>{};
   final Map<String, TextEditingController> _clozeCtrls =
       <String, TextEditingController>{};
-  final ScrollController _bodyScroll = ScrollController();
+  final PageController _pageController = PageController();
+  int _pageIndex = 0;
+
+  /// 当前页在正文里的起始字符位置，换字号重新切页时用它找回阅读位置。
+  int _anchor = 0;
+  String _pagesKey = '';
+  List<TextRange> _ranges = const <TextRange>[];
+  List<String> _pages = const <String>[];
   final GlobalKey _focusHitKey = GlobalKey();
   String? _focusLemma;
   int? _focusOffset;
@@ -74,7 +83,7 @@ class _SharedNovelReaderScreenState
   void dispose() {
     _progressPoll?.cancel();
     _searchCtrl.dispose();
-    _bodyScroll.dispose();
+    _pageController.dispose();
     for (final TextEditingController c in _clozeCtrls.values) {
       c.dispose();
     }
@@ -198,6 +207,7 @@ class _SharedNovelReaderScreenState
       setState(() {
         _chapter = loaded;
         _chapterNum = n;
+        _resetToFirstPage();
         _detail = _detail ?? _placeholderDetail(loaded);
         _loading = false;
         _error = null;
@@ -306,6 +316,7 @@ class _SharedNovelReaderScreenState
       setState(() {
         _chapter = chapter;
         _loading = false;
+        _resetToFirstPage();
         if (chapter == null) {
           _error = detail?.isGenerating == true
               ? '章节还在生成，请稍后再试'
@@ -440,7 +451,50 @@ class _SharedNovelReaderScreenState
         .toList(growable: false);
   }
 
-  List<InlineSpan> _buildSpans(SharedNovelChapterContent chapter) {
+  /// 换章时回到第一页；控制器还没挂上时只改索引。
+  void _resetToFirstPage() {
+    _pageIndex = 0;
+    _anchor = 0;
+    _pagesKey = '';
+    if (_pageController.hasClients) _pageController.jumpToPage(0);
+  }
+
+  /// 正文去掉 【word 释义】 内联注记后的纯文本，切页和排版都用这一份。
+  String _plainBody(SharedNovelChapterContent chapter) =>
+      chapter.content.replaceAllMapped(_chipRe, (Match m) => m.group(1) ?? '');
+
+  /// 按实际渲染高度重新切页；字号、宽度、高度不变就直接复用。
+  void _syncPages(
+    SharedNovelChapterContent chapter,
+    double width,
+    double height,
+  ) {
+    final String plain = _plainBody(chapter);
+    final String key =
+        '${chapter.chapterNum}|$_fontSize|${width.round()}x${height.round()}|${plain.length}';
+    if (key == _pagesKey) return;
+    final List<TextRange> ranges = BookPaginator.ranges(
+      text: plain,
+      style: TextStyle(fontSize: _fontSize, height: 1.7),
+      maxWidth: width,
+      maxHeight: height,
+    );
+    _pagesKey = key;
+    _ranges = ranges;
+    _pages = <String>[
+      for (final TextRange r in ranges) plain.substring(r.start, r.end),
+    ];
+    _pageIndex = BookPaginator.pageIndexForOffset(ranges, _anchor);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pageController.hasClients) return;
+      _pageController.jumpToPage(_pageIndex);
+    });
+  }
+
+  List<InlineSpan> _buildSpans(
+    SharedNovelChapterContent chapter, {
+    String? overrideText,
+  }) {
     final Color ink = AppDesignTokens.textPrimary;
     final Color chipBg = AppDesignTokens.isDark
         ? const Color(0xFF3A3228)
@@ -473,7 +527,7 @@ class _SharedNovelReaderScreenState
 
     // Canonical store format is bare English; strip legacy chips if present.
     // Keep offsets aligned with API lemma scan (same strip).
-    String text = chapter.content;
+    String text = overrideText ?? chapter.content;
     text = text.replaceAllMapped(_chipRe, (Match m) => m.group(1) ?? '');
     final Set<String> lemmas = chapter.highlightLemmas;
     final List<InlineSpan> spans = <InlineSpan>[];
@@ -826,24 +880,77 @@ class _SharedNovelReaderScreenState
           ),
         ),
         Expanded(
-          child: ListView(
-            controller: _bodyScroll,
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-            children: <Widget>[
-              if (chapter != null)
-                Text.rich(TextSpan(children: _buildSpans(chapter))),
-              if ((chapter?.cliffhanger ?? '').isNotEmpty) ...<Widget>[
-                const SizedBox(height: 18),
-                Text(
-                  '本章悬念：${chapter!.cliffhanger}',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 14,
-                    height: 1.45,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+          child: chapter == null
+              ? const SizedBox.shrink()
+              : LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints box) {
+                    _syncPages(
+                      chapter,
+                      box.maxWidth - 32,
+                      box.maxHeight - 40,
+                    );
+                    final List<String> pages = _pages;
+                    return PageView.builder(
+                  controller: _pageController,
+                  itemCount: pages.length,
+                  onPageChanged: (int i) {
+                    if (!mounted || i == _pageIndex) return;
+                    setState(() {
+                      _pageIndex = i;
+                      _anchor = _ranges.isEmpty ? 0 : _ranges[i].start;
+                    });
+                  },
+                  itemBuilder: (BuildContext context, int i) {
+                    final bool last = i == pages.length - 1;
+                    return BookFlipPage(
+                      controller: _pageController,
+                      index: i,
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                        children: <Widget>[
+                          Text.rich(
+                            TextSpan(
+                              children: _buildSpans(
+                                chapter,
+                                overrideText: pages[i],
+                              ),
+                            ),
+                          ),
+                          if (last && chapter.cliffhanger.isNotEmpty) ...<Widget>[
+                            const SizedBox(height: 18),
+                            Text(
+                              '本章悬念：${chapter.cliffhanger}',
+                              style: TextStyle(
+                                color: muted,
+                                fontSize: 14,
+                                height: 1.45,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                          if (pages.length > 1)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: BookPageHint(
+                                index: i,
+                                total: pages.length,
+                                color: muted,
+                                onPrev: i == 0
+                                    ? null
+                                    : () => _pageController.previousPage(
+                                          duration: BookFlip.turnDuration,
+                                          curve: Curves.easeOutCubic,
+                                        ),
+                                onNext: last
+                                    ? null
+                                    : () => _pageController.nextPage(
+                                          duration: BookFlip.turnDuration,
+                                          curve: Curves.easeOutCubic,
+                                        ),
+                              ),
+                            ),
+                          if (!last) const SizedBox(height: 8),
+                          if (last) ...<Widget>[
               const SizedBox(height: 20),
               Row(
                 children: <Widget>[
@@ -884,8 +991,14 @@ class _SharedNovelReaderScreenState
                   ),
                 ],
               ),
-            ],
-          ),
+                          ],
+                        ],
+                      ),
+                    );
+                  },
+                    );
+                  },
+                ),
         ),
       ],
     );

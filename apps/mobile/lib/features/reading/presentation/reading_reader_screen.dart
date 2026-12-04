@@ -28,6 +28,8 @@ import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
+import '../../shared/presentation/book_page_flip.dart';
+import '../../shared/presentation/book_paginator.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../membership/presentation/member_access_actions.dart';
 import '../../membership/presentation/premium_gate.dart';
@@ -165,6 +167,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   String _focusedSentence = '';
   int _pageIndex = 0;
   String? _pagedDocId;
+  List<TextRange> _pageRanges = const <TextRange>[];
   List<String> _pages = const <String>[];
   List<int?> _chapterIndexByPage = const <int?>[];
   bool _loadingPageQuiz = false;
@@ -610,7 +613,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                             color: foreground,
                             onPressed: _fontSize <= 18
                                 ? null
-                                : () => setState(() => _fontSize -= 2),
+                                : () {
+                                    setState(() => _fontSize -= 2);
+                                    _repaginate(doc);
+                                  },
                             icon: const Icon(Icons.remove_rounded),
                           ),
                           Text('${_fontSize.toInt()}', style: TextStyle(color: foreground)),
@@ -619,7 +625,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                             color: foreground,
                             onPressed: _fontSize >= 28
                                 ? null
-                                : () => setState(() => _fontSize += 2),
+                                : () {
+                                    setState(() => _fontSize += 2);
+                                    _repaginate(doc);
+                                  },
                             icon: const Icon(Icons.add_rounded),
                           ),
                           TextButton.icon(
@@ -745,8 +754,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   void _ensurePages(ReadingDoc doc) {
     if (_pagedDocId == doc.id && _pages.isNotEmpty) return;
     _pagedDocId = doc.id;
-    // Sync split is fine for short texts; long novels are paged once and cached.
-    _pages = splitReadingPages(doc.plainText);
+    _splitPages(doc);
     _chapterIndexByPage = chapterIndexByPage(_pages);
     final int? sliceStart = _slice?.charStart;
     final int? initialOffset = sliceStart == null
@@ -831,6 +839,39 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       illustration: ill,
       dark: _dark,
     );
+  }
+
+  /// 字号或屏幕变化后重新切页，并把阅读位置锚回原来那段文字。
+  void _repaginate(ReadingDoc doc) {
+    final int anchor = _pageBaseOffset;
+    _pagedDocId = null;
+    setState(() => _splitPages(doc, anchor: anchor));
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  /// 按实际渲染高度切页：固定字数在换字号后会溢出或半屏空。
+  void _splitPages(ReadingDoc doc, {int? anchor}) {
+    final Size screen = MediaQuery.sizeOf(context);
+    final double width = screen.width - 44;
+    // 顶部标题、页导航和底部安全区约占 38%，剩下给正文。
+    final double height = (screen.height * 0.62).clamp(240.0, 900.0);
+    final List<TextRange> ranges = BookPaginator.ranges(
+      text: doc.plainText,
+      style: TextStyle(
+        fontSize: _fontSize,
+        height: _lineHeight,
+        fontFamily: 'Georgia',
+      ),
+      maxWidth: width,
+      maxHeight: height,
+    );
+    _pageRanges = ranges;
+    _pages = <String>[
+      for (final TextRange r in ranges) doc.plainText.substring(r.start, r.end),
+    ];
+    if (anchor != null) {
+      _pageIndex = BookPaginator.pageIndexForOffset(ranges, anchor);
+    }
   }
 
   int get _pageBaseOffset {
@@ -2748,7 +2789,16 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               }
               return false;
             },
-            child: SingleChildScrollView(
+            child: BookFlipSwipe(
+              pageIndex: _pageIndex,
+              enabled: _pages.length > 1,
+              onPrev: _pageIndex == 0
+                  ? null
+                  : () => _openPage(doc, _pageIndex - 1),
+              onNext: _pageIndex >= _pages.length - 1
+                  ? null
+                  : () => _openPage(doc, _pageIndex + 1),
+              child: SingleChildScrollView(
               controller: _scroll,
               padding: EdgeInsets.fromLTRB(
                 22,
@@ -2915,6 +2965,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                   if (_sliceMode && _pageIndex >= _pages.length - 1)
                     _buildSliceEndCta(),
                 ],
+              ),
               ),
             ),
           ),
