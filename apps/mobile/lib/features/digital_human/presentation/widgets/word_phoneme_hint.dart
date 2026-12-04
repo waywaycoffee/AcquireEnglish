@@ -1,9 +1,13 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../data/digital_human_catalog.dart';
+import '../../data/phoneme_hint_client.dart';
 import '../../domain/phoneme_hint_for_word.dart';
 import '../../domain/phoneme_hint_telemetry.dart';
 import '../../domain/phoneme_lexicon.dart';
@@ -35,20 +39,8 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
   @override
   void initState() {
     super.initState();
-    if (_phonemes.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) {
-          return;
-        }
-        PhonemeHintTelemetry.exposure(
-          word: widget.word,
-          phonemes: _phonemes,
-          source: _source(),
-          charId: _charId(),
-          surface: widget.surface,
-        );
-      });
-    }
+    _reportExposureIfAny();
+    unawaited(_resolveFromServer());
   }
 
   @override
@@ -56,7 +48,58 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.word != widget.word) {
       _phonemes = phonemesForWord(widget.word);
+      _reportExposureIfAny();
+      unawaited(_resolveFromServer());
     }
+  }
+
+  /// 本地表查不到时向服务端补查一次；查到的结果写回本地，含"确认无提示"的空结果。
+  ///
+  /// 词典优先于拼写规则，所以拿到服务端结果会覆盖规则的结果；服务端也查不到时
+  /// 保留规则结果，保证离线与未收录词仍有提示。
+  Future<void> _resolveFromServer() async {
+    final String key = _normalize(widget.word);
+    if (key.isEmpty || PhonemeLexicon.instance.lookup(key) != null) {
+      return;
+    }
+    final Map<String, List<String>> remote =
+        await ref.read(phonemeHintClientProvider).fetchHints(<String>[key]);
+    if (!mounted) {
+      return;
+    }
+    final List<String>? hit = remote[key];
+    if (hit == null) {
+      return;
+    }
+    PhonemeLexicon.instance.remember(key, hit);
+    if (hit.isEmpty || listEquals(hit, _phonemes)) {
+      return;
+    }
+    setState(() => _phonemes = hit);
+    _reportExposureIfAny();
+  }
+
+  static String _normalize(String word) => word
+      .toLowerCase()
+      .replaceAll(RegExp('[^a-z]'), '');
+
+  void _reportExposureIfAny() {
+    if (_phonemes.isEmpty) {
+      return;
+    }
+    final List<String> phonemes = _phonemes;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      PhonemeHintTelemetry.exposure(
+        word: widget.word,
+        phonemes: phonemes,
+        source: _source(),
+        charId: _charId(),
+        surface: widget.surface,
+      );
+    });
   }
 
   String _source() =>

@@ -1,3 +1,4 @@
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -70,6 +71,7 @@ from app.routers import (
     serial_chapters,
     shared_vocab_novels,
     digital_human,
+    phoneme,
     learn_loop,
     review_cloud,
     review_sync,
@@ -119,6 +121,12 @@ async def lifespan(_: FastAPI):
         await ensure_cosmetics_catalog(session)
         await ensure_default_pro_users(session)
     start_background_worker()
+    # CMUdict 首次查询要解压 3.6MB，放后台线程预热，避免第一个音素请求等 1s。
+    from app.services import phoneme_hints
+
+    threading.Thread(
+        target=phoneme_hints.lexicon.table, name="phoneme-warmup", daemon=True
+    ).start()
     try:
         from app.routers.shared_vocab_novels import resume_stale_shared_novels
 
@@ -196,6 +204,7 @@ app.include_router(livekit.router, prefix="/api")
 app.include_router(oral_match.router, prefix="/api")
 app.include_router(pronunciation_assessment.router, prefix="/api")
 app.include_router(digital_human.router, prefix="/api")
+app.include_router(phoneme.router, prefix="/api")
 app.include_router(learn_loop.router, prefix="/api")
 app.include_router(assets.router, prefix="/api")
 app.include_router(commerce.router, prefix="/api")

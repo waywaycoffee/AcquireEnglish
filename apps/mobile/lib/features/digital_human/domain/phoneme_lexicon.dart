@@ -44,4 +44,11 @@ class PhonemeLexicon {
   void reset() => _table = null;
 
   List<String>? lookup(String word) => _table?[word];
+
+  /// 记住服务端返回的结果（含空结果），下次打开不再重复请求。
+  void remember(String word, List<String> hints) {
+    final Map<String, List<String>> table = _table ?? <String, List<String>>{};
+    table[word.toLowerCase()] = List<String>.unmodifiable(hints);
+    _table = table;
+  }
 }
