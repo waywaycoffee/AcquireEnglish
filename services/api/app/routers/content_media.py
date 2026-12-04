@@ -2,12 +2,29 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile, status
+from fastapi.responses import RedirectResponse
 
 from app.services import content_media as cm
 from app.services import drama_covers as drama_covers_svc
+from app.services import oss_storage
 
 router = APIRouter(prefix="/content/media", tags=["content-media"])
+
+# Word-clip sample tree + other misc teaching media that may live only on OSS.
+_OSS_REDIRECT_PREFIXES = (
+    "misc/word_clips/",
+    "misc/drama-covers/",
+)
+
+
+def _safe_oss_relative(rel: str) -> str:
+    value = (rel or "").strip().lstrip("/")
+    if not value or ".." in value.split("/"):
+        raise HTTPException(status_code=400, detail="invalid rel")
+    if not value.startswith(_OSS_REDIRECT_PREFIXES):
+        raise HTTPException(status_code=400, detail="rel not allowed")
+    return value
 
 
 @router.get("/drama-covers")
@@ -15,6 +32,26 @@ async def drama_covers_status() -> dict:
     """List curated US-drama posters cached under misc/drama-covers on ECS."""
     return drama_covers_svc.status_summary()
 
+
+@router.get("/oss-redirect")
+async def oss_media_redirect(
+    rel: str = Query(
+        ...,
+        min_length=8,
+        max_length=400,
+        description="OSS-relative path, e.g. misc/word_clips/samples/bob/{id}.mp4",
+    ),
+) -> RedirectResponse:
+    """302 to a fresh public/signed OSS URL (private bucket safe for players)."""
+    safe = _safe_oss_relative(rel)
+    if not oss_storage.oss_configured():
+        raise HTTPException(status_code=503, detail="OSS not configured")
+    if not oss_storage.object_exists(safe):
+        raise HTTPException(status_code=404, detail="object not found")
+    url = oss_storage.public_url_for_relative(safe)
+    if not url:
+        raise HTTPException(status_code=503, detail="unable to sign URL")
+    return RedirectResponse(url, status_code=status.HTTP_302_FOUND)
 
 @router.get("/manifest")
 async def media_manifest(

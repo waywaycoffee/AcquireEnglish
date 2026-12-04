@@ -137,6 +137,7 @@ def _run_yt(
     sub_langs: str,
     write_auto: bool,
     timeout: int,
+    cookies: Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
     cmd = [
         str(ytdlp),
@@ -164,6 +165,8 @@ def _run_yt(
         cmd.insert(cmd.index("--write-subs") + 1, "--write-auto-subs")
     if proxy:
         cmd[1:1] = ["--proxy", proxy]
+    if cookies and cookies.is_file():
+        cmd[1:1] = ["--cookies", str(cookies)]
     env = os.environ.copy()
     if proxy:
         env.setdefault("https_proxy", proxy)
@@ -187,6 +190,7 @@ def ingest_one(
     proxy: str | None,
     sleep_s: float,
     timeout: int,
+    cookies: Path | None = None,
 ) -> dict:
     ch = str(row["channel"])
     # Map bob_short → bob for OSS folder (optional short channel still under bob/)
@@ -241,6 +245,7 @@ def ingest_one(
             sub_langs=sub_langs,
             write_auto=write_auto,
             timeout=timeout,
+            cookies=cookies,
         )
         log = outdir / f"{vid}.yt-dlp.log"
         log.write_text((p.stdout or "") + "\n" + (p.stderr or ""), encoding="utf-8")
@@ -295,6 +300,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache", type=Path, default=_DEFAULT_CACHE)
     ap.add_argument("--ytdlp", type=Path, default=_DEFAULT_YTDLP)
     ap.add_argument("--proxy", default=os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or "")
+    ap.add_argument(
+        "--cookies",
+        type=Path,
+        default=None,
+        help="Netscape cookies.txt for YouTube bot checks (e.g. /tmp/yt_full_scan/youtube.cookies.txt)",
+    )
     ap.add_argument("--sleep", type=float, default=1.5, help="Pause between videos")
     ap.add_argument("--timeout", type=int, default=600, help="Per-video yt-dlp timeout seconds")
     ap.add_argument("--manifest", type=Path, default=None, help="Write JSONL ingest results")
@@ -334,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
             proxy=args.proxy or None,
             sleep_s=args.sleep if i > 1 else 0.0,
             timeout=args.timeout,
+            cookies=args.cookies,
         )
         results.append(r)
         print(f"  → {r['status']} mp4={r.get('mp4')} en={r.get('en_srt')} err={r.get('error')}", flush=True)

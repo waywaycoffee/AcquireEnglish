@@ -7,7 +7,8 @@ String createPlayerMediaUri(String source) {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     return trimmed;
   }
-  if (trimmed.startsWith('/media/')) {
+  if (trimmed.startsWith('/media/') ||
+      trimmed.startsWith('/api/content/media/')) {
     final String base = Endpoints.normalizeBaseUrl(Endpoints.baseUrl)
         .replaceAll(RegExp(r'/$'), '');
     return '$base$trimmed';

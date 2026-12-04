@@ -140,6 +140,26 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
     kind: VideoColumnKind.curated,
   ),
   VideoHomeCategory(
+    id: 'bob',
+    title: 'Bob Canadian',
+    subtitle: '加拿大生活口语 · 已书面授权',
+    kind: VideoColumnKind.curated,
+    strongKeywords: const <String>[
+      'bob the canadian',
+      'learn english with bob',
+      'bob canadian',
+    ],
+    keywords: const <String>['bob'],
+  ),
+  VideoHomeCategory(
+    id: 'volka',
+    title: 'Volka',
+    subtitle: '慢速口语启蒙 · 已书面授权',
+    kind: VideoColumnKind.curated,
+    strongKeywords: const <String>['volka english', 'volka'],
+    keywords: const <String>['volka', 'slow english podcast'],
+  ),
+  VideoHomeCategory(
     id: 'for_you',
     title: '为你推荐',
     subtitle: '按年级 + 兴趣固定专栏',
@@ -450,14 +470,20 @@ VideoHomeCategory? bestInterestOrSkillCategoryForCourse(LibraryCourseData course
 
 /// Pencil video-home rails: core curated + user interest columns.
 ///
-/// Order: 每日精选 → TED/演讲 → 口语实战 → selected interests (onboarding order).
+/// Order: 每日精选 → Bob → Volka → TED/演讲 → 口语实战 → interests.
 /// When [interestIds] is empty, appends every interest column so the home
 /// still has browseable rows before preferences are set.
 List<VideoHomeCategory> videoHomeFeaturedRails({
   List<String> interestIds = const <String>[],
 }) {
   final List<VideoHomeCategory> out = <VideoHomeCategory>[];
-  for (final String id in const <String>['daily_pick', 'ted', 'oral']) {
+  for (final String id in const <String>[
+    'daily_pick',
+    'bob',
+    'volka',
+    'ted',
+    'oral',
+  ]) {
     final VideoHomeCategory? cat = videoCategoryById(id);
     if (cat != null) out.add(cat);
   }

@@ -1,0 +1,49 @@
+from app.schemas import DailyFeedItemOut
+from app.services.authorized_channel_videos import (
+    list_authorized_feed_items,
+    merge_authorized_into_feed,
+    oss_redirect_path,
+)
+
+
+def test_authorized_catalog_has_bob_and_volka_cleared():
+    items = list_authorized_feed_items()
+    assert len(items) >= 24
+    channels = {item.authorId for item in items}
+    assert "bob" in channels
+    assert "volka" in channels
+    assert all(item.source == "authorized" for item in items)
+    assert all(item.watchUrl.startswith("/api/content/media/oss-redirect?") for item in items)
+    assert all("authorized" in item.tags for item in items)
+
+
+def test_oss_redirect_path_encodes_rel():
+    path = oss_redirect_path("misc/word_clips/samples/bob/0fSCTS6gftw.mp4")
+    assert path.startswith("/api/content/media/oss-redirect?rel=")
+    assert "0fSCTS6gftw" in path
+
+
+def test_merge_authorized_prepends_and_dedupes():
+    auth = list_authorized_feed_items()
+    first = auth[0]
+    other = DailyFeedItemOut(
+        id="bili-BV1xx",
+        bvid="BV1xx",
+        title="Other",
+        watchUrl="https://www.bilibili.com/video/BV1xx",
+        source="bilibili",
+        reason="interest",
+    )
+    dup = DailyFeedItemOut(
+        id=first.id,
+        bvid=first.bvid,
+        title="dup",
+        watchUrl=first.watchUrl,
+        source="bilibili",
+        reason="interest",
+    )
+    merged = merge_authorized_into_feed([dup, other], limit=30)
+    assert merged[0].source == "authorized"
+    assert merged[0].id == first.id
+    assert sum(1 for item in merged if item.id == first.id) == 1
+    assert any(item.id == "bili-BV1xx" for item in merged)

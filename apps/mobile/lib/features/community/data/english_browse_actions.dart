@@ -24,6 +24,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../subtitle_completion/shared_bilibili_subtitle_sync.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/user_assets_provider.dart';
+import 'authorized_channel_course_builder.dart';
 import 'english_browse_store.dart';
 
 /// Silent metadata import (no download) then online preview.
@@ -33,6 +34,26 @@ Future<String?> ensureEnglishBrowseEpisode(
 }) async {
   final String url = item.watchUrl.trim();
   if (url.isEmpty) return null;
+
+  final bool authorized = item.source.trim().toLowerCase() == 'authorized';
+  if (authorized) {
+    final LibraryEpisodeItem? existing = findAuthorizedEpisode(
+      ref.read(libraryCatalogProvider),
+      item,
+    );
+    if (existing != null) return existing.id;
+    final bool unlocked = await resolveModuleUnlocked(ref, 'video');
+    if (!unlocked) return null;
+    final LibraryCourseData? course = buildAuthorizedChannelCourse(item);
+    final LibraryEpisodeItem? episode = course?.episodes.firstOrNull;
+    if (course == null || episode == null) return null;
+    final bool ok = await ref.read(libraryCatalogProvider.notifier).importCourse(
+          course,
+          unlimitedPersonalLibrary: unlocked,
+        );
+    if (!ok) return null;
+    return episode.id;
+  }
 
   final Map<String, String>? ids = BilibiliImport.extractIds(url);
   final String bvid = (ids?['bvid'] ?? item.bvid).trim();
@@ -80,9 +101,12 @@ Future<void> openEnglishBrowsePreview(
   final String url = item.watchUrl.trim();
   if (url.isEmpty) return;
 
-  final Map<String, String>? ids = BilibiliImport.extractIds(url);
-  final String bvid = (ids?['bvid'] ?? item.bvid).trim();
-  final bool seedFree = bvid.isNotEmpty && isFreeTrialBilibiliBvid(bvid);
+  final bool authorized = item.source.trim().toLowerCase() == 'authorized';
+  final Map<String, String>? ids =
+      authorized ? null : BilibiliImport.extractIds(url);
+  final String bvid = authorized ? item.bvid.trim() : (ids?['bvid'] ?? item.bvid).trim();
+  final bool seedFree =
+      !authorized && bvid.isNotEmpty && isFreeTrialBilibiliBvid(bvid);
   if (!seedFree) {
     final bool unlocked = await resolveModuleUnlocked(ref, 'video');
     if (!unlocked) {
@@ -231,8 +255,13 @@ Future<void> promoteEnglishBrowseToStudy(
   required String courseId,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
+  final bool authorized = item.source.trim().toLowerCase() == 'authorized';
   messenger.showSnackBar(
-    const SnackBar(content: Text('正在下载本集并预约字幕…')),
+    SnackBar(
+      content: Text(
+        authorized ? '正在加入学习列表…' : '正在下载本集并预约字幕…',
+      ),
+    ),
   );
 
   await ref.read(englishBrowseStoreProvider.notifier).markStudy(
@@ -246,6 +275,21 @@ Future<void> promoteEnglishBrowseToStudy(
         coverUrl: item.coverUrl,
         author: item.author,
       );
+
+  if (authorized) {
+    // OSS-hosted Bob/Volka already stream with EN captions; no B站下载.
+    await ref.read(englishBrowseStoreProvider.notifier).markStudy(
+          watchUrl: item.watchUrl,
+          reserved: true,
+          episodeId: episodeId,
+          courseId: courseId,
+        );
+    if (!context.mounted) return;
+    messenger.showSnackBar(
+      const SnackBar(content: Text('已加入学习列表（授权频道 · 云端字幕）')),
+    );
+    return;
+  }
 
   LibraryCourseData? course;
   LibraryEpisodeItem? episode;

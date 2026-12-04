@@ -38,6 +38,7 @@ from app.services.english_browse_daily import (
     ENGLISH_BROWSE_WAIT_SEC,
     get_shared_daily_browse,
 )
+from app.services.authorized_channel_videos import merge_authorized_into_feed
 from app.services.youtube_browse_daily import (
     contribute_daily_youtube_browse,
     get_shared_daily_youtube_browse,
@@ -253,7 +254,8 @@ async def daily_feed(
     preferred = english + pending
     if not preferred:
         preferred = other
-    return preferred[:MAX_TOTAL_ITEMS]
+    # Authorized Bob/Volka OSS lessons lead the home 「推荐视频」 rail.
+    return merge_authorized_into_feed(preferred, limit=MAX_TOTAL_ITEMS)
 
 
 @router.get("/english-browse", response_model=list[DailyFeedItemOut])
@@ -296,11 +298,12 @@ async def english_browse_feed(
     if not extra:
         # Shared daily cache — same list for all users (no per-user shuffle /
         # import filtering). Cookie only used when rebuilding on cache miss.
-        return await get_shared_daily_browse(
+        browse = await get_shared_daily_browse(
             resolved_level,
             cookie=cookie,
             force_rebuild=force,
         )
+        return merge_authorized_into_feed(browse, limit=ENGLISH_BROWSE_MAX)
 
     # Live keyword search (not the shared daily shelf).
     already_imported: set[str] = set()
@@ -457,7 +460,8 @@ async def youtube_browse_feed(
         )
         pref = pref_result.scalar_one_or_none()
         resolved_level = (pref.level if pref else None) or "A2"
-    return get_shared_daily_youtube_browse(resolved_level)
+    browse = get_shared_daily_youtube_browse(resolved_level)
+    return merge_authorized_into_feed(browse)
 
 
 @router.get("/youtube-browse/meta", response_model=YoutubeBrowseMetaOut)

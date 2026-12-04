@@ -157,7 +157,7 @@ void main() {
         <String>['mc-ready', 'bare-game']);
   });
 
-  test('featured home rails append selected interests after core three', () {
+  test('featured home rails append selected interests after core rails', () {
     final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
       interestIds: const <String>['games', 'travel', 'games'],
     );
@@ -165,6 +165,8 @@ void main() {
       rails.map((VideoHomeCategory c) => c.id).toList(),
       <String>[
         'daily_pick',
+        'bob',
+        'volka',
         'ted',
         'oral',
         'interest_games',
@@ -177,7 +179,10 @@ void main() {
     final List<String> ids = videoHomeFeaturedRails()
         .map((VideoHomeCategory c) => c.id)
         .toList();
-    expect(ids.take(3), <String>['daily_pick', 'ted', 'oral']);
+    expect(
+      ids.take(5),
+      <String>['daily_pick', 'bob', 'volka', 'ted', 'oral'],
+    );
     expect(ids, contains('interest_travel'));
     expect(ids, contains('interest_daily'));
   });

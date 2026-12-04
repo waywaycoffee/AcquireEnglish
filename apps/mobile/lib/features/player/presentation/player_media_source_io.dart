@@ -12,7 +12,8 @@ String createPlayerMediaUri(String source) {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     return trimmed;
   }
-  if (trimmed.startsWith('/media/')) {
+  if (trimmed.startsWith('/media/') ||
+      trimmed.startsWith('/api/content/media/')) {
     return _absoluteApiUrl(trimmed);
   }
   if (_isLocalFilePath(trimmed)) {
@@ -25,7 +26,8 @@ bool playerMediaAvailable(String source) {
   if (source.startsWith('http://') || source.startsWith('https://')) {
     return true;
   }
-  if (source.startsWith('/media/')) {
+  if (source.startsWith('/media/') ||
+      source.startsWith('/api/content/media/')) {
     return true;
   }
   if (source.contains('/api/imports/') && source.contains('/srt/')) {
@@ -124,7 +126,8 @@ Future<String> loadPlayerTextSource(String source) async {
       client.close(force: true);
     }
   }
-  if (trimmed.startsWith('/media/')) {
+  if (trimmed.startsWith('/media/') ||
+      trimmed.startsWith('/api/content/media/')) {
     return loadPlayerTextSource(_absoluteApiUrl(trimmed));
   }
   if (_isLocalFilePath(trimmed)) {
@@ -151,7 +154,8 @@ bool _isLocalFilePath(String source) {
   if (source.isEmpty) {
     return false;
   }
-  if (source.startsWith('/media/')) {
+  if (source.startsWith('/media/') ||
+      source.startsWith('/api/content/media/')) {
     return false;
   }
   return File(source).existsSync();
