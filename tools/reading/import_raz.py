@@ -97,6 +97,17 @@ def narration_text(raw, title, index):
     return '\n'.join(lines)
 
 
+def strip_stray_lines(text, level):
+    """A-C 级低龄书页面上常见插图旁杂字（页码、"ani"、"29 Jl" 之类拍摄文字）。
+    这类孤立短行会挤掉正文与原生音频的对齐，只在这些级别里剔除。
+    整页都是短行时原样返回，避免误删真正的短句正文。"""
+    if level not in {'AA', 'A', 'B', 'C'}:
+        return text
+    lines = [line for line in text.splitlines() if line.strip()]
+    solid = [line for line in lines if sum(1 for t in tokens(line) if any(c.isalpha() for c in t)) >= 2]
+    return '\n'.join(solid) if solid else text
+
+
 def transcribe(path, args, model, prompt):
     cache = path.with_suffix('.' + hashlib.sha256((str(args.model) + prompt).encode()).hexdigest()[:8] + '.asr.json')
     if cache.exists():
@@ -174,7 +185,7 @@ def build(row, args, model):
             else:
                 words, raw = ocr_page(page, image, args, row['level'])
                 ocr_cache.write_text(json.dumps({'words': words, 'text': raw}))
-            text = narration_text(raw, row['title'], index)
+            text = strip_stray_lines(narration_text(raw, row['title'], index), row['level'])
             allowed = set(tokens(text))
             # Keep positional information for point-word canvas highlights.
             boxes = [{'text': w['text'], 'meaningZh': '', 'audio': '', 'box': w['box']} for w in words if any(t in allowed for t in tokens(w['text']))]
