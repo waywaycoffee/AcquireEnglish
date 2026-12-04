@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../community/data/english_browse_actions.dart';
+import '../../../library/domain/episode_local_ready.dart';
+import '../../../library/presentation/library_catalog_provider.dart';
+import '../../../library/presentation/library_mock_data.dart';
 import '../../../reading/domain/reading_doc.dart';
 import '../../../reading/presentation/reading_book_cover.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
@@ -12,6 +15,52 @@ import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
+
+/// Prefer feed items that already match catalog softsubs / bilingual titles.
+List<AcquireDailyFeedItemDto> _prioritizeSubtitleReadyFeed({
+  required List<AcquireDailyFeedItemDto> feed,
+  required List<LibraryCourseData> courses,
+  required int limit,
+}) {
+  int catalogBoost(AcquireDailyFeedItemDto item) {
+    final String bv = item.bvid.trim().toUpperCase();
+    final String watch = item.watchUrl.trim().toUpperCase();
+    for (final LibraryCourseData course in courses) {
+      for (final LibraryEpisodeItem episode in course.episodes) {
+        if (episode.videoMissing) continue;
+        final String blob =
+            '${course.id} ${episode.id} ${episode.videoAsset ?? ''} ${episode.sourceUrl ?? ''}'
+                .toUpperCase();
+        final bool hit = (bv.isNotEmpty && blob.contains(bv)) ||
+            (watch.isNotEmpty && blob.contains(watch));
+        if (!hit) continue;
+        return episodePlayReadinessScore(course, episode);
+      }
+    }
+    return 0;
+  }
+
+  final List<AcquireDailyFeedItemDto> sorted =
+      List<AcquireDailyFeedItemDto>.of(feed);
+  sorted.sort((AcquireDailyFeedItemDto a, AcquireDailyFeedItemDto b) {
+    final int aScore = catalogBoost(a) +
+        feedPlayReadinessScore(
+          title: a.title,
+          description: a.description ?? '',
+          tags: a.tags,
+        );
+    final int bScore = catalogBoost(b) +
+        feedPlayReadinessScore(
+          title: b.title,
+          description: b.description ?? '',
+          tags: b.tags,
+        );
+    final int byReady = bScore.compareTo(aScore);
+    if (byReady != 0) return byReady;
+    return a.title.compareTo(b.title);
+  });
+  return sorted.take(limit).toList(growable: false);
+}
 
 /// Home 「推荐」tab — videos / books / courses (approved mock).
 class HomeRecommendTabBody extends ConsumerWidget {
@@ -31,8 +80,12 @@ class HomeRecommendTabBody extends ConsumerWidget {
     final Color accent = AppDesignTokens.navAccent;
     final Color card = AppDesignTokens.appWhite;
     final Color border = AppDesignTokens.borderGray;
-    final List<AcquireDailyFeedItemDto> feed =
-        ref.watch(dailyFeedProvider).take(videoLimit).toList(growable: false);
+    final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
+    final List<AcquireDailyFeedItemDto> feed = _prioritizeSubtitleReadyFeed(
+      feed: ref.watch(dailyFeedProvider),
+      courses: courses,
+      limit: videoLimit,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

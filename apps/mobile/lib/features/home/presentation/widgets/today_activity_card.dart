@@ -27,6 +27,7 @@ import '../../../learner_model/domain/learning_recommendation.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_import_service.dart';
 import '../../../learner_model/presentation/learner_skill_profile_provider.dart';
+import '../../../library/domain/episode_local_ready.dart';
 import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
 import '../../../library/presentation/widgets/ensuring_course_poster.dart';
@@ -645,12 +646,27 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     final List<LearnCandidate> candidates = <LearnCandidate>[];
 
     // Up to 5 video picks via level + interest ranking.
+    // Prefer subtitle-ready / smooth-play episodes (Minecraft packs etc.).
+    final List<String> interestTags = <String>[
+      ...onboarding.interestIds,
+      ...prefs.tags,
+    ];
+    final bool wantsGames = interestTags.any(
+      (String t) =>
+          t == 'games' ||
+          t.contains('游戏') ||
+          t.toLowerCase().contains('minecraft'),
+    );
     final List<LearnCandidate> videoPool = <LearnCandidate>[];
     for (final LibraryCourseData course in courses) {
       for (final LibraryEpisodeItem episode in course.episodes) {
         if (episode.videoMissing) continue;
         final String route = '/episodes/${Uri.encodeComponent(episode.id)}';
         if (feedback.isHidden(route)) continue;
+        final bool subtitleReady =
+            episodeHasEnglishStudySubtitles(episode);
+        final bool gameHit = episodeLooksLikeMinecraft(course, episode) ||
+            courseLooksLikeMinecraft(course);
         videoPool.add(
           LearnCandidate(
             id: route,
@@ -662,11 +678,19 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
               profile.recommendationEstimate(LearnerSkill.listening).band,
             ),
             interestMatch: onboarding.focusId == 'video' ||
-                (onboarding.focusId?.isEmpty ?? true),
+                (onboarding.focusId?.isEmpty ?? true) ||
+                (wantsGames && gameHit),
+            subtitleReady: subtitleReady,
           ),
         );
       }
     }
+    videoPool.sort((LearnCandidate a, LearnCandidate b) {
+      final int bySubs =
+          (b.subtitleReady ? 1 : 0).compareTo(a.subtitleReady ? 1 : 0);
+      if (bySubs != 0) return bySubs;
+      return 0;
+    });
     final List<ScoredLearnCandidate> rankedVideo = rankLearnCandidates(
       candidates: videoPool,
       profile: profile,

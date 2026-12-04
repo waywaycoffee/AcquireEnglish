@@ -13,6 +13,7 @@ class LearnCandidate {
     this.interestMatch = false,
     this.notInterested = false,
     this.oralLineUsedRecently = false,
+    this.subtitleReady = false,
   });
 
   final String id;
@@ -26,6 +27,9 @@ class LearnCandidate {
   /// 「不感兴趣」: hide for the demote window. A one-off swap does not set this.
   final bool notInterested;
   final bool oralLineUsedRecently;
+
+  /// Video already has study softsubs (prefer smooth play over bare imports).
+  final bool subtitleReady;
 }
 
 class ScoredLearnCandidate {
@@ -80,6 +84,9 @@ List<ScoredLearnCandidate> rankLearnCandidates({
     double score = eligibleDefault ? 3 : 0;
     if (candidate.pursuit) score += 2.5;
     if (candidate.interestMatch) score += 2;
+    if (candidate.subtitleReady && candidate.module == LearnModule.video) {
+      score += 3;
+    }
     if (slightlyHard) score -= 1;
     score -= distance * 0.15;
     scored.add(
@@ -98,6 +105,13 @@ List<ScoredLearnCandidate> rankLearnCandidates({
       a.candidate.pursuit ? 1 : 0,
     );
     if (byPursuit != 0) return byPursuit;
+    if (a.candidate.module == LearnModule.video ||
+        b.candidate.module == LearnModule.video) {
+      final int bySubs = (b.candidate.subtitleReady ? 1 : 0).compareTo(
+        a.candidate.subtitleReady ? 1 : 0,
+      );
+      if (bySubs != 0) return bySubs;
+    }
     return b.score.compareTo(a.score);
   });
   return scored;
@@ -108,6 +122,9 @@ String _reason(LearnCandidate candidate, SkillEstimate skill, int distance) {
       ? '约 ${skill.band} · 校准中'
       : '适合约 ${skill.band}';
   if (candidate.pursuit) return '你正在追这个 · $level';
+  if (candidate.subtitleReady && candidate.module == LearnModule.video) {
+    return '有字幕可流畅播放 · $level';
+  }
   if (distance == 2) return '稍难 · $level';
   if (candidate.interestMatch) return '接近你的兴趣 · $level';
   if (distance == 1) return '比当前略难一点 · $level';

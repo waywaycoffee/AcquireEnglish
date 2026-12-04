@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../learner_model/domain/learner_skill_profile.dart';
+import '../../library/domain/episode_local_ready.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../membership/domain/free_trial_seeds.dart';
@@ -37,7 +38,13 @@ class FocusRecommendation {
 const Map<String, List<String>> _topicKeywords = <String, List<String>>{
   'travel': <String>['travel', 'city', 'hotel', '旅行', '旅游'],
   'drama': <String>['film', 'movie', '影视', '电影'],
-  'games': <String>['game', '游戏'],
+  'games': <String>[
+    'game',
+    '游戏',
+    'minecraft',
+    '我的世界',
+    '麦块',
+  ],
   'campus': <String>['campus', 'school', 'library', '校园', '学校'],
   'business': <String>['business', 'workplace', '职场', '商务'],
   'tech': <String>['tech', 'robot', 'computer', '科技', '编程'],
@@ -52,19 +59,24 @@ int _matchScore(
   bool englishSpoken = false,
   bool chineseSpoken = false,
   bool freeTrialSeed = false,
+  bool subtitleReady = false,
+  bool bilingualSubs = false,
 }) {
   final String text = title.toLowerCase();
   final bool topicMatch = interests.any(
     (String interest) => _topicKeywords[interest]?.any(text.contains) ?? false,
   );
-  // Learners need audible English speech — EN softsubs alone are not enough
-  // (game uploads often have Chinese VO + translated EN captions).
-  // Level fit rejects e.g. 小学三年级 (A1) for a C2 learner.
+  // Prefer English speech, but softsubs that already play smoothly still beat
+  // empty recommendations (Minecraft bilingual packs etc.).
+  final int chinesePenalty = chineseSpoken && !englishSpoken
+      ? (subtitleReady ? -4 : -12)
+      : 0;
   return (topicMatch ? 2 : 0) +
       levelFitScore(contentLevel, level) +
       (englishSpoken ? 10 : 0) +
       (freeTrialSeed ? 8 : 0) +
-      (chineseSpoken && !englishSpoken ? -12 : 0);
+      (bilingualSubs ? 9 : (subtitleReady ? 6 : 0)) +
+      chinesePenalty;
 }
 
 bool _courseEnglishSpoken(LibraryCourseData course) {
@@ -155,8 +167,12 @@ FocusRecommendation buildFocusRecommendation({
         for (final LibraryEpisodeItem episode in course.episodes) {
           if (episode.videoMissing) continue;
           final bool seed = _looksLikeFreeTrialEnglishSeed(course, episode);
-          // Skip known Chinese-spoken library hits when we already have an
-          // English-spoken or seed candidate; still allow if nothing else.
+          final bool subtitleReady =
+              episodeHasEnglishStudySubtitles(episode);
+          final bool bilingualSubs = episodeHasBilingualStudySubtitles(
+            episode,
+            course: course,
+          );
           final int score = _matchScore(
             '${course.title} ${course.category} ${episode.title}',
             course.level,
@@ -165,7 +181,10 @@ FocusRecommendation buildFocusRecommendation({
             englishSpoken: englishSpoken,
             chineseSpoken: chineseSpoken,
             freeTrialSeed: seed,
-          );
+            subtitleReady: subtitleReady,
+            bilingualSubs: bilingualSubs,
+          ) +
+              (episodePlayReadinessScore(course, episode) ~/ 20);
           final int tieBreak = episode.completed ? 0 : 1;
           final int ranked = score * 10 + tieBreak;
           if (ranked > bestScore) {
@@ -174,15 +193,16 @@ FocusRecommendation buildFocusRecommendation({
           }
         }
       }
-      // If the winner is Chinese-spoken and not a seed, fall back to library
-      // hub — better than sending the user into silent/Chinese game footage.
+      // Chinese VO without softsubs → library hub. With study softsubs (e.g.
+      // Minecraft bilingual), keep the pick so learners can watch smoothly.
       if (best != null &&
           _courseChineseSpoken(best.course) &&
           !_courseEnglishSpoken(best.course) &&
-          !_looksLikeFreeTrialEnglishSeed(best.course, best.episode)) {
+          !_looksLikeFreeTrialEnglishSeed(best.course, best.episode) &&
+          !episodeHasEnglishStudySubtitles(best.episode)) {
         return recommendation(
           '选择一段有英语人声的视频',
-          '兴趣只作筛选；请选口播为英语的内容，不要只看有没有英文字幕。',
+          '兴趣只作筛选；请选口播为英语的内容，或已有英文字幕可流畅播放的内容。',
           focus.route,
         );
       }

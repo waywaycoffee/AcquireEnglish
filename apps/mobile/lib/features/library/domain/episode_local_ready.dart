@@ -111,3 +111,108 @@ bool courseHasAllLocalVideos(LibraryCourseData course) {
         !ep.videoMissing && isUsableLocalVideoPath(ep.videoAsset),
   );
 }
+
+bool courseLooksLikeMinecraft(LibraryCourseData course) {
+  final String hay =
+      '${course.id} ${course.title} ${course.description} ${course.category}'
+          .toLowerCase();
+  return hay.contains('minecraft') ||
+      hay.contains('我的世界') ||
+      hay.contains('麦块') ||
+      hay.contains('bv1bwgkzbef1');
+}
+
+bool episodeLooksLikeMinecraft(
+  LibraryCourseData course,
+  LibraryEpisodeItem episode,
+) {
+  final String hay =
+      '${course.id} ${course.title} ${episode.id} ${episode.title} ${episode.videoAsset ?? ''} ${episode.sourceUrl ?? ''}'
+          .toLowerCase();
+  return hay.contains('minecraft') ||
+      hay.contains('我的世界') ||
+      hay.contains('麦块') ||
+      hay.contains('bv1bwgkzbef1');
+}
+
+/// Higher = prefer in video shelves / seeds / focus ranking.
+///
+/// Priority: bilingual softsubs → English softsubs → local video → Minecraft
+/// curated packs → playable remote.
+int coursePlayReadinessScore(LibraryCourseData course) {
+  if (course.episodes.isEmpty) return 0;
+  int score = 0;
+  if (courseHasBilingualStudySubtitles(course)) {
+    score += 100;
+  } else if (courseHasStudySubtitles(course)) {
+    score += 70;
+  } else {
+    final bool anyEn = course.episodes.any(episodeHasEnglishStudySubtitles);
+    if (anyEn) score += 40;
+  }
+  if (courseHasAllLocalVideos(course)) {
+    score += 20;
+  } else if (course.episodes.any(
+    (LibraryEpisodeItem ep) =>
+        !ep.videoMissing && isUsableLocalVideoPath(ep.videoAsset),
+  )) {
+    score += 10;
+  }
+  if (course.episodes.any((LibraryEpisodeItem ep) => !ep.videoMissing)) {
+    score += 5;
+  }
+  if (courseLooksLikeMinecraft(course)) {
+    score += 15;
+  }
+  return score;
+}
+
+int episodePlayReadinessScore(
+  LibraryCourseData course,
+  LibraryEpisodeItem episode,
+) {
+  if (episode.videoMissing) return 0;
+  int score = 0;
+  if (episodeHasBilingualStudySubtitles(episode, course: course)) {
+    score += 100;
+  } else if (episodeHasEnglishStudySubtitles(episode)) {
+    score += 70;
+  }
+  if (isUsableLocalVideoPath(episode.videoAsset)) {
+    score += 20;
+  } else if ((episode.videoAsset ?? '').trim().startsWith('http')) {
+    score += 5;
+  }
+  if (episodeLooksLikeMinecraft(course, episode)) {
+    score += 15;
+  }
+  return score;
+}
+
+/// Feed-card heuristic when only title/tags are known (no catalog softsub flags).
+int feedPlayReadinessScore({
+  required String title,
+  String description = '',
+  List<String> tags = const <String>[],
+}) {
+  final String hay =
+      '$title $description ${tags.join(' ')}'.toLowerCase();
+  int score = 0;
+  if (hay.contains('双语') ||
+      hay.contains('bilingual') ||
+      hay.contains('中英字幕') ||
+      hay.contains('中英双字幕')) {
+    score += 80;
+  } else if (hay.contains('英文字幕') ||
+      hay.contains('english subtitle') ||
+      hay.contains('with subtitles') ||
+      hay.contains('硬字幕')) {
+    score += 50;
+  }
+  if (hay.contains('minecraft') ||
+      hay.contains('我的世界') ||
+      hay.contains('麦块')) {
+    score += 20;
+  }
+  return score;
+}

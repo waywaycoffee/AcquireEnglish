@@ -184,7 +184,14 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
     subtitle: '游戏实况 / 解说（英语口播）',
     kind: VideoColumnKind.interest,
     interestId: 'games',
-    strongKeywords: const <String>['游戏', '电竞', '实况'],
+    strongKeywords: const <String>[
+      '游戏',
+      '电竞',
+      '实况',
+      '我的世界',
+      'minecraft',
+      '麦块',
+    ],
     keywords: const <String>[
       'gameplay',
       'gaming',
@@ -192,6 +199,8 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
       'speedrun',
       'walkthrough',
       'let\'s play',
+      'minecraft',
+      'mine craft',
     ],
   ),
   VideoHomeCategory(

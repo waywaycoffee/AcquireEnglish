@@ -78,6 +78,85 @@ void main() {
     expect(best?.id, 'interest_travel');
   });
 
+  test('games column matches Minecraft titles', () {
+    final VideoHomeCategory games = videoCategoryById('interest_games')!;
+    expect(games.matchesFeed(title: '我的世界英语课 #1 中英字幕'), isTrue);
+    expect(
+      games.matchesFeed(title: 'Minecraft slow English for kids'),
+      isTrue,
+    );
+  });
+
+  test('shelf items prefer subtitle-ready courses first', () {
+    final VideoHomeCategory games = videoCategoryById('interest_games')!;
+    final LibraryCourseData bare = LibraryCourseData(
+      id: 'bare-game',
+      title: '游戏实况 no subs',
+      description: '',
+      sourceLabel: 'B站',
+      coverImage: '',
+      level: 'A2',
+      category: 'games',
+      progressPercent: 0,
+      totalWords: 0,
+      completedEpisodes: 0,
+      totalEpisodes: 1,
+      lastStudiedStr: '',
+      rating: 4,
+      episodes: const <LibraryEpisodeItem>[
+        LibraryEpisodeItem(
+          id: 'bare-1',
+          numberStr: '1',
+          title: 'ep1',
+          durationMinutes: 10,
+          completed: false,
+          progressPercent: 0,
+          coverImage: '',
+          videoMissing: false,
+          hasEnglishSubtitles: false,
+          hasChineseSubtitles: false,
+        ),
+      ],
+    );
+    final LibraryCourseData ready = LibraryCourseData(
+      id: 'mc-ready',
+      title: '我的世界英语课',
+      description: 'minecraft',
+      sourceLabel: 'B站',
+      coverImage: '',
+      level: 'A2',
+      category: 'games',
+      progressPercent: 0,
+      totalWords: 0,
+      completedEpisodes: 0,
+      totalEpisodes: 1,
+      lastStudiedStr: '',
+      rating: 4,
+      episodes: const <LibraryEpisodeItem>[
+        LibraryEpisodeItem(
+          id: 'mc-1',
+          numberStr: '1',
+          title: 'ep1',
+          durationMinutes: 10,
+          completed: false,
+          progressPercent: 0,
+          coverImage: '',
+          videoMissing: false,
+          hasEnglishSubtitles: true,
+          hasChineseSubtitles: false,
+          enSubtitleAsset: 'https://example.com/en.srt',
+        ),
+      ],
+    );
+    final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
+      category: games,
+      feed: const <AcquireDailyFeedItemDto>[],
+      courses: <LibraryCourseData>[bare, ready],
+    );
+    expect(items.map((VideoHomeShelfItem e) => e.course?.id).toList(),
+        <String>['mc-ready', 'bare-game']);
+  });
+
   test('featured home rails append selected interests after core three', () {
     final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
       interestIds: const <String>['games', 'travel', 'games'],

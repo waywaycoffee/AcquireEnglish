@@ -15,6 +15,7 @@ import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../data/video_home_taxonomy.dart';
+import '../../domain/episode_local_ready.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
 
@@ -118,9 +119,30 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
     if (seen.add(item.key)) {
       deduped.add(item);
     }
-    if (deduped.length >= limit) break;
   }
-  return deduped;
+  // Prefer subtitle-ready / smooth-play items (Minecraft with softsubs first).
+  deduped.sort((VideoHomeShelfItem a, VideoHomeShelfItem b) {
+    final int byReady =
+        _shelfItemReadiness(b).compareTo(_shelfItemReadiness(a));
+    if (byReady != 0) return byReady;
+    return a.title.compareTo(b.title);
+  });
+  if (deduped.length <= limit) return deduped;
+  return deduped.take(limit).toList(growable: false);
+}
+
+int _shelfItemReadiness(VideoHomeShelfItem item) {
+  final LibraryCourseData? course = item.course;
+  if (course != null) {
+    return coursePlayReadinessScore(course);
+  }
+  final AcquireDailyFeedItemDto? feed = item.feed;
+  if (feed == null) return 0;
+  return feedPlayReadinessScore(
+    title: feed.title,
+    description: feed.description ?? '',
+    tags: feed.tags,
+  );
 }
 
 /// Subtitle-language badge for a course card: 双语 / 仅英 / null when unknown.

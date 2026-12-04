@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/account_storage.dart';
 import '../../drama/domain/drama_catalog.dart';
+import '../../library/domain/episode_local_ready.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../membership/domain/free_trial_seeds.dart';
@@ -11,6 +12,14 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import '../data/today_journey_store.dart';
 import 'today_plan_materials.dart';
+
+/// Curated Minecraft slow-English pack (shared softsubs on ECS).
+const _SeedPick kMinecraftSubtitleReadySeed = _SeedPick(
+  title: '我的世界英语课 · 有字幕',
+  watchUrl: 'https://www.bilibili.com/video/BV1BwGKzbEF1',
+  bvid: 'BV1BwGKzbEF1',
+  durationMinutes: 20,
+);
 
 /// Curated cold-start picks (watch URL + preferred OSS/drama cover).
 class _SeedPick {
@@ -134,6 +143,103 @@ Future<bool> seedDefaultTodayVideoIfEmpty(
   final List<LibraryCourseData> courses = ref.read(libraryCatalogProvider);
   final List<AcquireDailyFeedItemDto> feed = ref.read(dailyFeedProvider);
   final _SeedPick fallback = _fallbackPick(level: level, ageBandId: ageBandId);
+  final List<String> interestTags = <String>[
+    ...profile.interestIds,
+    ...prefs.tags,
+  ];
+  final bool wantsGames = interestTags.any(
+    (String t) =>
+        t == 'games' ||
+        t.contains('游戏') ||
+        t.toLowerCase().contains('minecraft'),
+  );
+
+  // 0) Prefer already-imported subtitle-ready episodes (Minecraft first when
+  // games interest). Smooth play beats cold SciShow/Friends defaults.
+  ({LibraryCourseData course, LibraryEpisodeItem episode})? readyBest;
+  int readyBestScore = -1;
+  for (final LibraryCourseData course in courses) {
+    for (final LibraryEpisodeItem episode in course.episodes) {
+      if (episode.videoMissing) continue;
+      if (!episodeHasEnglishStudySubtitles(episode)) continue;
+      int score = episodePlayReadinessScore(course, episode);
+      if (wantsGames && episodeLooksLikeMinecraft(course, episode)) {
+        score += 40;
+      } else if (wantsGames && courseLooksLikeMinecraft(course)) {
+        score += 25;
+      }
+      if (score > readyBestScore) {
+        readyBestScore = score;
+        readyBest = (course: course, episode: episode);
+      }
+    }
+  }
+  if (readyBest != null && readyBestScore >= 70) {
+    final LibraryCourseData course = readyBest.course;
+    final LibraryEpisodeItem episode = readyBest.episode;
+    final String cover = _coverForCourse(course, episode);
+    final String watch = (episode.videoAsset ?? '').trim().startsWith('http')
+        ? episode.videoAsset!.trim()
+        : (episode.sourceUrl ?? '').trim();
+    final String routeWatch = watch.isNotEmpty
+        ? watch
+        : (episodeLooksLikeMinecraft(course, episode)
+            ? kMinecraftSubtitleReadySeed.watchUrl
+            : fallback.watchUrl);
+    await store.saveSelectedMaterials(
+      TodayStudyTrack.video,
+      <JourneyActivity>[
+        journeyActivity(
+          route: libraryWatchPlanRoute(
+            routeWatch,
+            coverUrl: cover,
+          ),
+          title: episode.title.trim().isNotEmpty
+              ? episode.title.trim()
+              : course.title,
+          durationMinutes: episode.durationMinutes > 0
+              ? episode.durationMinutes
+              : fallback.durationMinutes,
+        ),
+      ],
+    );
+    return true;
+  }
+
+  // 0b) Games interest → curated Minecraft BV when catalog has it (or URL).
+  if (wantsGames) {
+    final mineHit = _findCatalogHit(courses, kMinecraftSubtitleReadySeed.bvid);
+    if (mineHit != null) {
+      final String cover = _coverForCourse(mineHit.course, mineHit.episode);
+      final String watch =
+          mineHit.episode.videoAsset?.startsWith('http') == true
+              ? mineHit.episode.videoAsset!.trim()
+              : kMinecraftSubtitleReadySeed.watchUrl;
+      await store.saveSelectedMaterials(
+        TodayStudyTrack.video,
+        <JourneyActivity>[
+          journeyActivity(
+            route: libraryWatchPlanRoute(
+              watch.isEmpty ? kMinecraftSubtitleReadySeed.watchUrl : watch,
+              coverUrl: cover,
+            ),
+            title: mineHit.episode.title.trim().isNotEmpty
+                ? mineHit.episode.title.trim()
+                : kMinecraftSubtitleReadySeed.title,
+            durationMinutes: mineHit.episode.durationMinutes > 0
+                ? mineHit.episode.durationMinutes
+                : kMinecraftSubtitleReadySeed.durationMinutes,
+          ),
+        ],
+      );
+      return true;
+    }
+    await store.saveSelectedMaterials(
+      TodayStudyTrack.video,
+      <JourneyActivity>[_activityFromPick(kMinecraftSubtitleReadySeed)],
+    );
+    return true;
+  }
 
   // 1) Imported / free-trial catalog hit for the curated bvid.
   final hit = _findCatalogHit(courses, fallback.bvid);
