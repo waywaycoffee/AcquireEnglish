@@ -7,6 +7,8 @@ void main() {
       expect(phonemesForWord('think'), <String>['/θ/']);
       expect(phonemesForWord('this'), <String>['/ð/']);
       expect(phonemesForWord('mother'), <String>['/ð/']);
+      // with 系列按美音给浊音
+      expect(phonemesForWord('with'), <String>['/ð/', '/w/']);
     });
 
     test('sh / ch', () {
@@ -53,6 +55,51 @@ void main() {
       expect(phonemesForWord(''), isEmpty);
       expect(phonemesForWord('123'), isEmpty);
       expect(phonemesForWord('sky'), isEmpty);
+    });
+  });
+
+  group('phonemesForWord 静音字母与借词', () {
+    const Map<String, String> banned = <String, String>{
+      'talk': '/l/',
+      'walk': '/l/',
+      'half': '/l/',
+      'could': '/l/',
+      'should': '/l/',
+      'who': '/w/',
+      'wrong': '/w/',
+      'write': '/w/',
+      'two': '/w/',
+      'answer': '/w/',
+      'school': '/tʃ/',
+      'stomach': '/tʃ/',
+      'character': '/tʃ/',
+      'chef': '/tʃ/',
+      'sweetheart': '/θ/',
+      'beer': '/iː/',
+      'iron': '/r/',
+      'blood': '/uː/',
+      'door': '/uː/',
+      'good': '/uː/',
+      'baby': '/æ/',
+      'play': '/æ/',
+      'saw': '/æ/',
+      'always': '/æ/',
+      'want': '/æ/',
+      'was': '/æ/',
+    };
+
+    test('不该出现的音一律不出现', () {
+      banned.forEach((String word, String bad) {
+        expect(
+          phonemesForWord(word),
+          isNot(contains(bad)),
+          reason: '$word 不该给 $bad',
+        );
+      });
+    });
+
+    test('of 的 f 读 /v/', () {
+      expect(phonemesForWord('of'), <String>['/v/']);
     });
   });
 
