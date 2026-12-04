@@ -30,6 +30,8 @@ const Set<String> _thNotDental = <String>{'sweetheart', 'asthma', 'isthmus'};
 const List<String> _shortOoStems = <String>[
   'look', 'book', 'cook', 'good', 'foot', 'wood', 'wool', 'stood', 'hood',
   'took', 'shook', 'hook', 'brook', 'crook',
+  // mushroom 的 oo 读 /ʊ/（/ˈmʌʃrʊm/），不是 /uː/。
+  'mushroom',
   'blood', 'flood',
 ];
 
@@ -39,13 +41,22 @@ const Set<String> _chAsK = <String>{
   'characters', 'chemical', 'chemistry', 'christmas', 'chaos', 'echo', 'ache',
   'headache', 'stomachache', 'architect', 'chorus', 'chrome', 'mechanic',
   'mechanical', 'technical', 'technique', 'technology', 'anchor', 'monarch',
+  'cholesterol', 'choir', 'choirs', 'chord', 'chords', 'epoch', 'lichen',
 };
 
 /// ch 读 /ʃ/ 的词（借词）。
 const Set<String> _chAsSh = <String>{
   'champagne', 'chef', 'machine', 'machines', 'brochure', 'chute', 'chic',
-  'charade', 'chauffeur', 'parachute', 'mustache',
+  'charade', 'chauffeur', 'parachute', 'mustache', 'chefs',
 };
+
+/// 以 ache 结尾、ch 不发音的词里，cache / mustache 不适用。
+bool _isSilentChAche(String w) {
+  if (!w.endsWith('ache') && !w.endsWith('aches')) {
+    return false;
+  }
+  return w != 'cache' && w != 'caches' && !_chAsSh.contains(w);
+}
 
 /// l 不发音的词。
 const Set<String> _silentL = <String>{
@@ -57,7 +68,12 @@ const Set<String> _silentL = <String>{
 /// w 不发音的词（wr 开头另用规则）。
 const Set<String> _silentW = <String>{
   'who', 'whose', 'whom', 'whole', 'two', 'sword', 'answer', 'answers',
-  'answered', 'answering',
+  'answered', 'answering', 'whore', 'whores',
+};
+
+/// ee 读短音的词。
+const Set<String> _shortEe = <String>{
+  'been', 'coffee', 'coffees', 'toffee', 'committee', 'committees',
 };
 
 /// 有 a 但读 /ɒ/ /ɔː/ 的高频词，挡在 /æ/ 判定之外。
@@ -92,12 +108,16 @@ List<String> phonemesForWord(String word) {
   if (w.contains('th') && !_thNotDental.contains(w)) {
     hits.add(_voicedTh.contains(w) ? '/ð/' : '/θ/');
   }
-  if (w.contains('sh')) {
+  // chef / champagne 这类借词 ch 读 /ʃ/，与 sh 同音。
+  if (w.contains('sh') || _chAsSh.contains(w)) {
     hits.add('/ʃ/');
   }
   if ((w.contains('ch') || w.contains('tch')) &&
       !_chAsK.contains(w) &&
       !_chAsSh.contains(w) &&
+      !_isSilentChAche(w) &&
+      w != 'cache' &&
+      w != 'caches' &&
       !w.contains('sch')) {
     hits.add('/tʃ/');
   }
@@ -119,24 +139,20 @@ List<String> phonemesForWord(String word) {
   if (_isShortA(w)) {
     hits.add('/æ/');
   }
-  if (w.contains('ee') && !w.contains('eer') && w != 'been') {
-    hits.add('/iː/');
+  if (w.contains('ee') && !w.contains('eer')) {
+    if (!_shortEe.contains(w)) hits.add('/iː/');
   }
-  if (w.contains('oo') && !w.contains('oor') && !_isShortOo(w)) {
+  if (w.contains('oo') &&
+      !w.contains('oor') &&
+      !_shortOoStems.any(w.contains) &&
+      w != 'brooch' &&
+      w != 'brooches') {
     hits.add('/uː/');
   }
 
   return hits.take(2).toList(growable: false);
 }
 
-bool _isShortOo(String w) {
-  for (final String stem in _shortOoStems) {
-    if (w.contains(stem)) {
-      return true;
-    }
-  }
-  return false;
-}
 
 /// 单音节、唯一元音是 a 的词才算短 /æ/（cat / map / black）。
 ///

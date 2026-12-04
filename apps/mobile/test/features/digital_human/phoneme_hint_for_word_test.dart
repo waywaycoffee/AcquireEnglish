@@ -86,6 +86,15 @@ void main() {
       'always': '/æ/',
       'want': '/æ/',
       'was': '/æ/',
+      'headaches': '/tʃ/',
+      'headache': '/tʃ/',
+      'cholesterol': '/tʃ/',
+      'choir': '/tʃ/',
+      'whore': '/w/',
+      'committee': '/iː/',
+      'brooch': '/uː/',
+      'chefs': '/tʃ/',
+      'mushrooms': '/uː/',
     };
 
     test('不该出现的音一律不出现', () {
@@ -100,6 +109,12 @@ void main() {
 
     test('of 的 f 读 /v/', () {
       expect(phonemesForWord('of'), <String>['/v/']);
+    });
+
+    test('借词 ch 读 /ʃ/，ache 派生读 /k/ 或静音', () {
+      expect(phonemesForWord('chef'), <String>['/ʃ/']);
+      expect(phonemesForWord('champagne'), <String>['/ʃ/']);
+      expect(phonemesForWord('cache'), isEmpty);
     });
   });
 
