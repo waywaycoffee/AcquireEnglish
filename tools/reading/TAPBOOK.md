@@ -130,3 +130,40 @@ PYTHONPATH=. .venv/bin/python tools/reading/reclassify_science_100.py
 ```
 
 OCR 只取正文段落，不做题目自动作答；网络抖动导致的单日失败会记录并继续，跑完后按 `FAIL` 行补跑。
+
+## RAZ 本地原声导入（2026-12 修正版）
+
+RAZ 使用 Mac 本地 PDF，关闭注释渲染页面；RichMedia 内嵌 MP3 优先。
+不按注释页码直接绑定语音：本机 Whisper 逐词转写，再按打印文字匹配页面，
+允许封面注释中的音频匹配到封底任务。`wordTimings` 使用识别或 Edge 的真实词边界，
+不按词长平均分摊时长。无法匹配的原声音频记录 `needs-review.json`，整本暂缓发布。
+无对应原音的页面才使用 TTS，并逐页标记来源；未经过新管线校验的旧原声标签标记
+`legacy_unverified`。匹配是 ASR 校验，不代表人工逐词校准。
+
+主 PDF 优先；只有主文件缺失、打不开或页面对象异常才尝试 `merged_from` 中的副本。
+不因非点读版更清晰就替换正常点读版。视觉上缺页但 PDF 结构正常的情况需人工复核，
+不要按不同版本页码盲目拼接。
+
+Mac 安装与运行：
+
+```bash
+uv venv ~/.cache/acquireenglish-raz/venv --python 3.12
+uv pip install --python ~/.cache/acquireenglish-raz/venv/bin/python -r tools/reading/requirements-raz-local.txt
+xcrun swiftc -O tools/reading/raz_vision_ocr.swift -o ~/.cache/acquireenglish-raz/vision-ocr
+# 把 raz_remote.py 部署到 ECS tools/reading/，用 API venv 执行，无需重启 API。
+~/.cache/acquireenglish-raz/venv/bin/python tools/reading/import_raz.py \
+  --local-root '/Volumes/魏为资料/英语资料/RAZ_PDF点读版' \
+  --cache-dir ~/.cache/acquireenglish-raz/books \
+  --vision-ocr ~/.cache/acquireenglish-raz/vision-ocr \
+  --repair-existing --publish
+```
+
+去掉 `--publish` 可本地预览；`--book-id`、`--level`、`--limit` 可缩小范围。
+单本处理串行，ASR CPU 线程2，OSS文件上传并发最多2。
+本地缓存只在用户目录，不进 APK 或 Git。重复启动会跳过 ECS 已发布的 v2 书籍，
+未发布资产复用本机 OCR/ASR 缓存。保持 Mac 和资料盘在线。
+
+ECS 仅签发临时 OSS PUT 地址、处理少量文本翻译、校验对象 SHA256 元数据/大小，
+最后原子更新 book.json 和目录；媒体直接从 Mac 传 OSS。
+资产按源文件摘要分版本路径，修复旧音频不会命中旧的 immutable URL。
+旧版 `import_raz.py --concurrency 6` 不再支持，禁止在 ECS 上重启旧的高并发导入。

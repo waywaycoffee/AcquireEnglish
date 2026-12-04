@@ -1,0 +1,8 @@
+# Mac worker. No app/API credentials required locally.
+pymupdf>=1.26,<3
+Pillow>=11,<14
+httpx>=0.28,<1
+faster-whisper==1.2.1
+# faster-whisper uses av.open(metadata_errors=...), removed in PyAV 17+.
+av>=11,<17
+edge-tts>=7.2,<8
