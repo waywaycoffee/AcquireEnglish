@@ -14,6 +14,7 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../player/presentation/widgets/subtitle_word_highlight_style.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../words/domain/vocab_card_kind.dart';
 import '../../words/presentation/vocab_preview_sheet.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/tapbook_progress_store.dart';
@@ -44,6 +45,10 @@ class _TapPictureBookReaderScreenState
   int _pageIndex = 0;
   int _karaokeIndex = -1;
   TapPictureWord? _activeHotspotWord;
+  /// Caption/canvas selection for the word action strip (跟读/收藏/问).
+  String _actionWord = '';
+  String _actionMeaning = '';
+  int? _actionTokenIndex;
   TapPlaybackMode _mode = TapPlaybackMode.page;
   bool _playing = false;
   bool _pageSwipeEnabled = true;
@@ -288,7 +293,57 @@ class _TapPictureBookReaderScreenState
     );
   }
 
+  void _selectActionWord(
+    String text, {
+    String meaning = '',
+    int? tokenIndex,
+    TapPictureWord? hotspot,
+  }) {
+    final String next = text.trim();
+    if (next.isEmpty) return;
+    setState(() {
+      _actionWord = next;
+      _actionMeaning = meaning.trim();
+      _actionTokenIndex = tokenIndex;
+      if (hotspot != null) {
+        _activeHotspotWord = hotspot;
+      }
+    });
+  }
+
+  Future<void> _pauseForStudy() async {
+    if (_playing) {
+      await _player.pause();
+    }
+  }
+
+  bool _isWordFavorited(String raw) {
+    final String word = normalizeLexeme(raw);
+    if (word.isEmpty) return false;
+    return ref.read(wordBookProvider).any(
+          (WordEntry e) =>
+              e.favorite &&
+              e.word == word &&
+              e.kind != VocabCardKind.pattern,
+        );
+  }
+
+  bool _isSentenceFavorited(String english) {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return false;
+    return ref.read(wordBookProvider.notifier).containsFavoriteSentence(
+          english: english,
+          lineKey: 'tapbook:${widget.bookId}:p${page.index}:sentence',
+          episodeId: 'tapbook:${widget.bookId}',
+        );
+  }
+
   Future<void> _playWord(TapPictureWord word) async {
+    _selectActionWord(
+      word.text,
+      meaning: word.meaningZh,
+      hotspot: word,
+    );
     final String url = word.audioUrl;
     if (url.isEmpty) return;
     // Word tap is an explicit interrupt of whole-book mode.
@@ -299,7 +354,6 @@ class _TapPictureBookReaderScreenState
       });
       unawaited(TapbookProgressStore.savePlaybackMode(TapPlaybackMode.page));
     }
-    setState(() => _activeHotspotWord = word);
     await _playUrl(url, kind: _TapAudioKind.word, word: word);
   }
 
@@ -461,16 +515,27 @@ class _TapPictureBookReaderScreenState
 
   Future<void> _playCaptionWord(TapPicturePage page, int tokenIndex) async {
     if (tokenIndex < 0) return;
+    final List<String> tokens = TapKaraokeClock.captionTokens(page);
+    if (tokenIndex >= tokens.length) return;
+    String meaning = '';
+    TapPictureWord? hotspot;
+    if (tokenIndex < page.words.length) {
+      hotspot = page.words[tokenIndex];
+      meaning = hotspot.meaningZh;
+    }
+    _selectActionWord(
+      tokens[tokenIndex],
+      meaning: meaning,
+      tokenIndex: tokenIndex,
+      hotspot: hotspot,
+    );
     if (_playAll) {
       _stopPlayAll();
     }
     // Prefer matching OCR word audio when available.
-    if (tokenIndex < page.words.length) {
-      final TapPictureWord word = page.words[tokenIndex];
-      if (word.audioUrl.isNotEmpty) {
-        await _playWord(word);
-        return;
-      }
+    if (hotspot != null && hotspot.audioUrl.isNotEmpty) {
+      await _playUrl(hotspot.audioUrl, kind: _TapAudioKind.word, word: hotspot);
+      return;
     }
     if (page.wordTimings.isNotEmpty &&
         tokenIndex < page.wordTimings.length &&
@@ -482,7 +547,7 @@ class _TapPictureBookReaderScreenState
         final int wi = TapKaraokeClock.wordIndexForTiming(page, tokenIndex);
         _activeHotspotWord = wi >= 0 && wi < page.words.length
             ? page.words[wi]
-            : null;
+            : hotspot;
       });
       await _player.open(Media(page.englishAudioUrl));
       try {
@@ -674,7 +739,7 @@ class _TapPictureBookReaderScreenState
   Future<void> _shadowPageOrWord({String? word}) async {
     final String text = (word ?? _pageEnText).trim();
     if (text.isEmpty || !mounted) return;
-    await _player.pause();
+    await _pauseForStudy();
     if (!mounted) return;
     await showPronunciationAssessmentDialog(
       context,
@@ -684,11 +749,48 @@ class _TapPictureBookReaderScreenState
     );
   }
 
+  void _toast(
+    String message, {
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
+    if (!mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        backgroundColor: AppDesignTokens.appWhite,
+        action: actionLabel == null || onAction == null
+            ? null
+            : SnackBarAction(
+                label: actionLabel,
+                textColor: AppDesignTokens.navAccent,
+                onPressed: onAction,
+              ),
+      ),
+    );
+  }
+
   Future<void> _collectWord(String rawWord, {String? meaningZh}) async {
     final TapPicturePage? page = _currentPage;
     final TapPictureBookMedia? book = _book;
     final String word = rawWord.trim();
     if (page == null || book == null || word.isEmpty) return;
+    await _pauseForStudy();
+    if (_isWordFavorited(word)) {
+      _toast(
+        '已在词书：$word',
+        actionLabel: '查看',
+        onAction: () {
+          unawaited(showVocabPreviewSheet(context, word: word));
+        },
+      );
+      return;
+    }
     final String sentence = _pageEnText;
     final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
           rawWord: word,
@@ -701,31 +803,20 @@ class _TapPictureBookReaderScreenState
           chinese: (meaningZh ?? page.zhText).trim(),
         );
     if (!ok) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            '无法收藏「$word」',
-            style: TextStyle(color: AppDesignTokens.textPrimary),
-          ),
-          backgroundColor: AppDesignTokens.appWhite,
-        ),
-      );
+      _toast('无法收藏「$word」');
       return;
     }
     ref.read(wordBookProvider.notifier).enrollForReview(word);
     ref.read(learningActivityProvider.notifier).recordWordSaved();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          '已收藏并进入复习：$word',
-          style: TextStyle(color: AppDesignTokens.textPrimary),
-        ),
-        backgroundColor: AppDesignTokens.appWhite,
-      ),
+    setState(() {});
+    _toast(
+      '已收藏并进入复习：$word',
+      actionLabel: '查看',
+      onAction: () {
+        unawaited(showVocabPreviewSheet(context, word: word));
+      },
     );
-    await showVocabPreviewSheet(context, word: word);
   }
 
   Future<void> _collectSentence() async {
@@ -733,6 +824,11 @@ class _TapPictureBookReaderScreenState
     final TapPictureBookMedia? book = _book;
     final String sentence = _pageEnText;
     if (page == null || book == null || sentence.isEmpty) return;
+    await _pauseForStudy();
+    if (_isSentenceFavorited(sentence)) {
+      _toast('本句已在词书');
+      return;
+    }
     final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
           rawWord: sentence,
           episodeId: 'tapbook:${widget.bookId}',
@@ -745,29 +841,35 @@ class _TapPictureBookReaderScreenState
           cardKind: VocabCardKind.pattern,
         );
     if (!ok) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            '无法收藏本页句子',
-            style: TextStyle(color: AppDesignTokens.textPrimary),
-          ),
-          backgroundColor: AppDesignTokens.appWhite,
-        ),
-      );
+      _toast('无法收藏本页句子');
       return;
     }
     ref.read(wordBookProvider.notifier).enrollForReview(sentence);
     ref.read(learningActivityProvider.notifier).recordSentenceSaved();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          '已收藏句子并进入复习',
-          style: TextStyle(color: AppDesignTokens.textPrimary),
-        ),
-        backgroundColor: AppDesignTokens.appWhite,
-      ),
+    setState(() {});
+    _toast('已收藏句子并进入复习');
+  }
+
+  Future<void> _askAboutSelectedWord() async {
+    final TapPicturePage? page = _currentPage;
+    if (page == null || _actionWord.isEmpty) return;
+    await _pauseForStudy();
+    if (!mounted) return;
+    final ImmersiveTutorLaunchContext launch =
+        ImmersiveTutorLaunchContext.fromTapBook(
+      bookId: widget.bookId,
+      excerpt: _actionWord,
+      passage: _pageEnText.isNotEmpty ? _pageEnText : page.enText,
+      chinese: _actionMeaning.isNotEmpty ? _actionMeaning : page.zhText,
+      pageIndex: page.index,
+    );
+    await openImmersiveTutorOrGrammar(
+      context,
+      ref,
+      launch: launch,
+      episodeId: 'tapbook:${widget.bookId}',
+      asSheet: true,
     );
   }
 
@@ -1027,6 +1129,9 @@ class _TapPictureBookReaderScreenState
                 _pageIndex = i;
                 _karaokeIndex = -1;
                 _activeHotspotWord = null;
+                _actionWord = '';
+                _actionMeaning = '';
+                _actionTokenIndex = null;
                 if (!advancingPlayAll) {
                   _audioKind = _TapAudioKind.idle;
                   _playing = false;
@@ -1075,21 +1180,36 @@ class _TapPictureBookReaderScreenState
           mode: _mode,
           position: _position,
           duration: _duration,
+          actionWord: _actionWord,
+          actionWordFavorited:
+              _actionWord.isNotEmpty && _isWordFavorited(_actionWord),
+          sentenceFavorited: _isSentenceFavorited(_pageEnText),
+          favoritedTokens: <int>{
+            for (int i = 0;
+                i < TapKaraokeClock.captionTokens(current).length;
+                i++)
+              if (_isWordFavorited(TapKaraokeClock.captionTokens(current)[i]))
+                i,
+          },
+          selectedTokenIndex: _actionTokenIndex,
           onTogglePlay: () => unawaited(_togglePagePlayback(current)),
           onSelectMode: (TapPlaybackMode m) => unawaited(_setMode(m)),
           onSeek: (double v) => unawaited(_seekPlayback(v)),
           onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
-          onLongPressWord: (int i) {
-            final List<String> tokens = TapKaraokeClock.captionTokens(current);
-            if (i < 0 || i >= tokens.length) return;
-            String meaning = '';
-            if (i < current.words.length) {
-              meaning = current.words[i].meaningZh;
-            }
-            unawaited(_collectWord(tokens[i], meaningZh: meaning));
-          },
-          onShadow: () => unawaited(_shadowPageOrWord()),
+          onShadowPage: () => unawaited(_shadowPageOrWord()),
+          onShadowWord: () => unawaited(
+            _shadowPageOrWord(word: _actionWord),
+          ),
+          onCollectWord: () => unawaited(
+            _collectWord(_actionWord, meaningZh: _actionMeaning),
+          ),
+          onAskWord: () => unawaited(_askAboutSelectedWord()),
           onCollectSentence: () => unawaited(_collectSentence()),
+          onDismissAction: () => setState(() {
+            _actionWord = '';
+            _actionMeaning = '';
+            _actionTokenIndex = null;
+          }),
           onResetZoom: _resetZoom,
         ),
         SafeArea(
@@ -1412,13 +1532,21 @@ class _CaptionBar extends StatelessWidget {
     required this.mode,
     required this.position,
     required this.duration,
+    required this.actionWord,
+    required this.actionWordFavorited,
+    required this.sentenceFavorited,
+    required this.favoritedTokens,
+    required this.selectedTokenIndex,
     required this.onTogglePlay,
     required this.onSelectMode,
     required this.onSeek,
     required this.onTapWord,
-    required this.onLongPressWord,
-    required this.onShadow,
+    required this.onShadowPage,
+    required this.onShadowWord,
+    required this.onCollectWord,
+    required this.onAskWord,
     required this.onCollectSentence,
+    required this.onDismissAction,
     required this.onResetZoom,
   });
 
@@ -1428,13 +1556,21 @@ class _CaptionBar extends StatelessWidget {
   final TapPlaybackMode mode;
   final Duration position;
   final Duration duration;
+  final String actionWord;
+  final bool actionWordFavorited;
+  final bool sentenceFavorited;
+  final Set<int> favoritedTokens;
+  final int? selectedTokenIndex;
   final VoidCallback onTogglePlay;
   final ValueChanged<TapPlaybackMode> onSelectMode;
   final ValueChanged<double> onSeek;
   final ValueChanged<int> onTapWord;
-  final ValueChanged<int> onLongPressWord;
-  final VoidCallback onShadow;
+  final VoidCallback onShadowPage;
+  final VoidCallback onShadowWord;
+  final VoidCallback onCollectWord;
+  final VoidCallback onAskWord;
   final VoidCallback onCollectSentence;
+  final VoidCallback onDismissAction;
   final VoidCallback onResetZoom;
 
   String _fmt(Duration d) {
@@ -1472,12 +1608,50 @@ class _CaptionBar extends StatelessWidget {
     );
   }
 
+  Widget _actionPill({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Material(
+        color: AppDesignTokens.softGray,
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(999),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(icon, size: 16, color: color),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
     final String zh = page.zhText;
     final bool hasAudio = TapBookPlayAll.pageHasSentenceAudio(page);
     final bool playAll = mode == TapPlaybackMode.playAll;
+    final bool hasAction = actionWord.trim().isNotEmpty;
     final double progress = duration.inMilliseconds <= 0
         ? 0
         : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
@@ -1561,19 +1735,11 @@ class _CaptionBar extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: '跟读打分',
-                onPressed: onShadow,
+                tooltip: '跟读本页',
+                onPressed: onShadowPage,
                 icon: Icon(
                   Icons.mic_rounded,
                   color: AppDesignTokens.brandGreen,
-                ),
-              ),
-              IconButton(
-                tooltip: '收藏本页句子',
-                onPressed: onCollectSentence,
-                icon: Icon(
-                  Icons.bookmark_add_outlined,
-                  color: AppDesignTokens.orange,
                 ),
               ),
               IconButton(
@@ -1586,29 +1752,76 @@ class _CaptionBar extends StatelessWidget {
               ),
             ],
           ),
-          if (tokens.isNotEmpty)
-            Wrap(
-              spacing: 2,
-              runSpacing: 4,
-              children: <Widget>[
-                for (int i = 0; i < tokens.length; i++)
-                  _KaraokeWordChip(
-                    text: tokens[i],
-                    highlighted: karaokeIndex == i,
-                    onTap: () => onTapWord(i),
-                    onLongPress: () => onLongPressWord(i),
-                  ),
-              ],
-            )
-          else if (page.enText.isNotEmpty)
-            Text(
-              page.enText,
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 15,
-                height: 1.35,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Expanded(
+                child: tokens.isNotEmpty
+                    ? Wrap(
+                        spacing: 2,
+                        runSpacing: 4,
+                        children: <Widget>[
+                          for (int i = 0; i < tokens.length; i++)
+                            _KaraokeWordChip(
+                              text: tokens[i],
+                              highlighted: karaokeIndex == i,
+                              selected: selectedTokenIndex == i ||
+                                  (hasAction &&
+                                      normalizeLexeme(tokens[i]) ==
+                                          normalizeLexeme(actionWord)),
+                              favorited: favoritedTokens.contains(i),
+                              onTap: () => onTapWord(i),
+                            ),
+                        ],
+                      )
+                    : Text(
+                        page.enText.isNotEmpty ? page.enText : '本页暂无英文',
+                        style: TextStyle(
+                          color: AppDesignTokens.textPrimary,
+                          fontSize: 15,
+                          height: 1.35,
+                        ),
+                      ),
               ),
-            ),
+              const SizedBox(width: 8),
+              TextButton.icon(
+                onPressed: page.enText.trim().isEmpty && tokens.isEmpty
+                    ? null
+                    : onCollectSentence,
+                icon: Icon(
+                  sentenceFavorited
+                      ? Icons.star_rounded
+                      : Icons.star_outline_rounded,
+                  size: 18,
+                  color: sentenceFavorited
+                      ? AppDesignTokens.orange
+                      : AppDesignTokens.textSecondary,
+                ),
+                label: Text(
+                  sentenceFavorited ? '已收藏本句' : '收藏本句',
+                  style: TextStyle(
+                    color: sentenceFavorited
+                        ? AppDesignTokens.orange
+                        : AppDesignTokens.textPrimary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  backgroundColor: AppDesignTokens.softGray,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+            ],
+          ),
           if (zh.isNotEmpty) ...<Widget>[
             const SizedBox(height: 6),
             Text(
@@ -1620,14 +1833,74 @@ class _CaptionBar extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 4),
-          Text(
-            '长按单词可收藏并进入复习',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 11,
+          if (hasAction) ...<Widget>[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.navAccentSoft,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppDesignTokens.borderGray),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          actionWord,
+                          style: TextStyle(
+                            color: AppDesignTokens.textPrimary,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: '关闭',
+                        onPressed: onDismissAction,
+                        visualDensity: VisualDensity.compact,
+                        icon: Icon(
+                          Icons.close_rounded,
+                          size: 18,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: <Widget>[
+                        _actionPill(
+                          icon: Icons.mic_rounded,
+                          label: '跟读',
+                          color: AppDesignTokens.brandGreen,
+                          onTap: onShadowWord,
+                        ),
+                        _actionPill(
+                          icon: actionWordFavorited
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
+                          label: actionWordFavorited ? '已在词书' : '收藏词',
+                          color: AppDesignTokens.orange,
+                          onTap: onCollectWord,
+                        ),
+                        _actionPill(
+                          icon: Icons.psychology_alt_rounded,
+                          label: '问伴读',
+                          color: AppDesignTokens.primaryBlue,
+                          onTap: onAskWord,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -1638,14 +1911,16 @@ class _KaraokeWordChip extends StatelessWidget {
   const _KaraokeWordChip({
     required this.text,
     required this.highlighted,
+    required this.selected,
+    required this.favorited,
     required this.onTap,
-    required this.onLongPress,
   });
 
   final String text;
   final bool highlighted;
+  final bool selected;
+  final bool favorited;
   final VoidCallback onTap;
-  final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -1656,18 +1931,39 @@ class _KaraokeWordChip extends StatelessWidget {
     );
     return InkWell(
       onTap: onTap,
-      onLongPress: onLongPress,
       borderRadius: BorderRadius.circular(6),
-      child: Padding(
+      child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: wordColor,
-            fontSize: 16,
-            height: 1.3,
-            fontWeight: highlighted ? FontWeight.w700 : FontWeight.w500,
-          ),
+        decoration: BoxDecoration(
+          color: selected ? AppDesignTokens.navAccentSoft : null,
+          borderRadius: BorderRadius.circular(6),
+          border: selected
+              ? Border.all(color: AppDesignTokens.navAccent)
+              : null,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(
+              text,
+              style: TextStyle(
+                color: wordColor,
+                fontSize: 16,
+                height: 1.3,
+                fontWeight: (highlighted || selected || favorited)
+                    ? FontWeight.w700
+                    : FontWeight.w500,
+              ),
+            ),
+            if (favorited) ...<Widget>[
+              const SizedBox(width: 2),
+              Icon(
+                Icons.star_rounded,
+                size: 12,
+                color: AppDesignTokens.orange,
+              ),
+            ],
+          ],
         ),
       ),
     );
