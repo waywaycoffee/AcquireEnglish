@@ -19,7 +19,14 @@ Example:
     --dir media/word_clips/samples \\
     --url-prefix misc/word_clips/samples \\
     --source-type sample_film \\
+    --cleared-channels bob,volka \\
+    --license-status pending_rights \\
     -o media/word_clips/oss_sample_seeds.jsonl
+
+``--cleared-channels`` overrides ``--license-status`` for videos nested under
+those folder names (Bob / Volka have written authorization → ``cleared``).
+Other sample_film rows keep ``--license-status`` (default ``pending_rights``
+when you want a safe mixed-tree index).
 """
 
 from __future__ import annotations
@@ -36,6 +43,8 @@ if str(_TOOLS) not in sys.path:
 from srt_to_seeds import cues_to_seeds, parse_srt  # noqa: E402
 
 _VIDEO_EXT = {".mp4", ".mkv", ".webm", ".m4v", ".mov"}
+# Channels with written authorization to serve in /api/words/clips/search.
+_DEFAULT_CLEARED_CHANNELS = ("bob", "volka")
 
 
 def _sidecar_srt(video: Path) -> Path | None:
@@ -66,6 +75,26 @@ def _video_id_for(video: Path, root: Path) -> str:
     return f"oss_{video.stem}"[:80]
 
 
+def _channel_for(video: Path, root: Path) -> str | None:
+    parts = video.relative_to(root).parts
+    if len(parts) >= 2:
+        return parts[0].lower()
+    return None
+
+
+def _license_for(
+    video: Path,
+    root: Path,
+    *,
+    default_status: str,
+    cleared_channels: set[str],
+) -> str:
+    ch = _channel_for(video, root)
+    if ch and ch in cleared_channels:
+        return "cleared"
+    return default_status
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -83,8 +112,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cefr", default="A2")
     p.add_argument(
         "--license-status",
-        default="cleared",
-        help="cleared | pending_rights | review | blocked",
+        default="pending_rights",
+        help=(
+            "Default for videos not under --cleared-channels "
+            "(cleared | pending_rights | review | blocked)"
+        ),
+    )
+    p.add_argument(
+        "--cleared-channels",
+        default=",".join(_DEFAULT_CLEARED_CHANNELS),
+        help=(
+            "Comma list of channel folders with written authorization "
+            "(force license_status=cleared). Empty string disables."
+        ),
     )
     p.add_argument(
         "--source-type",
@@ -101,6 +141,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"not a directory: {root}", file=sys.stderr)
         return 2
 
+    cleared_channels = {
+        c.strip().lower()
+        for c in str(args.cleared_channels or "").split(",")
+        if c.strip()
+    }
+
     videos = sorted(
         f for f in root.rglob("*") if f.is_file() and f.suffix.lower() in _VIDEO_EXT
     )
@@ -111,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     prefix = args.url_prefix.strip().strip("/")
     all_rows: list[dict] = []
     skipped = 0
+    cleared_n = 0
     for video in videos:
         srt = _sidecar_srt(video)
         if srt is None:
@@ -122,6 +169,14 @@ def main(argv: list[str] | None = None) -> int:
         video_id = _video_id_for(video, root)
         parent = video.parent.name
         title = f"{parent}/{video.stem}" if parent not in {".", root.name} else video.stem
+        license_status = _license_for(
+            video,
+            root,
+            default_status=args.license_status,
+            cleared_channels=cleared_channels,
+        )
+        if license_status == "cleared":
+            cleared_n += 1
         cues = parse_srt(srt.read_text(encoding="utf-8", errors="replace"))
         rows = cues_to_seeds(
             cues,
@@ -130,13 +185,13 @@ def main(argv: list[str] | None = None) -> int:
             video_url=video_url,
             level=args.level,
             cefr=args.cefr,
-            license_status=args.license_status,
+            license_status=license_status,
             source_type=args.source_type,
             min_words=args.min_words,
             pad=args.pad,
         )
         all_rows.extend(rows)
-        print(f"{rel}: {len(rows)} cues → {video_id}")
+        print(f"{rel}: {len(rows)} cues → {video_id} ({license_status})")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     import json
@@ -144,7 +199,11 @@ def main(argv: list[str] | None = None) -> int:
     with args.output.open("w", encoding="utf-8") as fh:
         for row in all_rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"wrote {len(all_rows)} seeds → {args.output} (skipped {skipped} videos)")
+    print(
+        f"wrote {len(all_rows)} seeds → {args.output} "
+        f"(skipped {skipped} videos; cleared videos={cleared_n}; "
+        f"cleared_channels={sorted(cleared_channels) or 'none'})"
+    )
     return 0
 
 

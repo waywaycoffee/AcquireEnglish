@@ -132,15 +132,23 @@ media/word_clips/samples/
   volka/{youtubeId}.en.srt
 ```
 
-Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。第三方创作者素材种子请标 `license_status=pending_rights`（或 `review`），**不要**直接 `cleared`；公网 `/api/words/clips/search` 目前只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
+Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。**已取得书面授权**的 Bob / Volka 语料标 `license_status=cleared`；其它未授权第三方样片仍标 `pending_rights`（或 `review`），**不要**一律 `cleared`。公网 `/api/words/clips/search` 只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
 
 ```bash
+# Mixed tree: bob/volka → cleared; everything else → pending_rights
 python tools/word_clips/index_oss_samples.py \
   --dir media/word_clips/samples \
   --url-prefix misc/word_clips/samples \
   --source-type sample_film \
+  --cleared-channels bob,volka \
   --license-status pending_rights \
   -o media/word_clips/oss_sample_seeds.jsonl
+
+# Patch an existing JSONL after authorization (ECS or local cache):
+python tools/word_clips/clear_authorized_channel_licenses.py \
+  --input media/word_clips/oss_sample_seeds.jsonl \
+  --channels bob,volka \
+  --in-place
 ```
 
 API 启动 / 检索时会自动 upsert：
@@ -149,6 +157,12 @@ API 启动 / 检索时会自动 upsert：
 - `{media_cache_dir}/word_clips/audiobook_seeds.jsonl`
 - `{media_cache_dir}/word_clips/oss_sample_seeds.jsonl`
 - 以及环境变量 `WORD_CLIP_EXTRA_SEEDS`（逗号分隔的额外 JSONL 路径）
+
+ECS 上线授权语料（Bob/Volka 已书面授权）：把更新后的 `oss_sample_seeds.jsonl` 放到
+`/opt/acquireenglish/services/api/media/word_clips/`（或在该目录对现有 JSONL 跑
+`clear_authorized_channel_licenses.py --in-place`），然后重启 API 或打一次
+`/api/words/clips/search` 触发 upsert。种子文件通常在 ECS 本地 media 目录，**不**靠 OSS
+下发 JSONL。SSH 不通时不要声称已上传；本机 `tools/word_clips/cache/` 为 gitignored 工作副本。
 
 ### C. 可选：本机对接 [say-the-line](https://github.com/alex-colleran/say-the-line)
 
