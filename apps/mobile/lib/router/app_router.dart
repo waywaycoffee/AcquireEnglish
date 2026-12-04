@@ -30,6 +30,7 @@ import '../features/grammar/presentation/grammar_hub_screen.dart';
 import '../features/grammar/presentation/grammar_node_screen.dart';
 import '../features/grammar/presentation/grammar_scenes_screen.dart';
 import '../features/grammar/presentation/grammar_topic_screen.dart';
+import '../features/grammar_level/grammar_level_routes.dart';
 import '../features/review_hub/presentation/review_hub_screen.dart';
 import '../features/share/presentation/moments_share_screen.dart';
 import '../features/writing/domain/writing_tracks.dart';
@@ -270,6 +271,8 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) =>
           const GrammarScenesScreen(),
     ).fade(),
+    // 语法闯关：多邻国式路径 + 关卡页
+    ...grammarLevelRoutes,
     GoRoute(
       path: '/grammar/node/:id',
       builder: (BuildContext context, GoRouterState state) {
