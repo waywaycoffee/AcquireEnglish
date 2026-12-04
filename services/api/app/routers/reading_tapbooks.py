@@ -7,6 +7,7 @@ caption highlight. OCR word boxes remain in book.json for optional hotspot mode.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,10 @@ from app.services import content_media as cm
 router = APIRouter(prefix="/reading/tapbooks", tags=["reading-tapbooks"])
 
 _ROOT_NAME = "tapbooks"
+# List used to re-read every book.json on each open; cache + skip known ids.
+_LIST_CACHE_TTL_SEC = 30.0
+_list_cache_at = 0.0
+_list_cache_payload: dict[str, Any] | None = None
 
 
 def _tapbooks_root() -> Path:
@@ -156,26 +161,42 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _scan_packaged_books() -> list[dict[str, Any]]:
-    """Discover `tapbooks/*/book.json` even when catalog.json lags behind uploads."""
-    root = _tapbooks_root()
-    found: list[dict[str, Any]] = []
+def _peek_book_meta(book_json: Path, fallback_id: str) -> dict[str, Any]:
+    """Read only the small metadata fields from book.json (avoid full OCR parse)."""
+    title = fallback_id
+    level = "A1"
+    page_count = 0
+    book_id = fallback_id
     try:
-        children = sorted(root.iterdir(), key=lambda p: p.name.lower())
-    except OSError:
-        return found
-    for child in children:
-        if not child.is_dir():
-            continue
-        book_json = child / "book.json"
-        if not book_json.is_file():
-            continue
-        book_id = child.name
-        title = book_id
-        level = "A1"
-        page_count = 0
-        try:
-            detail = json.loads(book_json.read_text(encoding="utf-8"))
+        # Most TapBook JSONs put title/level near the top; cap read for open speed.
+        raw = book_json.read_text(encoding="utf-8")
+        if len(raw) > 256_000:
+            # Huge packs: prefer lightweight markers over full json.loads.
+            head = raw[:120_000]
+            for key, default in (("title", title), ("level", level), ("book_id", book_id)):
+                needle = f'"{key}"'
+                idx = head.find(needle)
+                if idx < 0:
+                    continue
+                colon = head.find(":", idx + len(needle))
+                if colon < 0:
+                    continue
+                frag = head[colon + 1 : colon + 200].lstrip()
+                if frag.startswith('"'):
+                    end = frag.find('"', 1)
+                    if end > 1:
+                        value = frag[1:end].strip()
+                        if key == "title" and value:
+                            title = value
+                        elif key == "level" and value:
+                            level = value
+                        elif key == "book_id" and value:
+                            book_id = value
+            page_count = head.count('"index"')
+            if page_count <= 0:
+                page_count = raw.count('"index"')
+        else:
+            detail = json.loads(raw)
             if isinstance(detail, dict):
                 title = str(detail.get("title") or title).strip() or title
                 level = str(detail.get("level") or level).strip() or level
@@ -184,28 +205,55 @@ def _scan_packaged_books() -> list[dict[str, Any]]:
                     page_count = len(pages)
                 if detail.get("book_id"):
                     book_id = str(detail.get("book_id")).strip() or book_id
-        except (OSError, json.JSONDecodeError):
-            pass
-        cover_rel = "cover.jpg"
-        if not (child / cover_rel).is_file():
-            # Fall back to first page image if present in book.json later via enrich.
-            cover_rel = "cover.jpg"
-        found.append(
-            {
-                "book_id": book_id,
-                "title": title,
-                "level": level,
-                "page_count": page_count,
-                "cover_relpath": cover_rel,
-                "pipeline": "tapbook",
-                "discovered": True,
-            }
-        )
+    except (OSError, json.JSONDecodeError, ValueError):
+        pass
+    return {
+        "book_id": book_id,
+        "title": title,
+        "level": level,
+        "page_count": page_count,
+        "cover_relpath": "cover.jpg",
+        "pipeline": "tapbook",
+        "discovered": True,
+    }
+
+
+def _scan_packaged_books(*, known_ids: set[str] | None = None) -> list[dict[str, Any]]:
+    """Discover dirs with book.json that catalog.json has not listed yet.
+
+    Catalog rows already carry title/cover — re-parsing every OCR-heavy book.json
+    on each shelf open was the main ECS stall for 绘本.
+    """
+    root = _tapbooks_root()
+    found: list[dict[str, Any]] = []
+    known = known_ids or set()
+    try:
+        children = sorted(root.iterdir(), key=lambda p: p.name.lower())
+    except OSError:
+        return found
+    for child in children:
+        if not child.is_dir():
+            continue
+        # Directory name is the stable book_id for packaged uploads.
+        if child.name in known:
+            continue
+        book_json = child / "book.json"
+        if not book_json.is_file():
+            continue
+        found.append(_peek_book_meta(book_json, child.name))
     return found
 
 
 @router.get("")
 async def list_tapbooks() -> dict[str, Any]:
+    global _list_cache_at, _list_cache_payload
+    now = time.monotonic()
+    if (
+        _list_cache_payload is not None
+        and (now - _list_cache_at) < _LIST_CACHE_TTL_SEC
+    ):
+        return _list_cache_payload
+
     catalog = _load_catalog()
     by_id: dict[str, dict[str, Any]] = {}
     for row in catalog.get("books") or []:
@@ -215,7 +263,7 @@ async def list_tapbooks() -> dict[str, Any]:
         if not book_id:
             continue
         by_id[book_id] = dict(row)
-    for row in _scan_packaged_books():
+    for row in _scan_packaged_books(known_ids=set(by_id.keys())):
         book_id = str(row.get("book_id") or "").strip()
         if not book_id:
             continue
@@ -227,7 +275,14 @@ async def list_tapbooks() -> dict[str, Any]:
         item.setdefault("cover_url", _public_book_url(book_id, "cover.jpg"))
         item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
         books.append(item)
-    return {"version": catalog.get("version", 1), "count": len(books), "books": books}
+    payload = {
+        "version": catalog.get("version", 1),
+        "count": len(books),
+        "books": books,
+    }
+    _list_cache_at = now
+    _list_cache_payload = payload
+    return payload
 
 
 @router.get("/{book_id}")

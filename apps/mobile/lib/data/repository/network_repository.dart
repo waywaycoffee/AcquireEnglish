@@ -18,7 +18,15 @@ part 'network_repository.g.dart';
 class NetworkRepository extends _$NetworkRepository {
   @override
   Dio build() {
-    final Dio dio = Dio(BaseOptions(baseUrl: Endpoints.baseUrl));
+    final Dio dio = Dio(
+      BaseOptions(
+        baseUrl: Endpoints.baseUrl,
+        // Defaults were unlimited — hung HTTPS left 绘本 etc. spinning forever.
+        connectTimeout: const Duration(seconds: 12),
+        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 30),
+      ),
+    );
     // Accept: application/json"
     dio.options.headers['Accept'] = 'application/json';
 
@@ -33,8 +41,9 @@ class NetworkRepository extends _$NetworkRepository {
     dio.interceptors
       ..add(
         LogInterceptor(
-          responseBody: true,
-          requestBody: true,
+          // Never stringify full tapbook / catalog JSON on the UI isolate.
+          responseBody: false,
+          requestBody: false,
           logPrint: (Object object) {
             /// Prefer using developer.log for better logging in Flutter
             /// and secure logging practices. Truncate so a 1000-book catalog

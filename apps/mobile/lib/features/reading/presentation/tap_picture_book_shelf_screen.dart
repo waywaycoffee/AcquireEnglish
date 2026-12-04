@@ -9,6 +9,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../data/tapbook_catalog_cache.dart';
 import '../data/tapbook_progress_store.dart';
 import 'tap_picture_book_reader_screen.dart';
 
@@ -34,41 +35,90 @@ class _TapPictureBookShelfScreenState
   int _lastPage = 0;
   String? _error;
   bool _loading = true;
+  bool _refreshing = false;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    unawaited(_bootstrap());
   }
 
-  Future<void> _load() async {
+  Future<void> _bootstrap() async {
+    final List<Object?> warmed = await Future.wait<Object?>(<Future<Object?>>[
+      TapbookCatalogCache.read(),
+      TapbookProgressStore.read(),
+    ]);
+    if (!mounted) return;
+    final List<Map<String, dynamic>> cached =
+        warmed[0]! as List<Map<String, dynamic>>;
+    final TapbookProgress progress = warmed[1]! as TapbookProgress;
+    if (cached.isNotEmpty) {
+      _applyBooks(cached, progress: progress, clearError: true);
+    } else {
+      setState(() {
+        _lastBookId = progress.bookId;
+        _lastPage = progress.pageIndex;
+      });
+    }
+    await _load(showSpinner: cached.isEmpty);
+  }
+
+  void _applyBooks(
+    List<Map<String, dynamic>> rows, {
+    TapbookProgress? progress,
+    bool clearError = false,
+  }) {
+    final bool hasScience = rows.any(
+      (Map<String, dynamic> row) => _seriesIdFor(row) == _scienceSeriesId,
+    );
     setState(() {
-      _loading = true;
-      _error = null;
+      _books = rows;
+      if (progress != null) {
+        _lastBookId = progress.bookId;
+        _lastPage = progress.pageIndex;
+      }
+      if (!hasScience && _selectedSeriesId == _scienceSeriesId) {
+        _selectedSeriesId = _allSeriesId;
+      }
+      _loading = false;
+      _refreshing = false;
+      if (clearError) {
+        _error = null;
+      }
     });
+  }
+
+  Future<void> _load({bool showSpinner = true}) async {
+    if (showSpinner && _books.isEmpty) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    } else {
+      setState(() {
+        _refreshing = true;
+        _error = null;
+      });
+    }
     try {
       final List<Map<String, dynamic>> rows = await ref
           .read(acquireApiClientProvider)
           .listReadingTapbooks();
       final TapbookProgress progress = await TapbookProgressStore.read();
       if (!mounted) return;
-      final bool hasScience = rows.any(
-        (Map<String, dynamic> row) => _seriesIdFor(row) == _scienceSeriesId,
-      );
-      setState(() {
-        _books = rows;
-        _lastBookId = progress.bookId;
-        _lastPage = progress.pageIndex;
-        if (!hasScience && _selectedSeriesId == _scienceSeriesId) {
-          _selectedSeriesId = _allSeriesId;
-        }
-        _loading = false;
-      });
-    } catch (error) {
+      unawaited(TapbookCatalogCache.write(rows));
+      _applyBooks(rows, progress: progress, clearError: true);
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$error';
+        _refreshing = false;
+        // Keep cached shelf visible; only hard-fail when nothing to show.
+        if (_books.isEmpty) {
+          _error = '绘本目录加载较慢或暂不可用，请稍后重试';
+        } else {
+          _error = null;
+        }
       });
     }
   }
@@ -144,13 +194,43 @@ class _TapPictureBookShelfScreenState
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (_error != null) {
       return Center(
-        child: Text(
-          _error!,
-          style: TextStyle(color: AppDesignTokens.textSecondary),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const CircularProgressIndicator(color: AppDesignTokens.brandGreen),
+            const SizedBox(height: 16),
+            Text(
+              '正在加载绘本书架…',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
+          ],
+        ),
+      );
+    }
+    if (_error != null && _books.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppDesignTokens.textSecondary),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => unawaited(_load(showSpinner: true)),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                ),
+                child: const Text('重试'),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -167,13 +247,40 @@ class _TapPictureBookShelfScreenState
       );
     }
     final List<_TapSeriesGroup> catalog = _catalogGroups();
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        if (constraints.maxWidth >= 840) {
-          return _buildTabletBody(constraints, catalog);
-        }
-        return _buildPhoneBody(constraints, catalog);
-      },
+    return Stack(
+      children: <Widget>[
+        LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            if (constraints.maxWidth >= 840) {
+              return _buildTabletBody(constraints, catalog);
+            }
+            return _buildPhoneBody(constraints, catalog);
+          },
+        ),
+        if (_refreshing)
+          Positioned(
+            top: 8,
+            right: 16,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppDesignTokens.appWhite,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: AppDesignTokens.borderGray),
+              ),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                child: SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppDesignTokens.brandGreen,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
@@ -10,6 +11,9 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
+
+TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
+    TapPictureBookMedia.fromJson(raw);
 
 enum _TapAudioKind { idle, englishPage, chinesePage, word }
 
@@ -161,7 +165,12 @@ class _TapPictureBookReaderScreenState
         });
         return;
       }
-      final TapPictureBookMedia book = TapPictureBookMedia.fromJson(raw);
+      // OCR packs can be multi‑MB — parse off the UI isolate.
+      final TapPictureBookMedia book = await compute(
+        _parseTapbookIsolate,
+        raw,
+      );
+      if (!mounted) return;
       setState(() {
         _book = book;
         _loading = false;
@@ -171,11 +180,11 @@ class _TapPictureBookReaderScreenState
         if (!mounted) return;
         _prefetchOpenAssets(book);
       });
-    } catch (error) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '$error';
+        _error = '绘本打开超时或失败，请稍后重试';
       });
     }
   }
@@ -445,16 +454,42 @@ class _TapPictureBookReaderScreenState
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const CircularProgressIndicator(color: AppDesignTokens.brandGreen),
+            const SizedBox(height: 16),
+            Text(
+              '正在打开绘本…',
+              style: TextStyle(color: AppDesignTokens.textSecondary),
+            ),
+          ],
+        ),
+      );
     }
     if (_error != null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(
-            _error!,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppDesignTokens.textSecondary),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppDesignTokens.textSecondary),
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => unawaited(_load()),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreen,
+                  foregroundColor: AppDesignTokens.onAccent,
+                ),
+                child: const Text('重试'),
+              ),
+            ],
           ),
         ),
       );

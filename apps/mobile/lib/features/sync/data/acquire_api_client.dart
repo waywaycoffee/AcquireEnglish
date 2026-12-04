@@ -3636,8 +3636,13 @@ class AcquireApiClient {
   }
 
   Future<List<Map<String, dynamic>>> listReadingTapbooks() async {
-    final Response<dynamic> response =
-        await _dio.get(Endpoints.readingTapbooks);
+    final Response<dynamic> response = await _dio.get(
+      Endpoints.readingTapbooks,
+      options: Options(
+        connectTimeout: const Duration(seconds: 8),
+        receiveTimeout: const Duration(seconds: 12),
+      ),
+    );
     final Object? books =
         response.data is Map ? (response.data as Map)['books'] : null;
     if (books is! List) return const <Map<String, dynamic>>[];
@@ -3653,6 +3658,11 @@ class AcquireApiClient {
     try {
       final Response<dynamic> response = await _dio.get(
         Endpoints.readingTapbook(id),
+        options: Options(
+          connectTimeout: const Duration(seconds: 8),
+          // Full OCR packs can be large; fail clearly instead of black-spin.
+          receiveTimeout: const Duration(seconds: 25),
+        ),
       );
       final Object? data = response.data;
       if (data is Map<String, dynamic>) return data;
