@@ -161,3 +161,13 @@ def test_clause_reduction_has_no_clause(pack: dict) -> None:
         for answer in item["payload"]["answers"]:
             assert not re.search(r"\b(who|which|that)\s+(is|was|are|were)\b", answer, re.I), \
                 f"{item['id']}: 简化后仍残留从句 → {answer}"
+
+
+def test_next_level_stays_in_point(pack: dict, tmp_path) -> None:
+    """「下一关」不能跳回路径最前面：L-PTP-2 的下一关必须是 L-PTP-3。"""
+    from grammar_level.service import GrammarService
+
+    svc = GrammarService(PACK_PATH, tmp_path / "progress.db")
+    assert svc.level_detail("u1", "L-PTP-2")["next_level_id"] == "L-PTP-3"
+    # 最后是 boss 关，交给全局推荐（单点包里没有下一关，返回 None 或自身外的关）
+    assert svc.level_detail("u1", "L-PTP-4")["next_level_id"] == "L-PTP-5"

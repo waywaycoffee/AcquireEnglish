@@ -86,7 +86,18 @@ class GrammarService:
         progress = self.store.progress(user_id)
         items = [self._item(i) for i in level["item_ids"]]
         entry = progress["levels"].get(level_id, {})
-        nxt = engine.next_level(self.pack, progress)
+        # 「下一关」优先给同一个点里的下一关；到 boss 了再交给全局推荐，
+        # 否则从后段点进来会跳回路径最前面那一关。
+        siblings = sorted(
+            (lv for lv in self.pack["levels"] if lv["point_id"] == point["id"]),
+            key=lambda lv: lv["order"],
+        )
+        order = [lv["id"] for lv in siblings]
+        idx = order.index(level_id) if level_id in order else -1
+        if 0 <= idx < len(siblings) - 1:
+            nxt = siblings[idx + 1]
+        else:
+            nxt = engine.next_level(self.pack, progress)
         return {
             "level": level,
             "point": {
