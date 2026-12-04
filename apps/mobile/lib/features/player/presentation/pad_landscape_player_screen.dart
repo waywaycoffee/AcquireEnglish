@@ -881,11 +881,10 @@ class PadLandscapePlayerScreenState
         manualChineseByStartMs: _manualChineseByStartMs,
       );
     }
-    final int episodeDurMs =
-        (resource.episode?.durationMinutes ?? 0) * 60 * 1000;
-    final int mediaDurMs = _videoDuration.inMilliseconds > 0
-        ? _videoDuration.inMilliseconds
-        : episodeDurMs;
+    final String courseIdForSubs = resource.course?.id ?? '';
+    final bool officialSkillSubs =
+        OfficialSkillCourseMedia.isOfficialSkillSeries(courseIdForSubs) ||
+        OfficialSkillCourseMedia.isOfficialSkillSeries(widget.episodeId);
     final bool hasReliableEn = resolvedLines.any(
       (PlayerSubtitleLine line) => isReliableOcrEnglish(line.english),
     );
@@ -893,13 +892,11 @@ class PadLandscapePlayerScreenState
           (PlayerSubtitleLine line) => looksChinese(line.chinese),
         ) &&
         !hasReliableEn;
-    final bool dropDurationMismatch =
-        resolvedLines.isNotEmpty &&
-        mediaDurMs >= 120000 &&
-        subtitleTimelineMismatchesMedia(
-          subtitleEndMs: subtitleLinesEndMs(resolvedLines),
-          mediaDurationMs: mediaDurMs,
-        );
+    final bool dropDurationMismatch = shouldDropSoftsubsForDurationMismatch(
+      officialSkillSeries: officialSkillSubs,
+      videoDurationMs: _videoDuration.inMilliseconds,
+      subtitleEndMs: subtitleLinesEndMs(resolvedLines),
+    );
     final SubtitleSourceDecision loadDecision =
         SubtitleSourcePolicy.refineLoaded(
           base: sourcePolicy,
@@ -925,7 +922,9 @@ class PadLandscapePlayerScreenState
           );
         } catch (_) {}
         final String courseId = resource.course?.id ?? '';
-        if (courseId.isNotEmpty) {
+        if (courseId.isNotEmpty &&
+            !OfficialSkillCourseMedia.isOfficialSkillSeries(courseId) &&
+            !OfficialSkillCourseMedia.isOfficialSkillSeries(widget.episodeId)) {
           try {
             await ref.read(libraryCatalogProvider.notifier).updateEpisodeLocalMedia(
               courseId: courseId,

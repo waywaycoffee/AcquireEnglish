@@ -117,12 +117,22 @@ class ReadingSliceNotifier extends Notifier<Map<String, ReadingSeriesProgress>> 
   }
 
   /// Make sure a record exists and matches [slices].length.
+  ///
+  /// Re-opening bumps [ReadingSeriesProgress.updatedAtMs] so home「今日学习」
+  /// and [readingActiveSliceProvider] follow the book the learner just opened
+  /// instead of a stale serial (e.g. Pride & Prejudice).
   Future<ReadingSeriesProgress> ensure({
     required ReadingDoc doc,
     required List<ReadingSeriesSlice> slices,
   }) async {
     final ReadingSeriesProgress? hit = state[doc.id];
-    if (hit != null && hit.total == slices.length) return hit;
+    if (hit != null && hit.total == slices.length) {
+      final ReadingSeriesProgress touched = hit.copyWith(
+        updatedAtMs: DateTime.now().millisecondsSinceEpoch,
+      );
+      await upsert(touched);
+      return touched;
+    }
     final ReadingSeriesProgress next = hit == null
         ? seedReadingSeriesProgress(
             doc: doc,

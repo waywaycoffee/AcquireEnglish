@@ -57,6 +57,28 @@ bool subtitleTimelineMismatchesMedia({
       );
 }
 
+/// Whether softsubs should be wiped as「串台」for duration mismatch.
+///
+/// Official skill modules (`oral_core_9000`, IPA, phonics…) ship curated ECS
+/// SRTs; catalog `durationMinutes` is often a 10‑minute placeholder and must
+/// **not** be used to drop those cues. Only real decoded video duration counts,
+/// and official skill series never auto-wipe.
+bool shouldDropSoftsubsForDurationMismatch({
+  required bool officialSkillSeries,
+  required int videoDurationMs,
+  required int subtitleEndMs,
+}) {
+  if (officialSkillSeries) return false;
+  if (subtitleEndMs <= 0) return false;
+  // Never fall back to catalog episode duration — placeholders cause false
+  // wipes (e.g. 11‑min oral_core SRT vs 10‑min manifest).
+  if (videoDurationMs < 120000) return false;
+  return subtitleTimelineMismatchesMedia(
+    subtitleEndMs: subtitleEndMs,
+    mediaDurationMs: videoDurationMs,
+  );
+}
+
 int subtitleLinesEndMs(Iterable<PlayerSubtitleLine> lines) {
   int endMs = 0;
   for (final PlayerSubtitleLine line in lines) {

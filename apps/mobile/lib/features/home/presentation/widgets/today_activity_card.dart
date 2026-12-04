@@ -359,8 +359,22 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   JourneyTask? _readingPursuit() {
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    final ReadingDoc? continueDoc = library.continueDoc;
     final ReadingActiveSlice? serial = ref.read(readingActiveSliceProvider);
-    if (serial != null && !serial.finished) {
+    final ReadingDoc? preferred = _resolveTodayReadingDoc(
+      slice: serial,
+      todayReadings: TodayJourneyStore(
+        ref.read(studyAccountProvider),
+        DateTime.now(),
+      ).selectedMaterials(TodayStudyTrack.reading),
+      continueDoc: continueDoc,
+      library: library,
+    );
+    if (preferred != null &&
+        serial != null &&
+        !serial.finished &&
+        serial.doc.id == preferred.id) {
       return JourneyTask(
         route:
             '/reading/${Uri.encodeComponent(serial.doc.id)}'
@@ -369,7 +383,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         module: LearnModule.reading,
       );
     }
-    final ReadingDoc? book = ref.read(readingLibraryProvider).continueDoc;
+    final ReadingDoc? book = preferred ?? continueDoc;
     if (book != null) {
       return JourneyTask(
         route: '/reading/${Uri.encodeComponent(book.id)}',
@@ -905,9 +919,14 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     final SyllabusBook? activeBook = ref.watch(syllabusBooksProvider).activeBook;
     final ReadingActiveSlice? readingSlice =
         ref.watch(readingActiveSliceProvider);
-    final ReadingDoc? readingDoc = readingSlice?.doc ??
-        _resolveReadingDoc(todayReadings) ??
-        ref.read(readingLibraryProvider).continueDoc;
+    final ReadingLibraryState readingLibrary =
+        ref.read(readingLibraryProvider);
+    final ReadingDoc? readingDoc = _resolveTodayReadingDoc(
+      slice: readingSlice,
+      todayReadings: todayReadings,
+      continueDoc: readingLibrary.continueDoc,
+      library: readingLibrary,
+    );
     final ({int shotsToday, int collectedWords}) photoStats =
         _photoOcrStats(ref.read(wordBookProvider), today);
 
@@ -1137,6 +1156,37 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       if (byTitle != null) return byTitle;
     }
     return null;
+  }
+
+  /// Prefer the book opened most recently today over a stale pinned/serial
+  /// selection (e.g. still showing Pride after reading Wizard of Oz).
+  ReadingDoc? _resolveTodayReadingDoc({
+    required ReadingActiveSlice? slice,
+    required List<JourneyActivity> todayReadings,
+    required ReadingDoc? continueDoc,
+    required ReadingLibraryState library,
+  }) {
+    final ReadingDoc? pinned = _resolveReadingDoc(todayReadings);
+    if (continueDoc != null) {
+      final DateTime? opened =
+          library.progressFor(continueDoc.id)?.lastOpenedAt;
+      if (opened != null) {
+        final DateTime now = DateTime.now();
+        final bool openedToday = opened.year == now.year &&
+            opened.month == now.month &&
+            opened.day == now.day;
+        if (openedToday) {
+          final int openedMs = opened.millisecondsSinceEpoch;
+          final int sliceMs = slice?.progress.updatedAtMs ?? 0;
+          if (slice == null ||
+              slice.doc.id != continueDoc.id ||
+              openedMs >= sliceMs) {
+            return continueDoc;
+          }
+        }
+      }
+    }
+    return slice?.doc ?? pinned ?? continueDoc;
   }
 
   /// Stable select key so unrelated favorite edits do not rebuild this card.

@@ -58,6 +58,34 @@ void main() {
     );
   });
 
+  test('official skill / unknown video duration never drop softsubs', () {
+    expect(
+      shouldDropSoftsubsForDurationMismatch(
+        officialSkillSeries: true,
+        videoDurationMs: 0,
+        subtitleEndMs: 11 * 60 * 1000 + 43 * 1000,
+      ),
+      isFalse,
+    );
+    expect(
+      shouldDropSoftsubsForDurationMismatch(
+        officialSkillSeries: false,
+        videoDurationMs: 0,
+        subtitleEndMs: 11 * 60 * 1000 + 43 * 1000,
+      ),
+      isFalse,
+      reason: 'catalog placeholder must not drive the wipe',
+    );
+    expect(
+      shouldDropSoftsubsForDurationMismatch(
+        officialSkillSeries: false,
+        videoDurationMs: 12 * 60 * 1000 + 34 * 1000,
+        subtitleEndMs: 3 * 60 * 1000,
+      ),
+      isTrue,
+    );
+  });
+
   test('subtitleLinesEndMs uses the latest cue end', () {
     final int endMs = subtitleLinesEndMs(<PlayerSubtitleLine>[
       const PlayerSubtitleLine(

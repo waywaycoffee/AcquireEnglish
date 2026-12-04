@@ -11,6 +11,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
+import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/domain/course_plan.dart';
 import '../../daily_path/domain/reading_course_splitter.dart';
 import '../../daily_path/presentation/course_unit_quiz_screen.dart';
@@ -240,6 +241,27 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (raw == null) return null;
     final ReadingSeriesSlice? slice = _slice;
     return slice == null ? raw : raw.copyWith(plainText: slice.plainText);
+  }
+
+  /// Touch shelf progress and rewrite today's reading pin so home follows
+  /// the book just opened (not a stale Pride & Prejudice pin).
+  Future<void> _markReadingOpenedForToday(ReadingDoc doc) async {
+    await ref.read(readingLibraryProvider.notifier).touchOpened(doc.id);
+    try {
+      final TodayJourneyStore store = TodayJourneyStore(
+        ref.read(studyAccountProvider),
+        DateTime.now(),
+      );
+      await store.saveSelectedMaterials(
+        TodayStudyTrack.reading,
+        <JourneyActivity>[
+          journeyActivity(
+            route: '/reading/${Uri.encodeComponent(doc.id)}',
+            title: doc.displayTitle,
+          ),
+        ],
+      );
+    } catch (_) {}
   }
 
   Future<void> _promptDailyGate(
@@ -2497,9 +2519,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (!_opened) {
       _opened = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(
-          ref.read(readingLibraryProvider.notifier).touchOpened(doc.id),
-        );
+        unawaited(_markReadingOpenedForToday(doc));
         if (_scroll.hasClients) {
           _scroll.jumpTo(0);
         }

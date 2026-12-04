@@ -1216,12 +1216,12 @@ class PadPortraitPlayerScreenState
       );
     }
     // Reject wrong official/AI CC before first paint (e.g. 3-min phone-review
-    // AI-zh on a ~13-min English hardsub lesson). Prefer real video duration.
-    final int episodeDurMs =
-        (resource.episode?.durationMinutes ?? 0) * 60 * 1000;
-    final int mediaDurMs = _videoDuration.inMilliseconds > 0
-        ? _videoDuration.inMilliseconds
-        : episodeDurMs;
+    // AI-zh on a ~13-min English hardsub lesson). Prefer real video duration;
+    // never wipe curated ECS skill-module SRTs via catalog placeholders.
+    final String courseIdForSubs = resource.course?.id ?? '';
+    final bool officialSkillSubs =
+        OfficialSkillCourseMedia.isOfficialSkillSeries(courseIdForSubs) ||
+        OfficialSkillCourseMedia.isOfficialSkillSeries(widget.episodeId);
     final bool hasReliableEn = resolvedLines.any(
       (PlayerSubtitleLine line) => isReliableOcrEnglish(line.english),
     );
@@ -1230,13 +1230,11 @@ class PadPortraitPlayerScreenState
           (PlayerSubtitleLine line) => looksChinese(line.chinese),
         ) &&
         !hasReliableEn;
-    final bool dropDurationMismatch =
-        resolvedLines.isNotEmpty &&
-        mediaDurMs >= 120000 &&
-        subtitleTimelineMismatchesMedia(
-          subtitleEndMs: subtitleLinesEndMs(resolvedLines),
-          mediaDurationMs: mediaDurMs,
-        );
+    final bool dropDurationMismatch = shouldDropSoftsubsForDurationMismatch(
+      officialSkillSeries: officialSkillSubs,
+      videoDurationMs: _videoDuration.inMilliseconds,
+      subtitleEndMs: subtitleLinesEndMs(resolvedLines),
+    );
     final SubtitleSourceDecision loadDecision =
         SubtitleSourcePolicy.refineLoaded(
           base: sourcePolicy,
@@ -1262,7 +1260,11 @@ class PadPortraitPlayerScreenState
           );
         } catch (_) {}
         final String courseId = resource.course?.id ?? '';
-        if (courseId.isNotEmpty) {
+        // Never clear catalog softsub paths for official skill courses —
+        // those point at ECS `/media/course/...` and must stay restorable.
+        if (courseId.isNotEmpty &&
+            !OfficialSkillCourseMedia.isOfficialSkillSeries(courseId) &&
+            !OfficialSkillCourseMedia.isOfficialSkillSeries(widget.episodeId)) {
           try {
             await ref
                 .read(libraryCatalogProvider.notifier)
