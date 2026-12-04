@@ -191,6 +191,13 @@ app.include_router(course_quiz.router, prefix="/api")
 app.include_router(exam_reading_parse.router, prefix="/api")
 app.include_router(grammar_analyze.router, prefix="/api")
 app.include_router(grammar_graph.router, prefix="/api")
+
+# 语法闯关（多邻国式路径 + 关卡判题 + 作文批改）
+from app.grammar_level.router import router as grammar_level_router  # noqa: E402
+from app.grammar_level.router import writing_router as grammar_writing_router  # noqa: E402
+
+app.include_router(grammar_level_router, prefix="/api")
+app.include_router(grammar_writing_router, prefix="/api")
 app.include_router(podcast.router, prefix="/api")
 app.include_router(story_from_words.router, prefix="/api")
 app.include_router(serial_chapters.router, prefix="/api")

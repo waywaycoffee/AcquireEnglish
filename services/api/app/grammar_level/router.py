@@ -30,6 +30,12 @@ _PACK_PATH = Path(os.getenv("GRAMMAR_PACK_PATH", _DEFAULT_DATA / "pack.live.json
 _DB_PATH = Path(os.getenv("GRAMMAR_LEVEL_DB", _DEFAULT_DATA / "progress.db"))
 
 _bearer = HTTPBearer(auto_error=False)
+def _allow_user_header() -> bool:
+    """本机测试/冒烟才允许用请求头冒充用户，线上必须走 JWT。
+
+    每次调用时读环境变量，避免测试进程里导入顺序影响结果。
+    """
+    return os.getenv("GRAMMAR_ALLOW_USER_HEADER", "") == "1"
 
 _service: GrammarService | None = None
 
@@ -49,13 +55,15 @@ def current_user_id(
     x_user_id: str | None = Header(default=None, alias="X-User-Id"),
     user_id: str | None = Query(default=None),
 ) -> str:
-    """用户标识：X-User-Id / ?user_id= 优先，其次从 JWT 里取 email。
+    """用户标识：线上只认 JWT 里的 email。
 
-    只做数据隔离，不查库——这样这个包单独跑测试时不需要数据库。
+    `X-User-Id` / `?user_id=` 只在显式打开 `GRAMMAR_ALLOW_USER_HEADER=1` 时生效，
+    供本机测试和接口冒烟使用；线上不设这个变量，避免任何人伪造别人的进度。
     """
-    explicit = (x_user_id or user_id or "").strip()
-    if explicit:
-        return explicit
+    if _allow_user_header():
+        explicit = (x_user_id or user_id or "").strip()
+        if explicit:
+            return explicit
     if credentials is not None and credentials.scheme.lower() == "bearer":
         try:
             from app.security import decode_access_token_full
@@ -63,9 +71,11 @@ def current_user_id(
             email, _session = decode_access_token_full(credentials.credentials)
             if email:
                 return email
-        except Exception:  # noqa: BLE001 - 解不开就当匿名，别让路径页 500
+        except Exception:  # noqa: BLE001 - 解不开就当未登录
             pass
-    return "anon"
+    if _allow_user_header():
+        return "anon"
+    raise HTTPException(status_code=401, detail="需要登录")
 
 
 class LintIn(BaseModel):

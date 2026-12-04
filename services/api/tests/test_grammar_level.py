@@ -4,8 +4,12 @@
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
+
+# 本测试用 X-User-Id 冒充用户，需要显式打开开关（线上不设）
+os.environ.setdefault("GRAMMAR_ALLOW_USER_HEADER", "1")
 
 import pytest
 from fastapi import FastAPI
