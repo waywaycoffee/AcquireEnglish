@@ -8,9 +8,7 @@ import 'package:flutter/material.dart';
 /// /uː/ 和 /w/ 的圆唇前突、/θ/ `/ð/ 的舌尖抵齿。这些是靠档位切换永远做不出来
 /// 的形状，必须预渲染真实唇形帧。
 ///
-/// 播放节奏（900ms 一次，可重播）：
-/// 0–150ms 中性 → 150–240ms 淡入目标唇形 → 240–700ms 保持 → 700–820ms 淡回中性。
-/// 保持段占 51%，学生看得清；进出各 90–120ms，短到不会读成"换了一张脸"。
+/// 两张关键帧解码后才开始播放，避免首播在静态图加载期间结束。
 class PhonemeDemoCard extends StatefulWidget {
   const PhonemeDemoCard({
     super.key,
@@ -19,18 +17,20 @@ class PhonemeDemoCard extends StatefulWidget {
     this.size = 120,
     this.showLabel = true,
     this.autoPlay = true,
+    this.tapToPlay = true,
     this.borderRadius = 16,
   });
 
   /// `/iː/`、`i`、`θ` 这类写法都能识别，见 [phonemeAssetKey]。
   final String phoneme;
 
-  /// 目前只有 mia 产了音素帧（试点）。
+  /// 数字人角色的音素资源目录。
   final String char;
 
   final double size;
   final bool showLabel;
   final bool autoPlay;
+  final bool tapToPlay;
   final double borderRadius;
 
   @override
@@ -39,30 +39,37 @@ class PhonemeDemoCard extends StatefulWidget {
 
 class PhonemeDemoCardState extends State<PhonemeDemoCard>
     with SingleTickerProviderStateMixin {
-  static const Duration _cycle = Duration(milliseconds: 900);
+  static const Duration _cycle = Duration(milliseconds: 1500);
 
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: _cycle,
   );
 
-  Timer? _delayTimer;
+  int _playRequest = 0;
 
-  String get _key => phonemeAssetKey(widget.phoneme);
+  String get _dir => 'assets/img/digital_human/${widget.char}/phoneme';
+  AssetImage get _neutralFrame => AssetImage('$_dir/neutral_closeup.webp');
+  AssetImage get _targetFrame =>
+      AssetImage('$_dir/${phonemeAssetKey(widget.phoneme)}_closeup.webp');
 
   @override
   void initState() {
     super.initState();
     if (widget.autoPlay) {
-      _delayTimer = Timer(const Duration(milliseconds: 260), play);
+      WidgetsBinding.instance.addPostFrameCallback((_) => play());
     }
   }
 
   @override
   void didUpdateWidget(covariant PhonemeDemoCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.phoneme != widget.phoneme && widget.autoPlay) {
-      play();
+    if (oldWidget.phoneme != widget.phoneme || oldWidget.char != widget.char) {
+      _playRequest++;
+      _controller.reset();
+      if (widget.autoPlay) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => play());
+      }
     }
   }
 
@@ -71,13 +78,23 @@ class PhonemeDemoCardState extends State<PhonemeDemoCard>
     if (!mounted) {
       return;
     }
-    _delayTimer?.cancel();
+    unawaited(_playWhenFramesReady());
+  }
+
+  Future<void> _playWhenFramesReady() async {
+    final int request = ++_playRequest;
+    bool failed = false;
+    void onError(Object error, StackTrace? stack) => failed = true;
+    await Future.wait<void>(<Future<void>>[
+      precacheImage(_neutralFrame, context, onError: onError),
+      precacheImage(_targetFrame, context, onError: onError),
+    ]);
+    if (!mounted || failed || request != _playRequest) return;
     _controller.forward(from: 0);
   }
 
   @override
   void dispose() {
-    _delayTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -101,10 +118,9 @@ class PhonemeDemoCardState extends State<PhonemeDemoCard>
 
   @override
   Widget build(BuildContext context) {
-    final String dir = 'assets/img/digital_human/${widget.char}/phoneme';
     final double radius = widget.borderRadius;
     final Widget card = GestureDetector(
-      onTap: play,
+      onTap: widget.tapToPlay ? play : null,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
         child: SizedBox(
@@ -113,8 +129,8 @@ class PhonemeDemoCardState extends State<PhonemeDemoCard>
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
-              Image.asset(
-                '$dir/neutral_closeup.webp',
+              Image(
+                image: _neutralFrame,
                 fit: BoxFit.cover,
                 filterQuality: FilterQuality.high,
                 gaplessPlayback: true,
@@ -125,8 +141,8 @@ class PhonemeDemoCardState extends State<PhonemeDemoCard>
                   opacity: _shapeAlpha(_controller.value),
                   child: child,
                 ),
-                child: Image.asset(
-                  '$dir/${_key}_closeup.webp',
+                child: Image(
+                  image: _targetFrame,
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.high,
                   gaplessPlayback: true,

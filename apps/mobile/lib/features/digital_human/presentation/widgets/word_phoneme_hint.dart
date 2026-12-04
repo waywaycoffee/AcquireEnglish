@@ -211,7 +211,7 @@ class _WordPhonemeHintState extends ConsumerState<WordPhonemeHint> {
   }
 }
 
-class _PhonemeTile extends StatelessWidget {
+class _PhonemeTile extends StatefulWidget {
   const _PhonemeTile({
     required this.phoneme,
     required this.charId,
@@ -227,22 +227,36 @@ class _PhonemeTile extends StatelessWidget {
   final bool compact;
 
   @override
+  State<_PhonemeTile> createState() => _PhonemeTileState();
+}
+
+class _PhonemeTileState extends State<_PhonemeTile> {
+  final GlobalKey<PhonemeDemoCardState> _demoKey =
+      GlobalKey<PhonemeDemoCardState>();
+
+  @override
   Widget build(BuildContext context) {
+    final String phoneme = widget.phoneme;
+    final double size = widget.size;
     final double textWidth = size * 1.9;
     return InkWell(
       borderRadius: BorderRadius.circular(16),
-      onTap: onTap,
+      onTap: () {
+        _demoKey.currentState?.play();
+        widget.onTap();
+      },
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           PhonemeDemoCard(
+            key: _demoKey,
             phoneme: phoneme,
-            char: charId,
+            char: widget.charId,
             size: size,
             showLabel: false,
-            borderRadius: 16,
+            tapToPlay: false,
           ),
-          if (compact)
+          if (widget.compact)
             Padding(
               padding: const EdgeInsets.only(left: 4),
               child: Text(
