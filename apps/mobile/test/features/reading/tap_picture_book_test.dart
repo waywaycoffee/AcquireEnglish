@@ -207,4 +207,57 @@ void main() {
     );
     expect(TapKaraokeClock.wordIndexForTiming(page, 1), 1);
   });
+
+  test('TapRazLevels sorts aa before a then b…z', () {
+    expect(
+      TapRazLevels.sortedUnique(<String>['C', 'aa', 'B', 'A', 'z', '']),
+      <String>['AA', 'A', 'B', 'C', 'Z'],
+    );
+    expect(TapRazLevels.compare('aa', 'a'), lessThan(0));
+    expect(TapRazLevels.display('aa'), 'AA');
+    expect(
+      TapRazLevels.levelOfRow(<String, dynamic>{'level': '  b '}),
+      'b',
+    );
+  });
+
+  test('TapBookPlayAll prefers English and skips silent pages', () {
+    const List<TapPicturePage> pages = <TapPicturePage>[
+      TapPicturePage(
+        index: 1,
+        imageUrl: '',
+        enText: '',
+        zhText: '',
+        words: <TapPictureWord>[],
+      ),
+      TapPicturePage(
+        index: 2,
+        imageUrl: '',
+        enText: 'Hi',
+        zhText: '嗨',
+        words: <TapPictureWord>[],
+        chineseAudioUrl: 'https://example/zh.mp3',
+      ),
+      TapPicturePage(
+        index: 3,
+        imageUrl: '',
+        enText: 'Hello',
+        zhText: '',
+        words: <TapPictureWord>[],
+        englishAudioUrl: 'https://example/en.mp3',
+        chineseAudioUrl: 'https://example/zh2.mp3',
+      ),
+    ];
+    expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 0), 1);
+    expect(
+      TapBookPlayAll.sentenceAudioUrl(pages[1]),
+      'https://example/zh.mp3',
+    );
+    expect(
+      TapBookPlayAll.sentenceAudioUrl(pages[2]),
+      'https://example/en.mp3',
+    );
+    expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 2), 2);
+    expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 3), isNull);
+  });
 }

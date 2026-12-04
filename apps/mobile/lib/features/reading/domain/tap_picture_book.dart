@@ -440,3 +440,118 @@ class OffsetLike {
   final double dx;
   final double dy;
 }
+
+/// RAZ reading levels (aa, a…z) as stored on catalog `level` / book JSON.
+class TapRazLevels {
+  TapRazLevels._();
+
+  /// Canonical display order: aa → a → b → … → z, then unknown labels.
+  static const List<String> canonicalOrder = <String>[
+    'aa',
+    'a',
+    'b',
+    'c',
+    'd',
+    'e',
+    'f',
+    'g',
+    'h',
+    'i',
+    'j',
+    'k',
+    'l',
+    'm',
+    'n',
+    'o',
+    'p',
+    'q',
+    'r',
+    's',
+    't',
+    'u',
+    'v',
+    'w',
+    'x',
+    'y',
+    'z',
+  ];
+
+  static String normalize(String raw) => raw.trim().toLowerCase();
+
+  static String display(String raw) {
+    final String n = normalize(raw);
+    if (n.isEmpty) return '';
+    return n.toUpperCase();
+  }
+
+  static int rank(String raw) {
+    final String n = normalize(raw);
+    if (n.isEmpty) return 1000;
+    final int known = canonicalOrder.indexOf(n);
+    if (known >= 0) return known;
+    return 500 + n.codeUnitAt(0);
+  }
+
+  static int compare(String a, String b) {
+    final int byRank = rank(a).compareTo(rank(b));
+    if (byRank != 0) return byRank;
+    return normalize(a).compareTo(normalize(b));
+  }
+
+  /// Unique levels sorted for tab strips / section headers.
+  static List<String> sortedUnique(Iterable<String> rawLevels) {
+    final Map<String, String> byNorm = <String, String>{};
+    for (final String raw in rawLevels) {
+      final String n = normalize(raw);
+      if (n.isEmpty) continue;
+      byNorm.putIfAbsent(n, () => display(raw));
+    }
+    final List<String> keys = byNorm.keys.toList(growable: false)
+      ..sort(compare);
+    return <String>[for (final String k in keys) byNorm[k]!];
+  }
+
+  /// Catalog row `level` field (falls back to empty).
+  static String levelOfRow(Map<String, dynamic> row) =>
+      '${row['level'] ?? ''}'.trim();
+}
+
+/// Sequential whole-book narration helpers (prefer English page audio).
+class TapBookPlayAll {
+  TapBookPlayAll._();
+
+  static String? sentenceAudioUrl(
+    TapPicturePage page, {
+    bool preferEnglish = true,
+  }) {
+    final String en = page.englishAudioUrl.trim();
+    final String zh = page.chineseAudioUrl.trim();
+    if (preferEnglish) {
+      if (en.isNotEmpty) return en;
+      if (zh.isNotEmpty) return zh;
+      return null;
+    }
+    if (zh.isNotEmpty) return zh;
+    if (en.isNotEmpty) return en;
+    return null;
+  }
+
+  static bool pageHasSentenceAudio(TapPicturePage page) =>
+      sentenceAudioUrl(page) != null;
+
+  /// Next page index with sentence audio at/after [fromIndex], or null if none.
+  static int? nextPlayablePageIndex(
+    List<TapPicturePage> pages, {
+    required int fromIndex,
+    bool preferEnglish = true,
+  }) {
+    if (pages.isEmpty) return null;
+    final int start = fromIndex < 0 ? 0 : fromIndex;
+    for (int i = start; i < pages.length; i++) {
+      if (sentenceAudioUrl(pages[i], preferEnglish: preferEnglish) != null) {
+        return i;
+      }
+    }
+    return null;
+  }
+}

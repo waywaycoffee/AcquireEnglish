@@ -41,6 +41,10 @@ class _TapPictureBookReaderScreenState
   bool _hotspotMode = true;
   bool _playing = false;
   bool _pageSwipeEnabled = true;
+  /// Sequential EN (prefer) narration across pages until the end.
+  bool _playAll = false;
+  /// True while we animate/jump to the next page during play-all.
+  bool _playAllAdvancing = false;
   _TapAudioKind _audioKind = _TapAudioKind.idle;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
@@ -69,6 +73,12 @@ class _TapPictureBookReaderScreenState
     });
     _completedSub = _player.stream.completed.listen((bool done) {
       if (!done || !mounted) return;
+      if (_playAll &&
+          (_audioKind == _TapAudioKind.englishPage ||
+              _audioKind == _TapAudioKind.chinesePage)) {
+        unawaited(_advancePlayAllAfterPageDone());
+        return;
+      }
       setState(() {
         _karaokeIndex = -1;
         _activeHotspotWord = null;
@@ -244,25 +254,170 @@ class _TapPictureBookReaderScreenState
   }
 
   Future<void> _playSentenceKaraoke(TapPicturePage page) async {
-    final String en = page.englishAudioUrl.trim();
-    if (en.isNotEmpty) {
-      await _playUrl(en, kind: _TapAudioKind.englishPage);
-      return;
-    }
-    final String zh = page.chineseAudioUrl.trim();
-    if (zh.isNotEmpty) {
-      await _playUrl(zh, kind: _TapAudioKind.chinesePage);
-    }
+    final String? url = TapBookPlayAll.sentenceAudioUrl(page);
+    if (url == null) return;
+    final bool isEn = page.englishAudioUrl.trim() == url;
+    await _playUrl(
+      url,
+      kind: isEn ? _TapAudioKind.englishPage : _TapAudioKind.chinesePage,
+    );
   }
 
   Future<void> _playWord(TapPictureWord word) async {
     final String url = word.audioUrl;
     if (url.isEmpty) return;
+    // Word tap is an explicit interrupt of whole-book mode.
+    if (_playAll) {
+      setState(() {
+        _playAll = false;
+        _playAllAdvancing = false;
+      });
+    }
     await _playUrl(url, kind: _TapAudioKind.word, word: word);
+  }
+
+  void _stopPlayAll({bool stopPlayer = false}) {
+    if (!_playAll && !_playAllAdvancing) {
+      if (stopPlayer) {
+        unawaited(_player.stop());
+      }
+      return;
+    }
+    setState(() {
+      _playAll = false;
+      _playAllAdvancing = false;
+    });
+    if (stopPlayer) {
+      unawaited(_player.stop());
+    }
+  }
+
+  /// Start (or stop) sequential page narration from the current page.
+  Future<void> _togglePlayAll() async {
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
+    if (_playAll) {
+      _stopPlayAll(stopPlayer: true);
+      setState(() {
+        _karaokeIndex = -1;
+        _activeHotspotWord = null;
+        _audioKind = _TapAudioKind.idle;
+        _playing = false;
+        _position = Duration.zero;
+        _duration = Duration.zero;
+      });
+      return;
+    }
+    final int? start = TapBookPlayAll.nextPlayablePageIndex(
+      book.pages,
+      fromIndex: _pageIndex,
+    );
+    if (start == null) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '后面没有可播放的页面音频',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
+          backgroundColor: AppDesignTokens.appWhite,
+        ),
+      );
+      return;
+    }
+    setState(() => _playAll = true);
+    if (start != _pageIndex) {
+      await _goToPlayAllPage(start);
+    } else {
+      await _playSentenceKaraoke(book.pages[start]);
+    }
+  }
+
+  Future<void> _goToPlayAllPage(int index) async {
+    final TapPictureBookMedia? book = _book;
+    if (book == null || index < 0 || index >= book.pages.length) {
+      _stopPlayAll();
+      return;
+    }
+    if (index == _pageIndex) {
+      _playAllAdvancing = false;
+      await _playSentenceKaraoke(book.pages[index]);
+      return;
+    }
+    _playAllAdvancing = true;
+    if (_pageController.hasClients) {
+      try {
+        await _pageController.animateToPage(
+          index,
+          duration: const Duration(milliseconds: 280),
+          curve: Curves.easeOutCubic,
+        );
+      } catch (_) {
+        if (_pageController.hasClients) {
+          _pageController.jumpToPage(index);
+        }
+      }
+    } else {
+      setState(() => _pageIndex = index);
+      _playAllAdvancing = false;
+      await _playSentenceKaraoke(book.pages[index]);
+      return;
+    }
+    if (!mounted || !_playAll) return;
+    // Fallback if onPageChanged did not clear the advancing flag
+    // (e.g. controller already reported the target page).
+    if (_playAllAdvancing && _pageIndex == index) {
+      _playAllAdvancing = false;
+      await _playSentenceKaraoke(book.pages[index]);
+    }
+  }
+
+  Future<void> _advancePlayAllAfterPageDone() async {
+    final TapPictureBookMedia? book = _book;
+    if (!_playAll || book == null || book.pages.isEmpty) {
+      setState(() {
+        _karaokeIndex = -1;
+        _activeHotspotWord = null;
+        _audioKind = _TapAudioKind.idle;
+        _position = Duration.zero;
+      });
+      return;
+    }
+    final int? next = TapBookPlayAll.nextPlayablePageIndex(
+      book.pages,
+      fromIndex: _pageIndex + 1,
+    );
+    if (next == null) {
+      if (!mounted) return;
+      setState(() {
+        _playAll = false;
+        _playAllAdvancing = false;
+        _karaokeIndex = -1;
+        _activeHotspotWord = null;
+        _audioKind = _TapAudioKind.idle;
+        _playing = false;
+        _position = Duration.zero;
+        _duration = Duration.zero;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '整本播放完毕',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
+          backgroundColor: AppDesignTokens.appWhite,
+        ),
+      );
+      return;
+    }
+    await _goToPlayAllPage(next);
   }
 
   Future<void> _playCaptionWord(TapPicturePage page, int tokenIndex) async {
     if (tokenIndex < 0) return;
+    if (_playAll) {
+      _stopPlayAll();
+    }
     // Prefer matching OCR word audio when available.
     if (tokenIndex < page.words.length) {
       final TapPictureWord word = page.words[tokenIndex];
@@ -330,12 +485,12 @@ class _TapPictureBookReaderScreenState
   }
 
   Future<void> _togglePagePlayback(TapPicturePage page) async {
-    final bool hasSentence =
-        page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
-    if (!hasSentence) return;
+    final bool hasSentence = TapBookPlayAll.pageHasSentenceAudio(page);
+    if (!hasSentence && !_playAll) return;
     if (_playing &&
         (_audioKind == _TapAudioKind.englishPage ||
             _audioKind == _TapAudioKind.chinesePage)) {
+      // Pause keeps play-all armed so resume continues the book.
       await _player.pause();
       return;
     }
@@ -515,16 +670,25 @@ class _TapPictureBookReaderScreenState
                 : const NeverScrollableScrollPhysics(),
             itemCount: book.pages.length,
             onPageChanged: (int i) {
-              unawaited(_player.stop());
+              final bool advancingPlayAll = _playAll && _playAllAdvancing;
+              if (!advancingPlayAll) {
+                // Manual swipe cancels whole-book mode.
+                if (_playAll) {
+                  _playAll = false;
+                }
+                unawaited(_player.stop());
+              }
               _resetZoom();
               setState(() {
                 _pageIndex = i;
                 _karaokeIndex = -1;
                 _activeHotspotWord = null;
-                _audioKind = _TapAudioKind.idle;
-                _playing = false;
-                _position = Duration.zero;
-                _duration = Duration.zero;
+                if (!advancingPlayAll) {
+                  _audioKind = _TapAudioKind.idle;
+                  _playing = false;
+                  _position = Duration.zero;
+                  _duration = Duration.zero;
+                }
               });
               unawaited(
                 TapbookProgressStore.save(bookId: widget.bookId, pageIndex: i),
@@ -534,7 +698,14 @@ class _TapPictureBookReaderScreenState
               if (i + 1 < book.pages.length) {
                 _prefetchPage(book.pages[i + 1]);
               }
-              // Do not auto-play — user taps page / play button to start.
+              if (advancingPlayAll) {
+                _playAllAdvancing = false;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!mounted || !_playAll) return;
+                  unawaited(_playSentenceKaraoke(page));
+                });
+              }
+              // Otherwise do not auto-play — user taps page / play button.
             },
             itemBuilder: (BuildContext context, int index) {
               final TapPicturePage page = book.pages[index];
@@ -556,10 +727,12 @@ class _TapPictureBookReaderScreenState
           playing: _playing &&
               (_audioKind == _TapAudioKind.englishPage ||
                   _audioKind == _TapAudioKind.chinesePage),
+          playAll: _playAll,
           hotspotMode: _hotspotMode,
           position: _position,
           duration: _duration,
           onTogglePlay: () => unawaited(_togglePagePlayback(current)),
+          onTogglePlayAll: () => unawaited(_togglePlayAll()),
           onSeek: (double v) => unawaited(_seekPlayback(v)),
           onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
           onToggleHotspot: () => setState(() => _hotspotMode = !_hotspotMode),
@@ -573,10 +746,15 @@ class _TapPictureBookReaderScreenState
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Text(
-                  '第 ${current.index} / ${book.pages.length} 页',
+                  _playAll
+                      ? '整本播放中 · 第 ${current.index} / ${book.pages.length} 页'
+                      : '第 ${current.index} / ${book.pages.length} 页',
                   style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
+                    color: _playAll
+                        ? AppDesignTokens.navAccent
+                        : AppDesignTokens.textSecondary,
                     fontSize: 13,
+                    fontWeight: _playAll ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
                 Text(
@@ -873,10 +1051,12 @@ class _CaptionBar extends StatelessWidget {
     required this.page,
     required this.karaokeIndex,
     required this.playing,
+    required this.playAll,
     required this.hotspotMode,
     required this.position,
     required this.duration,
     required this.onTogglePlay,
+    required this.onTogglePlayAll,
     required this.onSeek,
     required this.onTapWord,
     required this.onToggleHotspot,
@@ -886,10 +1066,12 @@ class _CaptionBar extends StatelessWidget {
   final TapPicturePage page;
   final int karaokeIndex;
   final bool playing;
+  final bool playAll;
   final bool hotspotMode;
   final Duration position;
   final Duration duration;
   final VoidCallback onTogglePlay;
+  final VoidCallback onTogglePlayAll;
   final ValueChanged<double> onSeek;
   final ValueChanged<int> onTapWord;
   final VoidCallback onToggleHotspot;
@@ -906,8 +1088,7 @@ class _CaptionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
     final String zh = page.zhText;
-    final bool hasAudio =
-        page.englishAudioUrl.isNotEmpty || page.chineseAudioUrl.isNotEmpty;
+    final bool hasAudio = TapBookPlayAll.pageHasSentenceAudio(page);
     final double progress = duration.inMilliseconds <= 0
         ? 0
         : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
@@ -926,10 +1107,10 @@ class _CaptionBar extends StatelessWidget {
             children: <Widget>[
               IconButton(
                 tooltip: playing ? '暂停' : '播放本页',
-                onPressed: hasAudio ? onTogglePlay : null,
+                onPressed: hasAudio || playAll ? onTogglePlay : null,
                 icon: Icon(
                   playing ? Icons.pause_circle_filled : Icons.play_circle_filled,
-                  color: hasAudio
+                  color: hasAudio || playAll
                       ? AppDesignTokens.navAccent
                       : AppDesignTokens.textSecondary,
                   size: 34,
@@ -977,6 +1158,38 @@ class _CaptionBar extends StatelessWidget {
                       ],
                     ),
                   ],
+                ),
+              ),
+              TextButton(
+                onPressed: onTogglePlayAll,
+                style: TextButton.styleFrom(
+                  foregroundColor: playAll
+                      ? AppDesignTokens.onAccent
+                      : AppDesignTokens.navAccent,
+                  backgroundColor: playAll
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.appWhite,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(999),
+                    side: BorderSide(
+                      color: playAll
+                          ? AppDesignTokens.navAccent
+                          : AppDesignTokens.borderGray,
+                    ),
+                  ),
+                ),
+                child: Text(
+                  playAll ? '停止整本' : '整本播放',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               IconButton(

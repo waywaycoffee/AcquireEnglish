@@ -11,6 +11,7 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/tapbook_catalog_cache.dart';
 import '../data/tapbook_progress_store.dart';
+import '../domain/tap_picture_book.dart';
 import 'tap_picture_book_reader_screen.dart';
 
 class TapPictureBookShelfScreen extends ConsumerStatefulWidget {
@@ -27,10 +28,12 @@ class _TapPictureBookShelfScreenState
     extends ConsumerState<TapPictureBookShelfScreen> {
   static const String _allSeriesId = 'all';
   static const String _scienceSeriesId = 'science';
+  static const String _razSeriesId = 'raz';
 
   List<Map<String, dynamic>> _books = const <Map<String, dynamic>>[];
   String _selectedSeriesId = _scienceSeriesId;
   String? _selectedCategory;
+  String? _selectedRazLevel;
   String? _lastBookId;
   int _lastPage = 0;
   String? _error;
@@ -355,6 +358,10 @@ class _TapPictureBookShelfScreenState
             const SizedBox(height: 8),
             _buildCategoryStrip(active),
           ],
+          if (active.id == _razSeriesId) ...<Widget>[
+            const SizedBox(height: 8),
+            _buildRazLevelStrip(active),
+          ],
           const SizedBox(height: 12),
           _buildContinueCard(active),
           const SizedBox(height: 18),
@@ -402,6 +409,14 @@ class _TapPictureBookShelfScreenState
               padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
               children: <Widget>[
                 _buildTabletHeader(active),
+                if (active.id == _scienceSeriesId) ...<Widget>[
+                  _buildCategoryStrip(active),
+                  const SizedBox(height: 12),
+                ],
+                if (active.id == _razSeriesId) ...<Widget>[
+                  _buildRazLevelStrip(active),
+                  const SizedBox(height: 12),
+                ],
                 _buildContinueCard(active),
                 ..._buildSections(
                   active,
@@ -428,7 +443,11 @@ class _TapPictureBookShelfScreenState
   Widget _buildTabletHeader(_TapSeriesGroup active) {
     final String title = active.id == _scienceSeriesId
         ? (_selectedCategory ?? '全部主题')
-        : active.label;
+        : (active.id == _razSeriesId
+              ? (_selectedRazLevel != null
+                    ? 'Level ${_selectedRazLevel!}'
+                    : '全部级别')
+              : active.label);
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 14),
       child: Column(
@@ -523,6 +542,39 @@ class _TapPictureBookShelfScreenState
             selected: _selectedCategory == category.label,
             compact: true,
             onTap: () => setState(() => _selectedCategory = category.label),
+          );
+        },
+      ),
+    );
+  }
+
+  /// Horizontal paged level tabs for RAZ (aa / a / b … z).
+  Widget _buildRazLevelStrip(_TapSeriesGroup active) {
+    final List<_TapLevelGroup> levels = active.levels;
+    if (levels.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: 32,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: levels.length + 1,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        itemBuilder: (BuildContext context, int index) {
+          if (index == 0) {
+            return _buildFilterChip(
+              label: '全部级别',
+              count: active.count,
+              selected: _selectedRazLevel == null,
+              compact: true,
+              onTap: () => setState(() => _selectedRazLevel = null),
+            );
+          }
+          final _TapLevelGroup level = levels[index - 1];
+          return _buildFilterChip(
+            label: level.label,
+            count: level.books.length,
+            selected: _selectedRazLevel == level.label,
+            compact: true,
+            onTap: () => setState(() => _selectedRazLevel = level.label),
           );
         },
       ),
@@ -831,6 +883,30 @@ class _TapPictureBookShelfScreenState
           ),
       ];
     }
+    if (active.id == _razSeriesId) {
+      if (_selectedRazLevel != null) {
+        final List<Map<String, dynamic>> books = active.books.where((
+          Map<String, dynamic> book,
+        ) {
+          return TapRazLevels.display(TapRazLevels.levelOfRow(book)) ==
+              _selectedRazLevel;
+        }).toList();
+        return _buildSection(
+          title: 'Level $_selectedRazLevel',
+          books: books,
+          tileWidth: tileWidth,
+        );
+      }
+      return <Widget>[
+        for (final _TapLevelGroup level in active.levels)
+          ..._buildSection(
+            title: 'Level ${level.label}',
+            books: level.books,
+            tileWidth: tileWidth,
+            razLevel: level.label,
+          ),
+      ];
+    }
     return _buildSection(
       title: showSeriesHeader ? active.label : '全部绘本',
       books: active.books,
@@ -843,6 +919,7 @@ class _TapPictureBookShelfScreenState
     required List<Map<String, dynamic>> books,
     required double tileWidth,
     String? category,
+    String? razLevel,
   }) {
     return <Widget>[
       Padding(
@@ -872,6 +949,20 @@ class _TapPictureBookShelfScreenState
                 onTap: () => setState(() => _selectedCategory = category),
                 child: const Text(
                   '只看这栏 >',
+                  style: TextStyle(
+                    color: AppDesignTokens.brandGreen,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+            if (razLevel != null && _selectedRazLevel == null) ...<Widget>[
+              const SizedBox(width: 10),
+              InkWell(
+                onTap: () => setState(() => _selectedRazLevel = razLevel),
+                child: const Text(
+                  '只看这级 >',
                   style: TextStyle(
                     color: AppDesignTokens.brandGreen,
                     fontSize: 11,
@@ -1291,6 +1382,7 @@ class _TapPictureBookShelfScreenState
     setState(() {
       _selectedSeriesId = id;
       _selectedCategory = null;
+      _selectedRazLevel = null;
     });
   }
 
@@ -1322,7 +1414,7 @@ class _TapPictureBookShelfScreenState
     for (final String id in const <String>[
       _scienceSeriesId,
       'book-dash',
-      'raz',
+      _razSeriesId,
       'oxford',
       'liao',
       'heinemann',
@@ -1365,7 +1457,26 @@ class _TapPictureBookShelfScreenState
           categories: entry.key == _scienceSeriesId
               ? _buildCategories(entry.value)
               : const <_TapCategoryGroup>[],
+          levels: entry.key == _razSeriesId
+              ? _buildRazLevels(entry.value)
+              : const <_TapLevelGroup>[],
         ),
+    ];
+  }
+
+  List<_TapLevelGroup> _buildRazLevels(List<Map<String, dynamic>> books) {
+    final Map<String, List<Map<String, dynamic>>> byLevel =
+        <String, List<Map<String, dynamic>>>{};
+    for (final Map<String, dynamic> book in books) {
+      final String label =
+          TapRazLevels.display(TapRazLevels.levelOfRow(book));
+      if (label.isEmpty) continue;
+      (byLevel[label] ??= <Map<String, dynamic>>[]).add(book);
+    }
+    final List<String> ordered = TapRazLevels.sortedUnique(byLevel.keys);
+    return <_TapLevelGroup>[
+      for (final String label in ordered)
+        _TapLevelGroup(label: label, books: byLevel[label]!),
     ];
   }
 
@@ -1433,7 +1544,9 @@ class _TapPictureBookShelfScreenState
     if (lower == 'book-dash' || lower.contains('book dash')) {
       return 'book-dash';
     }
-    if (lower.contains('raz')) return 'raz';
+    if (lower.contains('raz') || id.startsWith('tap-raz-')) {
+      return _razSeriesId;
+    }
     if (lower.contains('oxford') || lower.contains('牛津')) return 'oxford';
     if (lower.contains('廖彩杏') || lower.contains('liao')) return 'liao';
     if (lower.contains('heinemann') || lower.contains('海尼曼')) {
@@ -1459,7 +1572,7 @@ class _TapPictureBookShelfScreenState
         return '科普系列';
       case 'book-dash':
         return 'Book Dash';
-      case 'raz':
+      case _razSeriesId:
         return 'RAZ 系列';
       case 'oxford':
         return '牛津树系列';
@@ -1482,7 +1595,7 @@ class _TapPictureBookShelfScreenState
         return AppDesignTokens.brandGreen;
       case 'book-dash':
         return const Color(0xFFB07CE8);
-      case 'raz':
+      case _razSeriesId:
         return const Color(0xFF4DBAF0);
       case 'oxford':
         return const Color(0xFFF0A24D);
@@ -1503,6 +1616,7 @@ class _TapSeriesGroup {
     required this.books,
     required this.accent,
     this.categories = const <_TapCategoryGroup>[],
+    this.levels = const <_TapLevelGroup>[],
   });
 
   final String id;
@@ -1510,12 +1624,20 @@ class _TapSeriesGroup {
   final List<Map<String, dynamic>> books;
   final Color accent;
   final List<_TapCategoryGroup> categories;
+  final List<_TapLevelGroup> levels;
 
   int get count => books.length;
 }
 
 class _TapCategoryGroup {
   const _TapCategoryGroup({required this.label, required this.books});
+
+  final String label;
+  final List<Map<String, dynamic>> books;
+}
+
+class _TapLevelGroup {
+  const _TapLevelGroup({required this.label, required this.books});
 
   final String label;
   final List<Map<String, dynamic>> books;
