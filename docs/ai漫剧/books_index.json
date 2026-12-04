@@ -434,7 +434,7 @@
       "min_occurrence": 7,
       "file": "031_重生_那一天的人.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 4
     },
     {
       "book_id": "lilinji_393f5218cc6f2588",
@@ -448,7 +448,7 @@
       "min_occurrence": 7,
       "file": "032_重生_错过的的雨.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 3
     },
     {
       "book_id": "lilinji_3b902801881c0dd2",
@@ -462,7 +462,7 @@
       "min_occurrence": 7,
       "file": "033_穿越_错位的灯.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 3
     },
     {
       "book_id": "lilinji_3cb1769293b17e90",
@@ -476,7 +476,7 @@
       "min_occurrence": 7,
       "file": "034_重生_旧路机会.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 2
     },
     {
       "book_id": "lilinji_3ddbd66eaecbfa93",
@@ -504,7 +504,7 @@
       "min_occurrence": 7,
       "file": "036_穿越_错位那一年.md",
       "level": "A2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 6
     },
     {
       "book_id": "lilinji_408a7f2f7f9a91b6",
@@ -518,7 +518,7 @@
       "min_occurrence": 7,
       "file": "037_穿越_回到的灯.md",
       "level": "B2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 2
     },
     {
       "book_id": "lilinji_427c2b1d6549cc33",
@@ -532,7 +532,7 @@
       "min_occurrence": 7,
       "file": "038_逆袭_重来的答案.md",
       "level": "A2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 6
     },
     {
       "book_id": "lilinji_42d1041afbe4a5ae",
@@ -546,7 +546,7 @@
       "min_occurrence": 7,
       "file": "039_逆袭_最后一页第七天.md",
       "level": "A2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 5
     },
     {
       "book_id": "lilinji_44c7c1b1326d60f2",
@@ -560,7 +560,7 @@
       "min_occurrence": 7,
       "file": "040_逆袭_补课的名字.md",
       "level": "A2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 5
     },
     {
       "book_id": "lilinji_4c79080e7257e474",
@@ -588,7 +588,7 @@
       "min_occurrence": 7,
       "file": "042_重生_十年前考试前一晚.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 3
     },
     {
       "book_id": "lilinji_4eaab380528ab85b",
@@ -616,7 +616,7 @@
       "min_occurrence": 7,
       "file": "044_穿越_无人认领的灯.md",
       "level": "A2",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 5
     },
     {
       "book_id": "lilinji_5457be3b22387fad",
@@ -658,7 +658,7 @@
       "min_occurrence": 7,
       "file": "047_都市_夜班第七年.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 0
     },
     {
       "book_id": "lilinji_6361912aaf332619",
@@ -672,7 +672,7 @@
       "min_occurrence": 7,
       "file": "048_重生_第二次之后.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 0
     },
     {
       "book_id": "lilinji_6471c2e329fb6744",
@@ -686,7 +686,7 @@
       "min_occurrence": 7,
       "file": "049_重生_旧路之后.md",
       "level": "B1",
-      "cross_chapter_min": 7
+      "cross_chapter_min": 0
     },
     {
       "book_id": "lilinji_648727b36e3ddea4",

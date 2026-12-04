@@ -28,10 +28,34 @@ DRAFTS = os.path.join(HERE, "_llm_work", "agent_drafts")
 TASKS = os.path.join(HERE, "_llm_work", "agent_tasks")
 BATCHES = os.path.join(HERE, "_llm_work", "batches")
 SIGS = os.path.join(HERE, "_llm_work", "draft_signatures.json")
+SKIP_LIST = os.path.join(HERE, "_llm_work", "skip_delisted_books.json")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "_llm_work"))
 
 MIN_HAN = 1400
+
+
+def load_skip_stems() -> set[str]:
+    """已下架词书对应小说 stem，生成时一律跳过。"""
+    if not os.path.exists(SKIP_LIST):
+        return set()
+    try:
+        data = json.load(open(SKIP_LIST, encoding="utf-8"))
+    except Exception as e:
+        print(f"警告：无法读取跳过清单 {SKIP_LIST}: {e}", flush=True)
+        return set()
+    stems = set(data.get("stems") or [])
+    # 兼容仅提供 book_titles 的清单：从 task 内 book_title 再判断
+    return stems
+
+
+SKIP_STEMS = load_skip_stems()
+SKIP_TITLES = set()
+if os.path.exists(SKIP_LIST):
+    try:
+        SKIP_TITLES = set(json.load(open(SKIP_LIST, encoding="utf-8")).get("book_titles") or [])
+    except Exception:
+        SKIP_TITLES = set()
 
 SYSTEM = (
     "你是中文小说作者，为英语学习 App 写「中英夹杂」连载小说：中文叙事为主，"
@@ -58,23 +82,72 @@ def han_count(t: str) -> int:
     return len(re.findall(r"[\u4e00-\u9fff]", t))
 
 
+def _is_ollama(base_url: str) -> bool:
+    u = (base_url or "").lower()
+    return ":11434" in u or "ollama" in u
+
+
 def chat(base_url: str, model: str, messages: list, temperature: float = 0.8,
-         timeout: int = 900, api_key: str = "") -> str:
-    body = json.dumps({
-        "model": model, "messages": messages, "temperature": temperature,
-        "top_p": 0.95, "stream": False,
-    }).encode("utf-8")
+         timeout: int = 900, api_key: str = "", max_tokens: int = 0,
+         think: bool = False) -> str:
+    base = base_url.rstrip("/")
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = "Bearer " + api_key
-    req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions",
-                                 data=body, headers=headers)
+
+    # Ollama OpenAI 兼容口对 Qwen3.x 的 think=false 不可靠，会把正文吞进 reasoning。
+    # 原生 /api/chat 能正确关闭 thinking。
+    if _is_ollama(base):
+        root = base[:-3] if base.endswith("/v1") else base
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": False,
+            "think": bool(think),
+            "options": {
+                "temperature": temperature,
+                "top_p": 0.95,
+                # CPU 模式控内存；GPU 恢复后可提到 16384
+                "num_ctx": 4096,
+            },
+        }
+        if max_tokens and max_tokens > 0:
+            payload["options"]["num_predict"] = max_tokens
+        req = urllib.request.Request(
+            root + "/api/chat", data=json.dumps(payload).encode("utf-8"), headers=headers,
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        msg = data.get("message") or {}
+        content = msg.get("content") or ""
+        if not content.strip():
+            content = msg.get("thinking") or msg.get("reasoning") or ""
+        return content
+
+    payload = {
+        "model": model, "messages": messages, "temperature": temperature,
+        "top_p": 0.95, "stream": False, "think": bool(think),
+    }
+    if max_tokens and max_tokens > 0:
+        payload["max_tokens"] = max_tokens
+    req = urllib.request.Request(
+        base + "/chat/completions",
+        data=json.dumps(payload).encode("utf-8"), headers=headers,
+    )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read().decode("utf-8"))
-    return data["choices"][0]["message"]["content"]
+    msg = data["choices"][0]["message"]
+    content = msg.get("content") or ""
+    if not content.strip():
+        content = msg.get("reasoning") or msg.get("reasoning_content") or ""
+    return content
 
 
 def strip_fence(t: str) -> str:
+    t = t.strip()
+    # Qwen3 / thinking 模型偶发把推理标签夹进正文
+    t = re.sub(r"<think>[\s\S]*?</think>", "", t, flags=re.I)
+    t = re.sub(r"<thinking>[\s\S]*?</thinking>", "", t, flags=re.I)
     t = t.strip()
     if t.startswith("```"):
         t = re.sub(r"^```[a-z]*\s*", "", t)
@@ -152,7 +225,11 @@ def write_chapter(task: dict, ch: dict, args) -> str:
     for attempt in range(1 + args.max_retry):
         for i in range(3):  # 网络级重试
             try:
-                txt = strip_fence(chat(args.base_url, args.model, messages, api_key=args.api_key))
+                txt = strip_fence(chat(
+                    args.base_url, args.model, messages,
+                    api_key=args.api_key, max_tokens=args.max_tokens,
+                    think=args.think,
+                ))
                 break
             except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
                 wait = 15 * (i + 1)
@@ -196,27 +273,24 @@ def mark_done(stem: str) -> None:
             json.dump(data, f, ensure_ascii=False, indent=2)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, required=True, help="batch_h_NN.txt 的 NN")
-    ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
-    ap.add_argument("--model", default="qwen3:30b-a3b-instruct-2507-q4_K_M")
-    ap.add_argument("--api-key", default="")
-    ap.add_argument("--start", type=int, default=1, help="本批第几部开始")
-    ap.add_argument("--max-retry", type=int, default=2)
-    ap.add_argument("--no-assemble", action="store_true")
-    args = ap.parse_args()
-
-    bf = os.path.join(BATCHES, f"batch_h_{args.batch:02d}.txt")
+def run_batch(batch_no: int, args) -> None:
+    bf = os.path.join(BATCHES, f"batch_h_{batch_no:02d}.txt")
+    if not os.path.exists(bf):
+        print(f"跳过：找不到 {bf}", flush=True)
+        return
     with open(bf, encoding="utf-8") as f:
         books = [l.strip() for l in f if l.strip()]
-    os.makedirs(DRAFTS, exist_ok=True)
-
-    for bi, task_path in enumerate(books[args.start - 1:], start=args.start):
+    start = args.start if batch_no == args.batch else 1
+    print(f"\n######## batch_h_{batch_no:02d} · {len(books)} 部 · start={start} ########",
+          flush=True)
+    for bi, task_path in enumerate(books[start - 1:], start=start):
         stem = os.path.basename(task_path).replace(".json", "")
-        print(f"\n=== [{bi}/{len(books)}] {stem} ===", flush=True)
+        print(f"\n=== batch{batch_no:02d} [{bi}/{len(books)}] {stem} ===", flush=True)
         task = json.load(open(task_path, encoding="utf-8"))
-        done_all, ok_all = True, True
+        title = task.get("book_title") or ""
+        if stem in SKIP_STEMS or title in SKIP_TITLES:
+            print(f"  跳过：词书已下架（{title or stem}）", flush=True)
+            continue
         for ch in task["per_chapter"]:
             out = os.path.join(DRAFTS, f"{stem}.ch{ch['no']:02d}.md")
             if os.path.exists(out) and chapter_reusable(out, ch, stem):
@@ -227,6 +301,11 @@ def main():
                 f.write(txt)
             save_sig(stem, ch["no"], txt)
             print(f"    落盘 {han_count(txt)} 汉字", flush=True)
+            # 章间冷却，降低显卡持续满载导致掉驱动的风险
+            pause = max(0, int(getattr(args, "pause_sec", 0) or 0))
+            if pause:
+                print(f"    冷却 {pause}s …", flush=True)
+                time.sleep(pause)
         # 整部文学性自检
         try:
             import check_literary as cl
@@ -245,10 +324,48 @@ def main():
         if not args.no_assemble:
             ok = assemble_book(stem)
             print("  组装:", "OK" if ok else "FAIL", flush=True)
-            done_all = done_all and ok
         print(f"=== {stem} 完成 ===", flush=True)
+        book_pause = max(0, int(getattr(args, "pause_book_sec", 0) or 0))
+        if book_pause:
+            print(f"  书间冷却 {book_pause}s …", flush=True)
+            time.sleep(book_pause)
+    print(f"\nbatch_h_{batch_no:02d} 结束。", flush=True)
 
-    print("\n本批结束。收尾：python docs/ai漫剧/verify.py 后精确 git add 提交。", flush=True)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch", type=int, required=True, help="batch_h_NN.txt 的起始 NN")
+    ap.add_argument("--batch-end", type=int, default=0,
+                    help="连续跑到 batch_h_NN（含）；0 表示只跑 --batch")
+    ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
+    ap.add_argument("--model", default="qwen3:30b-a3b-instruct-2507-q4_K_M")
+    ap.add_argument("--api-key", default="ollama")
+    ap.add_argument("--start", type=int, default=1, help="起始批次的第几部开始")
+    ap.add_argument("--max-retry", type=int, default=2)
+    ap.add_argument("--max-tokens", type=int, default=3500)
+    ap.add_argument("--pause-sec", type=int,
+                    default=int(os.environ.get("AE_PAUSE_SEC", "0") or "0"),
+                    help="每章写完后冷却秒数（护卡，建议 15–30）")
+    ap.add_argument("--pause-book-sec", type=int,
+                    default=int(os.environ.get("AE_PAUSE_BOOK_SEC", "0") or "0"),
+                    help="每部书完成后冷却秒数（建议 60）")
+    ap.add_argument("--think", action="store_true",
+                    help="开启模型 thinking（默认关，写小说更稳更快）")
+    ap.add_argument("--no-assemble", action="store_true")
+    args = ap.parse_args()
+
+    os.makedirs(DRAFTS, exist_ok=True)
+    end = args.batch_end if args.batch_end and args.batch_end >= args.batch else args.batch
+    print(f"runner start batches={args.batch}..{end} model={args.model} base={args.base_url}",
+          flush=True)
+    if args.pause_sec or args.pause_book_sec:
+        print(f"gentle cool-down: chapter={args.pause_sec}s book={args.pause_book_sec}s",
+              flush=True)
+    if SKIP_STEMS or SKIP_TITLES:
+        print(f"skip delisted: {len(SKIP_TITLES)} 词书 / {len(SKIP_STEMS)} 小说", flush=True)
+    for bn in range(args.batch, end + 1):
+        run_batch(bn, args)
+    print("\n全部批次结束。收尾：python docs/ai漫剧/verify.py 后精确 git add 提交。", flush=True)
 
 
 if __name__ == "__main__":
