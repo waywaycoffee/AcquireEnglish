@@ -254,7 +254,9 @@ class _SharedNovelReaderScreenState
         _detail = detail;
         _error = AcquireApiClient.sharedNovelLoadError(error);
       });
-      _armProgressPoll(detail);
+      if (detail != null) {
+        _armProgressPoll(detail);
+      }
       return;
     }
     if (!mounted) return;
@@ -277,7 +279,7 @@ class _SharedNovelReaderScreenState
       _chapterNum = retryN;
       _loading = false;
     });
-    _armProgressPoll(detail);
+    if (detail != null) _armProgressPoll(detail);
   }
 
   Future<void> _goChapter(int n) async {
@@ -305,7 +307,7 @@ class _SharedNovelReaderScreenState
         _chapter = chapter;
         _loading = false;
         if (chapter == null) {
-          _error = detail.isGenerating
+          _error = detail?.isGenerating == true
               ? '章节还在生成，请稍后再试'
               : '章节内容为空，请稍后重试';
         }
