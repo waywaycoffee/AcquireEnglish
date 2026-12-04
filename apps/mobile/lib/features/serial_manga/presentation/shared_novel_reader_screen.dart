@@ -261,12 +261,14 @@ class _SharedNovelReaderScreenState
     if (chapter == null) {
       setState(() {
         _loading = false;
-        _error = detail.isGenerating
+        _error = detail?.isGenerating == true
             ? '章节还在生成，请稍后再试'
             : '章节内容为空，请稍后重试';
         _detail = detail;
       });
-      _armProgressPoll(detail);
+      if (detail != null) {
+        _armProgressPoll(detail);
+      }
       return;
     }
     setState(() {

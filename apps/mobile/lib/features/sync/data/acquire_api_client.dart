@@ -3636,20 +3636,42 @@ class AcquireApiClient {
   }
 
   Future<List<Map<String, dynamic>>> listReadingTapbooks() async {
-    final Response<dynamic> response = await _dio.get(
-      Endpoints.readingTapbooks,
-      options: Options(
-        connectTimeout: const Duration(seconds: 8),
-        receiveTimeout: const Duration(seconds: 12),
-      ),
-    );
-    final Object? books =
-        response.data is Map ? (response.data as Map)['books'] : null;
-    if (books is! List) return const <Map<String, dynamic>>[];
-    return books
-        .whereType<Map>()
-        .map((Map<dynamic, dynamic> row) => Map<String, dynamic>.from(row))
-        .toList(growable: false);
+    // Fresh installs have an empty TapbookCatalogCache; first shelf open must
+    // tolerate slow ECS / nginx SNI recovery instead of failing at 8–12s.
+    const int maxAttempts = 3;
+    DioException? lastError;
+    for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        final Response<dynamic> response = await _dio.get(
+          Endpoints.readingTapbooks,
+          options: Options(
+            connectTimeout: const Duration(seconds: 20),
+            receiveTimeout: const Duration(seconds: 45),
+          ),
+        );
+        final Object? books =
+            response.data is Map ? (response.data as Map)['books'] : null;
+        if (books is! List) return const <Map<String, dynamic>>[];
+        return books
+            .whereType<Map>()
+            .map((Map<dynamic, dynamic> row) => Map<String, dynamic>.from(row))
+            .toList(growable: false);
+      } on DioException catch (error) {
+        lastError = error;
+        final bool retryable =
+            error.type == DioExceptionType.connectionTimeout ||
+            error.type == DioExceptionType.receiveTimeout ||
+            error.type == DioExceptionType.sendTimeout ||
+            error.type == DioExceptionType.connectionError;
+        if (!retryable || attempt >= maxAttempts) rethrow;
+        await Future<void>.delayed(Duration(milliseconds: 400 * attempt));
+      }
+    }
+    throw lastError ??
+        DioException(
+          requestOptions: RequestOptions(path: Endpoints.readingTapbooks),
+          message: 'listReadingTapbooks failed',
+        );
   }
 
   Future<Map<String, dynamic>?> getReadingTapbook(String bookId) async {

@@ -36,11 +36,33 @@ class _TapPictureBookShelfScreenState
   String? _error;
   bool _loading = true;
   bool _refreshing = false;
+  Timer? _autoRetryTimer;
+  int _autoRetryTick = 0;
 
   @override
   void initState() {
     super.initState();
     unawaited(_bootstrap());
+  }
+
+  @override
+  void dispose() {
+    _autoRetryTimer?.cancel();
+    super.dispose();
+  }
+
+  void _scheduleAutoRetryIfNeeded() {
+    _autoRetryTimer?.cancel();
+    if (!mounted || _books.isNotEmpty || _error == null || _loading) {
+      return;
+    }
+    // Keep trying while the shelf is open so recovery does not require a
+    // cold restart once ECS/API comes back.
+    _autoRetryTimer = Timer(const Duration(seconds: 12), () {
+      if (!mounted || _books.isNotEmpty || _loading || _refreshing) return;
+      _autoRetryTick += 1;
+      unawaited(_load(showSpinner: false));
+    });
   }
 
   Future<void> _bootstrap() async {
@@ -97,7 +119,11 @@ class _TapPictureBookShelfScreenState
     } else {
       setState(() {
         _refreshing = true;
-        _error = null;
+        // Keep the empty-shelf error visible during background auto-retry so
+        // the UI does not briefly flip to「暂无点读绘本」.
+        if (_books.isNotEmpty) {
+          _error = null;
+        }
       });
     }
     try {
@@ -106,7 +132,10 @@ class _TapPictureBookShelfScreenState
           .listReadingTapbooks();
       final TapbookProgress progress = await TapbookProgressStore.read();
       if (!mounted) return;
-      unawaited(TapbookCatalogCache.write(rows));
+      // Await so a successful first load survives an immediate process kill.
+      await TapbookCatalogCache.write(rows);
+      if (!mounted) return;
+      _autoRetryTimer?.cancel();
       _applyBooks(rows, progress: progress, clearError: true);
     } catch (_) {
       if (!mounted) return;
@@ -120,6 +149,7 @@ class _TapPictureBookShelfScreenState
           _error = null;
         }
       });
+      _scheduleAutoRetryIfNeeded();
     }
   }
 
@@ -215,19 +245,40 @@ class _TapPictureBookShelfScreenState
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
+              Icon(
+                Icons.cloud_off_outlined,
+                size: 36,
+                color: AppDesignTokens.textSecondary,
+              ),
+              const SizedBox(height: 12),
               Text(
                 _error!,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppDesignTokens.textSecondary),
               ),
+              const SizedBox(height: 8),
+              Text(
+                _refreshing
+                    ? '正在自动重试…'
+                    : (_autoRetryTick > 0
+                          ? '已自动重试 $_autoRetryTick 次 · 也可手动刷新'
+                          : '将自动重试；也可手动刷新'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 12,
+                ),
+              ),
               const SizedBox(height: 16),
               FilledButton(
-                onPressed: () => unawaited(_load(showSpinner: true)),
+                onPressed: _refreshing
+                    ? null
+                    : () => unawaited(_load(showSpinner: true)),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppDesignTokens.brandGreen,
                   foregroundColor: AppDesignTokens.onAccent,
                 ),
-                child: const Text('重试'),
+                child: Text(_refreshing ? '重试中…' : '重试'),
               ),
             ],
           ),
