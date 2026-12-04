@@ -6,6 +6,102 @@ enum ExamTrack {
   postgraduate,
   toefl,
   ielts,
+  /// SAT / GRE and similar US admissions tests.
+  us,
+}
+
+/// UI category chips on the exam picker (maps onto [ExamTrack] + K12 stage).
+enum ExamSelectCategory {
+  primary,
+  junior,
+  senior,
+  cambridge,
+  cet,
+  postgraduate,
+  ielts,
+  toefl,
+  us,
+}
+
+extension ExamSelectCategoryX on ExamSelectCategory {
+  String get label => switch (this) {
+        ExamSelectCategory.primary => '小学',
+        ExamSelectCategory.junior => '初中',
+        ExamSelectCategory.senior => '高中',
+        ExamSelectCategory.cambridge => '剑桥',
+        ExamSelectCategory.cet => '四六级',
+        ExamSelectCategory.postgraduate => '考研',
+        ExamSelectCategory.ielts => '雅思',
+        ExamSelectCategory.toefl => '托福',
+        ExamSelectCategory.us => 'SAT/GRE',
+      };
+
+  String get subtitle => switch (this) {
+        ExamSelectCategory.primary => '一至六年级',
+        ExamSelectCategory.junior => '初一～初三 · 中考',
+        ExamSelectCategory.senior => '高一～高三 · 高考',
+        ExamSelectCategory.cambridge => 'KET / PET / FCE',
+        ExamSelectCategory.cet => '四级 · 六级',
+        ExamSelectCategory.postgraduate => '考研英语',
+        ExamSelectCategory.ielts => '学术类 · 培训类',
+        ExamSelectCategory.toefl => '托福 iBT',
+        ExamSelectCategory.us => 'SAT · GRE',
+      };
+
+  ExamTrack get track => switch (this) {
+        ExamSelectCategory.primary ||
+        ExamSelectCategory.junior ||
+        ExamSelectCategory.senior =>
+          ExamTrack.k12,
+        ExamSelectCategory.cambridge => ExamTrack.cambridge,
+        ExamSelectCategory.cet => ExamTrack.cet,
+        ExamSelectCategory.postgraduate => ExamTrack.postgraduate,
+        ExamSelectCategory.ielts => ExamTrack.ielts,
+        ExamSelectCategory.toefl => ExamTrack.toefl,
+        ExamSelectCategory.us => ExamTrack.us,
+      };
+}
+
+ExamSelectCategory examSelectCategoryForFamily(ExamFamily? family) {
+  if (family == null) return ExamSelectCategory.primary;
+  switch (family.track) {
+    case ExamTrack.cambridge:
+      return ExamSelectCategory.cambridge;
+    case ExamTrack.cet:
+      return ExamSelectCategory.cet;
+    case ExamTrack.postgraduate:
+      return ExamSelectCategory.postgraduate;
+    case ExamTrack.ielts:
+      return ExamSelectCategory.ielts;
+    case ExamTrack.toefl:
+      return ExamSelectCategory.toefl;
+    case ExamTrack.us:
+      return ExamSelectCategory.us;
+    case ExamTrack.k12:
+      if (family.id.startsWith('k12_g')) return ExamSelectCategory.primary;
+      if (family.id.startsWith('k12_j') || family.id == 'zhongkao') {
+        return ExamSelectCategory.junior;
+      }
+      return ExamSelectCategory.senior;
+  }
+}
+
+List<ExamFamily> examFamiliesForSelectCategory(ExamSelectCategory category) {
+  switch (category) {
+    case ExamSelectCategory.primary:
+      return k12FamiliesPrimary();
+    case ExamSelectCategory.junior:
+      return k12FamiliesJunior();
+    case ExamSelectCategory.senior:
+      return k12FamiliesSenior();
+    case ExamSelectCategory.cambridge:
+    case ExamSelectCategory.cet:
+    case ExamSelectCategory.postgraduate:
+    case ExamSelectCategory.ielts:
+    case ExamSelectCategory.toefl:
+    case ExamSelectCategory.us:
+      return examFamiliesForTrack(category.track, includeResearch: false);
+  }
 }
 
 class ExamFamily {
@@ -175,6 +271,14 @@ const List<ExamFamily> kExamFamilies = <ExamFamily>[
     syllabusExamTags: <String>['PET', 'B1_PRELIM'],
   ),
   ExamFamily(
+    id: 'fce',
+    label: 'FCE (B2 First)',
+    track: ExamTrack.cambridge,
+    defaultCefr: 'B2',
+    targetHint: 'Grade A / B / C',
+    syllabusExamTags: <String>['FCE', 'B2_FIRST'],
+  ),
+  ExamFamily(
     id: 'cet4',
     label: '大学英语四级',
     track: ExamTrack.cet,
@@ -222,6 +326,22 @@ const List<ExamFamily> kExamFamilies = <ExamFamily>[
     targetHint: '5.0–8.0',
     syllabusExamTags: <String>['IELTS', 'IELTS_GT'],
   ),
+  ExamFamily(
+    id: 'sat',
+    label: 'SAT',
+    track: ExamTrack.us,
+    defaultCefr: 'B2',
+    targetHint: 'Reading & Writing · 400–800',
+    syllabusExamTags: <String>['SAT'],
+  ),
+  ExamFamily(
+    id: 'gre',
+    label: 'GRE',
+    track: ExamTrack.us,
+    defaultCefr: 'C1',
+    targetHint: 'Verbal · 130–170',
+    syllabusExamTags: <String>['GRE'],
+  ),
 ];
 
 ExamFamily? examFamilyById(String? id) {
@@ -234,11 +354,12 @@ ExamFamily? examFamilyById(String? id) {
 
 String examTrackLabel(ExamTrack track) => switch (track) {
   ExamTrack.k12 => '小学/初高中',
-  ExamTrack.cambridge => 'KET / PET',
+  ExamTrack.cambridge => '剑桥 · KET/PET/FCE',
   ExamTrack.cet => '四六级',
   ExamTrack.postgraduate => '考研',
   ExamTrack.toefl => '托福',
   ExamTrack.ielts => '雅思',
+  ExamTrack.us => 'SAT / GRE',
 };
 
 ExamTrack? examTrackByName(String? raw) {
@@ -255,7 +376,8 @@ ExamTrack? examTrackByName(String? raw) {
     'kaoyan' || 'pg' || '考研' => ExamTrack.postgraduate,
     'toefl' || '托福' => ExamTrack.toefl,
     'ielts' || '雅思' => ExamTrack.ielts,
-    'ket' || 'pet' || 'cambridge' || '剑桥' => ExamTrack.cambridge,
+    'ket' || 'pet' || 'fce' || 'cambridge' || '剑桥' => ExamTrack.cambridge,
+    'sat' || 'gre' || 'us' || 'gmat' => ExamTrack.us,
     _ => null,
   };
 }
@@ -324,6 +446,9 @@ String examWarmUpSubtitle(ExamFamily? family) {
       if (family.id == 'gaokao' || family.id.startsWith('k12_s')) {
         return '高考听读配速';
       }
+      if (family.id.startsWith('k12_g')) {
+        return '小学听读配速';
+      }
       return 'K12 听读配速';
     case ExamTrack.cet:
       return '四六级听读配速';
@@ -335,6 +460,8 @@ String examWarmUpSubtitle(ExamFamily? family) {
       return '托福听读配速';
     case ExamTrack.ielts:
       return '雅思听读配速';
+    case ExamTrack.us:
+      return family.id == 'gre' ? 'GRE 阅读配速' : 'SAT 阅读配速';
   }
 }
 
