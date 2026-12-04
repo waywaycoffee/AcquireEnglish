@@ -26,6 +26,16 @@ rsync -az \
   "$ROOT/app/" "$HOST:$PATH_REMOTE/app/"
 rsync -az "$ROOT/requirements.txt" "$HOST:$PATH_REMOTE/requirements.txt"
 
+# app/services/photo_coach.py 会把仓库根 `shared/` 插进 sys.path 再 import
+# aikua_photo_learning / photo_learning_corpus。少了这一步 uvicorn 直接
+# ModuleNotFoundError 起不来（2026-12-04 部署时踩过一次，整站 502）。
+SHARED_REMOTE="${DEPLOY_SHARED:-/opt/acquireenglish/shared}"
+if [[ -d "$ROOT/../../shared" ]]; then
+  echo "==> Sync repo shared/ to $HOST:SHARED_REMOTE (photo-coach, exam prompts)"
+  ssh "$HOST" "mkdir -p '$SHARED_REMOTE'"
+  rsync -az --exclude '__pycache__' "$ROOT/../../shared/" "$HOST:$SHARED_REMOTE/"
+fi
+
 # nginx serves /admin from www (not uvicorn). Keep that tree in lockstep with admin_web.
 WWW_ADMIN="${DEPLOY_WWW_ADMIN:-/opt/acquireenglish/www/admin}"
 echo "==> Sync admin_web to $HOST:$WWW_ADMIN (nginx public /admin)"

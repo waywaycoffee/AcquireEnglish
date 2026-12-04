@@ -82,7 +82,22 @@ group by 1, 2 order by n desc;
 
 验证：服务端 9 条 pytest 全过（含匿名跳过、超 100 条 422、kind 白名单）；队列 4 组纯 Dart 断言 10 项全过（满批、定时、失败重投、容量上限）。
 
-## 7. 待办
+## 7. 部署记录（2026-12-04，广州 ECS）
 
-- `services/api` 的 `5df86a20` 与本次埋点接口都尚未在 ECS 部署，在线补查与上报要等服务器拉代码重启后才真正可用；本地表已覆盖 79.3%，部署前后用户可见行为差异集中在剩余 20.7% 的词。
-- 埋点表会随时间增长，`learn_events` 目前没有清理策略，量上来后需要加定期归档或按 module 分区。
+已上线并通过线上验证：
+
+| 检查项 | 结果 |
+| --- | --- |
+| `GET /api/health`（本机 + 公网） | 200 |
+| `POST /api/phoneme/hints` | `father → /ð/ /f/`、`thought → /θ/`、生词进 `missing` |
+| `POST /api/phoneme/hints/events`（匿名） | `{"accepted":0,"skipped":1,"reason":"anonymous"}` |
+| `learn_events` 表结构 | 列齐全，`module=digital_human` 现有 0 行 |
+
+**部署事故与修复**：首次跑 `deploy.sh` 后整站 502，`uvicorn` 报 `ModuleNotFoundError: No module named 'aikua_photo_learning'`。原因是 `app/services/photo_coach.py` 会把仓库根 `shared/` 插进 `sys.path`，而 `deploy.sh` 只同步 `app/`，从未同步过 `shared/`；远端那份是旧的、缺 `aikua_photo_learning.py` 与 `photo_learning_corpus.py`。补齐 `shared/` 后服务恢复，并已把这一步写进 `deploy.sh`，避免下次重复。
+
+另外 `services/api/data/cmudict.dict.gz` 也不在 `deploy.sh` 的同步清单里，本次是手动 rsync 的。它只影响在线补查（本地表覆盖 79.3%），后续改词典仍需单独同步。
+
+## 8. 待办
+
+- `learn_events` 目前没有清理策略，量上来后需要加定期归档或按 module 分区。
+- `cmudict.dict.gz` 的同步未纳入 `deploy.sh`，如频繁改词典建议一并加进去。
