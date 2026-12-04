@@ -1,0 +1,1022 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-GERUND-LIVE",
+    "title": "动名词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-gerund（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-GERUND",
+      "title": "Unit 7 非谓语：动名词",
+      "order": 7,
+      "point_ids": [
+        "G-GERUND"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-GERUND",
+      "code": "GERUND-DOING",
+      "title": "动名词",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "八年级下—九年级",
+      "category": "nonfinite",
+      "summary": "doing 作名词、介词后必用 doing，辨析 remember/stop 等双义动词。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "动名词就是把动作当名词用",
+          "body_md": "`doing` 保留动词特征（可以带宾语），但整体起名词作用，能做：\n\n- **主语**：Swimming is good exercise. / Getting up early is healthy.\n- **宾语**：I enjoy listening to music.\n- **表语**：My hobby is collecting stamps.\n- **介词宾语**：She is good at singing.\n\n主语较长时常用形式主语：It's no use arguing with him. / It is no good staying up late.",
+          "examples": [
+            {
+              "en": "Swimming is my favourite sport.",
+              "zh": "游泳是我最喜欢的运动。"
+            },
+            {
+              "en": "My hobby is collecting stamps.",
+              "zh": "我的爱好是集邮。"
+            },
+            {
+              "en": "It's no use arguing with him.",
+              "zh": "和他争论没有用。"
+            }
+          ],
+          "pitfall": "动名词作主语时谓语用单数：Swimming is…，不是 are。"
+        },
+        {
+          "title": "介词后面只能是 doing",
+          "body_md": "介词（at / in / on / for / of / about / without / after / before）后面接动词时，必须用 doing：\n\n- be good at **singing**\n- be interested in **learning** English\n- thank you for **helping** me\n- without **saying** a word\n\n**重点陷阱**：`look forward to`、`be used to`、`pay attention to` 里的 to 是介词，不是不定式符号，后面同样接 doing。\nI'm looking forward to **seeing** you. / I'm used to **getting** up early.",
+          "examples": [
+            {
+              "en": "She is good at singing.",
+              "zh": "她擅长唱歌。"
+            },
+            {
+              "en": "I'm looking forward to seeing you.",
+              "zh": "我期待见到你。"
+            },
+            {
+              "en": "I'm used to getting up early.",
+              "zh": "我习惯早起。"
+            }
+          ],
+          "pitfall": "look forward to see you 是最典型的错误：to 后面必须是 seeing。"
+        },
+        {
+          "title": "doing 还是 to do：四个意义会变的动词",
+          "body_md": "大多数动词后接哪种形式是固定的（enjoy / finish / mind / keep + doing；decide / hope / want + to do）。\n但有四个动词，两种形式都对，意思不同：\n\n| 动词 | + doing | + to do |\n|---|---|---|\n| remember | 记得做过 | 记得去做 |\n| forget | 忘了做过 | 忘了去做 |\n| stop | 停止做某事 | 停下来去做另一件事 |\n| try | 试着做（看效果） | 努力去做（尽力） |\n\n判断靠语境：I remember locking the door.（我记得锁过门）/ Remember to lock the door.（记得去锁门）",
+          "examples": [
+            {
+              "en": "I remember locking the door.",
+              "zh": "我记得锁过门。"
+            },
+            {
+              "en": "Remember to lock the door.",
+              "zh": "记得去锁门。"
+            },
+            {
+              "en": "He stopped smoking.",
+              "zh": "他戒烟了。"
+            }
+          ],
+          "pitfall": "只看动词不看语境，会把 remember doing 和 remember to do 判成同一个意思。"
+        }
+      ],
+      "level_ids": [
+        "L-GER-1",
+        "L-GER-2",
+        "L-GER-3",
+        "L-GER-4",
+        "L-GER-5"
+      ],
+      "legacy_id": "grammar-gerund",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-GER-1",
+      "point_id": "G-GERUND",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：doing 作名词、介词后、意义辨析",
+      "item_ids": []
+    },
+    {
+      "id": "L-GER-2",
+      "point_id": "G-GERUND",
+      "order": 2,
+      "kind": "drill",
+      "title": "doing 作主语/宾语/介词宾语",
+      "item_ids": [
+        "IT-GER-01",
+        "IT-GER-02",
+        "IT-GER-03",
+        "IT-GER-04",
+        "IT-GER-05",
+        "IT-GER-06",
+        "IT-GER-07",
+        "IT-GER-08"
+      ]
+    },
+    {
+      "id": "L-GER-3",
+      "point_id": "G-GERUND",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-GER-09",
+        "IT-GER-10",
+        "IT-GER-11",
+        "IT-GER-12",
+        "IT-GER-13",
+        "IT-GER-14",
+        "IT-GER-15",
+        "IT-GER-16"
+      ]
+    },
+    {
+      "id": "L-GER-4",
+      "point_id": "G-GERUND",
+      "order": 4,
+      "kind": "apply",
+      "title": "固定搭配与改写",
+      "item_ids": [
+        "IT-GER-17",
+        "IT-GER-18",
+        "IT-GER-19",
+        "IT-GER-20",
+        "IT-GER-21",
+        "IT-GER-22"
+      ]
+    },
+    {
+      "id": "L-GER-5",
+      "point_id": "G-GERUND",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-GER-23",
+        "IT-GER-24",
+        "IT-GER-25",
+        "IT-GER-26",
+        "IT-GER-27",
+        "IT-GER-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-GER-2",
+          "L-GER-3",
+          "L-GER-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-GER-01",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ is my favourite sport.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Swimming"
+          },
+          {
+            "id": "b",
+            "text": "Swim"
+          },
+          {
+            "id": "c",
+            "text": "Swam"
+          },
+          {
+            "id": "d",
+            "text": "Swims"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "动名词 Swimming 作主语，谓语用单数 is。",
+      "tags": [
+        "error_kind:gerund",
+        "subject_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-02",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I enjoy ___ to music.",
+        "options": [
+          {
+            "id": "a",
+            "text": "listen"
+          },
+          {
+            "id": "b",
+            "text": "listening"
+          },
+          {
+            "id": "c",
+            "text": "to listen"
+          },
+          {
+            "id": "d",
+            "text": "listened"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "enjoy 后只接动名词：enjoy doing。",
+      "tags": [
+        "error_kind:gerund",
+        "object_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-03",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "She is good at ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "sing"
+          },
+          {
+            "id": "b",
+            "text": "singing"
+          },
+          {
+            "id": "c",
+            "text": "to sing"
+          },
+          {
+            "id": "d",
+            "text": "sang"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "at 是介词，后面用动名词 singing。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-04",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Would you mind ___ the window?",
+        "options": [
+          {
+            "id": "a",
+            "text": "open"
+          },
+          {
+            "id": "b",
+            "text": "opening"
+          },
+          {
+            "id": "c",
+            "text": "to open"
+          },
+          {
+            "id": "d",
+            "text": "opened"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "mind 后接动名词：mind doing sth。",
+      "tags": [
+        "error_kind:gerund",
+        "verb_only_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-05",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Thank you for ___ me.",
+        "options": [
+          {
+            "id": "a",
+            "text": "help"
+          },
+          {
+            "id": "b",
+            "text": "helping"
+          },
+          {
+            "id": "c",
+            "text": "to help"
+          },
+          {
+            "id": "d",
+            "text": "helped"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "for 是介词，后面用 helping；thank you for doing 是固定说法。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-06",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "My hobby is {{b1}} stamps.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "collecting",
+            "cue": "collect"
+          }
+        ]
+      },
+      "explanation": "动名词作表语，说明 hobby 的内容：collecting stamps。",
+      "tags": [
+        "error_kind:gerund",
+        "predicative_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-07",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "He kept {{b1}} questions in class.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "asking",
+            "cue": "ask"
+          }
+        ]
+      },
+      "explanation": "keep doing sth 表示反复做，后接动名词。",
+      "tags": [
+        "error_kind:gerund",
+        "verb_only_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-08",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "She is interested in {{b1}} English.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "learning",
+            "cue": "learn"
+          }
+        ]
+      },
+      "explanation": "in 是介词，后面用动名词 learning。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-09",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 1,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "I enjoy to listen to music.",
+        "error_span": [
+          8,
+          17
+        ],
+        "correct": "listening"
+      },
+      "explanation": "enjoy 后只接动名词，不能接不定式。",
+      "tags": [
+        "error_kind:gerund",
+        "object_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-10",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "She is good at sing.",
+        "error_span": [
+          15,
+          19
+        ],
+        "correct": "singing"
+      },
+      "explanation": "介词 at 后面必须用动名词 singing。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-11",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "Would you mind to open the window?",
+        "error_span": [
+          15,
+          22
+        ],
+        "correct": "opening"
+      },
+      "explanation": "mind 后接动名词：mind opening the window。",
+      "tags": [
+        "error_kind:gerund",
+        "verb_only_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-12",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "He finished to read the book.",
+        "error_span": [
+          12,
+          19
+        ],
+        "correct": "reading"
+      },
+      "explanation": "finish 后接动名词：finish doing。",
+      "tags": [
+        "error_kind:gerund",
+        "verb_only_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-13",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "I look forward to see you.",
+        "error_span": [
+          18,
+          21
+        ],
+        "correct": "seeing"
+      },
+      "explanation": "look forward to 里的 to 是介词，后面用 seeing。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_to"
+      ]
+    },
+    {
+      "id": "IT-GER-14",
+      "point_id": "G-GERUND",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "is"
+          },
+          {
+            "id": "t2",
+            "text": "Swimming"
+          },
+          {
+            "id": "t3",
+            "text": "favourite"
+          },
+          {
+            "id": "t4",
+            "text": "my"
+          },
+          {
+            "id": "t5",
+            "text": "sport"
+          },
+          {
+            "id": "t6",
+            "text": "Swim"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t1",
+            "t4",
+            "t3",
+            "t5"
+          ]
+        ],
+        "zh": "游泳是我最喜欢的运动。"
+      },
+      "explanation": "动名词作主语用 Swimming；Swim 是干扰项。",
+      "tags": [
+        "error_kind:gerund",
+        "subject_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-15",
+      "point_id": "G-GERUND",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "listening"
+          },
+          {
+            "id": "t2",
+            "text": "enjoy"
+          },
+          {
+            "id": "t3",
+            "text": "I"
+          },
+          {
+            "id": "t4",
+            "text": "music"
+          },
+          {
+            "id": "t5",
+            "text": "to"
+          },
+          {
+            "id": "t6",
+            "text": "to listen"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t2",
+            "t1",
+            "t5",
+            "t4"
+          ]
+        ],
+        "zh": "我喜欢听音乐。"
+      },
+      "explanation": "enjoy doing；to listen 是干扰项。",
+      "tags": [
+        "error_kind:gerund",
+        "object_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-16",
+      "point_id": "G-GERUND",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "good"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "She"
+          },
+          {
+            "id": "t4",
+            "text": "at"
+          },
+          {
+            "id": "t5",
+            "text": "singing"
+          },
+          {
+            "id": "t6",
+            "text": "sing"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t2",
+            "t1",
+            "t4",
+            "t5"
+          ]
+        ],
+        "zh": "她擅长唱歌。"
+      },
+      "explanation": "at 后接动名词 singing；sing 是干扰项。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-17",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "Would you mind {{b1}} the door?",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "closing",
+            "cue": "close"
+          }
+        ]
+      },
+      "explanation": "mind doing sth，用动名词 closing。",
+      "tags": [
+        "error_kind:gerund",
+        "verb_only_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-18",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "I can't help {{b1}} when I see the photo.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "laughing",
+            "cue": "laugh"
+          }
+        ]
+      },
+      "explanation": "can't help doing sth 表示忍不住做某事。",
+      "tags": [
+        "error_kind:gerund",
+        "fixed_pattern"
+      ]
+    },
+    {
+      "id": "IT-GER-19",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "It's no use {{b1}} with him.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "arguing",
+            "cue": "argue"
+          }
+        ]
+      },
+      "explanation": "It's no use doing sth，用动名词作真正主语。",
+      "tags": [
+        "error_kind:gerund",
+        "subject_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-20",
+      "point_id": "G-GERUND",
+      "type": "fill_blank",
+      "difficulty": 4,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "I'm used to {{b1}} up early.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "getting",
+            "cue": "get"
+          }
+        ]
+      },
+      "explanation": "be used to 里的 to 是介词，后接动名词 getting。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_to"
+      ]
+    },
+    {
+      "id": "IT-GER-21",
+      "point_id": "G-GERUND",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用动名词改写句子，句意不变。",
+      "payload": {
+        "source": "He remembers that he locked the door.",
+        "instruction": "用动名词改写",
+        "answers": [
+          "He remembers locking the door."
+        ]
+      },
+      "explanation": "remember + that 从句 可改写为 remember doing，表示记得做过。",
+      "tags": [
+        "error_kind:gerund",
+        "meaning_shift"
+      ]
+    },
+    {
+      "id": "IT-GER-22",
+      "point_id": "G-GERUND",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "用动名词改写句子，句意不变。",
+      "payload": {
+        "source": "To get up early is good for you.",
+        "instruction": "用动名词作主语改写",
+        "answers": [
+          "Getting up early is good for you."
+        ]
+      },
+      "explanation": "不定式作主语可换成动名词作主语，谓语仍用单数 is。",
+      "tags": [
+        "error_kind:gerund",
+        "subject_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-23",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Remember ___ the door when you leave.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to lock"
+          },
+          {
+            "id": "b",
+            "text": "locking"
+          },
+          {
+            "id": "c",
+            "text": "locked"
+          },
+          {
+            "id": "d",
+            "text": "lock"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "remember to do 表示“记得去做”，动作还没发生。",
+      "tags": [
+        "error_kind:gerund",
+        "meaning_shift"
+      ]
+    },
+    {
+      "id": "IT-GER-24",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "I remember ___ the door, so it's safe now.",
+        "options": [
+          {
+            "id": "a",
+            "text": "to lock"
+          },
+          {
+            "id": "b",
+            "text": "locking"
+          },
+          {
+            "id": "c",
+            "text": "locked"
+          },
+          {
+            "id": "d",
+            "text": "lock"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "remember doing 表示“记得做过”，动作已发生。",
+      "tags": [
+        "error_kind:gerund",
+        "meaning_shift"
+      ]
+    },
+    {
+      "id": "IT-GER-25",
+      "point_id": "G-GERUND",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He stopped ___ a rest because he was tired.",
+        "options": [
+          {
+            "id": "a",
+            "text": "having"
+          },
+          {
+            "id": "b",
+            "text": "to have"
+          },
+          {
+            "id": "c",
+            "text": "had"
+          },
+          {
+            "id": "d",
+            "text": "have"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "stop to do 表示停下来去做另一件事；stop doing 才是停止做某事。",
+      "tags": [
+        "error_kind:gerund",
+        "meaning_shift"
+      ]
+    },
+    {
+      "id": "IT-GER-26",
+      "point_id": "G-GERUND",
+      "type": "error_fix",
+      "difficulty": 5,
+      "stem": "句中有一处动词形式错误，改正它。",
+      "payload": {
+        "sentence": "I'm used to get up early.",
+        "error_span": [
+          12,
+          15
+        ],
+        "correct": "getting"
+      },
+      "explanation": "be used to 的 to 是介词，后接动名词 getting。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_to"
+      ]
+    },
+    {
+      "id": "IT-GER-27",
+      "point_id": "G-GERUND",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文，注意动名词。",
+      "payload": {
+        "zh": "我喜欢听音乐。",
+        "answers": [
+          "I enjoy listening to music."
+        ],
+        "required_tokens": [
+          "listening"
+        ],
+        "forbid_tokens": [
+          "to listen"
+        ]
+      },
+      "explanation": "enjoy 后接动名词 listening。",
+      "tags": [
+        "error_kind:gerund",
+        "object_gerund"
+      ]
+    },
+    {
+      "id": "IT-GER-28",
+      "point_id": "G-GERUND",
+      "type": "translate",
+      "difficulty": 3,
+      "stem": "翻译成英文，注意介词后的形式。",
+      "payload": {
+        "zh": "谢谢你帮我。",
+        "answers": [
+          "Thank you for helping me."
+        ],
+        "required_tokens": [
+          "helping"
+        ],
+        "forbid_tokens": [
+          "to help"
+        ]
+      },
+      "explanation": "thank you for doing sth，for 后接动名词。",
+      "tags": [
+        "error_kind:gerund",
+        "preposition_gerund"
+      ]
+    }
+  ]
+}

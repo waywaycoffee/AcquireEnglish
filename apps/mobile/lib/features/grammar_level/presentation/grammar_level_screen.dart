@@ -1,0 +1,932 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../grammar/presentation/grammar_theme.dart';
+import '../data/grammar_level_api.dart';
+import '../data/grammar_level_models.dart';
+import 'widgets/agreement_hint.dart';
+import 'widgets/star_row.dart';
+
+/// `/grammar/level/:id` — 单关作答。
+/// 讲解关直接翻卡；其余关一题一屏，交卷后由服务端算星，前端只负责呈现。
+class GrammarLevelScreen extends ConsumerStatefulWidget {
+  const GrammarLevelScreen({super.key, required this.levelId});
+
+  final String levelId;
+
+  @override
+  ConsumerState<GrammarLevelScreen> createState() => _GrammarLevelScreenState();
+}
+
+class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
+  int _index = 0;
+  final Map<String, dynamic> _answers = <String, dynamic>{};
+  bool _busy = false;
+  SubmitResult? _result;
+  final DateTime _startedAt = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
+    final AsyncValue<GrammarLevelDetail> detail =
+        ref.watch(grammarLevelProvider(widget.levelId));
+    return Scaffold(
+      backgroundColor: GrammarTheme.bg,
+      appBar: AppBar(
+        backgroundColor: GrammarTheme.bg,
+        foregroundColor: GrammarTheme.textPrimary,
+        title: Text(detail.value?.pointTitle ?? '语法关卡',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      ),
+      body: detail.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (Object e, StackTrace _) => Center(
+          child: Text('$e',
+              style: const TextStyle(color: GrammarTheme.textSecondary)),
+        ),
+        data: (GrammarLevelDetail d) {
+          if (_result != null) return _ResultView(
+            result: _result!,
+            onRetry: () => setState(() {
+              _result = null;
+              _index = 0;
+              _answers.clear();
+            }),
+            onNext: d.nextLevelId == null
+                ? null
+                : () {
+                    context.pushReplacement('/grammar/level/${d.nextLevelId}');
+                    ref.invalidate(grammarPathProvider);
+                  },
+          );
+          if (d.isTeach) {
+            return _TeachView(
+              detail: d,
+              onDone: () async {
+                setState(() => _busy = true);
+                try {
+                  await ref.read(grammarLevelApiProvider).markViewed(d.levelId);
+                  ref.invalidate(grammarPathProvider);
+                  ref.invalidate(grammarLevelProvider(d.levelId));
+                  if (context.mounted) context.pop();
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text('提交失败：$e')));
+                  }
+                } finally {
+                  if (mounted) setState(() => _busy = false);
+                }
+              },
+            );
+          }
+          if (d.items.isEmpty) {
+            return const Center(
+              child: Text('这一关还在填题，先去练已上线的关卡',
+                  style: TextStyle(color: GrammarTheme.textSecondary)),
+            );
+          }
+          return _quizView(d);
+        },
+      ),
+    );
+  }
+
+  Widget _quizView(GrammarLevelDetail d) {
+    final GrammarItem item = d.items[_index];
+    final bool last = _index == d.items.length - 1;
+    final bool answered = _hasAnswer(item);
+
+    return Column(
+      children: <Widget>[
+        LinearProgressIndicator(
+          value: (_index + 1) / d.items.length,
+          backgroundColor: GrammarTheme.border,
+          valueColor: const AlwaysStoppedAnimation<Color>(GrammarTheme.lime),
+          minHeight: 3,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+          child: Row(
+            children: <Widget>[
+              Text('${_index + 1} / ${d.items.length}',
+                  style: const TextStyle(
+                      color: GrammarTheme.textMuted, fontSize: 12)),
+              const Spacer(),
+              const Text('交卷后定星',
+                  style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+            ],
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            child: _ItemBody(
+              item: item,
+              answer: _answers[item.id],
+              onChanged: (dynamic value) => setState(() => _answers[item.id] = value),
+            ),
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+            child: SizedBox(
+              height: 50,
+              width: double.infinity,
+              child: FilledButton(
+                style: GrammarTheme.primaryButton,
+                onPressed: (!answered || _busy) ? null : () => last ? _submit(d) : setState(() => _index++),
+                child: _busy
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : Text(last ? '交卷' : '下一题'),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  bool _hasAnswer(GrammarItem item) {
+    final dynamic a = _answers[item.id];
+    switch (item.type) {
+      case 'sentence_build':
+        return a is List && a.isNotEmpty;
+      case 'fill_blank':
+        if (a is! Map) return false;
+        return item.blanks.every((Map<String, dynamic> b) =>
+            ((a[b['id']] as String?) ?? '').trim().isNotEmpty);
+      case 'error_fix':
+        if (a is! Map) return false;
+        return ((a['replacement'] as String?) ?? '').trim().isNotEmpty &&
+            a['span'] is List;
+      default:
+        return a is String ? a.trim().isNotEmpty : a != null;
+    }
+  }
+
+  Future<void> _submit(GrammarLevelDetail d) async {
+    setState(() => _busy = true);
+    try {
+      final SubmitResult r = await ref.read(grammarLevelApiProvider).submit(
+            d.levelId,
+            _answers,
+            durationS: DateTime.now().difference(_startedAt).inSeconds,
+          );
+      ref.invalidate(grammarPathProvider);
+      ref.invalidate(grammarLevelProvider(d.levelId));
+      if (mounted) setState(() => _result = r);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('交卷失败：$e')));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+}
+
+// ---------------- 讲解 ----------------
+
+class _TeachView extends StatelessWidget {
+  const _TeachView({required this.detail, required this.onDone});
+
+  final GrammarLevelDetail detail;
+  final Future<void> Function() onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(18),
+            children: <Widget>[
+              for (final TeachCard card in detail.teachCards)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 14),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: GrammarTheme.card,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: GrammarTheme.border),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(card.title,
+                          style: const TextStyle(
+                              color: GrammarTheme.textPrimary,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 10),
+                      Text(card.bodyMd,
+                          style: const TextStyle(
+                              color: GrammarTheme.textSecondary,
+                              fontSize: 14,
+                              height: 1.5)),
+                      const SizedBox(height: 12),
+                      for (final ({String en, String zh}) ex in card.examples)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: RichText(
+                            text: TextSpan(
+                              style: const TextStyle(
+                                  color: GrammarTheme.textPrimary,
+                                  fontSize: 13,
+                                  height: 1.4),
+                              children: <InlineSpan>[
+                                TextSpan(text: ex.en),
+                                TextSpan(
+                                    text: '  ${ex.zh}',
+                                    style: const TextStyle(
+                                        color: GrammarTheme.textMuted,
+                                        fontSize: 12)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      if (card.pitfall != null && card.pitfall!.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0x22FFC53D),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              const Icon(Icons.warning_amber_rounded,
+                                  size: 16, color: Color(0xFFFFC53D)),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(card.pitfall!,
+                                    style: const TextStyle(
+                                        color: Color(0xFFFFD77A),
+                                        fontSize: 12,
+                                        height: 1.4)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+            child: SizedBox(
+              height: 50,
+              child: FilledButton(
+                style: GrammarTheme.primaryButton,
+                onPressed: onDone,
+                child: const Text('学会了，去练习'),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------- 六种题型 ----------------
+
+class _ItemBody extends StatelessWidget {
+  const _ItemBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(item.stem,
+            style: const TextStyle(
+                color: GrammarTheme.textPrimary,
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                height: 1.4)),
+        const SizedBox(height: 18),
+        switch (item.type) {
+          'choice' => _ChoiceBody(item: item, answer: answer, onChanged: onChanged),
+          'fill_blank' => _FillBlankBody(item: item, answer: answer, onChanged: onChanged),
+          'sentence_build' => _SentenceBuildBody(item: item, answer: answer, onChanged: onChanged),
+          'error_fix' => _ErrorFixBody(item: item, answer: answer, onChanged: onChanged),
+          'transform' => _TransformBody(item: item, answer: answer, onChanged: onChanged),
+          _ => _TranslateBody(item: item, answer: answer, onChanged: onChanged),
+        },
+      ],
+    );
+  }
+}
+
+class _ChoiceBody extends StatelessWidget {
+  const _ChoiceBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? picked = answer is String ? answer as String : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if ((item.payload['sentence'] as String?) != null)
+          Container(
+            padding: const EdgeInsets.all(14),
+            margin: const EdgeInsets.only(bottom: 14),
+            decoration: BoxDecoration(
+              color: GrammarTheme.card,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(item.payload['sentence'] as String,
+                style: const TextStyle(
+                    color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5)),
+          ),
+        for (final Map<String, dynamic> opt in item.options)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => onChanged(opt['id'] as String),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                decoration: BoxDecoration(
+                  color: picked == opt['id']
+                      ? const Color(0x228CFF00)
+                      : GrammarTheme.card,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: picked == opt['id']
+                        ? GrammarTheme.lime
+                        : GrammarTheme.border,
+                  ),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Text(opt['id'] as String,
+                        style: const TextStyle(
+                            color: GrammarTheme.textMuted,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(opt['text'] as String,
+                          style: const TextStyle(
+                              color: GrammarTheme.textPrimary, fontSize: 15)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _FillBlankBody extends StatefulWidget {
+  const _FillBlankBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  State<_FillBlankBody> createState() => _FillBlankBodyState();
+}
+
+class _FillBlankBodyState extends State<_FillBlankBody> {
+  late final Map<String, TextEditingController> _controllers = <String, TextEditingController>{
+    for (final Map<String, dynamic> b in widget.item.blanks)
+      b['id'] as String: TextEditingController(
+        text: ((widget.answer as Map?)?[b['id']] as String?) ?? '',
+      ),
+  };
+
+  @override
+  void dispose() {
+    for (final TextEditingController c in _controllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _emit() {
+    widget.onChanged(<String, String>{
+      for (final MapEntry<String, TextEditingController> e in _controllers.entries)
+        e.key: e.value.text,
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String template = (widget.item.payload['template'] as String?) ?? '';
+    final List<String> parts = template.split(RegExp(r'{{[^}]+}}'));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            for (int i = 0; i < parts.length; i++) ...<Widget>[
+              Text(parts[i],
+                  style: const TextStyle(
+                      color: GrammarTheme.textPrimary, fontSize: 16, height: 1.6)),
+              if (i < widget.item.blanks.length)
+                _blankField(widget.item.blanks[i]),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text('提示按括号里的原形变形；否定、疑问注意助动词',
+            style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+      ],
+    );
+  }
+
+  Widget _blankField(Map<String, dynamic> blank) {
+    final String cue = (blank['cue'] as String?) ?? '';
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          SizedBox(
+            width: 120,
+            child: TextField(
+              controller: _controllers[blank['id']],
+              onChanged: (_) => _emit(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: GrammarTheme.lime, fontSize: 15),
+              decoration: InputDecoration(
+                isDense: true,
+                hintText: cue.isEmpty ? '填空' : cue,
+                hintStyle: const TextStyle(
+                    color: GrammarTheme.textMuted, fontSize: 12),
+                enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: GrammarTheme.limeMuted)),
+                focusedBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: GrammarTheme.lime, width: 2)),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 整句构建：点词块入句，点已选词块撤回。交互照 earthworm 的"词块池 → 答题区"，
+/// 但没有搬它的代码，只用这套动作逻辑。
+class _SentenceBuildBody extends StatelessWidget {
+  const _SentenceBuildBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<String> chosen = answer is List ? (answer as List).cast<String>() : <String>[];
+    final String? zh = item.payload['zh'] as String?;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (zh != null)
+          Text(zh,
+              style: const TextStyle(color: GrammarTheme.textSecondary, fontSize: 13)),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 72),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: const Color(0xFF15181E),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: GrammarTheme.border),
+          ),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              for (final String id in chosen)
+                _tokenChip(
+                  label: _textOf(id),
+                  filled: true,
+                  onTap: () => onChanged(chosen.where((String x) => x != id).toList()),
+                ),
+              if (chosen.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Text('点下面的词块按顺序拼句',
+                      style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12)),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: <Widget>[
+            for (final Map<String, dynamic> t in item.tokens)
+              if (!chosen.contains(t['id'] as String))
+                _tokenChip(
+                  label: t['text'] as String,
+                  filled: false,
+                  onTap: () => onChanged(<String>[...chosen, t['id'] as String]),
+                ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  String _textOf(String id) {
+    for (final Map<String, dynamic> t in item.tokens) {
+      if (t['id'] == id) return t['text'] as String;
+    }
+    return id;
+  }
+
+  Widget _tokenChip({
+    required String label,
+    required bool filled,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: filled ? const Color(0x228CFF00) : GrammarTheme.card,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: filled ? GrammarTheme.lime : GrammarTheme.border),
+        ),
+        child: Text(label,
+            style: TextStyle(
+              color: filled ? GrammarTheme.lime : GrammarTheme.textPrimary,
+              fontSize: 14,
+            )),
+      ),
+    );
+  }
+}
+
+class _TransformBody extends StatefulWidget {
+  const _TransformBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  State<_TransformBody> createState() => _TransformBodyState();
+}
+
+class _TransformBodyState extends State<_TransformBody> {
+  late final TextEditingController _c =
+      TextEditingController(text: (widget.answer as String?) ?? '');
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        _box((widget.item.payload['source'] as String?) ?? ''),
+        const SizedBox(height: 10),
+        Text((widget.item.payload['instruction'] as String?) ?? '',
+            style: const TextStyle(color: GrammarTheme.lime, fontSize: 13)),
+        const SizedBox(height: 14),
+        TextField(
+          controller: _c,
+          onChanged: (String v) => widget.onChanged(v),
+          maxLines: 3,
+          minLines: 2,
+          style: const TextStyle(color: GrammarTheme.textPrimary, fontSize: 15),
+          decoration: _inputDecoration('写出转换后的句子'),
+        ),
+        AgreementHint(text: _c.text),
+      ],
+    );
+  }
+}
+
+class _TranslateBody extends StatefulWidget {
+  const _TranslateBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  State<_TranslateBody> createState() => _TranslateBodyState();
+}
+
+class _TranslateBodyState extends State<_TranslateBody> {
+  late final TextEditingController _c =
+      TextEditingController(text: (widget.answer as String?) ?? '');
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        _box((widget.item.payload['zh'] as String?) ?? ''),
+        const SizedBox(height: 14),
+        TextField(
+          controller: _c,
+          onChanged: (String v) => widget.onChanged(v),
+          maxLines: 4,
+          minLines: 3,
+          style: const TextStyle(color: GrammarTheme.textPrimary, fontSize: 15),
+          decoration: _inputDecoration('用目标语法点译成英文'),
+        ),
+        AgreementHint(text: _c.text),
+      ],
+    );
+  }
+}
+
+class _ErrorFixBody extends StatefulWidget {
+  const _ErrorFixBody({required this.item, required this.answer, required this.onChanged});
+
+  final GrammarItem item;
+  final dynamic answer;
+  final ValueChanged<dynamic> onChanged;
+
+  @override
+  State<_ErrorFixBody> createState() => _ErrorFixBodyState();
+}
+
+class _ErrorFixBodyState extends State<_ErrorFixBody> {
+  late final List<({int start, int end, String word})> _words = () {
+    final String s = (widget.item.payload['sentence'] as String?) ?? '';
+    final List<({int start, int end, String word})> out = <({int start, int end, String word})>[];
+    for (final RegExpMatch m in RegExp(r"[A-Za-z']+|\S").allMatches(s)) {
+      out.add((start: m.start, end: m.end, word: m[0]!));
+    }
+    return out;
+  }();
+
+  int? _selStart;
+  int? _selEnd;
+  late final TextEditingController _c = TextEditingController(
+    text: ((widget.answer as Map?)?['replacement'] as String?) ?? '',
+  );
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _emit() {
+    if (_selStart == null || _selEnd == null) return;
+    widget.onChanged(<String, dynamic>{
+      'span': <int>[_selStart!, _selEnd!],
+      'replacement': _c.text,
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Wrap(
+          spacing: 4,
+          runSpacing: 6,
+          children: <Widget>[
+            for (final ({int start, int end, String word}) w in _words)
+              if (RegExp(r"[A-Za-z']").hasMatch(w.word))
+                InkWell(
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: () {
+                    setState(() {
+                      _selStart = w.start;
+                      _selEnd = w.end;
+                    });
+                    _emit();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: _selStart == w.start
+                          ? const Color(0x33FF6B6B)
+                          : Colors.transparent,
+                      border: Border.all(
+                        color: _selStart == w.start
+                            ? const Color(0xFFFF6B6B)
+                            : Colors.transparent,
+                      ),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(w.word,
+                        style: const TextStyle(
+                            color: GrammarTheme.textPrimary, fontSize: 15, height: 1.4)),
+                  ),
+                )
+              else
+                Text(w.word,
+                    style: const TextStyle(
+                        color: GrammarTheme.textPrimary, fontSize: 15, height: 1.4)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Text('先点出有错的那个词，再写正确形式',
+            style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _c,
+          onChanged: (_) => _emit(),
+          style: const TextStyle(color: GrammarTheme.lime, fontSize: 15),
+          decoration: _inputDecoration('正确形式'),
+        ),
+      ],
+    );
+  }
+}
+
+BoxDecoration _cardDecoration() => BoxDecoration(
+      color: GrammarTheme.card,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: GrammarTheme.border),
+    );
+
+Widget _box(String text) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(),
+      child: Text(text,
+          style: const TextStyle(
+              color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5)),
+    );
+
+InputDecoration _inputDecoration(String hint) => InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: GrammarTheme.textMuted, fontSize: 13),
+      filled: true,
+      fillColor: GrammarTheme.card,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: GrammarTheme.border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: GrammarTheme.lime),
+      ),
+    );
+
+// ---------------- 结果 ----------------
+
+class _ResultView extends StatelessWidget {
+  const _ResultView({
+    required this.result,
+    required this.onRetry,
+    this.onNext,
+  });
+
+  final SubmitResult result;
+  final VoidCallback onRetry;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
+      children: <Widget>[
+        Center(
+          child: Column(
+            children: <Widget>[
+              StarRow(stars: result.stars, size: 40, max: 3),
+              const SizedBox(height: 10),
+              Text(
+                result.stars >= 3
+                    ? '三星，零错零提示'
+                    : (result.passed ? '过关，还能再稳一点' : '没过，再看一遍讲解'),
+                style: const TextStyle(
+                    color: GrammarTheme.textPrimary,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '正确率 ${(result.accuracy * 100).round()}% · 错 ${result.wrong}/${result.total} 题 · 最好成绩 ${result.bestStars} 星',
+                style: const TextStyle(color: GrammarTheme.textSecondary, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        for (final SubmitFeedback f in result.feedback)
+          Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: GrammarTheme.card,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: f.correct ? const Color(0x338CFF00) : const Color(0x33FF6B6B),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      f.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                      size: 16,
+                      color: f.correct ? GrammarTheme.lime : const Color(0xFFFF6B6B),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        f.correct ? '答对' : (f.reason.isEmpty ? '答错' : f.reason),
+                        style: TextStyle(
+                          color: f.correct ? GrammarTheme.lime : const Color(0xFFFF9B9B),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (!f.correct && f.answer.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text('正确答案：${f.answer}',
+                      style: const TextStyle(
+                          color: GrammarTheme.textPrimary, fontSize: 13)),
+                ],
+                if (f.explanation.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 6),
+                  Text(f.explanation,
+                      style: const TextStyle(
+                          color: GrammarTheme.textSecondary,
+                          fontSize: 12,
+                          height: 1.45)),
+                ],
+              ],
+            ),
+          ),
+        const SizedBox(height: 8),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: OutlinedButton(
+                onPressed: onRetry,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: GrammarTheme.textPrimary,
+                  side: const BorderSide(color: GrammarTheme.border),
+                  minimumSize: const Size(0, 48),
+                ),
+                child: const Text('再来一次'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton(
+                style: GrammarTheme.primaryButton,
+                onPressed: onNext ?? () => context.pop(),
+                child: Text(onNext == null ? '返回路径' : '下一关'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

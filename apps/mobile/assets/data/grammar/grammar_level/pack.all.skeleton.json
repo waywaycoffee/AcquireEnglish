@@ -1,0 +1,1394 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-SKELETON",
+    "title": "初高中语法闯关骨架（自动生成，题位待填）",
+    "edition": "1.0.0",
+    "author": "build_pack.py",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-ALL",
+      "title": "语法总览（骨架）",
+      "order": 1,
+      "point_ids": [
+        "G-BASIC-SENTENCE-COMPLEMENT",
+        "G-NOUN-PHRASE-ARTICLE",
+        "G-INFINITIVE",
+        "G-GERUND",
+        "G-PARTICIPLE",
+        "G-ADJECTIVE",
+        "G-ADVERB",
+        "G-MOOD",
+        "G-PREPOSITION",
+        "G-SUBJECT-VERB-AGREEMENT",
+        "G-NOUN-CLAUSE",
+        "G-ADVERBIAL-CLAUSE",
+        "G-RELATIVE-CLAUSE",
+        "G-COORDINATE-CLAUSE",
+        "G-CLAUSE-REDUCTION-GENERAL",
+        "G-ADJECTIVE-CLAUSE-REDUCTION",
+        "G-NOUN-CLAUSE-REDUCTION",
+        "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+        "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+        "G-CLAUSE-REDUCTION-PRACTICE",
+        "G-INVERSION"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "code": "BASIC-SENTENCE-COMPLEMENT",
+      "legacy_id": "grammar-basic-sentence-complement",
+      "source_ref": "chapter-01",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "基本句型及补语",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "syntax",
+      "summary": "英语五大基本句型，理解主语、谓语、宾语、补语成分，是所有句子的基础",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "英语五大基本句型，理解主语、谓语、宾语、补语成分，是所有句子的基础",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-BASIC-SENTENCE-COMPLEMENT-1",
+        "L-BASIC-SENTENCE-COMPLEMENT-2",
+        "L-BASIC-SENTENCE-COMPLEMENT-3",
+        "L-BASIC-SENTENCE-COMPLEMENT-4"
+      ]
+    },
+    {
+      "id": "G-NOUN-PHRASE-ARTICLE",
+      "code": "NOUN-PHRASE-ARTICLE",
+      "legacy_id": "grammar-noun-phrase-article",
+      "source_ref": "chapter-02",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "名词词组与冠词",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "morphology",
+      "summary": "名词词组构成；可数/不可数名词；a/an/the、零冠词用法",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "名词词组构成；可数/不可数名词；a/an/the、零冠词用法",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-NOUN-PHRASE-ARTICLE-1",
+        "L-NOUN-PHRASE-ARTICLE-2",
+        "L-NOUN-PHRASE-ARTICLE-3",
+        "L-NOUN-PHRASE-ARTICLE-4"
+      ]
+    },
+    {
+      "id": "G-INFINITIVE",
+      "code": "INFINITIVE",
+      "legacy_id": "grammar-infinitive",
+      "source_ref": "chapter-04",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "不定词短语（不定式）",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "to do 不定式，可充当主语、宾语、定语、状语、补语",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "to do 不定式，可充当主语、宾语、定语、状语、补语",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-INFINITIVE-1",
+        "L-INFINITIVE-2",
+        "L-INFINITIVE-3",
+        "L-INFINITIVE-4"
+      ]
+    },
+    {
+      "id": "G-GERUND",
+      "code": "GERUND",
+      "legacy_id": "grammar-gerund",
+      "source_ref": "chapter-05",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "动名词",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "doing 动名词，具名词属性，作主语、宾语；需区分不定式与动名词",
+      "prerequisites": [
+        "G-INFINITIVE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "doing 动名词，具名词属性，作主语、宾语；需区分不定式与动名词",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-GERUND-1",
+        "L-GERUND-2",
+        "L-GERUND-3",
+        "L-GERUND-4"
+      ]
+    },
+    {
+      "id": "G-PARTICIPLE",
+      "code": "PARTICIPLE",
+      "legacy_id": "grammar-participle",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "分词",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "现在分词 doing、过去分词 done，具形容词副词属性，作定语、状语、补语",
+      "prerequisites": [
+        "G-GERUND"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "现在分词 doing、过去分词 done，具形容词副词属性，作定语、状语、补语",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-PARTICIPLE-1",
+        "L-PARTICIPLE-2",
+        "L-PARTICIPLE-3",
+        "L-PARTICIPLE-4"
+      ]
+    },
+    {
+      "id": "G-ADJECTIVE",
+      "code": "ADJECTIVE",
+      "legacy_id": "grammar-adjective",
+      "source_ref": "chapter-07",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "形容词",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "comparison",
+      "summary": "形容词修饰名词；原级、比较级、最高级，以及多个形容词的排序规则",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "形容词修饰名词；原级、比较级、最高级，以及多个形容词的排序规则",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADJECTIVE-1",
+        "L-ADJECTIVE-2",
+        "L-ADJECTIVE-3",
+        "L-ADJECTIVE-4"
+      ]
+    },
+    {
+      "id": "G-ADVERB",
+      "code": "ADVERB",
+      "legacy_id": "grammar-adverb",
+      "source_ref": "chapter-08",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "副词",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "comparison",
+      "summary": "副词修饰动词、形容词、其他副词；副词位置与比较等级变化",
+      "prerequisites": [
+        "G-ADJECTIVE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "副词修饰动词、形容词、其他副词；副词位置与比较等级变化",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADVERB-1",
+        "L-ADVERB-2",
+        "L-ADVERB-3",
+        "L-ADVERB-4"
+      ]
+    },
+    {
+      "id": "G-MOOD",
+      "code": "MOOD",
+      "legacy_id": "grammar-mood",
+      "source_ref": "chapter-09",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "语气（情态与虚拟基础）",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "modal",
+      "summary": "陈述语气、祈使语气、虚拟语气；情态动词 can/may/must/should 等",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "陈述语气、祈使语气、虚拟语气；情态动词 can/may/must/should 等",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-MOOD-1",
+        "L-MOOD-2",
+        "L-MOOD-3",
+        "L-MOOD-4"
+      ]
+    },
+    {
+      "id": "G-PREPOSITION",
+      "code": "PREPOSITION",
+      "legacy_id": "grammar-preposition",
+      "source_ref": "chapter-10",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "介系词（介词）",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "preposition",
+      "summary": "介词后接名词构成介词短语；时间、地点、方式介词的固定搭配",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "介词后接名词构成介词短语；时间、地点、方式介词的固定搭配",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-PREPOSITION-1",
+        "L-PREPOSITION-2",
+        "L-PREPOSITION-3",
+        "L-PREPOSITION-4"
+      ]
+    },
+    {
+      "id": "G-SUBJECT-VERB-AGREEMENT",
+      "code": "SUBJECT-VERB-AGREEMENT",
+      "legacy_id": "grammar-subject-verb-agreement",
+      "source_ref": "chapter-11",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "主语动词一致性（主谓一致）",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "special",
+      "summary": "谓语动词单复数跟随主语；就近原则、就远原则、集合名词规则",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT",
+        "G-NOUN-PHRASE-ARTICLE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "谓语动词单复数跟随主语；就近原则、就远原则、集合名词规则",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-SUBJECT-VERB-AGREEMENT-1",
+        "L-SUBJECT-VERB-AGREEMENT-2",
+        "L-SUBJECT-VERB-AGREEMENT-3",
+        "L-SUBJECT-VERB-AGREEMENT-4"
+      ]
+    },
+    {
+      "id": "G-NOUN-CLAUSE",
+      "code": "NOUN-CLAUSE",
+      "legacy_id": "grammar-noun-clause",
+      "source_ref": "chapter-12",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "名词从句",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "clause",
+      "summary": "从句充当名词成分：主语从句、宾语从句、表语从句、同位语从句",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "从句充当名词成分：主语从句、宾语从句、表语从句、同位语从句",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-NOUN-CLAUSE-1",
+        "L-NOUN-CLAUSE-2",
+        "L-NOUN-CLAUSE-3",
+        "L-NOUN-CLAUSE-4"
+      ]
+    },
+    {
+      "id": "G-ADVERBIAL-CLAUSE",
+      "code": "ADVERBIAL-CLAUSE",
+      "legacy_id": "grammar-adverbial-clause",
+      "source_ref": "chapter-13",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "副词从句（状语从句）",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "clause",
+      "summary": "时间、条件、原因、让步、结果、目的状语从句；主将从现",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "时间、条件、原因、让步、结果、目的状语从句；主将从现",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADVERBIAL-CLAUSE-1",
+        "L-ADVERBIAL-CLAUSE-2",
+        "L-ADVERBIAL-CLAUSE-3",
+        "L-ADVERBIAL-CLAUSE-4"
+      ]
+    },
+    {
+      "id": "G-RELATIVE-CLAUSE",
+      "code": "RELATIVE-CLAUSE",
+      "legacy_id": "grammar-relative-clause",
+      "source_ref": "chapter-14",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "关系从句（定语从句）",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "clause",
+      "summary": "修饰名词的形容词性从句；关系代词 that/which/who/whose、关系副词 when/where/why",
+      "prerequisites": [
+        "G-ADVERBIAL-CLAUSE",
+        "G-NOUN-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "修饰名词的形容词性从句；关系代词 that/which/who/whose、关系副词 when/where/why",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-RELATIVE-CLAUSE-1",
+        "L-RELATIVE-CLAUSE-2",
+        "L-RELATIVE-CLAUSE-3",
+        "L-RELATIVE-CLAUSE-4"
+      ]
+    },
+    {
+      "id": "G-COORDINATE-CLAUSE",
+      "code": "COORDINATE-CLAUSE",
+      "legacy_id": "grammar-coordinate-clause",
+      "source_ref": "chapter-15",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "对等连接词与对等从句（并列句）",
+      "stage": "junior",
+      "cefr": "A2",
+      "category": "syntax",
+      "summary": "and/but/or/so 等对等连词连接独立简单句，构成并列句",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "and/but/or/so 等对等连词连接独立简单句，构成并列句",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-COORDINATE-CLAUSE-1",
+        "L-COORDINATE-CLAUSE-2",
+        "L-COORDINATE-CLAUSE-3",
+        "L-COORDINATE-CLAUSE-4"
+      ]
+    },
+    {
+      "id": "G-CLAUSE-REDUCTION-GENERAL",
+      "code": "CLAUSE-REDUCTION-GENERAL",
+      "legacy_id": "grammar-clause-reduction-general",
+      "source_ref": "chapter-16",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "从属从句简化的通则",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "clause",
+      "summary": "从句简化核心规则：主从主语一致、省略重复主语与 be 动词，转为非谓语形式",
+      "prerequisites": [
+        "G-RELATIVE-CLAUSE",
+        "G-NOUN-CLAUSE",
+        "G-ADVERBIAL-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "从句简化核心规则：主从主语一致、省略重复主语与 be 动词，转为非谓语形式",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-CLAUSE-REDUCTION-GENERAL-1",
+        "L-CLAUSE-REDUCTION-GENERAL-2",
+        "L-CLAUSE-REDUCTION-GENERAL-3",
+        "L-CLAUSE-REDUCTION-GENERAL-4"
+      ]
+    },
+    {
+      "id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "code": "ADJECTIVE-CLAUSE-REDUCTION",
+      "legacy_id": "grammar-adjective-clause-reduction",
+      "source_ref": "chapter-17",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "形容词从句简化（定语从句简化）",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "定语从句简化为分词短语、不定式短语，属高级写作句式",
+      "prerequisites": [
+        "G-CLAUSE-REDUCTION-GENERAL",
+        "G-RELATIVE-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "定语从句简化为分词短语、不定式短语，属高级写作句式",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADJECTIVE-CLAUSE-REDUCTION-1",
+        "L-ADJECTIVE-CLAUSE-REDUCTION-2",
+        "L-ADJECTIVE-CLAUSE-REDUCTION-3",
+        "L-ADJECTIVE-CLAUSE-REDUCTION-4"
+      ]
+    },
+    {
+      "id": "G-NOUN-CLAUSE-REDUCTION",
+      "code": "NOUN-CLAUSE-REDUCTION",
+      "legacy_id": "grammar-noun-clause-reduction",
+      "source_ref": "chapter-18",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "名词从句简化",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "主语、宾语名词从句简化为动名词短语、不定式短语",
+      "prerequisites": [
+        "G-CLAUSE-REDUCTION-GENERAL",
+        "G-NOUN-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "主语、宾语名词从句简化为动名词短语、不定式短语",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-NOUN-CLAUSE-REDUCTION-1",
+        "L-NOUN-CLAUSE-REDUCTION-2",
+        "L-NOUN-CLAUSE-REDUCTION-3",
+        "L-NOUN-CLAUSE-REDUCTION-4"
+      ]
+    },
+    {
+      "id": "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+      "code": "ADVERBIAL-CLAUSE-REDUCTION-1",
+      "legacy_id": "grammar-adverbial-clause-reduction-1",
+      "source_ref": "chapter-19",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "副词从句简化之一",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "时间、条件、原因状语从句的简化规则",
+      "prerequisites": [
+        "G-CLAUSE-REDUCTION-GENERAL",
+        "G-ADVERBIAL-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "时间、条件、原因状语从句的简化规则",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADVERBIAL-CLAUSE-REDUCTION-1-1",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-1-2",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-1-3",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-1-4"
+      ]
+    },
+    {
+      "id": "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+      "code": "ADVERBIAL-CLAUSE-REDUCTION-2",
+      "legacy_id": "grammar-adverbial-clause-reduction-2",
+      "source_ref": "chapter-20",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "副词从句简化之二",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "nonfinite",
+      "summary": "让步、比较、目的状语从句的简化，以及保留连词的场景",
+      "prerequisites": [
+        "G-ADVERBIAL-CLAUSE-REDUCTION-1"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "让步、比较、目的状语从句的简化，以及保留连词的场景",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-ADVERBIAL-CLAUSE-REDUCTION-2-1",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-2-2",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-2-3",
+        "L-ADVERBIAL-CLAUSE-REDUCTION-2-4"
+      ]
+    },
+    {
+      "id": "G-CLAUSE-REDUCTION-PRACTICE",
+      "code": "CLAUSE-REDUCTION-PRACTICE",
+      "legacy_id": "grammar-clause-reduction-practice",
+      "source_ref": "chapter-21",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "简化从句综合练习",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "clause",
+      "summary": "各类从句简化的综合辨析、改错与长难句拆解训练",
+      "prerequisites": [
+        "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+        "G-NOUN-CLAUSE-REDUCTION",
+        "G-ADJECTIVE-CLAUSE-REDUCTION"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "各类从句简化的综合辨析、改错与长难句拆解训练",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-CLAUSE-REDUCTION-PRACTICE-1",
+        "L-CLAUSE-REDUCTION-PRACTICE-2",
+        "L-CLAUSE-REDUCTION-PRACTICE-3",
+        "L-CLAUSE-REDUCTION-PRACTICE-4"
+      ]
+    },
+    {
+      "id": "G-INVERSION",
+      "code": "INVERSION",
+      "legacy_id": "grammar-inversion",
+      "source_ref": "chapter-22",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "倒装句",
+      "stage": "senior",
+      "cefr": "B1",
+      "category": "special",
+      "summary": "部分倒装与完全倒装；否定词前置、only+状语、so/such、比较级倒装等场景",
+      "prerequisites": [
+        "G-BASIC-SENTENCE-COMPLEMENT",
+        "G-ADVERBIAL-CLAUSE"
+      ],
+      "teach_cards": [
+        {
+          "title": "一句话说清",
+          "body_md": "部分倒装与完全倒装；否定词前置、only+状语、so/such、比较级倒装等场景",
+          "pitfall": "TODO：补中国学生典型错因（1–2 条）"
+        }
+      ],
+      "level_ids": [
+        "L-INVERSION-1",
+        "L-INVERSION-2",
+        "L-INVERSION-3",
+        "L-INVERSION-4"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-BASIC-SENTENCE-COMPLEMENT-1",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-BASIC-SENTENCE-COMPLEMENT-2",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-BASIC-SENTENCE-COMPLEMENT-3",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-BASIC-SENTENCE-COMPLEMENT-4",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-PHRASE-ARTICLE-1",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-PHRASE-ARTICLE-2",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-PHRASE-ARTICLE-3",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-PHRASE-ARTICLE-4",
+      "point_id": "G-NOUN-PHRASE-ARTICLE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-INFINITIVE-1",
+      "point_id": "G-INFINITIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-INFINITIVE-2",
+      "point_id": "G-INFINITIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-INFINITIVE-3",
+      "point_id": "G-INFINITIVE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-INFINITIVE-4",
+      "point_id": "G-INFINITIVE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-GERUND-1",
+      "point_id": "G-GERUND",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-GERUND-2",
+      "point_id": "G-GERUND",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-GERUND-3",
+      "point_id": "G-GERUND",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-GERUND-4",
+      "point_id": "G-GERUND",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-PARTICIPLE-1",
+      "point_id": "G-PARTICIPLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PARTICIPLE-2",
+      "point_id": "G-PARTICIPLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-PARTICIPLE-3",
+      "point_id": "G-PARTICIPLE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-PARTICIPLE-4",
+      "point_id": "G-PARTICIPLE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-1",
+      "point_id": "G-ADJECTIVE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-2",
+      "point_id": "G-ADJECTIVE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-3",
+      "point_id": "G-ADJECTIVE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-4",
+      "point_id": "G-ADJECTIVE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERB-1",
+      "point_id": "G-ADVERB",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERB-2",
+      "point_id": "G-ADVERB",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERB-3",
+      "point_id": "G-ADVERB",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERB-4",
+      "point_id": "G-ADVERB",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-MOOD-1",
+      "point_id": "G-MOOD",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-MOOD-2",
+      "point_id": "G-MOOD",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-MOOD-3",
+      "point_id": "G-MOOD",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-MOOD-4",
+      "point_id": "G-MOOD",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-PREPOSITION-1",
+      "point_id": "G-PREPOSITION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-PREPOSITION-2",
+      "point_id": "G-PREPOSITION",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-PREPOSITION-3",
+      "point_id": "G-PREPOSITION",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-PREPOSITION-4",
+      "point_id": "G-PREPOSITION",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-SUBJECT-VERB-AGREEMENT-1",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-SUBJECT-VERB-AGREEMENT-2",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-SUBJECT-VERB-AGREEMENT-3",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-SUBJECT-VERB-AGREEMENT-4",
+      "point_id": "G-SUBJECT-VERB-AGREEMENT",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-1",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-2",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-3",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-4",
+      "point_id": "G-NOUN-CLAUSE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-1",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-2",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-3",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-4",
+      "point_id": "G-ADVERBIAL-CLAUSE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-RELATIVE-CLAUSE-1",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-RELATIVE-CLAUSE-2",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-RELATIVE-CLAUSE-3",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-RELATIVE-CLAUSE-4",
+      "point_id": "G-RELATIVE-CLAUSE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-COORDINATE-CLAUSE-1",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-COORDINATE-CLAUSE-2",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-COORDINATE-CLAUSE-3",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-COORDINATE-CLAUSE-4",
+      "point_id": "G-COORDINATE-CLAUSE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-GENERAL-1",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-GENERAL-2",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-GENERAL-3",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-GENERAL-4",
+      "point_id": "G-CLAUSE-REDUCTION-GENERAL",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-CLAUSE-REDUCTION-1",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-CLAUSE-REDUCTION-2",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-CLAUSE-REDUCTION-3",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADJECTIVE-CLAUSE-REDUCTION-4",
+      "point_id": "G-ADJECTIVE-CLAUSE-REDUCTION",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-REDUCTION-1",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-REDUCTION-2",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-REDUCTION-3",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-NOUN-CLAUSE-REDUCTION-4",
+      "point_id": "G-NOUN-CLAUSE-REDUCTION",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-1-1",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-1-2",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-1-3",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-1-4",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-1",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-2-1",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-2-2",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-2-3",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-ADVERBIAL-CLAUSE-REDUCTION-2-4",
+      "point_id": "G-ADVERBIAL-CLAUSE-REDUCTION-2",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-PRACTICE-1",
+      "point_id": "G-CLAUSE-REDUCTION-PRACTICE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-PRACTICE-2",
+      "point_id": "G-CLAUSE-REDUCTION-PRACTICE",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-PRACTICE-3",
+      "point_id": "G-CLAUSE-REDUCTION-PRACTICE",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-CLAUSE-REDUCTION-PRACTICE-4",
+      "point_id": "G-CLAUSE-REDUCTION-PRACTICE",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    },
+    {
+      "id": "L-INVERSION-1",
+      "point_id": "G-INVERSION",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解",
+      "item_ids": []
+    },
+    {
+      "id": "L-INVERSION-2",
+      "point_id": "G-INVERSION",
+      "order": 2,
+      "kind": "drill",
+      "title": "基础识别",
+      "item_ids": []
+    },
+    {
+      "id": "L-INVERSION-3",
+      "point_id": "G-INVERSION",
+      "order": 3,
+      "kind": "apply",
+      "title": "变形与转换",
+      "item_ids": []
+    },
+    {
+      "id": "L-INVERSION-4",
+      "point_id": "G-INVERSION",
+      "order": 4,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": []
+    }
+  ],
+  "items": [
+    {
+      "id": "TODO-0001",
+      "point_id": "G-BASIC-SENTENCE-COMPLEMENT",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "示例题（填题时删除）",
+      "explanation": "占位，用于让骨架通过 schema 校验。",
+      "payload": {
+        "sentence": "This is a __ item.",
+        "options": [
+          {
+            "id": "A",
+            "text": "placeholder"
+          },
+          {
+            "id": "B",
+            "text": "real"
+          }
+        ],
+        "correct_option_ids": [
+          "B"
+        ]
+      }
+    }
+  ]
+}

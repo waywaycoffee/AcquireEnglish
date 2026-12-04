@@ -1,0 +1,1033 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-PARTICIPLE-LIVE",
+    "title": "分词（1 点 / 5 关 / 28 题）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-participle（chapter-06）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": {
+      "min_accuracy": 0.6,
+      "max_wrong": 3
+    },
+    "stars": {
+      "three": {
+        "max_wrong": 0,
+        "max_hints": 0
+      },
+      "two": {
+        "min_accuracy": 0.8
+      },
+      "one": {
+        "min_accuracy": 0.6
+      }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": {
+        "min_stars_each": 1,
+        "min_avg_stars": 2.0
+      },
+      "point": {
+        "require_prerequisites_mastered": true
+      }
+    },
+    "review": {
+      "wrong_item_intervals_days": [
+        1,
+        3,
+        7,
+        14
+      ],
+      "max_items_per_review_session": 10
+    }
+  },
+  "units": [
+    {
+      "id": "U-PARTICIPLE",
+      "title": "Unit 6 非谓语：分词",
+      "order": 6,
+      "point_ids": [
+        "G-PARTICIPLE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PARTICIPLE",
+      "code": "PARTICIPLE-DOING-DONE",
+      "title": "分词",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "九年级—高一",
+      "category": "nonfinite",
+      "summary": "doing / done 作定语、表语、宾补与状语，区分 -ing 与 -ed，掌握从句简化与 have sth done。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "分词就是动词变来的形容词",
+          "body_md": "一个动词有两种分词：\n\n- **现在分词 doing**：主动、进行（a **sleeping** baby 正在睡的婴儿）\n- **过去分词 done**：被动、完成（a **broken** window 被打破的窗）\n\n分词能站的位置和形容词一样：\n\n- **定语**：the **falling** leaves / a **used** car\n- **表语**：The news is **exciting**. / I am **excited**.\n- **宾补**：I found the door **locked**.\n- **状语**：**Seeing** the teacher, the boys ran away.",
+          "examples": [
+            {
+              "en": "Look at the sleeping baby.",
+              "zh": "看那个睡着的婴儿。"
+            },
+            {
+              "en": "I found the door locked.",
+              "zh": "我发现门锁着。"
+            },
+            {
+              "en": "Seeing the teacher, the boys ran away.",
+              "zh": "看见老师，男孩们跑开了。"
+            }
+          ],
+          "pitfall": "分词作定语放名词前（a broken cup），带宾语或状语时要放到名词后（the boy standing there）。"
+        },
+        {
+          "title": "-ing 还是 -ed：看谁“发出”这个感觉",
+          "body_md": "同一组词根，两个分词意思相反：\n\n| 形式 | 意思 | 常修饰 |\n|---|---|---|\n| interesting | 令人感兴趣的 | 物 / 事 |\n| interested | （人）感到有兴趣的 | 人 |\n| exciting / excited | 令人兴奋的 / 感到兴奋的 | 物 / 人 |\n| tiring / tired | 令人疲劳的 / 感到疲劳的 | 物 / 人 |\n\n一句话记法：**东西 -ing，人 -ed**；人也可以是 -ing，但那时是“这个人让别人有这种感觉”。\nThe film is **boring**. I am **bored**. 不能说 I am boring（那是我很无聊、让人乏味）。",
+          "examples": [
+            {
+              "en": "The film is boring.",
+              "zh": "这部电影很无聊。"
+            },
+            {
+              "en": "The students are bored.",
+              "zh": "学生们觉得无聊。"
+            },
+            {
+              "en": "He told us an exciting story.",
+              "zh": "他给我们讲了一个令人兴奋的故事。"
+            }
+          ],
+          "pitfall": "I am interesting 和 I am interested 意思完全不同，考试就考这一处。"
+        },
+        {
+          "title": "从句简化：who is / because he was 都能省成分词",
+          "body_md": "分词最常见的考点是“把从句压成分词短语”：\n\n- 定语从句：The man **who is standing** there → The man **standing** there\n- 原因状语：**Because he was tired**, he went to bed early → **Being tired**, he went to bed early\n- 被动一律用 done：The window **which was broken** → The window **broken**\n\n两个高频固定结构：\n\n- **have sth done**：I had my hair **cut**.（让某事被做）\n- **see/hear sb doing**：I saw him **crossing** the road.（看见正在做）\n  see/hear sb **do** 则是看见整个过程，别混。",
+          "examples": [
+            {
+              "en": "The man standing there is my uncle.",
+              "zh": "站在那里的那个人是我叔叔。"
+            },
+            {
+              "en": "I had my hair cut yesterday.",
+              "zh": "我昨天理了发。"
+            },
+            {
+              "en": "I saw him crossing the road.",
+              "zh": "我看见他正在过马路。"
+            }
+          ],
+          "pitfall": "简化时主语要一致：Seeing from the hill, the city looks beautiful 是错的（看的人不是城市），要写 Seen from the hill。"
+        }
+      ],
+      "level_ids": [
+        "L-PTP-1",
+        "L-PTP-2",
+        "L-PTP-3",
+        "L-PTP-4",
+        "L-PTP-5"
+      ],
+      "legacy_id": "grammar-participle",
+      "source_ref": "chapter-06",
+      "is_exam_key": true,
+      "status": "live"
+    }
+  ],
+  "levels": [
+    {
+      "id": "L-PTP-1",
+      "point_id": "G-PARTICIPLE",
+      "order": 1,
+      "kind": "teach",
+      "title": "规则讲解：分词两种形式、-ing/-ed、从句简化",
+      "item_ids": []
+    },
+    {
+      "id": "L-PTP-2",
+      "point_id": "G-PARTICIPLE",
+      "order": 2,
+      "kind": "drill",
+      "title": "-ing 与 -ed 的基本选择",
+      "item_ids": [
+        "IT-PTP-01",
+        "IT-PTP-02",
+        "IT-PTP-03",
+        "IT-PTP-04",
+        "IT-PTP-05",
+        "IT-PTP-06",
+        "IT-PTP-07",
+        "IT-PTP-08"
+      ]
+    },
+    {
+      "id": "L-PTP-3",
+      "point_id": "G-PARTICIPLE",
+      "order": 3,
+      "kind": "drill",
+      "title": "改错与拼句",
+      "item_ids": [
+        "IT-PTP-09",
+        "IT-PTP-10",
+        "IT-PTP-11",
+        "IT-PTP-12",
+        "IT-PTP-13",
+        "IT-PTP-14",
+        "IT-PTP-15",
+        "IT-PTP-16"
+      ]
+    },
+    {
+      "id": "L-PTP-4",
+      "point_id": "G-PARTICIPLE",
+      "order": 4,
+      "kind": "apply",
+      "title": "从句简化、宾补与 have sth done",
+      "item_ids": [
+        "IT-PTP-17",
+        "IT-PTP-18",
+        "IT-PTP-19",
+        "IT-PTP-20",
+        "IT-PTP-21",
+        "IT-PTP-22"
+      ]
+    },
+    {
+      "id": "L-PTP-5",
+      "point_id": "G-PARTICIPLE",
+      "order": 5,
+      "kind": "boss",
+      "title": "综合闯关",
+      "item_ids": [
+        "IT-PTP-23",
+        "IT-PTP-24",
+        "IT-PTP-25",
+        "IT-PTP-26",
+        "IT-PTP-27",
+        "IT-PTP-28"
+      ],
+      "unlock_requires": {
+        "level_ids": [
+          "L-PTP-2",
+          "L-PTP-3",
+          "L-PTP-4"
+        ],
+        "min_stars": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "IT-PTP-01",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The film was so ___ that I fell asleep.",
+        "options": [
+          {
+            "id": "a",
+            "text": "bored"
+          },
+          {
+            "id": "b",
+            "text": "boring"
+          },
+          {
+            "id": "c",
+            "text": "bore"
+          },
+          {
+            "id": "d",
+            "text": "bores"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "修饰物（电影）用 -ing：boring 令人无聊的。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-02",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 1,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The children were ___ about the trip.",
+        "options": [
+          {
+            "id": "a",
+            "text": "exciting"
+          },
+          {
+            "id": "b",
+            "text": "excited"
+          },
+          {
+            "id": "c",
+            "text": "excite"
+          },
+          {
+            "id": "d",
+            "text": "excitement"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "人感到兴奋用 -ed：be excited about sth。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-03",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "There is a {{b1}} window in the classroom.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "broken",
+            "cue": "break"
+          }
+        ]
+      },
+      "explanation": "窗户是被打破的，用过去分词 broken 作定语。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-04",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "Don't wake the {{b1}} baby.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "sleeping",
+            "cue": "sleep"
+          }
+        ]
+      },
+      "explanation": "婴儿自己在睡，是主动进行，用现在分词 sleeping。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-05",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 2,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The ___ girl ran away when she saw the dog.",
+        "options": [
+          {
+            "id": "a",
+            "text": "frightening"
+          },
+          {
+            "id": "b",
+            "text": "frightened"
+          },
+          {
+            "id": "c",
+            "text": "frighten"
+          },
+          {
+            "id": "d",
+            "text": "fright"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "女孩自己害怕，用 -ed：frightened。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-06",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 2,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "The {{b1}} students went to bed early.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "tired",
+            "cue": "tire"
+          }
+        ]
+      },
+      "explanation": "学生自己感到累，用过去分词 tired 作定语。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-07",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 3,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "Don't touch the ___ water.",
+        "options": [
+          {
+            "id": "a",
+            "text": "boiled"
+          },
+          {
+            "id": "b",
+            "text": "boiling"
+          },
+          {
+            "id": "c",
+            "text": "boil"
+          },
+          {
+            "id": "d",
+            "text": "boils"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "正在沸腾的水用 boiling water；boiled water 是烧开过的水（可能是凉的）。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-08",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "The {{b1}} leaves on the ground were swept away.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "fallen",
+            "cue": "fall"
+          }
+        ]
+      },
+      "explanation": "叶子已经落下，动作完成，用过去分词 fallen。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-09",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "I found the door locking.",
+        "error_span": [
+          17,
+          24
+        ],
+        "correct": "locked"
+      },
+      "explanation": "门是被锁上的，宾补要用过去分词 locked。",
+      "tags": [
+        "error_kind:participle",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-PTP-10",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 2,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The girl is very interesting in music.",
+        "error_span": [
+          17,
+          28
+        ],
+        "correct": "interested"
+      },
+      "explanation": "人“对……感兴趣”用 be interested in，不能用 -ing。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-11",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "She looked worrying about the exam.",
+        "error_span": [
+          11,
+          19
+        ],
+        "correct": "worried"
+      },
+      "explanation": "主语 she 自己担心，表语用 -ed：worried。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-12",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 3,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The window breaking by the boy was repaired.",
+        "error_span": [
+          11,
+          19
+        ],
+        "correct": "broken"
+      },
+      "explanation": "窗户是被打破的，被动含义用 broken 作后置定语。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-13",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "He had his hair cutting yesterday.",
+        "error_span": [
+          16,
+          23
+        ],
+        "correct": "cut"
+      },
+      "explanation": "have sth done 表示“让某事被做”，用过去分词 cut。",
+      "tags": [
+        "error_kind:participle",
+        "have_done"
+      ]
+    },
+    {
+      "id": "IT-PTP-14",
+      "point_id": "G-PARTICIPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "standing"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          },
+          {
+            "id": "t3",
+            "text": "The"
+          },
+          {
+            "id": "t4",
+            "text": "boy"
+          },
+          {
+            "id": "t5",
+            "text": "my"
+          },
+          {
+            "id": "t6",
+            "text": "brother"
+          },
+          {
+            "id": "t7",
+            "text": "stands"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t2",
+            "t5",
+            "t6"
+          ]
+        ],
+        "zh": "站在那里的那个男孩是我弟弟。"
+      },
+      "explanation": "分词短语 standing 作后置定语；stands 是干扰项。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-15",
+      "point_id": "G-PARTICIPLE",
+      "type": "sentence_build",
+      "difficulty": 3,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "singing"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "him"
+          },
+          {
+            "id": "t4",
+            "text": "heard"
+          },
+          {
+            "id": "t5",
+            "text": "room"
+          },
+          {
+            "id": "t6",
+            "text": "the"
+          },
+          {
+            "id": "t7",
+            "text": "in"
+          }
+        ],
+        "answers": [
+          [
+            "t2",
+            "t4",
+            "t3",
+            "t1",
+            "t7",
+            "t6",
+            "t5"
+          ]
+        ],
+        "zh": "我听见他在房间里唱歌。"
+      },
+      "explanation": "hear sb doing sth，宾补用现在分词 singing。",
+      "tags": [
+        "error_kind:participle",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-PTP-16",
+      "point_id": "G-PARTICIPLE",
+      "type": "sentence_build",
+      "difficulty": 2,
+      "stem": "把词块排成一句通顺的英文。",
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "children"
+          },
+          {
+            "id": "t2",
+            "text": "ran"
+          },
+          {
+            "id": "t3",
+            "text": "The"
+          },
+          {
+            "id": "t4",
+            "text": "excited"
+          },
+          {
+            "id": "t5",
+            "text": "out"
+          },
+          {
+            "id": "t6",
+            "text": "exciting"
+          }
+        ],
+        "answers": [
+          [
+            "t3",
+            "t4",
+            "t1",
+            "t2",
+            "t5"
+          ]
+        ],
+        "zh": "兴奋的孩子们跑了出去。"
+      },
+      "explanation": "孩子自己兴奋用 excited；exciting 是干扰项。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-17",
+      "point_id": "G-PARTICIPLE",
+      "type": "transform",
+      "difficulty": 3,
+      "stem": "用分词短语简化定语从句，句意不变。",
+      "payload": {
+        "source": "The man who is standing at the gate is my uncle.",
+        "instruction": "把定语从句简化成分词短语",
+        "answers": [
+          "The man standing at the gate is my uncle."
+        ]
+      },
+      "explanation": "who is standing → standing，现在分词短语后置作定语。",
+      "tags": [
+        "error_kind:participle",
+        "clause_reduction"
+      ]
+    },
+    {
+      "id": "IT-PTP-18",
+      "point_id": "G-PARTICIPLE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用分词短语简化原因状语从句，句意不变。",
+      "payload": {
+        "source": "Because he was tired, he went to bed early.",
+        "instruction": "把原因状语从句简化成分词短语",
+        "answers": [
+          "Being tired, he went to bed early.",
+          "Tired, he went to bed early."
+        ]
+      },
+      "explanation": "Because he was tired → Being tired；系表结构也可直接留 tired。",
+      "tags": [
+        "error_kind:participle",
+        "clause_reduction"
+      ]
+    },
+    {
+      "id": "IT-PTP-19",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "I had my computer {{b1}} last week.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "repaired",
+            "cue": "repair"
+          }
+        ]
+      },
+      "explanation": "have sth done：让电脑被修，用过去分词 repaired。",
+      "tags": [
+        "error_kind:participle",
+        "have_done"
+      ]
+    },
+    {
+      "id": "IT-PTP-20",
+      "point_id": "G-PARTICIPLE",
+      "type": "fill_blank",
+      "difficulty": 3,
+      "stem": "用括号里词的正确形式填空。",
+      "payload": {
+        "template": "We saw the boy {{b1}} the road when the accident happened.",
+        "blanks": [
+          {
+            "id": "b1",
+            "answer": "crossing",
+            "cue": "cross"
+          }
+        ]
+      },
+      "explanation": "看见正在过马路，用现在分词 crossing 作宾补。",
+      "tags": [
+        "error_kind:participle",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-PTP-21",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ from the moon, the earth looks like a blue ball.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seeing"
+          },
+          {
+            "id": "b",
+            "text": "Seen"
+          },
+          {
+            "id": "c",
+            "text": "To see"
+          },
+          {
+            "id": "d",
+            "text": "See"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "地球是“被看”的，用过去分词 Seen；Seeing 会造成悬垂分词。",
+      "tags": [
+        "error_kind:participle",
+        "dangling"
+      ]
+    },
+    {
+      "id": "IT-PTP-22",
+      "point_id": "G-PARTICIPLE",
+      "type": "transform",
+      "difficulty": 4,
+      "stem": "用分词改写宾语从句，句意不变。",
+      "payload": {
+        "source": "I found that the room was cleaned.",
+        "instruction": "用“find + 宾语 + 宾补”改写",
+        "answers": [
+          "I found the room cleaned."
+        ]
+      },
+      "explanation": "that 从句改成宾补结构，被动含义用过去分词 cleaned。",
+      "tags": [
+        "error_kind:participle",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-PTP-23",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 4,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "The ___ news made us ___.",
+        "options": [
+          {
+            "id": "a",
+            "text": "exciting; excited"
+          },
+          {
+            "id": "b",
+            "text": "excited; exciting"
+          },
+          {
+            "id": "c",
+            "text": "exciting; exciting"
+          },
+          {
+            "id": "d",
+            "text": "excited; excited"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "news 令人兴奋用 exciting；us 感到兴奋用 excited。",
+      "tags": [
+        "error_kind:participle",
+        "ing_vs_ed"
+      ]
+    },
+    {
+      "id": "IT-PTP-24",
+      "point_id": "G-PARTICIPLE",
+      "type": "error_fix",
+      "difficulty": 4,
+      "stem": "句中有一处分词形式错误，改正它。",
+      "payload": {
+        "sentence": "The girl dressing in red is my sister.",
+        "error_span": [
+          9,
+          17
+        ],
+        "correct": "dressed"
+      },
+      "explanation": "be dressed in 表示穿着，定语用过去分词 dressed。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-25",
+      "point_id": "G-PARTICIPLE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用分词作定语。",
+      "payload": {
+        "zh": "站在门口的那个男孩是我的弟弟。",
+        "answers": [
+          "The boy standing at the door is my brother."
+        ],
+        "required_tokens": [
+          "standing"
+        ],
+        "forbid_tokens": [
+          "stands",
+          "who"
+        ]
+      },
+      "explanation": "“站着的”用现在分词 standing 后置作定语。",
+      "tags": [
+        "error_kind:participle",
+        "attributive"
+      ]
+    },
+    {
+      "id": "IT-PTP-26",
+      "point_id": "G-PARTICIPLE",
+      "type": "translate",
+      "difficulty": 4,
+      "stem": "翻译成英文，用 have sth done。",
+      "payload": {
+        "zh": "我昨天理了发。",
+        "answers": [
+          "I had my hair cut yesterday."
+        ],
+        "required_tokens": [
+          "cut"
+        ],
+        "forbid_tokens": [
+          "cutting",
+          "cutted"
+        ]
+      },
+      "explanation": "have sth done：I had my hair cut。",
+      "tags": [
+        "error_kind:participle",
+        "have_done"
+      ]
+    },
+    {
+      "id": "IT-PTP-27",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "He kept the door ___ all night.",
+        "options": [
+          {
+            "id": "a",
+            "text": "locking"
+          },
+          {
+            "id": "b",
+            "text": "locked"
+          },
+          {
+            "id": "c",
+            "text": "lock"
+          },
+          {
+            "id": "d",
+            "text": "to lock"
+          }
+        ],
+        "correct_option_ids": [
+          "b"
+        ]
+      },
+      "explanation": "门处于被锁的状态，宾补用过去分词 locked。",
+      "tags": [
+        "error_kind:participle",
+        "object_complement"
+      ]
+    },
+    {
+      "id": "IT-PTP-28",
+      "point_id": "G-PARTICIPLE",
+      "type": "choice",
+      "difficulty": 5,
+      "stem": "选出正确的形式填空。",
+      "payload": {
+        "sentence": "___ in 2001, the school has trained many teachers.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Founded"
+          },
+          {
+            "id": "b",
+            "text": "Founding"
+          },
+          {
+            "id": "c",
+            "text": "To found"
+          },
+          {
+            "id": "d",
+            "text": "Found"
+          }
+        ],
+        "correct_option_ids": [
+          "a"
+        ]
+      },
+      "explanation": "学校是“被创办”的，用过去分词 Founded 作状语。",
+      "tags": [
+        "error_kind:participle",
+        "dangling"
+      ]
+    }
+  ]
+}

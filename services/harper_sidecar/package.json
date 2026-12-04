@@ -1,0 +1,17 @@
+{
+  "name": "ae-harper-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Harper sidecar for AcquireEnglish grammar grading (Apache-2.0, runs locally)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "harper.js": "3.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -117,6 +117,14 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
             : '主干 → 支干 → 知识点 · 点击展开',
         actions: <Widget>[
           IconButton(
+            tooltip: '闯关模式',
+            onPressed: () => context.push('/grammar/path'),
+            icon: const Icon(
+              Icons.flag_circle_outlined,
+              color: GrammarTheme.limeMuted,
+            ),
+          ),
+          IconButton(
             tooltip: '情景袋',
             onPressed: () => context.push('/grammar/scenes'),
             icon: const Icon(

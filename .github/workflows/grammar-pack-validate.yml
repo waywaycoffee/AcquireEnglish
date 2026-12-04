@@ -1,0 +1,60 @@
+name: grammar-pack-validate
+
+on:
+  push:
+    paths:
+      - "apps/mobile/assets/data/grammar/grammar_level/**"
+      - "services/api/app/grammar_level/**"
+      - "services/api/data/grammar_level/**"
+      - "tools/validate_grammar_pack.py"
+      - ".github/workflows/grammar-pack-validate.yml"
+  pull_request:
+    paths:
+      - "apps/mobile/assets/data/grammar/grammar_level/**"
+      - "services/api/app/grammar_level/**"
+      - "services/api/data/grammar_level/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装校验依赖
+        run: python3 -m pip install --quiet "jsonschema>=4.21" "fastapi>=0.110" "pydantic>=2.6" "httpx>=0.27" "pytest>=8"
+
+      - name: pack 结构与引用校验
+        run: |
+          python3 tools/validate_grammar_pack.py \
+            apps/mobile/assets/data/grammar/grammar_level/*.json
+
+      - name: 判题与接口回归
+        run: |
+          python3 -m pytest \
+            services/api/tests/test_grammar_level.py \
+            services/api/tests/test_grammar_level_grading.py \
+            services/api/tests/test_grammar_level_agreement.py \
+            services/api/tests/test_grammar_level_writing.py -q
+
+      - name: 内容原创性（防照搬 grammar-club 原文）
+        run: |
+          python3 tools/check_content_originality.py \
+            --pack apps/mobile/assets/data/grammar/grammar_level/pack.live.json \
+            --source-dir services/api/data/grammar_club/chapters
+
+      - name: Harper sidecar 冒烟
+        working-directory: services/harper_sidecar
+        run: |
+          npm ci
+          npm test
+
+      # 已填题的包按严格模式再跑一遍：空题位、缺讲解卡都算失败。
+      # 新包先放行（上面那条已经保证结构合法），内容补齐后把文件名加进来。
+      - name: 上线包严格校验
+        run: |
+          python3 tools/validate_grammar_pack.py \
+            apps/mobile/assets/data/grammar/grammar_level/pack.live.json --strict

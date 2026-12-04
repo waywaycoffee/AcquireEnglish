@@ -1,0 +1,540 @@
+{
+  "version": "1.0",
+  "meta": {
+    "pack_id": "AE-GRAMMAR-TENSE-PILOT",
+    "title": "动词时态拆点试点包（3 点完整 + 5 点骨架）",
+    "edition": "拆分自 grammar_knowledge.json 的 grammar-tense（chapter-03）",
+    "author": "AcquireEnglish",
+    "updated_at": "2026-12-04"
+  },
+  "rules": {
+    "pass": { "min_accuracy": 0.6, "max_wrong": 3 },
+    "stars": {
+      "three": { "max_wrong": 0, "max_hints": 0 },
+      "two": { "min_accuracy": 0.8 },
+      "one": { "min_accuracy": 0.6 }
+    },
+    "unlock": {
+      "level": "sequential",
+      "boss": { "min_stars_each": 1, "min_avg_stars": 2.0 },
+      "point": { "require_prerequisites_mastered": true }
+    },
+    "review": { "wrong_item_intervals_days": [1, 3, 7, 14], "max_items_per_review_session": 10 }
+  },
+  "units": [
+    {
+      "id": "U-TENSE",
+      "title": "Unit 3 动词时态（拆分版）",
+      "order": 3,
+      "point_ids": [
+        "G-PRES-SIMPLE",
+        "G-PRES-PROGRESSIVE",
+        "G-PAST-SIMPLE",
+        "G-FUTURE-SIMPLE",
+        "G-PAST-PROGRESSIVE",
+        "G-PRES-PERFECT",
+        "G-PAST-PERFECT",
+        "G-PERF-PROGRESSIVE"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "G-PRES-SIMPLE",
+      "code": "TENSE-PRES-SIMPLE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "live",
+      "title": "一般现在时",
+      "stage": "primary",
+      "cefr": "A1",
+      "grade": "六年级下—七年级上",
+      "category": "tense",
+      "summary": "表示习惯、事实和规律；第三人称单数动词加 -s/-es，否定疑问用 do/does。",
+      "prerequisites": [],
+      "teach_cards": [
+        {
+          "title": "三种句式一次说清",
+          "body_md": "肯定：主语 + 动词（三单加 -s/-es）\n否定：don't / doesn't + 动词原形\n疑问：Do / Does + 主语 + 动词原形？",
+          "examples": [
+            { "en": "My father works in a hospital.", "zh": "我爸爸在医院工作。" },
+            { "en": "Does Lily take the bus at 7:30?", "zh": "莉莉七点半坐公交吗？" }
+          ],
+          "pitfall": "does 已经承担了三单，后面动词必须还原：Does he goes 是错的。"
+        },
+        {
+          "title": "看到这些词就该用它",
+          "body_md": "always / usually / often / sometimes / every day / on Sundays / once a week 这类频率和时间标志，默认选一般现在时。",
+          "pitfall": "主语是并列复数（Tom and his brother）时动词不加 -s。"
+        }
+      ],
+      "level_ids": ["L-PS-1", "L-PS-2", "L-PS-3", "L-PS-4"]
+    },
+    {
+      "id": "G-PRES-PROGRESSIVE",
+      "code": "TENSE-PRES-PROGRESSIVE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "现在进行时",
+      "stage": "primary",
+      "cefr": "A1",
+      "grade": "七年级上",
+      "category": "tense",
+      "summary": "表示此刻正在发生或现阶段暂时持续的动作，结构 be + doing。",
+      "prerequisites": ["G-PRES-SIMPLE"],
+      "teach_cards": [
+        {
+          "title": "be + doing，两件事都不能少",
+          "body_md": "肯定：am/is/are + doing\n否定：am/is/are + not + doing\n疑问：把 be 提到主语前\n标志词：now / look / listen / at the moment / these days",
+          "examples": [{ "en": "Look! The children are playing football.", "zh": "看！孩子们正在踢足球。" }],
+          "pitfall": "漏 be 或漏 ing 是最高频错误：He is play / He playing 都不对。"
+        }
+      ],
+      "level_ids": ["L-PP-1", "L-PP-2", "L-PP-3", "L-PP-4"]
+    },
+    {
+      "id": "G-PAST-SIMPLE",
+      "code": "TENSE-PAST-SIMPLE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "live",
+      "title": "一般过去时",
+      "stage": "primary",
+      "cefr": "A2",
+      "grade": "七年级下—八年级上",
+      "category": "tense",
+      "summary": "表示过去某个时间发生并已结束的动作，动词用过去式，否定疑问用 did。",
+      "prerequisites": ["G-PRES-SIMPLE"],
+      "teach_cards": [
+        {
+          "title": "过去式 + did 的分工",
+          "body_md": "肯定：动词过去式（规则加 -ed，不规则单独记）\n否定：didn't + 动词原形\n疑问：Did + 主语 + 动词原形？\n标志词：yesterday / last week / two days ago / in 2020 / just now",
+          "examples": [
+            { "en": "We went to the zoo last Sunday.", "zh": "上周日我们去了动物园。" },
+            { "en": "Did she finish her homework an hour ago?", "zh": "她一小时前做完作业了吗？" }
+          ],
+          "pitfall": "did 之后必须还原原形，Did you went 是典型错句。"
+        }
+      ],
+      "level_ids": ["L-PA-1", "L-PA-2", "L-PA-3", "L-PA-4"]
+    },
+    {
+      "id": "G-FUTURE-SIMPLE",
+      "code": "TENSE-FUTURE-SIMPLE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "一般将来时",
+      "stage": "primary",
+      "cefr": "A2",
+      "grade": "八年级上",
+      "category": "tense",
+      "summary": "will do 与 be going to do 的分工：临时决定/预测用 will，计划或迹象用 be going to。",
+      "prerequisites": ["G-PAST-SIMPLE"],
+      "teach_cards": [
+        {
+          "title": "两种表达别混用",
+          "body_md": "will + 动词原形：临时决定、单纯预测\nbe going to + 动词原形：已有计划、有明显迹象\n标志词：tomorrow / next week / in the future / soon",
+          "examples": [{ "en": "It is going to rain. Look at those clouds.", "zh": "要下雨了，看那些云。" }],
+          "pitfall": "will 后面不能加 to，也不能跟 going to 叠加。"
+        }
+      ],
+      "level_ids": ["L-FU-1", "L-FU-2", "L-FU-3", "L-FU-4"]
+    },
+    {
+      "id": "G-PAST-PROGRESSIVE",
+      "code": "TENSE-PAST-PROGRESSIVE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "过去进行时",
+      "stage": "junior",
+      "cefr": "A2",
+      "grade": "八年级下",
+      "category": "tense",
+      "summary": "表示过去某一时刻正在进行的动作，常与 when/while 引导的从句搭配。",
+      "prerequisites": ["G-PRES-PROGRESSIVE", "G-PAST-SIMPLE"],
+      "teach_cards": [
+        {
+          "title": "过去的时间点 + 正在做",
+          "body_md": "结构：was/were + doing\n常见搭配：at 8 last night / at that time / when + 一般过去时从句（长动作用进行，短动作用过去时）",
+          "examples": [{ "en": "I was doing my homework when he called.", "zh": "他打电话时我正在写作业。" }],
+          "pitfall": "主从句时态配错：when 从句用过去时，主句用过去进行时。"
+        }
+      ],
+      "level_ids": ["L-PPA-1", "L-PPA-2", "L-PPA-3", "L-PPA-4"]
+    },
+    {
+      "id": "G-PRES-PERFECT",
+      "code": "TENSE-PRES-PERFECT",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "live",
+      "title": "现在完成时",
+      "stage": "junior",
+      "cefr": "B1",
+      "grade": "八年级下—九年级",
+      "category": "tense",
+      "summary": "过去发生但与现在有关：已完成、经历、持续；结构 have/has + 过去分词。",
+      "prerequisites": ["G-PAST-SIMPLE"],
+      "teach_cards": [
+        {
+          "title": "三种用法，一条公式",
+          "body_md": "结构：have/has + 过去分词\n用法一 完成：I have finished my homework.\n用法二 经历：Have you ever been to Shanghai?\n用法三 持续：She has lived here since 2020.（since + 时间点，for + 时间段）",
+          "examples": [{ "en": "I have already finished my homework.", "zh": "我已经做完作业了。" }],
+          "pitfall": "has/have 后面必须用过去分词，不是过去式：has went 错，应为 has gone。"
+        },
+        {
+          "title": "和一般过去时怎么选",
+          "body_md": "有明确过去时间点（yesterday, last week, in 2020, ago）→ 一般过去时。\n没有明确过去时间、强调对现在的影响或经历 → 现在完成时。",
+          "pitfall": "already / yet / ever / never / since / for 是它的高频标志词。"
+        }
+      ],
+      "level_ids": ["L-PC-1", "L-PC-2", "L-PC-3", "L-PC-4"]
+    },
+    {
+      "id": "G-PAST-PERFECT",
+      "code": "TENSE-PAST-PERFECT",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": true,
+      "status": "draft",
+      "title": "过去完成时",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "高一",
+      "category": "tense",
+      "summary": "过去的过去：在另一个过去动作之前已完成，had + 过去分词。",
+      "prerequisites": ["G-PRES-PERFECT"],
+      "teach_cards": [
+        {
+          "title": "两个过去动作，先发生的用 had done",
+          "body_md": "结构：had + 过去分词\n典型语境：by the time / before / when 从句之前已完成\n例：When I arrived, the train had left.",
+          "pitfall": "只有一个过去动作时不要用过去完成时，它不是「更高级的过去时」。"
+        }
+      ],
+      "level_ids": ["L-PD-1", "L-PD-2", "L-PD-3", "L-PD-4"]
+    },
+    {
+      "id": "G-PERF-PROGRESSIVE",
+      "code": "TENSE-PERF-PROGRESSIVE",
+      "legacy_id": "grammar-tense",
+      "source_ref": "chapter-03",
+      "is_exam_key": false,
+      "status": "draft",
+      "title": "现在完成进行时",
+      "stage": "senior",
+      "cefr": "B1",
+      "grade": "高二",
+      "category": "tense",
+      "summary": "从过去持续到现在且仍在继续，强调过程，have/has been doing。",
+      "prerequisites": ["G-PRES-PERFECT", "G-PRES-PROGRESSIVE"],
+      "teach_cards": [
+        {
+          "title": "强调「一直在做」",
+          "body_md": "结构：have/has been + doing\n与现在完成时的差别：完成时强调结果（已做完），完成进行时强调过程（还在做）。\n例：I have been reading all morning.",
+          "pitfall": "不能接表示次数的状语（three times 要用完成时）。"
+        }
+      ],
+      "level_ids": ["L-PCP-1", "L-PCP-2", "L-PCP-3", "L-PCP-4"]
+    }
+  ],
+  "levels": [
+    { "id": "L-PS-1", "point_id": "G-PRES-SIMPLE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PS-2", "point_id": "G-PRES-SIMPLE", "order": 2, "kind": "drill", "title": "认时态标志与三单", "item_ids": ["ps-01", "ps-02", "ps-03"] },
+    { "id": "L-PS-3", "point_id": "G-PRES-SIMPLE", "order": 3, "kind": "apply", "title": "改否定句、疑问句", "item_ids": ["ps-04", "ps-05"], "pass_override": { "min_accuracy": 0.75, "max_wrong": 1 } },
+    { "id": "L-PS-4", "point_id": "G-PRES-SIMPLE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": ["ps-06", "ps-07", "ps-08"] },
+
+    { "id": "L-PP-1", "point_id": "G-PRES-PROGRESSIVE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PP-2", "point_id": "G-PRES-PROGRESSIVE", "order": 2, "kind": "drill", "title": "识别 be doing", "item_ids": [] },
+    { "id": "L-PP-3", "point_id": "G-PRES-PROGRESSIVE", "order": 3, "kind": "apply", "title": "改否定与疑问", "item_ids": [] },
+    { "id": "L-PP-4", "point_id": "G-PRES-PROGRESSIVE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": [] },
+
+    { "id": "L-PA-1", "point_id": "G-PAST-SIMPLE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PA-2", "point_id": "G-PAST-SIMPLE", "order": 2, "kind": "drill", "title": "过去式与时间标志", "item_ids": ["pa-01", "pa-02", "pa-03"] },
+    { "id": "L-PA-3", "point_id": "G-PAST-SIMPLE", "order": 3, "kind": "apply", "title": "改否定句、疑问句", "item_ids": ["pa-04", "pa-05"], "pass_override": { "min_accuracy": 0.75, "max_wrong": 1 } },
+    { "id": "L-PA-4", "point_id": "G-PAST-SIMPLE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": ["pa-06", "pa-07", "pa-08"] },
+
+    { "id": "L-FU-1", "point_id": "G-FUTURE-SIMPLE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-FU-2", "point_id": "G-FUTURE-SIMPLE", "order": 2, "kind": "drill", "title": "will 与 be going to", "item_ids": [] },
+    { "id": "L-FU-3", "point_id": "G-FUTURE-SIMPLE", "order": 3, "kind": "apply", "title": "句型转换", "item_ids": [] },
+    { "id": "L-FU-4", "point_id": "G-FUTURE-SIMPLE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": [] },
+
+    { "id": "L-PPA-1", "point_id": "G-PAST-PROGRESSIVE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PPA-2", "point_id": "G-PAST-PROGRESSIVE", "order": 2, "kind": "drill", "title": "was/were doing", "item_ids": [] },
+    { "id": "L-PPA-3", "point_id": "G-PAST-PROGRESSIVE", "order": 3, "kind": "apply", "title": "when/while 搭配", "item_ids": [] },
+    { "id": "L-PPA-4", "point_id": "G-PAST-PROGRESSIVE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": [] },
+
+    { "id": "L-PC-1", "point_id": "G-PRES-PERFECT", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PC-2", "point_id": "G-PRES-PERFECT", "order": 2, "kind": "drill", "title": "过去分词与标志词", "item_ids": ["pc-01", "pc-02", "pc-03"] },
+    { "id": "L-PC-3", "point_id": "G-PRES-PERFECT", "order": 3, "kind": "apply", "title": "改否定句、疑问句", "item_ids": ["pc-04", "pc-05"], "pass_override": { "min_accuracy": 0.75, "max_wrong": 1 } },
+    { "id": "L-PC-4", "point_id": "G-PRES-PERFECT", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": ["pc-06", "pc-07", "pc-08"] },
+
+    { "id": "L-PD-1", "point_id": "G-PAST-PERFECT", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PD-2", "point_id": "G-PAST-PERFECT", "order": 2, "kind": "drill", "title": "两个过去动作排序", "item_ids": [] },
+    { "id": "L-PD-3", "point_id": "G-PAST-PERFECT", "order": 3, "kind": "apply", "title": "by the time / before", "item_ids": [] },
+    { "id": "L-PD-4", "point_id": "G-PAST-PERFECT", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": [] },
+
+    { "id": "L-PCP-1", "point_id": "G-PERF-PROGRESSIVE", "order": 1, "kind": "teach", "title": "规则讲解", "item_ids": [] },
+    { "id": "L-PCP-2", "point_id": "G-PERF-PROGRESSIVE", "order": 2, "kind": "drill", "title": "与完成时辨析", "item_ids": [] },
+    { "id": "L-PCP-3", "point_id": "G-PERF-PROGRESSIVE", "order": 3, "kind": "apply", "title": "过程 vs 结果", "item_ids": [] },
+    { "id": "L-PCP-4", "point_id": "G-PERF-PROGRESSIVE", "order": 4, "kind": "boss", "title": "综合闯关", "item_ids": [] }
+  ],
+  "items": [
+    {
+      "id": "ps-01", "point_id": "G-PRES-SIMPLE", "type": "choice", "difficulty": 1,
+      "stem": "选择正确的形式填空。",
+      "explanation": "主语 my father 是第三人称单数，work 直接加 -s。",
+      "payload": {
+        "sentence": "My father __ in a hospital.",
+        "options": [ { "id": "A", "text": "work" }, { "id": "B", "text": "works" }, { "id": "C", "text": "working" } ],
+        "correct_option_ids": ["B"]
+      }
+    },
+    {
+      "id": "ps-02", "point_id": "G-PRES-SIMPLE", "type": "choice", "difficulty": 2,
+      "stem": "根据时间标志选时态。",
+      "explanation": "every morning 是频率标志，用一般现在时；主语 Lily 是单数，take 变 takes。",
+      "payload": {
+        "sentence": "Every morning, Lily __ the bus at 7:30.",
+        "options": [ { "id": "A", "text": "take" }, { "id": "B", "text": "takes" }, { "id": "C", "text": "took" }, { "id": "D", "text": "is taking" } ],
+        "correct_option_ids": ["B"]
+      }
+    },
+    {
+      "id": "ps-03", "point_id": "G-PRES-SIMPLE", "type": "fill_blank", "difficulty": 2,
+      "stem": "用括号内动词的正确形式填空（否定句）。",
+      "explanation": "主语 they 是复数，否定用 don't + 动词原形。",
+      "payload": {
+        "template": "They {{b1}} (not like) coffee.",
+        "blanks": [ { "id": "b1", "answer": "don't like", "accept": ["do not like"], "cue": "not like" } ]
+      }
+    },
+    {
+      "id": "ps-04", "point_id": "G-PRES-SIMPLE", "type": "transform", "difficulty": 3,
+      "stem": "把下面的句子改成一般疑问句。",
+      "explanation": "第三人称单数变疑问句用 Does 提前，plays 还原为 play。",
+      "payload": {
+        "source": "Tom plays the piano every evening.",
+        "instruction": "改为一般疑问句",
+        "answers": ["Does Tom play the piano every evening?", "Does Tom play the piano every evening"]
+      }
+    },
+    {
+      "id": "ps-05", "point_id": "G-PRES-SIMPLE", "type": "sentence_build", "difficulty": 3,
+      "stem": "把词块拼成一句通顺的话。",
+      "explanation": "频率副词 usually 放在实义动词前；主语 She 是三单，go 变 goes。",
+      "payload": {
+        "zh": "她通常十点上床睡觉。",
+        "tokens": [
+          { "id": "t1", "text": "She" }, { "id": "t2", "text": "usually" }, { "id": "t3", "text": "goes" },
+          { "id": "t4", "text": "to" }, { "id": "t5", "text": "bed" }, { "id": "t6", "text": "at" }, { "id": "t7", "text": "ten" }
+        ],
+        "answers": [["t1", "t2", "t3", "t4", "t5", "t6", "t7"]]
+      }
+    },
+    {
+      "id": "ps-06", "point_id": "G-PRES-SIMPLE", "type": "error_fix", "difficulty": 3,
+      "stem": "句子里有一处错，找出来并改正。",
+      "explanation": "主语 my brother 是单数，否定要用 doesn't。",
+      "payload": {
+        "sentence": "My brother don't watch TV on weekdays.",
+        "error_span": [11, 16],
+        "correct": "doesn't"
+      }
+    },
+    {
+      "id": "ps-07", "point_id": "G-PRES-SIMPLE", "type": "transform", "difficulty": 4,
+      "stem": "把下面的句子改成否定句。",
+      "explanation": "三单否定用 doesn't + 原形 go。",
+      "payload": {
+        "source": "He goes to school by bike.",
+        "instruction": "改为否定句",
+        "answers": ["He doesn't go to school by bike.", "He does not go to school by bike."]
+      }
+    },
+    {
+      "id": "ps-08", "point_id": "G-PRES-SIMPLE", "type": "translate", "difficulty": 4,
+      "stem": "用一般现在时把这句话翻成英文。",
+      "explanation": "主语 my mother 是单数，get up 要变成 gets up。",
+      "payload": {
+        "zh": "我妈妈每天早上六点起床。",
+        "answers": ["My mother gets up at six every morning.", "My mother gets up at 6 every morning."],
+        "required_tokens": ["gets", "up"]
+      }
+    },
+
+    {
+      "id": "pa-01", "point_id": "G-PAST-SIMPLE", "type": "choice", "difficulty": 2,
+      "stem": "选择正确的形式填空。",
+      "explanation": "last Sunday 是明确的过去时间，go 用过去式 went。",
+      "payload": {
+        "sentence": "We __ to the zoo last Sunday.",
+        "options": [ { "id": "A", "text": "go" }, { "id": "B", "text": "went" }, { "id": "C", "text": "going" } ],
+        "correct_option_ids": ["B"]
+      }
+    },
+    {
+      "id": "pa-02", "point_id": "G-PAST-SIMPLE", "type": "choice", "difficulty": 2,
+      "stem": "根据时间标志选时态。",
+      "explanation": "an hour ago 表示过去的时间点，用一般过去时 finished。",
+      "payload": {
+        "sentence": "She __ her homework an hour ago.",
+        "options": [ { "id": "A", "text": "finishes" }, { "id": "B", "text": "finished" }, { "id": "C", "text": "has finished" }, { "id": "D", "text": "is finishing" } ],
+        "correct_option_ids": ["B"]
+      }
+    },
+    {
+      "id": "pa-03", "point_id": "G-PAST-SIMPLE", "type": "fill_blank", "difficulty": 2,
+      "stem": "用括号内动词的正确形式填空。",
+      "explanation": "yesterday 是过去时间标志，see 的过去式是 saw。",
+      "payload": {
+        "template": "I {{b1}} (see) him yesterday.",
+        "blanks": [ { "id": "b1", "answer": "saw", "cue": "see" } ]
+      }
+    },
+    {
+      "id": "pa-04", "point_id": "G-PAST-SIMPLE", "type": "transform", "difficulty": 3,
+      "stem": "把下面的句子改成否定句。",
+      "explanation": "过去时否定用 didn't + 动词原形 watch。",
+      "payload": {
+        "source": "He watched TV last night.",
+        "instruction": "改为否定句",
+        "answers": ["He didn't watch TV last night.", "He did not watch TV last night."]
+      }
+    },
+    {
+      "id": "pa-05", "point_id": "G-PAST-SIMPLE", "type": "sentence_build", "difficulty": 3,
+      "stem": "把词块拼成一句通顺的话。",
+      "explanation": "时间状语 two days ago 放在句末。",
+      "payload": {
+        "zh": "他们两天前参观了博物馆。",
+        "tokens": [
+          { "id": "t1", "text": "They" }, { "id": "t2", "text": "visited" }, { "id": "t3", "text": "the" },
+          { "id": "t4", "text": "museum" }, { "id": "t5", "text": "two" }, { "id": "t6", "text": "days" }, { "id": "t7", "text": "ago" }
+        ],
+        "answers": [["t1", "t2", "t3", "t4", "t5", "t6", "t7"]]
+      }
+    },
+    {
+      "id": "pa-06", "point_id": "G-PAST-SIMPLE", "type": "error_fix", "difficulty": 4,
+      "stem": "句子里有一处错，找出来并改正。",
+      "explanation": "Did 已经表示过去，后面的动词要用原形 go。",
+      "payload": {
+        "sentence": "Did you went to the park yesterday?",
+        "error_span": [8, 12],
+        "correct": "go"
+      }
+    },
+    {
+      "id": "pa-07", "point_id": "G-PAST-SIMPLE", "type": "transform", "difficulty": 4,
+      "stem": "把下面的句子改成一般疑问句。",
+      "explanation": "过去时疑问句用 Did 提前，bought 还原为 buy。",
+      "payload": {
+        "source": "She bought a new bike last week.",
+        "instruction": "改为一般疑问句",
+        "answers": ["Did she buy a new bike last week?", "Did she buy a new bike last week"]
+      }
+    },
+    {
+      "id": "pa-08", "point_id": "G-PAST-SIMPLE", "type": "translate", "difficulty": 4,
+      "stem": "用一般过去时把这句话翻成英文。",
+      "explanation": "上周是 last week，看电影用 watched a movie。",
+      "payload": {
+        "zh": "他上周看了一部电影。",
+        "answers": ["He watched a movie last week.", "He watched a film last week."],
+        "required_tokens": ["watched", "last week"]
+      }
+    },
+
+    {
+      "id": "pc-01", "point_id": "G-PRES-PERFECT", "type": "choice", "difficulty": 3,
+      "stem": "选择正确的形式填空。",
+      "explanation": "twice 表示经历，用现在完成时 have read，read 的过去分词仍是 read。",
+      "payload": {
+        "sentence": "I __ this book twice.",
+        "options": [ { "id": "A", "text": "read" }, { "id": "B", "text": "have read" }, { "id": "C", "text": "readed" }, { "id": "D", "text": "am reading" } ],
+        "correct_option_ids": ["B"]
+      }
+    },
+    {
+      "id": "pc-02", "point_id": "G-PRES-PERFECT", "type": "choice", "difficulty": 3,
+      "stem": "since 2020 提示用哪种时态？",
+      "explanation": "since + 时间点表示持续到现在，用现在完成时 has lived。",
+      "payload": {
+        "sentence": "She __ in Beijing since 2020.",
+        "options": [ { "id": "A", "text": "lives" }, { "id": "B", "text": "lived" }, { "id": "C", "text": "has lived" }, { "id": "D", "text": "is living" } ],
+        "correct_option_ids": ["C"]
+      }
+    },
+    {
+      "id": "pc-03", "point_id": "G-PRES-PERFECT", "type": "fill_blank", "difficulty": 3,
+      "stem": "用括号内动词的正确形式填空。",
+      "explanation": "already 是完成时标志，主语 they 用 have + 过去分词 finished。",
+      "payload": {
+        "template": "They {{b1}} (finish) the work already.",
+        "blanks": [ { "id": "b1", "answer": "have finished", "cue": "finish" } ]
+      }
+    },
+    {
+      "id": "pc-04", "point_id": "G-PRES-PERFECT", "type": "transform", "difficulty": 4,
+      "stem": "把下面的句子改成否定句。",
+      "explanation": "现在完成时否定在 has 后加 not，缩写成 hasn't。",
+      "payload": {
+        "source": "He has cleaned his room.",
+        "instruction": "改为否定句",
+        "answers": ["He hasn't cleaned his room.", "He has not cleaned his room."]
+      }
+    },
+    {
+      "id": "pc-05", "point_id": "G-PRES-PERFECT", "type": "sentence_build", "difficulty": 4,
+      "stem": "把词块拼成一句通顺的话。",
+      "explanation": "never 放在 have 与过去分词之间。",
+      "payload": {
+        "zh": "我从没去过上海。",
+        "tokens": [
+          { "id": "t1", "text": "I" }, { "id": "t2", "text": "have" }, { "id": "t3", "text": "never" },
+          { "id": "t4", "text": "been" }, { "id": "t5", "text": "to" }, { "id": "t6", "text": "Shanghai" }
+        ],
+        "answers": [["t1", "t2", "t3", "t4", "t5", "t6"]]
+      }
+    },
+    {
+      "id": "pc-06", "point_id": "G-PRES-PERFECT", "type": "error_fix", "difficulty": 4,
+      "stem": "句子里有一处错，找出来并改正。",
+      "explanation": "has 后面要用过去分词 gone，不能用过去式 went。",
+      "payload": {
+        "sentence": "She has went to the library.",
+        "error_span": [8, 12],
+        "correct": "gone"
+      }
+    },
+    {
+      "id": "pc-07", "point_id": "G-PRES-PERFECT", "type": "transform", "difficulty": 5,
+      "stem": "把下面的句子改成一般疑问句。",
+      "explanation": "完成时疑问句把 have 提到主语前。",
+      "payload": {
+        "source": "They have lived here for ten years.",
+        "instruction": "改为一般疑问句",
+        "answers": ["Have they lived here for ten years?", "Have they lived here for ten years"]
+      }
+    },
+    {
+      "id": "pc-08", "point_id": "G-PRES-PERFECT", "type": "translate", "difficulty": 5,
+      "stem": "用现在完成时把这句话翻成英文。",
+      "explanation": "「已经做完」强调结果对现在的影响，用 have already finished。",
+      "payload": {
+        "zh": "我已经做完作业了。",
+        "answers": ["I have already finished my homework.", "I've already finished my homework."],
+        "required_tokens": ["finished", "homework"]
+      }
+    }
+  ]
+}
