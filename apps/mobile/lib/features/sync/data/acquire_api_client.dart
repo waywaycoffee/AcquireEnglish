@@ -4601,6 +4601,34 @@ class AcquireApiClient {
     }
   }
 
+  static String sharedNovelLoadError(Object error) {
+    if (error is DioException) {
+      final int? code = error.response?.statusCode;
+      if (code == 401 || code == 403) return '请先登录后再打开漫剧';
+      if (code != null && code >= 500) return '漫剧服务繁忙，请稍后重试';
+      switch (error.type) {
+        case DioExceptionType.connectionTimeout:
+        case DioExceptionType.sendTimeout:
+        case DioExceptionType.receiveTimeout:
+          return '加载超时，请检查网络后重试';
+        case DioExceptionType.connectionError:
+          return '网络不可用，请稍后重试';
+        case DioExceptionType.badResponse:
+          final Object? detail = error.response?.data;
+          if (detail is Map && detail['detail'] != null) {
+            final String msg = '${detail['detail']}'.trim();
+            if (msg.isNotEmpty) return msg;
+          }
+          return '加载失败（$code），请稍后重试';
+        default:
+          break;
+      }
+    }
+    final String msg = '$error'.trim();
+    if (msg.isNotEmpty && msg != 'null') return msg;
+    return '请稍后重试';
+  }
+
   Future<SharedNovelDetail?> fetchSharedNovelDetail({
     required String bookId,
     required String genre,
@@ -4622,9 +4650,7 @@ class AcquireApiClient {
       return SharedNovelDetail.fromJson(Map<String, dynamic>.from(data));
     } on DioException catch (error) {
       if (error.response?.statusCode == 404) return null;
-      return null;
-    } catch (_) {
-      return null;
+      throw Exception(sharedNovelLoadError(error));
     }
   }
 
@@ -4654,9 +4680,7 @@ class AcquireApiClient {
       return chapter;
     } on DioException catch (error) {
       if (error.response?.statusCode == 404) return null;
-      return null;
-    } catch (_) {
-      return null;
+      throw Exception(sharedNovelLoadError(error));
     }
   }
 

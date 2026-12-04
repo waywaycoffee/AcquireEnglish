@@ -129,10 +129,20 @@ class _SharedNovelReaderScreenState
       _error = null;
     });
     final AcquireApiClient api = ref.read(acquireApiClientProvider);
-    final SharedNovelDetail? detail = await api.fetchSharedNovelDetail(
-      bookId: widget.bookId,
-      genre: widget.genre,
-    );
+    SharedNovelDetail? detail;
+    try {
+      detail = await api.fetchSharedNovelDetail(
+        bookId: widget.bookId,
+        genre: widget.genre,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = AcquireApiClient.sharedNovelLoadError(error);
+      });
+      return;
+    }
     if (!mounted) return;
     final int available = detail == null
         ? 0
@@ -152,16 +162,30 @@ class _SharedNovelReaderScreenState
       return;
     }
     final int n = _chapterNum.clamp(1, available);
-    final SharedNovelChapterContent? chapter = await api.fetchSharedNovelChapter(
-      bookId: widget.bookId,
-      genre: widget.genre,
-      chapterNum: n,
-    );
+    SharedNovelChapterContent? chapter;
+    try {
+      chapter = await api.fetchSharedNovelChapter(
+        bookId: widget.bookId,
+        genre: widget.genre,
+        chapterNum: n,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _detail = detail;
+        _error = AcquireApiClient.sharedNovelLoadError(error);
+      });
+      _armProgressPoll(detail);
+      return;
+    }
     if (!mounted) return;
     if (chapter == null) {
       setState(() {
         _loading = false;
-        _error = '请稍后重试';
+        _error = detail.isGenerating
+            ? '章节还在生成，请稍后再试'
+            : '章节内容为空，请稍后重试';
         _detail = detail;
       });
       _armProgressPoll(detail);
@@ -184,23 +208,36 @@ class _SharedNovelReaderScreenState
     final int next = n.clamp(1, maxN);
     setState(() {
       _loading = true;
+      _error = null;
       _chapterNum = next;
       _wordQuery = '';
       _searchCtrl.clear();
     });
-    final SharedNovelChapterContent? chapter = await ref
-        .read(acquireApiClientProvider)
-        .fetchSharedNovelChapter(
-          bookId: widget.bookId,
-          genre: widget.genre,
-          chapterNum: next,
-        );
-    if (!mounted) return;
-    setState(() {
-      _chapter = chapter;
-      _loading = false;
-      if (chapter == null) _error = '请稍后重试';
-    });
+    try {
+      final SharedNovelChapterContent? chapter = await ref
+          .read(acquireApiClientProvider)
+          .fetchSharedNovelChapter(
+            bookId: widget.bookId,
+            genre: widget.genre,
+            chapterNum: next,
+          );
+      if (!mounted) return;
+      setState(() {
+        _chapter = chapter;
+        _loading = false;
+        if (chapter == null) {
+          _error = detail.isGenerating
+              ? '章节还在生成，请稍后再试'
+              : '章节内容为空，请稍后重试';
+        }
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = AcquireApiClient.sharedNovelLoadError(error);
+      });
+    }
   }
 
   Future<void> _onTapWord(String word) async {

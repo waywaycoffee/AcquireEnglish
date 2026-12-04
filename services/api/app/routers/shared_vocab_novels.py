@@ -174,7 +174,7 @@ def _lemma_occurrences_in_novel(
     if len(word) < 2:
         return empty
     pattern = re.compile(rf"(?i)\b{re.escape(word)}\b")
-    chapters = store.list_chapters(novel_id)
+    chapters = store.list_chapters_for_scan(novel_id)
     hits: list[dict[str, Any]] = []
     chapter_ids: set[int] = set()
     meaning = ""
@@ -1070,11 +1070,13 @@ async def get_shared_novel(
     _ = user
     bid = unquote(book_id).strip()
     g = unquote(genre).strip()
-    novel = store.get_novel(bid, g)
+    novel = await asyncio.to_thread(store.get_novel, bid, g)
     if novel is None:
         raise HTTPException(404, "该题材小说尚未生成")
     pub = _public_novel(novel)
-    chapters = store.list_chapter_summaries(novel["novel_id"])
+    chapters = await asyncio.to_thread(
+        store.list_chapter_summaries, novel["novel_id"]
+    )
     return {**pub, "chapters": chapters}
 
 
@@ -1090,12 +1092,14 @@ async def get_shared_chapter(
         raise HTTPException(422, "chapter_num 无效")
     bid = unquote(book_id).strip()
     g = unquote(genre).strip()
-    novel = store.get_novel(bid, g)
+    novel = await asyncio.to_thread(store.get_novel, bid, g)
     if novel is None:
         raise HTTPException(404, "该题材小说尚未生成")
     if novel["status"] != store.STATUS_READY and novel["chapter_count"] < chapter_num:
         raise HTTPException(404, "章节尚未就绪")
-    chapter = store.get_chapter(novel["novel_id"], chapter_num)
+    chapter = await asyncio.to_thread(
+        store.get_chapter, novel["novel_id"], chapter_num
+    )
     if chapter is None:
         raise HTTPException(404, "章节不存在")
     return {
@@ -1130,10 +1134,11 @@ async def get_shared_lemma_occurrences(
     bid = unquote(book_id).strip()
     g = unquote(genre).strip()
     word = unquote(lemma).strip()
-    novel = store.get_novel(bid, g)
+    novel = await asyncio.to_thread(store.get_novel, bid, g)
     if novel is None:
         raise HTTPException(404, "该题材小说尚未生成")
-    payload = _lemma_occurrences_in_novel(
+    payload = await asyncio.to_thread(
+        _lemma_occurrences_in_novel,
         novel["novel_id"],
         word,
         exposure=novel.get("exposure") or {},

@@ -758,6 +758,37 @@ def list_chapters(novel_id: str) -> list[dict[str, Any]]:
             conn.close()
 
 
+def list_chapters_for_scan(novel_id: str) -> list[dict[str, Any]]:
+    """Chapter bodies + gloss lists only (lemma index). Avoids unused validation blobs."""
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT chapter_num, chapter_title, content,
+                       vocab_list_json, target_words_json
+                FROM shared_novel_chapters
+                WHERE novel_id=?
+                ORDER BY chapter_num ASC
+                """,
+                (novel_id,),
+            ).fetchall()
+            out: list[dict[str, Any]] = []
+            for row in rows:
+                out.append(
+                    {
+                        "chapter_num": int(row["chapter_num"]),
+                        "chapter_title": row["chapter_title"] or "",
+                        "content": row["content"] or "",
+                        "vocab_list": _json_list(row["vocab_list_json"]),
+                        "target_words": _json_list(row["target_words_json"]),
+                    }
+                )
+            return out
+        finally:
+            conn.close()
+
+
 def get_chapter(novel_id: str, chapter_num: int) -> dict[str, Any] | None:
     with _LOCK:
         conn = _connect()
@@ -775,13 +806,27 @@ def get_chapter(novel_id: str, chapter_num: int) -> dict[str, Any] | None:
 
 
 def list_chapter_summaries(novel_id: str) -> list[dict[str, Any]]:
-    chapters = list_chapters(novel_id)
-    return [
-        {
-            "chapter_num": c["chapter_num"],
-            "chapter_title": c["chapter_title"],
-            "highlight": c.get("highlight") or "",
-            "cliffhanger": c.get("cliffhanger") or "",
-        }
-        for c in chapters
-    ]
+    """TOC only — never SELECT content (large novels timed out under the global lock)."""
+    with _LOCK:
+        conn = _connect()
+        try:
+            rows = conn.execute(
+                """
+                SELECT chapter_num, chapter_title, highlight, cliffhanger
+                FROM shared_novel_chapters
+                WHERE novel_id=?
+                ORDER BY chapter_num ASC
+                """,
+                (novel_id,),
+            ).fetchall()
+            return [
+                {
+                    "chapter_num": int(row["chapter_num"]),
+                    "chapter_title": row["chapter_title"] or "",
+                    "highlight": row["highlight"] or "",
+                    "cliffhanger": str(_row_get(row, "cliffhanger", "") or ""),
+                }
+                for row in rows
+            ]
+        finally:
+            conn.close()
