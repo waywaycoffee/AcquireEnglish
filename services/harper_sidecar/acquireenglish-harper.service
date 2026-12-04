@@ -1,0 +1,20 @@
+# ECS 部署用（Ubuntu，Node 22）：把文件放到 /etc/systemd/system/ 后
+#   systemctl daemon-reload && systemctl enable --now acquireenglish-harper
+[Unit]
+Description=AcquireEnglish Harper sidecar (grammar lint, Apache-2.0 WASM)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/acquireenglish/services/harper_sidecar
+Environment=PORT=8787
+Environment=NODE_ENV=production
+Environment=MAX_CHARS=5000
+ExecStart=/usr/bin/node server.mjs
+Restart=always
+RestartSec=3
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

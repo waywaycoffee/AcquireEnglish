@@ -20,6 +20,23 @@ export HARPER_ENDPOINT=http://127.0.0.1:8787/check
 
 没配或服务挂了，`grammar_level/harper.py` 会静默降级为本地规则，交卷不受影响。
 
+## 线上部署（ECS，已上线）
+
+```bash
+apt-get install -y nodejs          # Ubuntu 26.04 自带 Node 22
+cd /opt/acquireenglish/services/harper_sidecar
+npm install --registry=https://registry.npmmirror.com --no-audit --no-fund
+cp acquireenglish-harper.service /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now acquireenglish-harper
+
+# 让 API 找到侧车（drop-in，不改主 unit）
+printf '[Service]\nEnvironment=HARPER_ENDPOINT=http://127.0.0.1:8787/check\n' \
+  > /etc/systemd/system/acquireenglish-api.service.d/harper.conf
+systemctl daemon-reload && systemctl restart acquireenglish-api
+```
+
+侧车只监听 `127.0.0.1:8787`，不对外暴露；常驻内存约 300 MB（含 20 MB wasm 与词典）。
+
 ## 能力边界（实测 3.2.0）
 
 | 句子 | Harper | 说明 |
