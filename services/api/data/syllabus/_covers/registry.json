@@ -9,8 +9,8 @@
    "source":"house",
    "title":"口语常用语块 1000",
    "examTag":"CHUNK",
-   "bytes":53825,
-   "updated":1796395841
+   "bytes":77424,
+   "updated":1796405065
   },
   "chunks_programmer_weekly":{
    "relative":"wordbook-covers/chunks_programmer_weekly.jpg",
@@ -18,8 +18,8 @@
    "source":"house",
    "title":"程序员每周十句",
    "examTag":"WEEKLY",
-   "bytes":50909,
-   "updated":1796395841
+   "bytes":77257,
+   "updated":1796405065
   },
   "chunks_programmer_speak":{
    "relative":"wordbook-covers/chunks_programmer_speak.jpg",
@@ -27,8 +27,8 @@
    "source":"house",
    "title":"程序员口语句型（Crazily Speak）",
    "examTag":"SPEAK",
-   "bytes":141234,
-   "updated":1796395841
+   "bytes":94252,
+   "updated":1796405065
   },
   "curriculum_k12":{
    "relative":"wordbook-covers/curriculum_k12.jpg",
@@ -36,8 +36,8 @@
    "source":"house",
    "title":"义务教育课标适配",
    "examTag":"K12",
-   "bytes":60159,
-   "updated":1796395841
+   "bytes":91099,
+   "updated":1796405065
   },
   "chunks_superword_safe":{
    "relative":"wordbook-covers/chunks_superword_safe.jpg",
@@ -45,8 +45,8 @@
    "source":"house",
    "title":"短句习语精选",
    "examTag":"IDIOM",
-   "bytes":50568,
-   "updated":1796395841
+   "bytes":80705,
+   "updated":1796405065
   },
   "daily_patterns":{
    "relative":"wordbook-covers/daily_patterns.jpg",
@@ -54,8 +54,8 @@
    "source":"house",
    "title":"日常口语句型",
    "examTag":"PATTERN",
-   "bytes":116445,
-   "updated":1796395841
+   "bytes":81729,
+   "updated":1796405065
   },
   "fce_core":{
    "relative":"wordbook-covers/fce_core.jpg",
@@ -63,8 +63,8 @@
    "source":"house",
    "title":"剑桥 FCE 适配",
    "examTag":"FCE",
-   "bytes":58388,
-   "updated":1796395841
+   "bytes":98942,
+   "updated":1796405065
   },
   "gaokao_core":{
    "relative":"wordbook-covers/gaokao_core.jpg",
@@ -72,8 +72,8 @@
    "source":"house",
    "title":"高考核心",
    "examTag":"GK",
-   "bytes":47137,
-   "updated":1796395841
+   "bytes":96556,
+   "updated":1796405065
   },
   "highfreq_1000":{
    "relative":"wordbook-covers/highfreq_1000.jpg",
@@ -81,8 +81,8 @@
    "source":"house",
    "title":"常用 1000 词",
    "examTag":"HF1K",
-   "bytes":43066,
-   "updated":1796395841
+   "bytes":95811,
+   "updated":1796405065
   },
   "highfreq_2000":{
    "relative":"wordbook-covers/highfreq_2000.jpg",
@@ -90,8 +90,8 @@
    "source":"house",
    "title":"常用 2000 词",
    "examTag":"HF2K",
-   "bytes":43842,
-   "updated":1796395841
+   "bytes":86866,
+   "updated":1796405065
   },
   "highfreq_3000":{
    "relative":"wordbook-covers/highfreq_3000.jpg",
@@ -99,8 +99,8 @@
    "source":"house",
    "title":"常用 3000 词",
    "examTag":"HF3K",
-   "bytes":43474,
-   "updated":1796395841
+   "bytes":83322,
+   "updated":1796405065
   },
   "junior_high_core":{
    "relative":"wordbook-covers/junior_high_core.jpg",
@@ -108,8 +108,8 @@
    "source":"house",
    "title":"初中核心",
    "examTag":"JH",
-   "bytes":45851,
-   "updated":1796395841
+   "bytes":73710,
+   "updated":1796405065
   },
   "ket_core":{
    "relative":"wordbook-covers/ket_core.jpg",
@@ -117,8 +117,8 @@
    "source":"house",
    "title":"剑桥 KET 适配",
    "examTag":"KET",
-   "bytes":55954,
-   "updated":1796395841
+   "bytes":112417,
+   "updated":1796405065
   },
   "lilinji_00785e3e3e4dea29":{
    "relative":"wordbook-covers/lilinji_00785e3e3e4dea29.jpg",
@@ -126,8 +126,8 @@
    "source":"house",
    "title":"星火最新高考词汇必背乱序版",
    "examTag":"GK",
-   "bytes":78182,
-   "updated":1796395841
+   "bytes":70101,
+   "updated":1796405065
   },
   "lilinji_052cb5d62f1d44c7":{
    "relative":"wordbook-covers/lilinji_052cb5d62f1d44c7.jpg",
@@ -135,8 +135,8 @@
    "source":"house",
    "title":"托业词汇正序版",
    "examTag":"TOEIC",
-   "bytes":50730,
-   "updated":1796395841
+   "bytes":76926,
+   "updated":1796405065
   },
   "lilinji_0637cae09701bcfa":{
    "relative":"wordbook-covers/lilinji_0637cae09701bcfa.jpg",
@@ -144,8 +144,8 @@
    "source":"house",
    "title":"郭崇兴考研精读版",
    "examTag":"KY",
-   "bytes":67228,
-   "updated":1796395841
+   "bytes":62369,
+   "updated":1796405065
   },
   "lilinji_0577ff3843a95eed":{
    "relative":"wordbook-covers/lilinji_0577ff3843a95eed.jpg",
@@ -153,8 +153,8 @@
    "source":"house",
    "title":"星火抗遗忘高考词汇3500",
    "examTag":"GK",
-   "bytes":63170,
-   "updated":1796395841
+   "bytes":108482,
+   "updated":1796405065
   },
   "lilinji_0d22b1245c1737f4":{
    "relative":"wordbook-covers/lilinji_0d22b1245c1737f4.jpg",
@@ -162,8 +162,8 @@
    "source":"house",
    "title":"星火高考词汇必背乱序版",
    "examTag":"GK",
-   "bytes":72333,
-   "updated":1796395841
+   "bytes":183745,
+   "updated":1796405065
   },
   "lilinji_10819879e50326ba":{
    "relative":"wordbook-covers/lilinji_10819879e50326ba.jpg",
@@ -171,8 +171,8 @@
    "source":"house",
    "title":"高中英语词汇乱序版",
    "examTag":"GK",
-   "bytes":57610,
-   "updated":1796395841
+   "bytes":181066,
+   "updated":1796405065
   },
   "lilinji_1238e93b92ccd03b":{
    "relative":"wordbook-covers/lilinji_1238e93b92ccd03b.jpg",
@@ -180,8 +180,8 @@
    "source":"house",
    "title":"24天突破高考英语必背短语",
    "examTag":"GK",
-   "bytes":66212,
-   "updated":1796395841
+   "bytes":99922,
+   "updated":1796405065
   },
   "lilinji_141b76458b55b981":{
    "relative":"wordbook-covers/lilinji_141b76458b55b981.jpg",
@@ -189,8 +189,8 @@
    "source":"house",
    "title":"PASS图解速记高中短语与句型",
    "examTag":"GK",
-   "bytes":67928,
-   "updated":1796395841
+   "bytes":185710,
+   "updated":1796405065
   },
   "lilinji_190655d4fb16db9f":{
    "relative":"wordbook-covers/lilinji_190655d4fb16db9f.jpg",
@@ -198,8 +198,8 @@
    "source":"house",
    "title":"BEC词汇乱序版",
    "examTag":"BEC",
-   "bytes":54588,
-   "updated":1796395841
+   "bytes":77240,
+   "updated":1796405065
   },
   "lilinji_1c9967098e1a2bd2":{
    "relative":"wordbook-covers/lilinji_1c9967098e1a2bd2.jpg",
@@ -207,8 +207,8 @@
    "source":"house",
    "title":"初中考点精练英语词汇（中考）",
    "examTag":"ZK",
-   "bytes":67407,
-   "updated":1796395841
+   "bytes":185753,
+   "updated":1796405065
   },
   "lilinji_219ee14ee4e63810":{
    "relative":"wordbook-covers/lilinji_219ee14ee4e63810.jpg",
@@ -216,8 +216,8 @@
    "source":"house",
    "title":"高级英语2（第三版）",
    "examTag":"GK",
-   "bytes":57155,
-   "updated":1796395841,
+   "bytes":60217,
+   "updated":1796405065,
    "hit_title":"高级英语2",
    "score":157.1,
    "w":450,
@@ -229,8 +229,8 @@
    "source":"house",
    "title":"恋练有词高考英语词汇下",
    "examTag":"GK",
-   "bytes":64073,
-   "updated":1796395841
+   "bytes":109661,
+   "updated":1796405065
   },
   "lilinji_2be9ff67c9b62123":{
    "relative":"wordbook-covers/lilinji_2be9ff67c9b62123.jpg",
@@ -238,8 +238,8 @@
    "source":"house",
    "title":"高考词汇闪过",
    "examTag":"GK",
-   "bytes":50503,
-   "updated":1796395841
+   "bytes":55485,
+   "updated":1796405065
   },
   "lilinji_2cc8a21c2498916f":{
    "relative":"wordbook-covers/lilinji_2cc8a21c2498916f.jpg",
@@ -247,8 +247,8 @@
    "source":"house",
    "title":"Michael老师高考词汇（词群速记）",
    "examTag":"GK",
-   "bytes":77699,
-   "updated":1796395841
+   "bytes":100563,
+   "updated":1796405065
   },
   "lilinji_2f0fde856bf1aa99":{
    "relative":"wordbook-covers/lilinji_2f0fde856bf1aa99.jpg",
@@ -256,8 +256,8 @@
    "source":"house",
    "title":"PET核心词 巧记速练",
    "examTag":"PET",
-   "bytes":62603,
-   "updated":1796395841
+   "bytes":103581,
+   "updated":1796405065
   },
   "lilinji_31dc2ca46c3d9313":{
    "relative":"wordbook-covers/lilinji_31dc2ca46c3d9313.jpg",
@@ -265,8 +265,8 @@
    "source":"house",
    "title":"星火最新高考必备",
    "examTag":"GK",
-   "bytes":57052,
-   "updated":1796395841
+   "bytes":60150,
+   "updated":1796405065
   },
   "lilinji_353e45ef9cfe557b":{
    "relative":"wordbook-covers/lilinji_353e45ef9cfe557b.jpg",
@@ -274,8 +274,8 @@
    "source":"house",
    "title":"中学英语词汇速记速诀（高考）",
    "examTag":"GK",
-   "bytes":67442,
-   "updated":1796395841
+   "bytes":189267,
+   "updated":1796405065
   },
   "lilinji_393f5218cc6f2588":{
    "relative":"wordbook-covers/lilinji_393f5218cc6f2588.jpg",
@@ -283,8 +283,8 @@
    "source":"house",
    "title":"高中英语词汇高二版",
    "examTag":"GK",
-   "bytes":56898,
-   "updated":1796395841
+   "bytes":59096,
+   "updated":1796405065
   },
   "lilinji_3b902801881c0dd2":{
    "relative":"wordbook-covers/lilinji_3b902801881c0dd2.jpg",
@@ -292,8 +292,8 @@
    "source":"house",
    "title":"21天攻克PET核心词汇",
    "examTag":"PET",
-   "bytes":64625,
-   "updated":1796395841
+   "bytes":103992,
+   "updated":1796405065
   },
   "lilinji_3cb1769293b17e90":{
    "relative":"wordbook-covers/lilinji_3cb1769293b17e90.jpg",
@@ -301,8 +301,8 @@
    "source":"house",
    "title":"高中英语词汇乱序便携版",
    "examTag":"GK",
-   "bytes":73597,
-   "updated":1796395841
+   "bytes":186004,
+   "updated":1796405065
   },
   "lilinji_3e1806c653112e02":{
    "relative":"wordbook-covers/lilinji_3e1806c653112e02.jpg",
@@ -310,8 +310,8 @@
    "source":"house",
    "title":"14天攻克KET核心词汇",
    "examTag":"KET",
-   "bytes":60588,
-   "updated":1796395841
+   "bytes":114145,
+   "updated":1796405065
   },
   "lilinji_408a7f2f7f9a91b6":{
    "relative":"wordbook-covers/lilinji_408a7f2f7f9a91b6.jpg",
@@ -319,8 +319,8 @@
    "source":"house",
    "title":"中科院研究生硕士博士词汇速记",
    "examTag":"GRAD",
-   "bytes":65605,
-   "updated":1796395841
+   "bytes":90154,
+   "updated":1796405065
   },
   "lilinji_427c2b1d6549cc33":{
    "relative":"wordbook-covers/lilinji_427c2b1d6549cc33.jpg",
@@ -328,8 +328,8 @@
    "source":"house",
    "title":"初中词汇乱序版",
    "examTag":"ZK",
-   "bytes":51335,
-   "updated":1796395841
+   "bytes":79626,
+   "updated":1796405065
   },
   "lilinji_42d1041afbe4a5ae":{
    "relative":"wordbook-covers/lilinji_42d1041afbe4a5ae.jpg",
@@ -337,8 +337,8 @@
    "source":"house",
    "title":"20天背完中考核心词汇",
    "examTag":"ZK",
-   "bytes":58906,
-   "updated":1796395841
+   "bytes":181981,
+   "updated":1796405065
   },
   "lilinji_44c7c1b1326d60f2":{
    "relative":"wordbook-covers/lilinji_44c7c1b1326d60f2.jpg",
@@ -346,8 +346,8 @@
    "source":"house",
    "title":"5·3中考英语核心词汇",
    "examTag":"ZK",
-   "bytes":56792,
-   "updated":1796395841
+   "bytes":93559,
+   "updated":1796405065
   },
   "lilinji_4e8370e2804a1f6d":{
    "relative":"wordbook-covers/lilinji_4e8370e2804a1f6d.jpg",
@@ -355,8 +355,8 @@
    "source":"house",
    "title":"高考词汇分频速记宝典便携版",
    "examTag":"GK",
-   "bytes":81383,
-   "updated":1796395841
+   "bytes":114836,
+   "updated":1796405065
   },
   "lilinji_542e503fbf577ba0":{
    "relative":"wordbook-covers/lilinji_542e503fbf577ba0.jpg",
@@ -364,8 +364,8 @@
    "source":"house",
    "title":"KET核心词 巧记速练",
    "examTag":"KET",
-   "bytes":62221,
-   "updated":1796395841
+   "bytes":119318,
+   "updated":1796405065
   },
   "lilinji_5457be3b22387fad":{
    "relative":"wordbook-covers/lilinji_5457be3b22387fad.jpg",
@@ -373,8 +373,8 @@
    "source":"house",
    "title":"PASS高中英语词汇乱序版",
    "examTag":"GK",
-   "bytes":61446,
-   "updated":1796395841
+   "bytes":97207,
+   "updated":1796405065
   },
   "lilinji_5e1a2323de65ffc9":{
    "relative":"wordbook-covers/lilinji_5e1a2323de65ffc9.jpg",
@@ -382,8 +382,8 @@
    "source":"house",
    "title":"新概念英语第四册（新版）",
    "examTag":"NCE",
-   "bytes":66899,
-   "updated":1796395841,
+   "bytes":81890,
+   "updated":1796405065,
    "hit_title":"新概念英语第四册",
    "score":133.4,
    "w":1080,
@@ -395,8 +395,8 @@
    "source":"house",
    "title":"高考英语词汇手册（上海卷）",
    "examTag":"GK",
-   "bytes":74576,
-   "updated":1796395841
+   "bytes":68128,
+   "updated":1796405065
   },
   "lilinji_648727b36e3ddea4":{
    "relative":"wordbook-covers/lilinji_648727b36e3ddea4.jpg",
@@ -404,8 +404,8 @@
    "source":"house",
    "title":"词根词缀巧记妙用高考重难点词汇",
    "examTag":"GK",
-   "bytes":75114,
-   "updated":1796395841
+   "bytes":108574,
+   "updated":1796405065
   },
   "lilinji_6471c2e329fb6744":{
    "relative":"wordbook-covers/lilinji_6471c2e329fb6744.jpg",
@@ -413,8 +413,8 @@
    "source":"house",
    "title":"2014高中英语词汇乱序便携版",
    "examTag":"GK",
-   "bytes":67799,
-   "updated":1796395841
+   "bytes":114026,
+   "updated":1796405065
   },
   "lilinji_69c890acd3c3b909":{
    "relative":"wordbook-covers/lilinji_69c890acd3c3b909.jpg",
@@ -422,8 +422,8 @@
    "source":"house",
    "title":"Word It! 优先顺序高考单词",
    "examTag":"GK",
-   "bytes":62949,
-   "updated":1796395841,
+   "bytes":108569,
+   "updated":1796405065,
    "hit_title":"Word it 优先顺序高考单词",
    "score":141.9,
    "w":362,
@@ -435,8 +435,8 @@
    "source":"house",
    "title":"全国大学生英语竞赛必背词汇8000",
    "examTag":"COLLEGE",
-   "bytes":68724,
-   "updated":1796395841
+   "bytes":187867,
+   "updated":1796405065
   },
   "lilinji_6aa7010f6992bc27":{
    "relative":"wordbook-covers/lilinji_6aa7010f6992bc27.jpg",
@@ -444,8 +444,8 @@
    "source":"house",
    "title":"初中英语大纲词汇",
    "examTag":"ZK",
-   "bytes":55588,
-   "updated":1796395841
+   "bytes":88901,
+   "updated":1796405065
   },
   "lilinji_6aba3d3774a6d425":{
    "relative":"wordbook-covers/lilinji_6aba3d3774a6d425.jpg",
@@ -453,8 +453,8 @@
    "source":"house",
    "title":"及时雨高考英语词汇手册",
    "examTag":"GK",
-   "bytes":61412,
-   "updated":1796395841
+   "bytes":108897,
+   "updated":1796405065
   },
   "lilinji_6adf556a612c89df":{
    "relative":"wordbook-covers/lilinji_6adf556a612c89df.jpg",
@@ -462,8 +462,8 @@
    "source":"house",
    "title":"初中英语常考短语",
    "examTag":"ZK",
-   "bytes":57638,
-   "updated":1796395841
+   "bytes":178292,
+   "updated":1796405065
   },
   "lilinji_6cd5b57c0c199b34":{
    "relative":"wordbook-covers/lilinji_6cd5b57c0c199b34.jpg",
@@ -471,8 +471,8 @@
    "source":"house",
    "title":"100个句子记完3500个高考单词",
    "examTag":"GK",
-   "bytes":73403,
-   "updated":1796395841
+   "bytes":182532,
+   "updated":1796405065
   },
   "lilinji_6e25c1e9c8605fb5":{
    "relative":"wordbook-covers/lilinji_6e25c1e9c8605fb5.jpg",
@@ -480,8 +480,8 @@
    "source":"house",
    "title":"高中英语常考短语与句型",
    "examTag":"GK",
-   "bytes":61642,
-   "updated":1796395841
+   "bytes":108499,
+   "updated":1796405065
   },
   "lilinji_6e78ff422d9768fd":{
    "relative":"wordbook-covers/lilinji_6e78ff422d9768fd.jpg",
@@ -489,8 +489,8 @@
    "source":"house",
    "title":"黄皮书六级大纲词汇背诵宝典",
    "examTag":"CET6",
-   "bytes":65062,
-   "updated":1796395841
+   "bytes":126927,
+   "updated":1796405065
   },
   "lilinji_7146829faf66a1d8":{
    "relative":"wordbook-covers/lilinji_7146829faf66a1d8.jpg",
@@ -498,8 +498,8 @@
    "source":"house",
    "title":"24天突破高考大纲词汇3500 含词汇扩充",
    "examTag":"GK",
-   "bytes":85477,
-   "updated":1796395841
+   "bytes":74136,
+   "updated":1796405065
   },
   "lilinji_7fcc8a9fb8450c9f":{
    "relative":"wordbook-covers/lilinji_7fcc8a9fb8450c9f.jpg",
@@ -507,8 +507,8 @@
    "source":"house",
    "title":"高中英语词汇正序版",
    "examTag":"GK",
-   "bytes":57026,
-   "updated":1796395841
+   "bytes":104977,
+   "updated":1796405065
   },
   "lilinji_808660fdf839ed20":{
    "relative":"wordbook-covers/lilinji_808660fdf839ed20.jpg",
@@ -516,8 +516,8 @@
    "source":"house",
    "title":"名校名师高考英语考纲全攻略",
    "examTag":"GK",
-   "bytes":70096,
-   "updated":1796395841
+   "bytes":69642,
+   "updated":1796405065
   },
   "lilinji_81bced45090a189d":{
    "relative":"wordbook-covers/lilinji_81bced45090a189d.jpg",
@@ -525,8 +525,8 @@
    "source":"house",
    "title":"PASS图解速记高中词汇乱序版",
    "examTag":"GK",
-   "bytes":67049,
-   "updated":1796395841
+   "bytes":101388,
+   "updated":1796405065
   },
   "lilinji_877a2eec40188153":{
    "relative":"wordbook-covers/lilinji_877a2eec40188153.jpg",
@@ -534,8 +534,8 @@
    "source":"house",
    "title":"GRE词汇 词以类记",
    "examTag":"GRE",
-   "bytes":56354,
-   "updated":1796395841
+   "bytes":77143,
+   "updated":1796405065
   },
   "lilinji_87f7900cd51e65c9":{
    "relative":"wordbook-covers/lilinji_87f7900cd51e65c9.jpg",
@@ -543,8 +543,8 @@
    "source":"house",
    "title":"新概念英语第一册（新版）",
    "examTag":"NCE",
-   "bytes":68770,
-   "updated":1796395841,
+   "bytes":90588,
+   "updated":1796405065,
    "hit_title":"New Concept English 1, First Things First",
    "score":84.0,
    "w":309,
@@ -556,8 +556,8 @@
    "source":"house",
    "title":"高考历年真题核心高频688",
    "examTag":"GK",
-   "bytes":65639,
-   "updated":1796395841
+   "bytes":186971,
+   "updated":1796405065
   },
   "lilinji_8f5bbc12e12b1093":{
    "relative":"wordbook-covers/lilinji_8f5bbc12e12b1093.jpg",
@@ -565,8 +565,8 @@
    "source":"house",
    "title":"医学英语词汇",
    "examTag":"OTHER",
-   "bytes":48476,
-   "updated":1796395841
+   "bytes":63400,
+   "updated":1796405065
   },
   "lilinji_95736942c66c4d44":{
    "relative":"wordbook-covers/lilinji_95736942c66c4d44.jpg",
@@ -574,8 +574,8 @@
    "source":"house",
    "title":"高考考纲词汇(2021版)",
    "examTag":"GK",
-   "bytes":69010,
-   "updated":1796395841
+   "bytes":94672,
+   "updated":1796405065
   },
   "lilinji_97ac867933839f29":{
    "relative":"wordbook-covers/lilinji_97ac867933839f29.jpg",
@@ -583,8 +583,8 @@
    "source":"house",
    "title":"2016雅思词汇胜经",
    "examTag":"IELTS",
-   "bytes":57835,
-   "updated":1796395841
+   "bytes":58766,
+   "updated":1796405065
   },
   "lilinji_98f81e1aa6bff60c":{
    "relative":"wordbook-covers/lilinji_98f81e1aa6bff60c.jpg",
@@ -592,8 +592,8 @@
    "source":"house",
    "title":"高考英语大纲词汇表",
    "examTag":"GK",
-   "bytes":58973,
-   "updated":1796395841
+   "bytes":107902,
+   "updated":1796405065
   },
   "lilinji_a6312006bdf55e5e":{
    "relative":"wordbook-covers/lilinji_a6312006bdf55e5e.jpg",
@@ -601,8 +601,8 @@
    "source":"house",
    "title":"新概念英语第三册（新版）",
    "examTag":"NCE",
-   "bytes":65982,
-   "updated":1796395841,
+   "bytes":114609,
+   "updated":1796405065,
    "hit_title":"新概念英语（第3册）",
    "score":170.1,
    "w":351,
@@ -614,8 +614,8 @@
    "source":"house",
    "title":"恋练有词高考英语词汇上",
    "examTag":"GK",
-   "bytes":63296,
-   "updated":1796395841
+   "bytes":108348,
+   "updated":1796405065
   },
   "lilinji_b1aa8ce2a1543c17":{
    "relative":"wordbook-covers/lilinji_b1aa8ce2a1543c17.jpg",
@@ -623,8 +623,8 @@
    "source":"house",
    "title":"英语专业八级大纲词汇",
    "examTag":"TEM8",
-   "bytes":61018,
-   "updated":1796395841
+   "bytes":119399,
+   "updated":1796405065
   },
   "lilinji_b4303a8fce66f5b9":{
    "relative":"wordbook-covers/lilinji_b4303a8fce66f5b9.jpg",
@@ -632,8 +632,8 @@
    "source":"house",
    "title":"思思大王高考单词一笑而过（白金版）",
    "examTag":"GK",
-   "bytes":71011,
-   "updated":1796395841
+   "bytes":104246,
+   "updated":1796405065
   },
   "lilinji_b8b8c3badcb13ce3":{
    "relative":"wordbook-covers/lilinji_b8b8c3badcb13ce3.jpg",
@@ -641,8 +641,8 @@
    "source":"house",
    "title":"高考英语词汇大纲",
    "examTag":"GK",
-   "bytes":57813,
-   "updated":1796395841
+   "bytes":103853,
+   "updated":1796405065
   },
   "lilinji_b92ed4b3c879e529":{
    "relative":"wordbook-covers/lilinji_b92ed4b3c879e529.jpg",
@@ -650,8 +650,8 @@
    "source":"house",
    "title":"初中词汇正序版",
    "examTag":"ZK",
-   "bytes":51609,
-   "updated":1796395841
+   "bytes":88426,
+   "updated":1796405065
   },
   "lilinji_b9ccc960c05564a2":{
    "relative":"wordbook-covers/lilinji_b9ccc960c05564a2.jpg",
@@ -659,8 +659,8 @@
    "source":"house",
    "title":"星火英语高考词汇随身记",
    "examTag":"GK",
-   "bytes":62478,
-   "updated":1796395841
+   "bytes":183118,
+   "updated":1796405065
   },
   "lilinji_babba8187f01ec64":{
    "relative":"wordbook-covers/lilinji_babba8187f01ec64.jpg",
@@ -668,8 +668,8 @@
    "source":"house",
    "title":"2014高中英语词汇乱序版",
    "examTag":"GK",
-   "bytes":61722,
-   "updated":1796395841
+   "bytes":62299,
+   "updated":1796405065
   },
   "lilinji_bb04e5b50860c68c":{
    "relative":"wordbook-covers/lilinji_bb04e5b50860c68c.jpg",
@@ -677,8 +677,8 @@
    "source":"house",
    "title":"初中英语词汇乱序便携版",
    "examTag":"ZK",
-   "bytes":63327,
-   "updated":1796395841
+   "bytes":179300,
+   "updated":1796405065
   },
   "lilinji_bbd5e897c52b6f51":{
    "relative":"wordbook-covers/lilinji_bbd5e897c52b6f51.jpg",
@@ -686,8 +686,8 @@
    "source":"house",
    "title":"专四词汇词以类记",
    "examTag":"TEM4",
-   "bytes":60758,
-   "updated":1796395841
+   "bytes":77630,
+   "updated":1796405065
   },
   "lilinji_c2cd4459680ba51c":{
    "relative":"wordbook-covers/lilinji_c2cd4459680ba51c.jpg",
@@ -695,8 +695,8 @@
    "source":"house",
    "title":"颠覆高考词汇快速记忆图谱",
    "examTag":"GK",
-   "bytes":68421,
-   "updated":1796395841
+   "bytes":114201,
+   "updated":1796405065
   },
   "lilinji_c81ba8de52eeada6":{
    "relative":"wordbook-covers/lilinji_c81ba8de52eeada6.jpg",
@@ -704,8 +704,8 @@
    "source":"house",
    "title":"FCE核心词 巧记速练",
    "examTag":"FCE",
-   "bytes":62172,
-   "updated":1796395841
+   "bytes":104180,
+   "updated":1796405065
   },
   "lilinji_c8c0651ffb19f364":{
    "relative":"wordbook-covers/lilinji_c8c0651ffb19f364.jpg",
@@ -713,8 +713,8 @@
    "source":"house",
    "title":"新概念英语青少版2B",
    "examTag":"NCE-YLE",
-   "bytes":61418,
-   "updated":1796395841
+   "bytes":107882,
+   "updated":1796405065
   },
   "lilinji_ca601afb1beede0a":{
    "relative":"wordbook-covers/lilinji_ca601afb1beede0a.jpg",
@@ -722,8 +722,8 @@
    "source":"house",
    "title":"20天背完高考核心词汇",
    "examTag":"GK",
-   "bytes":59290,
-   "updated":1796395841
+   "bytes":104937,
+   "updated":1796405065
   },
   "lilinji_d1945cdd2b446471":{
    "relative":"wordbook-covers/lilinji_d1945cdd2b446471.jpg",
@@ -731,8 +731,8 @@
    "source":"house",
    "title":"猴哥托福词频蓝宝书",
    "examTag":"TOEFL",
-   "bytes":62194,
-   "updated":1796395841
+   "bytes":61830,
+   "updated":1796405065
   },
   "lilinji_d3f16d043adc656f":{
    "relative":"wordbook-covers/lilinji_d3f16d043adc656f.jpg",
@@ -740,8 +740,8 @@
    "source":"house",
    "title":"24天突破高考大纲词汇3500 主词",
    "examTag":"GK",
-   "bytes":70417,
-   "updated":1796395841
+   "bytes":190986,
+   "updated":1796405065
   },
   "lilinji_d98d63604de88456":{
    "relative":"wordbook-covers/lilinji_d98d63604de88456.jpg",
@@ -749,8 +749,8 @@
    "source":"house",
    "title":"星火高考词汇周计划",
    "examTag":"GK",
-   "bytes":57330,
-   "updated":1796395841
+   "bytes":90066,
+   "updated":1796405065
   },
   "lilinji_d93ae7f30cfd4c5c":{
    "relative":"wordbook-covers/lilinji_d93ae7f30cfd4c5c.jpg",
@@ -758,8 +758,8 @@
    "source":"house",
    "title":"新概念英语青少版入门级B",
    "examTag":"NCE-YLE",
-   "bytes":66786,
-   "updated":1796395841
+   "bytes":109475,
+   "updated":1796405065
   },
   "lilinji_dbd8b25593059c82":{
    "relative":"wordbook-covers/lilinji_dbd8b25593059c82.jpg",
@@ -767,8 +767,8 @@
    "source":"house",
    "title":"高中英语词汇高一版",
    "examTag":"GK",
-   "bytes":65469,
-   "updated":1796395841
+   "bytes":104818,
+   "updated":1796405065
   },
   "lilinji_e1adabb317a89eb4":{
    "relative":"wordbook-covers/lilinji_e1adabb317a89eb4.jpg",
@@ -776,8 +776,8 @@
    "source":"house",
    "title":"2015PASS图解速记高中短语与句型",
    "examTag":"GK",
-   "bytes":80844,
-   "updated":1796395841
+   "bytes":69161,
+   "updated":1796405065
   },
   "lilinji_e27ba52985cc4e85":{
    "relative":"wordbook-covers/lilinji_e27ba52985cc4e85.jpg",
@@ -785,8 +785,8 @@
    "source":"house",
    "title":"星火高考英语词汇巧记速记",
    "examTag":"GK",
-   "bytes":66958,
-   "updated":1796395841
+   "bytes":189557,
+   "updated":1796405065
   },
   "lilinji_e267bdea41cd68ca":{
    "relative":"wordbook-covers/lilinji_e267bdea41cd68ca.jpg",
@@ -794,8 +794,8 @@
    "source":"house",
    "title":"新概念英语青少版4A",
    "examTag":"NCE-YLE",
-   "bytes":66454,
-   "updated":1796395841
+   "bytes":87665,
+   "updated":1796405065
   },
   "lilinji_e5c2d3561a7ca18b":{
    "relative":"wordbook-covers/lilinji_e5c2d3561a7ca18b.jpg",
@@ -803,8 +803,8 @@
    "source":"house",
    "title":"2016初中词汇乱序版",
    "examTag":"ZK",
-   "bytes":55918,
-   "updated":1796395841
+   "bytes":175878,
+   "updated":1796405065
   },
   "lilinji_ea5d764741ffe141":{
    "relative":"wordbook-covers/lilinji_ea5d764741ffe141.jpg",
@@ -812,8 +812,8 @@
    "source":"house",
    "title":"2014PASS图解速记高中词汇乱序版",
    "examTag":"GK",
-   "bytes":70819,
-   "updated":1796395841
+   "bytes":104244,
+   "updated":1796405065
   },
   "lilinji_eaab2c53b4849aef":{
    "relative":"wordbook-covers/lilinji_eaab2c53b4849aef.jpg",
@@ -821,8 +821,8 @@
    "source":"house",
    "title":"高考词汇分频速记宝典",
    "examTag":"GK",
-   "bytes":70167,
-   "updated":1796395841
+   "bytes":63127,
+   "updated":1796405065
   },
   "lilinji_eb1e5edad8516367":{
    "relative":"wordbook-covers/lilinji_eb1e5edad8516367.jpg",
@@ -830,8 +830,8 @@
    "source":"house",
    "title":"PASS图解速记高中词汇正序版",
    "examTag":"GK",
-   "bytes":67906,
-   "updated":1796395841
+   "bytes":112387,
+   "updated":1796405065
   },
   "lilinji_ecb878e475af979a":{
    "relative":"wordbook-covers/lilinji_ecb878e475af979a.jpg",
@@ -839,8 +839,8 @@
    "source":"house",
    "title":"新概念英语第二册（新版）",
    "examTag":"NCE",
-   "bytes":64987,
-   "updated":1796395841,
+   "bytes":80457,
+   "updated":1796405065,
    "hit_title":"新概念英语第二册",
    "score":131.9,
    "w":1080,
@@ -852,8 +852,8 @@
    "source":"house",
    "title":"2019考博词汇周计划",
    "examTag":"PHD",
-   "bytes":57615,
-   "updated":1796395841
+   "bytes":78881,
+   "updated":1796405065
   },
   "lilinji_f2d02e780d78cd4b":{
    "relative":"wordbook-covers/lilinji_f2d02e780d78cd4b.jpg",
@@ -861,8 +861,8 @@
    "source":"house",
    "title":"高考英语词汇手册",
    "examTag":"GK",
-   "bytes":65237,
-   "updated":1796395841
+   "bytes":89401,
+   "updated":1796405065
   },
   "lilinji_f3a033220e46c6c5":{
    "relative":"wordbook-covers/lilinji_f3a033220e46c6c5.jpg",
@@ -870,8 +870,8 @@
    "source":"house",
    "title":"GMAT词汇精选",
    "examTag":"GMAT",
-   "bytes":54476,
-   "updated":1796395841
+   "bytes":81479,
+   "updated":1796405065
   },
   "lilinji_f474b04796a907ac":{
    "relative":"wordbook-covers/lilinji_f474b04796a907ac.jpg",
@@ -879,8 +879,8 @@
    "source":"house",
    "title":"高考英语3500词汇考点助记",
    "examTag":"GK",
-   "bytes":66259,
-   "updated":1796395841
+   "bytes":64730,
+   "updated":1796405065
   },
   "lilinji_f9048dcd25f6ec27":{
    "relative":"wordbook-covers/lilinji_f9048dcd25f6ec27.jpg",
@@ -888,8 +888,8 @@
    "source":"house",
    "title":"思思大王高考单词一笑而过",
    "examTag":"GK",
-   "bytes":71888,
-   "updated":1796395841
+   "bytes":183738,
+   "updated":1796405065
   },
   "lilinji_f8dd323ffbc01510":{
    "relative":"wordbook-covers/lilinji_f8dd323ffbc01510.jpg",
@@ -897,8 +897,8 @@
    "source":"house",
    "title":"新概念英语青少版2A",
    "examTag":"NCE-YLE",
-   "bytes":60680,
-   "updated":1796395841
+   "bytes":85655,
+   "updated":1796405065
   },
   "lilinji_ffdef78f3b9f2ec1":{
    "relative":"wordbook-covers/lilinji_ffdef78f3b9f2ec1.jpg",
@@ -906,8 +906,8 @@
    "source":"house",
    "title":"星火高中英语词汇乱序版",
    "examTag":"GK",
-   "bytes":62610,
-   "updated":1796395841
+   "bytes":107963,
+   "updated":1796405065
   },
   "pep3_start_band":{
    "relative":"wordbook-covers/pep3_start_band.jpg",
@@ -915,8 +915,8 @@
    "source":"house",
    "title":"小学适配·三年级起",
    "examTag":"PEP3",
-   "bytes":56047,
-   "updated":1796395841
+   "bytes":83448,
+   "updated":1796405065
   },
   "pet_core":{
    "relative":"wordbook-covers/pet_core.jpg",
@@ -924,8 +924,8 @@
    "source":"house",
    "title":"剑桥 PET 适配",
    "examTag":"PET",
-   "bytes":55285,
-   "updated":1796395841
+   "bytes":100418,
+   "updated":1796405065
   },
   "senior_high_core":{
    "relative":"wordbook-covers/senior_high_core.jpg",
@@ -933,8 +933,8 @@
    "source":"house",
    "title":"高中核心",
    "examTag":"SH",
-   "bytes":55088,
-   "updated":1796395841
+   "bytes":95613,
+   "updated":1796405065
   },
   "word_atlas":{
    "relative":"wordbook-covers/word_atlas.jpg",
@@ -942,8 +942,8 @@
    "source":"house",
    "title":"爱快情景插画词书",
    "examTag":"ATLAS",
-   "bytes":60196,
-   "updated":1796395841
+   "bytes":108923,
+   "updated":1796405065
   },
   "word_atlas_a1":{
    "relative":"wordbook-covers/word_atlas_a1.jpg",
@@ -951,8 +951,8 @@
    "source":"house",
    "title":"情景插画词书 · A1",
    "examTag":"ATLAS-A1",
-   "bytes":59741,
-   "updated":1796395841
+   "bytes":172984,
+   "updated":1796405065
   },
   "word_atlas_a2":{
    "relative":"wordbook-covers/word_atlas_a2.jpg",
@@ -960,8 +960,8 @@
    "source":"house",
    "title":"情景插画词书 · A2",
    "examTag":"ATLAS-A2",
-   "bytes":56198,
-   "updated":1796395841
+   "bytes":99471,
+   "updated":1796405065
   },
   "word_atlas_b1":{
    "relative":"wordbook-covers/word_atlas_b1.jpg",
@@ -969,8 +969,8 @@
    "source":"house",
    "title":"情景插画词书 · B1",
    "examTag":"ATLAS-B1",
-   "bytes":55941,
-   "updated":1796395841
+   "bytes":69071,
+   "updated":1796405065
   },
   "word_atlas_b2":{
    "relative":"wordbook-covers/word_atlas_b2.jpg",
@@ -978,8 +978,8 @@
    "source":"house",
    "title":"情景插画词书 · B2",
    "examTag":"ATLAS-B2",
-   "bytes":56735,
-   "updated":1796395841
+   "bytes":70275,
+   "updated":1796405065
   },
   "word_atlas_c1":{
    "relative":"wordbook-covers/word_atlas_c1.jpg",
@@ -987,8 +987,8 @@
    "source":"house",
    "title":"情景插画词书 · C1",
    "examTag":"ATLAS-C1",
-   "bytes":60200,
-   "updated":1796395841
+   "bytes":177815,
+   "updated":1796405065
   },
   "word_atlas_c2":{
    "relative":"wordbook-covers/word_atlas_c2.jpg",
@@ -996,8 +996,8 @@
    "source":"house",
    "title":"情景插画词书 · C2",
    "examTag":"ATLAS-C2",
-   "bytes":56179,
-   "updated":1796395841
+   "bytes":99855,
+   "updated":1796405065
   },
   "lilinji_083704578d326c3e":{
    "relative":"wordbook-covers/lilinji_083704578d326c3e.jpg",
@@ -1005,8 +1005,8 @@
    "source":"house",
    "title":"新概念英语青少版3B",
    "examTag":"NCE-YLE",
-   "bytes":66774,
-   "updated":1796395841
+   "bytes":76498,
+   "updated":1796405065
   },
   "lilinji_3ddbd66eaecbfa93":{
    "relative":"wordbook-covers/lilinji_3ddbd66eaecbfa93.jpg",
@@ -1014,8 +1014,8 @@
    "source":"house",
    "title":"新概念英语青少版1A",
    "examTag":"NCE-YLE",
-   "bytes":61678,
-   "updated":1796395841
+   "bytes":102366,
+   "updated":1796405065
   },
   "lilinji_4c79080e7257e474":{
    "relative":"wordbook-covers/lilinji_4c79080e7257e474.jpg",
@@ -1023,8 +1023,8 @@
    "source":"house",
    "title":"新概念英语青少版3A",
    "examTag":"NCE-YLE",
-   "bytes":66821,
-   "updated":1796395841
+   "bytes":108682,
+   "updated":1796405065
   },
   "lilinji_4eaab380528ab85b":{
    "relative":"wordbook-covers/lilinji_4eaab380528ab85b.jpg",
@@ -1032,8 +1032,8 @@
    "source":"house",
    "title":"新概念英语青少版入门级A",
    "examTag":"NCE-YLE",
-   "bytes":66672,
-   "updated":1796395841
+   "bytes":80136,
+   "updated":1796405065
   },
   "lilinji_5a8af56e6c252c0d":{
    "relative":"wordbook-covers/lilinji_5a8af56e6c252c0d.jpg",
@@ -1041,8 +1041,8 @@
    "source":"house",
    "title":"新概念英语青少版1B",
    "examTag":"NCE-YLE",
-   "bytes":66440,
-   "updated":1796395841
+   "bytes":75531,
+   "updated":1796405065
   },
   "lilinji_6e7b2806c090dc47":{
    "relative":"wordbook-covers/lilinji_6e7b2806c090dc47.jpg",
@@ -1050,8 +1050,8 @@
    "source":"house",
    "title":"新概念英语青少版5B",
    "examTag":"NCE-YLE",
-   "bytes":65792,
-   "updated":1796395841
+   "bytes":88340,
+   "updated":1796405065
   },
   "lilinji_6fb2f7d694276fa7":{
    "relative":"wordbook-covers/lilinji_6fb2f7d694276fa7.jpg",
@@ -1059,8 +1059,8 @@
    "source":"house",
    "title":"新概念英语青少版4B",
    "examTag":"NCE-YLE",
-   "bytes":65724,
-   "updated":1796395841
+   "bytes":85666,
+   "updated":1796405065
   },
   "lilinji_a16760be93ce59c8":{
    "relative":"wordbook-covers/lilinji_a16760be93ce59c8.jpg",
@@ -1068,8 +1068,8 @@
    "source":"house",
    "title":"英语专业四级大纲词汇",
    "examTag":"CET4",
-   "bytes":63996,
-   "updated":1796395841
+   "bytes":182546,
+   "updated":1796405065
   },
   "lilinji_777061c29cf2f4f1":{
    "relative":"wordbook-covers/lilinji_777061c29cf2f4f1.jpg",
@@ -1077,8 +1077,8 @@
    "source":"house",
    "title":"新概念英语青少版5A",
    "examTag":"NCE-YLE",
-   "bytes":61976,
-   "updated":1796395841
+   "bytes":75670,
+   "updated":1796405065
   },
   "nce1_band":{
    "relative":"wordbook-covers/nce1_band.jpg",
@@ -1086,8 +1086,8 @@
    "source":"house",
    "title":"新概念一册适配",
    "examTag":"NCE1",
-   "bytes":51171,
-   "updated":1796395841,
+   "bytes":80519,
+   "updated":1796405065,
    "hit_title":"New Concept English 1, First Things First",
    "score":84.0,
    "w":309,
@@ -1099,8 +1099,8 @@
    "source":"house",
    "title":"新概念三册适配",
    "examTag":"NCE3",
-   "bytes":56324,
-   "updated":1796395841,
+   "bytes":71905,
+   "updated":1796405065,
    "hit_title":"New Concept English 3, Developing Skills",
    "score":105.4,
    "w":308,
@@ -1112,8 +1112,8 @@
    "source":"house",
    "title":"新概念四册适配",
    "examTag":"NCE4",
-   "bytes":54074,
-   "updated":1796395841,
+   "bytes":83122,
+   "updated":1796405065,
    "hit_title":"New Concept English 4, Fluency in English",
    "score":114.5,
    "w":312,
@@ -1125,8 +1125,8 @@
    "source":"house",
    "title":"新概念二册适配",
    "examTag":"NCE2",
-   "bytes":51654,
-   "updated":1796395841,
+   "bytes":81552,
+   "updated":1796405065,
    "hit_title":"Practice and Progress (New Concept English)",
    "score":126.6,
    "w":308,
