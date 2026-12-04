@@ -42,4 +42,23 @@ curl -sL -o /tmp/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudic
 python3 tools/gen_word_phonemes.py --dict /tmp/cmudict.dict
 ```
 
-词表换了以后改 `--words` 指向新词表即可；`--out` 默认就是本目录的 `word_phonemes.json`。
+`--words` 支持两种词表：
+
+- JSON 数组（元素是字符串或 `{"word": "..."}`）
+- 纯文本，每行一个词
+
+新增语料词表时用 `--merge`，避免覆盖已有词：
+
+```bash
+# 正式课程词表（json 或 txt 都行）
+python3 tools/gen_word_phonemes.py --dict /tmp/cmudict.dict \
+    --words path/to/official_words.txt --merge
+```
+
+不带 `--merge` 是整表重建，只适合换掉全部词表的情况。
+
+## 词表覆盖范围
+
+现在表里只有 `assets/data/vocab_test/real_words_seed.json` 的 2795 词（2217 条有提示）。
+正式课程语料若用别的词表，不在表内的词会回落到 `phonemesForWord()` 的拼写规则，
+那部分精确率是 0.72% 错判、覆盖率 39.2%。把正式词表跑一遍上面的命令即可补齐。

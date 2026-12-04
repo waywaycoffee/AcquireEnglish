@@ -82,6 +82,16 @@ def hints_for(phones):
     return ordered[:MAX_HINTS]
 
 
+def load_words(path):
+    """支持两种词表：JSON 数组（元素是单词或 {word: ...}）、纯文本每行一词。"""
+    if path.endswith('.json'):
+        raw = json.load(open(path, encoding='utf-8'))
+        return {(r['word'] if isinstance(r, dict) else str(r)).lower().strip()
+                for r in raw}
+    with open(path, encoding='utf-8') as fh:
+        return {line.strip().lower() for line in fh if line.strip()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dict', default='/tmp/cmudict/cmudict.dict')
@@ -89,14 +99,16 @@ def main():
                     default='apps/mobile/assets/data/vocab_test/real_words_seed.json')
     ap.add_argument('--out',
                     default='apps/mobile/assets/data/phoneme/word_phonemes.json')
+    ap.add_argument('--merge', action='store_true',
+                    help='与 --out 现有内容合并（新增语料词表时用，避免覆盖旧词）')
     args = ap.parse_args()
 
     cmu = load_cmudict(args.dict)
-    raw = json.load(open(args.words, encoding='utf-8'))
-    words = sorted({(r['word'] if isinstance(r, dict) else r).lower().strip()
-                    for r in raw})
+    words = sorted(load_words(args.words))
 
     out, missing = {}, 0
+    if args.merge and os.path.exists(args.out):
+        out.update(json.load(open(args.out, encoding='utf-8')))
     for word in words:
         prons = cmu.get(word)
         if not prons:
@@ -115,7 +127,11 @@ def main():
                 best = hs
             elif PRIORITY.index(hs[0]) == PRIORITY.index(best[0]) and len(hs) > len(best):
                 best = hs
-        if best:
+        if not best:
+            continue
+        if args.merge:
+            out.setdefault(word, best)  # 已有词不覆盖
+        else:
             out[word] = best
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
