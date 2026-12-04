@@ -3,6 +3,7 @@
 用户已授权：每次完成修改并通过相关验证后，检查手机连接状态。如果存在已授权且在线的 Android 手机，自动构建与手机现有安装相同 applicationId 的 APK，使用覆盖安装保留应用数据，并自动提交、推送本次任务的改动到 GitHub，不重复询问。
 
 - 当前正式包名为 `com.acquire.english`，**以后装机一律打 release 包**：`flutter build apk --release --flavor prod --no-pub`，避免安装 `.dev` 导致重复图标，也避免 debug 签与手机上的 upload 签冲突。
+- 构建必须带 `--target-platform android-arm64`：`flutter build apk --release --flavor prod --no-pub --target-platform android-arm64`。`livekit_ffi 0.15.0` 只提供 arm64 的 `liblivekit_ffi.so`，默认同时产出 armv7 时会在 native assets hook 阶段报 "built for arm64, but the target architecture is arm" 并构建失败。
 - Release 签名走 `apps/mobile/android/key.properties` → `keystore/acquireenglish-upload.jks`（gitignored）。缺 `key.properties` / upload jks 时构建应失败，勿静默回退到 debug 签或本机 `~/.android/debug.keystore`。
 - `team-debug.keystore` 仅留作本地 debug 调试，**不再用于覆盖安装到已装正式包的手机**。
 - 仅提交当前任务的改动，保留其他未完成改动，不提交密钥、缓存或生成文件。
