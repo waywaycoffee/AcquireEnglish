@@ -4552,8 +4552,8 @@ class AcquireApiClient {
                 SharedNovelGenreItem.fromJson(Map<String, dynamic>.from(row)),
           )
           .toList(growable: false);
-    } catch (_) {
-      return const <SharedNovelGenreItem>[];
+    } on DioException catch (error) {
+      throw Exception(sharedNovelLoadError(error));
     }
   }
 

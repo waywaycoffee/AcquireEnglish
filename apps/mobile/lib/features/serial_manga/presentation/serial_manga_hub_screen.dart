@@ -146,7 +146,7 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
           _refreshing = false;
           // Keep cached shelf; only hard-fail when nothing to show.
           if (_items.isEmpty) {
-            _error = '漫剧目录加载较慢或暂不可用，请稍后重试';
+            _error = '暂无题材目录，请稍后刷新';
           }
         });
         return;
@@ -159,13 +159,13 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
         _error = null;
       });
       _schedulePollIfNeeded();
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _loading = false;
         _refreshing = false;
         if (_items.isEmpty) {
-          _error = '漫剧目录加载较慢或暂不可用，请稍后重试';
+          _error = AcquireApiClient.sharedNovelLoadError(error);
         }
       });
     }
@@ -190,6 +190,8 @@ class _SerialMangaHubScreenState extends ConsumerState<SerialMangaHubScreen> {
           builder: (_) => SharedNovelReaderScreen(
             bookId: book.id,
             genre: item.genre,
+            knownChapterCount: item.chapterCount > 0 ? item.chapterCount : null,
+            storyTitle: item.title,
           ),
         ),
       );

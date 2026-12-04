@@ -21,11 +21,17 @@ class SharedNovelReaderScreen extends ConsumerStatefulWidget {
     required this.bookId,
     required this.genre,
     this.initialChapter = 1,
+    this.knownChapterCount,
+    this.storyTitle = '',
   });
 
   final String bookId;
   final String genre;
   final int initialChapter;
+
+  /// Catalog already knows how many chapters exist — avoid blocking on TOC.
+  final int? knownChapterCount;
+  final String storyTitle;
 
   @override
   ConsumerState<SharedNovelReaderScreen> createState() =>
@@ -108,19 +114,59 @@ class _SharedNovelReaderScreenState
     });
   }
 
-  Future<void> _refreshProgress() async {
-    final SharedNovelDetail? detail = await ref
-        .read(acquireApiClientProvider)
-        .fetchSharedNovelDetail(
-          bookId: widget.bookId,
-          genre: widget.genre,
-        );
-    if (!mounted || detail == null) return;
-    setState(() => _detail = detail);
-    if (!detail.isGenerating) {
-      _progressPoll?.cancel();
-      _progressPoll = null;
+  int _maxReadableChapter([SharedNovelDetail? detail]) {
+    final SharedNovelDetail? d = detail ?? _detail;
+    if (d != null) {
+      if (d.chapters.isNotEmpty) return d.chapters.last.chapterNum;
+      if (d.chapterCount > 0) return d.chapterCount;
     }
+    final int known = widget.knownChapterCount ?? 0;
+    if (known > 0) return known;
+    return _chapterNum < 1 ? 1 : _chapterNum;
+  }
+
+  SharedNovelDetail _placeholderDetail(SharedNovelChapterContent chapter) {
+    final int count = _maxReadableChapter();
+    return SharedNovelDetail(
+      novelId: chapter.novelId,
+      bookId: chapter.bookId.isNotEmpty ? chapter.bookId : widget.bookId,
+      genre: chapter.genre.isNotEmpty ? chapter.genre : widget.genre,
+      status: 'ready',
+      ready: true,
+      title: chapter.storyTitle.isNotEmpty
+          ? chapter.storyTitle
+          : (widget.storyTitle.isNotEmpty ? widget.storyTitle : widget.genre),
+      chapterCount: count < 1 ? 1 : count,
+      plannedChapters: count < 1 ? 1 : count,
+      chapters: const <SharedNovelChapterSummary>[],
+    );
+  }
+
+  Future<void> _refreshProgress() async {
+    try {
+      final SharedNovelDetail? detail = await ref
+          .read(acquireApiClientProvider)
+          .fetchSharedNovelDetail(
+            bookId: widget.bookId,
+            genre: widget.genre,
+          );
+      if (!mounted || detail == null) return;
+      setState(() => _detail = detail);
+      if (!detail.isGenerating) {
+        _progressPoll?.cancel();
+        _progressPoll = null;
+      }
+    } catch (_) {
+      // Keep current chapter readable even if TOC is slow/unavailable.
+    }
+  }
+
+  Future<void> _loadDetailInBackground() async {
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (!mounted) return;
+    await _refreshProgress();
+    final SharedNovelDetail? detail = _detail;
+    if (detail != null) _armProgressPoll(detail);
   }
 
   Future<void> _load() async {
@@ -129,6 +175,37 @@ class _SharedNovelReaderScreenState
       _error = null;
     });
     final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    final int hintMax = _maxReadableChapter();
+    final int n = _chapterNum.clamp(1, hintMax < 1 ? 1 : hintMax);
+
+    // Open path: single chapter first (one SQLite row). Do not wait on TOC,
+    // which used to SELECT every chapter body and time out into a black spinner.
+    SharedNovelChapterContent? chapter;
+    Object? chapterError;
+    try {
+      chapter = await api.fetchSharedNovelChapter(
+        bookId: widget.bookId,
+        genre: widget.genre,
+        chapterNum: n,
+      );
+    } catch (error) {
+      chapterError = error;
+    }
+    if (!mounted) return;
+
+    if (chapter != null) {
+      final SharedNovelChapterContent loaded = chapter;
+      setState(() {
+        _chapter = loaded;
+        _chapterNum = n;
+        _detail = _detail ?? _placeholderDetail(loaded);
+        _loading = false;
+        _error = null;
+      });
+      unawaited(_loadDetailInBackground());
+      return;
+    }
+
     SharedNovelDetail? detail;
     try {
       detail = await api.fetchSharedNovelDetail(
@@ -139,35 +216,36 @@ class _SharedNovelReaderScreenState
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = AcquireApiClient.sharedNovelLoadError(error);
+        _error = AcquireApiClient.sharedNovelLoadError(
+          chapterError ?? error,
+        );
       });
       return;
     }
     if (!mounted) return;
-    final int available = detail == null
-        ? 0
-        : (detail.chapters.isNotEmpty
-            ? detail.chapters.last.chapterNum
-            : detail.chapterCount);
+
+    final int available = detail == null ? 0 : _maxReadableChapter(detail);
     if (detail == null || available < 1) {
       setState(() {
         _loading = false;
         _error = detail?.isGenerating == true
             ? '第一章还在生成，稍等片刻即可开读'
-            : '章节暂未就绪，请稍后重试';
+            : AcquireApiClient.sharedNovelLoadError(
+                chapterError ?? '章节暂未就绪，请稍后重试',
+              );
       });
       if (detail?.isGenerating == true) {
         _armProgressPoll(detail!);
       }
       return;
     }
-    final int n = _chapterNum.clamp(1, available);
-    SharedNovelChapterContent? chapter;
+
+    final int retryN = _chapterNum.clamp(1, available);
     try {
       chapter = await api.fetchSharedNovelChapter(
         bookId: widget.bookId,
         genre: widget.genre,
-        chapterNum: n,
+        chapterNum: retryN,
       );
     } catch (error) {
       if (!mounted) return;
@@ -194,7 +272,7 @@ class _SharedNovelReaderScreenState
     setState(() {
       _detail = detail;
       _chapter = chapter;
-      _chapterNum = n;
+      _chapterNum = retryN;
       _loading = false;
     });
     _armProgressPoll(detail);
@@ -202,9 +280,8 @@ class _SharedNovelReaderScreenState
 
   Future<void> _goChapter(int n) async {
     final SharedNovelDetail? detail = _detail;
-    if (detail == null) return;
-    final int maxN =
-        detail.chapters.isEmpty ? 1 : detail.chapters.last.chapterNum;
+    if (detail == null && _chapter == null) return;
+    final int maxN = _maxReadableChapter(detail);
     final int next = n.clamp(1, maxN);
     setState(() {
       _loading = true;
@@ -778,15 +855,13 @@ class _SharedNovelReaderScreenState
                   Expanded(
                     child: FilledButton(
                       onPressed: () {
-                        if (detail == null || _loading) return;
-                        final int maxN = detail.chapters.isEmpty
-                            ? 1
-                            : detail.chapters.last.chapterNum;
+                        if (_loading) return;
+                        final int maxN = _maxReadableChapter(detail);
                         if (_chapterNum < maxN) {
                           unawaited(_goChapter(_chapterNum + 1));
                           return;
                         }
-                        if (detail.isGenerating) {
+                        if (detail?.isGenerating == true) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text('下一章还在生成，稍后再翻')),
                           );
@@ -796,10 +871,7 @@ class _SharedNovelReaderScreenState
                       style: FilledButton.styleFrom(backgroundColor: accent),
                       child: Text(
                         detail != null &&
-                                _chapterNum >=
-                                    (detail.chapters.isEmpty
-                                        ? 1
-                                        : detail.chapters.last.chapterNum) &&
+                                _chapterNum >= _maxReadableChapter(detail) &&
                                 detail.isGenerating
                             ? '生成中…'
                             : '下一章',

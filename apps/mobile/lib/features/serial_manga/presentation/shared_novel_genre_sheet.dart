@@ -38,9 +38,14 @@ Future<void> showSharedNovelGenreSheet(
     if (!sharedNovelNeedsGenrePrompt(cached) && cached.isNotEmpty) {
       return;
     }
-    final List<SharedNovelGenreItem> items = await ref
-        .read(acquireApiClientProvider)
-        .fetchSharedNovelCatalog(bookId: book.id);
+    List<SharedNovelGenreItem> items = const <SharedNovelGenreItem>[];
+    try {
+      items = await ref
+          .read(acquireApiClientProvider)
+          .fetchSharedNovelCatalog(bookId: book.id);
+    } catch (_) {
+      items = cached;
+    }
     if (!context.mounted) return;
     if (items.isNotEmpty) {
       unawaited(SharedNovelCatalogCache.write(book.id, items));
@@ -97,21 +102,31 @@ class _SharedNovelGenreSheetState extends ConsumerState<_SharedNovelGenreSheet> 
         _error = null;
       });
     }
-    final List<SharedNovelGenreItem> items = await ref
-        .read(acquireApiClientProvider)
-        .fetchSharedNovelCatalog(bookId: widget.book.id);
-    if (!mounted) return;
-    if (items.isEmpty) {
+    try {
+      final List<SharedNovelGenreItem> items = await ref
+          .read(acquireApiClientProvider)
+          .fetchSharedNovelCatalog(bookId: widget.book.id);
+      if (!mounted) return;
+      if (items.isEmpty) {
+        setState(() {
+          _loading = false;
+          if (_items.isEmpty) {
+            _error = '漫剧题材加载较慢或暂不可用，请稍后重试';
+          }
+        });
+        return;
+      }
+      unawaited(SharedNovelCatalogCache.write(widget.book.id, items));
+      _applyCatalog(items);
+    } catch (error) {
+      if (!mounted) return;
       setState(() {
         _loading = false;
         if (_items.isEmpty) {
-          _error = '漫剧题材加载较慢或暂不可用，请稍后重试';
+          _error = AcquireApiClient.sharedNovelLoadError(error);
         }
       });
-      return;
     }
-    unawaited(SharedNovelCatalogCache.write(widget.book.id, items));
-    _applyCatalog(items);
   }
 
   void _applyCatalog(List<SharedNovelGenreItem> items) {
