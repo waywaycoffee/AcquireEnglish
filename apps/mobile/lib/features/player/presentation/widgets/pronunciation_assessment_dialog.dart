@@ -487,10 +487,9 @@ class _PronunciationAssessmentDialogState
       Object? cloudError;
       // Primary path: ECS /api/pronunciation/evaluate (server-side SOE keys).
       try {
-        final Pcm16MonoAudio upload = audio.trimSilence();
         final Map<String, dynamic> response = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(widget.target.text, upload.bytes);
+            .evaluateRecording(widget.target.text, audio.bytes);
         result = PronunciationAssessmentResult.tryParse(response);
         if (result == null) {
           cloudError = StateError('评测服务返回无法解析的结果');

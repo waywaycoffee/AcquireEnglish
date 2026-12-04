@@ -130,6 +130,7 @@ class _AiTutorPhotoChatScreenState
   }
 
   Future<bool> _ensurePhotoQuota() async {
+    if (ref.read(authSessionProvider).isLoggedIn) return true;
     if (_quotaUnlimited) return true;
     if (_freeUsed < _freeQuota) return true;
     if (!mounted) return false;
@@ -398,29 +399,34 @@ class _AiTutorPhotoChatScreenState
             return result;
           })
           .catchError((Object _) => const <SceneWordLabel>[]);
-      // Await local first so Qwen-VL gets usable high-confidence seeds
-      // (matches study_oral_coach_tab), then refine.
-      final List<SceneWordLabel> seedLabels = await local;
-      if (!mounted) return;
+      bool cloudQuotaExhausted = false;
       if (loggedIn) {
         try {
           refined = await recognizer.refineWithCloud(
             shotPath,
             settings: settings,
-            seed: seedLabels,
+            serverOnly: true,
           );
           publishLabels();
+        } on ScenePhotoQuotaExhausted {
+          cloudQuotaExhausted = true;
         } catch (_) {
           // Keep on-device labels; refine is best-effort.
         }
       }
+      await local;
       if (!mounted) return;
       labels = mergedLabels();
       status = labels.isEmpty
           ? '没有识别到可学的词，换个角度再拍一次'
           : '已识别 ${labels.length} 个词 · 点词看详卡，点★收藏开课';
+      if (cloudQuotaExhausted) {
+        status = labels.isEmpty
+            ? '今日云端识词额度已用完，本机未识别到可学的词'
+            : '今日云端识词额度已用完 · 已显示本机识别结果';
+      }
       final bool countTowardQuota =
-          labels.isNotEmpty && !_quotaUnlimited;
+          !loggedIn && labels.isNotEmpty && !_quotaUnlimited;
       final int nextUsed = countTowardQuota
           ? (_freeUsed + 1).clamp(0, _freeQuota)
           : _freeUsed;
@@ -553,6 +559,7 @@ class _AiTutorPhotoChatScreenState
       ),
     );
     final bool quotaUnlimited = isProMembership(membership);
+    final bool loggedIn = ref.watch(authSessionProvider).isLoggedIn;
     final String personaName = tutorPersonaDisplayName(
       persona.id,
       persona.displayName,
@@ -605,7 +612,9 @@ class _AiTutorPhotoChatScreenState
               Text(
                 quotaUnlimited
                     ? '会员不限次'
-                    : '今日 $_freeUsed/$_freeQuota',
+                    : loggedIn
+                        ? '云端识词 $_freeQuota 次/天'
+                        : '今日 $_freeUsed/$_freeQuota',
                 style: const TextStyle(
                   color: CompanionCourseTokens.muted,
                   fontSize: 11,

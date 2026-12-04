@@ -72,15 +72,37 @@ _SCENE_SCHEMA = {
     "properties": {
         "title": {"type": "string"},
         "goal": {"type": "string"},
+        "vocab": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "word": {"type": "string"},
+                    "gloss": {"type": "string"},
+                    "phonetic": {"type": "string"},
+                },
+                "required": ["word", "gloss"],
+            },
+        },
+        "notes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"text": {"type": "string"}},
+                "required": ["text"],
+            },
+        },
         "scene_list": {
             "type": "array",
-            "minItems": 4,
+            "minItems": 5,
             "maxItems": 8,
             "items": {
                 "type": "object",
                 "additionalProperties": False,
                 "required": ["type", "title", "narration", "board", "demo_text"],
                 "properties": {
+                    "id": {"type": "string"},
+                    "mic_state": {"enum": ["on", "off"]},
                     "type": {
                         "enum": [
                             "lecture",
@@ -322,6 +344,13 @@ def _scrub_en_speech_text(text: str | None) -> str:
     return out.strip(" \t\n\r-/·•")
 
 
+def _has_translation_prompt(scene: dict[str, Any]) -> bool:
+    question = scene.get("question")
+    return scene.get("type") in ("quiz_translate", "translate") or (
+        isinstance(question, dict) and question.get("score_mode") == "translate"
+    )
+
+
 def _scrub_en_teacher_payload(payload: dict[str, Any] | None) -> dict[str, Any] | None:
     """Ensure en_teacher speech fields are English-only (vocab gloss untouched)."""
     if not isinstance(payload, dict):
@@ -344,18 +373,19 @@ def _scrub_en_teacher_payload(payload: dict[str, Any] | None) -> dict[str, Any] 
                 if key in item:
                     item[key] = _scrub_en_speech_text(str(item.get(key) or ""))
             board = item.get("board")
-            if isinstance(board, list):
+            translation_prompt = _has_translation_prompt(item)
+            if isinstance(board, list) and not translation_prompt:
                 item["board"] = [
                     _scrub_en_speech_text(str(x or ""))
                     for x in board
                     if _scrub_en_speech_text(str(x or ""))
                 ]
-            elif isinstance(board, str):
+            elif isinstance(board, str) and not translation_prompt:
                 item["board"] = _scrub_en_speech_text(board)
             q = item.get("question")
             if isinstance(q, dict):
                 qq = dict(q)
-                if "prompt" in qq:
+                if "prompt" in qq and not translation_prompt:
                     qq["prompt"] = _scrub_en_speech_text(str(qq.get("prompt") or ""))
                 # reference / demo must stay English for shadowing; scrub CJK only.
                 if "reference" in qq:
@@ -384,6 +414,8 @@ def _payload_has_cjk_speech(payload: dict[str, Any] | None) -> bool:
         for key in ("title", "narration"):
             if _has_cjk(str(row.get(key) or "")):
                 return True
+        if _has_translation_prompt(row):
+            continue
         board = row.get("board")
         if isinstance(board, list):
             for item in board:
@@ -402,6 +434,8 @@ def _payload_has_cjk_speech(payload: dict[str, Any] | None) -> bool:
             for key in ("title", "narration"):
                 if _has_cjk(str(seg.get(key) or "")):
                     return True
+            if _has_translation_prompt(seg):
+                continue
             board = seg.get("board")
             if isinstance(board, list):
                 for item in board:
@@ -1339,7 +1373,7 @@ async def _generate_content(
             )
             if lesson is not None:
                 scenes = lesson["scene_list"]
-                if len(scenes) < 4 or not any(
+                if len(scenes) < 5 or not any(
                     scene["type"] == "quiz_spoken" and scene["demo_text"].strip()
                     for scene in scenes
                 ):

@@ -3,18 +3,27 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import re
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
+from sqlalchemy.dialects.postgresql import insert as postgres_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
+from app.database import get_db
 from app.deps import get_current_user
-from app.models import User
+from app.models import ScenePhotoQuota, User
 from app.services.scene_vl import refine_scene_labels
+from app.services.user_assets import list_active_entitlements
 
 router = APIRouter(prefix="/learning", tags=["learning"])
+_DAILY_FREE_LIMIT = 3
+_QUOTA_TIMEZONE = timezone(timedelta(hours=8))
 
 _DATA_URL_RE = re.compile(
     r"^data:(image/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=\s]+)$",
@@ -74,18 +83,50 @@ def _decode_image(payload: SceneRecognizeIn) -> tuple[str, str]:
     return base64.b64encode(data).decode("ascii"), mime
 
 
+async def _reserve_photo_quota(db: AsyncSession, user_id: int, image_hash: str) -> None:
+    entitlements = await list_active_entitlements(db, user_id)
+    if any(row.asset_kind == "membership" and row.asset_ref == "pro" for row in entitlements):
+        await db.commit()
+        return
+
+    day = datetime.now(_QUOTA_TIMEZONE).date()
+    insert = sqlite_insert if db.get_bind().dialect.name == "sqlite" else postgres_insert
+    # The write acquires SQLite's writer lock. PostgreSQL locks the daily row
+    # before reading its hashes, including when two requests create it at once.
+    await db.execute(
+        insert(ScenePhotoQuota)
+        .values(user_id=user_id, day=day, image_hashes=[])
+        .on_conflict_do_nothing(index_elements=["user_id", "day"])
+    )
+    row = await db.get(ScenePhotoQuota, (user_id, day), with_for_update=True)
+    assert row is not None
+    if image_hash not in row.image_hashes:
+        if len(row.image_hashes) >= _DAILY_FREE_LIMIT:
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="scene_photo_daily_quota_exhausted",
+            )
+        row.image_hashes = [*row.image_hashes, image_hash]
+    # Release the lock before calling the external service. A retry with the
+    # same image is covered by this reservation even if the upstream fails.
+    await db.commit()
+
+
 @router.post("/scene-recognize", response_model=SceneRecognizeOut)
 async def scene_recognize(
     payload: SceneRecognizeIn,
     user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ) -> SceneRecognizeOut:
-    _ = user
     if not (settings.dashscope_api_key or "").strip():
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="云端识物未配置（缺少 DashScope key）",
         )
     image_b64, mime = _decode_image(payload)
+    image_hash = hashlib.sha256(image_b64.encode("ascii")).hexdigest()
+    await _reserve_photo_quota(db, user.id, image_hash)
     seeds: list[dict[str, Any]] = [
         item.model_dump() for item in payload.seed_labels[:12]
     ]

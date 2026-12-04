@@ -194,7 +194,7 @@ class PronunciationAssessmentResult {
       final String spoken = word.word.trim();
       if (spoken.isNotEmpty) {
         parts.add(spoken);
-      } else {
+      } else if (word.matchTag != 3) {
         final String reference = word.referenceWord.trim();
         if (reference.isNotEmpty) parts.add(reference);
       }
@@ -298,10 +298,10 @@ class PronunciationAssessmentResult {
         }
         words.add(
           PronunciationWordResult(
-            word: rawWord is String ? rawWord : '$rawWord'.trim(),
+            word: rawWord is String ? rawWord : (rawWord?.toString().trim() ?? ''),
             referenceWord: rawReference is String
                 ? rawReference
-                : '$rawReference'.trim(),
+                : (rawReference?.toString().trim() ?? ''),
             matchTag: tag,
             phones: List.unmodifiable(phones),
             accuracy: number(

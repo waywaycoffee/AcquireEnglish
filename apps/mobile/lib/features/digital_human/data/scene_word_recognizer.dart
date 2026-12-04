@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mlkit_image_labeling/google_mlkit_image_labeling.dart';
 import 'package:image/image.dart' as img;
 
-import '../../../constants/endpoints.dart';
 import '../../../constants/env_config.dart';
 import '../../reading/data/reading_gloss.dart';
 import '../../reading/data/reading_vocab_lists.dart';
@@ -32,6 +31,10 @@ final Provider<SceneWordRecognizer> sceneWordRecognizerProvider =
         api: ref.read(acquireApiClientProvider),
       );
     });
+
+class ScenePhotoQuotaExhausted implements Exception {
+  const ScenePhotoQuotaExhausted();
+}
 
 /// On-device image labeling + OCR, optionally refined by cloud Qwen-VL.
 class SceneWordRecognizer {
@@ -148,6 +151,7 @@ class SceneWordRecognizer {
     required LearningSettingsState settings,
     List<SceneWordLabel> seed = const <SceneWordLabel>[],
     int limit = 8,
+    bool serverOnly = false,
   }) async {
     final ({String base64, String mime}) encoded =
         await _encodeImageForUpload(imagePath);
@@ -167,7 +171,15 @@ class SceneWordRecognizer {
         seedLabels: safeSeed,
         limit: limit,
       );
-    } catch (_) {
+    } catch (error) {
+      if (error is DioException && error.response?.statusCode == 429) {
+        final Object? body = error.response?.data;
+        if (body is Map<Object?, Object?> &&
+            body['detail'] == 'scene_photo_daily_quota_exhausted') {
+          throw const ScenePhotoQuotaExhausted();
+        }
+      }
+      if (serverOnly) rethrow;
       cloud = await _refineWithDashscopeQwenVl(
         imageBase64: encoded.base64,
         mime: encoded.mime,
@@ -186,6 +198,7 @@ class SceneWordRecognizer {
       }
     }
     if (cloud.isEmpty) {
+      if (serverOnly) return cloud;
       // Prefer any usable seed; otherwise finish with on-device labels so the
       // photo sheet is never stuck empty after a cloud outage.
       if (seed.isNotEmpty) return seed;
@@ -357,8 +370,8 @@ class SceneWordRecognizer {
         ? content
         : (content is List
             ? content
-                .whereType<Map>()
-                .map((Map row) => '${row['text'] ?? ''}')
+                .whereType<Map<Object?, Object?>>()
+                .map((Map<Object?, Object?> row) => '${row['text'] ?? ''}')
                 .join('\n')
             : '');
     return _parseCloudJson(text);

@@ -159,7 +159,7 @@ def test_adapt_lecture_and_spoken():
     assert script["script_id"] == "basic_test1"
     assert script["segments"][0]["mic_state"] == "off"
     assert script["segments"][1]["mic_state"] == "on"
-    assert script["segments"][2]["mic_state"] == "on"
+    assert script["segments"][2]["mic_state"] == "off"
 
 
 @pytest.mark.parametrize(
@@ -179,13 +179,17 @@ async def test_basic_lesson_uses_local_generator_when_configured(monkeypatch):
     async def local_turn(system, user, *, schema):
         assert "scene_list" in system
         assert "review sample" in user
-        assert schema["properties"]["scene_list"]["minItems"] == 4
+        props = schema["properties"]
+        assert props["scene_list"]["minItems"] == 5
+        assert props["scene_list"]["items"]["properties"]["mic_state"]["enum"] == ["on", "off"]
+        assert {"vocab", "notes"} <= props.keys()
         return json.dumps({
             "title": "Local lesson",
             "scene_list": [
                 {"type": "lecture", "narration": "示范"},
                 {"type": "quiz_spoken", "demo_text": "Review this."},
                 {"type": "lecture", "narration": "换个说法"},
+                {"type": "quiz_translate", "question": {"prompt": "再复习一次"}},
                 {"type": "summary", "narration": "小结"},
             ],
         })
@@ -518,7 +522,7 @@ def test_payload_has_cjk_speech_ignores_vocab_gloss():
 
 
 def test_en_teacher_prompt_and_fallback_have_no_cjk_speech():
-    assert "English only" in basic_lesson._prompt_for_style("en_teacher")
+    assert "English-only" in basic_lesson._prompt_for_style("en_teacher")
     assert "中英夹杂" in basic_lesson._prompt_for_style("zh_teacher") or "中文" in basic_lesson._prompt_for_style(
         "zh_teacher"
     )
@@ -529,6 +533,14 @@ def test_en_teacher_prompt_and_fallback_have_no_cjk_speech():
         explain_style="en_teacher",
     )
     assert not basic_lesson._payload_has_cjk_speech({"scene_list": scenes})
+    cleaned = basic_lesson._scrub_en_teacher_payload({"scene_list": scenes})
+    translation = next(row for row in scenes if row["type"] == "quiz_translate")
+    cleaned_translation = next(
+        row for row in cleaned["scene_list"] if row["type"] == "quiz_translate"
+    )
+    assert basic_lesson._has_cjk(translation["board"][0])
+    assert cleaned_translation["board"] == translation["board"]
+    assert cleaned_translation["question"]["prompt"] == translation["question"]["prompt"]
     script = adapt_scenes_to_dh_script(
         lesson_id="basic_en_1",
         title="Photo words",

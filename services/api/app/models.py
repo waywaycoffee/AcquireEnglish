@@ -75,6 +75,16 @@ class User(Base):
     points_ledger: Mapped[list["UserPointsLedger"]] = relationship(back_populates="user")
 
 
+class ScenePhotoQuota(Base):
+    __tablename__ = "scene_photo_quotas"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    image_hashes: Mapped[list[str]] = mapped_column(JSON)
+
+
 class UserNetdiskBinding(Base):
     """User's own Baidu / Quark drive bound via OpenList (no share-link import)."""
 
