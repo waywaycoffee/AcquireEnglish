@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Download YouTube video + English .srt for Bob/Volka word-clip corpus.
 
-Bounded first-batch ingest. Does NOT run ASR. Chinese .srt is downloaded
-only when YouTube already exposes a zh track (manual preferred).
+Bounded first-batch ingest. By default does NOT run ASR. Pass
+``--asr-fallback`` on the GPU PC (5060 Ti) to call
+``extract_en_srt_smart.py`` when platform EN captions are missing.
+Chinese .srt is downloaded only when YouTube already exposes a zh track
+(manual preferred).
 
 Layout (local cache):
   {cache}/samples/{bob|volka}/{video_id}.mp4
@@ -21,6 +24,11 @@ Example:
     --whitelist tools/word_clips/tmp/yt_en_srt_whitelist.json \\
     --channels bob,volka --per-channel 12 --manual-only \\
     --proxy http://127.0.0.1:7890
+
+  # Missing EN → local Whisper ASR (CUDA box only)
+  tools/word_clips/.venv/bin/python tools/word_clips/ingest_youtube_en_srt.py \\
+    --whitelist tools/word_clips/tmp/yt_en_srt_whitelist.json \\
+    --channels bob --per-channel 1 --asr-fallback
 """
 
 from __future__ import annotations
@@ -138,6 +146,7 @@ def _run_yt(
     write_auto: bool,
     timeout: int,
     cookies: Path | None = None,
+    cookies_from_browser: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     cmd = [
         str(ytdlp),
@@ -165,8 +174,13 @@ def _run_yt(
         cmd.insert(cmd.index("--write-subs") + 1, "--write-auto-subs")
     if proxy:
         cmd[1:1] = ["--proxy", proxy]
+    # Prefer explicit cookies file; else browser extraction (Safari works on this Mac).
     if cookies and cookies.is_file():
         cmd[1:1] = ["--cookies", str(cookies)]
+    elif cookies_from_browser:
+        cmd[1:1] = ["--cookies-from-browser", cookies_from_browser]
+    # YouTube SABR / n-challenge: deno + remote EJS solver (see yt-dlp wiki/EJS).
+    cmd[1:1] = ["--js-runtimes", "deno", "--remote-components", "ejs:github"]
     env = os.environ.copy()
     if proxy:
         env.setdefault("https_proxy", proxy)
@@ -182,6 +196,43 @@ def _run_yt(
     )
 
 
+def _asr_fill_en(
+    *,
+    mp4: Path,
+    outdir: Path,
+    vid: str,
+    model: str,
+    device: str,
+) -> Path | None:
+    """Run extract_en_srt_smart ASR path for a local mp4 missing EN srt."""
+    try:
+        from extract_en_srt_smart import extract_en_srt
+    except ImportError:
+        sys.path.insert(0, str(_TOOLS))
+        from extract_en_srt_smart import extract_en_srt  # type: ignore
+
+    out = outdir / f"{vid}.en.srt"
+    result = extract_en_srt(
+        input_path=mp4,
+        url=None,
+        out=out,
+        workdir=outdir,
+        asr_fallback=True,
+        write_auto=False,
+        model_name=model,
+        device=device,
+        engine="auto",
+        ytdlp=None,
+        proxy=None,
+        max_asr_seconds=None,
+        dry_run=False,
+        skip_embedded=False,
+    )
+    if result.get("ok") and out.is_file() and out.stat().st_size > 40:
+        return out
+    return None
+
+
 def ingest_one(
     row: dict,
     *,
@@ -191,6 +242,10 @@ def ingest_one(
     sleep_s: float,
     timeout: int,
     cookies: Path | None = None,
+    cookies_from_browser: str | None = None,
+    asr_fallback: bool = False,
+    asr_model: str = "small.en",
+    asr_device: str = "auto",
 ) -> dict:
     ch = str(row["channel"])
     # Map bob_short → bob for OSS folder (optional short channel still under bob/)
@@ -246,6 +301,7 @@ def ingest_one(
             write_auto=write_auto,
             timeout=timeout,
             cookies=cookies,
+            cookies_from_browser=cookies_from_browser,
         )
         log = outdir / f"{vid}.yt-dlp.log"
         log.write_text((p.stdout or "") + "\n" + (p.stderr or ""), encoding="utf-8")
@@ -275,10 +331,24 @@ def ingest_one(
         result["status"] = "missing_video"
         result["error"] = (p.stderr or "")[-400:] if p.returncode else "mp4 missing"
         return result
+    if en is None and asr_fallback:
+        filled = _asr_fill_en(
+            mp4=mp4 if mp4.suffix.lower() == ".mp4" else Path(str(mp4)),
+            outdir=outdir,
+            vid=vid,
+            model=asr_model,
+            device=asr_device,
+        )
+        if filled is not None:
+            en = filled
+            result["asr_fallback"] = True
     if en is None:
         result["status"] = "missing_en_srt"
         result["mp4"] = str(mp4)
-        result["error"] = "English .srt not written"
+        result["error"] = (
+            "English .srt not written"
+            + ("" if asr_fallback else " (try --asr-fallback on 5060 Ti)")
+        )
         return result
 
     result["status"] = "ok"
@@ -306,9 +376,25 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Netscape cookies.txt for YouTube bot checks (e.g. /tmp/yt_full_scan/youtube.cookies.txt)",
     )
+    ap.add_argument(
+        "--cookies-from-browser",
+        default=os.environ.get("YTDLP_BROWSER") or "",
+        help="Browser name for yt-dlp --cookies-from-browser (e.g. safari). Used when --cookies file missing.",
+    )
     ap.add_argument("--sleep", type=float, default=1.5, help="Pause between videos")
     ap.add_argument("--timeout", type=int, default=600, help="Per-video yt-dlp timeout seconds")
     ap.add_argument("--manifest", type=Path, default=None, help="Write JSONL ingest results")
+    ap.add_argument(
+        "--asr-fallback",
+        action="store_true",
+        help="If platform EN missing, ASR via extract_en_srt_smart (GPU PC / 5060 Ti)",
+    )
+    ap.add_argument("--asr-model", default="small.en", help="Whisper model for --asr-fallback")
+    ap.add_argument(
+        "--asr-device",
+        default="auto",
+        help="auto|cuda|cpu for --asr-fallback (prefer cuda on 5060 Ti)",
+    )
     args = ap.parse_args(argv)
 
     if args.include_auto:
@@ -346,6 +432,10 @@ def main(argv: list[str] | None = None) -> int:
             sleep_s=args.sleep if i > 1 else 0.0,
             timeout=args.timeout,
             cookies=args.cookies,
+            cookies_from_browser=(args.cookies_from_browser or None),
+            asr_fallback=bool(args.asr_fallback),
+            asr_model=args.asr_model,
+            asr_device=args.asr_device,
         )
         results.append(r)
         print(f"  → {r['status']} mp4={r.get('mp4')} en={r.get('en_srt')} err={r.get('error')}", flush=True)

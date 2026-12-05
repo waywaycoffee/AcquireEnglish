@@ -132,7 +132,52 @@ media/word_clips/samples/
   volka/{youtubeId}.en.srt
 ```
 
-Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。**已取得书面授权**的 Bob / Volka 语料标 `license_status=cleared`；其它未授权第三方样片仍标 `pending_rights`（或 `review`），**不要**一律 `cleared`。公网 `/api/words/clips/search` 只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
+Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（默认勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。**已取得书面授权**的 Bob / Volka 语料标 `license_status=cleared`；其它未授权第三方样片仍标 `pending_rights`（或 `review`），**不要**一律 `cleared`。公网 `/api/words/clips/search` 只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
+
+### B2. 覆盖率回退：没有英文字幕时用本机 GPU ASR
+
+**问题**：不少片子（尤其 B 站）只有 `ai-zh` 或无外挂轨，以前卡在「必须有 EN `.srt`」门禁，整片进不了 `word_clip_store`。  
+**做法**：音频本身是英语时，在 **本机 5060 Ti** 上跑 ASR 生成 `{id}.en.srt`，再走种子索引。这是离线扩覆盖，**不是** App 内实时字幕。
+
+```text
+┌─────────────┐   有 EN/en-US    ┌──────────────┐
+│ yt-dlp 平台字幕 ├───────────────►│ {id}.en.srt  │
+└──────┬──────┘                  └──────▲───────┘
+       │ 无 EN                          │
+       ▼                                │
+┌─────────────┐   有内嵌 EN             │
+│ ffmpeg 内嵌轨 ├───────────────────────┘
+└──────┬──────┘
+       │ 仍无
+       ▼
+┌─────────────────────────────────┐
+│ ffmpeg 抽音频 → WhisperX /      │  ← 仅 GPU 开发机（5060 Ti）
+│ faster-whisper（--asr-fallback）├──► {id}.en.srt
+└─────────────────────────────────┘
+       │
+       ▼
+  srt_to_seeds / index_oss_samples → word_clip_store（OSS 媒体 + ECS 索引）
+```
+
+```bash
+# Mac（无 NVIDIA）：只验证分支逻辑
+python tools/word_clips/extract_en_srt_smart.py \
+  --input tools/word_clips/cache/samples/bob/E9BjdlSaU10.mp4 \
+  --dry-run --asr-fallback
+
+# Windows/Linux + RTX 5060 Ti：真正补 EN 字幕
+python tools/word_clips/extract_en_srt_smart.py \
+  --input /path/to/clip.mp4 \
+  --asr-fallback --model small.en --device cuda --engine auto
+
+# 或 URL（先拉平台 EN；没有再下音频 ASR）
+python tools/word_clips/extract_en_srt_smart.py \
+  --url 'https://www.bilibili.com/video/BVxxx' \
+  --workdir tools/word_clips/cache/samples/misc \
+  --asr-fallback --device cuda
+```
+
+约束：ASR **不在 ECS 上跑日常推理**（ECS 可编排，GPU 在开发机 / Tailscale）；App **不**打包 Whisper 大模型；密钥仍只放 ECS。VEA / FunASR 仅作可选中文轨辅助，英语路径以 WhisperX / faster-whisper 为准。
 
 ```bash
 # Mixed tree: bob/volka → cleared; everything else → pending_rights
@@ -173,3 +218,22 @@ say-the-line 适合在**有片的机器**上浏览 / 精剪（常挂 Jellyfin）
 3. 裁好的短片上传回 OSS `misc/word_clips/`，再用 `srt_to_seeds.py` / `index_oss_samples.py` 写入 JSONL。
 
 **不要**让手机 App 直连 say-the-line；线上检索契约仍是 `/api/words/clips/*`。未授权商业影视不得进公网 `cleared` 种子。
+
+### D. 可选：video-notes / video-transcribe → 种子
+
+项目技能 [Paldom/video-to-skill](https://github.com/Paldom/video-to-skill) 装在 `.agents/skills/video-notes`（编排）与 `.agents/skills/video-transcribe`（字幕阶梯）。适合**单条** YouTube / 本地片需要「平台字幕 → 原语种自动字幕 → 本机 ASR」质量门禁时；**不要**用它整频道拉片。Bob/Volka 有可下载 EN CC 时仍走 `ingest_youtube_en_srt.py`。
+
+```bash
+# Cursor: /video-transcribe <url>  → 得到 workdir/transcript.json
+# 或 CLI：
+python3 .agents/skills/video-transcribe/scripts/fetch_transcript.py \
+  "https://www.youtube.com/watch?v=…" --out /tmp/ae-vt-demo --lang en --no-asr
+
+python tools/word_clips/video_notes_transcript_to_seeds.py \
+  --workdir /tmp/ae-vt-demo \
+  --video-url misc/word_clips/samples/demo/<id>.mp4 \
+  --srt-out tools/word_clips/cache/samples/demo/<id>.en.srt \
+  -o tools/word_clips/cache/video_notes_seeds.jsonl
+```
+
+默认 `license_status=pending_rights`。媒体上传仍用 `upload_samples_oss.py`；JSONL 放到 ECS `media/word_clips/`。详见 `docs/skills/agent-skills-usage.md` 与各 skill 下 `ACQUIREENGLISH.md`。
