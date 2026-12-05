@@ -35,15 +35,23 @@ class WordBookCover extends StatelessWidget {
     return null;
   }
 
+  bool get _isSceneMemoryCover {
+    final String? asset = _coverAsset;
+    return asset != null && asset == Assets.wordBookSceneMemory;
+  }
+
   @override
   Widget build(BuildContext context) {
     final String? coverAsset = _coverAsset;
+    final bool sceneDepth = _isSceneMemoryCover;
     final String remote = coverUrl.trim();
     final Widget face = coverAsset != null
         ? Image.asset(
             coverAsset,
-            fit: BoxFit.cover,
-            filterQuality: FilterQuality.medium,
+            // 立体书封面：完整显示书脊与页边，避免 cover 裁切。
+            fit: sceneDepth ? BoxFit.contain : BoxFit.cover,
+            filterQuality:
+                sceneDepth ? FilterQuality.high : FilterQuality.medium,
           )
         : remote.isNotEmpty
         ? CoverImage(
@@ -73,12 +81,26 @@ class WordBookCover extends StatelessWidget {
         height: height,
         transform: Matrix4.translationValues(0, selected ? -6 : 0, 0),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(3),
+          color: sceneDepth ? const Color(0xFFF3F1EC) : null,
+          borderRadius: BorderRadius.circular(sceneDepth ? 6 : 3),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: Colors.black.withValues(alpha: selected ? 0.35 : 0.22),
-              blurRadius: selected ? 12 : 8,
-              offset: Offset(selected ? 4 : 3, selected ? 6 : 4),
+              color: Colors.black.withValues(
+                alpha: selected
+                    ? 0.35
+                    : sceneDepth
+                        ? 0.28
+                        : 0.22,
+              ),
+              blurRadius: selected
+                  ? 12
+                  : sceneDepth
+                      ? 14
+                      : 8,
+              offset: Offset(
+                selected ? 4 : (sceneDepth ? 2 : 3),
+                selected ? 6 : (sceneDepth ? 8 : 4),
+              ),
             ),
           ],
           border: selected
@@ -86,15 +108,23 @@ class WordBookCover extends StatelessWidget {
               : null,
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(3),
+          borderRadius: BorderRadius.circular(sceneDepth ? 6 : 3),
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
               ColoredBox(
-                color: WordBookLibraryTheme.coverColor(title),
-                child: face,
+                color: sceneDepth
+                    ? const Color(0xFFF3F1EC)
+                    : WordBookLibraryTheme.coverColor(title),
+                child: sceneDepth
+                    ? Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: face,
+                      )
+                    : face,
               ),
-              if (progressLabel.isNotEmpty && (coverAsset != null || remote.isNotEmpty))
+              if (progressLabel.isNotEmpty &&
+                  (coverAsset != null || remote.isNotEmpty))
                 Positioned(
                   left: 6,
                   right: 6,

@@ -101,6 +101,8 @@ class LevelVocabBookModules extends ConsumerWidget {
                     ? '0 个单词 · 收藏词会出现在这里'
                     : '$sceneCount 个单词',
                 coverAsset: Assets.wordBookSceneMemory,
+                // 立体封面：整本入画，不裁切书脊/页边阴影。
+                preserveBookDepth: true,
                 onTap: () {
                   if (scene == null) {
                     context.push('/growth?tab=scene');
@@ -144,6 +146,7 @@ class _BookModule extends StatelessWidget {
     required this.coverAsset,
     required this.onTap,
     this.onLongPress,
+    this.preserveBookDepth = false,
     super.key,
   });
 
@@ -153,8 +156,14 @@ class _BookModule extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
+  /// When true, keep the full 3D book (spine + page edge) via [BoxFit.contain].
+  final bool preserveBookDepth;
+
   @override
   Widget build(BuildContext context) {
+    final BorderRadius radius = BorderRadius.circular(
+      preserveBookDepth ? 12 : 16,
+    );
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -169,34 +178,59 @@ class _BookModule extends StatelessWidget {
                 aspectRatio: 3 / 4,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: AppDesignTokens.toyCardShadow,
+                    color: preserveBookDepth
+                        ? const Color(0xFFF3F1EC)
+                        : AppDesignTokens.appWhite,
+                    borderRadius: radius,
+                    boxShadow: preserveBookDepth
+                        ? <BoxShadow>[
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.18),
+                              blurRadius: 18,
+                              offset: const Offset(0, 10),
+                            ),
+                            BoxShadow(
+                              color: const Color(0xFF0B3A36)
+                                  .withValues(alpha: 0.12),
+                              blurRadius: 8,
+                              offset: const Offset(0, 2),
+                            ),
+                          ]
+                        : AppDesignTokens.toyCardShadow,
                     border: Border.all(
                       color: AppDesignTokens.borderGray.withValues(alpha: 0.45),
                     ),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      coverAsset,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                      filterQuality: FilterQuality.medium,
-                      semanticLabel: title,
-                      errorBuilder:
-                          (BuildContext context, Object error, StackTrace? st) {
-                        return ColoredBox(
-                          color: AppDesignTokens.appWhite,
-                          child: Center(
-                            child: Icon(
-                              Icons.menu_book_rounded,
-                              color: AppDesignTokens.textSecondary,
-                              size: 28,
+                    borderRadius: radius,
+                    child: Padding(
+                      padding: EdgeInsets.all(preserveBookDepth ? 6 : 0),
+                      child: Image.asset(
+                        coverAsset,
+                        fit: preserveBookDepth
+                            ? BoxFit.contain
+                            : BoxFit.cover,
+                        width: double.infinity,
+                        height: double.infinity,
+                        filterQuality: FilterQuality.high,
+                        semanticLabel: title,
+                        errorBuilder: (
+                          BuildContext context,
+                          Object error,
+                          StackTrace? st,
+                        ) {
+                          return ColoredBox(
+                            color: AppDesignTokens.appWhite,
+                            child: Center(
+                              child: Icon(
+                                Icons.menu_book_rounded,
+                                color: AppDesignTokens.textSecondary,
+                                size: 28,
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
