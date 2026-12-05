@@ -5,9 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../authentication/presentation/auth_session.dart';
-import '../../daily_path/presentation/today_path_card.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../review_hub/presentation/review_recall_theme.dart';
+import '../../review_hub/presentation/widgets/review_today_section.dart';
 import '../../drama/data/drama_cover_cache.dart';
 import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../membership/presentation/welcome_pro_claim_host.dart';
@@ -677,7 +678,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               KeyedSubtree(
                                 key: _vocabKey,
                                 child: const RepaintBoundary(
-                                  child: TodayPathCard(),
+                                  child: _HomeTodayReviewBlock(),
                                 ),
                               ),
                               const SizedBox(height: 20),
@@ -1190,6 +1191,58 @@ class _HomeReadingCoversRow extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Home「今日复习」：落地珊瑚稿的完整复习区块（与复习中心共用 [ReviewTodaySection]）。
+class _HomeTodayReviewBlock extends StatelessWidget {
+  const _HomeTodayReviewBlock();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      decoration: BoxDecoration(
+        color: ReviewRecallTheme.bg,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: ReviewRecallTheme.border.withValues(alpha: 0.7),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          InkWell(
+            onTap: () => context.push('/review'),
+            borderRadius: BorderRadius.circular(8),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      '今日复习',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        color: ReviewRecallTheme.textPrimary,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: ReviewRecallTheme.lime,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          const ReviewTodaySection(),
+        ],
+      ),
     );
   }
 }

@@ -20,11 +20,11 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../shared/presentation/tab_switch_placeholder.dart';
-import '../../sync/data/user_assets_service.dart';
 import '../../sync/presentation/user_assets_provider.dart';
 import '../domain/scene_memory_rules.dart';
 import '../domain/syllabus_book.dart';
 import '../domain/word_review_settings.dart';
+import 'scene_memory_memorize.dart';
 import 'syllabus_books_provider.dart';
 import 'word_book_provider.dart';
 import 'word_video_relink.dart';
@@ -243,48 +243,7 @@ class _FavoriteWordBookScreenState
   }
 
   Future<void> _startMemorize() async {
-    final UserAssetsSnapshot? assets =
-        ref.read(userAssetsProvider).asData?.value;
-    if (!isProMembership(assets?.activeMembership)) {
-      if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (BuildContext ctx) => AlertDialog(
-          backgroundColor: AppDesignTokens.appWhite,
-          title: Text(
-            '《情景记忆》开始背',
-            style: TextStyle(color: AppDesignTokens.textPrimary),
-          ),
-          content: Text(
-            '浏览收藏与回看原句免费。把《情景记忆》放进遗忘曲线复习是高级功能，开通后可开始背。',
-            style: TextStyle(color: AppDesignTokens.textSecondary),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('继续浏览'),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppDesignTokens.brandGreen,
-                foregroundColor: AppDesignTokens.onAccent,
-              ),
-              onPressed: () {
-                Navigator.pop(ctx);
-                context.push(SGRoute.membership.route);
-              },
-              child: const Text('了解会员'),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
-    if (!mounted) return;
-    await context.push(
-      '${SGRoute.reviewSession.route}'
-      '?deck=syllabus&book=${Uri.encodeComponent(kSceneMemoryBookId)}&learn=1',
-    );
+    await startSceneMemoryMemorize(context, ref);
   }
 
   void _openItem(_SavedItem item) {

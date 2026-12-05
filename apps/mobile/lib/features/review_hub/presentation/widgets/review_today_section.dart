@@ -7,15 +7,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../router/app_router.dart';
 import '../../../authentication/presentation/account_storage.dart';
+import '../../../daily_path/presentation/home_today_review_summary_provider.dart';
 import '../../../daily_review/data/review_session_draft.dart';
 import '../../../daily_review/domain/daily_review.dart';
 import '../../../daily_review/presentation/daily_review_provider.dart';
-import '../../../phrases/presentation/phrase_book_provider.dart';
+import '../../../library/presentation/library_catalog_provider.dart';
+import '../../../library/presentation/library_mock_data.dart';
 import '../../../reading/data/reading_gloss.dart';
+import '../../../shared/presentation/media/cover_image.dart';
 import '../../../words/domain/word_review_settings.dart';
 import '../../../words/presentation/learner_level_provider.dart';
 import '../../../words/presentation/syllabus_books_provider.dart';
-import '../../../words/presentation/word_book_provider.dart';
 import '../../../words/presentation/word_review_settings_provider.dart';
 import '../../../words/presentation/word_review_settings_sheet.dart';
 import '../review_recall_theme.dart';
@@ -59,35 +61,6 @@ class ReviewTodaySection extends ConsumerWidget {
       lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
       activeSyllabusBookId: ref.watch(syllabusBooksProvider).activeBookId,
     );
-    final List<WordEntry> wordBook = ref.watch(wordBookProvider);
-    final List<PhraseEntry> phrases = ref.watch(phraseBookProvider);
-    final int wordFavorites = wordBook
-        .where(
-          (WordEntry e) => e.favorite && e.kind == VocabCardKind.word,
-        )
-        .length;
-    final int phraseFavorites = wordBook
-            .where(
-              (WordEntry e) => e.favorite && e.kind == VocabCardKind.phrase,
-            )
-            .length +
-        phrases
-            .where(
-              (PhraseEntry p) =>
-                  p.episodeId == null && p.courseId == null,
-            )
-            .length;
-    final int sentenceCount = wordBook
-            .where(
-              (WordEntry e) => e.favorite && e.kind == VocabCardKind.pattern,
-            )
-            .length +
-        phrases
-            .where(
-              (PhraseEntry p) =>
-                  p.episodeId != null || p.courseId != null,
-            )
-            .length;
     final bool empty = sources.isEmpty;
     final bool done = !empty && plan.next == null;
     final bool hasDraft = ReviewSessionDraftStore(
@@ -101,6 +74,13 @@ class ReviewTodaySection extends ConsumerWidget {
     final List<_PreviewItem> preview = _buildPreview(plan, sources, review, now);
     final String activeBookTitle =
         ref.watch(syllabusBooksProvider).activeBook?.title ?? '';
+    final HomeTodayReviewSummary homeSummary =
+        ref.watch(homeTodayReviewSummaryProvider);
+    final List<LibraryCourseData> recent = ref
+        .watch(recentLearningCoursesProvider)
+        .where((LibraryCourseData c) => (c.lastStudiedAtMs ?? 0) > 0)
+        .take(6)
+        .toList(growable: false);
 
     final String ctaLabel = empty
         ? '去词书架背新词'
@@ -165,25 +145,107 @@ class ReviewTodaySection extends ConsumerWidget {
           runSpacing: 8,
           children: <Widget>[
             _KindChip(
-              label: '单词 $wordFavorites',
+              label: '单词 ${homeSummary.dueCounts.words}',
               onTap: () => context.push(
                 '${SGRoute.reviewSession.route}?due=1&kind=word',
               ),
             ),
             _KindChip(
-              label: '短语 $phraseFavorites',
+              label: '短语 ${homeSummary.dueCounts.phrases}',
               onTap: () => context.push(
                 '${SGRoute.reviewSession.route}?due=1&kind=phrase',
               ),
             ),
             _KindChip(
-              label: '句子 $sentenceCount',
+              label: '句子 ${homeSummary.dueCounts.sentences}',
               onTap: () => context.push(
                 '${SGRoute.reviewSession.route}?due=1&kind=pattern',
               ),
             ),
+            _KindChip(
+              label: '剧句 ${homeSummary.effectiveClips}',
+              onTap: () => context.push(
+                '${SGRoute.reviewSession.route}?due=1&kind=clip',
+              ),
+            ),
+            _KindChip(
+              label: '错题 ${homeSummary.examErrors}',
+              accent: true,
+              onTap: () => context.push('/exam/errorbook'),
+            ),
           ],
         ),
+        const SizedBox(height: 22),
+        const Text(
+          '场景掌握 · 近14天',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            color: ReviewRecallTheme.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          homeSummary.mastery.isEmpty
+              ? '近14天暂无场景进度'
+              : homeSummary.mastery.label,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: ReviewRecallTheme.textSecondary,
+          ),
+        ),
+        if (!homeSummary.mastery.isEmpty) ...<Widget>[
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: homeSummary.mastery.ratio.clamp(0, 1),
+              minHeight: 8,
+              color: ReviewRecallTheme.lime,
+              backgroundColor: ReviewRecallTheme.border,
+            ),
+          ),
+        ],
+        if (recent.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          for (final LibraryCourseData course in recent.take(3)) ...<Widget>[
+            _SceneMasteryRow(
+              course: course,
+              onTap: () => context.push(
+                '/library?courseId=${Uri.encodeComponent(course.id)}',
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 6),
+          const Text(
+            '近期看过',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: ReviewRecallTheme.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 88,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: recent.length.clamp(0, 6),
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
+              itemBuilder: (BuildContext context, int index) {
+                final LibraryCourseData course = recent[index];
+                return _RecentWatchCard(
+                  course: course,
+                  onTap: () => context.push(
+                    '/library?courseId=${Uri.encodeComponent(course.id)}',
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
         if (preview.isNotEmpty) ...<Widget>[
           const SizedBox(height: 22),
           const Text(
@@ -353,28 +415,205 @@ class _TodayPlanCard extends StatelessWidget {
 }
 
 class _KindChip extends StatelessWidget {
-  const _KindChip({required this.label, this.onTap});
+  const _KindChip({
+    required this.label,
+    this.onTap,
+    this.accent = false,
+  });
 
   final String label;
   final VoidCallback? onTap;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color fg =
+        accent ? Colors.white : ReviewRecallTheme.textPrimary;
+    final Color bg =
+        accent ? ReviewRecallTheme.lime : ReviewRecallTheme.card;
+    return Material(
+      color: bg,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: accent
+                  ? ReviewRecallTheme.lime
+                  : ReviewRecallTheme.border,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SceneMasteryRow extends StatelessWidget {
+  const _SceneMasteryRow({
+    required this.course,
+    required this.onTap,
+  });
+
+  final LibraryCourseData course;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final double progress =
+        (course.progressPercent.clamp(0, 100)) / 100.0;
+    final bool needsReview = progress > 0 && progress < 1;
+    return Material(
+      color: ReviewRecallTheme.card,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+          child: Row(
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: SizedBox(
+                  width: 52,
+                  height: 52,
+                  child: course.coverImage.trim().isEmpty
+                      ? Container(color: ReviewRecallTheme.border)
+                      : CoverImage(
+                          path: course.coverImage,
+                          fit: BoxFit.cover,
+                          cacheExtent: 104,
+                        ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            course.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: ReviewRecallTheme.textPrimary,
+                            ),
+                          ),
+                        ),
+                        if (needsReview)
+                          Container(
+                            margin: const EdgeInsets.only(left: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: ReviewRecallTheme.lime
+                                  .withValues(alpha: 0.18),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: const Text(
+                              '待复习',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                color: ReviewRecallTheme.lime,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 6,
+                        color: ReviewRecallTheme.lime,
+                        backgroundColor: ReviewRecallTheme.border,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RecentWatchCard extends StatelessWidget {
+  const _RecentWatchCard({
+    required this.course,
+    required this.onTap,
+  });
+
+  final LibraryCourseData course;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: ReviewRecallTheme.card,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: ReviewRecallTheme.textPrimary,
-            ),
+        borderRadius: BorderRadius.circular(14),
+        child: SizedBox(
+          width: 132,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(14),
+                ),
+                child: SizedBox(
+                  height: 58,
+                  width: double.infinity,
+                  child: course.coverImage.trim().isEmpty
+                      ? Container(color: ReviewRecallTheme.border)
+                      : CoverImage(
+                          path: course.coverImage,
+                          fit: BoxFit.cover,
+                          cacheExtent: 160,
+                        ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+                child: Text(
+                  course.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: ReviewRecallTheme.textPrimary,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
