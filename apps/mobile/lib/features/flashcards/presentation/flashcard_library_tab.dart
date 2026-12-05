@@ -185,10 +185,17 @@ class _LibraryRow extends StatelessWidget {
                     Row(
                       children: <Widget>[
                         _Tag(
-                          label: card.status == 'READY' ? '待配插画' : '已配图',
-                          tone: card.status == 'READY'
-                              ? VocabTheme.textMuted
-                              : VocabTheme.mastered,
+                          label: switch (card.status) {
+                            'ILLUSTRATED' => '已配图',
+                            'ILLUSTRATING' => '插画生成中',
+                            'FAILED' => '插画失败',
+                            _ => '待配插画',
+                          },
+                          tone: switch (card.status) {
+                            'ILLUSTRATED' => VocabTheme.mastered,
+                            'FAILED' => const Color(0xFFB42318),
+                            _ => VocabTheme.textMuted,
+                          },
                         ),
                         const SizedBox(width: 6),
                         if (card.bestScore > 0)

@@ -286,6 +286,8 @@ class Endpoints {
       'api/flashcards/${Uri.encodeComponent(id)}';
   static String flashcardAttempt(String id) =>
       'api/flashcards/${Uri.encodeComponent(id)}/attempt';
+  static String flashcardIllustrate(String id) =>
+      'api/flashcards/${Uri.encodeComponent(id)}/illustrate';
 
   /// Kept for Dio header compatibility; AcquireEnglish API ignores it.
   static const String apiKey = '';

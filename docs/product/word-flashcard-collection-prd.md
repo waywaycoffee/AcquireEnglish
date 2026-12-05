@@ -234,3 +234,50 @@ create table word_flashcard_attempts (
 3. **成卡入口只在背单词模块**；其他模块只提供收藏入口，统一汇入「待成卡词池」。
 4. 判分用大模型（覆盖率 + 准确性 + 一条地道建议）。
 
+
+## 14. 实现记录（2026-12-06，P0 已落地）
+
+### 代码位置
+
+| 层 | 文件 |
+| --- | --- |
+| 数据模型 | `services/api/app/models.py`：`WordCandidate` / `WordFlashcard` / `WordFlashcardAttempt` / `UserFlashcardQuota` |
+| 故事与判分 | `services/api/app/services/flashcard_story.py`（DeepSeek，5W1H 硬校验） |
+| 插画出图 | `services/api/app/services/flashcard_illustration.py`（Seedream 5.0 Flash → OSS/本地） |
+| 接口 | `services/api/app/routers/flashcards.py`（9 个路由） |
+| 测试 | `services/api/tests/test_flashcards.py`（7 条，含出图成功/失败两路） |
+| 客户端 | `apps/mobile/lib/features/flashcards/`（domain / data / providers / 4 个页面组件） |
+| 收藏入口 | 单词卡 `rich_word_card_panel.dart`、点词弹窗 `word_lookup_popup.dart`（阅读=reading / 播放器=video） |
+
+### 出图链路（`POST /api/flashcards` 之后异步跑）
+
+1. 成卡请求先返回（含故事），`status=READY`，同时 `asyncio` 后台任务启动；
+2. 后台把 `status` 置 `ILLUSTRATING`，拼 prompt（场景要素 + 逐词点名 + 词性提示 + 禁文字 + 风格块），附 `assets/flashcard_style_ref.png` 作参考图；
+3. 调 `POST {ARK_BASE_URL}/images/generations`，`size=2K`、`response_format=b64_json`、`output_format=png`、`watermark=false`；
+4. 落盘 `misc/flashcards/{user_id}/{card_id}.png`：OSS 已配置则传 OSS，同时保留本地副本；
+5. `status=ILLUSTRATED`，`image_key` 落库；`image_url` 由 `content_media.public_url()` 生成（OSS 公读/签名 URL 或 `/media/misc/...`）。
+
+失败处理：单次重试 1 次，仍失败则 `status=FAILED`，**不扣额度**；客户端卡面显示「插画生成失败 + 重新生成」，走 `POST /{id}/illustrate` 重跑。
+
+### 关键参数
+
+- 模型 `doubao-seedream-5-0-flash-260915`，`size=2K`（3:4 → 1536×2048），按张计价与像素无关；
+- 全局并发 `asyncio.Semaphore(3)`，避免打满 Ark 的 IPM；
+- 单次超时 90s（Flash 实测 5–15s）。
+
+### 启用条件
+
+ECS 的 `services/api/.env` 需有 `ARK_API_KEY`。没有 key 时：卡片仍可成、可翻、可判分，卡面显示「还没有插画 / 生成插画」。
+
+```bash
+# 本地写入
+./deploy/set_ark_key.sh ar-xxxxxxxx
+# 同时写 ECS 并重启 API
+APPLY_ECS=1 ./deploy/set_ark_key.sh ar-xxxxxxxx
+```
+
+### 已知限制
+
+- **抽象词会画偏**：`whisper` 可能画成打哈欠、`hesitation` 只能靠姿态暗示。已按词性分流（n 画实物 / v 画动作 / adj·adv 画姿态氛围），但仍建议：一张卡里具象词 ≥ 3 个时出图质量最稳。
+- 客户端插画状态靠 6s 轮询刷新，未做推送。
+- 收藏入口暂未接语法模块（语法内容以句子为主，符合「不收句子」的口径）。

@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../authentication/presentation/auth_session.dart';
+import '../../flashcards/domain/flashcard_models.dart';
+import '../../flashcards/flashcards_providers.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -22,6 +24,8 @@ class WordLookupPopupCard extends ConsumerStatefulWidget {
     required this.onClose,
     this.onCollect,
     this.onFavorite,
+    this.flashcardModule = 'vocab',
+    this.flashcardRefId = '',
     this.onPronounce,
     this.episodeId,
     this.contextTime,
@@ -47,6 +51,10 @@ class WordLookupPopupCard extends ConsumerStatefulWidget {
 
   /// Called with the card's Chinese definition when favoriting to 单词本.
   final void Function(String? definitionCn)? onFavorite;
+
+  /// 收进单词闪卡池时记录的来源模块：vocab / video / reading / grammar。
+  final String flashcardModule;
+  final String flashcardRefId;
   final VoidCallback? onPronounce;
   final String? episodeId;
   final String? contextTime;
@@ -210,6 +218,29 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
     }
   }
 
+  bool get isInFlashcard => ref
+      .watch(flashcardPoolProvider)
+      .words
+      .any((PoolWord item) => item.lemma == normalizeLexeme(widget.rawWord));
+
+  Future<void> _collectToFlashcard() async {
+    final String fromEntry = (_entry?.definitionCn ?? '').trim();
+    final String fromFallback = (widget.fallbackDefinitionCn ?? '').trim();
+    final String gloss = fromEntry.isNotEmpty
+        ? fromEntry
+        : (fromFallback.isEmpty ? '' : fromFallback);
+    final bool ok = await ref
+        .read(flashcardPoolProvider.notifier)
+        .collect(
+          lemma: normalizeLexeme(widget.rawWord),
+          ipa: (_entry?.phonetic ?? '').trim(),
+          gloss: gloss,
+          module: widget.flashcardModule,
+          refId: widget.flashcardRefId,
+        );
+    _showMessage(ok ? '已收进单词闪卡池' : '收藏失败，检查网络后重试');
+  }
+
   @override
   Widget build(BuildContext context) {
     final String word = normalizeLexeme(widget.rawWord);
@@ -338,6 +369,22 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
                 iconSize: 20,
                 icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border),
               ),
+            IconButton(
+              tooltip: isInFlashcard ? '已在闪卡池' : '收进单词闪卡',
+              onPressed: isInFlashcard ? null : _collectToFlashcard,
+              isSelected: isInFlashcard,
+              color: isInFlashcard
+                  ? AppDesignTokens.brandGreenDark
+                  : AppDesignTokens.textSecondary,
+              style: IconButton.styleFrom(
+                backgroundColor: isInFlashcard ? const Color(0xFFEAF5E5) : null,
+              ),
+              visualDensity: VisualDensity.compact,
+              iconSize: 20,
+              icon: Icon(
+                isInFlashcard ? Icons.style : Icons.style_outlined,
+              ),
+            ),
             if (widget.onCollect != null)
               IconButton(
                 tooltip: isCollected ? '从短语库移除' : '加入短语库',

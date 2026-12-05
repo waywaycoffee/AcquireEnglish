@@ -351,6 +351,7 @@ class _PlayerCurrentLineCardState extends State<PlayerCurrentLineCard> {
             if (selectedWord != null) ...<Widget>[
               const SizedBox(height: 18),
               WordLookupPopupCard(
+                flashcardModule: 'video',
                 rawWord: selectedWord!,
                 episodeId: widget.episodeId,
                 contextTime: widget.line.startTime,

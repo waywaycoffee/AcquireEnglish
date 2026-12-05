@@ -35,6 +35,17 @@ class Settings(BaseSettings):
     bilibili_oauth_callback: str = ""
     # Optional global DashScope / 百炼 API key for web AI subtitles / scene VL.
     dashscope_api_key: str = ""
+
+    # ---- 单词闪卡插画（火山方舟 Seedream）----
+    # Ark API key; empty → cards stay READY (story only, no illustration).
+    ark_api_key: str = ""
+    ark_base_url: str = "https://ark.cn-beijing.volces.com/api/v3"
+    # Doubao-Seedream-5.0-flash: ¥0.12/张, 出图最快，适合批量场景插画。
+    flashcard_image_model: str = "doubao-seedream-5-0-flash-260915"
+    # 2K 档位（3:4 竖版 ≈ 1536×2048），按张计价与像素无关。
+    flashcard_image_size: str = "2K"
+    # 出图超时；Seedream flash 通常 5–15s。
+    flashcard_image_timeout_seconds: float = 90.0
     # Tutor reply TTS (CosyVoice / qwen-audio bilingual ids — one utterance CN+EN).
     tutor_tts_voice_cn: str = "longanfengyue"
     tutor_tts_voice_native: str = "longxiaocheng_v3.1"

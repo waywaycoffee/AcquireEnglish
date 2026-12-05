@@ -397,6 +397,7 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
               child: Material(
                 color: Colors.transparent,
                 child: WordLookupPopupCard(
+                  flashcardModule: 'video',
                   rawWord: word,
                   episodeId: widget.episodeId,
                   contextTime: widget.line.startTime,

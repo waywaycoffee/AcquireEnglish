@@ -567,6 +567,7 @@ class _FullTranscriptReaderScreenState
             child: Material(
               color: Colors.transparent,
               child: WordLookupPopupCard(
+                flashcardModule: 'video',
                 rawWord: rawWord,
                 contextSentence: contextSentence,
                 fallbackDefinitionCn: fallbackDefinitionCn,

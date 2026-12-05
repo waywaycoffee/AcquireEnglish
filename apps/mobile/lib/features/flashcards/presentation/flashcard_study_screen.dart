@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -18,15 +19,76 @@ final flashcardDetailProvider = FutureProvider.family<
 });
 
 /// `/words/flashcards/:id` — 翻卡：正面插画+单词，背面中文故事+中译英。
-class FlashcardStudyScreen extends ConsumerWidget {
+class FlashcardStudyScreen extends ConsumerStatefulWidget {
   const FlashcardStudyScreen({super.key, required this.cardId});
 
   final String cardId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FlashcardStudyScreen> createState() =>
+      _FlashcardStudyScreenState();
+}
+
+class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
+  Timer? _poll;
+  bool _asked = false;
+  bool _retrying = false;
+
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  void _watch(String status) {
+    if (status == 'ILLUSTRATING') {
+      _poll ??= Timer.periodic(const Duration(seconds: 6), (Timer t) {
+        if (!mounted) return;
+        ref.invalidate(flashcardDetailProvider(widget.cardId));
+      });
+    } else {
+      _poll?.cancel();
+      _poll = null;
+    }
+    if (status == 'READY' && !_asked) {
+      _asked = true;
+      // 成卡时后端已在跑出图；若 RK 未配置会停在 READY，用户可手动重试。
+      unawaited(_reillustrate(silent: true));
+    }
+  }
+
+  Future<void> _reillustrate({bool silent = false}) async {
+    if (_retrying) return;
+    setState(() => _retrying = true);
+    final FlashcardsClient client = ref.read(flashcardsClientProvider);
+    try {
+      await client.illustrate(widget.cardId);
+      if (!mounted) return;
+      ref.invalidate(flashcardDetailProvider(widget.cardId));
+      if (!silent) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(const SnackBar(content: Text('已提交生成插画，稍候自动刷新')));
+      }
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(flashcardErrorMessage(error))));
+    } finally {
+      if (mounted) setState(() => _retrying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AsyncValue<({FlashcardCard card, List<FlashcardGrade> attempts})> detail =
-        ref.watch(flashcardDetailProvider(cardId));
+        ref.watch(flashcardDetailProvider(widget.cardId));
+    detail.whenData(
+      (record) => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _watch(record.card.status);
+      }),
+    );
     return Scaffold(
       backgroundColor: VocabTheme.bg,
       appBar: AppBar(
@@ -55,7 +117,8 @@ class FlashcardStudyScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                  onPressed: () => ref.invalidate(flashcardDetailProvider(cardId)),
+                  onPressed: () =>
+                      ref.invalidate(flashcardDetailProvider(widget.cardId)),
                   child: const Text('重试'),
                 ),
               ],
@@ -65,7 +128,10 @@ class FlashcardStudyScreen extends ConsumerWidget {
         data: (record) => _CardBody(
           card: record.card,
           attempts: record.attempts,
-          onGraded: () => ref.invalidate(flashcardDetailProvider(cardId)),
+          retrying: _retrying,
+          onRetryIllustration: () => _reillustrate(),
+          onGraded: () =>
+              ref.invalidate(flashcardDetailProvider(widget.cardId)),
         ),
       ),
     );
@@ -77,11 +143,15 @@ class _CardBody extends ConsumerStatefulWidget {
     required this.card,
     required this.attempts,
     required this.onGraded,
+    this.retrying = false,
+    this.onRetryIllustration,
   });
 
   final FlashcardCard card;
   final List<FlashcardGrade> attempts;
   final VoidCallback onGraded;
+  final bool retrying;
+  final VoidCallback? onRetryIllustration;
 
   @override
   ConsumerState<_CardBody> createState() => _CardBodyState();
@@ -166,7 +236,11 @@ class _CardBodyState extends ConsumerState<_CardBody>
                       transform: Matrix4.identity()..rotateY(math.pi),
                       child: _CardBack(card: card),
                     )
-                  : _CardFront(card: card),
+                  : _CardFront(
+                      card: card,
+                      retrying: widget.retrying,
+                      onRetry: widget.onRetryIllustration,
+                    ),
             );
           },
         ),
@@ -210,9 +284,11 @@ class _CardBodyState extends ConsumerState<_CardBody>
 }
 
 class _CardFront extends StatelessWidget {
-  const _CardFront({required this.card});
+  const _CardFront({required this.card, this.retrying = false, this.onRetry});
 
   final FlashcardCard card;
+  final bool retrying;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -232,9 +308,17 @@ class _CardFront extends StatelessWidget {
               fit: StackFit.expand,
               children: <Widget>[
                 if (card.imageUrl.isNotEmpty)
-                  Image.network(card.imageUrl, fit: BoxFit.cover)
+                  Image.network(
+                    card.imageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const _ScenePlaceholder(),
+                  )
                 else
-                  const _ScenePlaceholder(),
+                  _ScenePlaceholder(
+                    status: card.status,
+                    retrying: retrying,
+                    onRetry: onRetry,
+                  ),
                 Positioned(
                   left: 0,
                   right: 0,
@@ -332,10 +416,20 @@ class _WordPill extends StatelessWidget {
 }
 
 class _ScenePlaceholder extends StatelessWidget {
-  const _ScenePlaceholder();
+  const _ScenePlaceholder({
+    this.status = 'READY',
+    this.retrying = false,
+    this.onRetry,
+  });
+
+  final String status;
+  final bool retrying;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
+    final bool busy = status == 'ILLUSTRATING' || retrying;
+    final bool failed = status == 'FAILED';
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -348,20 +442,50 @@ class _ScenePlaceholder extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              Icons.landscape_outlined,
-              size: 44,
-              color: const Color(0xFFB7C6D8),
-            ),
-            const SizedBox(height: 10),
-            const Text(
-              '插画生成中',
-              style: TextStyle(
+            if (busy)
+              const SizedBox(
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.2,
+                  color: Color(0xFF8A9AAE),
+                ),
+              )
+            else
+              Icon(
+                failed ? Icons.image_not_supported_outlined : Icons.landscape_outlined,
+                size: 44,
+                color: const Color(0xFFB7C6D8),
+              ),
+            const SizedBox(height: 12),
+            Text(
+              busy
+                  ? '插画生成中…'
+                  : failed
+                  ? '插画生成失败'
+                  : '还没有插画',
+              style: const TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF8A9AAE),
               ),
             ),
+            if (!busy && onRetry != null) ...<Widget>[
+              const SizedBox(height: 10),
+              OutlinedButton(
+                onPressed: onRetry,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: VocabTheme.accent,
+                  side: BorderSide(
+                    color: VocabTheme.accent.withValues(alpha: 0.5),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                ),
+                child: Text(failed ? '重新生成' : '生成插画'),
+              ),
+            ],
           ],
         ),
       ),

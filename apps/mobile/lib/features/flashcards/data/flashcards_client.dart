@@ -141,6 +141,13 @@ class FlashcardsClient {
     );
   }
 
+  /// 重新生成插画（不额外扣额度）。
+  Future<void> illustrate(String id) async {
+    await _dio.post<Map<String, dynamic>>(
+      Endpoints.flashcardIllustrate(id),
+    );
+  }
+
   Future<FlashcardGrade> attempt(String id, String answerEn) async {
     final Response<Map<String, dynamic>> resp = await _dio.post<Map<String, dynamic>>(
       Endpoints.flashcardAttempt(id),

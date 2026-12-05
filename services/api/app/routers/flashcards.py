@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -10,7 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_db
+from app.database import SessionLocal, get_db
 from app.deps import get_current_user
 from app.models import (
     User,
@@ -19,7 +21,10 @@ from app.models import (
     WordFlashcard,
     WordFlashcardAttempt,
 )
+from app.services import flashcard_illustration as art_svc
 from app.services import flashcard_story as story_svc
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/flashcards", tags=["flashcards"])
 
@@ -36,6 +41,7 @@ def _month_key(day_key: str) -> str:
 
 
 def _card_out(row: WordFlashcard, image_url: str = "") -> dict:
+    url = image_url or art_svc.url_for(row.image_key or "")
     return {
         "id": row.id,
         "day_key": row.day_key,
@@ -44,7 +50,7 @@ def _card_out(row: WordFlashcard, image_url: str = "") -> dict:
         "slots": row.story_slots or [],
         "plan": row.story_plan or {},
         "status": row.status,
-        "image_url": image_url,
+        "image_url": url,
         "created_at": row.created_at.isoformat() if row.created_at else "",
     }
 
@@ -101,6 +107,38 @@ def _quota_out(row: UserFlashcardQuota, today: str) -> dict:
         "price_monthly": 9,
     }
 
+
+async def _run_illustration(card_id: str) -> None:
+    """Background: generate the scene image and flip status to ILLUSTRATED."""
+    async with SessionLocal() as session:
+        card = await session.get(WordFlashcard, card_id)
+        if card is None:
+            return
+        card.status = "ILLUSTRATING"
+        await session.commit()
+        try:
+            relative = await art_svc.illustrate(
+                card.words or [],
+                card.story_plan or {},
+                card.user_id,
+                card.id,
+            )
+        except Exception as exc:  # noqa: BLE001 — never break the request
+            logger.warning("flashcard %s illustration failed: %s", card_id, exc)
+            card.status = "FAILED"
+            await session.commit()
+            return
+        card.image_key = relative[:255]
+        card.status = "ILLUSTRATED"
+        await session.commit()
+
+
+def _schedule_illustration(card_id: str) -> None:
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return
+    loop.create_task(_run_illustration(card_id))
 
 @router.post("/pool", status_code=201)
 async def add_candidate(
@@ -261,6 +299,7 @@ async def create_card(
         row.card_id = card.id
     await db.commit()
     await db.refresh(card)
+    _schedule_illustration(card.id)
     return {"card": _card_out(card), "quota": _quota_out(quota_row, day_key)}
 
 
@@ -332,6 +371,24 @@ async def get_card(
             for a in attempts
         ],
     }
+
+
+@router.post("/{card_id}/illustrate")
+async def reillustrate(
+    card_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Re-run illustration (free of charge: 额度只按成卡扣一次)."""
+    row = await db.get(WordFlashcard, card_id)
+    if row is None or row.user_id != user.id:
+        raise HTTPException(404, "闪卡不存在")
+    if row.status == "ILLUSTRATING":
+        return {"ok": True, "status": row.status}
+    row.status = "READY"
+    await db.commit()
+    _schedule_illustration(row.id)
+    return {"ok": True, "status": "ILLUSTRATING"}
 
 
 @router.post("/{card_id}/attempt")

@@ -696,6 +696,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
               child: Material(
                 color: Colors.transparent,
                 child: WordLookupPopupCard(
+                  flashcardModule: 'video',
                   rawWord: text,
                   episodeId: widget.episodeId,
                   contextTime: contextTime,
@@ -855,6 +856,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
               child: Material(
                 color: Colors.transparent,
                 child: WordLookupPopupCard(
+                  flashcardModule: 'video',
                   rawWord: rawWord,
                   episodeId: widget.episodeId,
                   contextTime: contextTime,

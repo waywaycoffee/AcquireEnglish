@@ -2178,6 +2178,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                   ],
                 ),
                 WordLookupPopupCard(
+                  flashcardModule: 'reading',
                   rawWord: lexeme,
                   contextSentence: sentence,
                   episodeId: doc.episodeId ?? 'reading:${doc.id}',
