@@ -210,10 +210,41 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       for (final LibraryEpisodeItem episode in course.episodes)
         _restoreEpisodeDisplay(episode, _findMatchingEpisode(stored.episodes, episode)),
     ];
+    final int completedEpisodes = episodes
+        .where((LibraryEpisodeItem item) => item.completed)
+        .length;
+    final int courseProgress = episodes.isEmpty
+        ? course.progressPercent
+        : (episodes.fold<int>(
+                  0,
+                  (int sum, LibraryEpisodeItem item) =>
+                      sum + item.progressPercent,
+                ) /
+                episodes.length)
+            .round();
     return course.copyWith(
-      title: episodes.length == 1 && episodes.single.customTitle ? episodes.single.title : null,
-      coverImage: episodes.length == 1 && episodes.single.customCover ? episodes.single.coverImage : null,
+      title: episodes.length == 1 && episodes.single.customTitle
+          ? episodes.single.title
+          : null,
+      coverImage: episodes.length == 1 && episodes.single.customCover
+          ? episodes.single.coverImage
+          : null,
       episodes: episodes,
+      // Built-in catalog used to drop watch progress on cold start.
+      progressPercent: courseProgress > course.progressPercent
+          ? courseProgress
+          : (stored.progressPercent > 0
+              ? stored.progressPercent
+              : course.progressPercent),
+      completedEpisodes: completedEpisodes > course.completedEpisodes
+          ? completedEpisodes
+          : (stored.completedEpisodes > 0
+              ? stored.completedEpisodes
+              : course.completedEpisodes),
+      lastStudiedAtMs: stored.lastStudiedAtMs ?? course.lastStudiedAtMs,
+      lastStudiedStr: (stored.lastStudiedAtMs ?? 0) > 0
+          ? stored.lastStudiedStr
+          : course.lastStudiedStr,
     );
   }
 
@@ -224,6 +255,19 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       coverImage: stored.customCover ? stored.coverImage : null,
       customTitle: stored.customTitle,
       customCover: stored.customCover,
+      completed: stored.completed || episode.completed,
+      progressPercent: stored.progressPercent > episode.progressPercent
+          ? stored.progressPercent
+          : episode.progressPercent,
+      lastWatchedStr: stored.progressPercent > 0
+          ? stored.lastWatchedStr
+          : episode.lastWatchedStr,
+      progressTimeStr: stored.progressPercent > 0
+          ? stored.progressTimeStr
+          : episode.progressTimeStr,
+      totalTimeStr: (stored.totalTimeStr ?? '').isNotEmpty
+          ? stored.totalTimeStr
+          : episode.totalTimeStr,
     );
   }
 
@@ -1310,11 +1354,23 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       return;
     }
 
+    // Persist imported courses AND built-in courses that already have watch
+    // progress / recency, otherwise "最近看过" resets after every cold start.
     final List<Map<String, Object?>> importedCourses = state
         .where(
           (LibraryCourseData course) =>
-              course.episodes.any((episode) => episode.customTitle || episode.customCover) ||
-              !libraryCourses.any((LibraryCourseData base) => base.id == course.id),
+              course.episodes.any(
+                (LibraryEpisodeItem episode) =>
+                    episode.customTitle ||
+                    episode.customCover ||
+                    episode.progressPercent > 0 ||
+                    episode.completed,
+              ) ||
+              (course.lastStudiedAtMs ?? 0) > 0 ||
+              course.progressPercent > 0 ||
+              !libraryCourses.any(
+                (LibraryCourseData base) => base.id == course.id,
+              ),
         )
         .map(_serializeCourse)
         .toList(growable: false);

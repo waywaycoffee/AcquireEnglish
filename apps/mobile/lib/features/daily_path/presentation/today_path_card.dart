@@ -54,7 +54,8 @@ class TodayPathCard extends ConsumerWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              '到期 · 单词 ${summary.dueCounts.words} · 短语 ${summary.dueCounts.phrases} · 句子 ${summary.dueCounts.sentences}',
+              '到期 · 单词 ${summary.dueCounts.words} · 短语 ${summary.dueCounts.phrases} · 句子 ${summary.dueCounts.sentences}'
+              '${summary.newAvailable > 0 ? ' · 待入门 ${summary.newAvailable}' : ''}',
               style: TextStyle(
                 fontSize: 13,
                 height: 1.35,
@@ -137,6 +138,8 @@ class TodayPathCard extends ConsumerWidget {
                   loggedIn: summary.loggedIn,
                   fsrsGated: summary.fsrsGated,
                   hasSessionDue: summary.hasSessionDue,
+                  hasDueOnly: summary.hasDueOnly,
+                  newAvailable: summary.newAvailable,
                   examErrors: summary.examErrors,
                   masteryEmpty: summary.mastery.isEmpty,
                   masteryComplete: !summary.mastery.isEmpty &&
@@ -147,6 +150,8 @@ class TodayPathCard extends ConsumerWidget {
                     loggedIn: summary.loggedIn,
                     fsrsGated: summary.fsrsGated,
                     hasSessionDue: summary.hasSessionDue,
+                    hasDueOnly: summary.hasDueOnly,
+                    newAvailable: summary.newAvailable,
                     examErrors: summary.examErrors,
                     masteryEmpty: summary.mastery.isEmpty,
                     masteryComplete: !summary.mastery.isEmpty &&
@@ -178,13 +183,16 @@ class TodayPathCard extends ConsumerWidget {
     required bool loggedIn,
     required bool fsrsGated,
     required bool hasSessionDue,
+    required bool hasDueOnly,
+    required int newAvailable,
     required int examErrors,
     required bool masteryEmpty,
     required bool masteryComplete,
   }) {
     if (!loggedIn) return '登录后同步复习';
     if (fsrsGated && hasSessionDue) return '开通后继续复习';
-    if (hasSessionDue) return '开始复习';
+    if (hasDueOnly) return '开始复习';
+    if (newAvailable > 0) return '先学待入门词';
     if (examErrors > 0) return '去错题本';
     if (!masteryEmpty && !masteryComplete) return '巩固场景';
     if (!hasSessionDue) return '今日已清空 · 自由练习';
@@ -196,6 +204,8 @@ class TodayPathCard extends ConsumerWidget {
     required bool loggedIn,
     required bool fsrsGated,
     required bool hasSessionDue,
+    required bool hasDueOnly,
+    required int newAvailable,
     required int examErrors,
     required bool masteryEmpty,
     required bool masteryComplete,
@@ -208,8 +218,12 @@ class TodayPathCard extends ConsumerWidget {
       context.push(SGRoute.membership.route);
       return;
     }
-    if (hasSessionDue) {
+    if (hasDueOnly) {
       context.push('/review/session?due=1');
+      return;
+    }
+    if (newAvailable > 0) {
+      context.push('/review/session?learn=1');
       return;
     }
     if (examErrors > 0) {

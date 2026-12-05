@@ -86,19 +86,25 @@ class ReviewTodaySection extends ConsumerWidget {
         ? '去词书架背新词'
         : done
             ? '自由练习已学内容'
-            : plan.due.isEmpty
-                ? '去词书架背新词'
-            : hasDraft
-                ? '继续复习 →'
-                : plan.today.reviews > 0
-                    ? '再次复习 →'
-                    : '开始今日复习 →';
+            : plan.due.isEmpty && plan.newAvailable > 0
+                ? '先学待入门词 →'
+                : plan.due.isEmpty
+                    ? '去词书架背新词'
+                    : hasDraft
+                        ? '继续复习 →'
+                        : plan.today.reviews > 0
+                            ? '再次复习 →'
+                            : '开始今日复习 →';
 
     VoidCallback? onCta;
     if (empty) {
       onCta = () => context.push('/words/syllabus');
     } else if (done) {
       onCta = () => context.push('${SGRoute.reviewSession.route}?practice=1');
+    } else if (plan.due.isEmpty && plan.newAvailable > 0) {
+      // Favorites/enrolled cards stay isNew until first grade — open learn, not due-only.
+      onCta = () =>
+          context.push('${SGRoute.reviewSession.route}?learn=1');
     } else if (plan.due.isEmpty) {
       onCta = () => context.push('/words/syllabus');
     } else {
@@ -159,7 +165,7 @@ class ReviewTodaySection extends ConsumerWidget {
             _KindChip(
               label: '句子 ${homeSummary.dueCounts.sentences}',
               onTap: () => context.push(
-                '${SGRoute.reviewSession.route}?due=1&kind=pattern',
+                '${SGRoute.reviewSession.route}?due=1&kind=sentence',
               ),
             ),
             _KindChip(

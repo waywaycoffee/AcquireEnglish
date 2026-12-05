@@ -28,6 +28,7 @@ class HomeTodayReviewSummary {
   const HomeTodayReviewSummary({
     required this.dueCounts,
     required this.effectiveClips,
+    required this.newAvailable,
     required this.examErrors,
     required this.mastery,
     required this.overdueCount,
@@ -37,6 +38,8 @@ class HomeTodayReviewSummary {
 
   final TodayReviewDueCounts dueCounts;
   final int effectiveClips;
+  /// Favorites / enrolled cards waiting for first FSRS grade today.
+  final int newAvailable;
   final int examErrors;
   final SceneMasterySnapshot mastery;
   final int overdueCount;
@@ -44,6 +47,9 @@ class HomeTodayReviewSummary {
   final bool fsrsGated;
 
   bool get hasSessionDue =>
+      dueCounts.hasSessionDue || effectiveClips > 0 || newAvailable > 0;
+
+  bool get hasDueOnly =>
       dueCounts.hasSessionDue || effectiveClips > 0;
 }
 
@@ -130,6 +136,7 @@ final Provider<HomeTodayReviewSummary> homeTodayReviewSummaryProvider =
   return HomeTodayReviewSummary(
     dueCounts: dueCounts,
     effectiveClips: effectiveClips,
+    newAvailable: plan.newAvailable,
     examErrors: examErrors,
     mastery: mastery,
     overdueCount: overdueCount,
