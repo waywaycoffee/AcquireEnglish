@@ -189,3 +189,70 @@
 - 版权：影视片段用于商业 App 属改编使用，风险不低。对策：优先授权或自制「重演 + 讲解」，兴趣频道用公版/自制素材
 - 课程包凑不齐：先做 2 个包验证完课，不铺开三条主线
 - 栏目数量膨胀：兴趣频道超过 8 个后维护与展示成本上升，超出的收进合集
+
+---
+
+## 附录 A · 现状核对与落地差异（2026-12-06 代码审计）
+
+审计范围：`apps/mobile/lib/features/library`（视频模块全部 UI）、`apps/mobile/lib/features/onboarding`、`services/api/data/video_column_collections_plan.json`。
+
+### A.1 实际实现与本文假设的三处偏差
+
+| # | 本文假设 | 代码实际 | 位置 |
+|---|----------|----------|------|
+| 1 | 首页为「单层频道条 + 内容流」 | 首页是**纵向货架列表**，每栏一行，栏内最多 10 条 + 「更多」；无频道条 | `video_home_categories_view.dart:214` / `library_screen.dart:1666` |
+| 2 | 顶部频道条承载来源/兴趣切换 | 顶部是**来源 Tab 条**（B站 / 油管 / 美剧 / 全英 / 配音 / 磨耳朵），另在首页顶部有同批 6 个卡片入口 | `video_channel_tabs.dart:6`（`LibraryShelfTab`）、`video_home_categories_view.dart:270`（`_BrowseFreelySection`） |
+| 3 | 22 个栏目都有前台入口 | 只有 6 个能进：每日精选 / Bob / Volka / TED / 口语实战 + 用户兴趣行 | 见 A.2 |
+
+第 2 条说明「按来源切栏目」的模式已经在线上，且和第 1 条并存——同一屏里既有来源 Tab，又有栏目货架，这才是当前结构混乱的真实来源。
+
+### A.2 22 个栏目的真实可达性
+
+栏目定义：`video_home_taxonomy.dart:135`，`VideoColumnKind` 只有 `curated / interest / skill / grade` 四种。
+
+| 类型 | 栏目 | 首页 | 「更多」页 | 前台入口 |
+|------|------|------|-----------|----------|
+| curated | 每日精选、Bob Canadian、Volka、为你推荐 | 前 3 个占首页第 1–3 行 | 有 | 有 |
+| interest | 旅行/影视/游戏/校园/职场/科技/日常生活（7） | 用户所选；未选则 7 个全上 | 有 | 有 |
+| skill | TED / 演讲、口语实战 | 首页第 4、5 行（`videoHomeFeaturedRails` 硬编码） | 有 | 有 |
+| skill | 听力精听、发音音标、考试备考、双语精选 | 首页无 | 依赖 `videoHomeRailsFor` | **无**（该函数只被 export，全项目无调用） |
+| grade | 小学/初中/高中/大学/成人（5） | 无 | 同上 | **无** |
+
+结论：听力、发音、考试、双语、5 个年级共 **11 个栏目在 App 内没有任何入口**，只存在于 Dart 定义与服务端 `video_column_collections_plan.json` 的 351 格里。这意味着三轴矩阵里相当一部分格子永远不会被访问。
+
+### A.3 对本文映射表的修正
+
+| 原表述 | 修正后 | 影响 |
+|--------|--------|------|
+| 口语 / 听力 / 发音降为标签 | **口语实战保留为首页第 5 行**（它是唯一有前台流量的技能栏）；听力 / 发音 / 考试 / 双语本就无入口，直接转为标签与课程包 | 口语改动会动首页，其余零用户感知 |
+| 考试并入课程包 | 维持，且优先级上调：它是 11 个死栏目里唯一有明确商业价值的一个 | 考季前必须给它入口 |
+| 双语降为标签 | 维持。`bilingual` 实际用 `extraCourseMatch` 判断「同时有中英字幕」，是内容属性判定，不是品类 | 无 |
+| 新增英语学习固定频道 | 需新增 `VideoColumnKind.course`；不建议复用 `skill`，否则课程会和口语抢同一套匹配规则 | 需改枚举 + 三处 switch |
+
+### A.4 数据层已具备的能力（不用新建）
+
+- 集数与进度：`LibraryEpisodeItem` 已有 `numberStr / progressPercent / completed / lastWatchedStr`（`library_mock_data.dart:15-58`），课程频道的封面卡可直接读，无需新 schema
+- 日更链路：`dailyFeedProvider` 已在给「每日精选」灌内容，改成「今日」只需改标题与排序，不需要新建管线
+- 兴趣订阅：`OnboardingProfile.interestIds` + `videoHomeFeaturedRails(interestIds:)` 已实现"按用户所选拼装货架"
+
+### A.5 三个必须处理的现实约束
+
+1. **兴趣未选时会全部展示**（`video_home_taxonomy.dart:497-500`），与本文「未选不展示」冲突。这是有意的兜底，避免首页空。建议保留兜底，但把引导页改为强制 ≥3 类，并在兴趣行顶部加一行「已按你的选择排序 · 可调整」。
+2. **每栏 5 个合集槽**（`kVideoColumnCollectionSlots = 5`）与三轴矩阵绑定。课程包不是合集，不能塞进这 5 槽，需要独立数据结构，否则会污染 `fill_column_collections_from_pool.py` 的回填逻辑。
+3. **来源 Tab 条与栏目货架并存**。若按本文做「单层频道条」，等于把两套导航合成一套，改动面覆盖 `library_screen.dart` 的 Tab 切换与整个 `video_home_categories_view.dart`，工作量约为在货架结构上做加法的 3 倍。
+
+### A.6 修订后的 P0（按代码成本重排）
+
+| 步骤 | 动作 | 涉及文件 | 成本 |
+|------|------|----------|------|
+| 1 | 新增 `VideoColumnKind.course`，加「英语学习」栏目，插到货架第 2 位（Bob/Volka 之后） | `video_home_taxonomy.dart` | 小 |
+| 2 | 课程行改用 `LibraryCourseData.episodes` 渲染集数与进度，不复用 5 槽合集 | 新增 `video_course_pack_provider.dart` | 中 |
+| 3 | 「每日精选」标题改「今日」，副标题明确日更 | 同上 taxonomy | 小 |
+| 4 | 引导页强制 ≥3 兴趣 + 兴趣行顶部提示条 | `first_open_onboarding_screen.dart` | 小 |
+| 5 | 考试备考栏目补入口，挂到英语学习频道内，考季置顶 | 复用 `video_category_shelf_page.dart` | 小 |
+
+原 P0 中的「频道条四层结构」降级为 **P2 可选**：先把来源 Tab 与栏目货架的功能边界写清（Tab 管片源、货架管分类），再评估是否合并。
+
+### A.7 名词统一
+
+代码里 `VideoColumnKind` 的 `interest` 与 `skill` 混用「栏目」一词，建议 UI 文案区分：`course` → 课程、`interest` → 频道（可订阅）、`skill` → 分类、`grade` → 年级。避免用户看到两个都叫「栏目」的入口。
