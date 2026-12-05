@@ -100,6 +100,8 @@ def test_create_card_and_grade(client):
 
     listed = client.get("/api/flashcards").json()["cards"]
     assert len(listed) == 1
+    assert listed[0]["translated"] is False
+    assert listed[0]["best_score"] == 0
 
     answer = (
         "On Monday morning an octopus in a suit stood on the subway floor, "
@@ -111,6 +113,15 @@ def test_create_card_and_grade(client):
     body = graded.json()
     assert body["coverage"]["missed"] == []
     assert body["score"] >= 60
+
+    weaker = client.post(
+        f"/api/flashcards/{card['id']}/attempt",
+        json={"answer_en": "A lantern sat quietly on the subway seat today."},
+    )
+    assert weaker.status_code == 200, weaker.text
+    again = client.get("/api/flashcards").json()["cards"]
+    assert again[0]["translated"] is True
+    assert again[0]["best_score"] == max(body["score"], weaker.json()["score"])
 
 
 def test_partial_coverage_flags_missing_words(client):

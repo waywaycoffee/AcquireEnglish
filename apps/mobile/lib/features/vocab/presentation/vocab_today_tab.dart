@@ -699,18 +699,27 @@ class _FlashcardEntryCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final int pool = ref.watch(flashcardPoolProvider).count;
+    final int pending =
+        ref
+            .watch(flashcardLibraryProvider)
+            .asData
+            ?.value
+            .where((FlashcardCard card) => !card.translated)
+            .length ??
+        0;
     final AsyncValue<FlashcardQuota> quota = ref.watch(flashcardQuotaProvider);
     final FlashcardQuota? q = quota.asData?.value;
-    final String tail = q == null
-        ? '收藏池 $pool 词'
-        : '收藏池 $pool 词 · ${q.summary}';
+    final String quotaText = q == null ? '收藏池 $pool 词' : '收藏池 $pool 词 · ${q.summary}';
+    final String tail = pending > 0 ? '$pending 张待翻译 · $quotaText' : quotaText;
     return Material(
       color: VocabTheme.card,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         key: const Key('vocab-flashcard-entry'),
         borderRadius: BorderRadius.circular(18),
-        onTap: () => context.push('/words/flashcards'),
+        onTap: () => context.push(
+          pending > 0 ? '/words/flashcards?tab=1' : '/words/flashcards',
+        ),
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
           decoration: BoxDecoration(
@@ -758,7 +767,7 @@ class _FlashcardEntryCard extends ConsumerWidget {
                 ),
               ),
               Text(
-                pool >= 3 ? '去成卡' : '去挑词',
+                pending > 0 ? '去翻译' : (pool >= 3 ? '去成卡' : '去挑词'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,

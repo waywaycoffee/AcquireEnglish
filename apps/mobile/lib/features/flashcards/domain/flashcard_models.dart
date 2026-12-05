@@ -137,6 +137,7 @@ class FlashcardCard {
     this.imageUrl = '',
     this.createdAt = '',
     this.bestScore = 0,
+    this.translated = false,
   });
 
   final String id;
@@ -149,6 +150,9 @@ class FlashcardCard {
   final String imageUrl;
   final String createdAt;
   final int bestScore;
+
+  /// 至少提交过一次中译英。列表用它标「待翻译」。
+  final bool translated;
 
   DateTime? get createdAtDate =>
       DateTime.tryParse(createdAt)?.toLocal() ??
@@ -173,6 +177,9 @@ class FlashcardCard {
     imageUrl: '${json['image_url'] ?? ''}'.trim(),
     createdAt: '${json['created_at'] ?? ''}'.trim(),
     bestScore: (json['best_score'] as num?)?.toInt() ?? 0,
+    translated: json.containsKey('translated')
+        ? json['translated'] == true
+        : ((json['best_score'] as num?)?.toInt() ?? 0) > 0,
   );
 }
 

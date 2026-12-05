@@ -57,6 +57,9 @@ class FlashcardLibraryTab extends ConsumerWidget {
             ),
           );
         }
+        final int pending = items
+            .where((FlashcardCard card) => !card.translated)
+            .length;
         final Map<String, List<FlashcardCard>> byDay =
             <String, List<FlashcardCard>>{};
         for (final FlashcardCard card in items) {
@@ -69,9 +72,12 @@ class FlashcardLibraryTab extends ConsumerWidget {
           onRefresh: () async => ref.invalidate(flashcardLibraryProvider),
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-            itemCount: days.length,
+            itemCount: days.length + (pending > 0 ? 1 : 0),
             itemBuilder: (BuildContext context, int index) {
-              final String day = days[index];
+              if (pending > 0 && index == 0) {
+                return _PendingBanner(count: pending);
+              }
+              final String day = days[pending > 0 ? index - 1 : index];
               final List<FlashcardCard> group = byDay[day]!;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,6 +135,34 @@ class FlashcardLibraryTab extends ConsumerWidget {
     if (diff == 0) return '今天 · $md';
     if (diff == 1) return '昨天 · $md';
     return md;
+  }
+}
+
+class _PendingBanner extends StatelessWidget {
+  const _PendingBanner({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: VocabTheme.accentSoft,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        '还有 $count 张没写英文。翻到背面，用故事里的词译一遍。',
+        style: TextStyle(
+          fontSize: 13,
+          height: 1.4,
+          fontWeight: FontWeight.w800,
+          color: VocabTheme.textPrimary,
+        ),
+      ),
+    );
   }
 }
 
@@ -198,11 +232,15 @@ class _LibraryRow extends StatelessWidget {
                           },
                         ),
                         const SizedBox(width: 6),
-                        if (card.bestScore > 0)
+                        if (!card.translated)
+                          _Tag(label: '待翻译', tone: VocabTheme.accent)
+                        else if (card.bestScore > 0)
                           _Tag(
                             label: '最好 ${card.bestScore} 分',
                             tone: VocabTheme.accent,
-                          ),
+                          )
+                        else
+                          _Tag(label: '已翻译', tone: VocabTheme.mastered),
                       ],
                     ),
                   ],

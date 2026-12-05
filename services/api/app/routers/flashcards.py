@@ -318,7 +318,8 @@ async def list_cards(
             stmt.order_by(WordFlashcard.created_at.desc()).limit(limit)
         )
     ).scalars().all()
-    attempts = {}
+    best: dict[str, int] = {}
+    translated: set[str] = set()
     if rows:
         ids = [r.id for r in rows]
         got = (
@@ -328,15 +329,19 @@ async def list_cards(
                     WordFlashcardAttempt.user_id == user.id,
                     WordFlashcardAttempt.card_id.in_(ids),
                 )
-                .order_by(WordFlashcardAttempt.created_at.desc())
             )
         ).all()
         for card_id, score in got:
-            attempts.setdefault(card_id, score)
+            translated.add(card_id)
+            value = int(score or 0)
+            prev = best.get(card_id)
+            if prev is None or value > prev:
+                best[card_id] = value
     cards = []
     for row in rows:
         item = _card_out(row)
-        item["best_score"] = attempts.get(row.id, 0)
+        item["best_score"] = best.get(row.id, 0)
+        item["translated"] = row.id in translated
         cards.append(item)
     return {"cards": cards, "next_before": rows[-1].day_key if rows else ""}
 
