@@ -435,6 +435,16 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     await _persistImportedCourses();
   }
 
+  /// Replace ephemeral OSS highlight course (not written to Hive imports).
+  Future<void> upsertDramaHighlightsCourse(LibraryCourseData course) async {
+    await _waitUntilCatalogHydrated();
+    final List<LibraryCourseData> next = state
+        .where((LibraryCourseData c) => c.id != course.id)
+        .toList(growable: true);
+    next.insert(0, course);
+    state = pruneSubsumedDramaFlats(next);
+  }
+
   Future<void> syncCloudCatalogFromApi() async {
     try {
       // Lazy import avoided — caller uses acquire API via daily feed / home.

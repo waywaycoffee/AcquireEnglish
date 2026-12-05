@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../constants/endpoints.dart';
 import '../../../data/repository/network_repository.dart';
 import '../../avatar/data/avatar_models.dart';
+import '../../drama/data/drama_highlights_course_builder.dart';
 import '../../community/data/community_models.dart';
 import '../../digital_human/domain/learning_scenario.dart';
 import '../../digital_human/domain/scene_word_label.dart';
@@ -5713,5 +5714,27 @@ class AcquireApiClient {
       throw const FormatException('词汇量测试提交失败');
     }
     return Map<String, dynamic>.from(data);
+  }
+
+  /// Curated OSS drama highlight clips (Desperate Housewives pilot, etc.).
+  Future<List<DramaHighlightClipDto>> fetchDramaHighlights({
+    required String seriesSlug,
+  }) async {
+    final Response<Map<String, dynamic>> response = await _dio.get<
+        Map<String, dynamic>>(
+      Endpoints.dramaHighlights,
+      queryParameters: <String, String>{'series': seriesSlug},
+      options: Options(extra: _noCache.extra),
+    );
+    final List<dynamic> raw = response.data?['clips'] as List<dynamic>? ??
+        const <dynamic>[];
+    return raw
+        .whereType<Map>()
+        .map(
+          (Map<dynamic, dynamic> row) =>
+              DramaHighlightClipDto.fromJson(Map<String, dynamic>.from(row)),
+        )
+        .where((DramaHighlightClipDto clip) => clip.clipId.isNotEmpty)
+        .toList(growable: false);
   }
 }

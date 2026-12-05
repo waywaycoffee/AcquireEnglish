@@ -15,6 +15,7 @@ router = APIRouter(prefix="/content/media", tags=["content-media"])
 _OSS_REDIRECT_PREFIXES = (
     "misc/word_clips/",
     "misc/drama-covers/",
+    "course/desperate-housewives/hl/",
 )
 
 

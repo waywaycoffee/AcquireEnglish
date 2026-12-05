@@ -22,6 +22,8 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/drama_cover_cache.dart';
+import '../data/drama_highlights_course_builder.dart';
+import '../data/drama_highlights_provider.dart';
 import '../domain/drama_catalog.dart';
 import '../domain/drama_course.dart';
 
@@ -56,6 +58,7 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
   bool _syncedDue = false;
   bool _coversPrefetched = false;
   String? _cacheScanCourseId;
+  bool _highlightsPrimed = false;
 
   @override
   void initState() {
@@ -137,6 +140,23 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
     }
     final Map<String, NetdiskEpisodeCacheInfo> cacheMap =
         ref.watch(netdiskEpisodeCacheProvider);
+    if (!_highlightsPrimed) {
+      _highlightsPrimed = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_primeDesperateHousewivesHighlights());
+      });
+    }
+    LibraryCourseData? dhHighlights;
+    for (final LibraryCourseData c in ref.watch(libraryCatalogProvider)) {
+      if (c.id == dramaHighlightsCourseId('desperate-housewives')) {
+        dhHighlights = c;
+        break;
+      }
+    }
+    final bool showDhHighlights =
+        _selectedCatalogEntryId == 'desperate-housewives' &&
+            dhHighlights != null &&
+            dhHighlights.episodes.isNotEmpty;
 
     int masteredEps = 0;
     int totalEps = 0;
@@ -211,9 +231,8 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
               final DramaCatalogEntry entry = kDramaCatalog[index];
               final LibraryCourseData? owned =
                   importedCourseForCatalogEntry(entry, dramas);
-              final bool isSelected = owned != null &&
-                  ((_selectedCatalogEntryId == entry.id) ||
-                      (selected?.id == owned.id));
+              final bool isSelected = _selectedCatalogEntryId == entry.id ||
+                  (owned != null && selected?.id == owned.id);
               return _CatalogPosterCard(
                 entry: entry,
                 owned: owned != null && (owned.episodes.isNotEmpty),
@@ -227,7 +246,62 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
         const SizedBox(height: 16),
         const EpisodeStageLegend(),
         const SizedBox(height: 12),
-        if (selected == null)
+        if (showDhHighlights) ...<Widget>[
+          Text(
+            '精选片段',
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: AppDesignTokens.textPrimary,
+                ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '云端短片段 · 英/中字幕 · 无需下载整季',
+            style: TextStyle(
+              fontSize: 12,
+              color: AppDesignTokens.textSecondary,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 8),
+          ...dhHighlights!.episodes.map((LibraryEpisodeItem ep) {
+            return Card(
+              color: AppDesignTokens.appWhite,
+              margin: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: Icon(
+                  Icons.movie_filter_outlined,
+                  color: AppDesignTokens.primaryBlue,
+                ),
+                title: Text(
+                  ep.title,
+                  style: TextStyle(color: AppDesignTokens.textPrimary),
+                ),
+                subtitle: Text(
+                  ep.numberStr,
+                  style: TextStyle(color: AppDesignTokens.textSecondary),
+                ),
+                trailing: Icon(
+                  Icons.play_circle_outline,
+                  color: AppDesignTokens.primaryBlue,
+                ),
+                onTap: () {
+                  context.pushNamed(
+                    'player',
+                    pathParameters: <String, String>{
+                      'episodeId': ep.id,
+                    },
+                    queryParameters: const <String, String>{
+                      'plan': 'drama',
+                    },
+                  );
+                },
+              ),
+            );
+          }),
+          const SizedBox(height: 12),
+        ],
+        if (selected == null && !showDhHighlights)
           Card(
             color: AppDesignTokens.appWhite,
             child: Padding(
@@ -241,7 +315,7 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
               ),
             ),
           )
-        else ...<Widget>[
+        else if (selected != null) ...<Widget>[
           Text(
             '${libraryCourseDisplayTitle(selected)}  ·  '
             '${selected.episodes.length} 集',
@@ -469,6 +543,23 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
     );
   }
 
+  Future<void> _primeDesperateHousewivesHighlights() async {
+    final DramaCatalogEntry? entry =
+        dramaCatalogEntryForSlug('desperate-housewives');
+    if (entry == null || !mounted) {
+      return;
+    }
+    await refreshDramaHighlightsIntoCatalog(
+      ref,
+      seriesSlug: entry.id,
+      seriesTitleZh: entry.titleZh,
+      coverImage: entry.coverUrl,
+    );
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   Future<void> _onCatalogTap(
     DramaCatalogEntry entry,
     LibraryCourseData? owned,
@@ -522,6 +613,24 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
+                if (entry.id == 'desperate-housewives')
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      setState(() {
+                        _selectedCatalogEntryId = entry.id;
+                        _selectedCourseId = owned?.id;
+                      });
+                    },
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppDesignTokens.primaryBlueDark,
+                      foregroundColor: AppDesignTokens.onAccent,
+                    ),
+                    icon: const Icon(Icons.movie_filter_outlined),
+                    label: const Text('播放精选片段'),
+                  ),
+                if (entry.id == 'desperate-housewives')
+                  const SizedBox(height: 8),
                 FilledButton.icon(
                   onPressed: () {
                     Navigator.of(ctx).pop();

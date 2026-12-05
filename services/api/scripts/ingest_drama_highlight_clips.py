@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Cut short highlight clips from OpenList → upload to OSS (idempotent).
+
+Reads window definitions from ``data/drama_highlights.json``. Run on API host::
+
+    cd /opt/acquireenglish/services/api
+    PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \\
+      --series desperate-housewives --skip-existing
+
+Only processes clips listed in the manifest; does not upload full seasons.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import httpx
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from app.services import oss_storage  # noqa: E402
+from app.services.drama_highlights import catalog_path  # noqa: E402
+from app.services.openlist_client import OpenListClient, OpenListError  # noqa: E402
+
+_DH_S01_BASE = (
+    "/ae-u44-baidu/历史电视剧/7.绝望的主妇1-8/"
+    "绝望的主妇视频文件/中英，纯英，无字幕三种字幕可切换版本/S01"
+)
+
+
+def _log(msg: str) -> None:
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}", flush=True)
+
+
+def _episode_openlist_paths(label: str) -> tuple[str, str, str]:
+    """Return (video_mkv, en_srt, zh_srt) OpenList paths for S01Exx."""
+    ep = (label or "").strip().upper()
+    if not re.fullmatch(r"S01E\d{2}", ep):
+        raise ValueError(f"unsupported episode label {label!r}")
+    return (
+        f"{_DH_S01_BASE}/{ep}.mkv",
+        f"{_DH_S01_BASE}/{ep}.eng.srt",
+        f"{_DH_S01_BASE}/{ep}.srt",
+    )
+
+
+def _parse_srt_cues(text: str) -> list[tuple[int, int, str]]:
+    text = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    cues: list[tuple[int, int, str]] = []
+    for block in re.split(r"\n\n+", text.strip()):
+        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        if len(lines) < 2:
+            continue
+        idx = 1 if re.fullmatch(r"\d+", lines[0]) else 0
+        if idx >= len(lines) or "-->" not in lines[idx]:
+            continue
+        m = re.match(
+            r"(\d{2}):(\d{2}):(\d{2}),(\d{3})\s*-->\s*"
+            r"(\d{2}):(\d{2}):(\d{2}),(\d{3})",
+            lines[idx],
+        )
+        if not m:
+            continue
+
+        def _ts(h: int, mi: int, s: int, ms: int) -> int:
+            return ((h * 60 + mi) * 60 + s) * 1000 + ms
+
+        start = _ts(*map(int, m.groups()[:4]))
+        end = _ts(*map(int, m.groups()[4:]))
+        body = " ".join(lines[idx + 1 :]).strip()
+        if body and not body.startswith("{\\an"):
+            cues.append((start, end, body))
+    return cues
+
+
+def _format_ts(ms: int) -> str:
+    ms = max(0, int(ms))
+    h = ms // 3_600_000
+    ms %= 3_600_000
+    mi = ms // 60_000
+    ms %= 60_000
+    s = ms // 1000
+    ms %= 1000
+    return f"{h:02d}:{mi:02d}:{s:02d},{ms:03d}"
+
+
+def slice_srt(cues: list[tuple[int, int, str]], start_ms: int, end_ms: int) -> str:
+    out: list[str] = []
+    n = 1
+    for st, en, txt in cues:
+        if en <= start_ms or st >= end_ms:
+            continue
+        out_st = max(0, st - start_ms)
+        out_en = max(out_st + 40, min(end_ms - start_ms, en - start_ms))
+        out.append(f"{n}\n{_format_ts(out_st)} --> {_format_ts(out_en)}\n{txt}\n")
+        n += 1
+    return "".join(out)
+
+
+async def _download_mkv(
+    client: OpenListClient,
+    openlist_path: str,
+    dest: Path,
+) -> None:
+    if dest.is_file():
+        meta = await client.fs_get(openlist_path)
+        want = int(meta.get("size") or 0)
+        got = dest.stat().st_size
+        if want <= 0 or got == want:
+            _log(f"reuse cached {dest.name} ({got / (1024 * 1024):.1f} MiB)")
+            return
+        dest.unlink()
+
+    url = await client.resolve_public_url(openlist_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_suffix(dest.suffix + ".part")
+    if part.exists():
+        part.unlink()
+    headers = {"User-Agent": "pan.baidu.com"}
+    timeout = httpx.Timeout(connect=60.0, read=600.0, write=120.0, pool=60.0)
+    written = 0
+    last_report = time.time()
+    _log(f"download {dest.name} …")
+    async with httpx.AsyncClient(
+        follow_redirects=True, timeout=timeout, headers=headers
+    ) as http:
+        async with http.stream("GET", url) as resp:
+            if resp.status_code >= 400:
+                raise RuntimeError(f"download HTTP {resp.status_code}")
+            with part.open("wb") as fh:
+                async for chunk in resp.aiter_bytes(1024 * 1024):
+                    fh.write(chunk)
+                    written += len(chunk)
+                    now = time.time()
+                    if now - last_report >= 25:
+                        _log(f"  … {written / (1024 * 1024):.1f} MiB")
+                        last_report = now
+    part.replace(dest)
+    _log(f"download done {dest.name} ({written / (1024 * 1024):.1f} MiB)")
+
+
+def _ffmpeg_clip(
+    source_path: Path,
+    dest: Path,
+    *,
+    start_ms: int,
+    end_ms: int,
+) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    start_s = start_ms / 1000.0
+    duration_s = max(1.0, (end_ms - start_ms) / 1000.0)
+    cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-ss",
+        f"{start_s:.3f}",
+        "-i",
+        str(source_path),
+        "-t",
+        f"{duration_s:.3f}",
+        "-map",
+        "0:v:0?",
+        "-map",
+        "0:a:0?",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "23",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "128k",
+        "-movflags",
+        "+faststart",
+        str(dest),
+    ]
+    _log(f"ffmpeg clip → {dest.name} ({duration_s:.0f}s)")
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or f"ffmpeg exit {proc.returncode}")
+    if not dest.is_file() or dest.stat().st_size < 10_000:
+        raise RuntimeError(f"clip output too small: {dest}")
+
+
+def _should_skip_upload(rel: str, local: Path, *, skip_existing: bool) -> bool:
+    if not skip_existing:
+        return False
+    remote = oss_storage.object_content_length(rel)
+    if remote is None or remote <= 0:
+        return False
+    local_size = local.stat().st_size
+    return remote == local_size or remote > 0
+
+
+async def _ingest_clip(
+    row: dict,
+    *,
+    client: OpenListClient,
+    skip_existing: bool,
+    work_dir: Path,
+    dry_run: bool,
+) -> str:
+    clip_id = str(row["clip_id"])
+    label = str(row["source_episode_label"])
+    start_ms = int(row["start_ms"])
+    end_ms = int(row["end_ms"])
+    video_rel = str(row["video_rel"])
+    en_rel = str(row["subtitle_en_rel"])
+    zh_rel = str(row.get("subtitle_zh_rel") or "")
+
+    video_path, en_path, zh_path = _episode_openlist_paths(label)
+    clip_dir = work_dir / clip_id
+    local_video = clip_dir / "video.mp4"
+    local_en = clip_dir / "en.srt"
+    local_zh = clip_dir / "zh.srt"
+
+    clip_dir.mkdir(parents=True, exist_ok=True)
+
+    video_skip = skip_existing and oss_storage.object_exists(video_rel)
+    en_skip = skip_existing and oss_storage.object_exists(en_rel)
+    zh_skip = zh_rel and skip_existing and oss_storage.object_exists(zh_rel)
+    if video_skip and en_skip and (not zh_rel or zh_skip):
+        _log(f"[{clip_id}] skip (OSS exists)")
+        return "skip"
+
+    if dry_run:
+        _log(f"[{clip_id}] dry-run {label} {start_ms}-{end_ms}")
+        return "dry"
+
+    en_bytes = await client.download_bytes(en_path, max_bytes=4 * 1024 * 1024)
+    en_cues = _parse_srt_cues(en_bytes.decode("utf-8", errors="replace"))
+    local_en.write_text(slice_srt(en_cues, start_ms, end_ms), encoding="utf-8")
+
+    if zh_rel:
+        zh_bytes = await client.download_bytes(zh_path, max_bytes=6 * 1024 * 1024)
+        zh_cues = _parse_srt_cues(zh_bytes.decode("utf-8", errors="replace"))
+        local_zh.write_text(slice_srt(zh_cues, start_ms, end_ms), encoding="utf-8")
+
+    source_mkv = work_dir / "sources" / f"{label}.mkv"
+    await _download_mkv(client, video_path, source_mkv)
+    _ffmpeg_clip(source_mkv, local_video, start_ms=start_ms, end_ms=end_ms)
+
+    if not _should_skip_upload(video_rel, local_video, skip_existing=skip_existing):
+        oss_storage.put_file(video_rel, local_video, content_type="video/mp4")
+        _log(f"[{clip_id}] uploaded {video_rel}")
+    else:
+        _log(f"[{clip_id}] video exists on OSS")
+
+    if not _should_skip_upload(en_rel, local_en, skip_existing=skip_existing):
+        oss_storage.put_file(en_rel, local_en, content_type="application/x-subrip")
+    if zh_rel and local_zh.is_file():
+        if not _should_skip_upload(zh_rel, local_zh, skip_existing=skip_existing):
+            oss_storage.put_file(zh_rel, local_zh, content_type="application/x-subrip")
+
+    for path in (local_video, local_en, local_zh):
+        if path.is_file():
+            path.unlink(missing_ok=True)
+    try:
+        clip_dir.rmdir()
+    except OSError:
+        pass
+    return "ok"
+
+
+async def _main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--series", default="desperate-housewives")
+    parser.add_argument("--skip-existing", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--work-dir",
+        type=Path,
+        default=Path("/var/tmp/ae-drama-hl"),
+    )
+    args = parser.parse_args()
+
+    if not args.dry_run and not oss_storage.oss_configured():
+        _log("OSS not configured")
+        return 1
+
+    raw = json.loads(catalog_path().read_text(encoding="utf-8"))
+    clips = raw.get("clips") if isinstance(raw.get("clips"), list) else []
+    want = args.series.strip().lower()
+    selected = [
+        c
+        for c in clips
+        if isinstance(c, dict)
+        and str(c.get("series_slug") or raw.get("series_slug") or "").lower() == want
+    ]
+    if not selected:
+        _log(f"no clips for series {want}")
+        return 1
+
+    client = OpenListClient()
+    args.work_dir.mkdir(parents=True, exist_ok=True)
+    stats = {"ok": 0, "skip": 0, "fail": 0}
+    for row in selected:
+        try:
+            status = await _ingest_clip(
+                row,
+                client=client,
+                skip_existing=args.skip_existing,
+                work_dir=args.work_dir,
+                dry_run=args.dry_run,
+            )
+            stats[status if status in stats else "ok"] += 1
+        except (OpenListError, OSError, RuntimeError, ValueError) as exc:
+            stats["fail"] += 1
+            _log(f"[{row.get('clip_id')}] FAIL: {exc}")
+
+    _log(f"done {stats}")
+    return 0 if stats["fail"] == 0 else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(_main()))

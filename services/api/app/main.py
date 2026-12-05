@@ -40,6 +40,7 @@ from app.routers import (
     fingerprint_cache,
     content_courses,
     content_media,
+    drama_highlights,
     foundation_media,
     stem_separation,
     syllabus_books,
@@ -233,6 +234,7 @@ app.include_router(learning_module_progress.router, prefix="/api")
 app.include_router(foundation_media.router, prefix="/api")
 app.include_router(stem_separation.router, prefix="/api")
 app.include_router(content_media.router, prefix="/api")
+app.include_router(drama_highlights.router, prefix="/api")
 app.include_router(content_courses.router, prefix="/api")
 app.include_router(syllabus_books.router, prefix="/api")
 app.include_router(wordbooks.router, prefix="/api")
