@@ -1,0 +1,15 @@
+---
+description: When user invokes grill-me / teach for AI companion surfaces (伴读, 识物, 陪看, 口语课, 单词陪学)
+globs:
+alwaysApply: false
+---
+
+# AI companion: grill-me / teach
+
+When the user mentions `/grill-me`, `/grilling`, `/teach`, or asks to grill/teach **数字人伴读 / 拍照识物 / 视频陪看 / 口语课程生成 / 单词陪学**:
+
+1. Read and follow `docs/skills/AI_COMPANION_GRILL_TEACH.md` (and `docs/skills/agent-skills-usage.md` for install/invoke).
+2. Skills live at `.agents/skills/grill-me`, `.agents/skills/grilling`, `.agents/skills/teach` — they are `disable-model-invocation`; only run when explicitly requested.
+3. **grill-me first** for product/MVP/API/media boundaries; **teach** only after shared understanding, writing workshops under `docs/skills/workshops/<surface>/`.
+4. Respect ECS-only API keys, OSS-only media, dark-first UI. Do not implement full features in a grill/teach session unless the user explicitly asks to code after confirmation.
+5. Photo sentence style: prefer existing `docs/skills/photo-learning-coach/` once product entry is settled.

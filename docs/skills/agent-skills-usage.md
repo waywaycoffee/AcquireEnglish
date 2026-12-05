@@ -205,11 +205,17 @@ python tools/word_clips/video_notes_transcript_to_seeds.py \
 
 ---
 
+## AI 伴学五面（伴读 / 识物 / 陪看 / 口语课 / 单词）
+
+产品面 ↔ grill-me vs teach、粘贴提示词、首轮顺序：见 **[AI_COMPANION_GRILL_TEACH.md](./AI_COMPANION_GRILL_TEACH.md)**。  
+Cursor 规则：`.cursor/rules/ai-companion-grill-teach.mdc`（用户点名这些功能时 agent 应跟该速查）。
+
 ## 推荐组合
 
 | 目标 | 顺序 |
 |------|------|
 | 新功能从 0 到可开发 | `grill-me` → 实现 →（可选）`product-launch-video` |
+| AI 伴学五面策划 | 见 `AI_COMPANION_GRILL_TEACH.md`：先 grill 一面 → 确认 → `/teach` 建 workshop |
 | 教材进教练 Agent | `book-to-skill` → 在口语/语法流程里引用生成技能 |
 | 系列课时 | `teach` 工作区；难点再用 `baoyu-comic` 做导读图 |
 | 版本营销 | `grill-me` 对齐卖点 → `product-launch-video` / `baoyu-comic` |
