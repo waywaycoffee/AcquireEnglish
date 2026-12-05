@@ -2,8 +2,32 @@
 
 Build searchable 影视例句 rows for `services/api` `word_clip_store` **without** shipping media in the APK.
 
+## 先精选，再上传（硬顺序）
+
+详见 [`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`](../../docs/skills/WORD_CLIP_CURATION_PIPELINE.md)。
+
+```text
+1. grill-me / teach → curation_goals.json
+2. curate_bob_volka_sets.py → reco50 + corpus100 白名单
+3. video-notes / video-transcribe / extract_en_srt_smart → 字幕与笔记
+4. book-to-skill --mode word_clips / srt_to_seeds → JSONL
+5. 仅对白名单：ingest + upload_samples_oss
+```
+
+```bash
+# 只定目标 + 选片（不下片、不上传）
+python tools/word_clips/run_curation_pipeline.py --stages goals,curate
+
+# 选片通过后才允许下载/上传
+python tools/word_clips/run_curation_pipeline.py --stages download --allow-download \
+  --proxy http://127.0.0.1:7890
+python tools/word_clips/run_curation_pipeline.py --stages upload --allow-upload
+```
+
 | Script | Role |
 |---|---|
+| `run_curation_pipeline.py` | 门禁流水线：goals→curate→notes→seeds→(gated) download/upload |
+| `curate_bob_volka_sets.py` | 实用选片打分 → reco50 / corpus100 白名单 |
 | `align_audiobook.py` | Known text + audio → `.srt` (WhisperX on 5060 Ti; or print aeneas CLI) |
 | `srt_to_seeds.py` | `.srt` → JSONL seed rows |
 | `index_oss_samples.py` | Folder of OSS-mirrored `video+srt` → JSONL (`--cleared-channels bob,volka`) |

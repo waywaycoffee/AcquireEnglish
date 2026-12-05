@@ -14,6 +14,7 @@ Upstream skill: [ALBEDO-TABAI/video-expert-analyzer](https://github.com/ALBEDO-T
 | `pipeline_enhanced.py` 场景切分 | ❌ 不接入 |
 | `ai_analyzer.py` / `scene_scores.json` | ❌ 不做镜头评分 |
 | 美感 / 冲击力 / best_shots / Gemini 视觉打分 | ❌ 明确排除 |
+| 推荐栏/语料 **选片**（场景·趣味·可跟读） | ✅ 用 `curate_bob_volka_sets.py` + grill/teach 目标；**不是** VEA 镜头分 |
 
 本仓库 **从不** 调用 VEA 的评分脚本；适配器只允许：
 

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "product": "video_reco_plus_word_clips",
+  "order": "select_before_upload",
+  "targets": {
+    "reco_n": 50,
+    "corpus_n": 100,
+    "reco_bob": 30,
+    "reco_volka": 20,
+    "corpus_bob": 60,
+    "corpus_volka": 40
+  },
+  "duration_sec": {
+    "bob": [300, 1500],
+    "volka": [480, 2100]
+  },
+  "exclude": ["sleep", "4h+", "shorts", "members_only"],
+  "prefer": [
+    "Topic/Lesson",
+    "daily_scenes:taxes,grocery,travel,home,work,health",
+    "shadowable_pronunciation",
+    "reliable_EN_CC"
+  ],
+  "difficulty": "A2-B1_primary",
+  "notes": "grill-me/teach 定稿后可改本文件；选片脚本读 targets 与时长。"
+}

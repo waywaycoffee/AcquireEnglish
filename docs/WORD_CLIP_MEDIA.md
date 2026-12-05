@@ -132,7 +132,7 @@ media/word_clips/samples/
   volka/{youtubeId}.en.srt
 ```
 
-Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/ingest_youtube_en_srt.py` 拉片 + EN `.srt`（默认勿 ASR），再 `upload_samples_oss.py` 上传到 `misc/word_clips/samples/{bob|volka}/`。**已取得书面授权**的 Bob / Volka 语料标 `license_status=cleared`；其它未授权第三方样片仍标 `pending_rights`（或 `review`），**不要**一律 `cleared`。公网 `/api/words/clips/search` 只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
+Bob / Volka：**先精选再上传**（`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`）。顺序：`grill-me`/`teach` 定目标 → `curate_bob_volka_sets.py` 出 reco50/corpus100 → 字幕/笔记 → seeds → 才对白名单 `ingest_youtube_en_srt.py` + `upload_samples_oss.py`。门禁脚本：`run_curation_pipeline.py`（download/upload 需 `--allow-*`）。**已取得书面授权**的 Bob / Volka 语料标 `license_status=cleared`；其它未授权第三方样片仍标 `pending_rights`（或 `review`）。公网 `/api/words/clips/search` 只返回 `cleared`，未授权命中会走 `COPYRIGHT_BLOCKED`。
 
 ### B2. 覆盖率回退：没有英文字幕时用本机 GPU ASR
 
