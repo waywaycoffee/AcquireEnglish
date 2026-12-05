@@ -20,6 +20,7 @@ import '../../words/presentation/vocab_preview_sheet.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
+import 'tap_picture_book_export_sheet.dart';
 
 TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
     TapPictureBookMedia.fromJson(raw);
@@ -874,6 +875,14 @@ class _TapPictureBookReaderScreenState
     );
   }
 
+  Future<void> _openExportSheet() async {
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
+    await _pauseForStudy();
+    if (!mounted) return;
+    await showTapPictureBookExportSheet(context: context, book: book);
+  }
+
   Future<void> _openStudySheet() async {
     final TapPicturePage? page = _currentPage;
     if (page == null) return;
@@ -1015,6 +1024,18 @@ class _TapPictureBookReaderScreenState
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
         actions: <Widget>[
+          TextButton(
+            onPressed: _book == null || _book!.pages.isEmpty
+                ? null
+                : () => unawaited(_openExportSheet()),
+            child: Text(
+              '导出',
+              style: TextStyle(
+                color: AppDesignTokens.navAccent,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
           IconButton(
             tooltip: '数字人精讲',
             onPressed: _book == null || _book!.pages.isEmpty
