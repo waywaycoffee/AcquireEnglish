@@ -1,0 +1,160 @@
+"""视频栏目流水线体检：读 taxonomy / catalog / OSS 盘点，输出供给、水平、字幕与容量状态。
+
+用途：
+  - 每日定时跑一次，作为「自动化更新工作流」的观测层（对应 PRD §10 验收）
+  - 上传前跑一次，硬断言不过就不发布新版清单
+
+用法：
+  python3 tools/video/video_pipeline_status.py
+  python3 tools/video/video_pipeline_status.py --json
+  python3 tools/video/video_pipeline_status.py --strict   # 断言失败返回非 0
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+DATA = REPO / "services" / "api" / "data"
+
+TAXONOMY = DATA / "video_taxonomy.json"
+CATALOG = DATA / "video_classified_catalog.json"
+
+# 供给门槛（PRD §10：一个兴趣频道上线前至少 20 条）
+MIN_INTEREST_SUPPLY = 20
+TARGET_INTEREST_SUPPLY = 30
+# 规划用码率：540p ≈ 2.0 MB/min，720p ≈ 3.6 MB/min
+MB_PER_MIN_540 = 2.0
+DEFAULT_MINUTES = 17
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text("utf-8"))
+
+
+def catalog_ready(item: dict) -> bool:
+    return bool(item.get("video_rel")) and str(item.get("license_status") or "") == "cleared"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict", action="store_true")
+    args = ap.parse_args()
+
+    tax = load(TAXONOMY)
+    cat = load(CATALOG)
+    items = cat.get("items", [])
+
+    topic_ids = [t["id"] for t in tax.get("topic_tags", [])]
+    skill_ids = [t["id"] for t in tax.get("skill_tags", [])]
+
+    ready = [x for x in items if catalog_ready(x)]
+    series_items = [x for x in ready if x.get("series_id")]
+    loose_items = [x for x in ready if not x.get("series_id") and not x.get("package_id")]
+
+    # 兴趣供给：只看散片（series 不进兴趣视图）
+    by_topic: dict[str, int] = defaultdict(int)
+    for x in loose_items:
+        for t in x.get("topic_tags") or []:
+            by_topic[t] += 1
+
+    by_level = Counter(x.get("level") or "unknown" for x in ready)
+    by_skill = Counter(x.get("skill_tag") or "unknown" for x in ready)
+    by_series = Counter(x.get("series_id") for x in series_items)
+    by_package = Counter(x.get("package_id") for x in items if x.get("package_id"))
+    by_license = Counter(str(x.get("license_status") or "unknown") for x in items)
+
+    sub_missing = [x for x in items if not (x.get("subtitle_langs") or [])]
+    total_bytes = sum(int(x.get("size_bytes") or 0) for x in items)
+    total_sec = sum(int(x.get("duration_sec") or 0) for x in items if x.get("duration_sec"))
+
+    # 硬断言（PRD §3）
+    violations: list[str] = []
+    for x in items:
+        if not x.get("skill_tag"):
+            violations.append(f"{x.get('id')}: 缺 skill_tag")
+        if len(x.get("topic_tags") or []) > 3:
+            violations.append(f"{x.get('id')}: topic_tags 超过 3 个")
+        if x.get("series_id") and not catalog_ready(x):
+            continue
+    if by_license.get("cleared", 0) + by_license.get("review", 0) != len(items):
+        violations.append("存在 license_status 既非 cleared 也非 review 的条目")
+
+    report = {
+        "catalog": {
+            "items": len(items),
+            "catalog_ready": len(ready),
+            "series": len(series_items),
+            "loose": len(loose_items),
+            "packages": sum(by_package.values()),
+            "license": dict(by_license),
+            "subtitle_missing": len(sub_missing),
+            "oss_bytes": total_bytes,
+            "oss_gb": round(total_bytes / 1024**3, 2),
+            "media_minutes": round(total_sec / 60, 1),
+        },
+        "interest_supply": {
+            t: {
+                "count": by_topic.get(t, 0),
+                "status": (
+                    "ok"
+                    if by_topic.get(t, 0) >= TARGET_INTEREST_SUPPLY
+                    else "thin"
+                    if by_topic.get(t, 0) >= MIN_INTEREST_SUPPLY
+                    else "draft"
+                ),
+            }
+            for t in topic_ids
+        },
+        "levels": dict(by_level),
+        "skills": dict(by_skill),
+        "series": {k: v for k, v in by_series.items() if k},
+        "packages": {k: v for k, v in by_package.items() if k},
+        "capacity": {
+            "avg_minutes": round(total_sec / len(ready) / 60, 1) if ready and total_sec else DEFAULT_MINUTES,
+            "mb_per_item_540": round(DEFAULT_MINUTES * MB_PER_MIN_540, 1),
+            "projected_gb_at_700_items": round(700 * DEFAULT_MINUTES * MB_PER_MIN_540 / 1024, 1),
+            "projected_gb_at_1400_items": round(1400 * DEFAULT_MINUTES * MB_PER_MIN_540 / 1024, 1),
+        },
+        "violations": violations,
+    }
+
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+    else:
+        c = report["catalog"]
+        print(f"清单 {c['items']} 条 | 可播 {c['catalog_ready']} | 追更新 {c['series']} | 散片 {c['loose']} | 课程 {c['packages']}")
+        print(f"授权: {c['license']}")
+        print(f"OSS 占用 {c['oss_gb']} GB | 时长 {c['media_minutes']} 分钟 | 缺字幕 {c['subtitle_missing']}")
+        print("\n兴趣供给（散片，门槛 20 / 目标 30）:")
+        for k, v in report["interest_supply"].items():
+            print(f"  {k:<12} {v['count']:>4}  {v['status']}")
+        print("\n水平分布:", report["levels"])
+        print("能力分布:", report["skills"])
+        if report["series"]:
+            print("系列:", report["series"])
+        if report["packages"]:
+            print("课程包:", report["packages"])
+        cap = report["capacity"]
+        print(
+            f"\n容量：单条约 {cap['mb_per_item_540']} MB（540p 估算）"
+            f" → 700 条约 {cap['projected_gb_at_700_items']} GB，1400 条约 {cap['projected_gb_at_1400_items']} GB"
+        )
+        if violations:
+            print("\n硬断言失败:")
+            for v in violations[:12]:
+                print("  -", v)
+        else:
+            print("\n硬断言全部通过")
+
+    if args.strict and violations:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

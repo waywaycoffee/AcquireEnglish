@@ -2,7 +2,7 @@
 
 > 版本：V1.1（2026-12-06）  
 > 状态：栏目模型 + 流水线 + 字幕策略已确认；文档落盘；**未开工**批量拉片 / Flutter / API 改造  
-> 关联：`video-channel-architecture-prd.md`、`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`、`authorized_channel_videos.json`  
+> 关联：`video-channel-architecture-prd.md`、`video-channel-automation-workflow.md`（流程与时序）、`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`、`authorized_channel_videos.json`  
 > 约束：密钥只在 ECS；音视频只走 OSS；禁止打进 APK
 
 ## 1. 一句话
