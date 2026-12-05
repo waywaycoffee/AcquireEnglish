@@ -163,21 +163,31 @@ Bob / Volka 官方 YouTube（有可下载 EN CC）可先用 `tools/word_clips/in
 # Mac（无 NVIDIA）：只验证分支逻辑
 python tools/word_clips/extract_en_srt_smart.py \
   --input tools/word_clips/cache/samples/bob/E9BjdlSaU10.mp4 \
-  --dry-run --asr-fallback
+  --dry-run --engine auto --asr-fallback
 
-# Windows/Linux + RTX 5060 Ti：真正补 EN 字幕
+# 平台字幕 only
+python tools/word_clips/extract_en_srt_smart.py \
+  --url 'https://www.youtube.com/watch?v=xxxx' \
+  --workdir tools/word_clips/cache/samples/misc --engine ytdlp
+
+# VEA 字幕路径 only（不做镜头评分；需可选 clone）
+python tools/word_clips/extract_en_srt_smart.py \
+  --input /path/to/clip.mp4 --engine vea --via-vea \
+  --url 'https://www.bilibili.com/video/BVxxx'
+
+# Windows/Linux + RTX 5060 Ti：增强英语字幕（WhisperX）
 python tools/word_clips/extract_en_srt_smart.py \
   --input /path/to/clip.mp4 \
-  --asr-fallback --model small.en --device cuda --engine auto
+  --engine whisperx --asr-fallback --model small.en --device cuda
 
 # 或 URL（先拉平台 EN；没有再下音频 ASR）
 python tools/word_clips/extract_en_srt_smart.py \
   --url 'https://www.bilibili.com/video/BVxxx' \
   --workdir tools/word_clips/cache/samples/misc \
-  --asr-fallback --device cuda
+  --engine auto --asr-fallback --device cuda
 ```
 
-约束：ASR **不在 ECS 上跑日常推理**（ECS 可编排，GPU 在开发机 / Tailscale）；App **不**打包 Whisper 大模型；密钥仍只放 ECS。VEA / FunASR 仅作可选中文轨辅助，英语路径以 WhisperX / faster-whisper 为准。
+约束：ASR **不在 ECS 上跑日常推理**（ECS 可编排，GPU 在开发机 / Tailscale）；App **不**打包 Whisper 大模型；密钥仍只放 ECS。**只用增强字幕提取，不做镜头评分**（不跑 VEA `pipeline_enhanced` / `ai_analyzer` / `scene_scores`）。VEA / FunASR 仅作可选中文轨字幕辅助；英语路径以 WhisperX / faster-whisper 为准。详见 `.agents/skills/video-expert-analyzer/ACQUIREENGLISH.md`。
 
 ```bash
 # Mixed tree: bob/volka → cleared; everything else → pending_rights

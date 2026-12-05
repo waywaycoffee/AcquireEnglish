@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Thin adapter for Video Expert Analyzer smart-subtitle extraction.
+"""Thin adapter for Video Expert Analyzer **subtitle extraction only**.
 
 Upstream: https://github.com/ALBEDO-TABAI/video-expert-analyzer (README claims MIT;
 GitHub ``license`` field is currently unset — verify before redistributing).
+
+Scope LOCK (AcquireEnglish):
+  ✅ 只用增强字幕提取（B站 API / 内嵌轨 / 可选 OCR / 可选 FunASR）
+  ❌ 不做镜头评分、美感打分、scene_scores、best_shots、pipeline_enhanced AI 视觉分析
+  This adapter never calls ``pipeline_enhanced.py``, ``ai_analyzer.py``, or
+  any scoring / frame-ranking path.
 
 AcquireEnglish policy for word_clips / Bob·Volka:
   1. Prefer downloadable platform EN .srt (yt-dlp) — see ``ingest_youtube_en_srt.py``.
@@ -10,8 +16,8 @@ AcquireEnglish policy for word_clips / Bob·Volka:
   3. Optional handoff to a local VEA checkout for Bilibili API / OCR / FunASR.
   4. FunASR & RapidOCR are **opt-in** only (``--allow-ocr`` / ``--allow-funasr``).
      FunASR here is Paraformer-zh — poor fit for English Bob/Volka audio.
-  5. English ASR when needed stays WhisperX on the 5060 Ti (``align_audiobook.py``),
-     not FunASR.
+  5. English ASR when needed stays WhisperX on the 5060 Ti
+     (``extract_en_srt_smart.py --engine whisperx``), not FunASR.
   6. No media into APK; API keys stay on ECS; this tool is local/dev only.
 
 Optional VEA checkout (not vendored in git — heavy torch/FunASR):
@@ -20,7 +26,7 @@ Optional VEA checkout (not vendored in git — heavy torch/FunASR):
   # or: export VIDEO_EXPERT_ANALYZER_ROOT=/path/to/video-expert-analyzer
 
 Examples:
-  # Embedded stream only (safe default)
+  # Embedded stream only (safe default; no VEA clone needed)
   python tools/word_clips/extract_subs_vea_adapter.py \\
     --video /path/to/clip.mp4 --out /path/to/clip.en.srt
 
@@ -28,7 +34,7 @@ Examples:
   python tools/word_clips/extract_subs_vea_adapter.py \\
     --video clip.mp4 --out clip.en.srt --lang-prefer en
 
-  # Handoff to VEA (B站 API → embedded → OCR → FunASR) when checkout present
+  # Handoff to VEA subtitle scripts only (B站 API → embedded → OCR → FunASR)
   python tools/word_clips/extract_subs_vea_adapter.py \\
     --video clip.mp4 --out clip.srt --url 'https://www.bilibili.com/video/BVxxx' \\
     --via-vea --allow-ocr --allow-funasr
@@ -185,6 +191,14 @@ def extract_embedded(
     }
 
 
+# Subtitle-only entrypoints allowed from a VEA checkout. Scoring modules are
+# deliberately omitted — do not add pipeline_enhanced / ai_analyzer here.
+_VEA_SUBTITLE_SCRIPTS = (
+    "scripts/extract_subtitle_funasr.py",
+    "scripts/fetch_bilibili_subtitle.py",
+)
+
+
 def extract_via_vea(
     video: Path,
     out_srt: Path,
@@ -194,13 +208,15 @@ def extract_via_vea(
     allow_funasr: bool = False,
 ) -> dict:
     """
-    Call upstream ``extract_subtitle_funasr.py``.
+    Call upstream **subtitle** scripts only (never scoring).
 
-    Upstream always cascades B站 → embedded → OCR → FunASR with no flags.
-    When OCR/FunASR are disallowed we only use VEA for Bilibili API path by
-    invoking it, then rejecting OCR/funasr modes if that is what it returned —
-    safer path: run our embedded extract first, and only call VEA when ``url``
-    looks like Bilibili (API tier) or both OCR and FunASR are allowed.
+    Allowed: ``fetch_bilibili_subtitle.py``, ``extract_subtitle_funasr.py``.
+    Forbidden: ``pipeline_enhanced.py``, ``ai_analyzer.py``, scene_scores / best_shots.
+
+    Upstream ``extract_subtitle_funasr.py`` cascades B站 → embedded → OCR → FunASR
+    with no flags. When OCR/FunASR are disallowed we only use VEA for Bilibili
+    API path; safer path: run our embedded extract first, and only call VEA when
+    ``url`` looks like Bilibili (API tier) or both OCR and FunASR are allowed.
     """
     root = _vea_root()
     if root is None:
@@ -209,8 +225,10 @@ def extract_via_vea(
             "mode": "vea",
             "error": (
                 "VEA checkout not found. Clone to tools/vendor/video-expert-analyzer "
-                "or set VIDEO_EXPERT_ANALYZER_ROOT"
+                "or set VIDEO_EXPERT_ANALYZER_ROOT. "
+                "Scoring is out of scope — only subtitle scripts are used when present."
             ),
+            "scoring_excluded": True,
         }
 
     # Without OCR/FunASR, VEA's script still falls through into those tiers.

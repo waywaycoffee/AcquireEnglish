@@ -2,32 +2,45 @@
 """Smart English .srt extraction for word_clips coverage.
 
 Coverage fallback (not instant App UX):
-  1. Platform EN captions via yt-dlp (YouTube/Bilibili ``en`` / ``en-US``).
-  2. If missing but audio is English → local GPU ASR on the 5060 Ti
-     (WhisperX preferred, faster-whisper fallback) → ``{id}.en.srt``.
-  3. Feed ``srt_to_seeds.py`` / ``index_oss_samples.py`` → word_clip_store.
+  1. Platform EN captions via yt-dlp (``--engine ytdlp`` / ``auto``).
+  2. Embedded EN stream (FFmpeg) and optional VEA **subtitle-only** cascade
+     (``--engine vea`` or ``--via-vea``) — B站 API / 内嵌 / OCR / FunASR.
+  3. If still missing and audio is English → local GPU ASR on the 5060 Ti
+     (``--engine whisperx|faster-whisper`` or ``auto`` + ``--asr-fallback``).
+  4. Feed ``srt_to_seeds.py`` / ``index_oss_samples.py`` → word_clip_store.
 
-This raises coverage for videos that previously failed the bilingual/EN-srt
-gate (common on Bilibili: only ``ai-zh`` or no track). ASR is **slow** and
-runs on the developer GPU PC — not ECS, never in the APK. API keys stay off
-device; media stays on OSS.
+Scope LOCK — 只用增强字幕提取；不做镜头评分:
+  ❌ Never runs VEA ``pipeline_enhanced.py`` / ``ai_analyzer.py`` / scene_scores /
+     best_shots / aesthetic grading. VEA is wired **only** for subtitle scripts
+     via ``extract_subs_vea_adapter.py``.
+
+ASR is **slow** and runs on the developer GPU PC — not ECS, never in the APK.
+API keys stay off device; media stays on OSS.
 
 Examples:
-  # Local file: prefer existing / embedded / platform; ASR if needed
+  # auto: platform → embedded → ASR if needed
   python tools/word_clips/extract_en_srt_smart.py \\
     --input tools/word_clips/cache/samples/bob/E9BjdlSaU10.mp4 \\
     --out tools/word_clips/cache/samples/bob/E9BjdlSaU10.en.srt \\
-    --asr-fallback
+    --engine auto --asr-fallback
 
-  # URL (download EN subs only first; media optional)
+  # Force platform captions only
   python tools/word_clips/extract_en_srt_smart.py \\
     --url 'https://www.youtube.com/watch?v=xxxx' \\
-    --workdir tools/word_clips/cache/samples/misc \\
-    --asr-fallback --model small.en --device cuda
+    --workdir tools/word_clips/cache/samples/misc --engine ytdlp
 
-  # Dry-run branch logic (safe on Mac without NVIDIA)
+  # VEA subtitle path only (no scoring; needs checkout for B站/OCR/FunASR)
   python tools/word_clips/extract_en_srt_smart.py \\
-    --input clip.mp4 --out clip.en.srt --dry-run --asr-fallback
+    --input clip.mp4 --out clip.srt --engine vea --via-vea \\
+    --url 'https://www.bilibili.com/video/BVxxx'
+
+  # WhisperX ASR on 5060 Ti
+  python tools/word_clips/extract_en_srt_smart.py \\
+    --input clip.mp4 --engine whisperx --asr-fallback --device cuda
+
+  # Dry-run (safe on Mac without NVIDIA)
+  python tools/word_clips/extract_en_srt_smart.py \\
+    --input clip.mp4 --out clip.en.srt --dry-run --engine auto --asr-fallback
 """
 
 from __future__ import annotations
@@ -46,11 +59,15 @@ _TOOLS = Path(__file__).resolve().parent
 _REPO = _TOOLS.parents[1]
 _DEFAULT_YTDLP = _TOOLS / ".venv" / "bin" / "yt-dlp"
 
-# Reuse embedded-stream helper when present.
+# Reuse VEA subtitle-only adapter helpers when present.
 try:
-    from extract_subs_vea_adapter import extract_embedded  # type: ignore
+    from extract_subs_vea_adapter import extract_embedded, extract_via_vea  # type: ignore
 except ImportError:  # pragma: no cover
     extract_embedded = None  # type: ignore
+    extract_via_vea = None  # type: ignore
+
+_ASR_ENGINES = frozenset({"whisperx", "faster-whisper"})
+_EXTRACT_ENGINES = frozenset({"auto", "ytdlp", "vea", "whisperx", "faster-whisper"})
 
 
 def _write_srt(cues: list[tuple[float, float, str]], out: Path) -> None:
@@ -461,8 +478,20 @@ def extract_en_srt(
     max_asr_seconds: float | None,
     dry_run: bool,
     skip_embedded: bool,
+    via_vea: bool = False,
+    allow_ocr: bool = False,
+    allow_funasr: bool = False,
 ) -> dict:
     attempts: list[dict] = []
+    engine = (engine or "auto").strip().lower()
+    if engine not in _EXTRACT_ENGINES:
+        return {
+            "ok": False,
+            "error": f"unknown --engine {engine!r}; choose from {sorted(_EXTRACT_ENGINES)}",
+            "attempts": attempts,
+            "scoring_excluded": True,
+        }
+
     media = input_path.expanduser().resolve() if input_path else None
     if media and not media.is_file():
         return {"ok": False, "error": f"input not found: {media}", "attempts": attempts}
@@ -472,6 +501,13 @@ def extract_en_srt(
     wd.mkdir(parents=True, exist_ok=True)
     out = out.expanduser().resolve()
 
+    want_platform = engine in {"auto", "ytdlp"}
+    want_embedded = engine in {"auto", "vea"} and not skip_embedded
+    want_vea = engine == "vea" or (engine == "auto" and via_vea)
+    force_asr = engine in _ASR_ENGINES
+    want_asr = force_asr or (engine == "auto" and asr_fallback)
+    asr_backend = engine if force_asr else "auto"
+
     # 0) Already have EN srt at destination or beside media
     if _srt_ok(out) and not dry_run:
         return {
@@ -480,9 +516,10 @@ def extract_en_srt(
             "out": str(out),
             "id": vid,
             "attempts": attempts,
+            "scoring_excluded": True,
         }
     side = _normalize_en_candidates(wd, vid)
-    if side and not dry_run:
+    if side and not dry_run and not force_asr:
         if side.resolve() != out.resolve():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(side.read_bytes())
@@ -492,11 +529,13 @@ def extract_en_srt(
             "out": str(out),
             "id": vid,
             "attempts": attempts,
+            "scoring_excluded": True,
         }
 
-    # 1) Platform EN captions
     ytdlp_bin = _resolve_ytdlp(ytdlp)
-    if url and ytdlp_bin:
+
+    # 1) Platform EN captions (yt-dlp)
+    if want_platform and url and ytdlp_bin:
         r = try_platform_en_subs(
             url=url,
             workdir=wd,
@@ -515,18 +554,38 @@ def extract_en_srt(
             return {
                 "ok": True,
                 "mode": "platform_en",
+                "engine": "ytdlp",
                 "out": str(out),
                 "id": vid,
                 "attempts": attempts,
+                "scoring_excluded": True,
             }
         if dry_run and r.get("dry_run"):
-            # continue documenting later branches
             pass
-    elif url and not ytdlp_bin:
+    elif want_platform and url and not ytdlp_bin:
         attempts.append({"ok": False, "mode": "platform_en", "error": "yt-dlp not found"})
+    elif engine == "ytdlp" and not url:
+        return {
+            "ok": False,
+            "error": "--engine ytdlp requires --url",
+            "id": vid,
+            "attempts": attempts,
+            "scoring_excluded": True,
+        }
 
-    # 2) Embedded subtitle stream (local media)
-    if media and not skip_embedded and extract_embedded is not None:
+    if engine == "ytdlp":
+        return {
+            "ok": False,
+            "dry_run": bool(dry_run),
+            "error": "no EN .srt from platform (yt-dlp only)",
+            "id": vid,
+            "attempts": attempts,
+            "scoring_excluded": True,
+            "hint": "Try --engine auto --asr-fallback on 5060 Ti, or --engine vea for Bilibili.",
+        }
+
+    # 2) Embedded subtitle stream (local media) — also used by --engine vea
+    if want_embedded and media and extract_embedded is not None:
         if dry_run:
             attempts.append(
                 {
@@ -543,22 +602,95 @@ def extract_en_srt(
                 return {
                     "ok": True,
                     "mode": "embedded",
+                    "engine": "vea" if engine == "vea" else "embedded",
                     "out": str(out),
                     "id": vid,
                     "attempts": attempts,
+                    "scoring_excluded": True,
                 }
 
-    # 3) ASR fallback
-    if not asr_fallback:
+    # 2b) Optional VEA subtitle-only handoff (never scoring)
+    if want_vea:
+        if dry_run:
+            attempts.append(
+                {
+                    "ok": False,
+                    "mode": "vea_subtitle",
+                    "dry_run": True,
+                    "scoring_excluded": True,
+                    "would": (
+                        "extract_subs_vea_adapter.extract_via_vea "
+                        "(fetch_bilibili_subtitle / extract_subtitle_funasr only; "
+                        "NO pipeline_enhanced / ai_analyzer / scene_scores)"
+                    ),
+                }
+            )
+        elif extract_via_vea is None:
+            attempts.append(
+                {
+                    "ok": False,
+                    "mode": "vea_subtitle",
+                    "error": "extract_subs_vea_adapter not importable",
+                    "scoring_excluded": True,
+                }
+            )
+        elif media is None and not (url and ("bilibili.com" in url.lower() or "b23.tv" in url.lower())):
+            attempts.append(
+                {
+                    "ok": False,
+                    "mode": "vea_subtitle",
+                    "error": "VEA subtitle path needs --input media (or Bilibili --url for API)",
+                    "scoring_excluded": True,
+                }
+            )
+        else:
+            vea_media = media or (wd / f"{vid}.mp4")
+            r = extract_via_vea(
+                vea_media,
+                out,
+                url=url or "",
+                allow_ocr=allow_ocr,
+                allow_funasr=allow_funasr,
+            )
+            r = {**r, "scoring_excluded": True}
+            attempts.append(r)
+            if r.get("ok"):
+                return {
+                    "ok": True,
+                    "mode": r.get("mode") or "vea_subtitle",
+                    "engine": "vea",
+                    "out": str(out),
+                    "id": vid,
+                    "attempts": attempts,
+                    "scoring_excluded": True,
+                }
+
+    if engine == "vea":
         return {
             "ok": False,
             "dry_run": bool(dry_run),
-            "error": "no EN .srt (ASR disabled; pass --asr-fallback)",
+            "error": "VEA subtitle extraction failed (scoring never attempted)",
             "id": vid,
             "attempts": attempts,
+            "scoring_excluded": True,
+            "hint": (
+                "Clone VEA to tools/vendor/video-expert-analyzer for Bilibili/OCR/FunASR, "
+                "or use --engine auto --asr-fallback (WhisperX) for English coverage."
+            ),
+        }
+
+    # 3) ASR fallback (WhisperX / faster-whisper) — enhanced EN extractor when VEA N/A
+    if not want_asr:
+        return {
+            "ok": False,
+            "dry_run": bool(dry_run),
+            "error": "no EN .srt (ASR disabled; pass --asr-fallback or --engine whisperx)",
+            "id": vid,
+            "attempts": attempts,
+            "scoring_excluded": True,
             "hint": (
                 "Re-run with --asr-fallback on the 5060 Ti GPU PC, "
-                "or obtain platform EN captions."
+                "or obtain platform EN captions / --engine vea for Bilibili."
             ),
         }
 
@@ -578,6 +710,7 @@ def extract_en_srt(
                 "error": "ASR needs local media; download failed",
                 "id": vid,
                 "attempts": attempts,
+                "scoring_excluded": True,
             }
 
     if media is None:
@@ -586,6 +719,7 @@ def extract_en_srt(
             "error": "ASR needs --input media or successful --url download",
             "id": vid,
             "attempts": attempts,
+            "scoring_excluded": True,
         }
 
     asr = asr_transcribe(
@@ -593,7 +727,7 @@ def extract_en_srt(
         model_name=model_name,
         device=device,
         language="en",
-        engine=engine,
+        engine=asr_backend,
         max_seconds=max_asr_seconds,
         dry_run=dry_run,
     )
@@ -601,18 +735,24 @@ def extract_en_srt(
     summary = {k: v for k, v in asr.items() if k != "cues"}
     attempts.append(summary)
     if dry_run:
+        coverage = []
+        if want_platform:
+            coverage.append("platform EN (yt-dlp)")
+        if want_embedded:
+            coverage.append("embedded EN stream")
+        if want_vea:
+            coverage.append("VEA subtitle-only (no scoring)")
+        coverage.append(f"ASR {asr_backend}/{model_name} on GPU → .en.srt")
+        coverage.append("srt_to_seeds / index_oss_samples → word_clip_store")
         return {
             "ok": False,
             "dry_run": True,
             "id": vid,
             "planned_out": str(out),
-            "coverage_path": [
-                "platform EN (yt-dlp)",
-                "embedded EN stream",
-                f"ASR {engine}/{model_name} on GPU → .en.srt",
-                "srt_to_seeds / index_oss_samples → word_clip_store",
-            ],
+            "engine": engine,
+            "coverage_path": coverage,
             "attempts": attempts,
+            "scoring_excluded": True,
             "note": asr.get("hint") or asr.get("device_note"),
         }
 
@@ -622,6 +762,7 @@ def extract_en_srt(
             "error": asr.get("error") or "ASR failed",
             "id": vid,
             "attempts": attempts,
+            "scoring_excluded": True,
         }
 
     cues = asr["cues"]
@@ -640,6 +781,7 @@ def extract_en_srt(
         "out": str(out),
         "id": vid,
         "attempts": attempts,
+        "scoring_excluded": True,
         "next": (
             f"python tools/word_clips/srt_to_seeds.py --srt {out} "
             f"--video-id {vid} --video-url misc/word_clips/samples/{vid}.mp4 "
@@ -671,12 +813,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--asr-fallback",
         action="store_true",
-        help="If platform/embedded EN missing, run local Whisper ASR (GPU PC)",
+        help="If platform/embedded/VEA EN missing, run local Whisper ASR (GPU PC)",
     )
     ap.add_argument(
         "--no-asr",
         action="store_true",
-        help="Never run ASR (platform + embedded only)",
+        help="Never run ASR (platform + embedded + optional VEA only)",
     )
     ap.add_argument(
         "--model",
@@ -690,9 +832,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--engine",
-        choices=("auto", "whisperx", "faster-whisper"),
+        choices=("auto", "ytdlp", "vea", "whisperx", "faster-whisper"),
         default="auto",
-        help="ASR backend (auto: WhisperX then faster-whisper)",
+        help=(
+            "Extractor: auto=platform→embedded→(optional VEA)→ASR; "
+            "ytdlp=platform only; vea=subtitle-only VEA path (NO scoring); "
+            "whisperx|faster-whisper=force GPU ASR"
+        ),
+    )
+    ap.add_argument(
+        "--via-vea",
+        action="store_true",
+        help="In --engine auto, also try VEA subtitle scripts (never scoring)",
+    )
+    ap.add_argument(
+        "--allow-ocr",
+        action="store_true",
+        help="With --via-vea / --engine vea: permit RapidOCR burned-in tier",
+    )
+    ap.add_argument(
+        "--allow-funasr",
+        action="store_true",
+        help="With --via-vea / --engine vea: permit FunASR zh tier (not for EN Bob/Volka)",
     )
     ap.add_argument("--write-auto-subs", action="store_true", help="Also allow yt-dlp auto EN")
     ap.add_argument("--skip-embedded", action="store_true")
@@ -717,6 +878,9 @@ def main(argv: list[str] | None = None) -> int:
     asr_fallback = bool(args.asr_fallback) and not bool(args.no_asr)
     if args.no_asr:
         asr_fallback = False
+    # Force-ASR engines imply asr_fallback
+    if args.engine in _ASR_ENGINES:
+        asr_fallback = True
 
     media = args.input
     url = (args.url or "").strip() or None
@@ -745,6 +909,9 @@ def main(argv: list[str] | None = None) -> int:
         max_asr_seconds=args.max_asr_seconds,
         dry_run=bool(args.dry_run),
         skip_embedded=bool(args.skip_embedded),
+        via_vea=bool(args.via_vea) or args.engine == "vea",
+        allow_ocr=bool(args.allow_ocr),
+        allow_funasr=bool(args.allow_funasr),
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if result.get("dry_run"):

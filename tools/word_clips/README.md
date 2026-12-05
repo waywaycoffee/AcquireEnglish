@@ -9,41 +9,57 @@ Build searchable 影视例句 rows for `services/api` `word_clip_store` **withou
 | `index_oss_samples.py` | Folder of OSS-mirrored `video+srt` → JSONL (`--cleared-channels bob,volka`) |
 | `clear_authorized_channel_licenses.py` | Patch JSONL: Bob/Volka (authorized) → `license_status=cleared` |
 | `ingest_youtube_en_srt.py` | Bob/Volka YouTube → local `cache/samples/{bob\|volka}/` (video + EN `.srt`; optional `--asr-fallback` on GPU PC) |
-| `extract_en_srt_smart.py` | **Coverage fallback**: platform EN → embedded → local GPU ASR (WhisperX / faster-whisper on 5060 Ti) → `{id}.en.srt` |
-| `extract_subs_vea_adapter.py` | Optional adapter for [Video Expert Analyzer](https://github.com/ALBEDO-TABAI/video-expert-analyzer) 智能字幕：默认只抽内嵌轨；B站 API / OCR / FunASR 需 `--via-vea`（后两者再加 `--allow-*`）。英语音频 ASR 仍用 WhisperX，不默认跑 FunASR |
+| `extract_en_srt_smart.py` | **Coverage / 增强字幕**：`--engine auto\|ytdlp\|vea\|whisperx\|faster-whisper`（平台 → 内嵌 → 可选 VEA 字幕 → GPU ASR）→ `{id}.en.srt`。**只用字幕提取，不做镜头评分** |
+| `extract_subs_vea_adapter.py` | [Video Expert Analyzer](https://github.com/ALBEDO-TABAI/video-expert-analyzer) **字幕-only** 适配器：默认内嵌轨；`--via-vea` 可走 B站 API / OCR / FunASR。**永不**调用 `pipeline_enhanced` / `ai_analyzer` / scene_scores |
 | `video_notes_transcript_to_seeds.py` | [video-notes / video-transcribe](https://github.com/Paldom/video-to-skill) `transcript.json` → `.srt` + seed JSONL（字幕优先；默认 `pending_rights`） |
 | `../reading/book_to_skill_to_seeds.py` | [book-to-skill](../../.agents/skills/book-to-skill/) 抽取 / `.srt` → companion·reading·corpus 草稿，或 `--mode word_clips` 转调 `srt_to_seeds`（见 `docs/skills/BOOK_TO_SKILL_COMPANION.md`） |
 | `upload_samples_oss.py` | Upload local samples tree via `services/api` `oss_storage` (run where `OSS_*` is set) |
 
-### Coverage: no EN captions → ASR on GPU PC
+### Coverage: enhanced subtitle extraction (no shot scoring)
 
-Many Bilibili (and some YouTube) videos have **no downloadable English track** (`ai-zh` only / none) while the **audio is English**. Those used to fail the EN-srt gate. Raise coverage offline:
+Many Bilibili (and some YouTube) videos have **no downloadable English track** (`ai-zh` only / none) while the **audio is English**. Raise coverage offline.
+
+**Scope LOCK:** 只用增强字幕提取；**不做**镜头评分 / `scene_scores` / best_shots / VEA 视觉打分。
 
 ```text
 URL / local media
-  → yt-dlp EN/en-US .srt          (seconds, preferred)
-  → ffmpeg embedded EN stream     (if muxed)
-  → ffmpeg audio → WhisperX / faster-whisper on RTX 5060 Ti  → {id}.en.srt
+  → yt-dlp EN/en-US .srt              (--engine ytdlp / auto)
+  → ffmpeg embedded EN stream         (muxed)
+  → optional VEA subtitle scripts     (--engine vea / --via-vea; NO scoring)
+  → WhisperX / faster-whisper @ 5060 Ti  (--engine whisperx; EN ASR)
   → srt_to_seeds / index_oss_samples → word_clip_store
 ```
 
-Not instant App UX — batch/ops on the GPU workstation. Models never ship in the APK; vendor keys stay on ECS.
+Not instant App UX — batch/ops on the GPU workstation. Models never ship in the APK; vendor keys stay on ECS. VEA checkout optional (`tools/vendor/video-expert-analyzer`); without it, WhisperX remains the enhanced EN extractor.
 
 ```bash
 # Dry-run branch logic (safe on Mac without NVIDIA)
 python tools/word_clips/extract_en_srt_smart.py \
   --input tools/word_clips/cache/samples/bob/E9BjdlSaU10.mp4 \
-  --out /tmp/E9BjdlSaU10.en.srt --dry-run --asr-fallback
+  --out /tmp/E9BjdlSaU10.en.srt --dry-run --engine auto --asr-fallback
 
-# Real ASR on the 5060 Ti box (CUDA)
+# Platform captions only
 python tools/word_clips/extract_en_srt_smart.py \
-  --input /path/clip.mp4 --asr-fallback --model small.en --device cuda
+  --url 'https://www.youtube.com/watch?v=xxxx' \
+  --workdir /tmp/wc --engine ytdlp
+
+# VEA subtitle-only (no scoring; Bilibili/OCR need local VEA clone)
+python tools/word_clips/extract_en_srt_smart.py \
+  --input /path/clip.mp4 --engine vea --via-vea \
+  --url 'https://www.bilibili.com/video/BVxxx'
+
+# Real ASR on the 5060 Ti box (CUDA) — primary EN enhanced path
+python tools/word_clips/extract_en_srt_smart.py \
+  --input /path/clip.mp4 --engine whisperx --asr-fallback \
+  --model small.en --device cuda
 
 # Ingest whitelist rows; fill missing EN via ASR (GPU PC only)
 tools/word_clips/.venv/bin/python tools/word_clips/ingest_youtube_en_srt.py \
   --whitelist tools/word_clips/tmp/yt_en_srt_whitelist.json \
   --channels bob,volka --per-channel 2 --asr-fallback
 ```
+
+See also `.agents/skills/video-expert-analyzer/ACQUIREENGLISH.md`.
 
 YouTube first batch (Bob/Volka have written authorization → `cleared`; other sample folders stay `pending_rights`):
 
