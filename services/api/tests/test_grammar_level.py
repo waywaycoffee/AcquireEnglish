@@ -172,3 +172,40 @@ def test_writing_endpoint_maps_and_degrades(client, monkeypatch):
     writing._CACHE.clear()
     r2 = client.post("/api/writing/correct", json={"text": "A banana is here."})
     assert r2.status_code == 200 and r2.json()["degraded"] is True
+
+
+def test_locked_drill_cannot_be_submitted_or_award_progress(client):
+    response = client.post(f"{B}/level/L-PS-2/submit", headers=H, json={"responses": {
+        "ps-01": "B", "ps-02": "B", "ps-03": {"b1": "do not like"}}})
+    assert response.status_code == 403
+    detail = client.get(f"{B}/level/L-PS-2", headers=H).json()
+    assert detail["state"] == "locked"
+    assert detail["progress"]["best_stars"] == 0
+    assert not detail["progress"]["attempted"]
+
+
+def test_locked_cross_point_teach_cannot_be_marked_viewed(client):
+    response = client.post(f"{B}/level/L-PP-1/viewed", headers=H)
+    assert response.status_code == 403
+    assert not client.get(f"{B}/level/L-PP-1", headers=H).json()["progress"]["viewed"]
+
+
+def test_boss_cannot_be_submitted_before_prerequisites(client):
+    client.post(f"{B}/level/L-PS-1/viewed", headers=H)
+    assert client.post(f"{B}/level/L-PS-4/submit", headers=H, json={"responses": {}}).status_code == 403
+
+
+def test_viewed_returns_the_newly_available_exercise(client):
+    response = client.post(f"{B}/level/L-PS-1/viewed", headers=H).json()
+    assert response["next_level_id"] == "L-PS-2"
+
+
+def test_completion_prefers_same_point_over_global_recommendation(client, monkeypatch):
+    from grammar_level import service as svc_mod
+    monkeypatch.setattr(svc_mod.engine, "next_level", lambda *args: {"id": "unrelated-level"})
+    viewed = client.post(f"{B}/level/L-PS-1/viewed", headers=H).json()
+    assert viewed["next_level_id"] == "L-PS-2"
+    submitted = client.post(f"{B}/level/L-PS-2/submit", headers=H, json={"responses": {
+        "ps-01": "B", "ps-02": "B", "ps-03": {"b1": "do not like"}}}).json()
+    assert submitted["passed"]
+    assert submitted["next_level_id"] == "L-PS-3"

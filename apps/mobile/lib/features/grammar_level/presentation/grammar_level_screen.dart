@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,7 @@ import '../data/grammar_level_models.dart';
 import 'widgets/agreement_hint.dart';
 import 'widgets/star_row.dart';
 import 'widgets/grammar_point_knowledge.dart';
+import 'widgets/grammar_lesson_text.dart';
 
 /// `/grammar/level/:id` — 单关作答。
 /// 讲解关直接翻卡；其余关一题一屏，交卷后由服务端算星，前端只负责呈现。
@@ -25,7 +27,19 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
   final Map<String, dynamic> _answers = <String, dynamic>{};
   bool _busy = false;
   SubmitResult? _result;
-  final DateTime _startedAt = DateTime.now();
+  DateTime _startedAt = DateTime.now();
+
+  @override
+  void didUpdateWidget(covariant GrammarLevelScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.levelId != widget.levelId) {
+      _index = 0;
+      _answers.clear();
+      _result = null;
+      _busy = false;
+      _startedAt = DateTime.now();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +66,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object e, StackTrace _) => Center(
-          child: Text('$e',
+          child: Text(_grammarFailureMessage(e),
               style: const TextStyle(color: GrammarTheme.textSecondary)),
         ),
         data: (GrammarLevelDetail d) {
@@ -62,31 +76,40 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
               _result = null;
               _index = 0;
               _answers.clear();
+              _startedAt = DateTime.now();
             }),
-            onNext: d.nextLevelId == null
+            onNext: !_result!.passed || _result!.nextLevelId == null ||
+                    _result!.nextLevelId == widget.levelId
                 ? null
                 : () {
-                    context.pushReplacement('/grammar/level/${d.nextLevelId}');
+                    context.pushReplacement('/grammar/level/${_result!.nextLevelId}');
                     ref.invalidate(grammarPathProvider);
                   },
           );
           if (d.isTeach) {
             return _TeachView(
               detail: d,
+              busy: _busy,
               onDone: () async {
+                if (_busy) return;
                 setState(() => _busy = true);
                 try {
-                  await ref.read(grammarLevelApiProvider).markViewed(d.levelId);
+                  final String? next = await ref.read(grammarLevelApiProvider).markViewed(d.levelId);
+                  if (!context.mounted || widget.levelId != d.levelId) return;
                   ref.invalidate(grammarPathProvider);
                   ref.invalidate(grammarLevelProvider(d.levelId));
-                  if (context.mounted) context.pop();
+                  if (next != null && next != d.levelId) {
+                    context.pushReplacement('/grammar/level/$next');
+                  } else {
+                    context.pop();
+                  }
                 } catch (e) {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context)
-                        .showSnackBar(SnackBar(content: Text('提交失败：$e')));
+                        .showSnackBar(SnackBar(content: Text(_grammarFailureMessage(e))));
                   }
                 } finally {
-                  if (mounted) setState(() => _busy = false);
+                  if (mounted && widget.levelId == d.levelId) setState(() => _busy = false);
                 }
               },
             );
@@ -133,6 +156,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
             child: _ItemBody(
+              key: ValueKey<String>(item.id),
               item: item,
               answer: _answers[item.id],
               onChanged: (dynamic value) => setState(() => _answers[item.id] = value),
@@ -182,6 +206,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
   }
 
   Future<void> _submit(GrammarLevelDetail d) async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       final SubmitResult r = await ref.read(grammarLevelApiProvider).submit(
@@ -189,16 +214,17 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             _answers,
             durationS: DateTime.now().difference(_startedAt).inSeconds,
           );
+      if (!mounted || widget.levelId != d.levelId) return;
       ref.invalidate(grammarPathProvider);
       ref.invalidate(grammarLevelProvider(d.levelId));
-      if (mounted) setState(() => _result = r);
+      setState(() => _result = r);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('交卷失败：$e')));
+            .showSnackBar(SnackBar(content: Text(_grammarFailureMessage(e))));
       }
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && widget.levelId == d.levelId) setState(() => _busy = false);
     }
   }
 }
@@ -206,10 +232,11 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
 // ---------------- 讲解 ----------------
 
 class _TeachView extends StatelessWidget {
-  const _TeachView({required this.detail, required this.onDone});
+  const _TeachView({required this.detail, required this.onDone, required this.busy});
 
   final GrammarLevelDetail detail;
   final Future<void> Function() onDone;
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +266,7 @@ class _TeachView extends StatelessWidget {
                               fontSize: 16,
                               fontWeight: FontWeight.w800)),
                       const SizedBox(height: 10),
-                      Text(card.bodyMd,
+                      GrammarLessonText(card.bodyMd,
                           style: const TextStyle(
                               color: GrammarTheme.textSecondary,
                               fontSize: 14,
@@ -304,8 +331,10 @@ class _TeachView extends StatelessWidget {
               height: 50,
               child: FilledButton(
                 style: GrammarTheme.primaryButton,
-                onPressed: onDone,
-                child: const Text('学会了，去练习'),
+                onPressed: busy ? null : onDone,
+                child: busy
+                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Text('学会了，去练习'),
               ),
             ),
           ),
@@ -318,7 +347,7 @@ class _TeachView extends StatelessWidget {
 // ---------------- 六种题型 ----------------
 
 class _ItemBody extends StatelessWidget {
-  const _ItemBody({required this.item, required this.answer, required this.onChanged});
+  const _ItemBody({super.key, required this.item, required this.answer, required this.onChanged});
 
   final GrammarItem item;
   final dynamic answer;
@@ -942,4 +971,12 @@ class _ResultView extends StatelessWidget {
       ],
     );
   }
+}
+
+String _grammarFailureMessage(Object error) {
+  if (error is DioException) {
+    if (error.response?.statusCode == 401) return '登录状态已失效，请重新登录';
+    if (error.response?.statusCode == 403) return '请先完成前面的关卡，再来挑战这一关';
+  }
+  return '暂时无法完成请求，请稍后重试';
 }

@@ -1,0 +1,208 @@
+import 'dart:async';
+import 'package:common_learn_english/features/grammar/data/grammar_knowledge_loader.dart';
+import 'package:common_learn_english/features/grammar/domain/grammar_knowledge.dart';
+import 'package:common_learn_english/features/grammar_level/data/grammar_level_api.dart';
+import 'package:common_learn_english/features/grammar_level/data/grammar_level_models.dart';
+import 'package:common_learn_english/features/grammar_level/presentation/grammar_level_screen.dart';
+import 'package:common_learn_english/features/grammar_level/presentation/widgets/grammar_lesson_text.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+class FakeGrammarApi extends GrammarLevelApi {
+  FakeGrammarApi({this.passed = true, this.fillPair = false}) : super(Dio());
+  final bool passed;
+  final bool fillPair;
+  final Completer<String?> viewed = Completer<String?>();
+  int viewCalls = 0;
+  @override
+  Future<String?> markViewed(String levelId) {
+    viewCalls++;
+    return viewed.future;
+  }
+
+  @override
+  Future<GrammarPath> fetchPath() async => const GrammarPath(
+    packTitle: 'path',
+    nextLevelId: null,
+    units: <GrammarUnit>[],
+  );
+  @override
+  Future<GrammarLevelDetail> fetchLevel(String levelId) async =>
+      GrammarLevelDetail(
+        levelId: levelId,
+        kind: levelId == 'teach' ? 'teach' : 'drill',
+        title: levelId,
+        pointId: 'G-TEST',
+        pointTitle: 'Test grammar',
+        summary: '',
+        teachCards: const <TeachCard>[],
+        bestStars: 0,
+        state: 'available',
+        nextLevelId: 'stale-next',
+        items: <GrammarItem>[
+          if (fillPair) ...<GrammarItem>[
+            for (int i = 1; i <= 2; i++)
+              GrammarItem(
+                id: 'fill-$i',
+                type: 'fill_blank',
+                difficulty: 1,
+                stem: 'fill-question-$i',
+                explanation: '',
+                payload: const <String, dynamic>{
+                  'template': 'Answer {{b1}}',
+                  'blanks': <Map<String, dynamic>>[
+                    {'id': 'b1', 'cue': 'verb'},
+                  ],
+                },
+              ),
+          ] else
+            GrammarItem(
+              id: 'q-$levelId',
+              type: 'choice',
+              difficulty: 1,
+              stem: 'question-$levelId',
+              explanation: '',
+              payload: const <String, dynamic>{
+                'options': <Map<String, dynamic>>[
+                  {'id': 'A', 'text': 'answer'},
+                ],
+              },
+            ),
+        ],
+      );
+  @override
+  Future<SubmitResult> submit(
+    String levelId,
+    Map<String, dynamic> responses, {
+    int hintsUsed = 0,
+    int durationS = 0,
+  }) async => SubmitResult(
+    stars: passed ? 3 : 0,
+    bestStars: passed ? 3 : 0,
+    passed: passed,
+    accuracy: passed ? 1 : 0,
+    nextLevelId: 'server-next',
+    pointState: 'in_progress',
+    feedback: const <SubmitFeedback>[],
+  );
+}
+
+Future<GoRouter> mount(
+  WidgetTester tester,
+  FakeGrammarApi api,
+  String initial,
+) async {
+  final GoRouter router = GoRouter(
+    initialLocation: '/level/$initial',
+    routes: <RouteBase>[
+      GoRoute(
+        path: '/level/:id',
+        builder: (_, GoRouterState state) =>
+            GrammarLevelScreen(levelId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/grammar/level/:id',
+        builder: (_, GoRouterState state) =>
+            GrammarLevelScreen(levelId: state.pathParameters['id']!),
+      ),
+    ],
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        grammarLevelApiProvider.overrideWithValue(api),
+        grammarKnowledgeProvider.overrideWith(
+          (Ref ref) async => const GrammarKnowledgeCatalog(
+            version: '1',
+            items: <GrammarKnowledgeItem>[],
+          ),
+        ),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return router;
+}
+
+void main() {
+  testWidgets(
+    'teaching completion is single-flight and opens server-confirmed practice',
+    (WidgetTester tester) async {
+      final FakeGrammarApi api = FakeGrammarApi();
+      final GoRouter router = await mount(tester, api, 'teach');
+      addTearDown(router.dispose);
+      await tester.tap(find.text('学会了，去练习'));
+      await tester.pump();
+      expect(api.viewCalls, 1);
+      expect(
+        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull,
+      );
+      api.viewed.complete('server-next');
+      await tester.pumpAndSettle();
+      expect(find.text('question-server-next'), findsOneWidget);
+      expect(find.text('question-stale-next'), findsNothing);
+    },
+  );
+  for (final bool passed in <bool>[false, true]) {
+    testWidgets('submission result controls next stage: passed=$passed', (
+      WidgetTester tester,
+    ) async {
+      final FakeGrammarApi api = FakeGrammarApi(passed: passed);
+      final GoRouter router = await mount(tester, api, 'drill');
+      addTearDown(router.dispose);
+      await tester.tap(find.text('answer'));
+      await tester.pump();
+      await tester.tap(find.text('交卷'));
+      await tester.pumpAndSettle();
+      if (!passed) {
+        expect(find.text('下一关'), findsNothing);
+        expect(find.text('返回路径'), findsOneWidget);
+      } else {
+        await tester.tap(find.text('下一关'));
+        await tester.pumpAndSettle();
+        expect(find.text('question-server-next'), findsOneWidget);
+        expect(find.text('question-stale-next'), findsNothing);
+        expect(find.text('交卷'), findsOneWidget);
+      }
+    });
+  }
+  testWidgets(
+    'consecutive fill questions do not reuse the previous answer field',
+    (WidgetTester tester) async {
+      final FakeGrammarApi api = FakeGrammarApi(fillPair: true);
+      final GoRouter router = await mount(tester, api, 'drill');
+      addTearDown(router.dispose);
+      await tester.enterText(find.byType(TextField), 'first answer');
+      await tester.pump();
+      await tester.tap(find.text('下一题'));
+      await tester.pumpAndSettle();
+      expect(find.text('fill-question-2'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        isEmpty,
+      );
+      expect(
+        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+        isNull,
+      );
+    },
+  );
+  testWidgets(
+    'teaching formatting displays emphasis and mistakes without literal markers',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: GrammarLessonText('**重点**，~~错误~~，`example`')),
+        ),
+      );
+      final Text text = tester.widget<Text>(find.byType(Text));
+      expect(text.textSpan!.toPlainText(), '重点，错误，example');
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

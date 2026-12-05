@@ -116,7 +116,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       expect(find.text('语法闯关'), findsOneWidget);
       expect(find.text('1 个知识点 · 2 关'), findsOneWidget);
-      await tester.tap(find.text('继续学习 · 基本句型及补语'));
+      await tester.tap(find.text('继续闯关 · 基本句型及补语'));
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('知识讲解'), findsOneWidget);

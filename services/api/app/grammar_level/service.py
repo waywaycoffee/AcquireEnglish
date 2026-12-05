@@ -160,14 +160,30 @@ class GrammarService:
 
     # ---------- 写接口 ----------
 
+    def _next_after(self, level_id: str, progress: dict) -> dict | None:
+        level = self._level(level_id)
+        siblings = sorted(
+            (lv for lv in self.pack["levels"] if lv["point_id"] == level["point_id"]),
+            key=lambda lv: lv["order"],
+        )
+        index = next(i for i, lv in enumerate(siblings) if lv["id"] == level_id)
+        if index + 1 < len(siblings):
+            candidate = siblings[index + 1]
+            if engine.level_state(self.pack, progress, candidate["id"]) != engine.LOCKED:
+                return candidate
+        return engine.next_level(self.pack, progress)
+
     def mark_viewed(self, user_id: str, level_id: str) -> dict[str, Any]:
         level = self._level(level_id)
         if level["kind"] != "teach":
             raise ValueError("只有讲解关可以标记 viewed")
+        progress = self.store.progress(user_id)
+        if engine.level_state(self.pack, progress, level_id) == engine.LOCKED:
+            raise PermissionError("请先完成前面的关卡")
         self.store.mark_viewed(user_id, level_id)
         progress = self.store.progress(user_id)
         return {"level_id": level_id, "state": engine.level_state(self.pack, progress, level_id),
-                "next_level_id": (engine.next_level(self.pack, progress) or {}).get("id")}
+                "next_level_id": (self._next_after(level_id, progress) or {}).get("id")}
 
     def _student_text(self, item: dict, response) -> str:
         """把作答还原成一句可 lint 的英文；拿不到就返回空串。"""
@@ -196,6 +212,10 @@ class GrammarService:
             raise ValueError("讲解关请调用 /viewed，不参与判分")
         if not level["item_ids"]:
             raise LookupError("该关卡题位为空（draft），请先填题")
+
+        progress = self.store.progress(user_id)
+        if engine.level_state(self.pack, progress, level_id) == engine.LOCKED:
+            raise PermissionError("请先完成前面的关卡")
 
         feedback = []
         results: list[engine.ItemResult] = []
@@ -246,7 +266,7 @@ class GrammarService:
         )
 
         progress = self.store.progress(user_id)
-        nxt = engine.next_level(self.pack, progress)
+        nxt = self._next_after(level_id, progress)
         return {
             "level_id": level_id,
             **graded,

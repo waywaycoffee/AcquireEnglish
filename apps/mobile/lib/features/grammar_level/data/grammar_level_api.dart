@@ -47,8 +47,10 @@ class GrammarLevelApi {
     return SubmitResult.fromJson(res.data ?? const <String, dynamic>{});
   }
 
-  Future<void> markViewed(String levelId) async {
-    await _dio.post<Map<String, dynamic>>('api/grammar/level/$levelId/viewed');
+  Future<String?> markViewed(String levelId) async {
+    final Response<Map<String, dynamic>> response =
+        await _dio.post<Map<String, dynamic>>('api/grammar/level/$levelId/viewed');
+    return response.data?['next_level_id'] as String?;
   }
 
   Future<List<Map<String, dynamic>>> fetchReview({int limit = 10}) async {
