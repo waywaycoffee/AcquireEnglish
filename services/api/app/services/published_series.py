@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import settings
 from app.models import PublishedNetdiskSeries, UserLinkCourse
 from app.schemas import CourseOut
+from app.services import oss_storage
 from app.services.netdisk_series import (
     curated_title_from_path,
     to_series_course_out,
@@ -18,6 +19,27 @@ from app.services.netdisk_series import (
 
 def public_series_course_id(slug: str) -> str:
     return f"public-series-{slug.strip().lower()}"
+
+
+def published_episode_video_relative(slug: str, episode_index: int) -> str:
+    """OSS / media-cache relative path for a licensed public-series episode.
+
+    Layout matches skill-course media::
+
+        course/{slug}/{nn}/video.mp4
+    """
+    clean = (slug or "").strip().lower().replace(" ", "-")
+    idx = max(1, int(episode_index))
+    return f"course/{clean}/{idx:02d}/video.mp4"
+
+
+def oss_video_url_for_episode(slug: str, episode_index: int) -> str | None:
+    """Return a playable OSS URL when the episode object exists and size > 0."""
+    rel = published_episode_video_relative(slug, episode_index)
+    size = oss_storage.object_content_length(rel)
+    if size is None or size <= 0:
+        return None
+    return oss_storage.public_url_for_relative(rel)
 
 
 def _title_for_rows(rows: list[UserLinkCourse], fallback: str) -> str:
@@ -59,6 +81,17 @@ async def course_out_for_published(
             tags.append(extra)
     payload["tags"] = tags
     payload["description"] = f"{title} · {len(payload.get('lessons') or [])} 集 · 正版授权公开片单"
+    # Prefer OSS (or signed OSS) playback when episodes were migrated off OpenList.
+    for lesson in payload.get("lessons") or []:
+        try:
+            idx = int(lesson.get("index") or 0)
+        except (TypeError, ValueError):
+            continue
+        if idx <= 0:
+            continue
+        oss_url = oss_video_url_for_episode(pub.slug, idx)
+        if oss_url:
+            lesson["videoUrl"] = oss_url
     base = (settings.media_public_base or "").rstrip("/")
     if base and pub.slug:
         payload["coverUrl"] = f"{base}/media/misc/drama-covers/{pub.slug}.jpg"

@@ -1082,8 +1082,11 @@ async def play_netdisk_video(
     sig: str,
     db: AsyncSession = Depends(get_db),
 ) -> RedirectResponse:
-    """Refresh the upstream URL and redirect the player. No bearer token."""
-    _require_openlist()
+    """Refresh the upstream URL and redirect the player. No bearer token.
+
+    Published series episodes migrated to OSS redirect there first so playback
+    does not depend on OpenList/Baidu. Otherwise refresh an OpenList raw URL.
+    """
     if not verify_play(import_id, uid, exp, sig):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "播放链接无效或已过期")
     result = await db.execute(
@@ -1095,6 +1098,25 @@ async def play_netdisk_video(
     row = result.scalar_one_or_none()
     if row is None or not str(row.source).endswith("_netdisk"):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "课程不存在")
+
+    series_key = (row.series_key or "").strip()
+    if series_key and row.episode_index is not None:
+        from app.services.published_series import (
+            get_published_by_series_key,
+            oss_video_url_for_episode,
+        )
+
+        pub = await get_published_by_series_key(db, series_key)
+        if (
+            pub is not None
+            and pub.publisher_user_id == row.user_id
+            and (pub.slug or "").strip()
+        ):
+            oss_url = oss_video_url_for_episode(pub.slug, int(row.episode_index))
+            if oss_url:
+                return RedirectResponse(oss_url, status_code=status.HTTP_302_FOUND)
+
+    _require_openlist()
     path = (row.watch_url or "").strip()
     if not path.startswith("/"):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "网盘路径无效")

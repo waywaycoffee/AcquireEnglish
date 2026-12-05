@@ -177,6 +177,24 @@ def object_exists(relative: str) -> bool:
     return bool(_bucket().object_exists(key))
 
 
+def object_content_length(relative: str) -> int | None:
+    """Return object size in bytes, or None if missing / OSS unset."""
+    if not oss_configured():
+        return None
+    key = object_key_for_relative(relative)
+    try:
+        if not _bucket().object_exists(key):
+            return None
+        meta = _bucket().head_object(key)
+    except Exception:  # noqa: BLE001
+        logger.exception("OSS HEAD failed for %s", key)
+        return None
+    try:
+        return int(meta.content_length or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
 def delete_object(relative: str) -> None:
     if not oss_configured():
         return
