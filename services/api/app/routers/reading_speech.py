@@ -29,6 +29,10 @@ voices_router = APIRouter(prefix="/reading", tags=["reading-speech"])
 # Published voice catalog for settings + vocab pronunciation.
 # CosyVoice bilingual narrators first — richer prosody for reading aloud.
 VOICE_LABELS: dict[str, str] = {
+    "longanfengyue_v3.1": "龙安风悦 · 3.1 Plus（推荐女声）",
+    "longanlingxin_v3.1": "龙安灵心 · 3.1 Plus",
+    "longanhuan_v3.1": "龙安欢 · 3.1 Plus",
+    "xunanchuan_v3.1": "许南川 · 3.1 Plus（推荐男声）",
     "longanfengyue": "龙安风悦 · 温暖有感染力（推荐女声）",
     "longanhuan_v3.6": "龙安欢 · 元气感染力",
     "longanxiaoxin": "龙安小昕 · 亲切活泼",
@@ -54,9 +58,13 @@ NAMES = frozenset(VOICE_LABELS)
 # Long novels always pregen both packs onto ECS.
 BOOK_FEMALE_VOICE = "longanfengyue"
 BOOK_MALE_VOICE = "longze_v3.1"
-DEFAULT_VOICE = BOOK_FEMALE_VOICE
+DEFAULT_VOICE = "longanfengyue_v3.1"
 BOOK_VOICE_PAIR: tuple[str, str] = (BOOK_FEMALE_VOICE, BOOK_MALE_VOICE)
 VOICE_GENDER: dict[str, str] = {
+    "longanfengyue_v3.1": "female",
+    "longanlingxin_v3.1": "female",
+    "longanhuan_v3.1": "female",
+    "xunanchuan_v3.1": "male",
     "longanfengyue": "female",
     "longanhuan_v3.6": "female",
     "longanxiaoxin": "female",

@@ -12,6 +12,11 @@ from uuid import uuid4
 MODEL = 'qwen-audio-3.0-tts-flash'
 MODEL_PLUS = 'qwen-audio-3.0-tts-plus'
 MODEL_V31 = 'qwen-audio-3.1-tts-flash'
+MODEL_V31_PLUS = 'qwen-audio-3.1-tts-plus'
+PLUS_VOICES = frozenset({
+    'longanfengyue_v3.1', 'longanlingxin_v3.1',
+    'longanhuan_v3.1', 'xunanchuan_v3.1',
+})
 ENDPOINT = 'wss://dashscope.aliyuncs.com/api-ws/v1/inference'
 VOICE_PREFIX = MODEL + '-loong'
 VOICES = frozenset(VOICE_PREFIX + name for name in (
@@ -25,7 +30,7 @@ VOICES = frozenset(VOICE_PREFIX + name for name in (
     'ivyhu',
 ))
 # CosyVoice bilingual ids. v3.1 voices need MODEL_V31; longanlufeng needs MODEL_PLUS.
-BILINGUAL_VOICES = frozenset({
+BILINGUAL_VOICES = PLUS_VOICES | frozenset({
     'longanfengyue',
     'longanxiaoxin',
     'longanlingxi',
@@ -43,8 +48,8 @@ BILINGUAL_VOICES = frozenset({
     'longchuanshu_v3.6',
 })
 PERSONA_VOICES = {
-    'mia': 'longanfengyue',
-    'leo': 'longshu_v3.1',
+    'mia': 'longanfengyue_v3.1',
+    'leo': 'xunanchuan_v3.1',
     'emma': VOICE_PREFIX + 'norahu',
     'arun': VOICE_PREFIX + 'adriangao',
     'olivia': 'longanfengyue',
@@ -65,6 +70,8 @@ PERSONA_VOICES = {
 def model_for_voice(voice: str) -> str:
     """DashScope rejects cross-model voice ids; route each speaker to its model."""
     name = (voice or '').strip()
+    if name in PLUS_VOICES:
+        return MODEL_V31_PLUS
     if name.endswith('_v3.1') or name.endswith('v3.1'):
         return MODEL_V31
     if name == 'longanlufeng':

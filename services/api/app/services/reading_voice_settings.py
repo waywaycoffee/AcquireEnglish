@@ -17,11 +17,15 @@ from app.config import settings
 _LOCK = threading.Lock()
 
 # Keep in sync with reading_speech.VOICE_LABELS / BOOK_* defaults.
-DEFAULT_FEMALE = "longanfengyue"
-DEFAULT_MALE = "longze_v3.1"
+DEFAULT_FEMALE = "longanfengyue_v3.1"
+DEFAULT_MALE = "xunanchuan_v3.1"
 DEFAULT_SELECTED = [DEFAULT_FEMALE, DEFAULT_MALE]
 
 KNOWN_GENDER: dict[str, str] = {
+    "longanfengyue_v3.1": "female",
+    "longanlingxin_v3.1": "female",
+    "longanhuan_v3.1": "female",
+    "xunanchuan_v3.1": "male",
     "longanfengyue": "female",
     "longanhuan_v3.6": "female",
     "longanxiaoxin": "female",
