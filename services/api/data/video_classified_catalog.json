@@ -1,0 +1,6879 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-05T22:04:31.135303+00:00",
+  "taxonomy_version": 1,
+  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
+  "oss_bucket": "acquireenglish",
+  "policy": {
+    "ingest_writes": [
+      "skill_tag",
+      "topic_tags",
+      "series_id",
+      "episode",
+      "package_id",
+      "level",
+      "ages",
+      "subtitle_langs",
+      "license_status"
+    ],
+    "no_column_id_primary_key": true,
+    "subtitle_gate": {
+      "new_whitelist_target": "en+zh",
+      "existing_oss_policy": "en_required_zh_pending_allowed",
+      "note": "现网 Bob/Volka 仅 EN；新白名单目标双语，存量可 zh_status=pending"
+    }
+  },
+  "summary": {
+    "video_items": 172,
+    "catalog_ready": 56,
+    "not_ready": 116,
+    "by_series": {
+      "bob": 30,
+      "volka": 23,
+      "desperate-housewives": 3,
+      "minecraft-easy-english": 2,
+      "see_talk": 100,
+      "walk": 6,
+      "(none)": 8
+    },
+    "by_skill_tag": {
+      "oral_scene": 155,
+      "story_retell": 3,
+      "listening_explain": 6,
+      "chunks": 8
+    },
+    "by_zh_status": {
+      "pending": 53,
+      "ready": 3,
+      "missing": 116
+    },
+    "by_derived_channel": {
+      "follow": 56,
+      "learn": 108,
+      "interest": 8,
+      "recommend": 8
+    },
+    "srt_only_packages": 4,
+    "oss_mp4_total": 172,
+    "reco50_authorized": 50
+  },
+  "items": [
+    {
+      "id": "oss-misc-word_clips-mvp_sample",
+      "title": "mvp_sample",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/mvp_sample.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 21791,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_apple_01",
+      "title": "teach_apple_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_apple_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 47358,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_happy_01",
+      "title": "teach_happy_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_happy_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 45068,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_ielts_01",
+      "title": "teach_ielts_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_ielts_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 51018,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_pet_01",
+      "title": "teach_pet_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_pet_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 44426,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_school_01",
+      "title": "teach_school_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_school_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 43438,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_travel_01",
+      "title": "teach_travel_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_travel_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 48795,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "oss-misc-word_clips-teach_weekend_01",
+      "title": "teach_weekend_01",
+      "author": "",
+      "skill_tag": "chunks",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "misc/word_clips/teach_weekend_01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 47641,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "演示/占位小片，不进正式播放 catalog"
+    },
+    {
+      "id": "authorized-bob--IL7nMICkbE",
+      "title": "Let's Learn English! Topic: Fast and Furious Vocabulary! 🚲🏍️🚗 (Lesson Only)",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/-IL7nMICkbE/hqdefault.jpg",
+      "youtube_id": "-IL7nMICkbE",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=-IL7nMICkbE",
+      "duration_sec": 1421,
+      "size_bytes": 103582860,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-0fSCTS6gftw",
+      "title": "Let's Learn English! Topic: Taxes! 💶📈🏷️ (Lesson Only)",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/0fSCTS6gftw/hqdefault.jpg",
+      "youtube_id": "0fSCTS6gftw",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=0fSCTS6gftw",
+      "duration_sec": 1276,
+      "size_bytes": 71248184,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-7fUk5bVvjCk",
+      "title": "12 English Phrases about Improving Your English!",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/7fUk5bVvjCk/hqdefault.jpg",
+      "youtube_id": "7fUk5bVvjCk",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=7fUk5bVvjCk",
+      "duration_sec": 657,
+      "size_bytes": 78883010,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-93gOOsREkLQ",
+      "title": "Let's Learn English! How to Talk About Things You're Thankful For! 🍁",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/93gOOsREkLQ/hqdefault.jpg",
+      "youtube_id": "93gOOsREkLQ",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=93gOOsREkLQ",
+      "duration_sec": 366,
+      "size_bytes": 65995038,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-EVu1pi2LE50",
+      "title": "Let's Learn English! Topic: Action Verbs! 🤲😎🌷 (Lesson Only)",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/EVu1pi2LE50/hqdefault.jpg",
+      "youtube_id": "EVu1pi2LE50",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=EVu1pi2LE50",
+      "duration_sec": 1189,
+      "size_bytes": 87277405,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-K1s2lv4cpw0",
+      "title": "Shut Up! and 7 More Ways to Express Disbelief in English",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/K1s2lv4cpw0/hqdefault.jpg",
+      "youtube_id": "K1s2lv4cpw0",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=K1s2lv4cpw0",
+      "duration_sec": 370,
+      "size_bytes": 52843553,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-L1hN5VdAT2w",
+      "title": "Let's Learn English! Topic: Change! 🍅🍂🚪",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/L1hN5VdAT2w/hqdefault.jpg",
+      "youtube_id": "L1hN5VdAT2w",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=L1hN5VdAT2w",
+      "duration_sec": 1456,
+      "size_bytes": 122269190,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-LijxpZx9sko",
+      "title": "Are You Using Subtitles the Wrong Way to Learn English?",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/LijxpZx9sko.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/LijxpZx9sko/hqdefault.jpg",
+      "youtube_id": "LijxpZx9sko",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=LijxpZx9sko",
+      "duration_sec": 496,
+      "size_bytes": 84586978,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-NkRrQSN1kj4",
+      "title": "Let's Learn English! Topic: Trips and Travel! 🚢🧳🗺️ (Lesson Only)",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel",
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/NkRrQSN1kj4/hqdefault.jpg",
+      "youtube_id": "NkRrQSN1kj4",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=NkRrQSN1kj4",
+      "duration_sec": 1328,
+      "size_bytes": 124861347,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-RQAWAS-c7xw",
+      "title": "Talking about Likes and Dislikes in English - A Real English Conversation with Bob and Jen",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/RQAWAS-c7xw/hqdefault.jpg",
+      "youtube_id": "RQAWAS-c7xw",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=RQAWAS-c7xw",
+      "duration_sec": 661,
+      "size_bytes": 138744910,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-TS7RqMBKic8",
+      "title": "8 Simple Games to Help You Think in English",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/TS7RqMBKic8/hqdefault.jpg",
+      "youtube_id": "TS7RqMBKic8",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=TS7RqMBKic8",
+      "duration_sec": 534,
+      "size_bytes": 69534263,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-Tn0iwIqmsQc",
+      "title": "Let's Learn English! Topic: Damage and Wear! 😎🚙🚪 (Lesson Only)",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/Tn0iwIqmsQc/hqdefault.jpg",
+      "youtube_id": "Tn0iwIqmsQc",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=Tn0iwIqmsQc",
+      "duration_sec": 1411,
+      "size_bytes": 101851895,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-ZGcBNibwSrY",
+      "title": "I Survived! 8 English Phrases to Use After Difficult Situations",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/ZGcBNibwSrY/hqdefault.jpg",
+      "youtube_id": "ZGcBNibwSrY",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=ZGcBNibwSrY",
+      "duration_sec": 369,
+      "size_bytes": 49333262,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-gutKBwuG2bw",
+      "title": "English Slang: 12 Words You Need to Know!",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/gutKBwuG2bw/hqdefault.jpg",
+      "youtube_id": "gutKBwuG2bw",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=gutKBwuG2bw",
+      "duration_sec": 720,
+      "size_bytes": 80923642,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-bob-wwAfHE4DUiI",
+      "title": "You Understand My English, But Not Others. Here's Why and What To Do About It!",
+      "author": "Learn English with Bob the Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/wwAfHE4DUiI/hqdefault.jpg",
+      "youtube_id": "wwAfHE4DUiI",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=wwAfHE4DUiI",
+      "duration_sec": 769,
+      "size_bytes": 110530148,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "oss-bob-0DSc4v57rb0",
+      "title": "bob:0DSc4v57rb0",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "0DSc4v57rb0",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 45251989,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-1RdAAzJ2Oa4",
+      "title": "bob:1RdAAzJ2Oa4",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "1RdAAzJ2Oa4",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 49923001,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-5G1s3rvzuYA",
+      "title": "bob:5G1s3rvzuYA",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "5G1s3rvzuYA",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 144232314,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-E9BjdlSaU10",
+      "title": "bob:E9BjdlSaU10",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "E9BjdlSaU10",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 33160921,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-LhIpEV5Y7fM",
+      "title": "bob:LhIpEV5Y7fM",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "LhIpEV5Y7fM",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 34365852,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-MJ0afD3qFHc",
+      "title": "bob:MJ0afD3qFHc",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "MJ0afD3qFHc",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 55241215,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-OUAO0mJvdhY",
+      "title": "bob:OUAO0mJvdhY",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "OUAO0mJvdhY",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 42371483,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-a2jG1tYUnvk",
+      "title": "bob:a2jG1tYUnvk",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "a2jG1tYUnvk",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 36020408,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-bDp9Gowq3io",
+      "title": "bob:bDp9Gowq3io",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "bDp9Gowq3io",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 120996029,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-bGFL5XDoV_0",
+      "title": "bob:bGFL5XDoV_0",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "bGFL5XDoV_0",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 33971233,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-cUpph2l32tg",
+      "title": "bob:cUpph2l32tg",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/cUpph2l32tg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/cUpph2l32tg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "cUpph2l32tg",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 136140156,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-e7wYNIqzdMY",
+      "title": "bob:e7wYNIqzdMY",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "e7wYNIqzdMY",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 37654219,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-ej91qaI2w6A",
+      "title": "bob:ej91qaI2w6A",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "ej91qaI2w6A",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 47890186,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-jgk6Tkvc8rw",
+      "title": "bob:jgk6Tkvc8rw",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "jgk6Tkvc8rw",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 177256351,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-bob-yU69U4mzIec",
+      "title": "bob:yU69U4mzIec",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "bob",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/bob/yU69U4mzIec.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/bob/yU69U4mzIec.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "yU69U4mzIec",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 193970225,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "drama-dh-s01e01-funeral",
+      "title": "邻里送别 Mary Alice",
+      "author": "Desperate Housewives",
+      "skill_tag": "story_retell",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": "desperate-housewives",
+      "episode": 1,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": "course/desperate-housewives/hl/dh-s01e01-funeral/video.mp4",
+      "subtitle_en_rel": "course/desperate-housewives/hl/dh-s01e01-funeral/en.srt",
+      "subtitle_zh_rel": "course/desperate-housewives/hl/dh-s01e01-funeral/zh.srt",
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 40133635,
+      "source": "drama_highlights",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "tags": [
+        "pilot",
+        "neighborhood",
+        "dialogue"
+      ]
+    },
+    {
+      "id": "drama-dh-s01e01-pilot-intro",
+      "title": "Mary Alice 开场旁白",
+      "author": "Desperate Housewives",
+      "skill_tag": "story_retell",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": "desperate-housewives",
+      "episode": 1,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": "course/desperate-housewives/hl/dh-s01e01-pilot-intro/video.mp4",
+      "subtitle_en_rel": "course/desperate-housewives/hl/dh-s01e01-pilot-intro/en.srt",
+      "subtitle_zh_rel": "course/desperate-housewives/hl/dh-s01e01-pilot-intro/zh.srt",
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 30482470,
+      "source": "drama_highlights",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "tags": [
+        "pilot",
+        "narration",
+        "mary-alice"
+      ]
+    },
+    {
+      "id": "drama-dh-s01e03-dinner-party",
+      "title": "Algebra 与晚宴邀约",
+      "author": "Desperate Housewives",
+      "skill_tag": "story_retell",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": "desperate-housewives",
+      "episode": 3,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": "course/desperate-housewives/hl/dh-s01e03-dinner-party/video.mp4",
+      "subtitle_en_rel": "course/desperate-housewives/hl/dh-s01e03-dinner-party/en.srt",
+      "subtitle_zh_rel": "course/desperate-housewives/hl/dh-s01e03-dinner-party/zh.srt",
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 29850215,
+      "source": "drama_highlights",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "tags": [
+        "dinner-party",
+        "teen-dialogue"
+      ]
+    },
+    {
+      "id": "oss-course-minecraft-easy-english-01-video",
+      "title": "Minecraft Easy English ep01",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": "minecraft-easy-english",
+      "episode": "01",
+      "package_id": "minecraft-easy-english",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "course/minecraft-easy-english/01/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 849758247,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "课程包视频已上 OSS，缺字幕；package → 英语学习"
+    },
+    {
+      "id": "oss-course-minecraft-easy-english-03-video",
+      "title": "Minecraft Easy English ep03",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": "minecraft-easy-english",
+      "episode": "03",
+      "package_id": "minecraft-easy-english",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "course/minecraft-easy-english/03/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 471108265,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "课程包视频已上 OSS，缺字幕；package → 英语学习"
+    },
+    {
+      "id": "oss-reading-see_talk-001-video",
+      "title": "See & Talk #1",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "1",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/001/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 10512972,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-010-video",
+      "title": "See & Talk #10",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "10",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/010/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11381040,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-100-video",
+      "title": "See & Talk #100",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "100",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/100/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11821663,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-011-video",
+      "title": "See & Talk #11",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "11",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/011/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 10458079,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-012-video",
+      "title": "See & Talk #12",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "12",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/012/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15070788,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-013-video",
+      "title": "See & Talk #13",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "13",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/013/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13897094,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-014-video",
+      "title": "See & Talk #14",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "14",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/014/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12941237,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-015-video",
+      "title": "See & Talk #15",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "15",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/015/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12054512,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-016-video",
+      "title": "See & Talk #16",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "16",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/016/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 20781140,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-017-video",
+      "title": "See & Talk #17",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "17",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/017/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16415395,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-018-video",
+      "title": "See & Talk #18",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "18",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/018/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13128153,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-019-video",
+      "title": "See & Talk #19",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "19",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/019/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15565736,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-002-video",
+      "title": "See & Talk #2",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "2",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/002/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 20836994,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-020-video",
+      "title": "See & Talk #20",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "20",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/020/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13176894,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-021-video",
+      "title": "See & Talk #21",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "21",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/021/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 19543391,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-022-video",
+      "title": "See & Talk #22",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "22",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/022/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16108439,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-023-video",
+      "title": "See & Talk #23",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "23",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/023/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11503494,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-024-video",
+      "title": "See & Talk #24",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "24",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/024/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 9835974,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-025-video",
+      "title": "See & Talk #25",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "25",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/025/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13398469,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-026-video",
+      "title": "See & Talk #26",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "26",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/026/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 9329995,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-027-video",
+      "title": "See & Talk #27",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "27",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/027/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13705918,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-028-video",
+      "title": "See & Talk #28",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "28",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/028/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12473846,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-029-video",
+      "title": "See & Talk #29",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "29",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/029/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13645632,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-003-video",
+      "title": "See & Talk #3",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "3",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/003/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 5018459,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-030-video",
+      "title": "See & Talk #30",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "30",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/030/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14533947,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-031-video",
+      "title": "See & Talk #31",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "31",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/031/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 17680589,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-032-video",
+      "title": "See & Talk #32",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "32",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/032/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12757578,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-033-video",
+      "title": "See & Talk #33",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "33",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/033/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 20178198,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-034-video",
+      "title": "See & Talk #34",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "34",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/034/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14730608,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-035-video",
+      "title": "See & Talk #35",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "35",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/035/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12802874,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-036-video",
+      "title": "See & Talk #36",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "36",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/036/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11866402,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-037-video",
+      "title": "See & Talk #37",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "37",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/037/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16963028,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-038-video",
+      "title": "See & Talk #38",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "38",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/038/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16066907,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-039-video",
+      "title": "See & Talk #39",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "39",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/039/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13482566,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-004-video",
+      "title": "See & Talk #4",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "4",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/004/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 7457534,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-040-video",
+      "title": "See & Talk #40",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "40",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/040/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12991354,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-041-video",
+      "title": "See & Talk #41",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "41",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/041/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14822499,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-042-video",
+      "title": "See & Talk #42",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "42",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/042/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14316261,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-043-video",
+      "title": "See & Talk #43",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "43",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/043/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 26388124,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-044-video",
+      "title": "See & Talk #44",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "44",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/044/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15608616,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-045-video",
+      "title": "See & Talk #45",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "45",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/045/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12045926,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-046-video",
+      "title": "See & Talk #46",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "46",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/046/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16588448,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-047-video",
+      "title": "See & Talk #47",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "47",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/047/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15388178,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-048-video",
+      "title": "See & Talk #48",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "48",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/048/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13905935,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-049-video",
+      "title": "See & Talk #49",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "49",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/049/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 18538857,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-005-video",
+      "title": "See & Talk #5",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "5",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/005/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 6670919,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-050-video",
+      "title": "See & Talk #50",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "50",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/050/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 19361178,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-051-video",
+      "title": "See & Talk #51",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "51",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/051/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 10894935,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-052-video",
+      "title": "See & Talk #52",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "52",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/052/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13599037,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-053-video",
+      "title": "See & Talk #53",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "53",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/053/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14441103,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-054-video",
+      "title": "See & Talk #54",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "54",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/054/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 23236413,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-055-video",
+      "title": "See & Talk #55",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "55",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/055/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16642302,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-056-video",
+      "title": "See & Talk #56",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "56",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/056/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15188314,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-057-video",
+      "title": "See & Talk #57",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "57",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/057/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13639123,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-058-video",
+      "title": "See & Talk #58",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "58",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/058/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 19911841,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-059-video",
+      "title": "See & Talk #59",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "59",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/059/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14507499,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-006-video",
+      "title": "See & Talk #6",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "6",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/006/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 10164912,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-060-video",
+      "title": "See & Talk #60",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "60",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/060/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 18260096,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-061-video",
+      "title": "See & Talk #61",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "61",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/061/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13496216,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-062-video",
+      "title": "See & Talk #62",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "62",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/062/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13952716,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-063-video",
+      "title": "See & Talk #63",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "63",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/063/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 22065948,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-064-video",
+      "title": "See & Talk #64",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "64",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/064/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 17000236,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-065-video",
+      "title": "See & Talk #65",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "65",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/065/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14841077,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-066-video",
+      "title": "See & Talk #66",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "66",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/066/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13536962,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-067-video",
+      "title": "See & Talk #67",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "67",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/067/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14173450,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-068-video",
+      "title": "See & Talk #68",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "68",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/068/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 17964384,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-069-video",
+      "title": "See & Talk #69",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "69",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/069/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15624470,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-007-video",
+      "title": "See & Talk #7",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "7",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/007/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 8721891,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-070-video",
+      "title": "See & Talk #70",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "70",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/070/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13558564,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-071-video",
+      "title": "See & Talk #71",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "71",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/071/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12404459,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-072-video",
+      "title": "See & Talk #72",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "72",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/072/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13670960,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-073-video",
+      "title": "See & Talk #73",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "73",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/073/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14386099,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-074-video",
+      "title": "See & Talk #74",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "74",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/074/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15493450,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-075-video",
+      "title": "See & Talk #75",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "75",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/075/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13186774,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-076-video",
+      "title": "See & Talk #76",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "76",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/076/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14218530,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-077-video",
+      "title": "See & Talk #77",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "77",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/077/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15540850,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-078-video",
+      "title": "See & Talk #78",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "78",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/078/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14442333,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-079-video",
+      "title": "See & Talk #79",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "79",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/079/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13973595,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-008-video",
+      "title": "See & Talk #8",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "8",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/008/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16676820,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-080-video",
+      "title": "See & Talk #80",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "80",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/080/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14914058,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-081-video",
+      "title": "See & Talk #81",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "81",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/081/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14207038,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-082-video",
+      "title": "See & Talk #82",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "82",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/082/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 17017293,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-083-video",
+      "title": "See & Talk #83",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "83",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/083/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13409195,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-084-video",
+      "title": "See & Talk #84",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "84",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/084/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11181499,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-085-video",
+      "title": "See & Talk #85",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "85",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/085/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16688643,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-086-video",
+      "title": "See & Talk #86",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "86",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/086/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 17246998,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-087-video",
+      "title": "See & Talk #87",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "87",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/087/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 10266038,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-088-video",
+      "title": "See & Talk #88",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "88",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/088/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11945557,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-089-video",
+      "title": "See & Talk #89",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "89",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/089/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 14001956,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-009-video",
+      "title": "See & Talk #9",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "9",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/009/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 16466855,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-090-video",
+      "title": "See & Talk #90",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "90",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/090/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11321115,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-091-video",
+      "title": "See & Talk #91",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "91",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/091/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15175430,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-092-video",
+      "title": "See & Talk #92",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "92",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/092/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 13405815,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-093-video",
+      "title": "See & Talk #93",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "93",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/093/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12854659,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-094-video",
+      "title": "See & Talk #94",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "94",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/094/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11426559,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-095-video",
+      "title": "See & Talk #95",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "95",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/095/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 12874744,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-096-video",
+      "title": "See & Talk #96",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "96",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/096/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11735332,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-097-video",
+      "title": "See & Talk #97",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "97",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/097/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 9896927,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-098-video",
+      "title": "See & Talk #98",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "98",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/098/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 11962903,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "oss-reading-see_talk-099-video",
+      "title": "See & Talk #99",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "see_talk",
+      "episode": "99",
+      "package_id": "see_talk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/see_talk/099/video.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 15708861,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+    },
+    {
+      "id": "authorized-volka-0mvcPhHRzU4",
+      "title": "Can You Keep Up?? A Natural English Listening Challenge",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/0mvcPhHRzU4/hqdefault.jpg",
+      "youtube_id": "0mvcPhHRzU4",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=0mvcPhHRzU4",
+      "duration_sec": 1564,
+      "size_bytes": 143462776,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-3F1oQQhtqJ8",
+      "title": "Learn English Naturally While Cooking (Daily Life English)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/3F1oQQhtqJ8/hqdefault.jpg",
+      "youtube_id": "3F1oQQhtqJ8",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=3F1oQQhtqJ8",
+      "duration_sec": 1793,
+      "size_bytes": 105606278,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-3ZFzbhjvmwA",
+      "title": "This Is How You Learn English in the Real World (Slow English Vlog)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/3ZFzbhjvmwA/hqdefault.jpg",
+      "youtube_id": "3ZFzbhjvmwA",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=3ZFzbhjvmwA",
+      "duration_sec": 1267,
+      "size_bytes": 145224674,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-52PPAI1BNS0",
+      "title": "Can You Understand 2 Native English Speakers Having a Real Conversation? (Ft. Jay)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/52PPAI1BNS0/hqdefault.jpg",
+      "youtube_id": "52PPAI1BNS0",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=52PPAI1BNS0",
+      "duration_sec": 1078,
+      "size_bytes": 109980940,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-6I4VAwCwp9Y",
+      "title": "Speak With Me and Shadow Real English Until It Feels Natural",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/6I4VAwCwp9Y/hqdefault.jpg",
+      "youtube_id": "6I4VAwCwp9Y",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=6I4VAwCwp9Y",
+      "duration_sec": 1404,
+      "size_bytes": 95653681,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-ErP_AKE3riY",
+      "title": "How to Introduce yourself in English | The ONLY video you need",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/ErP_AKE3riY/hqdefault.jpg",
+      "youtube_id": "ErP_AKE3riY",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=ErP_AKE3riY",
+      "duration_sec": 823,
+      "size_bytes": 46366874,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-H5qcIEH1iVs",
+      "title": "Spend the Day With Me and Start Thinking in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/H5qcIEH1iVs/hqdefault.jpg",
+      "youtube_id": "H5qcIEH1iVs",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=H5qcIEH1iVs",
+      "duration_sec": 1426,
+      "size_bytes": 210285773,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-LTVk3yUb5Mg",
+      "title": "The Secret to Fluent English? My Real Daily Routine (POV)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/LTVk3yUb5Mg/hqdefault.jpg",
+      "youtube_id": "LTVk3yUb5Mg",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=LTVk3yUb5Mg",
+      "duration_sec": 1115,
+      "size_bytes": 124042057,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-RAlM77xHvgs",
+      "title": "How to Sound Fluent in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/RAlM77xHvgs/hqdefault.jpg",
+      "youtube_id": "RAlM77xHvgs",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=RAlM77xHvgs",
+      "duration_sec": 513,
+      "size_bytes": 36473110,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-SFzVkofz5sk",
+      "title": "A Day in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/SFzVkofz5sk/hqdefault.jpg",
+      "youtube_id": "SFzVkofz5sk",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=SFzVkofz5sk",
+      "duration_sec": 1512,
+      "size_bytes": 255532808,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-Sx4OG2S5A4Y",
+      "title": "let's practice thinking in english together",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/Sx4OG2S5A4Y/hqdefault.jpg",
+      "youtube_id": "Sx4OG2S5A4Y",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=Sx4OG2S5A4Y",
+      "duration_sec": 1482,
+      "size_bytes": 195893287,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-VvsdY-Ipbjs",
+      "title": "Understand English Faster Than You Think!",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/VvsdY-Ipbjs/hqdefault.jpg",
+      "youtube_id": "VvsdY-Ipbjs",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=VvsdY-Ipbjs",
+      "duration_sec": 1107,
+      "size_bytes": 178012647,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-XK6c8s2ATpM",
+      "title": "LEARN ENGLISH With a $100 Street Food Challenge in Japan",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/XK6c8s2ATpM/hqdefault.jpg",
+      "youtube_id": "XK6c8s2ATpM",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=XK6c8s2ATpM",
+      "duration_sec": 1128,
+      "size_bytes": 183522137,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-XrKJaFygiYs",
+      "title": "A Day in Tokyo: Think in English With Me",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel",
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/XrKJaFygiYs/hqdefault.jpg",
+      "youtube_id": "XrKJaFygiYs",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=XrKJaFygiYs",
+      "duration_sec": 1200,
+      "size_bytes": 163565899,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-d87Q17LTUis",
+      "title": "The Easy Way to Practice English Through Real Life",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/d87Q17LTUis.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/d87Q17LTUis/hqdefault.jpg",
+      "youtube_id": "d87Q17LTUis",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=d87Q17LTUis",
+      "duration_sec": 1348,
+      "size_bytes": 206274921,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-lxoMNDsktlY",
+      "title": "A Day in China | English Listening Practice",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel",
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/lxoMNDsktlY/hqdefault.jpg",
+      "youtube_id": "lxoMNDsktlY",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=lxoMNDsktlY",
+      "duration_sec": 1423,
+      "size_bytes": 156848040,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-mgfBmnD04Q8",
+      "title": "Slow English Podcast | Listen and Speak Clear, Natural English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/mgfBmnD04Q8/hqdefault.jpg",
+      "youtube_id": "mgfBmnD04Q8",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=mgfBmnD04Q8",
+      "duration_sec": 1249,
+      "size_bytes": 126406280,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-r_boen7zCMg",
+      "title": "Listen and Shadow as We Buy Everyday Groceries",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/r_boen7zCMg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/r_boen7zCMg/hqdefault.jpg",
+      "youtube_id": "r_boen7zCMg",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=r_boen7zCMg",
+      "duration_sec": 1525,
+      "size_bytes": 216254422,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-xLiBdvd_Vzc",
+      "title": "I Lost My Favorite Belt in Japan! 🇯🇵 + HUGE Unboxing Haul",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel",
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/xLiBdvd_Vzc/hqdefault.jpg",
+      "youtube_id": "xLiBdvd_Vzc",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=xLiBdvd_Vzc",
+      "duration_sec": 1864,
+      "size_bytes": 166514743,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "authorized-volka-zZyYCNKI--8",
+      "title": "Get Comfortable Listening to Natural Spoken English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/zZyYCNKI--8/hqdefault.jpg",
+      "youtube_id": "zZyYCNKI--8",
+      "youtube_watch_url": "https://www.youtube.com/watch?v=zZyYCNKI--8",
+      "duration_sec": 1544,
+      "size_bytes": 241190669,
+      "source": "oss+authorized",
+      "in_reco50_catalog": true,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "已在 authorized_channel_videos reco50"
+    },
+    {
+      "id": "oss-volka-7hG6fvlJoAg",
+      "title": "volka:7hG6fvlJoAg",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "7hG6fvlJoAg",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 340690846,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-volka-8fFqTwJq3f4",
+      "title": "volka:8fFqTwJq3f4",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "8fFqTwJq3f4",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 258423729,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-volka-b9OVPcW1gfY",
+      "title": "volka:b9OVPcW1gfY",
+      "author": "",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "volka",
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": "b9OVPcW1gfY",
+      "youtube_watch_url": null,
+      "duration_sec": null,
+      "size_bytes": 47697581,
+      "source": "oss_only",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "follow"
+      ],
+      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E01",
+      "title": "Walk S01E01",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E01",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E01.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 521110232,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E02",
+      "title": "Walk S01E02",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E02",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E02.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 539762648,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E03",
+      "title": "Walk S01E03",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E03",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E03.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 531238956,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E04",
+      "title": "Walk S01E04",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E04",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E04.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 528192218,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E05",
+      "title": "Walk S01E05",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E05",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E05.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 542339152,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    },
+    {
+      "id": "oss-reading-walk-video-S01E06",
+      "title": "Walk S01E06",
+      "author": "",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": "walk",
+      "episode": "S01E06",
+      "package_id": "walk",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [],
+      "zh_status": "missing",
+      "license_status": "review",
+      "video_rel": "reading/walk/video/S01E06.mp4",
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": 541779082,
+      "source": "oss_inventory",
+      "in_reco50_catalog": false,
+      "catalog_ready": false,
+      "demo_only": false,
+      "legacy_column_hint": null,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+    }
+  ],
+  "srt_only_packages": [
+    {
+      "id": "package-american_ipa_20",
+      "title": "american_ipa_20",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": "american_ipa_20",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "review",
+      "video_rel": null,
+      "subtitle_en_rel": "course/american_ipa_20/*/en.srt",
+      "subtitle_zh_rel": "course/american_ipa_20/*/zh.srt",
+      "media_status": "srt_only",
+      "lesson_count_en": 7,
+      "lesson_count_zh": 7,
+      "source": "oss_inventory",
+      "catalog_ready": false,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "双语字幕已在 OSS，视频/音频本体未按本清单计为 mp4；挂英语学习包"
+    },
+    {
+      "id": "package-british_ipa_bbc",
+      "title": "british_ipa_bbc",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": "british_ipa_bbc",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "review",
+      "video_rel": null,
+      "subtitle_en_rel": "course/british_ipa_bbc/*/en.srt",
+      "subtitle_zh_rel": "course/british_ipa_bbc/*/zh.srt",
+      "media_status": "srt_only",
+      "lesson_count_en": 39,
+      "lesson_count_zh": 39,
+      "source": "oss_inventory",
+      "catalog_ready": false,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "双语字幕已在 OSS，视频/音频本体未按本清单计为 mp4；挂英语学习包"
+    },
+    {
+      "id": "package-oral_core_9000",
+      "title": "oral_core_9000",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": "oral_core_9000",
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "review",
+      "video_rel": null,
+      "subtitle_en_rel": "course/oral_core_9000/*/en.srt",
+      "subtitle_zh_rel": "course/oral_core_9000/*/zh.srt",
+      "media_status": "srt_only",
+      "lesson_count_en": 151,
+      "lesson_count_zh": 151,
+      "source": "oss_inventory",
+      "catalog_ready": false,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "双语字幕已在 OSS，视频/音频本体未按本清单计为 mp4；挂英语学习包"
+    },
+    {
+      "id": "package-phonics_nessy",
+      "title": "phonics_nessy",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": "phonics_nessy",
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
+      "license_status": "review",
+      "video_rel": null,
+      "subtitle_en_rel": "course/phonics_nessy/*/en.srt",
+      "subtitle_zh_rel": "course/phonics_nessy/*/zh.srt",
+      "media_status": "srt_only",
+      "lesson_count_en": 66,
+      "lesson_count_zh": 66,
+      "source": "oss_inventory",
+      "catalog_ready": false,
+      "derived_channels": [
+        "learn"
+      ],
+      "notes": "双语字幕已在 OSS，视频/音频本体未按本清单计为 mp4；挂英语学习包"
+    }
+  ]
+}

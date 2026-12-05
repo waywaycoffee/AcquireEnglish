@@ -1,0 +1,3442 @@
+{
+  "scanned_at": "2026-12-05T22:03:43.577155+00:00",
+  "prefix": "media/",
+  "bucket": "acquireenglish",
+  "groups": {
+    "misc/word_clips/mvp_sample.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 21791,
+      "other": 0
+    },
+    "misc/word_clips/samples/bob": {
+      "mp4": 30,
+      "en_srt": 31,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 2531762992,
+      "other": 0
+    },
+    "misc/word_clips/samples/volka": {
+      "mp4": 23,
+      "en_srt": 44,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 3755686839,
+      "other": 0
+    },
+    "misc/word_clips/teach_apple_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 47358,
+      "other": 0
+    },
+    "misc/word_clips/teach_happy_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 45068,
+      "other": 0
+    },
+    "misc/word_clips/teach_ielts_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 51018,
+      "other": 0
+    },
+    "misc/word_clips/teach_pet_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 44426,
+      "other": 0
+    },
+    "misc/word_clips/teach_school_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 43438,
+      "other": 0
+    },
+    "misc/word_clips/teach_travel_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 48795,
+      "other": 0
+    },
+    "misc/word_clips/teach_weekend_01.mp4": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 47641,
+      "other": 0
+    },
+    "course/american_ipa_20/01": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 576,
+      "other": 0
+    },
+    "course/american_ipa_20/02": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 855,
+      "other": 0
+    },
+    "course/american_ipa_20/06": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 894,
+      "other": 0
+    },
+    "course/american_ipa_20/11": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1303,
+      "other": 0
+    },
+    "course/american_ipa_20/13": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 916,
+      "other": 0
+    },
+    "course/american_ipa_20/14": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 641,
+      "other": 0
+    },
+    "course/american_ipa_20/19": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 955,
+      "other": 0
+    },
+    "course/british_ipa_bbc/02": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 6229,
+      "other": 0
+    },
+    "course/british_ipa_bbc/03": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2180,
+      "other": 0
+    },
+    "course/british_ipa_bbc/04": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2240,
+      "other": 0
+    },
+    "course/british_ipa_bbc/05": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 988,
+      "other": 0
+    },
+    "course/british_ipa_bbc/06": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1357,
+      "other": 0
+    },
+    "course/british_ipa_bbc/07": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2706,
+      "other": 0
+    },
+    "course/british_ipa_bbc/09": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1032,
+      "other": 0
+    },
+    "course/british_ipa_bbc/10": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 900,
+      "other": 0
+    },
+    "course/british_ipa_bbc/11": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 6355,
+      "other": 0
+    },
+    "course/british_ipa_bbc/13": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2415,
+      "other": 0
+    },
+    "course/british_ipa_bbc/14": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 958,
+      "other": 0
+    },
+    "course/british_ipa_bbc/15": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1840,
+      "other": 0
+    },
+    "course/british_ipa_bbc/16": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1953,
+      "other": 0
+    },
+    "course/british_ipa_bbc/18": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1544,
+      "other": 0
+    },
+    "course/british_ipa_bbc/19": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4359,
+      "other": 0
+    },
+    "course/british_ipa_bbc/20": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3990,
+      "other": 0
+    },
+    "course/british_ipa_bbc/21": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 5094,
+      "other": 0
+    },
+    "course/british_ipa_bbc/22": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2828,
+      "other": 0
+    },
+    "course/british_ipa_bbc/23": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2964,
+      "other": 0
+    },
+    "course/british_ipa_bbc/25": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2282,
+      "other": 0
+    },
+    "course/british_ipa_bbc/26": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2532,
+      "other": 0
+    },
+    "course/british_ipa_bbc/27": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1776,
+      "other": 0
+    },
+    "course/british_ipa_bbc/28": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3678,
+      "other": 0
+    },
+    "course/british_ipa_bbc/29": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4214,
+      "other": 0
+    },
+    "course/british_ipa_bbc/30": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2082,
+      "other": 0
+    },
+    "course/british_ipa_bbc/31": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2591,
+      "other": 0
+    },
+    "course/british_ipa_bbc/33": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1398,
+      "other": 0
+    },
+    "course/british_ipa_bbc/34": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1579,
+      "other": 0
+    },
+    "course/british_ipa_bbc/35": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1833,
+      "other": 0
+    },
+    "course/british_ipa_bbc/36": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1803,
+      "other": 0
+    },
+    "course/british_ipa_bbc/37": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3222,
+      "other": 0
+    },
+    "course/british_ipa_bbc/38": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1149,
+      "other": 0
+    },
+    "course/british_ipa_bbc/40": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2163,
+      "other": 0
+    },
+    "course/british_ipa_bbc/41": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3608,
+      "other": 0
+    },
+    "course/british_ipa_bbc/42": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1884,
+      "other": 0
+    },
+    "course/british_ipa_bbc/43": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3575,
+      "other": 0
+    },
+    "course/british_ipa_bbc/44": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 6801,
+      "other": 0
+    },
+    "course/british_ipa_bbc/45": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2189,
+      "other": 0
+    },
+    "course/british_ipa_bbc/46": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1428,
+      "other": 0
+    },
+    "course/desperate-housewives/hl": {
+      "mp4": 3,
+      "en_srt": 3,
+      "zh_srt": 3,
+      "other_srt": 0,
+      "bytes": 100493227,
+      "other": 0
+    },
+    "course/minecraft-easy-english/01": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 849758247,
+      "other": 0
+    },
+    "course/minecraft-easy-english/03": {
+      "mp4": 1,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 471108265,
+      "other": 0
+    },
+    "course/oral_core_9000/01": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 32018,
+      "other": 0
+    },
+    "course/oral_core_9000/02": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 33277,
+      "other": 0
+    },
+    "course/oral_core_9000/03": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 43095,
+      "other": 0
+    },
+    "course/oral_core_9000/04": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 41189,
+      "other": 0
+    },
+    "course/oral_core_9000/05": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 32491,
+      "other": 0
+    },
+    "course/oral_core_9000/06": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 33406,
+      "other": 0
+    },
+    "course/oral_core_9000/07": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 38499,
+      "other": 0
+    },
+    "course/oral_core_9000/08": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 23306,
+      "other": 0
+    },
+    "course/oral_core_9000/09": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 36482,
+      "other": 0
+    },
+    "course/oral_core_9000/10": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 32766,
+      "other": 0
+    },
+    "course/oral_core_9000/100": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 9606,
+      "other": 0
+    },
+    "course/oral_core_9000/101": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14175,
+      "other": 0
+    },
+    "course/oral_core_9000/102": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 12727,
+      "other": 0
+    },
+    "course/oral_core_9000/103": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 12497,
+      "other": 0
+    },
+    "course/oral_core_9000/104": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10554,
+      "other": 0
+    },
+    "course/oral_core_9000/105": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11616,
+      "other": 0
+    },
+    "course/oral_core_9000/106": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8388,
+      "other": 0
+    },
+    "course/oral_core_9000/107": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13693,
+      "other": 0
+    },
+    "course/oral_core_9000/108": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14302,
+      "other": 0
+    },
+    "course/oral_core_9000/109": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 15441,
+      "other": 0
+    },
+    "course/oral_core_9000/11": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 38327,
+      "other": 0
+    },
+    "course/oral_core_9000/110": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10805,
+      "other": 0
+    },
+    "course/oral_core_9000/111": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10328,
+      "other": 0
+    },
+    "course/oral_core_9000/112": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 17319,
+      "other": 0
+    },
+    "course/oral_core_9000/113": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14536,
+      "other": 0
+    },
+    "course/oral_core_9000/114": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 17602,
+      "other": 0
+    },
+    "course/oral_core_9000/115": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 16791,
+      "other": 0
+    },
+    "course/oral_core_9000/116": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 7940,
+      "other": 0
+    },
+    "course/oral_core_9000/117": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 18934,
+      "other": 0
+    },
+    "course/oral_core_9000/118": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13545,
+      "other": 0
+    },
+    "course/oral_core_9000/119": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10615,
+      "other": 0
+    },
+    "course/oral_core_9000/12": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 34764,
+      "other": 0
+    },
+    "course/oral_core_9000/120": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 19227,
+      "other": 0
+    },
+    "course/oral_core_9000/121": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 15174,
+      "other": 0
+    },
+    "course/oral_core_9000/122": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14282,
+      "other": 0
+    },
+    "course/oral_core_9000/123": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 6374,
+      "other": 0
+    },
+    "course/oral_core_9000/124": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8129,
+      "other": 0
+    },
+    "course/oral_core_9000/125": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11108,
+      "other": 0
+    },
+    "course/oral_core_9000/126": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11111,
+      "other": 0
+    },
+    "course/oral_core_9000/127": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 12923,
+      "other": 0
+    },
+    "course/oral_core_9000/128": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 9120,
+      "other": 0
+    },
+    "course/oral_core_9000/129": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10772,
+      "other": 0
+    },
+    "course/oral_core_9000/13": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 36960,
+      "other": 0
+    },
+    "course/oral_core_9000/130": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 21989,
+      "other": 0
+    },
+    "course/oral_core_9000/131": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 15945,
+      "other": 0
+    },
+    "course/oral_core_9000/132": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13602,
+      "other": 0
+    },
+    "course/oral_core_9000/133": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14249,
+      "other": 0
+    },
+    "course/oral_core_9000/134": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8791,
+      "other": 0
+    },
+    "course/oral_core_9000/135": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 9738,
+      "other": 0
+    },
+    "course/oral_core_9000/136": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13614,
+      "other": 0
+    },
+    "course/oral_core_9000/137": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14618,
+      "other": 0
+    },
+    "course/oral_core_9000/138": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 9019,
+      "other": 0
+    },
+    "course/oral_core_9000/139": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8321,
+      "other": 0
+    },
+    "course/oral_core_9000/14": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 35311,
+      "other": 0
+    },
+    "course/oral_core_9000/140": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14141,
+      "other": 0
+    },
+    "course/oral_core_9000/141": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11768,
+      "other": 0
+    },
+    "course/oral_core_9000/142": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 15169,
+      "other": 0
+    },
+    "course/oral_core_9000/143": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 16173,
+      "other": 0
+    },
+    "course/oral_core_9000/144": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10674,
+      "other": 0
+    },
+    "course/oral_core_9000/145": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13127,
+      "other": 0
+    },
+    "course/oral_core_9000/146": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 17553,
+      "other": 0
+    },
+    "course/oral_core_9000/147": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11695,
+      "other": 0
+    },
+    "course/oral_core_9000/148": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14106,
+      "other": 0
+    },
+    "course/oral_core_9000/149": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13209,
+      "other": 0
+    },
+    "course/oral_core_9000/15": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28173,
+      "other": 0
+    },
+    "course/oral_core_9000/150": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 21328,
+      "other": 0
+    },
+    "course/oral_core_9000/151": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 16289,
+      "other": 0
+    },
+    "course/oral_core_9000/16": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 33417,
+      "other": 0
+    },
+    "course/oral_core_9000/17": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 62788,
+      "other": 0
+    },
+    "course/oral_core_9000/18": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 34293,
+      "other": 0
+    },
+    "course/oral_core_9000/19": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 50113,
+      "other": 0
+    },
+    "course/oral_core_9000/20": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 45745,
+      "other": 0
+    },
+    "course/oral_core_9000/21": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 40211,
+      "other": 0
+    },
+    "course/oral_core_9000/22": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27770,
+      "other": 0
+    },
+    "course/oral_core_9000/23": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 36862,
+      "other": 0
+    },
+    "course/oral_core_9000/24": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 32444,
+      "other": 0
+    },
+    "course/oral_core_9000/25": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 23748,
+      "other": 0
+    },
+    "course/oral_core_9000/26": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27439,
+      "other": 0
+    },
+    "course/oral_core_9000/27": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27439,
+      "other": 0
+    },
+    "course/oral_core_9000/28": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27182,
+      "other": 0
+    },
+    "course/oral_core_9000/29": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 25000,
+      "other": 0
+    },
+    "course/oral_core_9000/30": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22449,
+      "other": 0
+    },
+    "course/oral_core_9000/31": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22171,
+      "other": 0
+    },
+    "course/oral_core_9000/32": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 34159,
+      "other": 0
+    },
+    "course/oral_core_9000/33": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 32765,
+      "other": 0
+    },
+    "course/oral_core_9000/34": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27458,
+      "other": 0
+    },
+    "course/oral_core_9000/35": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28415,
+      "other": 0
+    },
+    "course/oral_core_9000/36": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 33553,
+      "other": 0
+    },
+    "course/oral_core_9000/37": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 31389,
+      "other": 0
+    },
+    "course/oral_core_9000/38": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 34305,
+      "other": 0
+    },
+    "course/oral_core_9000/39": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 30192,
+      "other": 0
+    },
+    "course/oral_core_9000/40": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 42517,
+      "other": 0
+    },
+    "course/oral_core_9000/41": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 29679,
+      "other": 0
+    },
+    "course/oral_core_9000/42": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 33540,
+      "other": 0
+    },
+    "course/oral_core_9000/43": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 35255,
+      "other": 0
+    },
+    "course/oral_core_9000/44": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28349,
+      "other": 0
+    },
+    "course/oral_core_9000/45": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28001,
+      "other": 0
+    },
+    "course/oral_core_9000/46": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 25539,
+      "other": 0
+    },
+    "course/oral_core_9000/47": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22224,
+      "other": 0
+    },
+    "course/oral_core_9000/48": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22189,
+      "other": 0
+    },
+    "course/oral_core_9000/49": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 35065,
+      "other": 0
+    },
+    "course/oral_core_9000/50": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 20551,
+      "other": 0
+    },
+    "course/oral_core_9000/51": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 27599,
+      "other": 0
+    },
+    "course/oral_core_9000/52": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 23665,
+      "other": 0
+    },
+    "course/oral_core_9000/53": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22251,
+      "other": 0
+    },
+    "course/oral_core_9000/54": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 24955,
+      "other": 0
+    },
+    "course/oral_core_9000/55": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 31124,
+      "other": 0
+    },
+    "course/oral_core_9000/56": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 22423,
+      "other": 0
+    },
+    "course/oral_core_9000/57": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 34784,
+      "other": 0
+    },
+    "course/oral_core_9000/58": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 19470,
+      "other": 0
+    },
+    "course/oral_core_9000/59": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 31549,
+      "other": 0
+    },
+    "course/oral_core_9000/60": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28253,
+      "other": 0
+    },
+    "course/oral_core_9000/61": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 28584,
+      "other": 0
+    },
+    "course/oral_core_9000/62": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 24947,
+      "other": 0
+    },
+    "course/oral_core_9000/63": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 23436,
+      "other": 0
+    },
+    "course/oral_core_9000/64": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 36986,
+      "other": 0
+    },
+    "course/oral_core_9000/65": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 30550,
+      "other": 0
+    },
+    "course/oral_core_9000/66": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 29340,
+      "other": 0
+    },
+    "course/oral_core_9000/67": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14245,
+      "other": 0
+    },
+    "course/oral_core_9000/68": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11461,
+      "other": 0
+    },
+    "course/oral_core_9000/69": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 7940,
+      "other": 0
+    },
+    "course/oral_core_9000/70": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4909,
+      "other": 0
+    },
+    "course/oral_core_9000/71": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 16872,
+      "other": 0
+    },
+    "course/oral_core_9000/72": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14399,
+      "other": 0
+    },
+    "course/oral_core_9000/73": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8761,
+      "other": 0
+    },
+    "course/oral_core_9000/74": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 7448,
+      "other": 0
+    },
+    "course/oral_core_9000/75": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11885,
+      "other": 0
+    },
+    "course/oral_core_9000/76": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13426,
+      "other": 0
+    },
+    "course/oral_core_9000/77": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 7336,
+      "other": 0
+    },
+    "course/oral_core_9000/78": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14298,
+      "other": 0
+    },
+    "course/oral_core_9000/79": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13432,
+      "other": 0
+    },
+    "course/oral_core_9000/80": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14683,
+      "other": 0
+    },
+    "course/oral_core_9000/81": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8015,
+      "other": 0
+    },
+    "course/oral_core_9000/82": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8971,
+      "other": 0
+    },
+    "course/oral_core_9000/83": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13153,
+      "other": 0
+    },
+    "course/oral_core_9000/84": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8201,
+      "other": 0
+    },
+    "course/oral_core_9000/85": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 16747,
+      "other": 0
+    },
+    "course/oral_core_9000/86": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8399,
+      "other": 0
+    },
+    "course/oral_core_9000/87": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 7941,
+      "other": 0
+    },
+    "course/oral_core_9000/88": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 10535,
+      "other": 0
+    },
+    "course/oral_core_9000/89": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 12593,
+      "other": 0
+    },
+    "course/oral_core_9000/90": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 12805,
+      "other": 0
+    },
+    "course/oral_core_9000/91": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 9497,
+      "other": 0
+    },
+    "course/oral_core_9000/92": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 8025,
+      "other": 0
+    },
+    "course/oral_core_9000/93": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14606,
+      "other": 0
+    },
+    "course/oral_core_9000/94": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14306,
+      "other": 0
+    },
+    "course/oral_core_9000/95": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 14229,
+      "other": 0
+    },
+    "course/oral_core_9000/96": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 15585,
+      "other": 0
+    },
+    "course/oral_core_9000/97": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 13229,
+      "other": 0
+    },
+    "course/oral_core_9000/98": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 20456,
+      "other": 0
+    },
+    "course/oral_core_9000/99": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 11384,
+      "other": 0
+    },
+    "course/phonics_nessy/01": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2226,
+      "other": 0
+    },
+    "course/phonics_nessy/02": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 944,
+      "other": 0
+    },
+    "course/phonics_nessy/03": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3299,
+      "other": 0
+    },
+    "course/phonics_nessy/04": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1875,
+      "other": 0
+    },
+    "course/phonics_nessy/09": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3472,
+      "other": 0
+    },
+    "course/phonics_nessy/10": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4651,
+      "other": 0
+    },
+    "course/phonics_nessy/11": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4444,
+      "other": 0
+    },
+    "course/phonics_nessy/12": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3757,
+      "other": 0
+    },
+    "course/phonics_nessy/13": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4552,
+      "other": 0
+    },
+    "course/phonics_nessy/14": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1850,
+      "other": 0
+    },
+    "course/phonics_nessy/15": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2065,
+      "other": 0
+    },
+    "course/phonics_nessy/16": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 927,
+      "other": 0
+    },
+    "course/phonics_nessy/17": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1356,
+      "other": 0
+    },
+    "course/phonics_nessy/18": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2322,
+      "other": 0
+    },
+    "course/phonics_nessy/19": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1698,
+      "other": 0
+    },
+    "course/phonics_nessy/20": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3272,
+      "other": 0
+    },
+    "course/phonics_nessy/21": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3128,
+      "other": 0
+    },
+    "course/phonics_nessy/22": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2575,
+      "other": 0
+    },
+    "course/phonics_nessy/23": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2318,
+      "other": 0
+    },
+    "course/phonics_nessy/24": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1128,
+      "other": 0
+    },
+    "course/phonics_nessy/28": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1621,
+      "other": 0
+    },
+    "course/phonics_nessy/29": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3612,
+      "other": 0
+    },
+    "course/phonics_nessy/30": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4612,
+      "other": 0
+    },
+    "course/phonics_nessy/31": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2348,
+      "other": 0
+    },
+    "course/phonics_nessy/32": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1796,
+      "other": 0
+    },
+    "course/phonics_nessy/33": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1878,
+      "other": 0
+    },
+    "course/phonics_nessy/34": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2095,
+      "other": 0
+    },
+    "course/phonics_nessy/35": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2609,
+      "other": 0
+    },
+    "course/phonics_nessy/36": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1942,
+      "other": 0
+    },
+    "course/phonics_nessy/37": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2131,
+      "other": 0
+    },
+    "course/phonics_nessy/39": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1518,
+      "other": 0
+    },
+    "course/phonics_nessy/40": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3599,
+      "other": 0
+    },
+    "course/phonics_nessy/41": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3262,
+      "other": 0
+    },
+    "course/phonics_nessy/42": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1143,
+      "other": 0
+    },
+    "course/phonics_nessy/43": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3140,
+      "other": 0
+    },
+    "course/phonics_nessy/44": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2981,
+      "other": 0
+    },
+    "course/phonics_nessy/45": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2004,
+      "other": 0
+    },
+    "course/phonics_nessy/46": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 4114,
+      "other": 0
+    },
+    "course/phonics_nessy/47": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2095,
+      "other": 0
+    },
+    "course/phonics_nessy/48": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1417,
+      "other": 0
+    },
+    "course/phonics_nessy/49": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1816,
+      "other": 0
+    },
+    "course/phonics_nessy/50": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 754,
+      "other": 0
+    },
+    "course/phonics_nessy/51": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1286,
+      "other": 0
+    },
+    "course/phonics_nessy/52": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 690,
+      "other": 0
+    },
+    "course/phonics_nessy/53": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1637,
+      "other": 0
+    },
+    "course/phonics_nessy/54": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2596,
+      "other": 0
+    },
+    "course/phonics_nessy/55": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1266,
+      "other": 0
+    },
+    "course/phonics_nessy/56": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1618,
+      "other": 0
+    },
+    "course/phonics_nessy/57": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1730,
+      "other": 0
+    },
+    "course/phonics_nessy/58": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1503,
+      "other": 0
+    },
+    "course/phonics_nessy/59": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2914,
+      "other": 0
+    },
+    "course/phonics_nessy/60": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1308,
+      "other": 0
+    },
+    "course/phonics_nessy/61": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1777,
+      "other": 0
+    },
+    "course/phonics_nessy/62": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2378,
+      "other": 0
+    },
+    "course/phonics_nessy/63": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 3144,
+      "other": 0
+    },
+    "course/phonics_nessy/64": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2737,
+      "other": 0
+    },
+    "course/phonics_nessy/65": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2729,
+      "other": 0
+    },
+    "course/phonics_nessy/66": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1955,
+      "other": 0
+    },
+    "course/phonics_nessy/67": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1132,
+      "other": 0
+    },
+    "course/phonics_nessy/68": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 2393,
+      "other": 0
+    },
+    "course/phonics_nessy/69": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1733,
+      "other": 0
+    },
+    "course/phonics_nessy/71": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1388,
+      "other": 0
+    },
+    "course/phonics_nessy/72": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 963,
+      "other": 0
+    },
+    "course/phonics_nessy/73": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1218,
+      "other": 0
+    },
+    "course/phonics_nessy/74": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1860,
+      "other": 0
+    },
+    "course/phonics_nessy/75": {
+      "mp4": 0,
+      "en_srt": 1,
+      "zh_srt": 1,
+      "other_srt": 0,
+      "bytes": 1177,
+      "other": 0
+    },
+    "reading/see_talk": {
+      "mp4": 100,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 1769853158,
+      "other": 200
+    },
+    "reading/walk": {
+      "mp4": 6,
+      "en_srt": 0,
+      "zh_srt": 0,
+      "other_srt": 0,
+      "bytes": 3978278200,
+      "other": 50
+    }
+  },
+  "channels_summary": {
+    "bob": {
+      "mp4": 30,
+      "en": 31,
+      "zh": 0,
+      "mp4_plus_en": 30,
+      "mb": 2413.7
+    },
+    "volka": {
+      "mp4": 23,
+      "en": 23,
+      "zh": 0,
+      "mp4_plus_en": 23,
+      "mb": 3580.0
+    }
+  },
+  "channel_items": {
+    "bob": [
+      {
+        "youtube_id": "-IL7nMICkbE",
+        "video_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 103582860
+      },
+      {
+        "youtube_id": "0DSc4v57rb0",
+        "video_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 45251989
+      },
+      {
+        "youtube_id": "0fSCTS6gftw",
+        "video_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 71248184
+      },
+      {
+        "youtube_id": "1RdAAzJ2Oa4",
+        "video_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 49923001
+      },
+      {
+        "youtube_id": "5G1s3rvzuYA",
+        "video_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 144232314
+      },
+      {
+        "youtube_id": "7fUk5bVvjCk",
+        "video_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 78883010
+      },
+      {
+        "youtube_id": "93gOOsREkLQ",
+        "video_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 65995038
+      },
+      {
+        "youtube_id": "E9BjdlSaU10",
+        "video_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 33160921
+      },
+      {
+        "youtube_id": "EVu1pi2LE50",
+        "video_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 87277405
+      },
+      {
+        "youtube_id": "K1s2lv4cpw0",
+        "video_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 52843553
+      },
+      {
+        "youtube_id": "L1hN5VdAT2w",
+        "video_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 122269190
+      },
+      {
+        "youtube_id": "LhIpEV5Y7fM",
+        "video_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 34365852
+      },
+      {
+        "youtube_id": "LijxpZx9sko",
+        "video_rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/LijxpZx9sko.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 84586978
+      },
+      {
+        "youtube_id": "MJ0afD3qFHc",
+        "video_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 55241215
+      },
+      {
+        "youtube_id": "NkRrQSN1kj4",
+        "video_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 124861347
+      },
+      {
+        "youtube_id": "OUAO0mJvdhY",
+        "video_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 42371483
+      },
+      {
+        "youtube_id": "RQAWAS-c7xw",
+        "video_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 138744910
+      },
+      {
+        "youtube_id": "TS7RqMBKic8",
+        "video_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 69534263
+      },
+      {
+        "youtube_id": "Tn0iwIqmsQc",
+        "video_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 101851895
+      },
+      {
+        "youtube_id": "ZGcBNibwSrY",
+        "video_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 49333262
+      },
+      {
+        "youtube_id": "a2jG1tYUnvk",
+        "video_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 36020408
+      },
+      {
+        "youtube_id": "bDp9Gowq3io",
+        "video_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 120996029
+      },
+      {
+        "youtube_id": "bGFL5XDoV_0",
+        "video_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 33971233
+      },
+      {
+        "youtube_id": "cUpph2l32tg",
+        "video_rel": "misc/word_clips/samples/bob/cUpph2l32tg.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/cUpph2l32tg.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 136140156
+      },
+      {
+        "youtube_id": "e7wYNIqzdMY",
+        "video_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 37654219
+      },
+      {
+        "youtube_id": "ej91qaI2w6A",
+        "video_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 47890186
+      },
+      {
+        "youtube_id": "gutKBwuG2bw",
+        "video_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 80923642
+      },
+      {
+        "youtube_id": "jgk6Tkvc8rw",
+        "video_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 177256351
+      },
+      {
+        "youtube_id": "wwAfHE4DUiI",
+        "video_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 110530148
+      },
+      {
+        "youtube_id": "yU69U4mzIec",
+        "video_rel": "misc/word_clips/samples/bob/yU69U4mzIec.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/bob/yU69U4mzIec.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 193970225
+      }
+    ],
+    "volka": [
+      {
+        "youtube_id": "0mvcPhHRzU4",
+        "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 143462776
+      },
+      {
+        "youtube_id": "3F1oQQhtqJ8",
+        "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 105606278
+      },
+      {
+        "youtube_id": "3ZFzbhjvmwA",
+        "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 145224674
+      },
+      {
+        "youtube_id": "52PPAI1BNS0",
+        "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 109980940
+      },
+      {
+        "youtube_id": "6I4VAwCwp9Y",
+        "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 95653681
+      },
+      {
+        "youtube_id": "7hG6fvlJoAg",
+        "video_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 340690846
+      },
+      {
+        "youtube_id": "8fFqTwJq3f4",
+        "video_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 258423729
+      },
+      {
+        "youtube_id": "ErP_AKE3riY",
+        "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 46366874
+      },
+      {
+        "youtube_id": "H5qcIEH1iVs",
+        "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 210285773
+      },
+      {
+        "youtube_id": "LTVk3yUb5Mg",
+        "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 124042057
+      },
+      {
+        "youtube_id": "RAlM77xHvgs",
+        "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 36473110
+      },
+      {
+        "youtube_id": "SFzVkofz5sk",
+        "video_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 255532808
+      },
+      {
+        "youtube_id": "Sx4OG2S5A4Y",
+        "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 195893287
+      },
+      {
+        "youtube_id": "VvsdY-Ipbjs",
+        "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 178012647
+      },
+      {
+        "youtube_id": "XK6c8s2ATpM",
+        "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 183522137
+      },
+      {
+        "youtube_id": "XrKJaFygiYs",
+        "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 163565899
+      },
+      {
+        "youtube_id": "b9OVPcW1gfY",
+        "video_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 47697581
+      },
+      {
+        "youtube_id": "d87Q17LTUis",
+        "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/d87Q17LTUis.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 206274921
+      },
+      {
+        "youtube_id": "lxoMNDsktlY",
+        "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 156848040
+      },
+      {
+        "youtube_id": "mgfBmnD04Q8",
+        "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 126406280
+      },
+      {
+        "youtube_id": "r_boen7zCMg",
+        "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/r_boen7zCMg.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 216254422
+      },
+      {
+        "youtube_id": "xLiBdvd_Vzc",
+        "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 166514743
+      },
+      {
+        "youtube_id": "zZyYCNKI--8",
+        "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
+        "subtitle_en_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.en.srt",
+        "subtitle_zh_rel": null,
+        "has_en_srt": true,
+        "has_zh_srt": false,
+        "size_bytes": 241190669
+      }
+    ]
+  },
+  "video_files": [
+    {
+      "rel": "course/desperate-housewives/hl/dh-s01e01-funeral/video.mp4",
+      "size": 40133635
+    },
+    {
+      "rel": "course/desperate-housewives/hl/dh-s01e01-pilot-intro/video.mp4",
+      "size": 30482470
+    },
+    {
+      "rel": "course/desperate-housewives/hl/dh-s01e03-dinner-party/video.mp4",
+      "size": 29850215
+    },
+    {
+      "rel": "course/minecraft-easy-english/01/video.mp4",
+      "size": 849758247
+    },
+    {
+      "rel": "course/minecraft-easy-english/03/video.mp4",
+      "size": 471108265
+    },
+    {
+      "rel": "reading/see_talk/001/video.mp4",
+      "size": 10512972
+    },
+    {
+      "rel": "reading/see_talk/002/video.mp4",
+      "size": 20836994
+    },
+    {
+      "rel": "reading/see_talk/003/video.mp4",
+      "size": 5018459
+    },
+    {
+      "rel": "reading/see_talk/004/video.mp4",
+      "size": 7457534
+    },
+    {
+      "rel": "reading/see_talk/005/video.mp4",
+      "size": 6670919
+    },
+    {
+      "rel": "reading/see_talk/006/video.mp4",
+      "size": 10164912
+    },
+    {
+      "rel": "reading/see_talk/007/video.mp4",
+      "size": 8721891
+    },
+    {
+      "rel": "reading/see_talk/008/video.mp4",
+      "size": 16676820
+    },
+    {
+      "rel": "reading/see_talk/009/video.mp4",
+      "size": 16466855
+    },
+    {
+      "rel": "reading/see_talk/010/video.mp4",
+      "size": 11381040
+    },
+    {
+      "rel": "reading/see_talk/011/video.mp4",
+      "size": 10458079
+    },
+    {
+      "rel": "reading/see_talk/012/video.mp4",
+      "size": 15070788
+    },
+    {
+      "rel": "reading/see_talk/013/video.mp4",
+      "size": 13897094
+    },
+    {
+      "rel": "reading/see_talk/014/video.mp4",
+      "size": 12941237
+    },
+    {
+      "rel": "reading/see_talk/015/video.mp4",
+      "size": 12054512
+    },
+    {
+      "rel": "reading/see_talk/016/video.mp4",
+      "size": 20781140
+    },
+    {
+      "rel": "reading/see_talk/017/video.mp4",
+      "size": 16415395
+    },
+    {
+      "rel": "reading/see_talk/018/video.mp4",
+      "size": 13128153
+    },
+    {
+      "rel": "reading/see_talk/019/video.mp4",
+      "size": 15565736
+    },
+    {
+      "rel": "reading/see_talk/020/video.mp4",
+      "size": 13176894
+    },
+    {
+      "rel": "reading/see_talk/021/video.mp4",
+      "size": 19543391
+    },
+    {
+      "rel": "reading/see_talk/022/video.mp4",
+      "size": 16108439
+    },
+    {
+      "rel": "reading/see_talk/023/video.mp4",
+      "size": 11503494
+    },
+    {
+      "rel": "reading/see_talk/024/video.mp4",
+      "size": 9835974
+    },
+    {
+      "rel": "reading/see_talk/025/video.mp4",
+      "size": 13398469
+    },
+    {
+      "rel": "reading/see_talk/026/video.mp4",
+      "size": 9329995
+    },
+    {
+      "rel": "reading/see_talk/027/video.mp4",
+      "size": 13705918
+    },
+    {
+      "rel": "reading/see_talk/028/video.mp4",
+      "size": 12473846
+    },
+    {
+      "rel": "reading/see_talk/029/video.mp4",
+      "size": 13645632
+    },
+    {
+      "rel": "reading/see_talk/030/video.mp4",
+      "size": 14533947
+    },
+    {
+      "rel": "reading/see_talk/031/video.mp4",
+      "size": 17680589
+    },
+    {
+      "rel": "reading/see_talk/032/video.mp4",
+      "size": 12757578
+    },
+    {
+      "rel": "reading/see_talk/033/video.mp4",
+      "size": 20178198
+    },
+    {
+      "rel": "reading/see_talk/034/video.mp4",
+      "size": 14730608
+    },
+    {
+      "rel": "reading/see_talk/035/video.mp4",
+      "size": 12802874
+    },
+    {
+      "rel": "reading/see_talk/036/video.mp4",
+      "size": 11866402
+    },
+    {
+      "rel": "reading/see_talk/037/video.mp4",
+      "size": 16963028
+    },
+    {
+      "rel": "reading/see_talk/038/video.mp4",
+      "size": 16066907
+    },
+    {
+      "rel": "reading/see_talk/039/video.mp4",
+      "size": 13482566
+    },
+    {
+      "rel": "reading/see_talk/040/video.mp4",
+      "size": 12991354
+    },
+    {
+      "rel": "reading/see_talk/041/video.mp4",
+      "size": 14822499
+    },
+    {
+      "rel": "reading/see_talk/042/video.mp4",
+      "size": 14316261
+    },
+    {
+      "rel": "reading/see_talk/043/video.mp4",
+      "size": 26388124
+    },
+    {
+      "rel": "reading/see_talk/044/video.mp4",
+      "size": 15608616
+    },
+    {
+      "rel": "reading/see_talk/045/video.mp4",
+      "size": 12045926
+    },
+    {
+      "rel": "reading/see_talk/046/video.mp4",
+      "size": 16588448
+    },
+    {
+      "rel": "reading/see_talk/047/video.mp4",
+      "size": 15388178
+    },
+    {
+      "rel": "reading/see_talk/048/video.mp4",
+      "size": 13905935
+    },
+    {
+      "rel": "reading/see_talk/049/video.mp4",
+      "size": 18538857
+    },
+    {
+      "rel": "reading/see_talk/050/video.mp4",
+      "size": 19361178
+    },
+    {
+      "rel": "reading/see_talk/051/video.mp4",
+      "size": 10894935
+    },
+    {
+      "rel": "reading/see_talk/052/video.mp4",
+      "size": 13599037
+    },
+    {
+      "rel": "reading/see_talk/053/video.mp4",
+      "size": 14441103
+    },
+    {
+      "rel": "reading/see_talk/054/video.mp4",
+      "size": 23236413
+    },
+    {
+      "rel": "reading/see_talk/055/video.mp4",
+      "size": 16642302
+    },
+    {
+      "rel": "reading/see_talk/056/video.mp4",
+      "size": 15188314
+    },
+    {
+      "rel": "reading/see_talk/057/video.mp4",
+      "size": 13639123
+    },
+    {
+      "rel": "reading/see_talk/058/video.mp4",
+      "size": 19911841
+    },
+    {
+      "rel": "reading/see_talk/059/video.mp4",
+      "size": 14507499
+    },
+    {
+      "rel": "reading/see_talk/060/video.mp4",
+      "size": 18260096
+    },
+    {
+      "rel": "reading/see_talk/061/video.mp4",
+      "size": 13496216
+    },
+    {
+      "rel": "reading/see_talk/062/video.mp4",
+      "size": 13952716
+    },
+    {
+      "rel": "reading/see_talk/063/video.mp4",
+      "size": 22065948
+    },
+    {
+      "rel": "reading/see_talk/064/video.mp4",
+      "size": 17000236
+    },
+    {
+      "rel": "reading/see_talk/065/video.mp4",
+      "size": 14841077
+    },
+    {
+      "rel": "reading/see_talk/066/video.mp4",
+      "size": 13536962
+    },
+    {
+      "rel": "reading/see_talk/067/video.mp4",
+      "size": 14173450
+    },
+    {
+      "rel": "reading/see_talk/068/video.mp4",
+      "size": 17964384
+    },
+    {
+      "rel": "reading/see_talk/069/video.mp4",
+      "size": 15624470
+    },
+    {
+      "rel": "reading/see_talk/070/video.mp4",
+      "size": 13558564
+    },
+    {
+      "rel": "reading/see_talk/071/video.mp4",
+      "size": 12404459
+    },
+    {
+      "rel": "reading/see_talk/072/video.mp4",
+      "size": 13670960
+    },
+    {
+      "rel": "reading/see_talk/073/video.mp4",
+      "size": 14386099
+    },
+    {
+      "rel": "reading/see_talk/074/video.mp4",
+      "size": 15493450
+    },
+    {
+      "rel": "reading/see_talk/075/video.mp4",
+      "size": 13186774
+    },
+    {
+      "rel": "reading/see_talk/076/video.mp4",
+      "size": 14218530
+    },
+    {
+      "rel": "reading/see_talk/077/video.mp4",
+      "size": 15540850
+    },
+    {
+      "rel": "reading/see_talk/078/video.mp4",
+      "size": 14442333
+    },
+    {
+      "rel": "reading/see_talk/079/video.mp4",
+      "size": 13973595
+    },
+    {
+      "rel": "reading/see_talk/080/video.mp4",
+      "size": 14914058
+    },
+    {
+      "rel": "reading/see_talk/081/video.mp4",
+      "size": 14207038
+    },
+    {
+      "rel": "reading/see_talk/082/video.mp4",
+      "size": 17017293
+    },
+    {
+      "rel": "reading/see_talk/083/video.mp4",
+      "size": 13409195
+    },
+    {
+      "rel": "reading/see_talk/084/video.mp4",
+      "size": 11181499
+    },
+    {
+      "rel": "reading/see_talk/085/video.mp4",
+      "size": 16688643
+    },
+    {
+      "rel": "reading/see_talk/086/video.mp4",
+      "size": 17246998
+    },
+    {
+      "rel": "reading/see_talk/087/video.mp4",
+      "size": 10266038
+    },
+    {
+      "rel": "reading/see_talk/088/video.mp4",
+      "size": 11945557
+    },
+    {
+      "rel": "reading/see_talk/089/video.mp4",
+      "size": 14001956
+    },
+    {
+      "rel": "reading/see_talk/090/video.mp4",
+      "size": 11321115
+    },
+    {
+      "rel": "reading/see_talk/091/video.mp4",
+      "size": 15175430
+    },
+    {
+      "rel": "reading/see_talk/092/video.mp4",
+      "size": 13405815
+    },
+    {
+      "rel": "reading/see_talk/093/video.mp4",
+      "size": 12854659
+    },
+    {
+      "rel": "reading/see_talk/094/video.mp4",
+      "size": 11426559
+    },
+    {
+      "rel": "reading/see_talk/095/video.mp4",
+      "size": 12874744
+    },
+    {
+      "rel": "reading/see_talk/096/video.mp4",
+      "size": 11735332
+    },
+    {
+      "rel": "reading/see_talk/097/video.mp4",
+      "size": 9896927
+    },
+    {
+      "rel": "reading/see_talk/098/video.mp4",
+      "size": 11962903
+    },
+    {
+      "rel": "reading/see_talk/099/video.mp4",
+      "size": 15708861
+    },
+    {
+      "rel": "reading/see_talk/100/video.mp4",
+      "size": 11821663
+    },
+    {
+      "rel": "reading/walk/video/S01E01.mp4",
+      "size": 521110232
+    },
+    {
+      "rel": "reading/walk/video/S01E02.mp4",
+      "size": 539762648
+    },
+    {
+      "rel": "reading/walk/video/S01E03.mp4",
+      "size": 531238956
+    },
+    {
+      "rel": "reading/walk/video/S01E04.mp4",
+      "size": 528192218
+    },
+    {
+      "rel": "reading/walk/video/S01E05.mp4",
+      "size": 542339152
+    },
+    {
+      "rel": "reading/walk/video/S01E06.mp4",
+      "size": 541779082
+    },
+    {
+      "rel": "misc/word_clips/mvp_sample.mp4",
+      "size": 21791
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
+      "size": 103582860
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/0DSc4v57rb0.mp4",
+      "size": 45251989
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
+      "size": 71248184
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.mp4",
+      "size": 49923001
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.mp4",
+      "size": 144232314
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
+      "size": 78883010
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
+      "size": 65995038
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/E9BjdlSaU10.mp4",
+      "size": 33160921
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
+      "size": 87277405
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
+      "size": 52843553
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
+      "size": 122269190
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.mp4",
+      "size": 34365852
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
+      "size": 84586978
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.mp4",
+      "size": 55241215
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
+      "size": 124861347
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.mp4",
+      "size": 42371483
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
+      "size": 138744910
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
+      "size": 69534263
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
+      "size": 101851895
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
+      "size": 49333262
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.mp4",
+      "size": 36020408
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/bDp9Gowq3io.mp4",
+      "size": 120996029
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.mp4",
+      "size": 33971233
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/cUpph2l32tg.mp4",
+      "size": 136140156
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.mp4",
+      "size": 37654219
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/ej91qaI2w6A.mp4",
+      "size": 47890186
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
+      "size": 80923642
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.mp4",
+      "size": 177256351
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
+      "size": 110530148
+    },
+    {
+      "rel": "misc/word_clips/samples/bob/yU69U4mzIec.mp4",
+      "size": 193970225
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
+      "size": 143462776
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
+      "size": 105606278
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
+      "size": 145224674
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
+      "size": 109980940
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
+      "size": 95653681
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.mp4",
+      "size": 340690846
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.mp4",
+      "size": 258423729
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
+      "size": 46366874
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
+      "size": 210285773
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
+      "size": 124042057
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
+      "size": 36473110
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/SFzVkofz5sk.mp4",
+      "size": 255532808
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
+      "size": 195893287
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
+      "size": 178012647
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
+      "size": 183522137
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
+      "size": 163565899
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.mp4",
+      "size": 47697581
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
+      "size": 206274921
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
+      "size": 156848040
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
+      "size": 126406280
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
+      "size": 216254422
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
+      "size": 166514743
+    },
+    {
+      "rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
+      "size": 241190669
+    },
+    {
+      "rel": "misc/word_clips/teach_apple_01.mp4",
+      "size": 47358
+    },
+    {
+      "rel": "misc/word_clips/teach_happy_01.mp4",
+      "size": 45068
+    },
+    {
+      "rel": "misc/word_clips/teach_ielts_01.mp4",
+      "size": 51018
+    },
+    {
+      "rel": "misc/word_clips/teach_pet_01.mp4",
+      "size": 44426
+    },
+    {
+      "rel": "misc/word_clips/teach_school_01.mp4",
+      "size": 43438
+    },
+    {
+      "rel": "misc/word_clips/teach_travel_01.mp4",
+      "size": 48795
+    },
+    {
+      "rel": "misc/word_clips/teach_weekend_01.mp4",
+      "size": 47641
+    }
+  ],
+  "srt_only_course_series": {
+    "course/american_ipa_20": {
+      "en_srt": 7,
+      "zh_srt": 7,
+      "other_srt": 0
+    },
+    "course/british_ipa_bbc": {
+      "en_srt": 39,
+      "zh_srt": 39,
+      "other_srt": 0
+    },
+    "course/oral_core_9000": {
+      "en_srt": 151,
+      "zh_srt": 151,
+      "other_srt": 0
+    },
+    "course/phonics_nessy": {
+      "en_srt": 66,
+      "zh_srt": 66,
+      "other_srt": 0
+    }
+  }
+}
