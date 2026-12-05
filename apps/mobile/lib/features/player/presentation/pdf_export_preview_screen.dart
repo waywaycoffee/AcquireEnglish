@@ -1,16 +1,22 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../import_course/data/bilibili_cover_refresh.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../domain/subtitle_vocab_freq.dart';
 import 'widgets/study_shell_tokens.dart';
+
+/// Official AcquireEnglish website (download / brand link in export preview).
+const String kAcquireEnglishOfficialSite = 'https://acquireenglish.app/';
 
 class PdfExportLine {
   const PdfExportLine({required this.english, required this.chinese});
@@ -19,7 +25,7 @@ class PdfExportLine {
   final String chinese;
 }
 
-/// 导出 PDF 预览 — AE rebrand of Xiaoying-style preview (ref-pdf-export-preview-approved).
+/// 导出 PDF 预览 — charcoal + coral；封面用视频封面图。
 class PdfExportPreviewScreen extends StatefulWidget {
   const PdfExportPreviewScreen({
     super.key,
@@ -55,6 +61,22 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
   bool _bilingual = true;
   double _fontScale = 1.0;
   bool _exporting = false;
+  late final TapGestureRecognizer _officialSiteTap;
+
+  @override
+  void initState() {
+    super.initState();
+    _officialSiteTap = TapGestureRecognizer()
+      ..onTap = () {
+        unawaited(_openOfficialSite());
+      };
+  }
+
+  @override
+  void dispose() {
+    _officialSiteTap.dispose();
+    super.dispose();
+  }
 
   List<PdfExportLine> get _lines {
     if (widget.lines.isNotEmpty) return widget.lines;
@@ -132,7 +154,12 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
       }
 
       draw('AcquireEnglish · 爱快英语台词本', titleFont, gap: 6);
-      draw('${widget.title} · ${widget.subtitleDate}', metaFont, gap: 14);
+      draw('${widget.title} · ${widget.subtitleDate}', metaFont, gap: 4);
+      draw(
+        '本台词脚本由爱快英语自动生成 · 下载爱快英语 $kAcquireEnglishOfficialSite',
+        metaFont,
+        gap: 14,
+      );
       for (int i = 0; i < _lines.length; i++) {
         final PdfExportLine line = _lines[i];
         draw('${i + 1}. ${line.english}', bodyEn, gap: _bilingual ? 2 : 10);
@@ -250,35 +277,42 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
     );
   }
 
+  Future<void> _openOfficialSite() async {
+    final Uri uri = Uri.parse(kAcquireEnglishOfficialSite);
+    final bool ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('无法打开官网，请稍后重试')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final StudyShellColors colors = StudyShellColors.of(context);
     final List<PdfExportLine> body = _lines;
     final String title = widget.title;
     final String subtitleDate = widget.subtitleDate;
+    final String heading = () {
+      final String date = subtitleDate.trim();
+      if (date.isEmpty) return title;
+      if (title.contains(date)) return title;
+      return '$title · $date';
+    }();
 
     return Scaffold(
       backgroundColor: colors.background,
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: FilledButton(
-            key: const ValueKey<String>('pdf-confirm-export'),
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.accent,
-              foregroundColor: colors.accentOn,
-              minimumSize: const Size.fromHeight(50),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            onPressed: _exporting ? null : _exportPdf,
-            child: Text(
-              _exporting ? '导出中…' : '确认导出 PDF',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-            ),
-          ),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const ValueKey<String>('pdf-adjust'),
+        onPressed: _openAdjust,
+        backgroundColor: colors.accent,
+        foregroundColor: colors.accentOn,
+        elevation: 2,
+        label: const Text(
+          'Adjust',
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
+        icon: const Icon(Icons.tune_rounded, size: 18),
       ),
       body: SafeArea(
         child: Column(
@@ -305,15 +339,15 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                       ),
                     ),
                   ),
-                  TextButton.icon(
-                    key: const ValueKey<String>('pdf-adjust'),
-                    onPressed: _openAdjust,
-                    icon: Icon(Icons.tune_rounded, color: colors.accent, size: 18),
-                    label: Text(
-                      '调整',
+                  TextButton(
+                    key: const ValueKey<String>('pdf-confirm-export'),
+                    onPressed: _exporting ? null : _exportPdf,
+                    child: Text(
+                      _exporting ? '导出中…' : '导出',
                       style: TextStyle(
                         color: colors.accent,
                         fontWeight: FontWeight.w800,
+                        fontSize: 16,
                       ),
                     ),
                   ),
@@ -322,7 +356,7 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
             ),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
                 children: <Widget>[
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
@@ -337,12 +371,7 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    () {
-                      final String date = subtitleDate.trim();
-                      if (date.isEmpty) return title;
-                      if (title.contains(date)) return title;
-                      return '$title · $date';
-                    }(),
+                    heading,
                     style: TextStyle(
                       color: colors.textPrimary,
                       fontSize: 18 * _fontScale,
@@ -351,12 +380,26 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    '本台词本由爱快英语自动生成 · AcquireEnglish',
-                    style: TextStyle(
-                      color: colors.textMuted,
-                      fontSize: 12,
-                      height: 1.35,
+                  Text.rich(
+                    TextSpan(
+                      style: TextStyle(
+                        color: colors.textMuted,
+                        fontSize: 12,
+                        height: 1.35,
+                      ),
+                      children: <InlineSpan>[
+                        const TextSpan(text: '本台词脚本由爱快英语自动生成 · '),
+                        TextSpan(
+                          text: '下载爱快英语',
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                            decoration: TextDecoration.underline,
+                            decorationColor: colors.accent,
+                          ),
+                          recognizer: _officialSiteTap,
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 18),
