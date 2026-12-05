@@ -109,6 +109,8 @@ def curated_bvids() -> list[str]:
             if not isinstance(video, dict):
                 continue
             raw = str(video.get("bvid") or "").strip()
+            if not raw.upper().startswith("BV"):
+                continue
             key = normalize_bvid(raw)
             if not key:
                 continue
@@ -275,17 +277,34 @@ async def build_recommended_payload(
         )
 
         videos_out: list[dict] = []
+        item_source = str(item.get("source") or "bilibili").strip() or "bilibili"
         for video in item.get("videos") or []:
             if not isinstance(video, dict):
                 continue
             raw_bvid = str(video.get("bvid") or "").strip()
-            key = normalize_bvid(raw_bvid)
-            if not key:
+            course_id = str(video.get("course_id") or "").strip() or None
+            is_public = item_source == "public_series" or (
+                course_id is not None and course_id.startswith("public-series-")
+            ) or raw_bvid.upper().startswith("ND:")
+            key = normalize_bvid(raw_bvid) if not is_public else ""
+            if not raw_bvid:
                 continue
-            pages = shared_map.get(key) or set()
+            if not is_public and not key:
+                continue
+            pages = shared_map.get(key) or set() if key else set()
             watch = str(
-                video.get("watch_url") or f"https://www.bilibili.com/video/{raw_bvid}"
+                video.get("watch_url")
+                or (
+                    f"acquire://public-series/{course_id.removeprefix('public-series-')}"
+                    if course_id
+                    else f"https://www.bilibili.com/video/{raw_bvid}"
+                )
             )
+            catalog_pages = video.get("shared_page_count")
+            try:
+                catalog_page_n = int(catalog_pages) if catalog_pages is not None else 0
+            except (TypeError, ValueError):
+                catalog_page_n = 0
             videos_out.append(
                 {
                     "bvid": raw_bvid,
@@ -293,15 +312,18 @@ async def build_recommended_payload(
                     "watch_url": watch,
                     "cover_url": video.get("cover_url"),
                     "duration_sec": video.get("duration_sec"),
-                    "has_shared_subs": bool(pages),
-                    "shared_page_count": len(pages),
+                    "has_shared_subs": bool(pages)
+                    or bool(video.get("has_shared_subs"))
+                    or is_public,
+                    "shared_page_count": len(pages) or catalog_page_n,
+                    "course_id": course_id,
                 }
             )
 
         out.append(
             {
                 "id": str(item.get("id") or mid or display),
-                "source": "bilibili",
+                "source": item_source,
                 "creator_id": mid,
                 "display_name": display,
                 "avatar_url": avatar,

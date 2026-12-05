@@ -3,12 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../../../utils/url_utils.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_plan_materials.dart';
+import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../sync/presentation/cloud_catalog_sync.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import '../data/bilibili_open_or_import.dart';
 import 'recommended_bilibili_provider.dart';
@@ -133,10 +138,21 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
     await ref.read(dailyFeedProvider.notifier).refresh(force: true);
   }
 
-  Future<void> _openOneEpisode(String watchUrl) async {
+  Future<void> _openOneEpisode(
+    String watchUrl, {
+    String? courseId,
+  }) async {
     if (_openingEpisode) return;
     _openingEpisode = true;
     try {
+      final String? publicCourseId = _publicSeriesCourseId(
+        watchUrl: watchUrl,
+        courseId: courseId,
+      );
+      if (publicCourseId != null) {
+        await _openPublicSeriesCourse(publicCourseId);
+        return;
+      }
       await openBilibiliLearningOrImport(
         context,
         ref,
@@ -147,6 +163,56 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
     } finally {
       _openingEpisode = false;
     }
+  }
+
+  String? _publicSeriesCourseId({
+    required String watchUrl,
+    String? courseId,
+  }) {
+    final String explicit = (courseId ?? '').trim();
+    if (explicit.startsWith('public-series-')) {
+      return explicit;
+    }
+    final String raw = watchUrl.trim();
+    const String prefix = 'acquire://public-series/';
+    if (raw.startsWith(prefix)) {
+      final String slug = raw.substring(prefix.length).split('?').first.trim();
+      if (slug.isNotEmpty) {
+        return 'public-series-$slug';
+      }
+    }
+    return null;
+  }
+
+  Future<void> _openPublicSeriesCourse(String courseId) async {
+    // Ensure catalog has the published series before jumping into the player.
+    await syncCloudCatalogAndFeed(ref);
+    if (!mounted) return;
+    final List<LibraryCourseData> courses = ref.read(libraryCatalogProvider);
+    LibraryCourseData? course;
+    for (final LibraryCourseData c in courses) {
+      if (c.id == courseId) {
+        course = c;
+        break;
+      }
+    }
+    if (course == null || course.episodes.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('公开剧集尚未同步完成，请稍后下拉刷新再试')),
+      );
+      return;
+    }
+    final LibraryEpisodeItem episode = course.episodes.first;
+    if (!mounted) return;
+    await context.pushNamed(
+      'player',
+      pathParameters: <String, String>{'episodeId': episode.id},
+      queryParameters: <String, String>{
+        'courseId': course.id,
+        'preview': '1',
+      },
+    );
   }
 
   Future<void> _downloadFullCollection(String watchUrl) async {
@@ -289,22 +355,23 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
                     ),
                   ),
                 ),
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => unawaited(_toggleFollow(isFollowed)),
-                  child: Text(
-                    _busy
-                        ? '…'
-                        : (isFollowed ? '已关注' : '关注'),
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: isFollowed
-                          ? AppDesignTokens.textSecondary
-                          : null,
+                if (item.source != 'public_series')
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => unawaited(_toggleFollow(isFollowed)),
+                    child: Text(
+                      _busy
+                          ? '…'
+                          : (isFollowed ? '已关注' : '关注'),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        color: isFollowed
+                            ? AppDesignTokens.textSecondary
+                            : null,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
             if (video != null) ...<Widget>[
@@ -317,7 +384,12 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
                       borderRadius: BorderRadius.circular(12),
                       onTap: _busy
                           ? null
-                          : () => unawaited(_openOneEpisode(video.watchUrl)),
+                          : () => unawaited(
+                                _openOneEpisode(
+                                  video.watchUrl,
+                                  courseId: video.courseId,
+                                ),
+                              ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
@@ -365,7 +437,13 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  video.hasSharedSubs ? '有云端字幕 · 点此播放' : '点此在线播放',
+                                  item.source == 'public_series'
+                                      ? (video.hasSharedSubs
+                                          ? '正版片单 · 有字幕 · 点此播放'
+                                          : '正版片单 · 点此播放')
+                                      : (video.hasSharedSubs
+                                          ? '有云端字幕 · 点此播放'
+                                          : '点此在线播放'),
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
@@ -397,19 +475,23 @@ class _CreatorCardState extends ConsumerState<_CreatorCard> {
                       },
                     ),
                   ],
-                  if (widget.onSelectVideo == null) BilibiliCollectionReservation(
-                    key: ValueKey(video.watchUrl),
-                    source: video.watchUrl,
-                  ),
-                  if (widget.onSelectVideo == null) IconButton(
-                    tooltip: '下载合集全部视频',
-                    onPressed: _busy
-                        ? null
-                        : () => unawaited(
-                              _downloadFullCollection(video.watchUrl),
-                            ),
-                    icon: const Icon(Icons.download_rounded),
-                  ),
+                  if (widget.onSelectVideo == null &&
+                      item.source != 'public_series')
+                    BilibiliCollectionReservation(
+                      key: ValueKey(video.watchUrl),
+                      source: video.watchUrl,
+                    ),
+                  if (widget.onSelectVideo == null &&
+                      item.source != 'public_series')
+                    IconButton(
+                      tooltip: '下载合集全部视频',
+                      onPressed: _busy
+                          ? null
+                          : () => unawaited(
+                                _downloadFullCollection(video.watchUrl),
+                              ),
+                      icon: const Icon(Icons.download_rounded),
+                    ),
                 ],
               ),
             ] else if (widget.onSelectVideo != null) ...<Widget>[

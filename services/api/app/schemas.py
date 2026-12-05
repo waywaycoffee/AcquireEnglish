@@ -260,6 +260,8 @@ class RecommendedBilibiliVideoOut(BaseModel):
     duration_sec: float | None = None
     has_shared_subs: bool = False
     shared_page_count: int = 0
+    # Optional: open a published netdisk series instead of Bilibili.
+    course_id: str | None = None
 
 
 class RecommendedBilibiliCreatorOut(BaseModel):

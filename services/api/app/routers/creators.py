@@ -49,6 +49,7 @@ async def list_recommended_creators(
                 duration_sec=v.get("duration_sec"),  # type: ignore[arg-type]
                 has_shared_subs=bool(v.get("has_shared_subs")),
                 shared_page_count=int(v.get("shared_page_count") or 0),
+                course_id=(str(v.get("course_id") or "").strip() or None),
             )
             for v in (row.get("videos") or [])
             if isinstance(v, dict) and str(v.get("bvid") or "").strip()
@@ -56,7 +57,7 @@ async def list_recommended_creators(
         out.append(
             RecommendedBilibiliCreatorOut(
                 id=str(row.get("id") or ""),
-                source="bilibili",
+                source=str(row.get("source") or "bilibili"),
                 creator_id=str(row.get("creator_id") or ""),
                 display_name=str(row.get("display_name") or ""),
                 avatar_url=row.get("avatar_url"),  # type: ignore[arg-type]

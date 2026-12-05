@@ -934,6 +934,7 @@ class RecommendedBilibiliVideoDto {
     this.durationSec,
     this.hasSharedSubs = false,
     this.sharedPageCount = 0,
+    this.courseId,
   });
 
   factory RecommendedBilibiliVideoDto.fromJson(Map<String, dynamic> json) =>
@@ -945,6 +946,7 @@ class RecommendedBilibiliVideoDto {
         durationSec: (json['duration_sec'] as num?)?.toDouble(),
         hasSharedSubs: json['has_shared_subs'] == true,
         sharedPageCount: (json['shared_page_count'] as num?)?.toInt() ?? 0,
+        courseId: _nullableString(json['course_id']),
       );
 
   final String bvid;
@@ -954,6 +956,8 @@ class RecommendedBilibiliVideoDto {
   final double? durationSec;
   final bool hasSharedSubs;
   final int sharedPageCount;
+  /// Published netdisk series course id (e.g. public-series-minecraft-easy-english).
+  final String? courseId;
 }
 
 class RecommendedBilibiliCreatorDto {
