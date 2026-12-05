@@ -10,6 +10,9 @@
 | book-to-skill | `.agents/skills/book-to-skill/` | [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) |
 | product-launch-video | `.agents/skills/product-launch-video/` | [memex-lab/product-launch-video-skill](https://github.com/memex-lab/product-launch-video-skill) |
 | baoyu-comic | `.agents/skills/baoyu-comic/` | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) |
+| video-notes | `.agents/skills/video-notes/` | [Paldom/video-to-skill](https://github.com/Paldom/video-to-skill) |
+| video-transcribe | `.agents/skills/video-transcribe/` | 同上（字幕阶梯；语料优先用它） |
+| video-keyframes | `.agents/skills/video-keyframes/` | 同上（画面关键帧；选题可选） |
 
 锁文件：`skills-lock.json`（可用 `npx skills install` 复装）。
 
@@ -22,6 +25,7 @@
    - `/book-to-skill`
    - `/product-launch-video`
    - `/baoyu-comic`
+   - `/video-transcribe` 或 `/video-notes`
 3. `grill-me` / `teach` 默认 `disable-model-invocation: true`，**不会自动跳出来**，必须显式点名。
 4. 不要改 `.cursor/rules/` 与 `AGENTS.md` 里的硬约束：密钥只在 ECS、音视频走 OSS、暗色优先 UI。这些 skill 只做内容/策划/教学产出，**不要**让它们往 APK 塞媒体或要求用户在设置里填 DeepSeek/腾讯密钥。
 
@@ -163,6 +167,44 @@
 
 ---
 
+## 7. video-notes / video-transcribe — 视频 → 语料
+
+**做什么**：把 YouTube / 本地视频变成带时间戳的转写（`transcript.json`），可选再写成带截图的学习笔记（`note.md`）。字幕阶梯：创作者字幕 → 原语种自动字幕 → 本机 Whisper（不用机器翻译轨）。
+
+**何时用**：单条片源要进 word_clips；需要质量门禁（`pass` / `warning` / `fail`）；或先写选题笔记再决定是否入库。
+
+**AcquireEnglish 用例**
+
+- 候选口语/影视例句片：先 `/video-transcribe`，再用适配器灌种子。
+- Bob/Volka 等**已有可下载 EN CC** 的频道：继续 `ingest_youtube_en_srt.py`，不必走本 skill 整频道 ASR。
+- 媒体仍上传 OSS；默认 `license_status=pending_rights`。
+
+**示例提示词**
+
+```text
+/video-transcribe https://www.youtube.com/watch?v=…
+只要英文字幕/转写，工作目录放 /tmp/ae-vt-demo；优先平台 EN 字幕，没有再 ASR；不要整频道下载。
+```
+
+```text
+/video-notes https://www.youtube.com/watch?v=…
+帮我做口语语料选题笔记：哪些句子适合跟读/单词卡；转写优先 EN 字幕。
+```
+
+转写完成后：
+
+```bash
+python tools/word_clips/video_notes_transcript_to_seeds.py \
+  --workdir /tmp/ae-vt-demo \
+  --video-url misc/word_clips/samples/demo/<id>.mp4 \
+  --srt-out tools/word_clips/cache/samples/demo/<id>.en.srt \
+  -o tools/word_clips/cache/video_notes_seeds.jsonl
+```
+
+详见 `.agents/skills/video-notes/ACQUIREENGLISH.md` 与 `docs/WORD_CLIP_MEDIA.md` §D。
+
+---
+
 ## 推荐组合
 
 | 目标 | 顺序 |
@@ -171,6 +213,7 @@
 | 教材进教练 Agent | `book-to-skill` → 在口语/语法流程里引用生成技能 |
 | 系列课时 | `teach` 工作区；难点再用 `baoyu-comic` 做导读图 |
 | 版本营销 | `grill-me` 对齐卖点 → `product-launch-video` / `baoyu-comic` |
+| 视频进语料库 | `/video-transcribe` → `video_notes_transcript_to_seeds.py` → OSS 上传 / JSONL |
 
 ## 更新 / 复装
 

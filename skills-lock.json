@@ -47,6 +47,30 @@
       "skillPath": "skills/productivity/teach/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
+    },
+    "video-keyframes": {
+      "commit": "576f5ea880f965091be26320065dd732ea483e50",
+      "computedHash": "578525f54717fc31cd9845ac6a47c9e8cac31c03696c30332d7e2535b0731541",
+      "installMode": "copy",
+      "skillPath": "skills/video-keyframes/SKILL.md",
+      "source": "Paldom/video-to-skill",
+      "sourceType": "github"
+    },
+    "video-notes": {
+      "commit": "576f5ea880f965091be26320065dd732ea483e50",
+      "computedHash": "7fc97983da15f81aaaf502b1954934a82f97d8f2229db134bf5a3c185d1fe2db",
+      "installMode": "copy",
+      "skillPath": "skills/video-notes/SKILL.md",
+      "source": "Paldom/video-to-skill",
+      "sourceType": "github"
+    },
+    "video-transcribe": {
+      "commit": "576f5ea880f965091be26320065dd732ea483e50",
+      "computedHash": "68e4fcf69f1539785c8803ffadedeb709951f82017829a2701d23b888311bdff",
+      "installMode": "copy",
+      "skillPath": "skills/video-transcribe/SKILL.md",
+      "source": "Paldom/video-to-skill",
+      "sourceType": "github"
     }
   },
   "version": 2

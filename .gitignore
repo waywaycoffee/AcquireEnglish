@@ -162,6 +162,8 @@ services/api/data/syllabus/.catalog-index.json
 # Word-clip local YouTube cache / seeds (media never in git)
 tools/word_clips/cache/
 tools/word_clips/tmp/
+# Optional upstream checkout for VEA subtitle adapter (torch/FunASR; do not vendor)
+tools/vendor/video-expert-analyzer/
 
 # 本地生成物与大二进制（勿提交；add -A 前务必检查）
 tmp/
