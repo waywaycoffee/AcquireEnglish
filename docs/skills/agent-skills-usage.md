@@ -85,19 +85,23 @@
 
 ---
 
-## 3. book-to-skill — 教材 / 文档 → 可检索技能
+## 3. book-to-skill — 教材 / 绘本 / 小说 → 技能 + 伴读 / 语料
 
-**做什么**：把 PDF/EPUB/DOCX/MD 等拆成 `SKILL.md` + `chapters/` + glossary/patterns/cheatsheet，按章按需打开，而不是整书塞进上下文。
+**做什么**：把 PDF/EPUB/DOCX/MD 等拆成 `SKILL.md` + `chapters/` + glossary/patterns/cheatsheet，按章按需打开，而不是整书塞进上下文。抽取产物 `full_text.txt` 可再喂进薄适配器，接到数字人伴读与语料库。
 
-**何时用**：自有教材、内部规范、教学法书要变成 Agent 可引用的「按章技能」时。
+**何时用**：自有/公版教材、绘本、小说要变成 Agent 技能，或要出伴读教案 / reading·corpus 种子草稿时。
 
 **AcquireEnglish 用例**
 
-- 《雅思口语》/ 校内讲义 → 口语教练参考技能。
-- 自有「语法闯关」文稿 → 出题与讲解原则技能。
-- `docs/MEDIA_ECS.md`、部署说明 → 运维/内容上架 checklist 技能（仅用自有文档）。
+- 数字人 AI 伴读（绘本 + 小说）：章节 → companion 教案草稿（讨论题 / 跟读块）。
+- 语料库：reading 文稿草稿、`corpus_sentences` 候选、有字幕时转 word_clips。
+- 《雅思口语》/ 校内讲义 → 口语教练参考技能；语法闯关文稿 → 出题原则技能。
+- `docs/MEDIA_ECS.md` → 运维 checklist 技能（仅自有文档）。
 
-**安全提示**：skills.sh 对 `book-to-skill` 标了 **Snyk Critical**（含本地抽取脚本）。只用自有合法副本；先读脚本再跑；不要对不可信 PDF 盲目执行。远程 `search` 模式需额外 MCP，本机默认走本地文件即可。
+**安全提示**：skills.sh 对 `book-to-skill` 标了较高风险（含本地抽取脚本）。只用自有合法副本；先读脚本再跑；远程 `search` MCP 默认不用。
+
+**完整 playbook**（可粘贴提示词）：`docs/skills/BOOK_TO_SKILL_COMPANION.md`  
+**挂钩说明**：`.agents/skills/book-to-skill/ACQUIREENGLISH.md`
 
 **示例提示词**
 
@@ -107,8 +111,28 @@
 ```
 
 ```text
+/book-to-skill ~/Books/pd/wizard-of-oz.epub oz-companion-coach
+BOOK_TYPE=text。数字人伴读教案技能；对齐 reading-companion-prd（读完再讨论）。
+生成到 .agents/skills/oz-companion-coach/。
+```
+
+```text
 /book-to-skill ~/Books/my-ielts-speaking.pdf ielts-speaking-coach
 书是自有副本。输出面向「口语教练 Agent」：框架、评分维度、示范问法；章节按需加载。
+```
+
+抽取完成后：
+
+```bash
+python tools/reading/book_to_skill_to_seeds.py \
+  --workdir "$BOOK_SKILL_WORKDIR" \
+  --mode companion --title "Oz" --cefr A2 \
+  -o /tmp/oz_companion_plan.json
+
+python tools/reading/book_to_skill_to_seeds.py \
+  --text "$BOOK_SKILL_WORKDIR/full_text.txt" \
+  --mode corpus --cefr A2 \
+  -o /tmp/book_corpus_candidates.jsonl
 ```
 
 ---
@@ -217,6 +241,8 @@ Cursor 规则：`.cursor/rules/ai-companion-grill-teach.mdc`（用户点名这�
 | 新功能从 0 到可开发 | `grill-me` → 实现 →（可选）`product-launch-video` |
 | AI 伴学五面策划 | 见 `AI_COMPANION_GRILL_TEACH.md`：先 grill 一面 → 确认 → `/teach` 建 workshop |
 | 教材进教练 Agent | `book-to-skill` → 在口语/语法流程里引用生成技能 |
+| 绘本/小说伴读 | `book-to-skill` → `book_to_skill_to_seeds.py --mode companion|reading` → OSS TTS |
+| 书本进主库/词卡 | `book-to-skill` extract → `--mode corpus` / 有字幕则 `--mode word_clips` |
 | 系列课时 | `teach` 工作区；难点再用 `baoyu-comic` 做导读图 |
 | 版本营销 | `grill-me` 对齐卖点 → `product-launch-video` / `baoyu-comic` |
 | 视频进语料库 | `/video-transcribe` → `video_notes_transcript_to_seeds.py` → OSS 上传 / JSONL |

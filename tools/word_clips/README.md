@@ -12,6 +12,7 @@ Build searchable 影视例句 rows for `services/api` `word_clip_store` **withou
 | `extract_en_srt_smart.py` | **Coverage fallback**: platform EN → embedded → local GPU ASR (WhisperX / faster-whisper on 5060 Ti) → `{id}.en.srt` |
 | `extract_subs_vea_adapter.py` | Optional adapter for [Video Expert Analyzer](https://github.com/ALBEDO-TABAI/video-expert-analyzer) 智能字幕：默认只抽内嵌轨；B站 API / OCR / FunASR 需 `--via-vea`（后两者再加 `--allow-*`）。英语音频 ASR 仍用 WhisperX，不默认跑 FunASR |
 | `video_notes_transcript_to_seeds.py` | [video-notes / video-transcribe](https://github.com/Paldom/video-to-skill) `transcript.json` → `.srt` + seed JSONL（字幕优先；默认 `pending_rights`） |
+| `../reading/book_to_skill_to_seeds.py` | [book-to-skill](../../.agents/skills/book-to-skill/) 抽取 / `.srt` → companion·reading·corpus 草稿，或 `--mode word_clips` 转调 `srt_to_seeds`（见 `docs/skills/BOOK_TO_SKILL_COMPANION.md`） |
 | `upload_samples_oss.py` | Upload local samples tree via `services/api` `oss_storage` (run where `OSS_*` is set) |
 
 ### Coverage: no EN captions → ASR on GPU PC

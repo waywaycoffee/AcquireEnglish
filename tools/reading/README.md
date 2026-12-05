@@ -150,6 +150,29 @@ upload to `media/reading/ebooks/`. Logged-in App cold-start syncs them via
 python tools/reading/ingest_authorized_sources.py --upload
 ```
 
+## book-to-skill → 伴读 / 语料草稿
+
+Project skill: `.agents/skills/book-to-skill/`（playbook：`docs/skills/BOOK_TO_SKILL_COMPANION.md`）。
+
+After `/book-to-skill` extraction (`full_text.txt` in the run workdir):
+
+```bash
+# 数字人伴读教案草稿
+python tools/reading/book_to_skill_to_seeds.py \
+  --workdir "$BOOK_SKILL_WORKDIR" --mode companion \
+  --title "Oz" --cefr A2 -o /tmp/oz_companion_plan.json
+
+# 阅读文稿草稿（纯文本；音频另传 OSS reading/）
+python tools/reading/book_to_skill_to_seeds.py \
+  --workdir "$BOOK_SKILL_WORKDIR" --mode reading \
+  --title "Oz" --cefr A2 -o /tmp/oz_reading_draft.json
+
+# 主库句子候选（需再补 bind_object）
+python tools/reading/book_to_skill_to_seeds.py \
+  --text "$BOOK_SKILL_WORKDIR/full_text.txt" --mode corpus \
+  --cefr A2 -o /tmp/oz_corpus_candidates.jsonl
+```
+
 ## Local EPUB → shelf + book TTS
 
 Harry Potter CEFR bands in `import_local_epubs.py` follow Lexile progression
