@@ -151,38 +151,60 @@ async def _migrate_one(
         return "ok", src_size
 
     local = media_cache_root() / rel
-    _log(
-        f"[{idx:02d}] download id={row.id} → {local} (src={src_size} B)",
-        log_path=log_path,
-    )
-    try:
-        got = await _download_to_file(
-            raw_url, local, expected_size=src_size or None, log_path=log_path
-        )
-    except Exception as exc:  # noqa: BLE001
-        _log(f"[{idx:02d}] download failed: {exc}", log_path=log_path)
-        local.unlink(missing_ok=True)
-        local.with_suffix(local.suffix + ".part").unlink(missing_ok=True)
-        return "fail", 0
-
-    if got <= 0 or (src_size > 0 and got != src_size):
+    got = 0
+    if local.is_file() and src_size > 0 and local.stat().st_size == src_size:
+        got = src_size
         _log(
-            f"[{idx:02d}] download size mismatch got={got} expected={src_size}",
+            f"[{idx:02d}] reuse local staging {local} ({got} B)",
             log_path=log_path,
         )
-        local.unlink(missing_ok=True)
-        return "fail", 0
-
-    _log(f"[{idx:02d}] upload OSS {rel} ({got} B)", log_path=log_path)
-    try:
-        key = oss_storage.put_file(rel, local, content_type="video/mp4")
-        oss_size = oss_storage.object_content_length(rel) or 0
-        if oss_size <= 0 or oss_size != got:
-            raise RuntimeError(f"OSS verify failed key={key} size={oss_size}")
-    except Exception as exc:  # noqa: BLE001
-        _log(f"[{idx:02d}] upload failed: {exc}", log_path=log_path)
-        if not keep_local:
+    else:
+        _log(
+            f"[{idx:02d}] download id={row.id} → {local} (src={src_size} B)",
+            log_path=log_path,
+        )
+        try:
+            got = await _download_to_file(
+                raw_url, local, expected_size=src_size or None, log_path=log_path
+            )
+        except Exception as exc:  # noqa: BLE001
+            _log(f"[{idx:02d}] download failed: {exc}", log_path=log_path)
             local.unlink(missing_ok=True)
+            local.with_suffix(local.suffix + ".part").unlink(missing_ok=True)
+            return "fail", 0
+
+        if got <= 0 or (src_size > 0 and got != src_size):
+            _log(
+                f"[{idx:02d}] download size mismatch got={got} expected={src_size}",
+                log_path=log_path,
+            )
+            local.unlink(missing_ok=True)
+            return "fail", 0
+
+    key = ""
+    oss_size = 0
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        _log(
+            f"[{idx:02d}] upload OSS {rel} ({got} B) attempt={attempt}/3",
+            log_path=log_path,
+        )
+        try:
+            oss_storage.clear_bucket_cache()
+            key = oss_storage.put_file(rel, local, content_type="video/mp4")
+            oss_size = oss_storage.object_content_length(rel) or 0
+            if oss_size <= 0 or oss_size != got:
+                raise RuntimeError(f"OSS verify failed key={key} size={oss_size}")
+            last_exc = None
+            break
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            _log(f"[{idx:02d}] upload failed attempt={attempt}: {exc}", log_path=log_path)
+            await asyncio.sleep(min(30, 5 * attempt))
+    if last_exc is not None:
+        # Keep staging file so a later --skip-existing run can retry upload
+        # without re-downloading from OpenList/Baidu.
+        _log(f"[{idx:02d}] keeping local staging for retry: {local}", log_path=log_path)
         return "fail", 0
 
     try:

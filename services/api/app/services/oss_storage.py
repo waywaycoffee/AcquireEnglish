@@ -101,7 +101,14 @@ def _bucket():
     endpoint = _normalized_endpoint(
         settings.oss_internal_endpoint or settings.oss_endpoint
     )
-    return oss2.Bucket(auth, endpoint, settings.oss_bucket.strip(), region=region)
+    # Large media migrations need a long socket timeout on the public uplink.
+    return oss2.Bucket(
+        auth,
+        endpoint,
+        settings.oss_bucket.strip(),
+        region=region,
+        connect_timeout=600,
+    )
 
 
 @lru_cache(maxsize=1)
@@ -110,7 +117,13 @@ def _public_bucket():
 
     auth, region = _auth_and_region()
     endpoint = _normalized_endpoint(settings.oss_endpoint)
-    return oss2.Bucket(auth, endpoint, settings.oss_bucket.strip(), region=region)
+    return oss2.Bucket(
+        auth,
+        endpoint,
+        settings.oss_bucket.strip(),
+        region=region,
+        connect_timeout=120,
+    )
 
 
 def object_headers(relative: str, content_type: str | None = None) -> dict[str, str]:
@@ -156,14 +169,16 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
         # a multi-GB migration is interrupted.
         import oss2
 
+        # Prefer fewer threads on public endpoints: high parallelism trips
+        # write timeouts on modest ECS uplinks (resumable still helps).
         oss2.resumable_upload(
             _bucket(),
             key,
             str(local_path),
             headers=headers,
             multipart_threshold=8 * 1024 * 1024,
-            part_size=8 * 1024 * 1024,
-            num_threads=8,
+            part_size=16 * 1024 * 1024,
+            num_threads=2,
         )
     else:
         _bucket().put_object_from_file(key, str(local_path), headers=headers)
