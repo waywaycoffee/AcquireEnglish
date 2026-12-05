@@ -162,8 +162,8 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
             str(local_path),
             headers=headers,
             multipart_threshold=8 * 1024 * 1024,
-            part_size=4 * 1024 * 1024,
-            num_threads=4,
+            part_size=8 * 1024 * 1024,
+            num_threads=8,
         )
     else:
         _bucket().put_object_from_file(key, str(local_path), headers=headers)
