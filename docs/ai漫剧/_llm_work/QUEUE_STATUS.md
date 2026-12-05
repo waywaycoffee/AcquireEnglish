@@ -1,50 +1,38 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-04 06:58
+Updated: 2026-12-06 09:30
 
 ## Current process
 
-- **In flight:** PID see `runner_remaining.pid.txt` → `local_llm_runner.py --batch 3 --batch-end 72`
-- Model: `qwen3.5:27b-q4_K_M` via Ollama **native** `/api/chat` with `think=false`
-- Logs: `runner_remaining.log` / `runner_remaining.err.log`
-- Resume point: **038 《逆袭·重来的答案》ch02**（上一轮 8080 服务在 ch04 中断）
+- **batch_h_01 已收官：6/6 部完成**（020/023/028/029/030/031）
+- 下一批起点：**batch_h_02**（032_重生_错过的的雨 起，5 部待写 + 038 所在 batch_h_03）
+- 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
+- 提交记录：`70d38124 feat(ai漫剧): 融入式重写 029/030/031 三部，batch_h_01 收官（6/6）`
 
-## Hardware / 护卡（不要满载）
+## 本轮创作经验（给下一轮的自己/子代理）
 
-7900 XTX 长时间 `-ngl 99` + 大 batch 容易掉驱动。**一律用温和模式**：
+1. **标注形态铁律**：首现词一律 `【word 释义】`，复现词一律 `word【释义】`，逐字照任务包 `mark` 字段。
+   写完先跑形态修正（复现误写首现 → `/tmp/fix_marks_v3.py`；首现误写复现 → `/tmp/fix_first_v3.py`）再校验。
+2. **每章词数上限 30 按核心词池(34)算**：`agent_assemble` 统计正文出现的核心词总数（不管有没有标注）。
+   本章词表没有的词不能出现在正文（哪怕中文语境顺手写了英文也不行）。
+3. **同词每章只标一次**：重复标注会让组装计数超限；已出现过的词再用时写纯中文释义。
+4. **文学性口径（check_literary.py）**：一行 ≥4 个标注即高密行（全书累计 ≥3 判 FAIL）；
+   高密行 + 顿号≥2/分号≥2/清单信号词 = 真清单行（≥1 即 FAIL）；"想起…；想起…"排比禁用。
+   安全写法：每自然段 ≤2 个标注；地名/物品并列时拆段，不用顿号串联标注词。
+5. **每章 ≥1400 汉字**（注意是纯汉字数）；留 ~5% 余量防删改后掉线。
+6. 校验工具链：`python3 /tmp/check_novel_v2.py <书名>`（字数/漏词/行峰/裸英文/禁句）→
+   `python3 check_literary.py --drafts <书名>` → `python3 agent_assemble.py <书名>` → `python3 verify.py`。
+7. verify.py 全量对旧模板稿仍报 ~409 条历史错误，属旧稿遗留；只要新稿书名不出现在错误列表即达标。
 
-```powershell
-# 管理员启用显卡后：
-powershell -File docs/ai漫剧/_llm_work/_start_llama_gentle.ps1
-# 默认：ngl=36（约半层） ctx=8192 batch=256 ubatch=128 flash-attn=off 进程低优先级
-# 可用环境变量调：AE_NGL / AE_CTX / AE_BATCH / AE_UBATCH
+## Hardware / 护卡（Windows 7900 XTX 路线，仅切换本地 LLM 时参考）
 
-# 生成端冷却（章 20s / 书 60s，max_tokens 2800）
-$env:AE_LLM_BASE="http://127.0.0.1:8080/v1"
-$env:AE_LLM_MODEL="Qwen3.6-27B-Q4_K_M.gguf"
-$env:AE_PAUSE_SEC="20"
-$env:AE_PAUSE_BOOK_SEC="60"
-$env:AE_MAX_TOKENS="2800"
-python docs/ai漫剧/_llm_work/_keep_running.py
-```
+见 git 历史 `QUEUE_STATUS.md` 旧版本与 `_start_llama_gentle.ps1`。
 
-仍掉驱动时：把 `AE_NGL` 再降到 `24`，`AE_PAUSE_SEC` 提到 `40`，并在 Adrenalin 里把功耗上限调到约 70–80%。
+## How to resume（本机 AI 模式）
 
-启用 GPU（需管理员）：
-
-```powershell
-Enable-PnpDevice -InstanceId 'PCI\VEN_1002&DEV_744C&SUBSYS_79011EAE&REV_C8\6&1A279EC3&0&00000030' -Confirm:$false
-# 或运行：docs/ai漫剧/_llm_work/_gpu_enable_elev.ps1（会自动接 gentle server）
-```
-
-## How to resume
-
-```powershell
-$env:AE_WAIT_PID="0"
-$env:AE_LLM_BASE="http://127.0.0.1:11434/v1"
-$env:AE_LLM_MODEL="qwen3.5:27b-q4_K_M"
-$env:AE_LLM_KEY="ollama"
-$env:AE_BATCH_START="3"
-$env:AE_BATCH_END="72"
-python docs/ai漫剧/_llm_work/_run_remaining.py
+```bash
+# 1. 读取下一批清单
+cat docs/ai漫剧/_llm_work/batches/batch_h_02.txt
+# 2. 按 WRITING_GUIDE.md v2 逐章创作 → agent_drafts/<书名>.chNN.md
+# 3. 校验+组装+验收+登记+提交（同上一节工具链）
 ```
