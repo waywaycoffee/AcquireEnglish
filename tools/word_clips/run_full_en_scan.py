@@ -80,6 +80,9 @@ def probe(row: dict) -> dict:
     ]
     if COOKIES.is_file():
         cmd[1:1] = ["--cookies", str(COOKIES)]
+    else:
+        # Fallback: Safari cookies on this Mac avoid YT bot interstitial.
+        cmd[1:1] = ["--cookies-from-browser", os.environ.get("YTDLP_BROWSER") or "safari"]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT, env=env)
         text = (p.stdout or "") + "\n" + (p.stderr or "")
