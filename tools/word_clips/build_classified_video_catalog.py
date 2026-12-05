@@ -71,7 +71,9 @@ def _bob_volka_items(inv: dict, auth_by_id: dict[str, dict]) -> list[dict]:
             en = bool(row.get("has_en_srt"))
             zh = bool(row.get("has_zh_srt"))
             langs = [x for x, ok in (("en", en), ("zh", zh)) if ok]
-            catalog_ready = bool(row.get("video_rel")) and en
+            license_status = str(meta.get("license_status") or "cleared")
+            # V1.1: catalog_ready = mp4 + cleared；字幕不作门禁
+            catalog_ready = bool(row.get("video_rel")) and license_status == "cleared"
             in_reco50 = yid in auth_by_id
             items.append(
                 {
@@ -86,8 +88,9 @@ def _bob_volka_items(inv: dict, auth_by_id: dict[str, dict]) -> list[dict]:
                     "level": level,
                     "ages": ["junior", "senior", "college", "adult"],
                     "subtitle_langs": langs,
-                    "zh_status": "ready" if zh else "pending",
-                    "license_status": str(meta.get("license_status") or "cleared"),
+                    "en_status": "ready" if en else "missing",
+                    "zh_status": "ready" if zh else ("pending" if en else "missing"),
+                    "license_status": license_status,
                     "video_rel": row.get("video_rel"),
                     "subtitle_en_rel": row.get("subtitle_en_rel"),
                     "subtitle_zh_rel": row.get("subtitle_zh_rel"),
@@ -104,7 +107,7 @@ def _bob_volka_items(inv: dict, auth_by_id: dict[str, dict]) -> list[dict]:
                     "notes": (
                         "已在 authorized_channel_videos reco50"
                         if in_reco50
-                        else "OSS 有片+EN，尚未进 reco50 首页精选"
+                        else "OSS 有片且 cleared，尚未进 reco50 首页精选"
                     ),
                 }
             )
@@ -133,6 +136,7 @@ def _drama_items(drama: dict, inv: dict) -> list[dict]:
                 "level": "B1",
                 "ages": ["senior", "college", "adult"],
                 "subtitle_langs": langs,
+                "en_status": "ready" if en_rel else "missing",
                 "zh_status": "ready" if zh_rel else "pending",
                 "license_status": "cleared",
                 "video_rel": video_rel,
@@ -144,10 +148,10 @@ def _drama_items(drama: dict, inv: dict) -> list[dict]:
                 "size_bytes": size_by_rel.get(video_rel),
                 "source": "drama_highlights",
                 "in_reco50_catalog": False,
-                "catalog_ready": bool(video_rel and en_rel and zh_rel),
+                "catalog_ready": bool(video_rel),
                 "legacy_column_hint": None,
                 "derived_channels": _derived_channels(series_id=series, package_id=None),
-                "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+                "notes": "系列高光，进追更新而非兴趣/推荐；字幕可后补",
                 "tags": clip.get("tags") or [],
             }
         )
@@ -192,15 +196,15 @@ def _misc_and_reading(inv: dict, covered_rels: set[str]) -> list[dict]:
         if series_id == "see_talk":
             skill, topics, license_status = "oral_scene", ["daily_life"], "review"
             title = f"See & Talk #{episode}"
-            notes = "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+            notes = "OSS 有视频，缺字幕可后补 ASR；授权仍为 review"
         elif series_id == "walk":
             skill, topics, license_status = "listening_explain", ["daily_life"], "review"
             title = f"Walk {episode}"
-            notes = "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+            notes = "OSS 有视频，缺字幕可后补；确认授权后再进播放 catalog"
         elif series_id == "minecraft-easy-english":
             skill, topics, license_status = "oral_scene", ["gaming"], "review"
             title = f"Minecraft Easy English ep{episode}"
-            notes = "课程包视频已上 OSS，缺字幕；package → 英语学习"
+            notes = "课程包视频已上 OSS，字幕可后补；package → 英语学习"
         elif is_demo:
             skill, topics, license_status = "chunks", ["daily_life"], "review"
             title = Path(rel).stem
@@ -338,10 +342,10 @@ def main() -> int:
                 "license_status",
             ],
             "no_column_id_primary_key": True,
-            "subtitle_gate": {
-                "new_whitelist_target": "en+zh",
-                "existing_oss_policy": "en_required_zh_pending_allowed",
-                "note": "现网 Bob/Volka 仅 EN；新白名单目标双语，存量可 zh_status=pending",
+            "subtitle_policy": {
+                "hard_gate": False,
+                "catalog_ready": "mp4_and_license_cleared",
+                "note": "字幕可自生成；缺 EN/ZH 不阻塞入库与 catalog_ready",
             },
         },
         "summary": {
