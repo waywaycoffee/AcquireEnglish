@@ -276,6 +276,17 @@ class Endpoints {
   static const String fingerprintCacheNotificationsAck =
       'api/fingerprint-cache/notifications/ack';
 
+  // ---- 单词闪卡（收藏池 / 成卡 / 判分）----
+  static const String flashcardPool = 'api/flashcards/pool';
+  static String flashcardPoolItem(String id) =>
+      'api/flashcards/pool/${Uri.encodeComponent(id)}';
+  static const String flashcards = 'api/flashcards';
+  static const String flashcardQuota = 'api/flashcards/quota';
+  static String flashcardCard(String id) =>
+      'api/flashcards/${Uri.encodeComponent(id)}';
+  static String flashcardAttempt(String id) =>
+      'api/flashcards/${Uri.encodeComponent(id)}/attempt';
+
   /// Kept for Dio header compatibility; AcquireEnglish API ignores it.
   static const String apiKey = '';
 }

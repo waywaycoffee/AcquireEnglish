@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../flashcards/presentation/flashcard_collect_chip.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
@@ -196,6 +197,19 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 ? () => widget.onSpeakWordLocale!('en-GB')
                 : widget.onSpeakWord,
           ),
+          if (lemma.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FlashcardCollectChip(
+                lemma: lemma,
+                ipa: ipa,
+                gloss: gloss,
+                module: 'vocab',
+                refId: widget.source.key,
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           _RichTabBar(
             controller: _tabs,

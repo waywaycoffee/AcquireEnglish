@@ -2040,3 +2040,90 @@ class VocabTestRecord(Base):
     unknown_words: Mapped[str] = mapped_column(Text, default="[]")
     cefr: Mapped[str] = mapped_column(String(8), default="")
     reliability: Mapped[str] = mapped_column(String(16), default="")
+
+
+class WordCandidate(Base):
+    """Cross-module word/phrase the learner starred for a future flashcard."""
+
+    __tablename__ = "word_candidates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    lemma: Mapped[str] = mapped_column(String(80))
+    pos: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    ipa: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    gloss: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # vocab | video | reading | grammar
+    module: Mapped[str] = mapped_column(String(24), default="vocab")
+    ref_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    day_key: Mapped[str] = mapped_column(String(10), index=True)
+    # Set once the candidate is consumed by a flashcard.
+    card_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "lemma", "day_key", name="uq_word_candidate"),
+    )
+
+
+class WordFlashcard(Base):
+    """One absurd 5W1H story built from 3–5 collected words."""
+
+    __tablename__ = "word_flashcards"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    day_key: Mapped[str] = mapped_column(String(10), index=True)
+    words: Mapped[list] = mapped_column(JSON, default=list)
+    story_zh: Mapped[str] = mapped_column(Text, default="")
+    story_slots: Mapped[list] = mapped_column(JSON, default=list)
+    story_plan: Mapped[dict] = mapped_column(JSON, default=dict)
+    image_key: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # READY | ILLUSTRATING | ILLUSTRATED | FAILED
+    status: Mapped[str] = mapped_column(String(16), default="READY")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+
+class WordFlashcardAttempt(Base):
+    __tablename__ = "word_flashcard_attempts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    card_id: Mapped[str] = mapped_column(
+        ForeignKey("word_flashcards.id", ondelete="CASCADE"), index=True
+    )
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    answer_en: Mapped[str] = mapped_column(Text, default="")
+    coverage: Mapped[dict] = mapped_column(JSON, default=dict)
+    feedback: Mapped[dict] = mapped_column(JSON, default=dict)
+    score: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class UserFlashcardQuota(Base):
+    __tablename__ = "user_flashcard_quotas"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    free_used: Mapped[int] = mapped_column(Integer, default=0)
+    free_limit: Mapped[int] = mapped_column(Integer, default=3)
+    # free | monthly
+    plan: Mapped[str] = mapped_column(String(16), default="free")
+    period_key: Mapped[str] = mapped_column(String(7), default="")
+    month_used: Mapped[int] = mapped_column(Integer, default=0)
+    month_limit: Mapped[int] = mapped_column(Integer, default=30)
+    pass_expires: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )

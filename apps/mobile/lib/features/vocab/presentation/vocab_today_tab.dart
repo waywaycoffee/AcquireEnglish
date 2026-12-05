@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../flashcards/domain/flashcard_models.dart';
+import '../../flashcards/flashcards_providers.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/vocab_unified_queue.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -254,6 +256,8 @@ class VocabTodayTab extends ConsumerWidget {
             ),
           ],
         ),
+        const SizedBox(height: 16),
+        const _FlashcardEntryCard(),
         const SizedBox(height: 18),
         Container(
           width: double.infinity,
@@ -680,6 +684,88 @@ class _MethodTile extends StatelessWidget {
                   fontSize: 12,
                 ),
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 背单词 → 单词闪卡：各模块收藏的词在这里统一成卡。
+class _FlashcardEntryCard extends ConsumerWidget {
+  const _FlashcardEntryCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final int pool = ref.watch(flashcardPoolProvider).count;
+    final AsyncValue<FlashcardQuota> quota = ref.watch(flashcardQuotaProvider);
+    final FlashcardQuota? q = quota.asData?.value;
+    final String tail = q == null
+        ? '收藏池 $pool 词'
+        : '收藏池 $pool 词 · ${q.summary}';
+    return Material(
+      color: VocabTheme.card,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        key: const Key('vocab-flashcard-entry'),
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => context.push('/words/flashcards'),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: VocabTheme.border),
+          ),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: VocabTheme.accentSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.style_outlined,
+                  size: 20,
+                  color: VocabTheme.accent,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      '单词闪卡',
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w900,
+                        color: VocabTheme.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      tail,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: VocabTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                pool >= 3 ? '去成卡' : '去挑词',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w900,
+                  color: VocabTheme.accent,
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 18, color: VocabTheme.textMuted),
             ],
           ),
         ),

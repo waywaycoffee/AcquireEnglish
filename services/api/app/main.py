@@ -69,6 +69,7 @@ from app.routers import (
     grammar_graph,
     podcast,
     story_from_words,
+    flashcards,
     serial_chapters,
     shared_vocab_novels,
     digital_human,
@@ -201,6 +202,7 @@ app.include_router(grammar_level_router, prefix="/api")
 app.include_router(grammar_writing_router, prefix="/api")
 app.include_router(podcast.router, prefix="/api")
 app.include_router(story_from_words.router, prefix="/api")
+app.include_router(flashcards.router, prefix="/api")
 app.include_router(serial_chapters.router, prefix="/api")
 app.include_router(shared_vocab_novels.router, prefix="/api")
 app.include_router(scene_recognize.router, prefix="/api")

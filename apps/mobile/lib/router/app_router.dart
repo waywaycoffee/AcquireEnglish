@@ -112,6 +112,8 @@ import '../features/words/presentation/server_syllabus_catalog_screen.dart';
 import '../features/words/presentation/syllabus_books_screen.dart';
 import '../features/words/presentation/syllabus_book_browse_screen.dart';
 import '../features/words/presentation/word_root_explorer_screen.dart';
+import '../features/flashcards/presentation/flashcard_hub_screen.dart';
+import '../features/flashcards/presentation/flashcard_study_screen.dart';
 import '../features/words/presentation/words_screen.dart';
 import '../features/words/presentation/vocabulary_placement_screen.dart';
 import '../features/vocab/presentation/vocab_hub_screen.dart';
@@ -720,6 +722,19 @@ GoRouter goRouter(Ref ref) {
         }
         return const WordsScreen();
       },
+    ).fade(),
+    GoRoute(
+      path: '/words/flashcards',
+      builder: (BuildContext context, GoRouterState state) {
+        final int tab =
+            int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
+        return FlashcardHubScreen(initialTab: tab);
+      },
+    ).fade(),
+    GoRoute(
+      path: '/words/flashcards/:id',
+      builder: (BuildContext context, GoRouterState state) =>
+          FlashcardStudyScreen(cardId: state.pathParameters['id'] ?? ''),
     ).fade(),
     GoRoute(
       path: '/words/roots',
