@@ -1,0 +1,53 @@
+{
+  "skills": {
+    "baoyu-comic": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "7fc1e27ac52d0ec83c214884dc9b211b9d236de7c7d025013c992d2240850a78",
+      "installMode": "copy",
+      "skillPath": "skills/baoyu-comic/SKILL.md",
+      "source": "JimLiu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "book-to-skill": {
+      "commit": "7675fe1c59cd0999953a0935c5617185370724e9",
+      "computedHash": "fa65a0ef0a1ea95e01b78fc30c437c3cc787b2c62044426de635ea515a4f009a",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "virgiliojr94/book-to-skill",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "computedHash": "2ec305e94fd9cc7fb73af2d068c70ab9afe7f9a90d5a0dfb982b00a8f8f350a3",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "product-launch-video": {
+      "commit": "9de027d1947ce8f8b60ccf70aa89e482bf80ecea",
+      "computedHash": "e188528c9ef5df0c6385ee9c1ce50f773cbccc30bb9a41001eccedeb7a4ead0f",
+      "installMode": "copy",
+      "skillPath": "skills/product-launch-video/SKILL.md",
+      "source": "memex-lab/product-launch-video-skill",
+      "sourceType": "github"
+    },
+    "teach": {
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/teach/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
