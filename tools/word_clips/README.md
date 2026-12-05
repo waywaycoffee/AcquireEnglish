@@ -27,7 +27,9 @@ python tools/word_clips/run_curation_pipeline.py --stages upload --allow-upload
 | Script | Role |
 |---|---|
 | `run_curation_pipeline.py` | 门禁流水线：goals→curate→notes→seeds→(gated) download/upload |
-| `curate_bob_volka_sets.py` | 实用选片打分 → reco50 / corpus100 白名单 |
+| `curate_bob_volka_sets.py` | 实用选片打分 → reco50 / corpus100（写入 `whitelists/` + tmp） |
+| `build_authorized_catalog.py` | `whitelists/reco50.json` → `authorized_channel_videos.json`（推荐栏只挂 50） |
+| `upload_whitelist_oss.py` | 仅上传白名单内 mp4/srt 到 OSS |
 | `align_audiobook.py` | Known text + audio → `.srt` (WhisperX on 5060 Ti; or print aeneas CLI) |
 | `srt_to_seeds.py` | `.srt` → JSONL seed rows |
 | `index_oss_samples.py` | Folder of OSS-mirrored `video+srt` → JSONL (`--cleared-channels bob,volka`) |

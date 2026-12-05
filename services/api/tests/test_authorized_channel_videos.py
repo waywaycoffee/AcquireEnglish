@@ -8,10 +8,12 @@ from app.services.authorized_channel_videos import (
 
 def test_authorized_catalog_has_bob_and_volka_cleared():
     items = list_authorized_feed_items()
-    assert len(items) >= 24
+    assert len(items) == 50  # curated 视频推荐栏 reco50
     channels = {item.authorId for item in items}
     assert "bob" in channels
     assert "volka" in channels
+    assert sum(1 for item in items if item.authorId == "bob") == 30
+    assert sum(1 for item in items if item.authorId == "volka") == 20
     assert all(item.source == "authorized" for item in items)
     assert all(item.watchUrl.startswith("/api/content/media/oss-redirect?") for item in items)
     assert all("authorized" in item.tags for item in items)
@@ -42,7 +44,8 @@ def test_merge_authorized_prepends_and_dedupes():
         source="bilibili",
         reason="interest",
     )
-    merged = merge_authorized_into_feed([dup, other], limit=30)
+    # reco50 alone is 50 items; use a limit above that so non-authorized can appear
+    merged = merge_authorized_into_feed([dup, other], limit=60)
     assert merged[0].source == "authorized"
     assert merged[0].id == first.id
     assert sum(1 for item in merged if item.id == first.id) == 1

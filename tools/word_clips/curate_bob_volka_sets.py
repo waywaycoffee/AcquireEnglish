@@ -304,6 +304,18 @@ def main(argv: list[str] | None = None) -> int:
     (_TMP / "yt_en_srt_whitelist_curated50.json").write_text(
         json.dumps(reco_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    # Committed copies (tmp/ is gitignored)
+    committed = _TOOLS / "whitelists"
+    committed.mkdir(parents=True, exist_ok=True)
+    (committed / "reco50.json").write_text(
+        json.dumps(reco_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (committed / "corpus100.json").write_text(
+        json.dumps(corpus_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (committed / "curated50.json").write_text(
+        json.dumps(reco_out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     hours_r = sum(x["duration"] for x in reco_out) / 3600
     hours_c = sum(x["duration"] for x in corpus_out) / 3600
     print(
