@@ -183,10 +183,12 @@ def object_content_length(relative: str) -> int | None:
         return None
     key = object_key_for_relative(relative)
     try:
-        if not _bucket().object_exists(key):
-            return None
         meta = _bucket().head_object(key)
-    except Exception:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
+        # oss2 raises for missing keys; treat as absent without noisy logs.
+        status = getattr(exc, "status", None)
+        if status in (404, 403):
+            return None
         logger.exception("OSS HEAD failed for %s", key)
         return None
     try:

@@ -39,6 +39,7 @@ from app.services import oss_storage  # noqa: E402
 from app.services.content_media import media_cache_root  # noqa: E402
 from app.services.openlist_client import OpenListClient, OpenListError  # noqa: E402
 from app.services.published_series import (  # noqa: E402
+    mark_oss_ready,
     published_episode_video_relative,
 )
 
@@ -127,6 +128,10 @@ async def _migrate_one(
     existing = oss_storage.object_content_length(rel)
     if skip_existing and existing is not None and existing > 0:
         if src_size <= 0 or existing == src_size:
+            try:
+                mark_oss_ready(slug, idx, existing)
+            except Exception as exc:  # noqa: BLE001
+                _log(f"[{idx:02d}] warn manifest: {exc}", log_path=log_path)
             _log(
                 f"[{idx:02d}] skip existing {rel} ({existing} B)",
                 log_path=log_path,
@@ -179,6 +184,11 @@ async def _migrate_one(
         if not keep_local:
             local.unlink(missing_ok=True)
         return "fail", 0
+
+    try:
+        mark_oss_ready(slug, idx, oss_size)
+    except Exception as exc:  # noqa: BLE001
+        _log(f"[{idx:02d}] warn manifest: {exc}", log_path=log_path)
 
     if not keep_local:
         local.unlink(missing_ok=True)

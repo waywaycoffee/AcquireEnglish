@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
+import logging
 from datetime import datetime, timezone
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,10 +14,13 @@ from app.config import settings
 from app.models import PublishedNetdiskSeries, UserLinkCourse
 from app.schemas import CourseOut
 from app.services import oss_storage
+from app.services.content_media import media_cache_root
 from app.services.netdisk_series import (
     curated_title_from_path,
     to_series_course_out,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def public_series_course_id(slug: str) -> str:
@@ -33,12 +39,67 @@ def published_episode_video_relative(slug: str, episode_index: int) -> str:
     return f"course/{clean}/{idx:02d}/video.mp4"
 
 
+def published_series_oss_manifest_path(slug: str) -> Path:
+    clean = (slug or "").strip().lower().replace(" ", "-")
+    return media_cache_root() / "course" / clean / "oss_ready.json"
+
+
+def load_oss_ready_sizes(slug: str) -> dict[int, int]:
+    """Local map episode_index → bytes written by the OSS migrate script."""
+    path = published_series_oss_manifest_path(slug)
+    if not path.is_file():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        logger.exception("failed reading OSS ready manifest %s", path)
+        return {}
+    out: dict[int, int] = {}
+    if not isinstance(raw, dict):
+        return out
+    for key, value in raw.items():
+        try:
+            idx = int(key)
+            size = int(value)
+        except (TypeError, ValueError):
+            continue
+        if idx > 0 and size > 0:
+            out[idx] = size
+    return out
+
+
+def mark_oss_ready(slug: str, episode_index: int, size: int) -> None:
+    """Upsert one episode into the local OSS-ready manifest (migration helper)."""
+    path = published_series_oss_manifest_path(slug)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {str(k): v for k, v in load_oss_ready_sizes(slug).items()}
+    data[str(int(episode_index))] = int(size)
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
 def oss_video_url_for_episode(slug: str, episode_index: int) -> str | None:
-    """Return a playable OSS URL when the episode object exists and size > 0."""
-    rel = published_episode_video_relative(slug, episode_index)
+    """Return a playable OSS URL when the episode object exists and size > 0.
+
+    Prefer the local migrate manifest to avoid HEAD-storms on every course list.
+    Fall back to a live OSS HEAD when the episode is absent from the manifest.
+    """
+    idx = int(episode_index)
+    ready = load_oss_ready_sizes(slug)
+    if idx in ready and ready[idx] > 0:
+        return oss_storage.public_url_for_relative(
+            published_episode_video_relative(slug, idx)
+        )
+    rel = published_episode_video_relative(slug, idx)
     size = oss_storage.object_content_length(rel)
     if size is None or size <= 0:
         return None
+    try:
+        mark_oss_ready(slug, idx, size)
+    except Exception:  # noqa: BLE001
+        logger.exception("failed to cache OSS ready marker for %s ep %s", slug, idx)
     return oss_storage.public_url_for_relative(rel)
 
 
@@ -81,15 +142,19 @@ async def course_out_for_published(
             tags.append(extra)
     payload["tags"] = tags
     payload["description"] = f"{title} · {len(payload.get('lessons') or [])} 集 · 正版授权公开片单"
-    # Prefer OSS (or signed OSS) playback when episodes were migrated off OpenList.
+    # Prefer OSS playback when the migrate script marked episodes ready.
+    # Manifest-only here — never HEAD OSS on every course list.
+    ready = load_oss_ready_sizes(pub.slug)
     for lesson in payload.get("lessons") or []:
         try:
             idx = int(lesson.get("index") or 0)
         except (TypeError, ValueError):
             continue
-        if idx <= 0:
+        if idx <= 0 or idx not in ready or ready[idx] <= 0:
             continue
-        oss_url = oss_video_url_for_episode(pub.slug, idx)
+        oss_url = oss_storage.public_url_for_relative(
+            published_episode_video_relative(pub.slug, idx)
+        )
         if oss_url:
             lesson["videoUrl"] = oss_url
     base = (settings.media_public_base or "").rstrip("/")
