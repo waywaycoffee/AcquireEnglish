@@ -111,41 +111,62 @@ async def _download_mkv(
     openlist_path: str,
     dest: Path,
 ) -> None:
+    meta = await client.fs_get(openlist_path)
+    want = int(meta.get("size") or 0)
     if dest.is_file():
-        meta = await client.fs_get(openlist_path)
-        want = int(meta.get("size") or 0)
         got = dest.stat().st_size
         if want <= 0 or got == want:
             _log(f"reuse cached {dest.name} ({got / (1024 * 1024):.1f} MiB)")
             return
         dest.unlink()
 
-    url = await client.resolve_public_url(openlist_path)
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(dest.suffix + ".part")
-    if part.exists():
-        part.unlink()
-    headers = {"User-Agent": "pan.baidu.com"}
+    url = await client.resolve_public_url(openlist_path)
     timeout = httpx.Timeout(connect=60.0, read=600.0, write=120.0, pool=60.0)
-    written = 0
     last_report = time.time()
-    _log(f"download {dest.name} …")
-    async with httpx.AsyncClient(
-        follow_redirects=True, timeout=timeout, headers=headers
-    ) as http:
-        async with http.stream("GET", url) as resp:
-            if resp.status_code >= 400:
-                raise RuntimeError(f"download HTTP {resp.status_code}")
-            with part.open("wb") as fh:
-                async for chunk in resp.aiter_bytes(1024 * 1024):
-                    fh.write(chunk)
-                    written += len(chunk)
-                    now = time.time()
-                    if now - last_report >= 25:
-                        _log(f"  … {written / (1024 * 1024):.1f} MiB")
-                        last_report = now
+
+    for attempt in range(1, 6):
+        offset = part.stat().st_size if part.is_file() else 0
+        if want > 0 and offset >= want:
+            break
+        headers = {"User-Agent": "pan.baidu.com"}
+        if offset > 0:
+            headers["Range"] = f"bytes={offset}-"
+            _log(f"resume {dest.name} from {offset / (1024 * 1024):.1f} MiB (try {attempt})")
+        else:
+            _log(f"download {dest.name} … (try {attempt})")
+        try:
+            async with httpx.AsyncClient(
+                follow_redirects=True, timeout=timeout, headers=headers
+            ) as http:
+                async with http.stream("GET", url) as resp:
+                    if resp.status_code >= 400:
+                        raise RuntimeError(f"download HTTP {resp.status_code}")
+                    mode = "ab" if offset > 0 else "wb"
+                    with part.open(mode) as fh:
+                        async for chunk in resp.aiter_bytes(1024 * 1024):
+                            fh.write(chunk)
+                            offset += len(chunk)
+                            now = time.time()
+                            if now - last_report >= 25:
+                                _log(f"  … {offset / (1024 * 1024):.1f} MiB")
+                                last_report = now
+        except httpx.HTTPError as exc:
+            _log(f"download error: {exc}")
+            if attempt >= 5:
+                raise RuntimeError(f"download failed after retries: {exc}") from exc
+            await asyncio.sleep(min(30, attempt * 5))
+            continue
+        if want <= 0 or offset >= want:
+            break
+
+    if want > 0 and part.stat().st_size != want:
+        raise RuntimeError(
+            f"download size mismatch {part.stat().st_size} != {want} for {dest.name}"
+        )
     part.replace(dest)
-    _log(f"download done {dest.name} ({written / (1024 * 1024):.1f} MiB)")
+    _log(f"download done {dest.name} ({dest.stat().st_size / (1024 * 1024):.1f} MiB)")
 
 
 def _ffmpeg_clip(
