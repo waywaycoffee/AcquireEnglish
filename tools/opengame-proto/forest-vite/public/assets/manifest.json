@@ -16,6 +16,7 @@
 
     { "file": "wg-mob-slime.png", "category": "mob", "role": "普通绿叶头史莱姆", "size": "256x256", "transparent": true },
     { "file": "wg-mob-slime-elite.png", "category": "mob", "role": "精英紫孢史莱姆（加速）", "size": "256x256", "transparent": true },
+    { "file": "wg-mob-boss.png", "category": "mob", "role": "章节首领苔石巨人", "size": "512x512", "transparent": true },
 
     { "file": "wg-ui-candy.png", "category": "ui", "role": "单词糖果（学习积分）", "size": "128x128", "transparent": true },
     { "file": "wg-ui-marble.png", "category": "ui", "role": "弹珠", "size": "128x128", "transparent": true },
