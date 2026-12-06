@@ -12,12 +12,16 @@ class GrammarExampleText extends ConsumerStatefulWidget {
     required this.sentenceEn,
     required this.nodeId,
     this.style,
+    this.hint = false,
     super.key,
   });
 
   final String sentenceEn;
   final String nodeId;
   final TextStyle? style;
+
+  /// 是否在句下补一行「点词可收词」提示。
+  final bool hint;
 
   @override
   ConsumerState<GrammarExampleText> createState() => _GrammarExampleTextState();
@@ -114,9 +118,24 @@ class _GrammarExampleTextState extends ConsumerState<GrammarExampleText> {
 
   @override
   Widget build(BuildContext context) {
-    return Text.rich(
+    final Widget sentence = Text.rich(
       TextSpan(children: _spans),
       style: widget.style,
+    );
+    if (!widget.hint) return sentence;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        sentence,
+        const SizedBox(height: 6),
+        Text(
+          '点句中单词可查词，并收进单词闪卡的词袋',
+          style: TextStyle(
+            color: widget.style?.color?.withValues(alpha: 0.6),
+            fontSize: 11,
+          ),
+        ),
+      ],
     );
   }
 }
