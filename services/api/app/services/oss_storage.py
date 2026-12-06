@@ -67,20 +67,20 @@ def public_url_for_relative(relative: str) -> str | None:
     if settings.oss_public_read:
         return f"{base}/{key}"
     ttl = max(300, int(settings.oss_signed_url_ttl_seconds or 21600))
-    # Prefer inline playback over bucket-level force-download attachments.
-    params: dict[str, str] = {}
+    # Prefer inline over bucket force-download. Do not override
+    # response-content-type here: Aliyun returns 400 on Range requests when
+    # that override is signed into the URL (breaks media_kit seeking).
+    params: dict[str, str] | None = None
     ctype = mimetypes.guess_type(relative)[0] or ""
     if ctype.startswith(("video/", "audio/", "image/")) or relative.lower().endswith(
         (".srt", ".vtt", ".ass")
     ):
-        params["response-content-disposition"] = "inline"
-        if ctype:
-            params["response-content-type"] = ctype
+        params = {"response-content-disposition": "inline"}
     return _public_bucket().sign_url(
         "GET",
         key,
         ttl,
-        params=params or None,
+        params=params,
         slash_safe=True,
     )
 
