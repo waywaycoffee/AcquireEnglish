@@ -1,7 +1,8 @@
 # OpenList 网盘美剧 → App「美剧学英语」接入计划
 
 > 日期：2026-12-06  
-> 状态：**可执行方案** · Pilot **DH + Friends** 已锁窗（见 `ai_teacher_content_ops_playbook.md` §11）  
+> 状态：**可执行方案** · Pilot **DH + Friends** 高光已 ingest（DH 5/5 双语；Friends 5/5 video-only；softsub 待 5060 Ti SSH）· 见 `ai_teacher_content_ops_playbook.md` §11  
+
 > 约束：V1.3 源站播 + OSS softsub；密钥只在 ECS；`unique_media`；口语/可跟读优先；NeonClipping **defer**（见 `tools/video/out/neonclipping_meiju_plan.md`）；并行 CEFR audit **只读不改**
 
 ---
@@ -141,15 +142,12 @@ OSS softsub (+ 可选 hl 短 clip)   跟读 / 双语字幕
 
 ### Phase 3 — Highlights（短学习窗）
 
-- [ ] 为 pilot 写 3–8 个对话完整窗（约 60–180s）进 `drama_highlights.json`（或新 `series_slug` 段）。  
-- [ ] 在 `ingest_drama_highlight_clips.py` **参数化** OpenList 基路径（今日 `_DH_S01_BASE` 写死绝望主妇；扩剧时加 `--openlist-base` / 映射表，**小 glue 可做，非整功能**）。  
-- [ ] ECS：  
-  ```bash
-  cd /opt/acquireenglish/services/api
-  PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
-    --series <slug> --skip-existing
-  ```  
-- [ ] 确认 `GET /api/drama/highlights?series=<slug>` 有 clips；App 剧场能 upsert 短课。
+- [x] Pilot 10 窗写入 `drama_highlights.json`（DH 5 + Friends 5）。  
+- [x] `ingest_drama_highlight_clips.py` 已参数化 series layout / `--allow-missing-subs`。  
+- [x] ECS ingest 2026-12-06：DH 5/5 video+EN+ZH；Friends 5/5 video（无 softsub）。  
+- [x] `GET /api/drama/highlights?series=` 返回 5+5；`oss-redirect` 允许 `course/*/hl/`。  
+- [ ] Friends WhisperX→DeepSeek softsub（5060 Ti SSH 恢复后）。  
+- [ ] App 剧场 upsert / 跟读冒烟（Friends 需 EN softsub）。
 
 ### Phase 4 — App entry（无新 Tab）
 

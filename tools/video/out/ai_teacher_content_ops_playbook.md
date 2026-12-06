@@ -202,8 +202,8 @@ python3 tools/video/ingest_video.py skill-analyze ...
 | `kDramaCatalog` 海报/别名 | ✅ | ✅ |
 | OpenList 基路径 | `/ae-u44-baidu/历史电视剧/7.绝望的主妇1-8/…/S01` | `/ae-u44-baidu/历史电视剧/L-老友记/【中英字幕版】/SE01` |
 | 侧车 EN/ZH softsub | ✅ `.eng.srt` + `.srt` | ❌ mkv 无 softsub 轨（硬字幕观感）；需 WhisperX→DeepSeek |
-| `drama_highlights.json` | **5 窗**（3 已上 OSS + 2 新锁） | **5 窗**（ms provisional） |
-| OSS hl 短片+双语 | 3/5 ready | 0/5 |
+| `drama_highlights.json` | **5 窗**（全部 OSS ✅） | **5 窗**（video OSS ✅；softsub pending） |
+| OSS hl 短片+双语 | **5/5** video+EN+ZH | **5/5** video；**0/5** softsub |
 | ingest 脚本 | ✅ 默认 layout | ✅ `--series friends --allow-missing-subs` |
 | 讲解稿 | `tools/video/out/pilot_teacher_scripts/dh_*.md` | `…/friends_*.md` |
 | 公开发布剧 | `published_netdisk_series` 已有（user 44） | 未发全员；先靠 hl 短课 |
@@ -211,68 +211,75 @@ python3 tools/video/ingest_video.py skill-analyze ...
 
 ### 11.2 已锁学习窗
 
-**DH（SRT 锁毫秒）**
+**DH（SRT 锁毫秒）** — ingest 完成 2026-12-06（ECS `ok:2 skip:3`）
 
 | clip_id | 标题 | 窗 | 语言点 | softsub |
 |---|---|---|---|---|
 | `dh-s01e01-pilot-intro` | Mary Alice 开场旁白 | 16–136s | *quietly polishing the routine* | OSS ✅ |
 | `dh-s01e01-funeral` | 邻里送别 | 165–315s | *Why not quit your job?* | OSS ✅ |
 | `dh-s01e03-dinner-party` | Algebra 与晚宴 | 435–585s | *hang out with my best gal* | OSS ✅ |
-| `dh-s01e02-invite-edie` | 邀 Edie 吃饭 | 21:30–23:30 | *The more the merrier* | needs_ingest |
-| `dh-s01e04-huber-pie` | Huber 送派 | 12:27–14:21 | *Do I need a motive…?* | needs_ingest |
+| `dh-s01e02-invite-edie` | 邀 Edie 吃饭 | 21:30–23:30 | *The more the merrier* | OSS ✅ |
+| `dh-s01e04-huber-pie` | Huber 送派 | 12:27–14:21 | *Do I need a motive…?* | OSS ✅ |
 
-**Friends（ms provisional，WhisperX 后微调）**
+**Friends（ms provisional，WhisperX 后微调）** — video ingest 完成 2026-12-06（ECS `ok:5`）
 
 | clip_id | 标题 | 约窗 | 语言点 | softsub |
 |---|---|---|---|---|
-| `friends-s01e01-central-perk` | Central Perk 开场 | 55–175s | *There's nothing to tell!* | needs_whisperx |
-| `friends-s01e01-rachel-arrives` | 婚纱闯店 | 200–320s | *Can I get a…?* | needs_whisperx |
-| `friends-s01e01-real-world` | real world | 340–460s | *Welcome to the real world…* | needs_whisperx |
-| `friends-s01e01-cut-for-me` | 合租提议 | 520–640s | *Why don't you stay…?* | needs_whisperx |
-| `friends-s01e01-be-married` | Ross 愿望 | 700–820s | *I just want to be married again* | needs_whisperx |
+| `friends-s01e01-central-perk` | Central Perk 开场 | 55–175s | *There's nothing to tell!* | video OSS ✅；softsub blocked |
+| `friends-s01e01-rachel-arrives` | 婚纱闯店 | 200–320s | *Can I get a…?* | video OSS ✅；softsub blocked |
+| `friends-s01e01-real-world` | real world | 340–460s | *Welcome to the real world…* | video OSS ✅；softsub blocked |
+| `friends-s01e01-cut-for-me` | 合租提议 | 520–640s | *Why don't you stay…?* | video OSS ✅；softsub blocked |
+| `friends-s01e01-be-married` | Ross 愿望 | 700–820s | *I just want to be married again* | video OSS ✅；softsub blocked |
 
-### 11.3 下一命令（ECS）
+### 11.3 Ingest 状态（2026-12-06）
+
+**已完成**
 
 ```bash
-# 0) 部署最新 drama_highlights.json + ingest 脚本到 ECS 后：
-
+# ECS：manifest+脚本本已同步（md5 一致）
 cd /opt/acquireenglish/services/api
-
-# 1) DH：切两扇新窗（侧车字幕齐全）
 PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
   --series desperate-housewives --skip-existing
+# → done {'ok': 2, 'skip': 3, 'fail': 0}  # invite-edie + huber-pie 新上
 
-# 2) Friends：只切视频上 OSS（允许无侧车）
 PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
   --series friends --skip-existing --allow-missing-subs
+# → done {'ok': 5, 'skip': 0, 'fail': 0}  # 仅 video.mp4
+```
 
-# 3) Friends softsub：本机 5060 Ti WhisperX 对 hl mp4 → en.srt
-#    再 ECS DeepSeek 译 ZH（密钥仅 ECS）→ attach / put 到
-#    course/friends/hl/{clip_id}/en.srt|zh.srt
-#    （勿把整季灌 OSS）
+**API 冒烟**：`GET /api/drama/highlights?series=` → DH=5 / Friends=5；`watch_url` 走 `/api/content/media/oss-redirect`（需允许 `course/*/hl/`）。DH 五窗 Range GET → 206 mp4 + EN/ZH SRT。Friends 视频可 302→OSS；`en.srt`/`zh.srt` 仍 404。
 
-# 4) 冒烟 API
-curl -s 'https://acquireenglish.curlhairai.com/api/drama/highlights?series=desperate-housewives' | jq '.clips|length'
-curl -s 'https://acquireenglish.curlhairai.com/api/drama/highlights?series=friends' | jq '.clips|length'
+**Friends softsub blocker（精确）**
+
+- Tailscale 节点 `5060ti` (`100.115.252.55`) **在线可 ping**。
+- **SSH:22 / 2222 / RDP:3389 / WinRM:5985 全部 closed** → 本机无法远程起 WhisperX。
+- 解法：在 5060 Ti 开 OpenSSH（或 `tailscale ssh`），再对本机拉下的 hl mp4 跑 WhisperX → ECS DeepSeek 译 ZH → `oss put` 到 `course/friends/hl/{clip_id}/en.srt|zh.srt`。
+
+```bash
+# 下一跳（GPU SSH 恢复后）
+# 1) 本机 WhisperX → en.srt（5 条 hl mp4）
+# 2) ECS DeepSeek 译 ZH（密钥仅 ECS）
+# 3) put 到 course/friends/hl/{clip_id}/
+# 勿把整季灌 OSS
 ```
 
 ### 11.4 App 深链 / 伴学冒烟
 
 1. 打开 `/drama`（或 Library → `tab=drama`）  
 2. 点海报「绝望主妇」或「老友记」→「播放精选片段」  
-3. 进 hl 课 → 播放器 **跟读**（需 EN softsub）或浮球 **随时问伴读**  
+3. 进 hl 课 → 播放器 **跟读**（需 EN softsub；Friends 暂只能看片）或浮球 **随时问伴读**  
 4. 站外简介写清：**App → 剧场 → {剧名} → {窗标题}**
 
 ### 11.5 B 站发片 blockers
 
 | # | Blocker | 解法 |
 |---|---|---|
-| 1 | DH 新 2 窗 / Friends 5 窗尚未 ingest 上 OSS | 跑 §11.3 |
-| 2 | Friends 无 softsub → 跟读与口播对齐难 | WhisperX→DeepSeek；再微调 ms |
+| 1 | ~~DH / Friends 尚未 ingest~~ | ✅ 2026-12-06 已上 OSS（Friends 仅 video） |
+| 2 | Friends 无 softsub → 跟读与口播对齐难 | 开 5060 Ti SSH → WhisperX→DeepSeek；再微调 ms |
 | 3 | 讲解稿需 Human 改 1 遍 | `pilot_teacher_scripts/` |
 | 4 | 成片（引用+讲解+片尾 CTA）未剪 | 本地剪辑盘，不进 APK |
 | 5 | Friends 窗 ms 为 provisional | softsub 后目视锁话轮 |
-| 6 | ECS API 需拉到含 v2 manifest 的代码 | deploy / git pull |
+| 6 | ~~oss-redirect 仅放行 DH hl~~ | ✅ 已改为允许 `course/{slug}/hl/` |
 | 7 | 版权门：简介须标「教学讲解/短引用」，勿承诺全集 | §6.1 |
 
 **明确不做**：NeonClipping 主剪、整季上 OSS/git/APK、flashcards 主线。

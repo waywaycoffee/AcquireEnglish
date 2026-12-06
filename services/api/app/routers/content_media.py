@@ -15,17 +15,28 @@ router = APIRouter(prefix="/content/media", tags=["content-media"])
 _OSS_REDIRECT_PREFIXES = (
     "misc/word_clips/",
     "misc/drama-covers/",
-    "course/desperate-housewives/hl/",
 )
+
+
+def _is_drama_hl_rel(value: str) -> bool:
+    """Allow short highlight objects: course/{series_slug}/hl/..."""
+    parts = value.split("/")
+    return (
+        len(parts) >= 4
+        and parts[0] == "course"
+        and bool(parts[1])
+        and parts[2] == "hl"
+        and ".." not in parts
+    )
 
 
 def _safe_oss_relative(rel: str) -> str:
     value = (rel or "").strip().lstrip("/")
     if not value or ".." in value.split("/"):
         raise HTTPException(status_code=400, detail="invalid rel")
-    if not value.startswith(_OSS_REDIRECT_PREFIXES):
-        raise HTTPException(status_code=400, detail="rel not allowed")
-    return value
+    if value.startswith(_OSS_REDIRECT_PREFIXES) or _is_drama_hl_rel(value):
+        return value
+    raise HTTPException(status_code=400, detail="rel not allowed")
 
 
 @router.get("/drama-covers")

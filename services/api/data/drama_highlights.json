@@ -68,7 +68,7 @@
       "subtitle_en_rel": "course/desperate-housewives/hl/dh-s01e02-invite-edie/en.srt",
       "subtitle_zh_rel": "course/desperate-housewives/hl/dh-s01e02-invite-edie/zh.srt",
       "source_episode_label": "S01E02",
-      "softsub_status": "needs_ingest"
+      "softsub_status": "oss_ready"
     },
     {
       "clip_id": "dh-s01e04-huber-pie",
@@ -84,7 +84,7 @@
       "subtitle_en_rel": "course/desperate-housewives/hl/dh-s01e04-huber-pie/en.srt",
       "subtitle_zh_rel": "course/desperate-housewives/hl/dh-s01e04-huber-pie/zh.srt",
       "source_episode_label": "S01E04",
-      "softsub_status": "needs_ingest"
+      "softsub_status": "oss_ready"
     },
     {
       "clip_id": "friends-s01e01-central-perk",
@@ -100,8 +100,8 @@
       "subtitle_en_rel": "course/friends/hl/friends-s01e01-central-perk/en.srt",
       "subtitle_zh_rel": "course/friends/hl/friends-s01e01-central-perk/zh.srt",
       "source_episode_label": "S01E01",
-      "softsub_status": "needs_whisperx",
-      "ms_note": "Provisional on hardsub visual; tighten after WhisperX softsub"
+      "softsub_status": "video_ready_needs_whisperx",
+      "ms_note": "Provisional on hardsub visual; tighten after WhisperX softsub. Video on OSS 2026-12-06; softsub blocked (5060 Ti Tailscale online but SSH:22 closed)."
     },
     {
       "clip_id": "friends-s01e01-rachel-arrives",
@@ -117,8 +117,8 @@
       "subtitle_en_rel": "course/friends/hl/friends-s01e01-rachel-arrives/en.srt",
       "subtitle_zh_rel": "course/friends/hl/friends-s01e01-rachel-arrives/zh.srt",
       "source_episode_label": "S01E01",
-      "softsub_status": "needs_whisperx",
-      "ms_note": "Provisional; verify cue after softsub"
+      "softsub_status": "video_ready_needs_whisperx",
+      "ms_note": "Provisional; verify cue after softsub. Video on OSS; EN/ZH pending WhisperX."
     },
     {
       "clip_id": "friends-s01e01-real-world",
@@ -134,8 +134,8 @@
       "subtitle_en_rel": "course/friends/hl/friends-s01e01-real-world/en.srt",
       "subtitle_zh_rel": "course/friends/hl/friends-s01e01-real-world/zh.srt",
       "source_episode_label": "S01E01",
-      "softsub_status": "needs_whisperx",
-      "ms_note": "Provisional; iconic line — confirm turn boundaries"
+      "softsub_status": "video_ready_needs_whisperx",
+      "ms_note": "Provisional; iconic line — confirm turn boundaries. Video on OSS; EN/ZH pending WhisperX."
     },
     {
       "clip_id": "friends-s01e01-cut-for-me",
@@ -151,8 +151,8 @@
       "subtitle_en_rel": "course/friends/hl/friends-s01e01-cut-for-me/en.srt",
       "subtitle_zh_rel": "course/friends/hl/friends-s01e01-cut-for-me/zh.srt",
       "source_episode_label": "S01E01",
-      "softsub_status": "needs_whisperx",
-      "ms_note": "Provisional roommate/offer beat"
+      "softsub_status": "video_ready_needs_whisperx",
+      "ms_note": "Provisional roommate/offer beat. Video on OSS; EN/ZH pending WhisperX."
     },
     {
       "clip_id": "friends-s01e01-be-married",
@@ -168,8 +168,8 @@
       "subtitle_en_rel": "course/friends/hl/friends-s01e01-be-married/en.srt",
       "subtitle_zh_rel": "course/friends/hl/friends-s01e01-be-married/zh.srt",
       "source_episode_label": "S01E01",
-      "softsub_status": "needs_whisperx",
-      "ms_note": "Provisional; tighten after softsub"
+      "softsub_status": "video_ready_needs_whisperx",
+      "ms_note": "Provisional; tighten after softsub. Video on OSS; EN/ZH pending WhisperX."
     }
   ]
 }
