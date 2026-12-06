@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "updated_at": "2026-12-06",
-  "note": "单一事实源：入库只写 skill_tag / topic_tags / series_id 等；频道读时派生。2026-12-06 起客户端为单层货架（今日/英语学习/追更新/兴趣/推荐），旧 15 栏清单标记 deprecated_readonly，演示片不进任何派生频道。",
+  "note": "单一事实源：入库只写事实层标签；频道读时派生。片源统一为 oss / bilibili / youtube / openlist 四类，字幕与封面一律落 OSS，播放按片源解析。",
   "skill_tags": [
     {
       "id": "listening_explain",
@@ -314,6 +314,38 @@
     "series_id 非空的内容不出现在兴趣 / 推荐视图",
     "同一条内容 7 天内不重复进推荐流（复习类除外）",
     "demo_only=true 的内容 catalog_ready=false 且 derived_channels 为空",
-    "license_status 只允许 cleared / review"
+    "license_status 只允许 cleared / review",
+    "source_type 只能是 oss / bilibili / youtube / openlist"
+  ],
+  "sources": {
+    "oss": {
+      "label": "自有 OSS",
+      "playback": "oss",
+      "note": "已上传的成片，播放走 OSS/CDN，可离线缓存"
+    },
+    "bilibili": {
+      "label": "B站",
+      "playback": "resolve",
+      "id_field": "bvid",
+      "note": "ECS 解析直链，链接约 2 小时过期，1080P+ 需 Cookie"
+    },
+    "youtube": {
+      "label": "YouTube",
+      "playback": "resolve",
+      "id_field": "video_id",
+      "note": "googlevideo 链接有时效且绑 IP，解析失败回退跳源站"
+    },
+    "openlist": {
+      "label": "网盘(OpenList)",
+      "playback": "resolve",
+      "id_field": "path_hash",
+      "note": "签名 URL + 302 直连，素材期使用，上线前迁移 OSS"
+    }
+  },
+  "source_rules": [
+    "同一内容同时存在 OSS 与源站时，播放优先 OSS，源站仅作备份",
+    "字幕与封面无论片源，一律存 OSS：covers/{source}/{id}.jpg、subtitles/{source}/{id}/{lang}.vtt",
+    "外链片源的 catalog_ready 只看授权 + external_id，封面/字幕缺失不影响可播，但会影响卡片展示",
+    "openlist 片源不参与正式上线分发，迁 OSS 后才进 CDN 播放"
   ]
 }

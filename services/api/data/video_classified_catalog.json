@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T00:23:23.865405+00:00",
-  "taxonomy_version": 1,
+  "generated_at": "2026-12-06T00:50:37.115160+00:00",
+  "taxonomy_version": 2,
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
   "policy": {
@@ -51,6 +51,9 @@
       "follow": 56,
       "learn": 108
     },
+    "by_source_type": {
+      "oss": 172
+    },
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
     "reco50_authorized": 50
@@ -90,7 +93,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_apple_01",
@@ -126,7 +133,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_happy_01",
@@ -162,7 +173,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_ielts_01",
@@ -198,7 +213,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_pet_01",
@@ -234,7 +253,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_school_01",
@@ -270,7 +293,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_travel_01",
@@ -306,7 +333,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-misc-word_clips-teach_weekend_01",
@@ -342,7 +373,11 @@
       "demo_only": true,
       "legacy_column_hint": null,
       "derived_channels": [],
-      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "authorized-bob--IL7nMICkbE",
@@ -383,7 +418,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "-IL7nMICkbE",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-0fSCTS6gftw",
@@ -424,7 +463,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "0fSCTS6gftw",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-7fUk5bVvjCk",
@@ -465,7 +508,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "7fUk5bVvjCk",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-93gOOsREkLQ",
@@ -506,7 +553,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "93gOOsREkLQ",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-EVu1pi2LE50",
@@ -547,7 +598,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "EVu1pi2LE50",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-K1s2lv4cpw0",
@@ -588,7 +643,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "K1s2lv4cpw0",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-L1hN5VdAT2w",
@@ -629,7 +688,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "L1hN5VdAT2w",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-LijxpZx9sko",
@@ -670,7 +733,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "LijxpZx9sko",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-NkRrQSN1kj4",
@@ -712,7 +779,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "NkRrQSN1kj4",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-RQAWAS-c7xw",
@@ -753,7 +824,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "RQAWAS-c7xw",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-TS7RqMBKic8",
@@ -794,7 +869,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "TS7RqMBKic8",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-Tn0iwIqmsQc",
@@ -835,7 +914,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "Tn0iwIqmsQc",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-ZGcBNibwSrY",
@@ -876,7 +959,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "ZGcBNibwSrY",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-gutKBwuG2bw",
@@ -917,7 +1004,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "gutKBwuG2bw",
+      "cover_rel": null
     },
     {
       "id": "authorized-bob-wwAfHE4DUiI",
@@ -958,7 +1049,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "wwAfHE4DUiI",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-0DSc4v57rb0",
@@ -999,7 +1094,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "0DSc4v57rb0",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-1RdAAzJ2Oa4",
@@ -1040,7 +1139,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "1RdAAzJ2Oa4",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-5G1s3rvzuYA",
@@ -1081,7 +1184,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "5G1s3rvzuYA",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-E9BjdlSaU10",
@@ -1122,7 +1229,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "E9BjdlSaU10",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-LhIpEV5Y7fM",
@@ -1163,7 +1274,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "LhIpEV5Y7fM",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-MJ0afD3qFHc",
@@ -1204,7 +1319,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "MJ0afD3qFHc",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-OUAO0mJvdhY",
@@ -1245,7 +1364,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "OUAO0mJvdhY",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-a2jG1tYUnvk",
@@ -1286,7 +1409,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "a2jG1tYUnvk",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-bDp9Gowq3io",
@@ -1327,7 +1454,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "bDp9Gowq3io",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-bGFL5XDoV_0",
@@ -1368,7 +1499,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "bGFL5XDoV_0",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-cUpph2l32tg",
@@ -1409,7 +1544,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "cUpph2l32tg",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-e7wYNIqzdMY",
@@ -1450,7 +1589,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "e7wYNIqzdMY",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-ej91qaI2w6A",
@@ -1491,7 +1634,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "ej91qaI2w6A",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-jgk6Tkvc8rw",
@@ -1532,7 +1679,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "jgk6Tkvc8rw",
+      "cover_rel": null
     },
     {
       "id": "oss-bob-yU69U4mzIec",
@@ -1573,7 +1724,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "yU69U4mzIec",
+      "cover_rel": null
     },
     {
       "id": "drama-dh-s01e01-funeral",
@@ -1618,7 +1773,11 @@
         "pilot",
         "neighborhood",
         "dialogue"
-      ]
+      ],
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "drama-dh-s01e01-pilot-intro",
@@ -1663,7 +1822,11 @@
         "pilot",
         "narration",
         "mary-alice"
-      ]
+      ],
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "drama-dh-s01e03-dinner-party",
@@ -1707,7 +1870,11 @@
       "tags": [
         "dinner-party",
         "teen-dialogue"
-      ]
+      ],
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-course-minecraft-easy-english-01-video",
@@ -1745,7 +1912,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；package → 英语学习"
+      "notes": "授权已 cleared；package → 英语学习",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-course-minecraft-easy-english-03-video",
@@ -1783,7 +1954,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；package → 英语学习"
+      "notes": "授权已 cleared；package → 英语学习",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-001-video",
@@ -1821,7 +1996,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-010-video",
@@ -1859,7 +2038,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-100-video",
@@ -1897,7 +2080,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-011-video",
@@ -1935,7 +2122,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-012-video",
@@ -1973,7 +2164,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-013-video",
@@ -2011,7 +2206,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-014-video",
@@ -2049,7 +2248,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-015-video",
@@ -2087,7 +2290,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-016-video",
@@ -2125,7 +2332,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-017-video",
@@ -2163,7 +2374,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-018-video",
@@ -2201,7 +2416,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-019-video",
@@ -2239,7 +2458,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-002-video",
@@ -2277,7 +2500,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-020-video",
@@ -2315,7 +2542,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-021-video",
@@ -2353,7 +2584,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-022-video",
@@ -2391,7 +2626,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-023-video",
@@ -2429,7 +2668,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-024-video",
@@ -2467,7 +2710,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-025-video",
@@ -2505,7 +2752,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-026-video",
@@ -2543,7 +2794,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-027-video",
@@ -2581,7 +2836,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-028-video",
@@ -2619,7 +2878,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-029-video",
@@ -2657,7 +2920,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-003-video",
@@ -2695,7 +2962,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-030-video",
@@ -2733,7 +3004,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-031-video",
@@ -2771,7 +3046,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-032-video",
@@ -2809,7 +3088,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-033-video",
@@ -2847,7 +3130,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-034-video",
@@ -2885,7 +3172,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-035-video",
@@ -2923,7 +3214,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-036-video",
@@ -2961,7 +3256,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-037-video",
@@ -2999,7 +3298,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-038-video",
@@ -3037,7 +3340,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-039-video",
@@ -3075,7 +3382,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-004-video",
@@ -3113,7 +3424,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-040-video",
@@ -3151,7 +3466,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-041-video",
@@ -3189,7 +3508,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-042-video",
@@ -3227,7 +3550,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-043-video",
@@ -3265,7 +3592,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-044-video",
@@ -3303,7 +3634,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-045-video",
@@ -3341,7 +3676,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-046-video",
@@ -3379,7 +3718,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-047-video",
@@ -3417,7 +3760,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-048-video",
@@ -3455,7 +3802,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-049-video",
@@ -3493,7 +3844,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-005-video",
@@ -3531,7 +3886,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-050-video",
@@ -3569,7 +3928,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-051-video",
@@ -3607,7 +3970,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-052-video",
@@ -3645,7 +4012,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-053-video",
@@ -3683,7 +4054,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-054-video",
@@ -3721,7 +4096,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-055-video",
@@ -3759,7 +4138,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-056-video",
@@ -3797,7 +4180,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-057-video",
@@ -3835,7 +4222,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-058-video",
@@ -3873,7 +4264,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-059-video",
@@ -3911,7 +4306,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-006-video",
@@ -3949,7 +4348,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-060-video",
@@ -3987,7 +4390,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-061-video",
@@ -4025,7 +4432,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-062-video",
@@ -4063,7 +4474,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-063-video",
@@ -4101,7 +4516,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-064-video",
@@ -4139,7 +4558,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-065-video",
@@ -4177,7 +4600,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-066-video",
@@ -4215,7 +4642,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-067-video",
@@ -4253,7 +4684,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-068-video",
@@ -4291,7 +4726,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-069-video",
@@ -4329,7 +4768,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-007-video",
@@ -4367,7 +4810,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-070-video",
@@ -4405,7 +4852,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-071-video",
@@ -4443,7 +4894,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-072-video",
@@ -4481,7 +4936,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-073-video",
@@ -4519,7 +4978,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-074-video",
@@ -4557,7 +5020,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-075-video",
@@ -4595,7 +5062,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-076-video",
@@ -4633,7 +5104,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-077-video",
@@ -4671,7 +5146,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-078-video",
@@ -4709,7 +5188,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-079-video",
@@ -4747,7 +5230,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-008-video",
@@ -4785,7 +5272,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-080-video",
@@ -4823,7 +5314,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-081-video",
@@ -4861,7 +5356,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-082-video",
@@ -4899,7 +5398,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-083-video",
@@ -4937,7 +5440,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-084-video",
@@ -4975,7 +5482,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-085-video",
@@ -5013,7 +5524,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-086-video",
@@ -5051,7 +5566,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-087-video",
@@ -5089,7 +5608,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-088-video",
@@ -5127,7 +5650,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-089-video",
@@ -5165,7 +5692,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-009-video",
@@ -5203,7 +5734,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-090-video",
@@ -5241,7 +5776,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-091-video",
@@ -5279,7 +5818,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-092-video",
@@ -5317,7 +5860,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-093-video",
@@ -5355,7 +5902,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-094-video",
@@ -5393,7 +5944,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-095-video",
@@ -5431,7 +5986,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-096-video",
@@ -5469,7 +6028,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-097-video",
@@ -5507,7 +6070,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-098-video",
@@ -5545,7 +6112,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-see_talk-099-video",
@@ -5583,7 +6154,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-0mvcPhHRzU4",
@@ -5624,7 +6199,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "0mvcPhHRzU4",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-3F1oQQhtqJ8",
@@ -5665,7 +6244,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "3F1oQQhtqJ8",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-3ZFzbhjvmwA",
@@ -5706,7 +6289,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "3ZFzbhjvmwA",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-52PPAI1BNS0",
@@ -5747,7 +6334,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "52PPAI1BNS0",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-6I4VAwCwp9Y",
@@ -5788,7 +6379,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "6I4VAwCwp9Y",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-ErP_AKE3riY",
@@ -5829,7 +6424,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "ErP_AKE3riY",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-H5qcIEH1iVs",
@@ -5870,7 +6469,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "H5qcIEH1iVs",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-LTVk3yUb5Mg",
@@ -5911,7 +6514,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "LTVk3yUb5Mg",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-RAlM77xHvgs",
@@ -5952,7 +6559,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "RAlM77xHvgs",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-SFzVkofz5sk",
@@ -5993,7 +6604,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "SFzVkofz5sk",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-Sx4OG2S5A4Y",
@@ -6034,7 +6649,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "Sx4OG2S5A4Y",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-VvsdY-Ipbjs",
@@ -6075,7 +6694,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "VvsdY-Ipbjs",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-XK6c8s2ATpM",
@@ -6116,7 +6739,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "XK6c8s2ATpM",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-XrKJaFygiYs",
@@ -6158,7 +6785,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "XrKJaFygiYs",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-d87Q17LTUis",
@@ -6199,7 +6830,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "d87Q17LTUis",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-lxoMNDsktlY",
@@ -6241,7 +6876,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "lxoMNDsktlY",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-mgfBmnD04Q8",
@@ -6282,7 +6921,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "mgfBmnD04Q8",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-r_boen7zCMg",
@@ -6323,7 +6966,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "r_boen7zCMg",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-xLiBdvd_Vzc",
@@ -6365,7 +7012,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "xLiBdvd_Vzc",
+      "cover_rel": null
     },
     {
       "id": "authorized-volka-zZyYCNKI--8",
@@ -6406,7 +7057,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "已在 authorized_channel_videos reco50"
+      "notes": "已在 authorized_channel_videos reco50",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "zZyYCNKI--8",
+      "cover_rel": null
     },
     {
       "id": "oss-volka-7hG6fvlJoAg",
@@ -6447,7 +7102,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "7hG6fvlJoAg",
+      "cover_rel": null
     },
     {
       "id": "oss-volka-8fFqTwJq3f4",
@@ -6488,7 +7147,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "8fFqTwJq3f4",
+      "cover_rel": null
     },
     {
       "id": "oss-volka-b9OVPcW1gfY",
@@ -6529,7 +7192,11 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": "b9OVPcW1gfY",
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E01",
@@ -6567,7 +7234,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E02",
@@ -6605,7 +7276,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E03",
@@ -6643,7 +7318,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E04",
@@ -6681,7 +7360,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E05",
@@ -6719,7 +7402,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     },
     {
       "id": "oss-reading-walk-video-S01E06",
@@ -6757,7 +7444,11 @@
       "derived_channels": [
         "learn"
       ],
-      "notes": "授权已 cleared；缺字幕可后补"
+      "notes": "授权已 cleared；缺字幕可后补",
+      "source_type": "oss",
+      "playback_kind": "oss",
+      "external_id": null,
+      "cover_rel": null
     }
   ],
   "srt_only_packages": [

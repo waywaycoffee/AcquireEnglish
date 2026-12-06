@@ -36,12 +36,18 @@ def load(path: Path) -> dict:
 
 
 def catalog_ready(item: dict) -> bool:
-    """mp4 + cleared；演示片显式排除（demo_only / catalog_ready=false）。"""
+    """可播判定：授权 cleared + 有播放入口（OSS 有 video_rel / 外链有 external_id）。
+
+    演示片显式排除（demo_only / catalog_ready=false）。
+    """
     if item.get("demo_only"):
         return False
     if str(item.get("license_status") or "") != "cleared":
         return False
-    if not item.get("video_rel"):
+    if str(item.get("source_type") or "oss") == "oss":
+        if not item.get("video_rel"):
+            return False
+    elif not item.get("external_id"):
         return False
     flag = item.get("catalog_ready")
     if flag is None:
@@ -77,6 +83,7 @@ def main() -> int:
     by_series = Counter(x.get("series_id") for x in series_items)
     by_package = Counter(x.get("package_id") for x in items if x.get("package_id"))
     by_license = Counter(str(x.get("license_status") or "unknown") for x in items)
+    by_source = Counter(str(x.get("source_type") or "oss") for x in items)
 
     sub_missing = [x for x in items if not (x.get("subtitle_langs") or [])]
     total_bytes = sum(int(x.get("size_bytes") or 0) for x in items)
@@ -105,6 +112,7 @@ def main() -> int:
             "loose": len(loose_items),
             "packages": sum(by_package.values()),
             "license": dict(by_license),
+            "by_source_type": dict(by_source),
             "subtitle_missing": len(sub_missing),
             "oss_bytes": total_bytes,
             "oss_gb": round(total_bytes / 1024**3, 2),

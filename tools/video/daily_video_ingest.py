@@ -217,7 +217,19 @@ def classify(
     return Classification(skill, topics, level, conf, reasons)
 
 
+SOURCE_TYPES = {"oss", "bilibili", "youtube", "openlist"}
+
+
 def _entry_from_item(item: dict, cls: Classification, stats: TranscriptStats) -> dict:
+    source_type = str(item.get("source_type") or "oss").strip().lower()
+    if source_type not in SOURCE_TYPES:
+        raise ValueError(f"source_type 非法：{source_type}")
+    external_id = str(item.get("external_id") or "").strip() or None
+    video_rel = str(item.get("video_rel") or "").strip() or None
+    if source_type == "oss" and not video_rel:
+        raise ValueError("oss 片源必须有 video_rel")
+    if source_type != "oss" and not external_id:
+        raise ValueError(f"{source_type} 片源必须有 external_id（bvid / videoId / 路径 hash）")
     series_id = (item.get("series_id") or "").strip() or None
     package_id = (item.get("package_id") or "").strip() or None
     if series_id and package_id:
@@ -242,11 +254,16 @@ def _entry_from_item(item: dict, cls: Classification, stats: TranscriptStats) ->
         "en_status": "ready" if "en" in langs else "pending",
         "zh_status": "pending" if "en" in langs else "missing",
         "license_status": license_status,
-        "video_rel": item["video_rel"],
+        "source_type": source_type,
+        "external_id": external_id,
+        "playback_kind": "oss" if source_type == "oss" else "resolve",
+        "video_rel": video_rel,
+        "cover_rel": item.get("cover_rel") or f"covers/{source_type}/{item['id']}.jpg",
         "cover_url": item.get("cover_url"),
         "duration_sec": round(stats.duration_sec, 1) or item.get("duration_sec"),
         "source": "daily_ingest",
-        "catalog_ready": license_status == "cleared",
+        "catalog_ready": license_status == "cleared"
+        and bool(video_rel if source_type == "oss" else external_id),
         "derived_channels": (
             ["learn"] if package_id else (["follow"] if series_id else ["interest", "recommend"])
         ),

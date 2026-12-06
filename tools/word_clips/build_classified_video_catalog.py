@@ -320,6 +320,14 @@ def main() -> int:
 
     by_series = Counter(i.get("series_id") or "(none)" for i in deduped)
     by_skill = Counter(i.get("skill_tag") for i in deduped)
+    for item in deduped:
+        # 统一片源模型：本脚本扫的是 OSS，故 source_type=oss、playback_kind=oss。
+        item.setdefault("source_type", "oss")
+        item.setdefault("playback_kind", "oss")
+        item.setdefault("external_id", item.get("youtube_id") or None)
+        rel = str(item.get("video_rel") or "")
+        if not rel.startswith("covers/") and item.get("cover_rel") is None:
+            item["cover_rel"] = None
     by_ready = Counter(bool(i.get("catalog_ready")) for i in deduped)
     by_zh = Counter(i.get("zh_status") for i in deduped)
     by_derived = Counter(
@@ -359,6 +367,7 @@ def main() -> int:
             "by_skill_tag": dict(by_skill),
             "by_zh_status": dict(by_zh),
             "by_derived_channel": dict(by_derived),
+            "by_source_type": dict(Counter(i.get("source_type") for i in deduped)),
             "srt_only_packages": len(packages),
             "oss_mp4_total": len(inv.get("video_files") or []),
             "reco50_authorized": len(auth.get("items") or []),

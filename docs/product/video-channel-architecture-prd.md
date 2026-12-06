@@ -306,3 +306,21 @@
 - OpenList 现有实现就是「ECS 签发 play URL → 302 到 raw_url」，属于素材期口径，保持不变；
 - 批量字幕走 `tools/subtitle/backfill_oss_missing_subs.py`（本地下载 + 本地 ASR + 译制 + 回写），符合离线批处理口径；
 - 正式播放的迁移与反代，等上线节奏再排，不在当前范围。
+
+### B.6 统一片源模型（2026-12-06 补）
+
+「片源」是四类并存，不是三选一：已上传的 OSS 成片与 B站 / YouTube / OpenList 走同一张清单、同一套派生规则。
+
+| source_type | 播放方式 | 必填标识 | 字幕/封面 | 备注 |
+|-------------|----------|----------|-----------|------|
+| `oss` | OSS / CDN 直出 | `video_rel` | 同源或另存 | 可离线缓存，优先使用 |
+| `bilibili` | ECS 解析直链 → 自家播放器 | `external_id`（bvid+分P） | 落 OSS | 链接约 2 小时过期，1080P+ 需 Cookie |
+| `youtube` | ECS 解析直链 → 自家播放器 | `external_id`（video_id） | 落 OSS | 解析失败回退跳源站 |
+| `openlist` | 签名 URL + 302 直连 | `external_id`（路径 hash） | 落 OSS | 仅素材期，上线前迁 OSS |
+
+规则：
+
+- 同一内容既有 OSS 又有源站时，**播放优先 OSS**，源站只作备份；
+- 字幕与封面不随片源走，一律落 OSS：`covers/{source}/{id}.jpg`、`subtitles/{source}/{id}/{lang}.vtt`；
+- `catalog_ready` = 授权 cleared + 有播放入口（oss 看 `video_rel`，外链看 `external_id`），封面/字幕不是门禁但影响卡片展示；
+- 清单新增字段：`source_type`、`external_id`、`playback_kind`（`oss` / `resolve`）、`cover_rel`。
