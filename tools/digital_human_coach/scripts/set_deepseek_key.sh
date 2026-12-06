@@ -22,7 +22,7 @@ p = Path("$ENV_FILE")
 wanted = {
     "LLM_PROVIDER": "deepseek",
     "DEEPSEEK_API_KEY": "$KEY",
-    "DEEPSEEK_MODEL": "qwen-max",
+    "DEEPSEEK_MODEL": "deepseek-chat",
 }
 lines, seen = [], set()
 text = p.read_text(encoding="utf-8") if p.exists() else ""
@@ -49,9 +49,9 @@ p = Path('/opt/acquireenglish/tools/oral_coach/.env')
 wanted = {
     'LLM_PROVIDER': 'deepseek',
     'DEEPSEEK_API_KEY': '''$KEY''',
-    'DEEPSEEK_MODEL': 'qwen-max',
-    'OPENAI_BASE_URL': 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    'OPENAI_MODEL': 'qwen-max',
+    'DEEPSEEK_MODEL': 'deepseek-chat',
+    'OPENAI_BASE_URL': 'https://api.deepseek.com/v1',
+    'OPENAI_MODEL': 'deepseek-chat',
 }
 lines, seen = [], set()
 text = p.read_text(encoding='utf-8') if p.exists() else ''

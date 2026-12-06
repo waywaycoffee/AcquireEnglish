@@ -985,8 +985,7 @@ async def catalog_for_book(
     bid = (book_id or "").strip()
     if not bid:
         raise HTTPException(422, "需要 book_id")
-    # Polling clients heal stuck workers after API restarts.
-    await resume_stale_shared_novels()
+    # Server-side generation is retired; catalog reads never kick a worker.
     existing = {n["genre"]: n for n in store.list_novels_for_book(bid)}
     items: list[dict[str, Any]] = []
     for g in GENRES:

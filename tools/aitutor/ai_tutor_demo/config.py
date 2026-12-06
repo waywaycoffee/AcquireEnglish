@@ -12,7 +12,7 @@ DB_PATH = os.environ.get("AI_TUTOR_DB_PATH", os.path.join(DATA_DIR, "tutor.db"))
 
 # DeepSeek（OpenAI 兼容接口）。没有 Key 时自动走 mock 模式，流程仍可完整跑通。
 DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-DEEPSEEK_BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions")
+DEEPSEEK_BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1/chat/completions")
 DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 
 MOCK_MODE = DEEPSEEK_API_KEY == ""

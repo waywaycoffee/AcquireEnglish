@@ -101,7 +101,7 @@ def maybe_llm_quiz(title: str, phrases: list[str], lines: list[str]) -> list[dic
         f"Example lines: {lines[:6]}. answer is 0-based index. Chinese stems OK."
     )
     body = {
-        "model": "qwen-max",
+        "model": "deepseek-chat",
         "messages": [
             {"role": "system", "content": "Return JSON array only."},
             {"role": "user", "content": prompt},
@@ -109,7 +109,7 @@ def maybe_llm_quiz(title: str, phrases: list[str], lines: list[str]) -> list[dic
         "temperature": 0.3,
     }
     req = urllib.request.Request(
-        "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "https://api.deepseek.com/chat/completions",
         data=json.dumps(body).encode("utf-8"),
         headers={
             "Content-Type": "application/json",

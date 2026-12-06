@@ -55,8 +55,7 @@ def resolve_deepseek() -> dict[str, str]:
     key = _lookup("DEEPSEEK_API_KEY", "OPENAI_API_KEY")
     base = (
         _lookup("OPENAI_BASE_URL", "DEEPSEEK_BASE_URL")
-        # 默认走阿里百炼 OpenAI 兼容端点（原 DeepSeek 官方已停用）。
-        or "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        or "https://api.deepseek.com/v1"
     ).rstrip("/")
-    model = _lookup("DEEPSEEK_MODEL", "OPENAI_MODEL") or "qwen-max"
+    model = _lookup("DEEPSEEK_MODEL", "OPENAI_MODEL") or "deepseek-chat"
     return {"key": key, "base": base, "model": model}

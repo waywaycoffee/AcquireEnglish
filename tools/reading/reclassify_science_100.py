@@ -32,10 +32,10 @@ async def main() -> None:
         raise SystemExit("no key")
     async with httpx.AsyncClient(timeout=120) as client:
         resp = await client.post(
-            "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+            "https://api.deepseek.com/chat/completions",
             headers={"Authorization": f"Bearer {key}"},
             json={
-                "model": "qwen-max",
+                "model": "deepseek-chat",
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0,
             },

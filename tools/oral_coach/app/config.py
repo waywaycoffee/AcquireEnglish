@@ -91,11 +91,8 @@ class Settings:
         use_deepseek = llm_provider == 'deepseek' or (bool(deepseek_key) and not openai_key)
         if use_deepseek:
             api_key = deepseek_key or openai_key
-            base_url = os.getenv(
-                'OPENAI_BASE_URL',
-                'https://dashscope.aliyuncs.com/compatible-mode/v1',
-            ).rstrip('/')
-            model = os.getenv('OPENAI_MODEL', os.getenv('DEEPSEEK_MODEL', 'qwen-max')).strip()
+            base_url = os.getenv('OPENAI_BASE_URL', 'https://api.deepseek.com/v1').rstrip('/')
+            model = os.getenv('OPENAI_MODEL', os.getenv('DEEPSEEK_MODEL', 'deepseek-chat')).strip()
             if llm_provider == 'mock' and deepseek_key:
                 llm_provider = 'deepseek'
         else:

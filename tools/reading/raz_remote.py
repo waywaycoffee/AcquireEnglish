@@ -68,9 +68,9 @@ def main():
             if not key:
                 raise RuntimeError('ECS DEEPSEEK_API_KEY missing')
             async with httpx.AsyncClient(timeout=120) as client:
-                response = await client.post(os.getenv('DEEPSEEK_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1').rstrip('/') + '/chat/completions',
+                response = await client.post(os.getenv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com').rstrip('/') + '/chat/completions',
                     headers={'Authorization': 'Bearer ' + key}, json={
-                        'model': 'qwen-max', 'temperature': .1,
+                        'model': 'deepseek-chat', 'temperature': .1,
                         'response_format': {'type': 'json_object'},
                         'messages': [
                             {'role': 'system', 'content': 'Translate English picture-book pages into simple natural Chinese. Preserve empty pages. Return JSON {"pages":[Chinese strings]} with the same array length. No additions.'},
