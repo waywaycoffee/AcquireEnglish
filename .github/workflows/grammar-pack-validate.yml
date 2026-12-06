@@ -7,6 +7,10 @@ on:
       - "services/api/app/grammar_level/**"
       - "services/api/data/grammar_level/**"
       - "tools/validate_grammar_pack.py"
+      - "tools/gen_grammar_items_deeptutor.py"
+      - "tools/normalize_grammar_items.py"
+      - "tools/fixtures/**"
+      - "services/api/tests/test_normalize_grammar_items.py"
       - ".github/workflows/grammar-pack-validate.yml"
   pull_request:
     paths:
@@ -32,13 +36,11 @@ jobs:
           python3 tools/validate_grammar_pack.py \
             apps/mobile/assets/data/grammar/grammar_level/*.json
 
+      # 全量语法用例 + AI 出题链路守卫，不逐个列文件名，避免新文件漏跑。
       - name: 判题与接口回归
         run: |
-          python3 -m pytest \
-            services/api/tests/test_grammar_level.py \
-            services/api/tests/test_grammar_level_grading.py \
-            services/api/tests/test_grammar_level_agreement.py \
-            services/api/tests/test_grammar_level_writing.py -q
+          python3 -m pytest services/api/tests/test_grammar_level*.py \
+            services/api/tests/test_normalize_grammar_items.py -q
 
       - name: 内容原创性（防照搬 grammar-club 原文）
         run: |

@@ -1,0 +1,119 @@
+[
+  {
+    "type": "choice",
+    "stem": "选出正确的形式。",
+    "sentence": "By the time the ambulance ___, the old man had stopped breathing.",
+    "options": ["arrived", "had arrived", "has arrived", "arrives"],
+    "answer": "arrived",
+    "explanation": "by the time 从句用一般过去时，主句动作更早用 had done。"
+  },
+  {
+    "type": "choice",
+    "stem": "选出正确的形式。",
+    "sentence": "I ___ my keys before I left the office.",
+    "options": ["found", "had found", "have found", "find"],
+    "answer": "had found",
+    "explanation": "先找到钥匙，再离开办公室，先发生的动作用过去完成时。"
+  },
+  {
+    "type": "choice",
+    "stem": "选出正确的形式。",
+    "sentence": "He told me the film was boring.",
+    "options": ["had seen", "has seen", "saw", "sees"],
+    "answer": "had seen",
+    "explanation": "这是没有空位的题干，应当被退回。"
+  },
+  {
+    "type": "choice",
+    "stem": "选出正确的形式。",
+    "sentence": "They ___ the tickets when I called them.",
+    "options": ["booked", "had booked", "have booked", "book"],
+    "answer": "had booked tickets",
+    "explanation": "答案不在选项里，应当被退回。"
+  },
+  {
+    "type": "fill_blank",
+    "stem": "用括号里的词的正确形式填空。",
+    "template": "When we got to the cinema, the movie ___ already ___.",
+    "answers": ["had", "started"],
+    "cue": "(start)",
+    "explanation": "电影在我们到达前已开始，用 had started。"
+  },
+  {
+    "type": "fill_blank",
+    "stem": "用括号里的词的正确形式填空。",
+    "template": "She said she ___ never ___ such a beautiful city before.",
+    "answers": ["had", "seen"],
+    "cue": "(see)",
+    "explanation": "过去的过去，用 had never seen。"
+  },
+  {
+    "type": "fill_blank",
+    "stem": "用括号里的词的正确形式填空。",
+    "template": "They were tired because they had worked all day.",
+    "answers": ["had worked"],
+    "explanation": "没有空位，应当被退回。"
+  },
+  {
+    "type": "error_fix",
+    "stem": "句中有一处时态错误，改正它。",
+    "sentence": "When the police arrived, the thief already escaped.",
+    "wrong": "already escaped",
+    "correct": "had already escaped",
+    "explanation": "贼逃跑在警察到达之前，用 had already escaped。"
+  },
+  {
+    "type": "error_fix",
+    "stem": "句中有一处时态错误，改正它。",
+    "sentence": "I was late because I missed the bus.",
+    "wrong": "missed the train",
+    "correct": "had missed the bus",
+    "explanation": "错词与句子对不上，应当被退回。"
+  },
+  {
+    "type": "sentence_build",
+    "stem": "把词块排成一句通顺的英文。",
+    "zh": "等我们赶到时，比赛已经结束了。",
+    "answer": "The match had already ended when we arrived.",
+    "distractors": ["has", "ends"],
+    "explanation": "结束在到达之前，用 had ended。"
+  },
+  {
+    "type": "sentence_build",
+    "stem": "把词块排成一句通顺的英文。",
+    "zh": "她说她以前从没见过这么美的日落。",
+    "answer": "She said she had never seen such a beautiful sunset before.",
+    "distractors": ["has"],
+    "explanation": "said 之后表更早的动作，用 had never seen。"
+  },
+  {
+    "type": "transform",
+    "stem": "把两个句子合并成一句。",
+    "source": "The train left. Then we got to the station.",
+    "instruction": "用 when 合并，突出先后",
+    "answers": ["When we got to the station, the train had already left."],
+    "explanation": "后发生的动作用一般过去时，先发生的用过去完成时。"
+  },
+  {
+    "type": "translate",
+    "zh": "等我写完作业，妈妈已经做好饭了。",
+    "answers": ["When I finished my homework, my mother had already cooked dinner."],
+    "required_tokens": ["had already cooked"],
+    "forbid_tokens": ["already cooked"],
+    "explanation": "做饭在前，用 had already cooked。"
+  },
+  {
+    "type": "translate",
+    "zh": "他到机场时，飞机已经起飞了。",
+    "answers": ["By the time he got to the airport, the plane had taken off."],
+    "explanation": "required_tokens 为空，应当被退回。"
+  },
+  {
+    "type": "choice",
+    "stem": "选出正确的形式。",
+    "sentence": "When I got to the station, the train ___.",
+    "options": ["left", "had left", "has left", "leaves"],
+    "answer": "had left",
+    "explanation": "与成品包已有题重复，应当被退回。"
+  }
+]

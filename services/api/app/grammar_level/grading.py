@@ -95,6 +95,14 @@ def _display_answer(item: dict) -> str:
 
 # ---------------- 各题型 ----------------
 
+_NEG = re.compile(r"\bnot\b|n[’']t\b", re.IGNORECASE)
+
+
+def _has_negation(text: str) -> bool:
+    """判否定极性；缩写 n't / n’t 与 not 都算否定。"""
+    return bool(_NEG.search(text or ""))
+
+
 def grade_choice(payload: dict, response: Any) -> dict[str, Any]:
     correct_ids = list(payload.get("correct_option_ids", []))
     picked = response if isinstance(response, list) else [response]
@@ -194,9 +202,18 @@ def grade_transform(payload: dict, response: Any) -> dict[str, Any]:
             return _ok(a)
     best = max(answers, key=lambda a: similarity(text, a)) if answers else ""
     score = similarity(text, best)
-    if score >= 0.92 and normalize(best):
-        # 只差标点/缩写，算对
-        return _ok(best)
+    if normalize(best):
+        # 变换题先把「极性」和「句式」挡住，再谈相似度。
+        # 否则 "He had finished." 与 "He hadn't finished." 只差一个 n't，
+        # 相似度 0.95 会被直接放行，学生抄原句就能过关。
+        want_neg = _has_negation(best)
+        if want_neg != _has_negation(text):
+            return _no(best, "否定形式不对", score)
+        if best.rstrip().endswith("?") != text.rstrip().endswith("?"):
+            return _no(best, "没有改成疑问句", score)
+        if score >= 0.92:
+            # 只差标点/缩写，算对
+            return _ok(best)
     return _no(best, "句型转换结果不对", score)
 
 
