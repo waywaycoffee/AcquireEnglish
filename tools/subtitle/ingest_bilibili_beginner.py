@@ -52,21 +52,34 @@ from app.shared_subtitle_store import upsert_shared_bilibili_pack  # noqa: E402
 # 每个目标档的搜索关键词（顺序即优先级）与时长窗口（秒）
 PLAN: dict[str, dict] = {
     "A0": {
+        # 儿歌按「歌名」搜才拿得到 1–4 分钟单曲；按频道名搜回来全是几十分钟合集。
         "queries": [
-            ("Super Simple Songs", "campus"),
-            ("SSS儿歌 英语", "campus"),
-            ("Blippi 英文", "campus"),
-            ("Yakka Dee 英文", "campus"),
-            ("Wow English Steve", "campus"),
-            ("English Singsing", "campus"),
-            ("Alphablocks 英文 动画", "campus"),
-            ("Numberblocks 英文 动画", "campus"),
-            ("小鼠波波 英文", "daily_life"),
+            ("Twinkle Twinkle Little Star 英文", "daily_life"),
+            ("Five Little Ducks 英文儿歌", "daily_life"),
+            ("Baby Shark 英文儿歌", "daily_life"),
+            ("Head Shoulders Knees 英文儿歌", "daily_life"),
+            ("Old MacDonald 英文儿歌", "daily_life"),
+            ("Wheels on the Bus 英文儿歌", "daily_life"),
+            ("ABC Song 英文儿歌", "daily_life"),
+            ("If You Are Happy 英文儿歌", "daily_life"),
+            ("BINGO 英文儿歌", "daily_life"),
+            ("Rain Rain Go Away 英文", "daily_life"),
+            ("Little Star 儿歌 英文", "daily_life"),
+            ("colour song 英文儿歌", "daily_life"),
+            ("number song 英文儿歌", "daily_life"),
+            ("hello song 英文儿歌", "daily_life"),
+            ("Mary Had a Little Lamb 英文", "daily_life"),
+            ("London Bridge 英文儿歌", "daily_life"),
+            ("Jingle Bells 英文儿歌", "daily_life"),
+            ("Row Row Row Your Boat 英文", "daily_life"),
+            ("Itsy Bitsy Spider 英文", "daily_life"),
+            ("Humpty Dumpty 英文", "daily_life"),
+            ("Ten Little Fingers 英文", "daily_life"),
+            ("three little pigs 英文儿歌", "daily_life"),
+            ("good morning song 英文儿歌", "daily_life"),
+            ("英语启蒙 动画 单集", "campus"),
             ("Didi's Day 英文", "daily_life"),
-            ("英语启蒙 动画 单集", "daily_life"),
-            ("英语儿歌 单首", "daily_life"),
-            ("英文绘本 朗读", "daily_life"),
-            ("幼儿英语 日常口语 慢速", "daily_life"),
+            ("小鼠波波 英文", "daily_life"),
             ("Peppa Pig 英文 单集", "campus"),
             ("Bluey 英文 动画", "campus"),
         ],
@@ -82,27 +95,24 @@ PLAN: dict[str, dict] = {
         "accept": ["A0", "A1"],
     },
     "A2": {
+        # A2 = 日常场景 + 语速略慢。实测数据里成人口播对话基本落在 B1，
+        # 真正稳在 A2 的是低龄英语动画（对成年初学者正好是 A2 难度）。
         "queries": [
-            ("初级英语 慢速 日常对话", "daily_life"),
-            ("easy english 日常 慢速 英语学习", "daily_life"),
-            ("英语 生活场景 对话 慢速", "daily_life"),
-            ("慢速英语 一分钟", "daily_life"),
-            ("english listening practice beginner", "campus"),
-            ("英语 校园 日常 慢速 对话", "campus"),
-            ("英语 旅行 场景 对话 慢速", "travel"),
-            ("英语 电影 片段 简单 对白", "film"),
-            ("英语口语 短对话 2分钟", "daily_life"),
-            ("beginner english conversation practice", "daily_life"),
+            ("Peppa Pig 英文 单集", "campus"),
+            ("Bluey 英文 动画", "campus"),
+            ("Maisy 英文 动画", "campus"),
+            ("Didi's Day 英文", "daily_life"),
+            ("英语 启蒙 动画 日常 对话", "daily_life"),
+            ("slow english story for beginners", "campus"),
+            ("VOA Learning English 慢速", "campus"),
+            ("English Conversation 慢速 对话", "daily_life"),
+            ("英语 情景 对话 慢速 单集", "daily_life"),
+            ("learn english through stories", "campus"),
             ("英语 点餐 购物 对话 慢速", "daily_life"),
-            ("英语 vlog 慢速 生活", "daily_life"),
-            ("easy english podcast 慢速 片段", "daily_life"),
-            ("英语 情景对话 慢速 单集", "daily_life"),
-            ("英语 面试 对话 慢速", "workplace"),
-            ("英语 医院 药店 对话 慢速", "daily_life"),
             ("英语 问路 交通 对话 慢速", "travel"),
         ],
         "dur": (150, 900),
-        "accept": ["A1", "A2"],
+        "accept": ["A2"],
     },
 }
 
@@ -127,6 +137,26 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 # ---------------------------------------------------------------- 基础工具
 
+
+
+_NUM_PREFIX = re.compile(r"^[\s\d\.\-_:：、]+")
+_UNDERSCORE = re.compile(r"[_\s]+")
+
+
+def clean_title(raw: str) -> str:
+    """B 站儿歌标题常带序号/下划线（002. Twinkle _little Star），展示前清掉。"""
+    title = unicodedata.normalize("NFKC", str(raw or "")).strip()
+    title = _NUM_PREFIX.sub("", title)
+    title = title.replace("_", " ")
+    title = re.sub(r"\s{2,}", " ", title).strip(" -—|")
+    return title or str(raw or "").strip()
+
+
+def title_key(raw: str) -> str:
+    """同名歌只留一条：去掉序号、大小写、标点和装饰符后比对。"""
+    title = clean_title(raw).lower()
+    title = re.sub(r"[^a-z0-9]+", " ", title).strip()
+    return re.sub(r"\s+", " ", title)
 
 def _load_env(path: Path) -> None:
     """把 services/api/.env 灌进进程环境（DEEPSEEK_* 等只在这里，settings 不暴露）。"""
@@ -198,12 +228,12 @@ def measure(srt: str, words: set[str]) -> dict:
         toks = [t.lower() for t in TOKEN_RE.findall(text)]
         all_tokens += toks
         # 官方 CC 的一条常是多句连写，按句末标点切句后再算句长
-        for sent in re.split(r"[.!?\u3002\uff01\uff1f]+", text):
+        for sent in re.split(r"[.!?,;:\u3002\uff01\uff1f\uff0c\uff1b\uff1a]+", text):
             words = TOKEN_RE.findall(sent)
             if words:
                 per_cue.append(len(words))
     total = len(all_tokens)
-    if total < 40:
+    if total < 20:
         return {"ok": False, "reason": f"too_few_words:{total}"}
     types = Counter(all_tokens)
     coverage = sum(1 for t in all_tokens if t in words) / total
@@ -249,21 +279,25 @@ def measure(srt: str, words: set[str]) -> dict:
         "function_rate": round(function_rate, 3),
         "cue_count": len(cues),
         "word_count": total,
+        "type_count": len(types),
     }
 
 
 def a0_ok(m: dict, clip_dur: float | None) -> bool:
-    """A0 = 结构上的零基础：高覆盖率 + 单句极短 + 语速慢 + 短切片。
+    """A0 = 结构上的零基础（由短句、慢速、词汇门槛三条硬条件判定）。
 
-    等级公式本身没有 A0 档（≥0.96 直接给 A1），所以零基础档靠结构条件判定：
-    覆盖率 ≥0.93、单句 ≤5 词、语速 ≤105 词/分、切片 ≤300 秒。
+    覆盖率公式对儿歌不适用：歌词反复重复、专有名词（twinkle/diamond）不进
+    top-3000，覆盖率天然偏低，会被误判成 C1/C2。零基础真正该卡的是：
+    - 单句 ≤5 词、语速 ≤100 词/分（听得懂的前提）
+    - 去重词型 ≤60 个（零基础一次能扛的新词量）
+    - 60–420 秒（短切片，2–5 分钟档）
     """
+    dur = clip_dur or m.get("duration_sec") or 0
     return (
-        m.get("coverage", 0) >= 0.93
-        and m.get("avg_words_per_cue", 99) <= 5
-        and (m.get("words_per_min") or 0) <= 105
-        and (clip_dur or m.get("duration_sec") or 0) <= 300
-        and m.get("level") in ("A0", "A1", "A2")
+        m.get("avg_words_per_cue", 99) <= 5
+        and (m.get("words_per_min") or 0) <= 100
+        and (m.get("type_count") or 999) <= 60
+        and 60 <= dur <= 420
     )
 
 
@@ -415,7 +449,9 @@ async def process_candidate(
     m = measure(english, words)
     if not m.get("ok"):
         return {"bvid": bvid, "status": "reject", "reason": m.get("reason") or "measure_failed", "title": title}
-    if m["function_rate"] < 0.18 or (m.get("words_per_min") or 0) < 30:
+    min_fn = 0.12 if m["word_count"] <= 500 else 0.18
+    min_wpm = 0 if m["word_count"] <= 300 else 25
+    if m["function_rate"] < min_fn or (m.get("words_per_min") or 0) < min_wpm:
         return {
             "bvid": bvid, "status": "reject", "reason": "not_english_speech",
             "function_rate": m["function_rate"], "wpm": m.get("words_per_min"), "title": title,
@@ -426,7 +462,7 @@ async def process_candidate(
     measured = m["level"]
     hit = measured in PLAN[target]["accept"]
     if target == "A0":
-        hit = measured == "A0" and a0_ok(m, duration)
+        hit = a0_ok(m, duration)
     if not hit:
         return {
             "bvid": bvid, "status": "skip_level", "reason": f"measured={measured}",
@@ -492,7 +528,7 @@ async def process_candidate(
         "series_id": None,
         "episode": None,
         "package_id": None,
-        "level": target,
+        "level": target if target != "A2" else measured,
         "ages": ["junior", "senior", "college", "adult"],
         "content_language": "en",
         "subtitle_langs": ["en", "zh"] if chinese else ["en"],
@@ -537,6 +573,28 @@ async def process_candidate(
 
 
 # ---------------------------------------------------------------- 主流程
+
+def dedupe_titles(rows: list[dict], apply: bool = True) -> list[dict]:
+    """同一条歌不同 UP 主上传的，目录里只留一条（同 level + 同标题归一）。"""
+    seen: dict[tuple[str, str], dict] = {}
+    drop: list[dict] = []
+    for row in rows:
+        if str(row.get("source") or "") != "ingest_bilibili_beginner":
+            continue
+        key = (str(row.get("level") or ""), title_key(str(row.get("title") or "")))
+        kept = seen.get(key)
+        if kept is None:
+            seen[key] = row
+            continue
+        drop.append(row)
+    if apply and drop:
+        dropped_ids = {id(r) for r in drop}
+        rows = [r for r in rows if id(r) not in dropped_ids]
+        save_catalog(rows)
+    print(f"同名重复 {len(drop)} 条{'已移除' if apply else '（未改动）'}", flush=True)
+    return rows
+
+
 
 async def fix_missing_zh(rows: list[dict]) -> int:
     """给已入库但缺中文轨的条目补机翻中字：写本地 → 入 OSS → 更新共享包与 catalog。"""
@@ -599,6 +657,10 @@ async def amain(args: argparse.Namespace) -> int:
     if not words:
         print("! 词频表缺失，无法实测等级", flush=True)
         return 2
+    if args.dedupe_titles:
+        dedupe_titles(catalog_rows(), apply=not args.dry_run)
+        return 0
+
     if args.fix_missing_zh:
         n = await fix_missing_zh(catalog_rows())
         print(f"补齐中文轨 {n} 条", flush=True)
@@ -612,6 +674,11 @@ async def amain(args: argparse.Namespace) -> int:
     rows = catalog_rows()
     counts = level_counts(rows)
     have_bvids = {str(r.get("external_id") or "").upper() for r in rows if str(r.get("source_type") or "") == "bilibili"}
+    have_titles = {
+        title_key(str(r.get("title") or ""))
+        for r in rows
+        if str(r.get("source_type") or "") in ("bilibili", "oss")
+    }
     print("existing loose english-ready:", dict(counts), flush=True)
 
     report: list[dict] = []
@@ -671,6 +738,9 @@ async def amain(args: argparse.Namespace) -> int:
                     if REJECT_TITLE.search(title):
                         report.append({"bvid": bvid, "status": "reject", "reason": "title_filter", "title": title})
                         continue
+                    if title_key(title) in have_titles:
+                        report.append({"bvid": bvid, "status": "skip_dup", "reason": "same_title", "title": title})
+                        continue
                     dur = float(hit.duration_sec or 0)
                     lo, hi = PLAN[level]["dur"]
                     if dur and not (lo <= dur <= hi):
@@ -694,7 +764,10 @@ async def amain(args: argparse.Namespace) -> int:
                         flush=True,
                     )
                     if result["status"] == "stored":
-                        rows.append(result.pop("row"))
+                        row = result.pop("row")
+                        row["title"] = clean_title(row.get("title") or "")
+                        rows.append(row)
+                        have_titles.add(title_key(row["title"]))
                         have_bvids.add(bvid.upper())
                         stored += 1
                         counts[level] = counts.get(level, 0) + 1
@@ -717,6 +790,7 @@ def main() -> int:
     ap.add_argument("--expand-creators", type=int, default=2, help="每个关键词额外拉几个 UP 主的近 20 条投稿")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fix-missing-zh", action="store_true")
+    ap.add_argument("--dedupe-titles", action="store_true", help="清掉同名重复曲目（保留首条）")
     ap.add_argument("--no-translate", action="store_true")
     return asyncio.run(amain(ap.parse_args()))
 
