@@ -54,6 +54,17 @@ PLAN: dict[str, dict] = {
     "A0": {
         # 儿歌按「歌名」搜才拿得到 1–4 分钟单曲；按频道名搜回来全是几十分钟合集。
         "queries": [
+            # 启蒙动画单集：5–10 分钟一集，句子短、场景固定，对零基础同样成立
+            ("Didi's Day 英文 动画 单集", "daily_life"),
+            ("Maisy 英文 动画 单集 小鼠波波", "daily_life"),
+            ("小鼠波波 英文 动画", "daily_life"),
+            ("English Singsing 英语 动画", "campus"),
+            ("Alphablocks 英文 动画", "campus"),
+            ("Big Muzzy 英文", "campus"),
+            ("Gogo loves English 英文", "campus"),
+            ("英语启蒙动画 单集 简单对话", "campus"),
+            ("kids cartoon english easy dialogue episode", "campus"),
+            ("幼儿英语 动画 启蒙 一集", "campus"),
             ("Twinkle Twinkle Little Star 英文", "daily_life"),
             ("Five Little Ducks 英文儿歌", "daily_life"),
             ("Baby Shark 英文儿歌", "daily_life"),
@@ -112,17 +123,6 @@ PLAN: dict[str, dict] = {
             ("Hush Little Baby 英文儿歌", "daily_life"),
             ("Rock a Bye Baby 英文儿歌", "daily_life"),
             ("Mulberry Bush 英文儿歌", "daily_life"),
-            # 启蒙动画单集：5–10 分钟一集，句子短、场景固定，对零基础同样成立
-            ("Didi's Day 英文 动画 单集", "daily_life"),
-            ("Maisy 英文 动画 单集 小鼠波波", "daily_life"),
-            ("小鼠波波 英文 动画", "daily_life"),
-            ("English Singsing 英语 动画", "campus"),
-            ("Alphablocks 英文 动画", "campus"),
-            ("Big Muzzy 英文", "campus"),
-            ("Gogo loves English 英文", "campus"),
-            ("英语启蒙动画 单集 简单对话", "campus"),
-            ("kids cartoon english easy dialogue episode", "campus"),
-            ("幼儿英语 动画 启蒙 一集", "campus"),
         ],
         "dur": (60, 600),
         "accept": ["A0"],
@@ -206,6 +206,7 @@ SONG_CANON: list[tuple[str, tuple[str, ...]]] = [
     ("head_shoulders", ("head shoulders", "headshoulders", "头肩")),
     ("old_macdonald", ("old macdonald", "old mac", "老麦当")),
     ("bingo", ("bingo", "b-i-n-g-o", "binggo", "宾果", "宾格", "bingo dog")),
+    ("hello_song", ("hello hello", "hello song", "hello, how are you", "导入英语歌曲", "打招呼歌")),
     ("wheels_bus", ("wheels on the bus", "wheels on the", "车轮")),
     ("five_ducks", ("five little ducks", "five little duck", "little ducks", "小鸭")),
     ("abc_song", ("abc song", "abc songs", "alphabet song", "字母歌")),
@@ -805,7 +806,7 @@ async def amain(args: argparse.Namespace) -> int:
     counts = level_counts(rows)
     have_bvids = {str(r.get("external_id") or "").upper() for r in rows if str(r.get("source_type") or "") == "bilibili"}
     have_titles = {
-        title_key(str(r.get("title") or ""))
+        canonical_song(str(r.get("title") or ""))
         for r in rows
         if str(r.get("source_type") or "") in ("bilibili", "oss")
     }

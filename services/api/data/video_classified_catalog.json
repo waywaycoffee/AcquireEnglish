@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-06T17:31:52.977366+00:00",
+ "generated_at": "2026-12-06T20:39:24.081596+00:00",
  "taxonomy_version": "v4",
  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
  "oss_bucket": "acquireenglish",
@@ -24,53 +24,53 @@
   }
  },
  "summary": {
-  "video_items": 369,
-  "catalog_ready": 365,
+  "video_items": 374,
+  "catalog_ready": 366,
   "not_ready": 8,
   "by_series": {
-   "(none)": 209,
+   "(none)": 211,
    "bob": 30,
    "desperate-housewives": 3,
    "minecraft-easy-english": 2,
    "see_talk": 100,
-   "volka": 23,
+   "volka": 22,
    "walk": 6
   },
   "by_skill_tag": {
    "chunks": 8,
-   "oral_scene": 221,
+   "oral_scene": 228,
    "story_retell": 3,
-   "listening_explain": 92,
-   "shadowing": 49
+   "listening_explain": 90,
+   "shadowing": 45
   },
   "by_zh_status": {
    "missing": 16,
-   "pending": 66,
-   "ready": 291
+   "ready": 358
   },
   "by_derived_channel": {
-   "follow": 56,
+   "follow": 55,
    "learn": 108,
-   "interest": 201,
-   "recommend": 201
+   "interest": 203,
+   "recommend": 203
   },
   "by_source_type": {
-   "oss": 172,
-   "bilibili": 201
+   "oss": 171,
+   "bilibili": 203
   },
   "srt_only_packages": 4,
-  "oss_mp4_total": 172,
+  "oss_mp4_total": 171,
   "taxonomy_version": "v4",
   "ingest_tool": "ingest_video",
   "skill_ingest_last_run": "2026-12-06T10:58:30.432810+00:00",
   "skill_ingest_analyzed": 7,
   "asr_skip_anthology_dropped": [
-   "loose-bilibili-workplace-BV1gMLnzYE8a",
    "loose-bilibili-campus-BV1Zf4y1i7c5",
+   "loose-bilibili-film-BV1T2421T7D5",
    "loose-bilibili-film-BV1sJ4m1t7wg",
-   "loose-bilibili-film-BV1T2421T7D5"
+   "loose-bilibili-workplace-BV1RfAuzyE2b",
+   "loose-bilibili-workplace-BV1gMLnzYE8a"
   ],
-  "asr_skip_anthology_at": "2026-12-06T10:59:09.474146+00:00"
+  "asr_skip_anthology_at": "2026-12-06T20:25:03.901886+00:00"
  },
  "items": [
   {
@@ -412,14 +412,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/-IL7nMICkbE/hqdefault.jpg",
    "youtube_id": "-IL7nMICkbE",
    "youtube_watch_url": "https://www.youtube.com/watch?v=-IL7nMICkbE",
@@ -458,14 +459,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/0fSCTS6gftw/hqdefault.jpg",
    "youtube_id": "0fSCTS6gftw",
    "youtube_watch_url": "https://www.youtube.com/watch?v=0fSCTS6gftw",
@@ -504,14 +506,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/7fUk5bVvjCk/hqdefault.jpg",
    "youtube_id": "7fUk5bVvjCk",
    "youtube_watch_url": "https://www.youtube.com/watch?v=7fUk5bVvjCk",
@@ -550,14 +553,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/93gOOsREkLQ/hqdefault.jpg",
    "youtube_id": "93gOOsREkLQ",
    "youtube_watch_url": "https://www.youtube.com/watch?v=93gOOsREkLQ",
@@ -596,14 +600,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/EVu1pi2LE50/hqdefault.jpg",
    "youtube_id": "EVu1pi2LE50",
    "youtube_watch_url": "https://www.youtube.com/watch?v=EVu1pi2LE50",
@@ -642,14 +647,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/K1s2lv4cpw0/hqdefault.jpg",
    "youtube_id": "K1s2lv4cpw0",
    "youtube_watch_url": "https://www.youtube.com/watch?v=K1s2lv4cpw0",
@@ -688,14 +694,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/L1hN5VdAT2w/hqdefault.jpg",
    "youtube_id": "L1hN5VdAT2w",
    "youtube_watch_url": "https://www.youtube.com/watch?v=L1hN5VdAT2w",
@@ -734,14 +741,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/LijxpZx9sko.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/LijxpZx9sko.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/LijxpZx9sko/hqdefault.jpg",
    "youtube_id": "LijxpZx9sko",
    "youtube_watch_url": "https://www.youtube.com/watch?v=LijxpZx9sko",
@@ -781,14 +789,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/NkRrQSN1kj4/hqdefault.jpg",
    "youtube_id": "NkRrQSN1kj4",
    "youtube_watch_url": "https://www.youtube.com/watch?v=NkRrQSN1kj4",
@@ -827,14 +836,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/RQAWAS-c7xw/hqdefault.jpg",
    "youtube_id": "RQAWAS-c7xw",
    "youtube_watch_url": "https://www.youtube.com/watch?v=RQAWAS-c7xw",
@@ -873,14 +883,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/TS7RqMBKic8/hqdefault.jpg",
    "youtube_id": "TS7RqMBKic8",
    "youtube_watch_url": "https://www.youtube.com/watch?v=TS7RqMBKic8",
@@ -919,14 +930,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/Tn0iwIqmsQc/hqdefault.jpg",
    "youtube_id": "Tn0iwIqmsQc",
    "youtube_watch_url": "https://www.youtube.com/watch?v=Tn0iwIqmsQc",
@@ -965,14 +977,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/ZGcBNibwSrY/hqdefault.jpg",
    "youtube_id": "ZGcBNibwSrY",
    "youtube_watch_url": "https://www.youtube.com/watch?v=ZGcBNibwSrY",
@@ -1011,14 +1024,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/gutKBwuG2bw/hqdefault.jpg",
    "youtube_id": "gutKBwuG2bw",
    "youtube_watch_url": "https://www.youtube.com/watch?v=gutKBwuG2bw",
@@ -1057,14 +1071,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/wwAfHE4DUiI/hqdefault.jpg",
    "youtube_id": "wwAfHE4DUiI",
    "youtube_watch_url": "https://www.youtube.com/watch?v=wwAfHE4DUiI",
@@ -1103,14 +1118,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.zh.srt",
    "cover_url": null,
    "youtube_id": "0DSc4v57rb0",
    "youtube_watch_url": null,
@@ -1127,7 +1143,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "0DSc4v57rb0",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-0DSc4v57rb0.jpg",
    "content_language": "en"
   },
   {
@@ -1149,14 +1165,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.zh.srt",
    "cover_url": null,
    "youtube_id": "1RdAAzJ2Oa4",
    "youtube_watch_url": null,
@@ -1173,7 +1190,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "1RdAAzJ2Oa4",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-1RdAAzJ2Oa4.jpg",
    "content_language": "en"
   },
   {
@@ -1195,14 +1212,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.zh.srt",
    "cover_url": null,
    "youtube_id": "5G1s3rvzuYA",
    "youtube_watch_url": null,
@@ -1219,7 +1237,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "5G1s3rvzuYA",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-5G1s3rvzuYA.jpg",
    "content_language": "en"
   },
   {
@@ -1241,14 +1259,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.zh.srt",
    "cover_url": null,
    "youtube_id": "E9BjdlSaU10",
    "youtube_watch_url": null,
@@ -1265,7 +1284,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "E9BjdlSaU10",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-E9BjdlSaU10.jpg",
    "content_language": "en"
   },
   {
@@ -1287,14 +1306,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.zh.srt",
    "cover_url": null,
    "youtube_id": "LhIpEV5Y7fM",
    "youtube_watch_url": null,
@@ -1311,7 +1331,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "LhIpEV5Y7fM",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-LhIpEV5Y7fM.jpg",
    "content_language": "en"
   },
   {
@@ -1333,14 +1353,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.zh.srt",
    "cover_url": null,
    "youtube_id": "MJ0afD3qFHc",
    "youtube_watch_url": null,
@@ -1357,7 +1378,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "MJ0afD3qFHc",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-MJ0afD3qFHc.jpg",
    "content_language": "en"
   },
   {
@@ -1379,14 +1400,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.zh.srt",
    "cover_url": null,
    "youtube_id": "OUAO0mJvdhY",
    "youtube_watch_url": null,
@@ -1403,7 +1425,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "OUAO0mJvdhY",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-OUAO0mJvdhY.jpg",
    "content_language": "en"
   },
   {
@@ -1425,14 +1447,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.zh.srt",
    "cover_url": null,
    "youtube_id": "a2jG1tYUnvk",
    "youtube_watch_url": null,
@@ -1449,7 +1472,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "a2jG1tYUnvk",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-a2jG1tYUnvk.jpg",
    "content_language": "en"
   },
   {
@@ -1471,14 +1494,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.zh.srt",
    "cover_url": null,
    "youtube_id": "bDp9Gowq3io",
    "youtube_watch_url": null,
@@ -1495,7 +1519,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "bDp9Gowq3io",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-bDp9Gowq3io.jpg",
    "content_language": "en"
   },
   {
@@ -1517,14 +1541,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.zh.srt",
    "cover_url": null,
    "youtube_id": "bGFL5XDoV_0",
    "youtube_watch_url": null,
@@ -1541,7 +1566,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "bGFL5XDoV_0",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-bGFL5XDoV_0.jpg",
    "content_language": "en"
   },
   {
@@ -1563,14 +1588,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/cUpph2l32tg.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/cUpph2l32tg.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/cUpph2l32tg.zh.srt",
    "cover_url": null,
    "youtube_id": "cUpph2l32tg",
    "youtube_watch_url": null,
@@ -1587,7 +1613,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "cUpph2l32tg",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-cUpph2l32tg.jpg",
    "content_language": "en"
   },
   {
@@ -1609,14 +1635,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.zh.srt",
    "cover_url": null,
    "youtube_id": "e7wYNIqzdMY",
    "youtube_watch_url": null,
@@ -1633,7 +1660,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "e7wYNIqzdMY",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-e7wYNIqzdMY.jpg",
    "content_language": "en"
   },
   {
@@ -1655,14 +1682,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.zh.srt",
    "cover_url": null,
    "youtube_id": "ej91qaI2w6A",
    "youtube_watch_url": null,
@@ -1679,7 +1707,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "ej91qaI2w6A",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-ej91qaI2w6A.jpg",
    "content_language": "en"
   },
   {
@@ -1701,14 +1729,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.zh.srt",
    "cover_url": null,
    "youtube_id": "jgk6Tkvc8rw",
    "youtube_watch_url": null,
@@ -1725,7 +1754,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "jgk6Tkvc8rw",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-jgk6Tkvc8rw.jpg",
    "content_language": "en"
   },
   {
@@ -1747,14 +1776,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/bob/yU69U4mzIec.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/bob/yU69U4mzIec.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/bob/yU69U4mzIec.zh.srt",
    "cover_url": null,
    "youtube_id": "yU69U4mzIec",
    "youtube_watch_url": null,
@@ -1771,7 +1801,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "yU69U4mzIec",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-bob-yU69U4mzIec.jpg",
    "content_language": "en"
   },
   {
@@ -1821,7 +1851,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/drama-dh-s01e01-funeral.jpg",
    "content_language": "en"
   },
   {
@@ -1871,7 +1901,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/drama-dh-s01e01-pilot-intro.jpg",
    "content_language": "en"
   },
   {
@@ -1920,7 +1950,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/drama-dh-s01e03-dinner-party.jpg",
    "content_language": "en"
   },
   {
@@ -1963,7 +1993,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-01-video.jpg"
   },
   {
    "id": "oss-course-minecraft-easy-english-03-video",
@@ -2005,7 +2035,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-03-video.jpg"
   },
   {
    "id": "oss-reading-see_talk-001-video",
@@ -2050,7 +2080,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-001-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2097,7 +2127,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-010-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2144,7 +2174,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-100-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2191,7 +2221,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-011-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2238,7 +2268,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-012-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2285,7 +2315,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-013-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2332,7 +2362,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-014-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2379,7 +2409,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-015-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2426,7 +2456,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-016-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2473,7 +2503,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-017-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2520,7 +2550,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-018-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2567,7 +2597,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-019-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2614,7 +2644,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-002-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2661,7 +2691,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-020-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2708,7 +2738,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-021-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2755,7 +2785,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-022-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2802,7 +2832,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-023-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2849,7 +2879,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-024-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2896,7 +2926,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-025-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2943,7 +2973,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-026-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -2990,7 +3020,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-027-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3037,7 +3067,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-028-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3084,7 +3114,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-029-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3131,7 +3161,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-003-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3178,7 +3208,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-030-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3225,7 +3255,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-031-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3272,7 +3302,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-032-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3319,7 +3349,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-033-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3366,7 +3396,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-034-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3413,7 +3443,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-035-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3460,7 +3490,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-036-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3507,7 +3537,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-037-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3554,7 +3584,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-038-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3601,7 +3631,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-039-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3648,7 +3678,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-004-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3695,7 +3725,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-040-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3742,7 +3772,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-041-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3789,7 +3819,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-042-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3836,7 +3866,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-043-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3883,7 +3913,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-044-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3930,7 +3960,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-045-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -3977,7 +4007,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-046-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4024,7 +4054,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-047-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4071,7 +4101,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-048-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4118,7 +4148,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-049-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4165,7 +4195,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-005-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4212,7 +4242,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-050-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4259,7 +4289,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-051-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4306,7 +4336,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-052-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4353,7 +4383,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-053-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4400,7 +4430,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-054-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4447,7 +4477,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-055-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4494,7 +4524,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-056-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4541,7 +4571,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-057-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4588,7 +4618,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-058-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4635,7 +4665,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-059-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4682,7 +4712,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-006-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4729,7 +4759,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-060-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4776,7 +4806,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-061-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4823,7 +4853,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-062-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4870,7 +4900,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-063-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4917,7 +4947,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-064-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -4964,7 +4994,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-065-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5011,7 +5041,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-066-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5058,7 +5088,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-067-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5105,7 +5135,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-068-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5152,7 +5182,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-069-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5199,7 +5229,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-007-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5246,7 +5276,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-070-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5293,7 +5323,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-071-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5340,7 +5370,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-072-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5387,7 +5417,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-073-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5434,7 +5464,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-074-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5481,7 +5511,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-075-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5528,7 +5558,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-076-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5575,7 +5605,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-077-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5622,7 +5652,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-078-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5669,7 +5699,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-079-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5716,7 +5746,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-008-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5763,7 +5793,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-080-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5810,7 +5840,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-081-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5857,7 +5887,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-082-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5904,7 +5934,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-083-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5951,7 +5981,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-084-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -5998,7 +6028,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-085-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6045,7 +6075,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-086-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6092,7 +6122,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-087-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6139,7 +6169,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-088-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6186,7 +6216,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-089-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6233,7 +6263,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-009-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6280,7 +6310,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-090-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6327,7 +6357,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-091-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6374,7 +6404,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-092-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6421,7 +6451,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-093-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6468,7 +6498,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-094-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6515,7 +6545,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-095-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6562,7 +6592,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-096-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6609,7 +6639,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-097-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6656,7 +6686,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-098-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6703,7 +6733,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-reading-see_talk-099-video.jpg",
    "subtitle_source": "faster-whisper",
    "content_language": "en"
   },
@@ -6726,14 +6756,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/0mvcPhHRzU4/hqdefault.jpg",
    "youtube_id": "0mvcPhHRzU4",
    "youtube_watch_url": "https://www.youtube.com/watch?v=0mvcPhHRzU4",
@@ -6772,14 +6803,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/3F1oQQhtqJ8/hqdefault.jpg",
    "youtube_id": "3F1oQQhtqJ8",
    "youtube_watch_url": "https://www.youtube.com/watch?v=3F1oQQhtqJ8",
@@ -6818,14 +6850,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/3ZFzbhjvmwA/hqdefault.jpg",
    "youtube_id": "3ZFzbhjvmwA",
    "youtube_watch_url": "https://www.youtube.com/watch?v=3ZFzbhjvmwA",
@@ -6864,14 +6897,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/52PPAI1BNS0/hqdefault.jpg",
    "youtube_id": "52PPAI1BNS0",
    "youtube_watch_url": "https://www.youtube.com/watch?v=52PPAI1BNS0",
@@ -6910,14 +6944,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/6I4VAwCwp9Y/hqdefault.jpg",
    "youtube_id": "6I4VAwCwp9Y",
    "youtube_watch_url": "https://www.youtube.com/watch?v=6I4VAwCwp9Y",
@@ -6956,14 +6991,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/ErP_AKE3riY/hqdefault.jpg",
    "youtube_id": "ErP_AKE3riY",
    "youtube_watch_url": "https://www.youtube.com/watch?v=ErP_AKE3riY",
@@ -7002,14 +7038,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/H5qcIEH1iVs/hqdefault.jpg",
    "youtube_id": "H5qcIEH1iVs",
    "youtube_watch_url": "https://www.youtube.com/watch?v=H5qcIEH1iVs",
@@ -7048,14 +7085,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/LTVk3yUb5Mg/hqdefault.jpg",
    "youtube_id": "LTVk3yUb5Mg",
    "youtube_watch_url": "https://www.youtube.com/watch?v=LTVk3yUb5Mg",
@@ -7094,14 +7132,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/RAlM77xHvgs/hqdefault.jpg",
    "youtube_id": "RAlM77xHvgs",
    "youtube_watch_url": "https://www.youtube.com/watch?v=RAlM77xHvgs",
@@ -7140,14 +7179,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/Sx4OG2S5A4Y/hqdefault.jpg",
    "youtube_id": "Sx4OG2S5A4Y",
    "youtube_watch_url": "https://www.youtube.com/watch?v=Sx4OG2S5A4Y",
@@ -7186,14 +7226,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/VvsdY-Ipbjs/hqdefault.jpg",
    "youtube_id": "VvsdY-Ipbjs",
    "youtube_watch_url": "https://www.youtube.com/watch?v=VvsdY-Ipbjs",
@@ -7232,14 +7273,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/XK6c8s2ATpM/hqdefault.jpg",
    "youtube_id": "XK6c8s2ATpM",
    "youtube_watch_url": "https://www.youtube.com/watch?v=XK6c8s2ATpM",
@@ -7279,14 +7321,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/XrKJaFygiYs/hqdefault.jpg",
    "youtube_id": "XrKJaFygiYs",
    "youtube_watch_url": "https://www.youtube.com/watch?v=XrKJaFygiYs",
@@ -7325,14 +7368,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/d87Q17LTUis.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/d87Q17LTUis.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/d87Q17LTUis/hqdefault.jpg",
    "youtube_id": "d87Q17LTUis",
    "youtube_watch_url": "https://www.youtube.com/watch?v=d87Q17LTUis",
@@ -7372,14 +7416,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/lxoMNDsktlY/hqdefault.jpg",
    "youtube_id": "lxoMNDsktlY",
    "youtube_watch_url": "https://www.youtube.com/watch?v=lxoMNDsktlY",
@@ -7418,14 +7463,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/mgfBmnD04Q8/hqdefault.jpg",
    "youtube_id": "mgfBmnD04Q8",
    "youtube_watch_url": "https://www.youtube.com/watch?v=mgfBmnD04Q8",
@@ -7464,14 +7510,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/r_boen7zCMg.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/r_boen7zCMg.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/r_boen7zCMg/hqdefault.jpg",
    "youtube_id": "r_boen7zCMg",
    "youtube_watch_url": "https://www.youtube.com/watch?v=r_boen7zCMg",
@@ -7511,14 +7558,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/xLiBdvd_Vzc/hqdefault.jpg",
    "youtube_id": "xLiBdvd_Vzc",
    "youtube_watch_url": "https://www.youtube.com/watch?v=xLiBdvd_Vzc",
@@ -7557,14 +7605,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.zh.srt",
    "cover_url": "https://i.ytimg.com/vi/zZyYCNKI--8/hqdefault.jpg",
    "youtube_id": "zZyYCNKI--8",
    "youtube_watch_url": "https://www.youtube.com/watch?v=zZyYCNKI--8",
@@ -7603,14 +7652,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.zh.srt",
    "cover_url": null,
    "youtube_id": "7hG6fvlJoAg",
    "youtube_watch_url": null,
@@ -7627,7 +7677,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "7hG6fvlJoAg",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-volka-7hG6fvlJoAg.jpg",
    "content_language": "en"
   },
   {
@@ -7649,14 +7699,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.zh.srt",
    "cover_url": null,
    "youtube_id": "8fFqTwJq3f4",
    "youtube_watch_url": null,
@@ -7673,7 +7724,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "8fFqTwJq3f4",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-volka-8fFqTwJq3f4.jpg",
    "content_language": "en"
   },
   {
@@ -7695,14 +7746,15 @@
     "adult"
    ],
    "subtitle_langs": [
-    "en"
+    "en",
+    "zh"
    ],
    "en_status": "ready",
-   "zh_status": "pending",
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.mp4",
    "subtitle_en_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.en.srt",
-   "subtitle_zh_rel": null,
+   "subtitle_zh_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.zh.srt",
    "cover_url": null,
    "youtube_id": "b9OVPcW1gfY",
    "youtube_watch_url": null,
@@ -7719,7 +7771,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": "b9OVPcW1gfY",
-   "cover_rel": null,
+   "cover_rel": "covers/oss/oss-volka-b9OVPcW1gfY.jpg",
    "content_language": "en"
   },
   {
@@ -7762,7 +7814,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E01.jpg"
   },
   {
    "id": "oss-reading-walk-video-S01E02",
@@ -7804,7 +7856,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E02.jpg"
   },
   {
    "id": "oss-reading-walk-video-S01E03",
@@ -7846,7 +7898,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E03.jpg"
   },
   {
    "id": "oss-reading-walk-video-S01E04",
@@ -7888,7 +7940,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E04.jpg"
   },
   {
    "id": "oss-reading-walk-video-S01E05",
@@ -7930,7 +7982,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E05.jpg"
   },
   {
    "id": "oss-reading-walk-video-S01E06",
@@ -7972,7 +8024,7 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": null
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E06.jpg"
   },
   {
    "id": "loose-bili-travel-BV1K3hPznEyx",
@@ -17329,52 +17381,6 @@
    }
   },
   {
-   "id": "loose-bilibili-workplace-BV1RfAuzyE2b",
-   "title": "英语会话 | 2025年 | English Conversations | BBC Learning English",
-   "author": "远路漫漫",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "workplace"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "B1",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [],
-   "en_status": "pending",
-   "zh_status": "pending",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
-   "cover_url": "https://i0.hdslb.com/bfs/archive/ad34faa859e058020bbd87a639f82a61cf57ca93.jpg",
-   "cover_rel": "covers/bilibili/BV1RfAuzyE2b.jpg",
-   "youtube_id": null,
-   "duration_sec": 9468.0,
-   "size_bytes": null,
-   "source": "ingest_video",
-   "source_type": "bilibili",
-   "external_id": "BV1RfAuzyE2b",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1RfAuzyE2b",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_workplace",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "topic top-up ≥20 from candidate pools; softsub/DeepSeek auto"
-  },
-  {
    "id": "loose-bilibili-workplace-BV1TN3M6AEzE",
    "title": "【合集一】All Ears English | 外教交互性讨论口语 | 双语字幕",
    "author": "高能君充电站",
@@ -22204,6 +22210,296 @@
     "measured_level": "C2",
     "target_level": "A0",
     "measured_at": "2026-12-06T17:26:11.114552+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1u6Wu6gEyv",
+   "title": "SSS英文早教儿歌 01 Hello Hello!",
+   "author": "SwinSpace",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1u6Wu6gEyv/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1u6Wu6gEyv/zh.srt",
+   "cover_url": "http://i2.hdslb.com/bfs/archive/0f2f950a3794a7e054be372c65acf74e3d745d8b.jpg",
+   "cover_rel": "covers/bilibili/BV1u6Wu6gEyv.jpg",
+   "youtube_id": null,
+   "duration_sec": 88,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1u6Wu6gEyv",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1u6Wu6gEyv",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.9,
+    "words_per_min": 61.7,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T19:25:49.783201+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1eKyBzZEjH",
+   "title": "SSS经典儿歌:Mary had a little lamb",
+   "author": "bili_16332245440",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1eKyBzZEjH/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1eKyBzZEjH/zh.srt",
+   "cover_url": "http://i0.hdslb.com/bfs/archive/975f78edb7d65a92f7b9405990e7c422e1acd2e4.jpg",
+   "cover_rel": "covers/bilibili/BV1eKyBzZEjH.jpg",
+   "youtube_id": null,
+   "duration_sec": 158,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1eKyBzZEjH",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1eKyBzZEjH",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.4,
+    "words_per_min": 50.3,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T19:36:59.275033+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV17ykMYPEF5",
+   "title": "英语启蒙动画儿歌: London Bridge is faling down,益智早教动画英文儿歌 益趣早教 英语启蒙 看动画学英语 ~",
+   "author": "洛米桃花",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV17ykMYPEF5/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV17ykMYPEF5/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/013dd089856d2cb68db1943668952b9ff42b06cf.jpg",
+   "cover_rel": "covers/bilibili/BV17ykMYPEF5.jpg",
+   "youtube_id": null,
+   "duration_sec": 172,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV17ykMYPEF5",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV17ykMYPEF5",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.7,
+    "words_per_min": 79.4,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T19:40:34.289303+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1W3sP6UEHL",
+   "title": "SSS英文早教儿歌 49 Row Row Row Your Boat",
+   "author": "SwinSpace",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1W3sP6UEHL/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1W3sP6UEHL/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/02a2a695b7e152793f1c0778ab9277c722727ff6.jpg",
+   "cover_rel": "covers/bilibili/BV1W3sP6UEHL.jpg",
+   "youtube_id": null,
+   "duration_sec": 131,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1W3sP6UEHL",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1W3sP6UEHL",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 3.4,
+    "words_per_min": 52.2,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T20:23:42.541221+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1hS421P7BZ",
+   "title": "每日英文动画片didi’s day 英语启蒙How old are you?你几岁了",
+   "author": "Mia英语分享",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1hS421P7BZ/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1hS421P7BZ/zh.srt",
+   "cover_url": "http://i2.hdslb.com/bfs/archive/c2b09ecdbae06cd28d09b52d0285af702317e84a.jpg",
+   "cover_rel": "covers/bilibili/BV1hS421P7BZ.jpg",
+   "youtube_id": null,
+   "duration_sec": 134,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1hS421P7BZ",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1hS421P7BZ",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.3,
+    "words_per_min": 41.1,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T20:30:00.793241+00:00"
    }
   }
  ],
