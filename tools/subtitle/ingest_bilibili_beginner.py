@@ -194,7 +194,7 @@ SONG_CANON: list[tuple[str, tuple[str, ...]]] = [
     ("twinkle_star", ("twinkle", "小星星", "一闪一闪亮晶晶", "little star")),
     ("head_shoulders", ("head shoulders", "headshoulders", "头肩")),
     ("old_macdonald", ("old macdonald", "old mac", "老麦当")),
-    ("bingo", ("bingo", "b-i-n-g-o", "宾果", "宾格", "bingo dog")),
+    ("bingo", ("bingo", "b-i-n-g-o", "binggo", "宾果", "宾格", "bingo dog")),
     ("wheels_bus", ("wheels on the bus", "wheels on the", "车轮")),
     ("five_ducks", ("five little ducks", "five little duck", "little ducks", "小鸭")),
     ("abc_song", ("abc song", "abc songs", "alphabet song", "字母歌")),
@@ -245,11 +245,17 @@ SONG_CANON: list[tuple[str, tuple[str, ...]]] = [
 
 
 def canonical_song(title: str) -> str:
-    """标题 → 曲目 canonical id；识别不出来的返回归一标题本身。"""
+    """标题 → 曲目 canonical id；识别不出来的返回归一标题本身。
+
+    除空格分词形式外，再比一次「去标点连写」形式，才能认出 B-I-N-G-O 这类拆字母写法。
+    """
     low = title_key(title)
+    zh = clean_title(title).lower()
+    compact = re.sub(r"[^a-z0-9]+", "", zh)
     for canon_id, pats in SONG_CANON:
         for pat in pats:
-            if pat in low:
+            flat = re.sub(r"[^a-z0-9]+", "", pat.lower())
+            if pat in low or pat in zh or (flat and flat in compact):
                 return canon_id
     return low
 
@@ -688,9 +694,9 @@ def dedupe_titles(rows: list[dict], apply: bool = True) -> list[dict]:
     kept: dict[str, list[str]] = {}
     drop: list[dict] = []
     for row in rows:
-        if str(row.get("source") or "") != "ingest_bilibili_beginner":
-            continue
         level = str(row.get("level") or "")
+        if level not in ("A0", "A1"):
+            continue
         key = canonical_song(str(row.get("title") or ""))
         keys = kept.setdefault(level, [])
         if any(_same_song(key, k) for k in keys):
