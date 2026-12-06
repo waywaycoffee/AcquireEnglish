@@ -128,7 +128,8 @@ void main() {
 
     test('清空标点与大写', () {
       expect(phonemesForWord('  Think! '), <String>['/θ/']);
-      expect(phonemesForWord("that's"), <String>['/ð/']);
+      expect(phonemesForWord("that's"), <String>['/ð/', '/æ/']);
+      expect(phonemesForWord("THAT’S!"), phonemesForWord("that's"));
     });
   });
 

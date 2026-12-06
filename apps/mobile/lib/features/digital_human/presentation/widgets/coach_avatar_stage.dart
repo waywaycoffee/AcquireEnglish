@@ -67,6 +67,7 @@ class CoachAvatarStage extends StatelessWidget {
     this.liveVideo,
     this.mouth,
     this.expressionOverride,
+    this.paused = false,
     super.key,
   });
 
@@ -95,6 +96,7 @@ class CoachAvatarStage extends StatelessWidget {
 
   /// 状态机给出的表情（correct / aha / praise / empathy），优先于 motion 的派生表情。
   final FaceExpression? expressionOverride;
+  final bool paused;
 
   @override
   Widget build(BuildContext context) {
@@ -164,6 +166,8 @@ class CoachAvatarStage extends StatelessWidget {
                     char: gridChar,
                     motion: motion,
                     viseme: lips,
+                    motionEnabled: !paused,
+                    blinkEnabled: !paused,
                     expressionOverride: expressionOverride,
                     fallbackAsset: fallback,
                     // 系统"移除动画"时只降幅，不整块关掉：全关会读成一张静态照片。

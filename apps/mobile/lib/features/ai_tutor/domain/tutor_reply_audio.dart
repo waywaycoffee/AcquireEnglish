@@ -11,9 +11,12 @@ class TutorReplyAudio {
   TutorReplyAudio({Player? player}) : _player = player ?? Player();
 
   final Player _player;
-  bool _busy = false;
+  int _request = 0;
 
-  bool get isPlaying => _busy;
+  Stream<bool> get playing => _player.stream.playing;
+  Stream<Duration> get position => _player.stream.position;
+  Duration get duration => _player.state.duration;
+  bool get isPlaying => _player.state.playing;
 
   String? resolvePlayableUrl(String raw, {String apiBase = ''}) {
     final String u = raw.trim();
@@ -31,6 +34,7 @@ class TutorReplyAudio {
   }
 
   Future<void> playBase64(String b64) async {
+    final int request = ++_request;
     final String trimmed = b64.trim();
     if (trimmed.isEmpty) return;
     final List<int> bytes = base64Decode(trimmed);
@@ -40,7 +44,7 @@ class TutorReplyAudio {
         '${dir.path}/tutor-reply-${DateTime.now().millisecondsSinceEpoch}.mp3';
     final File file = File(path);
     await file.writeAsBytes(bytes, flush: true);
-    await playUrl(file.path);
+    if (request == _request) await playUrl(file.path);
   }
 
   /// Prefer [audioBase64] to avoid waiting on OSS/CDN fetch after ask.
@@ -63,21 +67,18 @@ class TutorReplyAudio {
   Future<void> playUrl(String raw, {String apiBase = ''}) async {
     final String? url = resolvePlayableUrl(raw, apiBase: apiBase);
     if (url == null) return;
-    _busy = true;
-    try {
-      await _player.open(Media(url));
-      await _player.play();
-    } finally {
-      _busy = false;
-    }
+    final int request = ++_request;
+    await _player.open(Media(url), play: false);
+    if (request == _request) await _player.play();
   }
 
   Future<void> stop() async {
+    _request++;
     await _player.stop();
-    _busy = false;
   }
 
   Future<void> dispose() async {
+    _request++;
     await _player.dispose();
   }
 }

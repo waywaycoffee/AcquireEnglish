@@ -119,6 +119,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   final AudioRecorder _recorder = AudioRecorder();
   final TutorReplyAudio _replyAudio = TutorReplyAudio();
   bool _tutorSpeaking = false;
+  StreamSubscription<bool>? _replyPlaying;
+  StreamSubscription<Duration>? _replyPosition;
+  CoachAnimationTimeline? _replyTimeline;
+  Duration _replyDuration = Duration.zero;
+  CoachViseme _replyMouth = CoachViseme.closed;
+  String _spokenText = '';
   bool _pulseWanted = false;
   bool _stagePaused = false;
   CoachMotion? _reaction;
@@ -138,6 +144,27 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   @override
   void initState() {
     super.initState();
+    _replyPlaying = _replyAudio.playing.listen((bool playing) {
+      if (!mounted) return;
+      setState(() {
+        _tutorSpeaking = playing;
+        if (!playing) _replyMouth = CoachViseme.closed;
+      });
+      if (!playing && !_stagePaused && !_holdPressed && !_recording && _reaction == null) {
+        _showReaction(CoachMotion.listening, const Duration(milliseconds: 1500));
+      }
+    });
+    _replyPosition = _replyAudio.position.listen((Duration position) {
+      if (!mounted || !_tutorSpeaking || _recording) return;
+      final Duration duration = _replyAudio.duration;
+      if (duration <= Duration.zero) return;
+      if (_replyTimeline == null || duration != _replyDuration) {
+        _replyDuration = duration;
+        _replyTimeline = CoachAnimationTimeline.estimate(_spokenText, duration);
+      }
+      final CoachViseme mouth = _replyTimeline!.mouthAt(position, playing: true);
+      if (mouth != _replyMouth) setState(() => _replyMouth = mouth);
+    });
     _contextExcerpt = widget.contextExcerpt.trim();
     _contextPassage = widget.contextPassage.trim();
     _timedMediaId = widget.timedMediaId.trim();
@@ -208,6 +235,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   @override
   void dispose() {
     _reactionTimer?.cancel();
+    unawaited(_replyPlaying?.cancel());
+    unawaited(_replyPosition?.cancel());
     _pulse.dispose();
     _input.dispose();
     _scroll.dispose();
@@ -328,6 +357,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       if (_voiceDialogue) {
         unawaited(
           _playTutorReply(
+            text: reply,
             audioBase64: '${res['audio_base64'] ?? ''}',
             audioUrl: '${res['audio_url'] ?? ''}',
           ),
@@ -450,7 +480,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
       final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
       if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
-        await _playTutorReply(audioBase64: audioB64, audioUrl: audioUrl);
+        await _playTutorReply(text: reply, audioBase64: audioB64, audioUrl: audioUrl);
       }
       if (intent == CompanionVoiceIntent.understood) {
         _showReaction(CoachMotion.encouraging, const Duration(milliseconds: 1200));
@@ -481,13 +511,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   }
 
   Future<void> _playTutorReply({
+    required String text,
     String audioBase64 = '',
     String audioUrl = '',
   }) async {
     final String base =
         ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
-    if (!mounted) return;
-    setState(() => _tutorSpeaking = true);
+    if (!mounted || _stagePaused || _holdPressed || _recording) return;
+    _spokenText = text;
+    _replyTimeline = null;
     try {
       await _replyAudio.playReply(
         audioBase64: audioBase64,
@@ -500,20 +532,13 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
           const SnackBar(content: Text('语音播放失败，可展开字幕阅读')),
         );
       }
-    } finally {
-      if (mounted) {
-        setState(() => _tutorSpeaking = false);
-        if (!_recording && _reaction == null) {
-          _showReaction(CoachMotion.listening, const Duration(milliseconds: 1500));
-        }
-      }
     }
   }
 
   Future<void> _onVoiceHoldStart() async {
     _holdPressed = true;
     if (_busy || _recording) return;
-    if (_tutorSpeaking) await _replyAudio.stop();
+    await _replyAudio.stop();
     if (!await _recorder.hasPermission()) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1017,9 +1042,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       thinking: _busy && !_tutorSpeaking && !_recording,
                     ),
                     reaction: _reaction,
+                    mouth: _replyMouth,
                     expressionLabel: widget.proactiveTeach || widget.embedded,
                     onTogglePause: () {
                       setState(() => _stagePaused = !_stagePaused);
+                      if (_stagePaused) unawaited(_replyAudio.stop());
                     },
                     onShadow: () => unawaited(_openGuided()),
                     onBoardFallback: () {
@@ -1519,6 +1546,7 @@ class _DhStage extends StatelessWidget {
     required this.paused,
     required this.motion,
     this.reaction,
+    required this.mouth,
     required this.onTogglePause,
     required this.onShadow,
     required this.onBoardFallback,
@@ -1535,6 +1563,7 @@ class _DhStage extends StatelessWidget {
   final bool paused;
   final CoachMotion motion;
   final CoachMotion? reaction;
+  final CoachViseme mouth;
   final bool expressionLabel;
   final VoidCallback onTogglePause;
   final VoidCallback onShadow;
@@ -1571,10 +1600,8 @@ class _DhStage extends StatelessWidget {
               spriteAsset:
                   useCartoon ? persona.motionAtlasPath : null,
               displayName: personaName,
-              // null + speaking → pulse open/wide/rounded cycle (not closed).
-              mouth: liveMotion == CoachMotion.speaking
-                  ? null
-                  : CoachViseme.closed,
+              mouth: paused ? CoachViseme.closed : mouth,
+              paused: paused,
             ),
             Positioned(
               left: 16,

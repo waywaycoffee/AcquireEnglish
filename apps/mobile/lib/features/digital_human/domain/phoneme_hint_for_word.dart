@@ -96,10 +96,14 @@ const Set<String> _notShortA = <String>{
 ///
 /// 返回顺序即教学顺序，最多 2 个。
 List<String> phonemesForWord(String word) {
-  final String w = word
+  final String normalized = word
       .toLowerCase()
-      .replaceAll(RegExp("[^a-z']"), '')
-      .replaceAll("'", '');
+      .replaceAll('’', "'")
+      .replaceAll(RegExp("[^a-z']"), '');
+  final String base = normalized.endsWith("'s")
+      ? normalized.substring(0, normalized.length - 2)
+      : normalized;
+  final String w = base.replaceAll("'", '');
   if (w.isEmpty) {
     return const <String>[];
   }

@@ -173,16 +173,15 @@ class DhSegment {
   final DhNextAction? nextAction;
 
   bool get needsResponse {
-    // Choice / translate quizzes keep mic_state off but still need a learner turn.
-    if (kind == 'shadow' || kind == 'quiz' || kind == 'express') return true;
-    if (question != null &&
-        (question!.isChoice ||
-            question!.isTranslate ||
-            question!.isExpress ||
-            question!.reference.isNotEmpty)) {
-      return true;
-    }
-    return microphoneEnabled ?? false;
+    final DhQuestion? prompt = question;
+    // Choice and typed translation do not require microphone access.
+    if (prompt != null && (prompt.isChoice || prompt.isTranslate)) return true;
+    return microphoneEnabled ??
+        (kind == 'shadow' ||
+            kind == 'quiz' ||
+            kind == 'express' ||
+            (prompt?.isExpress ?? false) ||
+            (prompt?.reference.isNotEmpty ?? false));
   }
 
   bool get isExpressTurn =>
