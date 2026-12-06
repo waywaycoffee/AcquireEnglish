@@ -1,0 +1,18 @@
+{
+  "stem": "073_商战_合约真相",
+  "done": true,
+  "registered_at": "2026-12-07T04:24:50+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "ea0f55d66772d3e9833d09c13f92b45b898076dc",
+    "2": "3a6efce52f049d71f2c0db70ed4fda84435224a0",
+    "3": "1b5b40e792bdf336edd4a6b42c56b4cea2ba35aa",
+    "4": "7c97e41038bb7fb1d88f18b6454754fec66ece24",
+    "5": "ca3a155e94fda51f112c14624c18b91700fe63cf",
+    "6": "d73d58cb9f80215fa81607f9baf721b15910ea80",
+    "7": "e008b35d9e27b0f46b9cecbe1578cb023edaf7e8",
+    "8": "00d5a2dc3a8ef6bbe303799a1db98b198cedefca"
+  },
+  "percentile": 87.77,
+  "verdict": "PASS_HIGH"
+}
