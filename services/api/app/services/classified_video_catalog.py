@@ -147,14 +147,20 @@ _TOPIC_ORDER = (
 _LEVEL_ORDER = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 
 
+AUDIO_LANG_EN = "en"
+
+
 def _english_only_row(row: dict[str, Any]) -> bool:
-    """纯英文：有英文字幕/转写，且没有中文轨道（不留中英混排）。"""
+    """推荐位「纯英文」= 内容是英语（音频/转写为英语）。
+
+    中文字幕轨不影响判定：中英混排字幕只允许在学习/课程位展示，推荐位只挂英文字幕。
+    没有英语转写又声明不了语言的，按不合格处理（不敢放未验证语种进推荐）。
+    """
+    lang = str(row.get("content_language") or "").strip().lower()
+    if lang:
+        return lang == AUDIO_LANG_EN
     langs = {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
-    has_en = bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
-    has_zh = bool(str(row.get("subtitle_zh_rel") or "").strip()) or str(
-        row.get("zh_status") or ""
-    ).strip().lower() == "ready"
-    return has_en and not has_zh
+    return bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
 
 
 def _row_media_key(row: dict[str, Any]) -> str:

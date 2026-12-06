@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T05:41:42.349577+00:00",
+  "generated_at": "2026-12-06T06:10:29.860621+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -24,11 +24,11 @@
     }
   },
   "summary": {
-    "video_items": 195,
-    "catalog_ready": 187,
+    "video_items": 250,
+    "catalog_ready": 242,
     "not_ready": 8,
     "by_series": {
-      "(none)": 31,
+      "(none)": 86,
       "bob": 30,
       "desperate-housewives": 3,
       "minecraft-easy-english": 2,
@@ -38,24 +38,24 @@
     },
     "by_skill_tag": {
       "chunks": 8,
-      "oral_scene": 178,
+      "oral_scene": 233,
       "story_retell": 3,
       "listening_explain": 6
     },
     "by_zh_status": {
       "missing": 16,
       "pending": 76,
-      "ready": 103
+      "ready": 158
     },
     "by_derived_channel": {
       "follow": 56,
       "learn": 108,
-      "interest": 23,
-      "recommend": 23
+      "interest": 78,
+      "recommend": 78
     },
     "by_source_type": {
       "oss": 172,
-      "bilibili": 23
+      "bilibili": 78
     },
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
@@ -7873,13 +7873,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1K3hPznEyx/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1K3hPznEyx/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1K3hPznEyx.jpg",
       "youtube_id": null,
@@ -7919,13 +7922,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1phynYEEBx/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1phynYEEBx/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1phynYEEBx.jpg",
       "youtube_id": null,
@@ -7965,13 +7971,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1BwGKzbEF1/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1BwGKzbEF1/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1BwGKzbEF1.jpg",
       "youtube_id": null,
@@ -8011,13 +8020,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV15V411y7YP/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV15V411y7YP/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV15V411y7YP.jpg",
       "youtube_id": null,
@@ -8103,13 +8115,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1xZxzzTEuD/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1xZxzzTEuD.jpg",
       "youtube_id": null,
@@ -8195,13 +8209,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV11R4y1X7Bp/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV11R4y1X7Bp/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV11R4y1X7Bp.jpg",
       "youtube_id": null,
@@ -8241,13 +8258,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV15N411d7UT/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV15N411d7UT/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV15N411d7UT.jpg",
       "youtube_id": null,
@@ -8287,13 +8307,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1Aw4m1k7qU/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Aw4m1k7qU/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1Aw4m1k7qU.jpg",
       "youtube_id": null,
@@ -8333,13 +8356,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1CS4y1v7sQ/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1CS4y1v7sQ/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1CS4y1v7sQ.jpg",
       "youtube_id": null,
@@ -8379,13 +8405,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Gf4y1y7wc/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1Gf4y1y7wc.jpg",
       "youtube_id": null,
@@ -8425,13 +8453,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1H54y1D7Yi/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1H54y1D7Yi.jpg",
       "youtube_id": null,
@@ -8471,13 +8501,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1J5Wj63Esq/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1J5Wj63Esq/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1J5Wj63Esq.jpg",
       "youtube_id": null,
@@ -8517,13 +8550,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1KW6SBHEUj/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1KW6SBHEUj/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1KW6SBHEUj.jpg",
       "youtube_id": null,
@@ -8563,13 +8599,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1MN4dewEQZ/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1MN4dewEQZ/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1MN4dewEQZ.jpg",
       "youtube_id": null,
@@ -8609,13 +8648,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1RAxrzQEuA/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1RAxrzQEuA.jpg",
       "youtube_id": null,
@@ -8655,13 +8696,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1S34y147kS/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1S34y147kS.jpg",
       "youtube_id": null,
@@ -8839,13 +8882,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1ui4y1x7CT/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1ui4y1x7CT/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1ui4y1x7CT.jpg",
       "youtube_id": null,
@@ -8885,13 +8931,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1zt4y1z72D/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1zt4y1z72D.jpg",
       "youtube_id": null,
@@ -8911,6 +8959,2615 @@
         "recommend"
       ],
       "notes": "池内候选；需抽样确认英语口播后改为 locked"
+    },
+    {
+      "id": "loose-bilibili-campus-BV127411n7nj",
+      "title": "【中英双语字幕】BBC官方音标教程",
+      "author": "BBC",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV127411n7nj/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV127411n7nj/zh.srt",
+      "cover_url": "http://i0.hdslb.com/bfs/archive/9944bf5247ff93ff00afdbaf7a4a4fa2aa752d05.jpg",
+      "cover_rel": "covers/bilibili/BV127411n7nj.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV127411n7nj",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV127411n7nj",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-campus-BV12L4y1B7D2",
+      "title": "Sounds American 美式音标教程（双语字幕）",
+      "author": "Sounds American",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV12L4y1B7D2/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV12L4y1B7D2/zh.srt",
+      "cover_url": "http://i1.hdslb.com/bfs/archive/0ae045b9e811ea3d9d0ca40e5eec1d264d31f21e.png",
+      "cover_rel": "covers/bilibili/BV12L4y1B7D2.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV12L4y1B7D2",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV12L4y1B7D2",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1AdWu6FEpz",
+      "title": "SSS Alphabet Song",
+      "author": "Super Simple Songs",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1AdWu6FEpz.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1AdWu6FEpz",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1AdWu6FEpz",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1fV4y1p7Ex",
+      "title": "一个视频掌握48个地道音标·对着镜子大声练",
+      "author": "惊叹号的英语世界",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1fV4y1p7Ex/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1fV4y1p7Ex/zh.srt",
+      "cover_url": "http://i2.hdslb.com/bfs/archive/5a8b164edf07af472703a336afa75bf49b00bd8d.jpg",
+      "cover_rel": "covers/bilibili/BV1fV4y1p7Ex.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1fV4y1p7Ex",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1fV4y1p7Ex",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1gm411r7yz",
+      "title": "【Pronunciation with Emma】英语发音语调讲解",
+      "author": "豪斯英音自修室",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1gm411r7yz/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1gm411r7yz/zh.srt",
+      "cover_url": "http://i2.hdslb.com/bfs/archive/2d819df654e47435a7ef4408b2c2dee535de0ad1.jpg",
+      "cover_rel": "covers/bilibili/BV1gm411r7yz.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1gm411r7yz",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1gm411r7yz",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1D7gZ6GErM",
+      "title": "TED-Ed 精选百集",
+      "author": "TED-Ed",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1D7gZ6GErM/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1D7gZ6GErM.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1D7gZ6GErM",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1D7gZ6GErM",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV14o4y1R7B2",
+      "title": "【全集】超实用听力口语方法课",
+      "author": "北外在线",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV14o4y1R7B2/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV14o4y1R7B2/zh.srt",
+      "cover_url": "http://i2.hdslb.com/bfs/archive/486c929e57602e123f42db8a4a7a1049f32cc5d2.jpg",
+      "cover_rel": "covers/bilibili/BV14o4y1R7B2.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV14o4y1R7B2",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV14o4y1R7B2",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "recommended/plan BV; bilibili play + softsub"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1Cq4y1Y7Cw",
+      "title": "Oxford Business English - English for Telephoning Audio",
+      "author": "free富慧在伦敦",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Cq4y1Y7Cw/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/f6624e1b8812cf161b413388e5851811bcdd91d1.jpg",
+      "cover_rel": "covers/bilibili/BV1Cq4y1Y7Cw.jpg",
+      "youtube_id": null,
+      "duration_sec": 1939.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Cq4y1Y7Cw",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Cq4y1Y7Cw",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1DR4y1L7gH",
+      "title": "商务英语：会展 Business English_Exhibitions",
+      "author": "熊扑一口草莓奶卷吖",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i0.hdslb.com/bfs/archive/b8d082123a6e984dd19a8d283ddddb71291ded62.jpg",
+      "cover_rel": "covers/bilibili/BV1DR4y1L7gH.jpg",
+      "youtube_id": null,
+      "duration_sec": 531.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1DR4y1L7gH",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1DR4y1L7gH",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1BjpweJEHc",
+      "title": "【连读】【英语跟读】Connected Speech|Reductions|fast English speech",
+      "author": "早学笔记",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1BjpweJEHc/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/304b753845c0c7a34aefe95ad95f7d809656b46e.jpg",
+      "cover_rel": "covers/bilibili/BV1BjpweJEHc.jpg",
+      "youtube_id": null,
+      "duration_sec": 5823.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1BjpweJEHc",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1BjpweJEHc",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1K741117o7",
+      "title": "Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育",
+      "author": "Muy_bien_木易缤",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1K741117o7/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/6dedb3c86fe6d92a2ecf5995674febecd3645dae.jpg",
+      "cover_rel": "covers/bilibili/BV1K741117o7.jpg",
+      "youtube_id": null,
+      "duration_sec": 3344.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1K741117o7",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1K741117o7",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV12J411y758",
+      "title": "听力干货200集全 轻松学英语 Effortless English",
+      "author": "Mmxgxg",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i2.hdslb.com/bfs/archive/d96f252fcd481cba48b28ece5dd870c88ce6da2e.jpg",
+      "cover_rel": "covers/bilibili/BV12J411y758.jpg",
+      "youtube_id": null,
+      "duration_sec": 825887.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV12J411y758",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV12J411y758",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV13j411X7Ai",
+      "title": "【EnglishPod】英语口语听力阅读学习视频（365期全对话文本持续更新）【上】",
+      "author": "未勒燕然山",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV13j411X7Ai/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/482748a9487d79349668bf0850e7132deb7b8449.jpg",
+      "cover_rel": "covers/bilibili/BV13j411X7Ai.jpg",
+      "youtube_id": null,
+      "duration_sec": 156287.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV13j411X7Ai",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV13j411X7Ai",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV14KY2zrE9d",
+      "title": "🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文｜English Listening",
+      "author": "决胜谋略",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV14KY2zrE9d/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/55d443c3171934e8e8550c2aeb1be4b5638ac151.jpg",
+      "cover_rel": "covers/bilibili/BV14KY2zrE9d.jpg",
+      "youtube_id": null,
+      "duration_sec": 3085.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV14KY2zrE9d",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV14KY2zrE9d",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV15R4y1a7VV",
+      "title": "【Lucy Max】 Basic English Conversation Practice for Kids（80 Lessons）-持续更新",
+      "author": "amina2022",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV15R4y1a7VV/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/33069bc9daf13760c3318e725be3e89d3c982ab8.jpg",
+      "cover_rel": "covers/bilibili/BV15R4y1a7VV.jpg",
+      "youtube_id": null,
+      "duration_sec": 18978.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV15R4y1a7VV",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV15R4y1a7VV",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "bili-search English-spoken candidate; softsub later"
+    },
+    {
+      "id": "loose-bilibili-travel-BV195fwY7EEQ",
+      "title": "情景英语口语：机场退税 Airport Tax Refund",
+      "author": "AI精灵联盟",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV195fwY7EEQ/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/28f3585c1577e234eafa148487f8b83b67fc6cf8.jpg",
+      "cover_rel": "covers/bilibili/BV195fwY7EEQ.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV195fwY7EEQ",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV195fwY7EEQ",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1eT4y1u7UK",
+      "title": "旅行英语实用懒人包TRAVEL ENGLISH#Episode 01#Asking for Directions迷路了如何问路？",
+      "author": "肉饼英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1eT4y1u7UK/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/744614dc64e602eb481216b1dab2b49dea648d6e.jpg",
+      "cover_rel": "covers/bilibili/BV1eT4y1u7UK.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1eT4y1u7UK",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1eT4y1u7UK",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1Qz4y1Q7oN",
+      "title": "Friends Song",
+      "author": "小之之麻麻",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i2.hdslb.com/bfs/archive/8eec3de321bd9affbb328fa16f96d3fe78bcac2d.png",
+      "cover_rel": "covers/bilibili/BV1Qz4y1Q7oN.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Qz4y1Q7oN",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Qz4y1Q7oN",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1rYTxz3EFV",
+      "title": "【BBC 简单英语】12.谈论电影 Talking about films",
+      "author": "英语天天讲",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i0.hdslb.com/bfs/archive/94a4e9662f09257f6c2ffbd4cfa1d6e0bbcd1fb1.jpg",
+      "cover_rel": "covers/bilibili/BV1rYTxz3EFV.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1rYTxz3EFV",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1rYTxz3EFV",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV17T4y1X79t",
+      "title": "【老友记中级跟读】Shadowing English Firends#1 - Word  testing English subtitles movie",
+      "author": "元气少女SX-Lucky",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/cc0aa635291b7067c61259715f28875b0e779f27.png",
+      "cover_rel": "covers/bilibili/BV17T4y1X79t.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV17T4y1X79t",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV17T4y1X79t",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1Yx1rziEAn",
+      "title": "《老友记》Friends 全10季236集 纯英文字幕学英语｜生活口语全覆盖 含原声MP3＋纯英文台词本",
+      "author": "纯英字幕影库",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i2.hdslb.com/bfs/archive/db682d227b05c45cdd531f89a68fddbdf59e27c8.jpg",
+      "cover_rel": "covers/bilibili/BV1Yx1rziEAn.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Yx1rziEAn",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Yx1rziEAn",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1xcAazXEAu",
+      "title": "跟温柔小姐姐练习影子跟读|Shadow Me_ _ Episode 4 _ English with Ferrol(720P_HD)",
+      "author": "Ann在线学英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1xcAazXEAu/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/b61e7046a0a1c982f2545c35f75eafc65986b97d.jpg",
+      "cover_rel": "covers/bilibili/BV1xcAazXEAu.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1xcAazXEAu",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1xcAazXEAu",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1f8411Z7TK",
+      "title": "Friends 老友记 学英语 073",
+      "author": "Lk2020",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1f8411Z7TK/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/78997077f5442b58ef52f724f08acac744a4586b.jpg",
+      "cover_rel": "covers/bilibili/BV1f8411Z7TK.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1f8411Z7TK",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1f8411Z7TK",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1ojT16CEii",
+      "title": "老友记 英语全英文纯英文字幕版 超清",
+      "author": "纯英文字幕社",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/478fd1c913f44d48148aba45bb78d3c122b112a3.jpg",
+      "cover_rel": "covers/bilibili/BV1ojT16CEii.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1ojT16CEii",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1ojT16CEii",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-film-BV1SjG16GEyV",
+      "title": "【Chill English】谈论过度思考 | 深度英语对话与影子跟读练习 | B1–C1",
+      "author": "爱英语播客",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1SjG16GEyV/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/4097f0c6803e0804092d1a0bfad6f1744f61ac58.jpg",
+      "cover_rel": "covers/bilibili/BV1SjG16GEyV.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1SjG16GEyV",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1SjG16GEyV",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1R7411z7MC",
+      "title": "商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了",
+      "author": "小瞬间win",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/825511f1f59db0eaa5a6def7c58a3691b61b642f.jpg",
+      "cover_rel": "covers/bilibili/BV1R7411z7MC.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1R7411z7MC",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1R7411z7MC",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV14C4y1d7fg",
+      "title": "英语话题：询问工作 Jobs &amp; Occupations  Learn Professions in English",
+      "author": "Lalaland_C",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV14C4y1d7fg/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/6e274d76d5c29ceb09216eb5c3709874d871e1aa.jpg",
+      "cover_rel": "covers/bilibili/BV14C4y1d7fg.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV14C4y1d7fg",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV14C4y1d7fg",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1354y117fp",
+      "title": "Azrael 职场商务英语之 商务用餐  business dinner ！",
+      "author": "Azrael口语课堂",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1354y117fp/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/fe4462c81fd7e435d6da0092f742a22bafc3015e.jpg",
+      "cover_rel": "covers/bilibili/BV1354y117fp.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1354y117fp",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1354y117fp",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV16H4y1V7W5",
+      "title": "全网首发 | 剑桥商务英语精讲课01",
+      "author": "心想事成的商务英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/ac9d87a1a94c3825f0df599534cbaf18467adea1.jpg",
+      "cover_rel": "covers/bilibili/BV16H4y1V7W5.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV16H4y1V7W5",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV16H4y1V7W5",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1154y1j7Nk",
+      "title": "【Ted-ED双语】How does ultrasound work?",
+      "author": "阿东拜托了",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1154y1j7Nk/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/61e242a6ca5d0b787b37be5937df3c8c90da9a6d.jpg",
+      "cover_rel": "covers/bilibili/BV1154y1j7Nk.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1154y1j7Nk",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1154y1j7Nk",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1ms411a7LH",
+      "title": "【TED-ed】学外语的好处【6小时字幕组】",
+      "author": "6小时字幕组",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1ms411a7LH/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/5e9578754bf6e4421623fa33a68ade85c5d72750.jpg",
+      "cover_rel": "covers/bilibili/BV1ms411a7LH.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1ms411a7LH",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1ms411a7LH",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Cs41117Z2",
+      "title": "【CrashCourse碰撞课程】分权与制衡 - 政府与政治 @柚子木字幕组",
+      "author": "柚子木字幕组",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Cs41117Z2/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/f5486c3dbd0da13cf0ad70ae915eedf890076169.jpg",
+      "cover_rel": "covers/bilibili/BV1Cs41117Z2.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Cs41117Z2",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Cs41117Z2",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Dk4y137oK",
+      "title": "【TED-Ed】地球的 24 小时——在一张画面中",
+      "author": "TED双语视频笔记",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Dk4y137oK/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/7800dc441f367b7567fc33dca2fc3994fe05ddf0.jpg",
+      "cover_rel": "covers/bilibili/BV1Dk4y137oK.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Dk4y137oK",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Dk4y137oK",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1FA1Nz1EJG",
+      "title": "David&#x27;s Greek Alphabet Song",
+      "author": "Alan的火柴人小黑",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i0.hdslb.com/bfs/archive/33598414fc1fec324354075fd0d81aa2f980ec25.jpg",
+      "cover_rel": "covers/bilibili/BV1FA1Nz1EJG.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1FA1Nz1EJG",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1FA1Nz1EJG",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_campus",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1zt4y1Z75v",
+      "title": "【TED-Ed】演奏乐器是如何让大脑获益的？|How playing an instrument benefits your brain?",
+      "author": "TED双语视频笔记",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1zt4y1Z75v/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/3e861766b1456e4e5e2131b96eb0dec6ffc6b642.jpg",
+      "cover_rel": "covers/bilibili/BV1zt4y1Z75v.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1zt4y1Z75v",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1zt4y1Z75v",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "focused bili-search EN spoken; softsub later"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1htARzYE82",
+      "title": "Let&#x27;s Learn English at the Airport! ✈️👨‍✈️🛩️",
+      "author": "Bob-the-Canadian",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/80499d8c075b284fe0035041d1e7f580275dc0be.jpg",
+      "cover_rel": "covers/bilibili/BV1htARzYE82.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1htARzYE82",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1htARzYE82",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1Fc411K7VC",
+      "title": "At the Hotel Conversation - Making Complaint | English Speaking Practice",
+      "author": "YouTube英语课",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Fc411K7VC/zh.srt",
+      "cover_url": "https://i0.hdslb.com/bfs/archive/5b463f1e12b2fd5fd9f4dade7ac2d007b4179148.jpg",
+      "cover_rel": "covers/bilibili/BV1Fc411K7VC.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Fc411K7VC",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Fc411K7VC",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1h8411V7Qy",
+      "title": "角色扮演英語會話 _ 酒店訂房英文 _ Make a Hotel Reservation _ Book a Room _ Role-play English C",
+      "author": "Lk2020",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1h8411V7Qy/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/9c1ecd53eb981290ada3ff8e313f971e3c0b2c57.jpg",
+      "cover_rel": "covers/bilibili/BV1h8411V7Qy.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1h8411V7Qy",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1h8411V7Qy",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1HTkezRENv",
+      "title": "恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程",
+      "author": "乙坷星",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1HTkezRENv/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/33610ba35d59fc740ff4036ca2e1b0baa7d02b18.jpg",
+      "cover_rel": "covers/bilibili/BV1HTkezRENv.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1HTkezRENv",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1HTkezRENv",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV17PgG6sE61",
+      "title": "hotel tales全解锁教程",
+      "author": "哥布林老祖8848",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV17PgG6sE61/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/9e5ffa5c25c58de9f146eae534dae2ab27020ef2.jpg",
+      "cover_rel": "covers/bilibili/BV17PgG6sE61.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV17PgG6sE61",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV17PgG6sE61",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV18c411g7hw",
+      "title": "实用高频商务情景对话 机场接待客户 （中英双语）| Airport reception of customer",
+      "author": "超享英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV18c411g7hw/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/ed5b31d6fd2fee65978c1da3494caf5f037844ef.jpg",
+      "cover_rel": "covers/bilibili/BV18c411g7hw.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV18c411g7hw",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV18c411g7hw",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1po4y1J7Kq",
+      "title": "实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Dialogues",
+      "author": "超享英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/4d0d415053b25c3b7d4b564103600bb153bac83c.jpg",
+      "cover_rel": "covers/bilibili/BV1po4y1J7Kq.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1po4y1J7Kq",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1po4y1J7Kq",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-film-BV1CmnnzYEpt",
+      "title": "【看美剧学英语】老友记第1季全24集 词汇量暴涨6000 双语剧本+学习笔记+视频+音频全套资料",
+      "author": "快来学英语",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i2.hdslb.com/bfs/archive/86c2b9b27bf9d1f25351d3fdca80d005b648f1b5.jpg",
+      "cover_rel": "covers/bilibili/BV1CmnnzYEpt.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1CmnnzYEpt",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1CmnnzYEpt",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-film-BV1q3vCBqESK",
+      "title": "美剧精讲系列课程｜老友记第一季｜高频口语 × 真实语境",
+      "author": "胶学",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1q3vCBqESK/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/53297b95c5efdd53817137f659a7478e753893fd.jpg",
+      "cover_rel": "covers/bilibili/BV1q3vCBqESK.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1q3vCBqESK",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1q3vCBqESK",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-film-BV1LQCwztELa",
+      "title": "看《老友记S05》学英语：轻松掌握地道口语",
+      "author": "Tim悦读室",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "film"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/36fc0a86ab28b888f089f634bab407318264d9dc.jpg",
+      "cover_rel": "covers/bilibili/BV1LQCwztELa.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1LQCwztELa",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1LQCwztELa",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_film",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18JkXBBELV",
+      "title": "【双语字幕】Learn English with Minecraft Hardcore（中英字幕，地道慢速英语）",
+      "author": "毒家翻译麦块同学",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV18JkXBBELV/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/b1330fcdfea8271ab89e0bd1c06a130aacfd57ad.jpg",
+      "cover_rel": "covers/bilibili/BV18JkXBBELV.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV18JkXBBELV",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV18JkXBBELV",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1dzJC6PE15",
+      "title": "看油管《我的世界minecraft》慢速解说视频学英语啦！Learn English with Minecraft Hardcore21集高清英字+PDF台词本",
+      "author": "海上小甜橙",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1dzJC6PE15/zh.srt",
+      "cover_url": "https://i2.hdslb.com/bfs/archive/2f6fb239a98242a308ae57892b233c37ee2a55c7.jpg",
+      "cover_rel": "covers/bilibili/BV1dzJC6PE15.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1dzJC6PE15",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1dzJC6PE15",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1EJyjz6EXe",
+      "title": "Learn English with Minecraft #16 - CHERRY GROVE!!",
+      "author": "duodudo",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1EJyjz6EXe/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/9f38537f10007247d7c9ee3676cf65962dc3c63d.jpg",
+      "cover_rel": "covers/bilibili/BV1EJyjz6EXe.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1EJyjz6EXe",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1EJyjz6EXe",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1gMLnzYE8a",
+      "title": "【英语字幕】商务英语学习播客 Confident Business English 英语外教课程 职场英语提升 英语听力练习 自学英语 睡前英语 商务精英必备",
+      "author": "外语学习资源分享",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i1.hdslb.com/bfs/archive/ac21f77f8422a63b444a8d2ce651f28a6c992576.jpg",
+      "cover_rel": "covers/bilibili/BV1gMLnzYE8a.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1gMLnzYE8a",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1gMLnzYE8a",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1CoHQ6rEMC",
+      "title": "【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）",
+      "author": "全科第一名",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1CoHQ6rEMC/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/d073bd7efdc5581918738c9fa8489c183bedf9d4.jpg",
+      "cover_rel": "covers/bilibili/BV1CoHQ6rEMC.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1CoHQ6rEMC",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1CoHQ6rEMC",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1nL4y1T7pb",
+      "title": "剑桥商务英语（BEC）高级课程（68课全）",
+      "author": "主动冷静",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i2.hdslb.com/bfs/archive/fc446c15a6e7f924408a28e87997fa06370932f6.jpg",
+      "cover_rel": "covers/bilibili/BV1nL4y1T7pb.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1nL4y1T7pb",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1nL4y1T7pb",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1ixAfzJE5J",
+      "title": "工作英语| 办公室英语 | Work English | Office English",
+      "author": "远路漫漫",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "workplace"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1ixAfzJE5J/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/7d5468a3194c51e9080518d140d26e275d90153b.jpg",
+      "cover_rel": "covers/bilibili/BV1ixAfzJE5J.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1ixAfzJE5J",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1ixAfzJE5J",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_workplace",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1yP4y1D7wM",
+      "title": "【TED-ED】【人工智能如何改变全世界？】【中英双语自翻译熟肉】【2022-12-07】",
+      "author": "晶晶电脑",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1yP4y1D7wM/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/df2daa7f7707d48ca7ebc2956fc6e5e6777e09ed.png",
+      "cover_rel": "covers/bilibili/BV1yP4y1D7wM.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1yP4y1D7wM",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1yP4y1D7wM",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN-spoken bili-search"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KgCAzLEWy",
+      "title": "在Roblox努力講英語的Ado | Ado trying her best to speak English in Roblox",
+      "author": "soo_sirrrrr",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i0.hdslb.com/bfs/archive/a228e455d38d1d7a13a467831693ec7b47ae4933.jpg",
+      "cover_rel": "covers/bilibili/BV1KgCAzLEWy.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1KgCAzLEWy",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1KgCAzLEWy",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN gaming/travel fill"
+    },
+    {
+      "id": "loose-bilibili-travel-BV19Ut2zVEYR",
+      "title": "旅遊英語開口說，形成英語腦：馬來西亞吉隆坡篇，美小5級水平 (Travel English for Kuala Lumpur)",
+      "author": "像学母语一样学英语E",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV19Ut2zVEYR/zh.srt",
+      "cover_url": "https://i1.hdslb.com/bfs/archive/718d2e9f030a720ef466e4daeb47e10b6c79f049.jpg",
+      "cover_rel": "covers/bilibili/BV19Ut2zVEYR.jpg",
+      "youtube_id": null,
+      "duration_sec": null,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV19Ut2zVEYR",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV19Ut2zVEYR",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "strict EN gaming/travel fill"
     }
   ],
   "srt_only_packages": [
