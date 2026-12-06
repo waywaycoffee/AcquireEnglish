@@ -128,13 +128,19 @@ def _oss_pool(items: list[dict]) -> list[dict]:
 
 
 def _english_only(row: dict) -> bool:
-    """纯英文：有英语字幕，且无中文字幕轨道。推荐栏只收这种。"""
+    """推荐位可用：内容是英语 + 有英文字幕。
+
+    与 services/api/app/services/classified_video_catalog._english_only_row 同口径：
+    中文字幕轨允许存在（中英混排只放学习/课程位），但没有英语转写的不进推荐。
+    """
     langs = {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
     has_en = bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
-    has_zh = bool(str(row.get("subtitle_zh_rel") or "").strip()) or str(
-        row.get("zh_status") or ""
-    ).strip().lower() == "ready"
-    return has_en and not has_zh
+    if not has_en:
+        return False
+    lang = str(row.get("content_language") or "").strip().lower()
+    if lang:
+        return lang == "en"
+    return True
 
 
 def _assign_topics(n: int) -> list[str]:

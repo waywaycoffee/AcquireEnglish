@@ -73,6 +73,32 @@ def _parse_tags(raw: str | None) -> list[str]:
     return [str(t).lower() for t in tags if str(t).strip()]
 
 
+# 客户端「英语水平」页保存的是中文档位标签（零基础/学龄前），分层必须落成 CEFR，
+# 否则 classified_video_catalog._level_rank 认不出，目标级全被归到「其他」桶。
+_LEVEL_ALIASES = {
+    "零基础": "A0",
+    "学龄前": "A0",
+    "入门": "A1",
+    "初级": "A2",
+    "中级": "B1",
+    "中高级": "B2",
+    "高级": "C1",
+    "精通": "C2",
+}
+_CEFR_LEVELS = {"A0", "A1", "A2", "B1", "B2", "C1", "C2"}
+
+
+def normalize_level(raw: str | None, default: str = "A2") -> str:
+    """把用户偏好/查询参数里的 level 归一到 CEFR（A0–C2）。"""
+    text = str(raw or "").strip()
+    if not text:
+        return default
+    upper = text.upper()
+    if upper in _CEFR_LEVELS:
+        return upper
+    return _LEVEL_ALIASES.get(text, default)
+
+
 def _stable_rank(bvid: str, day: str, user_id: int) -> str:
     return hashlib.sha256(f"{day}:{user_id}:{bvid}".encode("utf-8")).hexdigest()
 
@@ -132,7 +158,7 @@ async def daily_feed(
     feed_day = day or date.today().isoformat()
     pref_result = await db.execute(select(UserPreference).where(UserPreference.user_id == user.id))
     pref = pref_result.scalar_one_or_none()
-    level = (level or (pref.level if pref else None) or "A2").strip() or "A2"
+    level = normalize_level(level or (pref.level if pref else None), default="A2")
     tags = _parse_tags(pref.tags_json if pref else '["slow","daily"]')
     cookie = (pref.bilibili_cookie if pref else None) or None
     followed = parse_followed_creators(
@@ -287,7 +313,7 @@ async def english_browse_feed(
     per calendar day on the server and returned identically to every user.
     Keyword search still runs live.
     """
-    resolved_level = (level or "").strip().upper() or "A2"
+    resolved_level = normalize_level(level, default="A2")
     cookie: str | None = None
     if user is not None:
         pref_result = await db.execute(
@@ -295,7 +321,7 @@ async def english_browse_feed(
         )
         pref = pref_result.scalar_one_or_none()
         if not (level or "").strip():
-            resolved_level = (pref.level if pref else None) or "A2"
+            resolved_level = normalize_level(pref.level if pref else None, default="A2")
         cookie = (pref.bilibili_cookie if pref else None) or None
 
     extra = (q or "").strip()
@@ -461,13 +487,13 @@ async def youtube_browse_feed(
     Built from a curated catalog on the server (ECS cannot reach YouTube). Clients
     with a VPN may enrich today's list via ``POST /feed/youtube-browse/contribute``.
     """
-    resolved_level = (level or "").strip().upper() or "A2"
+    resolved_level = normalize_level(level, default="A2")
     if user is not None and not (level or "").strip():
         pref_result = await db.execute(
             select(UserPreference).where(UserPreference.user_id == user.id)
         )
         pref = pref_result.scalar_one_or_none()
-        resolved_level = (pref.level if pref else None) or "A2"
+        resolved_level = normalize_level(pref.level if pref else None, default="A2")
     browse = get_shared_daily_youtube_browse(resolved_level)
     return merge_authorized_into_feed(browse)
 

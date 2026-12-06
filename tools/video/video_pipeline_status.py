@@ -41,6 +41,22 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text("utf-8"))
 
 
+def has_english_transcript(item: dict) -> bool:
+    if str(item.get("subtitle_en_rel") or "").strip():
+        return True
+    return "en" in {str(t).lower() for t in (item.get("subtitle_langs") or [])}
+
+
+def english_ready(item: dict) -> bool:
+    """推荐位可用：内容是英语 + 有英文字幕。与 classified_video_catalog 同口径。
+
+    中文字幕轨不算非英文——中英混排只放学习/课程位。
+    """
+    lang = str(item.get("content_language") or "").strip().lower()
+    known_english = lang == "en" if lang else has_english_transcript(item)
+    return known_english and has_english_transcript(item)
+
+
 def catalog_ready(item: dict) -> bool:
     """可播判定：授权 cleared + 有播放入口（OSS 有 video_rel / 外链有 external_id）。
 
@@ -86,6 +102,11 @@ def main() -> int:
 
     by_level = Counter(x.get("level") or "unknown" for x in ready)
     loose_by_level = Counter(x.get("level") or "unknown" for x in loose_items)
+    # 推荐栏只吃「英语内容 + 英文字幕」的散片，分层配比要按这份口径统计，
+    # 否则会把 non_en / 无字幕的条目算成可用供给。
+    loose_en_by_level = Counter(
+        x.get("level") or "unknown" for x in loose_items if english_ready(x)
+    )
     by_skill = Counter(x.get("skill_tag") or "unknown" for x in ready)
     by_series = Counter(x.get("series_id") for x in series_items)
     by_package = Counter(x.get("package_id") for x in items if x.get("package_id"))
@@ -114,9 +135,9 @@ def main() -> int:
     # 推荐栏配比门槛：分层（A1 必须有片）+ 系列（必须有可接续的入口集）
     rail_levels = {
         lvl: {
-            "count": loose_by_level.get(lvl, 0),
+            "count": loose_en_by_level.get(lvl, 0),
             "floor": floor,
-            "status": "ok" if loose_by_level.get(lvl, 0) >= floor else "thin",
+            "status": "ok" if loose_en_by_level.get(lvl, 0) >= floor else "thin",
         }
         for lvl, floor in MIN_LOOSE_PER_LEVEL.items()
     }
@@ -129,9 +150,9 @@ def main() -> int:
 
     # A0（零基础）目前无自有素材，作为待补项上报，不算硬失败。
     rail_levels["A0"] = {
-        "count": loose_by_level.get("A0", 0),
+        "count": loose_en_by_level.get("A0", 0),
         "floor": A0_SUPPLY_FLOOR,
-        "status": "pending" if loose_by_level.get("A0", 0) < A0_SUPPLY_FLOOR else "ok",
+        "status": "pending" if loose_en_by_level.get("A0", 0) < A0_SUPPLY_FLOOR else "ok",
     }
 
     # 片源唯一：同一段媒体不得在可播清单里出现两次（克隆散片受此约束）
@@ -141,17 +162,8 @@ def main() -> int:
     )
     dup_media = {k: v for k, v in media_counts.items() if k and v > 1}
 
-    # 纯英文供给：推荐栏只能吃有英文字幕、无中文字幕的片源
-    pure_en = [
-        x
-        for x in ready
-        if (
-            bool(str(x.get("subtitle_en_rel") or "").strip())
-            or "en" in {str(t).lower() for t in (x.get("subtitle_langs") or [])}
-        )
-        and not bool(str(x.get("subtitle_zh_rel") or "").strip())
-        and str(x.get("zh_status") or "").lower() != "ready"
-    ]
+    # 纯英文供给：内容是英语 + 有英文字幕（中文字幕轨不算不合格）
+    pure_en = [x for x in ready if english_ready(x)]
     for lvl, info in rail_levels.items():
         if info["status"] == "pending":
             continue
@@ -196,6 +208,7 @@ def main() -> int:
             for t in topic_ids
         },
         "levels": dict(by_level),
+        "levels_english": dict(loose_en_by_level),
         "rail_balance": {
             "levels": rail_levels,
             "series": rail_series,

@@ -150,17 +150,21 @@ _LEVEL_ORDER = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 AUDIO_LANG_EN = "en"
 
 
-def _english_only_row(row: dict[str, Any]) -> bool:
-    """推荐位「纯英文」= 内容是英语（音频/转写为英语）。
+def _has_english_transcript(row: dict[str, Any]) -> bool:
+    if str(row.get("subtitle_en_rel") or "").strip():
+        return True
+    return "en" in {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
 
-    中文字幕轨不影响判定：中英混排字幕只允许在学习/课程位展示，推荐位只挂英文字幕。
-    没有英语转写又声明不了语言的，按不合格处理（不敢放未验证语种进推荐）。
+
+def _english_only_row(row: dict[str, Any]) -> bool:
+    """推荐位「纯英文」= 内容是英语 + 有英语字幕/转写。
+
+    中文字幕轨不影响判定：中英混排只允许放进学习/课程位，推荐位只挂英文字幕。
+    但推荐位必须能挂上英文字幕，所以无英语转写的条目不进推荐。
     """
     lang = str(row.get("content_language") or "").strip().lower()
-    if lang:
-        return lang == AUDIO_LANG_EN
-    langs = {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
-    return bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
+    known_english = lang == AUDIO_LANG_EN if lang else _has_english_transcript(row)
+    return known_english and _has_english_transcript(row)
 
 
 def _row_media_key(row: dict[str, Any]) -> str:
@@ -363,7 +367,8 @@ def merge_loose_catalog_into_feed(
 
     Rules enforced here (also documented in video_taxonomy.json):
       * [level] orders the pool by CEFR closeness (A0 → exact level first).
-      * [english_only] keeps the rail 纯英文（有 en 轨道、无 zh 轨道）.
+      * [english_only] keeps the rail 纯英文：内容是英语且有英文字幕；中文字幕轨
+        允许存在（中英混排只放学习/课程位）.
       * 同一段媒体在一份 feed 里只出现一次：散片/入口集的媒体若已被上方
         authorized / 追更新条目占用，直接跳过，不重复推。
       * [include_series_hooks] appends the first episode(s) of each cleared

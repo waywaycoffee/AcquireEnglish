@@ -24,6 +24,26 @@ const List<String> englishLevels = <String>[
   'C2',
 ];
 
+/// 本页用中文档位标签做展示，但存进偏好的必须是 CEFR：
+/// 服务端视频分层（A0–C2）只认 CEFR，标签直接透传会全部落到默认档。
+const Map<String, String> _levelLabelToCefr = <String, String>{
+  '零基础': 'A0',
+  '学龄前': 'A0',
+  'A1': 'A1',
+  'A2': 'A2',
+  'B1': 'B1',
+  'B2': 'B2',
+  'C1': 'C1',
+  'C2': 'C2',
+};
+
+String _cefrForLabel(String label) => _levelLabelToCefr[label] ?? label;
+
+String _labelForCefr(String cefr) {
+  final String v = cefr.trim().toUpperCase();
+  return v == 'A0' ? '零基础' : v;
+}
+
 class EnglishLevelScreen extends ConsumerStatefulWidget {
   const EnglishLevelScreen({super.key});
 
@@ -103,7 +123,7 @@ class _EnglishLevelScreenState extends ConsumerState<EnglishLevelScreen> {
       );
       await ref
           .read(learningPreferencesProvider.notifier)
-          .save(current.copyWith(level: level));
+          .save(current.copyWith(level: _cefrForLabel(level)));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -150,7 +170,9 @@ class _EnglishLevelScreenState extends ConsumerState<EnglishLevelScreen> {
       ),
     );
     final String? estimate = _estimate(vocabulary);
-    final String current = ref.watch(learningPreferencesProvider).level;
+    final String currentLabel = _labelForCefr(
+      ref.watch(learningPreferencesProvider).level,
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('英语水平评估')),
       body: ListView(
@@ -192,14 +214,14 @@ class _EnglishLevelScreenState extends ConsumerState<EnglishLevelScreen> {
               child: const Text('用估计水平推荐视频'),
             ),
           const SizedBox(height: 16),
-          Text('我的水平 · $current'),
+          Text('我的水平 · $currentLabel'),
           Wrap(
             spacing: 8,
             children: <Widget>[
               for (final String level in englishLevels)
                 ChoiceChip(
                   label: Text(level),
-                  selected: current == level,
+                  selected: currentLabel == level,
                   onSelected: _saving ? null : (_) => _apply(level),
                 ),
             ],
