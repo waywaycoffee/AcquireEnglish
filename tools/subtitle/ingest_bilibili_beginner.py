@@ -42,7 +42,7 @@ os.chdir(API)
 sys.path.insert(0, str(API))
 
 from app.asr_dashscope import transcribe_file_to_srt  # noqa: E402
-from app.bilibili_search import search_bilibili_videos  # noqa: E402
+from app.bilibili_search import list_bilibili_creator_videos, search_bilibili_videos  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.database import SessionLocal  # noqa: E402
 from app.link_import import _bilibili_headers, fetch_bilibili_official_subs  # noqa: E402
@@ -53,20 +53,24 @@ from app.shared_subtitle_store import upsert_shared_bilibili_pack  # noqa: E402
 PLAN: dict[str, dict] = {
     "A0": {
         "queries": [
-            ("英语儿歌 单首 3分钟", "daily_life"),
-            ("didi's day 英文 动画", "daily_life"),
-            ("英文绘本 朗读 5分钟", "daily_life"),
-            ("英文动画 单集 启蒙 5分钟", "campus"),
-            ("maisy 英文 动画", "campus"),
-            ("幼儿英语 启蒙 慢速 单集", "daily_life"),
-            ("英语启蒙 第1集 慢速 动画", "daily_life"),
-            ("slow english story for beginners", "campus"),
-            ("english nursery rhyme kids song", "campus"),
-            ("零基础慢速英语 每天进步", "daily_life"),
-            ("英语启蒙 动画 单集 3分钟", "daily_life"),
-            ("儿童英语 儿歌 学动物", "daily_life"),
+            ("Super Simple Songs", "campus"),
+            ("SSS儿歌 英语", "campus"),
+            ("Blippi 英文", "campus"),
+            ("Yakka Dee 英文", "campus"),
+            ("Wow English Steve", "campus"),
+            ("English Singsing", "campus"),
+            ("Alphablocks 英文 动画", "campus"),
+            ("Numberblocks 英文 动画", "campus"),
+            ("小鼠波波 英文", "daily_life"),
+            ("Didi's Day 英文", "daily_life"),
+            ("英语启蒙 动画 单集", "daily_life"),
+            ("英语儿歌 单首", "daily_life"),
+            ("英文绘本 朗读", "daily_life"),
+            ("幼儿英语 日常口语 慢速", "daily_life"),
+            ("Peppa Pig 英文 单集", "campus"),
+            ("Bluey 英文 动画", "campus"),
         ],
-        "dur": (90, 420),
+        "dur": (60, 420),
         "accept": ["A0"],
     },
     "A1": {
@@ -91,6 +95,11 @@ PLAN: dict[str, dict] = {
             ("beginner english conversation practice", "daily_life"),
             ("英语 点餐 购物 对话 慢速", "daily_life"),
             ("英语 vlog 慢速 生活", "daily_life"),
+            ("easy english podcast 慢速 片段", "daily_life"),
+            ("英语 情景对话 慢速 单集", "daily_life"),
+            ("英语 面试 对话 慢速", "workplace"),
+            ("英语 医院 药店 对话 慢速", "daily_life"),
+            ("英语 问路 交通 对话 慢速", "travel"),
         ],
         "dur": (150, 900),
         "accept": ["A1", "A2"],
@@ -117,6 +126,18 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 
 # ---------------------------------------------------------------- 基础工具
+
+
+def _load_env(path: Path) -> None:
+    """把 services/api/.env 灌进进程环境（DEEPSEEK_* 等只在这里，settings 不暴露）。"""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        raw = line.strip()
+        if not raw or raw.startswith("#") or "=" not in raw:
+            continue
+        key, value = raw.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def load_words() -> set[str]:
@@ -173,9 +194,14 @@ def measure(srt: str, words: set[str]) -> dict:
     all_tokens: list[str] = []
     per_cue: list[int] = []
     for cue in cues:
-        toks = [t.lower() for t in TOKEN_RE.findall(cue["text"])]
+        text = cue["text"]
+        toks = [t.lower() for t in TOKEN_RE.findall(text)]
         all_tokens += toks
-        per_cue.append(len(toks))
+        # 官方 CC 的一条常是多句连写，按句末标点切句后再算句长
+        for sent in re.split(r"[.!?\u3002\uff01\uff1f]+", text):
+            words = TOKEN_RE.findall(sent)
+            if words:
+                per_cue.append(len(words))
     total = len(all_tokens)
     if total < 40:
         return {"ok": False, "reason": f"too_few_words:{total}"}
@@ -367,15 +393,24 @@ async def process_candidate(
     if dry_run:
         return {"bvid": bvid, "status": "dry_run", "title": title, "duration": duration}
 
+    english = ""
+    try:
+        official_en, official_zh = await fetch_bilibili_official_subs(client, bvid=bvid, cid=cid)
+    except Exception:  # noqa: BLE001
+        official_en, official_zh = None, None
+    if official_en and len(parse_srt(official_en)) >= 15:
+        english = official_en
+
     with tempfile.TemporaryDirectory(prefix="bili-beginner-") as folder:
-        src = Path(folder) / "source.m4a"
-        await download_audio(url, src)
-        wav = Path(folder) / "audio.wav"
-        subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-i", str(src), "-ar", "16000", "-ac", "1", str(wav)],
-            check=True,
-        )
-        english = await transcribe_file_to_srt(wav, api_key=settings.dashscope_api_key, language="en")
+        if not english:
+            src = Path(folder) / "source.m4a"
+            await download_audio(url, src)
+            wav = Path(folder) / "audio.wav"
+            subprocess.run(
+                ["ffmpeg", "-loglevel", "error", "-i", str(src), "-ar", "16000", "-ac", "1", str(wav)],
+                check=True,
+            )
+            english = await transcribe_file_to_srt(wav, api_key=settings.dashscope_api_key, language="en")
 
     m = measure(english, words)
     if not m.get("ok"):
@@ -398,12 +433,7 @@ async def process_candidate(
             "coverage": m["coverage"], "wpc": m["avg_words_per_cue"], "title": title,
         }
 
-    chinese = ""
-    try:
-        _, official_zh = await fetch_bilibili_official_subs(client, bvid=bvid, cid=cid)
-        chinese = official_zh or ""
-    except Exception:  # noqa: BLE001
-        chinese = ""
+    chinese = official_zh or ""
     if not chinese and not no_translate:
         chinese = translate_srt(english)
 
@@ -508,13 +538,72 @@ async def process_candidate(
 
 # ---------------------------------------------------------------- 主流程
 
+async def fix_missing_zh(rows: list[dict]) -> int:
+    """给已入库但缺中文轨的条目补机翻中字：写本地 → 入 OSS → 更新共享包与 catalog。"""
+    fixed = 0
+    for row in rows:
+        if str(row.get("source_type") or "") != "bilibili":
+            continue
+        if str(row.get("source") or "") != "ingest_bilibili_beginner":
+            continue
+        if str(row.get("subtitle_zh_rel") or "").strip():
+            continue
+        bvid = str(row.get("external_id") or "").strip()
+        rel_en = str(row.get("subtitle_en_rel") or "").strip()
+        if not bvid or not rel_en:
+            continue
+        local_en = MEDIA / rel_en
+        if not local_en.is_file():
+            continue
+        english = local_en.read_text(encoding="utf-8", errors="ignore")
+        chinese = translate_srt(english)
+        if not chinese:
+            print(f"  ! {bvid} 机翻为空，跳过", flush=True)
+            continue
+        rel_zh = f"subtitles/bilibili/{bvid}/zh.srt"
+        local_zh = MEDIA / rel_zh
+        local_zh.parent.mkdir(parents=True, exist_ok=True)
+        local_zh.write_text(chinese, encoding="utf-8")
+        if oss_configured():
+            put_file(rel_zh, local_zh, content_type="text/plain; charset=utf-8")
+        async with SessionLocal() as db:
+            try:
+                await upsert_shared_bilibili_pack(
+                    db,
+                    bvid=bvid,
+                    page=int(row.get("episode") or 1) or 1,
+                    cid=None,
+                    duration_sec=int(row.get("duration_sec") or 0) or None,
+                    subtitle_en_srt=english,
+                    subtitle_zh_srt=chinese,
+                    title=str(row.get("title") or ""),
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(f"  ! shared pack upsert failed {bvid}: {exc}", flush=True)
+        row["subtitle_zh_rel"] = rel_zh
+        row["zh_status"] = "ready"
+        if "zh" not in (row.get("subtitle_langs") or []):
+            row["subtitle_langs"] = sorted({*(row.get("subtitle_langs") or []), "zh"})
+        save_catalog(rows)
+        fixed += 1
+        print(f"  ✓ {bvid} 中字已补并入 OSS", flush=True)
+    return fixed
+
+
+
 
 async def amain(args: argparse.Namespace) -> int:
+    _load_env(API / ".env")
     WORK.mkdir(parents=True, exist_ok=True)
     words = load_words()
     if not words:
         print("! 词频表缺失，无法实测等级", flush=True)
         return 2
+    if args.fix_missing_zh:
+        n = await fix_missing_zh(catalog_rows())
+        print(f"补齐中文轨 {n} 条", flush=True)
+        return 0
+
     targets: dict[str, int] = {}
     for raw in args.target:
         level, _, num = raw.partition(":")
@@ -550,7 +639,28 @@ async def amain(args: argparse.Namespace) -> int:
                     print(f"! search fail [{keyword}]: {exc}", flush=True)
                     continue
                 print(f"-- query “{keyword}” → {len(hits)} hits", flush=True)
-                for hit in hits:
+
+                # 同一批命中里，UP 主往往有整季的单集片；把它们一起拉进来
+                # （搜索页只回 20 条，数量不够，靠 UP 主列表补齐）。
+                queue = list(hits)
+                if args.expand_creators > 0:
+                    mids: list[str] = []
+                    for hit in hits:
+                        mid = str(getattr(hit, "author_mid", "") or "")
+                        if mid.isdigit() and mid not in mids:
+                            mids.append(mid)
+                    for mid in mids[: args.expand_creators]:
+                        try:
+                            extra = await list_bilibili_creator_videos(
+                                mid, cookie=settings.bilibili_cookie, limit=20, matched_tag=topic
+                            )
+                        except Exception as exc:  # noqa: BLE001
+                            print(f"   ! creator {mid} list fail: {exc}", flush=True)
+                            continue
+                        print(f"   + creator {mid} → {len(extra)} uploads", flush=True)
+                        queue.extend(extra)
+
+                for hit in queue:
                     if stored >= need or len(report) >= args.max_candidates:
                         break
                     bvid = str(hit.bvid or "").strip()
@@ -602,9 +712,11 @@ async def amain(args: argparse.Namespace) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", action="append", required=True, help="等级:目标条数，如 A0:30")
+    ap.add_argument("--target", action="append", default=[], help="等级:目标条数，如 A0:30")
     ap.add_argument("--max-candidates", type=int, default=120)
+    ap.add_argument("--expand-creators", type=int, default=2, help="每个关键词额外拉几个 UP 主的近 20 条投稿")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--fix-missing-zh", action="store_true")
     ap.add_argument("--no-translate", action="store_true")
     return asyncio.run(amain(ap.parse_args()))
 
