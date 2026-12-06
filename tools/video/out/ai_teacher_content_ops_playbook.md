@@ -247,21 +247,13 @@ PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
 # → done {'ok': 5, 'skip': 0, 'fail': 0}  # 仅 video.mp4
 ```
 
-**API 冒烟**：`GET /api/drama/highlights?series=` → DH=5 / Friends=5；`watch_url` 走 `/api/content/media/oss-redirect`（需允许 `course/*/hl/`）。DH 五窗 Range GET → 206 mp4 + EN/ZH SRT。Friends 视频可 302→OSS；`en.srt`/`zh.srt` 仍 404。
+**API 冒烟**：`GET /api/drama/highlights?series=` → DH=5 / Friends=5；`watch_url` 走 `/api/content/media/oss-redirect`（需允许 `course/*/hl/`）。DH / Friends 五窗 Range GET → 206 mp4 + EN/ZH SRT。
 
-**Friends softsub blocker（精确）**
+**Friends softsub（2026-12-07 ✅）**
 
-- Tailscale 节点 `5060ti` (`100.115.252.55`) **在线可 ping**。
-- **SSH:22 / 2222 / RDP:3389 / WinRM:5985 全部 closed** → 本机无法远程起 WhisperX。
-- 解法：在 5060 Ti 开 OpenSSH（或 `tailscale ssh`），再对本机拉下的 hl mp4 跑 WhisperX → ECS DeepSeek 译 ZH → `oss put` 到 `course/friends/hl/{clip_id}/en.srt|zh.srt`。
-
-```bash
-# 下一跳（GPU SSH 恢复后）
-# 1) 本机 WhisperX → en.srt（5 条 hl mp4）
-# 2) ECS DeepSeek 译 ZH（密钥仅 ECS）
-# 3) put 到 course/friends/hl/{clip_id}/
-# 勿把整季灌 OSS
-```
+- 路径：OSS 签名 URL → 本机 Mac CPU `faster-whisper small.en` → ECS DeepSeek en2zh → `put_bytes` 到 `course/friends/hl/{clip_id}/en.srt|zh.srt`。
+- 工作目录：`tools/video/.work/ingest/friends_hl_asr/`（含 `softsub_ready.json`）。
+- 5060 Ti WhisperX 仍可选（未开 SSH）；本轮不依赖 GPU。
 
 ### 11.4 App 深链 / 伴学冒烟
 
@@ -275,7 +267,7 @@ PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
 | # | Blocker | 解法 |
 |---|---|---|
 | 1 | ~~DH / Friends 尚未 ingest~~ | ✅ 2026-12-06 已上 OSS（Friends 仅 video） |
-| 2 | Friends 无 softsub → 跟读与口播对齐难 | 开 5060 Ti SSH → WhisperX→DeepSeek；再微调 ms |
+| 2 | ~~Friends 无 softsub~~ | ✅ 2026-12-07 EN+ZH 已上 OSS；窗 ms 仍可目视微调 |
 | 3 | 讲解稿需 Human 改 1 遍 | `pilot_teacher_scripts/` |
 | 4 | 成片（引用+讲解+片尾 CTA）未剪 | 本地剪辑盘，不进 APK |
 | 5 | Friends 窗 ms 为 provisional | softsub 后目视锁话轮 |
