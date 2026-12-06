@@ -1,6 +1,6 @@
 {
   "novel": "030_重生_考试前一晚之前",
-  "scored_at": "2026-12-06T14:14",
+  "scored_at": "2026-12-06T17:39",
   "judge": "deepseek-chat",
   "judge_url": "https://api.deepseek.com",
   "incomplete_chapters": [],
@@ -14,14 +14,14 @@
         "dialogue_uniqueness": 3,
         "character_consistency": 4,
         "atmosphere": 4,
-        "context": 4,
+        "context": 3,
         "scene_transition": 4
       }
     },
     {
       "chapter": 2,
       "scores": {
-        "rhetoric": 3,
+        "rhetoric": 4,
         "sensory": 4,
         "character_balance": 3,
         "dialogue_uniqueness": 3,
@@ -34,14 +34,14 @@
     {
       "chapter": 3,
       "scores": {
-        "rhetoric": 4,
-        "sensory": 3,
-        "character_balance": 2,
-        "dialogue_uniqueness": 2,
-        "character_consistency": 3,
-        "atmosphere": 4,
-        "context": 2,
-        "scene_transition": 3
+        "rhetoric": 5,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 5
       }
     },
     {
@@ -60,34 +60,34 @@
     {
       "chapter": 5,
       "scores": {
-        "rhetoric": 3,
-        "sensory": 3,
-        "character_balance": 2,
-        "dialogue_uniqueness": 2,
-        "character_consistency": 3,
-        "atmosphere": 3,
-        "context": 2,
-        "scene_transition": 3
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 3,
+        "scene_transition": 4
       }
     },
     {
       "chapter": 6,
       "scores": {
-        "rhetoric": 3,
-        "sensory": 3,
-        "character_balance": 2,
-        "dialogue_uniqueness": 3,
-        "character_consistency": 4,
-        "atmosphere": 3,
-        "context": 2,
-        "scene_transition": 3
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
       }
     },
     {
       "chapter": 7,
       "scores": {
         "rhetoric": 4,
-        "sensory": 4,
+        "sensory": 3,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
         "character_consistency": 4,
@@ -100,33 +100,30 @@
       "chapter": 8,
       "scores": {
         "rhetoric": 4,
-        "sensory": 3,
-        "character_balance": 3,
-        "dialogue_uniqueness": 3,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
         "character_consistency": 4,
         "atmosphere": 4,
-        "context": 3,
+        "context": 4,
         "scene_transition": 4
       }
     }
   ],
   "rewrite_advice": "",
   "dim_avg": {
-    "rhetoric": 3.62,
-    "sensory": 3.38,
-    "character_balance": 2.88,
-    "dialogue_uniqueness": 3.0,
-    "character_consistency": 3.75,
-    "atmosphere": 3.75,
-    "context": 2.75,
-    "scene_transition": 3.62
+    "rhetoric": 4.12,
+    "sensory": 3.75,
+    "character_balance": 3.62,
+    "dialogue_uniqueness": 3.75,
+    "character_consistency": 4.25,
+    "atmosphere": 4.25,
+    "context": 3.38,
+    "scene_transition": 4.12
   },
-  "normalized_score": 0.6106,
-  "percentile": 61.93,
+  "normalized_score": 0.8733,
+  "percentile": 99.26,
   "threshold": 35.0,
-  "verdict": "PASS",
-  "weak_dims": [
-    "角色平衡度",
-    "语境适配度"
-  ]
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
 }
