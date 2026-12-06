@@ -336,6 +336,29 @@ Future<void> enqueueSubtitleCompletionForEpisode({
     } else {
       zhPath = soft.zhPath;
     }
+    // V1.3: push official softsubs to shared cache (+ OSS mirror on ECS).
+    final AcquireApiClient? uploadApi = resolveSharedBilibiliSubtitleApi(
+      sharedSubtitleApi,
+    );
+    if (uploadApi != null && isUsableSubtitlePath(enPath)) {
+      unawaited(
+        tryUploadSharedBilibiliSubtitles(
+          api: uploadApi,
+          isLoggedIn: true,
+          sourceKey: sourceKey,
+          sourceUrl: resolvedSource,
+          englishPath: enPath!,
+          chinesePath: zhPath ?? '',
+          course: course,
+          episode: episode,
+          durationSec: episode != null && episode.durationMinutes > 0
+              ? episode.durationMinutes * 60
+              : null,
+          title: title ?? episode?.title,
+          sourceOrigin: 'official',
+        ),
+      );
+    }
   } else {
     // Duration-poisoned / forced wipe path only.
     zhPath = null;

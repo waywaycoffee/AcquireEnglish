@@ -7,6 +7,8 @@ from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 
+from app.services.video_taxonomy import load_video_taxonomy
+
 router = APIRouter(prefix="/content/courses", tags=["content-courses"])
 
 _DATA_ROOT = Path(__file__).resolve().parents[2] / "data"
@@ -15,6 +17,15 @@ _DATA_ROOT = Path(__file__).resolve().parents[2] / "data"
 def _manifest_path(series_id: str) -> Path:
     safe = "".join(ch for ch in series_id if ch.isalnum() or ch in ("_", "-"))
     return _DATA_ROOT / safe / "manifest.json"
+
+
+@router.get("/video-taxonomy")
+async def get_video_taxonomy() -> dict:
+    """Canonical channel / series / topic taxonomy for video home shelves."""
+    data = load_video_taxonomy()
+    if not data:
+        raise HTTPException(status_code=404, detail="video taxonomy missing")
+    return data
 
 
 @router.get("/{series_id}")

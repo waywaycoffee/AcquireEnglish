@@ -15,6 +15,7 @@ import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../data/video_home_taxonomy.dart';
+import '../../data/video_taxonomy_provider.dart';
 import '../../domain/episode_local_ready.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
@@ -268,8 +269,13 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
     final profile = ref.watch(onboardingProvider);
+    final AsyncValue<VideoTaxonomyData> taxonomyAsync = ref.watch(
+      videoTaxonomyProvider,
+    );
+    final Map<String, dynamic>? taxonomy = taxonomyAsync.asData?.value.raw;
     final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
       interestIds: profile.interestIds,
+      taxonomy: taxonomy,
     );
     // Interest rails are grouped; the first one carries a one-line hint so the
     // order is legible without opening settings.

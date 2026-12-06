@@ -162,6 +162,7 @@ flutter:
     - assets/courses/
     - assets/translations/
     - assets/data/
+    - assets/data/video_taxonomy.json
     - assets/data/grammar/
     - assets/data/vocab/
     - assets/data/phoneme/

@@ -5716,6 +5716,16 @@ class AcquireApiClient {
     return Map<String, dynamic>.from(data);
   }
 
+  /// Video home channel / series / topic taxonomy (Confirm-columns).
+  Future<Map<String, dynamic>> fetchVideoTaxonomy() async {
+    final Response<Map<String, dynamic>> response =
+        await _dio.get<Map<String, dynamic>>(
+      Endpoints.videoTaxonomy,
+      options: Options(extra: _noCache.extra),
+    );
+    return response.data ?? <String, dynamic>{};
+  }
+
   /// Curated OSS drama highlight clips (Desperate Housewives pilot, etc.).
   Future<List<DramaHighlightClipDto>> fetchDramaHighlights({
     required String seriesSlug,

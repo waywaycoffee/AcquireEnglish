@@ -1,0 +1,407 @@
+{
+  "version": "v4",
+  "updated_at": "2026-12-06",
+  "note": "单一事实源：入库只写事实层标签；频道读时派生。片源统一为 oss / bilibili / youtube / openlist 四类，字幕与封面一律落 OSS，播放按片源解析。",
+  "skill_tags": [
+    {
+      "id": "listening_explain",
+      "label_zh": "精听精讲",
+      "legacy_columns": [
+        "listening"
+      ]
+    },
+    {
+      "id": "shadowing",
+      "label_zh": "跟读模仿",
+      "legacy_columns": [
+        "pronunciation"
+      ]
+    },
+    {
+      "id": "oral_scene",
+      "label_zh": "场景口语",
+      "legacy_columns": [
+        "oral"
+      ]
+    },
+    {
+      "id": "story_retell",
+      "label_zh": "故事复述",
+      "legacy_columns": []
+    },
+    {
+      "id": "chunks",
+      "label_zh": "语块",
+      "legacy_columns": []
+    }
+  ],
+  "topic_tags": [
+    {
+      "id": "travel",
+      "label_zh": "旅行",
+      "legacy_columns": [
+        "interest_travel"
+      ]
+    },
+    {
+      "id": "film",
+      "label_zh": "影视",
+      "legacy_columns": [
+        "interest_film"
+      ]
+    },
+    {
+      "id": "gaming",
+      "label_zh": "游戏",
+      "legacy_columns": [
+        "interest_game"
+      ]
+    },
+    {
+      "id": "campus",
+      "label_zh": "校园",
+      "legacy_columns": [
+        "interest_campus"
+      ]
+    },
+    {
+      "id": "workplace",
+      "label_zh": "职场",
+      "legacy_columns": [
+        "interest_work"
+      ]
+    },
+    {
+      "id": "tech",
+      "label_zh": "科技",
+      "legacy_columns": [
+        "interest_tech"
+      ]
+    },
+    {
+      "id": "daily_life",
+      "label_zh": "日常生活",
+      "legacy_columns": [
+        "interest_daily"
+      ]
+    }
+  ],
+  "channels": [
+    {
+      "id": "today",
+      "label_zh": "今日",
+      "channel_role": "news",
+      "derived": true
+    },
+    {
+      "id": "learn",
+      "label_zh": "英语学习",
+      "channel_role": "course",
+      "derived": true
+    },
+    {
+      "id": "follow",
+      "label_zh": "追更新",
+      "channel_role": "series",
+      "derived": true
+    },
+    {
+      "id": "interest",
+      "label_zh": "兴趣",
+      "channel_role": "interest",
+      "derived": true
+    },
+    {
+      "id": "recommend",
+      "label_zh": "推荐",
+      "channel_role": "recommend",
+      "derived": true
+    }
+  ],
+  "series": [
+    {
+      "id": "bob",
+      "label": "Learn English with Bob the Canadian",
+      "license_status": "cleared",
+      "default_skill_tag": "oral_scene",
+      "default_topic_tags": [
+        "daily_life"
+      ]
+    },
+    {
+      "id": "volka",
+      "label": "Volka English",
+      "license_status": "cleared",
+      "default_skill_tag": "oral_scene",
+      "default_topic_tags": [
+        "daily_life"
+      ]
+    },
+    {
+      "id": "ted",
+      "label": "TED / TED-Ed",
+      "license_status": "review",
+      "default_skill_tag": "listening_explain",
+      "default_topic_tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "desperate-housewives",
+      "label": "Desperate Housewives highlights",
+      "license_status": "cleared",
+      "default_skill_tag": "story_retell",
+      "default_topic_tags": [
+        "film"
+      ]
+    },
+    {
+      "id": "minecraft-easy-english",
+      "label": "Minecraft Easy English",
+      "license_status": "review",
+      "default_skill_tag": "oral_scene",
+      "default_topic_tags": [
+        "gaming"
+      ]
+    },
+    {
+      "id": "see_talk",
+      "label": "See & Talk",
+      "license_status": "review",
+      "default_skill_tag": "oral_scene",
+      "default_topic_tags": [
+        "daily_life"
+      ],
+      "also_package": true
+    },
+    {
+      "id": "walk",
+      "label": "Walk (reading series)",
+      "license_status": "review",
+      "default_skill_tag": "listening_explain",
+      "default_topic_tags": [
+        "daily_life"
+      ],
+      "also_package": true
+    }
+  ],
+  "course_packages": [
+    {
+      "id": "see_talk",
+      "label_zh": "See & Talk",
+      "channel": "learn",
+      "media_status": "video_no_subs"
+    },
+    {
+      "id": "walk",
+      "label_zh": "Walk",
+      "channel": "learn",
+      "media_status": "video_no_subs"
+    },
+    {
+      "id": "minecraft-easy-english",
+      "label_zh": "Minecraft Easy English",
+      "channel": "learn",
+      "media_status": "video_no_subs"
+    },
+    {
+      "id": "american_ipa_20",
+      "label_zh": "美式 IPA 20",
+      "channel": "learn",
+      "media_status": "srt_only"
+    },
+    {
+      "id": "british_ipa_bbc",
+      "label_zh": "英式 IPA BBC",
+      "channel": "learn",
+      "media_status": "srt_only"
+    },
+    {
+      "id": "oral_core_9000",
+      "label_zh": "口语核心 9000",
+      "channel": "learn",
+      "media_status": "srt_only"
+    },
+    {
+      "id": "phonics_nessy",
+      "label_zh": "Phonics Nessy",
+      "channel": "learn",
+      "media_status": "srt_only"
+    },
+    {
+      "id": "exam",
+      "label_zh": "考试专项",
+      "channel": "learn",
+      "media_status": "planned"
+    }
+  ],
+  "legacy_columns": {
+    "daily_pick": {
+      "derived_channel": "today",
+      "rule": "时效位，按日期取"
+    },
+    "for_you": {
+      "derived_channel": "recommend",
+      "rule": "跨标签混排；series_id 非空排除"
+    },
+    "interest_travel": {
+      "derived_channel": "interest",
+      "topic_tag": "travel"
+    },
+    "interest_film": {
+      "derived_channel": "interest",
+      "topic_tag": "film"
+    },
+    "interest_game": {
+      "derived_channel": "interest",
+      "topic_tag": "gaming"
+    },
+    "interest_campus": {
+      "derived_channel": "interest",
+      "topic_tag": "campus"
+    },
+    "interest_work": {
+      "derived_channel": "interest",
+      "topic_tag": "workplace"
+    },
+    "interest_tech": {
+      "derived_channel": "interest",
+      "topic_tag": "tech"
+    },
+    "interest_daily": {
+      "derived_channel": "interest",
+      "topic_tag": "daily_life"
+    },
+    "ted": {
+      "derived_channel": "follow",
+      "series_id": "ted"
+    },
+    "bob": {
+      "derived_channel": "follow",
+      "series_id": "bob"
+    },
+    "volka": {
+      "derived_channel": "follow",
+      "series_id": "volka"
+    },
+    "oral": {
+      "skill_tag": "oral_scene"
+    },
+    "listening": {
+      "skill_tag": "listening_explain"
+    },
+    "pronunciation": {
+      "skill_tag": "shadowing"
+    },
+    "exam": {
+      "derived_channel": "learn",
+      "package": "exam"
+    },
+    "bilingual": {
+      "media_field": "subtitle_langs",
+      "note": "不是标签"
+    }
+  },
+  "derive_rules": {
+    "follow": "series_id != null → 追更新（按更新时间/进度）",
+    "learn": "package_id != null 或 course 序列包 → 英语学习",
+    "interest": "series_id == null 且 topic_tags 命中用户订阅 → 兴趣",
+    "recommend": "series_id == null；7 天内不重复",
+    "today": "运营/规则选出的时效位，不按入库 column 写入"
+  },
+  "hard_asserts": [
+    "每条内容恰好 1 个 skill_tag",
+    "series_id 非空的内容不出现在兴趣 / 推荐视图",
+    "同一条内容 7 天内不重复进推荐流（复习类除外）",
+    "demo_only=true 的内容 catalog_ready=false 且 derived_channels 为空",
+    "license_status 只允许 cleared / review",
+    "source_type 只能是 oss / bilibili / youtube / openlist"
+  ],
+  "sources": {
+    "oss": {
+      "label": "自有 OSS",
+      "playback": "oss",
+      "note": "已上传的成片，播放走 OSS/CDN，可离线缓存"
+    },
+    "bilibili": {
+      "label": "B站",
+      "playback": "resolve",
+      "id_field": "bvid",
+      "note": "ECS 解析直链，链接约 2 小时过期，1080P+ 需 Cookie"
+    },
+    "youtube": {
+      "label": "YouTube",
+      "playback": "resolve",
+      "id_field": "video_id",
+      "note": "googlevideo 链接有时效且绑 IP，解析失败回退跳源站"
+    },
+    "openlist": {
+      "label": "网盘(OpenList)",
+      "playback": "resolve",
+      "id_field": "path_hash",
+      "note": "签名 URL + 302 直连，素材期使用，上线前迁移 OSS"
+    }
+  },
+  "source_rules": [
+    "同一内容同时存在 OSS 与源站时，播放优先 OSS，源站仅作备份",
+    "字幕与封面无论片源，一律存 OSS：covers/{source}/{id}.jpg、subtitles/{source}/{id}/{lang}.vtt",
+    "外链片源的 catalog_ready 只看授权 + external_id，封面/字幕缺失不影响可播，但会影响卡片展示",
+    "openlist 片源不参与正式上线分发，迁 OSS 后才进 CDN 播放"
+  ],
+  "levels": [
+    {
+      "id": "A0",
+      "label": "零基础",
+      "desc": "完全零基础：慢速清晰英语，单句≤5词，英语单语字幕/转写，画面强辅助，单条2–5分钟",
+      "min_top2000_coverage": 0.5
+    },
+    {
+      "id": "A1",
+      "label": "入门",
+      "desc": "能听懂极慢速日常对话",
+      "min_top2000_coverage": 0.7
+    },
+    {
+      "id": "A2",
+      "label": "初级",
+      "desc": "日常场景对话，语速略慢",
+      "min_top2000_coverage": 0.85
+    },
+    {
+      "id": "B1",
+      "label": "中级",
+      "desc": "正常语速、有生词可猜",
+      "min_top2000_coverage": 0.92
+    },
+    {
+      "id": "B2",
+      "label": "中高级",
+      "desc": "多口音/信息密度高"
+    },
+    {
+      "id": "C1",
+      "label": "高级",
+      "desc": "接近母语"
+    },
+    {
+      "id": "C2",
+      "label": "精通",
+      "desc": "任意母语材料"
+    }
+  ],
+  "distribution_rules": {
+    "unique_media_per_catalog": "一处一片：同一片源（video_rel / BV / YouTube id / 网盘 path）在可播清单里只允许一条；追更新/学习占用后不得再进兴趣或推荐，禁止跨栏克隆",
+    "unique_media_per_feed": "同一用户同一份 feed / 页面内同一片源只出现一次（复习类除外）",
+    "spoken_english_prefer": "尽量筛纯英文口播（content_language=en）。中英外挂字幕可同时入库以便秒出；口播混中文的不进兴趣/推荐",
+    "recommend_english_only": "推荐/兴趣栏只收 content_language=en 的片；外挂 ZH 字幕允许，不把「有中文字幕轨」当成非英文",
+    "series_hook": "推荐栏必须包含系列入口集（每个系列取第1集，最多前2集），保证看完能接上追更新，不出现刷完就空",
+    "level_ladder": "推荐按 A0→A2 分层：零基础用户默认 A0/A1，逐级向上；任何一档不得为 0（除该档确实无内容时按相邻档补齐并标注）",
+    "recommend_subtitle_rail": "中英字幕允许一起加载：同一片源可同时挂英/中两轨，推荐位也照常可双语显示；中文字幕轨不构成「非英文片源」的判定依据",
+    "recommend_requires_transcript": "进推荐位的条目必须能挂上英文字幕（subtitle_en_rel 或 subtitle_langs 含 en），没有英语转写的片源只进学习/课程位",
+    "loose_topic_tags_max": "散片 topic_tags 最多 3 个，按主次排列，第 1 个作为主题材进兴趣轮转",
+    "level_supply_floor": "散片可播底仓（按实测等级）：A0 30 / A1 15 / A2 60 / B1 3；入库时按缺口配比补，不靠压低门槛凑数",
+    "a0_structural_rule": "A0 = 结构上的零基础：top-3000 覆盖率≥0.93、单句≤5 词、语速≤105 词/分、单条≤300 秒；等级公式本身无 A0 档（≥0.96 落 A1），故 A0 用结构条件判定",
+    "level_measured_not_guessed": "等级用真实字幕（ASR 或官方英字）按 CEFR 覆盖率算法实测（top-3000 覆盖率 + 平均词长 + 稀有词型率），禁止按标题或题材猜等级",
+    "beginner_ingest": "按等级补片走 tools/subtitle/ingest_bilibili_beginner.py --target A0:30 --target A2:60：搜片→ASR 英字→机翻中字→字幕与封面入 OSS→回写 catalog；纯英判定用虚词占比（<0.18 视为非英语口播）"
+  }
+}

@@ -192,6 +192,7 @@ class Endpoints {
   static const String contentMediaManifest = 'api/content/media/manifest';
   static const String contentMediaLookup = 'api/content/media/lookup';
   static const String contentMediaUpload = 'api/content/media/upload';
+  static const String videoTaxonomy = 'api/content/courses/video-taxonomy';
   static const String syllabusCatalog = 'api/syllabus/catalog';
   static const String wordbookVocabFromText = 'api/wordbooks/vocab-from-text';
   static String syllabusBook(String bookId) =>

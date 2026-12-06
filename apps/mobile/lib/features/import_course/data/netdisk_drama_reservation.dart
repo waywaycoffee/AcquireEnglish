@@ -252,6 +252,7 @@ Future<bool> drainOneNetdiskDramaReservation({
       parseNetdiskImportIdFromUrl(playUrl)?.toString() ??
           row?.importId?.toString();
   try {
+    // V1.3: prefer OpenList / signed stream; only download when probe fails.
     if (cacheKey != null) {
       publishNetdiskEpisodeCache(
         cacheKey,
@@ -260,6 +261,43 @@ Future<bool> drainOneNetdiskDramaReservation({
           progress: 0,
         ),
       );
+    }
+    String? streamAsset;
+    try {
+      final ({String uri, Map<String, String>? headers}) resolved =
+          await prepareNetdiskEpisodeForSmoothPlayback(playUrl: playUrl);
+      final String candidate = resolved.uri.trim();
+      // Prefer remote stream URLs; local file means already cached.
+      if (candidate.isNotEmpty) {
+        streamAsset = candidate;
+      }
+    } catch (_) {
+      streamAsset = null;
+    }
+    if (streamAsset != null && catalog != null && courseId.isNotEmpty) {
+      await catalog.updateEpisodeLocalMedia(
+        courseId: courseId,
+        episodeId: episodeId,
+        videoAsset: streamAsset,
+        videoMissing: false,
+      );
+      if (cacheKey != null) {
+        final bool isLocalFile = streamAsset.startsWith('/');
+        publishNetdiskEpisodeCache(
+          cacheKey,
+          NetdiskEpisodeCacheInfo(
+            phase: isLocalFile
+                ? NetdiskEpisodeCachePhase.ready
+                : NetdiskEpisodeCachePhase.remote,
+            progress: isLocalFile ? 1 : null,
+            localPath: isLocalFile ? streamAsset : null,
+          ),
+        );
+      }
+      map.remove(episodeId);
+      await _saveNetdiskDramaReservations(map);
+      await IdleJobQueue.shared.markDone(job.id);
+      return true;
     }
     final File file = await cacheNetdiskEpisodeLocally(playUrl: playUrl);
     if (catalog != null && courseId.isNotEmpty) {

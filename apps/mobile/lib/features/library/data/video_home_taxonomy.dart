@@ -402,21 +402,84 @@ VideoHomeCategory? bestInterestOrSkillCategoryForCourse(LibraryCourseData course
 ///
 /// 今日 → 英语学习 → 追更新（Bob / Volka / TED）→ 口语实战 → 兴趣 → 推荐。
 /// 兴趣未选时全部展示属于有意兜底，避免新用户首页为空。
+///
+/// When [taxonomy] is provided (from `video_taxonomy.json` / API), rail titles
+/// and follow-series order follow that fact source.
 List<VideoHomeCategory> videoHomeFeaturedRails({
   List<String> interestIds = const <String>[],
+  Map<String, dynamic>? taxonomy,
 }) {
-  final List<VideoHomeCategory> out = <VideoHomeCategory>[];
-  for (final String id in const <String>[
-    'daily_pick',
-    'course_pack',
-    'bob',
-    'volka',
-    'ted',
-    'oral',
-  ]) {
-    final VideoHomeCategory? cat = videoCategoryById(id);
-    if (cat != null) out.add(cat);
+  String? channelLabel(String id) {
+    final Object? list = taxonomy?['channels'];
+    if (list is! List<dynamic>) return null;
+    for (final dynamic row in list) {
+      if (row is Map && '${row['id']}' == id) {
+        final String zh = '${row['label_zh'] ?? ''}'.trim();
+        if (zh.isNotEmpty) return zh;
+      }
+    }
+    return null;
   }
+
+  String? seriesLabel(String id) {
+    final Object? list = taxonomy?['series'];
+    if (list is! List<dynamic>) return null;
+    for (final dynamic row in list) {
+      if (row is Map && '${row['id']}' == id) {
+        final String label = '${row['label'] ?? row['label_zh'] ?? ''}'.trim();
+        if (label.isNotEmpty) return label;
+      }
+    }
+    return null;
+  }
+
+  VideoHomeCategory relabel(VideoHomeCategory cat, String? title) {
+    if (title == null || title.isEmpty || title == cat.title) return cat;
+    return VideoHomeCategory(
+      id: cat.id,
+      title: title,
+      subtitle: cat.subtitle,
+      kind: cat.kind,
+      keywords: cat.keywords,
+      strongKeywords: cat.strongKeywords,
+      interestId: cat.interestId,
+      gradeId: cat.gradeId,
+      collectionSlots: cat.collectionSlots,
+      extraCourseMatch: cat.extraCourseMatch,
+    );
+  }
+
+  final List<VideoHomeCategory> out = <VideoHomeCategory>[];
+  final VideoHomeCategory? today = videoCategoryById('daily_pick');
+  if (today != null) {
+    out.add(relabel(today, channelLabel('today')));
+  }
+  final VideoHomeCategory? learn = videoCategoryById('course_pack');
+  if (learn != null) {
+    out.add(relabel(learn, channelLabel('learn')));
+  }
+
+  List<String> followIds = const <String>['bob', 'volka', 'ted'];
+  final Object? seriesList = taxonomy?['series'];
+  if (seriesList is List<dynamic>) {
+    final List<String> fromTax = <String>[
+      for (final dynamic row in seriesList)
+        if (row is Map && row['also_package'] != true) '${row['id']}',
+    ];
+    // Keep known shelf matchers only (bob/volka/ted today).
+    final List<String> known = fromTax
+        .where((String id) => videoCategoryById(id) != null)
+        .toList(growable: false);
+    if (known.isNotEmpty) followIds = known;
+  }
+  for (final String id in followIds) {
+    final VideoHomeCategory? cat = videoCategoryById(id);
+    if (cat != null) out.add(relabel(cat, seriesLabel(id)));
+  }
+
+  final VideoHomeCategory? oral = videoCategoryById('oral');
+  if (oral != null) out.add(oral);
+
   final List<VideoHomeCategory> interests =
       videoCategoriesOfKind(VideoColumnKind.interest);
   if (interestIds.isEmpty) {
@@ -435,7 +498,9 @@ List<VideoHomeCategory> videoHomeFeaturedRails({
     }
   }
   final VideoHomeCategory? recommend = videoCategoryById('for_you');
-  if (recommend != null) out.add(recommend);
+  if (recommend != null) {
+    out.add(relabel(recommend, channelLabel('recommend')));
+  }
   return out;
 }
 

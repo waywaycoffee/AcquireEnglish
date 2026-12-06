@@ -12,6 +12,39 @@ from app.models import SharedBilibiliSubtitle, UserLinkCourse
 from app.shared_subtitle_quality import evaluate_shared_pack, parse_srt_cues
 
 
+def _mirror_shared_pack_to_oss(
+    *,
+    bvid: str,
+    page: int,
+    en_srt: str,
+    zh_srt: str | None,
+) -> None:
+    """Best-effort OSS mirror for instant softsubs (V1.3: video stays on B站)."""
+    try:
+        from app.services import oss_storage  # noqa: WPS433
+    except Exception:
+        return
+    if not oss_storage.oss_configured():
+        return
+    slug = f"{bvid}_p{page}" if page > 1 else bvid
+    prefix = f"subtitles/bilibili/{slug}"
+    try:
+        oss_storage.put_bytes(
+            f"{prefix}/en.srt",
+            en_srt.encode("utf-8"),
+            content_type="application/x-subrip",
+        )
+        if zh_srt and len(zh_srt.strip()) >= 20:
+            oss_storage.put_bytes(
+                f"{prefix}/zh.srt",
+                zh_srt.encode("utf-8"),
+                content_type="application/x-subrip",
+            )
+    except Exception:
+        # Never fail the shared-cache upsert on OSS mirror issues.
+        return
+
+
 @dataclass(frozen=True)
 class SharedUpsertResult:
     stored: bool
@@ -242,6 +275,9 @@ async def upsert_shared_bilibili_pack(
         db.add(row)
         if commit:
             await db.commit()
+        _mirror_shared_pack_to_oss(
+            bvid=key, page=page, en_srt=en, zh_srt=zh
+        )
         return SharedUpsertResult(
             stored=True,
             replaced=False,
@@ -291,6 +327,9 @@ async def upsert_shared_bilibili_pack(
     )
     if commit:
         await db.commit()
+    _mirror_shared_pack_to_oss(
+        bvid=key, page=page, en_srt=en, zh_srt=existing.subtitle_zh_srt or zh
+    )
     return SharedUpsertResult(
         stored=True,
         replaced=True,
