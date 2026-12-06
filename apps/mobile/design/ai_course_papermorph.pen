@@ -1,0 +1,275 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "01_home_entry",
+      "name": "01 伴学首页 · AI 课程入口",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "01_home_entry_label",
+          "x": 20,
+          "y": 20,
+          "content": "01 伴学首页 · AI 课程入口",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "01_home_entry_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/01_home_entry.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "01_home_entry_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "02_course_cover",
+      "name": "02 课件封面 · 幕次清单",
+      "x": 430,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "02_course_cover_label",
+          "x": 20,
+          "y": 20,
+          "content": "02 课件封面 · 幕次清单",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "02_course_cover_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/02_course_cover.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "02_course_cover_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "03_explain_scene",
+      "name": "03 讲解幕 · Papermorph",
+      "x": 860,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "03_explain_scene_label",
+          "x": 20,
+          "y": 20,
+          "content": "03 讲解幕 · Papermorph",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "03_explain_scene_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/03_explain_scene.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "03_explain_scene_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "04_shadow_scene",
+      "name": "04 跟读幕 · 按住评测",
+      "x": 1290,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "04_shadow_scene_label",
+          "x": 20,
+          "y": 20,
+          "content": "04 跟读幕 · 按住评测",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "04_shadow_scene_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/04_shadow_scene.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "04_shadow_scene_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "05_quiz_scene",
+      "name": "05 练习幕 · 四选一",
+      "x": 1720,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "05_quiz_scene_label",
+          "x": 20,
+          "y": 20,
+          "content": "05 练习幕 · 四选一",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "05_quiz_scene_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/05_quiz_scene.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "05_quiz_scene_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "06_summary_done",
+      "name": "06 小结完成 · 额度扣减",
+      "x": 2150,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "clip": true,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "06_summary_done_label",
+          "x": 20,
+          "y": 20,
+          "content": "06 小结完成 · 额度扣减",
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": "700",
+          "fill": "#F3F4F6"
+        },
+        {
+          "type": "text",
+          "id": "06_summary_done_hint",
+          "x": 20,
+          "y": 48,
+          "content": "导出: exports/ai-course-papermorph/06_summary_done.png",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        },
+        {
+          "type": "text",
+          "id": "06_summary_done_note",
+          "x": 20,
+          "y": 80,
+          "content": "PNG 确认为准；Pencil MCP 可用后可替换为完整矢量帧",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fill": "#9AA0AE"
+        }
+      ]
+    }
+  ]
+}

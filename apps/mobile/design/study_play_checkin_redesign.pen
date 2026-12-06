@@ -1,0 +1,812 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "frame",
+      "id": "spMain01",
+      "x": 0,
+      "y": 0,
+      "name": "01 一起练 · 打卡与大比武（去文案）",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$community-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "spStatus",
+          "name": "状态栏",
+          "width": "fill_container",
+          "padding": [14, 24, 0, 24],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "text",
+              "id": "spTime",
+              "fill": "$community-text",
+              "content": "9:41",
+              "fontFamily": "DM Sans",
+              "fontSize": 13,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "spSignal",
+              "fill": "$community-text",
+              "content": "5G  ▰",
+              "fontFamily": "DM Sans",
+              "fontSize": 13,
+              "fontWeight": "600"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spAppBar",
+          "name": "导航栏",
+          "width": "fill_container",
+          "height": 52,
+          "padding": [0, 12],
+          "alignItems": "center",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "spBack",
+              "fill": "$community-text",
+              "content": "‹",
+              "fontFamily": "DM Sans",
+              "fontSize": 22,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "spTitle",
+              "fill": "$community-text",
+              "content": "一起练 · 打卡与大比武",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 16,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "spRefresh",
+              "fill": "$community-text",
+              "content": "↻",
+              "fontFamily": "DM Sans",
+              "fontSize": 18,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "spBody",
+          "name": "内容",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [6, 16, 16, 16],
+          "children": [
+            {
+              "type": "frame",
+              "id": "spAvatarCard",
+              "name": "形象卡",
+              "width": "fill_container",
+              "fill": "$community-surface",
+              "cornerRadius": 18,
+              "padding": [10, 12],
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spAvatarBox",
+                  "width": 48,
+                  "height": 48,
+                  "cornerRadius": 14,
+                  "fill": "#2A2E39",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spAvatarLabel",
+                      "fill": "$community-muted",
+                      "content": "形象",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 11
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spAvatarMeta",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spAvatarTitle",
+                      "fill": "$community-text",
+                      "content": "我的形象",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spAvatarSub",
+                      "fill": "$community-muted",
+                      "content": "查看与更换装扮",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spShopBtn",
+                  "padding": [8, 12],
+                  "cornerRadius": 10,
+                  "stroke": { "fill": "#1CB0F6", "thickness": 1 },
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spShopTxt",
+                      "fill": "#1CB0F6",
+                      "content": "背包商店",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spCheckinCard",
+              "name": "今日打卡",
+              "width": "fill_container",
+              "fill": "$community-surface",
+              "cornerRadius": 18,
+              "padding": 14,
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spCheckinHead",
+                  "width": "fill_container",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spCheckinTitle",
+                      "fill": "$community-text",
+                      "content": "今日打卡",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spDatePill",
+                      "padding": [3, 8],
+                      "cornerRadius": 999,
+                      "fill": "#2A2E39",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spDateTxt",
+                          "fill": "$community-muted",
+                          "content": "11-22",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 11
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spTip1",
+                      "width": 22,
+                      "height": 22,
+                      "cornerRadius": 11,
+                      "stroke": { "fill": "#A5ADBB", "thickness": 1 },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spTip1Txt",
+                          "fill": "$community-muted",
+                          "content": "?",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spMetrics",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spMetric1",
+                      "width": "fill_container",
+                      "fill": "#2A2E39",
+                      "cornerRadius": 12,
+                      "padding": 10,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spM1k",
+                          "fill": "$community-muted",
+                          "content": "复习核验",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spM1v",
+                          "fill": "$community-text",
+                          "content": "0 / 5",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spMetric2",
+                      "width": "fill_container",
+                      "fill": "#2A2E39",
+                      "cornerRadius": 12,
+                      "padding": 10,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spM2k",
+                          "fill": "$community-muted",
+                          "content": "限速播放",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spM2v",
+                          "fill": "$community-text",
+                          "content": "0 / 600秒",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spRewardRow",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spPoints",
+                      "fill": "$community-text",
+                      "content": "完成可得 +10 积分",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "spStreak",
+                      "fill": "$community-muted",
+                      "content": "连续 0 / 7 天",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 11
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spSyncBtn",
+                  "width": "fill_container",
+                  "height": 40,
+                  "cornerRadius": 12,
+                  "stroke": { "fill": "#1CB0F6", "thickness": 1.5 },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spSyncTxt",
+                      "fill": "#1CB0F6",
+                      "content": "同步并刷新",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spClaimBtn",
+                  "width": "fill_container",
+                  "height": 40,
+                  "cornerRadius": 12,
+                  "fill": "#3A3E4A",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spClaimTxt",
+                      "fill": "#8B919C",
+                      "content": "确认打卡",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spChallengeCard",
+              "name": "7天一起坚持",
+              "width": "fill_container",
+              "fill": "$community-surface",
+              "cornerRadius": 18,
+              "padding": 14,
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spChHead",
+                  "width": "fill_container",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spChTitle",
+                      "fill": "$community-text",
+                      "content": "7天一起坚持",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spTip2",
+                      "width": 22,
+                      "height": 22,
+                      "cornerRadius": 11,
+                      "stroke": { "fill": "#A5ADBB", "thickness": 1 },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spTip2Txt",
+                          "fill": "$community-muted",
+                          "content": "?",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spCh1",
+                  "width": "fill_container",
+                  "fill": "#2A2E39",
+                  "cornerRadius": 14,
+                  "padding": [10, 12],
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spCh1Title",
+                      "fill": "$community-text",
+                      "content": "7天精听坚持",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spCh1Prog",
+                      "width": "fill_container",
+                      "alignItems": "center",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spCh1Bar",
+                          "width": "fill_container",
+                          "height": 6,
+                          "cornerRadius": 999,
+                          "fill": "rgba(255,255,255,0.08)"
+                        },
+                        {
+                          "type": "text",
+                          "id": "spCh1Num",
+                          "fill": "$community-muted",
+                          "content": "0/7",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spCh1Foot",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spCh1Reward",
+                          "fill": "$community-muted",
+                          "content": "奖励 · 校园背景",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spCh1Join",
+                          "fill": "#1CB0F6",
+                          "content": "加入",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spCh2",
+                  "width": "fill_container",
+                  "fill": "#2A2E39",
+                  "cornerRadius": 14,
+                  "padding": [10, 12],
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spCh2Title",
+                      "fill": "$community-text",
+                      "content": "7天词句巩固",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spCh2Prog",
+                      "width": "fill_container",
+                      "alignItems": "center",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "spCh2Bar",
+                          "width": "fill_container",
+                          "height": 6,
+                          "cornerRadius": 999,
+                          "fill": "rgba(255,255,255,0.08)"
+                        },
+                        {
+                          "type": "text",
+                          "id": "spCh2Num",
+                          "fill": "$community-muted",
+                          "content": "0/7",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spCh2Foot",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spCh2Reward",
+                          "fill": "$community-muted",
+                          "content": "奖励 · 耳机装扮",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spCh2Join",
+                          "fill": "#1CB0F6",
+                          "content": "加入",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spBattleCard",
+              "name": "学习力大比武",
+              "width": "fill_container",
+              "fill": "$community-surface",
+              "cornerRadius": 18,
+              "padding": 14,
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "spBattleHead",
+                  "width": "fill_container",
+                  "alignItems": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spBattleTitle",
+                      "fill": "$community-text",
+                      "content": "学习力大比武",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spTip3",
+                      "width": 22,
+                      "height": 22,
+                      "cornerRadius": 11,
+                      "stroke": { "fill": "#A5ADBB", "thickness": 1 },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spTip3Txt",
+                          "fill": "$community-muted",
+                          "content": "?",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "spBattleStatus",
+                  "fill": "$community-muted",
+                  "content": "● 需先建立同桌关系",
+                  "fontFamily": "Noto Sans SC",
+                  "fontSize": 13
+                },
+                {
+                  "type": "frame",
+                  "id": "spBattleMeta",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "spMeta1",
+                      "width": "fill_container",
+                      "fill": "#2A2E39",
+                      "cornerRadius": 12,
+                      "padding": [10, 12],
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spMeta1k",
+                          "fill": "$community-muted",
+                          "content": "周期",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spMeta1v",
+                          "fill": "$community-text",
+                          "content": "近 7 天",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "spMeta2",
+                      "width": "fill_container",
+                      "fill": "#2A2E39",
+                      "cornerRadius": 12,
+                      "padding": [10, 12],
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "spMeta2k",
+                          "fill": "$community-muted",
+                          "content": "对手",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "spMeta2v",
+                          "fill": "$community-text",
+                          "content": "同桌",
+                          "fontFamily": "Noto Sans SC",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "spBattleBtn",
+                  "width": "fill_container",
+                  "height": 40,
+                  "cornerRadius": 12,
+                  "fill": "#3A3E4A",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "spBattleBtnTxt",
+                      "fill": "#8B919C",
+                      "content": "开始比武",
+                      "fontFamily": "Noto Sans SC",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "spSheet02",
+      "x": 430,
+      "y": 0,
+      "name": "02 规则详情 Sheet（点 ?）",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$community-bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "spSheetNote",
+          "width": "fill_container",
+          "padding": 20,
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "text",
+              "id": "spSheetTitle",
+              "fill": "$community-text",
+              "content": "今日打卡说明",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 16,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "spSheetSub",
+              "fill": "$community-muted",
+              "content": "仅在需要时展开，不占主界面",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 12
+            },
+            {
+              "type": "text",
+              "id": "spRule1",
+              "fill": "$community-text",
+              "content": "1 达标条件 — 复习核验 5 条，或限速播放满 600 秒",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 13
+            },
+            {
+              "type": "text",
+              "id": "spRule2",
+              "fill": "$community-text",
+              "content": "2 每日积分 — 确认打卡后 +10；双方同日完成另有加成",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 13
+            },
+            {
+              "type": "text",
+              "id": "spRule3",
+              "fill": "$community-text",
+              "content": "3 7天礼物 — 累计 7 天赠送基础卫衣；不依赖同桌",
+              "fontFamily": "Noto Sans SC",
+              "fontSize": 13
+            },
+            {
+              "type": "frame",
+              "id": "spGotIt",
+              "width": "fill_container",
+              "height": 40,
+              "cornerRadius": 12,
+              "fill": "#1CB0F6",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "spGotItTxt",
+                  "fill": "#041018",
+                  "content": "知道了",
+                  "fontFamily": "Noto Sans SC",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "community-bg": { "type": "color", "value": "#12141A" },
+    "community-surface": { "type": "color", "value": "#22252E" },
+    "community-text": { "type": "color", "value": "#F3F4F6" },
+    "community-muted": { "type": "color", "value": "#A5ADBB" },
+    "brand-blue": { "type": "color", "value": "#1CB0F6" }
+  }
+}
