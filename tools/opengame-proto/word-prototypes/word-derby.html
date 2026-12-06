@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>单词赛马 · Word Derby</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0d1c14;overflow:hidden;
+    font-family:"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;}
+  canvas{display:block;width:100vw;height:100vh;}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+const CW = 430, CH = 932;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let S = 1, OX = 0, OY = 0, DPR = 1;
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  S = Math.min(w / CW, h / CH);
+  OX = (w - CW * S) / 2 / S; OY = (h - CH * S) / 2 / S;
+}
+window.addEventListener('resize', resize);
+
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else {
+    const k = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + k, y); ctx.lineTo(x + w - k, y); ctx.quadraticCurveTo(x + w, y, x + w, y + k);
+    ctx.lineTo(x + w, y + h - k); ctx.quadraticCurveTo(x + w, y + h, x + w - k, y + h);
+    ctx.lineTo(x + k, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - k);
+    ctx.lineTo(x, y + k); ctx.quadraticCurveTo(x, y, x + k, y);
+  }
+  ctx.closePath();
+}
+
+/* ============ 素材 ============ */
+const SRC = {
+  frog:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc',
+  cat:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fl9rbmimjoqtoAxhCaWcKGeRn0X',
+  pup:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W6CCbb8waoLI2yxiimqcz1wmn1N',
+  mush:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ke59bAlnboa6Ioxtjnjc30nRnpf',
+  bug:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hfg0b3cuho2AwOxSKURcK9manqd',
+  candy:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad'
+};
+const IMG = {};
+for (const k in SRC){
+  const im = new Image(); im.onload = () => {}; im.onerror = () => {};
+  im.src = SRC[k]; IMG[k] = im;
+}
+
+/* ============ 音效 ============ */
+let AC = null;
+function tone(freq, dur, type, vol, to){
+  try{
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(vol || .06, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t); o.stop(t + dur + .02);
+  }catch(e){}
+}
+const sfxGood = () => { tone(620, .09, 'triangle', .06); setTimeout(() => tone(940, .14, 'triangle', .05), 70); };
+const sfxBad = () => tone(170, .22, 'sawtooth', .05);
+const sfxTap = () => tone(480, .05, 'sine', .03);
+const sfxGo = () => { tone(400, .12, 'square', .05); setTimeout(() => tone(700, .3, 'square', .05), 130); };
+
+/* ============ 词库 ============ */
+const BANK = [
+  ['forest','森林'],['river','河流'],['stone','石头'],['leaf','叶子'],['light','光'],
+  ['mushroom','蘑菇'],['frog','青蛙'],['shadow','影子'],['brave','勇敢的'],['quiet','安静的'],
+  ['gather','收集'],['protect','保护'],['bridge','桥'],['harvest','收获'],['ancient','古老的'],
+  ['guard','守卫'],['spirit','灵魂'],['thunder','雷'],['crystal','水晶'],['whisper','低语'],
+  ['courage','勇气'],['rescue','营救'],['swift','迅速的'],['fragile','脆弱的'],['moss','苔藓'],
+  ['glimmer','微光'],['restore','恢复'],['shield','盾牌'],['valley','山谷'],['echo','回声'],
+  ['fierce','凶猛的'],['steady','稳定的'],['blossom','开花'],['wander','漫游'],['vanish','消失'],
+  ['guardian','守护者']
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ============ 马匹 ============ */
+const HORSES = [
+  { id:'frog', name:'焰蛙', img:'frog', color:'#ff7a4d', spd:1.0, sta:1.0, burst:1.1, wit:0.9,
+    tag:'爆发高，冲刺强' },
+  { id:'cat',  name:'叶猫', img:'cat',  color:'#5fd48a', spd:1.1, sta:0.9, burst:0.9, wit:1.0,
+    tag:'起步快，耐力一般' },
+  { id:'pup',  name:'电犬', img:'pup',  color:'#ffd34d', spd:0.95, sta:1.15, burst:1.0, wit:0.95,
+    tag:'耐力最好，稳' },
+  { id:'mush', name:'露菇', img:'mush', color:'#66c8ff', spd:0.9, sta:1.0, burst:0.85, wit:1.15,
+    tag:'悟性高，容错好' }
+];
+
+const TRACK_LEN = 600;
+const PX_PER_M = 3.2;
+const VIEW = { x: 112, y: 492 };
+const PANEL_Y = 676;
+
+/* ============ 状态 ============ */
+let G = null;
+function newState(){
+  return {
+    screen: 'select',       // select | race | result
+    picked: 0,
+    t: 0,
+    race: null,
+    q: null, qIndex: 0,
+    toast: null,
+    best: +(localStorage.getItem('wd_best') || 0),
+    bestTime: +(localStorage.getItem('wd_best_time') || 0)
+  };
+}
+
+function makeQuestion(prevIdx){
+  let idx = Math.floor(Math.random() * BANK.length);
+  if (idx === prevIdx) idx = (idx + 3) % BANK.length;
+  const [word, cn] = BANK[idx];
+  const others = shuffle(BANK.filter((_, i) => i !== idx)).slice(0, 3).map(o => o[1]);
+  const opts = shuffle([cn, ...others]).map(text => ({ text, ok: text === cn }));
+  return { word, cn, opts, done: false, pick: -1, birth: performance.now() };
+}
+
+function startRace(){
+  const h = HORSES[G.picked];
+  const rivals = shuffle(HORSES.filter(x => x.id !== h.id)).slice(0, 3);
+  G.race = {
+    dist: 0,                    // 玩家已跑米数
+    v: 9,                       // 当前速度 m/s
+    stamina: 100, staMax: 100,
+    boost: 0,
+    slow: 0,
+    answerT: 0,
+    right: 0, total: 0, combo: 0, bestCombo: 0,
+    candy: 0,
+    time: 0,
+    horses: [
+      { me: true, h, dist: 0, v: 9, lane: 1, bob: 0, dust: [] },
+      ...rivals.map((x, i) => ({
+        me: false, h: x, dist: [-18, -8, 10][i], v: 0, lane: [0, 2, 3][i],
+        bob: Math.random() * 6, dust: [],
+        base: 14.7 + Math.random() * 1.5, phase: Math.random() * 100
+      }))
+    ],
+    started: false, countdown: 2.2, finished: false, rank: 0,
+    fx: [], lines: []
+  };
+  G.q = makeQuestion(-1);
+  G.q.birth = performance.now();
+  G.screen = 'race';
+}
+
+/* ============ 输入 ============ */
+function pos(e){ return { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }; }
+cv.addEventListener('pointerdown', e => {
+  if (!AC) { try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
+  const p = pos(e);
+  const x = p.x * CW, y = p.y * CH;
+  if (G.screen === 'select'){
+    // 四选一
+    if (y > 300 && y < 640){
+      const idx = x < CW / 2 ? (y < 480 ? 0 : 1) : (y < 480 ? 2 : 3);
+      G.picked = idx; sfxTap();
+      return;
+    }
+    if (y > 800){ sfxGo(); startRace(); }
+    return;
+  }
+  if (G.screen === 'result'){
+    if (y > 720){ G.picked = G.picked; startRace(); }
+    else if (y > 660){ G.screen = 'select'; }
+    return;
+  }
+  if (G.screen === 'race' && G.q && !G.q.done){
+    // 2×2 选项
+    const bw = 192, bh = 58, gap = 10;
+    const ox = (CW - (bw * 2 + gap)) / 2, oy = PANEL_Y + 86;
+    for (let i = 0; i < 4; i++){
+      const cx = ox + (i % 2) * (bw + gap), cy = oy + Math.floor(i / 2) * (bh + gap);
+      if (x >= cx && x <= cx + bw && y >= cy && y <= cy + bh){ answer(i); return; }
+    }
+  }
+});
+window.addEventListener('keydown', e => {
+  if (G.screen === 'race' && !G.q.done && /^[1-4]$/.test(e.key)) answer(+e.key - 1);
+  if (e.key === 'Enter'){ if (G.screen === 'select') startRace(); else if (G.screen === 'result') startRace(); }
+});
+
+function answer(i){
+  const q = G.q, r = G.race;
+  if (!q || q.done) return;
+  q.done = true; q.pick = i;
+  r.total++;
+  const ok = q.opts[i].ok;
+  if (ok){
+    r.right++; r.combo++; r.bestCombo = Math.max(r.bestCombo, r.combo);
+    r.boost = Math.max(r.boost, 1.6 + r.combo * 0.15);
+    r.stamina = Math.min(r.staMax, r.stamina + 12);
+    const gain = 10 + r.combo * 4;
+    r.candy += gain;
+    r.v = Math.max(r.v, 12) + 3.5;
+    toast('答对 +' + gain, '#8cf5b4');
+    sfxGood();
+  } else {
+    r.combo = 0; r.slow = 1.7;
+    r.stamina = Math.max(0, r.stamina - 14);
+    toast('答错 · 减速', '#ff9a9a');
+    sfxBad();
+  }
+  // 下一题延迟生成
+  setTimeout(() => {
+    if (G.screen === 'race' && !G.race.finished){
+      G.q = makeQuestion(G.qIndex);
+      G.qIndex++;
+    }
+  }, ok ? 900 : 1200);
+}
+
+function toast(text, color){
+  G.toast = { text, color, t: 0 };
+}
+
+/* ============ 赛跑逻辑 ============ */
+function updateRace(dt){
+  const r = G.race;
+  if (r.countdown > 0){
+    r.countdown -= dt;
+    return;
+  }
+  r.time += dt;
+
+  // 玩家速度
+  const h = HORSES[G.picked];
+  let base = 13.6 + h.spd * 1.3;
+  if (r.boost > 0){ r.boost -= dt; base += 6.4 * h.burst; }
+  if (r.slow > 0){ r.slow -= dt; base = 6.2; }
+  const staminaFactor = r.stamina > 12 ? 1 : 0.86;
+  r.v += (base * staminaFactor - r.v) * Math.min(1, dt * 3.2);
+  r.dist += r.v * dt;
+  r.stamina = Math.min(r.staMax, r.stamina + (r.boost > 0 ? -9 : 6.5) * dt);
+  if (r.stamina < 0) r.stamina = 0;
+  if (r.boost > 0 && Math.random() < 0.4) r.fx.push({ x: VIEW.x - 40 + Math.random() * 30, y: VIEW.y + 30 - Math.random() * 30, t: 0, vx: -90 - Math.random() * 60, kind: 'dust' });
+
+  // 对手
+  let lead = 0;
+  for (const e of r.horses) if (!e.me) lead = Math.max(lead, e.dist);
+  for (const e of r.horses){
+    if (e.me) { e.dist = r.dist; e.v = r.v; continue; }
+    let target = e.base + Math.sin(r.time * 0.6 + e.phase) * 0.8;
+    const gapMe = r.dist - e.dist;
+    if (gapMe > 22) target += 1.5;        // 落后追一点
+    if (gapMe < -22) target -= 1.4;       // 领先放一点
+    if (e.dist > TRACK_LEN) target = 0;
+    e.dist += target * dt;
+    e.v = target;
+    e.bob += dt * 11;
+  }
+
+  // 粒子
+  for (const f of r.fx){ f.t += dt; f.x += f.vx * dt; }
+  r.fx = r.fx.filter(f => f.t < 0.7);
+
+  // 完赛
+  if (r.dist >= TRACK_LEN && !r.finished){
+    r.finished = true;
+    const others = r.horses.filter(e => !e.me).filter(e => e.dist >= TRACK_LEN).length;
+    r.rank = 1 + others;
+    G.screen = 'result';
+    G.best = Math.max(G.best, r.candy);
+    G.bestTime = G.bestTime ? Math.min(G.bestTime, r.time) : r.time;
+    localStorage.setItem('wd_best', String(G.best));
+    localStorage.setItem('wd_best_time', String(G.bestTime));
+    tone(r.rank === 1 ? 880 : 500, .35, 'triangle', .06);
+  }
+}
+
+/* ============ 绘制：场景 ============ */
+function sky(){
+  const g = ctx.createLinearGradient(0, 0, 0, 520);
+  g.addColorStop(0, '#8fd7ff'); g.addColorStop(0.5, '#c6ecff'); g.addColorStop(1, '#eaf7d9');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, 620);
+
+  // 太阳
+  const sg = ctx.createRadialGradient(330, 90, 10, 330, 90, 90);
+  sg.addColorStop(0, 'rgba(255,246,200,0.95)'); sg.addColorStop(1, 'rgba(255,246,200,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(330, 90, 90, 0, 7); ctx.fill();
+
+  // 远山
+  const d = G.race ? G.race.dist : 0;
+  ctx.fillStyle = '#9fc9a6';
+  hillLayer(d * 0.25, 320, 150, 130, '#a9d3ae');
+  hillLayer(d * 0.45, 372, 110, 100, '#8fc398');
+  hillLayer(d * 0.7, 392, 60, 50, '#79b487');
+  treesBand(d * 1.0, 396, 24, '#4f8a5e');
+}
+
+function hillLayer(scroll, baseY, hgt, wid, col){
+  ctx.fillStyle = col;
+  const off = scroll % 220;
+  for (let i = -1; i < 4; i++){
+    const x = i * 220 - off;
+    ctx.beginPath();
+    ctx.moveTo(x, baseY);
+    ctx.quadraticCurveTo(x + wid / 2, baseY - hgt, x + wid, baseY);
+    ctx.quadraticCurveTo(x + wid * 1.4, baseY - hgt * 0.55, x + wid * 2.1, baseY);
+    ctx.fill();
+  }
+}
+
+function treesBand(scroll, baseY, size, col){
+  const off = scroll % 70;
+  ctx.fillStyle = col;
+  for (let i = -1; i < 9; i++){
+    const x = i * 70 - off;
+    ctx.beginPath();
+    ctx.moveTo(x, baseY);
+    ctx.lineTo(x + size / 2, baseY - size * 1.9);
+    ctx.lineTo(x + size, baseY);
+    ctx.fill();
+  }
+}
+
+function track(){
+  const d = G.race ? G.race.dist : 0;
+  // 草地
+  const g = ctx.createLinearGradient(0, 400, 0, CH);
+  g.addColorStop(0, '#7fbf68'); g.addColorStop(1, '#4f9150');
+  ctx.fillStyle = g; ctx.fillRect(-40, 396, CW + 80, CH - 396);
+
+  // 跑道
+  const tg = ctx.createLinearGradient(0, 396, 0, 676);
+  tg.addColorStop(0, '#c9a06a'); tg.addColorStop(1, '#a97f4f');
+  ctx.fillStyle = tg; ctx.fillRect(-40, 396, CW + 80, 280);
+
+  // 跑道纹理
+  const off = (d * PX_PER_M) % 56;
+  ctx.fillStyle = 'rgba(120,85,50,0.22)';
+  for (let x = -56 + off; x < CW + 40; x += 56) ctx.fillRect(x, 400, 3, 272);
+
+  // 内圈白线
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-40, 396); ctx.lineTo(CW + 40, 396); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.beginPath(); ctx.moveTo(-40, 676); ctx.lineTo(CW + 40, 676); ctx.stroke();
+
+  // 里程碑（每 100 米）
+  const cam = d;
+  for (let m = 0; m <= TRACK_LEN; m += 100){
+    const px = VIEW.x + (m - cam) * PX_PER_M;
+    if (px < -40 || px > CW + 40) continue;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    rr(px - 3, 377, 6, 18, 3); ctx.fill();
+    ctx.fillStyle = '#35563c';
+    ctx.font = '700 13px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(m + 'm', px, 372);
+  }
+
+  // 终点线
+  const fx = VIEW.x + (TRACK_LEN - cam) * PX_PER_M;
+  if (fx > -80 && fx < CW + 80){
+    for (let i = 0; i < 8; i++){
+      for (let j = 0; j < 2; j++){
+        ctx.fillStyle = ((i + j) % 2) ? '#ffffff' : '#2b2b2b';
+        ctx.fillRect(fx + i * 14 - 56, 396 + j * 140, 14, 140);
+      }
+    }
+  }
+}
+
+/* ============ 绘制：马 ============ */
+function drawHorse(e){
+  const r = G.race;
+  const cam = r.dist;
+  const px = VIEW.x + (e.lane - 1) * 16 + (e.me ? 0 : (e.dist - cam) * PX_PER_M);
+  if (px < -120 || px > CW + 140) return;
+  const rowY = 428 + e.lane * 62;
+  const scale = e.me ? 1 : 0.78;
+  const bob = Math.sin((r.time * 9) + (e.phase || 0)) * 3 * scale;
+  const lean = (e.me && r.boost > 0 ? -0.06 : 0) + Math.sin(r.time * 10 + (e.phase || 0)) * 0.045 * scale;
+
+  // 影子
+  ctx.save();
+  ctx.fillStyle = 'rgba(60,40,20,0.28)';
+  ctx.beginPath(); ctx.ellipse(px, rowY + 36 * scale, 30 * scale, 9 * scale, 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(px, rowY - bob);
+  ctx.rotate(lean);
+  ctx.scale(scale, scale);
+  const img = IMG[e.h.img];
+  if (img && img.complete) ctx.drawImage(img, -42, -52, 86, 86);
+  ctx.restore();
+
+
+
+  // 加速尾焰
+  if (e.me && r.boost > 0){
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = '#ffd98a';
+    for (let i = 0; i < 4; i++){
+      const a = (r.time * 20 + i * 1.6) % 1;
+      ctx.beginPath();
+      ctx.arc(px - 44 - a * 46, rowY + 6 - a * 16, 7 * (1 - a), 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* ============ 绘制：HUD / 面板 ============ */
+function progressBar(){
+  const r = G.race;
+  const x0 = 24, x1 = CW - 24, y = 34;
+  ctx.save();
+  ctx.fillStyle = 'rgba(8,26,18,0.42)';
+  rr(x0 - 12, y - 20, (x1 - x0) + 24, 52, 26); ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.25)';
+  rr(x0, y - 3, x1 - x0, 6, 3); ctx.fill();
+
+  const colors = ['#ff7a4d', '#5fd48a', '#ffd34d', '#66c8ff'];
+  for (const e of r.horses){
+    const p = Math.min(1, e.dist / TRACK_LEN);
+    const px = x0 + (x1 - x0) * p;
+    ctx.fillStyle = e.me ? '#ffffff' : colors[e.lane % 4];
+    ctx.beginPath(); ctx.arc(px, y, e.me ? 9 : 6, 0, 7); ctx.fill();
+    if (e.me){
+      ctx.strokeStyle = '#2b8b4f'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(px, y, 10, 0, 7); ctx.stroke();
+    }
+  }
+
+  // 速度 / 体力
+  ctx.save();
+  ctx.fillStyle = 'rgba(8,26,18,0.42)';
+  rr(14, 66, 140, 30, 15); ctx.fill();
+  ctx.fillStyle = '#eafff1'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '700 14px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(HORSES[G.picked].name + '  ' + r.v.toFixed(1) + ' m/s', 26, 82);
+
+  ctx.fillStyle = 'rgba(8,26,18,0.42)';
+  rr(CW - 14 - 156, 66, 156, 30, 15); ctx.fill();
+  ctx.fillStyle = 'rgba(230,255,240,0.75)';
+  ctx.font = '600 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('体力', CW - 156, 82);
+  const sx = CW - 122, sy = 76;
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  rr(sx, sy, 104, 11, 6); ctx.fill();
+  const ratio = r.stamina / r.staMax;
+  ctx.fillStyle = ratio > 0.4 ? '#7ef0a6' : ratio > 0.18 ? '#ffd98a' : '#ff9a9a';
+  rr(sx, sy, 104 * ratio, 11, 6); ctx.fill();
+  ctx.restore();
+
+  // 剩余距离
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.font = '700 13px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('糖果 ' + r.candy + '   ·   ' + Math.max(0, Math.round(TRACK_LEN - r.dist)) + ' m 剩余', CW / 2, 112);
+  ctx.restore();
+}
+
+function quizPanel(){
+  const q = G.q; if (!q) return;
+  const y = PANEL_Y;
+  ctx.save();
+  const g = ctx.createLinearGradient(0, y - 20, 0, CH);
+  g.addColorStop(0, 'rgba(6,20,14,0)'); g.addColorStop(0.25, 'rgba(6,20,14,0.72)'); g.addColorStop(1, 'rgba(6,20,14,0.92)');
+  ctx.fillStyle = g; ctx.fillRect(-40, y - 20, CW + 80, CH - y + 60);
+  ctx.restore();
+
+  // 题干
+  ctx.save();
+  ctx.fillStyle = '#fbfaf3';
+  rr(24, y, CW - 48, 70, 18); ctx.fill();
+  ctx.fillStyle = '#26332a';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let fs = 34;
+  ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  while (ctx.measureText(q.word).width > CW - 90 && fs > 20){ fs--; ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif'; }
+  ctx.fillText(q.word, CW / 2, y + 35);
+  ctx.restore();
+
+  // 选项
+  const bw = 192, bh = 58, gap = 10;
+  const ox = (CW - (bw * 2 + gap)) / 2, oy = y + 86;
+  for (let i = 0; i < 4; i++){
+    const cx = ox + (i % 2) * (bw + gap), cy = oy + Math.floor(i / 2) * (bh + gap);
+    let bg = 'rgba(255,255,255,0.94)', fg = '#26332a', bd = 'rgba(255,255,255,0.4)';
+    if (q.done){
+      if (q.opts[i].ok){ bg = '#8cf5b4'; fg = '#0d3a20'; bd = '#37d07d'; }
+      else if (i === q.pick){ bg = '#ffb3b3'; fg = '#5a1111'; bd = '#ff5a5a'; }
+    }
+    ctx.fillStyle = bg; rr(cx, cy, bw, bh, 14); ctx.fill();
+    ctx.strokeStyle = bd; ctx.lineWidth = 2; rr(cx, cy, bw, bh, 14); ctx.stroke();
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 21px "PingFang SC","Noto Sans SC",sans-serif';
+    let s2 = 21;
+    ctx.font = '700 ' + s2 + 'px "PingFang SC","Noto Sans SC",sans-serif';
+    while (ctx.measureText(q.opts[i].text).width > bw - 20 && s2 > 13){ s2--; ctx.font = '700 ' + s2 + 'px "PingFang SC","Noto Sans SC",sans-serif'; }
+    ctx.fillText(q.opts[i].text, cx + bw / 2, cy + bh / 2 + 1);
+  }
+
+  // 连击
+  if (G.race.combo >= 2){
+    ctx.save();
+    ctx.fillStyle = '#9ef2c2'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('连击 ' + G.race.combo, CW - 30, y - 6);
+    ctx.restore();
+  }
+}
+
+function drawToast(){
+  if (!G.toast) return;
+  const t = G.toast; t.t += 1 / 60;
+  if (t.t > 1.2){ G.toast = null; return; }
+  const k = 1 - t.t / 1.2;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, k * 1.6);
+  ctx.font = '800 26px "PingFang SC","Noto Sans SC",sans-serif';
+  const tw = ctx.measureText(t.text).width + 52;
+  const ty = 300 - 24 * (1 - k);
+  ctx.fillStyle = 'rgba(8,26,18,0.82)';
+  rr(CW / 2 - tw / 2, ty - 26, tw, 52, 26); ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = t.color;
+  ctx.fillText(t.text, CW / 2, ty + 1);
+  ctx.restore();
+}
+
+function countdown(){
+  const r = G.race;
+  if (r.countdown <= 0) return;
+  const n = Math.ceil(r.countdown / 0.73);
+  ctx.save();
+  ctx.fillStyle = 'rgba(6,20,14,0.35)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 96px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(n > 0 ? String(n) : 'GO', CW / 2, 380);
+  ctx.font = '600 18px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillText('答对提速，答错减速', CW / 2, 452);
+  ctx.restore();
+}
+
+/* ============ 绘制：选马 ============ */
+function drawSelect(){
+  const g = ctx.createLinearGradient(0, 0, 0, CH);
+  g.addColorStop(0, '#173a2b'); g.addColorStop(1, '#0d241a');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f2fff7';
+  ctx.font = '900 40px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('单词赛马', CW / 2, 96);
+  ctx.fillStyle = 'rgba(220,255,235,0.7)';
+  ctx.font = '600 16px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('答题 → 冲刺，答错就掉速', CW / 2, 136);
+  ctx.fillText('学得快，马就跑得快', CW / 2, 162);
+
+  for (let i = 0; i < 4; i++){
+    const h = HORSES[i];
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 16 + col * 204, y = 300 + row * 172, w = 194, hh = 158;
+    const on = G.picked === i;
+    ctx.save();
+    ctx.fillStyle = on ? 'rgba(140,245,180,0.16)' : 'rgba(255,255,255,0.06)';
+    rr(x, y, w, hh, 20); ctx.fill();
+    ctx.strokeStyle = on ? '#8cf5b4' : 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = on ? 3 : 2; rr(x, y, w, hh, 20); ctx.stroke();
+    ctx.restore();
+
+    const img = IMG[h.img];
+    if (img && img.complete) ctx.drawImage(img, x + w / 2 - 44, y + 8, 88, 88);
+    ctx.fillStyle = '#eafff1';
+    ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(h.name, x + w / 2, y + 114);
+    ctx.fillStyle = 'rgba(200,240,215,0.65)';
+    ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(h.tag, x + w / 2, y + 136);
+  }
+
+  // 属性条
+  const h = HORSES[G.picked];
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  rr(24, 690, CW - 48, 138, 18); ctx.fill();
+  const labels = [['速度', h.spd], ['耐力', h.sta], ['爆发', h.burst], ['悟性', h.wit]];
+  labels.forEach((l, i) => {
+    const yy = 714 + i * 28;
+    ctx.fillStyle = 'rgba(230,255,240,0.85)';
+    ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(l[0], 40, yy);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    rr(92, yy - 6, 210, 12, 6); ctx.fill();
+    ctx.fillStyle = h.color;
+    rr(92, yy - 6, Math.max(10, 210 * (l[1] / 1.3)), 12, 6); ctx.fill();
+  });
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(220,255,235,0.55)';
+  ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('属性来自真实学习行为：时长→耐力，跟读→速度，正确率→爆发', CW / 2, 856);
+  ctx.restore();
+
+  ctx.fillStyle = '#8cf5b4';
+  rr(24, 872, CW - 48, 56, 28); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('开始比赛', CW / 2, 900);
+
+  if (G.best){
+    ctx.fillStyle = 'rgba(220,255,235,0.5)';
+    ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('历史最佳糖果 ' + G.best + ' · 最快 ' + G.bestTime.toFixed(1) + 's', CW / 2, 200);
+  }
+}
+
+/* ============ 绘制：结算 ============ */
+function drawResult(){
+  const r = G.race;
+  ctx.fillStyle = 'rgba(5,16,11,0.93)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+  const rankTxt = ['冠军', '第二名', '第三名', '第四名'][r.rank - 1] || '完赛';
+  ctx.fillStyle = r.rank === 1 ? '#ffe27a' : '#eafff1';
+  ctx.font = '900 44px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(rankTxt, CW / 2, 200);
+  ctx.font = '600 17px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = 'rgba(220,255,235,0.65)';
+  ctx.fillText(HORSES[G.picked].name + ' · ' + r.time.toFixed(1) + ' 秒', CW / 2, 246);
+
+  const acc = r.total ? Math.round(r.right / r.total * 100) : 0;
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  rr(48, 292, CW - 96, 250, 20); ctx.fill();
+
+  const rows = [
+    ['糖果', String(r.candy)],
+    ['答题', r.right + ' / ' + r.total],
+    ['正确率', acc + '%'],
+    ['最高连击', String(r.bestCombo)]
+  ];
+  rows.forEach((row, i) => {
+    const y = 336 + i * 56;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(220,255,235,0.7)';
+    ctx.font = '600 18px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(row[0], 82, y);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#eafff1';
+    ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(row[1], CW - 82, y);
+  });
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8cf5b4';
+  rr(48, 580, CW - 96, 56, 28); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 21px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('再来一局', CW / 2, 608);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  rr(48, 652, CW - 96, 50, 25); ctx.fill();
+  ctx.fillStyle = 'rgba(230,255,240,0.85)';
+  ctx.font = '700 18px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('换一匹马', CW / 2, 677);
+
+  ctx.fillStyle = 'rgba(220,255,235,0.5)';
+  ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('正确率越高，冲刺越长；错题会被记入复习队列', CW / 2, 750);
+}
+
+/* ============ 渲染 ============ */
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#0b1a12';
+  ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
+  ctx.save();
+  ctx.translate(OX, OY); ctx.scale(S, S);
+
+  if (G.screen === 'select'){
+    drawSelect();
+  } else if (G.screen === 'race'){
+    sky();
+    track();
+    const order = [...G.race.horses].sort((a, b) => (a.lane - b.lane));
+    for (const e of order) drawHorse(e);
+    progressBar();
+    quizPanel();
+    drawToast();
+    countdown();
+  } else if (G.screen === 'result'){
+    sky(); track();
+    for (const e of [...G.race.horses].sort((a, b) => a.lane - b.lane)) drawHorse(e);
+    drawResult();
+  }
+
+  // 暗角
+  const vg = ctx.createRadialGradient(CW / 2, CH / 2, CH * 0.45, CW / 2, CH / 2, CH * 0.85);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.35)');
+  ctx.fillStyle = vg; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+
+  ctx.restore();
+}
+
+/* ============ 主循环 ============ */
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (G.screen === 'race' && !G.race.finished) updateRace(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+resize();
+G = newState();
+requestAnimationFrame(loop);
+window.G = G;
+</script>
+</body>
+</html>
