@@ -159,8 +159,9 @@ def _has_english_transcript(row: dict[str, Any]) -> bool:
 def _english_only_row(row: dict[str, Any]) -> bool:
     """推荐位「纯英文」= 内容是英语 + 有英语字幕/转写。
 
-    中文字幕轨不影响判定：中英混排只允许放进学习/课程位，推荐位只挂英文字幕。
-    但推荐位必须能挂上英文字幕，所以无英语转写的条目不进推荐。
+    中文字幕轨不影响判定：中英字幕按需一起加载，不算「非英文片源」；
+    真正要卡的是「内容本身是不是英语」（口播混中文的不进推荐）。
+    同时推荐位要能挂上英文字幕，没有英语转写的不进推荐。
     """
     lang = str(row.get("content_language") or "").strip().lower()
     known_english = lang == AUDIO_LANG_EN if lang else _has_english_transcript(row)
@@ -367,8 +368,8 @@ def merge_loose_catalog_into_feed(
 
     Rules enforced here (also documented in video_taxonomy.json):
       * [level] orders the pool by CEFR closeness (A0 → exact level first).
-      * [english_only] keeps the rail 纯英文：内容是英语且有英文字幕；中文字幕轨
-        允许存在（中英混排只放学习/课程位）.
+      * [english_only] keeps the rail 纯英文：内容是英语且有英文字幕；中英字幕
+        可一起加载，中文字幕轨不算不合格.
       * 同一段媒体在一份 feed 里只出现一次：散片/入口集的媒体若已被上方
         authorized / 追更新条目占用，直接跳过，不重复推。
       * [include_series_hooks] appends the first episode(s) of each cleared

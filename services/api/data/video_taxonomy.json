@@ -396,8 +396,8 @@
     "recommend_english_only": "推荐/兴趣栏只收 content_language=en 的片；外挂 ZH 字幕允许，不把「有中文字幕轨」当成非英文",
     "series_hook": "推荐栏必须包含系列入口集（每个系列取第1集，最多前2集），保证看完能接上追更新，不出现刷完就空",
     "level_ladder": "推荐按 A0→A2 分层：零基础用户默认 A0/A1，逐级向上；任何一档不得为 0（除该档确实无内容时按相邻档补齐并标注）",
-    "recommend_subtitle_rail": "推荐/兴趣位只下发英语字幕轨；中英双语字幕只允许出现在学习/课程位（同一片源可两轨并存，按位置决定挂哪条）",
-    "recommend_requires_transcript": "进推荐位的条目必须能挂上英文字幕（subtitle_en_rel 或 subtitle_langs 含 en），无声字条的片源只进学习/课程位",
+    "recommend_subtitle_rail": "中英字幕允许一起加载：同一片源可同时挂英/中两轨，推荐位也照常可双语显示；中文字幕轨不构成「非英文片源」的判定依据",
+    "recommend_requires_transcript": "进推荐位的条目必须能挂上英文字幕（subtitle_en_rel 或 subtitle_langs 含 en），没有英语转写的片源只进学习/课程位",
     "loose_topic_tags_max": "散片 topic_tags 最多 3 个，按主次排列，第 1 个作为主题材进兴趣轮转"
   }
 }
