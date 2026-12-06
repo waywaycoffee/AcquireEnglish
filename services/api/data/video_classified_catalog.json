@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T10:58:30.432617+00:00",
+  "generated_at": "2026-12-06T10:59:09.474146+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -24,7 +24,7 @@
     }
   },
   "summary": {
-    "video_items": 373,
+    "video_items": 369,
     "catalog_ready": 365,
     "not_ready": 8,
     "by_series": {
@@ -63,7 +63,14 @@
     "taxonomy_version": "v4",
     "ingest_tool": "ingest_video",
     "skill_ingest_last_run": "2026-12-06T10:58:30.432810+00:00",
-    "skill_ingest_analyzed": 7
+    "skill_ingest_analyzed": 7,
+    "asr_skip_anthology_dropped": [
+      "loose-bilibili-workplace-BV1gMLnzYE8a",
+      "loose-bilibili-campus-BV1Zf4y1i7c5",
+      "loose-bilibili-film-BV1sJ4m1t7wg",
+      "loose-bilibili-film-BV1T2421T7D5"
+    ],
+    "asr_skip_anthology_at": "2026-12-06T10:59:09.474146+00:00"
   },
   "items": [
     {
@@ -12925,52 +12932,6 @@
       }
     },
     {
-      "id": "loose-bilibili-workplace-BV1gMLnzYE8a",
-      "title": "【英语字幕】商务英语学习播客 Confident Business English 英语外教课程 职场英语提升 英语听力练习 自学英语 睡前英语 商务精英必备",
-      "author": "外语学习资源分享",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "workplace"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "A2",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
-      "cover_url": "https://i1.hdslb.com/bfs/archive/ac21f77f8422a63b444a8d2ce651f28a6c992576.jpg",
-      "cover_rel": "covers/bilibili/BV1gMLnzYE8a.jpg",
-      "youtube_id": null,
-      "duration_sec": null,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1gMLnzYE8a",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1gMLnzYE8a",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_workplace",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "strict EN-spoken bili-search"
-    },
-    {
       "id": "loose-bilibili-workplace-BV1CoHQ6rEMC",
       "title": "【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）",
       "author": "全科第一名",
@@ -19580,52 +19541,6 @@
       }
     },
     {
-      "id": "loose-bilibili-campus-BV1Zf4y1i7c5",
-      "title": "[45集全]初级慢速英语对话 多场景下的英语对话 动画视频(清晰美音-有字幕)-Daily English conversation for beginer",
-      "author": "Bilibili",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "campus"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "A2",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
-      "cover_url": null,
-      "cover_rel": "covers/bilibili/BV1Zf4y1i7c5.jpg",
-      "youtube_id": null,
-      "duration_sec": null,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1Zf4y1i7c5",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1Zf4y1i7c5",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_campus",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "campus top-up ≥20 via ECS search"
-    },
-    {
       "id": "loose-bilibili-campus-BV1eQ1czxENv",
       "title": "English Speaking Success【中英⚡雅思口语成功故事|IELTS SPEAKING Success Stories】",
       "author": "Bilibili",
@@ -21328,98 +21243,6 @@
           "travel"
         ]
       }
-    },
-    {
-      "id": "loose-bilibili-film-BV1sJ4m1t7wg",
-      "title": "【电影学英语】经典回顾，狮子王，看经典电影学地道英语，持续更新中，欢迎关注",
-      "author": "快来学英语",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "film"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "A2",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
-      "cover_url": "http://i0.hdslb.com/bfs/archive/b34ee53136ee3ebf23f17e634a35f9fbbcf61734.jpg",
-      "cover_rel": "covers/bilibili/BV1sJ4m1t7wg.jpg",
-      "youtube_id": null,
-      "duration_sec": 4900.0,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1sJ4m1t7wg",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1sJ4m1t7wg",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_film",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "learning-audit gap fill"
-    },
-    {
-      "id": "loose-bilibili-film-BV1T2421T7D5",
-      "title": "【电影学英语】律政俏佳人，口语听力跟读，看经典电影学地道英语，持续更新中，欢迎关注",
-      "author": "快来学英语",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "film"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "A0",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
-      "cover_url": "http://i2.hdslb.com/bfs/archive/86f69d052d20815bb026a53540dbf037160013a1.jpg",
-      "cover_rel": "covers/bilibili/BV1T2421T7D5.jpg",
-      "youtube_id": null,
-      "duration_sec": 5770.0,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1T2421T7D5",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1T2421T7D5",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_film",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "learning-audit gap fill"
     },
     {
       "id": "loose-bilibili-workplace-BV1jBkYzyEbj",
