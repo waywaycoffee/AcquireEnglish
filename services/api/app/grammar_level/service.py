@@ -151,7 +151,9 @@ class GrammarService:
                 {
                     "item": it,
                     "point_id": d["point_id"],
+                    "point_title": self._point(lv["point_id"])["title"],
                     "level_id": lv["id"],
+                    "level_title": lv["title"],
                     "wrong_count": d["wrong_count"],
                     "due_on": d["due_on"],
                 }

@@ -12,9 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 class FakeGrammarApi extends GrammarLevelApi {
-  FakeGrammarApi({this.passed = true, this.fillPair = false}) : super(Dio());
+  FakeGrammarApi({this.passed = true, this.fillPair = false, this.locked = false}) : super(Dio());
   final bool passed;
   final bool fillPair;
+  final bool locked;
   final Completer<String?> viewed = Completer<String?>();
   int viewCalls = 0;
   @override
@@ -40,7 +41,7 @@ class FakeGrammarApi extends GrammarLevelApi {
         summary: '',
         teachCards: const <TeachCard>[],
         bestStars: 0,
-        state: 'available',
+        state: locked ? 'locked' : 'available',
         nextLevelId: 'stale-next',
         items: <GrammarItem>[
           if (fillPair) ...<GrammarItem>[
@@ -86,7 +87,10 @@ class FakeGrammarApi extends GrammarLevelApi {
     accuracy: passed ? 1 : 0,
     nextLevelId: 'server-next',
     pointState: 'in_progress',
-    feedback: const <SubmitFeedback>[],
+    feedback: <SubmitFeedback>[
+      SubmitFeedback(itemId: 'q-$levelId', correct: passed, answer: 'correct answer',
+        explanation: 'Grammar explanation', reason: passed ? '' : 'Check verb form'),
+    ],
   );
 }
 
@@ -192,6 +196,42 @@ void main() {
       );
     },
   );
+  testWidgets('previous question restores saved answers without submitting', (tester) async {
+    final api = FakeGrammarApi(fillPair: true);
+    final router = await mount(tester, api, 'drill');
+    addTearDown(router.dispose);
+    await tester.enterText(find.byType(TextField), 'saved answer');
+    await tester.pump();
+    await tester.tap(find.text('下一题'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'second answer');
+    await tester.pump();
+    await tester.tap(find.text('上一题'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'saved answer');
+    await tester.tap(find.text('下一题'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'second answer');
+  });
+  testWidgets('result includes original question, selected text and explanation', (tester) async {
+    final router = await mount(tester, FakeGrammarApi(passed: false), 'drill');
+    addTearDown(router.dispose);
+    await tester.tap(find.text('answer'));
+    await tester.pump();
+    await tester.tap(find.text('交卷'));
+    await tester.pumpAndSettle();
+    expect(find.text('question-drill'), findsOneWidget);
+    expect(find.text('你的答案：answer'), findsOneWidget);
+    expect(find.text('正确答案：correct answer'), findsOneWidget);
+    expect(find.text('Grammar explanation'), findsOneWidget);
+  });
+  testWidgets('locked deep link cannot start questions', (tester) async {
+    final router = await mount(tester, FakeGrammarApi(locked: true), 'drill');
+    addTearDown(router.dispose);
+    expect(find.text('完成前面的关卡后，再来挑战这一关'), findsOneWidget);
+    expect(find.text('question-drill'), findsNothing);
+    expect(find.text('交卷'), findsNothing);
+  });
   testWidgets(
     'teaching formatting displays emphasis and mistakes without literal markers',
     (WidgetTester tester) async {

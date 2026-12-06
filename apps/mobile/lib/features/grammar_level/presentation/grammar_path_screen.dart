@@ -137,6 +137,11 @@ class GrammarPathScreen extends ConsumerWidget {
             color: GrammarTheme.lime,
           ),
           IconButton(
+            tooltip: '错题复习',
+            onPressed: () => context.push('/grammar/review'),
+            icon: const Icon(Icons.history_edu_rounded, color: GrammarTheme.limeMuted),
+          ),
+          IconButton(
             tooltip: '情景练习',
             onPressed: () => context.push('/grammar/scenes'),
             icon: const Icon(
@@ -154,7 +159,8 @@ class GrammarPathScreen extends ConsumerWidget {
         ),
         data: (GrammarPath data) => RefreshIndicator(
           onRefresh: () async {
-            await ref.refresh(grammarPathProvider.future);
+            ref.invalidate(grammarPathProvider);
+            await ref.read(grammarPathProvider.future);
           },
           child: _PathBody(
             data: data,
@@ -211,7 +217,16 @@ class _PathBody extends StatelessWidget {
           ),
         ),
         if (next != null)
-          _ContinueBar(point: next, onTap: () => onOpen(next)),
+          _ContinueBar(point: next, onTap: () => onOpen(next))
+        else if (data.isComplete)
+          const SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('全部通关！可点击已学节点巩固，或进入错题复习。',
+                style: TextStyle(color: GrammarTheme.lime)),
+            ),
+          ),
       ],
     );
   }

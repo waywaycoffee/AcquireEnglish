@@ -66,12 +66,38 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object e, StackTrace _) => Center(
-          child: Text(_grammarFailureMessage(e),
-              style: const TextStyle(color: GrammarTheme.textSecondary)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(_grammarFailureMessage(e),
+                  style: const TextStyle(color: GrammarTheme.textSecondary)),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () => ref.invalidate(grammarLevelProvider(widget.levelId)),
+                child: const Text('重新加载'),
+              ),
+            ],
+          ),
         ),
         data: (GrammarLevelDetail d) {
+          if (d.state == 'locked') {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const Text('完成前面的关卡后，再来挑战这一关',
+                    style: TextStyle(color: GrammarTheme.textSecondary)),
+                  const SizedBox(height: 12),
+                  FilledButton(onPressed: () => context.go('/grammar'),
+                    child: const Text('回到闯关路径')),
+                ],
+              ),
+            );
+          }
           if (_result != null) return _ResultView(
             result: _result!,
+            items: d.items,
+            responses: _answers,
             onRetry: () => setState(() {
               _result = null;
               _index = 0;
@@ -167,19 +193,33 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
-            child: SizedBox(
-              height: 50,
-              width: double.infinity,
-              child: FilledButton(
-                style: GrammarTheme.primaryButton,
-                onPressed: (!answered || _busy) ? null : () => last ? _submit(d) : setState(() => _index++),
-                child: _busy
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(last ? '交卷' : '下一题'),
-              ),
+            child: Row(
+              children: <Widget>[
+                if (_index > 0) ...<Widget>[
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: GrammarTheme.textPrimary,
+                      minimumSize: const Size(0, 50),
+                    ),
+                    onPressed: _busy ? null : () => setState(() => _index--),
+                    child: const Text('上一题'),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: SizedBox(
+                    height: 50,
+                    child: FilledButton(
+                      style: GrammarTheme.primaryButton,
+                      onPressed: (!answered || _busy) ? null : () => last ? _submit(d) : setState(() => _index++),
+                      child: _busy
+                          ? const SizedBox(width: 18, height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2))
+                          : Text(last ? '交卷' : '下一题'),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -216,6 +256,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
           );
       if (!mounted || widget.levelId != d.levelId) return;
       ref.invalidate(grammarPathProvider);
+      ref.invalidate(grammarReviewProvider);
       ref.invalidate(grammarLevelProvider(d.levelId));
       setState(() => _result = r);
     } catch (e) {
@@ -743,8 +784,16 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
     return out;
   }();
 
-  int? _selStart;
-  int? _selEnd;
+  late int? _selStart = _restoreSpan(0);
+  late int? _selEnd = _restoreSpan(1);
+
+  int? _restoreSpan(int index) {
+    final dynamic answer = widget.answer;
+    if (answer is! Map<String, dynamic>) return null;
+    final dynamic span = answer['span'];
+    return span is List<dynamic> && span.length == 2 && span[index] is int
+        ? span[index] as int : null;
+  }
   late final TextEditingController _c = TextEditingController(
     text: ((widget.answer as Map?)?['replacement'] as String?) ?? '',
   );
@@ -857,12 +906,43 @@ InputDecoration _inputDecoration(String hint) => InputDecoration(
 class _ResultView extends StatelessWidget {
   const _ResultView({
     required this.result,
+    required this.items,
+    required this.responses,
     required this.onRetry,
     this.onNext,
   });
 
   final SubmitResult result;
+  final List<GrammarItem> items;
+  final Map<String, dynamic> responses;
   final VoidCallback onRetry;
+
+  GrammarItem? _item(String id) {
+    for (final GrammarItem item in items) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
+  String _responseText(SubmitFeedback feedback) {
+    final GrammarItem? item = _item(feedback.itemId);
+    final dynamic answer = responses[feedback.itemId];
+    if (answer == null) return '未作答';
+    if (answer is Map) {
+      if (answer.containsKey('replacement')) return '${answer['replacement']}';
+      return answer.values.join(' / ');
+    }
+    String label(dynamic value) {
+      if (item != null) {
+        final List<Map<String, dynamic>> choices = item.type == 'sentence_build' ? item.tokens : item.options;
+        for (final Map<String, dynamic> option in choices) {
+          if (option['id'] == value) return '${option['text']}';
+        }
+      }
+      return '$value';
+    }
+    return answer is List ? answer.map(label).join(' ') : label(answer);
+  }
   final VoidCallback? onNext;
 
   @override
@@ -927,6 +1007,14 @@ class _ResultView extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (_item(f.itemId) case final GrammarItem item) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(item.stem, style: const TextStyle(
+                    color: GrammarTheme.textPrimary, height: 1.4)),
+                ],
+                const SizedBox(height: 6),
+                Text('你的答案：${_responseText(f)}',
+                  style: const TextStyle(color: GrammarTheme.textSecondary, fontSize: 13)),
                 if (!f.correct && f.answer.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text('正确答案：${f.answer}',

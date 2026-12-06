@@ -107,6 +107,28 @@ def test_wrong_answer_goes_to_review_pool(client):
     assert due and due[0]["item_id"] == "ps-01"
 
 
+def test_review_replays_original_level_and_correct_answer_clears_queue(client):
+    client.post(f"{B}/level/L-PS-1/viewed", headers=H)
+    client.post(f"{B}/level/L-PS-2/submit", headers=H, json={"responses": {
+        "ps-01": "A", "ps-02": "B", "ps-03": {"b1": "don't like"},
+    }})
+    svc = router_module._service
+    with svc.store._conn() as conn:
+        conn.execute("UPDATE review_items SET due_on='2000-01-01' WHERE user_id=?", ("u-test",))
+    review = client.get(f"{B}/review", headers=H).json()
+    assert review["count"] == 1
+    row = review["items"][0]
+    assert row["level_id"] == "L-PS-2"
+    assert row["point_title"] and row["level_title"]
+    assert client.get(f"{B}/review", headers={"X-User-Id": "another-user"}).json()["count"] == 0
+    result = client.post(f"{B}/level/{row['level_id']}/submit", headers=H, json={"responses": {
+        "ps-01": "B", "ps-02": "B", "ps-03": {"b1": "don't like"},
+    }})
+    assert result.status_code == 200
+    assert result.json()["passed"]
+    assert client.get(f"{B}/review", headers=H).json()["count"] == 0
+
+
 def test_boss_gate_and_point_mastered(client):
     client.post(f"{B}/level/L-PS-1/viewed", headers=H)
     client.post(f"{B}/level/L-PS-2/submit", headers=H, json={"responses": {

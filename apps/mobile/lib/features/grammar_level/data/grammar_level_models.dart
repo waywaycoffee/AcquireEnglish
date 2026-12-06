@@ -29,14 +29,26 @@ class GrammarPath {
   List<GrammarPointNode> get allPoints =>
       units.expand((GrammarUnit u) => u.points).toList();
 
+  bool get isComplete => allPoints.isNotEmpty && allPoints.every(
+    (GrammarPointNode point) => point.levels.isNotEmpty && point.levels.every(
+      (GrammarLevelNode level) => level.state == 'passed' || level.state == 'mastered'));
+
   GrammarPointNode? get nextPoint {
+    if (nextLevelId != null) {
+      for (final GrammarPointNode point in allPoints) {
+        if (point.levels.any((GrammarLevelNode level) =>
+            level.id == nextLevelId && !level.locked)) {
+          return point;
+        }
+      }
+    }
     for (final GrammarPointNode p in allPoints) {
       if (p.levels.any((GrammarLevelNode l) =>
           l.state == 'available' || l.state == 'in_progress')) {
         return p;
       }
     }
-    return allPoints.isEmpty ? null : allPoints.first;
+    return null;
   }
 }
 

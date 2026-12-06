@@ -75,3 +75,8 @@ final grammarLevelProvider =
     FutureProvider.family<GrammarLevelDetail, String>((Ref ref, String levelId) {
   return ref.watch(grammarLevelApiProvider).fetchLevel(levelId);
 });
+
+/// Review is refreshed after a graded attempt, including retries of passed levels.
+final FutureProvider<List<Map<String, dynamic>>> grammarReviewProvider = FutureProvider<List<Map<String, dynamic>>>((Ref ref) {
+  return ref.watch(grammarLevelApiProvider).fetchReview(limit: 30);
+});
