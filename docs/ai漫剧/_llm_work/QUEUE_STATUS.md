@@ -1,6 +1,6 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-06 17:45
+Updated: 2026-12-06 17:55
 
 ## Current process
 
@@ -16,7 +16,7 @@ Updated: 2026-12-06 17:45
   - 040：percentile=100.0，PASS_HIGH
   - 041：另一实例完成，score=37.56 PASS（其 books/*.md 含泄漏的思考文本，信息记录，未在本轮修复范围）
   - 042：percentile=100.0，PASS_HIGH
-  - 044：硬检查/文学性/组装/verify 全过；judge 第 6 章输出缺标签导致打分失败（按规则未重试），**未出分**，score.json 不完整（缺 ch6）
+  - 044：percentile=99.98，PASS_HIGH（2026-12-06 17:55 后续轮次补打成功，score.json 已完整，weak_dims 无）
 - 本轮经验：一次写完 8 章后，ch6–8 词表里 `first=False` 全为复现形态；任务包池 22 词、每章 19/20 词，
   每词恰好缺席 1–3 章，缺章词（camera 缺 ch7、canada/farmer 缺 ch8、by sea/dollar/helmet 缺 ch6 等）
   绝不能出现在对应章（含裸英文）。judge 失败章按规则跳过不重试，交由后续轮次补打。

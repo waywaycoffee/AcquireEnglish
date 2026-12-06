@@ -1,11 +1,9 @@
 {
   "novel": "044_穿越_无人认领的灯",
-  "scored_at": "2026-12-06T15:52",
+  "scored_at": "2026-12-06T17:19",
   "judge": "deepseek-chat",
   "judge_url": "https://api.deepseek.com",
-  "incomplete_chapters": [
-    6
-  ],
+  "incomplete_chapters": [],
   "per_chapter": [
     {
       "chapter": 1,
@@ -15,7 +13,7 @@
         "character_balance": 4,
         "dialogue_uniqueness": 4,
         "character_consistency": 4,
-        "atmosphere": 5,
+        "atmosphere": 4,
         "context": 4,
         "scene_transition": 4
       }
@@ -40,7 +38,7 @@
         "sensory": 3,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
-        "character_consistency": 4,
+        "character_consistency": 5,
         "atmosphere": 4,
         "context": 4,
         "scene_transition": 4
@@ -54,7 +52,7 @@
         "character_balance": 4,
         "dialogue_uniqueness": 4,
         "character_consistency": 5,
-        "atmosphere": 4,
+        "atmosphere": 5,
         "context": 4,
         "scene_transition": 4
       }
@@ -64,10 +62,23 @@
       "scores": {
         "rhetoric": 4,
         "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 5,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
         "character_balance": 3,
         "dialogue_uniqueness": 4,
-        "character_consistency": 4,
-        "atmosphere": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
         "context": 4,
         "scene_transition": 4
       }
@@ -75,12 +86,12 @@
     {
       "chapter": 7,
       "scores": {
-        "rhetoric": 4,
+        "rhetoric": 5,
         "sensory": 4,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
         "character_consistency": 5,
-        "atmosphere": 4,
+        "atmosphere": 5,
         "context": 4,
         "scene_transition": 4
       }
@@ -92,12 +103,27 @@
         "sensory": 4,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
-        "character_consistency": 5,
-        "atmosphere": 5,
+        "character_consistency": 4,
+        "atmosphere": 4,
         "context": 4,
         "scene_transition": 4
       }
     }
   ],
-  "rewrite_advice": ""
+  "rewrite_advice": "",
+  "dim_avg": {
+    "rhetoric": 4.12,
+    "sensory": 3.88,
+    "character_balance": 3.88,
+    "dialogue_uniqueness": 4.12,
+    "character_consistency": 4.75,
+    "atmosphere": 4.5,
+    "context": 4.0,
+    "scene_transition": 4.0
+  },
+  "normalized_score": 0.9909,
+  "percentile": 99.98,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
 }
