@@ -1,0 +1,18 @@
+{
+  "stem": "061_重生_重来机会",
+  "done": true,
+  "registered_at": "2026-12-07T00:03:23+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "c4f0d0253019bc196379aa591e7545aa7c457900",
+    "2": "b74a4088d35aca4cc0109459e3d9377dd91dbc79",
+    "3": "844081d020a8dbea1e0932e3be33468f66db9882",
+    "4": "8126496e8e7d78f623fb232590ec84657282e01d",
+    "5": "6dcf7659b7194c53ea254ba67f7ef778e3286f1e",
+    "6": "c1b079031473c2d06ab7eb3ff556362dd551aaed",
+    "7": "fa98126c611c982581ab90ef2206e33b33e02cf1",
+    "8": "d436dac304508c61128b7c38d77e5cc17de1bd50"
+  },
+  "percentile": 99.7,
+  "verdict": "PASS_HIGH"
+}
