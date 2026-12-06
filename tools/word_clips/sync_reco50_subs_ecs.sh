@@ -18,22 +18,24 @@ rsync -avz "$ROOT/tools/word_clips/upload_whitelist_oss.py" "$HOST:$REMOTE/tools
 rsync -avz "$WL" "$HOST:$REMOTE/tools/word_clips/whitelists/reco50.json"
 
 echo "==> Sync local softsubs for reco50 only"
+LIST="$(mktemp)"
 python3 - <<PY
 import json
 from pathlib import Path
 wl = json.loads(Path(r"$WL").read_text(encoding="utf-8"))
 cache = Path(r"$CACHE")
-n = 0
+rels = []
 for r in wl:
     d = cache / r["channel"]
     for pat in (f'{r["id"]}.en*.srt', f'{r["id"]}.zh*.srt'):
         for p in sorted(d.glob(pat)):
-            print(p.relative_to(cache).as_posix())
-            n += 1
-print(f"# {n} subtitle files", flush=True)
-PY | grep -v '^#' | while read -r rel; do
-  rsync -avz "$CACHE/$rel" "$HOST:$REMOTE/tools/word_clips/cache/samples/$rel"
-done
+            rels.append(p.relative_to(cache).as_posix())
+Path(r"$LIST").write_text("\\n".join(rels) + ("\\n" if rels else ""), encoding="utf-8")
+print(f"{len(rels)} subtitle files", flush=True)
+PY
+rsync -avz --files-from="$LIST" -e "ssh -o ConnectTimeout=60" \
+  "$CACHE/" "$HOST:$REMOTE/tools/word_clips/cache/samples/"
+rm -f "$LIST"
 
 echo "==> Upload subs to OSS on ECS (skip existing)"
 ssh "$HOST" "cd $REMOTE && python3 tools/word_clips/upload_whitelist_oss.py \
