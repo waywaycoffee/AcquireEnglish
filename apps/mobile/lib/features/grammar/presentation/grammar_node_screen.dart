@@ -11,6 +11,7 @@ import '../data/grammar_club_graph_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
 import 'grammar_drill_screen.dart';
+import 'grammar_example_text.dart';
 
 /// `/grammar/node/:id` — section detail + examples + drill.
 class GrammarNodeScreen extends ConsumerStatefulWidget {
@@ -159,6 +160,17 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                         fontSize: 17,
                       ),
                     ),
+                    if (shown.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '点句中的单词可以查词，并收进单词闪卡的词袋',
+                          style: TextStyle(
+                            color: AppDesignTokens.textSecondary,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 10),
                     if (shown.isEmpty)
                       Text(
@@ -203,8 +215,9 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              Text(
-                                ex.sentenceEn,
+                              GrammarExampleText(
+                                sentenceEn: ex.sentenceEn,
+                                nodeId: node!.id,
                                 style: TextStyle(
                                   color: AppDesignTokens.textPrimary,
                                   fontWeight: FontWeight.w800,

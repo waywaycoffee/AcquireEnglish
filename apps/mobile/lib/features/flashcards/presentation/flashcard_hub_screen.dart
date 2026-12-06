@@ -188,7 +188,7 @@ class _PickTabState extends ConsumerState<_PickTab> {
                 Text('闪卡额度已用完', style: titleStyle),
                 const SizedBox(height: 8),
                 Text(
-                  '免费体验 3 张已用完。继续抽卡：¥0.5/张 · 包月 ¥9/30 张。',
+                  '免费体验 3 张已用完。继续抽卡：¥0.8/张 · 包月 ¥9/30 张。',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     height: 1.45,

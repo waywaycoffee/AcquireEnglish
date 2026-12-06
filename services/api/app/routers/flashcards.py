@@ -120,7 +120,7 @@ def _quota_out(row: UserFlashcardQuota, today: str) -> dict:
         "month_limit": row.month_limit,
         "month_left": max(0, row.month_limit - month_used),
         "pass_expires": row.pass_expires.isoformat() if row.pass_expires else "",
-        "price_per_card": 0.5,
+        "price_per_card": 0.8,
         "price_monthly": 9,
         "daily_limit": _DAILY_SUCCESS_CAP,
     }
@@ -326,7 +326,7 @@ async def create_card(
         if info["month_left"] <= 0:
             raise HTTPException(402, "本月闪卡额度已用完")
     elif info["free_left"] <= 0:
-        raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.5 或包月 ¥9/30 张")
+        raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.8 或包月 ¥9/30 张")
     ordered = sorted(
         rows, key=lambda r: r.created_at or datetime.now(timezone.utc)
     )

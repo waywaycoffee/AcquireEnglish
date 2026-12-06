@@ -215,7 +215,7 @@ class FlashcardQuota {
     this.monthUsed = 0,
     this.monthLimit = 30,
     this.monthLeft = 30,
-    this.pricePerCard = 0.5,
+    this.pricePerCard = 0.8,
     this.priceMonthly = 9,
   });
 
@@ -245,7 +245,7 @@ class FlashcardQuota {
     monthUsed: (json['month_used'] as num?)?.toInt() ?? 0,
     monthLimit: (json['month_limit'] as num?)?.toInt() ?? 30,
     monthLeft: (json['month_left'] as num?)?.toInt() ?? 0,
-    pricePerCard: (json['price_per_card'] as num?)?.toDouble() ?? 0.5,
+    pricePerCard: (json['price_per_card'] as num?)?.toDouble() ?? 0.8,
     priceMonthly: (json['price_monthly'] as num?)?.toDouble() ?? 9,
   );
 }
