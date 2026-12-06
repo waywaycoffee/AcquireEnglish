@@ -143,20 +143,21 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
     if (!_highlightsPrimed) {
       _highlightsPrimed = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_primeDesperateHousewivesHighlights());
+        unawaited(_primeCatalogHighlights());
       });
     }
-    LibraryCourseData? dhHighlights;
-    for (final LibraryCourseData c in ref.watch(libraryCatalogProvider)) {
-      if (c.id == dramaHighlightsCourseId('desperate-housewives')) {
-        dhHighlights = c;
-        break;
+    LibraryCourseData? selectedHighlights;
+    final String? selectedSlug = _selectedCatalogEntryId;
+    if (selectedSlug != null && selectedSlug.isNotEmpty) {
+      for (final LibraryCourseData c in ref.watch(libraryCatalogProvider)) {
+        if (c.id == dramaHighlightsCourseId(selectedSlug)) {
+          selectedHighlights = c;
+          break;
+        }
       }
     }
-    final bool showDhHighlights =
-        _selectedCatalogEntryId == 'desperate-housewives' &&
-            dhHighlights != null &&
-            dhHighlights.episodes.isNotEmpty;
+    final bool showSelectedHighlights = selectedHighlights != null &&
+        selectedHighlights.episodes.isNotEmpty;
 
     int masteredEps = 0;
     int totalEps = 0;
@@ -246,7 +247,7 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
         const SizedBox(height: 16),
         const EpisodeStageLegend(),
         const SizedBox(height: 12),
-        if (showDhHighlights) ...<Widget>[
+        if (showSelectedHighlights) ...<Widget>[
           Text(
             '精选片段',
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -264,7 +265,7 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          ...dhHighlights!.episodes.map((LibraryEpisodeItem ep) {
+          ...selectedHighlights!.episodes.map((LibraryEpisodeItem ep) {
             return Card(
               color: AppDesignTokens.appWhite,
               margin: const EdgeInsets.only(bottom: 8),
@@ -301,7 +302,7 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
           }),
           const SizedBox(height: 12),
         ],
-        if (selected == null && !showDhHighlights)
+        if (selected == null && !showSelectedHighlights)
           Card(
             color: AppDesignTokens.appWhite,
             child: Padding(
@@ -543,18 +544,19 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
     );
   }
 
-  Future<void> _primeDesperateHousewivesHighlights() async {
-    final DramaCatalogEntry? entry =
-        dramaCatalogEntryForSlug('desperate-housewives');
-    if (entry == null || !mounted) {
-      return;
+  Future<void> _primeCatalogHighlights() async {
+    // Pull OSS highlight courses for every curated poster that has clips.
+    for (final DramaCatalogEntry entry in kDramaCatalog) {
+      if (!mounted) {
+        return;
+      }
+      await refreshDramaHighlightsIntoCatalog(
+        ref,
+        seriesSlug: entry.id,
+        seriesTitleZh: entry.titleZh,
+        coverImage: entry.coverUrl,
+      );
     }
-    await refreshDramaHighlightsIntoCatalog(
-      ref,
-      seriesSlug: entry.id,
-      seriesTitleZh: entry.titleZh,
-      coverImage: entry.coverUrl,
-    );
     if (mounted) {
       setState(() {});
     }
@@ -613,24 +615,32 @@ class _DramaHubScreenState extends ConsumerState<DramaHubScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                if (entry.id == 'desperate-housewives')
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(ctx).pop();
-                      setState(() {
-                        _selectedCatalogEntryId = entry.id;
-                        _selectedCourseId = owned?.id;
-                      });
-                    },
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppDesignTokens.primaryBlueDark,
-                      foregroundColor: AppDesignTokens.onAccent,
-                    ),
-                    icon: const Icon(Icons.movie_filter_outlined),
-                    label: const Text('播放精选片段'),
+                FilledButton.icon(
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    setState(() {
+                      _selectedCatalogEntryId = entry.id;
+                      _selectedCourseId = owned?.id;
+                    });
+                    unawaited(
+                      refreshDramaHighlightsIntoCatalog(
+                        ref,
+                        seriesSlug: entry.id,
+                        seriesTitleZh: entry.titleZh,
+                        coverImage: entry.coverUrl,
+                      ).then((_) {
+                        if (mounted) setState(() {});
+                      }),
+                    );
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.primaryBlueDark,
+                    foregroundColor: AppDesignTokens.onAccent,
                   ),
-                if (entry.id == 'desperate-housewives')
-                  const SizedBox(height: 8),
+                  icon: const Icon(Icons.movie_filter_outlined),
+                  label: const Text('播放精选片段'),
+                ),
+                const SizedBox(height: 8),
                 FilledButton.icon(
                   onPressed: () {
                     Navigator.of(ctx).pop();

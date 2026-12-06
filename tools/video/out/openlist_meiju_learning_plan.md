@@ -1,7 +1,7 @@
 # OpenList 网盘美剧 → App「美剧学英语」接入计划
 
 > 日期：2026-12-06  
-> 状态：**可执行方案**（不下载整季进 git/APK；不实现整功能，只定路径与试点）  
+> 状态：**可执行方案** · Pilot **DH + Friends** 已锁窗（见 `ai_teacher_content_ops_playbook.md` §11）  
 > 约束：V1.3 源站播 + OSS softsub；密钥只在 ECS；`unique_media`；口语/可跟读优先；NeonClipping **defer**（见 `tools/video/out/neonclipping_meiju_plan.md`）；并行 CEFR audit **只读不改**
 
 ---

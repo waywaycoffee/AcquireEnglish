@@ -1,9 +1,9 @@
 # AI 伴读老师 · 站外内容运营 Playbook
 
-> 状态：**策略已定调**（2026-12-06）  
+> 状态：**策略已定调**（2026-12-06） · **Pilot: DH + Friends 已开跑**（见 §11）  
 > 相关计划：`tools/video/out/openlist_meiju_learning_plan.md`（网盘原料 / App 剧场）  
 > 相关：全自动操作手册 `docs/ops/cursor_full_auto_playbook.md`（零基础下指令 / 审计 / 多 AI）  
-> 本文只做**可执行运营手册**，不启动下载、不实现新产品功能。
+> 本文只做**可执行运营手册**；整季不进 git/APK；NeonClipping / flashcards 仍为 non-goals。
 
 ---
 
@@ -187,4 +187,92 @@ python3 tools/video/ingest_video.py skill-analyze ...
 
 ## 10. 立刻可做的下一动作
 
-见交付时「5 next actions」；本文件落地后，**先跑 §7 pilot**，再谈自动化选窗与产能扩张。
+见 §11 命令；先跑完 DH 两窗 ingest + Friends 切窗/ softsub，再谈自动化选窗与产能扩张。
+
+---
+
+## 11. Pilot: DH + Friends（2026-12-06）
+
+**决策**：双剧并行试点（绝望主妇 + Friends），复用已有 OpenList → highlights → 剧场链路。
+
+### 11.1 资产盘点
+
+| 项 | 绝望主妇 (`desperate-housewives`) | Friends (`friends`) |
+|---|---|---|
+| `kDramaCatalog` 海报/别名 | ✅ | ✅ |
+| OpenList 基路径 | `/ae-u44-baidu/历史电视剧/7.绝望的主妇1-8/…/S01` | `/ae-u44-baidu/历史电视剧/L-老友记/【中英字幕版】/SE01` |
+| 侧车 EN/ZH softsub | ✅ `.eng.srt` + `.srt` | ❌ mkv 无 softsub 轨（硬字幕观感）；需 WhisperX→DeepSeek |
+| `drama_highlights.json` | **5 窗**（3 已上 OSS + 2 新锁） | **5 窗**（ms provisional） |
+| OSS hl 短片+双语 | 3/5 ready | 0/5 |
+| ingest 脚本 | ✅ 默认 layout | ✅ `--series friends --allow-missing-subs` |
+| 讲解稿 | `tools/video/out/pilot_teacher_scripts/dh_*.md` | `…/friends_*.md` |
+| 公开发布剧 | `published_netdisk_series` 已有（user 44） | 未发全员；先靠 hl 短课 |
+| 兴趣 film 引流 | — | B 站影子跟读等 loose 片已有（非整季） |
+
+### 11.2 已锁学习窗
+
+**DH（SRT 锁毫秒）**
+
+| clip_id | 标题 | 窗 | 语言点 | softsub |
+|---|---|---|---|---|
+| `dh-s01e01-pilot-intro` | Mary Alice 开场旁白 | 16–136s | *quietly polishing the routine* | OSS ✅ |
+| `dh-s01e01-funeral` | 邻里送别 | 165–315s | *Why not quit your job?* | OSS ✅ |
+| `dh-s01e03-dinner-party` | Algebra 与晚宴 | 435–585s | *hang out with my best gal* | OSS ✅ |
+| `dh-s01e02-invite-edie` | 邀 Edie 吃饭 | 21:30–23:30 | *The more the merrier* | needs_ingest |
+| `dh-s01e04-huber-pie` | Huber 送派 | 12:27–14:21 | *Do I need a motive…?* | needs_ingest |
+
+**Friends（ms provisional，WhisperX 后微调）**
+
+| clip_id | 标题 | 约窗 | 语言点 | softsub |
+|---|---|---|---|---|
+| `friends-s01e01-central-perk` | Central Perk 开场 | 55–175s | *There's nothing to tell!* | needs_whisperx |
+| `friends-s01e01-rachel-arrives` | 婚纱闯店 | 200–320s | *Can I get a…?* | needs_whisperx |
+| `friends-s01e01-real-world` | real world | 340–460s | *Welcome to the real world…* | needs_whisperx |
+| `friends-s01e01-cut-for-me` | 合租提议 | 520–640s | *Why don't you stay…?* | needs_whisperx |
+| `friends-s01e01-be-married` | Ross 愿望 | 700–820s | *I just want to be married again* | needs_whisperx |
+
+### 11.3 下一命令（ECS）
+
+```bash
+# 0) 部署最新 drama_highlights.json + ingest 脚本到 ECS 后：
+
+cd /opt/acquireenglish/services/api
+
+# 1) DH：切两扇新窗（侧车字幕齐全）
+PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
+  --series desperate-housewives --skip-existing
+
+# 2) Friends：只切视频上 OSS（允许无侧车）
+PYTHONPATH=. .venv/bin/python scripts/ingest_drama_highlight_clips.py \
+  --series friends --skip-existing --allow-missing-subs
+
+# 3) Friends softsub：本机 5060 Ti WhisperX 对 hl mp4 → en.srt
+#    再 ECS DeepSeek 译 ZH（密钥仅 ECS）→ attach / put 到
+#    course/friends/hl/{clip_id}/en.srt|zh.srt
+#    （勿把整季灌 OSS）
+
+# 4) 冒烟 API
+curl -s 'https://acquireenglish.curlhairai.com/api/drama/highlights?series=desperate-housewives' | jq '.clips|length'
+curl -s 'https://acquireenglish.curlhairai.com/api/drama/highlights?series=friends' | jq '.clips|length'
+```
+
+### 11.4 App 深链 / 伴学冒烟
+
+1. 打开 `/drama`（或 Library → `tab=drama`）  
+2. 点海报「绝望主妇」或「老友记」→「播放精选片段」  
+3. 进 hl 课 → 播放器 **跟读**（需 EN softsub）或浮球 **随时问伴读**  
+4. 站外简介写清：**App → 剧场 → {剧名} → {窗标题}**
+
+### 11.5 B 站发片 blockers
+
+| # | Blocker | 解法 |
+|---|---|---|
+| 1 | DH 新 2 窗 / Friends 5 窗尚未 ingest 上 OSS | 跑 §11.3 |
+| 2 | Friends 无 softsub → 跟读与口播对齐难 | WhisperX→DeepSeek；再微调 ms |
+| 3 | 讲解稿需 Human 改 1 遍 | `pilot_teacher_scripts/` |
+| 4 | 成片（引用+讲解+片尾 CTA）未剪 | 本地剪辑盘，不进 APK |
+| 5 | Friends 窗 ms 为 provisional | softsub 后目视锁话轮 |
+| 6 | ECS API 需拉到含 v2 manifest 的代码 | deploy / git pull |
+| 7 | 版权门：简介须标「教学讲解/短引用」，勿承诺全集 | §6.1 |
+
+**明确不做**：NeonClipping 主剪、整季上 OSS/git/APK、flashcards 主线。
