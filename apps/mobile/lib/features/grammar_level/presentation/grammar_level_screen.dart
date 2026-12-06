@@ -714,7 +714,7 @@ class _TransformBodyState extends State<_TransformBody> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _box((widget.item.payload['source'] as String?) ?? ''),
+        _enBox((widget.item.payload['source'] as String?) ?? '', widget.item.id),
         const SizedBox(height: 10),
         Text((widget.item.payload['instruction'] as String?) ?? '',
             style: const TextStyle(color: GrammarTheme.lime, fontSize: 13)),
@@ -887,6 +887,19 @@ BoxDecoration _cardDecoration() => BoxDecoration(
       color: GrammarTheme.card,
       borderRadius: BorderRadius.circular(12),
       border: Border.all(color: GrammarTheme.border),
+    );
+
+/// 英文原句：逐词可点，点词即查词并可收进闪卡词袋。
+Widget _enBox(String text, String refId) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(),
+      child: GrammarExampleText(
+        sentenceEn: text,
+        nodeId: refId,
+        style: const TextStyle(
+            color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5),
+      ),
     );
 
 Widget _box(String text) => Container(
