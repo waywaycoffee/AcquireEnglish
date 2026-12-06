@@ -2,6 +2,7 @@
 
 > 状态：**策略已定调**（2026-12-06）  
 > 相关计划：`tools/video/out/openlist_meiju_learning_plan.md`（网盘原料 / App 剧场）  
+> 相关：全自动操作手册 `docs/ops/cursor_full_auto_playbook.md`（零基础下指令 / 审计 / 多 AI）  
 > 本文只做**可执行运营手册**，不启动下载、不实现新产品功能。
 
 ---
