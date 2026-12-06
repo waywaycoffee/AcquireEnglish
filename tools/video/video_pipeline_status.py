@@ -107,6 +107,10 @@ def main() -> int:
     loose_en_by_level = Counter(
         x.get("level") or "unknown" for x in loose_items if english_ready(x)
     )
+    # 中英双轨：推荐位要能同时挂中英字幕，缺中字只做提示不算违规（机翻可补）。
+    loose_en_missing_zh = [
+        x for x in loose_items if english_ready(x) and not str(x.get("subtitle_zh_rel") or "").strip()
+    ]
     by_skill = Counter(x.get("skill_tag") or "unknown" for x in ready)
     by_series = Counter(x.get("series_id") for x in series_items)
     by_package = Counter(x.get("package_id") for x in items if x.get("package_id"))
@@ -213,6 +217,7 @@ def main() -> int:
             "levels": rail_levels,
             "series": rail_series,
             "pure_english_ready": len(pure_en),
+            "loose_en_missing_zh": len(loose_en_missing_zh),
             "duplicate_media": len(dup_media),
         },
         "skills": dict(by_skill),
@@ -241,7 +246,10 @@ def main() -> int:
         rb = report["rail_balance"]
         print("推荐配比（分层）:", {k: f"{v['count']}/{v['floor']} {v['status']}" for k, v in rb["levels"].items()})
         print("推荐配比（系列）:", f"{rb['series']['series_with_episodes']}/{rb['series']['floor']} {rb['series']['status']}")
-        print(f"纯英可播: {rb['pure_english_ready']} 条 | 重复媒体: {rb['duplicate_media']} 段")
+        print(
+            f"纯英可播: {rb['pure_english_ready']} 条 | 重复媒体: {rb['duplicate_media']} 段"
+            f" | 纯英缺中字: {rb['loose_en_missing_zh']} 条"
+        )
         print("能力分布:", report["skills"])
         if report["series"]:
             print("系列:", report["series"])
