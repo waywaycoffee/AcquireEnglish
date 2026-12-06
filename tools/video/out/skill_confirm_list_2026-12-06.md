@@ -1,0 +1,292 @@
+# Skill 入库确认清单 · 2026-12-06
+
+> 顺序：分析 → **确认本清单** → 再补字幕。本文件不含 OSS 上传。
+
+- analyzed: **129**
+- transcript-backed: **22**（其余因缺英文字幕进 review）
+- keep: **15**
+- review: **111**
+- drop: **3**
+- level changes: **0**
+- skill/tag changes: **0**
+
+## 请确认
+
+1. **KEEP**：同意写入正式兴趣供给（级别/标签已按字幕判别）。
+2. **REVIEW**：缺字幕或低置信——确认后可在本机补软字幕/ASR，再重跑 analyze。
+3. **DROP**：非英语证据充分，建议移出兴趣散片。
+4. 回复「确认 keep / 调整…」后，再跑 `attach-subs --push-oss`（本轮不做）。
+
+## KEEP (15)
+
+- `BV1S34y147kS` · A1/oral_scene · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A1
+  - id: `loose-bili-daily_life-BV1S34y147kS` · Daily English · everyday routine vlog · 日常生活·A1·小学·入门合集｜The 
+- `BV1154y1j7Nk` · B1/listening_explain · [tech,travel] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-tech-BV1154y1j7Nk` · 【Ted-ED双语】How does ultrasound work?
+- `BV12L4y1B7D2` · A1/listening_explain · [campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-campus-BV12L4y1B7D2` · Sounds American 美式音标教程（双语字幕）
+- `BV1fV4y1p7Ex` · A1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-campus-BV1fV4y1p7Ex` · 一个视频掌握48个地道音标·对着镜子大声练
+- `BV1CS4y1v7sQ` · B2/oral_scene · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=B2
+  - id: `loose-bili-daily_life-BV1CS4y1v7sQ` · Daily English · everyday routine vlog · 日常生活·B2·高中·话题合集｜英语核心
+- `BV1J5Wj63Esq` · B2/listening_explain · [daily_life,news] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
+  - id: `loose-bili-daily_life-BV1J5Wj63Esq` · Daily English · everyday routine vlog · 日常生活·A2·初中·话题合集｜BBC 
+- `BV1phynYEEBx` · A1/listening_explain · [film,campus] · conf=0.90 · confidence=0.9 latin=0.859 level=A1
+  - id: `loose-bili-film-BV1phynYEEBx` · Movie clip English · film drama series · 影视·零基础·小学·入门合集｜老友记影
+- `BV1KW6SBHEUj` · B2/listening_explain · [daily_life,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
+  - id: `loose-bili-daily_life-BV1KW6SBHEUj` · Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy
+- `BV1MN4dewEQZ` · A2/listening_explain · [travel,workplace,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bili-daily_life-BV1MN4dewEQZ` · Daily English · everyday routine vlog · 日常生活·零基础·小学·跟读合集｜You
+- `BV14fgh68Ede` · A2/shadowing · [gaming,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-gaming-BV14fgh68Ede` · MC英语|初级慢|Kenzo|Minecraft Hardcore #12 - Quest for the Anvil
+- `BV1gm411r7yz` · C1/listening_explain · [film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-campus-BV1gm411r7yz` · 【Pronunciation with Emma】英语发音语调讲解
+- `BV15N411d7UT` · A1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bili-campus-BV15N411d7UT` · Campus life English · university student life · 校园·A1·初中·跟读合
+- `BV1Aw4m1k7qU` · A1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=0.999 level=A1
+  - id: `loose-bili-campus-BV1Aw4m1k7qU` · Campus life English · university student life · 校园·A2·小学·入门合
+- `BV1ui4y1x7CT` · A2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bili-campus-BV1ui4y1x7CT` · Campus life English · university student life · 校园·B1·高中·话题合
+- `BV1veh36BEzo` · A1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-gaming-BV1veh36BEzo` · Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm
+
+## REVIEW (111)
+
+- `BV15V411y7YP` · A1/oral_scene · [campus] · conf=0.20 · 置信度 0.2 < 0.7
+  - id: `loose-bili-campus-BV15V411y7YP` · Campus life English · university student life · 校园·零基础·小学·跟读
+- `BV1KgCAzLEWy` · A2/oral_scene · [gaming] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-gaming-BV1KgCAzLEWy` · 在Roblox努力講英語的Ado | Ado trying her best to speak English in R
+- `BV195fwY7EEQ` · B2/oral_scene · [travel,news] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-travel-BV195fwY7EEQ` · 情景英语口语：机场退税 Airport Tax Refund
+- `BV1R7411z7MC` · B1/listening_explain · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-workplace-BV1R7411z7MC` · 商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了
+- `BV1BwGKzbEF1` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-gaming-BV1BwGKzbEF1` · Minecraft gameplay English · gaming walkthrough · 游戏·零基础·小学·
+- `BV127411n7nj` · A1/oral_scene · [campus] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-campus-BV127411n7nj` · 【中英双语字幕】BBC官方音标教程
+- `BV158411B7QE` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV158411B7QE` · Gaming English · AAA/Genshin · 玩游戏学英语|原神英语第一期，风的序幕
+- `BV1vA411C7mw` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1vA411C7mw` · 玩MC学单词 药水效果篇
+- `BV1KQTK67Ev6` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1KQTK67Ev6` · Gaming English · AAA/Genshin · 【跟原神学英语】超越pv-「骤雪】
+- `BV1G14y157cx` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1G14y157cx` · Gaming English · AAA/Genshin · 【跟原神学英语】过场动画 - 【折枝落梦】- 双语字幕
+- `BV1ZqCTzGESi` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1ZqCTzGESi` · Gaming English · AAA/Genshin · 【跟原神学英语】7.3版本PV：「她所眷爱的世界」- 双语
+- `BV1HhCTz7Eu7` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1HhCTz7Eu7` · Gaming English · AAA/Genshin · 【跟原神学英语-米提亚】角色pv、角色预告-双语字幕
+- `BV1TUTK6JEss` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1TUTK6JEss` · Gaming English · AAA/Genshin · 【跟原神学英语-洛恩】角色pv、角色预告-双语字幕
+- `BV1DR4y1L7gH` · B2/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1DR4y1L7gH` · 商务英语：会展 Business English_Exhibitions
+- `BV1c94y1t7Ks` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1c94y1t7Ks` · Gaming English · AAA/Genshin · 《博德之门3》施法时在喊什么？法术吟唱大解析 英语语言学解
+- `BV1fJk4zaEuB` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1fJk4zaEuB` · Gaming English · AAA/Genshin · GTAV｜《难兄难弟》剧情双语
+- `BV12QKNeNEXb` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV12QKNeNEXb` · Minecraft我的世界教育版：孩子在游戏中顺带学英语
+- `BV1KcT16REHk` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1KcT16REHk` · MC英语|初级慢|Kenzo|Minecraft Hardcore #1 My First Night
+- `BV1ihgm6XEKC` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1ihgm6XEKC` · MC英语|初级慢|Kenzo|Minecraft Hardcore #10 - Happy Ghast
+- `BV1Pjb96AE2F` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Pjb96AE2F` · MC英语|初级慢|Kenzo|Minecraft Hardcore #15 - Diamond Armor
+- `BV1Sx411C74o` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Sx411C74o` · Minecraft双语教学1 | 活过第一晚！
+- `BV13t18zvEnY` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV13t18zvEnY` · [PewDiePie双语字幕]慢慢老去的Edgar
+- `BV1id4y1d7ni` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1id4y1d7ni` · Gaming English · AAA/Genshin · 【跟原神学英语-提纳里】角色pv，角色演示，拾枝杂谈-双语
+- `BV1N5b96eE5Y` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1N5b96eE5Y` · MC英语|初级慢|Kenzo|Minecraft Hardcore #14 - Enchanting Weapons
+- `BV1GRbD6zEv4` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1GRbD6zEv4` · MC英语 初级慢 Kenzo Minecraft Hardcore XP Farm #13
+- `BV11Gk6zyENB` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV11Gk6zyENB` · Learn English with Minecraft Hardcore #14 - Enchanting Weapo
+- `BV1Eg411B7k5` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Eg411B7k5` · Gaming English · AAA/Genshin · [玩原神学英语1] 甘雨普通攻击
+- `BV1Poxv6GEY7` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Poxv6GEY7` · Gaming English · AAA/Genshin · 英语渣大闹全英文博德之门 3｜一下午只学会了括约肌的英文？
+- `BV1LB4y1A7do` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1LB4y1A7do` · Gaming English · AAA/Genshin · 【跟原神学英语-钟离篇】素材：角色pv，拾取杂谈中英字幕，
+- `BV1db1VzfEuz` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1db1VzfEuz` · Intermediate English - Minecraft #1
+- `BV1mN4y1B7qY` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1mN4y1B7qY` · Gaming English · AAA/Genshin · 01 序章【赛博朋克2077】英语英字 | 沉浸式学习英语
+- `BV1NM411g7kc` · A2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1NM411g7kc` · Gaming English · Resident Evil 4 · 【4K学习版】Leo《生化危机4 重制版》玩游戏学
+- `BV1LvLx6uEUf` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1LvLx6uEUf` · Learn English with Minecraft Hardcore #15 - Diamond Armor
+- `BV1Cq4y1Y7Cw` · A1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1Cq4y1Y7Cw` · Oxford Business English - English for Telephoning Audio
+- `BV1EiEj6tEQa` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1EiEj6tEQa` · Learn English with Minecraft Hardcore #19 - Desert / Nether
+- `BV1Dh4y1D7BR` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Dh4y1D7BR` · Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语
+- `BV1DMnS6kEVP` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1DMnS6kEVP` · Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字
+- `BV195k8zYERK` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV195k8zYERK` · Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻
+- `BV14KY2zrE9d` · B2/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-daily_life-BV14KY2zrE9d` · 🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文
+- `BV1K741117o7` · B2/oral_scene · [campus] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-campus-BV1K741117o7` · Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育
+- `BV1WNgVzXEsA` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1WNgVzXEsA` · 《我的世界》英语课 #14：修建铁轨（地道慢速英语）
+- `BV1rY4y1372B` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1rY4y1372B` · Gaming English · AAA/Genshin · 4K 21:9 收藏级 | 荒野大镖客2 但是双语电影版 
+- `BV11J8X6NEag` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV11J8X6NEag` · Live #9|MC英语|Kenzo|Minecraft Hardcore|EXPLORING the Nether F
+- `BV1ynbv62EXb` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1ynbv62EXb` · Live #1|MC英语|Kenzo|Minecraft Hardcore
+- `BV1iU1AzKEHu` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1iU1AzKEHu` · 【双语/AI翻译/Oliver】 This is going to be good | 荒野大镖客2：救赎1
+- `BV18z4y1L7bC` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV18z4y1L7bC` · Gaming English · Resident Evil 4 · 【4K60帧】《生化危机4重制版》DLC逆命殊途 
+- `BV1BX4y1R7E1` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1BX4y1R7E1` · Gaming English · Resident Evil 4 · 《生化危机4 重制版》剧情动画完整合辑 - 英配中
+- `BV1Zx8EzGE4W` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Zx8EzGE4W` · 《我的世界》英语课 #26：下界生存（中英字幕，地道慢速英语）
+- `BV19A1hz6EY4` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV19A1hz6EY4` · Intermediate English Listening - Minecraft LIVE (Part 22)
+- `BV1Sg8ezBEK7` · B1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Sg8ezBEK7` · 《我的世界》英语课 #24：农场烘焙（中英字幕，地道慢速英语）
+- `BV1BjpweJEHc` · C1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1BjpweJEHc` · 【连读】【英语跟读】Connected Speech|Reductions|fast English speech
+- `BV12a1zzXEhr` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV12a1zzXEhr` · 【双语/AI翻译/Oliver】 This is unreal | 荒野大镖客2：救赎2
+- `BV1Et411p7iw` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Et411p7iw` · Zelda Breath of the Wild - All Cutscenes The Movie (全英文)
+- `BV1Q4411j7Qk` · B2/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Q4411j7Qk` · Gaming English · AAA/Genshin · 【中英双字】《战神》纪录片「God of War: Rai
+- `BV1bZ1YzrEv3` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1bZ1YzrEv3` · Intermediate English Listening - Minecraft LIVE (Part 18)
+- `BV15R4y1a7VV` · C1/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-daily_life-BV15R4y1a7VV` · 【Lucy Max】 Basic English Conversation Practice for Kids（80 L
+- `BV1B4kYBwE24` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1B4kYBwE24` · Gaming English · AAA/Genshin · 【玩游戏学英语】荒野大镖客2
+- `BV1VL411R7RZ` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1VL411R7RZ` · Gaming English · Resident Evil 4 · 【完结】《生化危机4重制版》4K无解说观影向流程（
+- `BV1Se4y1Y7r5` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1Se4y1Y7r5` · Gaming English · AAA/Genshin · 4K HDR《最后生还者 第一部》电影剪辑版丨全剧情 游戏
+- `BV1mM4y1B7PC` · C1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1mM4y1B7PC` · Gaming English · Resident Evil 4 · 【4K英文】生化危机4：重制版 全流程实况
+- `BV13j411X7Ai` · C1/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-daily_life-BV13j411X7Ai` · 【EnglishPod】英语口语听力阅读学习视频（365期全对话文本持续更新）【上】
+- `BV12J411y758` · B1/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-daily_life-BV12J411y758` · 听力干货200集全 轻松学英语 Effortless English
+- `BV1qq4y177X7` · C1/oral_scene · [campus] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-campus-BV1qq4y177X7` · Campus life English · university student life · 校园·C1·大学·挑战合
+- `BV1Q44G64ELN` · A0/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-daily_life-BV1Q44G64ELN` · Daily English · everyday routine vlog · 日常生活·零基础·小学·精听合集｜SSS
+- `BV1Wb1Wz6EZA` · A0/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-daily_life-BV1Wb1Wz6EZA` · Daily English · everyday routine vlog · 日常生活·零基础·小学·挑战合集｜挖掘机
+- `BV1bS4y1w7J2` · A2/oral_scene · [daily_life] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-daily_life-BV1bS4y1w7J2` · Daily English · everyday routine vlog · 日常生活·A2·初中·入门合集｜Coll
+- `BV1Gf4y1y7wc` · B1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-tech-BV1Gf4y1y7wc` · Tech review English · science news gadget · 科技·B1·初中·入门合集｜TE
+- `BV1RAxrzQEuA` · A0/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-tech-BV1RAxrzQEuA` · Tech review English · science news gadget · 科技·零基础·小学·入门合集｜S
+- `BV1xZxzzTEuD` · A1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-tech-BV1xZxzzTEuD` · Tech review English · science news gadget · 科技·A1·小学·精听合集｜Sc
+- `BV1zt4y1z72D` · A2/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-tech-BV1zt4y1z72D` · Tech review English · science news gadget · 科技·A2·初中·入门合集｜TE
+- `BV1H54y1D7Yi` · A1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-travel-BV1H54y1D7Yi` · Travel English · airport hotel sightseeing · 旅行·A1·小学·入门合集｜B
+- `BV1nd1pzAErH` · A0/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bili-workplace-BV1nd1pzAErH` · Business English · workplace meeting interview · 职场·零基础·高中·精
+- `BV1AdWu6FEpz` · A0/oral_scene · [campus] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-campus-BV1AdWu6FEpz` · SSS Alphabet Song
+- `BV1FA1Nz1EJG` · C1/oral_scene · [campus] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-campus-BV1FA1Nz1EJG` · David&#x27;s Greek Alphabet Song
+- `BV17T4y1X79t` · C1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV17T4y1X79t` · 【老友记中级跟读】Shadowing English Firends#1 - Word  testing English
+- `BV1CmnnzYEpt` · A2/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1CmnnzYEpt` · 【看美剧学英语】老友记第1季全24集 词汇量暴涨6000 双语剧本+学习笔记+视频+音频全套资料
+- `BV1LQCwztELa` · B2/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1LQCwztELa` · 看《老友记S05》学英语：轻松掌握地道口语
+- `BV1Qz4y1Q7oN` · A0/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1Qz4y1Q7oN` · Friends Song
+- `BV1SjG16GEyV` · A1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1SjG16GEyV` · 【Chill English】谈论过度思考 | 深度英语对话与影子跟读练习 | B1–C1
+- `BV1Yx1rziEAn` · A1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1Yx1rziEAn` · 《老友记》Friends 全10季236集 纯英文字幕学英语｜生活口语全覆盖 含原声MP3＋纯英文台词本
+- `BV1f8411Z7TK` · C1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1f8411Z7TK` · Friends 老友记 学英语 073
+- `BV1ojT16CEii` · B2/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1ojT16CEii` · 老友记 英语全英文纯英文字幕版 超清
+- `BV1q3vCBqESK` · B1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1q3vCBqESK` · 美剧精讲系列课程｜老友记第一季｜高频口语 × 真实语境
+- `BV1rYTxz3EFV` · B1/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1rYTxz3EFV` · 【BBC 简单英语】12.谈论电影 Talking about films
+- `BV1xcAazXEAu` · A2/oral_scene · [film] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-film-BV1xcAazXEAu` · 跟温柔小姐姐练习影子跟读|Shadow Me_ _ Episode 4 _ English with Ferrol(72
+- `BV1144y1U71f` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1144y1U71f` · [双语|MrFudgeMonkeyz] MrFudgeMonkeyz plays Minecraft
+- `BV18JkXBBELV` · A0/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV18JkXBBELV` · 【双语字幕】Learn English with Minecraft Hardcore（中英字幕，地道慢速英语）
+- `BV1EJyjz6EXe` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1EJyjz6EXe` · Learn English with Minecraft #16 - CHERRY GROVE!!
+- `BV1dzJC6PE15` · A1/oral_scene · [gaming] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-gaming-BV1dzJC6PE15` · 看油管《我的世界minecraft》慢速解说视频学英语啦！Learn English with Minecraft Ha
+- `BV1Cs41117Z2` · A1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1Cs41117Z2` · 【CrashCourse碰撞课程】分权与制衡 - 政府与政治 @柚子木字幕组
+- `BV1D7gZ6GErM` · B1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1D7gZ6GErM` · TED-Ed 精选百集
+- `BV1Dk4y137oK` · B2/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1Dk4y137oK` · 【TED-Ed】地球的 24 小时——在一张画面中
+- `BV1ms411a7LH` · C1/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1ms411a7LH` · 【TED-ed】学外语的好处【6小时字幕组】
+- `BV1yP4y1D7wM` · A0/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1yP4y1D7wM` · 【TED-ED】【人工智能如何改变全世界？】【中英双语自翻译熟肉】【2022-12-07】
+- `BV1zt4y1Z75v` · B2/oral_scene · [tech] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-tech-BV1zt4y1Z75v` · 【TED-Ed】演奏乐器是如何让大脑获益的？|How playing an instrument benefits yo
+- `BV17PgG6sE61` · B1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV17PgG6sE61` · hotel tales全解锁教程
+- `BV18c411g7hw` · B2/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV18c411g7hw` · 实用高频商务情景对话 机场接待客户 （中英双语）| Airport reception of customer
+- `BV19Ut2zVEYR` · C1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV19Ut2zVEYR` · 旅遊英語開口說，形成英語腦：馬來西亞吉隆坡篇，美小5級水平 (Travel English for Kuala Lump
+- `BV1Fc411K7VC` · A1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1Fc411K7VC` · At the Hotel Conversation - Making Complaint | English Speak
+- `BV1HTkezRENv` · B1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1HTkezRENv` · 恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程
+- `BV1eT4y1u7UK` · C1/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1eT4y1u7UK` · 旅行英语实用懒人包TRAVEL ENGLISH#Episode 01#Asking for Directions迷路了如
+- `BV1h8411V7Qy` · A2/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1h8411V7Qy` · 角色扮演英語會話 _ 酒店訂房英文 _ Make a Hotel Reservation _ Book a Room _
+- `BV1htARzYE82` · A0/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1htARzYE82` · Let&#x27;s Learn English at the Airport! ✈️👨‍✈️🛩️
+- `BV1po4y1J7Kq` · B2/oral_scene · [travel] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-travel-BV1po4y1J7Kq` · 实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Di
+- `BV1354y117fp` · C1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1354y117fp` · Azrael 职场商务英语之 商务用餐  business dinner ！
+- `BV14C4y1d7fg` · B1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV14C4y1d7fg` · 英语话题：询问工作 Jobs &amp; Occupations  Learn Professions in Engli
+- `BV16H4y1V7W5` · A1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV16H4y1V7W5` · 全网首发 | 剑桥商务英语精讲课01
+- `BV1CoHQ6rEMC` · A2/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1CoHQ6rEMC` · 【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）
+- `BV1gMLnzYE8a` · A2/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1gMLnzYE8a` · 【英语字幕】商务英语学习播客 Confident Business English 英语外教课程 职场英语提升 英语听力
+- `BV1ixAfzJE5J` · C1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1ixAfzJE5J` · 工作英语| 办公室英语 | Work English | Office English
+- `BV1nL4y1T7pb` · B1/oral_scene · [workplace] · conf=- · 无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）
+  - id: `loose-bilibili-workplace-BV1nL4y1T7pb` · 剑桥商务英语（BEC）高级课程（68课全）
+
+## DROP (3)
+
+- `BV11R4y1X7Bp` · A1/oral_scene · [daily_life] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.68)
+  - id: `loose-bili-daily_life-BV11R4y1X7Bp` · Daily English · everyday routine vlog · 日常生活·A1·高中·挑战合集｜朗文国际
+- `BV1K3hPznEyx` · A0/oral_scene · [travel] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.00)
+  - id: `loose-bili-travel-BV1K3hPznEyx` · Travel English · airport hotel sightseeing · 旅行·零基础·小学·精听合集｜
+- `BV14o4y1R7B2` · B2/oral_scene · [workplace] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.25)
+  - id: `loose-bilibili-workplace-BV14o4y1R7B2` · 【全集】超实用听力口语方法课
+
+## 重跑
+
+```bash
+python3 tools/video/run_skill_ingest.py --prefer-short --limit 80 --write-catalog
+python3 tools/video/ingest_video.py skill-analyze --prefer-short --limit 80
+```

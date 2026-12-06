@@ -1,0 +1,671 @@
+{
+  "updated_at": "2026-12-06T07:16:52.430257+00:00",
+  "items": [
+    {
+      "id": "loose-bili-campus-BV15V411y7YP",
+      "external_id": "BV15V411y7YP",
+      "reason": "置信度 0.2 < 0.7",
+      "confidence": 0.2
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KgCAzLEWy",
+      "external_id": "BV1KgCAzLEWy",
+      "reason": "置信度 0.55 < 0.7",
+      "confidence": 0.55
+    },
+    {
+      "id": "loose-bilibili-travel-BV195fwY7EEQ",
+      "external_id": "BV195fwY7EEQ",
+      "reason": "置信度 0.55 < 0.7",
+      "confidence": 0.55
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1R7411z7MC",
+      "external_id": "BV1R7411z7MC",
+      "reason": "置信度 0.55 < 0.7",
+      "confidence": 0.55
+    },
+    {
+      "id": "loose-bili-gaming-BV1BwGKzbEF1",
+      "external_id": "BV1BwGKzbEF1",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-campus-BV127411n7nj",
+      "external_id": "BV127411n7nj",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV158411B7QE",
+      "external_id": "BV158411B7QE",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1vA411C7mw",
+      "external_id": "BV1vA411C7mw",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KQTK67Ev6",
+      "external_id": "BV1KQTK67Ev6",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1G14y157cx",
+      "external_id": "BV1G14y157cx",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ZqCTzGESi",
+      "external_id": "BV1ZqCTzGESi",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1HhCTz7Eu7",
+      "external_id": "BV1HhCTz7Eu7",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1TUTK6JEss",
+      "external_id": "BV1TUTK6JEss",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1DR4y1L7gH",
+      "external_id": "BV1DR4y1L7gH",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1c94y1t7Ks",
+      "external_id": "BV1c94y1t7Ks",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1fJk4zaEuB",
+      "external_id": "BV1fJk4zaEuB",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV12QKNeNEXb",
+      "external_id": "BV12QKNeNEXb",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KcT16REHk",
+      "external_id": "BV1KcT16REHk",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ihgm6XEKC",
+      "external_id": "BV1ihgm6XEKC",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Pjb96AE2F",
+      "external_id": "BV1Pjb96AE2F",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Sx411C74o",
+      "external_id": "BV1Sx411C74o",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV13t18zvEnY",
+      "external_id": "BV13t18zvEnY",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1id4y1d7ni",
+      "external_id": "BV1id4y1d7ni",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1N5b96eE5Y",
+      "external_id": "BV1N5b96eE5Y",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1GRbD6zEv4",
+      "external_id": "BV1GRbD6zEv4",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV11Gk6zyENB",
+      "external_id": "BV11Gk6zyENB",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Eg411B7k5",
+      "external_id": "BV1Eg411B7k5",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Poxv6GEY7",
+      "external_id": "BV1Poxv6GEY7",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1LB4y1A7do",
+      "external_id": "BV1LB4y1A7do",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1db1VzfEuz",
+      "external_id": "BV1db1VzfEuz",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mN4y1B7qY",
+      "external_id": "BV1mN4y1B7qY",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1NM411g7kc",
+      "external_id": "BV1NM411g7kc",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1LvLx6uEUf",
+      "external_id": "BV1LvLx6uEUf",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1Cq4y1Y7Cw",
+      "external_id": "BV1Cq4y1Y7Cw",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1EiEj6tEQa",
+      "external_id": "BV1EiEj6tEQa",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Dh4y1D7BR",
+      "external_id": "BV1Dh4y1D7BR",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1DMnS6kEVP",
+      "external_id": "BV1DMnS6kEVP",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV195k8zYERK",
+      "external_id": "BV195k8zYERK",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV14KY2zrE9d",
+      "external_id": "BV14KY2zrE9d",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-campus-BV1K741117o7",
+      "external_id": "BV1K741117o7",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1WNgVzXEsA",
+      "external_id": "BV1WNgVzXEsA",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1rY4y1372B",
+      "external_id": "BV1rY4y1372B",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV11J8X6NEag",
+      "external_id": "BV11J8X6NEag",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ynbv62EXb",
+      "external_id": "BV1ynbv62EXb",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1iU1AzKEHu",
+      "external_id": "BV1iU1AzKEHu",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18z4y1L7bC",
+      "external_id": "BV18z4y1L7bC",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1BX4y1R7E1",
+      "external_id": "BV1BX4y1R7E1",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Zx8EzGE4W",
+      "external_id": "BV1Zx8EzGE4W",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV19A1hz6EY4",
+      "external_id": "BV19A1hz6EY4",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Sg8ezBEK7",
+      "external_id": "BV1Sg8ezBEK7",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1BjpweJEHc",
+      "external_id": "BV1BjpweJEHc",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV12a1zzXEhr",
+      "external_id": "BV12a1zzXEhr",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Et411p7iw",
+      "external_id": "BV1Et411p7iw",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Q4411j7Qk",
+      "external_id": "BV1Q4411j7Qk",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1bZ1YzrEv3",
+      "external_id": "BV1bZ1YzrEv3",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV15R4y1a7VV",
+      "external_id": "BV15R4y1a7VV",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1B4kYBwE24",
+      "external_id": "BV1B4kYBwE24",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1VL411R7RZ",
+      "external_id": "BV1VL411R7RZ",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Se4y1Y7r5",
+      "external_id": "BV1Se4y1Y7r5",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mM4y1B7PC",
+      "external_id": "BV1mM4y1B7PC",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV13j411X7Ai",
+      "external_id": "BV13j411X7Ai",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV12J411y758",
+      "external_id": "BV12J411y758",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-campus-BV1qq4y177X7",
+      "external_id": "BV1qq4y177X7",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-daily_life-BV1Q44G64ELN",
+      "external_id": "BV1Q44G64ELN",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-daily_life-BV1Wb1Wz6EZA",
+      "external_id": "BV1Wb1Wz6EZA",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-daily_life-BV1bS4y1w7J2",
+      "external_id": "BV1bS4y1w7J2",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-tech-BV1Gf4y1y7wc",
+      "external_id": "BV1Gf4y1y7wc",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-tech-BV1RAxrzQEuA",
+      "external_id": "BV1RAxrzQEuA",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-tech-BV1xZxzzTEuD",
+      "external_id": "BV1xZxzzTEuD",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-tech-BV1zt4y1z72D",
+      "external_id": "BV1zt4y1z72D",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-travel-BV1H54y1D7Yi",
+      "external_id": "BV1H54y1D7Yi",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bili-workplace-BV1nd1pzAErH",
+      "external_id": "BV1nd1pzAErH",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-campus-BV1AdWu6FEpz",
+      "external_id": "BV1AdWu6FEpz",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-campus-BV1FA1Nz1EJG",
+      "external_id": "BV1FA1Nz1EJG",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV17T4y1X79t",
+      "external_id": "BV17T4y1X79t",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1CmnnzYEpt",
+      "external_id": "BV1CmnnzYEpt",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1LQCwztELa",
+      "external_id": "BV1LQCwztELa",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1Qz4y1Q7oN",
+      "external_id": "BV1Qz4y1Q7oN",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1SjG16GEyV",
+      "external_id": "BV1SjG16GEyV",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1Yx1rziEAn",
+      "external_id": "BV1Yx1rziEAn",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1f8411Z7TK",
+      "external_id": "BV1f8411Z7TK",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1ojT16CEii",
+      "external_id": "BV1ojT16CEii",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1q3vCBqESK",
+      "external_id": "BV1q3vCBqESK",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1rYTxz3EFV",
+      "external_id": "BV1rYTxz3EFV",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-film-BV1xcAazXEAu",
+      "external_id": "BV1xcAazXEAu",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1144y1U71f",
+      "external_id": "BV1144y1U71f",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18JkXBBELV",
+      "external_id": "BV18JkXBBELV",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1EJyjz6EXe",
+      "external_id": "BV1EJyjz6EXe",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1dzJC6PE15",
+      "external_id": "BV1dzJC6PE15",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Cs41117Z2",
+      "external_id": "BV1Cs41117Z2",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1D7gZ6GErM",
+      "external_id": "BV1D7gZ6GErM",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Dk4y137oK",
+      "external_id": "BV1Dk4y137oK",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1ms411a7LH",
+      "external_id": "BV1ms411a7LH",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1yP4y1D7wM",
+      "external_id": "BV1yP4y1D7wM",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-tech-BV1zt4y1Z75v",
+      "external_id": "BV1zt4y1Z75v",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV17PgG6sE61",
+      "external_id": "BV17PgG6sE61",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV18c411g7hw",
+      "external_id": "BV18c411g7hw",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV19Ut2zVEYR",
+      "external_id": "BV19Ut2zVEYR",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1Fc411K7VC",
+      "external_id": "BV1Fc411K7VC",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1HTkezRENv",
+      "external_id": "BV1HTkezRENv",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1eT4y1u7UK",
+      "external_id": "BV1eT4y1u7UK",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1h8411V7Qy",
+      "external_id": "BV1h8411V7Qy",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1htARzYE82",
+      "external_id": "BV1htARzYE82",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-travel-BV1po4y1J7Kq",
+      "external_id": "BV1po4y1J7Kq",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1354y117fp",
+      "external_id": "BV1354y117fp",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV14C4y1d7fg",
+      "external_id": "BV14C4y1d7fg",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV16H4y1V7W5",
+      "external_id": "BV16H4y1V7W5",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1CoHQ6rEMC",
+      "external_id": "BV1CoHQ6rEMC",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1gMLnzYE8a",
+      "external_id": "BV1gMLnzYE8a",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1ixAfzJE5J",
+      "external_id": "BV1ixAfzJE5J",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1nL4y1T7pb",
+      "external_id": "BV1nL4y1T7pb",
+      "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "confidence": null
+    }
+  ]
+}

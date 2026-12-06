@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T07:07:21.747221+00:00",
+  "generated_at": "2026-12-06T07:16:52.428258+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -60,7 +60,9 @@
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
     "taxonomy_version": "v4",
-    "ingest_tool": "ingest_video"
+    "ingest_tool": "ingest_video",
+    "skill_ingest_last_run": "2026-12-06T07:16:52.428480+00:00",
+    "skill_ingest_analyzed": 22
   },
   "items": [
     {
@@ -7872,7 +7874,7 @@
         "college",
         "adult"
       ],
-      "content_language": "en",
+      "content_language": "non_en",
       "subtitle_langs": [
         "en",
         "zh"
@@ -7901,20 +7903,28 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked",
+      "classification": {
+        "decision": "drop",
+        "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.00)",
+        "latin_ratio": 0.004,
+        "analyzed_at": "2026-12-06T07:16:52.369604+00:00",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1K3hPznEyx/en.srt"
+      }
     },
     {
       "id": "loose-bili-film-BV1phynYEEBx",
       "title": "Movie clip English · film drama series · 影视·零基础·小学·入门合集｜老友记影子跟读",
       "author": "B站英语候选",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "film"
+        "film",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -7935,7 +7945,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1phynYEEBx.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 981.1,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -7950,7 +7960,31 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 88 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "270 段，样本充足",
+          "题材词命中：film/campus"
+        ],
+        "words_per_minute": 88.2,
+        "segments": 270,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1phynYEEBx/en.srt",
+        "latin_ratio": 0.859,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=0.859 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.319388+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "film",
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bili-gaming-BV1BwGKzbEF1",
@@ -8012,7 +8046,7 @@
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -8033,7 +8067,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV15V411y7YP.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 37.1,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8048,7 +8082,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.2,
+        "reasons": [
+          "语速 29 wpm 偏慢",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 low，降权",
+          "仅 6 段，样本偏少",
+          "题材词命中：campus"
+        ],
+        "words_per_minute": 29.1,
+        "segments": 6,
+        "transcript_quality": "low",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV15V411y7YP/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.2 < 0.7",
+        "analyzed_at": "2026-12-06T07:16:52.295602+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bili-workplace-BV1nd1pzAErH",
@@ -8208,7 +8265,7 @@
         "college",
         "adult"
       ],
-      "content_language": "en",
+      "content_language": "non_en",
       "subtitle_langs": [
         "en",
         "zh"
@@ -8237,15 +8294,24 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked",
+      "classification": {
+        "decision": "drop",
+        "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.68)",
+        "latin_ratio": 0.676,
+        "analyzed_at": "2026-12-06T07:16:52.368557+00:00",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV11R4y1X7Bp/en.srt"
+      }
     },
     {
       "id": "loose-bili-campus-BV15N411d7UT",
       "title": "Campus life English · university student life · 校园·A1·初中·跟读合集｜2000常用英语词汇",
       "author": "B站英语候选",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus"
+        "travel",
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -8271,7 +8337,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV15N411d7UT.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 2384.7,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8286,20 +8352,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 51 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "1250 段，样本充足",
+          "题材词命中：travel/film/gaming"
+        ],
+        "words_per_minute": 50.6,
+        "segments": 1250,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV15N411d7UT/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.344061+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "travel",
+          "film",
+          "gaming"
+        ]
+      }
     },
     {
       "id": "loose-bili-campus-BV1Aw4m1k7qU",
       "title": "Campus life English · university student life · 校园·A2·小学·入门合集｜美国人从小就说的英文100句",
       "author": "B站英语候选",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
         "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A2",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -8320,7 +8411,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1Aw4m1k7qU.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 3019.6,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8335,7 +8426,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 37 wpm 偏慢",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "420 段，样本充足",
+          "题材词命中：campus"
+        ],
+        "words_per_minute": 36.8,
+        "segments": 420,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1Aw4m1k7qU/en.srt",
+        "latin_ratio": 0.999,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=0.999 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.348594+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "shadowing",
+        "prev_topic_tags": [
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bili-daily_life-BV1CS4y1v7sQ",
@@ -8369,7 +8483,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1CS4y1v7sQ.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 703.3,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8384,7 +8498,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.8,
+        "reasons": [
+          "语速 146 wpm 偏快",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "216 段，样本充足"
+        ],
+        "words_per_minute": 145.7,
+        "segments": 216,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1CS4y1v7sQ/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.8 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T07:16:52.310237+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bili-tech-BV1Gf4y1y7wc",
@@ -8486,8 +8622,160 @@
       "id": "loose-bili-daily_life-BV1J5Wj63Esq",
       "title": "Daily English · everyday routine vlog · 日常生活·A2·初中·话题合集｜BBC 原版听力精选",
       "author": "B站英语候选",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
+        "daily_life",
+        "news"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1J5Wj63Esq/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1J5Wj63Esq/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1J5Wj63Esq.jpg",
+      "youtube_id": null,
+      "duration_sec": 852.6,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1J5Wj63Esq",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1J5Wj63Esq",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 150 wpm 偏快",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "188 段，样本充足",
+          "题材词命中：daily_life/news"
+        ],
+        "words_per_minute": 150.3,
+        "segments": 188,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1J5Wj63Esq/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T07:16:52.315489+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "daily_life",
+          "news"
+        ]
+      }
+    },
+    {
+      "id": "loose-bili-daily_life-BV1KW6SBHEUj",
+      "title": "Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy English Talk 影子跟读",
+      "author": "B站英语候选",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life",
+        "film",
+        "campus"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1KW6SBHEUj/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1KW6SBHEUj/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1KW6SBHEUj.jpg",
+      "youtube_id": null,
+      "duration_sec": 1034.4,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1KW6SBHEUj",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1KW6SBHEUj",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_daily_life",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 148 wpm 偏快",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "287 段，样本充足",
+          "题材词命中：daily_life/film/campus"
+        ],
+        "words_per_minute": 147.9,
+        "segments": 287,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1KW6SBHEUj/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T07:16:52.324606+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "daily_life",
+          "film",
+          "campus"
+        ]
+      }
+    },
+    {
+      "id": "loose-bili-daily_life-BV1MN4dewEQZ",
+      "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·跟读合集｜YouTube英语播客 · 初级磨耳朵",
+      "author": "B站英语候选",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "travel",
+        "workplace",
         "daily_life"
       ],
       "series_id": null,
@@ -8509,110 +8797,12 @@
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": "subtitles/bilibili/BV1J5Wj63Esq/en.srt",
-      "subtitle_zh_rel": "subtitles/bilibili/BV1J5Wj63Esq/zh.srt",
-      "cover_url": null,
-      "cover_rel": "covers/bilibili/BV1J5Wj63Esq.jpg",
-      "youtube_id": null,
-      "duration_sec": null,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1J5Wj63Esq",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1J5Wj63Esq",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_daily_life",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
-    },
-    {
-      "id": "loose-bili-daily_life-BV1KW6SBHEUj",
-      "title": "Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy English Talk 影子跟读",
-      "author": "B站英语候选",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "daily_life"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "B1",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [
-        "en",
-        "zh"
-      ],
-      "en_status": "ready",
-      "zh_status": "ready",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": "subtitles/bilibili/BV1KW6SBHEUj/en.srt",
-      "subtitle_zh_rel": "subtitles/bilibili/BV1KW6SBHEUj/zh.srt",
-      "cover_url": null,
-      "cover_rel": "covers/bilibili/BV1KW6SBHEUj.jpg",
-      "youtube_id": null,
-      "duration_sec": null,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1KW6SBHEUj",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1KW6SBHEUj",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_daily_life",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
-    },
-    {
-      "id": "loose-bili-daily_life-BV1MN4dewEQZ",
-      "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·跟读合集｜YouTube英语播客 · 初级磨耳朵",
-      "author": "B站英语候选",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "daily_life"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "A0",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [
-        "en",
-        "zh"
-      ],
-      "en_status": "ready",
-      "zh_status": "ready",
-      "license_status": "cleared",
-      "video_rel": null,
       "subtitle_en_rel": "subtitles/bilibili/BV1MN4dewEQZ/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1MN4dewEQZ/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1MN4dewEQZ.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 1125.9,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8627,7 +8817,32 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 111 wpm 慢速",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "311 段，样本充足",
+          "题材词命中：travel/workplace/daily_life"
+        ],
+        "words_per_minute": 110.7,
+        "segments": 311,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1MN4dewEQZ/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+        "analyzed_at": "2026-12-06T07:16:52.329244+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "travel",
+          "workplace",
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bili-tech-BV1RAxrzQEuA",
@@ -8709,7 +8924,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1S34y147kS.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 142.3,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8724,7 +8939,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.8,
+        "reasons": [
+          "语速 74 wpm 偏慢",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "31 段，样本充足"
+        ],
+        "words_per_minute": 73.8,
+        "segments": 31,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1S34y147kS/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.8 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.299390+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bili-daily_life-BV1Wb1Wz6EZA",
@@ -8868,14 +9105,16 @@
       "id": "loose-bili-campus-BV1ui4y1x7CT",
       "title": "Campus life English · university student life · 校园·B1·高中·话题合集｜四级英语4500单词",
       "author": "B站英语候选",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus"
+        "travel",
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "A2",
       "ages": [
         "junior",
         "senior",
@@ -8896,7 +9135,7 @@
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1ui4y1x7CT.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 4219.2,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8911,7 +9150,32 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 66 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "72 段，样本充足",
+          "题材词命中：travel/film/gaming"
+        ],
+        "words_per_minute": 66.2,
+        "segments": 72,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1ui4y1x7CT/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+        "analyzed_at": "2026-12-06T07:16:52.352139+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "travel",
+          "film",
+          "gaming"
+        ]
+      }
     },
     {
       "id": "loose-bili-tech-BV1zt4y1z72D",
@@ -9014,14 +9278,14 @@
       "id": "loose-bilibili-campus-BV12L4y1B7D2",
       "title": "Sounds American 美式音标教程（双语字幕）",
       "author": "Sounds American",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
         "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -9042,7 +9306,7 @@
       "cover_url": "http://i1.hdslb.com/bfs/archive/0ae045b9e811ea3d9d0ca40e5eec1d264d31f21e.png",
       "cover_rel": "covers/bilibili/BV12L4y1B7D2.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 489.4,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -9057,7 +9321,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "recommended/plan BV; bilibili play + softsub"
+      "notes": "recommended/plan BV; bilibili play + softsub | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 72 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "87 段，样本充足",
+          "题材词命中：campus"
+        ],
+        "words_per_minute": 71.6,
+        "segments": 87,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV12L4y1B7D2/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.305202+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-campus-BV1AdWu6FEpz",
@@ -9109,14 +9396,14 @@
       "id": "loose-bilibili-campus-BV1fV4y1p7Ex",
       "title": "一个视频掌握48个地道音标·对着镜子大声练",
       "author": "惊叹号的英语世界",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
         "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A2",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -9137,7 +9424,7 @@
       "cover_url": "http://i2.hdslb.com/bfs/archive/5a8b164edf07af472703a336afa75bf49b00bd8d.jpg",
       "cover_rel": "covers/bilibili/BV1fV4y1p7Ex.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 516.3,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -9152,20 +9439,44 @@
         "interest",
         "recommend"
       ],
-      "notes": "recommended/plan BV; bilibili play + softsub"
+      "notes": "recommended/plan BV; bilibili play + softsub | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 17 wpm 偏慢",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "126 段，样本充足",
+          "题材词命中：campus"
+        ],
+        "words_per_minute": 17.1,
+        "segments": 126,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1fV4y1p7Ex/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.306349+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "shadowing",
+        "prev_topic_tags": [
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-campus-BV1gm411r7yz",
       "title": "【Pronunciation with Emma】英语发音语调讲解",
       "author": "豪斯英音自修室",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
+        "film",
         "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B2",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -9186,7 +9497,7 @@
       "cover_url": "http://i2.hdslb.com/bfs/archive/2d819df654e47435a7ef4408b2c2dee535de0ad1.jpg",
       "cover_rel": "covers/bilibili/BV1gm411r7yz.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 1304.0,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -9201,7 +9512,31 @@
         "interest",
         "recommend"
       ],
-      "notes": "recommended/plan BV; bilibili play + softsub"
+      "notes": "recommended/plan BV; bilibili play + softsub | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 191 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "207 段，样本充足",
+          "题材词命中：film/campus"
+        ],
+        "words_per_minute": 191.0,
+        "segments": 207,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1gm411r7yz/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T07:16:52.338890+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "film",
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1D7gZ6GErM",
@@ -9269,7 +9604,7 @@
         "college",
         "adult"
       ],
-      "content_language": "en",
+      "content_language": "non_en",
       "subtitle_langs": [
         "en",
         "zh"
@@ -9298,7 +9633,14 @@
         "interest",
         "recommend"
       ],
-      "notes": "recommended/plan BV; bilibili play + softsub"
+      "notes": "recommended/plan BV; bilibili play + softsub",
+      "classification": {
+        "decision": "drop",
+        "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.25)",
+        "latin_ratio": 0.247,
+        "analyzed_at": "2026-12-06T07:16:52.370538+00:00",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV14o4y1R7B2/en.srt"
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV1Cq4y1Y7Cw",
@@ -9686,12 +10028,13 @@
       "author": "AI精灵联盟",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "travel"
+        "travel",
+        "news"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A2",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -9712,7 +10055,7 @@
       "cover_url": "https://i2.hdslb.com/bfs/archive/28f3585c1577e234eafa148487f8b83b67fc6cf8.jpg",
       "cover_rel": "covers/bilibili/BV195fwY7EEQ.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 99.7,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -9727,7 +10070,31 @@
         "interest",
         "recommend"
       ],
-      "notes": "focused bili-search EN spoken; softsub later"
+      "notes": "focused bili-search EN spoken; softsub later | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 160 wpm 偏快",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 23 段，样本偏少",
+          "题材词命中：travel/news"
+        ],
+        "words_per_minute": 160.0,
+        "segments": 23,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV195fwY7EEQ/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T07:16:52.298287+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel",
+          "news"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV1eT4y1u7UK",
@@ -10155,14 +10522,14 @@
       "id": "loose-bilibili-workplace-BV1R7411z7MC",
       "title": "商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了",
       "author": "小瞬间win",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
         "workplace"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "B1",
       "ages": [
         "junior",
         "senior",
@@ -10182,7 +10549,7 @@
       "cover_url": "https://i1.hdslb.com/bfs/archive/825511f1f59db0eaa5a6def7c58a3691b61b642f.jpg",
       "cover_rel": "covers/bilibili/BV1R7411z7MC.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 143.9,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -10197,7 +10564,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "focused bili-search EN spoken; softsub later"
+      "notes": "focused bili-search EN spoken; softsub later | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 138 wpm 常速",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "仅 28 段，样本偏少",
+          "题材词命中：workplace"
+        ],
+        "words_per_minute": 138.4,
+        "segments": 28,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1R7411z7MC/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T07:16:52.300815+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV14C4y1d7fg",
@@ -10345,14 +10735,15 @@
       "id": "loose-bilibili-tech-BV1154y1j7Nk",
       "title": "【Ted-ED双语】How does ultrasound work?",
       "author": "阿东拜托了",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech"
+        "tech",
+        "travel"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A2",
+      "level": "B1",
       "ages": [
         "junior",
         "senior",
@@ -10373,7 +10764,7 @@
       "cover_url": "https://i2.hdslb.com/bfs/archive/61e242a6ca5d0b787b37be5937df3c8c90da9a6d.jpg",
       "cover_rel": "covers/bilibili/BV1154y1j7Nk.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 291.4,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -10388,7 +10779,31 @@
         "interest",
         "recommend"
       ],
-      "notes": "focused bili-search EN spoken; softsub later"
+      "notes": "focused bili-search EN spoken; softsub later | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 137 wpm 常速",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "76 段，样本充足",
+          "题材词命中：tech/travel"
+        ],
+        "words_per_minute": 136.7,
+        "segments": 76,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1154y1j7Nk/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B1",
+        "analyzed_at": "2026-12-06T07:16:52.302991+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "tech",
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1ms411a7LH",
@@ -11491,7 +11906,7 @@
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "A2",
       "ages": [
         "junior",
         "senior",
@@ -11511,7 +11926,7 @@
       "cover_url": "https://i0.hdslb.com/bfs/archive/a228e455d38d1d7a13a467831693ec7b47ae4933.jpg",
       "cover_rel": "covers/bilibili/BV1KgCAzLEWy.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 40.8,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -11526,7 +11941,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "strict EN gaming/travel fill"
+      "notes": "strict EN gaming/travel fill | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 99 wpm 慢速",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 17 段，样本偏少",
+          "题材词命中：gaming"
+        ],
+        "words_per_minute": 98.5,
+        "segments": 17,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1KgCAzLEWy/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T07:16:52.297047+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "gaming"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV19Ut2zVEYR",
@@ -12092,14 +12530,15 @@
       "id": "loose-bilibili-gaming-BV14fgh68Ede",
       "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #12 - Quest for the Anvil",
       "author": "hidream123",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
-        "gaming"
+        "gaming",
+        "news"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A1",
+      "level": "A2",
       "ages": [
         "junior",
         "senior",
@@ -12135,7 +12574,31 @@
         "interest",
         "recommend"
       ],
-      "notes": "English spoken gaming expand 2026-05-06"
+      "notes": "English spoken gaming expand 2026-05-06 | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 118 wpm 慢速",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "58 段，样本充足",
+          "题材词命中：gaming/news"
+        ],
+        "words_per_minute": 118.3,
+        "segments": 58,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/gaming_new/BV14fgh68Ede/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+        "analyzed_at": "2026-12-06T07:16:52.330822+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
+        "prev_topic_tags": [
+          "gaming",
+          "news"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-gaming-BV1144y1U71f",
@@ -12745,14 +13208,16 @@
       "id": "loose-bilibili-gaming-BV1veh36BEzo",
       "title": "Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm",
       "author": "hidream123",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming"
+        "film",
+        "gaming",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -12788,7 +13253,32 @@
         "interest",
         "recommend"
       ],
-      "notes": "English spoken gaming expand; replace Etho 55P anthology"
+      "notes": "English spoken gaming expand; replace Etho 55P anthology | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 77 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "1718 段，样本充足",
+          "题材词命中：film/gaming/campus"
+        ],
+        "words_per_minute": 76.8,
+        "segments": 1718,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/gaming_new/BV1veh36BEzo/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T07:16:52.366580+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "listening_explain",
+        "prev_topic_tags": [
+          "film",
+          "gaming",
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-gaming-BV1G14y157cx",

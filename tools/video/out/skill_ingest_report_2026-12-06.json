@@ -1,0 +1,2339 @@
+{
+  "generated_at": "2026-12-06T07:17:24.042933+00:00",
+  "date": "2026-12-06",
+  "analyzed": 129,
+  "counts": {
+    "review": 111,
+    "keep": 15,
+    "drop": 3
+  },
+  "level_changes": 0,
+  "tag_changes": 0,
+  "write_catalog": false,
+  "subtitle_backfill": false,
+  "note": "字幕补齐需用户确认 keep 后再跑 attach-subs；本报告不做 OSS 上传",
+  "items": [
+    {
+      "id": "loose-bili-campus-BV15V411y7YP",
+      "external_id": "BV15V411y7YP",
+      "title": "Campus life English · university student life · 校园·零基础·小学·跟读合集｜Kid's Box1 视频",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV15V411y7YP/en.srt",
+      "duration_sec": 37.1,
+      "decision": "review",
+      "decision_reason": "置信度 0.2 < 0.7",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 6,
+      "wpm": 29.1,
+      "transcript_quality": "low",
+      "level": "A1",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "campus"
+      ],
+      "confidence": 0.2,
+      "reasons": [
+        "语速 29 wpm 偏慢",
+        "默认按口播场景处理（无更强信号）",
+        "字幕质量 low，降权",
+        "仅 6 段，样本偏少",
+        "题材词命中：campus"
+      ]
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KgCAzLEWy",
+      "external_id": "BV1KgCAzLEWy",
+      "title": "在Roblox努力講英語的Ado | Ado trying her best to speak English in Roblox",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1KgCAzLEWy/en.srt",
+      "duration_sec": 40.8,
+      "decision": "review",
+      "decision_reason": "置信度 0.55 < 0.7",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 17,
+      "wpm": 98.5,
+      "transcript_quality": "ok",
+      "level": "A2",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "confidence": 0.55,
+      "reasons": [
+        "语速 99 wpm 慢速",
+        "默认按口播场景处理（无更强信号）",
+        "字幕质量 ok",
+        "仅 17 段，样本偏少",
+        "题材词命中：gaming"
+      ]
+    },
+    {
+      "id": "loose-bilibili-travel-BV195fwY7EEQ",
+      "external_id": "BV195fwY7EEQ",
+      "title": "情景英语口语：机场退税 Airport Tax Refund",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel",
+        "news"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV195fwY7EEQ/en.srt",
+      "duration_sec": 99.7,
+      "decision": "review",
+      "decision_reason": "置信度 0.55 < 0.7",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 23,
+      "wpm": 160.0,
+      "transcript_quality": "ok",
+      "level": "B2",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel",
+        "news"
+      ],
+      "confidence": 0.55,
+      "reasons": [
+        "语速 160 wpm 偏快",
+        "默认按口播场景处理（无更强信号）",
+        "字幕质量 ok",
+        "仅 23 段，样本偏少",
+        "题材词命中：travel/news"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV1S34y147kS",
+      "external_id": "BV1S34y147kS",
+      "title": "Daily English · everyday routine vlog · 日常生活·A1·小学·入门合集｜The Alphabet Song 3D",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1S34y147kS/en.srt",
+      "duration_sec": 142.3,
+      "decision": "keep",
+      "decision_reason": "confidence=0.8 latin=1.0 level=A1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 31,
+      "wpm": 73.8,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "confidence": 0.8,
+      "reasons": [
+        "语速 74 wpm 偏慢",
+        "默认按口播场景处理（无更强信号）",
+        "字幕质量 ok",
+        "31 段，样本充足"
+      ]
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1R7411z7MC",
+      "external_id": "BV1R7411z7MC",
+      "title": "商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了",
+      "prev_level": "B1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1R7411z7MC/en.srt",
+      "duration_sec": 143.9,
+      "decision": "review",
+      "decision_reason": "置信度 0.55 < 0.7",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 28,
+      "wpm": 138.4,
+      "transcript_quality": "ok",
+      "level": "B1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "workplace"
+      ],
+      "confidence": 0.55,
+      "reasons": [
+        "语速 138 wpm 常速",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "仅 28 段，样本偏少",
+        "题材词命中：workplace"
+      ]
+    },
+    {
+      "id": "loose-bilibili-tech-BV1154y1j7Nk",
+      "external_id": "BV1154y1j7Nk",
+      "title": "【Ted-ED双语】How does ultrasound work?",
+      "prev_level": "B1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "tech",
+        "travel"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1154y1j7Nk/en.srt",
+      "duration_sec": 291.4,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=B1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 76,
+      "wpm": 136.7,
+      "transcript_quality": "ok",
+      "level": "B1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "tech",
+        "travel"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 137 wpm 常速",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "76 段，样本充足",
+        "题材词命中：tech/travel"
+      ]
+    },
+    {
+      "id": "loose-bilibili-campus-BV12L4y1B7D2",
+      "external_id": "BV12L4y1B7D2",
+      "title": "Sounds American 美式音标教程（双语字幕）",
+      "prev_level": "A1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV12L4y1B7D2/en.srt",
+      "duration_sec": 489.4,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 87,
+      "wpm": 71.6,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 72 wpm 偏慢",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "87 段，样本充足",
+        "题材词命中：campus"
+      ]
+    },
+    {
+      "id": "loose-bilibili-campus-BV1fV4y1p7Ex",
+      "external_id": "BV1fV4y1p7Ex",
+      "title": "一个视频掌握48个地道音标·对着镜子大声练",
+      "prev_level": "A1",
+      "prev_skill_tag": "shadowing",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1fV4y1p7Ex/en.srt",
+      "duration_sec": 516.3,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 126,
+      "wpm": 17.1,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 17 wpm 偏慢",
+        "分句密、单句短，适合跟读",
+        "字幕质量 ok",
+        "126 段，样本充足",
+        "题材词命中：campus"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV1CS4y1v7sQ",
+      "external_id": "BV1CS4y1v7sQ",
+      "title": "Daily English · everyday routine vlog · 日常生活·B2·高中·话题合集｜英语核心口语句型9000句",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1CS4y1v7sQ/en.srt",
+      "duration_sec": 703.3,
+      "decision": "keep",
+      "decision_reason": "confidence=0.8 latin=1.0 level=B2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 216,
+      "wpm": 145.7,
+      "transcript_quality": "ok",
+      "level": "B2",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "daily_life"
+      ],
+      "confidence": 0.8,
+      "reasons": [
+        "语速 146 wpm 偏快",
+        "默认按口播场景处理（无更强信号）",
+        "字幕质量 ok",
+        "216 段，样本充足"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV1J5Wj63Esq",
+      "external_id": "BV1J5Wj63Esq",
+      "title": "Daily English · everyday routine vlog · 日常生活·A2·初中·话题合集｜BBC 原版听力精选",
+      "prev_level": "B2",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "daily_life",
+        "news"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1J5Wj63Esq/en.srt",
+      "duration_sec": 852.6,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 188,
+      "wpm": 150.3,
+      "transcript_quality": "ok",
+      "level": "B2",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life",
+        "news"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 150 wpm 偏快",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "188 段，样本充足",
+        "题材词命中：daily_life/news"
+      ]
+    },
+    {
+      "id": "loose-bili-film-BV1phynYEEBx",
+      "external_id": "BV1phynYEEBx",
+      "title": "Movie clip English · film drama series · 影视·零基础·小学·入门合集｜老友记影子跟读",
+      "prev_level": "A1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "film",
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1phynYEEBx/en.srt",
+      "duration_sec": 981.1,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=0.859 level=A1",
+      "latin_ratio": 0.859,
+      "en_check": "latin_ratio=0.86",
+      "content_language": "en",
+      "segments": 270,
+      "wpm": 88.2,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "film",
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 88 wpm 偏慢",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "270 段，样本充足",
+        "题材词命中：film/campus"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV1KW6SBHEUj",
+      "external_id": "BV1KW6SBHEUj",
+      "title": "Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy English Talk 影子跟读",
+      "prev_level": "B2",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "daily_life",
+        "film",
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1KW6SBHEUj/en.srt",
+      "duration_sec": 1034.4,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 287,
+      "wpm": 147.9,
+      "transcript_quality": "ok",
+      "level": "B2",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "daily_life",
+        "film",
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 148 wpm 偏快",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "287 段，样本充足",
+        "题材词命中：daily_life/film/campus"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV1MN4dewEQZ",
+      "external_id": "BV1MN4dewEQZ",
+      "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·跟读合集｜YouTube英语播客 · 初级磨耳朵",
+      "prev_level": "A2",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "travel",
+        "workplace",
+        "daily_life"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1MN4dewEQZ/en.srt",
+      "duration_sec": 1125.9,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 311,
+      "wpm": 110.7,
+      "transcript_quality": "ok",
+      "level": "A2",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "travel",
+        "workplace",
+        "daily_life"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 111 wpm 慢速",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "311 段，样本充足",
+        "题材词命中：travel/workplace/daily_life"
+      ]
+    },
+    {
+      "id": "loose-bilibili-gaming-BV14fgh68Ede",
+      "external_id": "BV14fgh68Ede",
+      "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #12 - Quest for the Anvil",
+      "prev_level": "A2",
+      "prev_skill_tag": "shadowing",
+      "prev_topic_tags": [
+        "gaming",
+        "news"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/gaming_new/BV14fgh68Ede/en.srt",
+      "duration_sec": 1144.0,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 58,
+      "wpm": 118.3,
+      "transcript_quality": "ok",
+      "level": "A2",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "gaming",
+        "news"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 118 wpm 慢速",
+        "分句密、单句短，适合跟读",
+        "字幕质量 ok",
+        "58 段，样本充足",
+        "题材词命中：gaming/news"
+      ]
+    },
+    {
+      "id": "loose-bilibili-campus-BV1gm411r7yz",
+      "external_id": "BV1gm411r7yz",
+      "title": "【Pronunciation with Emma】英语发音语调讲解",
+      "prev_level": "C1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "film",
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1gm411r7yz/en.srt",
+      "duration_sec": 1304.0,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 207,
+      "wpm": 191.0,
+      "transcript_quality": "ok",
+      "level": "C1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "film",
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 191 wpm 快速母语",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "207 段，样本充足",
+        "题材词命中：film/campus"
+      ]
+    },
+    {
+      "id": "loose-bili-campus-BV15N411d7UT",
+      "external_id": "BV15N411d7UT",
+      "title": "Campus life English · university student life · 校园·A1·初中·跟读合集｜2000常用英语词汇",
+      "prev_level": "A1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "travel",
+        "film",
+        "gaming"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV15N411d7UT/en.srt",
+      "duration_sec": 2384.7,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 1250,
+      "wpm": 50.6,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "travel",
+        "film",
+        "gaming"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 51 wpm 偏慢",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "1250 段，样本充足",
+        "题材词命中：travel/film/gaming"
+      ]
+    },
+    {
+      "id": "loose-bili-campus-BV1Aw4m1k7qU",
+      "external_id": "BV1Aw4m1k7qU",
+      "title": "Campus life English · university student life · 校园·A2·小学·入门合集｜美国人从小就说的英文100句",
+      "prev_level": "A1",
+      "prev_skill_tag": "shadowing",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1Aw4m1k7qU/en.srt",
+      "duration_sec": 3019.6,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=0.999 level=A1",
+      "latin_ratio": 0.999,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 420,
+      "wpm": 36.8,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "shadowing",
+      "topic_tags": [
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 37 wpm 偏慢",
+        "分句密、单句短，适合跟读",
+        "字幕质量 ok",
+        "420 段，样本充足",
+        "题材词命中：campus"
+      ]
+    },
+    {
+      "id": "loose-bili-campus-BV1ui4y1x7CT",
+      "external_id": "BV1ui4y1x7CT",
+      "title": "Campus life English · university student life · 校园·B1·高中·话题合集｜四级英语4500单词",
+      "prev_level": "A2",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "travel",
+        "film",
+        "gaming"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1ui4y1x7CT/en.srt",
+      "duration_sec": 4219.2,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 72,
+      "wpm": 66.2,
+      "transcript_quality": "ok",
+      "level": "A2",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "travel",
+        "film",
+        "gaming"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 66 wpm 偏慢",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "72 段，样本充足",
+        "题材词命中：travel/film/gaming"
+      ]
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1veh36BEzo",
+      "external_id": "BV1veh36BEzo",
+      "title": "Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm",
+      "prev_level": "A1",
+      "prev_skill_tag": "listening_explain",
+      "prev_topic_tags": [
+        "film",
+        "gaming",
+        "campus"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/gaming_new/BV1veh36BEzo/en.srt",
+      "duration_sec": 6263.0,
+      "decision": "keep",
+      "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+      "latin_ratio": 1.0,
+      "en_check": "latin_ratio=1.00",
+      "content_language": "en",
+      "segments": 1718,
+      "wpm": 76.8,
+      "transcript_quality": "ok",
+      "level": "A1",
+      "skill_tag": "listening_explain",
+      "topic_tags": [
+        "film",
+        "gaming",
+        "campus"
+      ],
+      "confidence": 0.9,
+      "reasons": [
+        "语速 77 wpm 偏慢",
+        "出现讲解/示范用语（means / for example / listen and repeat 等）",
+        "字幕质量 ok",
+        "1718 段，样本充足",
+        "题材词命中：film/gaming/campus"
+      ]
+    },
+    {
+      "id": "loose-bili-daily_life-BV11R4y1X7Bp",
+      "external_id": "BV11R4y1X7Bp",
+      "title": "Daily English · everyday routine vlog · 日常生活·A1·高中·挑战合集｜朗文国际英语 SBS1",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV11R4y1X7Bp/en.srt",
+      "duration_sec": null,
+      "decision": "drop",
+      "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.68)",
+      "latin_ratio": 0.676,
+      "en_check": "han-heavy (latin_ratio=0.68)",
+      "content_language": "non_en",
+      "segments": 331,
+      "wpm": 45.3,
+      "transcript_quality": "ok"
+    },
+    {
+      "id": "loose-bili-travel-BV1K3hPznEyx",
+      "external_id": "BV1K3hPznEyx",
+      "title": "Travel English · airport hotel sightseeing · 旅行·零基础·小学·精听合集｜场景精听精讲（机场酒店）",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV1K3hPznEyx/en.srt",
+      "duration_sec": null,
+      "decision": "drop",
+      "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.00)",
+      "latin_ratio": 0.004,
+      "en_check": "han-heavy (latin_ratio=0.00)",
+      "content_language": "non_en",
+      "segments": 29,
+      "wpm": 0.6,
+      "transcript_quality": "ok"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV14o4y1R7B2",
+      "external_id": "BV14o4y1R7B2",
+      "title": "【全集】超实用听力口语方法课",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/shared_en/BV14o4y1R7B2/en.srt",
+      "duration_sec": null,
+      "decision": "drop",
+      "decision_reason": "非英语内容证据：han-heavy (latin_ratio=0.25)",
+      "latin_ratio": 0.247,
+      "en_check": "han-heavy (latin_ratio=0.25)",
+      "content_language": "non_en",
+      "segments": 47,
+      "wpm": 20.3,
+      "transcript_quality": "ok"
+    },
+    {
+      "id": "loose-bili-gaming-BV1BwGKzbEF1",
+      "external_id": "BV1BwGKzbEF1",
+      "title": "Minecraft gameplay English · gaming walkthrough · 游戏·零基础·小学·入门合集｜我的世界英语课（游戏情境）",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-campus-BV127411n7nj",
+      "external_id": "BV127411n7nj",
+      "title": "【中英双语字幕】BBC官方音标教程",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV158411B7QE",
+      "external_id": "BV158411B7QE",
+      "title": "Gaming English · AAA/Genshin · 玩游戏学英语|原神英语第一期，风的序幕",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 264.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1vA411C7mw",
+      "external_id": "BV1vA411C7mw",
+      "title": "玩MC学单词 药水效果篇",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 312.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KQTK67Ev6",
+      "external_id": "BV1KQTK67Ev6",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】超越pv-「骤雪】",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 315.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1G14y157cx",
+      "external_id": "BV1G14y157cx",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】过场动画 - 【折枝落梦】- 双语字幕",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 318.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ZqCTzGESi",
+      "external_id": "BV1ZqCTzGESi",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.3版本PV：「她所眷爱的世界」- 双语字幕",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 319.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1HhCTz7Eu7",
+      "external_id": "BV1HhCTz7Eu7",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-米提亚】角色pv、角色预告-双语字幕",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 341.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1TUTK6JEss",
+      "external_id": "BV1TUTK6JEss",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-洛恩】角色pv、角色预告-双语字幕",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 360.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1DR4y1L7gH",
+      "external_id": "BV1DR4y1L7gH",
+      "title": "商务英语：会展 Business English_Exhibitions",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 531.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1c94y1t7Ks",
+      "external_id": "BV1c94y1t7Ks",
+      "title": "Gaming English · AAA/Genshin · 《博德之门3》施法时在喊什么？法术吟唱大解析 英语语言学解析",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 642.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1fJk4zaEuB",
+      "external_id": "BV1fJk4zaEuB",
+      "title": "Gaming English · AAA/Genshin · GTAV｜《难兄难弟》剧情双语",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 686.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV12QKNeNEXb",
+      "external_id": "BV12QKNeNEXb",
+      "title": "Minecraft我的世界教育版：孩子在游戏中顺带学英语",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 690.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KcT16REHk",
+      "external_id": "BV1KcT16REHk",
+      "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #1 My First Night",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 727.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ihgm6XEKC",
+      "external_id": "BV1ihgm6XEKC",
+      "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #10 - Happy Ghast",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 754.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Pjb96AE2F",
+      "external_id": "BV1Pjb96AE2F",
+      "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #15 - Diamond Armor",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 856.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Sx411C74o",
+      "external_id": "BV1Sx411C74o",
+      "title": "Minecraft双语教学1 | 活过第一晚！",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 968.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV13t18zvEnY",
+      "external_id": "BV13t18zvEnY",
+      "title": "[PewDiePie双语字幕]慢慢老去的Edgar",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1048.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1id4y1d7ni",
+      "external_id": "BV1id4y1d7ni",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-提纳里】角色pv，角色演示，拾枝杂谈-双语字幕",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1050.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1N5b96eE5Y",
+      "external_id": "BV1N5b96eE5Y",
+      "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #14 - Enchanting Weapons",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1058.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1GRbD6zEv4",
+      "external_id": "BV1GRbD6zEv4",
+      "title": "MC英语 初级慢 Kenzo Minecraft Hardcore XP Farm #13",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1078.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV11Gk6zyENB",
+      "external_id": "BV11Gk6zyENB",
+      "title": "Learn English with Minecraft Hardcore #14 - Enchanting Weapons",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1122.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Eg411B7k5",
+      "external_id": "BV1Eg411B7k5",
+      "title": "Gaming English · AAA/Genshin · [玩原神学英语1] 甘雨普通攻击",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1191.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Poxv6GEY7",
+      "external_id": "BV1Poxv6GEY7",
+      "title": "Gaming English · AAA/Genshin · 英语渣大闹全英文博德之门 3｜一下午只学会了括约肌的英文？【玩英游】",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1349.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1LB4y1A7do",
+      "external_id": "BV1LB4y1A7do",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-钟离篇】素材：角色pv，拾取杂谈中英字幕，纯英字幕",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1466.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1db1VzfEuz",
+      "external_id": "BV1db1VzfEuz",
+      "title": "Intermediate English - Minecraft #1",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1529.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mN4y1B7qY",
+      "external_id": "BV1mN4y1B7qY",
+      "title": "Gaming English · AAA/Genshin · 01 序章【赛博朋克2077】英语英字 | 沉浸式学习英语",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1545.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1NM411g7kc",
+      "external_id": "BV1NM411g7kc",
+      "title": "Gaming English · Resident Evil 4 · 【4K学习版】Leo《生化危机4 重制版》玩游戏学英语 第一课 【It Begins With a Ring】",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1585.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1LvLx6uEUf",
+      "external_id": "BV1LvLx6uEUf",
+      "title": "Learn English with Minecraft Hardcore #15 - Diamond Armor",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1699.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1Cq4y1Y7Cw",
+      "external_id": "BV1Cq4y1Y7Cw",
+      "title": "Oxford Business English - English for Telephoning Audio",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 1939.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1EiEj6tEQa",
+      "external_id": "BV1EiEj6tEQa",
+      "title": "Learn English with Minecraft Hardcore #19 - Desert / Nether",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 2556.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Dh4y1D7BR",
+      "external_id": "BV1Dh4y1D7BR",
+      "title": "Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 2880.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1DMnS6kEVP",
+      "external_id": "BV1DMnS6kEVP",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字幕",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 2906.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV195k8zYERK",
+      "external_id": "BV195k8zYERK",
+      "title": "Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 2926.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV14KY2zrE9d",
+      "external_id": "BV14KY2zrE9d",
+      "title": "🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文｜English Listening",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 3085.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1K741117o7",
+      "external_id": "BV1K741117o7",
+      "title": "Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 3344.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1WNgVzXEsA",
+      "external_id": "BV1WNgVzXEsA",
+      "title": "《我的世界》英语课 #14：修建铁轨（地道慢速英语）",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 3457.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1rY4y1372B",
+      "external_id": "BV1rY4y1372B",
+      "title": "Gaming English · AAA/Genshin · 4K 21:9 收藏级 | 荒野大镖客2 但是双语电影版 | Part 1",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 3947.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV11J8X6NEag",
+      "external_id": "BV11J8X6NEag",
+      "title": "Live #9|MC英语|Kenzo|Minecraft Hardcore|EXPLORING the Nether Fortress",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 4046.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ynbv62EXb",
+      "external_id": "BV1ynbv62EXb",
+      "title": "Live #1|MC英语|Kenzo|Minecraft Hardcore",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 4309.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1iU1AzKEHu",
+      "external_id": "BV1iU1AzKEHu",
+      "title": "【双语/AI翻译/Oliver】 This is going to be good | 荒野大镖客2：救赎1",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 4327.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18z4y1L7bC",
+      "external_id": "BV18z4y1L7bC",
+      "title": "Gaming English · Resident Evil 4 · 【4K60帧】《生化危机4重制版》DLC逆命殊途 全过场动画剪辑 | 英文版 | Shirrako",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 4360.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1BX4y1R7E1",
+      "external_id": "BV1BX4y1R7E1",
+      "title": "Gaming English · Resident Evil 4 · 《生化危机4 重制版》剧情动画完整合辑 - 英配中字 4K60",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 4845.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Zx8EzGE4W",
+      "external_id": "BV1Zx8EzGE4W",
+      "title": "《我的世界》英语课 #26：下界生存（中英字幕，地道慢速英语）",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 5184.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV19A1hz6EY4",
+      "external_id": "BV19A1hz6EY4",
+      "title": "Intermediate English Listening - Minecraft LIVE (Part 22)",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 5539.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Sg8ezBEK7",
+      "external_id": "BV1Sg8ezBEK7",
+      "title": "《我的世界》英语课 #24：农场烘焙（中英字幕，地道慢速英语）",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 5634.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1BjpweJEHc",
+      "external_id": "BV1BjpweJEHc",
+      "title": "【连读】【英语跟读】Connected Speech|Reductions|fast English speech",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 5823.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV12a1zzXEhr",
+      "external_id": "BV12a1zzXEhr",
+      "title": "【双语/AI翻译/Oliver】 This is unreal | 荒野大镖客2：救赎2",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 5831.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Et411p7iw",
+      "external_id": "BV1Et411p7iw",
+      "title": "Zelda Breath of the Wild - All Cutscenes The Movie (全英文)",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 6462.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Q4411j7Qk",
+      "external_id": "BV1Q4411j7Qk",
+      "title": "Gaming English · AAA/Genshin · 【中英双字】《战神》纪录片「God of War: Raising Kratos」完整正片",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 6900.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1bZ1YzrEv3",
+      "external_id": "BV1bZ1YzrEv3",
+      "title": "Intermediate English Listening - Minecraft LIVE (Part 18)",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 7229.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV15R4y1a7VV",
+      "external_id": "BV15R4y1a7VV",
+      "title": "【Lucy Max】 Basic English Conversation Practice for Kids（80 Lessons）-持续更新",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 18978.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1B4kYBwE24",
+      "external_id": "BV1B4kYBwE24",
+      "title": "Gaming English · AAA/Genshin · 【玩游戏学英语】荒野大镖客2",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 27646.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1VL411R7RZ",
+      "external_id": "BV1VL411R7RZ",
+      "title": "Gaming English · Resident Evil 4 · 【完结】《生化危机4重制版》4K无解说观影向流程（英配）",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 35509.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Se4y1Y7r5",
+      "external_id": "BV1Se4y1Y7r5",
+      "title": "Gaming English · AAA/Genshin · 4K HDR《最后生还者 第一部》电影剪辑版丨全剧情 游戏电影【英语中字】",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 41933.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mM4y1B7PC",
+      "external_id": "BV1mM4y1B7PC",
+      "title": "Gaming English · Resident Evil 4 · 【4K英文】生化危机4：重制版 全流程实况",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 42883.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV13j411X7Ai",
+      "external_id": "BV13j411X7Ai",
+      "title": "【EnglishPod】英语口语听力阅读学习视频（365期全对话文本持续更新）【上】",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 156287.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV12J411y758",
+      "external_id": "BV12J411y758",
+      "title": "听力干货200集全 轻松学英语 Effortless English",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": 825887.0,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-campus-BV1qq4y177X7",
+      "external_id": "BV1qq4y177X7",
+      "title": "Campus life English · university student life · 校园·C1·大学·挑战合集｜Kid's Box1 早晚听力输入",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-daily_life-BV1Q44G64ELN",
+      "external_id": "BV1Q44G64ELN",
+      "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·精听合集｜SSS The Alphabet Is So Much Fun",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-daily_life-BV1Wb1Wz6EZA",
+      "external_id": "BV1Wb1Wz6EZA",
+      "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·挑战合集｜挖掘机麦克斯英语启蒙动画",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-daily_life-BV1bS4y1w7J2",
+      "external_id": "BV1bS4y1w7J2",
+      "title": "Daily English · everyday routine vlog · 日常生活·A2·初中·入门合集｜Collins English Conversation Unit1",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "daily_life"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-tech-BV1Gf4y1y7wc",
+      "external_id": "BV1Gf4y1y7wc",
+      "title": "Tech review English · science news gadget · 科技·B1·初中·入门合集｜TED-Ed 合集（千集向）",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-tech-BV1RAxrzQEuA",
+      "external_id": "BV1RAxrzQEuA",
+      "title": "Tech review English · science news gadget · 科技·零基础·小学·入门合集｜SciShow Kids 1-99",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-tech-BV1xZxzzTEuD",
+      "external_id": "BV1xZxzzTEuD",
+      "title": "Tech review English · science news gadget · 科技·A1·小学·精听合集｜SciShow Kids 101-200",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-tech-BV1zt4y1z72D",
+      "external_id": "BV1zt4y1z72D",
+      "title": "Tech review English · science news gadget · 科技·A2·初中·入门合集｜TED-Ed 科教动画合集",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-travel-BV1H54y1D7Yi",
+      "external_id": "BV1H54y1D7Yi",
+      "title": "Travel English · airport hotel sightseeing · 旅行·A1·小学·入门合集｜Business trip English conversation 01-14",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bili-workplace-BV1nd1pzAErH",
+      "external_id": "BV1nd1pzAErH",
+      "title": "Business English · workplace meeting interview · 职场·零基础·高中·精听合集｜BBC Business Today",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1AdWu6FEpz",
+      "external_id": "BV1AdWu6FEpz",
+      "title": "SSS Alphabet Song",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1FA1Nz1EJG",
+      "external_id": "BV1FA1Nz1EJG",
+      "title": "David&#x27;s Greek Alphabet Song",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "campus"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV17T4y1X79t",
+      "external_id": "BV17T4y1X79t",
+      "title": "【老友记中级跟读】Shadowing English Firends#1 - Word  testing English subtitles movie",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1CmnnzYEpt",
+      "external_id": "BV1CmnnzYEpt",
+      "title": "【看美剧学英语】老友记第1季全24集 词汇量暴涨6000 双语剧本+学习笔记+视频+音频全套资料",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1LQCwztELa",
+      "external_id": "BV1LQCwztELa",
+      "title": "看《老友记S05》学英语：轻松掌握地道口语",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1Qz4y1Q7oN",
+      "external_id": "BV1Qz4y1Q7oN",
+      "title": "Friends Song",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1SjG16GEyV",
+      "external_id": "BV1SjG16GEyV",
+      "title": "【Chill English】谈论过度思考 | 深度英语对话与影子跟读练习 | B1–C1",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1Yx1rziEAn",
+      "external_id": "BV1Yx1rziEAn",
+      "title": "《老友记》Friends 全10季236集 纯英文字幕学英语｜生活口语全覆盖 含原声MP3＋纯英文台词本",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1f8411Z7TK",
+      "external_id": "BV1f8411Z7TK",
+      "title": "Friends 老友记 学英语 073",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1ojT16CEii",
+      "external_id": "BV1ojT16CEii",
+      "title": "老友记 英语全英文纯英文字幕版 超清",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1q3vCBqESK",
+      "external_id": "BV1q3vCBqESK",
+      "title": "美剧精讲系列课程｜老友记第一季｜高频口语 × 真实语境",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1rYTxz3EFV",
+      "external_id": "BV1rYTxz3EFV",
+      "title": "【BBC 简单英语】12.谈论电影 Talking about films",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-film-BV1xcAazXEAu",
+      "external_id": "BV1xcAazXEAu",
+      "title": "跟温柔小姐姐练习影子跟读|Shadow Me_ _ Episode 4 _ English with Ferrol(720P_HD)",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "film"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1144y1U71f",
+      "external_id": "BV1144y1U71f",
+      "title": "[双语|MrFudgeMonkeyz] MrFudgeMonkeyz plays Minecraft",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18JkXBBELV",
+      "external_id": "BV18JkXBBELV",
+      "title": "【双语字幕】Learn English with Minecraft Hardcore（中英字幕，地道慢速英语）",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1EJyjz6EXe",
+      "external_id": "BV1EJyjz6EXe",
+      "title": "Learn English with Minecraft #16 - CHERRY GROVE!!",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1dzJC6PE15",
+      "external_id": "BV1dzJC6PE15",
+      "title": "看油管《我的世界minecraft》慢速解说视频学英语啦！Learn English with Minecraft Hardcore21集高清英字+PDF台词本",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "gaming"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Cs41117Z2",
+      "external_id": "BV1Cs41117Z2",
+      "title": "【CrashCourse碰撞课程】分权与制衡 - 政府与政治 @柚子木字幕组",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1D7gZ6GErM",
+      "external_id": "BV1D7gZ6GErM",
+      "title": "TED-Ed 精选百集",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1Dk4y137oK",
+      "external_id": "BV1Dk4y137oK",
+      "title": "【TED-Ed】地球的 24 小时——在一张画面中",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1ms411a7LH",
+      "external_id": "BV1ms411a7LH",
+      "title": "【TED-ed】学外语的好处【6小时字幕组】",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1yP4y1D7wM",
+      "external_id": "BV1yP4y1D7wM",
+      "title": "【TED-ED】【人工智能如何改变全世界？】【中英双语自翻译熟肉】【2022-12-07】",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1zt4y1Z75v",
+      "external_id": "BV1zt4y1Z75v",
+      "title": "【TED-Ed】演奏乐器是如何让大脑获益的？|How playing an instrument benefits your brain?",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "tech"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV17PgG6sE61",
+      "external_id": "BV17PgG6sE61",
+      "title": "hotel tales全解锁教程",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV18c411g7hw",
+      "external_id": "BV18c411g7hw",
+      "title": "实用高频商务情景对话 机场接待客户 （中英双语）| Airport reception of customer",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV19Ut2zVEYR",
+      "external_id": "BV19Ut2zVEYR",
+      "title": "旅遊英語開口說，形成英語腦：馬來西亞吉隆坡篇，美小5級水平 (Travel English for Kuala Lumpur)",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1Fc411K7VC",
+      "external_id": "BV1Fc411K7VC",
+      "title": "At the Hotel Conversation - Making Complaint | English Speaking Practice",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1HTkezRENv",
+      "external_id": "BV1HTkezRENv",
+      "title": "恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1eT4y1u7UK",
+      "external_id": "BV1eT4y1u7UK",
+      "title": "旅行英语实用懒人包TRAVEL ENGLISH#Episode 01#Asking for Directions迷路了如何问路？",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1h8411V7Qy",
+      "external_id": "BV1h8411V7Qy",
+      "title": "角色扮演英語會話 _ 酒店訂房英文 _ Make a Hotel Reservation _ Book a Room _ Role-play English C",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1htARzYE82",
+      "external_id": "BV1htARzYE82",
+      "title": "Let&#x27;s Learn English at the Airport! ✈️👨‍✈️🛩️",
+      "prev_level": "A0",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1po4y1J7Kq",
+      "external_id": "BV1po4y1J7Kq",
+      "title": "实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Dialogues",
+      "prev_level": "B2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "travel"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1354y117fp",
+      "external_id": "BV1354y117fp",
+      "title": "Azrael 职场商务英语之 商务用餐  business dinner ！",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV14C4y1d7fg",
+      "external_id": "BV14C4y1d7fg",
+      "title": "英语话题：询问工作 Jobs &amp; Occupations  Learn Professions in English",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV16H4y1V7W5",
+      "external_id": "BV16H4y1V7W5",
+      "title": "全网首发 | 剑桥商务英语精讲课01",
+      "prev_level": "A1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1CoHQ6rEMC",
+      "external_id": "BV1CoHQ6rEMC",
+      "title": "【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1gMLnzYE8a",
+      "external_id": "BV1gMLnzYE8a",
+      "title": "【英语字幕】商务英语学习播客 Confident Business English 英语外教课程 职场英语提升 英语听力练习 自学英语 睡前英语 商务精英必备",
+      "prev_level": "A2",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1ixAfzJE5J",
+      "external_id": "BV1ixAfzJE5J",
+      "title": "工作英语| 办公室英语 | Work English | Office English",
+      "prev_level": "C1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1nL4y1T7pb",
+      "external_id": "BV1nL4y1T7pb",
+      "title": "剑桥商务英语（BEC）高级课程（68课全）",
+      "prev_level": "B1",
+      "prev_skill_tag": "oral_scene",
+      "prev_topic_tags": [
+        "workplace"
+      ],
+      "transcript_source": "no_local_transcript",
+      "duration_sec": null,
+      "decision": "review",
+      "decision_reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
+      "content_language": "en"
+    }
+  ]
+}

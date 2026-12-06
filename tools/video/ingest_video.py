@@ -4,14 +4,21 @@
 唯一入口，负责：
   1) 看缺口（兴趣 × 级别矩阵）
   2) 从计划 / URL 写入事实层 catalog 行（bilibili / youtube / openlist / oss）
-  3) 挂上 EN/ZH 外挂字幕路径（本地文件可经 ECS 自动上传 OSS）
-  4) 同步 catalog 到 ECS
+  3) **skill-analyze**：软字幕 → classify → keep/review/drop 确认清单（先分析后补字幕）
+  4) 挂上 EN/ZH 外挂字幕路径（本地文件可经 ECS 自动上传 OSS）— 须清单确认后再做
+  5) 同步 catalog 到 ECS
+
+技能工作流顺序（对齐 PRD V1.3）：
+  grill/teach goals → curate whitelist → softsub/transcribe → classify 事实层
+  → 人工确认清单 → attach-subs/--push-oss →（可选）book-to-skill word_clips
+  VEA 不做美学选片。
 
 用法：
   python3 tools/video/ingest_video.py gaps
   python3 tools/video/ingest_video.py fill-from-plan [--dry-run] [--per-cell 2]
   python3 tools/video/ingest_video.py add --source bilibili --id BV1xxx \\
       --title '...' --topic travel --level A1 [--watch-url ...]
+  python3 tools/video/ingest_video.py skill-analyze --prefer-short --limit 80 --write-catalog
   python3 tools/video/ingest_video.py attach-subs --id loose-bili-BV1xxx \\
       --en path/en.srt [--zh path/zh.srt] [--push-oss]
   python3 tools/video/ingest_video.py sync-ecs
@@ -850,6 +857,58 @@ def build_parser() -> argparse.ArgumentParser:
         return subprocess.call(cmd)
 
     st.set_defaults(func=_status)
+
+    sk = sub.add_parser(
+        "skill-analyze",
+        help="技能判别：软字幕→classify→keep/review/drop 清单（默认不补字幕/不上 OSS）",
+    )
+    sk.add_argument("--dry-run", action="store_true")
+    sk.add_argument("--write-catalog", action="store_true")
+    sk.add_argument("--limit", type=int, default=None)
+    sk.add_argument("--prefer-short", action="store_true")
+    sk.add_argument("--max-duration", type=float, default=None)
+    sk.add_argument("--reanalyze", action="store_true")
+    sk.add_argument("--include-series", action="store_true")
+    sk.add_argument("--all-sources", action="store_true")
+    sk.add_argument(
+        "--fetch-remote",
+        action="store_true",
+        help="本地无字幕时才调 video-transcribe（确认前慎用）",
+    )
+    sk.add_argument("--allow-asr", action="store_true")
+    sk.add_argument("--ids", nargs="*")
+    sk.add_argument("--date", default=None)
+
+    def _skill_analyze(ns: argparse.Namespace) -> int:
+        cmd = [sys.executable, str(REPO / "tools" / "video" / "run_skill_ingest.py")]
+        if ns.dry_run:
+            cmd.append("--dry-run")
+        if ns.write_catalog:
+            cmd.append("--write-catalog")
+        if ns.limit is not None:
+            cmd.extend(["--limit", str(ns.limit)])
+        if ns.prefer_short:
+            cmd.append("--prefer-short")
+        if ns.max_duration is not None:
+            cmd.extend(["--max-duration", str(ns.max_duration)])
+        if ns.reanalyze:
+            cmd.append("--reanalyze")
+        if ns.include_series:
+            cmd.append("--include-series")
+        if ns.all_sources:
+            cmd.append("--all-sources")
+        if ns.fetch_remote:
+            cmd.append("--fetch-remote")
+        if ns.allow_asr:
+            cmd.append("--allow-asr")
+        if ns.ids:
+            cmd.append("--ids")
+            cmd.extend(ns.ids)
+        if ns.date:
+            cmd.extend(["--date", ns.date])
+        return subprocess.call(cmd)
+
+    sk.set_defaults(func=_skill_analyze)
     return ap
 
 
