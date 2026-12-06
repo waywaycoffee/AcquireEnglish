@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>萌宠塔防 · 守树门</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e2018;overflow:hidden;
+    font-family:"PingFang SC","Noto Sans SC",sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;}
+  canvas{display:block;width:100vw;height:100vh;}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+const CW = 430, CH = 932;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let S = 1, OX = 0, OY = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  S = Math.min(w / CW, h / CH);
+  OX = (w - CW * S) / 2 / S; OY = (h - CW * S) / 2 / S;
+  OX = (w - CW * S) / 2 / S; OY = (h - CH * S) / 2 / S;
+}
+window.addEventListener('resize', resize);
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+  ctx.closePath();
+}
+
+const SRC = {
+  frog:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc',
+  cat:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fl9rbmimjoqtoAxhCaWcKGeRn0X',
+  pup:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W6CCbb8waoLI2yxiimqcz1wmn1N',
+  mush:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ke59bAlnboa6Ioxtjnjc30nRnpf',
+  bug:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hfg0b3cuho2AwOxSKURcK9manqd',
+  slime: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NN6AbZLFMorSLxxzQuYccuWOnVc',
+  boss:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q3XyboyFOouVTrxMziaczzKmnEh',
+  candy: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad'
+};
+const IMG = {};
+for (const k in SRC){ const im = new Image(); im.src = SRC[k]; IMG[k] = im; }
+
+let AC = null;
+function tone(f, d, t, v){
+  try{
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const now = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = t || 'sine'; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v || .05, now);
+    g.gain.exponentialRampToValueAtTime(.0001, now + d);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now + d + .02);
+  }catch(e){}
+}
+
+const BANK = [
+  ['forest','森林'],['river','河流'],['stone','石头'],['leaf','叶子'],['light','光'],
+  ['mushroom','蘑菇'],['frog','青蛙'],['shadow','影子'],['brave','勇敢的'],['quiet','安静的'],
+  ['gather','收集'],['protect','保护'],['bridge','桥'],['harvest','收获'],['ancient','古老的'],
+  ['guard','守卫'],['spirit','灵魂'],['thunder','雷'],['crystal','水晶'],['whisper','低语'],
+  ['courage','勇气'],['rescue','营救'],['swift','迅速的'],['fragile','脆弱的'],['moss','苔藓'],
+  ['glimmer','微光'],['restore','恢复'],['shield','盾牌'],['valley','山谷'],['echo','回声'],
+  ['fierce','凶猛的'],['steady','稳定的'],['blossom','开花'],['wander','漫游'],['vanish','消失'],
+  ['guardian','守护者']
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const COLS = 4, ROWS = 6, CELL = 84, GAP = 6;
+const GX = (CW - (COLS * CELL + (COLS - 1) * GAP)) / 2;
+const GY = 208;
+const colX = c => GX + c * (CELL + GAP) + CELL / 2;
+const rowY = r => GY + r * (CELL + GAP) + CELL / 2;
+const BOTTOM = GY + ROWS * (CELL + GAP);
+const TOP_SPAWN = 168;
+const COST = 25;
+const PETS = [
+  { key: 'frog', name: '焰蛙', dmg: 14, cd: 0.85, color: '#ff8a5c' },
+  { key: 'cat',  name: '叶猫', dmg: 10, cd: 0.6,  color: '#8cf5b4' },
+  { key: 'pup',  name: '电犬', dmg: 18, cd: 1.15, color: '#ffe27a' }
+];
+
+let G = null;
+function newGame(){
+  return {
+    state: 'prep', wave: 0, maxWave: 3, hp: 5, candy: 100, score: 0,
+    t: 0, pets: [], enemies: [], bullets: [], fx: [],
+    spawnQ: [], spawnT: 0, quiz: null, msg: null, msgT: 0,
+    picked: 0, hasteT: 0, slowAll: 0, shake: 0, flash: 0, flashCol: '#fff',
+    over: false
+  };
+}
+
+function makeQuiz(){
+  const idx = Math.floor(Math.random() * BANK.length);
+  const [word, cn] = BANK[idx];
+  const others = shuffle(BANK.filter((_, i) => i !== idx)).slice(0, 3).map(o => o[1]);
+  return { word, opts: shuffle([cn, ...others]).map(t => ({ t, ok: t === cn })), done: false, pick: -1 };
+}
+
+function startWave(){
+  const w = G.wave + 1;
+  G.wave = w;
+  const list = [];
+  const count = 4 + w * 2;
+  for (let i = 0; i < count; i++) list.push({ boss: false });
+  if (w === G.maxWave) list.unshift({ boss: true });
+  G.spawnQ = list;
+  G.spawnT = 0.3;
+  G.state = 'wave';
+  G.quiz = null;
+}
+
+function spawnOne(boss){
+  const col = Math.floor(Math.random() * COLS);
+  const baseHp = 46 + G.wave * 18;
+  G.enemies.push({
+    col, y: TOP_SPAWN, boss,
+    hp: boss ? baseHp * 6 : baseHp, maxHp: boss ? baseHp * 6 : baseHp,
+    speed: (boss ? 24 : 34) + G.wave * 2,
+    hit: 0, wob: Math.random() * 6
+  });
+}
+
+function petAt(c, r){ return G.pets.find(p => p.c === c && p.r === r); }
+
+/* ===== 输入 ===== */
+function pos(e){ return { x: e.clientX / window.innerWidth * CW, y: e.clientY / window.innerHeight * CH }; }
+cv.addEventListener('pointerdown', e => {
+  if (!AC) { try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
+  const p = pos(e);
+
+  if (G.state === 'over'){
+    if (p.y > 720) newRun();
+    return;
+  }
+  if (G.quiz && !G.quiz.done){
+    const bw = 196, bh = 62, gap = 10;
+    const ox = (CW - (bw * 2 + gap)) / 2, oy = 560;
+    for (let i = 0; i < 4; i++){
+      const cx = ox + (i % 2) * (bw + gap), cy = oy + Math.floor(i / 2) * (bh + gap);
+      if (p.x >= cx && p.x <= cx + bw && p.y >= cy && p.y <= cy + bh){ answer(i); return; }
+    }
+    return;
+  }
+
+  // 选宠
+  for (let i = 0; i < PETS.length; i++){
+    const x = 16 + i * 96, y = 806;
+    if (p.x >= x && p.x <= x + 88 && p.y >= y && p.y <= y + 92){ G.picked = i; tone(520, .06, 'sine', .04); return; }
+  }
+
+  // 开始下一波
+  if (G.state === 'prep'){
+    if (p.x > CW / 2 - 110 && p.x < CW / 2 + 110 && p.y > 738 && p.y < 800){
+      G.quiz = makeQuiz(); G.state = 'quiz'; tone(700, .12, 'triangle', .05); return;
+    }
+  }
+
+  // 放宠
+  if (G.state === 'prep' || G.state === 'wave'){
+    for (let c = 0; c < COLS; c++){
+      for (let r = 0; r < ROWS; r++){
+        const x = GX + c * (CELL + GAP), y = GY + r * (CELL + GAP);
+        if (p.x >= x && p.x <= x + CELL && p.y >= y && p.y <= y + CELL){
+          if (petAt(c, r)) return;
+          if (G.candy < COST){ G.msg = '糖果不够'; G.msgT = 0; tone(200, .15, 'sawtooth', .04); return; }
+          G.candy -= COST;
+          G.pets.push({ c, r, ...PETS[G.picked], cdT: 0, pulse: 0 });
+          tone(420, .1, 'triangle', .05);
+          return;
+        }
+      }
+    }
+  }
+});
+
+function answer(i){
+  const q = G.quiz;
+  if (!q || q.done) return;
+  q.done = true; q.pick = i;
+  const ok = q.opts[i].ok;
+  if (ok){
+    G.candy += 30;
+    for (const e of G.enemies){ e.hp -= 45; e.hit = 1; }
+    G.hasteT = 8; G.flash = .6; G.flashCol = '#8cf5b4';
+    G.msg = '答对 · 落雷'; tone(760, .12, 'triangle', .06);
+    setTimeout(() => tone(1080, .18, 'triangle', .05), 90);
+  } else {
+    G.slowAll = 5;
+    G.flash = .6; G.flashCol = '#ff8a8a';
+    G.msg = '答错 · 怪物加速'; tone(180, .25, 'sawtooth', .05);
+  }
+  G.msgT = 0;
+  setTimeout(() => { if (G.state === 'quiz'){ G.quiz = null; startWave(); } }, 620);
+}
+
+function newRun(){ G = newGame(); }
+
+/* ===== 更新 ===== */
+function update(dt){
+  if (!G) return;
+  G.t += dt; G.msgT += dt;
+  G.shake = Math.max(0, G.shake - dt * 3);
+  G.flash = Math.max(0, G.flash - dt * 1.8);
+  G.hasteT = Math.max(0, G.hasteT - dt);
+  G.slowAll = Math.max(0, G.slowAll - dt);
+
+  if (G.state === 'wave'){
+    G.spawnT -= dt;
+    if (G.spawnT <= 0 && G.spawnQ.length){
+      const n = G.spawnQ.shift();
+      spawnOne(n.boss);
+      G.spawnT = n.boss ? 1.2 : 0.85;
+    }
+
+    for (const e of G.enemies){
+      e.hit = Math.max(0, e.hit - dt * 3);
+      e.y += e.speed * (G.slowAll > 0 ? 1.5 : 1) * dt;
+      if (e.y > BOTTOM + 40){
+        e.dead = true;
+        G.hp -= e.boss ? 2 : 1;
+        G.shake = 1; G.flash = .5; G.flashCol = '#ff6b6b';
+        tone(140, .25, 'sawtooth', .05);
+        if (G.hp <= 0){ G.hp = 0; G.state = 'over'; tone(220, .6, 'sine', .06); }
+      }
+    }
+
+    for (const p of G.pets){
+      p.cdT -= dt; p.pulse = Math.max(0, p.pulse - dt * 3);
+      const cdMul = G.hasteT > 0 ? 0.55 : 1;
+      if (p.cdT <= 0){
+        const target = G.enemies.find(e => !e.dead && e.col === p.c && e.y < rowY(p.r) + 20 && e.y > TOP_SPAWN - 40);
+        if (target){
+          p.cdT = p.cd * cdMul; p.pulse = 1;
+          G.bullets.push({ x: colX(p.c), y: rowY(p.r) - 10, dmg: p.dmg, col: p.c, color: p.color });
+          tone(620, .04, 'square', .02);
+        } else p.cdT = 0.1;
+      }
+    }
+
+    for (const b of G.bullets){
+      b.y -= 520 * dt;
+      const hit = G.enemies.find(e => !e.dead && e.col === b.col && Math.abs(e.y - b.y) < 34);
+      if (hit){ hit.hp -= b.dmg; hit.hit = 1; b.dead = true; }
+      if (b.y < TOP_SPAWN - 60) b.dead = true;
+    }
+
+    for (const e of G.enemies){
+      if (e.hp <= 0 && !e.dead){
+        e.dead = true; G.candy += e.boss ? 60 : 12; G.score += e.boss ? 200 : 20;
+        G.fx.push({ x: colX(e.col), y: e.y, t: 0, big: e.boss });
+        tone(880, .08, 'triangle', .04);
+      }
+    }
+    G.enemies = G.enemies.filter(e => !e.dead);
+    G.bullets = G.bullets.filter(b => !b.dead);
+
+    if (G.state === 'wave' && !G.spawnQ.length && !G.enemies.length){
+      if (G.wave >= G.maxWave){ G.state = 'win'; G.score += 500; tone(900, .2, 'sine', .06); }
+      else { G.state = 'prep'; G.candy += 25; }
+    }
+  }
+
+  for (const f of G.fx) f.t += dt;
+  G.fx = G.fx.filter(f => f.t < .6);
+}
+
+/* ===== 绘制 ===== */
+function bg(){
+  const g = ctx.createLinearGradient(0, 0, 0, CH);
+  g.addColorStop(0, '#2c6b47'); g.addColorStop(.45, '#245a3d'); g.addColorStop(1, '#173f2b');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = '#9ef2c2';
+  for (let i = 0; i < 50; i++){
+    const x = (i * 89) % CW, y = (i * 157) % CH;
+    ctx.fillRect(x, y, 3, 3);
+  }
+  ctx.restore();
+}
+
+function grid(){
+  // 可放宠的草地格
+  for (let r = 0; r < ROWS; r++){
+    for (let c = 0; c < COLS; c++){
+      const x = GX + c * (CELL + GAP), y = GY + r * (CELL + GAP);
+      ctx.fillStyle = (r + c) % 2 ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.02)';
+      rr(x, y, CELL, CELL, 12); ctx.fill();
+      ctx.strokeStyle = 'rgba(180,255,210,0.10)'; ctx.lineWidth = 1;
+      rr(x, y, CELL, CELL, 12); ctx.stroke();
+    }
+  }
+  // 底部树门围栏
+  ctx.save();
+  const fy = BOTTOM + 6;
+  const fg = ctx.createLinearGradient(0, fy, 0, fy + 26);
+  fg.addColorStop(0, 'rgba(180,120,70,0.85)'); fg.addColorStop(1, 'rgba(90,58,32,0.9)');
+  ctx.fillStyle = fg; rr(GX, fy, COLS * CELL + (COLS - 1) * GAP, 22, 8); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,220,170,0.18)'; ctx.lineWidth = 1;
+  for (let i = 0; i < 12; i++){ const x = GX + i * 26; ctx.beginPath(); ctx.moveTo(x, fy + 2); ctx.lineTo(x, fy + 20); ctx.stroke(); }
+  ctx.restore();
+
+  // 上方来怪通道
+  for (let c = 0; c < COLS; c++){
+    const x = colX(c);
+    ctx.strokeStyle = 'rgba(255,140,140,0.18)'; ctx.lineWidth = 2; ctx.setLineDash([8, 10]);
+    ctx.beginPath(); ctx.moveTo(x, TOP_SPAWN); ctx.lineTo(x, GY - 6); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+function hud(){
+  // 树门血量
+  ctx.save();
+  ctx.fillStyle = 'rgba(8,26,18,0.55)';
+  rr(14, 16, 150, 44, 22); ctx.fill();
+  ctx.drawImage(IMG.frog, 20, 22, 32, 32);
+  ctx.fillStyle = '#eafff1'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('树门 ' + G.hp, 58, 39);
+
+  ctx.fillStyle = 'rgba(8,26,18,0.55)';
+  rr(174, 16, 92, 44, 22); ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('波 ' + Math.max(1, G.wave) + '/' + G.maxWave, 220, 39);
+
+  ctx.fillStyle = 'rgba(8,26,18,0.55)';
+  rr(CW - 14 - 132, 16, 132, 44, 22); ctx.fill();
+  ctx.drawImage(IMG.candy, CW - 142, 24, 28, 28);
+  ctx.textAlign = 'left';
+  ctx.fillText(String(G.candy), CW - 108, 39);
+  ctx.restore();
+
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(230,255,240,0.55)';
+  ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('点草地放萌宠（' + COST + ' 糖果）· 只打本列上方的怪 · 每列都要布防', CW / 2, 80);
+  if (G.hasteT > 0){
+    ctx.fillStyle = '#9ef2c2';
+    ctx.font = '800 14px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('攻速提升 ' + G.hasteT.toFixed(0) + 's', CW / 2, 104);
+  }
+  ctx.restore();
+}
+
+function drawPets(){
+  for (const p of G.pets){
+    const x = colX(p.c), y = rowY(p.r);
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.beginPath(); ctx.ellipse(x, y + 28, 26, 8, 0, 0, 7); ctx.fill();
+    const s = 72 + p.pulse * 6;
+    ctx.drawImage(IMG[p.key], x - s / 2, y - s / 2 + 4, s, s);
+    ctx.restore();
+  }
+}
+
+function drawEnemies(){
+  const order = [...G.enemies].sort((a, b) => a.y - b.y);
+  for (const e of order){
+    const x = colX(e.col) + Math.sin(G.t * 4 + e.wob) * 4;
+    const s = e.boss ? 108 : 64;
+    ctx.save();
+    ctx.globalAlpha = .28; ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(x, e.y + s * .38, s * .3, s * .1, 0, 0, 7); ctx.fill();
+    ctx.globalAlpha = 1;
+    const img = e.boss ? IMG.boss : IMG.slime;
+    ctx.drawImage(img, x - s / 2, e.y - s / 2, s, s);
+    if (e.hit > 0){
+      ctx.globalAlpha = e.hit * .5; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.ellipse(x, e.y, s * .38, s * .42, 0, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+
+    // 血条
+    const w = e.boss ? 96 : 54, hpR = Math.max(0, e.hp / e.maxHp);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    rr(x - w / 2, e.y - s / 2 - 12, w, 6, 3); ctx.fill();
+    ctx.fillStyle = hpR > .5 ? '#7ef0a6' : hpR > .25 ? '#ffd98a' : '#ff8a8a';
+    rr(x - w / 2, e.y - s / 2 - 12, w * hpR, 6, 3); ctx.fill();
+  }
+}
+
+function drawBullets(){
+  for (const b of G.bullets){
+    ctx.save();
+    ctx.globalAlpha = .9; ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, 7); ctx.fill();
+    ctx.globalAlpha = .25;
+    ctx.beginPath(); ctx.arc(b.x, b.y + 8, 7, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  for (const f of G.fx){
+    const k = 1 - f.t / .6;
+    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#fff2b8';
+    ctx.beginPath(); ctx.arc(f.x, f.y, (f.big ? 40 : 22) * (1 - k) + 6, 0, 7); ctx.fill(); ctx.restore();
+  }
+}
+
+function panel(){
+  const y0 = 800;
+  ctx.save();
+  const g = ctx.createLinearGradient(0, y0 - 30, 0, CH);
+  g.addColorStop(0, 'rgba(6,20,14,0)'); g.addColorStop(.4, 'rgba(6,20,14,0.8)'); g.addColorStop(1, 'rgba(6,20,14,0.95)');
+  ctx.fillStyle = g; ctx.fillRect(-40, y0 - 30, CW + 80, CH - y0 + 60);
+  ctx.restore();
+
+  for (let i = 0; i < PETS.length; i++){
+    const p = PETS[i], x = 16 + i * 96, y = 806, on = G.picked === i;
+    ctx.save();
+    ctx.fillStyle = on ? 'rgba(140,245,180,0.18)' : 'rgba(255,255,255,0.06)';
+    rr(x, y, 88, 92, 16); ctx.fill();
+    if (on){ ctx.strokeStyle = '#8cf5b4'; ctx.lineWidth = 2; rr(x, y, 88, 92, 16); ctx.stroke(); }
+    ctx.restore();
+    ctx.drawImage(IMG[p.key], x + 44 - 28, y + 6, 56, 56);
+    ctx.fillStyle = '#eafff1'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 12px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(p.name, x + 44, y + 78);
+  }
+
+  if (G.state === 'prep'){
+    ctx.fillStyle = '#8cf5b4';
+    rr(CW - 16 - 108, 814, 108, 76, 18); ctx.fill();
+    ctx.fillStyle = '#0c2a1c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('开波', CW - 70, 838);
+    ctx.font = '700 12px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('先答题', CW - 70, 862);
+  }
+}
+
+function quizPanel(){
+  const q = G.quiz; if (!q) return;
+  ctx.fillStyle = 'rgba(4,14,10,0.86)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.save();
+  ctx.fillStyle = '#fbfaf3'; rr(40, 380, CW - 80, 86, 20); ctx.fill();
+  ctx.fillStyle = '#26332a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let fs = 32;
+  ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  while (ctx.measureText(q.word).width > CW - 130 && fs > 18){ fs--; ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif'; }
+  ctx.fillText(q.word, CW / 2, 423);
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(6,22,15,0.92)'; rr(48, 478, CW - 96, 68, 16); ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(220,255,235,0.72)';
+  ctx.font = '600 13.5px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('答对：全场落雷 + 攻速提升', CW / 2, 500);
+  ctx.fillText('答错：怪物提速', CW / 2, 520);
+  ctx.fillStyle = '#9ef2c2';
+  ctx.font = '800 14px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('第 ' + (G.wave + 1) + ' 波 · 准备接敌', CW / 2, 533);
+  ctx.restore();
+
+  const bw = 196, bh = 62, gap = 10;
+  const ox = (CW - (bw * 2 + gap)) / 2, oy = 560;
+  for (let i = 0; i < 4; i++){
+    const cx = ox + (i % 2) * (bw + gap), cy = oy + Math.floor(i / 2) * (bh + gap);
+    let bg = 'rgba(255,255,255,0.95)', fg = '#26332a', bd = 'rgba(255,255,255,0.4)';
+    if (q.done){
+      if (q.opts[i].ok){ bg = '#8cf5b4'; fg = '#0d3a20'; bd = '#37d07d'; }
+      else if (i === q.pick){ bg = '#ffb3b3'; fg = '#5a1111'; bd = '#ff5a5a'; }
+    }
+    ctx.fillStyle = bg; rr(cx, cy, bw, bh, 14); ctx.fill();
+    ctx.strokeStyle = bd; ctx.lineWidth = 2; rr(cx, cy, bw, bh, 14); ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let s2 = 21; ctx.font = '700 ' + s2 + 'px "PingFang SC","Noto Sans SC",sans-serif';
+    while (ctx.measureText(q.opts[i].t).width > bw - 18 && s2 > 13){ s2--; ctx.font = '700 ' + s2 + 'px "PingFang SC","Noto Sans SC",sans-serif'; }
+    ctx.fillText(q.opts[i].t, cx + bw / 2, cy + bh / 2 + 1);
+  }
+}
+
+function endPanel(){
+  const win = G.state === 'win';
+  ctx.fillStyle = 'rgba(4,14,10,0.92)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = win ? '#9ef2c2' : '#ff9a9a';
+  ctx.font = '900 40px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(win ? '守住了' : '树门被攻破', CW / 2, 300);
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 58px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.score), CW / 2, 390);
+  ctx.fillStyle = 'rgba(220,255,235,0.6)';
+  ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('打到第 ' + G.wave + ' 波', CW / 2, 434);
+
+  ctx.fillStyle = '#8cf5b4';
+  rr(52, 720, CW - 104, 58, 29); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('重新开局', CW / 2, 750);
+}
+
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#0e2018'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
+  ctx.save(); ctx.translate(OX, OY); ctx.scale(S, S);
+  if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
+  bg(); grid(); hud();
+  drawEnemies(); drawPets(); drawBullets();
+  panel();
+  if (G.flash > 0){
+    ctx.globalAlpha = G.flash * .25; ctx.fillStyle = G.flashCol;
+    ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.globalAlpha = 1;
+  }
+  if (G.msg && G.msgT < 1.4){
+    ctx.save(); ctx.globalAlpha = Math.min(1, 1.4 - G.msgT);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#eafff1';
+    ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+    const w = ctx.measureText(G.msg).width + 44;
+    ctx.fillStyle = 'rgba(8,26,18,0.8)'; rr(CW / 2 - w / 2, 140, w, 46, 23); ctx.fill();
+    ctx.fillStyle = '#eafff1'; ctx.fillText(G.msg, CW / 2, 164);
+    ctx.restore();
+  }
+  if (G.state === 'quiz') quizPanel();
+  if (G.state === 'over' || G.state === 'win') endPanel();
+  ctx.restore();
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); render(); requestAnimationFrame(loop);
+}
+resize(); G = newGame(); requestAnimationFrame(loop);
+Object.defineProperty(window, 'G', { get: () => G });
+</script>
+</body>
+</html>

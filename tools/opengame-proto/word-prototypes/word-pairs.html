@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>单词配对 · 消消乐</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e1f16;overflow:hidden;
+    font-family:"PingFang SC","Noto Sans SC",sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;}
+  canvas{display:block;width:100vw;height:100vh;}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+const CW = 430, CH = 932;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let S = 1, OX = 0, OY = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  S = Math.min(w / CW, h / CH);
+  OX = (w - CW * S) / 2 / S; OY = (h - CH * S) / 2 / S;
+}
+window.addEventListener('resize', resize);
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.rect(x, y, w, h); }
+  ctx.closePath();
+}
+
+const SRC = {
+  candy: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad',
+  frog:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc'
+};
+const IMG = {};
+for (const k in SRC){ const im = new Image(); im.src = SRC[k]; IMG[k] = im; }
+
+let AC = null;
+function tone(f, d, t, v){
+  try{
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const now = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = t || 'sine'; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v || .05, now);
+    g.gain.exponentialRampToValueAtTime(.0001, now + d);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now + d + .02);
+  }catch(e){}
+}
+
+const BANK = [
+  ['forest','森林'],['river','河流'],['stone','石头'],['leaf','叶子'],['light','光'],
+  ['mushroom','蘑菇'],['frog','青蛙'],['shadow','影子'],['brave','勇敢的'],['quiet','安静的'],
+  ['gather','收集'],['protect','保护'],['bridge','桥'],['harvest','收获'],['ancient','古老的'],
+  ['guard','守卫'],['spirit','灵魂'],['thunder','雷'],['crystal','水晶'],['whisper','低语'],
+  ['courage','勇气'],['rescue','营救'],['swift','迅速的'],['fragile','脆弱的'],['moss','苔藓'],
+  ['glimmer','微光'],['restore','恢复'],['shield','盾牌'],['valley','山谷'],['echo','回声'],
+  ['fierce','凶猛的'],['steady','稳定的'],['blossom','开花'],['wander','漫游'],['vanish','消失'],
+  ['guardian','守护者']
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const COLS = 4, ROWS = 5, PAD = 10;
+const GRID_X = 15, GRID_TOP = 196, TILE_W = (CW - GRID_X * 2 - PAD * (COLS - 1)) / COLS, TILE_H = 118;
+const TILE_GAP_Y = 8;
+
+let G = null;
+function newLevel(level){
+  const picks = shuffle(BANK).slice(0, (COLS * ROWS) / 2);
+  const tiles = [];
+  picks.forEach((p, i) => {
+    tiles.push({ pair: i, text: p[0], kind: 'en', cleared: false, flip: 0 });
+    tiles.push({ pair: i, text: p[1], kind: 'cn', cleared: false, flip: 0 });
+  });
+  shuffle(tiles);
+  tiles.forEach((t, i) => { t.r = Math.floor(i / COLS); t.c = i % COLS; });
+  return {
+    level, tiles, sel: [], time: 78, score: G ? G.score : 0, combo: 0, best: G ? G.best : 0,
+    state: 'play', msg: null, msgT: 0, particles: [], t: 0, shake: 0
+  };
+}
+
+function start(){ G = newLevel(1); }
+function reset(){ G.score = 0; G = newLevel(1); }
+
+function pos(e){ return { x: e.clientX / window.innerWidth * CW, y: e.clientY / window.innerHeight * CH }; }
+cv.addEventListener('pointerdown', e => {
+  if (!AC) { try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
+  const p = pos(e);
+  if (G.state === 'over' || G.state === 'win'){
+    if (p.y > 700) { if (G.state === 'win') nextLevel(); else reset(); }
+    return;
+  }
+  // 点击方块
+  for (const t of G.tiles){
+    if (t.cleared) continue;
+    const x = GRID_X + t.c * (TILE_W + PAD), y = GRID_TOP + t.r * (TILE_H + TILE_GAP_Y);
+    if (p.x >= x && p.x <= x + TILE_W && p.y >= y && p.y <= y + TILE_H){ pick(t); return; }
+  }
+});
+
+function pick(t){
+  if (G.sel.includes(t)) return;
+  G.sel.push(t);
+  tone(520 + G.sel.length * 60, .07, 'triangle', .04);
+  if (G.sel.length < 2) return;
+  const [a, b] = G.sel;
+  if (a.pair === b.pair){
+    a.cleared = b.cleared = true;
+    G.combo++;
+    const gain = 30 + Math.min(5, G.combo) * 10;
+    G.score += gain;
+    G.time = Math.min(99, G.time + 2.5);
+    burst(a); burst(b);
+    G.msg = '+' + gain + (G.combo > 1 ? '  连击 ' + G.combo : '');
+    G.msgT = 0;
+    tone(760, .1, 'triangle', .06);
+    setTimeout(() => tone(1040, .12, 'triangle', .05), 80);
+    G.sel = [];
+    if (G.tiles.every(x => x.cleared)){
+      G.state = 'win';
+      G.best = Math.max(G.best, G.score);
+      setTimeout(() => { tone(880, .2, 'sine', .06); tone(1180, .25, 'sine', .05); }, 120);
+    }
+  } else {
+    G.combo = 0; G.shake = 1;
+    tone(180, .18, 'sawtooth', .05);
+    setTimeout(() => { G.sel = []; }, 380);
+  }
+}
+
+function burst(t){
+  const x = GRID_X + t.c * (TILE_W + PAD) + TILE_W / 2;
+  const y = GRID_TOP + t.r * (TILE_H + TILE_GAP_Y) + TILE_H / 2;
+  for (let i = 0; i < 8; i++){
+    const a = Math.PI * 2 * i / 8;
+    G.particles.push({ x, y, vx: Math.cos(a) * 90, vy: Math.sin(a) * 90, t: 0, c: i % 2 ? '#9ef2c2' : '#ffe27a' });
+  }
+}
+
+function nextLevel(){
+  const lv = G.level + 1;
+  const s = G.score, b = G.best;
+  G = newLevel(lv); G.score = s; G.best = b;
+}
+
+function update(dt){
+  if (!G) return;
+  G.t += dt;
+  if (G.msgT !== null) G.msgT += dt;
+  G.shake = Math.max(0, G.shake - dt * 4);
+  for (const p of G.particles){ p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; }
+  G.particles = G.particles.filter(p => p.t < .6);
+  if (G.state !== 'play') return;
+  G.time -= dt;
+  if (G.time <= 0){ G.time = 0; G.state = 'over'; G.best = Math.max(G.best, G.score); tone(240, .5, 'sine', .05); }
+}
+
+/* ===== 绘制 ===== */
+function bg(){
+  const g = ctx.createLinearGradient(0, 0, 0, CH);
+  g.addColorStop(0, '#1d4a35'); g.addColorStop(.5, '#173d2c'); g.addColorStop(1, '#0f2b1f');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.save();
+  ctx.globalAlpha = .07; ctx.fillStyle = '#9ef2c2';
+  for (let i = 0; i < 40; i++){
+    const x = (i * 97) % CW, y = (i * 173) % CH;
+    ctx.beginPath(); ctx.arc(x, y, 2 + (i % 3), 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function header(){
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  rr(14, 18, 120, 40, 20); ctx.fill();
+  ctx.drawImage(IMG.candy, 22, 24, 28, 28);
+  ctx.fillStyle = '#eafff1'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.font = '800 19px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.score), 56, 39);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  rr(CW - 134, 18, 120, 40, 20); ctx.fill();
+  const low = G.time < 15;
+  ctx.fillStyle = low ? '#ff9a9a' : '#eafff1';
+  ctx.textAlign = 'right';
+  ctx.font = '800 19px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('⏱ ' + Math.ceil(G.time) + 's', CW - 26, 39);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 34px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('单词配对', CW / 2, 100);
+  ctx.fillStyle = 'rgba(200,240,215,0.6)';
+  ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('第 ' + G.level + ' 关 · 点单词和它的释义，两张一起消', CW / 2, 132);
+
+  if (G.combo > 1){
+    ctx.fillStyle = '#9ef2c2';
+    ctx.font = '800 15px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('连击 ' + G.combo, CW / 2, 164);
+  }
+  ctx.restore();
+}
+
+function tiles(){
+  for (const t of G.tiles){
+    if (t.cleared) continue;
+    const x = GRID_X + t.c * (TILE_W + PAD), y = GRID_TOP + t.r * (TILE_H + TILE_GAP_Y);
+    const on = G.sel.includes(t);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = on ? '#fff8d8' : (t.kind === 'en' ? 'rgba(255,255,255,0.95)' : 'rgba(226,255,238,0.92)');
+    rr(x, y, TILE_W, TILE_H, 16); ctx.fill();
+    ctx.restore();
+    if (on){ ctx.strokeStyle = '#8cf5b4'; ctx.lineWidth = 3; rr(x, y, TILE_W, TILE_H, 16); ctx.stroke(); }
+
+    ctx.save();
+    ctx.fillStyle = t.kind === 'en' ? '#1f3a29' : '#2b4a36';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let fs = t.kind === 'en' ? 24 : 26;
+    const f = (w) => `800 ${w}px "PingFang SC","Noto Sans SC",sans-serif`;
+    ctx.font = f(fs);
+    while (ctx.measureText(t.text).width > TILE_W - 14 && fs > 11){ fs--; ctx.font = f(fs); }
+    ctx.fillText(t.text, x + TILE_W / 2, y + TILE_H / 2);
+    ctx.restore();
+  }
+  for (const p of G.particles){
+    ctx.save(); ctx.globalAlpha = 1 - p.t / .6; ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 5 * (1 - p.t), 0, 7); ctx.fill(); ctx.restore();
+  }
+}
+
+function overlay(){
+  ctx.fillStyle = 'rgba(5,16,11,0.9)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const win = G.state === 'win';
+  ctx.fillStyle = win ? '#9ef2c2' : '#ff9a9a';
+  ctx.font = '900 42px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(win ? '清屏！' : '时间到', CW / 2, 300);
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 64px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.score), CW / 2, 400);
+  ctx.fillStyle = 'rgba(220,255,235,0.6)';
+  ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('糖果分 · 第 ' + G.level + ' 关', CW / 2, 444);
+
+  ctx.fillStyle = '#8cf5b4';
+  rr(52, 700, CW - 104, 58, 29); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(win ? '下一关' : '再来一次', CW / 2, 730);
+}
+
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#0e1f16'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
+  ctx.save(); ctx.translate(OX, OY); ctx.scale(S, S);
+  if (G.shake > 0) ctx.translate((Math.random() - .5) * 8 * G.shake, (Math.random() - .5) * 8 * G.shake);
+  bg(); header(); tiles();
+  if (G.msg && G.msgT < 0.9){
+    ctx.save(); ctx.globalAlpha = 1 - G.msgT / .9;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#9ef2c2'; ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(G.msg, CW / 2, 860); ctx.restore();
+  }
+  if (G.state !== 'play') overlay();
+  ctx.restore();
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); render(); requestAnimationFrame(loop);
+}
+resize(); start(); requestAnimationFrame(loop);
+Object.defineProperty(window,'G',{get:()=>G});
+</script>
+</body>
+</html>
