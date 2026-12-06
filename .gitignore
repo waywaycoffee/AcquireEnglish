@@ -176,3 +176,7 @@ apps/web/public/downloads/*.ipa
 apps/web/public/downloads/*.apk
 apps/mobile_harmony/ohos/entry/libs/
 *.db
+
+# AI 漫剧多端协同：纯派生报告与锁文件不入库（check_literary.py 每次覆盖）
+docs/ai漫剧/_llm_work/literary_report.csv
+docs/ai漫剧/_llm_work/.claims.lock
