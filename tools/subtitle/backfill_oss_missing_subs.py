@@ -31,6 +31,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -114,19 +115,55 @@ def download(url: str, dest: Path, expect_bytes: int | None) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     # Keep a stable suffix so partials are easy to spot and rename is atomic.
     tmp = dest.with_name(dest.name + ".download")
-    if tmp.exists():
-        tmp.unlink()
-    req = urllib.request.Request(url, headers={"User-Agent": "acquireenglish-backfill/1.0"})
-    with urllib.request.urlopen(req, timeout=180) as resp, tmp.open("wb") as fh:
-        while True:
-            chunk = resp.read(1 << 20)
-            if not chunk:
+    # urllib hangs indefinitely on large OSS objects here (0 bytes written, no
+    # timeout firing), so hand the transfer to curl with resume + retry.
+    curl = shutil.which("curl")
+    if curl:
+        cmd = [
+            curl,
+            "-L",
+            "--fail",
+            "--retry",
+            "5",
+            "--retry-delay",
+            "5",
+            "--connect-timeout",
+            "30",
+            "--speed-time",
+            "120",
+            "--speed-limit",
+            "1024",
+            "-C",
+            "-",
+            "-o",
+            str(tmp),
+            url,
+        ]
+        for attempt in range(1, 4):
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            if proc.returncode == 0:
                 break
-            fh.write(chunk)
-        fh.flush()
-        os.fsync(fh.fileno())
+            log(f"    下载重试 {attempt}/3：curl 退出码 {proc.returncode}")
+            time.sleep(5)
+        else:
+            raise RuntimeError("curl 下载失败")
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": "acquireenglish-backfill/1.0"})
+        if tmp.exists():
+            tmp.unlink()
+        with urllib.request.urlopen(req, timeout=180) as resp, tmp.open("wb") as fh:
+            while True:
+                chunk = resp.read(1 << 20)
+                if not chunk:
+                    break
+                fh.write(chunk)
+            fh.flush()
+            os.fsync(fh.fileno())
     if not tmp.exists() or tmp.stat().st_size == 0:
         raise RuntimeError("下载结果为空")
+    if expect_bytes and abs(tmp.stat().st_size - expect_bytes) > 1024:
+        size = tmp.stat().st_size
+        raise RuntimeError(f"下载大小不符：{size} != {expect_bytes}")
     os.replace(tmp, dest)
 
 
