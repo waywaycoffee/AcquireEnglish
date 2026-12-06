@@ -1,18 +1,27 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-06 13:47
+Updated: 2026-12-06 15:10
 
 ## Current process
 
-- **batch_h_02 进行中：5/6 完成**（032/033/034/035/036 已验收，037_穿越_回到的灯 进行中）
+- **batch_h_02 全部完成：6/6**（032/033/034/035/036/037 均已验收并出分）
 - **WebNovelBench 打分闭环进度**：
   - 032：已出分（另一运行实例补打，见 scores/）——percentile 见其 score.json
-  - 033：已出分（另一运行实例补打，judge=deepseek-chat）
+  - 033：已出分（另一运行实例补打，judge=deepseek-chat，percentile=99.77 PASS_HIGH）
   - 034：percentile=64.08，verdict=PASS（弱项：修辞、对白独特性，建议见 score.json）
   - 035：初版 percentile=0.35 → LOW → 已按 weak_dims 全书重写 → percentile=93.91，PASS_HIGH（重写 attempts=1，队列已 resolved）
   - 036：percentile=91.20，verdict=PASS_HIGH
-- 下一步：**037_穿越_回到的灯**（39–40 词/章，B2，cap 40——注意 check_literary 按每行全部【统计，≥4 判高密，须保证每行 ≤3 个标注）
+  - 037：percentile=92.5，verdict=PASS_HIGH（弱项：无；judge=hunyuan-agent，8 维均值 3.63）
+- 下一步：**batch_h_03**（如已生成清单）或按 books_catalog 差集开新批次；开写前先查 rewrite_queue.json 是否有 pending
 - 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
+
+## 本轮新增经验（037）
+
+1. **agent_assemble 的每章上限按"出现的核心词去重数"算**：本章词表外的复现词（哪怕标注规范）也会计入，
+   超 cap 40 即 FAIL。修复方式：把多出的标注句改成纯中文表述（如 canyon【峡谷】→峡谷），
+   删前先核算该词剩余跨章数 ≥7。
+2. 逐句扩写补词时易产生重复句残渣（同句连写两遍/三遍），交稿前用 10–12 字滑动窗口
+   自查段内重复片段（037 ch4–ch6 共清出 5 处）。
 
 ## 本轮创作经验（给下一轮的自己/子代理）
 

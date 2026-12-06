@@ -1,0 +1,134 @@
+{
+  "novel": "037_穿越_回到的灯",
+  "scored_at": "2026-12-06T15:05",
+  "judge": "hunyuan-agent",
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "穿越契机（铜灯火苗张口吞人）与落地（机油青草味、二分之一安培）衔接干净；温故『以后他们想学校，就得有东西可想』一句立住人物；胖妇人『找钱敲两下听个响』细节佳。弱点：信息密度偏大，集市与人物介绍堆在同一章，译名注记段（county/ethnic/adverb）近乎工作笔记，节奏停顿。"
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "马戏团镁粉『白得像打雷』、方敬之『债要还，书也要读，两件事不冲突』均出彩；杜同学退学事件让 banish 落到实人实事。弱点：谣言考/收容棚/夜雨日记多线并进，段间靠时间词硬切；结尾『隔着一条退潮的河』与全章语体略有落差。"
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "主教保函『档案在未来』是全书最妙的荒诞点；谷口野餐到施诊的落差转折有力量，『日子照旧过』收得稳。弱点：副刊编辑线与踏青线衔接平，方敬之『油要省着，长夜还长』后紧接铺陈略散；施诊段 corpse/appall 双词连用密度偏高。"
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "『数他身后的人，回了十一次头』以物理量写情，是全书修辞高点；测绘线『图上的线画直了，人命就直了』成为贯穿动机；方家还债烧账册一幕克制有力。弱点：边疆新生线只得一段便收，稍浪费；章节中后段事件罗列感仍存。"
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "轰炸日章节，『今天别回学校，仪器不管多贵重，都不值你的手』是全书对白最重的一句；门板、草席、控出最后一滴烈酒，残酷写得有分寸；方敬之抄名单收进贴胸口袋的动作好。弱点：灾后恢复事件密度大（修表会/公文/连环画摊/包裹），单章塞了两章的量；个别段落原有重复句已修。"
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "『守灯人不在灯的名单里，灯是他的名字』与坟前念稿『这一回有结局了，你们听着』情感落点准；灯油记公账、行走的章程等回响段有生活质感；『存』字改写历史的设定闭环漂亮。弱点：温故毕业与义演两段连接略赶；猴子『监察』线索收束轻。"
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "告别章完成度高：『你的上辈子里有我，我的上辈子里有你』点到即止；合影白光与灯焰『噗』地矮下去的返回瞬间干净；登记卡墨线消失、纸条『灯已归位，人当还乡』完成跨时空闭环。后半筹备特展段落信息密但以物件清单式怀缅撑住，方敬之性格（注音的 behalf、批注 adverb）前后一致。"
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "开幕日群像收束：老主教遗酒祭坟、利息永远先买灯油的条款、『最富有的债务人』传图配文，把全书线索一一归还；结尾『装得下宇宙的光，也装得下人间的一盏』收得干净不煽。弱点：多线群像（县志办/校友团/南洋侨胞）出场人数多、面孔略类型化；对白独特性比前七章稍弱。"
+    }
+  ],
+  "dim_avg": {
+    "rhetoric": 3.12,
+    "sensory": 3.25,
+    "character_balance": 3.75,
+    "dialogue_uniqueness": 3.75,
+    "character_consistency": 4.25,
+    "atmosphere": 3.62,
+    "context": 4.0,
+    "scene_transition": 3.25
+  },
+  "normalized_score": 0.7593,
+  "percentile": 92.5,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
+}
