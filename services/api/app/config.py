@@ -44,8 +44,9 @@ class Settings(BaseSettings):
     flashcard_image_model: str = "doubao-seedream-5-0-flash-260915"
     # 2K 档位（3:4 竖版 ≈ 1536×2048），按张计价与像素无关。
     flashcard_image_size: str = "2K"
-    # 出图超时；Seedream flash 通常 5–15s。
-    flashcard_image_timeout_seconds: float = 90.0
+    # 出图超时。实测：纯文生图 16s；带风格参考图 + 多主体 5W1H prompt 实测 84s
+    # （2K PNG 约 8.8MB，含下载）。取 180s 留出重试与慢时段的余量。
+    flashcard_image_timeout_seconds: float = 180.0
     # Tutor reply TTS (CosyVoice / qwen-audio bilingual ids — one utterance CN+EN).
     tutor_tts_voice_cn: str = "longanfengyue"
     tutor_tts_voice_native: str = "longxiaocheng_v3.1"

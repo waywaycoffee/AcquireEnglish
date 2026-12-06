@@ -29,14 +29,17 @@ _slots = asyncio.Semaphore(3)
 _NAMESPACE = "misc"
 
 _STYLE_BLOCK = (
-    "画风：儿童英语绘本插画，暖米白背景（#FDF6EA 附近），圆润干净的深蓝灰线稿，"
-    "平涂加重彩（gouache 厚涂），轻微纸纹，柔和阴影，饱和度中等偏高。"
-    "正面视角、全景构图，不裁切主体。"
+    "画风：儿童英语绘本插画，圆润干净的深蓝灰线稿，平涂加重彩（gouache 厚涂），"
+    "轻微纸纹，柔和阴影，饱和度中等偏高。正面视角、全景构图，不裁切主体。"
+    "**整体基调保持明亮**：底色为暖米白/浅奶油色，主体被暖光打亮；"
+    "即使场景设定在夜晚或雨天，也只把天空与远景做浅灰蓝处理，"
+    "不要把整幅画面压暗、不要做暗调夜景、不要电影感调色。"
 )
 
 _NO_TEXT_BLOCK = (
     "画面里**不要出现任何文字**：不要字母、单词、数字、标点、招牌文字、书名、"
-    "标签、水印、签名、对话框文字。只在画面右下角留一处空白便于客户端叠加词条。"
+    "标签、水印、签名、对话框文字。**不要画空白方块、留白卡片、白纸贴片之类的叠加层**，"
+    "画面就是一整张完整插画，四边不留硬边白块。"
 )
 
 # pos 前缀 → 画法提示。名词画实物，动词画明显动作，形容词副词画姿态/氛围。
@@ -64,13 +67,48 @@ def style_reference_data_uri() -> str:
     return f"data:image/png;base64,{base64.b64encode(data).decode()}"
 
 
+_LIGHT_BLOCK = (
+    "【明度约束，优先级最高】画面底色必须是浅暖米白（#FBF3E4 附近），整体明亮通透。"
+    "故事里的夜晚、雨天、午夜、暗巷只用来决定光的方向，"
+    "不要把天空、远景、墙面画成深蓝或黑色，不要暗调、不要冷色滤镜、不要电影感打光。"
+    "主体与前景一律被暖黄色灯光照亮，画面留白充足，方便客户端叠加词条文字。"
+)
+
+# 强夜色措辞会把整幅画面压暗，出图时降级成"入夜/照明"而非"午夜"。
+# 场景词里的"雨夜""夜色"同样是暗调来源，所以 where 也要过一遍。
+_NIGHT_REWRITES = [
+    ("雨夜", "雨后傍晚"),
+    ("雪夜", "雪后傍晚"),
+    ("夜色", "傍晚暮色"),
+    ("夜色中", "暮色中"),
+    ("午夜", "傍晚"),
+    ("深夜", "傍晚"),
+    ("半夜", "傍晚"),
+    ("凌晨", "清晨"),
+    ("夜里", "傍晚"),
+    ("夜晚", "傍晚"),
+    ("黑夜", "傍晚"),
+    ("三更", "傍晚"),
+    ("霓虹", "街灯"),
+]
+
+
+def _tame_time(text: str) -> str:
+    """把会压暗画面的夜色措辞换成明亮的等价说法。"""
+    if not text:
+        return ""
+    for src, dst in _NIGHT_REWRITES:
+        text = text.replace(src, dst)
+    return text
+
+
 def build_prompt(words: list[dict], plan: dict) -> str:
     """Compose a scene brief that must contain every target word as a visible object."""
     who = str(plan.get("who") or "").strip()
-    where = str(plan.get("where") or "").strip()
-    when = str(plan.get("when") or "").strip()
-    what = str(plan.get("what") or "").strip()
-    how = str(plan.get("how") or "").strip()
+    where = _tame_time(str(plan.get("where") or "").strip())
+    when = _tame_time(str(plan.get("when") or "").strip())
+    what = _tame_time(str(plan.get("what") or "").strip())
+    how = _tame_time(str(plan.get("how") or "").strip())
 
     scene_lines: list[str] = []
     if who:
@@ -104,6 +142,7 @@ def build_prompt(words: list[dict], plan: dict) -> str:
             "确实画不出来的词，就用最接近的姿势或场景细节暗示，绝不写字。",
             "整体要有荒诞、幽默、略微超现实的感觉，但物件造型写实可辨认。",
             _NO_TEXT_BLOCK,
+            _LIGHT_BLOCK,
         ]
     )
 
