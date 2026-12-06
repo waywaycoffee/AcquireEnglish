@@ -65,6 +65,10 @@ OSS_POOL_SERIES = (
 
 TARGET_PER_TOPIC = 20
 
+# 推荐栏要分层：A1 新人进来也得有片可看，B1 给进阶留一点。
+# 缺口用同等级源片克隆补齐（复用媒体，不改原系列/课程行）。
+LEVEL_TARGETS = {"A1": 30, "B1": 12}
+
 
 def _load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -268,6 +272,7 @@ def main() -> int:
     seeded: list[dict] = []
     seen_ids: set[str] = {str(x.get("id") or "") for x in kept}
     by_topic_count: Counter[str] = Counter()
+    cloned_src: set[str] = set()
 
     # 1) B 站候选散片（每题材去重 BVID）
     for topic in TOPICS:
@@ -295,6 +300,7 @@ def main() -> int:
         seen_ids.add(row["id"])
         seeded.append(row)
         by_topic_count[topic] += 1
+        cloned_src.add(str(src.get("id") or ""))
 
     for src in unused_pool:
         thin = [t for t in TOPICS if by_topic_count[t] < args.per_topic]
@@ -309,6 +315,44 @@ def main() -> int:
         seen_ids.add(row["id"])
         seeded.append(row)
         by_topic_count[topic] += 1
+        cloned_src.add(str(src.get("id") or ""))
+
+    # 3) 等级补位：A1/B1 供给不足时按该等级源片克隆，让分层推荐真正生效
+    for lvl, target in LEVEL_TARGETS.items():
+        have = sum(1 for x in seeded if str(x.get("level") or "").upper() == lvl)
+        if have >= target:
+            continue
+        rows = [
+            x
+            for x in kept
+            if str(x.get("level") or "").upper() == lvl
+            and not x.get("demo_only")
+            and str(x.get("license_status") or "") == "cleared"
+            and str(x.get("video_rel") or "").strip()
+            and str(x.get("id") or "") not in cloned_src
+        ]
+        rows.sort(
+            key=lambda x: (
+                str(x.get("series_id") or x.get("package_id") or ""),
+                int(x.get("episode") or 0),
+                str(x.get("title") or ""),
+            )
+        )
+        for src in rows:
+            if have >= target:
+                break
+            topic = next(
+                (t for t in (src.get("topic_tags") or []) if t in TOPICS), "daily_life"
+            )
+            row = _make_oss_loose(src, topic, oss_index)
+            oss_index += 1
+            if row["id"] in seen_ids:
+                continue
+            seen_ids.add(row["id"])
+            seeded.append(row)
+            by_topic_count[topic] += 1
+            cloned_src.add(str(src.get("id") or ""))
+            have += 1
 
     new_items = kept + seeded
     cat["items"] = new_items
@@ -321,6 +365,10 @@ def main() -> int:
         f"total_items={len(new_items)} ready={cat['summary']['catalog_ready']}"
     )
     print("interest_supply:", dict(by_topic_count))
+    print(
+        "level_supply:",
+        dict(Counter(str(x.get("level") or "?") for x in seeded)),
+    )
     print("derived:", cat["summary"].get("by_derived_channel"))
 
     if args.dry_run:

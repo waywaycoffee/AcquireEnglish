@@ -143,8 +143,39 @@ _TOPIC_ORDER = (
     "daily_life",
 )
 
+# CEFR ordering used for i+1-ish rail balancing (A1 first).
+_LEVEL_ORDER = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
 
-def list_loose_feed_items(*, topic: str | None = None) -> list[DailyFeedItemOut]:
+
+def _level_rank(row_level: str, want: str) -> int:
+    """0 = exact level, 1 = adjacent (±1), 2 = everything else."""
+    have = _LEVEL_ORDER.get((row_level or "").strip().upper())
+    target = _LEVEL_ORDER.get((want or "").strip().upper())
+    if have is None or target is None:
+        return 2
+    gap = abs(have - target)
+    return 0 if gap == 0 else (1 if gap == 1 else 2)
+
+
+def _prefer_level(items: list[DailyFeedItemOut], level: str | None) -> list[DailyFeedItemOut]:
+    """Stable partition: exact level first, then neighbours, then the rest."""
+    want = (level or "").strip().upper()
+    if not want:
+        return items
+    buckets: dict[int, list[DailyFeedItemOut]] = {0: [], 1: [], 2: []}
+    for item in items:
+        row_level = ""
+        for tag in item.tags or []:
+            if str(tag).upper() in _LEVEL_ORDER:
+                row_level = str(tag)
+                break
+        buckets[_level_rank(row_level, want)].append(item)
+    return buckets[0] + buckets[1] + buckets[2]
+
+
+def list_loose_feed_items(
+    *, topic: str | None = None, level: str | None = None
+) -> list[DailyFeedItemOut]:
     catalog = _load_catalog()
     raw_items = catalog.get("items") if isinstance(catalog.get("items"), list) else []
     want = (topic or "").strip().lower()
@@ -192,7 +223,61 @@ def list_loose_feed_items(*, topic: str | None = None) -> list[DailyFeedItemOut]
         if not progressed:
             break
         index += 1
-    return out
+    return _prefer_level(out, level)
+
+
+def _episode_no(row: dict[str, Any]) -> int:
+    raw = row.get("episode")
+    if isinstance(raw, int):
+        return raw
+    digits = "".join(ch for ch in str(raw or "") if ch.isdigit())
+    return int(digits) if digits else 10**6
+
+
+def list_series_hook_items(
+    *, level: str | None = None, per_series: int = 2
+) -> list[DailyFeedItemOut]:
+    """First [per_series] episodes of each cleared series, as 推荐「入口集」.
+
+    Loose-only rails end after one video; a series hook lets the rail hand the
+    user into a multi-episode run (the rest stays in 追更新).
+    """
+    catalog = _load_catalog()
+    raw_items = catalog.get("items") if isinstance(catalog.get("items"), list) else []
+    by_series: dict[str, list[dict[str, Any]]] = {}
+    for row in raw_items:
+        if not isinstance(row, dict) or row.get("demo_only"):
+            continue
+        if str(row.get("license_status") or "").strip().lower() != "cleared":
+            continue
+        if row.get("catalog_ready") is False:
+            continue
+        if not str(row.get("series_id") or "").strip():
+            continue
+        if str(row.get("source_type") or "oss").strip().lower() == "oss":
+            if not str(row.get("video_rel") or "").strip():
+                continue
+        elif not str(row.get("external_id") or "").strip():
+            continue
+        by_series.setdefault(str(row["series_id"]), []).append(row)
+
+    out: list[DailyFeedItemOut] = []
+    for series_id in sorted(by_series):
+        rows = by_series[series_id]
+        rows.sort(
+            key=lambda r: (
+                _episode_no(r),
+                str(r.get("id") or r.get("title") or ""),
+            )
+        )
+        for row in rows[: max(1, per_series)]:
+            item = _row_to_feed(row)
+            if item is None:
+                continue
+            item.reason = "series_hook"
+            item.tags = list(item.tags) + ["series_hook", f"series:{series_id}"]
+            out.append(item)
+    return _prefer_level(out, level)
 
 
 def merge_loose_catalog_into_feed(
@@ -200,10 +285,19 @@ def merge_loose_catalog_into_feed(
     *,
     limit: int | None = None,
     after_authorized: bool = True,
+    level: str | None = None,
+    include_series_hooks: bool = True,
 ) -> list[DailyFeedItemOut]:
-    """Insert cleared 散片 after authorized Bob/Volka, before live B 站 hits."""
-    loose = list_loose_feed_items()
-    if not loose:
+    """Insert cleared 散片 after authorized Bob/Volka, before live B 站 hits.
+
+    [level] orders the pool by CEFR closeness (exact level first) so an A1
+    learner no longer gets an all-A2 rail.  [include_series_hooks] appends the
+    first episode(s) of each cleared series so the rail can hand the user into
+    a multi-episode run instead of ending on a single loose clip.
+    """
+    loose = list_loose_feed_items(level=level)
+    hooks = list_series_hook_items(level=level) if include_series_hooks else []
+    if not loose and not hooks:
         return items[:limit] if limit is not None else items
 
     seen: set[str] = set()
@@ -236,7 +330,25 @@ def merge_loose_catalog_into_feed(
             seen.add(item.bvid)
         loose_kept.append(item)
 
-    merged = auth + loose_kept + rest
-    if limit is not None:
+    # Series hooks go after loose clips: a loose clip finishes quickly, a hook
+    # opens a run the 追更新 rail can continue.
+    hooks_kept: list[DailyFeedItemOut] = []
+    for item in hooks:
+        key = item.id or item.bvid
+        if (key and key in seen) or (item.bvid and item.bvid in seen):
+            continue
+        if key:
+            seen.add(key)
+        if item.bvid:
+            seen.add(item.bvid)
+        hooks_kept.append(item)
+
+    if limit is None:
+        merged = auth + loose_kept + hooks_kept + rest
+    else:
+        # Keep the rail from being 100% loose clips: put series hooks inside the
+        # visible window so a "看完这条" has somewhere to continue.
+        head = max(0, int(limit * 0.6))
+        merged = auth + loose_kept[:head] + hooks_kept + loose_kept[head:] + rest
         return merged[: max(0, limit)]
     return merged

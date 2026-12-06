@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T04:39:00.374207+00:00",
+  "generated_at": "2026-12-06T04:39:44.305267+00:00",
   "taxonomy_version": 3,
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -24,11 +24,11 @@
     }
   },
   "summary": {
-    "video_items": 312,
-    "catalog_ready": 304,
+    "video_items": 332,
+    "catalog_ready": 324,
     "not_ready": 8,
     "by_series": {
-      "(none)": 148,
+      "(none)": 168,
       "bob": 30,
       "desperate-housewives": 3,
       "minecraft-easy-english": 2,
@@ -38,29 +38,29 @@
     },
     "by_skill_tag": {
       "chunks": 8,
-      "oral_scene": 286,
+      "oral_scene": 306,
       "story_retell": 6,
       "listening_explain": 12
     },
     "by_zh_status": {
       "missing": 53,
-      "pending": 53,
+      "pending": 73,
       "ready": 206
     },
     "by_derived_channel": {
       "follow": 56,
       "learn": 108,
-      "interest": 140,
-      "recommend": 140
+      "interest": 160,
+      "recommend": 160
     },
     "by_source_type": {
-      "oss": 283,
+      "oss": 303,
       "bilibili": 29
     },
     "srt_only_packages": 4,
-    "oss_mp4_total": 283,
+    "oss_mp4_total": 303,
     "reco50_authorized": 50,
-    "interest_loose_seeded": 140,
+    "interest_loose_seeded": 160,
     "taxonomy_version": 3
   },
   "items": [
@@ -14180,6 +14180,906 @@
         "recommend"
       ],
       "notes": "散片供给：复用 oss-reading-walk-video-S01E06 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-travel-111-authorized-volka-lxoMNDsktlY",
+      "title": "Travel English · airport hotel sightseeing · A Day in China | English Listening Practice",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/lxoMNDsktlY/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1423,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FlxoMNDsktlY.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-lxoMNDsktlY 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-112-authorized-volka-SFzVkofz5sk",
+      "title": "Tech review English · science news gadget · A Day in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/SFzVkofz5sk/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1512,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FSFzVkofz5sk.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-SFzVkofz5sk 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-travel-113-authorized-volka-XrKJaFygiYs",
+      "title": "Travel English · airport hotel sightseeing · A Day in Tokyo: Think in English With Me",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/XrKJaFygiYs/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1200,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FXrKJaFygiYs.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-XrKJaFygiYs 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-114-authorized-volka-0mvcPhHRzU4",
+      "title": "Tech review English · science news gadget · Can You Keep Up?? A Natural English Listening Challenge",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/0mvcPhHRzU4/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1564,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2F0mvcPhHRzU4.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-0mvcPhHRzU4 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-115-authorized-volka-52PPAI1BNS0",
+      "title": "Tech review English · science news gadget · Can You Understand 2 Native English Speakers Having a Real Conversation? (Ft. Jay)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/52PPAI1BNS0/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1078,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2F52PPAI1BNS0.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-52PPAI1BNS0 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-116-authorized-volka-zZyYCNKI--8",
+      "title": "Tech review English · science news gadget · Get Comfortable Listening to Natural Spoken English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/zZyYCNKI--8/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1544,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FzZyYCNKI--8.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-zZyYCNKI--8 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-117-authorized-volka-ErP_AKE3riY",
+      "title": "Tech review English · science news gadget · How to Introduce yourself in English | The ONLY video you need",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/ErP_AKE3riY/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 823,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FErP_AKE3riY.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-ErP_AKE3riY 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-118-authorized-volka-RAlM77xHvgs",
+      "title": "Tech review English · science news gadget · How to Sound Fluent in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/RAlM77xHvgs/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 513,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FRAlM77xHvgs.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-RAlM77xHvgs 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-travel-119-authorized-volka-xLiBdvd_Vzc",
+      "title": "Travel English · airport hotel sightseeing · I Lost My Favorite Belt in Japan! 🇯🇵 + HUGE Unboxing Haul",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "travel"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/xLiBdvd_Vzc/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1864,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FxLiBdvd_Vzc.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_travel",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-xLiBdvd_Vzc 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-120-authorized-volka-XK6c8s2ATpM",
+      "title": "Tech review English · science news gadget · LEARN ENGLISH With a $100 Street Food Challenge in Japan",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/XK6c8s2ATpM/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1128,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FXK6c8s2ATpM.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-XK6c8s2ATpM 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-121-authorized-volka-3F1oQQhtqJ8",
+      "title": "Tech review English · science news gadget · Learn English Naturally While Cooking (Daily Life English)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/3F1oQQhtqJ8/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1793,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2F3F1oQQhtqJ8.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-3F1oQQhtqJ8 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-122-authorized-volka-r_boen7zCMg",
+      "title": "Tech review English · science news gadget · Listen and Shadow as We Buy Everyday Groceries",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/r_boen7zCMg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/r_boen7zCMg/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1525,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2Fr_boen7zCMg.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-r_boen7zCMg 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-123-authorized-volka-mgfBmnD04Q8",
+      "title": "Tech review English · science news gadget · Slow English Podcast | Listen and Speak Clear, Natural English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/mgfBmnD04Q8/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1249,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FmgfBmnD04Q8.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-mgfBmnD04Q8 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-124-authorized-volka-6I4VAwCwp9Y",
+      "title": "Tech review English · science news gadget · Speak With Me and Shadow Real English Until It Feels Natural",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/6I4VAwCwp9Y/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1404,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2F6I4VAwCwp9Y.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-6I4VAwCwp9Y 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-125-authorized-volka-H5qcIEH1iVs",
+      "title": "Tech review English · science news gadget · Spend the Day With Me and Start Thinking in English",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/H5qcIEH1iVs/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1426,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FH5qcIEH1iVs.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-H5qcIEH1iVs 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-126-authorized-volka-d87Q17LTUis",
+      "title": "Tech review English · science news gadget · The Easy Way to Practice English Through Real Life",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/d87Q17LTUis.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/d87Q17LTUis/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1348,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2Fd87Q17LTUis.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-d87Q17LTUis 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-127-authorized-volka-LTVk3yUb5Mg",
+      "title": "Tech review English · science news gadget · The Secret to Fluent English? My Real Daily Routine (POV)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/LTVk3yUb5Mg/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1115,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FLTVk3yUb5Mg.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-LTVk3yUb5Mg 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-128-authorized-volka-3ZFzbhjvmwA",
+      "title": "Tech review English · science news gadget · This Is How You Learn English in the Real World (Slow English Vlog)",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/3ZFzbhjvmwA/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1267,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2F3ZFzbhjvmwA.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-3ZFzbhjvmwA 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-129-authorized-volka-VvsdY-Ipbjs",
+      "title": "Tech review English · science news gadget · Understand English Faster Than You Think!",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/VvsdY-Ipbjs/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1107,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FVvsdY-Ipbjs.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-VvsdY-Ipbjs 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
+    },
+    {
+      "id": "loose-tech-130-authorized-volka-Sx4OG2S5A4Y",
+      "title": "Tech review English · science news gadget · let's practice thinking in english together",
+      "author": "Volka English",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "tech"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "subtitle_langs": [
+        "en"
+      ],
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
+      "subtitle_en_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.en.srt",
+      "subtitle_zh_rel": null,
+      "cover_url": "https://i.ytimg.com/vi/Sx4OG2S5A4Y/hqdefault.jpg",
+      "cover_rel": null,
+      "youtube_id": null,
+      "duration_sec": 1482,
+      "size_bytes": null,
+      "source": "interest_loose_seed",
+      "source_type": "oss",
+      "external_id": null,
+      "watch_url": "/api/content/media/oss-redirect?rel=misc%2Fword_clips%2Fsamples%2Fvolka%2FSx4OG2S5A4Y.mp4",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_tech",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "散片供给：复用 authorized-volka-Sx4OG2S5A4Y 媒体，仅用于兴趣/推荐，不改原系列/课程包行"
     }
   ],
   "srt_only_packages": [

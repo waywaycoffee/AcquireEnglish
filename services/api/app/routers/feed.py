@@ -257,7 +257,9 @@ async def daily_feed(
         preferred = other
     # Authorized Bob/Volka first, then catalog 散片 (interest/recommend), then live hits.
     merged_auth = merge_authorized_into_feed(preferred, limit=None)
-    return merge_loose_catalog_into_feed(merged_auth, limit=MAX_TOTAL_ITEMS)
+    return merge_loose_catalog_into_feed(
+        merged_auth, limit=MAX_TOTAL_ITEMS, level=level
+    )
 
 
 @router.get("/english-browse", response_model=list[DailyFeedItemOut])
@@ -305,7 +307,11 @@ async def english_browse_feed(
             cookie=cookie,
             force_rebuild=force,
         )
-        return merge_authorized_into_feed(browse, limit=ENGLISH_BROWSE_MAX)
+        return merge_loose_catalog_into_feed(
+            merge_authorized_into_feed(browse, limit=ENGLISH_BROWSE_MAX),
+            limit=ENGLISH_BROWSE_MAX,
+            level=resolved_level,
+        )
 
     # Live keyword search (not the shared daily shelf).
     already_imported: set[str] = set()

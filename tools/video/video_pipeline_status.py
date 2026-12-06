@@ -26,6 +26,10 @@ CATALOG = DATA / "video_classified_catalog.json"
 # 供给门槛（PRD §10：一个兴趣频道上线前至少 20 条）
 MIN_INTEREST_SUPPLY = 20
 TARGET_INTEREST_SUPPLY = 30
+
+# 推荐栏配比门槛：分层推荐（A1 新人必须有片）+ 系列接续（不能刷完就空）
+MIN_LOOSE_PER_LEVEL = {"A1": 15, "A2": 60, "B1": 3}
+MIN_SERIES_FOR_HOOK = 5
 # 规划用码率：540p ≈ 2.0 MB/min，720p ≈ 3.6 MB/min
 MB_PER_MIN_540 = 2.0
 DEFAULT_MINUTES = 17
@@ -79,6 +83,7 @@ def main() -> int:
             by_topic[t] += 1
 
     by_level = Counter(x.get("level") or "unknown" for x in ready)
+    loose_by_level = Counter(x.get("level") or "unknown" for x in loose_items)
     by_skill = Counter(x.get("skill_tag") or "unknown" for x in ready)
     by_series = Counter(x.get("series_id") for x in series_items)
     by_package = Counter(x.get("package_id") for x in items if x.get("package_id"))
@@ -103,6 +108,31 @@ def main() -> int:
     for x in items:
         if x.get("demo_only") and (x.get("catalog_ready") or x.get("derived_channels")):
             violations.append(f"{x.get('id')}: 演示片不得可播或进派生频道")
+
+    # 推荐栏配比门槛：分层（A1 必须有片）+ 系列（必须有可接续的入口集）
+    rail_levels = {
+        lvl: {
+            "count": loose_by_level.get(lvl, 0),
+            "floor": floor,
+            "status": "ok" if loose_by_level.get(lvl, 0) >= floor else "thin",
+        }
+        for lvl, floor in MIN_LOOSE_PER_LEVEL.items()
+    }
+    hook_series = sorted(by_series.keys())
+    rail_series = {
+        "series_with_episodes": len(hook_series),
+        "floor": MIN_SERIES_FOR_HOOK,
+        "status": "ok" if len(hook_series) >= MIN_SERIES_FOR_HOOK else "thin",
+    }
+    for lvl, info in rail_levels.items():
+        if info["status"] != "ok":
+            violations.append(
+                f"推荐分层：{lvl} 散片 {info['count']} 条，低于门槛 {info['floor']}"
+            )
+    if rail_series["status"] != "ok":
+        violations.append(
+            f"推荐系列：可接续系列 {len(hook_series)} 个，低于门槛 {MIN_SERIES_FOR_HOOK}"
+        )
 
     report = {
         "catalog": {
@@ -132,6 +162,7 @@ def main() -> int:
             for t in topic_ids
         },
         "levels": dict(by_level),
+        "rail_balance": {"levels": rail_levels, "series": rail_series},
         "skills": dict(by_skill),
         "series": {k: v for k, v in by_series.items() if k},
         "packages": {k: v for k, v in by_package.items() if k},
@@ -155,6 +186,9 @@ def main() -> int:
         for k, v in report["interest_supply"].items():
             print(f"  {k:<12} {v['count']:>4}  {v['status']}")
         print("\n水平分布:", report["levels"])
+        rb = report["rail_balance"]
+        print("推荐配比（分层）:", {k: f"{v['count']}/{v['floor']} {v['status']}" for k, v in rb["levels"].items()})
+        print("推荐配比（系列）:", f"{rb['series']['series_with_episodes']}/{rb['series']['floor']} {rb['series']['status']}")
         print("能力分布:", report["skills"])
         if report["series"]:
             print("系列:", report["series"])
