@@ -36,7 +36,17 @@ def load(path: Path) -> dict:
 
 
 def catalog_ready(item: dict) -> bool:
-    return bool(item.get("video_rel")) and str(item.get("license_status") or "") == "cleared"
+    """mp4 + cleared；演示片显式排除（demo_only / catalog_ready=false）。"""
+    if item.get("demo_only"):
+        return False
+    if str(item.get("license_status") or "") != "cleared":
+        return False
+    if not item.get("video_rel"):
+        return False
+    flag = item.get("catalog_ready")
+    if flag is None:
+        return True
+    return bool(flag)
 
 
 def main() -> int:
@@ -83,6 +93,9 @@ def main() -> int:
             continue
     if by_license.get("cleared", 0) + by_license.get("review", 0) != len(items):
         violations.append("存在 license_status 既非 cleared 也非 review 的条目")
+    for x in items:
+        if x.get("demo_only") and (x.get("catalog_ready") or x.get("derived_channels")):
+            violations.append(f"{x.get('id')}: 演示片不得可播或进派生频道")
 
     report = {
         "catalog": {

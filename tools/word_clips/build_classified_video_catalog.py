@@ -194,21 +194,22 @@ def _misc_and_reading(inv: dict, covered_rels: set[str]) -> list[dict]:
             or (vf.get("size") or 0) < 200_000
         )
         if series_id == "see_talk":
-            skill, topics, license_status = "oral_scene", ["daily_life"], "review"
+            # 2026-12-06 owner 确认授权通过，review → cleared。
+            skill, topics, license_status = "oral_scene", ["daily_life"], "cleared"
             title = f"See & Talk #{episode}"
-            notes = "OSS 有视频，缺字幕可后补 ASR；授权仍为 review"
+            notes = "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
         elif series_id == "walk":
-            skill, topics, license_status = "listening_explain", ["daily_life"], "review"
+            skill, topics, license_status = "listening_explain", ["daily_life"], "cleared"
             title = f"Walk {episode}"
-            notes = "OSS 有视频，缺字幕可后补；确认授权后再进播放 catalog"
+            notes = "授权已 cleared；缺字幕可后补"
         elif series_id == "minecraft-easy-english":
-            skill, topics, license_status = "oral_scene", ["gaming"], "review"
+            skill, topics, license_status = "oral_scene", ["gaming"], "cleared"
             title = f"Minecraft Easy English ep{episode}"
-            notes = "课程包视频已上 OSS，字幕可后补；package → 英语学习"
+            notes = "授权已 cleared；package → 英语学习"
         elif is_demo:
-            skill, topics, license_status = "chunks", ["daily_life"], "review"
+            skill, topics, license_status = "chunks", ["daily_life"], "cleared"
             title = Path(rel).stem
-            notes = "演示/占位小片，不进正式播放 catalog"
+            notes = "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
             series_id = None
             package_id = None
         else:
@@ -240,11 +241,13 @@ def _misc_and_reading(inv: dict, covered_rels: set[str]) -> list[dict]:
                 "size_bytes": vf.get("size"),
                 "source": "oss_inventory",
                 "in_reco50_catalog": False,
-                "catalog_ready": False,
+                "catalog_ready": bool(rel) and license_status == "cleared" and not is_demo,
                 "demo_only": is_demo,
                 "legacy_column_hint": None,
-                "derived_channels": _derived_channels(
-                    series_id=series_id, package_id=package_id
+                "derived_channels": (
+                    [] if is_demo else _derived_channels(
+                        series_id=series_id, package_id=package_id
+                    )
                 ),
                 "notes": notes,
             }

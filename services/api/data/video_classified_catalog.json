@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T22:04:31.135303+00:00",
+  "generated_at": "2026-12-06T00:23:23.865405+00:00",
   "taxonomy_version": 1,
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -17,16 +17,16 @@
       "license_status"
     ],
     "no_column_id_primary_key": true,
-    "subtitle_gate": {
-      "new_whitelist_target": "en+zh",
-      "existing_oss_policy": "en_required_zh_pending_allowed",
-      "note": "现网 Bob/Volka 仅 EN；新白名单目标双语，存量可 zh_status=pending"
+    "subtitle_policy": {
+      "hard_gate": false,
+      "catalog_ready": "mp4_and_license_cleared",
+      "note": "字幕可自生成；缺 EN/ZH 不阻塞入库与 catalog_ready"
     }
   },
   "summary": {
     "video_items": 172,
-    "catalog_ready": 56,
-    "not_ready": 116,
+    "catalog_ready": 164,
+    "not_ready": 8,
     "by_series": {
       "bob": 30,
       "volka": 23,
@@ -49,9 +49,7 @@
     },
     "by_derived_channel": {
       "follow": 56,
-      "learn": 108,
-      "interest": 8,
-      "recommend": 8
+      "learn": 108
     },
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
@@ -78,7 +76,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/mvp_sample.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -91,11 +89,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_apple_01",
@@ -117,7 +112,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_apple_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -130,11 +125,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_happy_01",
@@ -156,7 +148,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_happy_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -169,11 +161,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_ielts_01",
@@ -195,7 +184,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_ielts_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -208,11 +197,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_pet_01",
@@ -234,7 +220,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_pet_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -247,11 +233,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_school_01",
@@ -273,7 +256,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_school_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -286,11 +269,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_travel_01",
@@ -312,7 +292,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_travel_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -325,11 +305,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "oss-misc-word_clips-teach_weekend_01",
@@ -351,7 +328,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "misc/word_clips/teach_weekend_01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -364,11 +341,8 @@
       "catalog_ready": false,
       "demo_only": true,
       "legacy_column_hint": null,
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "演示/占位小片，不进正式播放 catalog"
+      "derived_channels": [],
+      "notes": "演示/占位小片：授权 cleared，但不进正式播放流与派生频道"
     },
     {
       "id": "authorized-bob--IL7nMICkbE",
@@ -391,6 +365,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
@@ -431,6 +406,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
@@ -471,6 +447,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
@@ -511,6 +488,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
@@ -551,6 +529,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
@@ -591,6 +570,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
@@ -631,6 +611,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
@@ -671,6 +652,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
@@ -712,6 +694,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
@@ -752,6 +735,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
@@ -792,6 +776,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
@@ -832,6 +817,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
@@ -872,6 +858,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
@@ -912,6 +899,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
@@ -952,6 +940,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
@@ -992,6 +981,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/0DSc4v57rb0.mp4",
@@ -1009,7 +999,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-1RdAAzJ2Oa4",
@@ -1032,6 +1022,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/1RdAAzJ2Oa4.mp4",
@@ -1049,7 +1040,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-5G1s3rvzuYA",
@@ -1072,6 +1063,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/5G1s3rvzuYA.mp4",
@@ -1089,7 +1081,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-E9BjdlSaU10",
@@ -1112,6 +1104,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/E9BjdlSaU10.mp4",
@@ -1129,7 +1122,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-LhIpEV5Y7fM",
@@ -1152,6 +1145,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/LhIpEV5Y7fM.mp4",
@@ -1169,7 +1163,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-MJ0afD3qFHc",
@@ -1192,6 +1186,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/MJ0afD3qFHc.mp4",
@@ -1209,7 +1204,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-OUAO0mJvdhY",
@@ -1232,6 +1227,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/OUAO0mJvdhY.mp4",
@@ -1249,7 +1245,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-a2jG1tYUnvk",
@@ -1272,6 +1268,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/a2jG1tYUnvk.mp4",
@@ -1289,7 +1286,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-bDp9Gowq3io",
@@ -1312,6 +1309,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/bDp9Gowq3io.mp4",
@@ -1329,7 +1327,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-bGFL5XDoV_0",
@@ -1352,6 +1350,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/bGFL5XDoV_0.mp4",
@@ -1369,7 +1368,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-cUpph2l32tg",
@@ -1392,6 +1391,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/cUpph2l32tg.mp4",
@@ -1409,7 +1409,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-e7wYNIqzdMY",
@@ -1432,6 +1432,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/e7wYNIqzdMY.mp4",
@@ -1449,7 +1450,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-ej91qaI2w6A",
@@ -1472,6 +1473,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/ej91qaI2w6A.mp4",
@@ -1489,7 +1491,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-jgk6Tkvc8rw",
@@ -1512,6 +1514,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/jgk6Tkvc8rw.mp4",
@@ -1529,7 +1532,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-bob-yU69U4mzIec",
@@ -1552,6 +1555,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/yU69U4mzIec.mp4",
@@ -1569,7 +1573,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "drama-dh-s01e01-funeral",
@@ -1592,6 +1596,7 @@
         "en",
         "zh"
       ],
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "course/desperate-housewives/hl/dh-s01e01-funeral/video.mp4",
@@ -1608,7 +1613,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "notes": "系列高光，进追更新而非兴趣/推荐；字幕可后补",
       "tags": [
         "pilot",
         "neighborhood",
@@ -1636,6 +1641,7 @@
         "en",
         "zh"
       ],
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "course/desperate-housewives/hl/dh-s01e01-pilot-intro/video.mp4",
@@ -1652,7 +1658,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "notes": "系列高光，进追更新而非兴趣/推荐；字幕可后补",
       "tags": [
         "pilot",
         "narration",
@@ -1680,6 +1686,7 @@
         "en",
         "zh"
       ],
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "course/desperate-housewives/hl/dh-s01e03-dinner-party/video.mp4",
@@ -1696,7 +1703,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "双语字幕齐全；系列高光，进追更新而非兴趣/推荐",
+      "notes": "系列高光，进追更新而非兴趣/推荐；字幕可后补",
       "tags": [
         "dinner-party",
         "teen-dialogue"
@@ -1722,7 +1729,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "course/minecraft-easy-english/01/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1732,13 +1739,13 @@
       "size_bytes": 849758247,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "课程包视频已上 OSS，缺字幕；package → 英语学习"
+      "notes": "授权已 cleared；package → 英语学习"
     },
     {
       "id": "oss-course-minecraft-easy-english-03-video",
@@ -1760,7 +1767,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "course/minecraft-easy-english/03/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1770,13 +1777,13 @@
       "size_bytes": 471108265,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "课程包视频已上 OSS，缺字幕；package → 英语学习"
+      "notes": "授权已 cleared；package → 英语学习"
     },
     {
       "id": "oss-reading-see_talk-001-video",
@@ -1798,7 +1805,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/001/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1808,13 +1815,13 @@
       "size_bytes": 10512972,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-010-video",
@@ -1836,7 +1843,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/010/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1846,13 +1853,13 @@
       "size_bytes": 11381040,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-100-video",
@@ -1874,7 +1881,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/100/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1884,13 +1891,13 @@
       "size_bytes": 11821663,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-011-video",
@@ -1912,7 +1919,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/011/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1922,13 +1929,13 @@
       "size_bytes": 10458079,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-012-video",
@@ -1950,7 +1957,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/012/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1960,13 +1967,13 @@
       "size_bytes": 15070788,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-013-video",
@@ -1988,7 +1995,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/013/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -1998,13 +2005,13 @@
       "size_bytes": 13897094,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-014-video",
@@ -2026,7 +2033,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/014/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2036,13 +2043,13 @@
       "size_bytes": 12941237,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-015-video",
@@ -2064,7 +2071,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/015/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2074,13 +2081,13 @@
       "size_bytes": 12054512,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-016-video",
@@ -2102,7 +2109,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/016/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2112,13 +2119,13 @@
       "size_bytes": 20781140,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-017-video",
@@ -2140,7 +2147,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/017/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2150,13 +2157,13 @@
       "size_bytes": 16415395,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-018-video",
@@ -2178,7 +2185,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/018/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2188,13 +2195,13 @@
       "size_bytes": 13128153,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-019-video",
@@ -2216,7 +2223,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/019/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2226,13 +2233,13 @@
       "size_bytes": 15565736,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-002-video",
@@ -2254,7 +2261,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/002/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2264,13 +2271,13 @@
       "size_bytes": 20836994,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-020-video",
@@ -2292,7 +2299,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/020/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2302,13 +2309,13 @@
       "size_bytes": 13176894,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-021-video",
@@ -2330,7 +2337,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/021/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2340,13 +2347,13 @@
       "size_bytes": 19543391,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-022-video",
@@ -2368,7 +2375,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/022/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2378,13 +2385,13 @@
       "size_bytes": 16108439,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-023-video",
@@ -2406,7 +2413,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/023/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2416,13 +2423,13 @@
       "size_bytes": 11503494,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-024-video",
@@ -2444,7 +2451,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/024/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2454,13 +2461,13 @@
       "size_bytes": 9835974,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-025-video",
@@ -2482,7 +2489,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/025/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2492,13 +2499,13 @@
       "size_bytes": 13398469,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-026-video",
@@ -2520,7 +2527,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/026/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2530,13 +2537,13 @@
       "size_bytes": 9329995,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-027-video",
@@ -2558,7 +2565,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/027/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2568,13 +2575,13 @@
       "size_bytes": 13705918,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-028-video",
@@ -2596,7 +2603,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/028/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2606,13 +2613,13 @@
       "size_bytes": 12473846,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-029-video",
@@ -2634,7 +2641,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/029/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2644,13 +2651,13 @@
       "size_bytes": 13645632,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-003-video",
@@ -2672,7 +2679,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/003/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2682,13 +2689,13 @@
       "size_bytes": 5018459,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-030-video",
@@ -2710,7 +2717,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/030/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2720,13 +2727,13 @@
       "size_bytes": 14533947,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-031-video",
@@ -2748,7 +2755,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/031/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2758,13 +2765,13 @@
       "size_bytes": 17680589,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-032-video",
@@ -2786,7 +2793,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/032/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2796,13 +2803,13 @@
       "size_bytes": 12757578,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-033-video",
@@ -2824,7 +2831,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/033/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2834,13 +2841,13 @@
       "size_bytes": 20178198,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-034-video",
@@ -2862,7 +2869,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/034/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2872,13 +2879,13 @@
       "size_bytes": 14730608,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-035-video",
@@ -2900,7 +2907,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/035/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2910,13 +2917,13 @@
       "size_bytes": 12802874,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-036-video",
@@ -2938,7 +2945,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/036/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2948,13 +2955,13 @@
       "size_bytes": 11866402,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-037-video",
@@ -2976,7 +2983,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/037/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -2986,13 +2993,13 @@
       "size_bytes": 16963028,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-038-video",
@@ -3014,7 +3021,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/038/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3024,13 +3031,13 @@
       "size_bytes": 16066907,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-039-video",
@@ -3052,7 +3059,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/039/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3062,13 +3069,13 @@
       "size_bytes": 13482566,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-004-video",
@@ -3090,7 +3097,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/004/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3100,13 +3107,13 @@
       "size_bytes": 7457534,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-040-video",
@@ -3128,7 +3135,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/040/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3138,13 +3145,13 @@
       "size_bytes": 12991354,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-041-video",
@@ -3166,7 +3173,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/041/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3176,13 +3183,13 @@
       "size_bytes": 14822499,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-042-video",
@@ -3204,7 +3211,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/042/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3214,13 +3221,13 @@
       "size_bytes": 14316261,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-043-video",
@@ -3242,7 +3249,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/043/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3252,13 +3259,13 @@
       "size_bytes": 26388124,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-044-video",
@@ -3280,7 +3287,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/044/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3290,13 +3297,13 @@
       "size_bytes": 15608616,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-045-video",
@@ -3318,7 +3325,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/045/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3328,13 +3335,13 @@
       "size_bytes": 12045926,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-046-video",
@@ -3356,7 +3363,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/046/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3366,13 +3373,13 @@
       "size_bytes": 16588448,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-047-video",
@@ -3394,7 +3401,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/047/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3404,13 +3411,13 @@
       "size_bytes": 15388178,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-048-video",
@@ -3432,7 +3439,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/048/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3442,13 +3449,13 @@
       "size_bytes": 13905935,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-049-video",
@@ -3470,7 +3477,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/049/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3480,13 +3487,13 @@
       "size_bytes": 18538857,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-005-video",
@@ -3508,7 +3515,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/005/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3518,13 +3525,13 @@
       "size_bytes": 6670919,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-050-video",
@@ -3546,7 +3553,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/050/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3556,13 +3563,13 @@
       "size_bytes": 19361178,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-051-video",
@@ -3584,7 +3591,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/051/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3594,13 +3601,13 @@
       "size_bytes": 10894935,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-052-video",
@@ -3622,7 +3629,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/052/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3632,13 +3639,13 @@
       "size_bytes": 13599037,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-053-video",
@@ -3660,7 +3667,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/053/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3670,13 +3677,13 @@
       "size_bytes": 14441103,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-054-video",
@@ -3698,7 +3705,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/054/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3708,13 +3715,13 @@
       "size_bytes": 23236413,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-055-video",
@@ -3736,7 +3743,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/055/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3746,13 +3753,13 @@
       "size_bytes": 16642302,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-056-video",
@@ -3774,7 +3781,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/056/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3784,13 +3791,13 @@
       "size_bytes": 15188314,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-057-video",
@@ -3812,7 +3819,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/057/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3822,13 +3829,13 @@
       "size_bytes": 13639123,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-058-video",
@@ -3850,7 +3857,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/058/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3860,13 +3867,13 @@
       "size_bytes": 19911841,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-059-video",
@@ -3888,7 +3895,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/059/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3898,13 +3905,13 @@
       "size_bytes": 14507499,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-006-video",
@@ -3926,7 +3933,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/006/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3936,13 +3943,13 @@
       "size_bytes": 10164912,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-060-video",
@@ -3964,7 +3971,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/060/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -3974,13 +3981,13 @@
       "size_bytes": 18260096,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-061-video",
@@ -4002,7 +4009,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/061/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4012,13 +4019,13 @@
       "size_bytes": 13496216,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-062-video",
@@ -4040,7 +4047,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/062/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4050,13 +4057,13 @@
       "size_bytes": 13952716,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-063-video",
@@ -4078,7 +4085,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/063/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4088,13 +4095,13 @@
       "size_bytes": 22065948,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-064-video",
@@ -4116,7 +4123,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/064/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4126,13 +4133,13 @@
       "size_bytes": 17000236,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-065-video",
@@ -4154,7 +4161,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/065/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4164,13 +4171,13 @@
       "size_bytes": 14841077,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-066-video",
@@ -4192,7 +4199,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/066/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4202,13 +4209,13 @@
       "size_bytes": 13536962,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-067-video",
@@ -4230,7 +4237,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/067/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4240,13 +4247,13 @@
       "size_bytes": 14173450,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-068-video",
@@ -4268,7 +4275,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/068/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4278,13 +4285,13 @@
       "size_bytes": 17964384,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-069-video",
@@ -4306,7 +4313,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/069/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4316,13 +4323,13 @@
       "size_bytes": 15624470,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-007-video",
@@ -4344,7 +4351,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/007/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4354,13 +4361,13 @@
       "size_bytes": 8721891,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-070-video",
@@ -4382,7 +4389,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/070/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4392,13 +4399,13 @@
       "size_bytes": 13558564,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-071-video",
@@ -4420,7 +4427,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/071/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4430,13 +4437,13 @@
       "size_bytes": 12404459,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-072-video",
@@ -4458,7 +4465,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/072/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4468,13 +4475,13 @@
       "size_bytes": 13670960,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-073-video",
@@ -4496,7 +4503,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/073/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4506,13 +4513,13 @@
       "size_bytes": 14386099,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-074-video",
@@ -4534,7 +4541,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/074/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4544,13 +4551,13 @@
       "size_bytes": 15493450,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-075-video",
@@ -4572,7 +4579,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/075/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4582,13 +4589,13 @@
       "size_bytes": 13186774,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-076-video",
@@ -4610,7 +4617,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/076/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4620,13 +4627,13 @@
       "size_bytes": 14218530,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-077-video",
@@ -4648,7 +4655,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/077/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4658,13 +4665,13 @@
       "size_bytes": 15540850,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-078-video",
@@ -4686,7 +4693,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/078/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4696,13 +4703,13 @@
       "size_bytes": 14442333,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-079-video",
@@ -4724,7 +4731,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/079/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4734,13 +4741,13 @@
       "size_bytes": 13973595,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-008-video",
@@ -4762,7 +4769,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/008/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4772,13 +4779,13 @@
       "size_bytes": 16676820,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-080-video",
@@ -4800,7 +4807,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/080/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4810,13 +4817,13 @@
       "size_bytes": 14914058,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-081-video",
@@ -4838,7 +4845,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/081/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4848,13 +4855,13 @@
       "size_bytes": 14207038,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-082-video",
@@ -4876,7 +4883,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/082/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4886,13 +4893,13 @@
       "size_bytes": 17017293,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-083-video",
@@ -4914,7 +4921,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/083/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4924,13 +4931,13 @@
       "size_bytes": 13409195,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-084-video",
@@ -4952,7 +4959,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/084/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -4962,13 +4969,13 @@
       "size_bytes": 11181499,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-085-video",
@@ -4990,7 +4997,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/085/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5000,13 +5007,13 @@
       "size_bytes": 16688643,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-086-video",
@@ -5028,7 +5035,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/086/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5038,13 +5045,13 @@
       "size_bytes": 17246998,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-087-video",
@@ -5066,7 +5073,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/087/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5076,13 +5083,13 @@
       "size_bytes": 10266038,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-088-video",
@@ -5104,7 +5111,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/088/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5114,13 +5121,13 @@
       "size_bytes": 11945557,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-089-video",
@@ -5142,7 +5149,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/089/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5152,13 +5159,13 @@
       "size_bytes": 14001956,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-009-video",
@@ -5180,7 +5187,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/009/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5190,13 +5197,13 @@
       "size_bytes": 16466855,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-090-video",
@@ -5218,7 +5225,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/090/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5228,13 +5235,13 @@
       "size_bytes": 11321115,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-091-video",
@@ -5256,7 +5263,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/091/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5266,13 +5273,13 @@
       "size_bytes": 15175430,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-092-video",
@@ -5294,7 +5301,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/092/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5304,13 +5311,13 @@
       "size_bytes": 13405815,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-093-video",
@@ -5332,7 +5339,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/093/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5342,13 +5349,13 @@
       "size_bytes": 12854659,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-094-video",
@@ -5370,7 +5377,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/094/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5380,13 +5387,13 @@
       "size_bytes": 11426559,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-095-video",
@@ -5408,7 +5415,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/095/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5418,13 +5425,13 @@
       "size_bytes": 12874744,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-096-video",
@@ -5446,7 +5453,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/096/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5456,13 +5463,13 @@
       "size_bytes": 11735332,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-097-video",
@@ -5484,7 +5491,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/097/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5494,13 +5501,13 @@
       "size_bytes": 9896927,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-098-video",
@@ -5522,7 +5529,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/098/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5532,13 +5539,13 @@
       "size_bytes": 11962903,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "oss-reading-see_talk-099-video",
@@ -5560,7 +5567,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/see_talk/099/video.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -5570,13 +5577,13 @@
       "size_bytes": 15708861,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺 EN/ZH 字幕；上架前需补字幕门禁"
+      "notes": "授权已 cleared；缺字幕可后补 ASR，不进硬门禁"
     },
     {
       "id": "authorized-volka-0mvcPhHRzU4",
@@ -5599,6 +5606,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
@@ -5639,6 +5647,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
@@ -5679,6 +5688,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
@@ -5719,6 +5729,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
@@ -5759,6 +5770,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
@@ -5799,6 +5811,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
@@ -5839,6 +5852,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
@@ -5879,6 +5893,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
@@ -5919,6 +5934,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
@@ -5959,6 +5975,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.mp4",
@@ -5999,6 +6016,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
@@ -6039,6 +6057,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
@@ -6079,6 +6098,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
@@ -6120,6 +6140,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
@@ -6160,6 +6181,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
@@ -6201,6 +6223,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
@@ -6241,6 +6264,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
@@ -6281,6 +6305,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
@@ -6322,6 +6347,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
@@ -6362,6 +6388,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
@@ -6402,6 +6429,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/7hG6fvlJoAg.mp4",
@@ -6419,7 +6447,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-volka-8fFqTwJq3f4",
@@ -6442,6 +6470,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/8fFqTwJq3f4.mp4",
@@ -6459,7 +6488,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-volka-b9OVPcW1gfY",
@@ -6482,6 +6511,7 @@
       "subtitle_langs": [
         "en"
       ],
+      "en_status": "ready",
       "zh_status": "pending",
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/b9OVPcW1gfY.mp4",
@@ -6499,7 +6529,7 @@
       "derived_channels": [
         "follow"
       ],
-      "notes": "OSS 有片+EN，尚未进 reco50 首页精选"
+      "notes": "OSS 有片且 cleared，尚未进 reco50 首页精选"
     },
     {
       "id": "oss-reading-walk-video-S01E01",
@@ -6521,7 +6551,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E01.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6531,13 +6561,13 @@
       "size_bytes": 521110232,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     },
     {
       "id": "oss-reading-walk-video-S01E02",
@@ -6559,7 +6589,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E02.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6569,13 +6599,13 @@
       "size_bytes": 539762648,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     },
     {
       "id": "oss-reading-walk-video-S01E03",
@@ -6597,7 +6627,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E03.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6607,13 +6637,13 @@
       "size_bytes": 531238956,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     },
     {
       "id": "oss-reading-walk-video-S01E04",
@@ -6635,7 +6665,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E04.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6645,13 +6675,13 @@
       "size_bytes": 528192218,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     },
     {
       "id": "oss-reading-walk-video-S01E05",
@@ -6673,7 +6703,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E05.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6683,13 +6713,13 @@
       "size_bytes": 542339152,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     },
     {
       "id": "oss-reading-walk-video-S01E06",
@@ -6711,7 +6741,7 @@
       ],
       "subtitle_langs": [],
       "zh_status": "missing",
-      "license_status": "review",
+      "license_status": "cleared",
       "video_rel": "reading/walk/video/S01E06.mp4",
       "subtitle_en_rel": null,
       "subtitle_zh_rel": null,
@@ -6721,13 +6751,13 @@
       "size_bytes": 541779082,
       "source": "oss_inventory",
       "in_reco50_catalog": false,
-      "catalog_ready": false,
+      "catalog_ready": true,
       "demo_only": false,
       "legacy_column_hint": null,
       "derived_channels": [
         "learn"
       ],
-      "notes": "OSS 有视频，缺字幕；确认授权后再进播放 catalog"
+      "notes": "授权已 cleared；缺字幕可后补"
     }
   ],
   "srt_only_packages": [

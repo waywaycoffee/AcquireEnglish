@@ -1,22 +1,28 @@
 {
-  "version": 1,
+  "version": 2,
   "updated_at": "2026-12-06",
-  "note": "单一事实源：入库只写 skill_tag / topic_tags / series_id 等；派生频道与旧 15 栏仅作读时映射。决议见 docs/product/skill-driven-video-oss-ingest-prd.md。",
+  "note": "单一事实源：入库只写 skill_tag / topic_tags / series_id 等；频道读时派生。2026-12-06 起客户端为单层货架（今日/英语学习/追更新/兴趣/推荐），旧 15 栏清单标记 deprecated_readonly，演示片不进任何派生频道。",
   "skill_tags": [
     {
       "id": "listening_explain",
       "label_zh": "精听精讲",
-      "legacy_columns": ["listening"]
+      "legacy_columns": [
+        "listening"
+      ]
     },
     {
       "id": "shadowing",
       "label_zh": "跟读模仿",
-      "legacy_columns": ["pronunciation"]
+      "legacy_columns": [
+        "pronunciation"
+      ]
     },
     {
       "id": "oral_scene",
       "label_zh": "场景口语",
-      "legacy_columns": ["oral"]
+      "legacy_columns": [
+        "oral"
+      ]
     },
     {
       "id": "story_retell",
@@ -30,13 +36,55 @@
     }
   ],
   "topic_tags": [
-    { "id": "travel", "label_zh": "旅行", "legacy_columns": ["interest_travel"] },
-    { "id": "film", "label_zh": "影视", "legacy_columns": ["interest_film"] },
-    { "id": "gaming", "label_zh": "游戏", "legacy_columns": ["interest_game"] },
-    { "id": "campus", "label_zh": "校园", "legacy_columns": ["interest_campus"] },
-    { "id": "workplace", "label_zh": "职场", "legacy_columns": ["interest_work"] },
-    { "id": "tech", "label_zh": "科技", "legacy_columns": ["interest_tech"] },
-    { "id": "daily_life", "label_zh": "日常生活", "legacy_columns": ["interest_daily"] }
+    {
+      "id": "travel",
+      "label_zh": "旅行",
+      "legacy_columns": [
+        "interest_travel"
+      ]
+    },
+    {
+      "id": "film",
+      "label_zh": "影视",
+      "legacy_columns": [
+        "interest_film"
+      ]
+    },
+    {
+      "id": "gaming",
+      "label_zh": "游戏",
+      "legacy_columns": [
+        "interest_game"
+      ]
+    },
+    {
+      "id": "campus",
+      "label_zh": "校园",
+      "legacy_columns": [
+        "interest_campus"
+      ]
+    },
+    {
+      "id": "workplace",
+      "label_zh": "职场",
+      "legacy_columns": [
+        "interest_work"
+      ]
+    },
+    {
+      "id": "tech",
+      "label_zh": "科技",
+      "legacy_columns": [
+        "interest_tech"
+      ]
+    },
+    {
+      "id": "daily_life",
+      "label_zh": "日常生活",
+      "legacy_columns": [
+        "interest_daily"
+      ]
+    }
   ],
   "channels": [
     {
@@ -76,42 +124,54 @@
       "label": "Learn English with Bob the Canadian",
       "license_status": "cleared",
       "default_skill_tag": "oral_scene",
-      "default_topic_tags": ["daily_life"]
+      "default_topic_tags": [
+        "daily_life"
+      ]
     },
     {
       "id": "volka",
       "label": "Volka English",
       "license_status": "cleared",
       "default_skill_tag": "oral_scene",
-      "default_topic_tags": ["daily_life"]
+      "default_topic_tags": [
+        "daily_life"
+      ]
     },
     {
       "id": "ted",
       "label": "TED / TED-Ed",
       "license_status": "review",
       "default_skill_tag": "listening_explain",
-      "default_topic_tags": ["tech"]
+      "default_topic_tags": [
+        "tech"
+      ]
     },
     {
       "id": "desperate-housewives",
       "label": "Desperate Housewives highlights",
       "license_status": "cleared",
       "default_skill_tag": "story_retell",
-      "default_topic_tags": ["film"]
+      "default_topic_tags": [
+        "film"
+      ]
     },
     {
       "id": "minecraft-easy-english",
       "label": "Minecraft Easy English",
       "license_status": "review",
       "default_skill_tag": "oral_scene",
-      "default_topic_tags": ["gaming"]
+      "default_topic_tags": [
+        "gaming"
+      ]
     },
     {
       "id": "see_talk",
       "label": "See & Talk",
       "license_status": "review",
       "default_skill_tag": "oral_scene",
-      "default_topic_tags": ["daily_life"],
+      "default_topic_tags": [
+        "daily_life"
+      ],
       "also_package": true
     },
     {
@@ -119,7 +179,9 @@
       "label": "Walk (reading series)",
       "license_status": "review",
       "default_skill_tag": "listening_explain",
-      "default_topic_tags": ["daily_life"],
+      "default_topic_tags": [
+        "daily_life"
+      ],
       "also_package": true
     }
   ],
@@ -174,23 +236,71 @@
     }
   ],
   "legacy_columns": {
-    "daily_pick": { "derived_channel": "today", "rule": "时效位，按日期取" },
-    "for_you": { "derived_channel": "recommend", "rule": "跨标签混排；series_id 非空排除" },
-    "interest_travel": { "derived_channel": "interest", "topic_tag": "travel" },
-    "interest_film": { "derived_channel": "interest", "topic_tag": "film" },
-    "interest_game": { "derived_channel": "interest", "topic_tag": "gaming" },
-    "interest_campus": { "derived_channel": "interest", "topic_tag": "campus" },
-    "interest_work": { "derived_channel": "interest", "topic_tag": "workplace" },
-    "interest_tech": { "derived_channel": "interest", "topic_tag": "tech" },
-    "interest_daily": { "derived_channel": "interest", "topic_tag": "daily_life" },
-    "ted": { "derived_channel": "follow", "series_id": "ted" },
-    "bob": { "derived_channel": "follow", "series_id": "bob" },
-    "volka": { "derived_channel": "follow", "series_id": "volka" },
-    "oral": { "skill_tag": "oral_scene" },
-    "listening": { "skill_tag": "listening_explain" },
-    "pronunciation": { "skill_tag": "shadowing" },
-    "exam": { "derived_channel": "learn", "package": "exam" },
-    "bilingual": { "media_field": "subtitle_langs", "note": "不是标签" }
+    "daily_pick": {
+      "derived_channel": "today",
+      "rule": "时效位，按日期取"
+    },
+    "for_you": {
+      "derived_channel": "recommend",
+      "rule": "跨标签混排；series_id 非空排除"
+    },
+    "interest_travel": {
+      "derived_channel": "interest",
+      "topic_tag": "travel"
+    },
+    "interest_film": {
+      "derived_channel": "interest",
+      "topic_tag": "film"
+    },
+    "interest_game": {
+      "derived_channel": "interest",
+      "topic_tag": "gaming"
+    },
+    "interest_campus": {
+      "derived_channel": "interest",
+      "topic_tag": "campus"
+    },
+    "interest_work": {
+      "derived_channel": "interest",
+      "topic_tag": "workplace"
+    },
+    "interest_tech": {
+      "derived_channel": "interest",
+      "topic_tag": "tech"
+    },
+    "interest_daily": {
+      "derived_channel": "interest",
+      "topic_tag": "daily_life"
+    },
+    "ted": {
+      "derived_channel": "follow",
+      "series_id": "ted"
+    },
+    "bob": {
+      "derived_channel": "follow",
+      "series_id": "bob"
+    },
+    "volka": {
+      "derived_channel": "follow",
+      "series_id": "volka"
+    },
+    "oral": {
+      "skill_tag": "oral_scene"
+    },
+    "listening": {
+      "skill_tag": "listening_explain"
+    },
+    "pronunciation": {
+      "skill_tag": "shadowing"
+    },
+    "exam": {
+      "derived_channel": "learn",
+      "package": "exam"
+    },
+    "bilingual": {
+      "media_field": "subtitle_langs",
+      "note": "不是标签"
+    }
   },
   "derive_rules": {
     "follow": "series_id != null → 追更新（按更新时间/进度）",
@@ -202,6 +312,8 @@
   "hard_asserts": [
     "每条内容恰好 1 个 skill_tag",
     "series_id 非空的内容不出现在兴趣 / 推荐视图",
-    "同一条内容 7 天内不重复进推荐流（复习类除外）"
+    "同一条内容 7 天内不重复进推荐流（复习类除外）",
+    "demo_only=true 的内容 catalog_ready=false 且 derived_channels 为空",
+    "license_status 只允许 cleared / review"
   ]
 }

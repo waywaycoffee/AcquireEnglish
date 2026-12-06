@@ -153,7 +153,7 @@ Bob / Volka：**就是 series**（`series_id=bob|volka`），与 TED 共用追�
 | 已写入分类清单条目 | **172** |
 | 有 EN 字幕（盘点快照） | **56**（Bob 30 + Volka 23 + 剧集高光 3） |
 | `catalog_ready`（按 V1.1+：mp4 + cleared） | 以清单脚本重算为准；盘点时 Bob/Volka/高光已 cleared |
-| 缺字幕 / 演示片 | **116**（可入库后异步补字幕，不阻塞） |
+| 缺字幕 | **116**（授权已 cleared，字幕仍缺，不阻塞播放） |
 | 仅有双语字幕、无 mp4 的课程包 | **4**（american_ipa_20 / british_ipa_bbc / oral_core_9000 / phonics_nessy） |
 | 首页 reco50（`authorized_channel_videos.json`） | **50**（OSS 上 Bob/Volka 多出 3 条 corpus） |
 
@@ -164,10 +164,10 @@ Bob / Volka：**就是 series**（`series_id=bob|volka`），与 TED 共用追�
 | `series:bob` | 30 | 追更新 | EN；ZH pending | cleared | 其中 30 进 reco50 |
 | `series:volka` | 23 | 追更新 | EN；ZH pending | cleared | 20 进 reco50；3 条 OSS-only |
 | `series:desperate-housewives` | 3 | 追更新 | EN+ZH | cleared | `drama_highlights.json` |
-| `package:see_talk` | 100 | 英语学习 | 无 | review | `reading/see_talk/NNN/video.mp4`；可后补 ASR |
-| `package:walk` | 6 | 英语学习 | 无 | review | `reading/walk/video/S01E0x.mp4` |
-| `package:minecraft-easy-english` | 2 | 英语学习 | 无 | review | ep01 / ep03 |
-| 演示 `teach_*` / `mvp_sample` | 8 | — | 无 | review | 默认不进正式播放流（授权/演示策略，非字幕门禁） |
+| `package:see_talk` | 100 | 英语学习 | 无 | cleared | 2026-12-06 授权通过；可后补 ASR |
+| `package:walk` | 6 | 英语学习 | 无 | cleared | 2026-12-06 授权通过 |
+| `package:minecraft-easy-english` | 2 | 英语学习 | 无 | cleared | 2026-12-06 授权通过 |
+| 演示 `teach_*` / `mvp_sample` | 8 | — | 无 | cleared | 授权已通过，但 `demo_only`，不进播放流与派生频道 |
 
 ### 8.3 清单文件怎么用
 

@@ -174,7 +174,21 @@ def build() -> dict:
     }
 
 
+def _guard_deprecated() -> None:
+    """2026-12-06：旧栏目口径已冻结，默认拒绝执行，避免再产出废弃 column_id。"""
+    import sys
+
+    if "--allow-deprecated" in sys.argv:
+        return
+    raise SystemExit(
+        "该脚本对应旧 15 栏目口径，已标记 deprecated_readonly 并冻结新 column_id。\n"
+        "新内容请写事实层标签，频道读时派生（见 docs/product/skill-driven-video-oss-ingest-prd.md）。\n"
+        "确需复现历史结果时加 --allow-deprecated。"
+    )
+
+
 def main() -> None:
+    _guard_deprecated()
     root = Path(__file__).resolve().parents[2]
     out = root / "services" / "api" / "data" / "video_column_collections_plan.json"
     catalog = build()

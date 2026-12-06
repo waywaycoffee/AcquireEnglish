@@ -90,7 +90,7 @@ python3 tools/video/daily_video_ingest.py --merge-into services/api/data/video_c
 - 置信度 < 0.7 进 `tools/video/data/review_queue.json`，人工改 `license_status` 后重跑。
 - 画面类条目（声明 `needs_visual=true`）才走 `video-keyframes`；口播/访谈不抽帧。
 
-定时任务见 `deploy/cron/acquireenglish-video.cron`：02:10 判别、03:00 建单+断言、03:10 发布、07:00 看板。
+当前阶段（未商用）**只人工触发**，不装 cron：`deploy/cron/acquireenglish-video.cron` 仅作将来上线时的参考模板（02:10 判别、03:00 建单+断言、03:10 发布、07:00 看板）。
 
 ### S4 补字幕（异步，无门禁）
 
@@ -161,15 +161,15 @@ App 侧 `video_home_taxonomy.dart` 改为消费 API 下发的频道配置，本�
 | 指标 | 数值 | 含义 |
 |---|---|---|
 | 清单条目 | 172 | OSS 上 `.mp4` 全覆盖 |
-| 可播（`cleared`） | 56 | 全部是系列内容（bob 30 / volka 23 / housewives 3） |
-| 待审（`review`） | 116 | see_talk 100、walk 6、minecraft 2、演示 8 |
+| 可播（`cleared`） | 172 | 见 2026-12-06 授权全量通过；其中 8 条演示片按 `demo_only` 排除，实际可播 164 |
+| 待审（`review`） | 0 | 原 see_talk 100 / walk 6 / minecraft 2 / 演示 8 均已 cleared |
 | 散片（可进兴趣/推荐） | **0** | 兴趣频道目前无货 |
 | 缺字幕 | 116 | 不阻塞播放，阻塞跟读 |
 | 水平覆盖 | A1 20 / A2 33 / B1 3 | 无 zero / B2 / C1 |
 | 能力覆盖 | `oral_scene` 53 / `story_retell` 3 | 5 个 `skill_tag` 只用了 2 个 |
 | OSS 占用 | 11.49 GB / 656.5 分钟 | 单条约 34 MB（540p 口径） |
 
-结论很直接：**追更新可用，英语学习卡在授权审核，兴趣与推荐是空的，水平和能力覆盖都偏窄。** 自动化工作流下一步的优先级应由这四行决定，而不是按栏目数量铺。
+结论（2026-12-06 授权通过后）：**追更新与英语学习可用（164 条），兴趣与推荐仍为空——所有内容都属于系列或课程包，没有可进兴趣/推荐的散片**；水平和能力覆盖依旧偏窄。 自动化工作流下一步的优先级应由这四行决定，而不是按栏目数量铺。
 
 ## 4. 容量与成本边界
 

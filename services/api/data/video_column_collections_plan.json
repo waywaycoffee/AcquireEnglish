@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Fixed recommendation matrix: video column × CEFR(+零基础) × age band. Each cell has exactly 5 pure-English collection slots. bvid/season_id filled in a later curation pass; then ECS softsub seed.",
+  "note": "旧口径快照：15 栏 × 6 水平 × 5 年龄。客户端已不再按此渲染；仅作历史配额参考，禁止再写新 column_id。新内容只写事实层标签，频道读时派生。",
   "rules": {
     "spoken_language": "en",
     "slots_per_cell": 5,
@@ -30732,5 +30732,8 @@
     "filled_slots": 1755,
     "empty_cells": 0,
     "cells": 351
-  }
+  },
+  "status": "deprecated_readonly",
+  "deprecated_at": "2026-12-06",
+  "superseded_by": "video_taxonomy.json#derive_rules（今日/英语学习/追更新/兴趣/推荐）"
 }

@@ -286,6 +286,7 @@
 
 ### B.4 未做
 
-- 服务端 `video_taxonomy.json` 尚未同步删掉 grade / listening 等 legacy 栏目（客户端已不再渲染，属数据层清理）
+- 数据层已同步：`video_column_collections_plan.json` 标 `deprecated_readonly`，两个旧栏目脚本默认拒跑；`video_taxonomy.json` 升到 v2
+- 172 条内容授权全部 `cleared`（含原 116 条 see_talk / walk / Minecraft / 演示片），演示片以 `demo_only` 排除在播放流之外
 - `_FeedVideoListRow` / `_CourseVideoListRow` 两个未被引用的旧列表卡仍留在文件中，待清理
 - 今日位的「未看池 + 7 天不重复」目前只在服务端 feed 排序层生效，客户端没有二次去重
