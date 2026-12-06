@@ -20,6 +20,9 @@ Examples:
 
 Outputs (under ``tools/subtitle/cache/missing_subs/``):
   <item-id>.mp4 / .en.srt / .zh.srt and ``manifest.jsonl`` (one row per item).
+
+By default each finished EN/ZH pair is uploaded to OSS via ECS
+(``oss_auto_upload``). Pass ``--no-push-oss`` to keep files local only.
 """
 
 from __future__ import annotations
@@ -29,10 +32,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 REPO = Path(__file__).resolve().parents[2]
 CATALOG = REPO / "services" / "api" / "data" / "video_classified_catalog.json"
@@ -309,6 +317,19 @@ def main() -> int:
         action="store_true",
         help="删除已成功条目的本地 mp4，节省磁盘（默认仍删 wav）",
     )
+    ap.add_argument(
+        "--push-oss",
+        dest="push_oss",
+        action="store_true",
+        default=True,
+        help="字幕写完后经 ECS 自动上传 OSS（默认开启）",
+    )
+    ap.add_argument(
+        "--no-push-oss",
+        dest="push_oss",
+        action="store_false",
+        help="只写本地缓存，不上传 OSS",
+    )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
@@ -403,6 +424,17 @@ def main() -> int:
             }
             with MANIFEST.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            if args.push_oss:
+                from oss_auto_upload import upload_from_manifest_row  # noqa: WPS433
+
+                ok_n, fail_n, errs = upload_from_manifest_row(
+                    row, ssh_host=args.ssh_host
+                )
+                if fail_n:
+                    raise RuntimeError(
+                        f"OSS 上传失败 {fail_n}：{(errs or [''])[0][:200]}"
+                    )
+                log(f"    OSS 已上传 {ok_n} 个字幕文件")
             # Free disk/RAM on small machines: drop wav always, mp4 after success.
             for junk in (mp4.with_suffix(".wav"), mp4.with_name(mp4.stem + ".part.wav")):
                 try:

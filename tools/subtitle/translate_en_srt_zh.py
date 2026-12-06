@@ -15,10 +15,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 REPO = Path(__file__).resolve().parents[2]
 CACHE = REPO / "tools" / "subtitle" / "cache" / "missing_subs"
@@ -162,16 +167,40 @@ def main() -> int:
     ap.add_argument("--ssh-host", default="acquireenglish")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument(
+        "--push-oss",
+        dest="push_oss",
+        action="store_true",
+        default=True,
+        help="译完后经 ECS 自动上传 OSS（默认开启）",
+    )
+    ap.add_argument(
+        "--no-push-oss",
+        dest="push_oss",
+        action="store_false",
+        help="只写本地 zh.srt，不上传 OSS",
+    )
+    ap.add_argument(
+        "--catalog",
+        type=Path,
+        default=REPO / "services" / "api" / "data" / "video_classified_catalog.json",
+        help="用于把本地 id 映射成 video_rel / zh_rel",
+    )
     args = ap.parse_args()
 
     files = sorted(args.cache.glob(args.glob))
     if args.limit:
         files = files[: args.limit]
+    id_to_rel: dict[str, str] = {}
+    if args.catalog.is_file():
+        cat = json.loads(args.catalog.read_text(encoding="utf-8"))
+        for row in cat.get("items") or []:
+            if isinstance(row, dict) and row.get("id") and row.get("video_rel"):
+                id_to_rel[str(row["id"])] = str(row["video_rel"])
     log(f"待译 {len(files)} 个 EN（backend={args.backend}）")
     done = failed = 0
     for path in files:
-        zh = path.with_suffix("").with_suffix(".zh.srt")
-        # path is foo.en.srt → with_suffix('') = foo.en → with_suffix('.zh.srt') wrong
+        # path is foo.en.srt → foo.zh.srt
         zh = Path(str(path)[: -len(".en.srt")] + ".zh.srt")
         if zh.exists() and zh.stat().st_size > 0 and not args.force:
             done += 1
@@ -199,8 +228,25 @@ def main() -> int:
                         {"start": cue["start"], "end": cue["end"], "text": zh_text}
                     )
             write_srt(zh, out_cues)
+            if args.push_oss:
+                item_id = path.name[: -len(".en.srt")]
+                video_rel = id_to_rel.get(item_id) or ""
+                if not video_rel.endswith(".mp4"):
+                    raise RuntimeError(f"catalog 缺 video_rel：{item_id}")
+                zh_rel = video_rel[: -len(".mp4")] + ".zh.srt"
+                from oss_auto_upload import upload_srt_pairs  # noqa: WPS433
+
+                ok_n, fail_n, errs = upload_srt_pairs(
+                    [(zh, zh_rel)], ssh_host=args.ssh_host
+                )
+                if fail_n:
+                    raise RuntimeError(
+                        f"OSS 上传失败：{(errs or [''])[0][:200]}"
+                    )
+                log(f"OK {path.name} → {zh.name} ({len(out_cues)} cues) · OSS×{ok_n}")
+            else:
+                log(f"OK {path.name} → {zh.name} ({len(out_cues)} cues)")
             done += 1
-            log(f"OK {path.name} → {zh.name} ({len(out_cues)} cues)")
         except Exception as exc:
             failed += 1
             log(f"FAIL {path.name}: {exc}")
