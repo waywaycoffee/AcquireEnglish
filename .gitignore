@@ -182,8 +182,12 @@ docs/ai漫剧/_llm_work/literary_report.csv
 docs/ai漫剧/_llm_work/.claims.lock
 
 # 本地虚拟环境、下载缓存与媒体（媒体只走 OSS/API，勿入库）
+tools/subtitle/.venv/
 tools/subtitle/.venv312/
 tools/subtitle/cache/
+tools/subtitle/wheels/
+tools/subtitle/.think-test.json
+tools/subtitle/*.log
 tools/video/.work/
 .work/
 *.mp4

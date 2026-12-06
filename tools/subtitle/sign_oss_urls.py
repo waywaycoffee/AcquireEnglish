@@ -1,4 +1,4 @@
-"""Ask ECS for signed OSS URLs of media rel paths (JSON list on stdin).
+"""Print signed OSS URLs for a JSON list of media rel paths (runs on ECS).
 
 The public ``/api/content/media/oss-redirect`` endpoint only whitelists a few
 prefixes, so batch jobs ask the API box directly:

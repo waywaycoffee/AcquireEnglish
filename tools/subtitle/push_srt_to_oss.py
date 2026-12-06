@@ -1,18 +1,19 @@
 """Stage generated subtitles for upload, then push them to OSS.
 
-Modes:
+Two modes, run on two machines:
 
-  # Preferred from the workstation (one shot: scp + ECS put_file)
-  python tools/subtitle/push_srt_to_oss.py --mode auto \
+  # 1) on the GPU workstation: build a tree mirroring media rel paths
+  python tools/subtitle/push_srt_to_oss.py --mode stage \
     --manifest tools/subtitle/cache/missing_subs/manifest.jsonl
 
-  # Manual two-step (legacy):
-  python tools/subtitle/push_srt_to_oss.py --mode stage --manifest ...
-  # then on ECS:
-  python tools/subtitle/push_srt_to_oss.py --mode push --rels-file ...
+  # 2) copy the tree to ECS, then on ECS push into OSS
+  scp -r tools/subtitle/cache/push_tree/* acquireenglish:/opt/acquireenglish/services/api/media/
+  scp tools/subtitle/cache/push_tree/rels.txt acquireenglish:/tmp/srt_rels.txt
+  ssh acquireenglish "cd /opt/acquireenglish/services/api && .venv/bin/python \
+    /opt/acquireenglish/tools/subtitle/push_srt_to_oss.py --mode push --rels-file /tmp/srt_rels.txt"
 
-``backfill_oss_missing_subs.py`` / ``translate_en_srt_zh.py`` already call
-``oss_auto_upload`` by default after each finished subtitle.
+The push step uses the API's own ``oss_storage.put_file`` so keys, prefixes and
+content types match what the service expects.
 """
 
 from __future__ import annotations
@@ -22,10 +23,6 @@ import json
 import shutil
 import sys
 from pathlib import Path
-
-_HERE = Path(__file__).resolve().parent
-if str(_HERE) not in sys.path:
-    sys.path.insert(0, str(_HERE))
 
 REPO = Path(__file__).resolve().parents[2]
 STAGE = REPO / "tools" / "subtitle" / "cache" / "push_tree"
@@ -42,6 +39,7 @@ def stage(manifest: Path, since: str | None) -> int:
         if since and row.get("finished_at", "") < since:
             continue
         rows.append(row)
+    # 同一 id 后写覆盖前写
     latest: dict[str, dict] = {}
     for row in rows:
         latest[row["id"]] = row
@@ -50,8 +48,8 @@ def stage(manifest: Path, since: str | None) -> int:
     rels: list[str] = []
     copied = 0
     for row in latest.values():
-        for path_key, rel_key in (("en_file", "en_rel"), ("zh_file", "zh_rel")):
-            src = row.get(path_key)
+        for key, rel_key in (("en_file", "en_rel"), ("zh_file", "zh_rel")):
+            src = row.get(key)
             rel = row.get(rel_key)
             if not src or not rel:
                 continue
@@ -99,29 +97,14 @@ def push(rels_file: Path, media_root: Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["stage", "push", "auto"], required=True)
-    ap.add_argument(
-        "--manifest",
-        type=Path,
-        default=REPO / "tools/subtitle/cache/missing_subs/manifest.jsonl",
-    )
+    ap.add_argument("--mode", choices=["stage", "push"], required=True)
+    ap.add_argument("--manifest", type=Path, default=REPO / "tools/subtitle/cache/missing_subs/manifest.jsonl")
     ap.add_argument("--since", default=None, help="只处理该时间之后完成的条目（ISO 前缀）")
     ap.add_argument("--rels-file", type=Path, default=STAGE / "rels.txt")
     ap.add_argument("--media-root", type=Path, default=MEDIA_ROOT)
-    ap.add_argument("--ssh-host", default="acquireenglish")
     args = ap.parse_args()
     if args.mode == "stage":
         return stage(args.manifest, args.since)
-    if args.mode == "auto":
-        from oss_auto_upload import upload_manifest
-
-        ok, fail, errs = upload_manifest(
-            args.manifest, ssh_host=args.ssh_host, since=args.since
-        )
-        print(f"自动上传：成功 {ok}，失败 {fail}")
-        for err in errs[:5]:
-            print(err)
-        return 0 if fail == 0 else 1
     return push(args.rels_file, args.media_root)
 
 
