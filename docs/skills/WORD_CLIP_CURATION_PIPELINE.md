@@ -11,7 +11,7 @@
 | **2. 主选片** | `curate_bob_volka_sets.py`（实用打分：场景/Topic/可跟读/时长；**非** VEA 镜头美学分） | `yt_en_srt_whitelist_reco50.json`、`…_corpus100.json` | 无白名单不下载 |
 | **3. 字幕/笔记** | `video-notes` / `video-transcribe` → `video_notes_transcript_to_seeds.py`；缺 EN 时 `extract_en_srt_smart.py`（平台 → 内嵌 → WhisperX；VEA **仅字幕**） | `.en.srt`、笔记、句级草稿 | 入选片才处理 |
 | **4. 结构 → seeds** | `book-to-skill` `--mode word_clips` 或 `srt_to_seeds.py` / `index_oss_samples.py` | JSONL，`bob`/`volka` → `cleared` | 有 srt 才建库 |
-| **5. 下载/上传** | `ingest_youtube_en_srt.py` + `upload_samples_oss.py` | 本地 cache + OSS `misc/word_clips/samples/{bob\|volka}/` | **必须** `--whitelist` 指向步骤 2 的 JSON；推荐栏 catalog 只用 reco50 |
+| **5. 上架** | 源站播放 + `upload_whitelist_oss.py --assets subs`（封面可选） | OSS **字幕（+封面）**；视频走 YouTube/B站/OpenList | **必须**白名单；默认**不传整片 mp4**；推荐栏只用 reco50 |
 
 ### VEA 边界
 

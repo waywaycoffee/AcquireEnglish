@@ -1,8 +1,9 @@
 """Authorized Bob / Volka channel videos for home / video recommendation rails.
 
-Media lives on OSS under ``misc/word_clips/samples/{bob|volka}/`` (never in the
-APK). Feed ``watchUrl`` points at the stable OSS redirect so signed URLs stay
-fresh per request.
+V1.3 play model: stream from YouTube (``youtube_watch_url``); OSS holds
+subtitles (and optional covers) under ``misc/word_clips/samples/{bob|volka}/``.
+Legacy ``video_rel`` MP4 on OSS is optional offline fallback only — never ship
+media in the APK.
 """
 
 from __future__ import annotations
@@ -46,17 +47,31 @@ def oss_redirect_path(relative: str) -> str:
 def _item_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
     youtube_id = str(row.get("youtube_id") or "").strip()
     title = str(row.get("title") or "").strip()
-    video_rel = str(row.get("video_rel") or "").strip()
-    if not youtube_id or not title or not video_rel:
+    if not youtube_id or not title:
         return None
     if str(row.get("license_status") or "").strip().lower() != "cleared":
         return None
     channel = str(row.get("channel") or "").strip().lower() or "authorized"
+    yt_watch = str(row.get("youtube_watch_url") or "").strip()
+    if not yt_watch:
+        yt_watch = f"https://www.youtube.com/watch?v={youtube_id}"
+    video_rel = str(row.get("video_rel") or "").strip()
+    # Prefer YouTube source play; OSS mp4 only if explicitly forced.
+    play_mode = str(row.get("play_mode") or "youtube").strip().lower()
+    if play_mode in {"oss", "oss_mp4", "offline"} and video_rel:
+        watch_url = oss_redirect_path(video_rel)
+    else:
+        watch_url = yt_watch
     tags = [str(t) for t in (row.get("tags") or []) if str(t).strip()]
     if channel and channel not in tags:
         tags = [channel, *tags]
     if "authorized" not in tags:
         tags = ["authorized", *tags]
+    duration = row.get("duration_sec")
+    try:
+        duration_sec = float(duration) if duration is not None else None
+    except (TypeError, ValueError):
+        duration_sec = None
     return DailyFeedItemOut(
         id=str(row.get("id") or f"authorized-{channel}-{youtube_id}"),
         bvid=youtube_id,
@@ -64,8 +79,8 @@ def _item_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         author=str(row.get("author") or "").strip(),
         authorId=channel or None,
         coverUrl=str(row.get("cover_url") or "").strip() or None,
-        durationSec=None,
-        watchUrl=oss_redirect_path(video_rel),
+        durationSec=duration_sec,
+        watchUrl=watch_url,
         description=str(row.get("description") or "").strip() or None,
         tags=tags,
         source="authorized",

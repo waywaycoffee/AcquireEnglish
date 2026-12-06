@@ -1,23 +1,42 @@
 # 技能驱动视频自动入库 PRD
 
-> 版本：V1.2（2026-12-06）  
-> 状态：可行性 + 栏目 + 流水线 + 字幕策略已确认；文档落盘；**未开工**批量拉片 / Flutter / API 改造  
-> 关联：`video-channel-architecture-prd.md`、`video-channel-automation-workflow.md`、`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`、`authorized_channel_videos.json`  
-> 约束：密钥只在 ECS；音视频只走 OSS；禁止打进 APK
+> 版本：V1.3（2026-12-06）  
+> 状态：可行性 + 栏目 + 流水线 + **播放源/OSS 职责重大调整**已确认；文档落盘；实现按 §0.1 分期  
+> 关联：`video-channel-architecture-prd.md`、`video-channel-automation-workflow.md`、`docs/skills/WORD_CLIP_CURATION_PIPELINE.md`、`docs/MEDIA_ECS.md`、`authorized_channel_videos.json`  
+> 约束：密钥只在 ECS；**禁止把媒体打进 APK**；OSS 以字幕（+YouTube 封面）为主，不默认镜像整片
 
 ## 0. 可行性结论
 
-**能做：半自动「精选 → 字幕（可自生成）→ seeds → OSS」。不能做：无标准全站乱爬。**
+**能做：半自动「精选 → 软字幕优先 → OSS 存字幕（+封面）→ 源站播视频 → seeds」。不能做：无标准全站乱爬、默认把整片 mp4 灌满 OSS。**
 
 硬顺序锁定为本 PRD **唯一主路径**（select-before-upload）：
 
 | 步 | Skill / 工具 | 做什么 | 门禁 |
 |---|---|---|---|
 | **1** | `/grill-me` + `/teach` | 定推荐栏 / 语料目标：场景覆盖、难度、片长 | 无 goals 不选片 |
-| **2** | `curate_bob_volka_sets.py`（实用打分：场景 / 趣味 / 可跟读 / 时长） | 批量筛 URL → 白名单 **reco50** / **corpus100**（reco ⊆ corpus） | 无白名单不拉媒体 |
-| **3** | `video-notes` + `video-transcribe` / `extract_en_srt_smart` | 对入选片做笔记 / 字幕（平台轨 → ASR 自生成） | 仅处理白名单 |
-| **4** | `book-to-skill --mode word_clips` / `srt_to_seeds` | 从字幕抽结构 → seeds JSONL | 有可用字幕才建句级库；**无字幕不阻塞步骤 5 入库** |
-| **5**（人工或 `--allow-*`） | yt-dlp / B 站拉取 + `upload_samples_oss` | 仅白名单进 OSS；推荐栏 catalog **只挂 reco50** | 必须 `--allow-download` / `--allow-upload` |
+| **2** | `curate_bob_volka_sets.py`（实用打分：场景 / 趣味 / 可跟读 / 时长） | 批量筛 URL → 白名单 **reco50** / **corpus100**（reco ⊆ corpus） | 无白名单不入库 |
+| **3** | 平台软字幕 / `video-notes` / `extract_en_srt_smart` | **已有软字幕则直接用，不另生成**；仅缺轨时 ASR/译制 | 仅处理白名单 |
+| **4** | `book-to-skill --mode word_clips` / `srt_to_seeds` | 从字幕抽结构 → seeds JSONL | 有可用字幕才建句级库 |
+| **5**（人工或 `--allow-*`） | 按 §0.1 上架：OSS **字幕（+YT 封面）**；视频走源站 | 必须显式 allow；**默认不上传整片 mp4** |
+
+### 0.1 播放源与 OSS 职责（V1.3 重大调整 · 已拍板）
+
+原则：**视频在源站播；OSS 负责「字幕秒出」**（YouTube 另加封面，便于列表/起播）。
+
+| # | 场景 | 视频怎么播 | OSS 存什么 | 字幕规则 |
+|---|---|---|---|---|
+| **1** | B 站已有该片 | 直接用 **B 站链接**（现有 durl + 本地代理链路可保留） | **只存字幕**（从 B 站软字幕导出/同步） | 有软字幕 → 用软字幕，**不另生成** |
+| **2** | B 站没有、在百度网盘 | **OpenList** 打开（顺畅则优先流式，不强制先下整片） | **只存字幕** | 同左；侧车/内嵌软字幕优先 |
+| **3** | YouTube 导入（含 Bob/Volka 授权精选） | 用 **YouTube 链接/解析流** 播 | **封面 + 字幕**（便于直接拉起播放与列表） | 有 CC/软字幕 → 用它；缺了再 ASR |
+| **4** | （总则）软字幕 | — | — | **已有软字幕一律优先，禁止重复生成** |
+
+**明确停做 / 降级：**
+
+- **停止** α 路线「reco50 整片 mp4 补传到 OSS」作为主路径（本机已下的缓存可留作 ASR/seeds 原料，不强制镜像上云）。
+- 已在 OSS 的历史 mp4（盘点中的 Bob/Volka 等）可作 **离线兜底**，新品入库 **不再默认上传整片**。
+- 发布课「网盘 → OSS 整片迁移」改为可选例外，默认保持 OpenList 播 + OSS 字幕。
+
+**`catalog_ready`（V1.3）**：授权 cleared + 有可播源（`bilibili_watch_url` / `openlist_play` / `youtube_watch_url`）+（推荐）OSS 或等价通道可取到字幕；**不要求** OSS 上有 mp4。
 
 ```mermaid
 flowchart TD
@@ -25,7 +44,7 @@ flowchart TD
   step2 --> step3[video_notes_transcribe_or_ASR]
   step3 --> step4[book_to_skill_word_clips]
   step4 --> gate{human_or_allow_flags}
-  gate -->|yes| step5[download_OSS_catalog]
+  gate -->|yes| step5[OSS_subs_cover_plus_source_play]
   gate -->|no| stopNode[no_upload]
 ```
 
@@ -41,17 +60,17 @@ flowchart TD
 
 ## 1. 一句话
 
-用已接入 skills 做「精选 URL → 字幕（可自生成）→ OSS → 一次打标事实层 → 派生视图/语料共用」的半自动入库；不是全站爬虫。缺字幕不阻塞入库。
+用已接入 skills 做「精选 URL → 软字幕优先 → OSS 存字幕（YouTube 加封面）→ 源站播视频 → 一次打标事实层 → 派生视图/语料共用」；不是全站爬虫，也不是默认整片上云。缺字幕不阻塞入库。
 
 ## 2. 目标 / 非目标
 
 ### 目标
 
-- 白名单 URL（YouTube / B 站）入库：`mp4`（+ 可选字幕）→ OSS
-- 事实层一次打标：`skill_tag` / `topic_tags` / `series_id|package_id` / CEFR / `subtitle_langs` / 授权态
+- 白名单 URL 入库：绑定 **可播源链接** + OSS **字幕**（YouTube + **封面**）
+- 事实层一次打标：`skill_tag` / `topic_tags` / `series_id|package_id` / CEFR / `subtitle_langs` / 授权态 / `play_source`
 - 同一对象服务：追更新·课程·兴趣·推荐派生视图 + word_clips seeds
-- 把**现有 OSS 视频**纳入分类清单（见 §8）
-- 流水线：**先精选再下载**（§0 五步）
+- 存量 OSS 整片纳入分类清单作兜底（见 §8），新品按 §0.1
+- 流水线：**先精选再上架**（§0 五步）
 
 ### 非目标
 
@@ -60,6 +79,7 @@ flowchart TD
 - 媒体打进 APK
 - 用 `column_id` 当入库主键或再灌 351 空栏目
 - **以字幕齐全作为上架硬门禁**
+- **默认把 B 站 / 网盘 / YouTube 整片 mp4 镜像到 OSS**
 
 ## 3. 栏目决议（已确认 · Confirm-columns）
 
@@ -107,39 +127,40 @@ Bob / Volka：**就是 series**（`series_id=bob|volka`），与 TED 共用追�
 | `curate_bob_volka_sets.py` | URL 精选 → reco50 / corpus100（步骤 2） |
 | video-transcribe / video-notes + `extract_en_srt_smart` | EN/ZH 字幕提取或自生成（步骤 3；非门禁） |
 | book-to-skill `--mode word_clips` / `srt_to_seeds` | 句级 seeds（步骤 4；有字幕时） |
-| yt-dlp / 现有 B 站导入 + `upload_samples_oss` | 拉片上 OSS（步骤 5） |
+| 字幕上云（新主路径） | 仅上传 `.srt` / 封面图到 OSS；扩展 `oss-redirect` 字幕/封面 allowlist |
+| yt-dlp / 整片 `upload_samples_oss` | **降级**：仅无源站不可播、或运营显式要求离线兜底时 |
 | VEA | **仅**字幕提取适配；不做选片、不做镜头评分 |
 
-## 5. 字幕策略（已确认 · 无硬门禁）
-
-相对原「强制中英齐套」与「EN 必有、ZH 可后补」二选一：**两者都不作上架闸**。字幕可以自己生成；缺 EN/ZH **不阻塞**下载、上 OSS、写入事实层与派生清单。
+## 5. 字幕策略（已确认 · 无硬门禁 · 软字幕优先）
 
 | 项 | 策略 |
 |---|---|
-| 上架条件 | `mp4` 已上 OSS + `license_status=cleared`（或白名单授权路径等价）即可进播放 catalog |
-| 字幕 | 尽力补齐；缺失时 `subtitle_langs=[]`，`zh_status`/`en_status` ∈ `{ready, pending, missing, generated}` |
-| 生成优先级 | 平台轨（CC/官方）→ `extract_en_srt_smart` / WhisperX（本机 5060 Ti）→ ECS 译制补 ZH → 人工抽检 |
-| 记录字段 | `subtitle_source`、`subtitle_langs`、`en_status`、`zh_status`（独立于 `catalog_ready`） |
-| 体验 | 有字幕更好（跟读 / word_clips）；无字幕仍可播视频本身 |
+| 上架条件 | 授权 cleared + 可播源链接（§0.1）；**不要求** OSS mp4 |
+| 软字幕 | **已有则用，禁止重复 ASR/生成**（对齐 `SubtitleSourcePolicy` / `detectSubtitleCompletionNeed`） |
+| 补齐 | 仅缺轨时：平台 CC → `extract_en_srt_smart` / WhisperX（5060 Ti）→ ECS 译制 ZH |
+| OSS | 导出后的 `.en.srt` / `.zh.srt`（+ YouTube 封面）写入约定 prefix，供「字幕秒出」 |
+| 记录字段 | `subtitle_source` ∈ `{soft, platform_cc, asr, translated, …}`、`subtitle_langs`、`en_status`/`zh_status` |
+| 体验 | 有字幕更好（跟读 / word_clips）；无字幕仍可播源站视频 |
 
-`catalog_ready` **定义**：`mp4` 存在且授权可播；**不再**要求 EN/ZH 齐全。
+`catalog_ready`：**可播源 + cleared**（字幕推荐有、不作硬闸）。
 
-## 6. 平台策略
+## 6. 平台策略（按源）
 
-- **YouTube（Bob/Volka 等已授权）**：优先 EN CC，再自生成/补 ZH；媒体路径 `misc/word_clips/samples/{bob\|volka}/`
-- **B 站**：须过精选白名单；多数无 EN → 本机 5060 Ti ASR 生成；合集解析 / Cookie 沿用现链路
-- 播放一律 `/api/content/media/oss-redirect?rel=…`，不把 CDN 写死进 APK
+- **B 站**：`watch_url` 播；官方软字幕 → OSS（或 shared-subtitles → 再镜像 OSS）；无 EN 软字幕才 ASR
+- **百度网盘 / OpenList**：`/api/netdisk/play` 流式优先；侧车/内嵌软字幕 → OSS；App 逐步减少「必须先下整片」
+- **YouTube（含 Bob/Volka）**：`youtube_watch_url` + 客户端解析流播；OSS：`subtitle_*_rel` + `cover_rel`（可先用 ytimg，再缓存到 OSS）；`video_rel` 改为可选兜底
+- 播放 URL **不写死第三方 CDN 进 APK**；OSS 对象经 `/api/content/media/oss-redirect` 或字幕 API
 
 ## 7. 容量与节奏（reco50 / corpus100）
 
-| 集合 | 条数 | 用途 | 规模参考（本机估） |
-|---|---|---|---|
-| **reco50** | 50（≈30 Bob + 20 Volka） | 首页视频推荐栏 → `authorized_channel_videos.json` | ~6.0 GB / ~14.1 h |
-| **corpus100** | 100（**reco ⊆ corpus**） | word_clips 语料 / OSS ingest；多出的 50 不上推荐栏 | ~11.7 GB / ~27.2 h |
+| 集合 | 条数 | 用途 | OSS 预期（V1.3） | 本机整片缓存（可选原料） |
+|---|---|---|---|---|
+| **reco50** | 50 | 首页推荐栏 | **字幕 + 封面**（MB 级） | ~6 GB（可不上传） |
+| **corpus100** | 100 | word_clips 语料 | 同上；seeds 靠字幕 | ~12 GB（可不上传） |
 
-- 全频道不上；只下白名单
-- 351 格清单停止作为入库主键；`generate_column_collections_plan.py` 冻结新 `column_id` 产出
-- 白名单文件：`tools/word_clips/whitelists/reco50.json`、`corpus100.json`
+- 全频道不上；只处理白名单
+- 351 格清单不作入库主键
+- 白名单：`tools/word_clips/whitelists/reco50.json`、`corpus100.json`
 
 ## 8. 现网 OSS 分类清单（2026-12-06 盘点）
 
@@ -152,8 +173,9 @@ Bob / Volka：**就是 series**（`series_id=bob|volka`），与 TED 共用追�
 | OSS 上 `.mp4` | **172** |
 | 已写入分类清单条目 | **172** |
 | 有 EN 字幕（盘点快照） | **56**（Bob 30 + Volka 23 + 剧集高光 3） |
-| `catalog_ready`（按 V1.1+：mp4 + cleared） | 以清单脚本重算为准；盘点时 Bob/Volka/高光已 cleared |
-| 缺字幕 | **116**（授权已 cleared，字幕仍缺，不阻塞播放） |
+| 历史 OSS 整片（V1.2 盘点口径） | Bob/Volka 等已有 mp4 可作**兜底**；V1.3 新品不默认再传 |
+| `catalog_ready`（V1.3） | 可播源 + cleared；盘点 JSON 待脚本择机按新口径刷新 |
+| 缺字幕 | **116**（不阻塞播放；软字幕优先补齐后再上 OSS） |
 | 仅有双语字幕、无 mp4 的课程包 | **4**（american_ipa_20 / british_ipa_bbc / oral_core_9000 / phonics_nessy） |
 | 首页 reco50（`authorized_channel_videos.json`） | **50**（OSS 上 Bob/Volka 多出 3 条 corpus） |
 
@@ -176,58 +198,57 @@ Bob / Volka：**就是 series**（`series_id=bob|volka`），与 TED 共用追�
 python3 tools/word_clips/build_classified_video_catalog.py
 ```
 
-字段（事实层）：`skill_tag`、`topic_tags`、`series_id`、`episode`、`package_id`、`level`、`subtitle_langs`、`license_status`、`video_rel`…  
-注解（非主键）：`derived_channels`、`catalog_ready`（mp4+cleared）、`en_status`/`zh_status`、`legacy_column_hint`（可空，仅历史 B 站导入）。
+字段（事实层）：`skill_tag`、`topic_tags`、`series_id`、`episode`、`package_id`、`level`、`subtitle_langs`、`license_status`、`play_source`、`*_watch_url`、可选 `video_rel`（兜底）…  
+注解：`derived_channels`、`catalog_ready`（可播源+cleared）、`en_status`/`zh_status`、`legacy_column_hint`。
 
-## 9. 后续实现步骤（结构层已开工，数据层待做）
+## 9. 后续实现步骤（按 V1.3 优先级）
 
-已落地：
+**P0 — 播放源模型（本调整主线）**
 
-- 每日入库判别：`python3 tools/video/daily_video_ingest.py --self-check` / `--dry-run` / 正式跑
-- 计划文件：`tools/video/data/daily_plan.json`（空 items 表示当天不入库）
-- 定时：`deploy/cron/acquireenglish-video.cron`（ECS；字幕补全在 GPU 工作站跑）
-- 客户端结构：视频页单层货架（今日 / 英语学习 / 追更新 / 兴趣 / 推荐）
+1. `authorized_channel_videos`：推荐栏以 `youtube_watch_url` 为主播；`subtitle_*_rel` + `cover_rel` 上 OSS；`video_rel` 标 `optional_fallback`
+2. 工具：`upload_whitelist_oss.py` 增加 **subs-only / cover-only** 模式；默认不传 mp4
+3. B 站精选：软字幕导出 → OSS（或 shared-subtitles 再镜像）；播放继续 B 站链接
+4. 网盘：OpenList 流式优先；字幕上 OSS；减弱「必须先本地下载」
+5. 全链路：**软字幕存在则跳过 ASR**（加固现有 policy，禁止误触发重新生成）
 
-仍待开工：
+**P1 — 栏目 / 结构（可并行）**
 
-1. 冻结 `generate_column_collections_plan.py` 新 `column_id`；计划 JSON 标 `deprecated_readonly`
-2. App `video_home_taxonomy.dart` 改为消费 `video_taxonomy.json` 派生配置（或 API 下发）
-3. 入库 API/脚本只写事实层；`column_id` → 可空 `legacy_column_hint`
-4. 双跑校验：旧规则 vs 新规则 diff；断言 §3 派生硬规则
-5. 存量异步补字幕：Bob/Volka 补 ZH；`see_talk` / `walk` / Minecraft 自生成字幕 + 授权审核后再进正式播放流
-6. 按需重跑清单脚本，使 JSON 中 `catalog_ready` / `subtitle_policy` 与 §5 一致（脚本逻辑已对齐，盘点 JSON 可择机刷新）
+- 冻结 351 `column_id`；App 消费 `video_taxonomy.json`；入库只写事实层
+
+**P2 — 语料**
+
+- reco50 / corpus100 用 OSS 字幕建 seeds；本机整片仅作缺软字幕时的 ASR 原料
+
+**已有可复用**
+
+- B 站 watch + 代理播、网盘 OpenList play、软字幕优先 policy、shared-subtitles API
+- 每日入库脚本 / 视频页货架结构（若工作区已合入）
 
 ## 10. 验收
 
-- 白名单新片：OSS 有 `mp4` + 授权 cleared 即可 catalog；字幕字段如实标记（可空 / generated / pending）
-- 字幕链路可跑通：平台轨或 WhisperX / 译制 → 写入 `subtitle_langs` 与来源
-- cleared 且有句级字幕时可被 word_clips search 命中；ECS 索引同步
-- 分类清单与 OSS 盘点可复跑一致（§8 脚本）
-- 文档与实现均**无**「必须双语/必须 EN 才上架」硬门禁
-- 推荐栏仅 reco50；语料可达 corpus100
+- B 站条目：无 OSS mp4 也能播；字幕从 OSS/共享通道秒出；有软字幕未再跑 ASR
+- 网盘条目：OpenList 可播；OSS 仅字幕（或 DB→OSS 镜像）
+- YouTube / reco50：封面+字幕在 OSS；播放走 YouTube；历史 mp4 可选兜底
+- 文档与实现均无「必须整片上 OSS / 必须双语才上架」硬门禁
+- 推荐栏仅 reco50；语料可达 corpus100（字幕驱动）
 
 ## 11. 风险
 
-- 版权/授权（尤其 `see_talk` / `walk` / Minecraft / B 站）
-- B 站风控与 Cookie
-- 自生成字幕质量（ASR / 机翻）
-- ASR 队列积压（5060 Ti）
-- SSH/ECS 同步；本机无 OSS 密钥时须经 Tailscale 上 ECS 盘点
+- B 站 / YouTube 风控导致源站流失败（需保留可选本地/OSS 兜底）
+- OpenList / 百度直链稳定性（App 流式体验）
+- 软字幕与画面不同步时的误用（已有 duration mismatch → 丢弃再 ASR）
+- 自生成字幕质量与 ASR 队列（5060 Ti）
+- 版权/授权
 
-## 12. 本轮已完成 / 未做
+## 12. 本轮已完成 / 变更说明
 
 **已完成**
 
-- 可行性结论与五步主路径写入本 PRD
-- 栏目：Confirm-columns 三层（A/B/C 落点说明）+ `video_taxonomy.json`
-- 流水线：select-before-upload；VEA 仅字幕、不选片
-- 字幕：可自生成、无上架硬门禁
-- ECS 实扫 OSS 并生成 `video_oss_inventory_raw.json` / `video_classified_catalog.json`
-- 清单脚本 `catalog_ready` / `subtitle_policy` 文案与 §5 对齐
+- V1.2 栏目 / 流水线 / 无字幕门禁
+- **V1.3**：§0.1 四条播放源规则写入；**停止 α 整片补传 OSS 主路径**
 
-**未做（明确不开工）**
+**下一步开工（等本确认后继续写代码）**
 
-- Flutter / API 路由改造
-- 批量拉片或 OSS 上传
-- 改写 `authorized_channel_videos.json` 内容本身（仅被分类清单引用）
-- 强制重跑全量分类 JSON（可选运维动作，非本 PRD 阻塞项）
+1. reco50：**只传缺的字幕（+封面）到 OSS**，catalog 改为主播 YouTube  
+2. 不强推 15 条缺口 mp4 上云  
+3. 再铺 B 站 / OpenList 字幕上云统一前缀

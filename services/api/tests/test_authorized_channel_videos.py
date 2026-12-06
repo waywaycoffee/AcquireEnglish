@@ -15,7 +15,13 @@ def test_authorized_catalog_has_bob_and_volka_cleared():
     assert sum(1 for item in items if item.authorId == "bob") == 30
     assert sum(1 for item in items if item.authorId == "volka") == 20
     assert all(item.source == "authorized" for item in items)
-    assert all(item.watchUrl.startswith("/api/content/media/oss-redirect?") for item in items)
+    # V1.3: play from YouTube; OSS holds subs/covers (mp4 optional fallback)
+    assert all(
+        item.watchUrl.startswith("https://www.youtube.com/watch?v=")
+        or item.watchUrl.startswith("/api/content/media/oss-redirect?")
+        for item in items
+    )
+    assert sum(1 for item in items if "youtube.com/watch" in item.watchUrl) >= 45
     assert all("authorized" in item.tags for item in items)
 
 

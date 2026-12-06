@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "Bob/Volka written-authorization reco set (50). Media on OSS misc/word_clips/samples/{bob|volka}/; never ship in APK. Play via /api/content/media/oss-redirect. Corpus may be larger; this catalog feeds 视频推荐栏 only.",
+  "note": "Bob/Volka written-authorization reco set (50). V1.3: play via youtube_watch_url; OSS holds .en.srt (+ optional cover); video_rel is optional offline fallback. Never ship media in APK. Catalog feeds 视频推荐栏 only.",
   "items": [
     {
       "id": "authorized-bob-7fUk5bVvjCk",

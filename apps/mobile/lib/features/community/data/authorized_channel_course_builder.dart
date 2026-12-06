@@ -1,10 +1,11 @@
 import '../../library/presentation/library_mock_data.dart';
 import '../../sync/data/acquire_api_client.dart';
 
-/// Build a playable library course for Bob/Volka OSS-hosted authorized videos.
+/// Build a playable library course for Bob/Volka authorized videos.
 ///
-/// Media stays on OSS (`misc/word_clips/samples/...`) and is opened via the
-/// stable API redirect in [AcquireDailyFeedItemDto.watchUrl].
+/// V1.3: video plays from YouTube (`watchUrl`); English softsubs come from OSS
+/// (`misc/word_clips/samples/{bob|volka}/{id}.en.srt` via oss-redirect).
+/// Legacy OSS mp4 watchUrls still work as offline fallback.
 LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
   if (item.source.trim().toLowerCase() != 'authorized') {
     return null;
@@ -22,7 +23,11 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
       : 'authorized-$channelKey-${youtubeId.isEmpty ? 'video' : youtubeId}';
   final String episodeId = '$courseId-ep1';
   final String cover = (item.coverUrl ?? '').trim();
-  final String enSub = _subtitleRedirectFromWatch(watch);
+  final String enSub = _authorizedEnSubtitleUrl(
+    watchUrl: watch,
+    channel: channelKey,
+    youtubeId: youtubeId,
+  );
 
   return LibraryCourseData(
     id: courseId,
@@ -79,9 +84,28 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
   );
 }
 
-String _subtitleRedirectFromWatch(String watchUrl) {
-  // /api/content/media/oss-redirect?rel=misc/word_clips/samples/bob/{id}.mp4
-  // → same path with .en.srt
+String _authorizedEnSubtitleUrl({
+  required String watchUrl,
+  required String channel,
+  required String youtubeId,
+}) {
+  final String fromOssMp4 = _subtitleRedirectFromOssMp4Watch(watchUrl);
+  if (fromOssMp4.isNotEmpty) {
+    return fromOssMp4;
+  }
+  if (youtubeId.isEmpty) {
+    return '';
+  }
+  final String ch = channel == 'volka' ? 'volka' : 'bob';
+  final String rel = 'misc/word_clips/samples/$ch/$youtubeId.en.srt';
+  return Uri(
+    path: '/api/content/media/oss-redirect',
+    queryParameters: <String, String>{'rel': rel},
+  ).toString();
+}
+
+String _subtitleRedirectFromOssMp4Watch(String watchUrl) {
+  // Legacy: /api/content/media/oss-redirect?rel=.../id.mp4 → .../id.en.srt
   final Uri? uri = Uri.tryParse(watchUrl);
   if (uri == null) {
     return '';
