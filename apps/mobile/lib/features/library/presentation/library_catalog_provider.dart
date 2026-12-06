@@ -516,8 +516,19 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
           if (!courseIds.contains(course.id)) {
             return course;
           }
+          final String? name =
+              title == null || title.trim().isEmpty ? null : title.trim();
           return course.copyWith(
-            title: title == null || title.trim().isEmpty ? null : title.trim(),
+            title: name,
+            // Single-video cards show the episode title, so rename it too.
+            episodes: name != null && course.episodes.length == 1
+                ? <LibraryEpisodeItem>[
+                    course.episodes.single.copyWith(
+                      title: name,
+                      customTitle: true,
+                    ),
+                  ]
+                : null,
             sourceLabel: sourceLabel == null || sourceLabel.trim().isEmpty
                 ? null
                 : sourceLabel.trim(),

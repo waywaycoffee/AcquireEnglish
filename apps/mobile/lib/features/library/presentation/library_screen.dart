@@ -642,6 +642,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       cefrFilter,
       viewMode.index,
       editMode,
+      Object.hashAllUnordered(selectedCourseIds),
       showScrollToTop,
       selectedCourse.id,
       selectedEpisodeId,
@@ -2652,12 +2653,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   void _handleCourseTap(LibraryCourseData course) {
-    if (widget.selectForStudy) {
-      unawaited(_selectCourse(course));
-      return;
-    }
     if (!editMode) {
-      _openCourse(course);
+      if (widget.selectForStudy) {
+        unawaited(_selectCourse(course));
+      } else {
+        _openCourse(course);
+      }
       return;
     }
     setState(() {
@@ -2767,7 +2768,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     }
     final bool single = selectedCourses.length == 1;
     final TextEditingController titleController = TextEditingController(
-      text: single ? selectedCourses.first.title : '',
+      text: !single
+          ? ''
+          : selectedCourses.first.episodes.length == 1
+          ? libraryCourseDisplayTitle(selectedCourses.first)
+          : selectedCourses.first.title,
     );
     final String initialSource = selectedCourses
             .map((LibraryCourseData course) => course.sourceLabel)

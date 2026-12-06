@@ -336,9 +336,8 @@ class EpisodeListItem extends StatelessWidget {
               : AppDesignTokens.primaryBlueDark,
         );
         final ButtonStyle episodeActionStyle = OutlinedButton.styleFrom(
-          minimumSize: const Size(0, 40),
+          minimumSize: const Size(0, kMinInteractiveDimension),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.compact,
           foregroundColor: AppDesignTokens.primaryBlue,
           side: BorderSide(color: AppDesignTokens.borderGray),
           backgroundColor: AppDesignTokens.softGray.withValues(alpha: 0.55),

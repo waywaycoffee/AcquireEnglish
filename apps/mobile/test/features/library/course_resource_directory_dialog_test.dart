@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import 'course_directory_relink_test.dart' as fixtures;
 
@@ -202,23 +203,44 @@ void main() {
       final LibraryCourseData original = fixtures.courseWith(
         <LibraryEpisodeItem>[fixtures.episode('one', '/old/ep01.mp4')],
       );
-      await tester.pumpWidget(
-        ProviderScope(
-          // ignore: always_specify_types
-          overrides: [
-            libraryCatalogProvider.overrideWith(() => _Catalog(original)),
-          ],
-          child: const MaterialApp(home: LibraryScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
+      Future<void> pumpLibrary(LibraryScreen screen) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            key: UniqueKey(),
+            // ignore: always_specify_types
+            overrides: [
+              libraryCatalogProvider.overrideWith(() => _Catalog(original)),
+            ],
+            child: MaterialApp.router(
+              routerConfig: GoRouter(
+                routes: <GoRoute>[
+                  GoRoute(
+                    path: '/',
+                    builder: (BuildContext context, GoRouterState state) =>
+                        screen,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      // Course cards with edit tools now live in the pick-for-study list;
+      // the default tab is the video home.
+      await pumpLibrary(const LibraryScreen(selectForStudy: true));
       await tester.tap(find.byTooltip('资源目录'));
       await tester.pumpAndSettle();
       expect(find.text('/old'), findsOneWidget);
       await tester.tap(find.text('关闭'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('小猪佩奇').last);
-      await tester.pumpAndSettle();
+      await pumpLibrary(
+        LibraryScreen(
+          initialView: LibraryScreenView.detail,
+          initialCourseId: original.id,
+        ),
+      );
       expect(find.text('资源目录'), findsOneWidget);
       await tester.tap(find.text('资源目录'));
       await tester.pumpAndSettle();

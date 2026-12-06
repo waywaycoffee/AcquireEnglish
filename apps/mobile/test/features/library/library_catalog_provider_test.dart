@@ -93,7 +93,8 @@ void main() {
         final saved = reopened
             .read(libraryCatalogProvider)
             .firstWhere((course) => course.id == original.id);
-        expect(saved.title, original.title);
+        // Renaming a video also renames the visible course card.
+        expect(saved.title, '新视频标题');
         expect(saved.episodes.first.title, '新视频标题');
         expect(saved.episodes.first.coverImage, '/tmp/new-cover.jpg');
         expect(saved.episodes.last.title, original.episodes.last.title);

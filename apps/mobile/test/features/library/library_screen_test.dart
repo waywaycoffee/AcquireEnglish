@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:common_learn_english/features/library/presentation/library_catalog_provider.dart';
 import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
 import 'package:common_learn_english/features/library/presentation/library_screen.dart';
-import 'package:common_learn_english/features/library/presentation/widgets/library_course_card.dart';
 import 'package:common_learn_english/features/library/presentation/widgets/library_course_poster.dart';
 import 'package:common_learn_english/router/app_router.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +45,30 @@ const LibraryCourseData _testCourse = LibraryCourseData(
   ],
 );
 
+class _TestCoursePackCatalogNotifier extends LibraryCatalogNotifier {
+  @override
+  List<LibraryCourseData> build() => <LibraryCourseData>[
+    _testCourse.copyWith(
+      totalEpisodes: 2,
+      episodes: <LibraryEpisodeItem>[
+        ..._testCourse.episodes,
+        const LibraryEpisodeItem(
+          id: 'custom-course-ep02',
+          numberStr: '02',
+          title: '第二集',
+          durationMinutes: 10,
+          hasChineseSubtitles: true,
+          hasEnglishSubtitles: true,
+          completed: false,
+          progressPercent: 0,
+          coverImage: '',
+          enSubtitleAsset: '',
+        ),
+      ],
+    ),
+  ];
+}
+
 void main() {
   GoRouter buildRouterWithScreen(LibraryScreen screen) {
     return GoRouter(
@@ -68,6 +91,14 @@ void main() {
 
   GoRouter buildRouter() {
     return buildRouterWithScreen(const LibraryScreen());
+  }
+
+  // Video home replaced the course shelf on the default tab; the shelf with
+  // search, empty state and edit tools now renders in the pick-for-study list.
+  GoRouter buildCourseListRouter({Future<String?> Function()? pickCoverImage}) {
+    return buildRouterWithScreen(
+      LibraryScreen(selectForStudy: true, pickCoverImage: pickCoverImage),
+    );
   }
 
   for (final double width in <double>[320, 390]) {
@@ -133,7 +164,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
-      final GoRouter router = buildRouter();
+      final GoRouter router = buildCourseListRouter();
 
       await tester.pumpWidget(
         ProviderScope(child: MaterialApp.router(routerConfig: router)),
@@ -143,8 +174,6 @@ void main() {
       expect(find.text('影视库'), findsWidgets);
       expect(find.text('还没有导入任何课程'), findsOneWidget);
       expect(find.text('先导入你自己的视频和字幕资源，再开始精听。'), findsOneWidget);
-      expect(find.text('美剧片单'), findsOneWidget);
-      expect(find.text('磨耳朵'), findsOneWidget);
     },
   );
 
@@ -157,7 +186,16 @@ void main() {
 
     final GoRouter router = buildRouter();
     await tester.pumpWidget(
-      ProviderScope(child: MaterialApp.router(routerConfig: router)),
+      ProviderScope(
+        // ignore: always_specify_types
+        overrides: [
+          // 「英语学习」rail only renders when a multi-episode course pack exists.
+          libraryCatalogProvider.overrideWith(
+            _TestCoursePackCatalogNotifier.new,
+          ),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -169,9 +207,12 @@ void main() {
     expect(find.text('今日'), findsOneWidget);
     expect(find.text('英语学习'), findsOneWidget);
     expect(find.text('美剧片单'), findsOneWidget);
+    expect(find.text('磨耳朵'), findsOneWidget);
 
     await tester.tap(find.text('美剧片单'));
-    await tester.pumpAndSettle();
+    // Drama posters keep a spinner until covers download, so never settles.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('精选片单'), findsOneWidget);
     expect(find.text('老友记'), findsOneWidget);
 
@@ -187,7 +228,12 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final GoRouter router = buildRouter();
+    final GoRouter router = buildRouterWithScreen(
+      LibraryScreen(
+        initialView: LibraryScreenView.detail,
+        initialCourseId: _testCourse.id,
+      ),
+    );
 
     await tester.pumpWidget(
       ProviderScope(
@@ -198,9 +244,6 @@ void main() {
         child: MaterialApp.router(routerConfig: router),
       ),
     );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byType(LibraryCourseCard).first);
     await tester.pumpAndSettle();
 
     expect(find.text('2:30 / 10:00'), findsOneWidget);
@@ -254,7 +297,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final GoRouter router = buildRouter();
+    final GoRouter router = buildCourseListRouter();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -277,7 +320,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
 
-      final GoRouter router = buildRouter();
+      final GoRouter router = buildCourseListRouter();
 
       await tester.pumpWidget(
         ProviderScope(
@@ -292,8 +335,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      // Single-video courses display the video title on card and poster.
       expect(find.byType(LibraryCoursePosterTitle), findsOneWidget);
-      expect(find.text('我的课程'), findsNWidgets(2));
+      expect(find.text('第一集'), findsNWidgets(2));
     },
   );
 
@@ -304,7 +348,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final GoRouter router = buildRouter();
+    final GoRouter router = buildCourseListRouter();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -327,7 +371,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, '确认删除'));
     await tester.pumpAndSettle();
 
-    expect(find.text('我的课程'), findsNothing);
+    expect(find.text('第一集'), findsNothing);
     expect(find.text('还没有导入任何课程'), findsOneWidget);
   });
 
@@ -338,7 +382,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final GoRouter router = buildRouter();
+    final GoRouter router = buildCourseListRouter();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -394,8 +438,8 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final GoRouter router = buildRouterWithScreen(
-      LibraryScreen(pickCoverImage: () => Future<String?>.value(cover.path)),
+    final GoRouter router = buildCourseListRouter(
+      pickCoverImage: () => Future<String?>.value(cover.path),
     );
 
     await tester.pumpWidget(
