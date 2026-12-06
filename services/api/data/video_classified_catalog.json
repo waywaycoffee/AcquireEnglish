@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T06:45:07.792110+00:00",
+  "generated_at": "2026-12-06T07:07:21.747221+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -24,11 +24,11 @@
     }
   },
   "summary": {
-    "video_items": 296,
-    "catalog_ready": 288,
+    "video_items": 301,
+    "catalog_ready": 293,
     "not_ready": 8,
     "by_series": {
-      "(none)": 132,
+      "(none)": 137,
       "bob": 30,
       "desperate-housewives": 3,
       "minecraft-easy-english": 2,
@@ -38,24 +38,24 @@
     },
     "by_skill_tag": {
       "chunks": 8,
-      "oral_scene": 279,
+      "oral_scene": 284,
       "story_retell": 3,
       "listening_explain": 6
     },
     "by_zh_status": {
       "missing": 16,
-      "pending": 102,
-      "ready": 178
+      "pending": 106,
+      "ready": 179
     },
     "by_derived_channel": {
       "follow": 56,
       "learn": 108,
-      "interest": 124,
-      "recommend": 124
+      "interest": 129,
+      "recommend": 129
     },
     "by_source_type": {
       "oss": 172,
-      "bilibili": 124
+      "bilibili": 129
     },
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
@@ -13733,6 +13733,238 @@
         "recommend"
       ],
       "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1NM411g7kc",
+      "title": "Gaming English · Resident Evil 4 · 【4K学习版】Leo《生化危机4 重制版》玩游戏学英语 第一课 【It Begins With a Ring】",
+      "author": "B站英语游戏",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1NM411g7kc/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1NM411g7kc.jpg",
+      "youtube_id": null,
+      "duration_sec": 1585.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1NM411g7kc",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1NM411g7kc",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "生化危机4重制版：英配/学英语向，B站源站播放"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1BX4y1R7E1",
+      "title": "Gaming English · Resident Evil 4 · 《生化危机4 重制版》剧情动画完整合辑 - 英配中字 4K60",
+      "author": "B站英语游戏",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1BX4y1R7E1.jpg",
+      "youtube_id": null,
+      "duration_sec": 4845.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1BX4y1R7E1",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1BX4y1R7E1",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "生化危机4重制版：英配/学英语向，B站源站播放"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV18z4y1L7bC",
+      "title": "Gaming English · Resident Evil 4 · 【4K60帧】《生化危机4重制版》DLC逆命殊途 全过场动画剪辑 | 英文版 | Shirrako",
+      "author": "B站英语游戏",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV18z4y1L7bC.jpg",
+      "youtube_id": null,
+      "duration_sec": 4360.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV18z4y1L7bC",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV18z4y1L7bC",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "生化危机4重制版：英配/学英语向，B站源站播放"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1VL411R7RZ",
+      "title": "Gaming English · Resident Evil 4 · 【完结】《生化危机4重制版》4K无解说观影向流程（英配）",
+      "author": "B站英语游戏",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1VL411R7RZ.jpg",
+      "youtube_id": null,
+      "duration_sec": 35509.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1VL411R7RZ",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1VL411R7RZ",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "生化危机4重制版：英配/学英语向，B站源站播放"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mM4y1B7PC",
+      "title": "Gaming English · Resident Evil 4 · 【4K英文】生化危机4：重制版 全流程实况",
+      "author": "B站英语游戏",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1mM4y1B7PC.jpg",
+      "youtube_id": null,
+      "duration_sec": 42883.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1mM4y1B7PC",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1mM4y1B7PC",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "生化危机4重制版：英配/学英语向，B站源站播放"
     }
   ],
   "srt_only_packages": [
