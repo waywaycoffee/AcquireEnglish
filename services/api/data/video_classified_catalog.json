@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T06:34:41.918091+00:00",
+  "generated_at": "2026-12-06T06:45:07.792110+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -24,11 +24,11 @@
     }
   },
   "summary": {
-    "video_items": 276,
-    "catalog_ready": 268,
+    "video_items": 296,
+    "catalog_ready": 288,
     "not_ready": 8,
     "by_series": {
-      "(none)": 112,
+      "(none)": 132,
       "bob": 30,
       "desperate-housewives": 3,
       "minecraft-easy-english": 2,
@@ -38,24 +38,24 @@
     },
     "by_skill_tag": {
       "chunks": 8,
-      "oral_scene": 259,
+      "oral_scene": 279,
       "story_retell": 3,
       "listening_explain": 6
     },
     "by_zh_status": {
       "missing": 16,
-      "pending": 94,
-      "ready": 166
+      "pending": 102,
+      "ready": 178
     },
     "by_derived_channel": {
       "follow": 56,
       "learn": 108,
-      "interest": 104,
-      "recommend": 104
+      "interest": 124,
+      "recommend": 124
     },
     "by_source_type": {
       "oss": 172,
-      "bilibili": 104
+      "bilibili": 124
     },
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
@@ -12789,6 +12789,950 @@
         "recommend"
       ],
       "notes": "English spoken gaming expand; replace Etho 55P anthology"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1G14y157cx",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】过场动画 - 【折枝落梦】- 双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1G14y157cx/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1G14y157cx.jpg",
+      "youtube_id": null,
+      "duration_sec": 318.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1G14y157cx",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1G14y157cx",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1ZqCTzGESi",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.3版本PV：「她所眷爱的世界」- 双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1ZqCTzGESi.jpg",
+      "youtube_id": null,
+      "duration_sec": 319.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1ZqCTzGESi",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1ZqCTzGESi",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1HhCTz7Eu7",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-米提亚】角色pv、角色预告-双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A0",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1HhCTz7Eu7.jpg",
+      "youtube_id": null,
+      "duration_sec": 341.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1HhCTz7Eu7",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1HhCTz7Eu7",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1TUTK6JEss",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-洛恩】角色pv、角色预告-双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1TUTK6JEss/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1TUTK6JEss.jpg",
+      "youtube_id": null,
+      "duration_sec": 360.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1TUTK6JEss",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1TUTK6JEss",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1KQTK67Ev6",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】超越pv-「骤雪】",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1KQTK67Ev6/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1KQTK67Ev6.jpg",
+      "youtube_id": null,
+      "duration_sec": 315.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1KQTK67Ev6",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1KQTK67Ev6",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV158411B7QE",
+      "title": "Gaming English · AAA/Genshin · 玩游戏学英语|原神英语第一期，风的序幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV158411B7QE/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV158411B7QE.jpg",
+      "youtube_id": null,
+      "duration_sec": 264.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV158411B7QE",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV158411B7QE",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Eg411B7k5",
+      "title": "Gaming English · AAA/Genshin · [玩原神学英语1] 甘雨普通攻击",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Eg411B7k5/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1Eg411B7k5.jpg",
+      "youtube_id": null,
+      "duration_sec": 1191.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Eg411B7k5",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Eg411B7k5",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1id4y1d7ni",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-提纳里】角色pv，角色演示，拾枝杂谈-双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1id4y1d7ni/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1id4y1d7ni.jpg",
+      "youtube_id": null,
+      "duration_sec": 1050.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1id4y1d7ni",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1id4y1d7ni",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1LB4y1A7do",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语-钟离篇】素材：角色pv，拾取杂谈中英字幕，纯英字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1LB4y1A7do.jpg",
+      "youtube_id": null,
+      "duration_sec": 1466.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1LB4y1A7do",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1LB4y1A7do",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV195k8zYERK",
+      "title": "Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV195k8zYERK/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV195k8zYERK.jpg",
+      "youtube_id": null,
+      "duration_sec": 2926.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV195k8zYERK",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV195k8zYERK",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Dh4y1D7BR",
+      "title": "Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Dh4y1D7BR/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1Dh4y1D7BR.jpg",
+      "youtube_id": null,
+      "duration_sec": 2880.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Dh4y1D7BR",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Dh4y1D7BR",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1DMnS6kEVP",
+      "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字幕",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1DMnS6kEVP.jpg",
+      "youtube_id": null,
+      "duration_sec": 2906.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1DMnS6kEVP",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1DMnS6kEVP",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1mN4y1B7qY",
+      "title": "Gaming English · AAA/Genshin · 01 序章【赛博朋克2077】英语英字 | 沉浸式学习英语",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1mN4y1B7qY/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1mN4y1B7qY.jpg",
+      "youtube_id": null,
+      "duration_sec": 1545.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1mN4y1B7qY",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1mN4y1B7qY",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1c94y1t7Ks",
+      "title": "Gaming English · AAA/Genshin · 《博德之门3》施法时在喊什么？法术吟唱大解析 英语语言学解析",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1c94y1t7Ks/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1c94y1t7Ks.jpg",
+      "youtube_id": null,
+      "duration_sec": 642.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1c94y1t7Ks",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1c94y1t7Ks",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Poxv6GEY7",
+      "title": "Gaming English · AAA/Genshin · 英语渣大闹全英文博德之门 3｜一下午只学会了括约肌的英文？【玩英游】",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Poxv6GEY7/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1Poxv6GEY7.jpg",
+      "youtube_id": null,
+      "duration_sec": 1349.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Poxv6GEY7",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Poxv6GEY7",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Q4411j7Qk",
+      "title": "Gaming English · AAA/Genshin · 【中英双字】《战神》纪录片「God of War: Raising Kratos」完整正片",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1Q4411j7Qk.jpg",
+      "youtube_id": null,
+      "duration_sec": 6900.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Q4411j7Qk",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Q4411j7Qk",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1rY4y1372B",
+      "title": "Gaming English · AAA/Genshin · 4K 21:9 收藏级 | 荒野大镖客2 但是双语电影版 | Part 1",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "zh"
+      ],
+      "en_status": "pending",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1rY4y1372B/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1rY4y1372B.jpg",
+      "youtube_id": null,
+      "duration_sec": 3947.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1rY4y1372B",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1rY4y1372B",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1B4kYBwE24",
+      "title": "Gaming English · AAA/Genshin · 【玩游戏学英语】荒野大镖客2",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1B4kYBwE24.jpg",
+      "youtube_id": null,
+      "duration_sec": 27646.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1B4kYBwE24",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1B4kYBwE24",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1Se4y1Y7r5",
+      "title": "Gaming English · AAA/Genshin · 4K HDR《最后生还者 第一部》电影剪辑版丨全剧情 游戏电影【英语中字】",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "C1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1Se4y1Y7r5.jpg",
+      "youtube_id": null,
+      "duration_sec": 41933.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1Se4y1Y7r5",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1Se4y1Y7r5",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1fJk4zaEuB",
+      "title": "Gaming English · AAA/Genshin · GTAV｜《难兄难弟》剧情双语",
+      "author": "B站候选",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "A2",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [],
+      "en_status": "pending",
+      "zh_status": "pending",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": null,
+      "subtitle_zh_rel": null,
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1fJk4zaEuB.jpg",
+      "youtube_id": null,
+      "duration_sec": 686.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1fJk4zaEuB",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1fJk4zaEuB",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "AAA/原神扩容：优先英文口播或官方英配+双语字幕学习向"
     }
   ],
   "srt_only_packages": [
