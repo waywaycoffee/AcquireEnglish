@@ -17,7 +17,8 @@ void main() {
       final Uri uri = Uri(query: launch.askRouteQuery);
       expect(uri.queryParameters['mode'], 'ask');
       expect(uri.queryParameters['companion'], 'ask_anytime');
-      expect(uri.queryParameters['auto'], 'explain');
+      // Contract A: deep-link ask must not auto-burn a teach pack.
+      expect(uri.queryParameters.containsKey('auto'), isFalse);
       expect(uri.queryParameters['material'], 'ep1');
       expect(uri.queryParameters['type'], 'episode');
       expect(uri.queryParameters['excerpt'], 'Hello world');

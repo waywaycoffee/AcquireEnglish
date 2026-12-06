@@ -974,18 +974,22 @@ GoRouter goRouter(Ref ref) {
       builder: (BuildContext context, GoRouterState state) {
         final String? timeRaw = state.uri.queryParameters['time']?.trim();
         final String auto = state.uri.queryParameters['auto']?.trim() ?? '';
+        final String excerpt =
+            state.uri.queryParameters['excerpt']?.trim() ?? '';
+        final bool doAuto = auto == 'explain';
         return AiTutorSessionScreen(
           materialId: state.uri.queryParameters['material']?.trim() ?? '',
           materialType: state.uri.queryParameters['type']?.trim() ?? '',
           initialMode: state.uri.queryParameters['mode']?.trim() ?? 'guided',
           companionModeRaw:
               state.uri.queryParameters['companion']?.trim() ?? '',
-          contextExcerpt: state.uri.queryParameters['excerpt']?.trim() ?? '',
+          contextExcerpt: excerpt,
           contextPassage: state.uri.queryParameters['passage']?.trim() ?? '',
           timedMediaId: state.uri.queryParameters['media']?.trim() ?? '',
           timeSeconds:
               timeRaw == null || timeRaw.isEmpty ? null : double.tryParse(timeRaw),
-          autoExplain: auto == 'explain',
+          autoExplain: doAuto,
+          offerTeachPack: !doAuto && excerpt.isNotEmpty,
         );
       },
     ).fade(),

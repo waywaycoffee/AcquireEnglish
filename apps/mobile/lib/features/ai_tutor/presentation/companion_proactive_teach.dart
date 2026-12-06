@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../domain/companion_teach_policy.dart';
 import '../domain/companion_voice_intent.dart';
-import '../domain/line_teachability.dart';
 import 'companion_ball_controller.dart';
 import 'immersive_tutor_launch.dart';
 
@@ -129,12 +128,8 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForVideo(
     return null;
   }
 
-  final LineTeachability teach = assessLineTeachability(
-    launch.contextExcerpt,
-    chinese: launch.chinese,
-  );
-  // Auto pause interrupt: never open a sheet for filler cues.
-  if (!force && !teach.shouldAutoExplain) {
+  // Contract: pause must not auto-open a teach pack (收费讲解须用户点「我不懂」).
+  if (!force) {
     return null;
   }
 
@@ -148,10 +143,8 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForVideo(
       context,
       launch: launch,
       proactiveTeach: true,
-      autoExplain: teach.shouldAutoExplain,
-      explainPrompt: teach.preferLightPrompt
-          ? kBanxueLightExplainPrompt
-          : kBanxueExplainPrompt,
+      autoExplain: false,
+      explainPrompt: kBanxueExplainPrompt,
     );
   } finally {
     gate.markEnded();
@@ -183,11 +176,7 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForReading(
     return null;
   }
 
-  final LineTeachability teach = assessLineTeachability(
-    launch.contextExcerpt,
-    chinese: launch.chinese,
-  );
-  if (!force && !teach.shouldAutoExplain) {
+  if (!force) {
     return null;
   }
 
@@ -201,10 +190,8 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForReading(
       context,
       launch: launch,
       proactiveTeach: true,
-      autoExplain: teach.shouldAutoExplain,
-      explainPrompt: teach.preferLightPrompt
-          ? kBanxueLightExplainPrompt
-          : kBanxueExplainPrompt,
+      autoExplain: false,
+      explainPrompt: kBanxueExplainPrompt,
     );
   } finally {
     gate.markEnded();

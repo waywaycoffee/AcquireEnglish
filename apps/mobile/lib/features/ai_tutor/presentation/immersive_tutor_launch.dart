@@ -108,11 +108,12 @@ class ImmersiveTutorLaunchContext {
   /// Default nearby-subtitle window (±N lines around the active cue).
   static const int defaultNearbyRadius = 3;
 
+  /// Deep-link into ask session. Does **not** set `auto=explain` —
+  /// teach packs open only after the user taps「我不懂」(contract A).
   String get askRouteQuery {
     final Map<String, String> q = <String, String>{
       'mode': 'ask',
       'companion': 'ask_anytime',
-      'auto': 'explain',
       if (materialId.isNotEmpty) 'material': materialId,
       if (materialType.isNotEmpty) 'type': materialType,
       if (contextExcerpt.isNotEmpty) 'excerpt': contextExcerpt,
@@ -215,18 +216,20 @@ Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
   bool? autoExplain,
   String explainPrompt = '',
 }) {
+  // Contract: never auto-dump a teach pack on open. User taps「我不懂」.
+  final bool doAuto = autoExplain == true;
   final LineTeachability teach = assessLineTeachability(
     launch.contextExcerpt,
     chinese: launch.chinese,
   );
-  final bool wantAuto = autoExplain ?? proactiveTeach;
-  final bool doAuto = wantAuto && teach.shouldAutoExplain;
   String prompt = explainPrompt.trim();
   if (doAuto && prompt.isEmpty) {
     prompt = teach.preferLightPrompt
         ? kBanxueLightExplainPrompt
-        : (proactiveTeach ? kBanxueExplainPrompt : '请用中文简要讲解这句，并给一个生活例句。');
-  } else if (doAuto && teach.preferLightPrompt && prompt == kBanxueExplainPrompt) {
+        : kBanxueExplainPrompt;
+  } else if (doAuto &&
+      teach.preferLightPrompt &&
+      prompt == kBanxueExplainPrompt) {
     prompt = kBanxueLightExplainPrompt;
   }
 
@@ -249,13 +252,12 @@ Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
           contextPassage: launch.contextPassage,
           timedMediaId: launch.timedMediaId,
           timeSeconds: launch.timeSeconds,
-          autoExplain: doAuto,
+          autoExplain: doAuto && teach.shouldAutoExplain,
           embedded: true,
           proactiveTeach: proactiveTeach,
           explainPrompt: prompt,
-          skipAutoExplainHint: wantAuto && teach.isSkip
-              ? teach.localSkipReply
-              : '',
+          skipAutoExplainHint: '',
+          offerTeachPack: !doAuto,
         ),
       );
     },

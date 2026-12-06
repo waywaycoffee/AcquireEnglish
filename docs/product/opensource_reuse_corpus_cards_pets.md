@@ -188,3 +188,18 @@ Capygotchi 的「定时照顾」若要做，做成森林家园可选层，且服
 - 端上大模型宠物聊天与伴读抢同一入口  
 
 验收通过后，再开：`统一伴读 + 语料检索合同` PRD（见物能聊为参考实现）。
+
+---
+
+## 7. 验收记录（2026-12-06）
+
+| 项 | 结果 | 证据 / 决定 |
+|---|---|---|
+| hengya | **通过（架构对照）** | README：corpus.db 建库、FTS+向量、AI 拆卡→待审、FSRS、MIT。映射 AE：`ik_corpus_*` = 主库；待审 ≈ `quality_status`；不把未审 LLM 句进推荐池 |
+| 检索规模 | **通过（现阶段不装 Meilisearch）** | 本机无 docker/meilisearch；1000 条假 Atom `object+scene` 过滤 &lt;0.1ms。**&lt;1 万 Atom 维持现 API**；全文/纠错规模化再上 ECS Meilisearch。mimir 作可选端上子集，需 Rust，单独立项 |
+| holo_card | **有条件通过** | pub.dev `holo_card` 0.1.0（陀螺仪+箔光）。GitHub clone 本环境 SSL 失败，未出截图。**合入前须暗色样例截图确认** |
+| 开包 | **维持现状** | 继续 `flashcard_open_pack_overlay`；`card_3d_carousel`/Gacha 仅作节拍参考，不换引擎 |
+| Capygotchi | **通过（不加深）** | MIT；喂养/心情/疏忽。对照 `WordGuardPetStage`（幼年/进化/终极）已够战斗养成。**本期不加 hunger/happy 家园层**；宠物事件仍进 word_guard |
+| Tatoeba / CEFR-SP | **有条件** | 可作补源与 CEFR 校准；必须写 `ik_corpus_text_source`；不可当唯一主库 |
+
+**合同已开：** `docs/product/unified-companion-corpus-contract.md`。

@@ -16,6 +16,8 @@ import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
+import '../../membership/domain/module_access.dart';
+import '../../membership/presentation/premium_gate.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -57,6 +59,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.proactiveTeach = false,
     this.explainPrompt = '',
     this.skipAutoExplainHint = '',
+    this.offerTeachPack = false,
     super.key,
   });
 
@@ -87,6 +90,9 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
 
   /// When auto-explain was withheld (filler cue), show this local reply.
   final String skipAutoExplainHint;
+
+  /// Show「我不懂」entry for the paid teach pack (unified companion contract).
+  final bool offerTeachPack;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -296,7 +302,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     });
 
     if (widget.autoExplain && _contextExcerpt.isNotEmpty) {
-      await _runAutoExplain();
+      // Legacy/debug: no user chip — sheet opened already intending explain.
+      await _runAutoExplain(visibleUserText: '');
     } else if (widget.skipAutoExplainHint.trim().isNotEmpty) {
       setState(() {
         _turns.add(
@@ -310,6 +317,18 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : const <String>['这句话怎么说', '给我举个例子'];
       });
       _scrollToEnd();
+    } else if (widget.offerTeachPack && _contextExcerpt.isNotEmpty) {
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '我在。想短问就直接说；'
+                '要系统讲解知识点，点「我不懂」（高级功能）。',
+          ),
+        );
+        _quickReplies = const <String>['我不懂', '这句话怎么说', '给我举个例子'];
+      });
+      _scrollToEnd();
     } else if (!_askMode) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
       if (!mounted) return;
@@ -321,8 +340,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     }
   }
 
-  /// Auto-explain with teachability gate + same-cue cache (no surprise token burn).
-  Future<void> _runAutoExplain() async {
+  /// Explain with teachability gate + same-cue cache (no surprise token burn).
+  Future<void> _runAutoExplain({
+    String visibleUserText = '请讲解这句',
+  }) async {
     final LineTeachability teach = assessLineTeachability(
       _contextExcerpt,
       chinese: '',
@@ -334,8 +355,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
               : kLineTeachSkipReply;
       if (!mounted) return;
       setState(() {
+        if (visibleUserText.trim().isNotEmpty) {
+          _turns.add(_ChatTurn(role: 'user', text: visibleUserText.trim()));
+        }
         _turns.add(_ChatTurn(role: 'assistant', text: tip));
-        _quickReplies = widget.proactiveTeach
+        _quickReplies = widget.proactiveTeach || widget.offerTeachPack
             ? const <String>['懂了', '继续看']
             : const <String>['再讲细一点'];
       });
@@ -351,6 +375,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     if (cached != null && cached.reply.trim().isNotEmpty) {
       if (!mounted) return;
       setState(() {
+        if (visibleUserText.trim().isNotEmpty) {
+          _turns.add(_ChatTurn(role: 'user', text: visibleUserText.trim()));
+        }
         _turns.add(
           const _ChatTurn(
             role: 'system',
@@ -358,7 +385,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
           ),
         );
         _turns.add(_ChatTurn(role: 'assistant', text: cached.reply.trim()));
-        _quickReplies = widget.proactiveTeach
+        _quickReplies = widget.proactiveTeach || widget.offerTeachPack
             ? const <String>['懂了', '再讲细一点', '给我举个例子']
             : const <String>['再讲细一点', '给我举个例子'];
       });
@@ -377,10 +404,141 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         ? widget.explainPrompt.trim()
         : (teach.preferLightPrompt
             ? kBanxueLightExplainPrompt
-            : (widget.proactiveTeach
+            : (widget.proactiveTeach || widget.offerTeachPack
                 ? kBanxueExplainPrompt
                 : '请用中文简要讲解这句，并给一个生活例句。'));
-    await _send(prompt);
+    // Visible chip stays short; full prompt goes to ECS only.
+    await _sendExplain(
+      visibleUserText: visibleUserText,
+      prompt: prompt,
+    );
+  }
+
+  /// Paid teach pack: gate → local skip / cache / ECS explain.
+  Future<void> _requestTeachPack() async {
+    if (_busy) return;
+    if (_contextExcerpt.trim().isEmpty) {
+      _showSnack('当前没有可讲解的句子');
+      return;
+    }
+    _input.clear();
+    final bool entitled = await resolveModuleUnlocked(ref, 'digital_human');
+    if (!mounted) return;
+    if (!entitled) {
+      setState(() {
+        _turns.add(const _ChatTurn(role: 'user', text: '我不懂'));
+      });
+      _scrollToEnd();
+      await showAdvancedMembershipGate(
+        context,
+        kind: PremiumGateKind.generic,
+      );
+      return;
+    }
+    await _runAutoExplain(visibleUserText: '我不懂');
+  }
+
+  Future<void> _sendExplain({
+    required String visibleUserText,
+    required String prompt,
+  }) async {
+    if (_busy) return;
+    final String visible = visibleUserText.trim();
+    setState(() {
+      _busy = true;
+      _askMode = true;
+      _companionMode = CompanionMode.askAnytime;
+      if (visible.isNotEmpty) {
+        _turns.add(_ChatTurn(role: 'user', text: visible));
+      }
+    });
+    _scrollToEnd();
+    final List<Map<String, String>> history = _turns
+        .where((_ChatTurn t) => t.role == 'user' || t.role == 'assistant')
+        .map(
+          (_ChatTurn t) => <String, String>{
+            'role': t.role,
+            'content': t.text,
+          },
+        )
+        .toList(growable: false);
+    final int historyCut = visible.isNotEmpty && history.isNotEmpty
+        ? history.length - 1
+        : history.length;
+    try {
+      final Map<String, dynamic> res = await _loop().askTutor(
+        message: prompt,
+        sessionId: _tutorSessionId ?? '',
+        materialId: _focus.materialId,
+        materialType: _focus.materialType,
+        history: historyCut > 0
+            ? history.sublist(0, historyCut)
+            : const <Map<String, String>>[],
+        contextExcerpt: _contextExcerpt,
+        contextPassage: _contextPassage.isNotEmpty
+            ? _contextPassage
+            : _contextExcerpt,
+        timedMediaId: _timedMediaId,
+        timeSeconds: _timeSeconds,
+        withTts: _voiceDialogue,
+        tutorVoiceStyle: _tutorVoiceStyle,
+        companionMode: _companionMode.apiValue,
+      );
+      final String reply = '${res['reply'] ?? ''}'.trim();
+      final String sid = '${res['session_id'] ?? ''}'.trim();
+      if (sid.isNotEmpty) _tutorSessionId = sid;
+      if (!mounted) return;
+      final String source = '${res['source'] ?? ''}'.trim();
+      final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
+      final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
+      final String finalReply =
+          reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply;
+      if (CompanionExplainCache.isAutoExplainPrompt(prompt) &&
+          reply.isNotEmpty &&
+          source != 'fallback') {
+        CompanionExplainCache.putLookup(
+          materialId: _focus.materialId,
+          excerpt: _contextExcerpt,
+          timeSeconds: _timeSeconds,
+          reply: reply,
+          audioUrl: audioUrl,
+          audioBase64: audioB64,
+        );
+      }
+      setState(() {
+        _turns.add(_ChatTurn(role: 'assistant', text: finalReply));
+        _quickReplies = widget.proactiveTeach || widget.offerTeachPack
+            ? const <String>['懂了', '再讲细一点', '给我举个例子']
+            : const <String>['再讲细一点', '给我举个例子'];
+        _busy = false;
+      });
+      if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
+        await _playTutorReply(
+          text: finalReply,
+          audioBase64: audioB64,
+          audioUrl: audioUrl,
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'assistant',
+            text: '评测服务暂未开通或网络异常，请稍后重试。',
+          ),
+        );
+        _busy = false;
+      });
+    }
+    _scrollToEnd();
+  }
+
+  void _showSnack(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
   }
 
   /// Ask the cloud companion for a fresh daily-lesson opener (not a template).
@@ -461,6 +619,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   Future<void> _send([String? preset]) async {
     final String text = (preset ?? _input.text).trim();
     if (text.isEmpty || _busy) return;
+    if (text == '我不懂' || text.contains('我不懂')) {
+      await _requestTeachPack();
+      return;
+    }
     final CompanionVoiceIntent intent = parseCompanionVoiceIntent(text);
     if (widget.proactiveTeach && intent.endsTeachSession) {
       setState(() {
