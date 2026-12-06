@@ -11,7 +11,7 @@ import {
   type PlayerBag,
 } from '../data/inventoryStore';
 
-export type ScreenId = 'pachinko' | 'td' | 'codex' | 'trade' | 'learn';
+export type ScreenId = 'td' | 'codex' | 'trade' | 'learn';
 
 export interface HudHandlers {
   onScreen: (id: ScreenId) => void;
@@ -31,6 +31,9 @@ export class Hud {
   private toastEl: HTMLElement;
   private hintEl: HTMLElement;
   private panelEl: HTMLElement;
+  private dockEl: HTMLElement;
+  private hpEl!: HTMLElement;
+  private waveEl!: HTMLElement;
 
   constructor(host: HTMLElement, bag: PlayerBag, handlers: HudHandlers) {
     this.bag = bag;
@@ -40,23 +43,22 @@ export class Hud {
     host.appendChild(this.root);
     this.root.innerHTML = `
       <div class="topbar">
+        <div class="pill hp">🌳 <span data-hp>100</span></div>
+        <div class="pill wave">⚔️ <span data-wave>0/5</span></div>
         <div class="pill candy">🍬 <span data-candy>0</span></div>
-        <div class="pill marble">⚪ <span data-marbles>0</span></div>
         <div class="pill shard">✨ <span data-shards>0</span></div>
-        <div class="pill" data-mode>弹珠台</div>
         <div class="pill api" data-api>mock</div>
         <div class="spacer"></div>
         <button type="button" data-restart>重启</button>
       </div>
       <div class="hint" data-hint></div>
       <div class="panel" data-panel></div>
+      <div class="dock" data-dock></div>
       <div class="nav">
-        <button type="button" data-nav="pachinko" class="primary">弹珠台</button>
-        <button type="button" data-nav="td">塔防</button>
+        <button type="button" data-nav="td" class="primary">闯关</button>
         <button type="button" data-nav="codex">图鉴</button>
-        <button type="button" data-nav="trade">交易</button>
+        <button type="button" data-action="primary">开始下一波</button>
         <button type="button" data-nav="learn">去学习</button>
-        <button type="button" data-action="primary">发射/下一波</button>
       </div>
       <div class="toast" data-toast></div>
       <div class="modal" data-modal hidden>
@@ -72,8 +74,11 @@ export class Hud {
       </div>
     `;
     this.toastEl = this.root.querySelector('[data-toast]')!;
+    this.dockEl = this.root.querySelector('[data-dock]')!;
     this.hintEl = this.root.querySelector('[data-hint]')!;
     this.panelEl = this.root.querySelector('[data-panel]')!;
+    this.hpEl = this.root.querySelector('[data-hp]')!;
+    this.waveEl = this.root.querySelector('[data-wave]')!;
 
     this.root.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -108,7 +113,6 @@ export class Hud {
   applyAssetIcons(): void {
     const pills: Array<[string, string, string]> = [
       ['.pill.candy', ASSET.uiCandy, '🍬'],
-      ['.pill.marble', ASSET.uiMarble, '⚪'],
       ['.pill.shard', ASSET.uiShard, '✨'],
     ];
     for (const [sel, base, emoji] of pills) {
@@ -142,7 +146,6 @@ export class Hud {
   syncBag(bag: PlayerBag): void {
     this.bag = bag;
     this.root.querySelector('[data-candy]')!.textContent = String(bag.candy);
-    this.root.querySelector('[data-marbles]')!.textContent = String(bag.marbles);
     this.root.querySelector('[data-shards]')!.textContent = String(bag.shards);
   }
 
@@ -246,7 +249,7 @@ export class Hud {
   renderLearn(): void {
     this.panelEl.innerHTML = `
       <h2>前往学习</h2>
-      <p class="muted">弹珠由后端发放；塔防不耗弹珠。解锁门槛走 HTTP stats。</p>
+      <p class="muted">学习进度决定出战萌宠与解锁奖励；塔防本身不消耗任何货币。</p>
       <button type="button" data-daily>模拟：今日日课完成 +1 弹珠</button>
       <button type="button" data-practice>模拟单项练习 +1</button>
       <button type="button" data-boost>Mock：满足解锁条件</button>
@@ -256,8 +259,38 @@ export class Hud {
     this.panelEl.querySelector('[data-boost]')!.addEventListener('click', () => this.handlers.onBoostUnlock());
   }
 
+  syncBattle(s: { wave: number; maxWaves: number; baseHp: number; baseMax: number }): void {
+    this.hpEl.textContent = String(Math.max(0, Math.round(s.baseHp)));
+    this.waveEl.textContent = `${s.wave}/${s.maxWaves}`;
+  }
+
+  setPrimaryLabel(label: string): void {
+    const btn = this.root.querySelector('[data-action="primary"]') as HTMLElement | null;
+    if (btn) btn.textContent = label;
+  }
+
+  /** 出战码头：萌宠横排，点一下选中，再点塔位放置。 */
+  renderDock(pets: PetInstance[], selectedId: string | null): void {
+    this.dockEl.replaceChildren();
+    for (const pet of pets) {
+      const def = petDef(pet.defId);
+      const key = ASSET.pets[def.id];
+      const url = key ? getUrl(key) : '';
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `dock-chip${pet.id === selectedId ? ' on' : ''}`;
+      chip.innerHTML = `
+        ${url ? `<img src="${url}" alt="${def.name}" />` : `<span class="pet-emoji">${def.emoji}</span>`}
+        <span class="dock-meta"><em>${def.name}</em><b>Lv${pet.level}</b></span>
+        <i class="el ${def.element}">${EL_CN[def.element]}</i>`;
+      chip.addEventListener('click', () => this.handlers.onSelectPet(pet));
+      this.dockEl.appendChild(chip);
+    }
+    this.dockEl.hidden = this.dockEl.childElementCount === 0;
+  }
+
   showPanel(kind: ScreenId | 'none'): void {
-    this.panelEl.style.display = kind === 'pachinko' || kind === 'td' || kind === 'none' ? 'none' : 'block';
+    this.panelEl.style.display = kind === 'td' || kind === 'none' ? 'none' : 'block';
     if (kind === 'codex') this.renderCodex();
     if (kind === 'trade') this.renderTrade();
     if (kind === 'learn') this.renderLearn();

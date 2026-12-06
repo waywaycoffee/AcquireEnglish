@@ -10,21 +10,25 @@ import {
   type PlayerBag,
 } from './data/inventoryStore';
 import { PET_CATALOG } from './data/catalog';
-import { PachinkoBoard } from './systems/pachinko/PachinkoBoard';
 import { TowerDefense } from './systems/towerDefense/TowerDefense';
+import { WordQuiz } from './systems/wordGuard/WordQuiz';
 import { Hud, type ScreenId } from './ui/hud';
 
+/**
+ * 塔塔守卫森林 — 单屏闯关：萌宠上塔位、波次来袭、答对单词放大招。
+ * 弹珠台是另一款竖版小游戏，已从本工程入口移除（源码保留在 systems/pachinko）。
+ */
 export class ForestApp {
   private stage: HTMLElement;
   private bgLayer: HTMLElement;
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
-  private camera: THREE.PerspectiveCamera;
+  private camera: THREE.OrthographicCamera;
   private bag: PlayerBag;
   private api = new AeClient();
   private hud!: Hud;
-  private screen: ScreenId = 'pachinko';
-  private pachinko!: PachinkoBoard;
+  private quiz!: WordQuiz;
+  private screen: ScreenId = 'td';
   private td!: TowerDefense;
   private selectedPet: PetInstance | null = null;
 
@@ -41,9 +45,11 @@ export class ForestApp {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.stage.appendChild(this.renderer.domElement);
 
-    this.camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 100);
-    this.camera.position.set(0, 10.5, 16);
-    this.camera.lookAt(0, 3.2, 0);
+    // 正交相机：世界 x∈[-4.5,4.5]、y∈[-8,8] 与 9:16 画布一一对应，
+    // 手绘背景的土路坐标可以直接当世界坐标用。
+    this.camera = new THREE.OrthographicCamera(-4.5, 4.5, 8, -8, 0.1, 100);
+    this.camera.position.set(0, 0, 16);
+    this.camera.lookAt(0, 0, 0);
 
     this.scene.add(new THREE.HemisphereLight(0xb7ffd0, 0x223322, 1.1));
     const sun = new THREE.DirectionalLight(0xffffff, 0.85);
@@ -59,10 +65,7 @@ export class ForestApp {
     this.hud = new Hud(this.stage, this.bag, {
       onScreen: (id) => this.setScreen(id),
       onPrimaryAction: () => this.primaryAction(),
-      onSelectPet: (pet) => {
-        this.selectedPet = pet;
-        this.td.selectPet(pet);
-      },
+      onSelectPet: (pet) => this.selectPet(pet),
       onDailyMission: () => void this.dailyMission(),
       onPractice: () => void this.practice(),
       onBoostUnlock: () => void this.boostUnlock(),
@@ -73,37 +76,16 @@ export class ForestApp {
     this.hud.applyAssetIcons();
     this.hud.syncBag(this.bag);
 
-    this.pachinko = new PachinkoBoard({
-      onNeedMarble: () => this.bag.marbles > 0,
-      spendMarble: () => {
-        this.bag.marbles -= 1;
-        saveBag(this.bag);
-        this.hud.syncBag(this.bag);
-      },
-      onReward: (r) => {
-        if (r.kind === 'candy') {
-          this.bag.candy += r.amount;
-          this.hud.toast(`糖果 +${r.amount}`);
-        } else {
-          this.bag.shards += r.amount;
-          this.hud.toast(`碎片 +${r.amount}`);
-        }
-        saveBag(this.bag);
-        this.hud.syncBag(this.bag);
-      },
-    });
-    await this.pachinko.init();
-    this.scene.add(this.pachinko.root);
-
     this.td = new TowerDefense({
       onToast: (m) => this.hud.toast(m),
+      onQuiz: (kind, wave) => this.openQuiz(kind, wave),
       onWaveClear: (_w, candy) => {
         this.bag.candy += candy;
         saveBag(this.bag);
         this.hud.syncBag(this.bag);
         this.hud.toast(`波次清算 · 糖果 +${candy}`);
       },
-      onDefeat: () => this.hud.toast('基地失守'),
+      onDefeat: () => this.hud.toast('森林屏障被突破'),
       onVictory: async (maxWave, candy) => {
         this.bag.candy += candy;
         this.bag.maxWaveByStage[this.bag.stageId] = Math.max(
@@ -129,12 +111,18 @@ export class ForestApp {
         });
       },
     });
-    // rebuild after textures are warm so portal/pedestal/pet sprites resolve
     this.td.build(this.bag.stageId);
-    this.td.root.visible = false;
     this.scene.add(this.td.root);
 
-    // sync marbles from AE + starter pack
+    this.quiz = new WordQuiz(this.stage, {
+      onResult: (correct, word) => {
+        this.td.setTimeScale(1);
+        this.td.applyQuizResult(correct);
+        this.hud.toast(correct ? `答对 ${word} · 全体落雷` : `答错 ${word} · 怪物加速`);
+      },
+    });
+    this.quiz.setStage(this.bag.stageId);
+
     const stats = await this.api.getStats();
     this.bag.wordbookId = stats.selectedWordbookId;
     this.bag.wordbookTitle = stats.selectedWordbookTitle;
@@ -142,58 +130,70 @@ export class ForestApp {
     if (starter.marblesGranted) {
       this.bag.marbles = starter.marbles;
       this.hud.toast(starter.message ?? '新手礼包');
-    } else {
-      this.bag.marbles = Math.max(this.bag.marbles, stats.marbles);
     }
     saveBag(this.bag);
     this.hud.syncBag(this.bag);
 
-    if (!this.selectedPet && this.bag.pets[0]) {
-      this.selectedPet = this.bag.pets[0];
-      this.td.selectPet(this.selectedPet);
-    }
+    if (!this.selectedPet && this.bag.pets[0]) this.selectPet(this.bag.pets[0]);
 
     this.stage.addEventListener('pointerdown', (ev) => this.onPointer(ev));
     window.addEventListener('resize', () => this.resize());
     this.resize();
-    this.setScreen('pachinko');
+    this.setScreen('td');
     await this.checkUnlock();
 
     let last = performance.now();
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (this.screen === 'pachinko') this.pachinko.update(dt);
-      if (this.screen === 'td') this.td.update(dt);
+      if (this.screen === 'td') {
+        this.td.update(dt);
+        this.hud.syncBattle(this.td.getHud());
+      }
       this.renderer.render(this.scene, this.camera);
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+
+    if (new URLSearchParams(location.search).get('dev') === '1') {
+      (window as unknown as { __forest: unknown }).__forest = this;
+    }
+  }
+
+  /** 仅调试用：直接操作战斗系统做回归验证 */
+  get battle(): TowerDefense {
+    return this.td;
+  }
+
+  private selectPet(pet: PetInstance): void {
+    this.selectedPet = pet;
+    this.td.selectPet(pet);
+    this.hud.renderDock(this.bag.pets, pet.id);
+    this.hud.setHint('点空着的石台放置萌宠 · 同名萌宠可以重复上阵');
+  }
+
+  private openQuiz(kind: 'wave' | 'boss', wave: number): void {
+    this.td.setTimeScale(0.15);
+    this.quiz.open(kind, wave);
   }
 
   private setScreen(id: ScreenId): void {
     this.screen = id;
-    this.pachinko.root.visible = id === 'pachinko';
     this.td.root.visible = id === 'td';
     this.applyBackground(id);
-    this.hud.setModeLabel(
-      { pachinko: '弹珠台', td: '塔防', codex: '图鉴', trade: '交易', learn: '学习' }[id],
-    );
     this.hud.showPanel(id);
-    this.hud.setHint(
-      id === 'pachinko'
-        ? 'Rapier2D 弹珠台 · 学习产弹珠 · 抽奖得糖果/碎片'
-        : id === 'td'
-          ? '点空位放置已选萌宠 · 下一波进攻 · 战斗无答题'
-          : id === 'learn'
-            ? '日课完成保底 +1 弹珠；塔防不耗弹珠'
-            : '',
-    );
+    if (id === 'td') {
+      this.hud.renderDock(this.bag.pets, this.selectedPet?.id ?? null);
+      this.hud.setHint('点石台放置萌宠 · 每波开始前会出单词题');
+      this.hud.setPrimaryLabel('开始下一波');
+    } else {
+      this.hud.setHint(id === 'learn' ? '学习进度决定萌宠与解锁' : '');
+      this.hud.setPrimaryLabel('返回闯关');
+    }
   }
 
   private applyBackground(id: ScreenId): void {
     const map: Partial<Record<ScreenId, string>> = {
-      pachinko: ASSET.bgPachinko,
       td: ASSET.bgTd,
       codex: ASSET.bgHub,
       trade: ASSET.bgHub,
@@ -204,7 +204,7 @@ export class ForestApp {
     this.stage.dataset.scene = id;
     if (url) {
       this.bgLayer.style.backgroundImage = `url('${url}')`;
-      this.bgLayer.style.opacity = id === 'td' ? '0.52' : id === 'pachinko' ? '0.58' : '0.6';
+      this.bgLayer.style.opacity = id === 'td' ? '0.52' : '0.6';
     } else {
       this.bgLayer.style.backgroundImage = '';
       this.bgLayer.style.opacity = '0';
@@ -212,18 +212,16 @@ export class ForestApp {
   }
 
   private primaryAction(): void {
-    if (this.screen === 'pachinko') {
-      if (!this.pachinko.shoot()) this.hud.toast('弹珠不足 · 去学习或先打塔防');
-    } else if (this.screen === 'td') {
-      this.td.startWave();
+    if (this.screen !== 'td') {
+      this.setScreen('td');
+      return;
     }
+    if (this.quiz.active) return;
+    this.td.startWave();
   }
 
   private onPointer(ev: PointerEvent): void {
-    if (this.screen !== 'td') {
-      if (this.screen === 'pachinko') this.pachinko.shoot();
-      return;
-    }
+    if (this.screen !== 'td' || this.quiz.active) return;
     const rect = this.renderer.domElement.getBoundingClientRect();
     const ndcX = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
     const ndcY = -(((ev.clientY - rect.top) / rect.height) * 2 - 1);
@@ -235,7 +233,12 @@ export class ForestApp {
     const w = this.stage.clientWidth;
     const h = this.stage.clientHeight;
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
+    const aspect = w / h;
+    const halfH = 8;
+    this.camera.left = -halfH * aspect;
+    this.camera.right = halfH * aspect;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
     this.camera.updateProjectionMatrix();
   }
 
@@ -245,18 +248,14 @@ export class ForestApp {
       this.hud.toast(res.reason === 'already_claimed' ? '今日日课已领' : '失败');
       return;
     }
-    this.bag.marbles = res.marbles;
-    saveBag(this.bag);
-    this.hud.syncBag(this.bag);
-    this.hud.toast('日课完成 · 弹珠 +1');
+    this.hud.toast('日课完成');
+    await this.checkUnlock();
   }
 
   private async practice(): Promise<void> {
-    const res = await this.api.completePractice('fsrs_review');
-    this.bag.marbles = res.marbles;
-    saveBag(this.bag);
-    this.hud.syncBag(this.bag);
-    this.hud.toast(`练习完成 · 弹珠 +${res.marblesGranted}`);
+    await this.api.completePractice('fsrs_review');
+    this.hud.toast('练习完成');
+    await this.checkUnlock();
   }
 
   private async boostUnlock(): Promise<void> {
@@ -290,6 +289,7 @@ export class ForestApp {
         inst.defId = def.id;
         saveBag(this.bag);
         this.hud.toast(`新宠 ${def.emoji}${def.name}`);
+        this.hud.renderDock(this.bag.pets, this.selectedPet?.id ?? null);
       }
     }
     saveBag(this.bag);
