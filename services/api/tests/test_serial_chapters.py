@@ -112,94 +112,23 @@ def test_post_requires_auth():
     assert res.status_code == 401
 
 
-def test_post_returns_cached_and_generated(monkeypatch):
+def test_post_returns_503_when_generation_disabled():
+    """服务端小说生成已在 2026-12-06 永久下线，接口统一返回 503 说明。"""
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
         id=42, email="serial@example.com"
     )
     client = TestClient(app)
-
-    fake_book = {
-        "id": "cet4_core",
-        "title": "CET4",
-        "examTag": "CET4",
-        "words": [
-            {"word": "notice", "gloss": "通知"},
-            {"word": "application", "gloss": "申请"},
-            {"word": "hiking", "gloss": "徒步"},
-            {"word": "relax", "gloss": "放松"},
-            {"word": "club", "gloss": "社团"},
-            {"word": "window", "gloss": "窗户"},
-            {"word": "file", "gloss": "文件"},
-            {"word": "investigate", "gloss": "调查"},
-        ],
-    }
-
-    async def fake_llm(system: str, user_msg: str) -> dict:
-        return {
-            "chapter_title": "被划掉的申请",
-            "story_synopsis": "许知遥发现申请表被划掉。",
-            "content": (
-                "许知遥在布告栏看到 **notice** (通知)，决定提交 "
-                "**application** (申请)。同学约他去 **hiking** (徒步) "
-                "好让自己 **relax** (放松)。他们讨论社团 **club** (社团)。"
-            ),
-            "en_script": "They saw a notice and made an application.",
-            "srt_subtitle": [],
-            "vocab_list": [
-                {"word": "notice", "meaning": "通知"},
-                {"word": "application", "meaning": "申请"},
-                {"word": "hiking", "meaning": "徒步"},
-                {"word": "relax", "meaning": "放松"},
-                {"word": "club", "meaning": "社团"},
-            ],
-        }
-
     try:
-        with (
-            patch(
-                "app.routers.serial_chapters.load_book_json",
-                return_value=fake_book,
-            ),
-            patch(
-                "app.routers.serial_chapters._call_deepseek",
-                new=AsyncMock(side_effect=fake_llm),
-            ),
-            patch(
-                "app.routers.serial_chapters.resolve_deepseek",
-                return_value={
-                    "key": "test",
-                    "base": "https://example.test/v1",
-                    "model": "deepseek-chat",
-                },
-            ),
-        ):
-            res = client.post(
-                "/api/learning/serial-chapters",
-                json={
-                    "book_id": "cet4_core",
-                    "learned_words": [],
-                    "daily_new_count": 5,
-                    "assign_date": "2026-11-29",
-                },
-            )
-            assert res.status_code == 200, res.text
-            body = res.json()
-            assert body["cached"] is False
-            assert body["chapter_title"] == "被划掉的申请"
-            assert "**notice**" in body["content"]
-            assert body["validation"]["passed"] is True
-
-            res2 = client.post(
-                "/api/learning/serial-chapters",
-                json={
-                    "book_id": "cet4_core",
-                    "learned_words": [],
-                    "daily_new_count": 5,
-                    "assign_date": "2026-11-29",
-                },
-            )
-            assert res2.status_code == 200
-            assert res2.json()["cached"] is True
-            assert res2.json()["chapter_id"] == body["chapter_id"]
+        res = client.post(
+            "/api/learning/serial-chapters",
+            json={
+                "book_id": "cet4_core",
+                "learned_words": [],
+                "daily_new_count": 5,
+                "assign_date": "2026-11-29",
+            },
+        )
+        assert res.status_code == 503, res.text
+        assert "已下线" in res.json()["detail"]
     finally:
         app.dependency_overrides.pop(get_current_user, None)

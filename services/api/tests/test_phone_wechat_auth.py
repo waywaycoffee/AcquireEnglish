@@ -10,8 +10,16 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
 import app.models  # noqa: F401 — register metadata before create_all
+from app.config import settings
 from app.database import Base, engine
 from app.main import app as fastapi_app
+
+
+@pytest.fixture(autouse=True)
+def _auth_mocks(monkeypatch):
+    """全量跑时 settings 可能已被别的模块固化，这里强制打开短信/微信 mock。"""
+    monkeypatch.setattr(settings, "auth_wechat_mock", True)
+    monkeypatch.setattr(settings, "auth_sms_mock", True)
 
 
 @pytest_asyncio.fixture(autouse=True)

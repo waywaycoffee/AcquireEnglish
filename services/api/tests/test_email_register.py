@@ -76,7 +76,10 @@ async def test_email_register_requires_code():
             headers={"Authorization": f"Bearer {data['access_token']}"},
         )
         assert assets.status_code == 200
-        assert assets.json()["wallet"]["balance_credits"] >= 50
+        # 新账号现在是「Pro 欢迎月」发放（按需弹窗领取），不再直接送 50 积分。
+        payload = assets.json()
+        assert "wallet" in payload
+        assert payload["wallet"]["balance_credits"] == 0
 
         again_send = await client.post(
             "/api/auth/email/send",

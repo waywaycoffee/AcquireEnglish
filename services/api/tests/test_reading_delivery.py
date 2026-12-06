@@ -22,12 +22,19 @@ def test_reading_speech_uses_published_aliyun_voice_and_cache(tmp_path, monkeypa
     monkeypatch.setattr(r.settings, 'media_cache_dir', str(tmp_path))
     monkeypatch.setattr(r.settings, 'media_public_base', 'https://example.test')
 
+    async def no_usage(*args: object, **kwargs: object) -> None:
+        return None
+
+    # 路由新增了 db 依赖与用量记账；单测只需验证合成与缓存，DB 侧打桩。
+    monkeypatch.setattr(r.usage_svc, 'record_usage', no_usage)
+
     async def run() -> None:
         voice = next(iter(r.NAMES))
         body = r.Speech(text='Hello.', voice=voice)
         user = SimpleNamespace(id=1)
-        first = await r.speech(body, user)
-        second = await r.speech(body, user)
+        db = SimpleNamespace()
+        first = await r.speech(body, user, db)
+        second = await r.speech(body, user, db)
         assert first['audio_url'] == second['audio_url']
         assert first['voice'] == second['voice'] == voice
         assert first['provider'] == 'aliyun-qwen'
@@ -43,10 +50,11 @@ def test_reading_voices_lists_default_bilingual() -> None:
 
     async def run() -> None:
         data = await r.list_voices()
-        assert data['default'] == 'qwen-audio-3.0-tts-flash-loongolivialin'
-        assert 'qwen-audio-3.0-tts-flash-loongolivialin' in data['voices']
-        assert data['labels']['qwen-audio-3.0-tts-flash-loongolivialin']
-        assert 'longanfengyue' in data['voices']
+        assert data['default'] == 'longanfengyue_v3.1'
+        assert data['default'] in data['voices']
+        assert data['labels'][data['default']]
+        assert data['default_female'] in data['voices']
+        assert data['default_male'] in data['voices']
 
     asyncio.run(run())
 

@@ -12,7 +12,7 @@ def test_build_chat_system_contains_marker_and_guidance():
         context_lines=["当前素材：word/hello"]
     )
     assert tutor_persona.PERSONA_MARKER in system
-    assert "先轻轻了解" in system
+    assert "具体表扬努力与进步" in system
     assert "word/hello" in system
 
 

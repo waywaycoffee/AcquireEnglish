@@ -10,8 +10,15 @@ import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
+from app.config import settings
 from app.database import Base, engine
 from app.main import app
+
+
+@pytest.fixture(autouse=True)
+def _service_token(monkeypatch):
+    """settings 可能在别的测试模块首次 import 时就固化了 env，这里强制覆盖。"""
+    monkeypatch.setattr(settings, "learning_service_token", "agent-shared-secret")
 
 
 @pytest_asyncio.fixture(autouse=True)

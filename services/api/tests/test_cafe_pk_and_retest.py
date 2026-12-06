@@ -130,22 +130,20 @@ async def test_cafe_source_pk_and_retest_and_feed_rank():
         plain = await client.post(
             "/api/community/posts",
             headers=a,
-            json={"kind": "feedback", "body": "普通吐槽内容足够长了"},
+            json={"kind": "question", "body": "普通提问内容足够长了"},
         )
         assert plain.status_code == 201, plain.text
 
-        await client.post(
-            f"/api/community/posts/{pid}/challenge-event",
-            headers=b,
-            json={"event": "open"},
-        )
-        await client.post(
+        # 挑战计数已下线：接口返回 410，feed 不再累加挑战完成数。
+        event = await client.post(
             f"/api/community/posts/{pid}/challenge-event",
             headers=b,
             json={"event": "complete"},
         )
+        assert event.status_code == 410, event.text
+
         feed = await client.get("/api/community/feed", headers=b)
         assert feed.status_code == 200
         ids = [row["id"] for row in feed.json()]
         assert ids[0] == pid
-        assert feed.json()[0]["challenge_completes"] >= 1
+        assert feed.json()[0]["challenge_completes"] == 0

@@ -21,6 +21,8 @@ async def test_cafe_challenge_landing_html():
         ok = await client.get("/api/public/challenges/cafe/3")
         assert ok.status_code == 200
         assert "修改订单" in ok.text
-        assert "acquireenglish://app/explore/cafe/3" in ok.text
+        # Cafe 深链已下线，落地页统一跳「备考」入口。
+        assert "acquireenglish://app/exam" in ok.text
+        assert "/api/public/challenges/cafe/3" in ok.text
         missing = await client.get("/api/public/challenges/cafe/9")
         assert missing.status_code == 404

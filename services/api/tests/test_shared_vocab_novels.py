@@ -361,7 +361,8 @@ def test_lemma_occurrences_span_chapters(tmp_path: Path, monkeypatch):
 
 
 def test_resume_stale_shared_novels_respects_ttl(monkeypatch):
-    # Exercises the legacy resume path; opt in explicitly (off by default).
+    # 服务端小说生成已永久下线（novel_writing 硬开关 False）：
+    # resume 必须在开关处短路，不应触碰存储，也不受 TTL / force 影响。
     monkeypatch.setenv("AE_ENABLE_NOVEL_WRITING", "1")
     calls = {"n": 0}
 
@@ -372,8 +373,6 @@ def test_resume_stale_shared_novels_respects_ttl(monkeypatch):
     monkeypatch.setattr(store, "list_resumable_novels", fake_list)
     router._resume_last_at = 0.0
     assert asyncio.run(router.resume_stale_shared_novels(force=True)) == 0
-    assert calls["n"] == 1
     assert asyncio.run(router.resume_stale_shared_novels()) == 0
-    assert calls["n"] == 1  # TTL short-circuits second poll
     assert asyncio.run(router.resume_stale_shared_novels(force=True)) == 0
-    assert calls["n"] == 2
+    assert calls["n"] == 0

@@ -45,13 +45,16 @@ async def test_community_feed_seed_and_create_like():
         headers = await _login(client, "13900003301")
         feed = await client.get("/api/community/feed", headers=headers)
         assert feed.status_code == 200, feed.text
-        assert len(feed.json()) >= 3
+        # feedback 类帖子已转为私密，不再进公开 feed：种子帖里只余公开的两条。
+        feed_items = feed.json()
+        assert len(feed_items) >= 2
+        assert all(item["kind"] != "feedback" for item in feed_items)
 
         created = await client.post(
             "/api/community/posts",
             headers=headers,
             json={
-                "kind": "feedback",
+                "kind": "question",
                 "title": "导入太慢了",
                 "body": "合集导入希望有进度条。",
             },

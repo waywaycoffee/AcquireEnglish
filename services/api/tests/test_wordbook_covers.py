@@ -17,15 +17,21 @@ def test_catalog_items_include_cover_field():
 
 
 def test_registry_cover_attaches_without_rewriting_words(monkeypatch, tmp_path):
+    # 词书目录会随内容增删，这里取当前 first item 的 id，避免写死已下架的书。
+    book_id = sb.build_catalog(refresh=True)["items"][0]["id"]
+    cover_rel = f"wordbook-covers/{book_id}.jpg"
+    cover_url = (
+        f"https://acquireenglish.curlhairai.com/media/misc/{cover_rel}"
+    )
     reg = tmp_path / "registry.json"
     reg.write_text(
         json.dumps(
             {
                 "version": 1,
                 "items": {
-                    "cet4_core": {
-                        "relative": "wordbook-covers/cet4_core.jpg",
-                        "coverUrl": "https://acquireenglish.curlhairai.com/media/misc/wordbook-covers/cet4_core.jpg",
+                    book_id: {
+                        "relative": cover_rel,
+                        "coverUrl": cover_url,
                         "source": "ai",
                     }
                 },
@@ -35,13 +41,13 @@ def test_registry_cover_attaches_without_rewriting_words(monkeypatch, tmp_path):
     )
     monkeypatch.setattr(wc, "registry_path", lambda: reg)
     wc.reset_cover_cache()
-    url = wc.cover_url_for("cet4_core")
+    url = wc.cover_url_for(book_id)
     assert url.startswith("http")
-    assert "wordbook-covers/cet4_core" in url
+    assert cover_rel in url
     catalog = sb.build_catalog(refresh=True)
-    item = next(row for row in catalog["items"] if row["id"] == "cet4_core")
+    item = next(row for row in catalog["items"] if row["id"] == book_id)
     assert item["coverUrl"] == url
-    header = sb.book_path("cet4_core").read_text(encoding="utf-8")[:240]
+    header = sb.book_path(book_id).read_text(encoding="utf-8")[:240]
     assert '"coverUrl"' not in header
     assert wc.cover_url_for("missing_book_id") == ""
     reg.write_text(
@@ -49,8 +55,8 @@ def test_registry_cover_attaches_without_rewriting_words(monkeypatch, tmp_path):
             {
                 "version": 1,
                 "items": {
-                    "cet4_core": {
-                        "relative": "wordbook-covers/cet4_core.jpg",
+                    book_id: {
+                        "relative": cover_rel,
                         "coverUrl": "",
                         "source": "miss",
                     }
@@ -60,4 +66,4 @@ def test_registry_cover_attaches_without_rewriting_words(monkeypatch, tmp_path):
         encoding="utf-8",
     )
     wc.reset_cover_cache()
-    assert wc.cover_url_for("cet4_core") == ""
+    assert wc.cover_url_for(book_id) == ""

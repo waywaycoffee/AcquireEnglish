@@ -28,7 +28,8 @@ def test_save_upload_rebuilds_manifest(tmp_path, monkeypatch):
         filename="demo.mp3",
         data=b"ID3" + b"\x00" * 64,
     )
-    assert saved["key"] == "short-a"
+    # 统一与 content_media 一致：上传 key 保留扩展名
+    assert saved["key"] == "short-a.mp3"
     assert Path(tmp_path / "foundation" / "foundation_ipa_48" / "short-a.mp3").is_file()
 
     item = fm.lookup_item("foundation_ipa_48", "short a")
