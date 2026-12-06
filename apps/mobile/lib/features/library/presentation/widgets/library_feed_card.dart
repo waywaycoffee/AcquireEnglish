@@ -4,6 +4,7 @@ import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../player/presentation/widgets/study_shell_tokens.dart';
 import '../library_mock_data.dart';
 import 'library_course_poster.dart';
+import 'video_source_badge.dart';
 
 /// Shadow Talk–style dark weekly feed card.
 class LibraryFeedCard extends StatelessWidget {
@@ -106,6 +107,11 @@ class LibraryFeedCard extends StatelessWidget {
                             ],
                           ),
                         ),
+                      ),
+                      Positioned(
+                        right: 10,
+                        top: 10,
+                        child: VideoSourceBadge(course: course, onDark: true),
                       ),
                       Positioned(
                         left: 10,

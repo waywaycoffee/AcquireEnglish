@@ -4,6 +4,7 @@ import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../library_mock_data.dart';
 import 'library_course_poster.dart';
+import 'video_source_badge.dart';
 
 class LibraryCourseCard extends StatelessWidget {
   const LibraryCourseCard({
@@ -224,23 +225,31 @@ class LibraryCourseCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppDesignTokens.pinkLight,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      course.category,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        color: AppDesignTokens.textPrimary,
+                  Row(
+                    children: <Widget>[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppDesignTokens.pinkLight,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          course.category,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            color: AppDesignTokens.textPrimary,
+                          ),
+                        ),
                       ),
-                    ),
+                      if (kVideoSourceBadgeEnabled) ...<Widget>[
+                        const SizedBox(width: 6),
+                        VideoSourceBadge(course: course),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 10),
                   AccessTierBadge(tier: libraryCourseAccessTier(course)),

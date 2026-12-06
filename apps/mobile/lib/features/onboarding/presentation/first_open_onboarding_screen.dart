@@ -235,9 +235,9 @@ class _FirstOpenOnboardingScreenState
                         .update((_) => next),
                     onBack: () => _go(0),
                     onNext: () {
-                      if (profile.interestIds.isEmpty) {
+                      if (profile.interestIds.length < 3) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('请至少选一个兴趣领域')),
+                          const SnackBar(content: Text('请至少选择 3 个兴趣领域，可随时在设置里修改')),
                         );
                         return;
                       }
@@ -458,7 +458,7 @@ class _FilterPage extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         Text(
-          '兴趣领域（可多选）',
+          '兴趣领域（至少 3 个，多了不限，可随时修改）',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,

@@ -18,6 +18,7 @@ import '../../data/video_home_taxonomy.dart';
 import '../../domain/episode_local_ready.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
+import 'video_source_badge.dart';
 
 export '../../data/video_home_taxonomy.dart'
     show
@@ -270,6 +271,16 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     final List<VideoHomeCategory> rails = videoHomeFeaturedRails(
       interestIds: profile.interestIds,
     );
+    // Interest rails are grouped; the first one carries a one-line hint so the
+    // order is legible without opening settings.
+    String? firstInterestId;
+    for (final VideoHomeCategory c in rails) {
+      if (c.kind == VideoColumnKind.interest) {
+        firstInterestId = c.id;
+        break;
+      }
+    }
+    final bool isExamSeason = _isExamSeason(DateTime.now());
 
     return SafeArea(
       bottom: false,
@@ -321,6 +332,31 @@ class VideoHomeCategoriesView extends ConsumerWidget {
             ),
           ],
           for (final VideoHomeCategory cat in rails) ...<Widget>[
+            if (cat.id == firstInterestId)
+              Padding(
+                padding: const EdgeInsets.only(top: 24, bottom: 2),
+                child: Row(
+                  children: <Widget>[
+                    Text(
+                      '你的兴趣频道',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '已按所选排序 · 可随时调整',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             Builder(
               builder: (BuildContext context) {
                 final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
@@ -354,7 +390,10 @@ class VideoHomeCategoriesView extends ConsumerWidget {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: _MiniChip(
-                          label: '考试专项 · 四六级 / 雅思 / 托福',
+                          label: isExamSeason
+                              ? '考季 · 考试专项（四六级 / 雅思 / 托福）'
+                              : '考试专项 · 四六级 / 雅思 / 托福',
+                          emphasized: isExamSeason,
                           onTap: () {
                             final VideoHomeCategory? exam =
                                 videoCategoryById('exam');
@@ -538,16 +577,30 @@ class _VideoToolsRow extends StatelessWidget {
   }
 }
 
+/// Exam season months: CET (6/12), 广东听说 (3), 考研 (12), 期中期末 (1/4/11).
+/// Only used to emphasize the exam entry; content filtering is unchanged.
+bool _isExamSeason(DateTime now) {
+  const Set<int> months = <int>{1, 3, 4, 6, 11, 12};
+  return months.contains(now.month);
+}
+
 class _MiniChip extends StatelessWidget {
-  const _MiniChip({required this.label, required this.onTap});
+  const _MiniChip({
+    required this.label,
+    required this.onTap,
+    this.emphasized = false,
+  });
 
   final String label;
   final VoidCallback onTap;
+  final bool emphasized;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppDesignTokens.softGray,
+      color: emphasized
+          ? AppDesignTokens.selectedSurface
+          : AppDesignTokens.softGray,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         borderRadius: BorderRadius.circular(999),
@@ -558,8 +611,10 @@ class _MiniChip extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: AppDesignTokens.textSecondary,
+              fontWeight: emphasized ? FontWeight.w800 : FontWeight.w700,
+              color: emphasized
+                  ? AppDesignTokens.brandGreenDark
+                  : AppDesignTokens.textSecondary,
             ),
           ),
         ),
@@ -635,7 +690,16 @@ class _PosterCard extends ConsumerWidget {
               Positioned(
                 left: 10,
                 top: 10,
-                child: _LangChip(label: badge, bilingual: bilingual),
+                child: Row(
+                  children: <Widget>[
+                    _LangChip(label: badge, bilingual: bilingual),
+                    const SizedBox(width: 6),
+                    if (f != null)
+                      VideoSourceBadge.raw(source: f.source, onDark: true)
+                    else
+                      VideoSourceBadge(course: c!, onDark: true),
+                  ],
+                ),
               ),
               if (c != null && c.episodes.isNotEmpty)
                 Positioned(
@@ -869,19 +933,27 @@ class _FeedVideoListRow extends ConsumerWidget {
                         height: 1.25,
                       ),
                     ),
-                    if (meta.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 4),
-                      Text(
-                        meta,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
+                    const SizedBox(height: 4),
+                    Row(
+                      children: <Widget>[
+                        VideoSourceBadge.raw(source: item.source),
+                        if (meta.isNotEmpty) ...<Widget>[
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              meta,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppDesignTokens.textSecondary,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       '$voiceStatus · 点此试看本集',
