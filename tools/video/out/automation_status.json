@@ -1,0 +1,46 @@
+{
+  "keep": 183,
+  "softsub": {
+    "both": 166,
+    "missing": 17
+  },
+  "transcript_backed_classification": 166,
+  "skill_suggest": {
+    "review": 29,
+    "keep": 134,
+    "drop": 3
+  },
+  "primary_topic_counts": {
+    "travel": 22,
+    "film": 21,
+    "gaming": 54,
+    "campus": 21,
+    "workplace": 22,
+    "tech": 22,
+    "daily_life": 21
+  },
+  "deepseek": {
+    "ok": 101,
+    "fail": 0
+  },
+  "missing_both_bvids": [
+    "BV1cRbL6XEar",
+    "BV1Sx411C74o",
+    "BV1934y1C7ft",
+    "BV124411W7jL",
+    "BV1JFwQzwEWP",
+    "BV1deCNziEDh",
+    "BV1nd1pzAErH",
+    "BV1hUkHzME1q",
+    "BV17T4y1X79t",
+    "BV1HTkezRENv",
+    "BV1MY411V7uB",
+    "BV1gMLnzYE8a",
+    "BV1TLCTztE1w",
+    "BV1ff4y127PP",
+    "BV1Zf4y1i7c5",
+    "BV1RfAuzyE2b",
+    "BV1HQDwYCEab"
+  ],
+  "updated_at": "2026-12-06T09:50:02.184653+00:00"
+}

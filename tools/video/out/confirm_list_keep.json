@@ -1,76 +1,14 @@
 {
-  "generated_at": "2026-12-06T07:15:51.816897+00:00",
-  "source_catalog": "services/api/data/video_classified_catalog.json",
-  "method": "product-fit filters; VEA aesthetics excluded; subtitle jobs not started",
-  "subtitle_jobs_started": false,
   "counts": {
-    "KEEP": 163,
+    "KEEP": 183,
     "REVIEW": 0,
     "DROP": 0,
-    "DROPPED": 4
+    "DROPPED": 3
   },
-  "softsub_inventory": {
-    "both": 22,
-    "missing": 51,
-    "zh": 54,
-    "en": 2
+  "softsub": {
+    "both": 166,
+    "missing": 17
   },
-  "keep_matrix": {
-    "campus×A0": 2,
-    "campus×A1": 2,
-    "campus×A2": 2,
-    "campus×B1": 2,
-    "campus×B2": 2,
-    "campus×C1": 2,
-    "daily_life×A0": 3,
-    "daily_life×A1": 2,
-    "daily_life×A2": 2,
-    "daily_life×B1": 2,
-    "daily_life×B2": 2,
-    "daily_life×C1": 2,
-    "film×A0": 2,
-    "film×A1": 2,
-    "film×A2": 2,
-    "film×B1": 2,
-    "film×B2": 2,
-    "film×C1": 2,
-    "gaming×A0": 8,
-    "gaming×A1": 8,
-    "gaming×A2": 9,
-    "gaming×B1": 9,
-    "gaming×B2": 10,
-    "gaming×C1": 10,
-    "tech×A0": 2,
-    "tech×A1": 2,
-    "tech×A2": 2,
-    "tech×B1": 2,
-    "tech×B2": 2,
-    "tech×C1": 2,
-    "travel×A0": 2,
-    "travel×A1": 2,
-    "travel×A2": 2,
-    "travel×B2": 2,
-    "travel×C1": 2,
-    "workplace×A0": 2,
-    "workplace×A1": 2,
-    "workplace×A2": 2,
-    "workplace×B1": 2,
-    "workplace×B2": 2,
-    "workplace×C1": 2
-  },
-  "gaps_after_keep": [
-    {
-      "topic": "travel",
-      "level": "B1",
-      "count": 0
-    }
-  ],
-  "top_issues": [
-    "franchise surplus (MC/Genshin/Friends/TED/RE4/RDR2)",
-    "non-EN / off-matrix travel + joke gaming",
-    "gaming noise / mega playthroughs",
-    "softsub ZH/missing status-only (backfill frozen)"
-  ],
   "items": [
     {
       "bucket": "KEEP",
@@ -78,7 +16,7 @@
       "bvid": "BV15V411y7YP",
       "title": "Campus life English · university student life · 校园·零基础·小学·跟读合集｜Kid's Box1 视频",
       "topic": "campus",
-      "level": "A0",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -86,7 +24,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -102,7 +42,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -110,7 +52,7 @@
       "bvid": "BV1Aw4m1k7qU",
       "title": "Campus life English · university student life · 校园·A2·小学·入门合集｜美国人从小就说的英文100句",
       "topic": "campus",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -118,7 +60,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -126,7 +70,7 @@
       "bvid": "BV1fV4y1p7Ex",
       "title": "一个视频掌握48个地道音标·对着镜子大声练",
       "topic": "campus",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -134,7 +78,9 @@
       "duration_sec": null,
       "author": "惊叹号的英语世界",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -142,7 +88,7 @@
       "bvid": "BV1ui4y1x7CT",
       "title": "Campus life English · university student life · 校园·B1·高中·话题合集｜四级英语4500单词",
       "topic": "campus",
-      "level": "B1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -150,7 +96,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -158,15 +106,17 @@
       "bvid": "BV1K741117o7",
       "title": "Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育",
       "topic": "campus",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 3344.0,
       "author": "Muy_bien_木易缤",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -174,7 +124,7 @@
       "bvid": "BV1gm411r7yz",
       "title": "【Pronunciation with Emma】英语发音语调讲解",
       "topic": "campus",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -182,7 +132,9 @@
       "duration_sec": null,
       "author": "豪斯英音自修室",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -194,11 +146,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated); softsub missing (status only; not blocking)"
+      "reason": "prior keep (curated); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -206,7 +160,7 @@
       "bvid": "BV1MN4dewEQZ",
       "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·跟读合集｜YouTube英语播客 · 初级磨耳朵",
       "topic": "daily_life",
-      "level": "A0",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -214,7 +168,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -222,15 +178,17 @@
       "bvid": "BV1Q44G64ELN",
       "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·精听合集｜SSS The Alphabet Is So Much Fun",
       "topic": "daily_life",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated); softsub missing (status only; not blocking)"
+      "reason": "prior keep (curated); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -238,15 +196,17 @@
       "bvid": "BV1Wb1Wz6EZA",
       "title": "Daily English · everyday routine vlog · 日常生活·零基础·小学·挑战合集｜挖掘机麦克斯英语启蒙动画",
       "topic": "daily_life",
-      "level": "A0",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated); softsub missing (status only; not blocking)"
+      "reason": "prior keep (curated); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -262,7 +222,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -278,7 +240,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -286,7 +250,7 @@
       "bvid": "BV1J5Wj63Esq",
       "title": "Daily English · everyday routine vlog · 日常生活·A2·初中·话题合集｜BBC 原版听力精选",
       "topic": "daily_life",
-      "level": "A2",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -294,7 +258,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -302,23 +268,7 @@
       "bvid": "BV1bS4y1w7J2",
       "title": "Daily English · everyday routine vlog · 日常生活·A2·初中·入门合集｜Collins English Conversation Unit1",
       "topic": "daily_life",
-      "level": "A2",
-      "source": "bilibili",
-      "playability": "ready",
-      "spoken_english": "spoken_en",
-      "softsub": "missing",
-      "duration_sec": null,
-      "author": "B站英语候选",
-      "franchise": null,
-      "reason": "prior keep (curated); softsub missing (status only; not blocking)"
-    },
-    {
-      "bucket": "KEEP",
-      "id": "loose-bili-daily_life-BV1KW6SBHEUj",
-      "bvid": "BV1KW6SBHEUj",
-      "title": "Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy English Talk 影子跟读",
-      "topic": "daily_life",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -326,7 +276,27 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
+    },
+    {
+      "bucket": "KEEP",
+      "id": "loose-bili-daily_life-BV1KW6SBHEUj",
+      "bvid": "BV1KW6SBHEUj",
+      "title": "Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy English Talk 影子跟读",
+      "topic": "daily_life",
+      "level": "B2",
+      "source": "bilibili",
+      "playability": "ready",
+      "spoken_english": "spoken_en",
+      "softsub": "both",
+      "duration_sec": null,
+      "author": "B站英语候选",
+      "franchise": null,
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -342,7 +312,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -350,15 +322,17 @@
       "bvid": "BV14KY2zrE9d",
       "title": "🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文｜English Listening",
       "topic": "daily_life",
-      "level": "B2",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 3085.0,
       "author": "决胜谋略",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -366,7 +340,7 @@
       "bvid": "BV1phynYEEBx",
       "title": "Movie clip English · film drama series · 影视·零基础·小学·入门合集｜老友记影子跟读",
       "topic": "film",
-      "level": "A0",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -374,7 +348,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": "friends",
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -382,15 +358,17 @@
       "bvid": "BV1SjG16GEyV",
       "title": "【Chill English】谈论过度思考 | 深度英语对话与影子跟读练习 | B1–C1",
       "topic": "film",
-      "level": "A1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "爱英语播客",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -398,15 +376,17 @@
       "bvid": "BV1xcAazXEAu",
       "title": "跟温柔小姐姐练习影子跟读|Shadow Me_ _ Episode 4 _ English with Ferrol(720P_HD)",
       "topic": "film",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Ann在线学英语",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -414,15 +394,17 @@
       "bvid": "BV1LQCwztELa",
       "title": "看《老友记S05》学英语：轻松掌握地道口语",
       "topic": "film",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Tim悦读室",
       "franchise": "friends",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -434,11 +416,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Lk2020",
       "franchise": "friends",
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -446,7 +430,7 @@
       "bvid": "BV1BwGKzbEF1",
       "title": "Minecraft gameplay English · gaming walkthrough · 游戏·零基础·小学·入门合集｜我的世界英语课（游戏情境）",
       "topic": "gaming",
-      "level": "A0",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -454,7 +438,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -462,15 +448,17 @@
       "bvid": "BV18JkXBBELV",
       "title": "【双语字幕】Learn English with Minecraft Hardcore（中英字幕，地道慢速英语）",
       "topic": "gaming",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "毒家翻译麦块同学",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -478,15 +466,17 @@
       "bvid": "BV1G14y157cx",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语】过场动画 - 【折枝落梦】- 双语字幕",
       "topic": "gaming",
-      "level": "A0",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 318.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -494,15 +484,17 @@
       "bvid": "BV1KcT16REHk",
       "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #1 My First Night",
       "topic": "gaming",
-      "level": "A0",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 727.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -518,7 +510,9 @@
       "duration_sec": 968.0,
       "author": "JackCraft",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -526,15 +520,17 @@
       "bvid": "BV1ZqCTzGESi",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.3版本PV：「她所眷爱的世界」- 双语字幕",
       "topic": "gaming",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 319.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -542,15 +538,17 @@
       "bvid": "BV1144y1U71f",
       "title": "[双语|MrFudgeMonkeyz] MrFudgeMonkeyz plays Minecraft",
       "topic": "gaming",
-      "level": "A1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Cesar_Torres",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -558,7 +556,7 @@
       "bvid": "BV14fgh68Ede",
       "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #12 - Quest for the Anvil",
       "topic": "gaming",
-      "level": "A1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -566,7 +564,9 @@
       "duration_sec": 1144.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals"
+      "reason": "title/EN-learning signals",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -578,11 +578,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 264.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -594,11 +596,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 315.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -606,15 +610,17 @@
       "bvid": "BV1ihgm6XEKC",
       "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #10 - Happy Ghast",
       "topic": "gaming",
-      "level": "A1",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 754.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -622,15 +628,17 @@
       "bvid": "BV1N5b96eE5Y",
       "title": "MC英语|初级慢|Kenzo|Minecraft Hardcore #14 - Enchanting Weapons",
       "topic": "gaming",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1058.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -638,15 +646,17 @@
       "bvid": "BV1NM411g7kc",
       "title": "Gaming English · Resident Evil 4 · 【4K学习版】Leo《生化危机4 重制版》玩游戏学英语 第一课 【It Begins With a Ring】",
       "topic": "gaming",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1585.0,
       "author": "B站英语游戏",
       "franchise": "re4",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -658,11 +668,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 856.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -670,15 +682,17 @@
       "bvid": "BV1id4y1d7ni",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语-提纳里】角色pv，角色演示，拾枝杂谈-双语字幕",
       "topic": "gaming",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1050.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -686,15 +700,17 @@
       "bvid": "BV1mN4y1B7qY",
       "title": "Gaming English · AAA/Genshin · 01 序章【赛博朋克2077】英语英字 | 沉浸式学习英语",
       "topic": "gaming",
-      "level": "A2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1545.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -702,15 +718,17 @@
       "bvid": "BV195k8zYERK",
       "title": "Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻",
       "topic": "gaming",
-      "level": "B1",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 2926.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -718,15 +736,17 @@
       "bvid": "BV1Dh4y1D7BR",
       "title": "Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语",
       "topic": "gaming",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 2880.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -738,11 +758,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1529.0,
       "author": "AcquireEnglish",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -750,7 +772,7 @@
       "bvid": "BV1veh36BEzo",
       "title": "Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm",
       "topic": "gaming",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -758,7 +780,9 @@
       "duration_sec": 6263.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals"
+      "reason": "title/EN-learning signals",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -766,15 +790,17 @@
       "bvid": "BV1ynbv62EXb",
       "title": "Live #1|MC英语|Kenzo|Minecraft Hardcore",
       "topic": "gaming",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 4309.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -782,15 +808,17 @@
       "bvid": "BV11Gk6zyENB",
       "title": "Learn English with Minecraft Hardcore #14 - Enchanting Weapons",
       "topic": "gaming",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1122.0,
       "author": "AcquireEnglish",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -798,15 +826,17 @@
       "bvid": "BV18z4y1L7bC",
       "title": "Gaming English · Resident Evil 4 · 【4K60帧】《生化危机4重制版》DLC逆命殊途 全过场动画剪辑 | 英文版 | Shirrako",
       "topic": "gaming",
-      "level": "B2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 4360.0,
       "author": "B站英语游戏",
       "franchise": "re4",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -818,11 +848,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 4845.0,
       "author": "B站英语游戏",
       "franchise": "re4",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -830,15 +862,17 @@
       "bvid": "BV1DMnS6kEVP",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字幕",
       "topic": "gaming",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 2906.0,
       "author": "B站候选",
       "franchise": "genshin-en",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -846,15 +880,17 @@
       "bvid": "BV1LvLx6uEUf",
       "title": "Learn English with Minecraft Hardcore #15 - Diamond Armor",
       "topic": "gaming",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1699.0,
       "author": "AcquireEnglish",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -862,15 +898,17 @@
       "bvid": "BV1iU1AzKEHu",
       "title": "【双语/AI翻译/Oliver】 This is going to be good | 荒野大镖客2：救赎1",
       "topic": "gaming",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 4327.0,
       "author": "水成文丶",
       "franchise": "rdr2",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -882,11 +920,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 5831.0,
       "author": "水成文丶",
       "franchise": "rdr2",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -894,15 +934,17 @@
       "bvid": "BV19A1hz6EY4",
       "title": "Intermediate English Listening - Minecraft LIVE (Part 22)",
       "topic": "gaming",
-      "level": "C1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 5539.0,
       "author": "duodudo",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -914,11 +956,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 2556.0,
       "author": "AcquireEnglish",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -926,15 +970,17 @@
       "bvid": "BV1WNgVzXEsA",
       "title": "《我的世界》英语课 #14：修建铁轨（地道慢速英语）",
       "topic": "gaming",
-      "level": "C1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 3457.0,
       "author": "AcquireEnglish",
       "franchise": "mc-kenzo-family",
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -946,11 +992,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 7229.0,
       "author": "duodudo",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -958,15 +1006,17 @@
       "bvid": "BV1RAxrzQEuA",
       "title": "Tech review English · science news gadget · 科技·零基础·小学·入门合集｜SciShow Kids 1-99",
       "topic": "tech",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": "scishow",
-      "reason": "prior keep (curated); softsub ZH-only (status only)"
+      "reason": "prior keep (curated); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -974,15 +1024,17 @@
       "bvid": "BV1yP4y1D7wM",
       "title": "【TED-ED】【人工智能如何改变全世界？】【中英双语自翻译熟肉】【2022-12-07】",
       "topic": "tech",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "晶晶电脑",
       "franchise": "ted-ed",
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -994,11 +1046,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": "scishow",
-      "reason": "prior keep (curated); softsub ZH-only (status only)"
+      "reason": "prior keep (curated); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1006,15 +1060,17 @@
       "bvid": "BV1Cs41117Z2",
       "title": "【CrashCourse碰撞课程】分权与制衡 - 政府与政治 @柚子木字幕组",
       "topic": "tech",
-      "level": "A1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "柚子木字幕组",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1026,11 +1082,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": "ted-ed",
-      "reason": "prior keep (curated); softsub ZH-only (status only)"
+      "reason": "prior keep (curated); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1038,7 +1096,7 @@
       "bvid": "BV1154y1j7Nk",
       "title": "【Ted-ED双语】How does ultrasound work?",
       "topic": "tech",
-      "level": "A2",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -1046,7 +1104,9 @@
       "duration_sec": null,
       "author": "阿东拜托了",
       "franchise": "ted-ed",
-      "reason": "prior keep (en-title)"
+      "reason": "prior keep (en-title)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1054,15 +1114,17 @@
       "bvid": "BV1Dk4y137oK",
       "title": "【TED-Ed】地球的 24 小时——在一张画面中",
       "topic": "tech",
-      "level": "B2",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "TED双语视频笔记",
       "franchise": "ted-ed",
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1070,15 +1132,17 @@
       "bvid": "BV1zt4y1Z75v",
       "title": "【TED-Ed】演奏乐器是如何让大脑获益的？|How playing an instrument benefits your brain?",
       "topic": "tech",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "TED双语视频笔记",
       "franchise": "ted-ed",
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1086,15 +1150,17 @@
       "bvid": "BV1BjpweJEHc",
       "title": "【连读】【英语跟读】Connected Speech|Reductions|fast English speech",
       "topic": "tech",
-      "level": "C1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 5823.0,
       "author": "早学笔记",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1102,15 +1168,17 @@
       "bvid": "BV1ms411a7LH",
       "title": "【TED-ed】学外语的好处【6小时字幕组】",
       "topic": "tech",
-      "level": "C1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "6小时字幕组",
       "franchise": "ted-ed",
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1126,7 +1194,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated)"
+      "reason": "prior keep (curated)",
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1134,15 +1204,17 @@
       "bvid": "BV1htARzYE82",
       "title": "Let's Learn English at the Airport! ✈️👨‍✈️🛩️",
       "topic": "travel",
-      "level": "A0",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Bob-the-Canadian",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1150,15 +1222,17 @@
       "bvid": "BV1H54y1D7Yi",
       "title": "Travel English · airport hotel sightseeing · 旅行·A1·小学·入门合集｜Business trip English conversation 01-14",
       "topic": "travel",
-      "level": "A1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated); softsub ZH-only (status only)"
+      "reason": "prior keep (curated); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1166,15 +1240,17 @@
       "bvid": "BV1Fc411K7VC",
       "title": "At the Hotel Conversation - Making Complaint | English Speaking Practice",
       "topic": "travel",
-      "level": "A1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "YouTube英语课",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1182,15 +1258,17 @@
       "bvid": "BV1h8411V7Qy",
       "title": "角色扮演英語會話 _ 酒店訂房英文 _ Make a Hotel Reservation _ Book a Room _ Role-play English C",
       "topic": "travel",
-      "level": "A2",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Lk2020",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1198,15 +1276,17 @@
       "bvid": "BV18c411g7hw",
       "title": "实用高频商务情景对话 机场接待客户 （中英双语）| Airport reception of customer",
       "topic": "travel",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "超享英语",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1214,15 +1294,17 @@
       "bvid": "BV1po4y1J7Kq",
       "title": "实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Dialogues",
       "topic": "travel",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "超享英语",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1234,11 +1316,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "像学母语一样学英语E",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1246,15 +1330,17 @@
       "bvid": "BV1eT4y1u7UK",
       "title": "旅行英语实用懒人包TRAVEL ENGLISH#Episode 01#Asking for Directions迷路了如何问路？",
       "topic": "travel",
-      "level": "C1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "肉饼英语",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1270,7 +1356,9 @@
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": null,
-      "reason": "prior keep (curated); softsub missing (status only; not blocking)"
+      "reason": "prior keep (curated); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1278,15 +1366,17 @@
       "bvid": "BV1Cq4y1Y7Cw",
       "title": "Oxford Business English - English for Telephoning Audio",
       "topic": "workplace",
-      "level": "A1",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1939.0,
       "author": "free富慧在伦敦",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1302,7 +1392,9 @@
       "duration_sec": null,
       "author": "外语学习资源分享",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1310,15 +1402,17 @@
       "bvid": "BV14C4y1d7fg",
       "title": "英语话题：询问工作 Jobs & Occupations  Learn Professions in English",
       "topic": "workplace",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Lalaland_C",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub ZH-only (status only)"
+      "reason": "prior keep (en-title); softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1326,15 +1420,17 @@
       "bvid": "BV1nL4y1T7pb",
       "title": "剑桥商务英语（BEC）高级课程（68课全）",
       "topic": "workplace",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "主动冷静",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)"
+      "reason": "title/EN-learning signals; softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1342,15 +1438,17 @@
       "bvid": "BV1DR4y1L7gH",
       "title": "商务英语：会展 Business English_Exhibitions",
       "topic": "workplace",
-      "level": "B2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 531.0,
       "author": "熊扑一口草莓奶卷吖",
       "franchise": null,
-      "reason": "prior keep (en-title); softsub missing (status only; not blocking)"
+      "reason": "prior keep (en-title); softsub missing (status only; not blocking)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1362,11 +1460,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "远路漫漫",
       "franchise": null,
-      "reason": "title/EN-learning signals; softsub ZH-only (status only)"
+      "reason": "title/EN-learning signals; softsub ZH-only (status only)",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1374,16 +1474,17 @@
       "bvid": "BV1AdWu6FEpz",
       "title": "SSS Alphabet Song",
       "topic": "campus",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Super Simple Songs",
       "franchise": null,
       "reason": "weak campus topic fit (phonics/alphabet)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1391,7 +1492,7 @@
       "bvid": "BV127411n7nj",
       "title": "【中英双语字幕】BBC官方音标教程",
       "topic": "campus",
-      "level": "A1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -1400,7 +1501,8 @@
       "author": "BBC",
       "franchise": null,
       "reason": "weak campus topic fit (phonics/alphabet)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1408,7 +1510,7 @@
       "bvid": "BV12L4y1B7D2",
       "title": "Sounds American 美式音标教程（双语字幕）",
       "topic": "campus",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
@@ -1417,7 +1519,8 @@
       "author": "Sounds American",
       "franchise": null,
       "reason": "weak campus topic fit (phonics/alphabet)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1425,16 +1528,17 @@
       "bvid": "BV1FA1Nz1EJG",
       "title": "David's Greek Alphabet Song",
       "topic": "campus",
-      "level": "C1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Alan的火柴人小黑",
       "franchise": null,
       "reason": "weak campus topic fit (phonics/alphabet)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1442,16 +1546,17 @@
       "bvid": "BV12J411y758",
       "title": "听力干货200集全 轻松学英语 Effortless English",
       "topic": "daily_life",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 825887.0,
       "author": "Mmxgxg",
       "franchise": null,
       "reason": "metadata duration absurd (229h) — treat as anthology/playlist risk; anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1459,16 +1564,17 @@
       "bvid": "BV13j411X7Ai",
       "title": "【EnglishPod】英语口语听力阅读学习视频（365期全对话文本持续更新）【上】",
       "topic": "daily_life",
-      "level": "C1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 156287.0,
       "author": "未勒燕然山",
       "franchise": null,
       "reason": "metadata duration absurd (43h) — treat as anthology/playlist risk; anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1480,12 +1586,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 18978.0,
       "author": "amina2022",
       "franchise": null,
       "reason": "very long (5.3h) — hard for interest slot",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1493,16 +1600,17 @@
       "bvid": "BV1Qz4y1Q7oN",
       "title": "Friends Song",
       "topic": "film",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "小之之麻麻",
       "franchise": "friends",
       "reason": "weak film topic fit (kids song)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1510,16 +1618,17 @@
       "bvid": "BV1Yx1rziEAn",
       "title": "《老友记》Friends 全10季236集 纯英文字幕学英语｜生活口语全覆盖 含原声MP3＋纯英文台词本",
       "topic": "film",
-      "level": "A1",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "纯英字幕影库",
       "franchise": "friends",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1527,16 +1636,17 @@
       "bvid": "BV1CmnnzYEpt",
       "title": "【看美剧学英语】老友记第1季全24集 词汇量暴涨6000 双语剧本+学习笔记+视频+音频全套资料",
       "topic": "film",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "快来学英语",
       "franchise": "friends",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1544,16 +1654,17 @@
       "bvid": "BV1q3vCBqESK",
       "title": "美剧精讲系列课程｜老友记第一季｜高频口语 × 真实语境",
       "topic": "film",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "mixed",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "胶学",
       "franchise": "friends",
       "reason": "ZH teaching wrapper risk — confirm spoken-EN density; title/EN-learning signals; softsub ZH-only (status only)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1561,16 +1672,17 @@
       "bvid": "BV1rYTxz3EFV",
       "title": "【BBC 简单英语】12.谈论电影 Talking about films",
       "topic": "film",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "weak_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "英语天天讲",
       "franchise": null,
       "reason": "prior keep weak-en — sample before lock",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1578,16 +1690,17 @@
       "bvid": "BV1ojT16CEii",
       "title": "老友记 英语全英文纯英文字幕版 超清",
       "topic": "film",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "纯英文字幕社",
       "franchise": "friends",
       "reason": "prior keep (en-title); softsub missing (status only; not blocking); franchise surplus (friends@B2, keep≤1)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1604,7 +1717,8 @@
       "author": "元气少女SX-Lucky",
       "franchise": "friends",
       "reason": "prior keep (en-title); softsub missing (status only; not blocking); franchise surplus (friends@C1, keep≤1)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1612,16 +1726,17 @@
       "bvid": "BV12QKNeNEXb",
       "title": "Minecraft我的世界教育版：孩子在游戏中顺带学英语",
       "topic": "gaming",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 690.0,
       "author": "Minecraft教育版",
       "franchise": null,
       "reason": "edu-edition promo; confirm spoken EN density",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1629,16 +1744,17 @@
       "bvid": "BV1HhCTz7Eu7",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语-米提亚】角色pv、角色预告-双语字幕",
       "topic": "gaming",
-      "level": "A0",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 341.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (genshin-en@A0, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1646,16 +1762,17 @@
       "bvid": "BV1EJyjz6EXe",
       "title": "Learn English with Minecraft #16 - CHERRY GROVE!!",
       "topic": "gaming",
-      "level": "A1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "duodudo",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub ZH-only (status only); franchise surplus (mc-kenzo-family@A1, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1663,16 +1780,17 @@
       "bvid": "BV1TUTK6JEss",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语-洛恩】角色pv、角色预告-双语字幕",
       "topic": "gaming",
-      "level": "A1",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 360.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "title/EN-learning signals; softsub ZH-only (status only); franchise surplus (genshin-en@A1, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1680,16 +1798,17 @@
       "bvid": "BV1dzJC6PE15",
       "title": "看油管《我的世界minecraft》慢速解说视频学英语啦！Learn English with Minecraft Hardcore21集高清英字+PDF台词本",
       "topic": "gaming",
-      "level": "A1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "海上小甜橙",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub ZH-only (status only); franchise surplus (mc-kenzo-family@A1, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1697,16 +1816,17 @@
       "bvid": "BV13t18zvEnY",
       "title": "[PewDiePie双语字幕]慢慢老去的Edgar",
       "topic": "gaming",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1048.0,
       "author": "做翻译的小P",
       "franchise": null,
       "reason": "meme/entertainment; spoken EN OK but weak curriculum fit",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1714,16 +1834,17 @@
       "bvid": "BV1Eg411B7k5",
       "title": "Gaming English · AAA/Genshin · [玩原神学英语1] 甘雨普通攻击",
       "topic": "gaming",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 1191.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "narrow combat clip; weak general spoken-EN fit",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1735,12 +1856,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1078.0,
       "author": "AcquireEnglish",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (mc-kenzo-family@A2, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1748,16 +1870,17 @@
       "bvid": "BV1fJk4zaEuB",
       "title": "Gaming English · AAA/Genshin · GTAV｜《难兄难弟》剧情双语",
       "topic": "gaming",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 686.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (genshin-en@A2, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1765,16 +1888,17 @@
       "bvid": "BV1KgCAzLEWy",
       "title": "在Roblox努力講英語的Ado | Ado trying her best to speak English in Roblox",
       "topic": "gaming",
-      "level": "B1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "en",
+      "softsub": "both",
       "duration_sec": null,
       "author": "soo_sirrrrr",
       "franchise": null,
       "reason": "novelty clip; weak structured learning fit",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1782,16 +1906,17 @@
       "bvid": "BV1LB4y1A7do",
       "title": "Gaming English · AAA/Genshin · 【跟原神学英语-钟离篇】素材：角色pv，拾取杂谈中英字幕，纯英字幕",
       "topic": "gaming",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 1466.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (genshin-en@B1, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1799,16 +1924,17 @@
       "bvid": "BV1Sg8ezBEK7",
       "title": "《我的世界》英语课 #24：农场烘焙（中英字幕，地道慢速英语）",
       "topic": "gaming",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 5634.0,
       "author": "毒家翻译麦块同学",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (mc-kenzo-family@B1, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1820,12 +1946,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 642.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "linguistics/chant analysis — niche",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1833,16 +1960,17 @@
       "bvid": "BV11J8X6NEag",
       "title": "Live #9|MC英语|Kenzo|Minecraft Hardcore|EXPLORING the Nether Fortress",
       "topic": "gaming",
-      "level": "B2",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 4046.0,
       "author": "hidream123",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (mc-kenzo-family@B2, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1850,16 +1978,17 @@
       "bvid": "BV1Q4411j7Qk",
       "title": "Gaming English · AAA/Genshin · 【中英双字】《战神》纪录片「God of War: Raising Kratos」完整正片",
       "topic": "gaming",
-      "level": "B2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 6900.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1867,16 +1996,17 @@
       "bvid": "BV1Zx8EzGE4W",
       "title": "《我的世界》英语课 #26：下界生存（中英字幕，地道慢速英语）",
       "topic": "gaming",
-      "level": "B2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 5184.0,
       "author": "毒家翻译麦块同学",
       "franchise": "mc-kenzo-family",
       "reason": "title/EN-learning signals; softsub missing (status only; not blocking); franchise surplus (mc-kenzo-family@B2, keep≤2)",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1884,16 +2014,17 @@
       "bvid": "BV1rY4y1372B",
       "title": "Gaming English · AAA/Genshin · 4K 21:9 收藏级 | 荒野大镖客2 但是双语电影版 | Part 1",
       "topic": "gaming",
-      "level": "B2",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": 3947.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1901,16 +2032,17 @@
       "bvid": "BV1B4kYBwE24",
       "title": "Gaming English · AAA/Genshin · 【玩游戏学英语】荒野大镖客2",
       "topic": "gaming",
-      "level": "C1",
+      "level": "A2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 27646.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "very long (7.7h) — hard for interest slot",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1922,12 +2054,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 6462.0,
       "author": "裸奔の小蜗牛",
       "franchise": null,
       "reason": "cutscene dump; EN VO OK but no tutor scaffolding; anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -1935,16 +2068,17 @@
       "bvid": "BV1Se4y1Y7r5",
       "title": "Gaming English · AAA/Genshin · 4K HDR《最后生还者 第一部》电影剪辑版丨全剧情 游戏电影【英语中字】",
       "topic": "gaming",
-      "level": "C1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 41933.0,
       "author": "B站候选",
       "franchise": "genshin-en",
       "reason": "very long (11.6h) — hard for interest slot",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1956,12 +2090,13 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 35509.0,
       "author": "B站英语游戏",
       "franchise": "re4",
       "reason": "very long (9.9h) — hard for interest slot",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -1969,16 +2104,17 @@
       "bvid": "BV1mM4y1B7PC",
       "title": "Gaming English · Resident Evil 4 · 【4K英文】生化危机4：重制版 全流程实况",
       "topic": "gaming",
-      "level": "C1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": 42883.0,
       "author": "B站英语游戏",
       "franchise": "re4",
       "reason": "very long (11.9h) — hard for interest slot",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "bucket": "KEEP",
@@ -1986,16 +2122,17 @@
       "bvid": "BV1Gf4y1y7wc",
       "title": "Tech review English · science news gadget · 科技·B1·初中·入门合集｜TED-Ed 合集（千集向）",
       "topic": "tech",
-      "level": "B1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "B站英语候选",
       "franchise": "ted-ed",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -2003,16 +2140,17 @@
       "bvid": "BV1D7gZ6GErM",
       "title": "TED-Ed 精选百集",
       "topic": "tech",
-      "level": "B1",
+      "level": "A1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "TED-Ed",
       "franchise": "ted-ed",
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -2020,7 +2158,7 @@
       "bvid": "BV195fwY7EEQ",
       "title": "情景英语口语：机场退税 Airport Tax Refund",
       "topic": "travel",
-      "level": "A2",
+      "level": "B2",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "weak_en",
@@ -2029,7 +2167,8 @@
       "author": "AI精灵联盟",
       "franchise": null,
       "reason": "prior keep weak-en — sample before lock",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -2037,16 +2176,17 @@
       "bvid": "BV1R7411z7MC",
       "title": "商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了",
       "topic": "workplace",
-      "level": "A0",
+      "level": "B1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "weak_en",
-      "softsub": "en",
+      "softsub": "both",
       "duration_sec": null,
       "author": "小瞬间win",
       "franchise": null,
       "reason": "prior keep weak-en — sample before lock",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -2054,16 +2194,17 @@
       "bvid": "BV16H4y1V7W5",
       "title": "全网首发 | 剑桥商务英语精讲课01",
       "topic": "workplace",
-      "level": "A1",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "weak_en",
-      "softsub": "missing",
+      "softsub": "both",
       "duration_sec": null,
       "author": "心想事成的商务英语",
       "franchise": null,
       "reason": "prior keep weak-en — sample before lock",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -2071,16 +2212,17 @@
       "bvid": "BV1CoHQ6rEMC",
       "title": "【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）",
       "topic": "workplace",
-      "level": "A2",
+      "level": "C1",
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "spoken_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "全科第一名",
       "franchise": null,
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "bucket": "KEEP",
@@ -2097,7 +2239,8 @@
       "author": "北外在线",
       "franchise": null,
       "reason": "anthology / full-season style — prefer short clip",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "bucket": "KEEP",
@@ -2109,69 +2252,16 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "weak_en",
-      "softsub": "zh",
+      "softsub": "both",
       "duration_sec": null,
       "author": "Azrael口语课堂",
       "franchise": null,
       "reason": "prior keep weak-en — sample before lock",
-      "confirm_note": "user confirmed: keep series/anthology/teaching shells"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
-      "bucket": "DROPPED",
-      "id": "loose-bilibili-gaming-BV1vA411C7mw",
-      "bvid": "BV1vA411C7mw",
-      "title": "玩MC学单词 药水效果篇",
-      "topic": "gaming",
-      "level": "A2",
-      "source": "bilibili",
-      "playability": "ready",
-      "spoken_english": "non_en",
-      "softsub": "missing",
-      "duration_sec": 312.0,
-      "author": "AcquireEnglish",
-      "franchise": "mc-kenzo-family",
-      "reason": "CJK-only / no EN signal; likely ZH vocabulary gloss over MC",
-      "purged": true,
-      "confirm_note": "user confirmed DROP — purged from catalog"
-    },
-    {
-      "bucket": "DROPPED",
-      "id": "loose-bilibili-gaming-BV1Poxv6GEY7",
-      "bvid": "BV1Poxv6GEY7",
-      "title": "Gaming English · AAA/Genshin · 英语渣大闹全英文博德之门 3｜一下午只学会了括约肌的英文？【玩英游】",
-      "topic": "gaming",
-      "level": "B2",
-      "source": "bilibili",
-      "playability": "ready",
-      "spoken_english": "spoken_en",
-      "softsub": "zh",
-      "duration_sec": 1349.0,
-      "author": "B站候选",
-      "franchise": "genshin-en",
-      "reason": "low-quality joke commentary; poor learning fit",
-      "purged": true,
-      "confirm_note": "user confirmed DROP — purged from catalog"
-    },
-    {
-      "bucket": "DROPPED",
-      "id": "loose-bilibili-travel-BV17PgG6sE61",
-      "bvid": "BV17PgG6sE61",
-      "title": "hotel tales全解锁教程",
-      "topic": "travel",
-      "level": "B1",
-      "source": "bilibili",
-      "playability": "ready",
-      "spoken_english": "uncertain",
-      "softsub": "zh",
-      "duration_sec": null,
-      "author": "哥布林老祖8848",
-      "franchise": null,
-      "reason": "off-matrix: travel slot filled by game/unlock content; anthology / full-season style — prefer short clip; Latin tokens but weak learning signal",
-      "purged": true,
-      "confirm_note": "user confirmed DROP — purged from catalog"
-    },
-    {
-      "bucket": "DROPPED",
+      "bucket": "KEEP",
       "id": "loose-bilibili-travel-BV1HTkezRENv",
       "bvid": "BV1HTkezRENv",
       "title": "恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程",
@@ -2180,41 +2270,44 @@
       "source": "bilibili",
       "playability": "ready",
       "spoken_english": "uncertain",
-      "softsub": "zh",
+      "softsub": "missing",
       "duration_sec": null,
       "author": "乙坷星",
       "franchise": null,
       "reason": "off-matrix: travel slot filled by game/unlock content; Latin tokens but weak learning signal",
       "purged": true,
-      "confirm_note": "user confirmed DROP — purged from catalog"
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-travel-BV12Q4y1k7Nh",
       "title": "Judging people&#x27;s faces【有英文字幕】Speech Repository - English - Beginner",
       "topic": "travel",
-      "level": "C1",
+      "level": "A1",
       "bvid": "BV12Q4y1k7Nh",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-travel-BV16fLv6CEdJ",
       "title": "独家制作中英带电子书【死磕这本听力口语书】Practice Makes Perfect English Conversation 系统提升会话流利度和表达准确性",
       "topic": "travel",
-      "level": "B1",
+      "level": "A2",
       "bvid": "BV16fLv6CEdJ",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-travel-BV173BuBnEy7",
@@ -2223,110 +2316,118 @@
       "level": "B1",
       "bvid": "BV173BuBnEy7",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-travel-BV17q421c7Jz",
       "title": "【A1英语】（52集全）英语听力不再难，A1级别实战练习！丨英语听力练习丨A1 English Listening Practice",
       "topic": "travel",
-      "level": "A0",
+      "level": "B2",
       "bvid": "BV17q421c7Jz",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-travel-BV19Ent6xEXX",
       "title": "practice makes perfect   English converstaion",
       "topic": "travel",
-      "level": "B1",
+      "level": "C1",
       "bvid": "BV19Ent6xEXX",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-film-BV11LkkznEEg",
       "title": "BBC六分钟英语-初级版 Real Easy English 2025+2026合集持续更新中",
       "topic": "film",
-      "level": "A2",
+      "level": "C1",
       "bvid": "BV11LkkznEEg",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-film-BV11SiGBPEEE",
       "title": "Let&#x27;s Talk in English 2026年1月",
       "topic": "film",
-      "level": "A2",
+      "level": "C1",
       "bvid": "BV11SiGBPEEE",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-film-BV11x411x7bB",
       "title": "American Spoken English- Master Spoken English-Tape 01-07",
       "topic": "film",
-      "level": "A2",
+      "level": "A1",
       "bvid": "BV11x411x7bB",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-campus-BV1DQh66mEyM",
       "title": "牛津大学官方出品！Oxford Spoken English 重塑你的英语表达",
       "topic": "campus",
-      "level": "A2",
+      "level": "B1",
       "bvid": "BV1DQh66mEyM",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-daily_life-BV1RM411y7AA",
       "title": "Basic English Conversation Practice for Kids  Conversation Practice",
       "topic": "daily_life",
-      "level": "A1",
+      "level": "C1",
       "bvid": "BV1RM411y7AA",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-daily_life-BV1SXgk6AEX2",
@@ -2335,12 +2436,13 @@
       "level": "A1",
       "bvid": "BV1SXgk6AEX2",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-tech-BV1U7411a7xG",
@@ -2349,40 +2451,43 @@
       "level": "A2",
       "bvid": "BV1U7411a7xG",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-daily_life-BV1VK4y1b7nW",
       "title": "【英语-合集】情景会话系列（40+） English conversation 英语情景会话40集全",
       "topic": "daily_life",
-      "level": "B1",
+      "level": "C1",
       "bvid": "BV1VK4y1b7nW",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-workplace-BV1Ms4y1q7pS",
       "title": "B站雅思口语神书《English Conversation》正确学习方法来咯，实现口语自由！内附高清PDF+音频",
       "topic": "workplace",
-      "level": "B1",
+      "level": "A1",
       "bvid": "BV1Ms4y1q7pS",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-workplace-BV1RfAuzyE2b",
@@ -2396,7 +2501,8 @@
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-workplace-BV1TN3M6AEzE",
@@ -2405,54 +2511,58 @@
       "level": "B2",
       "bvid": "BV1TN3M6AEzE",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-workplace-BV1VxR5BPEPy",
       "title": "Easy English Podcast 【新手英语播客】",
       "topic": "workplace",
-      "level": "A1",
+      "level": "B1",
       "bvid": "BV1VxR5BPEPy",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-workplace-BV1bxJb62Ejg",
       "title": "【享受英语讲座：播客】享受英语讲座：播客｜Enjoy English Talks 初级到中级｜3集合集｜英语听力磨耳朵+日常口语练习",
       "topic": "workplace",
-      "level": "A2",
+      "level": "C1",
       "bvid": "BV1bxJb62Ejg",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-workplace-BV1d44y1b7ZX",
       "title": "Beer【无英文字幕】Speech Repository - English - Beginner",
       "topic": "workplace",
-      "level": "C1",
+      "level": "A2",
       "bvid": "BV1d44y1b7ZX",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-workplace-BV1d5q1YDELo",
@@ -2461,54 +2571,58 @@
       "level": "A1",
       "bvid": "BV1d5q1YDELo",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-tech-BV1YJ411J7Rj",
       "title": "轻松英语|街头采访英语口语&amp;文化教程(38集全，easy english，雅思托福考研)",
       "topic": "tech",
-      "level": "B2",
+      "level": "C1",
       "bvid": "BV1YJ411J7Rj",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-tech-BV1gy421v79Q",
       "title": "English Conversation 哑巴留学生不可错过的口语教材",
       "topic": "tech",
-      "level": "A0",
+      "level": "B1",
       "bvid": "BV1gy421v79Q",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-tech-BV1hs411g7ZV",
       "title": "慢速英语听说训练学习视频Slow Easy English（英文课程篇）听不懂算我输",
       "topic": "tech",
-      "level": "A1",
+      "level": "A2",
       "bvid": "BV1hs411g7ZV",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-tech-BV1i44y1h76C",
@@ -2517,54 +2631,58 @@
       "level": "C1",
       "bvid": "BV1i44y1h76C",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-tech-BV1nycte6ETD",
       "title": "专为英语小白准备的英语播客-Special English Podcast 慢速英语CGTN",
       "topic": "tech",
-      "level": "A2",
+      "level": "C1",
       "bvid": "BV1nycte6ETD",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-tech-BV1qbrUYkEcJ",
       "title": "【Easy English】油管几千万播放，日常生活对话，日常英语口语练习素材，最新最全合集，英语口语/英语听力/英语词汇/英语学习",
       "topic": "tech",
-      "level": "A0",
+      "level": "C1",
       "bvid": "BV1qbrUYkEcJ",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-tech-BV1rv41137NM",
       "title": "Collins Easy Learning English Conversation逐句学  Unit 1柯林斯轻松学英语口语会话  简单易学好用地道 外教朗读",
       "topic": "tech",
-      "level": "A1",
+      "level": "C1",
       "bvid": "BV1rv41137NM",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-daily_life-BV1KZ1MzvEfR",
@@ -2573,40 +2691,43 @@
       "level": "B2",
       "bvid": "BV1KZ1MzvEfR",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-daily_life-BV1QPZYYaEBZ",
       "title": "【最新版】English Conversation ——Native Speaker口语宝藏书",
       "topic": "daily_life",
-      "level": "A2",
+      "level": "B2",
       "bvid": "BV1QPZYYaEBZ",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-daily_life-BV1RsksznE5u",
       "title": "1500 Daily English Sentences _ Listen, Repeat _ Speak English Fluently _ English",
       "topic": "daily_life",
-      "level": "A2",
+      "level": "C1",
       "bvid": "BV1RsksznE5u",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "restored after audit trim; matrix KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-daily_life-BV1WD1ezKEXR",
@@ -2615,54 +2736,58 @@
       "level": "A2",
       "bvid": "BV1WD1ezKEXR",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up to ≥20 per topic",
-      "confirm_note": "auto-added KEEP expansion"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-travel-BV1KL411p7WX",
       "title": "Business Trip 商务旅行",
       "topic": "travel",
-      "level": "B1",
+      "level": "A2",
       "bvid": "BV1KL411p7WX",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-campus-BV1gFoFYAEej",
       "title": "全500+节【原汁原味美式英语】One Minute English 一分钟英语系列 外教英语课堂",
       "topic": "campus",
-      "level": "A0",
+      "level": "C1",
       "bvid": "BV1gFoFYAEej",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "auto top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-campus-BV1c3411Y7W4",
       "title": "MUET (Malaysian University English Test) |马来西亚大学的英语能力证明考试--SPEAKING",
       "topic": "campus",
-      "level": "A0",
+      "level": "A2",
       "bvid": "BV1c3411Y7W4",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "campus top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
     },
     {
       "id": "loose-bilibili-campus-BV1Zf4y1i7c5",
@@ -2676,68 +2801,338 @@
       "source": "bilibili",
       "playability": "ready",
       "reason": "campus top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-campus-BV1eQ1czxENv",
       "title": "English Speaking Success【中英⚡雅思口语成功故事|IELTS SPEAKING Success Stories】",
       "topic": "campus",
-      "level": "B1",
+      "level": "A2",
       "bvid": "BV1eQ1czxENv",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "campus top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
     },
     {
       "id": "loose-bilibili-campus-BV13xuG6jE7V",
       "title": "【英语播客·初中级】沉浸式分级训练，这样练英语听力进步最快｜快速习惯美国人正常语速",
       "topic": "campus",
-      "level": "A1",
+      "level": "B1",
       "bvid": "BV13xuG6jE7V",
       "bucket": "KEEP",
-      "softsub": "missing",
+      "softsub": "both",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
       "reason": "campus top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
     },
     {
       "id": "loose-bilibili-campus-BV1p3txezEnP",
       "title": "【YouTube最好的英语播客】中阶版 | 适合每天磨耳朵，绝佳的英语听力素材",
       "topic": "campus",
-      "level": "C1",
+      "level": "A2",
       "bvid": "BV1p3txezEnP",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "campus top-up ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1Zhkhz6Ejt",
+      "title": "travel 单词速记",
+      "topic": "travel",
+      "level": "C1",
+      "bvid": "BV1Zhkhz6Ejt",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1cRbL6XEar",
+      "title": "[432] black stockings at the hotel",
+      "topic": "travel",
+      "level": "B1",
+      "bvid": "BV1cRbL6XEar",
       "bucket": "KEEP",
       "softsub": "missing",
       "spoken_english": "spoken_en",
       "source": "bilibili",
       "playability": "ready",
-      "reason": "campus top-up ≥20",
-      "confirm_note": "auto KEEP"
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1JFwQzwEWP",
+      "title": "《Hotel Lobby》—马思唯 &amp; 艾志恒Asen",
+      "topic": "travel",
+      "level": "B2",
+      "bvid": "BV1JFwQzwEWP",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit revived REPLACE→KEEP (pending EN classify)",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-travel-BV1nJ411M7Um",
+      "title": "杨亮讲单词 E206：“旅游”单词大区分：travel, trip, tour, journey你能分得清吗？",
+      "topic": "travel",
+      "level": "C1",
+      "bvid": "BV1nJ411M7Um",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
+    },
+    {
+      "id": "loose-bilibili-film-BV13b4y1371Q",
+      "title": "【我宣布这是雅思的神】（Sunshine English系列）全新搞笑英语情景对话 | 油管上千万播放，刷完口语听力无敌",
+      "topic": "film",
+      "level": "C1",
+      "bvid": "BV13b4y1371Q",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
+    },
+    {
+      "id": "loose-bilibili-film-BV18N411e7va",
+      "title": "English for Everyday Activities 朗文生活英语 读 复述 听 陈述",
+      "topic": "film",
+      "level": "C1",
+      "bvid": "BV18N411e7va",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
+    },
+    {
+      "id": "loose-bilibili-film-BV19MVJ61EKG",
+      "title": "Easy English Conversations - BBC Learning English",
+      "topic": "film",
+      "level": "A1",
+      "bvid": "BV19MVJ61EKG",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-film-BV1Dk1SzdEDq",
+      "title": "BBC《Real Easy English（超简单地道英语）合集》｜英语磨耳朵听力练习",
+      "topic": "film",
+      "level": "A1",
+      "bvid": "BV1Dk1SzdEDq",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-film-BV1DxtA6cEKZ",
+      "title": "Goals &amp; Dreams for the Future | English Conversation Podcast",
+      "topic": "film",
+      "level": "B1",
+      "bvid": "BV1DxtA6cEKZ",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1Gb5KzZEoc",
+      "title": "全322节【听力&amp;口语金素材】外教课 Steve Harvey 史蒂夫·哈维 纯正英文表达（独家中英字幕）",
+      "topic": "campus",
+      "level": "A2",
+      "bvid": "BV1Gb5KzZEoc",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "shadowing"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1e9v8BhELV",
+      "title": "🇬🇧 English File 第四版 Upper-Intermediate 视频",
+      "topic": "workplace",
+      "level": "C1",
+      "bvid": "BV1e9v8BhELV",
+      "bucket": "KEEP",
+      "softsub": "both",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "interest-primary rebalance ≥20",
+      "confirm_note": "learning audit KEEP",
+      "skill_tag": "listening_explain"
+    },
+    {
+      "id": "loose-bilibili-travel-BV124411W7jL",
+      "title": "主题英语口语：Asking for Directions in English  - Are you Afraid--英语问路. EnzoLee李恩佐英文频道",
+      "topic": "travel",
+      "level": "A0",
+      "bvid": "BV124411W7jL",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit spoken-EN replacement",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV1TLCTztE1w",
+      "title": "学英语最有效的方法？跟读就对了！美国人在每天最常说的300句话！",
+      "topic": "daily_life",
+      "level": "B1",
+      "bvid": "BV1TLCTztE1w",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit gap fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1MY411V7uB",
+      "title": "TED科普：听力的科学",
+      "topic": "tech",
+      "level": "B2",
+      "bvid": "BV1MY411V7uB",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit gap fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-film-BV1HQDwYCEab",
+      "title": "介绍真正简单的英语系列播客 Introducing Real Easy English｜BBC Real Easy English 真正简单的英语",
+      "topic": "film",
+      "level": "A0",
+      "bvid": "BV1HQDwYCEab",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit pool fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-campus-BV1934y1C7ft",
+      "title": "English Pronouciation In Use 剑桥国际英语英语在用 高级_完结",
+      "topic": "campus",
+      "level": "B2",
+      "bvid": "BV1934y1C7ft",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit pool fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1hUkHzME1q",
+      "title": "【Dec.4】Business Today | BBC 今日财经新闻",
+      "topic": "workplace",
+      "level": "A0",
+      "bvid": "BV1hUkHzME1q",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit pool fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1deCNziEDh",
+      "title": "【Dec.6】Business Today | BBC 今日财经新闻",
+      "topic": "workplace",
+      "level": "A2",
+      "bvid": "BV1deCNziEDh",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit pool fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
+    },
+    {
+      "id": "loose-bilibili-tech-BV1ff4y127PP",
+      "title": "[英字] TED Ed | 20200605 珍妮·古道尔朗读温馨小故事",
+      "topic": "tech",
+      "level": "A0",
+      "bvid": "BV1ff4y127PP",
+      "bucket": "KEEP",
+      "softsub": "missing",
+      "spoken_english": "spoken_en",
+      "source": "bilibili",
+      "playability": "ready",
+      "reason": "learning-audit pool fill",
+      "confirm_note": "auto KEEP",
+      "skill_tag": "oral_scene"
     }
-  ],
-  "user_decision": {
-    "at": "2026-12-06T07:18:08.787028+00:00",
-    "keep_series_anthology_teaching_shells": true,
-    "promote_all_review_to_keep": true,
-    "purge_drop_ids": [
-      "loose-bilibili-gaming-BV1Poxv6GEY7",
-      "loose-bilibili-gaming-BV1vA411C7mw",
-      "loose-bilibili-travel-BV17PgG6sE61",
-      "loose-bilibili-travel-BV1HTkezRENv"
-    ]
-  },
-  "confirmed": true,
-  "confirmed_at": "2026-12-06T07:18:08.787041+00:00",
-  "softsub_inventory_confirmed_keep": {
-    "both": 22,
-    "zh": 51,
-    "missing": 50,
-    "en": 2
-  }
+  ]
 }
