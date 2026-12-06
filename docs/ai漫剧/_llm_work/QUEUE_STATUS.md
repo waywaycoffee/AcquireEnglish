@@ -4,23 +4,18 @@ Updated: 2026-12-06 17:55
 
 ## Current process
 
-- **batch_h_04 进行中：2/6**（047/048 本机收官；049/050/051/053 待做）
-- **rewrite_queue 处理：041 重写完成**（37.56→99.77 PASS_HIGH，弱项清零：固定 1 主角（陈树）+2 配角（蒋小满/老韩）贯穿 8 章、孔雀叼牌反转、对白逐角色重写）。剩 pending：030（61.93）、034（64.08）
-- 经验（041 小词池书）：词池仅 11 词、每章 9–10 标注时，漏标主因是"写了对应中文却忘嵌标注"；每章写完按 mark 精确串 count 校验比肉眼可靠
-  - 047：percentile=99.98，PASS_HIGH（接管上一实例断点：草稿与组装已完成但未打分/未登记/未提交，本轮补齐全流程）
-  - 048：percentile=99.88，PASS_HIGH（全新创作，全 8 章一次过；本章 34 词：ch4 缺 beeves/cloths/farmer/injure、ch5 缺 bricks/county/fridge/insect、ch7 缺 camera/devote/hanged/labour、ch8 缺 cancer/dialog/heater/lately——按 JSON 矩阵核对，勿凭记忆）
-  - 注意：books/ 下 048/049/050/051/053 存在 12-05 前旧版文件但均未验收登记（verify 报错），属历史废稿，按新管线重做，组装时直接覆盖
-- **WebNovelBench 打分闭环进度（batch_h_03）**：
-  - 038：percentile=99.91，PASS_HIGH
-  - 039：percentile=99.65，PASS_HIGH
-  - 040：percentile=100.0，PASS_HIGH
-  - 041：另一实例完成，score=37.56 PASS（其 books/*.md 含泄漏的思考文本，信息记录，未在本轮修复范围）
-  - 042：percentile=100.0，PASS_HIGH
-  - 044：percentile=99.98，PASS_HIGH（2026-12-06 17:55 后续轮次补打成功，score.json 已完整，weak_dims 无）
-- 本轮经验：一次写完 8 章后，ch6–8 词表里 `first=False` 全为复现形态；任务包池 22 词、每章 19/20 词，
-  每词恰好缺席 1–3 章，缺章词（camera 缺 ch7、canada/farmer 缺 ch8、by sea/dollar/helmet 缺 ch6 等）
-  绝不能出现在对应章（含裸英文）。judge 失败章按规则跳过不重试，交由后续轮次补打。
-- 下一步：按 books_catalog 差集开新批次（batch_h_04 或 equivalent）；开写前先查 rewrite_queue.json 是否有 pending
+Updated: 2026-12-06 19:10
+
+- **batch_h_04 进行中：3/6**（047/048/049 本机收官；050/051/053 待做）
+- **rewrite_queue 已全部出队（4/4 resolved）**：035(93.91)/041(99.77)/030(99.26)/034(99.91)，无 pending、无锁定
+  - 030：61.93→99.26 PASS_HIGH。手法：重写 ch3/5/6/8（补配角对白、消除"他想起 X"排比、拆生硬嵌词），ch1/2/4/7 修补。教训：全书型回忆章最易堆"他想起"，一章 ≥8 次即被判低分。
+  - 034：64.08→99.91 PASS_HIGH。手法：全重写 ch4/6/7 + 改写 ch2/3/5/8 的跨章复用锚句（挂蒜压味/门碰门框/昆虫绕罩/钢盔毛边/老板灯油台词/像谁在点头）。教训：同词池换章节必须换观察角度，逐字锚句是 rhetoric/dialogue 双杀。
+  - 049：首创新书 99.86 PASS_HIGH（火险瞭望题材，区别于 034 旧账题材）。
+- **本批新书 049**：34 词池同 034，为避免撞故事改用"护林瞭望员父亲+矿渣自燃隐患"主线；一次通过验收+打分。
+  - 注意：本批词池与 030/034 高度重合，新书开写前必须先设计差异化故事（题材/人物/主线反转），否则跨书同质化。
+- **经验（049 实战）**：同一词池书里我容易把复现词误写成首现形态（【word 释义】），写完必须用脚本按章比对 mark 精确串；agent_assemble 的 cap 按"出现词去重数"算，超纲词（ch3 effort、ch6 cookie/insect）会直接 FAIL——每章写完先跑超纲差集。
+- **验证过的流程**：check_novel_v2 → check_literary → 标注重复/超纲自查 → agent_assemble → verify → webnovel_score --judge → 签名/队列/进度登记 → 精确 git add + commit + push
+- 下一步：050_重生_第二次的雨（无草稿，可安全开写）；051/053 同批
 - 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
 
 ## 本轮新增经验（037）
