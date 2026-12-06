@@ -4,15 +4,18 @@ Updated: 2026-12-06 15:10
 
 ## Current process
 
-- **batch_h_02 全部完成：6/6**（032/033/034/035/036/037 均已验收并出分）
-- **WebNovelBench 打分闭环进度**：
-  - 032：已出分（另一运行实例补打，见 scores/）——percentile 见其 score.json
-  - 033：已出分（另一运行实例补打，judge=deepseek-chat，percentile=99.77 PASS_HIGH）
-  - 034：percentile=64.08，verdict=PASS（弱项：修辞、对白独特性，建议见 score.json）
-  - 035：初版 percentile=0.35 → LOW → 已按 weak_dims 全书重写 → percentile=93.91，PASS_HIGH（重写 attempts=1，队列已 resolved）
-  - 036：percentile=91.20，verdict=PASS_HIGH
-  - 037：percentile=92.5，verdict=PASS_HIGH（弱项：无；judge=hunyuan-agent，8 维均值 3.63）
-- 下一步：**batch_h_03**（如已生成清单）或按 books_catalog 差集开新批次；开写前先查 rewrite_queue.json 是否有 pending
+- **batch_h_03 全部完成：6/6**（038/039/040/042/044 本机完成，041 由另一实例完成）
+- **WebNovelBench 打分闭环进度（batch_h_03）**：
+  - 038：percentile=99.91，PASS_HIGH
+  - 039：percentile=99.65，PASS_HIGH
+  - 040：percentile=100.0，PASS_HIGH
+  - 041：另一实例完成，score=37.56 PASS（其 books/*.md 含泄漏的思考文本，信息记录，未在本轮修复范围）
+  - 042：percentile=100.0，PASS_HIGH
+  - 044：硬检查/文学性/组装/verify 全过；judge 第 6 章输出缺标签导致打分失败（按规则未重试），**未出分**，score.json 不完整（缺 ch6）
+- 本轮经验：一次写完 8 章后，ch6–8 词表里 `first=False` 全为复现形态；任务包池 22 词、每章 19/20 词，
+  每词恰好缺席 1–3 章，缺章词（camera 缺 ch7、canada/farmer 缺 ch8、by sea/dollar/helmet 缺 ch6 等）
+  绝不能出现在对应章（含裸英文）。judge 失败章按规则跳过不重试，交由后续轮次补打。
+- 下一步：按 books_catalog 差集开新批次（batch_h_04 或 equivalent）；开写前先查 rewrite_queue.json 是否有 pending
 - 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
 
 ## 本轮新增经验（037）
