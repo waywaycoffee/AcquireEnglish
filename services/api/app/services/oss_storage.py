@@ -67,7 +67,22 @@ def public_url_for_relative(relative: str) -> str | None:
     if settings.oss_public_read:
         return f"{base}/{key}"
     ttl = max(300, int(settings.oss_signed_url_ttl_seconds or 21600))
-    return _public_bucket().sign_url("GET", key, ttl, slash_safe=True)
+    # Prefer inline playback over bucket-level force-download attachments.
+    params: dict[str, str] = {}
+    ctype = mimetypes.guess_type(relative)[0] or ""
+    if ctype.startswith(("video/", "audio/", "image/")) or relative.lower().endswith(
+        (".srt", ".vtt", ".ass")
+    ):
+        params["response-content-disposition"] = "inline"
+        if ctype:
+            params["response-content-type"] = ctype
+    return _public_bucket().sign_url(
+        "GET",
+        key,
+        ttl,
+        params=params or None,
+        slash_safe=True,
+    )
 
 
 def _normalized_endpoint(value: str) -> str:

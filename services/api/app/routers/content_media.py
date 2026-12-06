@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import mimetypes
+
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, Response
 
 from app.services import content_media as cm
 from app.services import drama_covers as drama_covers_svc
@@ -46,6 +48,13 @@ _OSS_REDIRECT_SUFFIXES = (
     ".webp",
 )
 
+_OSS_REDIRECT_REL_QUERY = Query(
+    ...,
+    min_length=8,
+    max_length=400,
+    description="OSS-relative path, e.g. misc/word_clips/samples/bob/{id}.mp4",
+)
+
 
 def _safe_oss_relative(rel: str) -> str:
     value = (rel or "").strip().lstrip("/")
@@ -70,6 +79,31 @@ def _redirect_to_oss(rel: str) -> RedirectResponse:
     return RedirectResponse(url, status_code=status.HTTP_302_FOUND)
 
 
+def _head_oss_metadata(rel: str) -> Response:
+    """Answer media_kit/libmpv HEAD probes without following a GET-signed URL.
+
+    Aliyun V4 signatures are method-scoped: a GET-signed Location returns 403
+    on HEAD, so players that probe first never start. Return size/type here
+    and keep the GET handler as a 302 to the signed object URL.
+    """
+    safe = _safe_oss_relative(rel)
+    if not oss_storage.oss_configured():
+        raise HTTPException(status_code=503, detail="OSS not configured")
+    length = oss_storage.object_content_length(safe)
+    if length is None:
+        raise HTTPException(status_code=404, detail="object not found")
+    ctype = mimetypes.guess_type(safe)[0] or "application/octet-stream"
+    return Response(
+        status_code=200,
+        headers={
+            "Content-Type": ctype,
+            "Content-Length": str(max(0, int(length))),
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "private, max-age=60",
+        },
+    )
+
+
 @router.get("/drama-covers")
 async def drama_covers_status() -> dict:
     """List curated US-drama posters cached under misc/drama-covers on ECS."""
@@ -78,21 +112,30 @@ async def drama_covers_status() -> dict:
 
 @router.get("/oss-redirect")
 async def oss_media_redirect(
-    rel: str = Query(
-        ...,
-        min_length=8,
-        max_length=400,
-        description="OSS-relative path, e.g. misc/word_clips/samples/bob/{id}.mp4",
-    ),
+    rel: str = _OSS_REDIRECT_REL_QUERY,
 ) -> RedirectResponse:
     """302 to a fresh public/signed OSS URL (private bucket safe for players)."""
     return _redirect_to_oss(rel)
+
+
+@router.head("/oss-redirect")
+async def oss_media_redirect_head(
+    rel: str = _OSS_REDIRECT_REL_QUERY,
+) -> Response:
+    """HEAD probe for players; see ``_head_oss_metadata``."""
+    return _head_oss_metadata(rel)
 
 
 @router.get("/oss/{rel:path}")
 async def oss_media_redirect_by_path(rel: str) -> RedirectResponse:
     """Path form of oss-redirect; nginx falls back here for missing /media/…"""
     return _redirect_to_oss(rel)
+
+
+@router.head("/oss/{rel:path}")
+async def oss_media_redirect_by_path_head(rel: str) -> Response:
+    """HEAD probe for the path-form redirect (nginx /media fallback)."""
+    return _head_oss_metadata(rel)
 
 @router.get("/manifest")
 async def media_manifest(

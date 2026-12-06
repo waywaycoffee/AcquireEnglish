@@ -121,7 +121,12 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
     rel = str(row.get("video_rel") or "").strip()
     if not rel:
         return None
-    watch = str(row.get("watch_url") or "").strip() or oss_redirect_path(rel)
+    # When the catalog marks the row as OSS-hosted, always play the object —
+    # do not let a leftover YouTube/Bilibili watch_url hijack preview.
+    if str(row.get("source_type") or "").strip().lower() == "oss":
+        watch = oss_redirect_path(rel)
+    else:
+        watch = str(row.get("watch_url") or "").strip() or oss_redirect_path(rel)
     # bvid field is reused as a stable opaque id for authorized imports.
     opaque = item_id or rel.replace("/", "-")
     return DailyFeedItemOut(

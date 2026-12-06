@@ -1,8 +1,28 @@
 from app.schemas import DailyFeedItemOut
 from app.services.classified_video_catalog import (
+    _row_to_feed,
     list_loose_feed_items,
     merge_loose_catalog_into_feed,
 )
+
+
+def test_oss_row_prefers_video_rel_over_youtube_watch_url() -> None:
+    item = _row_to_feed(
+        {
+            "id": "loose-oss-songs-demo",
+            "source_type": "oss",
+            "catalog_ready": True,
+            "title": "Demo song",
+            "video_rel": "videos/youtube_songs/demo.mp4",
+            "watch_url": "https://www.youtube.com/watch?v=demo",
+            "topic": "daily_life",
+            "level": "A1",
+        }
+    )
+    assert item is not None
+    assert item.source == "authorized"
+    assert item.watchUrl.startswith("/api/content/media/oss-redirect?rel=")
+    assert "videos%2Fyoutube_songs%2Fdemo.mp4" in item.watchUrl
 
 
 def test_loose_catalog_has_interest_topics():
