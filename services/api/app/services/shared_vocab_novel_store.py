@@ -18,6 +18,8 @@ STATUS_PENDING = "pending"
 STATUS_GENERATING = "generating"
 STATUS_READY = "ready"
 STATUS_FAILED = "failed"
+# 人工/自动熔断：不再被 resume 扫描，只能由用户显式重排。
+STATUS_PAUSED = "paused"
 
 # Generating jobs with no heartbeat/chapter write for this long are reclaimable.
 STALE_GENERATING_SECONDS = 120.0
@@ -397,8 +399,13 @@ def claim_for_generation(
     novel_id: str,
     *,
     stale_after: float = STALE_GENERATING_SECONDS,
+    allow_failed: bool = False,
 ) -> dict[str, Any] | None:
-    """Claim pending/failed, or reclaim stale generating. Returns novel or None."""
+    """Claim pending, or reclaim stale generating. Returns novel or None.
+
+    ``failed`` 只在用户显式重排（allow_failed=True）时才可再次领取，
+    避免失败的书被目录轮询无限拉起。
+    """
     now = time.time()
     stale_before = now - max(30.0, float(stale_after))
     with _LOCK:
@@ -415,11 +422,10 @@ def claim_for_generation(
             if status == STATUS_GENERATING and updated >= stale_before:
                 # Another worker is still heartbeating.
                 return None
-            if status not in {
-                STATUS_PENDING,
-                STATUS_FAILED,
-                STATUS_GENERATING,
-            }:
+            claimable = {STATUS_PENDING, STATUS_GENERATING}
+            if allow_failed:
+                claimable.add(STATUS_FAILED)
+            if status not in claimable:
                 return None
             conn.execute(
                 """
@@ -435,7 +441,7 @@ def claim_for_generation(
                     now,
                     novel_id,
                     STATUS_PENDING,
-                    STATUS_FAILED,
+                    STATUS_FAILED if allow_failed else STATUS_PENDING,
                     STATUS_GENERATING,
                     stale_before,
                 ),
@@ -573,7 +579,7 @@ def list_resumable_novels(
                 SELECT * FROM shared_novels
                 WHERE chapter_count < MAX(target_chapters, planned_chapters)
                   AND (
-                    status IN (?, ?)
+                    status=?
                     OR (status=? AND updated_at < ?)
                     OR (status=? AND chapter_count < MAX(target_chapters, planned_chapters))
                   )
@@ -581,7 +587,6 @@ def list_resumable_novels(
                 """,
                 (
                     STATUS_PENDING,
-                    STATUS_FAILED,
                     STATUS_GENERATING,
                     stale_before,
                     STATUS_READY,
@@ -608,6 +613,50 @@ def list_resumable_novels(
                 ):
                     out.append(novel)
             return out
+        finally:
+            conn.close()
+
+
+def reopen_for_user(novel_id: str) -> None:
+    """用户显式重排：failed/paused 回到 pending，交给生成器。"""
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, error_message='', updated_at=?
+                WHERE novel_id=? AND status IN (?, ?)
+                """,
+                (
+                    STATUS_PENDING,
+                    now,
+                    novel_id,
+                    STATUS_FAILED,
+                    STATUS_PAUSED,
+                ),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def mark_paused(novel_id: str, message: str = "") -> None:
+    """熔断：停在这里等人工处理，不再被 resume 扫描拉起。"""
+    now = time.time()
+    with _LOCK:
+        conn = _connect()
+        try:
+            conn.execute(
+                """
+                UPDATE shared_novels
+                SET status=?, error_message=?, updated_at=?
+                WHERE novel_id=?
+                """,
+                (STATUS_PAUSED, (message or "")[:500], now, novel_id),
+            )
+            conn.commit()
         finally:
             conn.close()
 

@@ -18,6 +18,7 @@ from app.deps import get_current_user
 from app.models import User
 from app.services import shared_vocab_novel_store as store
 from app.services.llm_env import resolve_deepseek
+from app.services.novel_writing import DISABLED_DETAIL, novel_writing_enabled
 from app.services.serial_chapter_validator import validate_chapter
 from app.services.syllabus_books import load_book_json
 from app.services.vocab_novel_prompts import (
@@ -34,6 +35,9 @@ from app.services.vocab_novel_prompts import (
     resolve_density_plan,
 )
 from app.services.vocab_sense_policy import clamp_meaning_to_core, enrich_word_row
+
+# 单本一次跑完的章节上限；超过需 confirm_long_run=true。
+LONG_RUN_CHAPTER_LIMIT = 100
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 log = logging.getLogger(__name__)
@@ -81,6 +85,9 @@ class EnqueueBody(BaseModel):
     target_days: int | None = Field(default=None, ge=1, le=3650)
     plot_structure: str | None = Field(default=None, max_length=40)
     known_words: list[str] = Field(default_factory=list, max_length=5000)
+    # 单本超过 100 章属于高消耗批量任务（每章一次 4k token 请求），
+    # 必须显式确认，避免误点把额度一次性烧光。
+    confirm_long_run: bool = False
 
 
 def _book_words(book: dict) -> list[dict[str, Any]]:
@@ -523,7 +530,7 @@ async def _call_deepseek(
     user_msg: str,
     *,
     temperature: float = 0.7,
-    max_tokens: int = 8192,
+    max_tokens: int = 4096,
 ) -> dict | str:
     llm = resolve_deepseek()
     if not llm.get("key"):
@@ -545,6 +552,7 @@ async def _call_deepseek(
         )
         response.raise_for_status()
     body = response.json()
+    await _record_novel_usage(llm, body)
     choice = (body.get("choices") or [{}])[0]
     finish = str((choice.get("finish_reason") or "")).strip()
     content = (choice.get("message") or {}).get("content") or ""
@@ -556,6 +564,48 @@ async def _call_deepseek(
         return content
 
 
+async def _record_novel_usage(llm: dict[str, str], body: dict[str, Any]) -> None:
+    """把小说生成的 token 写进用量账本（此前完全没记账，成本不可见）。"""
+    usage = body.get("usage") or {}
+    prompt_tokens = int(usage.get("prompt_tokens") or 0)
+    completion_tokens = int(usage.get("completion_tokens") or 0)
+    if prompt_tokens <= 0 and completion_tokens <= 0:
+        return
+    try:
+        from app.database import SessionLocal
+        from app.services.api_usage import record_usage
+
+        async with SessionLocal() as db:
+            await record_usage(
+                db,
+                user_id=None,
+                kind="novel_writing",
+                provider="deepseek",
+                model=str(llm.get("model") or "deepseek-chat"),
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                api_key=llm.get("key"),
+                module="shared_vocab_novel",
+                note="shared vocab novel chapter",
+            )
+    except Exception:  # noqa: BLE001
+        log.warning("shared novel usage record failed", exc_info=True)
+
+
+def _is_quota_error(exc: Exception) -> bool:
+    """402 / insufficient balance：充值问题，重试没有意义，直接熔断。"""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status == 402:
+        return True
+    text = str(exc).lower()
+    return (
+        "402" in text
+        or "insufficient balance" in text
+        or "insufficient_quota" in text
+        or "payment required" in text
+    )
+
+
 def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
     status = novel.get("status") or store.STATUS_PENDING
     chapter_count = int(novel.get("chapter_count") or 0)
@@ -565,6 +615,8 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
         catalog_status = "generating"
     elif status == store.STATUS_FAILED:
         catalog_status = "failed"
+    elif status == store.STATUS_PAUSED:
+        catalog_status = "paused"
     elif status == store.STATUS_READY:
         catalog_status = "ready"
     elif status == store.STATUS_GENERATING:
@@ -597,8 +649,10 @@ def _public_novel(novel: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def kick_generate(novel_id: str) -> bool:
+def kick_generate(novel_id: str, *, allow_failed: bool = False) -> bool:
     """Schedule background generation if this process is not already running it."""
+    if not novel_writing_enabled():
+        return False
     nid = (novel_id or "").strip()
     if not nid or nid in _active_workers:
         return False
@@ -606,7 +660,7 @@ def kick_generate(novel_id: str) -> bool:
     async def _run() -> None:
         _active_workers.add(nid)
         try:
-            await _generate_novel(nid)
+            await _generate_novel(nid, allow_failed=allow_failed)
         finally:
             _active_workers.discard(nid)
 
@@ -620,6 +674,8 @@ def kick_generate(novel_id: str) -> bool:
 
 async def resume_stale_shared_novels(*, force: bool = False) -> int:
     """Reclaim stuck generating/pending novels after API restart or worker death."""
+    if not novel_writing_enabled():
+        return 0
     global _resume_last_at
     now = time.monotonic()
     if not force and (now - _resume_last_at) < _RESUME_TTL_SEC:
@@ -648,8 +704,10 @@ async def resume_stale_shared_novels(*, force: bool = False) -> int:
         return kicked
 
 
-async def _generate_novel(novel_id: str) -> None:
-    claimed = store.claim_for_generation(novel_id)
+async def _generate_novel(novel_id: str, *, allow_failed: bool = False) -> None:
+    if not novel_writing_enabled():
+        return
+    claimed = store.claim_for_generation(novel_id, allow_failed=allow_failed)
     if claimed is None:
         return
     try:
@@ -768,7 +826,7 @@ async def _generate_novel(novel_id: str) -> None:
                 payload = None
                 validation: dict[str, Any] = {}
                 last_err = ""
-                max_attempts = 5
+                max_attempts = 2
                 for attempt in range(max_attempts):
                     store.touch_generating(novel_id)
                     # Dense chapters (~100 lemmas) need a higher token budget;
@@ -779,7 +837,7 @@ async def _generate_novel(novel_id: str) -> None:
                             system,
                             user_msg,
                             temperature=temp,
-                            max_tokens=8192,
+                            max_tokens=4096,
                         )
                     except Exception as exc:  # noqa: BLE001
                         last_err = str(exc)
@@ -789,6 +847,18 @@ async def _generate_novel(novel_id: str) -> None:
                             chapter_num,
                             exc,
                         )
+                        if _is_quota_error(exc):
+                            # 额度不足：不再重试，暂停等人处理，避免充值后继续烧。
+                            store.mark_paused(
+                                novel_id,
+                                f"模型额度不足，已自动暂停：{last_err}"[:300],
+                            )
+                            log.error(
+                                "shared novel paused on quota novel=%s ch=%s",
+                                novel_id,
+                                chapter_num,
+                            )
+                            return
                         await asyncio.sleep(0.8 * (attempt + 1))
                         continue
                     normalized = _normalize_payload(
@@ -965,6 +1035,8 @@ async def enqueue_shared_novels(
     user: User = Depends(get_current_user),
 ) -> dict:
     _ = background
+    if not novel_writing_enabled():
+        raise HTTPException(503, DISABLED_DETAIL)
     bid = body.book_id.strip()
     if not bid:
         raise HTTPException(422, "需要 book_id")
@@ -999,6 +1071,12 @@ async def enqueue_shared_novels(
     full_target = int(plan["planned_chapters"])
     if body.target_chapters is not None and body.target_chapters > 0:
         full_target = max(1, int(body.target_chapters))
+    if full_target > LONG_RUN_CHAPTER_LIMIT and not body.confirm_long_run:
+        raise HTTPException(
+            422,
+            f"计划生成 {full_target} 章，超过单本上限 {LONG_RUN_CHAPTER_LIMIT} 章；"
+            "确认要一次跑完请传 confirm_long_run=true",
+        )
     known_words = [
         re.sub(r"[^a-z'-]+", "", str(w).strip().lower())
         for w in body.known_words
@@ -1024,6 +1102,9 @@ async def enqueue_shared_novels(
             plot_structure=structure,
             known_words=known_words,
         )
+        # 用户显式入队 = 允许拉起此前失败/暂停的书。
+        store.reopen_for_user(novel["novel_id"])
+        novel = store.get_novel_by_id(novel["novel_id"]) or novel
         # Align/correct goal (incl. shrink inflated 10× plans) and reopen if short.
         novel = store.expand_target_if_needed(
             novel["novel_id"],
@@ -1066,9 +1147,10 @@ async def enqueue_shared_novels(
             store.STATUS_PENDING,
             store.STATUS_FAILED,
             store.STATUS_GENERATING,
+            store.STATUS_PAUSED,
         }
         if need_worker:
-            kick_generate(novel["novel_id"])
+            kick_generate(novel["novel_id"], allow_failed=True)
 
     return {"book_id": bid, "items": results}
 
