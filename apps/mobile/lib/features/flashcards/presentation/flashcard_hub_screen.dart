@@ -33,8 +33,22 @@ class _FlashcardHubScreenState extends ConsumerState<FlashcardHubScreen>
 
   @override
   void dispose() {
+    _tabs.removeListener(_onTabChanged);
     _tabs.dispose();
     super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // 切到卡册就重取：卡片可能在抽卡后新增、插画可能刚生成完、也可能刚提交过翻译，
+    // 光靠一次 invalidate 会在 TabBarView 预热时被旧快照盖住。
+    _tabs.addListener(_onTabChanged);
+  }
+
+  void _onTabChanged() {
+    if (_tabs.indexIsChanging) return;
+    if (_tabs.index == 1) ref.invalidate(flashcardLibraryProvider);
   }
 
   void _openLibrary() {

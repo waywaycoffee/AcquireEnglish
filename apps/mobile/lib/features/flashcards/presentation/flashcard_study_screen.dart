@@ -34,6 +34,7 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
   Timer? _poll;
   bool _asked = false;
   bool _retrying = false;
+  String _lastStatus = '';
 
   @override
   void dispose() {
@@ -42,6 +43,12 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
   }
 
   void _watch(String status) {
+    final bool changed = status != _lastStatus;
+    _lastStatus = status;
+    if (changed && (status == 'ILLUSTRATED' || status == 'FAILED')) {
+      // 出图刚有结果，卡册缩略图需要重取。
+      ref.invalidate(flashcardLibraryProvider);
+    }
     if (status == 'ILLUSTRATING') {
       _poll ??= Timer.periodic(const Duration(seconds: 6), (Timer t) {
         if (!mounted) return;

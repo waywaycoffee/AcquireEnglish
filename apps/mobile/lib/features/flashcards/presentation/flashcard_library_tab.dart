@@ -291,19 +291,38 @@ class _Thumb extends StatelessWidget {
             : Image.network(
                 url,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Container(
-                  color: VocabTheme.accentSoft,
-                  alignment: Alignment.center,
-                  child: Text(
-                    '$words 词',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w900,
-                      color: VocabTheme.accent,
-                    ),
-                  ),
-                ),
+                loadingBuilder: (
+                  BuildContext context,
+                  Widget child,
+                  ImageChunkEvent? progress,
+                ) {
+                  if (progress == null) return child;
+                  return _ThumbPlaceholder(words: words);
+                },
+                errorBuilder: (_, _, _) => _ThumbPlaceholder(words: words),
               ),
+      ),
+    );
+  }
+}
+
+class _ThumbPlaceholder extends StatelessWidget {
+  const _ThumbPlaceholder({required this.words});
+
+  final int words;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: VocabTheme.accentSoft,
+      alignment: Alignment.center,
+      child: Text(
+        '$words 词',
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w900,
+          color: VocabTheme.accent,
+        ),
       ),
     );
   }
