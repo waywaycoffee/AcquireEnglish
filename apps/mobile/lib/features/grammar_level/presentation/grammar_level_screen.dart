@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../grammar/presentation/grammar_example_text.dart';
 import '../../grammar/presentation/grammar_theme.dart';
 import '../data/grammar_level_api.dart';
 import '../data/grammar_level_models.dart';
@@ -432,18 +433,29 @@ class _ChoiceBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        if ((item.payload['sentence'] as String?) != null)
+        if ((item.payload['sentence'] as String?) != null) ...<Widget>[
           Container(
             padding: const EdgeInsets.all(14),
-            margin: const EdgeInsets.only(bottom: 14),
             decoration: BoxDecoration(
               color: GrammarTheme.card,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(item.payload['sentence'] as String,
-                style: const TextStyle(
-                    color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5)),
+            child: GrammarExampleText(
+              sentenceEn: item.payload['sentence'] as String,
+              nodeId: item.id,
+              hint: false,
+              style: const TextStyle(
+                  color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5),
+            ),
           ),
+          const Padding(
+            padding: EdgeInsets.only(top: 6, bottom: 14),
+            child: Text(
+              '点句中单词可查词，并收进单词闪卡的词袋',
+              style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11),
+            ),
+          ),
+        ],
         for (final Map<String, dynamic> opt in item.options)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
