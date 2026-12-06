@@ -56,7 +56,9 @@ def read_key() -> str:
 
 
 def build_prompt(spec: dict, asset: dict) -> str:
-    suffix = spec["sprite_suffix"] if asset["transparent"] else spec["background_suffix"]
+    suffix = asset.get("suffix") or (
+        spec["sprite_suffix"] if asset["transparent"] else spec["background_suffix"]
+    )
     return f"{spec['style_prefix']}{asset['prompt']}{suffix}"
 
 
