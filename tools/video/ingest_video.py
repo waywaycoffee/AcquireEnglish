@@ -6,11 +6,13 @@
   2) 从计划 / URL 写入事实层 catalog 行（bilibili / youtube / openlist / oss）
   3) **skill-analyze**：软字幕 → classify → keep/review/drop 确认清单（先分析后补字幕）
   4) 挂上 EN/ZH 外挂字幕路径（本地文件可经 ECS 自动上传 OSS）— 须清单确认后再做
-  5) 同步 catalog 到 ECS
+  5) **backfill-subs** / **auto-pipeline**：确认 KEEP 后软字幕→DeepSeek→OSS→再判别（无二次确认）
+  6) 同步 catalog 到 ECS
 
 技能工作流顺序（对齐 PRD V1.3）：
   grill/teach goals → curate whitelist → softsub/transcribe → classify 事实层
-  → 人工确认清单 → attach-subs/--push-oss →（可选）book-to-skill word_clips
+  → 人工确认清单 → backfill-subs / attach-subs/--push-oss
+  → skill-analyze --reanalyze（字幕齐后校正 CEFR/栏目）
   VEA 不做美学选片。
 
 用法：
@@ -19,6 +21,8 @@
   python3 tools/video/ingest_video.py add --source bilibili --id BV1xxx \\
       --title '...' --topic travel --level A1 [--watch-url ...]
   python3 tools/video/ingest_video.py skill-analyze --prefer-short --limit 80 --write-catalog
+  python3 tools/video/ingest_video.py backfill-subs --ssh-host acquireenglish-ts
+  python3 tools/video/ingest_video.py auto-pipeline --ssh-host acquireenglish-ts
   python3 tools/video/ingest_video.py attach-subs --id loose-bili-BV1xxx \\
       --en path/en.srt [--zh path/zh.srt] [--push-oss]
   python3 tools/video/ingest_video.py sync-ecs
@@ -909,6 +913,87 @@ def build_parser() -> argparse.ArgumentParser:
         return subprocess.call(cmd)
 
     sk.set_defaults(func=_skill_analyze)
+
+    bf = sub.add_parser(
+        "backfill-subs",
+        help="确认 KEEP 后：DeepSeek 互译单侧字幕 → 写 catalog → OSS 上架",
+    )
+    bf.add_argument("--ssh-host", default="acquireenglish-ts")
+    bf.add_argument("--dry-run", action="store_true")
+    bf.add_argument("--skip-translate", action="store_true")
+    bf.add_argument("--skip-oss", action="store_true")
+    bf.add_argument("--force", action="store_true")
+    bf.add_argument("--limit", type=int, default=0)
+    bf.add_argument(
+        "--confirm",
+        default=str(WORK / "confirm_list.json"),
+        help="确认清单 JSON（bucket=KEEP）",
+    )
+
+    def _backfill_subs(ns: argparse.Namespace) -> int:
+        cmd = [
+            sys.executable,
+            str(REPO / "tools" / "video" / "backfill_confirmed_subs.py"),
+            "--ssh-host",
+            ns.ssh_host,
+            "--confirm",
+            ns.confirm,
+        ]
+        if ns.dry_run:
+            cmd.append("--dry-run")
+        if ns.skip_translate:
+            cmd.append("--skip-translate")
+        if ns.skip_oss:
+            cmd.append("--skip-oss")
+        if ns.force:
+            cmd.append("--force")
+        if ns.limit:
+            cmd.extend(["--limit", str(ns.limit)])
+        return subprocess.call(cmd)
+
+    bf.set_defaults(func=_backfill_subs)
+
+    apipe = sub.add_parser(
+        "auto-pipeline",
+        help="确认 KEEP 后全自动：软字幕→DeepSeek→OSS→skill 再判别（无二次确认）",
+    )
+    apipe.add_argument("--ssh-host", default="acquireenglish-ts")
+    apipe.add_argument("--dry-run", action="store_true")
+    apipe.add_argument("--skip-softsub", action="store_true")
+    apipe.add_argument("--skip-translate", action="store_true")
+    apipe.add_argument("--skip-oss", action="store_true")
+    apipe.add_argument("--skip-analyze", action="store_true")
+    apipe.add_argument("--force", action="store_true")
+    apipe.add_argument("--salvage-only", action="store_true")
+    apipe.add_argument(
+        "--confirm",
+        default=str(WORK / "confirm_list.json"),
+        help="确认清单 JSON（bucket=KEEP）",
+    )
+
+    def _auto_pipeline(ns: argparse.Namespace) -> int:
+        cmd = [
+            sys.executable,
+            str(REPO / "tools" / "video" / "auto_pipeline.py"),
+            "--ssh-host",
+            ns.ssh_host,
+            "--confirm",
+            ns.confirm,
+        ]
+        for flag, enabled in (
+            ("--dry-run", ns.dry_run),
+            ("--skip-softsub", ns.skip_softsub),
+            ("--skip-translate", ns.skip_translate),
+            ("--skip-oss", ns.skip_oss),
+            ("--skip-analyze", ns.skip_analyze),
+            ("--force", ns.force),
+            ("--salvage-only", ns.salvage_only),
+        ):
+            if enabled:
+                cmd.append(flag)
+        return subprocess.call(cmd)
+
+    apipe.set_defaults(func=_auto_pipeline)
     return ap
 
 

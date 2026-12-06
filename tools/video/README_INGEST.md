@@ -15,7 +15,7 @@ V1.3 口径：**视频在 B 站 / 网盘 / YouTube 播；OSS 只存外挂字幕�
 | C 门禁 | confidence&lt;0.7 → review；非英语 → drop | keep / review / drop |
 | D 写回 | `--write-catalog` | `video_classified_catalog.json` 事实层 |
 | E 确认 | 人工看 `tools/video/out/skill_confirm_list_*.md` | 拍板后再补字幕 |
-| F 补字幕 | `attach-subs --push-oss`（**须显式确认**；本步默认不做） | OSS `.en.srt`/`.zh.srt` |
+| F 补字幕+上架+再判别 | **`auto-pipeline`**（软字幕→DeepSeek→OSS→reanalyze）或拆步 `backfill-subs` | 全自动（已确认 KEEP 无二次确认） |
 
 ```bash
 # 技能分析（默认只用本地/已缓存软字幕；不上传 OSS、不译制）
@@ -25,12 +25,21 @@ python3 tools/video/run_skill_ingest.py --prefer-short --write-catalog
 
 # 确认清单路径
 open tools/video/out/skill_confirm_list_$(date +%F).md
+# 或最终可播：tools/video/.work/ingest/final_playable_list.md
 
-# 确认 keep 之后才补字幕（示例）
+# 确认 KEEP 之后一键全自动（无二次确认；密钥只在 ECS）
+python3 tools/video/ingest_video.py auto-pipeline --ssh-host acquireenglish-ts
+
+# 或只补字幕上架
+python3 tools/video/ingest_video.py backfill-subs --ssh-host acquireenglish-ts
+
+# 单条手工挂字幕（示例）
 python3 tools/video/ingest_video.py attach-subs --id loose-bili-… --en en.srt --zh zh.srt --push-oss
 ```
 
-VEA：**不做**镜头美学/主选片。缺英文字幕的行进 `review`，不阻塞可播源入库。
+**人工门禁**：仅对新候选做 keep/drop；已确认 KEEP 走 `auto-pipeline` 全自动。
+
+VEA：**不做**镜头美学/主选片。缺英文字幕的行进 `review`，不阻塞可播源入库。双侧都缺时先拉 B 站软字幕，再 DeepSeek；仍缺再 ASR。
 
 ## 常用命令
 
