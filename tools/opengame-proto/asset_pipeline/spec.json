@@ -1,0 +1,164 @@
+{
+  "project": "塔塔守卫森林（爱快英语联动收集塔防）",
+  "target_dir": "../forest-vite/public/assets",
+  "style_prefix": "Q版chibi手游立绘，治愈系魔法森林风格，圆润粗描边，平涂加柔和渐变阴影，薄荷绿与暖棕配色，可爱无害无暴力，原创角色不模仿任何现有IP。",
+  "sprite_suffix": "正面全身/正面视角，主体脚底或重心居中，主体占画布约八成，四周留白均匀，纯透明背景，无阴影底板，画面内不出现任何文字、字母、数字、水印、边框。",
+  "background_suffix": "竖屏构图为手机竖屏游戏底图，无人物、无UI、无按钮、无文字，四周留出可裁切余量。",
+  "negative": "文字，字母，单词，数字，水印，签名，logo，边框，血条，按钮，UI面板，多人，写实照片质感，3D渲染塑料感，过度饱和，血腥暴力",
+  "default_size": "2K",
+  "assets": [
+    {
+      "file": "wg-td-bg.png",
+      "category": "background",
+      "role": "塔防主战场底图",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "prompt": "俯瞰微透视的森林土路，从画面下方蜿蜒通向上方的发光树门，路两侧是层次分明的薄荷绿草地与圆润灌木，远处是柔光雾气与巨大古树，地面留出可供小怪行走的平整路面。"
+    },
+    {
+      "file": "wg-pachinko-bg.png",
+      "category": "background",
+      "role": "弹珠台背板",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "prompt": "竖版木质弹珠机台背板氛围，深墨绿背景，边缘有圆角木质框与藤蔓装饰，中央区域干净留空以便叠加弹珠与钉子，顶部有几缕从树叶间漏下的暖光。"
+    },
+    {
+      "file": "wg-hub-bg.png",
+      "category": "background",
+      "role": "图鉴/大厅入口插画",
+      "width": 1080,
+      "height": 1920,
+      "transparent": false,
+      "prompt": "森林入口处的柔和拱门场景，两侧树木自然合拢形成通道，地面铺着苔藓与浅色石板，中央留出大面积干净区域可叠加卡片列表，整体氛围安静治愈。"
+    },
+    {
+      "file": "wg-pet-sparkFrog.png",
+      "category": "pet",
+      "role": "火系焰蛙",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "火系萌宠小火蛙，圆滚身体，橙红色渐变皮肤，肚皮浅奶油色，头顶一簇小火苗，大眼睛表情精神，短小四肢站立。"
+    },
+    {
+      "file": "wg-pet-dewMush.png",
+      "category": "pet",
+      "role": "水系露菇",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "水系萌宠小蘑菇精灵，圆润菌盖呈半透明水蓝到青绿渐变，盖顶挂一颗水珠，身体短粗白色，两侧小叶状手，表情安静温和。"
+    },
+    {
+      "file": "wg-pet-leafCat.png",
+      "category": "pet",
+      "role": "草系叶猫",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "草系萌宠小猫，浅绿与米白相间毛发，耳朵是一片大叶子，尾巴是卷曲藤蔓，爪垫嫩绿，姿态轻盈好奇。"
+    },
+    {
+      "file": "wg-pet-pebbleBug.png",
+      "category": "pet",
+      "role": "岩系石虫",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "岩系萌宠小甲虫，背甲是圆润的灰色卵石叠层，缝隙透出苔藓绿，六条短粗小腿，头顶一对小石角，表情憨厚。"
+    },
+    {
+      "file": "wg-pet-voltPup.png",
+      "category": "pet",
+      "role": "电系电犬",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "电系萌宠小狗，明黄与乳白配色，耳朵尖带一点闪电形状的锯齿，尾巴末端有小小的电光弧，圆脸友善。"
+    },
+    {
+      "file": "wg-mob-slime.png",
+      "category": "mob",
+      "role": "普通绿叶头史莱姆",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "prompt": "最低级小怪，半透明青绿色果冻史莱姆，头顶顶着一片歪掉的小叶子，两只圆点眼，表情呆萌不吓人。"
+    },
+    {
+      "file": "wg-mob-slime-elite.png",
+      "category": "mob",
+      "role": "精英紫孢史莱姆",
+      "width": 256,
+      "height": 256,
+      "transparent": true,
+      "prompt": "精英小怪，紫色半透明果冻史莱姆，体内漂浮几颗发光孢子，头顶两三片深紫小菌伞，眼神比普通款锐利一点但仍然可爱。"
+    },
+    {
+      "file": "wg-mob-boss.png",
+      "category": "mob",
+      "role": "章节首领",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "章节首领级怪物，体型厚重的深青苔石巨人，肩背长满发光苔藓与小蘑菇，胸口嵌一颗暗紫色能量核心，表情沉闷不狰狞，站姿稳定。"
+    },
+    {
+      "file": "wg-ui-candy.png",
+      "category": "ui",
+      "role": "单词糖果",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "prompt": "单词糖果图标，一颗草莓牛奶味硬糖，糖果纸两端拧起，粉色与奶白螺旋纹，高光清亮，单图标居中。"
+    },
+    {
+      "file": "wg-ui-marble.png",
+      "category": "ui",
+      "role": "弹珠",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "prompt": "弹珠图标，一颗通透的玻璃弹珠，内部有薄荷绿与浅金色螺旋纹理，正面高光点明确，单图标居中。"
+    },
+    {
+      "file": "wg-ui-shard.png",
+      "category": "ui",
+      "role": "碎片",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "prompt": "碎片图标，一块多边形水晶碎片，淡青到浅紫渐变，边缘锐利有切面高光，单图标居中。"
+    },
+    {
+      "file": "wg-ui-shield.png",
+      "category": "ui",
+      "role": "护盾符",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "prompt": "护盾符图标，一枚圆角盾形符文石，浅蓝石材配金色镶边，中央刻一个抽象叶形纹样（非文字），单图标居中。"
+    },
+    {
+      "file": "wg-td-portal.png",
+      "category": "decoration",
+      "role": "词汇之门拱门",
+      "width": 512,
+      "height": 512,
+      "transparent": true,
+      "prompt": "森林尽头的拱门建筑，两株粗壮古树弯曲交合成门框，门内是发光的薄荷绿光幕，门上缠着藤蔓与小灯笼状花苞。"
+    },
+    {
+      "file": "wg-td-pedestal.png",
+      "category": "decoration",
+      "role": "圆台底座",
+      "width": 320,
+      "height": 200,
+      "transparent": true,
+      "prompt": "放置防御塔的石质圆台，扁圆柱体，浅灰石材带苔藓斑块，顶面平整干净可放角色，侧面有简单刻纹，正面微透视。"
+    }
+  ]
+}

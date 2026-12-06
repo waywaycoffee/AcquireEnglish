@@ -1,0 +1,28 @@
+---
+description: 塔塔守卫森林的游戏素材统一走 asset_pipeline，别手写生图脚本、别覆盖已认可素材
+globs: tools/opengame-proto/**
+alwaysApply: false
+---
+
+# 游戏素材契约
+
+素材清单唯一来源：`tools/opengame-proto/asset_pipeline/spec.json`。文件名、尺寸、透明底都以它为准，代码按文件名加载（缺文件回退旧图）。
+
+## 生成流程
+
+```bash
+cd tools/opengame-proto/asset_pipeline
+PY=~/程序/acquireEnglish/services/api/.venv/bin/python   # 已装 Pillow
+$PY gen.py --dry-run                 # 先看提示词
+$PY gen.py --only <文件> --workers 2 # 出到 generated/ staging
+$PY validate.py generated            # 必须是 17/17 或指定项全过
+$PY validate.py --promote generated  # 通过后复制到 public/assets
+```
+
+## 约束
+
+- 提示词只改 `spec.json`（`style_prefix` / `assets[].prompt`），不在脚本里硬编码。
+- 不直接往 `forest-vite/public/assets` 写生成结果，一律经 staging + validate。
+- UI（按钮、血条、答案块、星级、进度条）用代码画，不进 PNG 清单；只有这样换主题色时才不用重新出图。
+- 角色透明底依赖 `postprocess.remove_edge_background` 的贴边洪水填充；若模型出的是带阴影的灰底，先改提示词要“纯透明背景、无阴影”，不要加更激进的抠图。
+- 生图密钥只在 `services/api/.env` 的 `ARK_API_KEY`，不要写进前端或提交到仓库。
