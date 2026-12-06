@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T06:30:54.550941+00:00",
+  "generated_at": "2026-12-06T06:34:41.918091+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -44,8 +44,8 @@
     },
     "by_zh_status": {
       "missing": 16,
-      "pending": 102,
-      "ready": 158
+      "pending": 94,
+      "ready": 166
     },
     "by_derived_channel": {
       "follow": 56,
@@ -11917,13 +11917,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1KcT16REHk/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1KcT16REHk.jpg",
       "youtube_id": null,
@@ -12009,13 +12011,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV12QKNeNEXb/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV12QKNeNEXb.jpg",
       "youtube_id": null,
@@ -12055,13 +12059,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1ihgm6XEKC/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1ihgm6XEKC.jpg",
       "youtube_id": null,
@@ -12101,13 +12107,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV14fgh68Ede/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV14fgh68Ede/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV14fgh68Ede.jpg",
       "youtube_id": null,
@@ -12147,13 +12156,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1144y1U71f/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1144y1U71f.jpg",
       "youtube_id": null,
@@ -12239,13 +12250,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV1Pjb96AE2F/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1Pjb96AE2F.jpg",
       "youtube_id": null,
@@ -12285,13 +12298,15 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
+      "subtitle_langs": [
+        "zh"
+      ],
       "en_status": "pending",
-      "zh_status": "pending",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
       "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_zh_rel": "subtitles/bilibili/BV13t18zvEnY/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV13t18zvEnY.jpg",
       "youtube_id": null,
@@ -12394,52 +12409,6 @@
       "external_id": "BV1Sg8ezBEK7",
       "playback_kind": "resolve",
       "watch_url": "https://www.bilibili.com/video/BV1Sg8ezBEK7",
-      "in_reco50_catalog": false,
-      "catalog_ready": true,
-      "demo_only": false,
-      "legacy_column_hint": "interest_gaming",
-      "derived_channels": [
-        "interest",
-        "recommend"
-      ],
-      "notes": "English spoken gaming expand 2026-05-06"
-    },
-    {
-      "id": "loose-bilibili-gaming-BV1mLvpe9ET8",
-      "title": "Etho Let's Play Minecraft",
-      "author": "一緒にHa皮吶",
-      "skill_tag": "oral_scene",
-      "topic_tags": [
-        "gaming"
-      ],
-      "series_id": null,
-      "episode": null,
-      "package_id": null,
-      "level": "B1",
-      "ages": [
-        "junior",
-        "senior",
-        "college",
-        "adult"
-      ],
-      "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
-      "license_status": "cleared",
-      "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
-      "cover_url": null,
-      "cover_rel": "covers/bilibili/BV1mLvpe9ET8.jpg",
-      "youtube_id": null,
-      "duration_sec": null,
-      "size_bytes": null,
-      "source": "ingest_video",
-      "source_type": "bilibili",
-      "external_id": "BV1mLvpe9ET8",
-      "playback_kind": "resolve",
-      "watch_url": "https://www.bilibili.com/video/BV1mLvpe9ET8",
       "in_reco50_catalog": false,
       "catalog_ready": true,
       "demo_only": false,
@@ -12771,6 +12740,55 @@
         "recommend"
       ],
       "notes": "English spoken gaming expand 2026-05-06"
+    },
+    {
+      "id": "loose-bilibili-gaming-BV1veh36BEzo",
+      "title": "Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm",
+      "author": "hidream123",
+      "skill_tag": "oral_scene",
+      "topic_tags": [
+        "gaming"
+      ],
+      "series_id": null,
+      "episode": null,
+      "package_id": null,
+      "level": "B1",
+      "ages": [
+        "junior",
+        "senior",
+        "college",
+        "adult"
+      ],
+      "content_language": "en",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
+      "license_status": "cleared",
+      "video_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1veh36BEzo/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1veh36BEzo/zh.srt",
+      "cover_url": null,
+      "cover_rel": "covers/bilibili/BV1veh36BEzo.jpg",
+      "youtube_id": null,
+      "duration_sec": 6263.0,
+      "size_bytes": null,
+      "source": "ingest_video",
+      "source_type": "bilibili",
+      "external_id": "BV1veh36BEzo",
+      "playback_kind": "resolve",
+      "watch_url": "https://www.bilibili.com/video/BV1veh36BEzo",
+      "in_reco50_catalog": false,
+      "catalog_ready": true,
+      "demo_only": false,
+      "legacy_column_hint": "interest_gaming",
+      "derived_channels": [
+        "interest",
+        "recommend"
+      ],
+      "notes": "English spoken gaming expand; replace Etho 55P anthology"
     }
   ],
   "srt_only_packages": [
