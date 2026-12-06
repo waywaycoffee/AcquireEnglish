@@ -130,9 +130,13 @@ async def lifespan(_: FastAPI):
         target=phoneme_hints.lexicon.table, name="phoneme-warmup", daemon=True
     ).start()
     try:
+        from app.services.novel_writing import novel_writing_enabled
         from app.routers.shared_vocab_novels import resume_stale_shared_novels
 
-        await resume_stale_shared_novels(force=True)
+        # Server-side novel writing is off by default (static manuscripts are
+        # authored locally).  Never resume DeepSeek generators on API startup.
+        if novel_writing_enabled():
+            await resume_stale_shared_novels(force=True)
     except Exception:  # noqa: BLE001
         pass
     try:

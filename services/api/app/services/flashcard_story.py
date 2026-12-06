@@ -10,6 +10,7 @@ from hashlib import sha256
 import httpx
 
 from app.services.llm_env import resolve_deepseek
+from app.services.novel_writing import novel_writing_enabled
 
 _slots = asyncio.Semaphore(3)
 _PROMPT_VERSION = "word-flashcard-story-v1"
@@ -119,6 +120,10 @@ async def generate_story(words: list[dict]) -> dict:
     cleaned = _clean_words(words)
     if len(cleaned) < 3:
         raise StoryGenerationError("至少要 3 个词才能编故事")
+    # Server-side story writing is off by default; the flashcard route maps
+    # RuntimeError to HTTP 503 without ever calling DeepSeek.
+    if not novel_writing_enabled():
+        raise RuntimeError("NOVEL_WRITING_DISABLED")
     llm = resolve_deepseek()
     if not llm.get("key"):
         raise RuntimeError("LLM_NOT_CONFIGURED")

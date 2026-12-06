@@ -21,6 +21,8 @@ from app.services.serial_chapter_validator import (
 
 @pytest.fixture(autouse=True)
 def _tmp_db(tmp_path, monkeypatch):
+    # This module exercises the legacy server-side generator; opt in explicitly.
+    monkeypatch.setenv("AE_ENABLE_NOVEL_WRITING", "1")
     monkeypatch.setenv("MEDIA_CACHE_DIR", str(tmp_path / "media"))
     from app.config import settings
 

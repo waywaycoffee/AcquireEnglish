@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from app.deps import get_current_user
 from app.models import User
 from app.services.llm_env import resolve_deepseek
+from app.services.novel_writing import DISABLED_DETAIL, novel_writing_enabled
 
 router = APIRouter(prefix="/learning", tags=["learning"])
 _slots = asyncio.Semaphore(2)
@@ -137,6 +138,8 @@ async def story_from_words(
     sentences = _clean_sentences(body.sentences)
     if not words and not chunks and not sentences:
         raise HTTPException(422, "需要至少一个英文单词、语块或句子")
+    if not novel_writing_enabled():
+        raise HTTPException(503, DISABLED_DETAIL)
     llm = resolve_deepseek()
     if not llm.get("key"):
         raise HTTPException(503, "故事生成服务暂未开通")

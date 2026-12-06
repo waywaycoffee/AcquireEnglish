@@ -22,6 +22,7 @@ from app.models import User
 from app.services import serial_chapter_store as store
 from app.services.curriculum_vocab import get_index
 from app.services.llm_env import resolve_deepseek
+from app.services.novel_writing import DISABLED_DETAIL, novel_writing_enabled
 from app.services.serial_chapter_validator import validate_chapter
 from app.services.syllabus_books import load_book_json
 from app.services.vocab_sense_policy import (
@@ -388,6 +389,10 @@ async def generate_serial_chapter(
         if existing is not None:
             snap = store.get_or_create_snapshot(user_id=user.id, book_id=bid)
             return _public_chapter(existing, snap) | {"cached": True}
+
+    # No cached chapter to serve, and server-side writing is disabled.
+    if not novel_writing_enabled():
+        raise HTTPException(503, DISABLED_DETAIL)
 
     try:
         book = load_book_json(bid)

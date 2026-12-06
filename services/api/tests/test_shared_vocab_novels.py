@@ -361,6 +361,8 @@ def test_lemma_occurrences_span_chapters(tmp_path: Path, monkeypatch):
 
 
 def test_resume_stale_shared_novels_respects_ttl(monkeypatch):
+    # Exercises the legacy resume path; opt in explicitly (off by default).
+    monkeypatch.setenv("AE_ENABLE_NOVEL_WRITING", "1")
     calls = {"n": 0}
 
     def fake_list():
