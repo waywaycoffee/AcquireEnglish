@@ -29,6 +29,8 @@ TARGET_INTEREST_SUPPLY = 30
 
 # 推荐栏配比门槛：分层推荐（A1 新人必须有片）+ 系列接续（不能刷完就空）
 MIN_LOOSE_PER_LEVEL = {"A1": 15, "A2": 60, "B1": 3}
+# A0（零基础）自有素材目标，暂作待补项
+A0_SUPPLY_FLOOR = 30
 MIN_SERIES_FOR_HOOK = 5
 # 规划用码率：540p ≈ 2.0 MB/min，720p ≈ 3.6 MB/min
 MB_PER_MIN_540 = 2.0
@@ -124,7 +126,35 @@ def main() -> int:
         "floor": MIN_SERIES_FOR_HOOK,
         "status": "ok" if len(hook_series) >= MIN_SERIES_FOR_HOOK else "thin",
     }
+
+    # A0（零基础）目前无自有素材，作为待补项上报，不算硬失败。
+    rail_levels["A0"] = {
+        "count": loose_by_level.get("A0", 0),
+        "floor": A0_SUPPLY_FLOOR,
+        "status": "pending" if loose_by_level.get("A0", 0) < A0_SUPPLY_FLOOR else "ok",
+    }
+
+    # 片源唯一：同一段媒体不得在可播清单里出现两次（克隆散片受此约束）
+    media_counts = Counter(
+        str(x.get("video_rel") or x.get("external_id") or x.get("id") or "")
+        for x in ready
+    )
+    dup_media = {k: v for k, v in media_counts.items() if k and v > 1}
+
+    # 纯英文供给：推荐栏只能吃有英文字幕、无中文字幕的片源
+    pure_en = [
+        x
+        for x in ready
+        if (
+            bool(str(x.get("subtitle_en_rel") or "").strip())
+            or "en" in {str(t).lower() for t in (x.get("subtitle_langs") or [])}
+        )
+        and not bool(str(x.get("subtitle_zh_rel") or "").strip())
+        and str(x.get("zh_status") or "").lower() != "ready"
+    ]
     for lvl, info in rail_levels.items():
+        if info["status"] == "pending":
+            continue
         if info["status"] != "ok":
             violations.append(
                 f"推荐分层：{lvl} 散片 {info['count']} 条，低于门槛 {info['floor']}"
@@ -132,6 +162,10 @@ def main() -> int:
     if rail_series["status"] != "ok":
         violations.append(
             f"推荐系列：可接续系列 {len(hook_series)} 个，低于门槛 {MIN_SERIES_FOR_HOOK}"
+        )
+    if dup_media:
+        violations.append(
+            f"片源唯一：{len(dup_media)} 段媒体重复出现（例：{list(dup_media)[:3]}）"
         )
 
     report = {
@@ -162,7 +196,12 @@ def main() -> int:
             for t in topic_ids
         },
         "levels": dict(by_level),
-        "rail_balance": {"levels": rail_levels, "series": rail_series},
+        "rail_balance": {
+            "levels": rail_levels,
+            "series": rail_series,
+            "pure_english_ready": len(pure_en),
+            "duplicate_media": len(dup_media),
+        },
         "skills": dict(by_skill),
         "series": {k: v for k, v in by_series.items() if k},
         "packages": {k: v for k, v in by_package.items() if k},
@@ -189,6 +228,7 @@ def main() -> int:
         rb = report["rail_balance"]
         print("推荐配比（分层）:", {k: f"{v['count']}/{v['floor']} {v['status']}" for k, v in rb["levels"].items()})
         print("推荐配比（系列）:", f"{rb['series']['series_with_episodes']}/{rb['series']['floor']} {rb['series']['status']}")
+        print(f"纯英可播: {rb['pure_english_ready']} 条 | 重复媒体: {rb['duplicate_media']} 段")
         print("能力分布:", report["skills"])
         if report["series"]:
             print("系列:", report["series"])

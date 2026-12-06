@@ -30,6 +30,7 @@ int nearestReadingFreqBand(int rank) {
 
 String cefrForVocabEstimate(int? estimate) {
   final int e = estimate ?? 3000;
+  if (e < 500) return 'A0';
   if (e < 1000) return 'A1';
   if (e < 1500) return 'A2';
   if (e < 3000) return 'B1';

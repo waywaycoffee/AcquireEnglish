@@ -96,22 +96,45 @@ def _bilibili_seeds(plan: dict) -> dict[str, list[dict]]:
     return {t: list(m.values()) for t, m in by_topic.items()}
 
 
+def _owned_media(items: list[dict]) -> set[str]:
+    """已被追更新/学习（系列或课程包）占用的媒体——一个片源只能有一个归属。"""
+    out: set[str] = set()
+    for row in items:
+        if not (row.get("series_id") or row.get("package_id")):
+            continue
+        rel = str(row.get("video_rel") or "").strip()
+        if rel:
+            out.add(rel)
+    return out
+
+
 def _oss_pool(items: list[dict]) -> list[dict]:
+    owned = _owned_media(items)
     out: list[dict] = []
     for row in items:
         if row.get("demo_only"):
             continue
         if str(row.get("license_status") or "") != "cleared":
             continue
-        if not row.get("video_rel"):
+        rel = str(row.get("video_rel") or "").strip()
+        if not rel or rel in owned:
             continue
-        sid = row.get("series_id") or row.get("package_id")
-        if sid not in OSS_POOL_SERIES:
+        if row.get("series_id") or row.get("package_id"):
             continue
         out.append(row)
-    # Stable order by series then title.
-    out.sort(key=lambda x: (str(x.get("series_id") or ""), str(x.get("title") or "")))
+    # Stable order by topic then title.
+    out.sort(key=lambda x: (str(x.get("title") or "")))
     return out
+
+
+def _english_only(row: dict) -> bool:
+    """纯英文：有英语字幕，且无中文字幕轨道。推荐栏只收这种。"""
+    langs = {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
+    has_en = bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
+    has_zh = bool(str(row.get("subtitle_zh_rel") or "").strip()) or str(
+        row.get("zh_status") or ""
+    ).strip().lower() == "ready"
+    return has_en and not has_zh
 
 
 def _assign_topics(n: int) -> list[str]:
@@ -274,12 +297,17 @@ def main() -> int:
     by_topic_count: Counter[str] = Counter()
     cloned_src: set[str] = set()
 
-    # 1) B 站候选散片（每题材去重 BVID）
+    # 1) B 站候选散片（每题材去重 BVID；同一 BV 全清单只算一段媒体）
+    seen_bvid: set[str] = set()
     for topic in TOPICS:
         for i, col in enumerate(bili.get(topic) or [], start=1):
+            bvid = str(col.get("bvid") or "").strip()
+            if bvid in seen_bvid:
+                continue
             row = _make_bili_loose(col, topic, i)
             if row["id"] in seen_ids:
                 continue
+            seen_bvid.add(bvid)
             seen_ids.add(row["id"])
             seeded.append(row)
             by_topic_count[topic] += 1
@@ -318,6 +346,8 @@ def main() -> int:
         cloned_src.add(str(src.get("id") or ""))
 
     # 3) 等级补位：A1/B1 供给不足时按该等级源片克隆，让分层推荐真正生效
+    #    仍受两条硬约束：媒体不得已被系列/课程占用；必须纯英文。
+    owned = _owned_media(kept)
     for lvl, target in LEVEL_TARGETS.items():
         have = sum(1 for x in seeded if str(x.get("level") or "").upper() == lvl)
         if have >= target:
@@ -329,6 +359,8 @@ def main() -> int:
             and not x.get("demo_only")
             and str(x.get("license_status") or "") == "cleared"
             and str(x.get("video_rel") or "").strip()
+            and str(x.get("video_rel") or "").strip() not in owned
+            and _english_only(x)
             and str(x.get("id") or "") not in cloned_src
         ]
         rows.sort(

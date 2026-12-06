@@ -11,7 +11,7 @@ import json
 import logging
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from app.schemas import DailyFeedItemOut
 
@@ -143,8 +143,31 @@ _TOPIC_ORDER = (
     "daily_life",
 )
 
-# CEFR ordering used for i+1-ish rail balancing (A1 first).
-_LEVEL_ORDER = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
+# CEFR ordering used for i+1-ish rail balancing (A0 = 零基础 first).
+_LEVEL_ORDER = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
+
+
+def _english_only_row(row: dict[str, Any]) -> bool:
+    """纯英文：有英文字幕/转写，且没有中文轨道（不留中英混排）。"""
+    langs = {str(t).strip().lower() for t in (row.get("subtitle_langs") or [])}
+    has_en = bool(str(row.get("subtitle_en_rel") or "").strip()) or "en" in langs
+    has_zh = bool(str(row.get("subtitle_zh_rel") or "").strip()) or str(
+        row.get("zh_status") or ""
+    ).strip().lower() == "ready"
+    return has_en and not has_zh
+
+
+def _row_media_key(row: dict[str, Any]) -> str:
+    """片源身份：同一段媒体（不论被克隆几次）只算一个。"""
+    return (
+        str(row.get("video_rel") or "").strip()
+        or str(row.get("external_id") or "").strip()
+        or str(row.get("id") or "").strip()
+    )
+
+
+def _row_passes(row: dict[str, Any], *, english_only: bool) -> bool:
+    return not english_only or _english_only_row(row)
 
 
 def _level_rank(row_level: str, want: str) -> int:
@@ -174,7 +197,11 @@ def _prefer_level(items: list[DailyFeedItemOut], level: str | None) -> list[Dail
 
 
 def list_loose_feed_items(
-    *, topic: str | None = None, level: str | None = None
+    *,
+    topic: str | None = None,
+    level: str | None = None,
+    english_only: bool = False,
+    exclude_media: set[str] | None = None,
 ) -> list[DailyFeedItemOut]:
     catalog = _load_catalog()
     raw_items = catalog.get("items") if isinstance(catalog.get("items"), list) else []
@@ -182,8 +209,15 @@ def list_loose_feed_items(
     by_topic: dict[str, list[DailyFeedItemOut]] = {t: [] for t in _TOPIC_ORDER}
     other: list[DailyFeedItemOut] = []
     seen: set[str] = set()
+    seen_media: set[str] = set()
+    skip_media = {k for k in (exclude_media or set()) if k}
     for row in raw_items:
         if not isinstance(row, dict) or not _is_loose_ready(row):
+            continue
+        if not _row_passes(row, english_only=english_only):
+            continue
+        media = _row_media_key(row)
+        if media and (media in skip_media or media in seen_media):
             continue
         topics = [
             str(t).strip().lower()
@@ -196,6 +230,8 @@ def list_loose_feed_items(
         if item is None or item.id in seen:
             continue
         seen.add(item.id)
+        if media:
+            seen_media.add(media)
         primary = next((t for t in _TOPIC_ORDER if t in topics), None)
         if primary is None:
             other.append(item)
@@ -235,7 +271,11 @@ def _episode_no(row: dict[str, Any]) -> int:
 
 
 def list_series_hook_items(
-    *, level: str | None = None, per_series: int = 2
+    *,
+    level: str | None = None,
+    per_series: int = 1,
+    english_only: bool = False,
+    exclude_media: set[str] | None = None,
 ) -> list[DailyFeedItemOut]:
     """First [per_series] episodes of each cleared series, as 推荐「入口集」.
 
@@ -254,6 +294,8 @@ def list_series_hook_items(
             continue
         if not str(row.get("series_id") or "").strip():
             continue
+        if not _row_passes(row, english_only=english_only):
+            continue
         if str(row.get("source_type") or "oss").strip().lower() == "oss":
             if not str(row.get("video_rel") or "").strip():
                 continue
@@ -261,7 +303,9 @@ def list_series_hook_items(
             continue
         by_series.setdefault(str(row["series_id"]), []).append(row)
 
+    skip_media = {k for k in (exclude_media or set()) if k}
     out: list[DailyFeedItemOut] = []
+    seen_media: set[str] = set()
     for series_id in sorted(by_series):
         rows = by_series[series_id]
         rows.sort(
@@ -270,14 +314,34 @@ def list_series_hook_items(
                 str(r.get("id") or r.get("title") or ""),
             )
         )
-        for row in rows[: max(1, per_series)]:
+        for row in rows:
+            if len([1 for i in out if f"series:{series_id}" in i.tags]) >= max(
+                1, per_series
+            ):
+                break
+            media = _row_media_key(row)
+            if media and (media in skip_media or media in seen_media):
+                continue
             item = _row_to_feed(row)
             if item is None:
                 continue
+            if media:
+                seen_media.add(media)
             item.reason = "series_hook"
             item.tags = list(item.tags) + ["series_hook", f"series:{series_id}"]
             out.append(item)
     return _prefer_level(out, level)
+
+
+def _item_media_key(item: DailyFeedItemOut) -> str:
+    """Same 片源 identity for feed items (OSS rel path or bilibili BV id)."""
+    if item.source == "bilibili" and item.bvid:
+        return f"bili:{item.bvid}"
+    url = str(item.watchUrl or "")
+    if "oss-redirect" in url and "rel=" in url:
+        rel = url.split("rel=", 1)[1].split("&", 1)[0]
+        return unquote(rel)
+    return item.id or item.bvid or url
 
 
 def merge_loose_catalog_into_feed(
@@ -287,16 +351,34 @@ def merge_loose_catalog_into_feed(
     after_authorized: bool = True,
     level: str | None = None,
     include_series_hooks: bool = True,
+    english_only: bool = True,
 ) -> list[DailyFeedItemOut]:
     """Insert cleared 散片 after authorized Bob/Volka, before live B 站 hits.
 
-    [level] orders the pool by CEFR closeness (exact level first) so an A1
-    learner no longer gets an all-A2 rail.  [include_series_hooks] appends the
-    first episode(s) of each cleared series so the rail can hand the user into
-    a multi-episode run instead of ending on a single loose clip.
+    Rules enforced here (also documented in video_taxonomy.json):
+      * [level] orders the pool by CEFR closeness (A0 → exact level first).
+      * [english_only] keeps the rail 纯英文（有 en 轨道、无 zh 轨道）.
+      * 同一段媒体在一份 feed 里只出现一次：散片/入口集的媒体若已被上方
+        authorized / 追更新条目占用，直接跳过，不重复推。
+      * [include_series_hooks] appends the first episode(s) of each cleared
+        series so the rail can hand the user into a multi-episode run.
     """
-    loose = list_loose_feed_items(level=level)
-    hooks = list_series_hook_items(level=level) if include_series_hooks else []
+    seen_media: set[str] = set()
+    for item in items:
+        key = _item_media_key(item)
+        if key:
+            seen_media.add(key)
+
+    loose = list_loose_feed_items(
+        level=level, english_only=english_only, exclude_media=seen_media
+    )
+    hooks = (
+        list_series_hook_items(
+            level=level, english_only=english_only, exclude_media=seen_media
+        )
+        if include_series_hooks
+        else []
+    )
     if not loose and not hooks:
         return items[:limit] if limit is not None else items
 
@@ -317,31 +399,26 @@ def merge_loose_catalog_into_feed(
         else:
             rest.append(item)
 
-    loose_kept: list[DailyFeedItemOut] = []
-    for item in loose:
-        key = item.id or item.bvid
-        if key and key in seen:
-            continue
-        if item.bvid and item.bvid in seen:
-            continue
-        if key:
-            seen.add(key)
-        if item.bvid:
-            seen.add(item.bvid)
-        loose_kept.append(item)
+    def _keep(candidate: list[DailyFeedItemOut]) -> list[DailyFeedItemOut]:
+        kept: list[DailyFeedItemOut] = []
+        for item in candidate:
+            key = item.id or item.bvid
+            media = _item_media_key(item)
+            if (key and key in seen) or (item.bvid and item.bvid in seen):
+                continue
+            if media and media in seen_media:
+                continue
+            if key:
+                seen.add(key)
+            if item.bvid:
+                seen.add(item.bvid)
+            if media:
+                seen_media.add(media)
+            kept.append(item)
+        return kept
 
-    # Series hooks go after loose clips: a loose clip finishes quickly, a hook
-    # opens a run the 追更新 rail can continue.
-    hooks_kept: list[DailyFeedItemOut] = []
-    for item in hooks:
-        key = item.id or item.bvid
-        if (key and key in seen) or (item.bvid and item.bvid in seen):
-            continue
-        if key:
-            seen.add(key)
-        if item.bvid:
-            seen.add(item.bvid)
-        hooks_kept.append(item)
+    loose_kept = _keep(loose)
+    hooks_kept = _keep(hooks)
 
     if limit is None:
         merged = auth + loose_kept + hooks_kept + rest

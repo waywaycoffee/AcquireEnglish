@@ -2,6 +2,7 @@
 library;
 
 const List<String> kCefrLevels = <String>[
+  'A0',
   'A1',
   'A2',
   'B1',
@@ -64,7 +65,7 @@ String? parseCefrLevel(String? raw) {
   final String text = raw.trim();
   if (text.isEmpty) return null;
   final Match? m = RegExp(
-    r'\b(A1|A2|B1|B2|C1|C2)\b',
+    r'\b(A0|A1|A2|B1|B2|C1|C2)\b',
     caseSensitive: false,
   ).firstMatch(text);
   return m?.group(1)?.toUpperCase();
@@ -164,6 +165,8 @@ String difficultyFingerprint(Iterable<String> episodeKeys) {
 /// Dual-dimension label: CEFR + 入门/中考/高考/雅思 band for K12 + adult.
 String examBandFromCefr(String cefr) {
   switch (cefr.toUpperCase()) {
+    case 'A0':
+      return '零基础';
     case 'A1':
     case 'A2':
       return '入门';
