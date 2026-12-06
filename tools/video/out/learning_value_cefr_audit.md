@@ -1,8 +1,8 @@
 # Learning value + CEFR audit (interest-loose)
 
-- Rows: **175** · transcript-backed: **104** · high-conf CEFR: **86** · uncertain: **71**
-- Actions: KEEP=115 REPLACE=28 DROP=32
-- Level changes written by skill: **11**
+- Rows: **148** · transcript-backed: **137** · high-conf CEFR: **118** · uncertain: **30**
+- Softsub both: **137** · missing EN: **11**
+- Actions: KEEP=148 (follow-up softsub/CEFR only; DROP/REPLACE not redone)
 
 ## Pipeline (yesterday → now)
 
@@ -125,3 +125,12 @@
 - Topics `{'film': 20, 'gaming': 28, 'campus': 20, 'workplace': 20, 'tech': 20, 'daily_life': 20, 'travel': 20}` · gaps `{'travel': 0, 'film': 0, 'gaming': 0, 'campus': 0, 'workplace': 0, 'tech': 0, 'daily_life': 0}`
 - Softsub `{'both': 115, 'missing': 33}`
 - Transcript-backed **115** · high-conf CEFR **100** · uncertain/no-EN **48**
+
+
+## Softsub follow-up (2026-12-06)
+
+- Softsub both: **116** → **137** (zh-only/missing EN: **32** → **11**)
+- Transcript-backed: **115** → **137** · high-conf CEFR: **100** → **118**
+- Uncertain / no-EN: **48** → **30**
+- DeepSeek zh2en ok: 21 · softsub fetch ZH-only: 6 · still both-missing: 11
+- skill-analyze --reanalyze: analyzed 137 · level_changes 19 · {'review': 19, 'keep': 118}

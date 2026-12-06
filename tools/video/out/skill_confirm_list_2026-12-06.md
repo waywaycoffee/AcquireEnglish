@@ -2,13 +2,13 @@
 
 > 顺序：分析 → **确认本清单** → 再补字幕。本文件不含 OSS 上传。
 
-- analyzed: **166**
-- transcript-backed: **166**（其余因缺英文字幕进 review）
-- keep: **134**
-- review: **29**
-- drop: **3**
-- level changes: **46**
-- skill/tag changes: **48**
+- analyzed: **137**
+- transcript-backed: **137**（其余因缺英文字幕进 review）
+- keep: **118**
+- review: **19**
+- drop: **0**
+- level changes: **19**
+- skill/tag changes: **40**
 
 ## 请确认
 
@@ -17,48 +17,78 @@
 3. **DROP**：非英语证据充分，建议移出兴趣散片。
 4. 回复「确认 keep / 调整…」后，再跑 `attach-subs --push-oss`（本轮不做）。
 
-## KEEP (134)
+## KEEP (118)
 
+- `BV1RzkhzKEyy` · C1/oral_scene · [tech,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-tech-BV1RzkhzKEyy` · 英语里的ough，读法为什么差这么多？【长脑子英文】
 - `BV1AdWu6FEpz` · C1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-campus-BV1AdWu6FEpz` · SSS Alphabet Song
 - `BV1dzJC6PE15` · C1/shadowing · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-gaming-BV1dzJC6PE15` · 看油管《我的世界minecraft》慢速解说视频学英语啦！Learn English with Minecraft Ha
 - `BV1S34y147kS` · A1/oral_scene · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A1
   - id: `loose-bili-daily_life-BV1S34y147kS` · Daily English · everyday routine vlog · 日常生活·A1·小学·入门合集｜The 
+- `BV1Dk1SzdEDq` · A1/oral_scene · [film] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-film-BV1Dk1SzdEDq` · BBC《Real Easy English（超简单地道英语）合集》｜英语磨耳朵听力练习
+- `BV1U4411n7Va` · C1/listening_explain · [daily_life,travel,news] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-daily_life-BV1U4411n7Va` · 英语口语练习 14个月口语情况 自我记录 自我激励 要坚持
+- `BV1jBkYzyEbj` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=0.988 level=C1
+  - id: `loose-bilibili-workplace-BV1jBkYzyEbj` · 职场英语38｜会议结束前多说一句话，行动项就不会烂尾
+- `BV1ff4y127PP` · C1/listening_explain · [film,campus,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-tech-BV1ff4y127PP` · [英字] TED Ed | 20200605 珍妮·古道尔朗读温馨小故事
 - `BV1Q44G64ELN` · C1/listening_explain · [daily_life,travel,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bili-daily_life-BV1Q44G64ELN` · Daily English · everyday routine vlog · 日常生活·零基础·小学·精听合集｜SSS
+- `BV1nJ411M7Um` · C1/listening_explain · [travel,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-travel-BV1nJ411M7Um` · 杨亮讲单词 E206：“旅游”单词大区分：travel, trip, tour, journey你能分得清吗？
 - `BV1EJyjz6EXe` · C1/listening_explain · [gaming,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-gaming-BV1EJyjz6EXe` · Learn English with Minecraft #16 - CHERRY GROVE!!
 - `BV1nL4y1T7pb` · C1/listening_explain · [workplace,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-workplace-BV1nL4y1T7pb` · 剑桥商务英语（BEC）高级课程（68课全）
 - `BV1xcAazXEAu` · C1/shadowing · [film,tech,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-film-BV1xcAazXEAu` · 跟温柔小姐姐练习影子跟读|Shadow Me_ _ Episode 4 _ English with Ferrol(72
+- `BV1DxtA6cEKZ` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-film-BV1DxtA6cEKZ` · Goals &amp; Dreams for the Future | English Conversation Pod
+- `BV1Wb1Wz6EZA` · A2/shadowing · [daily_life,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bili-daily_life-BV1Wb1Wz6EZA` · Daily English · everyday routine vlog · 日常生活·零基础·小学·挑战合集｜挖掘机
 - `BV1xZxzzTEuD` · A1/shadowing · [tech,film,workplace] · conf=0.90 · confidence=0.9 latin=0.914 level=A1
   - id: `loose-bili-tech-BV1xZxzzTEuD` · Tech review English · science news gadget · 科技·A1·小学·精听合集｜Sc
 - `BV1zt4y1z72D` · A2/shadowing · [tech,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
   - id: `loose-bili-tech-BV1zt4y1z72D` · Tech review English · science news gadget · 科技·A2·初中·入门合集｜TE
 - `BV1FA1Nz1EJG` · A2/shadowing · [campus,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
   - id: `loose-bilibili-campus-BV1FA1Nz1EJG` · David&#x27;s Greek Alphabet Song
+- `BV1c3411Y7W4` · A2/shadowing · [campus,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-campus-BV1c3411Y7W4` · MUET (Malaysian University English Test) |马来西亚大学的英语能力证明考试--S
 - `BV1Gf4y1y7wc` · C1/listening_explain · [campus,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bili-tech-BV1Gf4y1y7wc` · Tech review English · science news gadget · 科技·B1·初中·入门合集｜TE
+- `BV19MVJ61EKG` · A1/oral_scene · [film] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-film-BV19MVJ61EKG` · Easy English Conversations - BBC Learning English
 - `BV1D7gZ6GErM` · A1/oral_scene · [tech] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-tech-BV1D7gZ6GErM` · TED-Ed 精选百集
 - `BV158411B7QE` · A1/shadowing · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-gaming-BV158411B7QE` · Gaming English · AAA/Genshin · 玩游戏学英语|原神英语第一期，风的序幕
+- `BV1KL411p7WX` · A2/shadowing · [travel] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-travel-BV1KL411p7WX` · Business Trip 商务旅行
 - `BV1154y1j7Nk` · B1/listening_explain · [tech,travel] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
   - id: `loose-bilibili-tech-BV1154y1j7Nk` · 【Ted-ED双语】How does ultrasound work?
 - `BV1ixAfzJE5J` · C1/listening_explain · [travel,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-workplace-BV1ixAfzJE5J` · 工作英语| 办公室英语 | Work English | Office English
 - `BV1KQTK67Ev6` · A1/listening_explain · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-gaming-BV1KQTK67Ev6` · Gaming English · AAA/Genshin · 【跟原神学英语】超越pv-「骤雪】
+- `BV1MY411V7uB` · B2/listening_explain · [tech,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
+  - id: `loose-bilibili-tech-BV1MY411V7uB` · TED科普：听力的科学
+- `BV1pB4y147wb` · A1/shadowing · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A1
+  - id: `loose-bilibili-daily_life-BV1pB4y147wb` · 日常情景英语口语---每天”吃饭“时候就能说的惯用英语口语。
 - `BV1yP4y1D7wM` · C1/shadowing · [travel,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-tech-BV1yP4y1D7wM` · 【TED-ED】【人工智能如何改变全世界？】【中英双语自翻译熟肉】【2022-12-07】
+- `BV18N411e7va` · C1/shadowing · [film,campus,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-film-BV18N411e7va` · English for Everyday Activities 朗文生活英语 读 复述 听 陈述
 - `BV1TUTK6JEss` · B1/shadowing · [gaming,news] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
   - id: `loose-bilibili-gaming-BV1TUTK6JEss` · Gaming English · AAA/Genshin · 【跟原神学英语-洛恩】角色pv、角色预告-双语字幕
 - `BV1354y117fp` · C1/oral_scene · [workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-workplace-BV1354y117fp` · Azrael 职场商务英语之 商务用餐  business dinner ！
 - `BV16H4y1V7W5` · C1/oral_scene · [workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-workplace-BV16H4y1V7W5` · 全网首发 | 剑桥商务英语精讲课01
+- `BV1a4CKzcESK` · C1/shadowing · [workplace,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-workplace-BV1a4CKzcESK` · 🔥《职场商务英语6000句》第12组｜共300组｜每日更新｜对话跟读练习
 - `BV1q3vCBqESK` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-film-BV1q3vCBqESK` · 美剧精讲系列课程｜老友记第一季｜高频口语 × 真实语境
 - `BV1Dk4y137oK` · B1/listening_explain · [tech] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
@@ -67,20 +97,24 @@
   - id: `loose-bilibili-workplace-BV1CoHQ6rEMC` · 【全137集】BEC剑桥商务英语 初级篇（学生用书+老师用书+真题+解析+音频）
 - `BV1bS4y1w7J2` · A1/shadowing · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A1
   - id: `loose-bili-daily_life-BV1bS4y1w7J2` · Daily English · everyday routine vlog · 日常生活·A2·初中·入门合集｜Coll
+- `BV1Gb5KzZEoc` · A2/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=0.997 level=A2
+  - id: `loose-bilibili-campus-BV1Gb5KzZEoc` · 全322节【听力&amp;口语金素材】外教课 Steve Harvey 史蒂夫·哈维 纯正英文表达（独家中英字幕）
 - `BV12L4y1B7D2` · A1/listening_explain · [campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-campus-BV12L4y1B7D2` · Sounds American 美式音标教程（双语字幕）
 - `BV1fV4y1p7Ex` · A1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-campus-BV1fV4y1p7Ex` · 一个视频掌握48个地道音标·对着镜子大声练
 - `BV1ojT16CEii` · C1/listening_explain · [film,news] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-film-BV1ojT16CEii` · 老友记 英语全英文纯英文字幕版 超清
+- `BV1Zhkhz6Ejt` · C1/listening_explain · [travel,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-travel-BV1Zhkhz6Ejt` · travel 单词速记
 - `BV1Fc411K7VC` · A2/oral_scene · [travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
   - id: `loose-bilibili-travel-BV1Fc411K7VC` · At the Hotel Conversation - Making Complaint | English Speak
 - `BV1DR4y1L7gH` · A1/listening_explain · [film,workplace,tech] · conf=0.90 · confidence=0.9 latin=0.99 level=A1
   - id: `loose-bilibili-workplace-BV1DR4y1L7gH` · 商务英语：会展 Business English_Exhibitions
 - `BV1c94y1t7Ks` · B1/listening_explain · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
   - id: `loose-bilibili-gaming-BV1c94y1t7Ks` · Gaming English · AAA/Genshin · 《博德之门3》施法时在喊什么？法术吟唱大解析 英语语言学解
-- `BV1fJk4zaEuB` · C1/oral_scene · [gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1fJk4zaEuB` · Gaming English · AAA/Genshin · GTAV｜《难兄难弟》剧情双语
+- `BV13xuG6jE7V` · B1/listening_explain · [campus,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-campus-BV13xuG6jE7V` · 【英语播客·初中级】沉浸式分级训练，这样练英语听力进步最快｜快速习惯美国人正常语速
 - `BV12QKNeNEXb` · C1/listening_explain · [gaming,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-gaming-BV12QKNeNEXb` · Minecraft我的世界教育版：孩子在游戏中顺带学英语
 - `BV1CS4y1v7sQ` · B2/oral_scene · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=B2
@@ -91,18 +125,34 @@
   - id: `loose-bilibili-travel-BV1h8411V7Qy` · 角色扮演英語會話 _ 酒店訂房英文 _ Make a Hotel Reservation _ Book a Room _
 - `BV1ihgm6XEKC` · B2/listening_explain · [gaming,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
   - id: `loose-bilibili-gaming-BV1ihgm6XEKC` · MC英语|初级慢|Kenzo|Minecraft Hardcore #10 - Happy Ghast
+- `BV1e9v8BhELV` · C1/listening_explain · [workplace,tech,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-workplace-BV1e9v8BhELV` · 🇬🇧 English File 第四版 Upper-Intermediate 视频
 - `BV1H54y1D7Yi` · C1/listening_explain · [travel,gaming,news] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bili-travel-BV1H54y1D7Yi` · Travel English · airport hotel sightseeing · 旅行·A1·小学·入门合集｜B
+- `BV1PR1iz3E9f` · C1/listening_explain · [travel,film,campus] · conf=0.90 · confidence=0.9 latin=0.989 level=C1
+  - id: `loose-bilibili-daily_life-BV1PR1iz3E9f` · Ep54 沉浸式生活英语｜医院看病的全过程（纯享版）
+- `BV1gFoFYAEej` · C1/shadowing · [campus,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-campus-BV1gFoFYAEej` · 全500+节【原汁原味美式英语】One Minute English 一分钟英语系列 外教英语课堂
+- `BV13b4y1371Q` · C1/shadowing · [film,travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-film-BV13b4y1371Q` · 【我宣布这是雅思的神】（Sunshine English系列）全新搞笑英语情景对话 | 油管上千万播放，刷完口语听力无敌
 - `BV1zt4y1Z75v` · C1/listening_explain · [tech,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-tech-BV1zt4y1Z75v` · 【TED-Ed】演奏乐器是如何让大脑获益的？|How playing an instrument benefits yo
 - `BV1J5Wj63Esq` · B2/listening_explain · [daily_life,news] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
   - id: `loose-bili-daily_life-BV1J5Wj63Esq` · Daily English · everyday routine vlog · 日常生活·A2·初中·话题合集｜BBC 
 - `BV1Pjb96AE2F` · A2/shadowing · [gaming,film] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
   - id: `loose-bilibili-gaming-BV1Pjb96AE2F` · MC英语|初级慢|Kenzo|Minecraft Hardcore #15 - Diamond Armor
+- `BV1HM411M7QH` · A2/listening_explain · [tech,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-tech-BV1HM411M7QH` · TED双语字幕 | 光荣与梦想：特奥会让我做了真正自己
 - `BV18JkXBBELV` · C1/listening_explain · [gaming,film,campus] · conf=0.90 · confidence=0.9 latin=0.984 level=C1
   - id: `loose-bilibili-gaming-BV18JkXBBELV` · 【双语字幕】Learn English with Minecraft Hardcore（中英字幕，地道慢速英语）
+- `BV1WD1ezKEXR` · A2/shadowing · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A2
+  - id: `loose-bilibili-daily_life-BV1WD1ezKEXR` · Speak English Confidently! 100 Daily Phrases for 20 Real-Lif
+- `BV1i44y1h76C` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-tech-BV1i44y1h76C` · let&#x27;s learn Figures Of Speech _ English _ Grade-5 _ Tut
 - `BV1phynYEEBx` · A1/listening_explain · [film,campus] · conf=0.90 · confidence=0.9 latin=0.859 level=A1
   - id: `loose-bili-film-BV1phynYEEBx` · Movie clip English · film drama series · 影视·零基础·小学·入门合集｜老友记影
+- `BV1p3txezEnP` · A2/listening_explain · [campus,film,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-campus-BV1p3txezEnP` · 【YouTube最好的英语播客】中阶版 | 适合每天磨耳朵，绝佳的英语听力素材
 - `BV1KW6SBHEUj` · B2/listening_explain · [daily_life,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
   - id: `loose-bili-daily_life-BV1KW6SBHEUj` · Daily English · everyday routine vlog · 日常生活·B1·初中·跟读合集｜Easy
 - `BV13t18zvEnY` · C1/oral_scene · [gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
@@ -121,10 +171,16 @@
   - id: `loose-bilibili-gaming-BV1Eg411B7k5` · Gaming English · AAA/Genshin · [玩原神学英语1] 甘雨普通攻击
 - `BV1qq4y177X7` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bili-campus-BV1qq4y177X7` · Campus life English · university student life · 校园·C1·大学·挑战合
+- `BV1po4y1J7Kq` · C1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-travel-BV1po4y1J7Kq` · 实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Di
 - `BV1htARzYE82` · A1/shadowing · [travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-travel-BV1htARzYE82` · Let&#x27;s Learn English at the Airport! ✈️👨‍✈️🛩️
+- `BV15V411w79f` · C1/listening_explain · [film,campus,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-tech-BV15V411w79f` · TED每日精讲：逆袭，从假装强大开始
 - `BV1gm411r7yz` · C1/listening_explain · [film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-campus-BV1gm411r7yz` · 【Pronunciation with Emma】英语发音语调讲解
+- `BV124411W7jL` · C1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-travel-BV124411W7jL` · 主题英语口语：Asking for Directions in English  - Are you Afraid--英
 - `BV1Qz4y1Q7oN` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-film-BV1Qz4y1Q7oN` · Friends Song
 - `BV19Ut2zVEYR` · C1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
@@ -137,72 +193,12 @@
   - id: `loose-bilibili-gaming-BV1db1VzfEuz` · Intermediate English - Minecraft #1
 - `BV1mN4y1B7qY` · A1/listening_explain · [gaming,news,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
   - id: `loose-bilibili-gaming-BV1mN4y1B7qY` · Gaming English · AAA/Genshin · 01 序章【赛博朋克2077】英语英字 | 沉浸式学习英语
-- `BV1NM411g7kc` · A1/oral_scene · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1NM411g7kc` · Gaming English · Resident Evil 4 · 【4K学习版】Leo《生化危机4 重制版》玩游戏学
+- `BV13pGb6PETh` · B1/listening_explain · [film,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-workplace-BV13pGb6PETh` · 英语求职面试实战模拟】💼 B1-B2真实对话+影子跟读，带你攻克面试难关（附逐字稿）（邪修英语-磨耳朵-助眠）
 - `BV1SjG16GEyV` · B1/listening_explain · [film,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
   - id: `loose-bilibili-film-BV1SjG16GEyV` · 【Chill English】谈论过度思考 | 深度英语对话与影子跟读练习 | B1–C1
 - `BV1Cq4y1Y7Cw` · B2/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=0.993 level=B2
   - id: `loose-bilibili-workplace-BV1Cq4y1Y7Cw` · Oxford Business English - English for Telephoning Audio
-- `BV15N411d7UT` · A1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bili-campus-BV15N411d7UT` · Campus life English · university student life · 校园·A1·初中·跟读合
-- `BV1Dh4y1D7BR` · A1/listening_explain · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1Dh4y1D7BR` · Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语
-- `BV1DMnS6kEVP` · C1/listening_explain · [gaming,travel,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1DMnS6kEVP` · Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字
-- `BV195k8zYERK` · B2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=0.997 level=B2
-  - id: `loose-bilibili-gaming-BV195k8zYERK` · Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻
-- `BV1Aw4m1k7qU` · A1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=0.999 level=A1
-  - id: `loose-bili-campus-BV1Aw4m1k7qU` · Campus life English · university student life · 校园·A2·小学·入门合
-- `BV14KY2zrE9d` · A2/oral_scene · [daily_life,travel,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-daily_life-BV14KY2zrE9d` · 🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文
-- `BV1K741117o7` · C1/shadowing · [campus,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-campus-BV1K741117o7` · Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育
-- `BV1rY4y1372B` · A1/listening_explain · [gaming,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1rY4y1372B` · Gaming English · AAA/Genshin · 4K 21:9 收藏级 | 荒野大镖客2 但是双语电影版 
-- `BV11J8X6NEag` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-gaming-BV11J8X6NEag` · Live #9|MC英语|Kenzo|Minecraft Hardcore|EXPLORING the Nether F
-- `BV1ui4y1x7CT` · A2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bili-campus-BV1ui4y1x7CT` · Campus life English · university student life · 校园·B1·高中·话题合
-- `BV1ynbv62EXb` · A1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1ynbv62EXb` · Live #1|MC英语|Kenzo|Minecraft Hardcore
-- `BV1iU1AzKEHu` · C1/listening_explain · [gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1iU1AzKEHu` · 【双语/AI翻译/Oliver】 This is going to be good | 荒野大镖客2：救赎1
-- `BV18z4y1L7bC` · A1/oral_scene · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV18z4y1L7bC` · Gaming English · Resident Evil 4 · 【4K60帧】《生化危机4重制版》DLC逆命殊途 
-- `BV1BX4y1R7E1` · B2/shadowing · [gaming,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
-  - id: `loose-bilibili-gaming-BV1BX4y1R7E1` · Gaming English · Resident Evil 4 · 《生化危机4 重制版》剧情动画完整合辑 - 英配中
-- `BV19A1hz6EY4` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-gaming-BV19A1hz6EY4` · Intermediate English Listening - Minecraft LIVE (Part 22)
-- `BV1BjpweJEHc` · A2/shadowing · [tech] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-tech-BV1BjpweJEHc` · 【连读】【英语跟读】Connected Speech|Reductions|fast English speech
-- `BV12a1zzXEhr` · C1/listening_explain · [gaming,travel,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV12a1zzXEhr` · 【双语/AI翻译/Oliver】 This is unreal | 荒野大镖客2：救赎2
-- `BV1veh36BEzo` · A1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1veh36BEzo` · Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm
-- `BV1ms411a7LH` · A2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-tech-BV1ms411a7LH` · 【TED-ed】学外语的好处【6小时字幕组】
-- `BV15R4y1a7VV` · C1/listening_explain · [campus,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-daily_life-BV15R4y1a7VV` · 【Lucy Max】 Basic English Conversation Practice for Kids（80 L
-- `BV1B4kYBwE24` · A2/shadowing · [film,gaming,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-gaming-BV1B4kYBwE24` · Gaming English · AAA/Genshin · 【玩游戏学英语】荒野大镖客2
-- `BV1VL411R7RZ` · C1/listening_explain · [gaming,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1VL411R7RZ` · Gaming English · Resident Evil 4 · 【完结】《生化危机4重制版》4K无解说观影向流程（
-- `BV1mM4y1B7PC` · A1/shadowing · [gaming,workplace,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1mM4y1B7PC` · Gaming English · Resident Evil 4 · 【4K英文】生化危机4：重制版 全流程实况
-- `BV12J411y758` · C1/oral_scene · [workplace,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-daily_life-BV12J411y758` · 听力干货200集全 轻松学英语 Effortless English
-- `BV1ZqCTzGESi` · C1/listening_explain · [gaming,workplace,tech] · conf=0.90 · confidence=0.9 latin=0.995 level=C1
-  - id: `loose-bilibili-gaming-BV1ZqCTzGESi` · Gaming English · AAA/Genshin · 【跟原神学英语】7.3版本PV：「她所眷爱的世界」- 双语
-- `BV1HhCTz7Eu7` · C1/listening_explain · [gaming,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1HhCTz7Eu7` · Gaming English · AAA/Genshin · 【跟原神学英语-米提亚】角色pv、角色预告-双语字幕
-- `BV1WD1ezKEXR` · A2/shadowing · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=A2
-  - id: `loose-bilibili-daily_life-BV1WD1ezKEXR` · Speak English Confidently! 100 Daily Phrases for 20 Real-Lif
-- `BV1i44y1h76C` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-tech-BV1i44y1h76C` · let&#x27;s learn Figures Of Speech _ English _ Grade-5 _ Tut
-- `BV11Gk6zyENB` · C1/listening_explain · [gaming,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV11Gk6zyENB` · Learn English with Minecraft Hardcore #14 - Enchanting Weapo
-- `BV1LB4y1A7do` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1LB4y1A7do` · Gaming English · AAA/Genshin · 【跟原神学英语-钟离篇】素材：角色pv，拾取杂谈中英字幕，
 - `BV1gy421v79Q` · B1/shadowing · [tech,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
   - id: `loose-bilibili-tech-BV1gy421v79Q` · English Conversation 哑巴留学生不可错过的口语教材
 - `BV16fLv6CEdJ` · A2/shadowing · [travel,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
@@ -213,83 +209,57 @@
   - id: `loose-bilibili-daily_life-BV1QPZYYaEBZ` · 【最新版】English Conversation ——Native Speaker口语宝藏书
 - `BV1rv41137NM` · C1/listening_explain · [travel,workplace,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-tech-BV1rv41137NM` · Collins Easy Learning English Conversation逐句学  Unit 1柯林斯轻松学英
-- `BV1EiEj6tEQa` · C1/listening_explain · [gaming,travel,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1EiEj6tEQa` · Learn English with Minecraft Hardcore #19 - Desert / Nether
-- `BV1WNgVzXEsA` · A1/listening_explain · [film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1WNgVzXEsA` · 《我的世界》英语课 #14：修建铁轨（地道慢速英语）
-- `BV1Zx8EzGE4W` · C1/oral_scene · [gaming,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1Zx8EzGE4W` · 《我的世界》英语课 #26：下界生存（中英字幕，地道慢速英语）
-- `BV1Q4411j7Qk` · A1/shadowing · [gaming,travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1Q4411j7Qk` · Gaming English · AAA/Genshin · 【中英双字】《战神》纪录片「God of War: Rai
-- `BV1bZ1YzrEv3` · C1/listening_explain · [gaming,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-gaming-BV1bZ1YzrEv3` · Intermediate English Listening - Minecraft LIVE (Part 18)
-- `BV1RsksznE5u` · C1/oral_scene · [daily_life,film,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-daily_life-BV1RsksznE5u` · 1500 Daily English Sentences _ Listen, Repeat _ Speak Englis
-- `BV1VxR5BPEPy` · B1/listening_explain · [travel,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-workplace-BV1VxR5BPEPy` · Easy English Podcast 【新手英语播客】
-- `BV1YJ411J7Rj` · C1/listening_explain · [travel,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-tech-BV1YJ411J7Rj` · 轻松英语|街头采访英语口语&amp;文化教程(38集全，easy english，雅思托福考研)
-- `BV1TN3M6AEzE` · B2/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
-  - id: `loose-bilibili-workplace-BV1TN3M6AEzE` · 【合集一】All Ears English | 外教交互性讨论口语 | 双语字幕
-- `BV1RM411y7AA` · C1/listening_explain · [daily_life,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-daily_life-BV1RM411y7AA` · Basic English Conversation Practice for Kids  Conversation P
-- `BV1KZ1MzvEfR` · B2/oral_scene · [daily_life] · conf=0.80 · confidence=0.8 latin=1.0 level=B2
-  - id: `loose-bilibili-daily_life-BV1KZ1MzvEfR` · Real Easy English
-- `BV1hs411g7ZV` · A2/listening_explain · [tech,travel,news] · conf=0.90 · confidence=0.9 latin=0.999 level=A2
-  - id: `loose-bilibili-tech-BV1hs411g7ZV` · 慢速英语听说训练学习视频Slow Easy English（英文课程篇）听不懂算我输
-- `BV17q421c7Jz` · B2/oral_scene · [travel,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
-  - id: `loose-bilibili-travel-BV17q421c7Jz` · 【A1英语】（52集全）英语听力不再难，A1级别实战练习！丨英语听力练习丨A1 English Listening Pr
-- `BV11LkkznEEg` · C1/listening_explain · [travel,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-film-BV11LkkznEEg` · BBC六分钟英语-初级版 Real Easy English 2025+2026合集持续更新中
-- `BV11SiGBPEEE` · C1/listening_explain · [film,gaming,workplace] · conf=0.90 · confidence=0.9 latin=0.999 level=C1
-  - id: `loose-bilibili-film-BV11SiGBPEEE` · Let&#x27;s Talk in English 2026年1月
-- `BV1Se4y1Y7r5` · A1/shadowing · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-gaming-BV1Se4y1Y7r5` · Gaming English · AAA/Genshin · 4K HDR《最后生还者 第一部》电影剪辑版丨全剧情 游戏
-- `BV1nycte6ETD` · C1/shadowing · [tech,gaming,news] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-tech-BV1nycte6ETD` · 专为英语小白准备的英语播客-Special English Podcast 慢速英语CGTN
-- `BV1qbrUYkEcJ` · C1/listening_explain · [travel,film,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-tech-BV1qbrUYkEcJ` · 【Easy English】油管几千万播放，日常生活对话，日常英语口语练习素材，最新最全合集，英语口语/英语听力/英语词
-- `BV1bxJb62Ejg` · C1/shadowing · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-workplace-BV1bxJb62Ejg` · 【享受英语讲座：播客】享受英语讲座：播客｜Enjoy English Talks 初级到中级｜3集合集｜英语听力磨耳朵+
-- `BV173BuBnEy7` · B1/listening_explain · [travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-travel-BV173BuBnEy7` · 啃下英语播客EnglishPod 365全集 之 第1-100集  彻底搞定 英语听力 英语口语【中英字幕】
-- `BV1Wb1Wz6EZA` · A2/shadowing · [daily_life,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bili-daily_life-BV1Wb1Wz6EZA` · Daily English · everyday routine vlog · 日常生活·零基础·小学·挑战合集｜挖掘机
-- `BV13xuG6jE7V` · B1/listening_explain · [campus,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-campus-BV13xuG6jE7V` · 【英语播客·初中级】沉浸式分级训练，这样练英语听力进步最快｜快速习惯美国人正常语速
-- `BV1Gb5KzZEoc` · A2/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=0.997 level=A2
-  - id: `loose-bilibili-campus-BV1Gb5KzZEoc` · 全322节【听力&amp;口语金素材】外教课 Steve Harvey 史蒂夫·哈维 纯正英文表达（独家中英字幕）
-- `BV1c3411Y7W4` · A2/shadowing · [campus,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-campus-BV1c3411Y7W4` · MUET (Malaysian University English Test) |马来西亚大学的英语能力证明考试--S
-- `BV1gFoFYAEej` · C1/shadowing · [campus,travel,film] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-campus-BV1gFoFYAEej` · 全500+节【原汁原味美式英语】One Minute English 一分钟英语系列 外教英语课堂
-- `BV1p3txezEnP` · A2/listening_explain · [campus,film,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-campus-BV1p3txezEnP` · 【YouTube最好的英语播客】中阶版 | 适合每天磨耳朵，绝佳的英语听力素材
-- `BV13b4y1371Q` · C1/shadowing · [film,travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-film-BV13b4y1371Q` · 【我宣布这是雅思的神】（Sunshine English系列）全新搞笑英语情景对话 | 油管上千万播放，刷完口语听力无敌
-- `BV18N411e7va` · C1/shadowing · [film,campus,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-film-BV18N411e7va` · English for Everyday Activities 朗文生活英语 读 复述 听 陈述
-- `BV19MVJ61EKG` · A1/oral_scene · [film] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-film-BV19MVJ61EKG` · Easy English Conversations - BBC Learning English
+- `BV15N411d7UT` · A1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bili-campus-BV15N411d7UT` · Campus life English · university student life · 校园·A1·初中·跟读合
+- `BV1cbK6z7EXy` · A1/shadowing · [workplace,travel,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-workplace-BV1cbK6z7EXy` · 🎧保母级听力训练｜一次听懂求职面试的所有英语对话｜面试英文｜求职对话练习｜轻松学英文｜零基础学英文｜职场英文｜最高效的英
+- `BV1Dh4y1D7BR` · A1/listening_explain · [gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-gaming-BV1Dh4y1D7BR` · Gaming English · AAA/Genshin · 【中英双字】《原神》版本PV—英语
+- `BV1DMnS6kEVP` · C1/listening_explain · [gaming,travel,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-gaming-BV1DMnS6kEVP` · Gaming English · AAA/Genshin · 【跟原神学英语】7.2版本特别节目【坏灭肇始之时】-双语字
+- `BV195k8zYERK` · B2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=0.997 level=B2
+  - id: `loose-bilibili-gaming-BV195k8zYERK` · Gaming English · AAA/Genshin · 【中英字幕】原神7.3英文版前瞻
 - `BV1CmnnzYEpt` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
   - id: `loose-bilibili-film-BV1CmnnzYEpt` · 【看美剧学英语】老友记第1季全24集 词汇量暴涨6000 双语剧本+学习笔记+视频+音频全套资料
-- `BV1Dk1SzdEDq` · A1/oral_scene · [film] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
-  - id: `loose-bilibili-film-BV1Dk1SzdEDq` · BBC《Real Easy English（超简单地道英语）合集》｜英语磨耳朵听力练习
-- `BV1DxtA6cEKZ` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
-  - id: `loose-bilibili-film-BV1DxtA6cEKZ` · Goals &amp; Dreams for the Future | English Conversation Pod
-- `BV1KL411p7WX` · A2/shadowing · [travel] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
-  - id: `loose-bilibili-travel-BV1KL411p7WX` · Business Trip 商务旅行
-- `BV1Zhkhz6Ejt` · C1/listening_explain · [travel,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-travel-BV1Zhkhz6Ejt` · travel 单词速记
-- `BV1nJ411M7Um` · C1/listening_explain · [travel,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-travel-BV1nJ411M7Um` · 杨亮讲单词 E206：“旅游”单词大区分：travel, trip, tour, journey你能分得清吗？
-- `BV1po4y1J7Kq` · C1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-travel-BV1po4y1J7Kq` · 实用高频机场海关情景英语对话：货币兑换（中英双语）| Useful Airport Customs English Di
-- `BV1e9v8BhELV` · C1/listening_explain · [workplace,tech,daily_life] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
-  - id: `loose-bilibili-workplace-BV1e9v8BhELV` · 🇬🇧 English File 第四版 Upper-Intermediate 视频
+- `BV1Aw4m1k7qU` · A1/shadowing · [campus] · conf=0.90 · confidence=0.9 latin=0.999 level=A1
+  - id: `loose-bili-campus-BV1Aw4m1k7qU` · Campus life English · university student life · 校园·A2·小学·入门合
+- `BV14KY2zrE9d` · A2/oral_scene · [daily_life,travel,news] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-daily_life-BV14KY2zrE9d` · 🎧保母级听力训练｜轻松学英语｜免费学外贸｜学会最常用的英文句子｜真实生活对话示范｜快速提升听力｜零基础入门｜高效学习英文
+- `BV1K741117o7` · C1/shadowing · [campus,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-campus-BV1K741117o7` · Longman English Hong Kong 1A 朗曼英语 朗文英语 香港小学教材  儿童少儿早教英语启蒙教育
+- `BV11J8X6NEag` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-gaming-BV11J8X6NEag` · Live #9|MC英语|Kenzo|Minecraft Hardcore|EXPLORING the Nether F
+- `BV1TLCTztE1w` · C1/listening_explain · [daily_life,film,gaming] · conf=0.90 · confidence=0.9 latin=0.987 level=C1
+  - id: `loose-bilibili-daily_life-BV1TLCTztE1w` · 学英语最有效的方法？跟读就对了！美国人在每天最常说的300句话！
+- `BV1ui4y1x7CT` · A2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bili-campus-BV1ui4y1x7CT` · Campus life English · university student life · 校园·B1·高中·话题合
+- `BV1ynbv62EXb` · A1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-gaming-BV1ynbv62EXb` · Live #1|MC英语|Kenzo|Minecraft Hardcore
+- `BV1iU1AzKEHu` · C1/listening_explain · [gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-gaming-BV1iU1AzKEHu` · 【双语/AI翻译/Oliver】 This is going to be good | 荒野大镖客2：救赎1
+- `BV19A1hz6EY4` · B1/shadowing · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=B1
+  - id: `loose-bilibili-gaming-BV19A1hz6EY4` · Intermediate English Listening - Minecraft LIVE (Part 22)
+- `BV1BjpweJEHc` · A2/shadowing · [tech] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-tech-BV1BjpweJEHc` · 【连读】【英语跟读】Connected Speech|Reductions|fast English speech
+- `BV12a1zzXEhr` · C1/listening_explain · [gaming,travel,tech] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-gaming-BV12a1zzXEhr` · 【双语/AI翻译/Oliver】 This is unreal | 荒野大镖客2：救赎2
+- `BV1veh36BEzo` · A1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-gaming-BV1veh36BEzo` · Live #3|MC英语|Kenzo|Minecraft Hardcore|XP Farm
+- `BV1ms411a7LH` · A2/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=A2
+  - id: `loose-bilibili-tech-BV1ms411a7LH` · 【TED-ed】学外语的好处【6小时字幕组】
+- `BV1934y1C7ft` · C1/listening_explain · [film,gaming,campus] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-campus-BV1934y1C7ft` · English Pronouciation In Use 剑桥国际英语英语在用 高级_完结
+- `BV1HTkezRENv` · C1/listening_explain · [travel,film,gaming] · conf=0.90 · confidence=0.9 latin=1.0 level=C1
+  - id: `loose-bilibili-travel-BV1HTkezRENv` · 恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程
+- `BV1JFwQzwEWP` · A1/shadowing · [travel] · conf=0.90 · confidence=0.9 latin=1.0 level=A1
+  - id: `loose-bilibili-travel-BV1JFwQzwEWP` · 《Hotel Lobby》—马思唯 &amp; 艾志恒Asen
+- `BV1cRbL6XEar` · B2/shadowing · [travel,film,workplace] · conf=0.90 · confidence=0.9 latin=1.0 level=B2
+  - id: `loose-bilibili-travel-BV1cRbL6XEar` · [432] black stockings at the hotel
 
-## REVIEW (29)
+## REVIEW (19)
 
+- `BV1eQ1czxENv` · A2/oral_scene · [campus] · conf=0.20 · 置信度 0.2 < 0.7
+  - id: `loose-bilibili-campus-BV1eQ1czxENv` · English Speaking Success【中英⚡雅思口语成功故事|IELTS SPEAKING Success 
 - `BV1Cs41117Z2` · A2/oral_scene · [tech] · conf=0.20 · 字幕段过少 (1)
   - id: `loose-bilibili-tech-BV1Cs41117Z2` · 【CrashCourse碰撞课程】分权与制衡 - 政府与政治 @柚子木字幕组
 - `BV1Yx1rziEAn` · B2/oral_scene · [film,workplace] · conf=0.55 · 置信度 0.55 < 0.7
@@ -298,65 +268,38 @@
   - id: `loose-bili-tech-BV1RAxrzQEuA` · Tech review English · science news gadget · 科技·零基础·小学·入门合集｜S
 - `BV1rYTxz3EFV` · C1/oral_scene · [film] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-film-BV1rYTxz3EFV` · 【BBC 简单英语】12.谈论电影 Talking about films
-- `BV1144y1U71f` · B1/oral_scene · [gaming,film] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1144y1U71f` · [双语|MrFudgeMonkeyz] MrFudgeMonkeyz plays Minecraft
 - `BV1eT4y1u7UK` · B1/oral_scene · [travel,film] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-travel-BV1eT4y1u7UK` · 旅行英语实用懒人包TRAVEL ENGLISH#Episode 01#Asking for Directions迷路了如
 - `BV15V411y7YP` · A1/oral_scene · [campus] · conf=0.20 · 置信度 0.2 < 0.7
   - id: `loose-bili-campus-BV15V411y7YP` · Campus life English · university student life · 校园·零基础·小学·跟读
-- `BV1KgCAzLEWy` · A2/oral_scene · [gaming] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1KgCAzLEWy` · 在Roblox努力講英語的Ado | Ado trying her best to speak English in R
+- `BV1LQCwztELa` · C1/oral_scene · [film] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-film-BV1LQCwztELa` · 看《老友记S05》学英语：轻松掌握地道口语
 - `BV127411n7nj` · A2/oral_scene · [campus] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-campus-BV127411n7nj` · 【中英双语字幕】BBC官方音标教程
 - `BV195fwY7EEQ` · B2/oral_scene · [travel,news] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-travel-BV195fwY7EEQ` · 情景英语口语：机场退税 Airport Tax Refund
-- `BV1R7411z7MC` · B1/listening_explain · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-workplace-BV1R7411z7MC` · 商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了
-- `BV1G14y157cx` · A2/oral_scene · [gaming,news] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1G14y157cx` · Gaming English · AAA/Genshin · 【跟原神学英语】过场动画 - 【折枝落梦】- 双语字幕
-- `BV14C4y1d7fg` · A1/oral_scene · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-workplace-BV14C4y1d7fg` · 英语话题：询问工作 Jobs &amp; Occupations  Learn Professions in Engli
-- `BV1id4y1d7ni` · A1/oral_scene · [gaming,campus] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1id4y1d7ni` · Gaming English · AAA/Genshin · 【跟原神学英语-提纳里】角色pv，角色演示，拾枝杂谈-双语
-- `BV1LvLx6uEUf` · C1/oral_scene · [gaming] · conf=0.20 · 字幕段过少 (2)
-  - id: `loose-bilibili-gaming-BV1LvLx6uEUf` · Learn English with Minecraft Hardcore #15 - Diamond Armor
-- `BV1Sg8ezBEK7` · A1/oral_scene · [gaming] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1Sg8ezBEK7` · 《我的世界》英语课 #24：农场烘焙（中英字幕，地道慢速英语）
-- `BV13j411X7Ai` · B1/oral_scene · [daily_life] · conf=0.10 · 字幕段过少 (1)
-  - id: `loose-bilibili-daily_life-BV13j411X7Ai` · 【EnglishPod】英语口语听力阅读学习视频（365期全对话文本持续更新）【上】
-- `BV1U7411a7xG` · A2/listening_explain · [tech,news] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-tech-BV1U7411a7xG` · 每日英语听写 Daily English Dictation 1-400
 - `BV1Ms4y1q7pS` · A1/oral_scene · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-workplace-BV1Ms4y1q7pS` · B站雅思口语神书《English Conversation》正确学习方法来咯，实现口语自由！内附高清PDF+音频
+- `BV1R7411z7MC` · B1/listening_explain · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-workplace-BV1R7411z7MC` · 商务英语 : 打电话/仍然是没字幕系列哈哈，多听几遍就get了
 - `BV12Q4y1k7Nh` · A1/oral_scene · [travel] · conf=0.55 · 置信度 0.55 < 0.7
   - id: `loose-bilibili-travel-BV12Q4y1k7Nh` · Judging people&#x27;s faces【有英文字幕】Speech Repository - Englis
 - `BV1d44y1b7ZX` · A2/oral_scene · [workplace] · conf=0.20 · 置信度 0.2 < 0.7
   - id: `loose-bilibili-workplace-BV1d44y1b7ZX` · Beer【无英文字幕】Speech Repository - English - Beginner
-- `BV1Et411p7iw` · C1/oral_scene · [gaming] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-gaming-BV1Et411p7iw` · Zelda Breath of the Wild - All Cutscenes The Movie (全英文)
-- `BV1d5q1YDELo` · A1/oral_scene · [workplace,film,tech] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-workplace-BV1d5q1YDELo` · BBC Real Easy English 真正简单的英语 系列播客 2024
-- `BV11x411x7bB` · A1/oral_scene · [film] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-film-BV11x411x7bB` · American Spoken English- Master Spoken English-Tape 01-07
-- `BV1SXgk6AEX2` · A1/oral_scene · [travel,film,tech] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-daily_life-BV1SXgk6AEX2` · BBC Real Easy English｜日常英语合集·中英双语字幕
-- `BV1DQh66mEyM` · B1/oral_scene · [campus,film] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-campus-BV1DQh66mEyM` · 牛津大学官方出品！Oxford Spoken English 重塑你的英语表达
-- `BV1VK4y1b7nW` · C1/oral_scene · [daily_life] · conf=0.45 · 置信度 0.45 < 0.7
-  - id: `loose-bilibili-daily_life-BV1VK4y1b7nW` · 【英语-合集】情景会话系列（40+） English conversation 英语情景会话40集全
-- `BV1eQ1czxENv` · A2/oral_scene · [campus] · conf=0.20 · 置信度 0.2 < 0.7
-  - id: `loose-bilibili-campus-BV1eQ1czxENv` · English Speaking Success【中英⚡雅思口语成功故事|IELTS SPEAKING Success 
-- `BV1LQCwztELa` · C1/oral_scene · [film] · conf=0.55 · 置信度 0.55 < 0.7
-  - id: `loose-bilibili-film-BV1LQCwztELa` · 看《老友记S05》学英语：轻松掌握地道口语
+- `BV14C4y1d7fg` · A1/oral_scene · [workplace] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-workplace-BV14C4y1d7fg` · 英语话题：询问工作 Jobs &amp; Occupations  Learn Professions in Engli
+- `BV132kYzuEmu` · C1/oral_scene · [daily_life] · conf=0.45 · 置信度 0.45 < 0.7
+  - id: `loose-bilibili-daily_life-BV132kYzuEmu` · 通过简单对话轻松听懂英语 《朋友之间的日常英语对话》
+- `BV1iLdrBUEwd` · A1/oral_scene · [daily_life] · conf=0.45 · 置信度 0.45 < 0.7
+  - id: `loose-bilibili-daily_life-BV1iLdrBUEwd` · (中英双语)慢速英语｜校园实用英语
+- `BV138411c7x3` · C1/oral_scene · [daily_life] · conf=0.45 · 置信度 0.45 < 0.7
+  - id: `loose-bilibili-daily_life-BV138411c7x3` · 日常生活用品英语合集
+- `BV17T4y1X79t` · A1/oral_scene · [film] · conf=0.55 · 置信度 0.55 < 0.7
+  - id: `loose-bilibili-film-BV17T4y1X79t` · 【老友记中级跟读】Shadowing English Firends#1 - Word  testing English
 
-## DROP (3)
+## DROP (0)
 
-- `BV11R4y1X7Bp` · A1/oral_scene · [daily_life] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.68)
-  - id: `loose-bili-daily_life-BV11R4y1X7Bp` · Daily English · everyday routine vlog · 日常生活·A1·高中·挑战合集｜朗文国际
-- `BV1K3hPznEyx` · A0/oral_scene · [travel] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.00)
-  - id: `loose-bili-travel-BV1K3hPznEyx` · Travel English · airport hotel sightseeing · 旅行·零基础·小学·精听合集｜
-- `BV14o4y1R7B2` · B2/oral_scene · [workplace] · conf=- · 非英语内容证据：han-heavy (latin_ratio=0.25)
-  - id: `loose-bilibili-workplace-BV14o4y1R7B2` · 【全集】超实用听力口语方法课
+_empty_
 
 ## 重跑
 

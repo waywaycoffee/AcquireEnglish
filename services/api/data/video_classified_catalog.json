@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T10:00:59.422958+00:00",
+  "generated_at": "2026-12-06T10:15:34.736547+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -61,7 +61,11 @@
     "srt_only_packages": 4,
     "oss_mp4_total": 172,
     "taxonomy_version": "v4",
-    "ingest_tool": "ingest_video"
+    "ingest_tool": "ingest_video",
+    "auto_pipeline_at": "2026-12-06T10:14:34.487354+00:00",
+    "deepseek_backfill_updated": 21,
+    "skill_ingest_last_run": "2026-12-06T10:15:34.736838+00:00",
+    "skill_ingest_analyzed": 137
   },
   "items": [
     {
@@ -7976,7 +7980,7 @@
         "latin_ratio": 0.859,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.859 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.144425+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.281237+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -7991,9 +7995,9 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming",
         "travel",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -8051,13 +8055,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.260036+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.440423+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "gaming",
           "travel",
-          "film",
-          "gaming"
+          "film"
         ]
       }
     },
@@ -8125,7 +8129,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.2 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.923253+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.880793+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -8245,7 +8249,7 @@
         "latin_ratio": 0.914,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.914 level=A1",
-        "analyzed_at": "2026-12-06T09:49:53.964179+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.981213+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -8321,7 +8325,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.947466+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.946208+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -8393,7 +8397,6 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus",
         "travel",
         "film",
         "gaming"
@@ -8454,10 +8457,11 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.309628+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.529002+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "campus",
           "travel",
           "film",
           "gaming"
@@ -8528,7 +8532,7 @@
         "latin_ratio": 0.999,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.999 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.336810+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.585770+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -8599,7 +8603,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.8 latin=1.0 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.085719+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.167953+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -8613,9 +8617,9 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech",
         "campus",
-        "workplace"
+        "workplace",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
@@ -8673,13 +8677,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.974482+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.997440+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "tech",
           "campus",
-          "workplace",
-          "tech"
+          "workplace"
         ]
       }
     },
@@ -8749,7 +8753,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.110563+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.203325+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -8824,7 +8828,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.124609+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.243115+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -8899,7 +8903,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.151351+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.295682+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -8915,9 +8919,9 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "daily_life",
         "travel",
-        "workplace"
+        "workplace",
+        "daily_life"
       ],
       "series_id": null,
       "episode": null,
@@ -8975,13 +8979,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.185919+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.330745+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "daily_life",
           "travel",
-          "workplace",
-          "daily_life"
+          "workplace"
         ]
       }
     },
@@ -9050,7 +9054,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.913739+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.870707+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -9122,7 +9126,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.8 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:53.940443+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.909966+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -9192,15 +9196,17 @@
         "words_per_minute": 105.3,
         "segments": 63,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1Wb1Wz6EZA/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1Wb1Wz6EZA/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.726384+00:00",
-        "prev_level": "A0",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:33.977310+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "daily_life"
+          "daily_life",
+          "film",
+          "workplace"
         ]
       }
     },
@@ -9267,7 +9273,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.8 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.035727+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.103635+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -9281,9 +9287,9 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus",
         "film",
-        "gaming"
+        "gaming",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
@@ -9341,13 +9347,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.209441+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.356072+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "campus",
           "film",
-          "gaming",
-          "campus"
+          "gaming"
         ]
       }
     },
@@ -9357,7 +9363,6 @@
       "author": "B站英语候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus",
         "travel",
         "film",
         "gaming"
@@ -9418,10 +9423,11 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.374217+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.624526+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "campus",
           "travel",
           "film",
           "gaming"
@@ -9494,7 +9500,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:53.967283+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.984924+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -9568,7 +9574,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.928159+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.887416+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -9640,7 +9646,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.039672+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.113801+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -9712,7 +9718,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.934624+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.902526+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -9784,7 +9790,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.044505+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.117119+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -9798,8 +9804,8 @@
       "author": "豪斯英音自修室",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "campus",
-        "film"
+        "film",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
@@ -9857,12 +9863,12 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.223628+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.390394+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "film",
-          "campus"
+          "campus",
+          "film"
         ]
       }
     },
@@ -9930,7 +9936,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:53.977188+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.003984+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -10000,7 +10006,6 @@
       "author": "free富慧在伦敦",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "workplace",
         "film",
         "gaming",
         "campus"
@@ -10061,10 +10066,11 @@
         "latin_ratio": 0.993,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.993 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.302851+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.489920+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "workplace",
           "film",
           "gaming",
           "campus"
@@ -10077,8 +10083,8 @@
       "author": "熊扑一口草莓奶卷吖",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "workplace",
         "film",
+        "workplace",
         "tech"
       ],
       "series_id": null,
@@ -10137,12 +10143,12 @@
         "latin_ratio": 0.99,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.99 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.060900+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.140098+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "film",
           "workplace",
+          "film",
           "tech"
         ]
       }
@@ -10211,7 +10217,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.413821+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.655194+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -10284,7 +10290,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.354659+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.604932+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -10504,7 +10510,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.349782+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.599430+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -10656,7 +10662,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.930923+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.891075+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -10730,7 +10736,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.921011+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.877330+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -10805,7 +10811,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.233832+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.412543+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -10879,7 +10885,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.916201+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.874087+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -10898,7 +10904,7 @@
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "C1",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -10907,18 +10913,19 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV17T4y1X79t/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV17T4y1X79t/zh.srt",
       "cover_url": "https://i1.hdslb.com/bfs/archive/cc0aa635291b7067c61259715f28875b0e779f27.png",
       "cover_rel": "covers/bilibili/BV17T4y1X79t.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 48.0,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -10933,7 +10940,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "focused bili-search EN spoken; softsub later"
+      "notes": "focused bili-search EN spoken; softsub later | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 11 wpm 偏慢",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 9 段，样本偏少",
+          "题材词命中：film"
+        ],
+        "words_per_minute": 11.2,
+        "segments": 9,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV17T4y1X79t/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T10:15:34.708985+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "film"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-film-BV1Yx1rziEAn",
@@ -11000,7 +11030,7 @@
         "latin_ratio": 0.993,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.911130+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.867319+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -11075,7 +11105,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.960860+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.966799+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -11151,7 +11181,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.254510+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.434137+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11226,7 +11256,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.051853+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.123723+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11301,7 +11331,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.285686+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.472782+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11375,7 +11405,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:53.943337+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.914083+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11447,7 +11477,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.000131+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.050953+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -11519,7 +11549,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.008610+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.065990+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -11591,7 +11621,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.014472+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.072697+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -11664,7 +11694,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:53.983627+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.016130+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11679,7 +11709,6 @@
       "author": "6小时字幕组",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech",
         "travel",
         "film",
         "gaming"
@@ -11740,10 +11769,11 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.460054+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.700295+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "tech",
           "travel",
           "film",
           "gaming"
@@ -11814,7 +11844,7 @@
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "字幕段过少 (1)",
-        "analyzed_at": "2026-12-06T09:49:53.908280+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.864014+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -11886,7 +11916,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.025822+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.092842+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -11960,7 +11990,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:53.970457+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.988814+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -12036,7 +12066,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.117607+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.235558+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -12111,7 +12141,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.213700+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.371197+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -12185,7 +12215,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.056652+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.135240+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -12260,7 +12290,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.096213+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.180076+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -12336,7 +12366,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.172447+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.315634+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -12408,15 +12438,17 @@
         "words_per_minute": 256.3,
         "segments": 731,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1po4y1J7Kq/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1po4y1J7Kq/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.822172+00:00",
-        "prev_level": "B2",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.366150+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "travel"
+          "travel",
+          "film",
+          "gaming"
         ]
       }
     },
@@ -12482,15 +12514,17 @@
         "words_per_minute": 214.9,
         "segments": 1476,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1CmnnzYEpt/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1CmnnzYEpt/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.790909+00:00",
-        "prev_level": "A2",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.578097+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "film"
+          "film",
+          "gaming",
+          "campus"
         ]
       }
     },
@@ -12560,7 +12594,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.020625+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.086935+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -12630,12 +12664,12 @@
         "words_per_minute": 174.0,
         "segments": 20,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1LQCwztELa/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1LQCwztELa/en.srt",
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.800212+00:00",
-        "prev_level": "B2",
+        "analyzed_at": "2026-12-06T10:15:33.884068+00:00",
+        "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "film"
@@ -12708,7 +12742,7 @@
         "latin_ratio": 0.984,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.984 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.138696+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.263434+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -12782,7 +12816,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.937952+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.906764+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -12855,7 +12889,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.951951+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.955848+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -12975,7 +13009,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.032080+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.099572+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -13049,7 +13083,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.956318+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.961209+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -13064,8 +13098,8 @@
       "author": "远路漫漫",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "workplace",
         "travel",
+        "workplace",
         "tech"
       ],
       "series_id": null,
@@ -13124,12 +13158,12 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.988265+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.024387+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "travel",
           "workplace",
+          "travel",
           "tech"
         ]
       }
@@ -13140,9 +13174,9 @@
       "author": "晶晶电脑",
       "skill_tag": "shadowing",
       "topic_tags": [
-        "tech",
         "travel",
-        "workplace"
+        "workplace",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
@@ -13200,13 +13234,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:53.997742+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.047856+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
+          "tech",
           "travel",
-          "workplace",
-          "tech"
+          "workplace"
         ]
       }
     },
@@ -13348,7 +13382,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.244172+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.423312+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -13422,7 +13456,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.179224+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.322991+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -13494,7 +13528,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.263268+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.444220+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -13801,8 +13835,8 @@
       "author": "hidream123",
       "skill_tag": "shadowing",
       "topic_tags": [
-        "gaming",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -13860,12 +13894,12 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.090302+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.173470+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "film",
-          "gaming"
+          "gaming",
+          "film"
         ]
       }
     },
@@ -13981,7 +14015,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.079303+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.161455+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -14057,7 +14091,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.102032+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.186424+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -14132,7 +14166,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.189363+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.334542+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -14281,7 +14315,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.163409+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.306164+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -14356,7 +14390,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.130894+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.249452+00:00",
         "prev_level": "A2",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -14430,7 +14464,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.154793+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.299313+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -14445,9 +14479,9 @@
       "author": "hidream123",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming",
         "travel",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -14505,13 +14539,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.384437+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.635743+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "gaming",
           "travel",
-          "film",
-          "gaming"
+          "film"
         ]
       }
     },
@@ -14593,9 +14627,9 @@
       "author": "hidream123",
       "skill_tag": "shadowing",
       "topic_tags": [
-        "gaming",
         "travel",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -14653,13 +14687,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.368863+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.609020+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
+          "gaming",
           "travel",
-          "film",
-          "gaming"
+          "film"
         ]
       }
     },
@@ -14801,7 +14835,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.395006+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.647288+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -14876,7 +14910,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.418501+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.659971+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -14965,9 +14999,9 @@
       "author": "duodudo",
       "skill_tag": "shadowing",
       "topic_tags": [
-        "gaming",
         "travel",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -15025,13 +15059,13 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.406915+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.651560+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
+          "gaming",
           "travel",
-          "film",
-          "gaming"
+          "film"
         ]
       }
     },
@@ -15113,8 +15147,8 @@
       "author": "hidream123",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming",
         "film",
+        "gaming",
         "campus"
       ],
       "series_id": null,
@@ -15173,12 +15207,12 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.435210+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.676528+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "film",
           "gaming",
+          "film",
           "campus"
         ]
       }
@@ -15470,7 +15504,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.003196+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.059797+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -15543,7 +15577,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:53.990973+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.028424+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -15615,7 +15649,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:53.980039+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.007560+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
@@ -15629,8 +15663,8 @@
       "author": "B站候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -15688,12 +15722,12 @@
         "latin_ratio": 0.999,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.999 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.199548+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.345544+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "film",
-          "gaming"
+          "gaming",
+          "film"
         ]
       }
     },
@@ -15851,9 +15885,9 @@
       "author": "B站候选",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "gaming",
         "travel",
-        "film"
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
@@ -15911,13 +15945,13 @@
         "latin_ratio": 0.997,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.997 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.330394+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.559038+00:00",
         "prev_level": "B2",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
+          "gaming",
           "travel",
-          "film",
-          "gaming"
+          "film"
         ]
       }
     },
@@ -15985,7 +16019,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.312739+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.540472+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -16059,7 +16093,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.317262+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.545617+00:00",
         "prev_level": "C1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -16135,7 +16169,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.269842+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.451223+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -16209,7 +16243,7 @@
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.067316+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.146443+00:00",
         "prev_level": "B1",
         "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
@@ -17021,12 +17055,12 @@
         "words_per_minute": 20.0,
         "segments": 14,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV12Q4y1k7Nh/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV12Q4y1k7Nh/en.srt",
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.504932+00:00",
-        "prev_level": "C1",
+        "analyzed_at": "2026-12-06T10:15:33.969771+00:00",
+        "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "travel"
@@ -17094,15 +17128,16 @@
         "words_per_minute": 114.3,
         "segments": 256,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV16fLv6CEdJ/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV16fLv6CEdJ/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.564576+00:00",
-        "prev_level": "B1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.505954+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "travel"
+          "travel",
+          "gaming"
         ]
       }
     },
@@ -17314,15 +17349,16 @@
         "words_per_minute": 207.5,
         "segments": 281,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV19Ent6xEXX/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV19Ent6xEXX/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.571265+00:00",
-        "prev_level": "B1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.513072+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "travel"
+          "travel",
+          "gaming"
         ]
       }
     },
@@ -17973,12 +18009,12 @@
         "words_per_minute": 39.7,
         "segments": 17,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1Ms4y1q7pS/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1Ms4y1q7pS/en.srt",
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.55 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.502638+00:00",
-        "prev_level": "B1",
+        "analyzed_at": "2026-12-06T10:15:33.894196+00:00",
+        "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "workplace"
@@ -18316,12 +18352,12 @@
         "words_per_minute": 103.7,
         "segments": 6,
         "transcript_quality": "low",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1d44y1b7ZX/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1d44y1b7ZX/en.srt",
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.2 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.507198+00:00",
-        "prev_level": "C1",
+        "analyzed_at": "2026-12-06T10:15:34.019025+00:00",
+        "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "workplace"
@@ -18537,15 +18573,17 @@
         "words_per_minute": 143.6,
         "segments": 93,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1gy421v79Q/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1gy421v79Q/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.559167+00:00",
-        "prev_level": "A0",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.497510+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "tech"
+          "tech",
+          "travel",
+          "film"
         ]
       }
     },
@@ -18629,7 +18667,6 @@
       "author": "金灵儿0517",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech",
         "film",
         "gaming",
         "campus"
@@ -18686,15 +18723,18 @@
         "words_per_minute": 198.5,
         "segments": 438,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1i44y1h76C/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1i44y1h76C/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.537395+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.274837+00:00",
         "prev_level": "C1",
-        "prev_skill_tag": "oral_scene",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "tech"
+          "tech",
+          "film",
+          "gaming",
+          "campus"
         ]
       }
     },
@@ -18853,9 +18893,9 @@
       "author": "cherry英音工作室",
       "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech",
         "travel",
-        "workplace"
+        "workplace",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
@@ -18909,15 +18949,17 @@
         "words_per_minute": 228.9,
         "segments": 160,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1rv41137NM/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1rv41137NM/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.578687+00:00",
-        "prev_level": "A1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.521577+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "tech"
+          "tech",
+          "travel",
+          "workplace"
         ]
       }
     },
@@ -19054,15 +19096,17 @@
         "words_per_minute": 146.6,
         "segments": 42,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1QPZYYaEBZ/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1QPZYYaEBZ/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B2",
-        "analyzed_at": "2026-12-06T09:49:54.574229+00:00",
-        "prev_level": "A2",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.516504+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "daily_life"
+          "daily_life",
+          "film",
+          "gaming"
         ]
       }
     },
@@ -19199,13 +19243,13 @@
         "words_per_minute": 105.8,
         "segments": 75,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1WD1ezKEXR/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1WD1ezKEXR/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.8 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.529420+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.267182+00:00",
         "prev_level": "A2",
-        "prev_skill_tag": "oral_scene",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
           "daily_life"
         ]
@@ -19215,14 +19259,16 @@
       "id": "loose-bilibili-travel-BV1HTkezRENv",
       "title": "恐怖游戏《The Guidelines : Hotel Napoli》直播实况全流程",
       "author": "乙坷星",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "travel"
+        "travel",
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -19230,17 +19276,20 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1HTkezRENv/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1HTkezRENv/zh.srt",
       "cover_url": "https://i1.hdslb.com/bfs/archive/33610ba35d59fc740ff4036ca2e1b0baa7d02b18.jpg",
       "cover_rel": "covers/bilibili/BV1HTkezRENv.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 2937.2,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -19255,7 +19304,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "topic top-up ≥20 from candidate pools; softsub/DeepSeek auto"
+      "notes": "topic top-up ≥20 from candidate pools; softsub/DeepSeek auto | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 215 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "1476 段，样本充足",
+          "题材词命中：travel/film/gaming"
+        ],
+        "words_per_minute": 214.6,
+        "segments": 1476,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1HTkezRENv/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.727365+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV1KL411p7WX",
@@ -19317,13 +19389,13 @@
         "words_per_minute": 87.2,
         "segments": 55,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1KL411p7WX/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1KL411p7WX/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.803721+00:00",
-        "prev_level": "B1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.011461+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
           "travel"
         ]
@@ -19391,15 +19463,17 @@
         "words_per_minute": 186.2,
         "segments": 373,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1gFoFYAEej/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1gFoFYAEej/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.750987+00:00",
-        "prev_level": "A0",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.220158+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "campus"
+          "campus",
+          "travel",
+          "film"
         ]
       }
     },
@@ -19465,15 +19539,17 @@
         "words_per_minute": 104.4,
         "segments": 63,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1c3411Y7W4/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1c3411Y7W4/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.740724+00:00",
-        "prev_level": "A0",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:33.992484+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "campus"
+          "campus",
+          "film",
+          "workplace"
         ]
       }
     },
@@ -19583,12 +19659,12 @@
         "words_per_minute": 108.6,
         "segments": 6,
         "transcript_quality": "low",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1eQ1czxENv/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1eQ1czxENv/en.srt",
         "latin_ratio": 1.0,
         "decision": "review",
         "decision_reason": "置信度 0.2 < 0.7",
-        "analyzed_at": "2026-12-06T09:49:54.743634+00:00",
-        "prev_level": "B1",
+        "analyzed_at": "2026-12-06T10:15:33.858354+00:00",
+        "prev_level": "A2",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "campus"
@@ -19657,15 +19733,17 @@
         "words_per_minute": 135.5,
         "segments": 309,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV13xuG6jE7V/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV13xuG6jE7V/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.732020+00:00",
-        "prev_level": "A1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.152090+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "campus"
+          "campus",
+          "film",
+          "workplace"
         ]
       }
     },
@@ -19731,15 +19809,17 @@
         "words_per_minute": 111.2,
         "segments": 382,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1p3txezEnP/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1p3txezEnP/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.757951+00:00",
-        "prev_level": "C1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.288007+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "campus"
+          "campus",
+          "film",
+          "news"
         ]
       }
     },
@@ -19805,15 +19885,17 @@
         "words_per_minute": 202.7,
         "segments": 249,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1Zhkhz6Ejt/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1Zhkhz6Ejt/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.808954+00:00",
-        "prev_level": "A0",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.129874+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "travel"
+          "travel",
+          "film",
+          "workplace"
         ]
       }
     },
@@ -19821,14 +19903,16 @@
       "id": "loose-bilibili-travel-BV1cRbL6XEar",
       "title": "[432] black stockings at the hotel",
       "author": "进击的哇呀呀",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
-        "travel"
+        "travel",
+        "film",
+        "workplace"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -19836,17 +19920,20 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1cRbL6XEar/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1cRbL6XEar/zh.srt",
       "cover_url": "https://i2.hdslb.com/bfs/archive/e3e53b2ce700dc38a0fc575434590cee93bdfe15.jpg",
       "cover_rel": "covers/bilibili/BV1cRbL6XEar.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 289.2,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -19861,20 +19948,43 @@
         "interest",
         "recommend"
       ],
-      "notes": "rebalance interest-primary ≥20 after classify"
+      "notes": "rebalance interest-primary ≥20 after classify | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 155 wpm 偏快",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "133 段，样本充足",
+          "题材词命中：travel/film/workplace"
+        ],
+        "words_per_minute": 155.4,
+        "segments": 133,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1cRbL6XEar/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:15:34.735176+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV1JFwQzwEWP",
       "title": "《Hotel Lobby》—马思唯 &amp; 艾志恒Asen",
       "author": "MICBOX",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
         "travel"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B2",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -19883,18 +19993,19 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1JFwQzwEWP/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1JFwQzwEWP/zh.srt",
       "cover_url": "https://i1.hdslb.com/bfs/archive/642a4f59e94214269707fb2295f0d0c2854e61e2.jpg",
       "cover_rel": "covers/bilibili/BV1JFwQzwEWP.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 128.1,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -19909,7 +20020,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "rebalance interest-primary ≥20 after classify"
+      "notes": "rebalance interest-primary ≥20 after classify | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 25 wpm 偏慢",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "54 段，样本充足",
+          "题材词命中：travel"
+        ],
+        "words_per_minute": 25.3,
+        "segments": 54,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1JFwQzwEWP/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T10:15:34.730835+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV1nJ411M7Um",
@@ -19972,15 +20106,16 @@
         "words_per_minute": 226.6,
         "segments": 128,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1nJ411M7Um/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1nJ411M7Um/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.813045+00:00",
-        "prev_level": "A1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:33.950641+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "travel"
+          "travel",
+          "campus"
         ]
       }
     },
@@ -20046,15 +20181,17 @@
         "words_per_minute": 186.3,
         "segments": 373,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV13b4y1371Q/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV13b4y1371Q/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.765494+00:00",
-        "prev_level": "B2",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.227887+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "film"
+          "film",
+          "travel",
+          "daily_life"
         ]
       }
     },
@@ -20120,15 +20257,17 @@
         "words_per_minute": 180.5,
         "segments": 160,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV18N411e7va/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV18N411e7va/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.770335+00:00",
-        "prev_level": "B1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.055962+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "film"
+          "film",
+          "campus",
+          "tech"
         ]
       }
     },
@@ -20192,11 +20331,11 @@
         "words_per_minute": 38.8,
         "segments": 31,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV19MVJ61EKG/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV19MVJ61EKG/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.773026+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.000592+00:00",
         "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
@@ -20264,12 +20403,12 @@
         "words_per_minute": 67.3,
         "segments": 31,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1Dk1SzdEDq/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1Dk1SzdEDq/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=A1",
-        "analyzed_at": "2026-12-06T09:49:54.793974+00:00",
-        "prev_level": "A0",
+        "analyzed_at": "2026-12-06T10:15:33.917309+00:00",
+        "prev_level": "A1",
         "prev_skill_tag": "oral_scene",
         "prev_topic_tags": [
           "film"
@@ -20282,8 +20421,8 @@
       "author": "Englishwithshees",
       "skill_tag": "shadowing",
       "topic_tags": [
-        "film",
         "travel",
+        "film",
         "gaming"
       ],
       "series_id": null,
@@ -20338,15 +20477,17 @@
         "words_per_minute": 141.2,
         "segments": 93,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1DxtA6cEKZ/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1DxtA6cEKZ/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=B1",
-        "analyzed_at": "2026-12-06T09:49:54.797402+00:00",
+        "analyzed_at": "2026-12-06T10:15:33.973518+00:00",
         "prev_level": "B1",
-        "prev_skill_tag": "oral_scene",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
-          "film"
+          "film",
+          "travel",
+          "gaming"
         ]
       }
     },
@@ -20410,13 +20551,13 @@
         "words_per_minute": 105.5,
         "segments": 242,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1Gb5KzZEoc/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1Gb5KzZEoc/en.srt",
         "latin_ratio": 0.997,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=0.997 level=A2",
-        "analyzed_at": "2026-12-06T09:49:54.737254+00:00",
-        "prev_level": "A1",
-        "prev_skill_tag": "oral_scene",
+        "analyzed_at": "2026-12-06T10:15:34.108965+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "shadowing",
         "prev_topic_tags": [
           "campus"
         ]
@@ -20484,15 +20625,17 @@
         "words_per_minute": 188.8,
         "segments": 365,
         "transcript_quality": "ok",
-        "transcript_source": "rel_cache:/Users/way/程序/acquireEnglish/tools/video/.work/skill_ingest/from_rel/BV1e9v8BhELV/en.srt",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1e9v8BhELV/en.srt",
         "latin_ratio": 1.0,
         "decision": "keep",
         "decision_reason": "confidence=0.9 latin=1.0 level=C1",
-        "analyzed_at": "2026-12-06T09:49:54.829462+00:00",
+        "analyzed_at": "2026-12-06T10:15:34.194272+00:00",
         "prev_level": "C1",
-        "prev_skill_tag": "oral_scene",
+        "prev_skill_tag": "listening_explain",
         "prev_topic_tags": [
-          "workplace"
+          "workplace",
+          "tech",
+          "daily_life"
         ]
       }
     },
@@ -20500,14 +20643,16 @@
       "id": "loose-bilibili-travel-BV124411W7jL",
       "title": "主题英语口语：Asking for Directions in English  - Are you Afraid--英语问路. EnzoLee李恩佐英文频道",
       "author": "演讲辩论标化考试指导",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "travel"
+        "travel",
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -20516,13 +20661,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV124411W7jL/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV124411W7jL/zh.srt",
       "cover_url": "http://i0.hdslb.com/bfs/archive/685103231986aa222135ea6b6704a9c6f6d5bc8e.jpg",
       "cover_rel": "covers/bilibili/BV124411W7jL.jpg",
@@ -20542,20 +20688,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit REPLACE; spoken-EN short dialogue preferred"
+      "notes": "learning-audit REPLACE; spoken-EN short dialogue preferred | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 233 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "705 段，样本充足",
+          "题材词命中：travel/film/gaming"
+        ],
+        "words_per_minute": 233.0,
+        "segments": 705,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV124411W7jL/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.401680+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1TLCTztE1w",
       "title": "学英语最有效的方法？跟读就对了！美国人在每天最常说的300句话！",
       "author": "胡辣汤酱_",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "daily_life"
+        "daily_life",
+        "film",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -20564,13 +20735,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1TLCTztE1w/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1TLCTztE1w/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/6fbda6817b1770fafe0038e96be3d84b550f0274.jpg",
       "cover_rel": "covers/bilibili/BV1TLCTztE1w.jpg",
@@ -20590,15 +20762,39 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit CN-search gap fill"
+      "notes": "learning-audit CN-search gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 256 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "614 段，样本充足",
+          "题材词命中：daily_life/film/gaming"
+        ],
+        "words_per_minute": 255.7,
+        "segments": 614,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1TLCTztE1w/en.srt",
+        "latin_ratio": 0.987,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=0.987 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.618425+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1MY411V7uB",
       "title": "TED科普：听力的科学",
       "author": "环球纪录频道",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech"
+        "tech",
+        "workplace"
       ],
       "series_id": null,
       "episode": null,
@@ -20612,13 +20808,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1MY411V7uB/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1MY411V7uB/zh.srt",
       "cover_url": "http://i0.hdslb.com/bfs/archive/99c12b48a95cd08e6430cdc781dfa34ee5ab22ba.jpg",
       "cover_rel": "covers/bilibili/BV1MY411V7uB.jpg",
@@ -20638,7 +20835,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit CN-search gap fill"
+      "notes": "learning-audit CN-search gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 169 wpm 偏快",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "599 段，样本充足",
+          "题材词命中：tech/workplace"
+        ],
+        "words_per_minute": 169.1,
+        "segments": 599,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1MY411V7uB/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:15:34.039665+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "tech"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-film-BV1HQDwYCEab",
@@ -20690,14 +20910,16 @@
       "id": "loose-bilibili-campus-BV1934y1C7ft",
       "title": "English Pronouciation In Use 剑桥国际英语英语在用 高级_完结",
       "author": "Bilibili",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
+        "film",
+        "gaming",
         "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B2",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -20706,18 +20928,19 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1934y1C7ft/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1934y1C7ft/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1934y1C7ft.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 309.0,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -20732,7 +20955,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit pool gap fill"
+      "notes": "learning-audit pool gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 265 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "173 段，样本充足",
+          "题材词命中：film/gaming/campus"
+        ],
+        "words_per_minute": 265.4,
+        "segments": 173,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1934y1C7ft/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.706099+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "campus"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV1hUkHzME1q",
@@ -20830,14 +21076,16 @@
       "id": "loose-bilibili-tech-BV1ff4y127PP",
       "title": "[英字] TED Ed | 20200605 珍妮·古道尔朗读温馨小故事",
       "author": "智渔Luna",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech"
+        "film",
+        "campus",
+        "workplace"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -20845,13 +21093,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1ff4y127PP/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1ff4y127PP/zh.srt",
       "cover_url": "https://i2.hdslb.com/bfs/archive/04fd15cfe722ef967ae2fc0b4592ac51db77d23f.jpg",
       "cover_rel": "covers/bilibili/BV1ff4y127PP.jpg",
       "youtube_id": null,
@@ -20870,7 +21121,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit pool gap fill"
+      "notes": "learning-audit pool gap fill | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 299 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "461 段，样本充足",
+          "题材词命中：film/campus/workplace"
+        ],
+        "words_per_minute": 298.5,
+        "segments": 461,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1ff4y127PP/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:33.940929+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "tech"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-travel-BV1p7CAz6EVV",
@@ -21014,14 +21288,16 @@
       "id": "loose-bilibili-workplace-BV1jBkYzyEbj",
       "title": "职场英语38｜会议结束前多说一句话，行动项就不会烂尾",
       "author": "双耳视界Bilisten",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "workplace"
+        "film",
+        "gaming",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21030,13 +21306,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1jBkYzyEbj/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1jBkYzyEbj/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/8f1c27339353ca49ac54d7012055aa94bf7b90de.jpg",
       "cover_rel": "covers/bilibili/BV1jBkYzyEbj.jpg",
@@ -21056,20 +21333,44 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 244 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "731 段，样本充足",
+          "题材词命中：film/gaming/campus"
+        ],
+        "words_per_minute": 243.9,
+        "segments": 731,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1jBkYzyEbj/en.srt",
+        "latin_ratio": 0.988,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=0.988 level=C1",
+        "analyzed_at": "2026-12-06T10:15:33.932173+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV1a4CKzcESK",
       "title": "🔥《职场商务英语6000句》第12组｜共300组｜每日更新｜对话跟读练习",
       "author": "跟安安学英语",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
-        "workplace"
+        "workplace",
+        "gaming"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B2",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21077,13 +21378,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1a4CKzcESK/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1a4CKzcESK/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/e574e9a1e351d24ed347502f0f0366899fbfb132.jpg",
       "cover_rel": "covers/bilibili/BV1a4CKzcESK.jpg",
       "youtube_id": null,
@@ -21102,20 +21406,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 203 wpm 快速母语",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "281 段，样本充足",
+          "题材词命中：workplace/gaming"
+        ],
+        "words_per_minute": 203.2,
+        "segments": 281,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1a4CKzcESK/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.079762+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV13pGb6PETh",
       "title": "英语求职面试实战模拟】💼 B1-B2真实对话+影子跟读，带你攻克面试难关（附逐字稿）（邪修英语-磨耳朵-助眠）",
       "author": "MasterwithEase",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "workplace"
+        "film",
+        "workplace",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "B1",
       "ages": [
         "junior",
         "senior",
@@ -21124,13 +21453,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV13pGb6PETh/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV13pGb6PETh/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/884adad14cbd4d2306bc660feffd2dafc47e52fd.jpg",
       "cover_rel": "covers/bilibili/BV13pGb6PETh.jpg",
@@ -21150,20 +21480,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 124 wpm 常速",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "641 段，样本充足",
+          "题材词命中：film/workplace/tech"
+        ],
+        "words_per_minute": 124.2,
+        "segments": 641,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV13pGb6PETh/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B1",
+        "analyzed_at": "2026-12-06T10:15:34.460634+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV1cbK6z7EXy",
       "title": "🎧保母级听力训练｜一次听懂求职面试的所有英语对话｜面试英文｜求职对话练习｜轻松学英文｜零基础学英文｜职场英文｜最高效的英文学习方法｜一小时听英文",
       "author": "决胜谋略",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
-        "workplace"
+        "workplace",
+        "travel",
+        "daily_life"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -21171,13 +21526,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1cbK6z7EXy/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1cbK6z7EXy/zh.srt",
       "cover_url": "http://i0.hdslb.com/bfs/archive/e576891fdc7f4ccfead8581a48199ae98a7a28b0.jpg",
       "cover_rel": "covers/bilibili/BV1cbK6z7EXy.jpg",
       "youtube_id": null,
@@ -21196,7 +21554,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 39 wpm 偏慢",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "126 段，样本充足",
+          "题材词命中：workplace/travel/daily_life"
+        ],
+        "words_per_minute": 38.8,
+        "segments": 126,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1cbK6z7EXy/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T10:15:34.536538+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1RzkhzKEyy",
@@ -21204,12 +21585,14 @@
       "author": "口语骑士Hayden",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "tech"
+        "tech",
+        "film",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21218,13 +21601,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1RzkhzKEyy/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1RzkhzKEyy/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/b850242021370490c5187b62aad7a3ab6d677913.jpg",
       "cover_rel": "covers/bilibili/BV1RzkhzKEyy.jpg",
@@ -21244,20 +21628,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 237 wpm 快速母语",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "94 段，样本充足",
+          "题材词命中：tech/film/campus"
+        ],
+        "words_per_minute": 236.7,
+        "segments": 94,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1RzkhzKEyy/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:33.898494+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "tech"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1HM411M7QH",
       "title": "TED双语字幕 | 光荣与梦想：特奥会让我做了真正自己",
       "author": "TED英语",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech"
+        "tech",
+        "gaming",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B2",
+      "level": "A2",
       "ages": [
         "junior",
         "senior",
@@ -21266,13 +21675,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1HM411M7QH/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1HM411M7QH/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/6b43446981872b9dc85da0827bc8645dd88d5323.jpg",
       "cover_rel": "covers/bilibili/BV1HM411M7QH.jpg",
@@ -21292,20 +21702,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 90 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "176 段，样本充足",
+          "题材词命中：tech/gaming/campus"
+        ],
+        "words_per_minute": 90.3,
+        "segments": 176,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1HM411M7QH/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=A2",
+        "analyzed_at": "2026-12-06T10:15:34.254981+00:00",
+        "prev_level": "B2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "tech"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV15V411w79f",
       "title": "TED每日精讲：逆袭，从假装强大开始",
       "author": "TED英语听说",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "tech"
+        "film",
+        "campus",
+        "workplace"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21341,20 +21776,45 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 178 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "569 段，样本充足",
+          "题材词命中：film/campus/workplace"
+        ],
+        "words_per_minute": 177.9,
+        "segments": 569,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV15V411w79f/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.379965+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "tech"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1U4411n7Va",
       "title": "英语口语练习 14个月口语情况 自我记录 自我激励 要坚持",
       "author": "我是来自吉林的湖南啊",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "daily_life"
+        "daily_life",
+        "travel",
+        "news"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21363,13 +21823,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1U4411n7Va/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1U4411n7Va/zh.srt",
       "cover_url": "http://i1.hdslb.com/bfs/archive/983f2667f6521c600f2eca1f369e5300b1c2c068.jpg",
       "cover_rel": "covers/bilibili/BV1U4411n7Va.jpg",
@@ -21389,20 +21850,43 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 279 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "120 段，样本充足",
+          "题材词命中：daily_life/travel/news"
+        ],
+        "words_per_minute": 279.4,
+        "segments": 120,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1U4411n7Va/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=C1",
+        "analyzed_at": "2026-12-06T10:15:33.921815+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1pB4y147wb",
       "title": "日常情景英语口语---每天”吃饭“时候就能说的惯用英语口语。",
       "author": "小路老师聊英语",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
         "daily_life"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "A1",
       "ages": [
         "junior",
         "senior",
@@ -21411,13 +21895,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1pB4y147wb/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1pB4y147wb/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/24dfd3fafe16ad04a011081e8a619f632e22743e.jpg",
       "cover_rel": "covers/bilibili/BV1pB4y147wb.jpg",
@@ -21437,7 +21922,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.8,
+        "reasons": [
+          "语速 25 wpm 偏慢",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "54 段，样本充足"
+        ],
+        "words_per_minute": 25.3,
+        "segments": 54,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1pB4y147wb/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.8 latin=1.0 level=A1",
+        "analyzed_at": "2026-12-06T10:15:34.042974+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1NzkCz9Eb9",
@@ -21504,13 +22011,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV132kYzuEmu/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV132kYzuEmu/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/2d822c995f9200111fc83b24431cf0e0fa4a19d8.jpg",
       "cover_rel": "covers/bilibili/BV132kYzuEmu.jpg",
       "youtube_id": null,
@@ -21529,7 +22039,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.45,
+        "reasons": [
+          "语速 178 wpm 快速母语",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 20 段，样本偏少"
+        ],
+        "words_per_minute": 178.4,
+        "segments": 20,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV132kYzuEmu/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.45 < 0.7",
+        "analyzed_at": "2026-12-06T10:15:34.493576+00:00",
+        "prev_level": "C1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV138411c7x3",
@@ -21542,7 +22074,7 @@
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21551,13 +22083,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV138411c7x3/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV138411c7x3/zh.srt",
       "cover_url": "http://i0.hdslb.com/bfs/archive/779e2583b58e5fad79352faf60b41bf1f090fa7b.jpg",
       "cover_rel": "covers/bilibili/BV138411c7x3.jpg",
@@ -21577,7 +22110,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.45,
+        "reasons": [
+          "语速 226 wpm 快速母语",
+          "短句占比 65%、疑问句 65%，判定对话场景",
+          "字幕质量 ok",
+          "仅 17 段，样本偏少"
+        ],
+        "words_per_minute": 226.4,
+        "segments": 17,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV138411c7x3/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.45 < 0.7",
+        "analyzed_at": "2026-12-06T10:15:34.532157+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1iLdrBUEwd",
@@ -21598,13 +22153,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1iLdrBUEwd/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1iLdrBUEwd/zh.srt",
       "cover_url": "http://i0.hdslb.com/bfs/archive/863886707186ca4113c927a67d59efd4fe6c329d.jpg",
       "cover_rel": "covers/bilibili/BV1iLdrBUEwd.jpg",
       "youtube_id": null,
@@ -21623,7 +22181,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | media_salvage | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.45,
+        "reasons": [
+          "语速 13 wpm 偏慢",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 9 段，样本偏少"
+        ],
+        "words_per_minute": 12.8,
+        "segments": 9,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1iLdrBUEwd/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.45 < 0.7",
+        "analyzed_at": "2026-12-06T10:15:34.500289+00:00",
+        "prev_level": "A1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1uhkCzFEtF",
@@ -21675,14 +22255,16 @@
       "id": "loose-bilibili-daily_life-BV1PR1iz3E9f",
       "title": "Ep54 沉浸式生活英语｜医院看病的全过程（纯享版）",
       "author": "EthanEnglish",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "daily_life"
+        "travel",
+        "film",
+        "campus"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "C1",
       "ages": [
         "junior",
         "senior",
@@ -21691,13 +22273,14 @@
       ],
       "content_language": "en",
       "subtitle_langs": [
+        "en",
         "zh"
       ],
-      "en_status": "pending",
+      "en_status": "ready",
       "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1PR1iz3E9f/en.srt",
       "subtitle_zh_rel": "subtitles/bilibili/BV1PR1iz3E9f/zh.srt",
       "cover_url": "http://i1.hdslb.com/bfs/archive/ad0862e8eca2b17c421026023662c6666f62856e.jpg",
       "cover_rel": "covers/bilibili/BV1PR1iz3E9f.jpg",
@@ -21717,7 +22300,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit daily_life gap fill"
+      "notes": "learning-audit daily_life gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 178 wpm 快速母语",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "732 段，样本充足",
+          "题材词命中：travel/film/campus"
+        ],
+        "words_per_minute": 178.0,
+        "segments": 732,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/subs/bilibili/BV1PR1iz3E9f/en.srt",
+        "latin_ratio": 0.989,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=0.989 level=C1",
+        "analyzed_at": "2026-12-06T10:15:34.212606+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     }
   ],
   "srt_only_packages": [

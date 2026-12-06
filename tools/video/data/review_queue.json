@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T09:49:54.833465+00:00",
+  "updated_at": "2026-12-06T10:15:34.739612+00:00",
   "items": [
     {
       "id": "loose-bili-campus-BV15V411y7YP",
@@ -936,6 +936,24 @@
       "external_id": "BV1e9v8BhELV",
       "reason": "无可用英文字幕/转写，暂无法技能判别（待软字幕或确认后 ASR）",
       "confidence": null
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV132kYzuEmu",
+      "external_id": "BV132kYzuEmu",
+      "reason": "置信度 0.45 < 0.7",
+      "confidence": 0.45
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV1iLdrBUEwd",
+      "external_id": "BV1iLdrBUEwd",
+      "reason": "置信度 0.45 < 0.7",
+      "confidence": 0.45
+    },
+    {
+      "id": "loose-bilibili-daily_life-BV138411c7x3",
+      "external_id": "BV138411c7x3",
+      "reason": "置信度 0.45 < 0.7",
+      "confidence": 0.45
     }
   ]
 }

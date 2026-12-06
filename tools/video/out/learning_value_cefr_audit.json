@@ -6,9 +6,9 @@
     "KEEP": 115,
     "REPLACE": 28
   },
-  "transcript_backed": 104,
-  "cefr_classified_high_conf": 86,
-  "level_uncertain": 71,
+  "transcript_backed": 137,
+  "cefr_classified_high_conf": 118,
+  "level_uncertain": 30,
   "level_changed_vs_prev": 11,
   "items": [
     {
@@ -4734,5 +4734,16 @@
       "action_flags": [],
       "external_id": "BV1e9v8BhELV"
     }
-  ]
+  ],
+  "followup": {
+    "generated_at": "2026-12-06T10:15:45.750338+00:00",
+    "softsub": {
+      "both": 137,
+      "missing": 11
+    },
+    "transcript_backed": 137,
+    "cefr_classified_high_conf": 118,
+    "level_uncertain": 30,
+    "note": "softsub/zh2en + reanalyze only; DROP/REPLACE not redone"
+  }
 }
