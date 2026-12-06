@@ -1,0 +1,18 @@
+{
+  "stem": "070_重生_旧路考试前一晚",
+  "done": true,
+  "registered_at": "2026-12-07T04:12:34+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "92c342fdf071e6bd6e71347dba8d994b0e53001b",
+    "2": "79b02c16bd0936bfd6cea4aa689fc21b8aac5284",
+    "3": "9c1756da2c4ec88a0c46b661c57e0a3f634542c4",
+    "4": "376383cac3beb144c4264ee9e79c2224a6937462",
+    "5": "71b04a726814a8a6f3ec7d20e36e061f69b30f16",
+    "6": "f937029daf912ddc38cf25006508ac89823d64a0",
+    "7": "4e5f9ee5faa14c15e17ad6572744cf3089eba7f9",
+    "8": "94f2ca3e7da32bc4df27bfd1ce04c0a90f0385b3"
+  },
+  "percentile": 95.8,
+  "verdict": "PASS_HIGH"
+}
