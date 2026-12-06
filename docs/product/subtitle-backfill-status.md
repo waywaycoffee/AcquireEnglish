@@ -60,10 +60,12 @@ tools\subtitle\.venv\Scripts\python.exe -u -X utf8 tools\subtitle\backfill_oss_m
 
 ## 五、剩余待办（按顺序）
 
-1. **回写 OSS**：Windows 侧 `push_srt_to_oss.py --mode stage` 组树到 `tools\subtitle\cache\push_tree\` 并写 `rels.txt`；再 scp 到 ECS `.../media/` 与 `/tmp/srt_rels.txt`；ECS 上 `--mode push`（用 `oss_storage.put_file`，`content_type="text/plain; charset=utf-8"`）。
+1. **把已完成的 100 条 SRT 推到 OSS**。仓库里的 `backfill_oss_missing_subs.py` 已带 `oss_auto_upload`（默认每条生成完自动推、`--no-push-oss` 可关），但本轮 100 条是用旧副本跑的，**没有触发自动上传**，需要补推一次：
+   - 走 `push_srt_to_oss.py --mode stage` 在本地组树到 `tools\subtitle\cache\push_tree\` 并写 `rels.txt`，scp 到 ECS `.../media/` 与 `/tmp/srt_rels.txt`，再在 ECS 跑 `--mode push`（`oss_storage.put_file`，`content_type="text/plain; charset=utf-8"`）；
+   - 或直接遍历 `manifest.jsonl`，逐行调 `oss_auto_upload.upload_from_manifest_row`。
 2. **回写清单**：把 `manifest.jsonl` 的 `en_rel/zh_rel/cues/duration_sec` 灌回 `video_classified_catalog.json` 的 `subtitle_langs`、`en_status`、`zh_status`、`duration_sec`，重建分类清单，重启 `acquireenglish-api`。
 3. **Bob/Volka 的 ZH**：EN 已有、ZH pending 53 条，本轮未排期。
-4. **push_tree 尚未生成**，首次回写前需要先跑 stage。
+4. `walk`(6) + `minecraft-easy-english`(2) 正在跑，单条 849MB 级别，下载占大头。
 
 ## 六、校验口径
 
