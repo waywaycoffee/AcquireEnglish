@@ -1,11 +1,12 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-06 16:45
+Updated: 2026-12-06 17:10
 
 ## Current process
 
-- **batch_h_04 进行中：1/6**（047 本机收官；048/049/050/051/053 待做）
+- **batch_h_04 进行中：2/6**（047/048 本机收官；049/050/051/053 待做）
   - 047：percentile=99.98，PASS_HIGH（接管上一实例断点：草稿与组装已完成但未打分/未登记/未提交，本轮补齐全流程）
+  - 048：percentile=99.88，PASS_HIGH（全新创作，全 8 章一次过；本章 34 词：ch4 缺 beeves/cloths/farmer/injure、ch5 缺 bricks/county/fridge/insect、ch7 缺 camera/devote/hanged/labour、ch8 缺 cancer/dialog/heater/lately——按 JSON 矩阵核对，勿凭记忆）
   - 注意：books/ 下 048/049/050/051/053 存在 12-05 前旧版文件但均未验收登记（verify 报错），属历史废稿，按新管线重做，组装时直接覆盖
 - **WebNovelBench 打分闭环进度（batch_h_03）**：
   - 038：percentile=99.91，PASS_HIGH
