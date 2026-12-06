@@ -124,7 +124,8 @@ async def generate_png(prompt: str) -> bytes:
         "model": settings.flashcard_image_model.strip(),
         "prompt": prompt,
         "size": settings.flashcard_image_size.strip() or "2K",
-        "response_format": "b64_json",
+        # Prefer URL over b64_json: 2K PNGs as base64 stall the ECS worker for minutes.
+        "response_format": "url",
         "output_format": "png",
         # 卡面自带我们的品牌视觉，不要平台的“AI 生成”角标。
         "watermark": False,
@@ -160,7 +161,8 @@ async def generate_png(prompt: str) -> bytes:
     url = str(first.get("url") or "").strip()
     if not url:
         raise IllustrationError("Ark 返回缺少图片地址")
-    async with httpx.AsyncClient(timeout=60) as client:
+    # Seedream 2K PNG can be multi‑MB; ECS→TOS download needs headroom.
+    async with httpx.AsyncClient(timeout=120) as client:
         got = await client.get(url)
     if got.status_code >= 400:
         raise IllustrationError(f"下载生成图失败 {got.status_code}")
