@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T10:15:34.739612+00:00",
+  "updated_at": "2026-12-06T10:58:30.435411+00:00",
   "items": [
     {
       "id": "loose-bili-campus-BV15V411y7YP",
@@ -954,6 +954,18 @@
       "external_id": "BV138411c7x3",
       "reason": "置信度 0.45 < 0.7",
       "confidence": 0.45
+    },
+    {
+      "id": "loose-bilibili-film-BV1HQDwYCEab",
+      "external_id": "BV1HQDwYCEab",
+      "reason": "置信度 0.55 < 0.7",
+      "confidence": 0.55
+    },
+    {
+      "id": "loose-bilibili-workplace-BV1hUkHzME1q",
+      "external_id": "BV1hUkHzME1q",
+      "reason": "置信度 0.55 < 0.7",
+      "confidence": 0.55
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T10:15:34.736547+00:00",
+  "generated_at": "2026-12-06T10:58:30.432617+00:00",
   "taxonomy_version": "v4",
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -38,15 +38,15 @@
     },
     "by_skill_tag": {
       "chunks": 8,
-      "oral_scene": 238,
+      "oral_scene": 221,
       "story_retell": 3,
-      "listening_explain": 80,
-      "shadowing": 44
+      "listening_explain": 92,
+      "shadowing": 49
     },
     "by_zh_status": {
       "missing": 16,
-      "pending": 88,
-      "ready": 269
+      "pending": 66,
+      "ready": 291
     },
     "by_derived_channel": {
       "follow": 56,
@@ -62,10 +62,8 @@
     "oss_mp4_total": 172,
     "taxonomy_version": "v4",
     "ingest_tool": "ingest_video",
-    "auto_pipeline_at": "2026-12-06T10:14:34.487354+00:00",
-    "deepseek_backfill_updated": 21,
-    "skill_ingest_last_run": "2026-12-06T10:15:34.736838+00:00",
-    "skill_ingest_analyzed": 137
+    "skill_ingest_last_run": "2026-12-06T10:58:30.432810+00:00",
+    "skill_ingest_analyzed": 7
   },
   "items": [
     {
@@ -8143,12 +8141,14 @@
       "author": "B站英语候选",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "workplace"
+        "workplace",
+        "tech",
+        "news"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -8156,17 +8156,20 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1nd1pzAErH/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1nd1pzAErH/zh.srt",
       "cover_url": null,
       "cover_rel": "covers/bilibili/BV1nd1pzAErH.jpg",
       "youtube_id": null,
-      "duration_sec": null,
+      "duration_sec": 179.9,
       "size_bytes": null,
       "source": "ingest_video",
       "source_type": "bilibili",
@@ -8181,7 +8184,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "池内候选；需抽样确认英语口播后改为 locked"
+      "notes": "池内候选；需抽样确认英语口播后改为 locked | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 151 wpm 偏快",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "44 段，样本充足",
+          "题材词命中：workplace/tech/news"
+        ],
+        "words_per_minute": 151.0,
+        "segments": 44,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1nd1pzAErH/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:58:30.431884+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bili-tech-BV1xZxzzTEuD",
@@ -20864,14 +20890,16 @@
       "id": "loose-bilibili-film-BV1HQDwYCEab",
       "title": "介绍真正简单的英语系列播客 Introducing Real Easy English｜BBC Real Easy English 真正简单的英语",
       "author": "Freedom__00",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "film"
+        "film",
+        "tech",
+        "daily_life"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "A2",
       "ages": [
         "junior",
         "senior",
@@ -20879,13 +20907,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1HQDwYCEab/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1HQDwYCEab/zh.srt",
       "cover_url": "https://i2.hdslb.com/bfs/archive/720fc91c49a069ea2e5e528006dbf3d91b038457.jpg",
       "cover_rel": "covers/bilibili/BV1HQDwYCEab.jpg",
       "youtube_id": null,
@@ -20904,7 +20935,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit pool gap fill"
+      "notes": "learning-audit pool gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 94 wpm 偏慢",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "仅 15 段，样本偏少",
+          "题材词命中：film/tech/daily_life"
+        ],
+        "words_per_minute": 93.8,
+        "segments": 15,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1HQDwYCEab/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T10:58:30.401729+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "film"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-campus-BV1934y1C7ft",
@@ -20986,12 +21040,13 @@
       "author": "旺财英语",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "workplace"
+        "workplace",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -20999,13 +21054,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1hUkHzME1q/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1hUkHzME1q/zh.srt",
       "cover_url": "https://i0.hdslb.com/bfs/archive/5baf8b42e1c250f0191d8a000000d2696a5c2c1c.png",
       "cover_rel": "covers/bilibili/BV1hUkHzME1q.jpg",
       "youtube_id": null,
@@ -21024,7 +21082,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit pool gap fill"
+      "notes": "learning-audit pool gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.55,
+        "reasons": [
+          "语速 153 wpm 偏快",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "仅 24 段，样本偏少",
+          "题材词命中：workplace/tech"
+        ],
+        "words_per_minute": 152.5,
+        "segments": 24,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1hUkHzME1q/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "review",
+        "decision_reason": "置信度 0.55 < 0.7",
+        "analyzed_at": "2026-12-06T10:58:30.414239+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-workplace-BV1deCNziEDh",
@@ -21032,12 +21113,14 @@
       "author": "旺财英语",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "workplace"
+        "workplace",
+        "campus",
+        "tech"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A2",
+      "level": "B1",
       "ages": [
         "junior",
         "senior",
@@ -21045,13 +21128,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1deCNziEDh/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1deCNziEDh/zh.srt",
       "cover_url": "https://i1.hdslb.com/bfs/archive/e88346f9a141b56e42997079f6c4753499cfa4f8.png",
       "cover_rel": "covers/bilibili/BV1deCNziEDh.jpg",
       "youtube_id": null,
@@ -21070,7 +21156,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit pool gap fill"
+      "notes": "learning-audit pool gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 126 wpm 常速",
+          "默认按口播场景处理（无更强信号）",
+          "字幕质量 ok",
+          "30 段，样本充足",
+          "题材词命中：workplace/campus/tech"
+        ],
+        "words_per_minute": 125.9,
+        "segments": 30,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1deCNziEDh/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B1",
+        "analyzed_at": "2026-12-06T10:58:30.417757+00:00",
+        "prev_level": "A2",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "workplace"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-tech-BV1ff4y127PP",
@@ -21152,12 +21261,14 @@
       "author": "月光下的闰土和猹",
       "skill_tag": "oral_scene",
       "topic_tags": [
-        "travel"
+        "travel",
+        "tech",
+        "daily_life"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "A0",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -21165,13 +21276,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1p7CAz6EVV/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1p7CAz6EVV/zh.srt",
       "cover_url": "http://i1.hdslb.com/bfs/archive/6b104a6f24cc91d7a7387ba859d9cc3a6a383ee3.jpg",
       "cover_rel": "covers/bilibili/BV1p7CAz6EVV.jpg",
       "youtube_id": null,
@@ -21190,7 +21304,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 158 wpm 偏快",
+          "短句占比 79%、疑问句 9%，判定对话场景",
+          "字幕质量 ok",
+          "165 段，样本充足",
+          "题材词命中：travel/tech/daily_life"
+        ],
+        "words_per_minute": 158.1,
+        "segments": 165,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1p7CAz6EVV/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:58:30.406235+00:00",
+        "prev_level": "A0",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "travel"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-film-BV1sJ4m1t7wg",
@@ -21950,14 +22087,16 @@
       "id": "loose-bilibili-daily_life-BV1NzkCz9Eb9",
       "title": "如何在日常生活中用英语思考",
       "author": "VolkaEnglish",
-      "skill_tag": "oral_scene",
+      "skill_tag": "listening_explain",
       "topic_tags": [
-        "daily_life"
+        "daily_life",
+        "film",
+        "workplace"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -21965,13 +22104,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1NzkCz9Eb9/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1NzkCz9Eb9/zh.srt",
       "cover_url": "http://i2.hdslb.com/bfs/archive/fd1aff913f4548d4e37bee6a9935f07b04a78220.jpg",
       "cover_rel": "covers/bilibili/BV1NzkCz9Eb9.jpg",
       "youtube_id": null,
@@ -21990,7 +22132,30 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit gap fill"
+      "notes": "learning-audit gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.9,
+        "reasons": [
+          "语速 158 wpm 偏快",
+          "出现讲解/示范用语（means / for example / listen and repeat 等）",
+          "字幕质量 ok",
+          "182 段，样本充足",
+          "题材词命中：daily_life/film/workplace"
+        ],
+        "words_per_minute": 157.7,
+        "segments": 182,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1NzkCz9Eb9/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.9 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:58:30.427286+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV132kYzuEmu",
@@ -22209,14 +22374,14 @@
       "id": "loose-bilibili-daily_life-BV1uhkCzFEtF",
       "title": "Ep55 沉浸式生活英语｜吃晚饭饭学地道英语",
       "author": "EthanEnglish",
-      "skill_tag": "oral_scene",
+      "skill_tag": "shadowing",
       "topic_tags": [
         "daily_life"
       ],
       "series_id": null,
       "episode": null,
       "package_id": null,
-      "level": "B1",
+      "level": "B2",
       "ages": [
         "junior",
         "senior",
@@ -22224,13 +22389,16 @@
         "adult"
       ],
       "content_language": "en",
-      "subtitle_langs": [],
-      "en_status": "pending",
-      "zh_status": "pending",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "en_status": "ready",
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": null,
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "subtitles/bilibili/BV1uhkCzFEtF/en.srt",
+      "subtitle_zh_rel": "subtitles/bilibili/BV1uhkCzFEtF/zh.srt",
       "cover_url": "http://i1.hdslb.com/bfs/archive/0f7f936306493a9ae70865bd0dfbf44c05ca0152.jpg",
       "cover_rel": "covers/bilibili/BV1uhkCzFEtF.jpg",
       "youtube_id": null,
@@ -22249,7 +22417,29 @@
         "interest",
         "recommend"
       ],
-      "notes": "learning-audit daily_life gap fill"
+      "notes": "learning-audit daily_life gap fill | deepseek_translate | skill_ingest_analyzed",
+      "classification": {
+        "confidence": 0.8,
+        "reasons": [
+          "语速 159 wpm 偏快",
+          "分句密、单句短，适合跟读",
+          "字幕质量 ok",
+          "132 段，样本充足"
+        ],
+        "words_per_minute": 158.6,
+        "segments": 132,
+        "transcript_quality": "ok",
+        "transcript_source": "local:/Users/way/程序/acquireEnglish/tools/video/.work/ingest/asr/BV1uhkCzFEtF/en.srt",
+        "latin_ratio": 1.0,
+        "decision": "keep",
+        "decision_reason": "confidence=0.8 latin=1.0 level=B2",
+        "analyzed_at": "2026-12-06T10:58:30.410884+00:00",
+        "prev_level": "B1",
+        "prev_skill_tag": "oral_scene",
+        "prev_topic_tags": [
+          "daily_life"
+        ]
+      }
     },
     {
       "id": "loose-bilibili-daily_life-BV1PR1iz3E9f",
