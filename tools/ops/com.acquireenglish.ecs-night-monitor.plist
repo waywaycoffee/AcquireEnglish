@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Install (Mac):
+    cp tools/ops/com.acquireenglish.ecs-night-monitor.plist ~/Library/LaunchAgents/
+    # edit ProgramArguments path if repo not at default
+    launchctl unload ~/Library/LaunchAgents/com.acquireenglish.ecs-night-monitor.plist 2>/dev/null || true
+    launchctl load ~/Library/LaunchAgents/com.acquireenglish.ecs-night-monitor.plist
+
+  Runs every 10 minutes while logged in (including overnight).
+  Log: ~/Library/Logs/acquireenglish/ecs-night-monitor.log
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.acquireenglish.ecs-night-monitor</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/bash</string>
+      <string>/Users/way/程序/acquireEnglish/tools/ops/mac_ecs_night_monitor.sh</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/way/Library/Logs/acquireenglish/ecs-night-monitor.launchd.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/way/Library/Logs/acquireenglish/ecs-night-monitor.launchd.err</string>
+  </dict>
+</plist>
