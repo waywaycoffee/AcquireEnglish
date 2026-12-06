@@ -67,8 +67,12 @@ def remove_edge_background(img: Image.Image, tol: int = EDGE_TOL) -> Image.Image
     return img
 
 
-def _trim_alpha(img: Image.Image, pad: int = 4) -> Image.Image:
-    bbox = img.getbbox()
+def _trim_alpha(img: Image.Image, pad: int = 4, threshold: int = 24) -> Image.Image:
+    """按 alpha 阈值裁边：忽略去底后残留的极淡柔光，避免主体被无意义地缩小。"""
+    mask = img.getchannel("A").point(lambda v: 255 if v > threshold else 0)
+    bbox = mask.getbbox()
+    if not bbox:
+        bbox = img.getbbox()
     if not bbox:
         return img
     l, t, r, b = bbox
@@ -105,9 +109,10 @@ def fit_background(img: Image.Image, w: int, h: int) -> Image.Image:
     return img.resize((w, h), Image.LANCZOS).convert("RGB")
 
 
-def process(src: bytes | str | Path, out: str | Path, w: int, h: int, transparent: bool) -> Path:
+def process(src: bytes | str | Path, out: str | Path, w: int, h: int, transparent: bool,
+            fill: float = SPRITE_FILL) -> Path:
     img = open_image(src)
-    result = fit_sprite(img, w, h) if transparent else fit_background(img, w, h)
+    result = fit_sprite(img, w, h, fill=fill) if transparent else fit_background(img, w, h)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     result.save(out, "PNG", optimize=True)

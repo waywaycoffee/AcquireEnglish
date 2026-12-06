@@ -106,7 +106,8 @@ def generate_one(asset: dict, spec: dict, args, key: str) -> dict:
                 detail = exc.read().decode("utf-8", "ignore")[:200]
                 if candidate == "2K":
                     raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
-        postprocess.process(raw, out, asset["width"], asset["height"], asset["transparent"])
+        postprocess.process(raw, out, asset["width"], asset["height"],
+                            asset["transparent"], asset.get("fill", postprocess.SPRITE_FILL))
         return {
             "file": name,
             "status": "ok",
