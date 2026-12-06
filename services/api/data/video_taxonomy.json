@@ -398,6 +398,10 @@
     "level_ladder": "推荐按 A0→A2 分层：零基础用户默认 A0/A1，逐级向上；任何一档不得为 0（除该档确实无内容时按相邻档补齐并标注）",
     "recommend_subtitle_rail": "中英字幕允许一起加载：同一片源可同时挂英/中两轨，推荐位也照常可双语显示；中文字幕轨不构成「非英文片源」的判定依据",
     "recommend_requires_transcript": "进推荐位的条目必须能挂上英文字幕（subtitle_en_rel 或 subtitle_langs 含 en），没有英语转写的片源只进学习/课程位",
-    "loose_topic_tags_max": "散片 topic_tags 最多 3 个，按主次排列，第 1 个作为主题材进兴趣轮转"
+    "loose_topic_tags_max": "散片 topic_tags 最多 3 个，按主次排列，第 1 个作为主题材进兴趣轮转",
+    "level_supply_floor": "散片可播底仓（按实测等级）：A0 30 / A1 15 / A2 60 / B1 3；入库时按缺口配比补，不靠压低门槛凑数",
+    "a0_structural_rule": "A0 = 结构上的零基础：top-3000 覆盖率≥0.93、单句≤5 词、语速≤105 词/分、单条≤300 秒；等级公式本身无 A0 档（≥0.96 落 A1），故 A0 用结构条件判定",
+    "level_measured_not_guessed": "等级用真实字幕（ASR 或官方英字）按 CEFR 覆盖率算法实测（top-3000 覆盖率 + 平均词长 + 稀有词型率），禁止按标题或题材猜等级",
+    "beginner_ingest": "按等级补片走 tools/subtitle/ingest_bilibili_beginner.py --target A0:30 --target A2:60：搜片→ASR 英字→机翻中字→字幕与封面入 OSS→回写 catalog；纯英判定用虚词占比（<0.18 视为非英语口播）"
   }
 }
