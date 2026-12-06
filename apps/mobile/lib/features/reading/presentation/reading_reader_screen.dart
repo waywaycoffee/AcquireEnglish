@@ -52,6 +52,7 @@ import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
 import '../domain/reading_series_slice.dart';
 import '../domain/reading_slice_splitter.dart';
+import '../domain/reading_eye_care.dart';
 import '../domain/reading_study_mode.dart';
 import 'content_media_provider.dart';
 import 'reading_book_prep_provider.dart';
@@ -108,11 +109,15 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           node.visitChildren(findParagraph);
         }
       }
+
       final root = _articleTextKey.currentContext?.findRenderObject();
       if (root == null) return;
       findParagraph(root);
       final text = paragraph;
-      if (text == null || offset < 0 || offset >= text.text.toPlainText().length) return;
+      if (text == null ||
+          offset < 0 ||
+          offset >= text.text.toPlainText().length)
+        return;
       final boxes = text.getBoxesForSelection(
         TextSelection(baseOffset: offset, extentOffset: offset + 1),
       );
@@ -135,6 +140,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   bool _playingRemote = false;
   bool _speakingSentence = false;
   bool _continuousPlaying = false;
+
   /// When banxue teach stops with 懂了, restart continuous if it was on.
   bool _resumeContinuousAfterTeach = false;
   bool _slowMode = false;
@@ -158,6 +164,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   final Map<int, Map<String, String>> _glossByPage =
       <int, Map<String, String>>{};
   bool _glossLoading = false;
+
   /// False until current page has interactive spans (plain Text first).
   bool _interactiveReady = false;
   int _interactivePage = -1;
@@ -255,15 +262,13 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         ref.read(studyAccountProvider),
         DateTime.now(),
       );
-      await store.saveSelectedMaterials(
-        TodayStudyTrack.reading,
-        <JourneyActivity>[
-          journeyActivity(
-            route: '/reading/${Uri.encodeComponent(doc.id)}',
-            title: doc.displayTitle,
-          ),
-        ],
-      );
+      await store
+          .saveSelectedMaterials(TodayStudyTrack.reading, <JourneyActivity>[
+            journeyActivity(
+              route: '/reading/${Uri.encodeComponent(doc.id)}',
+              title: doc.displayTitle,
+            ),
+          ]);
     } catch (_) {}
   }
 
@@ -438,8 +443,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                   minimumSize: const Size.fromHeight(44),
                 ),
                 onPressed: () {
-                  final ReadingDoc? raw =
-                      ref.read(readingLibraryProvider).docById(widget.docId);
+                  final ReadingDoc? raw = ref
+                      .read(readingLibraryProvider)
+                      .docById(widget.docId);
                   final int offset = raw == null
                       ? 0
                       : readingBodyStartOffset(raw.plainText);
@@ -476,9 +482,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // Warm ECDICT off the critical first paint.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _syncFreqThresholdFromLevel();
-      unawaited(
-        ref.read(offlineWordDictionaryProvider).ensureLoaded(),
-      );
+      unawaited(ref.read(offlineWordDictionaryProvider).ensureLoaded());
       if (mounted) _registerCompanionMediaHost();
     });
     _readingTick = Timer.periodic(const Duration(seconds: 20), (_) {
@@ -486,9 +490,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
         return;
       }
-      ref.read(learningActivityProvider.notifier).recordReadingDuration(
-            duration: const Duration(seconds: 20),
-          );
+      ref
+          .read(learningActivityProvider.notifier)
+          .recordReadingDuration(duration: const Duration(seconds: 20));
     });
   }
 
@@ -498,7 +502,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       child: Row(
         children: <Widget>[
           TextButton(
-            onPressed: _pageIndex == 0 ? null : () => _openPage(doc, _pageIndex - 1),
+            onPressed: _pageIndex == 0
+                ? null
+                : () => _openPage(doc, _pageIndex - 1),
             child: const Text('上一节'),
           ),
           Expanded(
@@ -507,7 +513,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                color: _dark ? const Color(0xFF9A9AA2) : const Color(0xFF6B6B76),
+                color: readingMutedColor(_dark),
               ),
             ),
           ),
@@ -534,7 +540,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     );
   }
 
-  Widget _buildReaderLayout(ReadingDoc doc, Color background, Color foreground, Widget reader) {
+  Widget _buildReaderLayout(
+    ReadingDoc doc,
+    Color background,
+    Color foreground,
+    Widget reader,
+  ) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool wide = constraints.maxWidth >= 800;
@@ -551,22 +562,26 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                     children: <Widget>[
                       Padding(
                         padding: const EdgeInsets.all(16),
-                        child: Text('章节目录', style: TextStyle(color: foreground)),
+                        child: Text(
+                          '章节目录',
+                          style: TextStyle(color: foreground),
+                        ),
                       ),
                       Expanded(
                         child: ListView.builder(
                           itemCount: _pages.length,
-                          itemBuilder: (BuildContext context, int index) => ListTile(
-                            selected: index == _pageIndex,
-                            textColor: foreground,
-                            title: Text('第 ${index + 1} 节'),
-                            onTap: index == _pageIndex
-                                ? null
-                                : () async {
-                                    await _stopContinuous();
-                                    if (mounted) _openPage(doc, index);
-                                  },
-                          ),
+                          itemBuilder: (BuildContext context, int index) =>
+                              ListTile(
+                                selected: index == _pageIndex,
+                                textColor: foreground,
+                                title: Text('第 ${index + 1} 节'),
+                                onTap: index == _pageIndex
+                                    ? null
+                                    : () async {
+                                        await _stopContinuous();
+                                        if (mounted) _openPage(doc, index);
+                                      },
+                              ),
                         ),
                       ),
                     ],
@@ -585,7 +600,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: <Widget>[
                           TextButton.icon(
-                            style: TextButton.styleFrom(foregroundColor: foreground),
+                            style: TextButton.styleFrom(
+                              foregroundColor: foreground,
+                            ),
                             onPressed: () => _showChapterPicker(doc),
                             icon: const Icon(Icons.bookmark_added_outlined),
                             label: const Text('选章节'),
@@ -601,7 +618,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                 if (mounted) _openPage(doc, index);
                               },
                               itemBuilder: (_) => <PopupMenuEntry<int>>[
-                                for (int index = 0; index < _pages.length; index++)
+                                for (
+                                  int index = 0;
+                                  index < _pages.length;
+                                  index++
+                                )
                                   PopupMenuItem<int>(
                                     value: index,
                                     child: Text('第 ${index + 1} 节'),
@@ -619,7 +640,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                   },
                             icon: const Icon(Icons.remove_rounded),
                           ),
-                          Text('${_fontSize.toInt()}', style: TextStyle(color: foreground)),
+                          Text(
+                            '${_fontSize.toInt()}',
+                            style: TextStyle(color: foreground),
+                          ),
                           IconButton(
                             tooltip: '放大字号',
                             color: foreground,
@@ -632,9 +656,15 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                             icon: const Icon(Icons.add_rounded),
                           ),
                           TextButton.icon(
-                            style: TextButton.styleFrom(foregroundColor: foreground),
+                            style: TextButton.styleFrom(
+                              foregroundColor: foreground,
+                            ),
                             onPressed: () => unawaited(_playContinuous(doc)),
-                            icon: Icon(_continuousPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded),
+                            icon: Icon(
+                              _continuousPlaying
+                                  ? Icons.stop_rounded
+                                  : Icons.play_arrow_rounded,
+                            ),
                             label: Text(_continuousPlaying ? '停止朗读' : '朗读'),
                           ),
                         ],
@@ -652,7 +682,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }
 
   void _showChapterPicker(ReadingDoc doc) {
-    final ReadingDoc? raw = ref.read(readingLibraryProvider).docById(widget.docId);
+    final ReadingDoc? raw = ref
+        .read(readingLibraryProvider)
+        .docById(widget.docId);
     final String source = raw?.plainText ?? doc.plainText;
     final List<ReadingChapterAnchor> anchors = readingChapterAnchors(source);
     showModalBottomSheet<void>(
@@ -664,35 +696,37 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           child: SizedBox(
             height: 420,
             child: anchors.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    '这篇没有识别到章节标题，可以用右侧「第 N 节」翻页。',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
+                ? Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(
+                      '这篇没有识别到章节标题，可以用右侧「第 N 节」翻页。',
+                      style: TextStyle(color: AppDesignTokens.textSecondary),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: anchors.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final ReadingChapterAnchor anchor = anchors[index];
+                      return ListTile(
+                        title: Text(
+                          anchor.title,
+                          style: TextStyle(color: AppDesignTokens.textPrimary),
+                        ),
+                        subtitle: anchor.isFrontMatter
+                            ? Text(
+                                '文前',
+                                style: TextStyle(
+                                  color: AppDesignTokens.textSecondary,
+                                ),
+                              )
+                            : null,
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          _jumpToChapter(doc, anchor);
+                        },
+                      );
+                    },
                   ),
-                )
-              : ListView.builder(
-                  itemCount: anchors.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final ReadingChapterAnchor anchor = anchors[index];
-                    return ListTile(
-                      title: Text(
-                        anchor.title,
-                        style: TextStyle(color: AppDesignTokens.textPrimary),
-                      ),
-                      subtitle: anchor.isFrontMatter
-                          ? Text(
-                              '文前',
-                              style: TextStyle(color: AppDesignTokens.textSecondary),
-                            )
-                          : null,
-                      onTap: () {
-                        Navigator.of(ctx).pop();
-                        _jumpToChapter(doc, anchor);
-                      },
-                    );
-                  },
-                ),
           ),
         );
       },
@@ -721,7 +755,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     _openPage(doc, page);
     final double percent = _pages.isEmpty ? 0 : (page + 1) / _pages.length;
     unawaited(
-      ref.read(readingLibraryProvider.notifier).updateProgress(
+      ref
+          .read(readingLibraryProvider.notifier)
+          .updateProgress(
             docId: doc.id,
             offsetChars: anchor.charOffset <= 0 ? 1 : anchor.charOffset,
             percent: percent < 0.002 ? 0.002 : percent,
@@ -743,11 +779,13 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // Slice mode: whole-book progress only moves when a slice is finished.
     if (_sliceMode) return;
     unawaited(
-      ref.read(readingLibraryProvider.notifier).updateProgress(
-        docId: doc.id,
-        offsetChars: _pageBaseOffset,
-        percent: (index + 1) / _pages.length,
-      ),
+      ref
+          .read(readingLibraryProvider.notifier)
+          .updateProgress(
+            docId: doc.id,
+            offsetChars: _pageBaseOffset,
+            percent: (index + 1) / _pages.length,
+          ),
     );
   }
 
@@ -794,7 +832,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         if (body > 0) offset = body;
       }
       _pageIndex = _pageIndexForCharOffset(doc, offset);
-    } else if (widget.fullBook && doc.plainText.isNotEmpty && _pages.isNotEmpty) {
+    } else if (widget.fullBook &&
+        doc.plainText.isNotEmpty &&
+        _pages.isNotEmpty) {
       final int body = readingBodyStartOffset(doc.plainText);
       _pageIndex = _pageIndexForCharOffset(doc, body);
     } else {
@@ -829,16 +869,15 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
     final int idx = _pageIndex.clamp(0, _chapterIndexByPage.length - 1);
     final int? chapterIndex = _chapterIndexByPage[idx];
-    final ReadingChapterIllustration? ill =
-        manifest.forChapterIndex(chapterIndex);
+    final ReadingChapterIllustration? ill = manifest.forChapterIndex(
+      chapterIndex,
+    );
     if (ill == null) return const SizedBox.shrink();
-    final bool showHeader = chapterIndex != null &&
+    final bool showHeader =
+        chapterIndex != null &&
         (idx == 0 || _chapterIndexByPage[idx - 1] != chapterIndex);
     if (!showHeader) return const SizedBox.shrink();
-    return ReadingChapterIllustrationBanner(
-      illustration: ill,
-      dark: _dark,
-    );
+    return ReadingChapterIllustrationBanner(illustration: ill, dark: _dark);
   }
 
   /// 字号或屏幕变化后重新切页，并把阅读位置锚回原来那段文字。
@@ -896,6 +935,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         _mode = ReadingStudyMode.immersion;
       }
     }
+    _dark = readingEyeCareEnabled(prefs.get(kReadingEyeCareKey));
     _sentenceTranslate = prefs.get(kReadingSentenceTranslateKey) == '1';
     _slowMode = prefs.get(kReadingSlowModeKey) == '1';
     _soeEnabled = prefs.get(kReadingSoeEnabledKey) == '1';
@@ -907,8 +947,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }
 
   void _registerCompanionMediaHost() {
-    final CompanionMediaHostRegistry host =
-        ref.read(companionMediaHostRegistryProvider);
+    final CompanionMediaHostRegistry host = ref.read(
+      companionMediaHostRegistryProvider,
+    );
     host.pauseReading = () => _pauseReadingForTeach(captureResume: true);
     host.resumeReading = _resumeReadingAfterTeach;
     host.currentReadingLaunch = () {
@@ -956,6 +997,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (!Hive.isBoxOpen('prefs')) return;
     final Box<String> prefs = Hive.box<String>('prefs');
     await prefs.put(kReadingStudyModeKey, _mode.storageValue);
+    await prefs.put(kReadingEyeCareKey, readingEyeCareStorageValue(_dark));
     await prefs.put(
       kReadingSentenceTranslateKey,
       _sentenceTranslate ? '1' : '0',
@@ -964,6 +1006,21 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     await prefs.put(kReadingSlowModeKey, _slowMode ? '1' : '0');
     await prefs.put(kReadingSoeEnabledKey, _soeEnabled ? '1' : '0');
     await prefs.put(kReadingTtsGenderKey, _ttsGender.storageValue);
+  }
+
+  void _toggleEyeCare() {
+    final bool next = !_dark;
+    setState(() => _dark = next);
+    unawaited(_persistPrefs());
+    if (!mounted) return;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(next ? kReadingEyeCareOnHint : kReadingEyeCareOffHint),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   void _syncFreqThresholdFromLevel() {
@@ -1059,10 +1116,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final double rate = _effectiveRate;
     final String raw = rate == rate.roundToDouble()
         ? rate.toStringAsFixed(0)
-        : rate.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '').replaceFirst(
-              RegExp(r'\.$'),
-              '',
-            );
+        : rate
+              .toStringAsFixed(2)
+              .replaceFirst(RegExp(r'0+$'), '')
+              .replaceFirst(RegExp(r'\.$'), '');
     return '${raw}×';
   }
 
@@ -1122,48 +1179,57 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final double? picked = await showModalBottomSheet<double>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: _dark ? const Color(0xFF1C1C1E) : Colors.white,
+      backgroundColor: readingControlSurfaceColor(_dark),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
       ),
       builder: (BuildContext ctx) {
         final double maxHeight = MediaQuery.sizeOf(ctx).height * 0.7;
-        return SafeArea(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: maxHeight),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                const SizedBox(height: 12),
-                Text(
-                  '朗读语速',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16,
-                    color: _dark ? Colors.white : const Color(0xFF1A1520),
+        final Color sheetInk = readingControlInkColor(_dark);
+        return Theme(
+          data: Theme.of(ctx).copyWith(
+            listTileTheme: ListTileThemeData(
+              textColor: sheetInk,
+              iconColor: sheetInk,
+            ),
+          ),
+          child: SafeArea(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: maxHeight),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const SizedBox(height: 12),
+                  Text(
+                    '朗读语速',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                      color: readingControlInkColor(_dark),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Flexible(
-                  child: ListView(
-                    shrinkWrap: true,
-                    children: <Widget>[
-                      for (final double rate in ttsRateOptions)
-                        ListTile(
-                          title: Text('${rate}×'),
-                          trailing: (current - rate).abs() < 0.01
-                              ? Icon(
-                                  Icons.check_rounded,
-                                  color: AppDesignTokens.brandGreenDark,
-                                )
-                              : null,
-                          onTap: () => Navigator.pop(ctx, rate),
-                        ),
-                      const SizedBox(height: 8),
-                    ],
+                  const SizedBox(height: 8),
+                  Flexible(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: <Widget>[
+                        for (final double rate in ttsRateOptions)
+                          ListTile(
+                            title: Text('${rate}×'),
+                            trailing: (current - rate).abs() < 0.01
+                                ? Icon(
+                                    Icons.check_rounded,
+                                    color: AppDesignTokens.brandGreenDark,
+                                  )
+                                : null,
+                            onTap: () => Navigator.pop(ctx, rate),
+                          ),
+                        const SizedBox(height: 8),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
@@ -1185,12 +1251,13 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final AcquireApiClient api = ref.read(acquireApiClientProvider);
     final String voiceId = _ttsGender.aliyunVoiceId;
     try {
-      final Map<String, dynamic>? enqueued = await api.enqueueReadingSpeechPregen(
-        docId: doc.id,
-        text: page,
-        voice: voiceId,
-        pageIndex: pageIndex,
-      );
+      final Map<String, dynamic>? enqueued = await api
+          .enqueueReadingSpeechPregen(
+            docId: doc.id,
+            text: page,
+            voice: voiceId,
+            pageIndex: pageIndex,
+          );
       final Object? packFromJob = enqueued?['pack'];
       if (packFromJob is Map) {
         final Map<String, dynamic> pack = packFromJob is Map<String, dynamic>
@@ -1223,8 +1290,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       );
       final String page = _pageText.trim();
       if (page.isNotEmpty) {
-        final List<ReadingSpeakUnit> packUnits =
-            speakUnitsFromReadingPack(page, pack);
+        final List<ReadingSpeakUnit> packUnits = speakUnitsFromReadingPack(
+          page,
+          pack,
+        );
         final Map<String, String> packUrls = readingPackUrlByText(
           pack,
           absoluteUrl: api.absoluteReadingMediaUrl,
@@ -1233,10 +1302,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
         if (!packReady) {
           unawaited(
-            api.readingSpeech(page, voiceId).timeout(
-              const Duration(seconds: 90),
-              onTimeout: () => '',
-            ),
+            api
+                .readingSpeech(page, voiceId)
+                .timeout(const Duration(seconds: 90), onTimeout: () => ''),
           );
         }
       }
@@ -1274,8 +1342,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // Long novels still enqueue full-book packs on 5060 Ti, but never block
     // continuous read — fall back to on-demand ECS page/chunk TTS.
     if (readingDocNeedsCloudPrep(doc)) {
-      final ReadingBookPrepStatus? prep =
-          ref.read(readingBookPrepProvider(doc.id)).asData?.value;
+      final ReadingBookPrepStatus? prep = ref
+          .read(readingBookPrepProvider(doc.id))
+          .asData
+          ?.value;
       if (mounted && (prep == null || !prep.ready)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -1293,13 +1363,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // Never tokenize / synth the whole novel — page-scoped only (crash fix).
     _ensurePages(doc);
     final String pageText = _pageText;
-    final List<ReadingSpeakUnit> sentenceUnits =
-        splitReadingSpeakUnits(pageText);
+    final List<ReadingSpeakUnit> sentenceUnits = splitReadingSpeakUnits(
+      pageText,
+    );
     if (sentenceUnits.isEmpty) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('本节没有可朗读的英文句子')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('本节没有可朗读的英文句子')));
       }
       return;
     }
@@ -1320,8 +1391,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       pack,
       absoluteUrl: api.absoluteReadingMediaUrl,
     );
-    final List<ReadingSpeakUnit> packUnits =
-        speakUnitsFromReadingPack(pageText, pack);
+    final List<ReadingSpeakUnit> packUnits = speakUnitsFromReadingPack(
+      pageText,
+      pack,
+    );
     final bool usePack =
         packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
 
@@ -1381,10 +1454,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       final String nextText = _pages[nextPage].trim();
       if (nextText.isNotEmpty) {
         unawaited(
-          api.readingSpeech(nextText, voiceId).timeout(
-            const Duration(seconds: 90),
-            onTimeout: () => '',
-          ),
+          api
+              .readingSpeech(nextText, voiceId)
+              .timeout(const Duration(seconds: 90), onTimeout: () => ''),
         );
       }
     }
@@ -1404,20 +1476,17 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             _audioDur = Duration.zero;
           });
         }
-        final Future<String> urlFuture = prefetchNext ??
-            _resolveSpeakUrl(
-              unit: unit,
-              voiceId: voiceId,
-              packUrls: packUrls,
-            );
+        final Future<String> urlFuture =
+            prefetchNext ??
+            _resolveSpeakUrl(unit: unit, voiceId: voiceId, packUrls: packUrls);
         // Prefetch 2–3 units ahead (pack = CDN open; live = CosyVoice).
         prefetchNext = i + 1 < units.length
             ? (prefetchAhead ??
-                _resolveSpeakUrl(
-                  unit: units[i + 1],
-                  voiceId: voiceId,
-                  packUrls: packUrls,
-                ))
+                  _resolveSpeakUrl(
+                    unit: units[i + 1],
+                    voiceId: voiceId,
+                    packUrls: packUrls,
+                  ))
             : null;
         prefetchAhead = i + 2 < units.length
             ? _resolveSpeakUrl(
@@ -1518,9 +1587,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           if ((cloudRate - 1.0).abs() > 0.02) {
             await player.setRate(cloudRate);
           }
-          await done.future.timeout(
-            const Duration(minutes: 5) + endGrace,
-          );
+          await done.future.timeout(const Duration(minutes: 5) + endGrace);
         } finally {
           if (identical(_readingDone, done)) _readingDone = null;
           await playing.cancel();
@@ -1665,7 +1732,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       _hardGlosses = _glossByPage[page]!;
       return;
     }
-    final bool settingsChanged = _glossDocId != doc.id ||
+    final bool settingsChanged =
+        _glossDocId != doc.id ||
         _glossThreshold != _freqThreshold ||
         _glossListsSig != listsSig;
     if (settingsChanged) {
@@ -1839,7 +1907,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }) async {
     final String chinese = await _translateSentenceQuiet(sentence);
     if (!mounted) return;
-    final bool ok = ref.read(wordBookProvider.notifier).addFavoriteWord(
+    final bool ok = ref
+        .read(wordBookProvider.notifier)
+        .addFavoriteWord(
           rawWord: lexeme,
           episodeId: doc.episodeId ?? 'reading:${doc.id}',
           course: '阅读 · ${doc.title}',
@@ -1854,14 +1924,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         );
     if (!mounted) return;
     if (!ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('无法加入：$lexeme')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('无法加入：$lexeme')));
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('已收藏 $lexeme · 正在生成 AI 解析')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('已收藏 $lexeme · 正在生成 AI 解析')));
     await showVocabPreviewSheet(context, word: lexeme);
   }
 
@@ -1881,10 +1951,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (focus.isEmpty && page.isEmpty) return;
     final ImmersiveTutorLaunchContext launch =
         ImmersiveTutorLaunchContext.fromReading(
-      docId: widget.docId,
-      focusedSentence: focus,
-      pageOrDocPassage: page.isNotEmpty ? page : focus,
-    );
+          docId: widget.docId,
+          focusedSentence: focus,
+          pageOrDocPassage: page.isNotEmpty ? page : focus,
+        );
     final CompanionTeachPolicy policy = ref.read(companionBallProvider).mode;
     final bool queued = await enqueueJingjiangIfEnabled(
       account: companionTeachAccount().isNotEmpty
@@ -2016,8 +2086,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       ),
     );
     if (!mounted || result == null) return;
-    final double accuracy =
-        result.total <= 0 ? 0 : result.correct / result.total;
+    final double accuracy = result.total <= 0
+        ? 0
+        : result.correct / result.total;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -2028,7 +2099,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     );
     if (accuracy >= 0.7) {
       try {
-        await ref.read(acquireApiClientProvider).commerceEarnPoints(
+        await ref
+            .read(acquireApiClientProvider)
+            .commerceEarnPoints(
               reason: 'reading_quiz_pass',
               meta: <String, dynamic>{
                 'accuracy': accuracy,
@@ -2093,8 +2166,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       showDragHandle: true,
       builder: (BuildContext ctx) {
         final double maxH = MediaQuery.sizeOf(ctx).height * 0.62;
-        final bool alreadySlashed =
-            ref.read(readingVocabListsProvider).isKnown(lexeme);
+        final bool alreadySlashed = ref
+            .read(readingVocabListsProvider)
+            .isKnown(lexeme);
         return SafeArea(
           child: Padding(
             padding: EdgeInsets.fromLTRB(
@@ -2139,9 +2213,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                   if (!mounted) return;
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(
-                                        '已斩掉：$lexeme · 不再显示中文',
-                                      ),
+                                      content: Text('已斩掉：$lexeme · 不再显示中文'),
                                     ),
                                   );
                                 }),
@@ -2165,9 +2237,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                               .then((_) {
                                 if (!mounted) return;
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('继续显示中文：$lexeme'),
-                                  ),
+                                  SnackBar(content: Text('继续显示中文：$lexeme')),
                                 );
                               }),
                         );
@@ -2192,13 +2262,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                       ref.read(wordPronunciationServiceProvider).stop(),
                     );
                   },
-                  pronounceOverride: (String text, {String language = 'en-US'}) async {
-                    if (language.toLowerCase().startsWith('zh')) {
-                      // Chinese gloss: stay silent rather than OEM TTS.
-                      return;
-                    }
-                    await _speakReading(text);
-                  },
+                  pronounceOverride:
+                      (String text, {String language = 'en-US'}) async {
+                        if (language.toLowerCase().startsWith('zh')) {
+                          // Chinese gloss: stay silent rather than OEM TTS.
+                          return;
+                        }
+                        await _speakReading(text);
+                      },
                   onFavorite: (String? definitionCn) {
                     Navigator.pop(ctx);
                     unawaited(
@@ -2417,7 +2488,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           added == 0
               ? '没有可加入的难词'
               : '已加入 $added 个难词到复习'
-                  '${enrolled.isEmpty ? '' : '（${enrolled.length} 个已入队）'}',
+                    '${enrolled.isEmpty ? '' : '（${enrolled.length} 个已入队）'}',
         ),
       ),
     );
@@ -2508,7 +2579,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<int>(adaptiveReadingFreqThresholdProvider, (int? prev, int next) {
+    ref.listen<int>(adaptiveReadingFreqThresholdProvider, (
+      int? prev,
+      int next,
+    ) {
       if (prev == next) return;
       syncAdaptiveFreqThresholdToPrefs(next);
       if (!mounted || next == _freqThreshold) return;
@@ -2610,10 +2684,18 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             : _slice != null
             ? '${doc.displayTitle} · 约 ${_slice!.estimatedMinutes} 分钟 · ${_slice!.wordCount} 词'
             : (_mode == ReadingStudyMode.immersion
-                ? '沉浸 · ${_ttsGender.labelCn} · 连续朗读${_slowMode ? ' · 慢读' : ''}$rateLabel'
-                : '精读 · ${_ttsGender.labelCn} · 难词(>$_freqThreshold)${_slowMode ? ' · 慢读' : ''}$rateLabel'),
+                  ? '沉浸 · ${_ttsGender.labelCn} · 连续朗读${_slowMode ? ' · 慢读' : ''}$rateLabel'
+                  : '精读 · ${_ttsGender.labelCn} · 难词(>$_freqThreshold)${_slowMode ? ' · 慢读' : ''}$rateLabel'),
         leading: PadBackButton(onPressed: () => context.pop()),
         actions: <Widget>[
+          TextButton(
+            key: const Key('reading-eye-care-toggle'),
+            onPressed: _toggleEyeCare,
+            child: Text(
+              readingEyeCareButtonLabel(_dark),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
           IconButton(
             tooltip: '选择朗读音色（当前：${_ttsGender.labelCn}）',
             onPressed: () => unawaited(_toggleTtsGender()),
@@ -2671,7 +2753,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                 case 'lists':
                   unawaited(showReadingVocabListsSheet(context, ref));
                 case 'theme':
-                  setState(() => _dark = !_dark);
+                  _toggleEyeCare();
                 case 'episode':
                   if ((doc.episodeId ?? '').isNotEmpty) {
                     context.push(
@@ -2739,7 +2821,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                 ),
               PopupMenuItem<String>(
                 value: 'theme',
-                child: Text(_dark ? '浅色' : '深色'),
+                child: Text(readingEyeCareButtonLabel(_dark)),
               ),
               if (doc.sourceType == ReadingSourceType.video &&
                   (doc.episodeId ?? '').isNotEmpty)
@@ -2770,242 +2852,272 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         children: <Widget>[
           if (_sliceMode) _buildSliceProgressBar(),
           Expanded(
-            child: _buildReaderLayout(doc, bg, fg, ReadingDigitalHumanBallHost(
-        doc: doc,
-        focusedSentence: _focusedSentence,
-        pagePassage: _pageText,
-        onPauseForTeach: () => _pauseReadingForTeach(captureResume: true),
-        onResumeAfterTeach: _resumeReadingAfterTeach,
-        onPreparePageQuiz: () => _preparePageComprehensionQuiz(doc),
-        onOpenPageQuiz: (ReadingPageQuizBundle bundle) =>
-            _openPreparedPageQuiz(doc, bundle),
-        child: ColoredBox(
-          color: bg,
-          child: Stack(
-            children: <Widget>[
-              NotificationListener<ScrollNotification>(
-            onNotification: (ScrollNotification n) {
-              if (n is ScrollUpdateNotification || n is ScrollEndNotification) {
-                _scheduleProgressSave(doc);
-              }
-              return false;
-            },
-            child: BookFlipSwipe(
-              pageIndex: _pageIndex,
-              enabled: _pages.length > 1,
-              onPrev: _pageIndex == 0
-                  ? null
-                  : () => _openPage(doc, _pageIndex - 1),
-              onNext: _pageIndex >= _pages.length - 1
-                  ? null
-                  : () => _openPage(doc, _pageIndex + 1),
-              child: SingleChildScrollView(
-              controller: _scroll,
-              padding: EdgeInsets.fromLTRB(
-                22,
-                12,
-                22,
-                _continuousPlaying ? 132 : 40,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Text(
-                    doc.displayTitle,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 26,
-                      height: 1.25,
-                      fontFamily: 'Georgia',
-                      color: fg,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${doc.level} · ${doc.wordCount} words',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: fg.withValues(alpha: 0.6),
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  if (_mode.showChunkLegend || showChinese)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: <Widget>[
-                          if (_mode.showChunkLegend) ...<Widget>[
-                            _LegendChip(
-                              color: SubtitleChunkHighlighter.legendColor(
-                                SubtitleChunkKind.phrase,
-                              ),
-                              label: '词组',
-                              dark: _dark,
+            child: _buildReaderLayout(
+              doc,
+              bg,
+              fg,
+              ReadingDigitalHumanBallHost(
+                doc: doc,
+                focusedSentence: _focusedSentence,
+                pagePassage: _pageText,
+                onPauseForTeach: () =>
+                    _pauseReadingForTeach(captureResume: true),
+                onResumeAfterTeach: _resumeReadingAfterTeach,
+                onPreparePageQuiz: () => _preparePageComprehensionQuiz(doc),
+                onOpenPageQuiz: (ReadingPageQuizBundle bundle) =>
+                    _openPreparedPageQuiz(doc, bundle),
+                child: ColoredBox(
+                  key: Key('reading-surface-${readingSurfaceTheme(_dark)}'),
+                  color: bg,
+                  child: Stack(
+                    children: <Widget>[
+                      NotificationListener<ScrollNotification>(
+                        onNotification: (ScrollNotification n) {
+                          if (n is ScrollUpdateNotification ||
+                              n is ScrollEndNotification) {
+                            _scheduleProgressSave(doc);
+                          }
+                          return false;
+                        },
+                        child: BookFlipSwipe(
+                          pageIndex: _pageIndex,
+                          enabled: _pages.length > 1,
+                          onPrev: _pageIndex == 0
+                              ? null
+                              : () => _openPage(doc, _pageIndex - 1),
+                          onNext: _pageIndex >= _pages.length - 1
+                              ? null
+                              : () => _openPage(doc, _pageIndex + 1),
+                          child: SingleChildScrollView(
+                            controller: _scroll,
+                            padding: EdgeInsets.fromLTRB(
+                              22,
+                              12,
+                              22,
+                              _continuousPlaying ? 132 : 40,
                             ),
-                            _LegendChip(
-                              color: SubtitleChunkHighlighter.legendColor(
-                                SubtitleChunkKind.chunk,
-                              ),
-                              label: '语块',
-                              dark: _dark,
-                            ),
-                            _LegendChip(
-                              color: SubtitleChunkHighlighter.legendColor(
-                                SubtitleChunkKind.vocab,
-                              ),
-                              label: '生词',
-                              dark: _dark,
-                            ),
-                          ],
-                          Text(
-                            showChinese
-                                ? (_glossLoading
-                                      ? '难词释义加载中…'
-                                      : '词下灰字 = 难词/查词 · 斩掉后不再显示 · 双击语块 · 长按整句')
-                                : '沉浸模式 · 查词仍可显示中文 · 斩掉后隐藏 · 点词查释义',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: _dark
-                                  ? const Color(0xFF9A9AA2)
-                                  : const Color(0xFF6B6B76),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                Text(
+                                  doc.displayTitle,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 26,
+                                    height: 1.25,
+                                    fontFamily: 'Georgia',
+                                    color: fg,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  '${doc.level} · ${doc.wordCount} words',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: fg.withValues(alpha: 0.6),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                                const SizedBox(height: 28),
+                                if (_mode.showChunkLegend || showChinese)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child: Wrap(
+                                      spacing: 8,
+                                      runSpacing: 6,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: <Widget>[
+                                        if (_mode.showChunkLegend) ...<Widget>[
+                                          _LegendChip(
+                                            color:
+                                                SubtitleChunkHighlighter.legendColor(
+                                                  SubtitleChunkKind.phrase,
+                                                ),
+                                            label: '词组',
+                                            dark: _dark,
+                                          ),
+                                          _LegendChip(
+                                            color:
+                                                SubtitleChunkHighlighter.legendColor(
+                                                  SubtitleChunkKind.chunk,
+                                                ),
+                                            label: '语块',
+                                            dark: _dark,
+                                          ),
+                                          _LegendChip(
+                                            color:
+                                                SubtitleChunkHighlighter.legendColor(
+                                                  SubtitleChunkKind.vocab,
+                                                ),
+                                            label: '生词',
+                                            dark: _dark,
+                                          ),
+                                        ],
+                                        Text(
+                                          showChinese
+                                              ? (_glossLoading
+                                                    ? '难词释义加载中…'
+                                                    : '词下灰字 = 难词/查词 · 斩掉后不再显示 · 双击语块 · 长按整句')
+                                              : '沉浸模式 · 查词仍可显示中文 · 斩掉后隐藏 · 点词查释义',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: readingMutedColor(_dark),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                if (_pages.length > 1)
+                                  _buildPageNavigation(doc),
+                                _buildChapterIllustration(illAsync),
+                                if (!useInteractive)
+                                  Text(
+                                    _pageText,
+                                    key: _articleTextKey,
+                                    style: TextStyle(
+                                      color: fg,
+                                      fontSize: _fontSize,
+                                      height: _lineHeight,
+                                      fontFamily: 'Georgia',
+                                    ),
+                                  )
+                                else
+                                  Text.rich(
+                                    TextSpan(
+                                      children: buildReadingTextSpans(
+                                        text: _pageText,
+                                        textColor: fg,
+                                        fontSize: _fontSize,
+                                        lineHeight: _lineHeight,
+                                        dark: _dark,
+                                        showChinese: showChinese,
+                                        showChunks: true,
+                                        learnedWords: learned,
+                                        hardGlosses: _hardGlosses,
+                                        forceGlossWords: ref
+                                            .watch(readingVocabListsProvider)
+                                            .focus,
+                                        chunkHighlighter: chunks,
+                                        onWordTap:
+                                            (String word, int start, int end) {
+                                              final String sentence =
+                                                  sentenceBounds(
+                                                    _pageText,
+                                                    start,
+                                                    end,
+                                                  ).text;
+                                              unawaited(
+                                                _showLookupCard(
+                                                  doc: doc,
+                                                  rawLexeme: word,
+                                                  sentence: sentence,
+                                                ),
+                                              );
+                                            },
+                                        onWordLongPress:
+                                            (String word, int start, int end) {
+                                              unawaited(
+                                                _onSentenceLongPress(
+                                                  doc: doc,
+                                                  start:
+                                                      _pageBaseOffset + start,
+                                                  end: _pageBaseOffset + end,
+                                                ),
+                                              );
+                                            },
+                                        onChunkDoubleTap:
+                                            (
+                                              String phrase,
+                                              int start,
+                                              int end,
+                                            ) {
+                                              final String sentence =
+                                                  sentenceBounds(
+                                                    _pageText,
+                                                    start,
+                                                    end,
+                                                  ).text;
+                                              unawaited(
+                                                _showLookupCard(
+                                                  doc: doc,
+                                                  rawLexeme: phrase,
+                                                  sentence: sentence,
+                                                ),
+                                              );
+                                            },
+                                        onChunkLongPress:
+                                            (
+                                              String phrase,
+                                              int start,
+                                              int end,
+                                            ) {
+                                              unawaited(
+                                                _onSentenceLongPress(
+                                                  doc: doc,
+                                                  start:
+                                                      _pageBaseOffset + start,
+                                                  end: _pageBaseOffset + end,
+                                                ),
+                                              );
+                                            },
+                                        highlightWordIndex: _highlightWordIndex,
+                                      ),
+                                    ),
+                                    key: _articleTextKey,
+                                  ),
+                                if (_pages.length > 1)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 20),
+                                    child: _buildPageNavigation(doc),
+                                  ),
+                                if (_sliceMode &&
+                                    _pageIndex >= _pages.length - 1)
+                                  _buildSliceEndCta(),
+                              ],
                             ),
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  if (_pages.length > 1) _buildPageNavigation(doc),
-                  _buildChapterIllustration(illAsync),
-                  if (!useInteractive)
-                    Text(
-                      _pageText,
-                      key: _articleTextKey,
-                      style: TextStyle(
-                        color: fg,
-                        fontSize: _fontSize,
-                        height: _lineHeight,
-                        fontFamily: 'Georgia',
-                      ),
-                    )
-                  else
-                  Text.rich(
-                    TextSpan(
-                      children: buildReadingTextSpans(
-                        text: _pageText,
-                        textColor: fg,
-                        fontSize: _fontSize,
-                        lineHeight: _lineHeight,
-                        dark: _dark,
-                        showChinese: showChinese,
-                        showChunks: true,
-                        learnedWords: learned,
-                        hardGlosses: _hardGlosses,
-                        forceGlossWords:
-                            ref.watch(readingVocabListsProvider).focus,
-                        chunkHighlighter: chunks,
-                        onWordTap: (String word, int start, int end) {
-                          final String sentence = sentenceBounds(
-                            _pageText,
-                            start,
-                            end,
-                          ).text;
-                          unawaited(
-                            _showLookupCard(
-                              doc: doc,
-                              rawLexeme: word,
-                              sentence: sentence,
-                            ),
-                          );
-                        },
-                        onWordLongPress: (String word, int start, int end) {
-                          unawaited(
-                            _onSentenceLongPress(
-                              doc: doc,
-                              start: _pageBaseOffset + start,
-                              end: _pageBaseOffset + end,
-                            ),
-                          );
-                        },
-                        onChunkDoubleTap: (String phrase, int start, int end) {
-                          final String sentence = sentenceBounds(
-                            _pageText,
-                            start,
-                            end,
-                          ).text;
-                          unawaited(
-                            _showLookupCard(
-                              doc: doc,
-                              rawLexeme: phrase,
-                              sentence: sentence,
-                            ),
-                          );
-                        },
-                        onChunkLongPress: (String phrase, int start, int end) {
-                          unawaited(
-                            _onSentenceLongPress(
-                              doc: doc,
-                              start: _pageBaseOffset + start,
-                              end: _pageBaseOffset + end,
-                            ),
-                          );
-                        },
-                        highlightWordIndex: _highlightWordIndex,
-                      ),
-                    ),
-                    key: _articleTextKey,
-                  ),
-                  if (_pages.length > 1)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20),
-                      child: _buildPageNavigation(doc),
-                    ),
-                  if (_sliceMode && _pageIndex >= _pages.length - 1)
-                    _buildSliceEndCta(),
-                ],
-              ),
-              ),
-            ),
-          ),
-              if (_continuousPlaying)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: _ReadingAudioBar(
-                    dark: _dark,
-                    position: _audioPos,
-                    duration: _audioDur,
-                    unitIndex: _speakUnitIndex,
-                    unitCount: _speakUnitCount,
-                    rateLabel: _rateLabel,
-                    onStop: () => unawaited(_stopContinuous()),
-                    onSeekChanged: (double value) {
-                      final Duration dur = _audioDur;
-                      if (dur <= Duration.zero) return;
-                      setState(() {
-                        _audioSeeking = true;
-                        _audioPos = Duration(
-                          milliseconds:
-                              (dur.inMilliseconds * value.clamp(0.0, 1.0))
-                                  .round(),
-                        );
-                      });
-                    },
-                    onSeekEnd: (double value) {
-                      unawaited(_seekReadingAudio(value));
-                    },
-                    onOpenSpeed: () => unawaited(_openReadingSpeedSheet()),
+                      if (_continuousPlaying)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: _ReadingAudioBar(
+                            dark: _dark,
+                            position: _audioPos,
+                            duration: _audioDur,
+                            unitIndex: _speakUnitIndex,
+                            unitCount: _speakUnitCount,
+                            rateLabel: _rateLabel,
+                            onStop: () => unawaited(_stopContinuous()),
+                            onSeekChanged: (double value) {
+                              final Duration dur = _audioDur;
+                              if (dur <= Duration.zero) return;
+                              setState(() {
+                                _audioSeeking = true;
+                                _audioPos = Duration(
+                                  milliseconds:
+                                      (dur.inMilliseconds *
+                                              value.clamp(0.0, 1.0))
+                                          .round(),
+                                );
+                              });
+                            },
+                            onSeekEnd: (double value) {
+                              unawaited(_seekReadingAudio(value));
+                            },
+                            onOpenSpeed: () =>
+                                unawaited(_openReadingSpeedSheet()),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-            ],
-          ),
-        ),
-      ),
-      ),
+              ),
+            ),
           ),
         ],
       ),
@@ -3047,9 +3159,9 @@ class _ReadingAudioBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color surface = dark ? const Color(0xFF242428) : Colors.white;
-    final Color ink = dark ? const Color(0xFFF2F2F7) : const Color(0xFF1A1520);
-    final Color muted = dark ? const Color(0xFF9A9AA2) : const Color(0xFF6B6B76);
+    final Color surface = readingControlSurfaceColor(dark);
+    final Color ink = readingControlInkColor(dark);
+    final Color muted = readingMutedColor(dark);
     final double progress = duration.inMilliseconds <= 0
         ? 0
         : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);

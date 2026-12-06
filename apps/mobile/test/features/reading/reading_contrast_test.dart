@@ -15,6 +15,27 @@ void main() {
           (light > surface ? light + 0.05 : surface + 0.05) /
           (light > surface ? surface + 0.05 : light + 0.05);
       expect(contrast, greaterThan(7));
+      final muted = readingMutedColor(dark);
+      final mutedContrast =
+          (muted.computeLuminance() > surface
+              ? muted.computeLuminance() + 0.05
+              : surface + 0.05) /
+          (muted.computeLuminance() > surface
+              ? surface + 0.05
+              : muted.computeLuminance() + 0.05);
+      expect(mutedContrast, greaterThan(4.5));
+      final controlInk = readingControlInkColor(dark);
+      final controlSurface = readingControlSurfaceColor(
+        dark,
+      ).computeLuminance();
+      final controlContrast =
+          (controlInk.computeLuminance() > controlSurface
+              ? controlInk.computeLuminance() + 0.05
+              : controlSurface + 0.05) /
+          (controlInk.computeLuminance() > controlSurface
+              ? controlSurface + 0.05
+              : controlInk.computeLuminance() + 0.05);
+      expect(controlContrast, greaterThan(7));
       final spans = buildReadingTextSpans(
         text: 'I wake up early.',
         textColor: foreground,

@@ -4,11 +4,23 @@ import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
 import '../../words/presentation/word_book_provider.dart' show normalizeWord;
 
 /// Reader colors follow the reading surface, independently of the app theme.
+/// `dark == true` is the warm eye-care surface, not system dark mode.
 Color readingForegroundColor(bool dark) =>
-    dark ? const Color(0xFFF2F2F7) : const Color(0xFF242428);
+    dark ? const Color(0xFFF3E6D4) : const Color(0xFF242428);
 
 Color readingBackgroundColor(bool dark) =>
-    dark ? const Color(0xFF1C1C1E) : const Color(0xFFF7F3E9);
+    dark ? const Color(0xFF2A2318) : const Color(0xFFF7F3E9);
+
+/// Secondary copy (page index, gloss, hints) on the reading surface.
+Color readingMutedColor(bool dark) =>
+    dark ? const Color(0xFFD4C2A8) : const Color(0xFF6B6B76);
+
+/// Sheets and the audio bar sit slightly above the page when eye-care is on.
+Color readingControlSurfaceColor(bool dark) =>
+    dark ? const Color(0xFF3A3126) : Colors.white;
+
+Color readingControlInkColor(bool dark) =>
+    dark ? const Color(0xFFF3E6D4) : const Color(0xFF1A1520);
 
 typedef ReadingRangeCallback = void Function(String lexeme, int start, int end);
 
@@ -132,7 +144,11 @@ List<String> splitReadingPages(
 }
 
 /// Sentence span covering [start, end) character offsets in [text].
-({int start, int end, String text}) sentenceBounds(String text, int start, int end) {
+({int start, int end, String text}) sentenceBounds(
+  String text,
+  int start,
+  int end,
+) {
   int left = start.clamp(0, text.length);
   int right = end.clamp(0, text.length);
   while (left > 0 && !'.!?。！？'.contains(text[left - 1])) {
@@ -157,6 +173,7 @@ List<InlineSpan> buildReadingTextSpans({
   required bool showChunks,
   required Set<String> learnedWords,
   required Map<String, String> hardGlosses,
+
   /// Looked-up / focus words keep Chinese gloss even in immersion mode.
   Set<String> forceGlossWords = const <String>{},
   required SubtitleChunkHighlighter? chunkHighlighter,
@@ -262,17 +279,19 @@ List<InlineSpan> buildReadingTextSpans({
 
     final String norm = normalizeWord(token.raw);
     final String? glossEntry = hardGlosses[norm];
-    final bool showGloss = glossEntry != null &&
+    final bool showGloss =
+        glossEntry != null &&
         glossEntry.isNotEmpty &&
         (showChinese || forceGlossWords.contains(norm));
     final String? gloss = showGloss ? glossEntry : null;
     final bool learned = learnedWords.contains(norm);
-    final bool karaoke = highlightWordIndex != null && wordIdx == highlightWordIndex;
+    final bool karaoke =
+        highlightWordIndex != null && wordIdx == highlightWordIndex;
     final Color wordColor = karaoke
         ? (dark ? const Color(0xFFE8FFC8) : const Color(0xFF146638))
         : learned
-            ? (dark ? const Color(0xFF9AE6B4) : const Color(0xFF146638))
-            : textColor;
+        ? (dark ? const Color(0xFF9AE6B4) : const Color(0xFF146638))
+        : textColor;
     final Color? karaokeBg = karaoke
         ? (dark ? const Color(0xFF3A5A20) : const Color(0xFFDFF8C8))
         : null;
@@ -284,8 +303,7 @@ List<InlineSpan> buildReadingTextSpans({
         child: GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () => onWordTap(token.raw, token.start, token.end),
-          onLongPress: () =>
-              onWordLongPress(token.raw, token.start, token.end),
+          onLongPress: () => onWordLongPress(token.raw, token.start, token.end),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 1),
             decoration: karaokeBg == null
@@ -315,9 +333,7 @@ List<InlineSpan> buildReadingTextSpans({
                       Text(
                         gloss,
                         style: TextStyle(
-                          color: dark
-                              ? const Color(0xFFB0B0B8)
-                              : const Color(0xFF6B6B76),
+                          color: readingMutedColor(dark),
                           fontSize: fontSize * 0.52,
                           height: 1.05,
                           fontWeight: FontWeight.w500,
