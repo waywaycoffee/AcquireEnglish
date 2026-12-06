@@ -65,13 +65,49 @@ def write_srt(path: Path, cues: list[dict]) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
+def _parse_stamp(raw: str) -> float:
+    h, m, rest = raw.split(":")
+    s, ms = rest.split(",")
+    return int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000.0
+
+
+def _cues_from_srt(path: Path) -> list[dict]:
+    text = path.read_text(encoding="utf-8")
+    blocks = re.split(r"\n\s*\n", text.strip())
+    cues: list[dict] = []
+    for block in blocks:
+        lines = [ln for ln in block.splitlines() if ln.strip()]
+        if len(lines) < 2:
+            continue
+        # Optional index line.
+        if "-->" not in lines[0] and len(lines) >= 3:
+            lines = lines[1:]
+        if "-->" not in lines[0]:
+            continue
+        left, right = [p.strip() for p in lines[0].split("-->")]
+        body = " ".join(lines[1:]).strip()
+        if not body:
+            continue
+        cues.append(
+            {
+                "start": _parse_stamp(left.replace(".", ",")),
+                "end": _parse_stamp(right.replace(".", ",")),
+                "text": body,
+            }
+        )
+    return cues
+
+
 def download(url: str, dest: Path, expect_bytes: int | None) -> None:
     if dest.exists() and dest.stat().st_size > 0:
         if not expect_bytes or abs(dest.stat().st_size - expect_bytes) < 1024:
             return
         dest.unlink()
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(dest.suffix + ".part")
+    # Keep a stable suffix so partials are easy to spot and rename is atomic.
+    tmp = dest.with_name(dest.name + ".download")
+    if tmp.exists():
+        tmp.unlink()
     req = urllib.request.Request(url, headers={"User-Agent": "acquireenglish-backfill/1.0"})
     with urllib.request.urlopen(req, timeout=180) as resp, tmp.open("wb") as fh:
         while True:
@@ -79,7 +115,11 @@ def download(url: str, dest: Path, expect_bytes: int | None) -> None:
             if not chunk:
                 break
             fh.write(chunk)
-    tmp.replace(dest)
+        fh.flush()
+        os.fsync(fh.fileno())
+    if not tmp.exists() or tmp.stat().st_size == 0:
+        raise RuntimeError("下载结果为空")
+    os.replace(tmp, dest)
 
 
 def signed_urls(rels: list[str], ssh_host: str) -> dict[str, str | None]:
@@ -104,9 +144,43 @@ def signed_urls(rels: list[str], ssh_host: str) -> dict[str, str | None]:
     return json.loads(result.stdout.strip().splitlines()[-1])
 
 
+def extract_wav(media: Path, wav: Path) -> None:
+    """ffmpeg → 16k mono wav. Avoids PyAV/mp4 open() quirks on some platforms."""
+    wav.parent.mkdir(parents=True, exist_ok=True)
+    # Keep a .wav suffix so ffmpeg picks the muxer (.wav.part breaks format sniff).
+    tmp = wav.with_name(wav.stem + ".part.wav")
+    result = subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(media),
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-vn",
+            "-f",
+            "wav",
+            str(tmp),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    if result.returncode != 0 or not tmp.exists() or tmp.stat().st_size == 0:
+        raise RuntimeError(
+            f"ffmpeg 抽音失败：{(result.stderr or result.stdout or '')[-400:]}"
+        )
+    tmp.replace(wav)
+
+
 def transcribe(model, media: Path, language: str = "en") -> list[dict]:
+    wav = media.with_suffix(".wav")
+    if not wav.exists() or wav.stat().st_size == 0:
+        extract_wav(media, wav)
     segments, _info = model.transcribe(
-        str(media),
+        str(wav),
         language=language,
         vad_filter=True,
         vad_parameters={"min_silence_duration_ms": 400},
@@ -125,11 +199,12 @@ def transcribe(model, media: Path, language: str = "en") -> list[dict]:
 _HAN = re.compile(r"[\u4e00-\u9fff]")
 
 
-def translate(cues: list[dict], *, base: str, model_name: str, batch: int = 12) -> list[dict]:
+def translate(cues: list[dict], *, base: str, model_name: str, batch: int = 8) -> list[dict]:
     """EN→ZH with the local Qwen shim; original timings are kept."""
-    from openai import OpenAI
+    import urllib.error
+    import urllib.request
 
-    client = OpenAI(base_url=base, api_key=os.environ.get("SUBTITLE_LLM_KEY", "local"))
+    endpoint = base.rstrip("/") + "/chat/completions"
     out: list[dict] = []
     for start in range(0, len(cues), batch):
         chunk = cues[start : start + batch]
@@ -138,17 +213,42 @@ def translate(cues: list[dict], *, base: str, model_name: str, batch: int = 12) 
             "把下面的英文字幕逐条翻译成简体中文，保持条数和顺序，每行以“序号. ”开头，"
             "不要合并、不要解释、不要添加说明：\n" + numbered
         )
-        try:
-            resp = client.chat.completions.create(
-                model=model_name,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,
-                timeout=180,
+        payload = json.dumps(
+            {
+                "model": model_name,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2,
+            },
+            ensure_ascii=False,
+        ).encode("utf-8")
+        raw = ""
+        for attempt in range(3):
+            req = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {os.environ.get('SUBTITLE_LLM_KEY', 'local')}",
+                },
+                method="POST",
             )
-            raw = (resp.choices[0].message.content or "").strip()
-        except Exception as exc:  # translation is best-effort
-            log(f"    翻译失败，回退原文：{exc}")
-            raw = ""
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                raw = (
+                    ((body.get("choices") or [{}])[0].get("message") or {}).get(
+                        "content"
+                    )
+                    or ""
+                ).strip()
+                if raw:
+                    break
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                log(f"    翻译重试 {attempt + 1}/3：{exc}")
+                time.sleep(2 * (attempt + 1))
+                raw = ""
+        if not raw:
+            log("    翻译失败，本批回退原文")
         mapping: dict[int, str] = {}
         for line in raw.splitlines():
             m = re.match(r"^\s*(\d+)[.、)]\s*(.+)$", line.strip())
@@ -204,6 +304,11 @@ def main() -> int:
     ap.add_argument("--llm-base", default=os.environ.get("SUBTITLE_LLM_BASE", DEFAULT_LLM))
     ap.add_argument("--llm-model", default=os.environ.get("SUBTITLE_LLM_MODEL", "qwen2.5:3b"))
     ap.add_argument("--no-translate", action="store_true")
+    ap.add_argument(
+        "--drop-media",
+        action="store_true",
+        help="删除已成功条目的本地 mp4，节省磁盘（默认仍删 wav）",
+    )
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
@@ -242,12 +347,16 @@ def main() -> int:
         en_srt = CACHE / f"{item_id}.en.srt"
         zh_srt = CACHE / f"{item_id}.zh.srt"
         log(f"[{idx}/{len(items)}] {rel}")
-        if en_srt.exists() and en_srt.stat().st_size > 0 and not args.force:
-            log("    已有 EN 字幕，跳过")
+        need_en = args.force or not (en_srt.exists() and en_srt.stat().st_size > 0)
+        need_zh = (not args.no_translate) and (
+            args.force or not (zh_srt.exists() and zh_srt.stat().st_size > 0)
+        )
+        if not need_en and not need_zh:
+            log("    已有 EN/ZH，跳过")
             done += 1
             continue
         try:
-            if not mp4.exists() or mp4.stat().st_size == 0:
+            if need_en and (not mp4.exists() or mp4.stat().st_size == 0):
                 if args.source == "api":
                     url = f"{args.api_base}/api/content/media/oss-redirect?rel={quote(rel, safe='')}"
                 else:
@@ -256,18 +365,29 @@ def main() -> int:
                         raise RuntimeError("ECS 未返回签名 URL")
                 download(url, mp4, item.get("size_bytes"))
                 log(f"    下载完成 {mp4.stat().st_size / 1e6:.1f}MB")
-            started = time.time()
-            cues = transcribe(model, mp4)
-            if not cues:
-                raise RuntimeError("转写结果为空（可能无人声）")
-            write_srt(en_srt, cues)
-            duration = cues[-1]["end"]
-            log(f"    EN {len(cues)} 条 / {duration / 60:.1f} 分钟 / 耗时 {time.time() - started:.0f}s")
-            zh_ok = False
-            if not args.no_translate:
+            cues: list[dict] = []
+            duration = 0.0
+            if need_en:
+                started = time.time()
+                cues = transcribe(model, mp4)
+                if not cues:
+                    raise RuntimeError("转写结果为空（可能无人声）")
+                write_srt(en_srt, cues)
+                duration = cues[-1]["end"]
+                log(
+                    f"    EN {len(cues)} 条 / {duration / 60:.1f} 分钟 / 耗时 {time.time() - started:.0f}s"
+                )
+            zh_ok = zh_srt.exists() and zh_srt.stat().st_size > 0 and not args.force
+            if need_zh:
+                if not cues:
+                    # Resume path: rebuild cues from existing EN SRT timings/text.
+                    cues = _cues_from_srt(en_srt)
+                if not cues:
+                    raise RuntimeError("无 EN 字幕可译")
                 zh_cues = translate(cues, base=args.llm_base, model_name=args.llm_model)
                 write_srt(zh_srt, zh_cues)
                 zh_ok = True
+                duration = duration or zh_cues[-1]["end"]
                 log("    ZH 完成")
             stem = rel[: -len(".mp4")]
             row = {
@@ -275,14 +395,27 @@ def main() -> int:
                 "video_rel": rel,
                 "en_rel": stem + ".en.srt",
                 "zh_rel": stem + ".zh.srt" if zh_ok else None,
-                "cues": len(cues),
-                "duration_sec": round(duration, 1),
+                "cues": len(cues) if cues else 0,
+                "duration_sec": round(duration, 1) if duration else None,
                 "en_file": str(en_srt),
                 "zh_file": str(zh_srt) if zh_ok else None,
                 "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
             }
             with MANIFEST.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+            # Free disk/RAM on small machines: drop wav always, mp4 after success.
+            for junk in (mp4.with_suffix(".wav"), mp4.with_name(mp4.stem + ".part.wav")):
+                try:
+                    if junk.exists():
+                        junk.unlink()
+                except OSError:
+                    pass
+            if args.drop_media:
+                try:
+                    if mp4.exists():
+                        mp4.unlink()
+                except OSError:
+                    pass
             done += 1
         except Exception as exc:
             log(f"    失败：{exc}")

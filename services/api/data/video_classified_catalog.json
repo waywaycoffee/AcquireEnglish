@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T03:21:30.739081+00:00",
+  "generated_at": "2026-12-06T04:39:00.374207+00:00",
   "taxonomy_version": 3,
   "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
   "oss_bucket": "acquireenglish",
@@ -43,9 +43,9 @@
       "listening_explain": 12
     },
     "by_zh_status": {
-      "missing": 253,
+      "missing": 53,
       "pending": 53,
-      "ready": 6
+      "ready": 206
     },
     "by_derived_channel": {
       "follow": 56,
@@ -1983,12 +1983,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/001/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/001/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/001/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2005,7 +2008,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-010-video",
@@ -2025,12 +2029,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/010/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/010/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/010/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2047,7 +2054,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-100-video",
@@ -2067,12 +2075,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/100/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/100/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/100/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2089,7 +2100,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-011-video",
@@ -2109,12 +2121,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/011/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/011/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/011/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2131,7 +2146,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-012-video",
@@ -2151,12 +2167,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/012/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/012/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/012/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2173,7 +2192,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-013-video",
@@ -2193,12 +2213,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/013/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/013/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/013/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2215,7 +2238,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-014-video",
@@ -2235,12 +2259,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/014/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/014/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/014/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2257,7 +2284,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-015-video",
@@ -2277,12 +2305,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/015/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/015/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/015/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2299,7 +2330,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-016-video",
@@ -2319,12 +2351,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/016/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/016/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/016/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2341,7 +2376,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-017-video",
@@ -2361,12 +2397,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/017/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/017/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/017/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2383,7 +2422,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-018-video",
@@ -2403,12 +2443,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/018/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/018/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/018/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2425,7 +2468,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-019-video",
@@ -2445,12 +2489,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/019/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/019/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/019/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2467,7 +2514,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-002-video",
@@ -2487,12 +2535,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/002/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/002/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/002/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2509,7 +2560,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-020-video",
@@ -2529,12 +2581,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/020/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/020/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/020/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2551,7 +2606,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-021-video",
@@ -2571,12 +2627,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/021/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/021/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/021/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2593,7 +2652,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-022-video",
@@ -2613,12 +2673,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/022/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/022/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/022/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2635,7 +2698,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-023-video",
@@ -2655,12 +2719,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/023/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/023/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/023/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2677,7 +2744,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-024-video",
@@ -2697,12 +2765,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/024/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/024/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/024/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2719,7 +2790,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-025-video",
@@ -2739,12 +2811,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/025/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/025/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/025/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2761,7 +2836,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-026-video",
@@ -2781,12 +2857,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/026/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/026/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/026/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2803,7 +2882,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-027-video",
@@ -2823,12 +2903,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/027/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/027/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/027/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2845,7 +2928,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-028-video",
@@ -2865,12 +2949,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/028/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/028/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/028/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2887,7 +2974,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-029-video",
@@ -2907,12 +2995,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/029/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/029/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/029/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2929,7 +3020,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-003-video",
@@ -2949,12 +3041,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/003/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/003/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/003/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -2971,7 +3066,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-030-video",
@@ -2991,12 +3087,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/030/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/030/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/030/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3013,7 +3112,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-031-video",
@@ -3033,12 +3133,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/031/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/031/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/031/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3055,7 +3158,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-032-video",
@@ -3075,12 +3179,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/032/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/032/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/032/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3097,7 +3204,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-033-video",
@@ -3117,12 +3225,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/033/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/033/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/033/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3139,7 +3250,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-034-video",
@@ -3159,12 +3271,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/034/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/034/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/034/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3181,7 +3296,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-035-video",
@@ -3201,12 +3317,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/035/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/035/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/035/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3223,7 +3342,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-036-video",
@@ -3243,12 +3363,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/036/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/036/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/036/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3265,7 +3388,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-037-video",
@@ -3285,12 +3409,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/037/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/037/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/037/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3307,7 +3434,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-038-video",
@@ -3327,12 +3455,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/038/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/038/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/038/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3349,7 +3480,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-039-video",
@@ -3369,12 +3501,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/039/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/039/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/039/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3391,7 +3526,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-004-video",
@@ -3411,12 +3547,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/004/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/004/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/004/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3433,7 +3572,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-040-video",
@@ -3453,12 +3593,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/040/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/040/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/040/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3475,7 +3618,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-041-video",
@@ -3495,12 +3639,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/041/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/041/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/041/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3517,7 +3664,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-042-video",
@@ -3537,12 +3685,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/042/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/042/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/042/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3559,7 +3710,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-043-video",
@@ -3579,12 +3731,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/043/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/043/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/043/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3601,7 +3756,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-044-video",
@@ -3621,12 +3777,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/044/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/044/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/044/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3643,7 +3802,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-045-video",
@@ -3663,12 +3823,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/045/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/045/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/045/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3685,7 +3848,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-046-video",
@@ -3705,12 +3869,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/046/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/046/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/046/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3727,7 +3894,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-047-video",
@@ -3747,12 +3915,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/047/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/047/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/047/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3769,7 +3940,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-048-video",
@@ -3789,12 +3961,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/048/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/048/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/048/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3811,7 +3986,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-049-video",
@@ -3831,12 +4007,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/049/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/049/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/049/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3853,7 +4032,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-005-video",
@@ -3873,12 +4053,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/005/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/005/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/005/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3895,7 +4078,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-050-video",
@@ -3915,12 +4099,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/050/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/050/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/050/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3937,7 +4124,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-051-video",
@@ -3957,12 +4145,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/051/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/051/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/051/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -3979,7 +4170,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-052-video",
@@ -3999,12 +4191,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/052/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/052/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/052/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4021,7 +4216,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-053-video",
@@ -4041,12 +4237,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/053/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/053/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/053/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4063,7 +4262,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-054-video",
@@ -4083,12 +4283,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/054/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/054/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/054/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4105,7 +4308,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-055-video",
@@ -4125,12 +4329,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/055/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/055/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/055/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4147,7 +4354,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-056-video",
@@ -4167,12 +4375,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/056/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/056/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/056/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4189,7 +4400,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-057-video",
@@ -4209,12 +4421,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/057/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/057/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/057/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4231,7 +4446,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-058-video",
@@ -4251,12 +4467,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/058/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/058/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/058/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4273,7 +4492,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-059-video",
@@ -4293,12 +4513,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/059/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/059/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/059/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4315,7 +4538,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-006-video",
@@ -4335,12 +4559,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/006/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/006/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/006/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4357,7 +4584,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-060-video",
@@ -4377,12 +4605,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/060/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/060/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/060/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4399,7 +4630,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-061-video",
@@ -4419,12 +4651,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/061/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/061/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/061/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4441,7 +4676,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-062-video",
@@ -4461,12 +4697,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/062/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/062/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/062/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4483,7 +4722,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-063-video",
@@ -4503,12 +4743,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/063/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/063/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/063/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4525,7 +4768,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-064-video",
@@ -4545,12 +4789,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/064/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/064/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/064/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4567,7 +4814,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-065-video",
@@ -4587,12 +4835,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/065/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/065/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/065/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4609,7 +4860,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-066-video",
@@ -4629,12 +4881,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/066/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/066/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/066/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4651,7 +4906,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-067-video",
@@ -4671,12 +4927,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/067/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/067/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/067/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4693,7 +4952,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-068-video",
@@ -4713,12 +4973,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/068/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/068/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/068/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4735,7 +4998,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-069-video",
@@ -4755,12 +5019,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/069/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/069/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/069/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4777,7 +5044,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-007-video",
@@ -4797,12 +5065,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/007/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/007/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/007/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4819,7 +5090,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-070-video",
@@ -4839,12 +5111,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/070/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/070/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/070/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4861,7 +5136,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-071-video",
@@ -4881,12 +5157,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/071/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/071/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/071/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4903,7 +5182,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-072-video",
@@ -4923,12 +5203,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/072/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/072/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/072/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4945,7 +5228,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-073-video",
@@ -4965,12 +5249,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/073/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/073/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/073/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -4987,7 +5274,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-074-video",
@@ -5007,12 +5295,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/074/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/074/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/074/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5029,7 +5320,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-075-video",
@@ -5049,12 +5341,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/075/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/075/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/075/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5071,7 +5366,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-076-video",
@@ -5091,12 +5387,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/076/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/076/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/076/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5113,7 +5412,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-077-video",
@@ -5133,12 +5433,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/077/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/077/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/077/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5155,7 +5458,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-078-video",
@@ -5175,12 +5479,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/078/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/078/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/078/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5197,7 +5504,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-079-video",
@@ -5217,12 +5525,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/079/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/079/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/079/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5239,7 +5550,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-008-video",
@@ -5259,12 +5571,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/008/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/008/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/008/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5281,7 +5596,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-080-video",
@@ -5301,12 +5617,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/080/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/080/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/080/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5323,7 +5642,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-081-video",
@@ -5343,12 +5663,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/081/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/081/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/081/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5365,7 +5688,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-082-video",
@@ -5385,12 +5709,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/082/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/082/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/082/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5407,7 +5734,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-083-video",
@@ -5427,12 +5755,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/083/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/083/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/083/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5449,7 +5780,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-084-video",
@@ -5469,12 +5801,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/084/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/084/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/084/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5491,7 +5826,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-085-video",
@@ -5511,12 +5847,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/085/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/085/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/085/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5533,7 +5872,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-086-video",
@@ -5553,12 +5893,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/086/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/086/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/086/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5575,7 +5918,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-087-video",
@@ -5595,12 +5939,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/087/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/087/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/087/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5617,7 +5964,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-088-video",
@@ -5637,12 +5985,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/088/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/088/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/088/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5659,7 +6010,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-089-video",
@@ -5679,12 +6031,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/089/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/089/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/089/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5701,7 +6056,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-009-video",
@@ -5721,12 +6077,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/009/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/009/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/009/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5743,7 +6102,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-090-video",
@@ -5763,12 +6123,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/090/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/090/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/090/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5785,7 +6148,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-091-video",
@@ -5805,12 +6169,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/091/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/091/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/091/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5827,7 +6194,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-092-video",
@@ -5847,12 +6215,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/092/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/092/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/092/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5869,7 +6240,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-093-video",
@@ -5889,12 +6261,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/093/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/093/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/093/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5911,7 +6286,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-094-video",
@@ -5931,12 +6307,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/094/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/094/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/094/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5953,7 +6332,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-095-video",
@@ -5973,12 +6353,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/095/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/095/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/095/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -5995,7 +6378,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-096-video",
@@ -6015,12 +6399,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/096/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/096/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/096/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -6037,7 +6424,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-097-video",
@@ -6057,12 +6445,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/097/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/097/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/097/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -6079,7 +6470,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-098-video",
@@ -6099,12 +6491,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/098/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/098/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/098/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -6121,7 +6516,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "oss-reading-see_talk-099-video",
@@ -6141,12 +6537,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/099/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/099/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/099/video.zh.srt",
       "cover_url": null,
       "youtube_id": null,
       "duration_sec": null,
@@ -6163,7 +6562,8 @@
       "source_type": "oss",
       "playback_kind": "oss",
       "external_id": null,
-      "cover_rel": null
+      "cover_rel": null,
+      "subtitle_source": "faster-whisper"
     },
     {
       "id": "authorized-volka-0mvcPhHRzU4",
@@ -8941,12 +9341,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/001/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/001/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/001/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -8984,12 +9387,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/010/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/010/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/010/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9027,12 +9433,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/100/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/100/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/100/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9070,12 +9479,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/011/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/011/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/011/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9113,12 +9525,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/012/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/012/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/012/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9156,12 +9571,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/013/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/013/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/013/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9199,12 +9617,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/014/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/014/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/014/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9242,12 +9663,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/015/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/015/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/015/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9285,12 +9709,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/016/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/016/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/016/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9328,12 +9755,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/017/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/017/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/017/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9371,12 +9801,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/018/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/018/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/018/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9414,12 +9847,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/019/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/019/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/019/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9457,12 +9893,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/002/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/002/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/002/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9500,12 +9939,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/020/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/020/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/020/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9543,12 +9985,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/021/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/021/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/021/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9586,12 +10031,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/022/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/022/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/022/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9629,12 +10077,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/023/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/023/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/023/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9672,12 +10123,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/024/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/024/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/024/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9715,12 +10169,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/025/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/025/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/025/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9758,12 +10215,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/026/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/026/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/026/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9801,12 +10261,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/027/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/027/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/027/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9844,12 +10307,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/028/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/028/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/028/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9887,12 +10353,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/029/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/029/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/029/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9930,12 +10399,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/003/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/003/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/003/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -9973,12 +10445,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/030/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/030/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/030/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10016,12 +10491,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/031/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/031/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/031/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10059,12 +10537,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/032/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/032/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/032/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10102,12 +10583,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/033/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/033/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/033/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10145,12 +10629,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/034/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/034/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/034/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10188,12 +10675,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/035/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/035/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/035/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10231,12 +10721,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/036/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/036/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/036/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10274,12 +10767,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/037/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/037/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/037/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10317,12 +10813,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/038/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/038/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/038/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10360,12 +10859,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/039/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/039/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/039/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10403,12 +10905,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/004/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/004/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/004/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10446,12 +10951,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/040/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/040/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/040/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10489,12 +10997,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/041/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/041/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/041/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10532,12 +11043,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/042/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/042/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/042/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10575,12 +11089,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/043/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/043/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/043/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10618,12 +11135,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/044/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/044/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/044/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10661,12 +11181,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/045/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/045/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/045/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10704,12 +11227,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/046/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/046/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/046/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10747,12 +11273,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/047/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/047/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/047/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10790,12 +11319,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/048/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/048/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/048/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10833,12 +11365,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/049/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/049/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/049/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10876,12 +11411,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/005/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/005/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/005/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10919,12 +11457,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/050/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/050/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/050/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -10962,12 +11503,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/051/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/051/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/051/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11005,12 +11549,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/052/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/052/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/052/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11048,12 +11595,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/053/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/053/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/053/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11091,12 +11641,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/054/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/054/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/054/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11134,12 +11687,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/055/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/055/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/055/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11177,12 +11733,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/056/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/056/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/056/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11220,12 +11779,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/057/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/057/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/057/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11263,12 +11825,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/058/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/058/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/058/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11306,12 +11871,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/059/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/059/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/059/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11349,12 +11917,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/006/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/006/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/006/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11392,12 +11963,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/060/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/060/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/060/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11435,12 +12009,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/061/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/061/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/061/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11478,12 +12055,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/062/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/062/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/062/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11521,12 +12101,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/063/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/063/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/063/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11564,12 +12147,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/064/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/064/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/064/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11607,12 +12193,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/065/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/065/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/065/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11650,12 +12239,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/066/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/066/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/066/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11693,12 +12285,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/068/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/068/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/068/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11736,12 +12331,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/069/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/069/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/069/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11779,12 +12377,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/007/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/007/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/007/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11822,12 +12423,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/070/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/070/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/070/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11865,12 +12469,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/071/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/071/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/071/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11908,12 +12515,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/072/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/072/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/072/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11951,12 +12561,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/074/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/074/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/074/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -11994,12 +12607,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/075/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/075/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/075/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12037,12 +12653,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/076/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/076/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/076/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12080,12 +12699,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/077/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/077/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/077/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12123,12 +12745,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/078/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/078/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/078/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12166,12 +12791,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/079/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/079/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/079/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12209,12 +12837,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/080/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/080/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/080/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12252,12 +12883,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/081/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/081/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/081/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12295,12 +12929,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/082/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/082/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/082/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12338,12 +12975,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/083/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/083/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/083/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12381,12 +13021,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/084/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/084/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/084/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12424,12 +13067,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/085/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/085/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/085/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12467,12 +13113,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/087/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/087/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/087/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12510,12 +13159,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/088/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/088/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/088/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12553,12 +13205,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/089/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/089/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/089/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12596,12 +13251,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/009/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/009/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/009/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12639,12 +13297,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/090/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/090/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/090/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12682,12 +13343,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/091/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/091/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/091/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12725,12 +13389,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/093/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/093/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/093/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12768,12 +13435,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/094/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/094/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/094/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12811,12 +13481,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/095/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/095/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/095/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -12854,12 +13527,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/097/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/097/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/097/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13069,12 +13745,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/067/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/067/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/067/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13112,12 +13791,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/073/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/073/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/073/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13155,12 +13837,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/008/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/008/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/008/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13198,12 +13883,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/086/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/086/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/086/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13241,12 +13929,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/092/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/092/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/092/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13284,12 +13975,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/096/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/096/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/096/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13327,12 +14021,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/098/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/098/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/098/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
@@ -13370,12 +14067,15 @@
         "college",
         "adult"
       ],
-      "subtitle_langs": [],
-      "zh_status": "missing",
+      "subtitle_langs": [
+        "en",
+        "zh"
+      ],
+      "zh_status": "ready",
       "license_status": "cleared",
       "video_rel": "reading/see_talk/099/video.mp4",
-      "subtitle_en_rel": null,
-      "subtitle_zh_rel": null,
+      "subtitle_en_rel": "reading/see_talk/099/video.en.srt",
+      "subtitle_zh_rel": "reading/see_talk/099/video.zh.srt",
       "cover_url": null,
       "cover_rel": null,
       "youtube_id": null,
