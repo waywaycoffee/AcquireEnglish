@@ -29,7 +29,8 @@ def test_reading_namespace_upload(tmp_path, monkeypatch):
         data=b"ID3" + b"\x00" * 32,
     )
     assert saved["namespace"] == "reading"
-    assert saved["key"] == "story-01"
+    # Upload key keeps the extension (nested keys like "01/en.srt" share the code path).
+    assert saved["key"] == "story-01.mp3"
     assert (tmp_path / "reading" / "magic" / "story-01.mp3").is_file()
 
     item = cm.lookup_item("reading", "magic", "story 01")

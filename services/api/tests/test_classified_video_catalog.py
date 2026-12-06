@@ -53,7 +53,9 @@ def test_merge_loose_after_authorized():
         reason="interest",
     )
     loose = list_loose_feed_items()
-    merged = merge_loose_catalog_into_feed([auth, live], limit=200)
+    # The loose pool now exceeds a fixed cap; size the limit from the pool so
+    # the live hit (which sorts after loose rows) is not truncated.
+    merged = merge_loose_catalog_into_feed([auth, live], limit=len(loose) + 100)
     assert merged[0].id == "auth-1"
     if loose:
         # First non-auth should be a loose row when present.
