@@ -1,10 +1,12 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-06 17:10
+Updated: 2026-12-06 17:45
 
 ## Current process
 
 - **batch_h_04 进行中：2/6**（047/048 本机收官；049/050/051/053 待做）
+- **rewrite_queue 处理：041 重写完成**（37.56→99.77 PASS_HIGH，弱项清零：固定 1 主角（陈树）+2 配角（蒋小满/老韩）贯穿 8 章、孔雀叼牌反转、对白逐角色重写）。剩 pending：030（61.93）、034（64.08）
+- 经验（041 小词池书）：词池仅 11 词、每章 9–10 标注时，漏标主因是"写了对应中文却忘嵌标注"；每章写完按 mark 精确串 count 校验比肉眼可靠
   - 047：percentile=99.98，PASS_HIGH（接管上一实例断点：草稿与组装已完成但未打分/未登记/未提交，本轮补齐全流程）
   - 048：percentile=99.88，PASS_HIGH（全新创作，全 8 章一次过；本章 34 词：ch4 缺 beeves/cloths/farmer/injure、ch5 缺 bricks/county/fridge/insect、ch7 缺 camera/devote/hanged/labour、ch8 缺 cancer/dialog/heater/lately——按 JSON 矩阵核对，勿凭记忆）
   - 注意：books/ 下 048/049/050/051/053 存在 12-05 前旧版文件但均未验收登记（verify 报错），属历史废稿，按新管线重做，组装时直接覆盖

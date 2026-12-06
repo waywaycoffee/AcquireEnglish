@@ -1,6 +1,6 @@
 {
   "novel": "041_校园_校牌那天",
-  "scored_at": "2026-12-06T14:15",
+  "scored_at": "2026-12-06T17:17",
   "judge": "deepseek-chat",
   "judge_url": "https://api.deepseek.com",
   "incomplete_chapters": [],
@@ -8,10 +8,10 @@
     {
       "chapter": 1,
       "scores": {
-        "rhetoric": 4,
-        "sensory": 4,
+        "rhetoric": 3,
+        "sensory": 3,
         "character_balance": 3,
-        "dialogue_uniqueness": 3,
+        "dialogue_uniqueness": 4,
         "character_consistency": 4,
         "atmosphere": 4,
         "context": 4,
@@ -21,49 +21,10 @@
     {
       "chapter": 2,
       "scores": {
-        "rhetoric": 3,
-        "sensory": 4,
-        "character_balance": 2,
-        "dialogue_uniqueness": 2,
-        "character_consistency": 3,
-        "atmosphere": 3,
-        "context": 4,
-        "scene_transition": 4
-      }
-    },
-    {
-      "chapter": 3,
-      "scores": {
-        "rhetoric": 2,
-        "sensory": 1,
-        "character_balance": 2,
-        "dialogue_uniqueness": 2,
-        "character_consistency": 2,
-        "atmosphere": 1,
-        "context": 2,
-        "scene_transition": 2
-      }
-    },
-    {
-      "chapter": 4,
-      "scores": {
-        "rhetoric": 2,
+        "rhetoric": 4,
         "sensory": 3,
-        "character_balance": 2,
-        "dialogue_uniqueness": 2,
-        "character_consistency": 3,
-        "atmosphere": 2,
-        "context": 3,
-        "scene_transition": 2
-      }
-    },
-    {
-      "chapter": 5,
-      "scores": {
-        "rhetoric": 3,
-        "sensory": 4,
         "character_balance": 3,
-        "dialogue_uniqueness": 3,
+        "dialogue_uniqueness": 4,
         "character_consistency": 4,
         "atmosphere": 4,
         "context": 4,
@@ -71,7 +32,7 @@
       }
     },
     {
-      "chapter": 6,
+      "chapter": 3,
       "scores": {
         "rhetoric": 4,
         "sensory": 4,
@@ -84,12 +45,51 @@
       }
     },
     {
-      "chapter": 7,
+      "chapter": 4,
       "scores": {
         "rhetoric": 4,
         "sensory": 4,
-        "character_balance": 3,
-        "dialogue_uniqueness": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 5,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 5,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
         "character_consistency": 4,
         "atmosphere": 4,
         "context": 4,
@@ -99,34 +99,31 @@
     {
       "chapter": 8,
       "scores": {
-        "rhetoric": 2,
-        "sensory": 2,
-        "character_balance": 3,
-        "dialogue_uniqueness": 3,
-        "character_consistency": 3,
-        "atmosphere": 2,
-        "context": 3,
-        "scene_transition": 2
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
       }
     }
   ],
   "rewrite_advice": "",
   "dim_avg": {
-    "rhetoric": 3.0,
-    "sensory": 3.25,
-    "character_balance": 2.75,
-    "dialogue_uniqueness": 2.75,
-    "character_consistency": 3.38,
-    "atmosphere": 3.0,
-    "context": 3.5,
-    "scene_transition": 3.25
+    "rhetoric": 3.88,
+    "sensory": 3.62,
+    "character_balance": 3.75,
+    "dialogue_uniqueness": 4.0,
+    "character_consistency": 4.38,
+    "atmosphere": 4.0,
+    "context": 4.25,
+    "scene_transition": 4.0
   },
-  "normalized_score": 0.5128,
-  "percentile": 37.56,
+  "normalized_score": 0.9217,
+  "percentile": 99.77,
   "threshold": 35.0,
-  "verdict": "PASS",
-  "weak_dims": [
-    "角色平衡度",
-    "角色对白独特性"
-  ]
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
 }
