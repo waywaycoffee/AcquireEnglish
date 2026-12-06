@@ -1,0 +1,66 @@
+from app.schemas import DailyFeedItemOut
+from app.services.classified_video_catalog import (
+    list_loose_feed_items,
+    merge_loose_catalog_into_feed,
+)
+
+
+def test_loose_catalog_has_interest_topics():
+    items = list_loose_feed_items()
+    # Seed script must have been run; if empty, skip soft.
+    if not items:
+        return
+    assert len(items) >= 20
+    topics = {
+        tag
+        for item in items
+        for tag in item.tags
+        if tag
+        in {
+            "travel",
+            "film",
+            "gaming",
+            "campus",
+            "workplace",
+            "tech",
+            "daily_life",
+        }
+    }
+    assert len(topics) >= 5
+    assert all(item.reason == "interest_loose" for item in items)
+    assert any(item.source == "authorized" for item in items) or any(
+        item.source == "bilibili" for item in items
+    )
+
+
+def test_merge_loose_after_authorized():
+    auth = DailyFeedItemOut(
+        id="auth-1",
+        bvid="yt1",
+        title="Authorized",
+        watchUrl="https://www.youtube.com/watch?v=yt1",
+        source="authorized",
+        reason="authorized_channel",
+        authorId="bob",
+        tags=["authorized", "bob"],
+    )
+    live = DailyFeedItemOut(
+        id="bili-BV1xx",
+        bvid="BV1xx",
+        title="Live hit",
+        watchUrl="https://www.bilibili.com/video/BV1xx",
+        source="bilibili",
+        reason="interest",
+    )
+    loose = list_loose_feed_items()
+    merged = merge_loose_catalog_into_feed([auth, live], limit=200)
+    assert merged[0].id == "auth-1"
+    if loose:
+        # First non-auth should be a loose row when present.
+        assert any(item.reason == "interest_loose" for item in merged)
+        auth_idx = next(i for i, x in enumerate(merged) if x.id == "auth-1")
+        loose_idx = next(
+            i for i, x in enumerate(merged) if x.reason == "interest_loose"
+        )
+        live_idx = next(i for i, x in enumerate(merged) if x.id == "bili-BV1xx")
+        assert auth_idx < loose_idx < live_idx

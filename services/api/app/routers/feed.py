@@ -39,6 +39,7 @@ from app.services.english_browse_daily import (
     get_shared_daily_browse,
 )
 from app.services.authorized_channel_videos import merge_authorized_into_feed
+from app.services.classified_video_catalog import merge_loose_catalog_into_feed
 from app.services.youtube_browse_daily import (
     contribute_daily_youtube_browse,
     get_shared_daily_youtube_browse,
@@ -54,8 +55,8 @@ MAX_INTEREST_TAGS = 5
 # Recent uploads per followed Bilibili creator.
 PER_CREATOR_LIMIT = 8
 MAX_FOLLOWED_CREATORS = 6
-# Hard ceiling for the merged Discover response.
-MAX_TOTAL_ITEMS = 50
+# Hard ceiling: reco50 + interest 散片(~140) + live B 站 hits.
+MAX_TOTAL_ITEMS = 220
 # Soft deadline for English-audio sampling — never blocks returning the feed.
 AUDIO_SAMPLE_WAIT_SEC = 4.0
 
@@ -254,8 +255,9 @@ async def daily_feed(
     preferred = english + pending
     if not preferred:
         preferred = other
-    # Authorized Bob/Volka OSS lessons lead the home 「推荐视频」 rail.
-    return merge_authorized_into_feed(preferred, limit=MAX_TOTAL_ITEMS)
+    # Authorized Bob/Volka first, then catalog 散片 (interest/recommend), then live hits.
+    merged_auth = merge_authorized_into_feed(preferred, limit=None)
+    return merge_loose_catalog_into_feed(merged_auth, limit=MAX_TOTAL_ITEMS)
 
 
 @router.get("/english-browse", response_model=list[DailyFeedItemOut])
