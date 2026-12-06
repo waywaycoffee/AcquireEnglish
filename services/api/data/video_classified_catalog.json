@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-06T20:39:24.081596+00:00",
+ "generated_at": "2026-12-06T21:03:12.517644+00:00",
  "taxonomy_version": "v4",
  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
  "oss_bucket": "acquireenglish",
@@ -24,11 +24,11 @@
   }
  },
  "summary": {
-  "video_items": 374,
-  "catalog_ready": 366,
+  "video_items": 369,
+  "catalog_ready": 361,
   "not_ready": 8,
   "by_series": {
-   "(none)": 211,
+   "(none)": 206,
    "bob": 30,
    "desperate-housewives": 3,
    "minecraft-easy-english": 2,
@@ -38,24 +38,24 @@
   },
   "by_skill_tag": {
    "chunks": 8,
-   "oral_scene": 228,
+   "oral_scene": 224,
    "story_retell": 3,
-   "listening_explain": 90,
+   "listening_explain": 89,
    "shadowing": 45
   },
   "by_zh_status": {
-   "missing": 16,
-   "ready": 358
+   "missing": 8,
+   "ready": 361
   },
   "by_derived_channel": {
    "follow": 55,
    "learn": 108,
-   "interest": 203,
-   "recommend": 203
+   "interest": 198,
+   "recommend": 198
   },
   "by_source_type": {
    "oss": 171,
-   "bilibili": 203
+   "bilibili": 198
   },
   "srt_only_packages": 4,
   "oss_mp4_total": 171,
@@ -1971,12 +1971,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "course/minecraft-easy-english/01/video.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "course/minecraft-easy-english/01/en.srt",
+   "subtitle_zh_rel": "course/minecraft-easy-english/01/zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -1993,7 +1996,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-01-video.jpg"
+   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-01-video.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-course-minecraft-easy-english-03-video",
@@ -2013,12 +2017,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "course/minecraft-easy-english/03/video.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "course/minecraft-easy-english/03/en.srt",
+   "subtitle_zh_rel": "course/minecraft-easy-english/03/zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -2035,7 +2042,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-03-video.jpg"
+   "cover_rel": "covers/oss/oss-course-minecraft-easy-english-03-video.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-see_talk-001-video",
@@ -7792,12 +7800,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E01.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E01.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E01.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -7814,7 +7825,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E01.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E01.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-walk-video-S01E02",
@@ -7834,12 +7846,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E02.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E02.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E02.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -7856,7 +7871,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E02.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E02.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-walk-video-S01E03",
@@ -7876,12 +7892,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E03.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E03.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E03.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -7898,7 +7917,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E03.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E03.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-walk-video-S01E04",
@@ -7918,12 +7938,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E04.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E04.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E04.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -7940,7 +7963,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E04.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E04.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-walk-video-S01E05",
@@ -7960,12 +7984,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E05.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E05.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E05.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -7982,7 +8009,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E05.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E05.jpg",
+   "en_status": "ready"
   },
   {
    "id": "oss-reading-walk-video-S01E06",
@@ -8002,12 +8030,15 @@
     "college",
     "adult"
    ],
-   "subtitle_langs": [],
-   "zh_status": "missing",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": "reading/walk/video/S01E06.mp4",
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
+   "subtitle_en_rel": "reading/walk/video/S01E06.en.srt",
+   "subtitle_zh_rel": "reading/walk/video/S01E06.zh.srt",
    "cover_url": null,
    "youtube_id": null,
    "duration_sec": null,
@@ -8024,7 +8055,8 @@
    "source_type": "oss",
    "playback_kind": "oss",
    "external_id": null,
-   "cover_rel": "covers/oss/oss-reading-walk-video-S01E06.jpg"
+   "cover_rel": "covers/oss/oss-reading-walk-video-S01E06.jpg",
+   "en_status": "ready"
   },
   {
    "id": "loose-bili-film-BV1phynYEEBx",
