@@ -144,13 +144,29 @@ def test_pres_perfect_uses_participle_and_no_past_marker():
         assert "have went" not in text.lower(), f"{iid}: {text}"
 
 
+BASELINE_KINDS = ["teach", "drill", "drill", "apply", "boss"]
+BASELINE_ITEMS = 28
+EXTRA_KINDS = {"drill", "apply", "boss"}
+
+
 def test_live_every_point_is_full():
+    """每点至少 5 关 / 28 题 / 3 张讲解卡；允许在后面追加 AI 补充关。
+
+    追加关不改变基线五关的顺序与题量，只是多出来的练习，所以这里做
+    「基线满足 + 追加关合法」的下界校验，不再锁死每点恰好 5 关 28 题。
+    """
     live = json.loads((ROOT / "pack.live.json").read_text(encoding="utf-8"))
     level_items = {lv["id"]: len(lv["item_ids"]) for lv in live["levels"]}
     kinds = {lv["id"]: lv["kind"] for lv in live["levels"]}
+    orders = {lv["id"]: lv["order"] for lv in live["levels"]}
     for point in live["points"]:
         lids = point["level_ids"]
-        assert len(lids) == 5, f"{point['id']} 关卡数 {len(lids)}"
-        assert [kinds[i] for i in lids] == ["teach", "drill", "drill", "apply", "boss"], point["id"]
-        assert sum(level_items[i] for i in lids) == 28, point["id"]
-        assert len(point["teach_cards"]) == 3, point["id"]
+        assert len(lids) >= 5, f"{point['id']} 关卡数 {len(lids)}"
+        assert [kinds[i] for i in lids[:5]] == BASELINE_KINDS, point["id"]
+        assert sum(level_items[i] for i in lids[:5]) >= BASELINE_ITEMS, point["id"]
+        for extra in lids[5:]:
+            assert kinds[extra] in EXTRA_KINDS, f"{point['id']} 追加关 {extra} 类型不合法"
+            assert level_items[extra] > 0, f"{point['id']} 追加关 {extra} 没有题目"
+            # 追加关必须排在基线之后，避免打乱闯关顺序
+            assert orders[extra] > max(orders[i] for i in lids[:5]), point["id"]
+        assert len(point["teach_cards"]) >= 3, point["id"]
