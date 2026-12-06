@@ -1,0 +1,18 @@
+{
+  "stem": "063_重生_重来时刻",
+  "done": true,
+  "registered_at": "2026-12-07T00:31:27+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "b2d9fe2ac3ac8dfab620bfb3d3475591788f8610",
+    "2": "922d719e931ebbb84a6136ee303a7bac97bd50b0",
+    "3": "c60f6c57924300829c170cab3923c722fb9cf56f",
+    "4": "4562f29e302330c0374e02bea3bcf9d6ce1009bc",
+    "5": "b82bcea4b7cfe23c3d1ee3f6f5ea7f290a9ca6ea",
+    "6": "11d60170791bae2a85d09e55700d4c33278512c3",
+    "7": "0d8396dc5683a851add3a910373aea84589a5fb9",
+    "8": "9d134f4405f3aaf7719f8de73f7499ee51be2074"
+  },
+  "percentile": 99.88,
+  "verdict": "PASS_HIGH"
+}
