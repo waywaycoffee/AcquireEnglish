@@ -240,13 +240,21 @@ def update_queue(novel, percentile, v, weak, advice):
         content = f.read().strip()
         q = json.loads(content) if content else load_queue()
         entry = next((b for b in q["books"] if b["novel"] == novel), None)
+        # 分层质量治理：<35 整书重写；35–70 定向改进；≥70 视为达标（已有队列项则 resolved）
         if v == "LOW":
+            action = "rewrite"
+        elif v == "PASS" and percentile < 70:
+            action = "improve"
+        else:
+            action = None
+        if action:
             if entry is None:
                 entry = {"novel": novel, "attempts": 0, "history": []}
                 q["books"].append(entry)
             entry["percentile"] = percentile
             entry["weak_dims"] = weak
             entry["advice"] = advice
+            entry["action"] = action
             entry["status"] = "locked" if entry["attempts"] >= MAX_REWRITE_ATTEMPTS else "pending"
         elif entry is not None:
             entry["status"] = "resolved"
@@ -307,12 +315,12 @@ def main():
         print(f"  {DIM_CN[d]}: {dim_avg[d]}")
     print(f"  normalized={normalized}  percentile={percentile}")
     print(f"  verdict={v}  weak_dims={weak or '无'}")
-    if v == "LOW":
+    if entry is not None:
         e = entry
         if e["status"] == "locked":
-            print(f"  已达重写上限({MAX_REWRITE_ATTEMPTS}次)，锁定不再重写，仅保留低分记录")
+            print(f"  已达调整上限({MAX_REWRITE_ATTEMPTS}次)，锁定不再处理，仅保留低分记录")
         else:
-            print(f"  → 已加入重写队列（已重写 {e['attempts']} 次，上限 {MAX_REWRITE_ATTEMPTS}）")
+            print(f"  → 已加入调整队列（action={e.get('action')}，已处理 {e['attempts']} 次，上限 {MAX_REWRITE_ATTEMPTS}）")
 
 
 if __name__ == "__main__":
