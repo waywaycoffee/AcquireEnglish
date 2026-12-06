@@ -390,8 +390,10 @@
     }
   ],
   "distribution_rules": {
-    "unique_media_per_feed": "同一片源（同一 video_rel / 同一 BV 号）在同一份 feed 与用户页面内只允许出现一次；已被追更新/学习占用的媒体不得再进推荐，克隆散片同样受此约束",
-    "recommend_english_only": "推荐/兴趣栏只允许纯英文片：必须有英语字幕或英语转写，且不得带中文字幕轨道（不留中英混排）；中英双语内容只允许出现在学习/追更新等显式教学位",
+    "unique_media_per_catalog": "一处一片：同一片源（video_rel / BV / YouTube id / 网盘 path）在可播清单里只允许一条；追更新/学习占用后不得再进兴趣或推荐，禁止跨栏克隆",
+    "unique_media_per_feed": "同一用户同一份 feed / 页面内同一片源只出现一次（复习类除外）",
+    "spoken_english_prefer": "尽量筛纯英文口播（content_language=en）。中英外挂字幕可同时入库以便秒出；口播混中文的不进兴趣/推荐",
+    "recommend_english_only": "推荐/兴趣栏只收 content_language=en 的片；外挂 ZH 字幕允许，不把「有中文字幕轨」当成非英文",
     "series_hook": "推荐栏必须包含系列入口集（每个系列取第1集，最多前2集），保证看完能接上追更新，不出现刷完就空",
     "level_ladder": "推荐按 A0→A2 分层：零基础用户默认 A0/A1，逐级向上；任何一档不得为 0（除该档确实无内容时按相邻档补齐并标注）"
   }
