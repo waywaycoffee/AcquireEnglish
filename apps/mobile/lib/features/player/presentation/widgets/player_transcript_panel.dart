@@ -72,12 +72,14 @@ class PlayerTranscriptPanel extends StatefulWidget {
     this.onContextGoalReached,
     this.fragmentsBySentenceStartMs = const <int, List<PlayerSubtitleLine>>{},
     this.activeDifficultyLabel,
+    this.kpCueStartMs = const <int>{},
     super.key,
   });
 
   final List<PlayerSubtitleLine> lines;
   final Map<int, List<PlayerSubtitleLine>> fragmentsBySentenceStartMs;
   final String? activeDifficultyLabel;
+  final Set<int> kpCueStartMs;
   final int activeIndex;
   final int timelineFollowEpoch;
 
@@ -242,6 +244,7 @@ class _PlayerTranscriptPanelState extends State<PlayerTranscriptPanel> {
       onContextGoalReached: widget.onContextGoalReached,
       fragmentsBySentenceStartMs: widget.fragmentsBySentenceStartMs,
       activeDifficultyLabel: widget.activeDifficultyLabel,
+      kpCueStartMs: widget.kpCueStartMs,
     );
 
     if (widget.studyDarkStyle) {

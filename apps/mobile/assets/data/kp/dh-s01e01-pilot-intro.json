@@ -1,0 +1,73 @@
+{
+  "material_type": "episode",
+  "material_id": "dh-s01e01-pilot-intro",
+  "teach_point": "quietly polishing the routine of my life",
+  "source_ref": {
+    "kind": "video",
+    "pointer": "dh-s01e01-pilot-intro?t=16"
+  },
+  "atoms": [
+    {
+      "id": "kp_dh01_polish",
+      "start_ms": 16000,
+      "end_ms": 41000,
+      "lemma": "polish",
+      "chunk": "quietly polishing the routine of my life",
+      "gloss": "把（日常）打磨得发亮；冷静地带点讽刺地「保养」生活秩序",
+      "why": "polish 常接具体物（shoes / silver），这里接抽象名词 routine，语气冷静、略带讽刺。",
+      "example": "She's been polishing her morning routine until it feels effortless.",
+      "cefr": "B1",
+      "quiz_seed_ids": [
+        "q_dh01_polish_1"
+      ],
+      "card_lemma": "polish"
+    },
+    {
+      "id": "kp_dh01_routine",
+      "start_ms": 16000,
+      "end_ms": 41000,
+      "lemma": "routine",
+      "chunk": "the routine of my life",
+      "gloss": "生活的日常程序 / 例行公事",
+      "why": "与 polish 搭配后，日常被当成可打磨的物件，画面感更强。",
+      "example": "Don't let the routine of your life go dull — tweak one small habit.",
+      "cefr": "A2",
+      "quiz_seed_ids": [
+        "q_dh01_routine_1"
+      ],
+      "card_lemma": "routine"
+    },
+    {
+      "id": "kp_dh01_gleam",
+      "start_ms": 16000,
+      "end_ms": 41000,
+      "lemma": "gleam",
+      "chunk": "gleamed with perfection",
+      "gloss": "闪着完美的光；完美到发亮",
+      "why": "gleam with + 抽象名词，把「完美」写成可见的光泽。",
+      "example": "The kitchen gleamed with perfection after the spring clean.",
+      "cefr": "B2",
+      "quiz_seed_ids": [
+        "q_dh01_gleam_1"
+      ],
+      "card_lemma": "gleam"
+    }
+  ],
+  "quiz_seeds": [
+    {
+      "id": "q_dh01_polish_1",
+      "kind": "cloze",
+      "prompt": "She spent the morning quietly _____ the routine of her life.",
+      "answer": "polishing",
+      "distractors": [
+        "polished",
+        "polishes",
+        "polish"
+      ]
+    }
+  ],
+  "quality_status": "draft",
+  "note": "Bundled draft sidecar for contract slice C (DH-01). Not production OSS.",
+  "clip_start_ms": 16180,
+  "time_basis": "series"
+}

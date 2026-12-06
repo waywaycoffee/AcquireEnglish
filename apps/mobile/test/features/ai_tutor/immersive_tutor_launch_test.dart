@@ -62,11 +62,29 @@ void main() {
       expect(launch.contextExcerpt, 'Two focus');
       expect(launch.materialType, 'episode');
       expect(launch.materialId, 'ep-nearby');
+      expect(launch.timedMediaId, 'ep-nearby');
       expect(launch.contextPassage, contains('One'));
       expect(launch.contextPassage, contains('>> Two focus'));
       expect(launch.contextPassage, contains('Three'));
       expect(launch.askRouteQuery, contains('type=episode'));
       expect(launch.askRouteQuery, contains('excerpt=Two+focus'));
+    });
+
+    test('fromSubtitleLine maps dh-hl episode id to bare clip materialId', () {
+      const PlayerSubtitleLine line = PlayerSubtitleLine(
+        startTime: '0:02',
+        english: 'quietly polishing the routine of my life',
+        chinese: '',
+        startMs: 2000,
+        endMs: 5000,
+      );
+      final ImmersiveTutorLaunchContext launch =
+          ImmersiveTutorLaunchContext.fromSubtitleLine(
+        line: line,
+        episodeId: 'dh-hl-dh-s01e01-pilot-intro',
+      );
+      expect(launch.materialId, 'dh-s01e01-pilot-intro');
+      expect(launch.timedMediaId, 'dh-hl-dh-s01e01-pilot-intro');
     });
 
     test('fromReading prefers focused sentence as excerpt', () {

@@ -167,6 +167,7 @@ flutter:
     - assets/data/vocab/
     - assets/data/phoneme/
     - assets/data/wordroot/
+    - assets/data/kp/
     - assets/img/
     - assets/img/bookshelf/
     - assets/img/digital_human/

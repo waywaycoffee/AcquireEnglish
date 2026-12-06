@@ -97,6 +97,7 @@ class PlayerSubtitleList extends StatefulWidget {
     this.onContextGoalReached,
     this.fragmentsBySentenceStartMs = const <int, List<PlayerSubtitleLine>>{},
     this.activeDifficultyLabel,
+    this.kpCueStartMs = const <int>{},
     super.key,
   });
 
@@ -104,6 +105,9 @@ class PlayerSubtitleList extends StatefulWidget {
 
   /// Dual CEFR · exam-band label for the active cue (e.g. `B1 · 中考`).
   final String? activeDifficultyLabel;
+
+  /// Cue [PlayerSubtitleLine.startMs] values that have a free KP badge.
+  final Set<int> kpCueStartMs;
 
   /// Expandable ASR/Chinese fragments keyed by sentence [PlayerSubtitleLine.startMs].
   final Map<int, List<PlayerSubtitleLine>> fragmentsBySentenceStartMs;
@@ -1275,6 +1279,39 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   ),
                   child: Stack(
                     children: <Widget>[
+                      if (widget.kpCueStartMs.contains(line.startMs))
+                        Positioned(
+                          left: 0,
+                          top: 0,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: dark
+                                  ? shell.cardActive
+                                  : AppDesignTokens.appWhite,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: dark
+                                    ? shell.borderActive
+                                    : AppDesignTokens.borderGray,
+                              ),
+                            ),
+                            child: Text(
+                              'KP',
+                              style: TextStyle(
+                                color: dark
+                                    ? shell.textSecondary
+                                    : AppDesignTokens.textSecondary,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.4,
+                              ),
+                            ),
+                          ),
+                        ),
                       if (active && !dark)
                         Positioned(
                           right: 0,

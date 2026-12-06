@@ -10,6 +10,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/companion_teach_policy.dart';
 import '../domain/line_teachability.dart';
+import '../domain/video_kp_sidecar.dart';
 import 'ai_tutor_session_screen.dart';
 
 /// Context passed into ECS `tutor/ask` as immersive_reading / timed media.
@@ -51,13 +52,17 @@ class ImmersiveTutorLaunchContext {
         : (passageExtra.trim().isNotEmpty
             ? passageExtra.trim()
             : (zh.isEmpty ? en : '$en\n$zh'));
-    final String mid = episodeId.trim().isEmpty ? 'subtitle' : episodeId.trim();
+    final String episodeKey =
+        episodeId.trim().isEmpty ? 'subtitle' : episodeId.trim();
+    // Drama highlights use `dh-hl-{clipId}` as the player episode id; Focus
+    // material_id is the bare clip id so KP sidecars resolve (contract C).
+    final String clipId = VideoKpSidecar.clipIdFromEpisodeId(episodeKey);
     return ImmersiveTutorLaunchContext(
       contextExcerpt: en,
       contextPassage: passage,
-      timedMediaId: mid,
+      timedMediaId: episodeKey,
       timeSeconds: line.startMs / 1000.0,
-      materialId: mid,
+      materialId: clipId,
       materialType: 'episode',
       chinese: zh,
     );

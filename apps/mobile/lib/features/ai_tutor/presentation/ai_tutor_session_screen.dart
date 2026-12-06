@@ -23,6 +23,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../data/video_kp_sidecar_loader.dart';
 import '../domain/companion_explain_cache.dart';
 import '../domain/companion_mode.dart';
 import '../domain/companion_teach_policy.dart';
@@ -30,6 +31,7 @@ import '../domain/companion_voice_intent.dart';
 import '../domain/line_teachability.dart';
 import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
+import '../domain/video_kp_sidecar.dart';
 import 'companion_proactive_teach.dart';
 import 'immersive_tutor_launch.dart';
 import 'tutor_audio_overview_sheet.dart';
@@ -414,7 +416,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     );
   }
 
-  /// Paid teach pack: gate → local skip / cache / ECS explain.
+  /// Paid teach pack: gate → preset KP sidecar → local skip / cache / ECS.
   Future<void> _requestTeachPack() async {
     if (_busy) return;
     if (_contextExcerpt.trim().isEmpty) {
@@ -435,7 +437,46 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       );
       return;
     }
+    final String? preset = await _resolvePresetTeachPack();
+    if (!mounted) return;
+    if (preset != null && preset.trim().isNotEmpty) {
+      setState(() {
+        _turns.add(const _ChatTurn(role: 'user', text: '我不懂'));
+        _turns.add(
+          const _ChatTurn(
+            role: 'system',
+            text: '预置知识点 · 未调用讲解模型',
+          ),
+        );
+        _turns.add(_ChatTurn(role: 'assistant', text: preset.trim()));
+        _quickReplies = widget.proactiveTeach || widget.offerTeachPack
+            ? const <String>['懂了', '再讲细一点', '给我举个例子']
+            : const <String>['再讲细一点', '给我举个例子'];
+      });
+      _scrollToEnd();
+      return;
+    }
     await _runAutoExplain(visibleUserText: '我不懂');
+  }
+
+  Future<String?> _resolvePresetTeachPack() async {
+    final String material = _focus.materialId.trim().isNotEmpty
+        ? _focus.materialId.trim()
+        : (_timedMediaId.trim().isNotEmpty
+            ? _timedMediaId.trim()
+            : widget.materialId.trim());
+    if (material.isEmpty) return null;
+    final VideoKpSidecar? sidecar =
+        await videoKpSidecarLoader.loadForEpisodeId(material);
+    if (sidecar == null) return null;
+    final double? t = _timeSeconds;
+    final int? startMs = t == null ? null : (t * 1000).round();
+    final int? endMs = startMs == null ? null : startMs + 4000;
+    return sidecar.formatTeachPack(
+      excerpt: _contextExcerpt,
+      lineStartMs: startMs,
+      lineEndMs: endMs,
+    );
   }
 
   Future<void> _sendExplain({

@@ -205,7 +205,9 @@ hengya 启示：**拆卡可 AI，上架必须待审。**
 | 序 | 状态 | 落点 |
 |---|---|---|
 | A | **已合入 App** | `showImmersiveTutorSheet` 默认不 `autoExplain`；伴学暂停不再自动开讲；会话「我不懂」→ `digital_human` 权益 → 精讲；深链 `askRouteQuery` 去掉 `auto=explain` |
-| B–F | 待做 | 见 §8 |
-| DH-01 `kp.json` | **样例已写** | `tools/video/out/mocks/dh01_card_teacher/kp.json`（`quality_status: draft`，不上 OSS 直到审过） |
+| B | 待做 | 见物 Focus 文档化 |
+| C | **已合入 App（DH-01 本地侧车）** | `VideoKpSidecar` + `assets/data/kp/dh-s01e01-pilot-intro.json`；字幕 KP 角标；`material_id` 去 `dh-hl-`；「我不懂」优先预置包再 LLM；OSS `kp.json` 仍待审 |
+| D–F | 待做 | 见 §8 |
+| DH-01 `kp.json` | **样例已写** | `tools/video/out/mocks/…` 与 App 内同内容（`quality_status: draft`） |
 
 未说「可以做」更大切片前，以本文件为唯一合同；与 `corpus-prd`、闪卡 PRD、`word_guard` TD 冲突时，**伴读触发与收费以本文件为准**。

@@ -17,7 +17,9 @@
       "why": "polish 常接具体物（shoes / silver），这里接抽象名词 routine，语气冷静、略带讽刺。",
       "example": "She's been polishing her morning routine until it feels effortless.",
       "cefr": "B1",
-      "quiz_seed_ids": ["q_dh01_polish_1"],
+      "quiz_seed_ids": [
+        "q_dh01_polish_1"
+      ],
       "card_lemma": "polish"
     },
     {
@@ -30,7 +32,9 @@
       "why": "与 polish 搭配后，日常被当成可打磨的物件，画面感更强。",
       "example": "Don't let the routine of your life go dull — tweak one small habit.",
       "cefr": "A2",
-      "quiz_seed_ids": ["q_dh01_routine_1"],
+      "quiz_seed_ids": [
+        "q_dh01_routine_1"
+      ],
       "card_lemma": "routine"
     },
     {
@@ -43,7 +47,9 @@
       "why": "gleam with + 抽象名词，把「完美」写成可见的光泽。",
       "example": "The kitchen gleamed with perfection after the spring clean.",
       "cefr": "B2",
-      "quiz_seed_ids": ["q_dh01_gleam_1"],
+      "quiz_seed_ids": [
+        "q_dh01_gleam_1"
+      ],
       "card_lemma": "gleam"
     }
   ],
@@ -53,9 +59,15 @@
       "kind": "cloze",
       "prompt": "She spent the morning quietly _____ the routine of her life.",
       "answer": "polishing",
-      "distractors": ["polished", "polishes", "polish"]
+      "distractors": [
+        "polished",
+        "polishes",
+        "polish"
+      ]
     }
   ],
   "quality_status": "draft",
-  "note": "Sample sidecar for contract slice C. Not on production OSS until reviewed."
+  "note": "Sample sidecar for contract slice C. Not on production OSS until reviewed.",
+  "clip_start_ms": 16180,
+  "time_basis": "series"
 }

@@ -115,7 +115,9 @@ import 'subtitle_sentence_merge.dart';
 import 'subtitle_word_alignment.dart';
 import 'transcript_reader_session.dart';
 import '../../ai_tutor/data/companion_teach_queue_store.dart';
+import '../../ai_tutor/data/video_kp_sidecar_loader.dart';
 import '../../ai_tutor/domain/companion_teach_policy.dart';
+import '../../ai_tutor/domain/video_kp_sidecar.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
@@ -347,6 +349,7 @@ class PadPortraitPlayerScreenState
   StudyPlanStep _studyPlanStep = StudyPlanStep.watch;
   final Set<StudyPlanStep> _studyPlanDone = <StudyPlanStep>{};
   final Set<int> _intensiveLineStarts = <int>{};
+  Set<int> _kpCueStartMs = <int>{};
   bool _didMarkWatched = false;
   bool _dictationQueueMode = false;
   int _dictationQueueIndex = 0;
@@ -596,6 +599,29 @@ class PadPortraitPlayerScreenState
         allLines: state.lines,
       );
     };
+  }
+
+  Future<void> _refreshKpBadges(List<PlayerSubtitleLine> lines) async {
+    final VideoKpSidecar? sidecar =
+        await videoKpSidecarLoader.loadForEpisodeId(widget.episodeId);
+    if (!mounted) return;
+    if (sidecar == null) {
+      if (_kpCueStartMs.isNotEmpty) {
+        setState(() => _kpCueStartMs = <int>{});
+      }
+      return;
+    }
+    final Set<int> next = sidecar.badgeStartMsForLines(
+      lines.map(
+        (PlayerSubtitleLine l) => (
+          startMs: l.startMs,
+          endMs: l.endMs,
+          english: l.english,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _kpCueStartMs = next);
   }
 
   @override
@@ -1325,6 +1351,7 @@ class PadPortraitPlayerScreenState
       }
     });
     unawaited(_syncEpisodeDueClips());
+    unawaited(_refreshKpBadges(resolvedLines));
     if (resource.episode != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
@@ -5097,6 +5124,7 @@ class PadPortraitPlayerScreenState
             lines: state.lines,
             activeIndex: state.activeLineIndex,
             activeDifficultyLabel: activeDifficultyLabel,
+            kpCueStartMs: _kpCueStartMs,
             timelineFollowEpoch: state.timelineFollowEpoch,
             locateEpoch: _subtitleLocateEpoch,
             subtitleMode: state.subtitleMode,
