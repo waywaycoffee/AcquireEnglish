@@ -709,7 +709,9 @@ class _FlashcardEntryCard extends ConsumerWidget {
         0;
     final AsyncValue<FlashcardQuota> quota = ref.watch(flashcardQuotaProvider);
     final FlashcardQuota? q = quota.asData?.value;
-    final String quotaText = q == null ? '收藏池 $pool 词' : '收藏池 $pool 词 · ${q.summary}';
+    final String quotaText = q == null
+        ? '词袋 $pool 词'
+        : '词袋 $pool 词 · 还可抽 ${q.left} 张';
     final String tail = pending > 0 ? '$pending 张待翻译 · $quotaText' : quotaText;
     return Material(
       color: VocabTheme.card,
@@ -767,7 +769,7 @@ class _FlashcardEntryCard extends ConsumerWidget {
                 ),
               ),
               Text(
-                pending > 0 ? '去翻译' : (pool >= 3 ? '去成卡' : '去挑词'),
+                pending > 0 ? '去翻译' : (pool >= 3 ? '去抽卡' : '去攒词'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,

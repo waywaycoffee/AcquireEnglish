@@ -238,7 +238,7 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
           module: widget.flashcardModule,
           refId: widget.flashcardRefId,
         );
-    _showMessage(ok ? '已收进单词闪卡池' : '收藏失败，检查网络后重试');
+    _showMessage(ok ? '已收进词袋' : '收藏失败，检查网络后重试');
   }
 
   @override
@@ -370,7 +370,7 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
                 icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border),
               ),
             IconButton(
-              tooltip: isInFlashcard ? '已在闪卡池' : '收进单词闪卡',
+              tooltip: isInFlashcard ? '已在词袋' : '收进词袋',
               onPressed: isInFlashcard ? null : _collectToFlashcard,
               isSelected: isInFlashcard,
               color: isInFlashcard

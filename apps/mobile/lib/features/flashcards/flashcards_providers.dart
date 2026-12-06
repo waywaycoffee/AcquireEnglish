@@ -34,7 +34,7 @@ class FlashcardPoolState {
   int get count => words.length;
 }
 
-/// 收藏池：各模块「收进闪卡」后统一刷新，背单词模块里挑词。
+/// 词袋：各模块「收进词袋」后统一刷新，背单词模块里抽卡。
 class FlashcardPool extends Notifier<FlashcardPoolState> {
   @override
   FlashcardPoolState build() {

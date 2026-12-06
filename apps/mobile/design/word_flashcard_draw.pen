@@ -1,0 +1,278 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "fc-01-draw-home",
+      "name": "01 抽卡首页 · 深色",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d1-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "text", "id": "d1-title", "x": 48, "y": 52, "content": "单词闪卡", "fontSize": 20, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "text", "id": "d1-quota", "x": 260, "y": 56, "content": "还可抽 2 张", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d1-tabs", "x": 20, "y": 92, "width": 350, "height": 36, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "frame", "id": "d1-tab-a", "x": 4, "y": 4, "width": 170, "height": 28, "fill": "#3D2A28", "cornerRadius": 10, "children": [
+            {"type": "text", "id": "d1-tab-at", "x": 62, "y": 6, "content": "抽卡", "fontSize": 13, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "d1-tab-b", "x": 232, "y": 10, "content": "卡册", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d1-pack", "x": 70, "y": 160, "width": 250, "height": 320, "fill": "#12141A", "cornerRadius": 22, "children": [
+          {"type": "frame", "id": "d1-pack-foil", "x": 0, "y": 0, "width": 250, "height": 48, "fill": "#2A2E38", "cornerRadius": 22},
+          {"type": "text", "id": "d1-pack-label", "x": 70, "y": 120, "content": "今日词袋", "fontSize": 22, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d1-pack-sub", "x": 58, "y": 156, "content": "跨模块收藏 · 12 词", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "d1-sr", "x": 188, "y": 18, "width": 44, "height": 44, "fill": "#F26D5B", "cornerRadius": 22, "children": [
+            {"type": "text", "id": "d1-srt", "x": 10, "y": 14, "content": "SSR", "fontSize": 11, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"}
+          ]},
+          {"type": "text", "id": "d1-pack-hint", "x": 42, "y": 260, "content": "选 3–5 词 · 开出 1 张场景卡", "fontSize": 12, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d1-stats", "x": 88, "y": 508, "content": "已收集 7 · 已学习 4", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d1-cta", "x": 48, "y": 560, "width": 294, "height": 56, "fill": "#F26D5B", "cornerRadius": 18, "children": [
+          {"type": "text", "id": "d1-ctat", "x": 118, "y": 16, "content": "去选词抽卡", "fontSize": 17, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d1-foot", "x": 78, "y": 636, "content": "一次开出 1 张故事场景卡", "fontSize": 12, "fill": "#667085", "fontFamily": "Inter"}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-02-bag",
+      "name": "02 词袋选词 · 深色",
+      "x": 430,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d2-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "text", "id": "d2-title", "x": 48, "y": 52, "content": "抽卡", "fontSize": 20, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d2-banner", "x": 20, "y": 96, "width": 350, "height": 52, "fill": "#3D2A28", "cornerRadius": 14, "children": [
+          {"type": "text", "id": "d2-bt", "x": 16, "y": 16, "content": "还可抽 2 张 · 插画生成后自动补到卡面", "fontSize": 12, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d2-h", "x": 20, "y": 168, "content": "选 3–5 个今天想加深理解的词", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "text", "id": "d2-count", "x": 300, "y": 168, "content": "已选 4 / 5", "fontSize": 13, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d2-c1", "x": 20, "y": 204, "width": 168, "height": 120, "fill": "#1E3A28", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d2-c1n", "x": 136, "y": 10, "content": "1", "fontSize": 12, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c1w", "x": 12, "y": 28, "content": "lantern", "fontSize": 17, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d2-c1g", "x": 12, "y": 58, "content": "灯笼", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c1m", "x": 12, "y": 90, "content": "背单词 · 今天", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d2-c2", "x": 202, "y": 204, "width": 168, "height": 120, "fill": "#1E3A28", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d2-c2n", "x": 136, "y": 10, "content": "2", "fontSize": 12, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c2w", "x": 12, "y": 28, "content": "octopus", "fontSize": 17, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d2-c2g", "x": 12, "y": 58, "content": "章鱼", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c2m", "x": 12, "y": 90, "content": "视频 · 今天", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d2-c3", "x": 20, "y": 336, "width": 168, "height": 120, "fill": "#1E3A28", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d2-c3n", "x": 136, "y": 10, "content": "3", "fontSize": 12, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c3w", "x": 12, "y": 28, "content": "subway", "fontSize": 17, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d2-c3g", "x": 12, "y": 58, "content": "地铁", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c3m", "x": 12, "y": 90, "content": "阅读 · 今天", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d2-c4", "x": 202, "y": 336, "width": 168, "height": 120, "fill": "#1E3A28", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d2-c4n", "x": 136, "y": 10, "content": "4", "fontSize": 12, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c4w", "x": 12, "y": 28, "content": "umbrella", "fontSize": 17, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d2-c4g", "x": 12, "y": 58, "content": "雨伞", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c4m", "x": 12, "y": 90, "content": "视频 · 昨天", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d2-c5", "x": 20, "y": 468, "width": 168, "height": 120, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d2-c5w", "x": 12, "y": 28, "content": "receipt", "fontSize": 17, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "d2-c5g", "x": 12, "y": 58, "content": "收据", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "text", "id": "d2-c5m", "x": 12, "y": 90, "content": "背单词 · 今天", "fontSize": 10, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d2-cta", "x": 20, "y": 740, "width": 350, "height": 56, "fill": "#F26D5B", "cornerRadius": 18, "children": [
+          {"type": "text", "id": "d2-ctat", "x": 108, "y": 16, "content": "用这 4 个词开包", "fontSize": 16, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-03-open",
+      "name": "03 开包瞬间 · 深色",
+      "x": 860,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d3-title", "x": 140, "y": 56, "content": "开包中…", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d3-pack", "x": 120, "y": 280, "width": 150, "height": 190, "fill": "#12141A", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d3-pt", "x": 36, "y": 80, "content": "词袋", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d3-chip1", "x": 36, "y": 180, "width": 88, "height": 56, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "text", "id": "d3-c1t", "x": 12, "y": 18, "content": "lantern", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d3-chip2", "x": 266, "y": 168, "width": 88, "height": 56, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "text", "id": "d3-c2t", "x": 12, "y": 18, "content": "octopus", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d3-chip3", "x": 28, "y": 520, "width": 88, "height": 56, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "text", "id": "d3-c3t", "x": 16, "y": 18, "content": "subway", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d3-chip4", "x": 274, "y": 500, "width": 88, "height": 56, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "text", "id": "d3-c4t", "x": 10, "y": 18, "content": "umbrella", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d3-badge", "x": 155, "y": 620, "width": 80, "height": 80, "fill": "#FFC800", "cornerRadius": 40, "children": [
+          {"type": "text", "id": "d3-bt", "x": 22, "y": 28, "content": "SSR", "fontSize": 16, "fontWeight": "bold", "fill": "#12141A", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d3-hint", "x": 88, "y": 720, "content": "词芯片扇开 → 合成场景卡", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-04-front",
+      "name": "04 场景卡正面 UR · 深色",
+      "x": 1290,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d4-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "text", "id": "d4-title", "x": 48, "y": 52, "content": "闪卡复习", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d4-card", "x": 24, "y": 100, "width": 342, "height": 520, "fill": "#22252E", "cornerRadius": 22, "children": [
+          {"type": "frame", "id": "d4-art", "x": 0, "y": 0, "width": 342, "height": 400, "fill": "#2A3540", "cornerRadius": 22, "children": [
+            {"type": "frame", "id": "d4-ur", "x": 14, "y": 14, "width": 72, "height": 28, "fill": "#1C2A3A", "cornerRadius": 8, "children": [
+              {"type": "text", "id": "d4-urt", "x": 10, "y": 6, "content": "UR 闪卡", "fontSize": 12, "fontWeight": "bold", "fill": "#4DBAF0", "fontFamily": "Inter"}
+            ]},
+            {"type": "text", "id": "d4-date", "x": 250, "y": 18, "content": "12/6 · No.07", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+            {"type": "text", "id": "d4-scene", "x": 70, "y": 170, "content": "地铁章鱼算命场景插画", "fontSize": 14, "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "d4-pills", "x": 12, "y": 360, "width": 318, "height": 140, "fill": "transparent", "children": [
+            {"type": "frame", "id": "d4-p1", "x": 0, "y": 0, "width": 100, "height": 36, "fill": "#F3F4F6", "cornerRadius": 10, "children": [
+              {"type": "text", "id": "d4-p1t", "x": 10, "y": 10, "content": "1 lantern", "fontSize": 12, "fontWeight": "bold", "fill": "#0E2B6D", "fontFamily": "Inter"}
+            ]},
+            {"type": "frame", "id": "d4-p2", "x": 108, "y": 0, "width": 110, "height": 36, "fill": "#F3F4F6", "cornerRadius": 10, "children": [
+              {"type": "text", "id": "d4-p2t", "x": 10, "y": 10, "content": "2 octopus", "fontSize": 12, "fontWeight": "bold", "fill": "#0E2B6D", "fontFamily": "Inter"}
+            ]},
+            {"type": "frame", "id": "d4-p3", "x": 0, "y": 44, "width": 100, "height": 36, "fill": "#F3F4F6", "cornerRadius": 10, "children": [
+              {"type": "text", "id": "d4-p3t", "x": 10, "y": 10, "content": "3 subway", "fontSize": 12, "fontWeight": "bold", "fill": "#0E2B6D", "fontFamily": "Inter"}
+            ]},
+            {"type": "frame", "id": "d4-p4", "x": 108, "y": 44, "width": 120, "height": 36, "fill": "#F3F4F6", "cornerRadius": 10, "children": [
+              {"type": "text", "id": "d4-p4t", "x": 10, "y": 10, "content": "4 umbrella", "fontSize": 12, "fontWeight": "bold", "fill": "#0E2B6D", "fontFamily": "Inter"}
+            ]}
+          ]}
+        ]},
+        {"type": "frame", "id": "d4-flip", "x": 24, "y": 640, "width": 342, "height": 48, "fill": "transparent", "cornerRadius": 14, "children": [
+          {"type": "text", "id": "d4-flipt", "x": 120, "y": 14, "content": "↻  翻到背面", "fontSize": 15, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d4-hint", "x": 40, "y": 710, "content": "看场景，先回忆这 4 个词；翻面去讲故事。", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-05-back",
+      "name": "05 场景卡背面 · 深色",
+      "x": 1720,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d5-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "text", "id": "d5-title", "x": 48, "y": 52, "content": "闪卡复习", "fontSize": 18, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d5-card", "x": 24, "y": 100, "width": 342, "height": 280, "fill": "#22252E", "cornerRadius": 22, "children": [
+          {"type": "text", "id": "d5-lab", "x": 16, "y": 16, "content": "故事 · 中文", "fontSize": 12, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"},
+          {"type": "text", "id": "d5-story", "x": 16, "y": 48, "content": "早高峰的地铁里，一只穿西装的章鱼撑着雨伞给乘客算命，它翻出一张皱巴巴的收据当护身符，车厢灯突然全灭，只剩它头顶的灯笼还亮着。", "fontSize": 14, "fill": "#F3F4F6", "fontFamily": "Inter"},
+          {"type": "text", "id": "d5-slots", "x": 16, "y": 220, "content": "①灯笼  ②章鱼  ③地铁  ④雨伞", "fontSize": 12, "fill": "#9AA0AE", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d5-lab2", "x": 24, "y": 400, "content": "用英文讲一遍这个故事", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d5-input", "x": 24, "y": 432, "width": 342, "height": 120, "fill": "#22252E", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d5-ph", "x": 14, "y": 14, "content": "On Monday morning an octopus…", "fontSize": 13, "fill": "#667085", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d5-submit", "x": 24, "y": 568, "width": 342, "height": 52, "fill": "#F26D5B", "cornerRadius": 16, "children": [
+          {"type": "text", "id": "d5-st", "x": 130, "y": 15, "content": "提交批改", "fontSize": 16, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "d5-flip", "x": 24, "y": 640, "width": 342, "height": 48, "fill": "transparent", "cornerRadius": 14, "children": [
+          {"type": "text", "id": "d5-flipt", "x": 120, "y": 14, "content": "↻  翻回正面", "fontSize": 15, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-06-album",
+      "name": "06 卡册 · 深色",
+      "x": 2150,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "fill": "#1A1C20",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "d6-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#F26D5B", "fontFamily": "Inter"},
+        {"type": "text", "id": "d6-title", "x": 48, "y": 52, "content": "单词闪卡", "fontSize": 20, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d6-tabs", "x": 20, "y": 92, "width": 350, "height": 36, "fill": "#22252E", "cornerRadius": 12, "children": [
+          {"type": "text", "id": "d6-tab-a", "x": 70, "y": 10, "content": "抽卡", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "d6-tab-b", "x": 176, "y": 4, "width": 170, "height": 28, "fill": "#3D2A28", "cornerRadius": 10, "children": [
+            {"type": "text", "id": "d6-tab-bt", "x": 62, "y": 6, "content": "卡册", "fontSize": 13, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"}
+          ]}
+        ]},
+        {"type": "text", "id": "d6-stats", "x": 20, "y": 148, "content": "已收集 7 · 已学习 4", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d6-pending", "x": 20, "y": 180, "width": 350, "height": 48, "fill": "#3D2A28", "cornerRadius": 14, "children": [
+          {"type": "text", "id": "d6-pt", "x": 14, "y": 15, "content": "还有 3 张没写英文。翻到背面译一遍。", "fontSize": 12, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"}
+        ]},
+        {"type": "text", "id": "d6-day", "x": 20, "y": 248, "content": "今天 · 12月6日", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d6-row1", "x": 20, "y": 280, "width": 350, "height": 96, "fill": "#22252E", "cornerRadius": 18, "children": [
+          {"type": "frame", "id": "d6-th1", "x": 12, "y": 12, "width": 56, "height": 72, "fill": "#2A3540", "cornerRadius": 10},
+          {"type": "text", "id": "d6-r1w", "x": 80, "y": 16, "content": "lantern · octopus · subway", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+          {"type": "text", "id": "d6-r1s", "x": 80, "y": 42, "content": "早高峰的地铁里，一只穿西装的…", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "d6-r1b", "x": 80, "y": 66, "width": 54, "height": 20, "fill": "#1C2A3A", "cornerRadius": 6, "children": [
+            {"type": "text", "id": "d6-r1bt", "x": 8, "y": 3, "content": "UR 闪", "fontSize": 10, "fontWeight": "bold", "fill": "#4DBAF0", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "d6-r1p", "x": 142, "y": 66, "width": 54, "height": 20, "fill": "#3D2A28", "cornerRadius": 6, "children": [
+            {"type": "text", "id": "d6-r1pt", "x": 8, "y": 3, "content": "待翻译", "fontSize": 10, "fontWeight": "bold", "fill": "#F26D5B", "fontFamily": "Inter"}
+          ]}
+        ]},
+        {"type": "frame", "id": "d6-row2", "x": 20, "y": 390, "width": 350, "height": 96, "fill": "#22252E", "cornerRadius": 18, "children": [
+          {"type": "frame", "id": "d6-th2", "x": 12, "y": 12, "width": 56, "height": 72, "fill": "#3A3220", "cornerRadius": 10},
+          {"type": "text", "id": "d6-r2w", "x": 80, "y": 16, "content": "grace · pearl · violin", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+          {"type": "text", "id": "d6-r2s", "x": 80, "y": 42, "content": "音乐厅里，珍珠项链滑进…", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "d6-r2b", "x": 80, "y": 66, "width": 40, "height": 20, "fill": "#3A3220", "cornerRadius": 6, "children": [
+            {"type": "text", "id": "d6-r2bt", "x": 8, "y": 3, "content": "SSR", "fontSize": 10, "fontWeight": "bold", "fill": "#FFC800", "fontFamily": "Inter"}
+          ]},
+          {"type": "frame", "id": "d6-r2p", "x": 128, "y": 66, "width": 64, "height": 20, "fill": "#1E3A28", "cornerRadius": 6, "children": [
+            {"type": "text", "id": "d6-r2pt", "x": 8, "y": 3, "content": "最好 92", "fontSize": 10, "fontWeight": "bold", "fill": "#58CC02", "fontFamily": "Inter"}
+          ]}
+        ]},
+        {"type": "text", "id": "d6-day2", "x": 20, "y": 510, "content": "昨天 · 12月5日", "fontSize": 14, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+        {"type": "frame", "id": "d6-row3", "x": 20, "y": 542, "width": 350, "height": 96, "fill": "#22252E", "cornerRadius": 18, "children": [
+          {"type": "frame", "id": "d6-th3", "x": 12, "y": 12, "width": 56, "height": 72, "fill": "#2A2E38", "cornerRadius": 10},
+          {"type": "text", "id": "d6-r3w", "x": 80, "y": 16, "content": "campus · journey · virtue", "fontSize": 13, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Inter"},
+          {"type": "text", "id": "d6-r3s", "x": 80, "y": 42, "content": "校园小路尽头，美德化作…", "fontSize": 11, "fill": "#9AA0AE", "fontFamily": "Inter"},
+          {"type": "frame", "id": "d6-r3b", "x": 80, "y": 66, "width": 28, "height": 20, "fill": "#2A2E38", "cornerRadius": 6, "children": [
+            {"type": "text", "id": "d6-r3bt", "x": 8, "y": 3, "content": "R", "fontSize": 10, "fontWeight": "bold", "fill": "#9AA0AE", "fontFamily": "Inter"}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "fc-01-light",
+      "name": "01b 抽卡首页 · 浅色对照",
+      "x": 0,
+      "y": 900,
+      "width": 390,
+      "height": 844,
+      "fill": "#F5F7F9",
+      "layout": "none",
+      "children": [
+        {"type": "text", "id": "l1-back", "x": 16, "y": 48, "content": "‹", "fontSize": 26, "fill": "#0D9488", "fontFamily": "Inter"},
+        {"type": "text", "id": "l1-title", "x": 48, "y": 52, "content": "单词闪卡", "fontSize": 20, "fontWeight": "bold", "fill": "#12141A", "fontFamily": "Inter"},
+        {"type": "text", "id": "l1-quota", "x": 260, "y": 56, "content": "还可抽 2 张", "fontSize": 12, "fill": "#667085", "fontFamily": "Inter"},
+        {"type": "frame", "id": "l1-pack", "x": 70, "y": 160, "width": 250, "height": 320, "fill": "#1A1C20", "cornerRadius": 22, "children": [
+          {"type": "text", "id": "l1-pack-label", "x": 70, "y": 120, "content": "今日词袋", "fontSize": 22, "fontWeight": "bold", "fill": "#F3F4F6", "fontFamily": "Georgia"},
+          {"type": "text", "id": "l1-pack-sub", "x": 58, "y": 156, "content": "跨模块收藏 · 12 词", "fontSize": 13, "fill": "#9AA0AE", "fontFamily": "Inter"}
+        ]},
+        {"type": "frame", "id": "l1-cta", "x": 48, "y": 560, "width": 294, "height": 56, "fill": "#0D9488", "cornerRadius": 18, "children": [
+          {"type": "text", "id": "l1-ctat", "x": 118, "y": 16, "content": "去选词抽卡", "fontSize": 17, "fontWeight": "bold", "fill": "#FFFFFF", "fontFamily": "Inter"}
+        ]}
+      ]
+    }
+  ]
+}

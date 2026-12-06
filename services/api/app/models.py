@@ -2087,6 +2087,8 @@ class WordFlashcard(Base):
     image_key: Mapped[str | None] = mapped_column(String(255), nullable=True)
     # READY | ILLUSTRATING | ILLUSTRATED | FAILED
     status: Mapped[str] = mapped_column(String(16), default="READY")
+    # N | R | SR | SSR | UR | GR — visual rarity for collection UI
+    rarity: Mapped[str] = mapped_column(String(8), default="N")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), index=True
     )

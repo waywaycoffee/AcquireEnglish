@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../vocab/presentation/vocab_theme.dart';
 import '../flashcards_providers.dart';
 
-/// 各模块通用的「收进闪卡」小按钮：只入收藏池，不立刻成卡。
+/// 各模块通用的「收进词袋」小按钮：只入词袋，不立刻抽卡。
 ///
-/// 成卡入口统一放在背单词模块 `/words/flashcards`。
+/// 抽卡入口统一放在背单词模块 `/words/flashcards`。
 class FlashcardCollectChip extends ConsumerStatefulWidget {
   const FlashcardCollectChip({
     super.key,
@@ -58,7 +58,7 @@ class _FlashcardCollectChipState extends ConsumerState<FlashcardCollectChip> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(ok ? '已收进闪卡池，去「背单词 · 单词闪卡」里成卡' : '收藏失败，请检查网络后重试'),
+          content: Text(ok ? '已收进词袋，去「背单词 · 单词闪卡」里抽卡' : '收藏失败，请检查网络后重试'),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -96,7 +96,7 @@ class _FlashcardCollectChipState extends ConsumerState<FlashcardCollectChip> {
                 ),
               const SizedBox(width: 5),
               Text(
-                _done ? '已收进闪卡' : '收进闪卡',
+                _done ? '已收进词袋' : '收进词袋',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,

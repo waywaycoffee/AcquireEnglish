@@ -30,6 +30,7 @@ async def ensure_schema_columns(conn: AsyncConnection) -> None:
     await _ensure_study_stats_star_columns(conn)
     await _ensure_published_netdisk_series_table(conn)
     await _ensure_curriculum_vocab_tables(conn)
+    await _ensure_word_flashcard_rarity_column(conn)
 
 
 async def ensure_user_auth_columns(conn: AsyncConnection) -> None:
@@ -654,3 +655,14 @@ async def _ensure_curriculum_vocab_tables(conn: AsyncConnection) -> None:
                     "ON curriculum_vocab_extend (lemma)"
                 )
             )
+
+
+async def _ensure_word_flashcard_rarity_column(conn: AsyncConnection) -> None:
+    existing = await _existing_columns(conn, "word_flashcards")
+    if existing is None or "rarity" in existing:
+        return
+    await conn.execute(
+        text(
+            "ALTER TABLE word_flashcards ADD COLUMN rarity VARCHAR(8) DEFAULT 'N'"
+        )
+    )

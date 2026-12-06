@@ -93,6 +93,7 @@ def test_create_card_and_grade(client):
     assert card["status"] == "READY"
     assert len(card["words"]) == 5
     assert card["story_zh"].startswith("早高峰")
+    assert card["rarity"] == "SR"  # 5 words, same module → SR
     assert resp.json()["quota"]["free_used"] == 1
 
     # Consumed candidates leave the pool.
@@ -183,10 +184,53 @@ def test_illustration_stores_image_and_flips_status(client, tmp_path, monkeypatc
 
     body = client.get(f"/api/flashcards/{card_id}").json()["card"]
     assert body["status"] == "ILLUSTRATED"
+    # 3 words → N; illustration does not promote N→UR
+    assert body["rarity"] == "N"
     uid = client.user_id
     assert body["image_url"].endswith(f"/media/misc/flashcards/{uid}/{card_id}.png")
     stored = tmp_path / "misc" / "flashcards" / str(uid) / f"{card_id}.png"
     assert stored.read_bytes() == png
+
+
+def test_ssr_promotes_to_ur_after_illustration(client, tmp_path, monkeypatch):
+    import asyncio
+
+    from app.config import settings
+    from app.routers import flashcards as router_mod
+    from app.services import flashcard_illustration as art_svc
+
+    monkeypatch.setattr(settings, "media_cache_dir", str(tmp_path))
+    png = (
+        b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+        b"\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01"
+        b"\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+    )
+
+    async def fake_generate(prompt: str) -> bytes:
+        return png
+
+    monkeypatch.setattr(art_svc, "generate_png", fake_generate)
+
+    ids = []
+    for word, module in (
+        ("alpha", "vocab"),
+        ("bravo", "video"),
+        ("charlie", "reading"),
+        ("delta", "vocab"),
+        ("echo", "video"),
+    ):
+        resp = client.post(
+            "/api/flashcards/pool",
+            json={"lemma": word, "gloss": "x", "module": module},
+        )
+        assert resp.status_code == 201, resp.text
+        ids.append(resp.json()["id"])
+    card = client.post("/api/flashcards", json={"pool_ids": ids}).json()["card"]
+    assert card["rarity"] == "SSR"
+    asyncio.run(router_mod._run_illustration(card["id"]))
+    again = client.get(f"/api/flashcards/{card['id']}").json()["card"]
+    assert again["status"] == "ILLUSTRATED"
+    assert again["rarity"] == "UR"
 
 
 def test_illustration_failure_marks_failed(client, monkeypatch):

@@ -1,11 +1,12 @@
 # 闪卡收集（Word Flashcard Collection）PRD
 
-> 版本 v0.1 草案 · 2026-12-06
-> 目标：把每天各模块学过的词收进一张卡，卡背面用中文故事逼用户做一次中译英，形成按时间归档的闪卡库。
+> 版本 v0.2 · 2026-12-06
+> 目标：把每天各模块学过的词收进词袋，抽卡开出一张带稀有度的场景故事卡；背面中译英，成品进卡册。
+> 视觉首版已签核：`apps/mobile/design/word_flashcard_draw.pen`。玩法（券/保底/双环）见 `word-flashcard-gacha-prd.md`（暂不开发）。
 
 ## 1. 一句话定义
 
-各模块结束后，用户从当天接触过的词/短语里挑 **最多 5 个**，系统把它们编成一个 **5W1H 的荒诞故事**，正面是场景卡、背面是中文故事 + 中译英输入框，成品进「闪卡库」按日期归档。
+各模块结束后，用户从当天接触过的词/短语里挑 **最多 5 个**，系统把它们编成一个 **5W1H 的荒诞故事**，正面是场景卡、背面是中文故事 + 中译英输入框，成品进「卡册」按日期归档。
 
 ## 2. 边界
 
@@ -17,31 +18,33 @@
 
 一次成卡 **3–5 个**：少于 3 个不给成卡（提示再选）；超过 5 个禁止勾选。
 
-**收藏与成卡分离**（首版定稿）：
+**收藏与抽卡分离**（首版定稿）：
 
-- **收藏**：任意模块（背单词、视频、阅读、语法…）遇到想加深记忆的词/短语，点收藏 → 进同一个「待成卡词池」，带来源标签（`vocab / video / reading`）与日期。
-- **成卡**：只在「背单词」模块里做。用户在这里看到词池，勾 5 个，生成一张闪卡。
-- 其他模块不做成卡入口，只做收藏入口。
+- **收藏**：任意模块（背单词、视频、阅读、语法…）遇到想加深记忆的词/短语，点「收进词袋」 → 进同一个「词袋」，带来源标签（`vocab / video / reading`）与日期。
+- **抽卡**：只在「背单词 · 单词闪卡」里做。用户在这里看到词袋，勾 3–5 个，开包出一张场景故事卡。
+- 其他模块不做抽卡入口，只做收词入口。
 
 ## 3. 主流程
 
 ```
-各模块学习时 → 点★收藏 → 写入「待成卡词池」（带来源标签）
+各模块学习时 → 点★收进词袋 → 写入「词袋」（带来源标签）
       ↓
-进「背单词」模块 → 顶部提示「词池里有 N 个词待成卡」
+进「背单词」模块 → 顶部提示「词袋 N 词 · 还可抽 x 张」
       ↓
-选词页：chip 多选（最多 5，显示来源与收藏时间）
-      ↓ 点「生成闪卡」
-服务端出故事（2–4s）→ 卡片落库，status=READY
+抽卡页：chip 多选（最多 5，显示来源与收藏时间）
+      ↓ 点「抽卡 / 开包」（轻开包动画）
+服务端出故事（2–4s）→ 卡片落库，status=READY，写入 rarity（N/R/SR/SSR）
       ↓ 异步入队出图（Seedream 5.0 Flash，约 5–15s）
-status=ILLUSTRATED → 闪卡库热更新
+status=ILLUSTRATED；若 rarity=SSR 则升为 UR → 卡册热更新
       ↓
-闪卡库 → 翻到背面 → 写英文翻译 → 提交 → 判分反馈
+卡册 → 翻到背面 → 写英文翻译 → 提交 → 判分反馈
       ↓
-成卡的词从词池移出（打上卡片 ID，不再重复选）
+成卡的词从词袋移出（打上卡片 ID，不再重复选）
 ```
 
-跳过不阻塞主流程：不选词直接走，词池保留，下次再选。
+稀有度（视觉首版）：3 词=N · 4 词=R · 5 词同模块=SR · 5 词≥2 来源=SSR · 出图成功 SSR→UR。
+
+跳过不阻塞主流程：不选词直接走，词袋保留，下次再选。
 
 ## 4. 卡片结构
 
@@ -96,7 +99,7 @@ create table word_flashcards (
 );
 create index on word_flashcards (user_id, date_key desc);
 
--- 待成卡词池（跨模块收藏）
+-- 词袋（跨模块收藏；表名历史保留 word_candidate_pool）
 create table word_candidate_pool (
   id          bigserial primary key,
   user_id     bigint not null,
@@ -157,9 +160,9 @@ create table word_flashcard_attempts (
 
 ## 9. 页面
 
-1. **模块结束页的选词弹层**（`BottomSheet`）：本次会话词池 chips、已选计数 `3/5`、生成按钮。
-2. **闪卡库**（新入口，建议放在「学习」或底部导航第三位）：顶部日期分段（今天 / 昨天 / 更早），卡片网格或横滑列表，未完成的卡显示「待翻译」角标。
-3. **闪卡详情**：整屏卡面 + 正反翻卡 + 背面输入区 + 提交后反馈区。
+1. **抽卡页**（背单词 · 单词闪卡 /「抽卡」Tab）：词袋 chips、已选计数 `3/5`、开包 CTA；轻开包动效。
+2. **卡册**（同页「卡册」Tab）：顶部「已收集 / 已学习」、日期分段，卡片列表带稀有度角标与「待翻译」。
+3. **闪卡详情**：整屏卡面 + 稀有度徽章 + 正反翻卡 + 背面输入区 + 提交后反馈区。
 
 ## 10. 埋点与验收
 
@@ -223,7 +226,7 @@ create table word_flashcard_attempts (
 
 | 期 | 范围 |
 | --- | --- |
-| P0 | 跨模块收藏池 + 背单词模块选词成卡 + 故事生成 + 异步出图 + 闪卡库 + 翻卡 + 中译英判分 + 免费 3 次配额 |
+| P0 | 跨模块词袋 + 背单词抽卡开包 + 故事生成 + 异步出图 + 卡册 + 稀有度视觉 + 翻卡 + 中译英判分 + 免费 3 次配额 |
 | P1 | 日期归档与「待翻译」提醒；独占订阅与加量包；出图失败自动降级为纯排版卡 |
 | P2 | 闪卡接入 FSRS 复习；导出图片分享；连拍成「本周故事集」 |
 
@@ -231,8 +234,9 @@ create table word_flashcard_attempts (
 
 1. **正面要插画**，风格照原仓库 `demo/` 那套（暖米白底、圆润线稿、绘本厚涂、儿童向），出图参数：Seedream 5.0 Flash / 1200×1600（1.92M 像素，不越任何像素档）/ 单张 / 带 1 张风格参考图。
 2. **免费 3 次，之后按张 ¥0.5 或包月 ¥9（30 张）**，见第 11 节。
-3. **成卡入口只在背单词模块**；其他模块只提供收藏入口，统一汇入「待成卡词池」。
+3. **抽卡入口只在背单词模块**；其他模块只提供收词入口，统一汇入「词袋」。
 4. 判分用大模型（覆盖率 + 准确性 + 一条地道建议）。
+5. **视觉首版（2026-12-06 签核）**：文案 抽卡/词袋/卡册；稀有度角标；开包动效。券/保底/十连见 `word-flashcard-gacha-prd.md`（暂不开发）。
 
 
 ## 14. 实现记录（2026-12-06，P0 已落地）
@@ -241,12 +245,12 @@ create table word_flashcard_attempts (
 
 | 层 | 文件 |
 | --- | --- |
-| 数据模型 | `services/api/app/models.py`：`WordCandidate` / `WordFlashcard` / `WordFlashcardAttempt` / `UserFlashcardQuota` |
+| 数据模型 | `services/api/app/models.py`：`WordCandidate` / `WordFlashcard`（含 `rarity`）/ `WordFlashcardAttempt` / `UserFlashcardQuota` |
 | 故事与判分 | `services/api/app/services/flashcard_story.py`（DeepSeek，5W1H 硬校验） |
-| 插画出图 | `services/api/app/services/flashcard_illustration.py`（Seedream 5.0 Flash → OSS/本地） |
-| 接口 | `services/api/app/routers/flashcards.py`（9 个路由） |
-| 测试 | `services/api/tests/test_flashcards.py`（7 条，含出图成功/失败两路） |
-| 客户端 | `apps/mobile/lib/features/flashcards/`（domain / data / providers / 4 个页面组件） |
+| 插画出图 | `services/api/app/services/flashcard_illustration.py`（Seedream 5.0 Flash → OSS/本地）；SSR→UR 升阶在 `_run_illustration` |
+| 接口 | `services/api/app/routers/flashcards.py`（含 `_rarity_for_words`） |
+| 测试 | `services/api/tests/test_flashcards.py`（含稀有度 / SSR→UR） |
+| 客户端 | `apps/mobile/lib/features/flashcards/`（domain / data / providers / hub·library·study + `flashcard_rarity_badge` / `flashcard_open_pack_overlay`） |
 | 收藏入口 | 单词卡 `rich_word_card_panel.dart`、点词弹窗 `word_lookup_popup.dart`（阅读=reading / 播放器=video） |
 
 ### 出图链路（`POST /api/flashcards` 之后异步跑）

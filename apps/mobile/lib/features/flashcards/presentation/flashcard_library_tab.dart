@@ -6,8 +6,9 @@ import 'package:intl/intl.dart';
 import '../../vocab/presentation/vocab_theme.dart';
 import '../domain/flashcard_models.dart';
 import '../flashcards_providers.dart';
+import 'flashcard_rarity_badge.dart';
 
-/// 闪卡库：按日期倒序归档，点开进入翻卡复习。
+/// 卡册：按日期倒序归档，点开进入翻卡复习。
 class FlashcardLibraryTab extends ConsumerWidget {
   const FlashcardLibraryTab({super.key});
 
@@ -46,7 +47,7 @@ class FlashcardLibraryTab extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.all(28),
               child: Text(
-                '还没有闪卡。\n先在「挑词成卡」里攒够 3 个词。',
+                '还没有场景卡。\n先在「抽卡」里从词袋选满 3 个词开包。',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13.5,
@@ -60,6 +61,7 @@ class FlashcardLibraryTab extends ConsumerWidget {
         final int pending = items
             .where((FlashcardCard card) => !card.translated)
             .length;
+        final int learned = items.length - pending;
         final Map<String, List<FlashcardCard>> byDay =
             <String, List<FlashcardCard>>{};
         for (final FlashcardCard card in items) {
@@ -68,16 +70,30 @@ class FlashcardLibraryTab extends ConsumerWidget {
         }
         final List<String> days = byDay.keys.toList()
           ..sort((String a, String b) => b.compareTo(a));
+        final int headerCount = 1 + (pending > 0 ? 1 : 0);
         return RefreshIndicator(
           onRefresh: () async => ref.invalidate(flashcardLibraryProvider),
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-            itemCount: days.length + (pending > 0 ? 1 : 0),
+            itemCount: days.length + headerCount,
             itemBuilder: (BuildContext context, int index) {
-              if (pending > 0 && index == 0) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    '已收集 ${items.length} · 已学习 $learned',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: VocabTheme.textPrimary,
+                    ),
+                  ),
+                );
+              }
+              if (pending > 0 && index == 1) {
                 return _PendingBanner(count: pending);
               }
-              final String day = days[pending > 0 ? index - 1 : index];
+              final String day = days[index - headerCount];
               final List<FlashcardCard> group = byDay[day]!;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,18 +234,9 @@ class _LibraryRow extends StatelessWidget {
                     const SizedBox(height: 8),
                     Row(
                       children: <Widget>[
-                        _Tag(
-                          label: switch (card.status) {
-                            'ILLUSTRATED' => '已配图',
-                            'ILLUSTRATING' => '插画生成中',
-                            'FAILED' => '插画失败',
-                            _ => '待配插画',
-                          },
-                          tone: switch (card.status) {
-                            'ILLUSTRATED' => VocabTheme.mastered,
-                            'FAILED' => const Color(0xFFB42318),
-                            _ => VocabTheme.textMuted,
-                          },
+                        FlashcardRarityBadge(
+                          rarity: card.rarity,
+                          compact: true,
                         ),
                         const SizedBox(width: 6),
                         if (!card.translated)

@@ -1,4 +1,4 @@
-/// 单词闪卡：跨模块收藏池 → 3–5 词成卡 → 5W1H 故事 + 中译英判分。
+/// 单词闪卡：跨模块词袋 → 3–5 词抽卡 → 5W1H 故事 + 中译英判分。
 ///
 /// 后端接口见 `services/api/app/routers/flashcards.py`。
 class PoolWord {
@@ -138,6 +138,7 @@ class FlashcardCard {
     this.createdAt = '',
     this.bestScore = 0,
     this.translated = false,
+    this.rarity = 'N',
   });
 
   final String id;
@@ -153,6 +154,9 @@ class FlashcardCard {
 
   /// 至少提交过一次中译英。列表用它标「待翻译」。
   final bool translated;
+
+  /// N | R | SR | SSR | UR | GR
+  final String rarity;
 
   DateTime? get createdAtDate =>
       DateTime.tryParse(createdAt)?.toLocal() ??
@@ -180,7 +184,26 @@ class FlashcardCard {
     translated: json.containsKey('translated')
         ? json['translated'] == true
         : ((json['best_score'] as num?)?.toInt() ?? 0) > 0,
+    rarity: (() {
+      final String raw = '${json['rarity'] ?? 'N'}'.trim().toUpperCase();
+      const Set<String> known = <String>{'N', 'R', 'SR', 'SSR', 'UR', 'GR'};
+      return known.contains(raw) ? raw : 'N';
+    })(),
   );
+}
+
+/// 稀有度展示文案与色板（深色优先）。
+extension FlashcardRarityX on String {
+  String get rarityLabel => switch (this) {
+    'R' => 'R',
+    'SR' => 'SR',
+    'SSR' => 'SSR',
+    'UR' => 'UR 闪卡',
+    'GR' => 'GR',
+    _ => 'N',
+  };
+
+  bool get isShiny => this == 'UR' || this == 'GR' || this == 'SSR';
 }
 
 class FlashcardQuota {

@@ -13,6 +13,7 @@
 | 词书封面 | `apps/mobile/design/home_vocab_book_covers.pen` | `exports/vocab-book-covers/` |
 | 词书库 | `apps/mobile/design/word_book_library.pen` | frame 01/02 · **已落地** `/words/syllabus` 书架 + 云端/开源入口（暗亮 WordBookLibraryTheme） |
 | 收藏词本 / 情景记忆 | `apps/mobile/design/favorite_word_book.pen` · `favorite_word_book_light.pen` | `*_preview.svg` · `exports/scene-memory/` · **已落地** `/phrases` + Pad 详情 |
+| 单词闪卡 · 收集式抽卡 | `apps/mobile/design/word_flashcard_draw.pen` | `exports/flashcard-draw/01–06` 深色 + `01b` 浅色 · **已签核 2026-12-06** 轻视觉已落地（抽卡/词袋/开包动效/稀有度）；玩法二期 PRD `docs/product/word-flashcard-gacha-prd.md`（暂不开发） |
 | 富信息单词卡（复习） | `apps/mobile/design/rich_word_card.pen` | `exports/rich-word-card/01–08` · **已签核 2026-11-30** · 已落地 `daily_review_screen` |
 | 复习中心 | `apps/mobile/design/community_review_redesign.pen` | `exports/review_home/` … · **核心已落地** `/review` + R06 边界态 |
 | 考试备考 | `apps/mobile/design/exam_prep_redesign.pen` | `exports/exam_prep_01–04` · **核心已落地** 目标英雄 / 今日备考 / 2×2 |

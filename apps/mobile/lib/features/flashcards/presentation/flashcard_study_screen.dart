@@ -9,6 +9,7 @@ import '../../vocab/presentation/vocab_theme.dart';
 import '../data/flashcards_client.dart';
 import '../domain/flashcard_models.dart';
 import '../flashcards_providers.dart';
+import 'flashcard_rarity_badge.dart';
 
 final flashcardDetailProvider = FutureProvider.family<
   ({FlashcardCard card, List<FlashcardGrade> attempts}),
@@ -318,6 +319,27 @@ class _CardFront extends StatelessWidget {
                     status: card.status,
                     retrying: retrying,
                     onRetry: onRetry,
+                  ),
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: FlashcardRarityBadge(rarity: card.rarity),
+                ),
+                if (card.dayKey.isNotEmpty)
+                  Positioned(
+                    top: 16,
+                    right: 14,
+                    child: Text(
+                      card.dayKey,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white.withValues(alpha: 0.85),
+                        shadows: const <Shadow>[
+                          Shadow(blurRadius: 6, color: Colors.black54),
+                        ],
+                      ),
+                    ),
                   ),
                 Positioned(
                   left: 0,
@@ -727,7 +749,7 @@ class _TranslateBox extends StatelessWidget {
                       height: 16,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Colors.white,
+                        color: AppDesignTokens.onAccent,
                       ),
                     )
                   : const Text(

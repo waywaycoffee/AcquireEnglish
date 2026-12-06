@@ -40,6 +40,19 @@ def _month_key(day_key: str) -> str:
     return (day_key or _today())[:7]
 
 
+def _rarity_for_words(words: list[dict], modules: list[str]) -> str:
+    """N/R/SR/SSR from word count + source diversity (visual collection tier)."""
+    n = len(words)
+    sources = {m for m in modules if m}
+    if n >= 5 and len(sources) >= 2:
+        return "SSR"
+    if n >= 5:
+        return "SR"
+    if n >= 4:
+        return "R"
+    return "N"
+
+
 def _card_out(row: WordFlashcard, image_url: str = "") -> dict:
     url = image_url or art_svc.url_for(row.image_key or "")
     return {
@@ -50,6 +63,7 @@ def _card_out(row: WordFlashcard, image_url: str = "") -> dict:
         "slots": row.story_slots or [],
         "plan": row.story_plan or {},
         "status": row.status,
+        "rarity": (getattr(row, "rarity", None) or "N").strip() or "N",
         "image_url": url,
         "created_at": row.created_at.isoformat() if row.created_at else "",
     }
@@ -130,6 +144,8 @@ async def _run_illustration(card_id: str) -> None:
             return
         card.image_key = relative[:255]
         card.status = "ILLUSTRATED"
+        if (getattr(card, "rarity", None) or "N") == "SSR":
+            card.rarity = "UR"
         await session.commit()
 
 
@@ -269,10 +285,21 @@ async def create_card(
             raise HTTPException(402, "本月闪卡额度已用完")
     elif info["free_left"] <= 0:
         raise HTTPException(402, "免费闪卡次数已用完")
+    ordered = sorted(
+        rows, key=lambda r: r.created_at or datetime.now(timezone.utc)
+    )
     words = [
-        {"lemma": r.lemma, "pos": r.pos or "", "ipa": r.ipa or "", "gloss": r.gloss or ""}
-        for r in sorted(rows, key=lambda r: r.created_at or datetime.now(timezone.utc))
+        {
+            "lemma": r.lemma,
+            "pos": r.pos or "",
+            "ipa": r.ipa or "",
+            "gloss": r.gloss or "",
+            "module": r.module or "vocab",
+        }
+        for r in ordered
     ]
+    modules = [r.module or "vocab" for r in ordered]
+    rarity = _rarity_for_words(words, modules)
     try:
         story = await story_svc.generate_story(words)
     except story_svc.StoryGenerationError as exc:
@@ -288,6 +315,7 @@ async def create_card(
         story_slots=story["slots"],
         story_plan=story["plan"],
         status="READY",
+        rarity=rarity,
     )
     db.add(card)
     if info["plan"] == "monthly":
