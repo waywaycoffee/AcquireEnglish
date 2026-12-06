@@ -1,0 +1,136 @@
+{
+  "novel": "035_校园_失物招领角名单",
+  "scored_at": "2026-12-06T13:47",
+  "judge": "hunyuan-agent",
+  "rewrite_attempt": 1,
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "开场以失物招领角的漏风窗、橘猫、褪色行李签立起空间，'缺牙的老人笑起来漏风'比喻贴物件；照片悬念与侄子说辞的矛盾在一章内同时埋下。"
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "明信片候鸟与邮戳日期的对应干净利落，苏杳'探进砖缝的针'一笔立住性格；中段铺陈稍平，对白数量偏少。"
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "老魏夜谈'礼拜三不是什么好日子'一句收住全章，手电照出眼角纹里'不是怒气是被踩到旧伤的疼'写得好；夜蹲等待段节奏略拖。"
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "旧胶卷'药膜发灰起码搁了七八年'把照片年代锚进物证，推理链扎实；'碰了放不下'的警告有分量，感官描写中规中矩。"
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "三处笔迹起笔'像鸟起飞前收拢的那一下翅膀'是全书最好比喻之一；候鸟十三趟的算账段落把抽象等待落到实处；后半推进略密。"
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "老魏摊牌一章对白独特性最佳：'你们要抓的侄子就是这把老骨头'自嘲式揭底；'答了十年'的快了二字收束有力，秘密的重量全部压在对白里。"
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "父女隔三十米不敢过'结了冰的河面'的校门，伸手到一半改成理围巾穗子，克制处理到位；真相陈述段信息量大，叙事稍直。"
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "当众划掉记过、补写登记簿缺页、老魏发糖没人拆穿，三个收束动作各归其位；结尾留给'下一个人'的空行让旧事有了呼吸感。"
+    }
+  ],
+  "rewrite_advice": "重写后已消除角色漂移与元文本事故，统一故事线与人物；剩余弱项为修辞新鲜度（部分比喻仍偏熟）与对白总量偏少。整体已达合格商业网文水平。",
+  "dim_avg": {
+    "rhetoric": 3.12,
+    "sensory": 3.12,
+    "character_balance": 4.0,
+    "dialogue_uniqueness": 3.38,
+    "character_consistency": 4.0,
+    "atmosphere": 3.75,
+    "context": 4.0,
+    "scene_transition": 3.62
+  },
+  "normalized_score": 0.7732,
+  "percentile": 93.91,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
+}

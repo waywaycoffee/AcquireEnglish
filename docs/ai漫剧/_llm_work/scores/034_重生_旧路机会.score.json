@@ -1,0 +1,138 @@
+{
+  "novel": "034_重生_旧路机会",
+  "scored_at": "2026-12-06T13:35",
+  "judge": "hunyuan-agent",
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "开场落地扎实：车铃不响链条多响一声如人上坡先咳一下，通感准确；面团、湿泥、腌菜等细节五感俱全，缺陷是对白偏少、人物以林晚单视角为主。"
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "博物馆地图与编号并线的推理推进干净，昼夜到次日的过渡自然；但为安置复现词开始出现模板句，感官描写让位给查证动作。"
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "抄号三遍发现末位数字被描粗一节是全书最好的悬念落点，灶火映手背发暖有质感；章内时间跨度大但缺明确时间锚点。"
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 2,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "断页现身的转折有效，但钢盔、昆虫、后门等物件描写开始逐字复用前章句式，修辞新鲜度下降，场景切换靠'傍晚她又去了趟'硬接。"
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "母亲承认代签一节情感处理克制得当（舀汤舀得比平时满），父女母三人首次在同一张桌上完成情绪释放，是全书角色平衡最佳一章。"
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 2,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 2,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "管账人对账与新回执归位推进合理，但杂货店老板的灯油台词与前章几乎逐字重复，对白独特性明显受损，多处锚句第三次照搬。"
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 2,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 2,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "主教承认拦信补上了最后一块拼图，但杂货店老板同一台词再次逐字复用，挂蒜、羊肉白气等感官句全面模板化，细节不再生长。"
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 2,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "条桌贴回执的公开场面有仪式感，'变的只是这一回没人再把话咽回去'点题稳；但老板台词第三次照搬、勺子递父亲等桥段与前章重复，收官新意有限。"
+    }
+  ],
+  "rewrite_advice": "低分维度定位：dialogue_uniqueness 与 rhetoric。全书为安置 34 个复现词构建的锚句（杂货店老板灯油台词、母亲挂蒜、后门碰门框、昆虫绕玻璃罩）在第 4-8 章被逐字复用最多达三次，未随情节生长出新细节；次要角色（老板、主教、检验点老头）台词沦为固定循环。重写方向：每章对同一物件/人物给出至少一处新观察角度或新动作变化，次要角色台词按当章情节重写，禁止跨章整句复用；修辞上把'像谁在点头'这类已用过的比喻换掉。",
+  "dim_avg": {
+    "rhetoric": 2.62,
+    "sensory": 3.12,
+    "character_balance": 3.12,
+    "dialogue_uniqueness": 2.62,
+    "character_consistency": 4.0,
+    "atmosphere": 3.5,
+    "context": 4.0,
+    "scene_transition": 3.38
+  },
+  "normalized_score": 0.6215,
+  "percentile": 64.08,
+  "threshold": 35.0,
+  "verdict": "PASS",
+  "weak_dims": [
+    "修辞手法",
+    "角色对白独特性"
+  ]
+}

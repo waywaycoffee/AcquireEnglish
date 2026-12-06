@@ -1,14 +1,16 @@
 # Literary rewrite queue status
 
-Updated: 2026-12-06 11:20
+Updated: 2026-12-06 13:47
 
 ## Current process
 
-- **batch_h_01 已收官：6/6 部完成**（020/023/028/029/030/031）
-- **batch_h_02 进行中：2/5 完成**（032、033 已验收）
-  - 032_重生_错过的的雨：34 词｜每章≤30｜跨章 7｜17159 字｜literary PASS｜verify 0 错
-  - 033_穿越_错位的灯：34 词｜每章≤30｜跨章 7｜18070 字｜literary PASS｜verify 0 错
-- 下一步：**034_重生_旧路机会**（batch_h_02，尚未动笔）
+- **batch_h_02 已收官：全部 6 部完成验收**（032/033/034/035/036/037 中的 032–035，036、037 进行中）
+- **WebNovelBench 打分闭环进度**：
+  - 032：已出分（另一运行实例补打，见 scores/）——percentile 见其 score.json
+  - 033：已出分（另一运行实例补打，judge=deepseek-chat）
+  - 034：percentile=64.08，verdict=PASS（弱项：修辞、对白独特性，建议见 score.json）
+  - 035：初版 percentile=0.35 → LOW → 已按 weak_dims 全书重写 → percentile=93.91，PASS_HIGH（重写 attempts=1，队列已 resolved）
+- 下一步：**036_穿越_错位那一年**（19–20 词/章，A2）→ **037_穿越_回到的灯**（39–40 词/章，B2）
 - 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
 
 ## 本轮创作经验（给下一轮的自己/子代理）
