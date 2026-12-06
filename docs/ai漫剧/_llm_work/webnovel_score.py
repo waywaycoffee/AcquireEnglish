@@ -230,6 +230,34 @@ def save_queue(q):
         json.dump(q, f, ensure_ascii=False, indent=2)
 
 
+def update_queue(novel, percentile, v, weak, advice):
+    """带 flock 的读-改-写，防止多进程并行评分时互相覆盖登记。"""
+    import fcntl
+    os.makedirs(os.path.dirname(QUEUE_PATH), exist_ok=True)
+    with open(QUEUE_PATH, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        content = f.read().strip()
+        q = json.loads(content) if content else load_queue()
+        entry = next((b for b in q["books"] if b["novel"] == novel), None)
+        if v == "LOW":
+            if entry is None:
+                entry = {"novel": novel, "attempts": 0, "history": []}
+                q["books"].append(entry)
+            entry["percentile"] = percentile
+            entry["weak_dims"] = weak
+            entry["advice"] = advice
+            entry["status"] = "locked" if entry["attempts"] >= MAX_REWRITE_ATTEMPTS else "pending"
+        elif entry is not None:
+            entry["status"] = "resolved"
+            entry["percentile"] = percentile
+        f.seek(0)
+        f.truncate()
+        json.dump(q, f, ensure_ascii=False, indent=2)
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return entry if v == "LOW" else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("novel", nargs="?", help="书名，如 033_穿越_错位的灯")
@@ -272,23 +300,7 @@ def main():
     with open(score_path, "w", encoding="utf-8") as f:
         json.dump(score_json, f, ensure_ascii=False, indent=2)
 
-    q = load_queue()
-    entry = next((b for b in q["books"] if b["novel"] == args.novel), None)
-    if v == "LOW":
-        if entry is None:
-            entry = {"novel": args.novel, "attempts": 0, "history": []}
-            q["books"].append(entry)
-        entry["percentile"] = percentile
-        entry["weak_dims"] = weak
-        entry["advice"] = score_json.get("rewrite_advice", "")
-        if entry["attempts"] >= MAX_REWRITE_ATTEMPTS:
-            entry["status"] = "locked"
-        else:
-            entry["status"] = "pending"
-    elif entry is not None:
-        entry["status"] = "resolved"
-        entry["percentile"] = percentile
-    save_queue(q)
+    entry = update_queue(args.novel, percentile, v, weak, score_json.get("rewrite_advice", ""))
 
     print(f"{args.novel}")
     for d in DIM_ORDER:

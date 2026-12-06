@@ -1,0 +1,129 @@
+{
+  "novel": "023_商战_资金链真相",
+  "scored_at": "2026-12-06T14:12",
+  "judge": "deepseek-chat",
+  "judge_url": "https://api.deepseek.com",
+  "incomplete_chapters": [],
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      }
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 3,
+        "scene_transition": 3
+      }
+    }
+  ],
+  "rewrite_advice": "",
+  "dim_avg": {
+    "rhetoric": 4.0,
+    "sensory": 3.88,
+    "character_balance": 3.25,
+    "dialogue_uniqueness": 3.12,
+    "character_consistency": 4.0,
+    "atmosphere": 4.12,
+    "context": 3.88,
+    "scene_transition": 3.62
+  },
+  "normalized_score": 0.7841,
+  "percentile": 95.24,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
+}
