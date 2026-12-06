@@ -1,0 +1,18 @@
+{
+  "stem": "078_重生_第二次时刻",
+  "done": true,
+  "registered_at": "2026-12-07T07:22:26+08:00",
+  "owner": "automation-hy4",
+  "chapters": {
+    "1": "4af20a4614f17d7316ea50f1d7c054ddc790976d",
+    "2": "cd740838afa2934798c8849358dfe66df2e8d85b",
+    "3": "4e37509b601e1e6e97c6bc4d2e05b1fb7a275d3a",
+    "4": "c579717ac03268a368da1859607019ec547994cb",
+    "5": "74caf0c4280292ea7cfde87118db8e095e258d44",
+    "6": "f2567824800e21ec1735691b760a4182830c5a64",
+    "7": "1de1748d12f9a5ca62a6df0c88c3d971d462fab6",
+    "8": "095a9f41814cebb4c7a76c5627ec9cd5bc5753c3"
+  },
+  "percentile": 99.03,
+  "verdict": "PASS_HIGH"
+}
