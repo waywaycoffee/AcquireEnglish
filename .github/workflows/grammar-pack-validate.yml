@@ -33,8 +33,9 @@ jobs:
 
       - name: pack 结构与引用校验
         run: |
+          # 只校验 pack.*.json，同目录的 grammar.schema.json 是 schema 本身，不是包
           python3 tools/validate_grammar_pack.py \
-            apps/mobile/assets/data/grammar/grammar_level/*.json
+            apps/mobile/assets/data/grammar/grammar_level/pack.*.json
 
       # 全量语法用例 + AI 出题链路守卫，不逐个列文件名，避免新文件漏跑。
       - name: 判题与接口回归
