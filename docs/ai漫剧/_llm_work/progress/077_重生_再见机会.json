@@ -1,0 +1,18 @@
+{
+  "stem": "077_重生_再见机会",
+  "done": true,
+  "registered_at": "2026-12-07T05:20:02+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "6d937fddce4a3d10cc59581e223854f3e0671575",
+    "2": "47d0f9889376d0eb5b609ab9d9aea0d5f4c792df",
+    "3": "ed10cc8c4905ba4b75f8419c7d30f470e2cc269b",
+    "4": "a335696fd3ef03cb70253a9427754a68df234546",
+    "5": "535406b22935e0f88d30a066b08e489adcb3e71f",
+    "6": "eb7cc4d2f2c0c1563b051956061dd1f7d4ea46f7",
+    "7": "518a5c188e026167ab161ec826c512005569f4fc",
+    "8": "3339e8d192d069368ec3fcb0f92363c9d21a80f4"
+  },
+  "percentile": 85.48,
+  "verdict": "PASS_HIGH"
+}

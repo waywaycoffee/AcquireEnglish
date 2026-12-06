@@ -1,0 +1,18 @@
+{
+  "stem": "072_重生_错过的的人",
+  "done": true,
+  "registered_at": "2026-12-07T04:23:47+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "5d8f34bab9fcad26a906e0da288d41fb9ee69b64",
+    "2": "68f5a9ffe35039f8351e1ca5afde7933a5d750c7",
+    "3": "9dbabd50f92f6ea6af246deb69960fa45c8415bc",
+    "4": "881f83d5f67b9bba025208acb81eebcf66828826",
+    "5": "d10c8252c8df31a490df7035188b28b025598407",
+    "6": "2881571905a61017c21fbc5d50aab8d7c6be4ae5",
+    "7": "b0a5dd1cf56f970a745b468a38699f9dc510b91a",
+    "8": "edf8d23b58d6f2f5e50f4e730bc58c1948b34cb5"
+  },
+  "percentile": 74.49,
+  "verdict": "PASS_HIGH"
+}

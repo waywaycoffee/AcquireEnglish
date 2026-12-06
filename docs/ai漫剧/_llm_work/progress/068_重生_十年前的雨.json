@@ -1,0 +1,18 @@
+{
+  "stem": "068_重生_十年前的雨",
+  "done": true,
+  "registered_at": "2026-12-07T04:05:43+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "d6d2b643810829fbfb556fff9c83c9a350507a70",
+    "2": "fd10573a4f666e69d796a38b02830f7a121f2734",
+    "3": "94d1ceeb676d4e6e59da3aedb5bf820dd645554b",
+    "4": "de35ae397b0aa482eb1cef52d3c5351d8b2e9174",
+    "5": "f3772c4b17c093b1d11d5a3c67836d3fa9d17974",
+    "6": "b799836b7c87acdc10b0339e1139e8da654d60a6",
+    "7": "eda3a058cf18e5c64e1094fa7aa06815b7ab7a7e",
+    "8": "505b617ef67608f6715941c5ccc9575b74c265b6"
+  },
+  "percentile": 97.18,
+  "verdict": "PASS_HIGH"
+}

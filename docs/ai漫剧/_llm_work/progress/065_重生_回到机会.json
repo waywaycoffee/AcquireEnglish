@@ -1,0 +1,18 @@
+{
+  "stem": "065_重生_回到机会",
+  "done": true,
+  "registered_at": "2026-12-07T04:37:01+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "f0dd0e09f1cca60813ba1fa7fa52a1a0d4eab1b5",
+    "2": "2f2085abc1e3e61582d1c909cc7d0facea56c36e",
+    "3": "e4271f37f997dbbff6a48bd6905abbb4fdcc3b14",
+    "4": "47a559b8d2fe63a15b78bd327a1ad5f8b55e943c",
+    "5": "d5a663947aae7d3d4361144ecdbc0d122312a70d",
+    "6": "4944f2dbabc835ac6f07794be5f4415fc32994f7",
+    "7": "dd24b396d1be632c114c28814fd445e417c4af58",
+    "8": "a78e9e2df41f54440a103e61b27d786cbb5423c7"
+  },
+  "percentile": 42.59,
+  "verdict": "PASS"
+}

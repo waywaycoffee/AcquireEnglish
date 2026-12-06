@@ -1,0 +1,132 @@
+{
+  "novel": "065_重生_回到机会",
+  "scored_at": "2026-12-07T04:40",
+  "judge": "deepseek-chat",
+  "judge_url": "https://api.deepseek.com",
+  "incomplete_chapters": [],
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 2,
+        "character_balance": 2,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 3,
+        "atmosphere": 3,
+        "context": 2,
+        "scene_transition": 2
+      }
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 3,
+        "atmosphere": 4,
+        "context": 3,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 2,
+        "character_balance": 2,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 3,
+        "atmosphere": 3,
+        "context": 2,
+        "scene_transition": 2
+      }
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 3,
+        "atmosphere": 4,
+        "context": 2,
+        "scene_transition": 3
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 3,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 3,
+        "scene_transition": 4
+      }
+    }
+  ],
+  "rewrite_advice": "",
+  "dim_avg": {
+    "rhetoric": 3.62,
+    "sensory": 3.0,
+    "character_balance": 2.88,
+    "dialogue_uniqueness": 3.0,
+    "character_consistency": 3.5,
+    "atmosphere": 3.75,
+    "context": 2.88,
+    "scene_transition": 3.38
+  },
+  "normalized_score": 0.5688,
+  "percentile": 51.48,
+  "threshold": 35.0,
+  "verdict": "PASS",
+  "weak_dims": [
+    "角色平衡度",
+    "语境适配度"
+  ]
+}

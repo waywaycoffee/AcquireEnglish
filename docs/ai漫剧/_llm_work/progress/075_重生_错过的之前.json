@@ -1,0 +1,18 @@
+{
+  "stem": "075_重生_错过的之前",
+  "done": true,
+  "registered_at": "2026-12-07T04:58:56+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "05dbb421a0a356203e561a3506f76e440347c21d",
+    "2": "0a4d4070ff06aaa717109c6d53eccfd29f039fd7",
+    "3": "31a39665d42cfbed17ac7081c2d2b4bb5cd359c9",
+    "4": "2b0b6ce72ddb2a1741e2ed6c23142ba06bddec47",
+    "5": "d7289bf142bae5073b7165d378682cadf67e1a65",
+    "6": "2096031a809d491d86f929d8a0c490a675b6168b",
+    "7": "4428697e9d239d1e50c18d872ec70b5c88eb73cc",
+    "8": "06d53e3da452cfb70993e739a5c1eb818a8186f7"
+  },
+  "percentile": 98.45,
+  "verdict": "PASS_HIGH"
+}

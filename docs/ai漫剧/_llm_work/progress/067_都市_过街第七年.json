@@ -1,0 +1,18 @@
+{
+  "stem": "067_都市_过街第七年",
+  "done": true,
+  "registered_at": "2026-12-07T05:26:53+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "684df22df13ec9dfec8a5b27fb361e07b1588423",
+    "2": "485a7c48685e12306ab8a2f6fdc176819b38c2f7",
+    "3": "d69449124dd39a991e9e6f0900b4ff2a674d6fbc",
+    "4": "f5cb439132d29617aded67e015188238c39d6a78",
+    "5": "f781c051358880556eed45418e24a064796ba439",
+    "6": "49338c8fb1b77c467ecd76ada2726f18aa796717",
+    "7": "32fbced459f6474073c6d4335be6ab57924816a6",
+    "8": "6192d1bf95f061324281374efbd3b503b64a38df"
+  },
+  "percentile": 99.91,
+  "verdict": "PASS_HIGH"
+}

@@ -61,6 +61,21 @@
       "advice": "",
       "action": "improve",
       "status": "resolved"
+    },
+    {
+      "novel": "065_重生_回到机会",
+      "attempts": 2,
+      "history": [
+        "2026-12-07 第2次定向改进完成（增配角色对白、润色语境），验收通过后重打分 51.48 PASS；两次调整均<70，达上限2次，锁定"
+      ],
+      "percentile": 51.48,
+      "weak_dims": [
+        "角色平衡度",
+        "语境适配度"
+      ],
+      "advice": "",
+      "action": "improve",
+      "status": "locked"
     }
   ]
 }

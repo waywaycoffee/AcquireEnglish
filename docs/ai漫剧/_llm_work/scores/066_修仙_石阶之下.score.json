@@ -1,0 +1,91 @@
+{
+  "novel": "066_修仙_石阶之下",
+  "scored_at": "2026-12-07T03:33",
+  "judge": "deepseek-chat",
+  "judge_url": "https://api.deepseek.com",
+  "incomplete_chapters": [
+    7,
+    8
+  ],
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 5,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 5,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 5,
+        "context": 5,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    }
+  ],
+  "rewrite_advice": ""
+}

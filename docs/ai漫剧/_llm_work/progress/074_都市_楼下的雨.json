@@ -1,0 +1,18 @@
+{
+  "stem": "074_都市_楼下的雨",
+  "done": true,
+  "registered_at": "2026-12-07T04:50:08+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "5102e5c8b80f92d6a97193176f4f1d59bb9f564a",
+    "2": "20cd9580ee65305dd751cfd92c9df32d71bad47e",
+    "3": "900a39533d6584813d788fcecbf6fddc0e0e1a68",
+    "4": "f92770a684dc5c24b2ec5fa5d22fd2d78b03f997",
+    "5": "9c4302f1cd827ea18a9ef190973fffe3c72c19d4",
+    "6": "d8568aeb4c57306cc9ea5ff77e8be14478834fa0",
+    "7": "9935e9afaa7223e4ff019d84dc30d5ce7cae2c18",
+    "8": "9a8e1b88da2f80460d28a87fce5c96485fe8beab"
+  },
+  "percentile": 88.97,
+  "verdict": "PASS_HIGH"
+}

@@ -1,0 +1,18 @@
+{
+  "stem": "076_商战_样品之外",
+  "done": true,
+  "registered_at": "2026-12-07T05:09:08+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "b195947e9807fbed6766b5c78544d003a5d3ddd9",
+    "2": "5027b6cb709116d6a9622921101d2651d8474a3c",
+    "3": "2117208a24db1a7f4f115d37f481c8e4b8de467c",
+    "4": "3b67af0a7f14ef6e02a355c03f321616a4b1ffcb",
+    "5": "166577328b5054d6437892dd4357997f81ba0fb5",
+    "6": "a748cf1e7b0d1d42e557e211fd64fa57e8a13fd5",
+    "7": "985e82d4e2ccdc859d15f6bd5998608e984db210",
+    "8": "e260dc37fe44dced3b2af6d223cb62b824ea3207"
+  },
+  "percentile": 92.61,
+  "verdict": "PASS_HIGH"
+}
