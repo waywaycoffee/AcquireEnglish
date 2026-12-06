@@ -1,0 +1,129 @@
+{
+  "novel": "039_逆袭_最后一页第七天",
+  "scored_at": "2026-12-06T15:03",
+  "judge": "deepseek-chat",
+  "judge_url": "https://api.deepseek.com",
+  "incomplete_chapters": [],
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 5,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 4,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 5,
+        "context": 4,
+        "scene_transition": 4
+      }
+    }
+  ],
+  "rewrite_advice": "",
+  "dim_avg": {
+    "rhetoric": 4.0,
+    "sensory": 3.88,
+    "character_balance": 3.62,
+    "dialogue_uniqueness": 3.88,
+    "character_consistency": 4.25,
+    "atmosphere": 4.12,
+    "context": 4.0,
+    "scene_transition": 4.0
+  },
+  "normalized_score": 0.9024,
+  "percentile": 99.65,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
+}
