@@ -94,13 +94,13 @@ async def translate(text: str) -> str:
     key = os.getenv("DEEPSEEK_API_KEY", "").strip()
     if not key or not text:
         return ""
-    base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
+    base = os.getenv("DEEPSEEK_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
     async with httpx.AsyncClient(timeout=60.0) as client:
         resp = await client.post(
             f"{base}/chat/completions",
             headers={"Authorization": f"Bearer {key}"},
             json={
-                "model": "deepseek-chat",
+                "model": "qwen-max",
                 "messages": [
                     {"role": "system", "content": "把英文翻译成简洁、自然的中文，只输出译文。"},
                     {"role": "user", "content": text},

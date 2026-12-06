@@ -16,13 +16,16 @@ def build_llm() -> Any:
             raise RuntimeError(
                 'Set DEEPSEEK_API_KEY — https://platform.deepseek.com/api_keys'
             )
-        model = os.getenv('LLM_MODEL', os.getenv('DEEPSEEK_MODEL', 'deepseek-chat'))
+        model = os.getenv('LLM_MODEL', os.getenv('DEEPSEEK_MODEL', 'qwen-max'))
         if hasattr(lk_openai.LLM, 'with_deepseek'):
             return lk_openai.LLM.with_deepseek(model=model, api_key=api_key)
         return lk_openai.LLM(
             model=model,
             api_key=api_key,
-            base_url=os.getenv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com/v1'),
+            base_url=os.getenv(
+                'DEEPSEEK_BASE_URL',
+                'https://dashscope.aliyuncs.com/compatible-mode/v1',
+            ),
         )
 
     api_key = os.getenv('OPENAI_API_KEY', '').strip()

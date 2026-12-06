@@ -256,8 +256,8 @@ def llm_label(sentence: str, *, source: str) -> dict[str, Any] | None:
     key = (os.getenv('DEEPSEEK_API_KEY') or os.getenv('OPENAI_API_KEY') or '').strip()
     if not key:
         return None
-    base = (os.getenv('OPENAI_BASE_URL') or os.getenv('DEEPSEEK_BASE_URL') or 'https://api.deepseek.com/v1').rstrip('/')
-    model = os.getenv('DEEPSEEK_MODEL') or 'deepseek-chat'
+    base = (os.getenv('OPENAI_BASE_URL') or os.getenv('DEEPSEEK_BASE_URL') or 'https://dashscope.aliyuncs.com/compatible-mode/v1').rstrip('/')
+    model = os.getenv('DEEPSEEK_MODEL') or 'qwen-max'
     import httpx
 
     try:

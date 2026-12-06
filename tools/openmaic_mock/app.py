@@ -67,13 +67,13 @@ def _llm_config() -> tuple[str, str, str] | None:
         if os.environ.get("DASHSCOPE_API_KEY") and not os.environ.get("DEEPSEEK_API_KEY"):
             base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
         else:
-            base = "https://api.deepseek.com/v1"
+            base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     base = base.rstrip("/")
     model = (
         os.environ.get("OPENMAIC_MOCK_MODEL")
         or os.environ.get("DEEPSEEK_MODEL")
         or os.environ.get("OPENAI_MODEL")
-        or ("qwen-plus" if "dashscope" in base else "deepseek-chat")
+        or ("qwen-max" if "dashscope" in base else "qwen-max")
     ).strip()
     return key, base, model
 
