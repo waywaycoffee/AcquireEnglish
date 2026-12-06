@@ -1,22 +1,24 @@
-# WebNovelBench 评分细则（混元评委适配版）
+# WebNovelBench 评分细则（DeepSeek 评委适配版）
 
 > 改编自论文《WebNovelBench: Placing LLM Novelists on the Web Novel Distribution》
-> (EACL 2026 Findings, github.com/OedonLestrange42/webnovelbench) 的 LLM-as-Judge 提示词。
-> 评委 = WorkBuddy 会话模型（混元）。定量归一由 `webnovel_score.py` 完成。
+> (EACL 2026 Findings, github.com/OedonLestrange42/webnovelbench)。
+> 评委 = DeepSeek（deepseek-chat，论文同款评委家族），由 `webnovel_score.py --judge <书名>`
+> 用论文原版提示词逐章直连调用；定量归一也由该脚本完成。
 
-## 评委操作流程
+## 使用方式（全自动）
 
-1. 读成稿 `books/<书名>.md`，按 `## 第N章` 切分正文（忽略文首元信息块与文末词表附录）。
-2. **逐章**按下表 8 个维度打 1–5 的整数分，并写一句话点评。
-3. 通读全书后，在 `rewrite_advice` 里给出低分维度定位与重写方向（仅当整体偏弱时）。
-4. 写入 `_llm_work/scores/<书名>.score.json`，然后运行：
-   `python3 _llm_work/webnovel_score.py <书名>` 得到百分位与 verdict。
+```bash
+python3 _llm_work/webnovel_score.py <书名> --judge    # 打分 + 归一 + 登记
+python3 _llm_work/webnovel_score.py --list            # 查看重写队列
+```
 
-**重要校准**：正文中 `【word 释义】` / `word【释义】` 是本项目强制的词汇标注形态，
-属于体例而非文笔缺陷——评分时请把它们当作透明脚注"视而不见"，
-只评价标注之下的故事本身；不要因标注密度扣修辞分或感官分。
+- 脚本自动：读 `books/<书名>.md` → 按 `## 第N章` 切分正文（忽略文首元信息与文末词表）→
+  逐章调评委 → 写 `_llm_work/scores/<书名>.score.json` → 算百分位与 verdict → 登记 `_llm_work/rewrite_queue.json`
+- 评委 key 配置：`webnovelbench/judge_config.json`（含密钥，已 gitignore，不入库）
+- **校准说明**：正文 `【word 释义】` / `word【释义】` 是本项目强制体例，
+  评委按原论文口径评价故事本身；标注是透明脚注，不构成扣分理由。
 
-## 8 个维度（1=很差，5=优秀）
+## 8 个维度（1=很差，5=优秀，与论文一致）
 
 | key | 维度 | 打分要点 |
 |---|---|---|
@@ -39,21 +41,21 @@
 
 LLM 生成的网文常见分布在 2.5–4.0 区间；请敢打低分，不要默认送 3 分。
 
-## score.json 模板
+## score.json 模板（脚本自动生成，无需手写）
 
 ```json
 {
   "novel": "033_穿越_错位的灯",
-  "scored_at": "2026-12-06T13:30",
-  "judge": "hunyuan-agent",
+  "scored_at": "2026-12-06T13:40",
+  "judge": "deepseek-chat",
+  "incomplete_chapters": [],
   "per_chapter": [
     {"chapter": 1,
      "scores": {"rhetoric":3,"sensory":3,"character_balance":4,
                 "dialogue_uniqueness":3,"character_consistency":4,
-                "atmosphere":3,"context":4,"scene_transition":4},
-     "notes": "一句话点评"}
+                "atmosphere":3,"context":4,"scene_transition":4}}
   ],
-  "rewrite_advice": "低分维度定位 + 重写方向（低分书才需要，否则留空）"
+  "rewrite_advice": "脚本留空；重写时由 Agent 按 weak_dims 自行定位"
 }
 ```
 
