@@ -180,3 +180,13 @@ apps/mobile_harmony/ohos/entry/libs/
 # AI 漫剧多端协同：纯派生报告与锁文件不入库（check_literary.py 每次覆盖）
 docs/ai漫剧/_llm_work/literary_report.csv
 docs/ai漫剧/_llm_work/.claims.lock
+
+# 本地虚拟环境、下载缓存与媒体（媒体只走 OSS/API，勿入库）
+tools/subtitle/.venv312/
+tools/subtitle/cache/
+tools/video/.work/
+.work/
+*.mp4
+*.wav
+*.mov
+*.mp3
