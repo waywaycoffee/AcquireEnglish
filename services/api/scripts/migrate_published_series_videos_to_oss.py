@@ -113,10 +113,22 @@ async def _migrate_one(
         _log(f"[{idx:02d}] bad watch_url id={row.id}", log_path=log_path)
         return "fail", 0
 
-    try:
-        meta = await client.fs_get(path)
-    except OpenListError as exc:
-        _log(f"[{idx:02d}] openlist fs_get failed: {exc}", log_path=log_path)
+    meta: dict = {}
+    last_ol: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            meta = await client.fs_get(path)
+            last_ol = None
+            break
+        except (OpenListError, httpx.HTTPError, TimeoutError) as exc:
+            last_ol = exc
+            _log(
+                f"[{idx:02d}] openlist fs_get failed attempt={attempt}/3: {exc}",
+                log_path=log_path,
+            )
+            await asyncio.sleep(min(20, 5 * attempt))
+    if last_ol is not None or not meta:
+        _log(f"[{idx:02d}] openlist fs_get gave up", log_path=log_path)
         return "fail", 0
     src_size = int(meta.get("size") or 0)
     raw_url = str(meta.get("raw_url") or "").strip()
@@ -277,15 +289,22 @@ async def run(args: argparse.Namespace) -> int:
             f"--- {i}/{len(rows)} ep={row.episode_index} id={row.id} ---",
             log_path=log_path,
         )
-        status, nbytes = await _migrate_one(
-            row,
-            slug=slug,
-            skip_existing=args.skip_existing,
-            dry_run=args.dry_run,
-            keep_local=args.keep_local,
-            log_path=log_path,
-            client=client,
-        )
+        try:
+            status, nbytes = await _migrate_one(
+                row,
+                slug=slug,
+                skip_existing=args.skip_existing,
+                dry_run=args.dry_run,
+                keep_local=args.keep_local,
+                log_path=log_path,
+                client=client,
+            )
+        except Exception as exc:  # noqa: BLE001 — keep going through 49 eps
+            _log(
+                f"[{row.episode_index}] UNCAUGHT {type(exc).__name__}: {exc}",
+                log_path=log_path,
+            )
+            status, nbytes = "fail", 0
         if status == "ok":
             ok += 1
             total_bytes += nbytes
@@ -294,6 +313,8 @@ async def run(args: argparse.Namespace) -> int:
             total_bytes += nbytes
         else:
             fail += 1
+        # Drop page cache pressure between multi-hundred-MB transfers.
+        await asyncio.sleep(1)
 
     summary = {
         "slug": slug,
