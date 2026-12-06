@@ -58,7 +58,8 @@ extension CompanionTeachPolicyX on CompanionTeachPolicy {
       };
 
   String get menuHint => switch (this) {
-        CompanionTeachPolicy.banxue => '学到要点时主动暂停并讲解',
+        CompanionTeachPolicy.banxue =>
+          '你停住后，只对有教学点的句子讲解；寒暄句不打断',
         CompanionTeachPolicy.jingjiang => '先默默记下，学完今日视频与阅读再一起讲',
         CompanionTeachPolicy.off => '不主动讲解，仍可点球随时问',
       };

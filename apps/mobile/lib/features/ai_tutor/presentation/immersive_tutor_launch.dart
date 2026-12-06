@@ -9,6 +9,7 @@ import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/companion_teach_policy.dart';
+import '../domain/line_teachability.dart';
 import 'ai_tutor_session_screen.dart';
 
 /// Context passed into ECS `tutor/ask` as immersive_reading / timed media.
@@ -201,14 +202,34 @@ Future<void> openImmersiveTutorOrGrammar(
 
 /// Modal 伴读 session over the current player/reader (keeps material underneath).
 ///
-/// When [proactiveTeach] is true (伴学), the session auto-explains knowledge
-/// points and can end via 懂了 / 停止讲解 → [CompanionTeachSessionResult.stopped].
+/// [proactiveTeach]: 伴学 honor 懂了 / 停止讲解.
+/// Auto-explain runs only when [autoExplain] is true **and** the cue looks
+/// teachable — filler lines open the sheet without calling ECS.
+///
+/// Default: auto-explain only for proactive 伴学. Plain「随时问」opens ready
+/// to chat (no surprise token burn).
 Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
   BuildContext context, {
   required ImmersiveTutorLaunchContext launch,
   bool proactiveTeach = false,
+  bool? autoExplain,
   String explainPrompt = '',
 }) {
+  final LineTeachability teach = assessLineTeachability(
+    launch.contextExcerpt,
+    chinese: launch.chinese,
+  );
+  final bool wantAuto = autoExplain ?? proactiveTeach;
+  final bool doAuto = wantAuto && teach.shouldAutoExplain;
+  String prompt = explainPrompt.trim();
+  if (doAuto && prompt.isEmpty) {
+    prompt = teach.preferLightPrompt
+        ? kBanxueLightExplainPrompt
+        : (proactiveTeach ? kBanxueExplainPrompt : '请用中文简要讲解这句，并给一个生活例句。');
+  } else if (doAuto && teach.preferLightPrompt && prompt == kBanxueExplainPrompt) {
+    prompt = kBanxueLightExplainPrompt;
+  }
+
   final double sheetHeight = MediaQuery.sizeOf(context).height * 0.88;
   return showModalBottomSheet<CompanionTeachSessionResult>(
     context: context,
@@ -228,12 +249,13 @@ Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
           contextPassage: launch.contextPassage,
           timedMediaId: launch.timedMediaId,
           timeSeconds: launch.timeSeconds,
-          autoExplain: true,
+          autoExplain: doAuto,
           embedded: true,
           proactiveTeach: proactiveTeach,
-          explainPrompt: explainPrompt.trim().isNotEmpty
-              ? explainPrompt.trim()
-              : (proactiveTeach ? kBanxueExplainPrompt : ''),
+          explainPrompt: prompt,
+          skipAutoExplainHint: wantAuto && teach.isSkip
+              ? teach.localSkipReply
+              : '',
         ),
       );
     },

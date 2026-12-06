@@ -21,9 +21,11 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../domain/companion_explain_cache.dart';
 import '../domain/companion_mode.dart';
 import '../domain/companion_teach_policy.dart';
 import '../domain/companion_voice_intent.dart';
+import '../domain/line_teachability.dart';
 import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
 import 'companion_proactive_teach.dart';
@@ -54,6 +56,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.embedded = false,
     this.proactiveTeach = false,
     this.explainPrompt = '',
+    this.skipAutoExplainHint = '',
     super.key,
   });
 
@@ -81,6 +84,9 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
 
   /// Override auto-explain prompt (defaults to [kBanxueExplainPrompt]).
   final String explainPrompt;
+
+  /// When auto-explain was withheld (filler cue), show this local reply.
+  final String skipAutoExplainHint;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -290,12 +296,20 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     });
 
     if (widget.autoExplain && _contextExcerpt.isNotEmpty) {
-      final String prompt = widget.explainPrompt.trim().isNotEmpty
-          ? widget.explainPrompt.trim()
-          : (widget.proactiveTeach
-              ? kBanxueExplainPrompt
-              : '请用中文简要讲解这句，并给一个生活例句。');
-      await _send(prompt);
+      await _runAutoExplain();
+    } else if (widget.skipAutoExplainHint.trim().isNotEmpty) {
+      setState(() {
+        _turns.add(
+          _ChatTurn(
+            role: 'assistant',
+            text: widget.skipAutoExplainHint.trim(),
+          ),
+        );
+        _quickReplies = widget.proactiveTeach
+            ? const <String>['懂了', '继续看']
+            : const <String>['这句话怎么说', '给我举个例子'];
+      });
+      _scrollToEnd();
     } else if (!_askMode) {
       await Future<void>.delayed(const Duration(milliseconds: 350));
       if (!mounted) return;
@@ -305,6 +319,68 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       if (!mounted) return;
       await _openGuided(announce: false);
     }
+  }
+
+  /// Auto-explain with teachability gate + same-cue cache (no surprise token burn).
+  Future<void> _runAutoExplain() async {
+    final LineTeachability teach = assessLineTeachability(
+      _contextExcerpt,
+      chinese: '',
+    );
+    if (!teach.shouldAutoExplain) {
+      final String tip =
+          teach.localSkipReply.trim().isNotEmpty
+              ? teach.localSkipReply.trim()
+              : kLineTeachSkipReply;
+      if (!mounted) return;
+      setState(() {
+        _turns.add(_ChatTurn(role: 'assistant', text: tip));
+        _quickReplies = widget.proactiveTeach
+            ? const <String>['懂了', '继续看']
+            : const <String>['再讲细一点'];
+      });
+      _scrollToEnd();
+      return;
+    }
+
+    final CompanionExplainCacheEntry? cached = CompanionExplainCache.lookup(
+      materialId: _focus.materialId,
+      excerpt: _contextExcerpt,
+      timeSeconds: _timeSeconds,
+    );
+    if (cached != null && cached.reply.trim().isNotEmpty) {
+      if (!mounted) return;
+      setState(() {
+        _turns.add(
+          const _ChatTurn(
+            role: 'system',
+            text: '这句刚讲过 · 直接复用，未再请求云端',
+          ),
+        );
+        _turns.add(_ChatTurn(role: 'assistant', text: cached.reply.trim()));
+        _quickReplies = widget.proactiveTeach
+            ? const <String>['懂了', '再讲细一点', '给我举个例子']
+            : const <String>['再讲细一点', '给我举个例子'];
+      });
+      _scrollToEnd();
+      if (_voiceDialogue && cached.hasAudio) {
+        await _playTutorReply(
+          text: cached.reply,
+          audioBase64: cached.audioBase64,
+          audioUrl: cached.audioUrl,
+        );
+      }
+      return;
+    }
+
+    final String prompt = widget.explainPrompt.trim().isNotEmpty
+        ? widget.explainPrompt.trim()
+        : (teach.preferLightPrompt
+            ? kBanxueLightExplainPrompt
+            : (widget.proactiveTeach
+                ? kBanxueExplainPrompt
+                : '请用中文简要讲解这句，并给一个生活例句。'));
+    await _send(prompt);
   }
 
   /// Ask the cloud companion for a fresh daily-lesson opener (not a template).
@@ -454,6 +530,22 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
               .take(2)
               .toList(growable: false) ??
           const <String>['再讲细一点', '给我举个例子'];
+      final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
+      final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
+      final String finalReply =
+          reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply;
+      if (CompanionExplainCache.isAutoExplainPrompt(message) &&
+          reply.isNotEmpty &&
+          source != 'fallback') {
+        CompanionExplainCache.putLookup(
+          materialId: _focus.materialId,
+          excerpt: _contextExcerpt,
+          timeSeconds: _timeSeconds,
+          reply: reply,
+          audioUrl: audioUrl,
+          audioBase64: audioB64,
+        );
+      }
       setState(() {
         if (source == 'deeptutor') {
           _turns.add(
@@ -466,7 +558,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         _turns.add(
           _ChatTurn(
             role: 'assistant',
-            text: reply.isEmpty ? '评测服务暂未开通，请稍后重试。' : reply,
+            text: finalReply,
           ),
         );
         _quickReplies = widget.proactiveTeach
@@ -477,10 +569,12 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : followups;
         _busy = false;
       });
-      final String audioB64 = '${res['audio_base64'] ?? ''}'.trim();
-      final String audioUrl = '${res['audio_url'] ?? ''}'.trim();
       if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
-        await _playTutorReply(text: reply, audioBase64: audioB64, audioUrl: audioUrl);
+        await _playTutorReply(
+          text: finalReply,
+          audioBase64: audioB64,
+          audioUrl: audioUrl,
+        );
       }
       if (intent == CompanionVoiceIntent.understood) {
         _showReaction(CoachMotion.encouraging, const Duration(milliseconds: 1200));

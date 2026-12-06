@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../player/presentation/player_mock_state.dart';
 import '../domain/companion_teach_policy.dart';
 import '../domain/companion_voice_intent.dart';
+import '../domain/line_teachability.dart';
 import 'companion_ball_controller.dart';
 import 'immersive_tutor_launch.dart';
 
@@ -128,6 +129,15 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForVideo(
     return null;
   }
 
+  final LineTeachability teach = assessLineTeachability(
+    launch.contextExcerpt,
+    chinese: launch.chinese,
+  );
+  // Auto pause interrupt: never open a sheet for filler cues.
+  if (!force && !teach.shouldAutoExplain) {
+    return null;
+  }
+
   await pauseVideo();
   if (!context.mounted) return null;
 
@@ -138,7 +148,10 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForVideo(
       context,
       launch: launch,
       proactiveTeach: true,
-      explainPrompt: kBanxueExplainPrompt,
+      autoExplain: teach.shouldAutoExplain,
+      explainPrompt: teach.preferLightPrompt
+          ? kBanxueLightExplainPrompt
+          : kBanxueExplainPrompt,
     );
   } finally {
     gate.markEnded();
@@ -170,6 +183,14 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForReading(
     return null;
   }
 
+  final LineTeachability teach = assessLineTeachability(
+    launch.contextExcerpt,
+    chinese: launch.chinese,
+  );
+  if (!force && !teach.shouldAutoExplain) {
+    return null;
+  }
+
   await pauseReading();
   if (!context.mounted) return null;
 
@@ -180,7 +201,10 @@ Future<CompanionTeachSessionResult?> openBanxueTeachForReading(
       context,
       launch: launch,
       proactiveTeach: true,
-      explainPrompt: kBanxueExplainPrompt,
+      autoExplain: teach.shouldAutoExplain,
+      explainPrompt: teach.preferLightPrompt
+          ? kBanxueLightExplainPrompt
+          : kBanxueExplainPrompt,
     );
   } finally {
     gate.markEnded();
