@@ -11,33 +11,62 @@ from app.services import oss_storage
 
 router = APIRouter(prefix="/content/media", tags=["content-media"])
 
-# Word-clip sample tree + other misc teaching media that may live only on OSS.
+# Media namespaces published to OSS (see rules/media-on-ecs) plus catalog
+# side trees for subtitles / covers. Job SQLite and other blobs stay blocked
+# by the extension allowlist below.
 _OSS_REDIRECT_PREFIXES = (
-    "misc/word_clips/",
-    "misc/drama-covers/",
+    "foundation/",
+    "reading/",
+    "oral/",
+    "course/",
+    "misc/",
+    "exam/",
     "subtitles/",
+    "covers/",
 )
 
-
-def _is_drama_hl_rel(value: str) -> bool:
-    """Allow short highlight objects: course/{series_slug}/hl/..."""
-    parts = value.split("/")
-    return (
-        len(parts) >= 4
-        and parts[0] == "course"
-        and bool(parts[1])
-        and parts[2] == "hl"
-        and ".." not in parts
-    )
+_OSS_REDIRECT_SUFFIXES = (
+    ".mp4",
+    ".m4a",
+    ".mp3",
+    ".aac",
+    ".wav",
+    ".webm",
+    ".mov",
+    ".m3u8",
+    ".ts",
+    ".srt",
+    ".vtt",
+    ".ass",
+    ".json",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+)
 
 
 def _safe_oss_relative(rel: str) -> str:
     value = (rel or "").strip().lstrip("/")
     if not value or ".." in value.split("/"):
         raise HTTPException(status_code=400, detail="invalid rel")
-    if value.startswith(_OSS_REDIRECT_PREFIXES) or _is_drama_hl_rel(value):
-        return value
-    raise HTTPException(status_code=400, detail="rel not allowed")
+    if not value.startswith(_OSS_REDIRECT_PREFIXES):
+        raise HTTPException(status_code=400, detail="rel not allowed")
+    if not value.lower().endswith(_OSS_REDIRECT_SUFFIXES):
+        raise HTTPException(status_code=400, detail="rel type not allowed")
+    return value
+
+
+def _redirect_to_oss(rel: str) -> RedirectResponse:
+    safe = _safe_oss_relative(rel)
+    if not oss_storage.oss_configured():
+        raise HTTPException(status_code=503, detail="OSS not configured")
+    if not oss_storage.object_exists(safe):
+        raise HTTPException(status_code=404, detail="object not found")
+    url = oss_storage.public_url_for_relative(safe)
+    if not url:
+        raise HTTPException(status_code=503, detail="unable to sign URL")
+    return RedirectResponse(url, status_code=status.HTTP_302_FOUND)
 
 
 @router.get("/drama-covers")
@@ -56,15 +85,13 @@ async def oss_media_redirect(
     ),
 ) -> RedirectResponse:
     """302 to a fresh public/signed OSS URL (private bucket safe for players)."""
-    safe = _safe_oss_relative(rel)
-    if not oss_storage.oss_configured():
-        raise HTTPException(status_code=503, detail="OSS not configured")
-    if not oss_storage.object_exists(safe):
-        raise HTTPException(status_code=404, detail="object not found")
-    url = oss_storage.public_url_for_relative(safe)
-    if not url:
-        raise HTTPException(status_code=503, detail="unable to sign URL")
-    return RedirectResponse(url, status_code=status.HTTP_302_FOUND)
+    return _redirect_to_oss(rel)
+
+
+@router.get("/oss/{rel:path}")
+async def oss_media_redirect_by_path(rel: str) -> RedirectResponse:
+    """Path form of oss-redirect; nginx falls back here for missing /media/…"""
+    return _redirect_to_oss(rel)
 
 @router.get("/manifest")
 async def media_manifest(

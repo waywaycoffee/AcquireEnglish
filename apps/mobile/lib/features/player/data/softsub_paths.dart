@@ -39,7 +39,7 @@ SoftsubPathKind classifySoftsubPath(String? path) {
   if (lower.contains('/api/imports/') && lower.contains('/srt/')) {
     return SoftsubPathKind.importsApi;
   }
-  if (value.startsWith('/media/')) {
+  if (value.startsWith('/media/') || value.startsWith('/api/content/media/')) {
     return SoftsubPathKind.mediaRelative;
   }
   if (value.startsWith('http://') || value.startsWith('https://')) {

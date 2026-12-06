@@ -86,7 +86,14 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         duration_sec = None
 
     item_id = str(row.get("id") or "").strip()
-    cover = str(row.get("cover_url") or row.get("cover_rel") or "").strip() or None
+    cover_url = str(row.get("cover_url") or "").strip()
+    cover_rel = str(row.get("cover_rel") or "").strip()
+    if cover_url:
+        cover = cover_url
+    elif cover_rel:
+        cover = oss_redirect_path(cover_rel)
+    else:
+        cover = None
 
     if source_type == "bilibili":
         bvid = str(row.get("external_id") or "").strip()

@@ -38,8 +38,9 @@ bool isDisplayableCover(String cover) {
   if (value.startsWith('http://') || value.startsWith('https://')) {
     return true;
   }
-  // Relative ECS drama-cover paths stored before absolute URL heal.
-  if (value.startsWith('/media/misc/drama-covers/')) {
+  // Relative ECS media / OSS-redirect paths (CoverImage absolutizes them).
+  if (value.startsWith('/media/') ||
+      value.startsWith('/api/content/media/')) {
     return true;
   }
   return File(value).existsSync();

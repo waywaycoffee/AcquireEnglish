@@ -121,8 +121,9 @@ class CoverImage extends StatelessWidget {
     if (trimmed.startsWith('http://')) {
       return 'https://${trimmed.substring('http://'.length)}';
     }
-    // Relative ECS media paths (drama covers) → absolute API host URL.
-    if (trimmed.startsWith('/media/')) {
+    // Relative ECS media / OSS-redirect paths → absolute API host URL.
+    if (trimmed.startsWith('/media/') ||
+        trimmed.startsWith('/api/content/media/')) {
       final String base = Endpoints.normalizeBaseUrl(Endpoints.baseUrl)
           .replaceAll(RegExp(r'/$'), '');
       return '$base$trimmed';

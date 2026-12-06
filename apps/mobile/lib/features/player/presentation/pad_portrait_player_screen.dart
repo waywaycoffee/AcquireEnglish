@@ -7308,13 +7308,21 @@ class PadPortraitPlayerScreenState
     return added;
   }
 
+  LearningActivityNotifier? _learningActivity;
+
   void _recordPlayDuration({required int durationMs}) {
     if (durationMs <= 0) {
       return;
     }
-    ref
-        .read(learningActivityProvider.notifier)
-        .recordPlayDuration(duration: Duration(milliseconds: durationMs));
+    // Progress ticks can land while the route is deactivating; `ref` is
+    // unusable then, so read the global notifier once and reuse it.
+    final LearningActivityNotifier? activity =
+        _learningActivity ??
+            (mounted
+                ? (_learningActivity =
+                    ref.read(learningActivityProvider.notifier))
+                : null);
+    activity?.recordPlayDuration(duration: Duration(milliseconds: durationMs));
   }
 
   void _recordCurrentSentenceStudy() {
