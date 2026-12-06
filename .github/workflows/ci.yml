@@ -25,7 +25,17 @@ jobs:
           cache: pip
           cache-dependency-path: services/api/requirements.txt
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q --ignore=tests/test_prod_e2e_suite.py
+      - run: |
+          set -o pipefail
+          python -m pytest -q --ignore=tests/test_prod_e2e_suite.py 2>&1 | tee pytest.log
+      # 失败时把用例名写成 annotation，公开仓库无需 admin 权限就能看到具体红项。
+      - name: Surface failing tests
+        if: failure()
+        run: |
+          grep -E "^(FAILED|ERROR) " pytest.log | while read -r line; do
+            echo "::error title=pytest::${line}"
+          done
+          tail -n 40 pytest.log
   web:
     runs-on: ubuntu-latest
     defaults:
