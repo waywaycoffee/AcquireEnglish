@@ -4,13 +4,14 @@ Updated: 2026-12-06 13:47
 
 ## Current process
 
-- **batch_h_02 已收官：全部 6 部完成验收**（032/033/034/035/036/037 中的 032–035，036、037 进行中）
+- **batch_h_02 进行中：5/6 完成**（032/033/034/035/036 已验收，037_穿越_回到的灯 进行中）
 - **WebNovelBench 打分闭环进度**：
   - 032：已出分（另一运行实例补打，见 scores/）——percentile 见其 score.json
   - 033：已出分（另一运行实例补打，judge=deepseek-chat）
   - 034：percentile=64.08，verdict=PASS（弱项：修辞、对白独特性，建议见 score.json）
   - 035：初版 percentile=0.35 → LOW → 已按 weak_dims 全书重写 → percentile=93.91，PASS_HIGH（重写 attempts=1，队列已 resolved）
-- 下一步：**036_穿越_错位那一年**（19–20 词/章，A2）→ **037_穿越_回到的灯**（39–40 词/章，B2）
+  - 036：percentile=91.20，verdict=PASS_HIGH
+- 下一步：**037_穿越_回到的灯**（39–40 词/章，B2，cap 40——注意 check_literary 按每行全部【统计，≥4 判高密，须保证每行 ≤3 个标注）
 - 本机模式：无本地 LLM，由 AI 按 `_llm_work/WRITING_GUIDE.md` v2 直接创作
 
 ## 本轮创作经验（给下一轮的自己/子代理）

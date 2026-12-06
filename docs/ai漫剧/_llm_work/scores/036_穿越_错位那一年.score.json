@@ -1,0 +1,135 @@
+{
+  "novel": "036_穿越_错位那一年",
+  "scored_at": "2026-12-06T15:20",
+  "judge": "hunyuan-agent",
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 3,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "穿越契机（暴雨夜便利店快门白光）干净利落，1998 早市的杆秤、豆浆香、破洞裤袜落地可信；信息密度偏大，末段三个悬念并抛略显赶。"
+    },
+    {
+      "chapter": 2,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "打工落地章扎实：称糖按克、支票进货、牛皮纸袋工钱都是年代正确的细节；老板娘'往碗里多舀一勺红烧肉'的默许写得好，中段教学式铺陈稍平。"
+    },
+    {
+      "chapter": 3,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "储藏室重逢相机与博物馆空底座双线合拢，'这灰像搁了十年'的物证悬念好；冲出照片的结尾钩子强，旧胶卷药膜发斑的细节支撑时间悖论。"
+    },
+    {
+      "chapter": 4,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "母女隔代相认的暗线处理克制：巨蟹座恋旧、腕上月牙疤、番茄双份，三个证据不用一句明说；追钱包一段节奏利落，'白生生的像一盆没写完的信'有分量。"
+    },
+    {
+      "chapter": 5,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 3
+      },
+      "notes": "警告信三稿撕掉的挫败感真实，'有些账别人替你算不清'让秦蔓自己走到真相门口，人物能动性强；海滩彩排收束温情不腻。"
+    },
+    {
+      "chapter": 6,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 3,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "证据链合拢章：旧报纸藏品、舅舅回信、铁路爷爷画圈，三路证据都长在人物身份上；'认准的事九头牛也拉不回'一句同时勾住两代人，布局能力好。"
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 4,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 4,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "站台送别与深夜归位两场收束戏是全书最佳：硬币年份揭晓、'有些账是你替我提前结清的'、手印落在归还存根上，情感与结构同时落锁；快门轻响如再见。"
+    },
+    {
+      "chapter": 8,
+      "scores": {
+        "rhetoric": 3,
+        "sensory": 3,
+        "character_balance": 4,
+        "dialogue_uniqueness": 3,
+        "character_consistency": 4,
+        "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      },
+      "notes": "闭环章呼应密度高：歪歪的围裙结、竖刀番茄、逆时针削皮逐一对上，舅舅修钟表的暗线补上了老魏式守夜人环；'它守约了'四字留言收得干净，中段铺陈略多。"
+    }
+  ],
+  "rewrite_advice": "整体已达优秀热门网文水准：单线反转完整、物件母题（相机/硬币/围裙结/补丁背带）跨章生长、年代细节准确。弱项在修辞新鲜度的稳定性与部分功能性过场段的密度。",
+  "dim_avg": {
+    "rhetoric": 3.12,
+    "sensory": 3.0,
+    "character_balance": 3.88,
+    "dialogue_uniqueness": 3.5,
+    "character_consistency": 4.0,
+    "atmosphere": 3.62,
+    "context": 4.0,
+    "scene_transition": 3.5
+  },
+  "normalized_score": 0.7502,
+  "percentile": 91.2,
+  "threshold": 35.0,
+  "verdict": "PASS_HIGH",
+  "weak_dims": []
+}
