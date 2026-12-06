@@ -1,0 +1,18 @@
+{
+  "stem": "064_重生_旧路选择",
+  "done": true,
+  "registered_at": "2026-12-07T00:52:23+08:00",
+  "owner": "auto-632c9300",
+  "chapters": {
+    "1": "7d539a134063ef604d641e2c4529181663f81d42",
+    "2": "530d3ffdfa7b9b851afd3afeb20d876f12894aa2",
+    "3": "f0063b301b875847179b779e681e30ee936e0ec7",
+    "4": "6964f4dfc01364c32d3ac453220f44ef1f85f5b4",
+    "5": "f48f8b1b680a8abfeeb1db228a88258b1290900b",
+    "6": "537cc79730cecac004f0724ced22391092015e90",
+    "7": "daebf897417f8bf60be990b266cd5f96a88424d9",
+    "8": "55cf6cba61dd8b384d96fb93a454571fca37e820"
+  },
+  "percentile": 99.75,
+  "verdict": "PASS_HIGH"
+}
