@@ -1,0 +1,40 @@
+# 爱快英语 · 视频每日更新（ECS，Asia/Shanghai）
+#
+# 安装：sudo cp deploy/cron/acquireenglish-video.cron /etc/cron.d/acquireenglish-video
+#       sudo chmod 644 /etc/cron.d/acquireenglish-video
+# 日志：/var/log/acquireenglish/video-*.log（需先 mkdir -p）
+#
+# 注意：
+# 1. 定时必须落在 ECS，不要放 Mac——本机休眠即断，之前 crontab 为空就是这个原因。
+# 2. 字幕补全依赖 GPU（RTX 5060 Ti），不在这台机器上跑，见文末。
+# 3. 发布是 systemctl restart，重载期间有短暂 5xx；改成热加载后可以去掉 restart。
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+APP=/srv/acquireenglish
+LOG=/var/log/acquireenglish
+
+# 02:00 生成当天入库计划（运营位为空时跳过；自动化脚本可改写此文件）
+0 2 * * * root cd $APP && test -s tools/video/data/daily_plan.json || echo '{"taxonomy_version":"v1","items":[]}' > tools/video/data/daily_plan.json
+
+# 02:10 入库判别：拉字幕 → 打标 → 出补丁 → 待审入队
+10 2 * * * root cd $APP && python3 tools/video/daily_video_ingest.py >> $LOG/video-ingest.log 2>&1
+
+# 03:00 重建清单 + 硬断言（失败则保留上一版，不发布）
+0 3 * * * root cd $APP && python3 tools/word_clips/build_classified_video_catalog.py >> $LOG/video-catalog.log 2>&1 && python3 tools/video/video_pipeline_status.py --strict >> $LOG/video-catalog.log 2>&1
+
+# 03:10 发布到 ECS 本地数据目录并重载（保留 3 版）
+10 3 * * * root cd $APP && cp -f services/api/data/video_classified_catalog.json services/api/data/video_classified_catalog.json.bak.$(date +\%Y\%m\%d\%H\%M) && systemctl restart acquireenglish-api && curl -fsS -o /dev/null http://127.0.0.1:8000/openapi.json >> $LOG/video-publish.log 2>&1
+
+# 07:00 供给看板：有效条数 / 水平覆盖 / 字幕缺口 / 容量
+0 7 * * * root cd $APP && python3 tools/video/video_pipeline_status.py >> $LOG/video-status.log 2>&1
+
+# 每月 1 日 04:00 容量治理（冷热分层、下架清单）
+0 4 1 * * root cd $APP && python3 tools/video/video_pipeline_status.py --json >> $LOG/video-capacity.log 2>&1
+
+# ---------------------------------------------------------------------------
+# GPU 工作站（RTX 5060 Ti，Windows，任务计划程序）——字幕补全不在 ECS：
+#   tools/subtitle/backfill_oss_missing_subs.py --limit 20
+#   tools/subtitle/push_srt_to_oss.py
+# 每天 01:00 跑，单次上限 20 条；连续 3 天积压 > 100 条时告警。
+# ---------------------------------------------------------------------------

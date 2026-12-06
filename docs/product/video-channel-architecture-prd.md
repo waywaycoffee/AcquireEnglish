@@ -1,7 +1,7 @@
 # 视频栏目架构与推荐策略 PRD（含小鹦看看对照）
 
 > 版本：V1.0（2026-12-05）
-> 状态：方案定稿，待开工
+> 状态：结构层已按 C 方案落地（2026-12-06，见附录 B）；每日更新见 automation workflow
 > 关联：`video-column-collections-plan.md`（三轴清单与解析）、`video-learning-path-prd.md`（播放器与闭环）、`competitor-feature-comparison.md`（竞品对照）
 > 约束：媒体只走 OSS / API，禁止打进 APK；密钥只放 ECS；UI dark-first
 
@@ -256,3 +256,36 @@
 ### A.7 名词统一
 
 代码里 `VideoColumnKind` 的 `interest` 与 `skill` 混用「栏目」一词，建议 UI 文案区分：`course` → 课程、`interest` → 频道（可订阅）、`skill` → 分类、`grade` → 年级。避免用户看到两个都叫「栏目」的入口。
+
+---
+
+## 附录 B · C 方案实施方案（2026-12-06 决议）
+
+### B.1 决议
+
+- 取消来源 Tab：视频页只保留一层货架，片源不再作为一级导航。
+- 死栏目按「UI 删、数据留」处理：5 个年级栏目从客户端定义删除，服务端 351 格矩阵仍保留为供给配额表。
+- 每日更新按四层做（感知 / 复习 / 真更 / 兜底），入库判别复用项目内的 video-transcribe、video-keyframes 等 skill。
+
+### B.2 代码改动
+
+| 文件 | 改动 |
+|------|------|
+| `video_channel_tabs.dart` | 只保留 `LibraryShelfTab` 枚举，删除 Tab 组件；片源切换改为二级页 |
+| `library_screen.dart` | 移除顶部来源 Tab 与「返回精选主页」；非首页时显示「返回视频」；删除随之失效的 `_selectShelf` / `_pushYoutubeBrowse` / `_pushDramaHub` |
+| `video_home_categories_view.dart` | 删除 6 个片源卡片入口，改为工具行（美剧片单 / 配音 / 磨耳朵 / 本地视频）；课程卡显示「第 n/N 集」；课程行加「考试专项」chip |
+| `video_home_taxonomy.dart` | 新增 `VideoColumnKind.course`；「每日精选」改名「今日」；「为你推荐」改名「推荐」并移到货架末位；删除听力 / 发音 / 双语 / 5 个年级；考试改为「考试专项」挂课程区 |
+
+### B.3 货架顺序（唯一一层）
+
+```
+今日 → 英语学习 → 追更新（Bob / Volka / TED）→ 口语实战 → 兴趣频道 → 推荐
+```
+
+今日位仍由 `dailyFeedProvider` 供给，但排序与去重规则由服务端控制：日切哈希 + 用户维度打散，7 天内不重复。
+
+### B.4 未做
+
+- 服务端 `video_taxonomy.json` 尚未同步删掉 grade / listening 等 legacy 栏目（客户端已不再渲染，属数据层清理）
+- `_FeedVideoListRow` / `_CourseVideoListRow` 两个未被引用的旧列表卡仍留在文件中，待清理
+- 今日位的「未看池 + 7 天不重复」目前只在服务端 feed 排序层生效，客户端没有二次去重

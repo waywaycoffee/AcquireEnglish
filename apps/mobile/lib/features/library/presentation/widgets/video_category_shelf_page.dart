@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../community/data/english_browse_actions.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
-import '../../../import_course/presentation/bilibili_collection_reservation.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../sync/data/acquire_api_client.dart';

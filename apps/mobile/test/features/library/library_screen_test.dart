@@ -143,12 +143,12 @@ void main() {
       expect(find.text('影视库'), findsWidgets);
       expect(find.text('还没有导入任何课程'), findsOneWidget);
       expect(find.text('先导入你自己的视频和字幕资源，再开始精听。'), findsOneWidget);
-      expect(find.text('油管'), findsOneWidget);
-      expect(find.text('美剧'), findsOneWidget);
+      expect(find.text('美剧片单'), findsOneWidget);
+      expect(find.text('磨耳朵'), findsOneWidget);
     },
   );
 
-  testWidgets('video shelf opens 油管 and 美剧 catalogs from the tabs', (
+  testWidgets('video home is a single shelf page without source tabs', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -161,31 +161,23 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // 来源 Tab 已取消，首页只保留工具入口。
     expect(
       find.byKey(const ValueKey<String>('video-channel-tab-bilibili')),
-      findsOneWidget,
+      findsNothing,
     );
-    expect(find.text('油管'), findsOneWidget);
-    expect(find.text('美剧'), findsOneWidget);
+    expect(find.text('今日'), findsOneWidget);
+    expect(find.text('英语学习'), findsOneWidget);
+    expect(find.text('美剧片单'), findsOneWidget);
 
-    await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-drama')),
-    );
-    await tester.pump();
+    await tester.tap(find.text('美剧片单'));
+    await tester.pumpAndSettle();
     expect(find.text('精选片单'), findsOneWidget);
     expect(find.text('老友记'), findsOneWidget);
-    expect(find.text('摩登家庭'), findsOneWidget);
 
-    await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-youtube')),
-    );
-    await tester.pump();
-    expect(find.textContaining('英语教育类片单'), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(const ValueKey<String>('video-channel-tab-bilibili')),
-    );
+    await tester.tap(find.text('返回视频'));
     await tester.pumpAndSettle();
+    expect(find.text('今日'), findsOneWidget);
   });
 
   testWidgets('library detail cover play entry opens player', (

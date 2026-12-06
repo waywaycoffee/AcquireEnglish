@@ -1,4 +1,3 @@
-import '../../onboarding/domain/onboarding_profile.dart';
 import '../presentation/library_mock_data.dart';
 
 /// Fixed number of pure-English Bilibili collections per video column.
@@ -8,10 +7,17 @@ const int kVideoColumnCollectionSlots = 5;
 const int kVideoCategoryMinScore = 8;
 
 enum VideoColumnKind {
+  /// 今日 / 推荐 这类运营位，内容为散片。
   curated,
+
+  /// 可订阅的兴趣频道。
   interest,
+
+  /// 能力/题材分类，只在二级筛选与课程区出现，不再当一级货架。
   skill,
-  grade,
+
+  /// 英语学习：唯一有顺序、有进度、有解锁的课程包行。
+  course,
 }
 
 /// One homepage / shelf column. Collections (5 BVs) are filled in a later pass.
@@ -135,8 +141,8 @@ bool _containsKeyword(String haystack, String key) {
 final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
   VideoHomeCategory(
     id: 'daily_pick',
-    title: '每日精选',
-    subtitle: '全英原声 · 按水平轮换',
+    title: '今日',
+    subtitle: '每天更新 · 按水平轮换 · 7 天内不重复',
     kind: VideoColumnKind.curated,
   ),
   VideoHomeCategory(
@@ -160,9 +166,15 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
     keywords: const <String>['volka', 'slow english podcast'],
   ),
   VideoHomeCategory(
+    id: 'course_pack',
+    title: '英语学习',
+    subtitle: '系统课程包 · 有集数与进度',
+    kind: VideoColumnKind.course,
+  ),
+  VideoHomeCategory(
     id: 'for_you',
-    title: '为你推荐',
-    subtitle: '按年级 + 兴趣固定专栏',
+    title: '推荐',
+    subtitle: '跨频道混排 · 每 7 天不重复',
     kind: VideoColumnKind.curated,
   ),
   VideoHomeCategory(
@@ -307,38 +319,12 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
       'speak english',
     ],
   ),
-  VideoHomeCategory(
-    id: 'listening',
-    title: '听力精听',
-    subtitle: '慢速 / 新闻 / 精听训练',
-    kind: VideoColumnKind.skill,
-    strongKeywords: const <String>['听力', '精听', '慢速英语'],
-    keywords: const <String>[
-      'listening practice',
-      'voa',
-      'bbc learning',
-      'slow english',
-      'news english',
-    ],
-  ),
-  VideoHomeCategory(
-    id: 'pronunciation',
-    title: '发音音标',
-    subtitle: 'IPA · 口型 · 连读弱读',
-    kind: VideoColumnKind.skill,
-    strongKeywords: const <String>['音标', '发音', '口型'],
-    keywords: const <String>[
-      'pronunciation',
-      'ipa',
-      'phonics',
-      'connected speech',
-      'weak forms',
-    ],
-  ),
+  // 能力/题材分类：不再作为一级货架，仅作二级筛选与课程区入口。
+  // 听力、发音、双语已转为内容标签（见 PRD §5 映射表）。
   VideoHomeCategory(
     id: 'exam',
-    title: '考试备考',
-    subtitle: '四六级 / 雅思 / 托福听力向',
+    title: '考试专项',
+    subtitle: '四六级 / 雅思 / 托福 · 挂英语学习',
     kind: VideoColumnKind.skill,
     strongKeywords: const <String>['雅思', '托福', '四六级', '考研英语', '考试'],
     keywords: const <String>[
@@ -350,62 +336,6 @@ final List<VideoHomeCategory> kVideoHomeCategories = <VideoHomeCategory>[
       'cet6',
       'gre verbal',
     ],
-  ),
-  VideoHomeCategory(
-    id: 'bilingual',
-    title: '双语精选',
-    subtitle: '英文字幕优先 · 可看中文注释',
-    kind: VideoColumnKind.skill,
-    strongKeywords: const <String>['双语', '中英字幕', 'bilingual'],
-    keywords: const <String>['dual subtitle', 'en zh subtitle'],
-    extraCourseMatch: (LibraryCourseData c) => c.episodes.any(
-      (LibraryEpisodeItem e) => e.hasEnglishSubtitles && e.hasChineseSubtitles,
-    ),
-  ),
-  VideoHomeCategory(
-    id: 'grade_primary',
-    title: '小学',
-    subtitle: '启蒙 · 简单词汇 · 动画向',
-    kind: VideoColumnKind.grade,
-    gradeId: 'primary',
-    strongKeywords: const <String>['小学', '少儿', '启蒙'],
-    keywords: const <String>['kids english', 'children english', 'cartoon english'],
-  ),
-  VideoHomeCategory(
-    id: 'grade_junior',
-    title: '初中',
-    subtitle: '校园话题 · 基础精听',
-    kind: VideoColumnKind.grade,
-    gradeId: 'junior',
-    strongKeywords: const <String>['初中'],
-    keywords: const <String>['junior high', 'middle school english'],
-  ),
-  VideoHomeCategory(
-    id: 'grade_senior',
-    title: '高中',
-    subtitle: '话题拓展 · 考试衔接',
-    kind: VideoColumnKind.grade,
-    gradeId: 'senior',
-    strongKeywords: const <String>['高中'],
-    keywords: const <String>['senior high', 'high school english'],
-  ),
-  VideoHomeCategory(
-    id: 'grade_college',
-    title: '大学',
-    subtitle: '学术科普 · 留学场景',
-    kind: VideoColumnKind.grade,
-    gradeId: 'college',
-    strongKeywords: const <String>['大学', '留学'],
-    keywords: const <String>['college english', 'university english', 'academic english'],
-  ),
-  VideoHomeCategory(
-    id: 'grade_adult',
-    title: '职场成人',
-    subtitle: '商务与生活进阶',
-    kind: VideoColumnKind.grade,
-    gradeId: 'adult',
-    strongKeywords: const <String>['成人英语', '职场成人'],
-    keywords: const <String>['adult english', 'professional english'],
   ),
 ];
 
@@ -468,17 +398,17 @@ VideoHomeCategory? bestInterestOrSkillCategoryForCourse(LibraryCourseData course
   return best;
 }
 
-/// Pencil video-home rails: core curated + user interest columns.
+/// 视频页单页货架顺序（C 方案，不再有来源 Tab）。
 ///
-/// Order: 每日精选 → Bob → Volka → TED/演讲 → 口语实战 → interests.
-/// When [interestIds] is empty, appends every interest column so the home
-/// still has browseable rows before preferences are set.
+/// 今日 → 英语学习 → 追更新（Bob / Volka / TED）→ 口语实战 → 兴趣 → 推荐。
+/// 兴趣未选时全部展示属于有意兜底，避免新用户首页为空。
 List<VideoHomeCategory> videoHomeFeaturedRails({
   List<String> interestIds = const <String>[],
 }) {
   final List<VideoHomeCategory> out = <VideoHomeCategory>[];
   for (final String id in const <String>[
     'daily_pick',
+    'course_pack',
     'bob',
     'volka',
     'ted',
@@ -504,6 +434,8 @@ List<VideoHomeCategory> videoHomeFeaturedRails({
       }
     }
   }
+  final VideoHomeCategory? recommend = videoCategoryById('for_you');
+  if (recommend != null) out.add(recommend);
   return out;
 }
 
@@ -513,9 +445,13 @@ List<VideoHomeCategory> videoHomeRailsFor({
   List<String> interestIds = const <String>[],
   String? ageBandId,
 }) {
+  // 学段/年龄不再作为栏目（5 个年级栏目已删）。ageBandId 留给调用方兼容，
+  // 真正用到学段的是阅读与题库模块，视频侧改由内容 level 过滤。
   final List<VideoHomeCategory> out = <VideoHomeCategory>[];
-  final VideoHomeCategory? daily = videoCategoryById('daily_pick');
-  if (daily != null) out.add(daily);
+  for (final String id in const <String>['daily_pick', 'course_pack']) {
+    final VideoHomeCategory? cat = videoCategoryById(id);
+    if (cat != null) out.add(cat);
+  }
   final List<VideoHomeCategory> interests =
       videoCategoriesOfKind(VideoColumnKind.interest);
   if (interestIds.isEmpty) {
@@ -530,11 +466,7 @@ List<VideoHomeCategory> videoHomeRailsFor({
     );
   }
   out.addAll(videoCategoriesOfKind(VideoColumnKind.skill));
-  final String matrixAge = matrixAgeIdForLearnerStage(ageBandId);
-  out.addAll(
-    videoCategoriesOfKind(VideoColumnKind.grade).where(
-      (VideoHomeCategory c) => c.gradeId == matrixAge,
-    ),
-  );
+  final VideoHomeCategory? recommend = videoCategoryById('for_you');
+  if (recommend != null) out.add(recommend);
   return out;
 }

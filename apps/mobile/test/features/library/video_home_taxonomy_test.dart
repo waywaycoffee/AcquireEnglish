@@ -165,12 +165,14 @@ void main() {
       rails.map((VideoHomeCategory c) => c.id).toList(),
       <String>[
         'daily_pick',
+        'course_pack',
         'bob',
         'volka',
         'ted',
         'oral',
         'interest_games',
         'interest_travel',
+        'for_you',
       ],
     );
   });
@@ -180,9 +182,10 @@ void main() {
         .map((VideoHomeCategory c) => c.id)
         .toList();
     expect(
-      ids.take(5),
-      <String>['daily_pick', 'bob', 'volka', 'ted', 'oral'],
+      ids.take(6),
+      <String>['daily_pick', 'course_pack', 'bob', 'volka', 'ted', 'oral'],
     );
+    expect(ids.last, 'for_you');
     expect(ids, contains('interest_travel'));
     expect(ids, contains('interest_daily'));
   });

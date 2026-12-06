@@ -1,0 +1,19 @@
+{
+  "_note": "每日入库计划。由运营/自动化每天写入 1-3 条；空 items 表示当天不入库。",
+  "taxonomy_version": "v1",
+  "items": [],
+  "_schema": {
+    "id": "唯一 id，例如 bbc-6min-2026-12-06",
+    "url": "YouTube / B站 链接，交给 video-transcribe 取字幕",
+    "title": "标题",
+    "author": "作者/频道",
+    "video_rel": "OSS 相对路径，例如 reading/bbc_6min/2026-12-06.mp4",
+    "license_status": "cleared | review（review 不入正式播放流）",
+    "series_id": "系列 id，可空；与 package_id 二选一",
+    "package_id": "课程包 id，可空",
+    "episode": "集号，可空",
+    "level_hint": "可选，人工预期级别；最终以判别结果为准",
+    "topic_hint": ["可选，题材提示：travel/film/gaming/campus/workplace/tech/news/daily_life"],
+    "needs_visual": "可选，true 时另走 video-keyframes；口播类不要开"
+  }
+}

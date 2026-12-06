@@ -252,19 +252,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     super.dispose();
   }
 
-  void _selectShelf(LibraryShelfTab tab) {
-    setState(() {
-      shelfTab = tab;
-      // B站 always shows the shared video channel page (not the legacy shelf).
-      if (tab == LibraryShelfTab.bilibili) {
-        showVideoHome = true;
-      }
-      editMode = false;
-      selectedCourseIds.clear();
-      showDetail = false;
-    });
-  }
-
   void _applyVideoHomeFromNavQuery() {
     final String? v =
         GoRouterState.of(context).uri.queryParameters['v'];
@@ -291,31 +278,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           builder: (_) => EnglishBrowseScreen(
             onSelectVideo: _selectRemoteVideo,
             isInTodayPlan: _isWatchUrlInTodayPlan,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _pushYoutubeBrowse() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => YoutubeBrowseScreen(
-            onSelectVideo: _selectRemoteVideo,
-            isInTodayPlan: _isWatchUrlInTodayPlan,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _pushDramaHub() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => DramaHubScreen(
-            onSelectCourse: widget.selectForStudy ? _selectCourse : null,
           ),
         ),
       ),
@@ -1747,37 +1709,22 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                VideoChannelTabs(
-                  selected: shelfTab,
-                  onSelected: (LibraryShelfTab tab) {
-                    if (tab == LibraryShelfTab.bilibili) {
-                      setState(() {
-                        shelfTab = tab;
-                        showVideoHome = true;
-                        showDetail = false;
-                        showImport = false;
-                      });
-                      return;
-                    }
-                    setState(() => showVideoHome = false);
-                    _selectShelf(tab);
-                  },
-                  showDubbing: !widget.selectForStudy,
-                  onOpenFiles: widget.selectForStudy
-                      ? null
-                      : () => context.push(LocalFilesHubScreen.route),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () => setState(() => showVideoHome = true),
-                      icon: const Icon(Icons.home_outlined, size: 18),
-                      label: const Text('返回精选主页'),
+                if (!showVideoHome)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () => setState(() {
+                          showVideoHome = true;
+                          showDetail = false;
+                          showImport = false;
+                        }),
+                        icon: const Icon(Icons.arrow_back, size: 18),
+                        label: const Text('返回视频'),
+                      ),
                     ),
                   ),
-                ),
                 Expanded(
                   child                      : shelfTab == LibraryShelfTab.drama
                       ? DramaHubScreen(

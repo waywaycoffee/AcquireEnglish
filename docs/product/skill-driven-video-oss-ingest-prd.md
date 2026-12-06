@@ -179,7 +179,16 @@ python3 tools/word_clips/build_classified_video_catalog.py
 字段（事实层）：`skill_tag`、`topic_tags`、`series_id`、`episode`、`package_id`、`level`、`subtitle_langs`、`license_status`、`video_rel`…  
 注解（非主键）：`derived_channels`、`catalog_ready`（mp4+cleared）、`en_status`/`zh_status`、`legacy_column_hint`（可空，仅历史 B 站导入）。
 
-## 9. 后续实现步骤（仍待开工）
+## 9. 后续实现步骤（结构层已开工，数据层待做）
+
+已落地：
+
+- 每日入库判别：`python3 tools/video/daily_video_ingest.py --self-check` / `--dry-run` / 正式跑
+- 计划文件：`tools/video/data/daily_plan.json`（空 items 表示当天不入库）
+- 定时：`deploy/cron/acquireenglish-video.cron`（ECS；字幕补全在 GPU 工作站跑）
+- 客户端结构：视频页单层货架（今日 / 英语学习 / 追更新 / 兴趣 / 推荐）
+
+仍待开工：
 
 1. 冻结 `generate_column_collections_plan.py` 新 `column_id`；计划 JSON 标 `deprecated_readonly`
 2. App `video_home_taxonomy.dart` 改为消费 `video_taxonomy.json` 派生配置（或 API 下发）

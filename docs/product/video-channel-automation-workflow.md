@@ -75,6 +75,23 @@ python3 tools/word_clips/upload_whitelist_oss.py \
 - 置信度 <0.7 的条目进人工审核队列（`tools/word_clips/data/review_queue.json`），审核通过才把 `license_status` 从 `review` 改 `cleared`。
 - `column_id` 一律不写；历史 B 站条目可保留可空字段 `legacy_column_hint`。
 
+### S3 落地命令（2026-12-06）
+
+```bash
+python3 tools/video/daily_video_ingest.py --self-check   # 规则自检，不联网
+python3 tools/video/daily_video_ingest.py --dry-run      # 只看计划
+python3 tools/video/daily_video_ingest.py                # 转写 → 判别 → 出补丁
+python3 tools/video/daily_video_ingest.py --merge-into services/api/data/video_classified_catalog.json
+```
+
+- 计划文件：`tools/video/data/daily_plan.json`，`items` 为空表示当天不入库。
+- 字幕走 `.agents/skills/video-transcribe`（平台轨 → 自动轨 → 本机 Whisper）；缺字幕不阻塞。
+- 判别只用字幕信号：语速、平均句长、短句占比、疑问句占比、讲解用语、题材词表。
+- 置信度 < 0.7 进 `tools/video/data/review_queue.json`，人工改 `license_status` 后重跑。
+- 画面类条目（声明 `needs_visual=true`）才走 `video-keyframes`；口播/访谈不抽帧。
+
+定时任务见 `deploy/cron/acquireenglish-video.cron`：02:10 判别、03:00 建单+断言、03:10 发布、07:00 看板。
+
 ### S4 补字幕（异步，无门禁）
 
 优先级：平台轨（CC/官方）→ 本机 5060 Ti WhisperX → ECS 译制补中文 → 抽检。
