@@ -82,6 +82,36 @@ PLAN: dict[str, dict] = {
             ("小鼠波波 英文", "daily_life"),
             ("Peppa Pig 英文 单集", "campus"),
             ("Bluey 英文 动画", "campus"),
+            ("Wheels on the Bus 英文儿歌 单曲", "daily_life"),
+            ("Baa Baa Black Sheep 英文儿歌", "daily_life"),
+            ("Hickory Dickory Dock 英文儿歌", "daily_life"),
+            ("Finger Family 英文儿歌", "daily_life"),
+            ("Five Little Monkeys 英文儿歌", "daily_life"),
+            ("This Is the Way 英文儿歌", "daily_life"),
+            ("Pat a Cake 英文儿歌", "daily_life"),
+            ("Open Shut Them 英文儿歌", "daily_life"),
+            ("Apples and Bananas 英文儿歌", "daily_life"),
+            ("One Little Finger 英文儿歌", "daily_life"),
+            ("The More We Get Together 英文儿歌", "daily_life"),
+            ("Are You Sleeping Brother John 英文", "daily_life"),
+            ("I'm a Little Teapot 英文儿歌", "daily_life"),
+            ("The Farmer in the Dell 英文", "daily_life"),
+            ("Skip to My Lou 英文儿歌", "daily_life"),
+            ("Three Little Kittens 英文儿歌", "daily_life"),
+            ("Six Little Ducks 英文儿歌", "daily_life"),
+            ("Hey Diddle Diddle 英文儿歌", "daily_life"),
+            ("Jack and Jill 英文儿歌", "daily_life"),
+            ("Little Bo Peep 英文儿歌", "daily_life"),
+            ("Polly Put the Kettle On 英文", "daily_life"),
+            ("Teddy Bear Teddy Bear 英文儿歌", "daily_life"),
+            ("Where Is Thumbkin 英文儿歌", "daily_life"),
+            ("Five Little Speckled Frogs 英文", "daily_life"),
+            ("Down by the Station 英文儿歌", "daily_life"),
+            ("Zoom Zoom Zoom We're Going to the Moon 英文", "daily_life"),
+            ("Baby Bumblebee 英文儿歌", "daily_life"),
+            ("Hush Little Baby 英文儿歌", "daily_life"),
+            ("Rock a Bye Baby 英文儿歌", "daily_life"),
+            ("Mulberry Bush 英文儿歌", "daily_life"),
         ],
         "dur": (60, 420),
         "accept": ["A0"],
@@ -157,6 +187,72 @@ def title_key(raw: str) -> str:
     title = clean_title(raw).lower()
     title = re.sub(r"[^a-z0-9]+", " ", title).strip()
     return re.sub(r"\s+", " ", title)
+
+# 儿歌「同一首歌」识别表：B 站同一个曲目会被不同 UP 主用中文/英文/带序号命名，
+# 仅靠字符串相似度去不干净，这里用曲名关键词归到同一个 canonical id。
+SONG_CANON: list[tuple[str, tuple[str, ...]]] = [
+    ("twinkle_star", ("twinkle", "小星星", "一闪一闪亮晶晶", "little star")),
+    ("head_shoulders", ("head shoulders", "headshoulders", "头肩")),
+    ("old_macdonald", ("old macdonald", "old mac", "老麦当")),
+    ("bingo", ("bingo", "b-i-n-g-o", "宾果", "宾格", "bingo dog")),
+    ("wheels_bus", ("wheels on the bus", "wheels on the", "车轮")),
+    ("five_ducks", ("five little ducks", "five little duck", "little ducks", "小鸭")),
+    ("abc_song", ("abc song", "abc songs", "alphabet song", "字母歌")),
+    ("color_song", ("color song", "colour song", "color songs", "colour songs", "颜色歌", "彩虹颜色")),
+    ("number_song", ("number song", "numbers song", "数字歌")),
+    ("rain_go_away", ("rain rain go away", "rain go away")),
+    ("if_you_happy", ("if you are happy", "if you're happy", "幸福拍手")),
+    ("mary_lamb", ("mary had a little lamb", "mary had")),
+    ("london_bridge", ("london bridge",)),
+    ("jingle_bells", ("jingle bells", "铃儿响叮当")),
+    ("row_boat", ("row row", "row your boat")),
+    ("itsy_spider", ("itsy bitsy", "incy wincy", "spider")),
+    ("humpty_dumpty", ("humpty dumpty",)),
+    ("ten_fingers", ("ten little fingers", "ten fingers")),
+    ("baby_shark", ("baby shark",)),
+    ("good_morning", ("good morning song", "good morning")),
+    ("teapot", ("little teapot", "teapot")),
+    ("pat_a_cake", ("pat a cake", "pat-a-cake")),
+    ("open_shut", ("open shut them", "open shut")),
+    ("apples_bananas", ("apples and bananas",)),
+    ("one_little_finger", ("one little finger",)),
+    ("together", ("more we get together",)),
+    ("brother_john", ("are you sleeping", "brother john", "两只老虎")),
+    ("farmer_dell", ("farmer in the dell",)),
+    ("skip_to_my_lou", ("skip to my lou",)),
+    ("three_kittens", ("three little kittens",)),
+    ("six_ducks", ("six little ducks",)),
+    ("diddle_diddle", ("hey diddle",)),
+    ("jack_jill", ("jack and jill",)),
+    ("bo_peep", ("little bo peep", "bo peep")),
+    ("polly_kettle", ("polly put the kettle",)),
+    ("teddy_bear", ("teddy bear",)),
+    ("thumbkin", ("where is thumbkin", "thumbkin")),
+    ("speckled_frogs", ("speckled frogs",)),
+    ("down_station", ("down by the station",)),
+    ("zoom_moon", ("zoom zoom",)),
+    ("bumblebee", ("bumblebee", "bumble bee")),
+    ("hush_baby", ("hush little baby",)),
+    ("rock_bye", ("rock a bye", "rock-a-bye")),
+    ("mulberry_bush", ("mulberry bush",)),
+    ("finger_family", ("finger family",)),
+    ("five_monkeys", ("five little monkeys", "little monkeys")),
+    ("this_is_the_way", ("this is the way",)),
+    ("baa_sheep", ("baa baa", "black sheep", "小黑羊")),
+    ("hickory", ("hickory dickory",)),
+    ("wheels_bus", ("bus song",)),
+]
+
+
+def canonical_song(title: str) -> str:
+    """标题 → 曲目 canonical id；识别不出来的返回归一标题本身。"""
+    low = title_key(title)
+    for canon_id, pats in SONG_CANON:
+        for pat in pats:
+            if pat in low:
+                return canon_id
+    return low
+
 
 def _load_env(path: Path) -> None:
     """把 services/api/.env 灌进进程环境（DEEPSEEK_* 等只在这里，settings 不暴露）。"""
@@ -574,24 +670,38 @@ async def process_candidate(
 
 # ---------------------------------------------------------------- 主流程
 
+def _key_tokens(key: str) -> set[str]:
+    return {t for t in key.split() if t not in ("the", "a", "an", "of", "for", "and", "with", "song")}
+
+
+def _same_song(a: str, b: str) -> bool:
+    """同一首歌被多个 UP 主上传时算一条（Twinkle Twinkle / Pinkfong Twinkle…）。"""
+    ta, tb = _key_tokens(a), _key_tokens(b)
+    if not ta or not tb:
+        return False
+    inter = len(ta & tb)
+    return inter / len(ta | tb) >= 0.6 or (inter >= 3 and inter / min(len(ta), len(tb)) >= 0.75)
+
+
 def dedupe_titles(rows: list[dict], apply: bool = True) -> list[dict]:
-    """同一条歌不同 UP 主上传的，目录里只留一条（同 level + 同标题归一）。"""
-    seen: dict[tuple[str, str], dict] = {}
+    """同 level 内按标题相似度去重：同一首歌只留首条。"""
+    kept: dict[str, list[str]] = {}
     drop: list[dict] = []
     for row in rows:
         if str(row.get("source") or "") != "ingest_bilibili_beginner":
             continue
-        key = (str(row.get("level") or ""), title_key(str(row.get("title") or "")))
-        kept = seen.get(key)
-        if kept is None:
-            seen[key] = row
+        level = str(row.get("level") or "")
+        key = canonical_song(str(row.get("title") or ""))
+        keys = kept.setdefault(level, [])
+        if any(_same_song(key, k) for k in keys):
+            drop.append(row)
             continue
-        drop.append(row)
+        keys.append(key)
     if apply and drop:
-        dropped_ids = {id(r) for r in drop}
-        rows = [r for r in rows if id(r) not in dropped_ids]
+        dropped = {id(r) for r in drop}
+        rows = [r for r in rows if id(r) not in dropped]
         save_catalog(rows)
-    print(f"同名重复 {len(drop)} 条{'已移除' if apply else '（未改动）'}", flush=True)
+    print(f"同曲重复 {len(drop)} 条{'已移除' if apply else '（未改动）'}", flush=True)
     return rows
 
 
@@ -738,7 +848,8 @@ async def amain(args: argparse.Namespace) -> int:
                     if REJECT_TITLE.search(title):
                         report.append({"bvid": bvid, "status": "reject", "reason": "title_filter", "title": title})
                         continue
-                    if title_key(title) in have_titles:
+                    ckey = canonical_song(title)
+                    if ckey in have_titles or any(_same_song(ckey, k) for k in have_titles):
                         report.append({"bvid": bvid, "status": "skip_dup", "reason": "same_title", "title": title})
                         continue
                     dur = float(hit.duration_sec or 0)
@@ -767,7 +878,7 @@ async def amain(args: argparse.Namespace) -> int:
                         row = result.pop("row")
                         row["title"] = clean_title(row.get("title") or "")
                         rows.append(row)
-                        have_titles.add(title_key(row["title"]))
+                        have_titles.add(canonical_song(row["title"]))
                         have_bvids.add(bvid.upper())
                         stored += 1
                         counts[level] = counts.get(level, 0) + 1

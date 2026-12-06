@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-06T17:05:11.861181+00:00",
+ "generated_at": "2026-12-06T17:30:29.068678+00:00",
  "taxonomy_version": "v4",
  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
  "oss_bucket": "acquireenglish",
@@ -14046,52 +14046,6 @@
    }
   },
   {
-   "id": "loose-bilibili-gaming-BV1Sx411C74o",
-   "title": "Minecraft双语教学1 | 活过第一晚！",
-   "author": "JackCraft",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "gaming"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [],
-   "en_status": "pending",
-   "zh_status": "pending",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": null,
-   "subtitle_zh_rel": null,
-   "cover_url": null,
-   "cover_rel": "covers/bilibili/BV1Sx411C74o.jpg",
-   "youtube_id": null,
-   "duration_sec": 968.0,
-   "size_bytes": null,
-   "source": "ingest_video",
-   "source_type": "bilibili",
-   "external_id": "BV1Sx411C74o",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1Sx411C74o",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_gaming",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "English spoken gaming expand 2026-05-06"
-  },
-  {
    "id": "loose-bilibili-gaming-BV12QKNeNEXb",
    "title": "Minecraft我的世界教育版：孩子在游戏中顺带学英语",
    "author": "Minecraft教育版",
@@ -22605,64 +22559,6 @@
    }
   },
   {
-   "id": "loose-bili-daily_life-BV1da411p71F",
-   "title": "【3D英文儿歌】Twinkle Twinkle Little Star《小星星》",
-   "author": "斑马儿歌",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1da411p71F/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1da411p71F/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/bd32fa0d53d043269b2f116b529567971ce530ee.jpg",
-   "cover_rel": "covers/bilibili/BV1da411p71F.jpg",
-   "youtube_id": null,
-   "duration_sec": 132,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1da411p71F",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1da411p71F",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.8,
-    "words_per_min": 28.2,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:06:05.996543+00:00"
-   }
-  },
-  {
    "id": "loose-bili-daily_life-BV1W7411G7Af",
    "title": "英文版《一闪一闪亮晶晶》搭配催眠动画 亲子睡前故事",
    "author": "小袋鼠英语启蒙ABC",
@@ -22721,296 +22617,6 @@
    }
   },
   {
-   "id": "loose-bili-daily_life-BV1gE41157jV",
-   "title": "Twinkle, Twinkle, Little Star - The Rainbow Collections",
-   "author": "索尼音乐中国",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1gE41157jV/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1gE41157jV/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/ce928c4860dafe2037c17fd78abbb9e4f1b4b613.jpg",
-   "cover_rel": "covers/bilibili/BV1gE41157jV.jpg",
-   "youtube_id": null,
-   "duration_sec": 201,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1gE41157jV",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1gE41157jV",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.0,
-    "words_per_min": 39.3,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:11:46.076381+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV11CPueuEm8",
-   "title": "《Twinkle Little Star》一闪一闪亮晶晶英文歌曲背景视频",
-   "author": "阿宝创作",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV11CPueuEm8/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV11CPueuEm8/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/ef53990f9dd5c21231db578524bda275640d1d65.jpg",
-   "cover_rel": "covers/bilibili/BV11CPueuEm8.jpg",
-   "youtube_id": null,
-   "duration_sec": 81,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV11CPueuEm8",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV11CPueuEm8",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.9,
-    "words_per_min": 61.3,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:12:57.883145+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1iAu7z2Eaa",
-   "title": "10.Twinkle Twinkle Little Star --Super Simple Songs",
-   "author": "无风中",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1iAu7z2Eaa/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1iAu7z2Eaa/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/13549ab83d4b3e3eee3a528041483f7e6009d0b2.jpg",
-   "cover_rel": "covers/bilibili/BV1iAu7z2Eaa.jpg",
-   "youtube_id": null,
-   "duration_sec": 154,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1iAu7z2Eaa",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1iAu7z2Eaa",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.8,
-    "words_per_min": 29.8,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:13:14.642684+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1npsQ61E8W",
-   "title": "Twinkle Twinkle Little Star 一闪一闪亮晶晶 儿童版 视频 英文歌 LED大屏背景视频素材 幼儿园英文儿歌舞台演出 高清无水印背景素材",
-   "author": "糖果英语角",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1npsQ61E8W/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1npsQ61E8W/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/5e9a5480f55b1a5f1fb8f57ef434fc49a57a85b4.jpg",
-   "cover_rel": "covers/bilibili/BV1npsQ61E8W.jpg",
-   "youtube_id": null,
-   "duration_sec": 133,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1npsQ61E8W",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1npsQ61E8W",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.1,
-    "words_per_min": 60.9,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:13:41.614858+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1Ms421M7AC",
-   "title": "Pinkfong Twinkle Twinkle Little Star",
-   "author": "AgentKang",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1Ms421M7AC/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1Ms421M7AC/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/b0d289a2b0bcaa3ee9ea89274440bd4880b197b5.jpg",
-   "cover_rel": "covers/bilibili/BV1Ms421M7AC.jpg",
-   "youtube_id": null,
-   "duration_sec": 110,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1Ms421M7AC",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1Ms421M7AC",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.8,
-    "words_per_min": 50.2,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:13:56.351219+00:00"
-   }
-  },
-  {
    "id": "loose-bili-daily_life-BV1QV411j7Gv",
    "title": "超级有旋律的英语儿歌 小鸭动作儿歌 All the little ducks",
    "author": "Pat字幕组",
@@ -23066,122 +22672,6 @@
     "measured_level": "C2",
     "target_level": "A0",
     "measured_at": "2026-12-06T16:17:37.361622+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1Ss411j7Fo",
-   "title": "好玩的英语儿歌-Five Little Ducks",
-   "author": "Pat字幕组",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1Ss411j7Fo/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1Ss411j7Fo/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/c36a8a4faefdc83a97506a97d643fc23ff716110.jpg",
-   "cover_rel": "covers/bilibili/BV1Ss411j7Fo.jpg",
-   "youtube_id": null,
-   "duration_sec": 170,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1Ss411j7Fo",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1Ss411j7Fo",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.0,
-    "words_per_min": 77.9,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:18:05.974357+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1KcBoBYEgm",
-   "title": "Five Little Ducks-The Countdown Kids",
-   "author": "环球音乐中国",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1KcBoBYEgm/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1KcBoBYEgm/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/44b8651ffb018d0622224160d58837b47ed6acc7.jpg",
-   "cover_rel": "covers/bilibili/BV1KcBoBYEgm.jpg",
-   "youtube_id": null,
-   "duration_sec": 134,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1KcBoBYEgm",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1KcBoBYEgm",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.4,
-    "words_per_min": 88.1,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:18:33.692134+00:00"
    }
   },
   {
@@ -23301,296 +22791,6 @@
    }
   },
   {
-   "id": "loose-bili-daily_life-BV1poWu6bEMh",
-   "title": "SSS英文早教儿歌 05 Head Shoulders Knees And Toes",
-   "author": "SwinSpace",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1poWu6bEMh/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1poWu6bEMh/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/f68beaedd4379b01f4f4fac2a6f4501972917ecf.jpg",
-   "cover_rel": "covers/bilibili/BV1poWu6bEMh.jpg",
-   "youtube_id": null,
-   "duration_sec": 108,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1poWu6bEMh",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1poWu6bEMh",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.6,
-    "words_per_min": 74.6,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:27:54.400661+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1G48y6tEUn",
-   "title": "11月 0103 04 Head Shoulders Knees And Toes(Animals Speeding Up)动物们加速啦",
-   "author": "丫蛋麻麻育儿百宝箱",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1G48y6tEUn/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1G48y6tEUn/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/d8ab8f60239ccf8d1c753264e56f519ae65e2347.jpg",
-   "cover_rel": "covers/bilibili/BV1G48y6tEUn.jpg",
-   "youtube_id": null,
-   "duration_sec": 114,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1G48y6tEUn",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1G48y6tEUn",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.8,
-    "words_per_min": 97.6,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:28:25.508996+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1VU1yz7E7N",
-   "title": "🧍《HeadShouldersKneesToes》头肩膝盖脚趾歌运动歌｜宝宝听两遍就会",
-   "author": "星澄儿歌绘本",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1VU1yz7E7N/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1VU1yz7E7N/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/cf378325b52914ca420db9cfcf598b27c4c8c66e.jpg",
-   "cover_rel": "covers/bilibili/BV1VU1yz7E7N.jpg",
-   "youtube_id": null,
-   "duration_sec": 121,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1VU1yz7E7N",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1VU1yz7E7N",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.8,
-    "words_per_min": 79.9,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:29:50.758865+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1yB1zzUE1S",
-   "title": "Head Shoulders Knees And Toes   Noodle & Pals   Super simple songs",
-   "author": "早学笔记",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1yB1zzUE1S/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1yB1zzUE1S/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/769e8849a78e428277b3f596d9facf095519a7f7.jpg",
-   "cover_rel": "covers/bilibili/BV1yB1zzUE1S.jpg",
-   "youtube_id": null,
-   "duration_sec": 106,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1yB1zzUE1S",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1yB1zzUE1S",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.5,
-    "words_per_min": 76.6,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:30:22.823775+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV16NkrzuEuW",
-   "title": "013. 013_. Head Shoulders Knees And Toes",
-   "author": "好奇宝贝ABC",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV16NkrzuEuW/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV16NkrzuEuW/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/55d4eab3503880c21e80ea1f1684205fd94ceac9.jpg",
-   "cover_rel": "covers/bilibili/BV16NkrzuEuW.jpg",
-   "youtube_id": null,
-   "duration_sec": 98,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV16NkrzuEuW",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV16NkrzuEuW",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 2.5,
-    "words_per_min": 85.1,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:30:51.904281+00:00"
-   }
-  },
-  {
    "id": "loose-bili-daily_life-BV1ByW96LEAe",
    "title": "SSS英文早教儿歌 36 Old MacDonald",
    "author": "SwinSpace",
@@ -23646,296 +22846,6 @@
     "measured_level": "C2",
     "target_level": "A0",
     "measured_at": "2026-12-06T16:32:06.424538+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1gLySzHE2G",
-   "title": "15  【SSS儿歌】Old MacDonald Had a Farm｜老麦克唐纳有个农场",
-   "author": "feng瘋",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1gLySzHE2G/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1gLySzHE2G/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/6de76bac151ca1ed08f2249df56d56db389bcd4c.jpg",
-   "cover_rel": "covers/bilibili/BV1gLySzHE2G.jpg",
-   "youtube_id": null,
-   "duration_sec": 210,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1gLySzHE2G",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1gLySzHE2G",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.8,
-    "words_per_min": 94.2,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:32:38.143320+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1nu411s7ct",
-   "title": "开口跪｜超可爱儿歌《Old MacDonald Had a Farm》老麦当劳的农场里到底有多少动物！",
-   "author": "音乐兄弟MTL",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1nu411s7ct/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1nu411s7ct/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/b37899062a8412896001251e34d35d707dda2097.jpg",
-   "cover_rel": "covers/bilibili/BV1nu411s7ct.jpg",
-   "youtube_id": null,
-   "duration_sec": 206,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1nu411s7ct",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1nu411s7ct",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.5,
-    "words_per_min": 93.4,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:33:38.771440+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1Cw1XzDEKT",
-   "title": "Old Macdonald",
-   "author": "英语启蒙2026",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1Cw1XzDEKT/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1Cw1XzDEKT/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/fdf25822d39d711a975aeeff5a52cfb084dd4378.jpg",
-   "cover_rel": "covers/bilibili/BV1Cw1XzDEKT.jpg",
-   "youtube_id": null,
-   "duration_sec": 209,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1Cw1XzDEKT",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1Cw1XzDEKT",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.8,
-    "words_per_min": 99.3,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:34:22.794151+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1aqgV6DEK5",
-   "title": "Old MacDonald | Kid Song",
-   "author": "康康粑粑资源",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1aqgV6DEK5/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1aqgV6DEK5/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/82a5d856f9070271fbbcd4281ce291d57b0e742c.jpg",
-   "cover_rel": "covers/bilibili/BV1aqgV6DEK5.jpg",
-   "youtube_id": null,
-   "duration_sec": 210,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1aqgV6DEK5",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1aqgV6DEK5",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.8,
-    "words_per_min": 96.7,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:35:07.196251+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1xck1ztEJJ",
-   "title": "Old MacDonald Had A Farm + More  Classic Nursery Rhymes",
-   "author": "EverOne__",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1xck1ztEJJ/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1xck1ztEJJ/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/a582a6d871b1954706c7f677df8ec371ed14518a.jpg",
-   "cover_rel": "covers/bilibili/BV1xck1ztEJJ.jpg",
-   "youtube_id": null,
-   "duration_sec": 323,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1xck1ztEJJ",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1xck1ztEJJ",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.0,
-    "words_per_min": 59.7,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T16:36:07.744021+00:00"
    }
   },
   {
@@ -23997,9 +22907,9 @@
    }
   },
   {
-   "id": "loose-bili-daily_life-BV1kz4y1r7rU",
-   "title": "『和Peppa一起学唱英文儿歌』Wheels on the Bus",
-   "author": "MissArch",
+   "id": "loose-bili-daily_life-BV1V14y1E7ze",
+   "title": "ABC Song-播放量20亿次+;欧美幼儿英语启蒙的第一神曲!",
+   "author": "五月山666",
    "skill_tag": "oral_scene",
    "topic_tags": [
     "daily_life"
@@ -24023,18 +22933,18 @@
    "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1kz4y1r7rU/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1kz4y1r7rU/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/edafe5762185bc3557f6e0df23d23eaa506edb9e.jpg",
-   "cover_rel": "covers/bilibili/BV1kz4y1r7rU.jpg",
+   "subtitle_en_rel": "subtitles/bilibili/BV1V14y1E7ze/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1V14y1E7ze/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/e20e328eaa7062a783305498e0500398dbbd9afd.jpg",
+   "cover_rel": "covers/bilibili/BV1V14y1E7ze.jpg",
    "youtube_id": null,
-   "duration_sec": 123,
+   "duration_sec": 154,
    "size_bytes": null,
    "source": "ingest_bilibili_beginner",
    "source_type": "bilibili",
-   "external_id": "BV1kz4y1r7rU",
+   "external_id": "BV1V14y1E7ze",
    "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1kz4y1r7rU",
+   "watch_url": "https://www.bilibili.com/video/BV1V14y1E7ze",
    "in_reco50_catalog": false,
    "catalog_ready": true,
    "demo_only": false,
@@ -24047,17 +22957,17 @@
    "difficulty": {
     "source": "asr_top3000_coverage",
     "coverage": 0.0,
-    "avg_words_per_cue": 3.3,
-    "words_per_min": 98.2,
+    "avg_words_per_cue": 3.1,
+    "words_per_min": 53.6,
     "measured_level": "C2",
     "target_level": "A0",
-    "measured_at": "2026-12-06T16:36:52.756360+00:00"
+    "measured_at": "2026-12-06T17:14:28.576020+00:00"
    }
   },
   {
-   "id": "loose-bili-daily_life-BV13tyZzLEp9",
-   "title": "SSS经典儿歌:Old McDonald had a farm",
-   "author": "bili_16332245440",
+   "id": "loose-bili-daily_life-BV1Xb411w7gM",
+   "title": "『育儿/早教/英语/儿歌』经典英文早教儿歌-If You're Happy and You Know It",
+   "author": "惊叹号的英语世界",
    "skill_tag": "oral_scene",
    "topic_tags": [
     "daily_life"
@@ -24081,18 +22991,18 @@
    "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV13tyZzLEp9/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV13tyZzLEp9/zh.srt",
-   "cover_url": "http://i0.hdslb.com/bfs/archive/bae696888ee69d65b2f83bf57cd35fffb991654e.jpg",
-   "cover_rel": "covers/bilibili/BV13tyZzLEp9.jpg",
+   "subtitle_en_rel": "subtitles/bilibili/BV1Xb411w7gM/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1Xb411w7gM/zh.srt",
+   "cover_url": "http://i2.hdslb.com/bfs/archive/f3a2e1357b367822d86631ba3b3b41565e9e793a.jpg",
+   "cover_rel": "covers/bilibili/BV1Xb411w7gM.jpg",
    "youtube_id": null,
-   "duration_sec": 203,
+   "duration_sec": 132,
    "size_bytes": null,
    "source": "ingest_bilibili_beginner",
    "source_type": "bilibili",
-   "external_id": "BV13tyZzLEp9",
+   "external_id": "BV1Xb411w7gM",
    "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV13tyZzLEp9",
+   "watch_url": "https://www.bilibili.com/video/BV1Xb411w7gM",
    "in_reco50_catalog": false,
    "catalog_ready": true,
    "demo_only": false,
@@ -24105,17 +23015,17 @@
    "difficulty": {
     "source": "asr_top3000_coverage",
     "coverage": 0.0,
-    "avg_words_per_cue": 4.0,
-    "words_per_min": 99.9,
+    "avg_words_per_cue": 4.2,
+    "words_per_min": 24.7,
     "measured_level": "C2",
     "target_level": "A0",
-    "measured_at": "2026-12-06T17:02:42.648781+00:00"
+    "measured_at": "2026-12-06T17:18:50.493223+00:00"
    }
   },
   {
-   "id": "loose-bili-daily_life-BV1HJ411q75Q",
-   "title": "《Wheels on the bus》这首家喻户晓的英文儿歌,6岁的孩子表演的如何?",
-   "author": "EPLUS北外壹佳英语",
+   "id": "loose-bili-daily_life-BV1M3sh6YEdG",
+   "title": "SSS儿歌|BINGO 经典英文拼读儿歌",
+   "author": "feng瘋",
    "skill_tag": "oral_scene",
    "topic_tags": [
     "daily_life"
@@ -24139,134 +23049,18 @@
    "zh_status": "ready",
    "license_status": "cleared",
    "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1HJ411q75Q/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1HJ411q75Q/zh.srt",
-   "cover_url": "http://i1.hdslb.com/bfs/archive/a8b8b02884891d0ad0a55bce80c2ef4e5ccc733a.jpg",
-   "cover_rel": "covers/bilibili/BV1HJ411q75Q.jpg",
+   "subtitle_en_rel": "subtitles/bilibili/BV1M3sh6YEdG/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1M3sh6YEdG/zh.srt",
+   "cover_url": "http://i0.hdslb.com/bfs/archive/18dc8abfffac2c0d83f128146923e198e7189627.jpg",
+   "cover_rel": "covers/bilibili/BV1M3sh6YEdG.jpg",
    "youtube_id": null,
-   "duration_sec": 148,
+   "duration_sec": 167,
    "size_bytes": null,
    "source": "ingest_bilibili_beginner",
    "source_type": "bilibili",
-   "external_id": "BV1HJ411q75Q",
+   "external_id": "BV1M3sh6YEdG",
    "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1HJ411q75Q",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.5,
-    "words_per_min": 70.0,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T17:04:08.263511+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV18k77zbEsz",
-   "title": "SSS英文儿歌10《The Wheels on the Bus》",
-   "author": "AI云养娃",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV18k77zbEsz/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV18k77zbEsz/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/2dba7a2a3d9042fb3ae195094547569a6d6effa5.jpg",
-   "cover_rel": "covers/bilibili/BV18k77zbEsz.jpg",
-   "youtube_id": null,
-   "duration_sec": 120,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV18k77zbEsz",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV18k77zbEsz",
-   "in_reco50_catalog": false,
-   "catalog_ready": true,
-   "demo_only": false,
-   "legacy_column_hint": "interest_daily_life",
-   "derived_channels": [
-    "interest",
-    "recommend"
-   ],
-   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
-   "difficulty": {
-    "source": "asr_top3000_coverage",
-    "coverage": 0.0,
-    "avg_words_per_cue": 3.9,
-    "words_per_min": 95.9,
-    "measured_level": "C2",
-    "target_level": "A0",
-    "measured_at": "2026-12-06T17:04:23.800607+00:00"
-   }
-  },
-  {
-   "id": "loose-bili-daily_life-BV1BM4m1z7ig",
-   "title": "英文儿歌学英语《wheels on the bus》,看看北美的学生和校车",
-   "author": "爱烤鸭雅思口语客制化",
-   "skill_tag": "oral_scene",
-   "topic_tags": [
-    "daily_life"
-   ],
-   "series_id": null,
-   "episode": null,
-   "package_id": null,
-   "level": "A0",
-   "ages": [
-    "junior",
-    "senior",
-    "college",
-    "adult"
-   ],
-   "content_language": "en",
-   "subtitle_langs": [
-    "en",
-    "zh"
-   ],
-   "en_status": "ready",
-   "zh_status": "ready",
-   "license_status": "cleared",
-   "video_rel": null,
-   "subtitle_en_rel": "subtitles/bilibili/BV1BM4m1z7ig/en.srt",
-   "subtitle_zh_rel": "subtitles/bilibili/BV1BM4m1z7ig/zh.srt",
-   "cover_url": "http://i2.hdslb.com/bfs/archive/fddc3a008d3082ed5f8e57bf1789661a42a979ee.jpg",
-   "cover_rel": "covers/bilibili/BV1BM4m1z7ig.jpg",
-   "youtube_id": null,
-   "duration_sec": 212,
-   "size_bytes": null,
-   "source": "ingest_bilibili_beginner",
-   "source_type": "bilibili",
-   "external_id": "BV1BM4m1z7ig",
-   "playback_kind": "resolve",
-   "watch_url": "https://www.bilibili.com/video/BV1BM4m1z7ig",
+   "watch_url": "https://www.bilibili.com/video/BV1M3sh6YEdG",
    "in_reco50_catalog": false,
    "catalog_ready": true,
    "demo_only": false,
@@ -24280,10 +23074,300 @@
     "source": "asr_top3000_coverage",
     "coverage": 0.0,
     "avg_words_per_cue": 4.3,
-    "words_per_min": 78.9,
+    "words_per_min": 73.5,
     "measured_level": "C2",
     "target_level": "A0",
-    "measured_at": "2026-12-06T17:05:11.852885+00:00"
+    "measured_at": "2026-12-06T17:19:34.962909+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1qH9kB2EcY",
+   "title": "BingGo宾果英文儿歌完整版",
+   "author": "英语启蒙UXA",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1qH9kB2EcY/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1qH9kB2EcY/zh.srt",
+   "cover_url": "http://i2.hdslb.com/bfs/archive/4e964df4e95bf73585713da7a3efa6e6d1ebee94.jpg",
+   "cover_rel": "covers/bilibili/BV1qH9kB2EcY.jpg",
+   "youtube_id": null,
+   "duration_sec": 139,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1qH9kB2EcY",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1qH9kB2EcY",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 4.2,
+    "words_per_min": 78.2,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T17:20:16.975616+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1uhrrBBEdE",
+   "title": "B-I-N-G-O-The Countdown Kids",
+   "author": "环球音乐中国",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1uhrrBBEdE/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1uhrrBBEdE/zh.srt",
+   "cover_url": "http://i0.hdslb.com/bfs/archive/b3aea0ca979ecba5e8eb1f05558897c9650c0352.jpg",
+   "cover_rel": "covers/bilibili/BV1uhrrBBEdE.jpg",
+   "youtube_id": null,
+   "duration_sec": 124,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1uhrrBBEdE",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1uhrrBBEdE",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 4.4,
+    "words_per_min": 30.3,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T17:20:28.072924+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV13T4y1E7fq",
+   "title": "K2 第47週-英文:Song 'Rain,Rain,Go Away'",
+   "author": "KYKWOKSL_2020",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV13T4y1E7fq/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV13T4y1E7fq/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/0a2272ee4f50649170c574bfe6295967f1ba665d.jpg",
+   "cover_rel": "covers/bilibili/BV13T4y1E7fq.jpg",
+   "youtube_id": null,
+   "duration_sec": 64,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV13T4y1E7fq",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV13T4y1E7fq",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.4,
+    "words_per_min": 69.1,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T17:21:49.839912+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1Lr4y1q7dd",
+   "title": "【英语启蒙儿歌】color songs 与颜色有关的英语儿歌",
+   "author": "71591",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1Lr4y1q7dd/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1Lr4y1q7dd/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/8c253207ac19e02a54aeef4fc6c4b966c3e3d991.jpg",
+   "cover_rel": "covers/bilibili/BV1Lr4y1q7dd.jpg",
+   "youtube_id": null,
+   "duration_sec": 284,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1Lr4y1q7dd",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1Lr4y1q7dd",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 1.7,
+    "words_per_min": 39.5,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T17:24:04.878895+00:00"
+   }
+  },
+  {
+   "id": "loose-bili-daily_life-BV1BS4y177rH",
+   "title": "【Numbers Song】数字歌1-10【The Singing Walrus】中英字幕",
+   "author": "设计者の搬运工",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": null,
+   "subtitle_en_rel": "subtitles/bilibili/BV1BS4y177rH/en.srt",
+   "subtitle_zh_rel": "subtitles/bilibili/BV1BS4y177rH/zh.srt",
+   "cover_url": "http://i1.hdslb.com/bfs/archive/1c1ebf1d3a7a5cf76ed5bb3fb45dfa96b55a5c50.jpg",
+   "cover_rel": "covers/bilibili/BV1BS4y177rH.jpg",
+   "youtube_id": null,
+   "duration_sec": 162,
+   "size_bytes": null,
+   "source": "ingest_bilibili_beginner",
+   "source_type": "bilibili",
+   "external_id": "BV1BS4y177rH",
+   "playback_kind": "resolve",
+   "watch_url": "https://www.bilibili.com/video/BV1BS4y177rH",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "按等级实测入库（ASR 字幕），纯英口播；一处一片",
+   "difficulty": {
+    "source": "asr_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 2.1,
+    "words_per_min": 64.1,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T17:26:11.114552+00:00"
    }
   }
  ],
