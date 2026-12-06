@@ -1,11 +1,10 @@
 {
   "novel": "051_商战_码头之前",
-  "scored_at": "2026-12-06T19:00",
+  "scored_at": "2026-12-06T19:05",
   "judge": "deepseek-chat",
   "judge_url": "https://api.deepseek.com",
   "incomplete_chapters": [
-    4,
-    7
+    6
   ],
   "per_chapter": [
     {
@@ -15,9 +14,9 @@
         "sensory": 4,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
-        "character_consistency": 5,
+        "character_consistency": 4,
         "atmosphere": 4,
-        "context": 5,
+        "context": 4,
         "scene_transition": 4
       }
     },
@@ -48,7 +47,7 @@
       }
     },
     {
-      "chapter": 5,
+      "chapter": 4,
       "scores": {
         "rhetoric": 4,
         "sensory": 4,
@@ -61,14 +60,27 @@
       }
     },
     {
-      "chapter": 6,
+      "chapter": 5,
       "scores": {
         "rhetoric": 4,
-        "sensory": 4,
+        "sensory": 3,
         "character_balance": 4,
         "dialogue_uniqueness": 4,
-        "character_consistency": 5,
+        "character_consistency": 4,
         "atmosphere": 4,
+        "context": 4,
+        "scene_transition": 4
+      }
+    },
+    {
+      "chapter": 7,
+      "scores": {
+        "rhetoric": 5,
+        "sensory": 4,
+        "character_balance": 4,
+        "dialogue_uniqueness": 5,
+        "character_consistency": 5,
+        "atmosphere": 5,
         "context": 4,
         "scene_transition": 4
       }
@@ -76,14 +88,14 @@
     {
       "chapter": 8,
       "scores": {
-        "rhetoric": 4,
-        "sensory": 4,
+        "rhetoric": 5,
+        "sensory": 5,
         "character_balance": 4,
-        "dialogue_uniqueness": 4,
+        "dialogue_uniqueness": 5,
         "character_consistency": 5,
-        "atmosphere": 4,
-        "context": 4,
-        "scene_transition": 4
+        "atmosphere": 5,
+        "context": 5,
+        "scene_transition": 5
       }
     }
   ],
