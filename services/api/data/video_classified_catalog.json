@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-06T21:03:12.517644+00:00",
+ "generated_at": "2026-12-06T22:13:42.343872+00:00",
  "taxonomy_version": "v4",
  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
  "oss_bucket": "acquireenglish",
@@ -22400,6 +22400,301 @@
     "measured_level": "C2",
     "target_level": "A0",
     "measured_at": "2026-12-06T20:30:00.793241+00:00"
+   }
+  },
+  {
+   "id": "loose-oss-songs-16LdAdVN0q0",
+   "title": "We Are Elves | @NoodleAndPals make toys in Santa's workshop! | Christmas Song | Super Simple Songs",
+   "author": "Super Simple Songs",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": "videos/youtube_songs/16LdAdVN0q0.mp4",
+   "subtitle_en_rel": "subtitles/youtube_songs/16LdAdVN0q0/en.srt",
+   "subtitle_zh_rel": "subtitles/youtube_songs/16LdAdVN0q0/zh.srt",
+   "cover_url": null,
+   "cover_rel": "covers/youtube_songs/16LdAdVN0q0.jpg",
+   "youtube_id": "16LdAdVN0q0",
+   "duration_sec": 135.0,
+   "size_bytes": 7947716,
+   "source": "ingest_local_media",
+   "source_type": "oss",
+   "external_id": null,
+   "playback_kind": "oss",
+   "watch_url": "https://www.youtube.com/watch?v=16LdAdVN0q0",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "自托管素材（YouTube 官方儿歌频道，英文字幕来自官方/自动字幕），机翻中字；一处一片",
+   "difficulty": {
+    "source": "official_caption_top3000_coverage",
+    "coverage": 0.061,
+    "avg_words_per_cue": 3.1,
+    "words_per_min": 62.2,
+    "type_count": 42,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T22:12:40.653343+00:00"
+   }
+  },
+  {
+   "id": "loose-oss-songs-PIWYVP6hBEM",
+   "title": "Scrubbity Rubbity Doo 🧼 | Wash Your Hands & Face | Fun Kids Hygiene Song | Super Simple Songs",
+   "author": "Super Simple Songs",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": "videos/youtube_songs/PIWYVP6hBEM.mp4",
+   "subtitle_en_rel": "subtitles/youtube_songs/PIWYVP6hBEM/en.srt",
+   "subtitle_zh_rel": "subtitles/youtube_songs/PIWYVP6hBEM/zh.srt",
+   "cover_url": null,
+   "cover_rel": "covers/youtube_songs/PIWYVP6hBEM.jpg",
+   "youtube_id": "PIWYVP6hBEM",
+   "duration_sec": 128.0,
+   "size_bytes": 6420816,
+   "source": "ingest_local_media",
+   "source_type": "oss",
+   "external_id": null,
+   "playback_kind": "oss",
+   "watch_url": "https://www.youtube.com/watch?v=PIWYVP6hBEM",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "自托管素材（YouTube 官方儿歌频道，英文字幕来自官方/自动字幕），机翻中字；一处一片",
+   "difficulty": {
+    "source": "official_caption_top3000_coverage",
+    "coverage": 0.071,
+    "avg_words_per_cue": 1.6,
+    "words_per_min": 61.2,
+    "type_count": 34,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T22:12:51.609676+00:00"
+   }
+  },
+  {
+   "id": "loose-oss-songs-Ne-ZcF58px4",
+   "title": "Halloween Night | 🍕 Dress Up As Food You Like for Halloween Night! | Super Simple Songs",
+   "author": "Super Simple Songs",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": "videos/youtube_songs/Ne-ZcF58px4.mp4",
+   "subtitle_en_rel": "subtitles/youtube_songs/Ne-ZcF58px4/en.srt",
+   "subtitle_zh_rel": "subtitles/youtube_songs/Ne-ZcF58px4/zh.srt",
+   "cover_url": null,
+   "cover_rel": "covers/youtube_songs/Ne-ZcF58px4.jpg",
+   "youtube_id": "Ne-ZcF58px4",
+   "duration_sec": 164.0,
+   "size_bytes": 11693343,
+   "source": "ingest_local_media",
+   "source_type": "oss",
+   "external_id": null,
+   "playback_kind": "oss",
+   "watch_url": "https://www.youtube.com/watch?v=Ne-ZcF58px4",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "自托管素材（YouTube 官方儿歌频道，英文字幕来自官方/自动字幕），机翻中字；一处一片",
+   "difficulty": {
+    "source": "official_caption_top3000_coverage",
+    "coverage": 0.026,
+    "avg_words_per_cue": 3.6,
+    "words_per_min": 86.8,
+    "type_count": 34,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T22:13:10.493573+00:00"
+   }
+  },
+  {
+   "id": "loose-oss-songs-uBweptmCYZg",
+   "title": "Our Listening Ears 👂 | Animal Sounds & Guessing Game for Kids! | Super Simple Songs",
+   "author": "Super Simple Songs",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": "videos/youtube_songs/uBweptmCYZg.mp4",
+   "subtitle_en_rel": "subtitles/youtube_songs/uBweptmCYZg/en.srt",
+   "subtitle_zh_rel": "subtitles/youtube_songs/uBweptmCYZg/zh.srt",
+   "cover_url": null,
+   "cover_rel": "covers/youtube_songs/uBweptmCYZg.jpg",
+   "youtube_id": "uBweptmCYZg",
+   "duration_sec": 139.0,
+   "size_bytes": 8056635,
+   "source": "ingest_local_media",
+   "source_type": "oss",
+   "external_id": null,
+   "playback_kind": "oss",
+   "watch_url": "https://www.youtube.com/watch?v=uBweptmCYZg",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "自托管素材（YouTube 官方儿歌频道，英文字幕来自官方/自动字幕），机翻中字；一处一片",
+   "difficulty": {
+    "source": "official_caption_top3000_coverage",
+    "coverage": 0.042,
+    "avg_words_per_cue": 3.3,
+    "words_per_min": 62.7,
+    "type_count": 36,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T22:13:24.122496+00:00"
+   }
+  },
+  {
+   "id": "loose-oss-songs-iHP8FGwzjJg",
+   "title": "🎉 Everybody Celebrate 🎉 | Best Celebration Song for Kids | 20 Years of Super Simple Songs!",
+   "author": "Super Simple Songs",
+   "skill_tag": "oral_scene",
+   "topic_tags": [
+    "daily_life"
+   ],
+   "series_id": null,
+   "episode": null,
+   "package_id": null,
+   "level": "A0",
+   "ages": [
+    "junior",
+    "senior",
+    "college",
+    "adult"
+   ],
+   "content_language": "en",
+   "subtitle_langs": [
+    "en",
+    "zh"
+   ],
+   "en_status": "ready",
+   "zh_status": "ready",
+   "license_status": "cleared",
+   "video_rel": "videos/youtube_songs/iHP8FGwzjJg.mp4",
+   "subtitle_en_rel": "subtitles/youtube_songs/iHP8FGwzjJg/en.srt",
+   "subtitle_zh_rel": "subtitles/youtube_songs/iHP8FGwzjJg/zh.srt",
+   "cover_url": null,
+   "cover_rel": "covers/youtube_songs/iHP8FGwzjJg.jpg",
+   "youtube_id": "iHP8FGwzjJg",
+   "duration_sec": 153.0,
+   "size_bytes": 11750996,
+   "source": "ingest_local_media",
+   "source_type": "oss",
+   "external_id": null,
+   "playback_kind": "oss",
+   "watch_url": "https://www.youtube.com/watch?v=iHP8FGwzjJg",
+   "in_reco50_catalog": false,
+   "catalog_ready": true,
+   "demo_only": false,
+   "legacy_column_hint": "interest_daily_life",
+   "derived_channels": [
+    "interest",
+    "recommend"
+   ],
+   "notes": "自托管素材（YouTube 官方儿歌频道，英文字幕来自官方/自动字幕），机翻中字；一处一片",
+   "difficulty": {
+    "source": "official_caption_top3000_coverage",
+    "coverage": 0.0,
+    "avg_words_per_cue": 1.9,
+    "words_per_min": 53.7,
+    "type_count": 46,
+    "measured_level": "C2",
+    "target_level": "A0",
+    "measured_at": "2026-12-06T22:13:42.316815+00:00"
    }
   }
  ],

@@ -23,6 +23,7 @@ _OSS_REDIRECT_PREFIXES = (
     "exam/",
     "subtitles/",
     "covers/",
+    "videos/",
 )
 
 _OSS_REDIRECT_SUFFIXES = (

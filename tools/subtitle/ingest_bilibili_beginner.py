@@ -404,16 +404,16 @@ def a0_ok(m: dict, clip_dur: float | None) -> bool:
     top-3000，覆盖率天然偏低，会被误判成 C1/C2。零基础真正该卡的是：
     - 单句 ≤5 词、语速 ≤100 词/分（听得懂的前提）
     - 去重词型 ≤60 个（零基础一次能扛的新词量）
-    - 新词密度 ≤12 个词型/分钟（2–5 分钟切片约合 60 个；8–10 分钟动画按同密度折算）
+    - 去重词型上限 max(60, 12 个/分钟)：2–5 分钟切片仍是 60 个，更长内容按同密度折算
     - 60–600 秒（2 分钟切片到 10 分钟启蒙动画单集）
     """
     dur = clip_dur or m.get("duration_sec") or 0
     minutes = max(dur, 60) / 60
-    type_per_min = (m.get("type_count") or 999) / minutes
+    type_cap = max(60.0, 12.0 * minutes)
     return (
         m.get("avg_words_per_cue", 99) <= 5
         and (m.get("words_per_min") or 0) <= 100
-        and type_per_min <= 12
+        and (m.get("type_count") or 999) <= type_cap
         and 60 <= dur <= 600
     )
 
