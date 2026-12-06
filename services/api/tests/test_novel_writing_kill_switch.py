@@ -1,8 +1,8 @@
-"""Server-side novel/story writing is disabled by default.
+"""Server-side novel/story writing is permanently retired.
 
 Novels are authored locally (WorkBuddy / Hunyuan direct writing) and shipped as
 static manuscripts; the ECS API must never call DeepSeek to write fiction.
-Set AE_ENABLE_NOVEL_WRITING=1 only as an explicit rollback.
+Flashcard stories are a separate product path and are not gated by this switch.
 """
 
 from __future__ import annotations
@@ -19,19 +19,14 @@ from app.services import flashcard_story, novel_writing
 USER = SimpleNamespace(id=1)
 
 
-@pytest.fixture(autouse=True)
-def _writing_off(monkeypatch):
-    monkeypatch.delenv(novel_writing.ENV_NAME, raising=False)
-
-
-def test_switch_is_off_by_default():
+def test_switch_is_permanently_off():
     assert novel_writing.novel_writing_enabled() is False
     assert novel_writing.novel_writing_disabled() is True
 
 
-def test_switch_can_be_explicitly_reenabled(monkeypatch):
-    monkeypatch.setenv(novel_writing.ENV_NAME, "1")
-    assert novel_writing.novel_writing_enabled() is True
+def test_switch_cannot_be_reenabled_via_env(monkeypatch):
+    monkeypatch.setenv("AE_ENABLE_NOVEL_WRITING", "1")
+    assert novel_writing.novel_writing_enabled() is False
 
 
 def test_kick_generate_never_starts_worker(monkeypatch):
@@ -101,15 +96,21 @@ def test_story_from_words_blocked(monkeypatch):
     assert exc.value.status_code == 503
 
 
-def test_flashcard_story_blocked(monkeypatch):
-    def _no_llm():
-        raise AssertionError("resolve_deepseek must not be called when disabled")
+def test_flashcard_story_ignores_novel_kill_switch(monkeypatch):
+    """Flashcard stories must still reach DeepSeek when novel writing is off."""
+    assert novel_writing.novel_writing_enabled() is False
+    called: list[str] = []
 
-    monkeypatch.setattr(flashcard_story, "resolve_deepseek", _no_llm)
+    def _llm():
+        called.append("resolve")
+        return {"key": "", "base": "https://example.invalid", "model": "x"}
+
+    monkeypatch.setattr(flashcard_story, "resolve_deepseek", _llm)
     words = [
         {"lemma": "apple", "pos": "n", "gloss": "苹果"},
         {"lemma": "bread", "pos": "n", "gloss": "面包"},
         {"lemma": "river", "pos": "n", "gloss": "河"},
     ]
-    with pytest.raises(RuntimeError, match="NOVEL_WRITING_DISABLED"):
+    with pytest.raises(RuntimeError, match="LLM_NOT_CONFIGURED"):
         asyncio.run(flashcard_story.generate_story(words))
+    assert called == ["resolve"]

@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import SessionLocal, get_db
@@ -30,6 +30,9 @@ router = APIRouter(prefix="/flashcards", tags=["flashcards"])
 
 _TZ = timezone(timedelta(hours=8))
 _ALLOWED_MODULES = {"vocab", "video", "reading", "grammar"}
+# PRD rate limit: max successful story creates per user per day_key.
+_DAILY_SUCCESS_CAP = 6
+_DAILY_CAP_DETAIL = "今日闪卡已达上限（每天最多 6 张），明天再来"
 
 
 def _today() -> str:
@@ -119,7 +122,41 @@ def _quota_out(row: UserFlashcardQuota, today: str) -> dict:
         "pass_expires": row.pass_expires.isoformat() if row.pass_expires else "",
         "price_per_card": 0.5,
         "price_monthly": 9,
+        "daily_limit": _DAILY_SUCCESS_CAP,
     }
+
+
+async def _daily_created_count(
+    db: AsyncSession, user_id: int, day_key: str
+) -> int:
+    value = await db.scalar(
+        select(func.count())
+        .select_from(WordFlashcard)
+        .where(WordFlashcard.user_id == user_id, WordFlashcard.day_key == day_key)
+    )
+    return int(value or 0)
+
+
+async def _refund_quota_once(session: AsyncSession, card: WordFlashcard) -> bool:
+    """Refund the create charge once when illustration fails (PRD cost guardrail).
+
+    Returns True if a refund was applied this call.
+    """
+    charge = (getattr(card, "quota_charge", None) or "").strip().lower()
+    if charge in ("", "refunded"):
+        return False
+    if charge not in ("free", "monthly"):
+        return False
+    quota_row = await session.get(UserFlashcardQuota, card.user_id)
+    if quota_row is None:
+        card.quota_charge = "refunded"
+        return False
+    if charge == "monthly":
+        quota_row.month_used = max(0, int(quota_row.month_used or 0) - 1)
+    else:
+        quota_row.free_used = max(0, int(quota_row.free_used or 0) - 1)
+    card.quota_charge = "refunded"
+    return True
 
 
 async def _run_illustration(card_id: str) -> None:
@@ -140,7 +177,10 @@ async def _run_illustration(card_id: str) -> None:
         except Exception as exc:  # noqa: BLE001 — never break the request
             logger.warning("flashcard %s illustration failed: %s", card_id, exc)
             card.status = "FAILED"
+            refunded = await _refund_quota_once(session, card)
             await session.commit()
+            if refunded:
+                logger.info("flashcard %s illustration failed; quota refunded", card_id)
             return
         card.image_key = relative[:255]
         card.status = "ILLUSTRATED"
@@ -278,13 +318,15 @@ async def create_card(
     ).scalars().all()
     if len(rows) != len(ids):
         raise HTTPException(409, "部分词已用于其他闪卡或已被移除，请刷新重选")
+    if await _daily_created_count(db, user.id, day_key) >= _DAILY_SUCCESS_CAP:
+        raise HTTPException(429, _DAILY_CAP_DETAIL)
     quota_row = await _quota(db, user.id)
     info = _quota_out(quota_row, day_key)
     if info["plan"] == "monthly":
         if info["month_left"] <= 0:
             raise HTTPException(402, "本月闪卡额度已用完")
     elif info["free_left"] <= 0:
-        raise HTTPException(402, "免费闪卡次数已用完")
+        raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.5 或包月 ¥9/30 张")
     ordered = sorted(
         rows, key=lambda r: r.created_at or datetime.now(timezone.utc)
     )
@@ -306,6 +348,7 @@ async def create_card(
         raise HTTPException(502, f"故事生成失败：{exc}") from exc
     except RuntimeError as exc:
         raise HTTPException(503, "故事生成服务暂未开通") from exc
+    charge = "monthly" if info["plan"] == "monthly" else "free"
     card = WordFlashcard(
         id=secrets.token_hex(16),
         user_id=user.id,
@@ -316,9 +359,10 @@ async def create_card(
         story_plan=story["plan"],
         status="READY",
         rarity=rarity,
+        quota_charge=charge,
     )
     db.add(card)
-    if info["plan"] == "monthly":
+    if charge == "monthly":
         quota_row.month_used = info["month_used"] + 1
         quota_row.period_key = _month_key(day_key)
     else:

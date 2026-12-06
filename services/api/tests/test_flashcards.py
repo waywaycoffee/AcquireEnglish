@@ -154,6 +154,44 @@ def test_free_quota_blocks_fourth_card(client):
     assert "免费" in resp.json()["detail"]
 
 
+def test_create_card_not_503_from_novel_kill_switch(client):
+    """Novel writing kill-switch alone must not turn flashcard create into 503."""
+    from app.services import novel_writing
+
+    assert novel_writing.novel_writing_enabled() is False
+    ids = _collect(client, ["novelgate_a", "novelgate_b", "novelgate_c"])
+    resp = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert resp.status_code == 201, resp.text
+    assert resp.json()["card"]["status"] == "READY"
+
+
+def test_daily_success_cap_blocks_seventh_card(client, monkeypatch):
+    """每天成功成卡上限 6；第 7 张返回 429。"""
+    from app.routers import flashcards as router_mod
+
+    # Bypass free quota (3) so daily cap is the binding limit.
+    original_quota = router_mod._quota
+
+    async def generous_quota(db, user_id):
+        row = await original_quota(db, user_id)
+        if row.free_limit < 20:
+            row.free_limit = 20
+            await db.commit()
+            await db.refresh(row)
+        return row
+
+    monkeypatch.setattr(router_mod, "_quota", generous_quota)
+
+    for round_ in range(6):
+        ids = _collect(client, [f"day{round_}a", f"day{round_}b", f"day{round_}c"])
+        resp = client.post("/api/flashcards", json={"pool_ids": ids})
+        assert resp.status_code == 201, resp.text
+    ids = _collect(client, ["day6a", "day6b", "day6c"])
+    resp = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert resp.status_code == 429, resp.text
+    assert "6" in resp.json()["detail"]
+
+
 # ---- illustration pipeline (Ark stubbed, local media cache) ----
 
 def test_illustration_stores_image_and_flips_status(client, tmp_path, monkeypatch):
@@ -245,9 +283,48 @@ def test_illustration_failure_marks_failed(client, monkeypatch):
     monkeypatch.setattr(art_svc, "generate_png", boom)
 
     ids = _collect(client, ["viola", "cello", "oboe"])
-    card_id = client.post("/api/flashcards", json={"pool_ids": ids}).json()["card"]["id"]
+    created = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert created.status_code == 201, created.text
+    assert created.json()["quota"]["free_used"] == 1
+    card_id = created.json()["card"]["id"]
     asyncio.run(router_mod._run_illustration(card_id))
 
     body = client.get(f"/api/flashcards/{card_id}").json()["card"]
     assert body["status"] == "FAILED"
     assert body["image_url"] == ""
+    # PRD: illustration failure refunds the create charge once.
+    assert client.get("/api/flashcards/quota").json()["free_used"] == 0
+
+    # Idempotent: re-running FAILED path must not drive free_used negative.
+    asyncio.run(router_mod._run_illustration(card_id))
+    assert client.get("/api/flashcards/quota").json()["free_used"] == 0
+    assert client.get(f"/api/flashcards/{card_id}").json()["card"]["status"] == "FAILED"
+
+
+def test_illustration_failure_refund_is_idempotent(client, monkeypatch):
+    import asyncio
+
+    from app.routers import flashcards as router_mod
+    from app.services import flashcard_illustration as art_svc
+
+    async def boom(prompt: str) -> bytes:
+        raise art_svc.IllustrationError("boom")
+
+    monkeypatch.setattr(art_svc, "generate_png", boom)
+
+    ids = _collect(client, ["flute", "harp", "drum"])
+    card_id = client.post("/api/flashcards", json={"pool_ids": ids}).json()["card"]["id"]
+    assert client.get("/api/flashcards/quota").json()["free_used"] == 1
+
+    asyncio.run(router_mod._run_illustration(card_id))
+    assert client.get("/api/flashcards/quota").json()["free_used"] == 0
+
+    # Second failure after refunded must not refund again (still 0, not wrapping).
+    asyncio.run(router_mod._run_illustration(card_id))
+    assert client.get("/api/flashcards/quota").json()["free_used"] == 0
+
+    # A later successful create still charges from the refunded balance.
+    ids2 = _collect(client, ["piano", "organ", "lute"])
+    again = client.post("/api/flashcards", json={"pool_ids": ids2})
+    assert again.status_code == 201, again.text
+    assert again.json()["quota"]["free_used"] == 1

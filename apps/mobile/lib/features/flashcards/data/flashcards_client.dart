@@ -164,6 +164,16 @@ class FlashcardsClient {
   }
 }
 
+/// HTTP status from a Dio failure, or 0.
+int flashcardErrorStatus(Object error) {
+  if (error is DioException) {
+    return error.response?.statusCode ?? 0;
+  }
+  return 0;
+}
+
+bool isFlashcardQuotaExhausted(Object error) => flashcardErrorStatus(error) == 402;
+
 /// 把 Dio 异常翻成人话，供 UI 直接展示。
 String flashcardErrorMessage(Object error) {
   if (error is DioException) {
@@ -174,7 +184,8 @@ String flashcardErrorMessage(Object error) {
       detail = '${data['detail'] ?? ''}'.trim();
     }
     if (detail.isNotEmpty) return detail;
-    if (status == 402) return '闪卡额度已用完';
+    if (status == 402) return '免费闪卡次数已用完';
+    if (status == 429) return '今日闪卡已达上限，明天再来';
     if (status == 409) return '选中的词有一部分已经成卡，请刷新重选';
     if (status == 404) return '闪卡不存在或已删除';
     if (status == 502 || status == 503) return '故事生成服务正忙，稍后再试（不计次）';

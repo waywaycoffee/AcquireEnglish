@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/app_router.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../vocab/presentation/vocab_theme.dart';
 import '../data/flashcards_client.dart';
@@ -142,10 +143,65 @@ class _PickTabState extends ConsumerState<_PickTab> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _creating = false);
+      if (isFlashcardQuotaExhausted(error)) {
+        unawaited(_showQuotaExhaustedSheet(context));
+        return;
+      }
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(flashcardErrorMessage(error))));
     }
+  }
+
+  Future<void> _showQuotaExhaustedSheet(BuildContext context) async {
+    if (!context.mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppDesignTokens.appWhite,
+      builder: (BuildContext sheetContext) {
+        final TextStyle? titleStyle = Theme.of(sheetContext)
+            .textTheme
+            .titleLarge
+            ?.copyWith(color: AppDesignTokens.textPrimary);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text('闪卡额度已用完', style: titleStyle),
+                const SizedBox(height: 8),
+                Text(
+                  '免费体验 3 张已用完。继续抽卡：¥0.5/张 · 包月 ¥9/30 张。',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    height: 1.45,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppDesignTokens.brandGreen,
+                    foregroundColor: AppDesignTokens.onAccent,
+                  ),
+                  onPressed: () {
+                    Navigator.pop(sheetContext);
+                    context.push(SGRoute.membership.route);
+                  },
+                  child: const Text('去会员中心看看'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(sheetContext),
+                  child: const Text('稍后再说'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override

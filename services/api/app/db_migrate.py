@@ -31,6 +31,7 @@ async def ensure_schema_columns(conn: AsyncConnection) -> None:
     await _ensure_published_netdisk_series_table(conn)
     await _ensure_curriculum_vocab_tables(conn)
     await _ensure_word_flashcard_rarity_column(conn)
+    await _ensure_word_flashcard_quota_charge_column(conn)
 
 
 async def ensure_user_auth_columns(conn: AsyncConnection) -> None:
@@ -664,5 +665,17 @@ async def _ensure_word_flashcard_rarity_column(conn: AsyncConnection) -> None:
     await conn.execute(
         text(
             "ALTER TABLE word_flashcards ADD COLUMN rarity VARCHAR(8) DEFAULT 'N'"
+        )
+    )
+
+
+async def _ensure_word_flashcard_quota_charge_column(conn: AsyncConnection) -> None:
+    existing = await _existing_columns(conn, "word_flashcards")
+    if existing is None or "quota_charge" in existing:
+        return
+    await conn.execute(
+        text(
+            "ALTER TABLE word_flashcards ADD COLUMN quota_charge "
+            "VARCHAR(16) DEFAULT 'free'"
         )
     )
