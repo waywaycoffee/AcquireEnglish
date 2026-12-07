@@ -461,3 +461,24 @@ def test_subscription_is_exclusive(client):
     assert second.status_code == 402
     assert "订阅" in second.json()["detail"]
     assert client.get("/api/flashcards/quota").json()["pack_left"] == 3
+
+
+def test_badge_parse_tolerates_missing_y_key():
+    from app.services.flashcard_badges import _parse
+
+    raw = '[{"n":1,"x":0.38,0.51},{"n":2,"x":0.61,"y":0.92}]'
+    got = _parse(raw)
+    assert got == [
+        {"n": 1.0, "x": 0.38, "y": 0.51},
+        {"n": 2.0, "x": 0.61, "y": 0.92},
+    ]
+
+
+def test_badge_paint_skips_single_word():
+    import asyncio
+
+    from app.services.flashcard_badges import label_image
+
+    png = b"\x89PNG\r\n\x1a\nfake"
+    out = asyncio.run(label_image(png, [{"lemma": "pot", "gloss": "锅"}]))
+    assert out == png

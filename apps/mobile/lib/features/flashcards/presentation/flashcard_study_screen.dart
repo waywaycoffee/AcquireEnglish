@@ -384,7 +384,7 @@ class _CardFront extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
             child: Text(
-              '看场景，先回忆这 ${card.words.length} 个词的意思；翻到背面去讲这个故事。',
+              '看场景：图上的数字就是下方词条的编号，先对着物件回忆这 ${card.words.length} 个词；翻到背面去讲这个故事。',
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.5,

@@ -18,6 +18,7 @@ import httpx
 
 from app.config import settings
 from app.services import content_media, oss_storage
+from app.services.flashcard_badges import label_image
 
 logger = logging.getLogger(__name__)
 
@@ -37,8 +38,8 @@ _STYLE_BLOCK = (
 )
 
 _NO_TEXT_BLOCK = (
-    "画面里**不要出现任何文字**：不要字母、单词、数字、标点、招牌文字、书名、"
-    "标签、水印、签名、对话框文字。**不要画空白方块、留白卡片、白纸贴片之类的叠加层**，"
+    "画面里**不要出现任何文字**：不要字母、单词、标点、招牌文字、书名、"
+    "标签、水印、签名、对话框文字、数字。**不要画空白方块、留白卡片、白纸贴片之类的叠加层**，"
     "画面就是一整张完整插画，四边不留硬边白块。"
     "**不要画手机屏幕、平板、显示器、软件界面、弹窗、对话框、书籍内页**这类天然带字的物件；"
     "如果某个词本身是软件、程序、应用或抽象概念，就把它画成一个不带字的实体（本子、盒子、"
@@ -257,6 +258,8 @@ async def illustrate(words: list[dict], plan: dict, user_id: int, card_id: str) 
     for attempt in (1, 2):
         try:
             data = await generate_png(prompt)
+            # 编号由后处理叠加（出图模型画不准数字），失败时退回原图。
+            data = await label_image(data, words)
             return store_png(user_id, card_id, data)
         except (IllustrationError, httpx.HTTPError, OSError) as exc:
             last = exc
