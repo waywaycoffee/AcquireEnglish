@@ -1,0 +1,73 @@
+schema_version: 1
+project_id: "tata-runner"
+source: "game-ui-design-workflow / templates/contracts/style-contract.yaml（字段沿用，值按爱快英语糖果森林重填）"
+status: approved
+scope: "word-gate.html 跑酷版 + game-hub 卡片"
+
+platform:
+  target: mobile
+  orientation: portrait
+  aspect_ratio: "9:16"
+  reference_size: [430, 932]
+  safe_area:
+    top: 56
+    right: 16
+    bottom: 96
+    left: 16
+
+visual:
+  theme: "糖果森林·黄昏夜跑"
+  keywords: [糖果森林, 萌宠, 圆拱门, 速度感, 暖光地平线]
+  mood: "轻快、紧张但不吓人"
+  complexity: medium
+  materials: [木质拱门, 半透明薄荷光, 柔和草地, 糖果糖霜]
+  lighting:
+    direction: top-center
+    softness: hard-horizon
+
+colors:
+  sky_top: "#16303c"
+  sky_horizon: "#3a5f52"
+  horizon_glow: "#ffc98a"
+  ground: "#17352a"
+  road: "#41544d"
+  road_line: "rgba(255,255,255,0.12)"
+  gate_frame: "#7ef0c0"
+  gate_fill: "#0c2a20"
+  gate_label: "#eafff1"
+  state_correct: "#7cf5a8"
+  state_wrong: "#ff8f8f"
+  reward_candy: "#ffd166"
+  danger_heart: "#ff7b8a"
+  text_primary: "#f2fbf6"
+  text_muted: "rgba(200,255,225,0.55)"
+
+typography:
+  language: zh-CN
+  question: {size: 40, weight: 900}     # 题干最大，按宽度自适应收缩到 22
+  gate_label: {size: 22, weight: 800}   # 随门缩放，下限 9
+  hud_number: {size: 19, weight: 800}
+  caption: {size: 13, weight: 600}
+
+geometry:
+  lane_count: 4
+  lane_center_near: [62, 156, 270, 364]
+  gate_w: 96
+  gate_h: 186
+  gate_corner: [34, 34, 8, 8]           # 上圆角大、下圆角小，形成拱门
+  stroke: {gate: 3, thin: 1.2}
+  hero_size: 76
+  hero_y: 790
+
+motion:
+  run_speed_z: 0.62 -> 1.25             # z 每秒，随层数递增
+  lane_switch: "指数平滑 9/s，不可瞬移"
+  judge_window: "z 穿过 0.10 判定"
+  min_read_time: "1.45s 初速，0.72s 高速"
+
+consistency_rules:
+  - 题干固定顶部卡片，门接近时在门组上方浮出一条同文案小条，避免视线上下大幅跳。
+  - 答案文字始终在门内匾上，与题干同屏可见，禁止把答案放到屏幕底栏。
+  - 同一时刻场上最多 3 组门，只为最近一组做判定，其余作预告。
+  - 答错必须可见：错门碎裂、红闪、正确答案条 1s，不允许静默扣血。
+  - 所有门尺寸、字号、圆角都由 gate_w/gate_h 派生，不写死像素。

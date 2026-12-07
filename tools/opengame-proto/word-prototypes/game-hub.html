@@ -54,21 +54,22 @@
   <h1>游戏入口</h1>
   <p class="sub">七款都用同一套萌宠和词库。弹珠台产糖果、糖果升萌宠、萌宠守塔，是塔塔那条主线；其余几款是同一套题目的不同玩法形态。</p>
 
-  <div class="card" data-key="gate" data-name="答题门">
+  <div class="card" data-key="gate" data-name="答题门 · 跑酷">
     <div class="art"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc" alt=""></div>
     <div class="meta">
-      <div class="name">答题门 <span class="tag new">新做 · 题答同屏</span></div>
-      <div class="desc">题干贴顶、四道刻着英文的门在下，角色自动上升穿对门，眼动距离最短。</div>
-      <div class="go">去穿门 →</div>
+      <div class="name">答题门 · 跑酷 <span class="tag new">重做 · 真跑酷</span></div>
+      <div class="desc">四扇拱门迎面冲来，只有一扇写着正确英文；左右滑动对准再穿过去，撞错掉一颗心。</div>
+      <div class="go">去跑 →</div>
     </div>
   </div>
+
 
   <div class="card" data-key="story" data-name="森林夜话">
     <div class="art"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fl9rbmimjoqtoAxhCaWcKGeRn0X" alt=""></div>
     <div class="meta">
       <div class="name">森林夜话 <span class="tag new">新做 · 情景对话</span></div>
-      <div class="desc">四幕剧情对话，台词就是例句；句中留空，点你听到的那个词，同时看中英对照。</div>
-      <div class="go">去听故事 →</div>
+      <div class="desc">四幕夜色里的对白，台词中间挖一个空，选出合适的词才继续往下走。</div>
+      <div class="go">去夜话 →</div>
     </div>
   </div>
 
@@ -133,9 +134,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>答题门 · 穿门而行</title>
+<title>答题门 · 跑酷版</title>
 <style>
-  html,body{margin:0;height:100%;background:#0b1a14;overflow:hidden;
+  html,body{margin:0;height:100%;background:#0e1d18;overflow:hidden;
     font-family:"PingFang SC","Noto Sans SC",sans-serif;
     -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;}
   canvas{display:block;width:100vw;height:100vh;}
@@ -144,6 +145,7 @@
 <body>
 <canvas id="cv"></canvas>
 <script>
+/* ============ 基础 ============ */
 const CW = 430, CH = 932;
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 let S = 1, OX = 0, OY = 0, DPR = 1;
@@ -161,6 +163,7 @@ function rr(x, y, w, h, r){
   if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
   ctx.closePath();
 }
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
 
 const SRC = {
   frog:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc',
@@ -183,6 +186,7 @@ function tone(f, d, t, v){
   }catch(e){}
 }
 
+/* ============ 词库 ============ */
 const BANK = [
   ['forest','森林'],['river','河流'],['stone','石头'],['leaf','叶子'],['light','光'],
   ['mushroom','蘑菇'],['frog','青蛙'],['shadow','影子'],['brave','勇敢的'],['quiet','安静的'],
@@ -195,361 +199,583 @@ const BANK = [
 ];
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
-const COLS = 4, PAD = 14;
-const GW = (CW - PAD * 2) / COLS;
-const colX = c => PAD + c * GW + GW / 2;
-const GATE_H = 172, GATE_Y = 404, HERO_Y = 800;
-const HERO_R = 34;
+/* ============ 透视映射（伪 3D，可控且稳定） ============ */
+const LANES = [70, 166, 264, 360];        // 近处四车道中心
+const GATE_W = 96, GATE_H = 158;
+const HORIZON = 300;
 
-let G = null;
+function gpos(lane, z){
+  if (z < 0){                                   // 已穿过：向上放大掠出画面
+    const k = -z;
+    return { x: LANES[lane], y: 706 - 1050 * k, s: 1 + 3.2 * k, a: clamp(1 - 4.2 * k, 0, 1) };
+  }
+  const t = clamp(z, 0, 1);
+  const s = 1 - .66 * Math.pow(t, .95);            // 1 → 0.34
+  const y = 706 - 400 * Math.pow(t, .86);          // 706 → 306
+  const x = LANES[lane] + (CW / 2 - LANES[lane]) * Math.pow(t, 1.32);
+  return { x, y, s, a: 1 };
+}
+function groundY(z){
+  const t = clamp(z, 0, 1);
+  return 706 - 400 * Math.pow(t, .86);
+}
+
+/* ============ 状态 ============ */
+const MAX_HEARTS = 3, POOL = 3, GAP = .50, JUDGE_Z = .10;
+
+function makeSet(avoidLane){
+  const pick = shuffle(BANK.slice()).slice(0, 4);
+  const ans = pick[0];
+  const opts = shuffle(pick.map(w => w[0]));
+  let correct = opts.indexOf(ans[0]);
+  if (avoidLane != null && correct === avoidLane) correct = (correct + 1) % 4;
+  return { cn: ans[1], ans: ans[0], opts, correct, hit: null, dead: false };
+}
+
 function newGame(){
+  const gates = [];
+  for (let i = 0; i < POOL; i++){
+    gates.push({ z: .55 + i * GAP, set: makeSet(null) });
+  }
   return {
-    state: 'ready', layer: 0, hearts: 3, candy: 12, score: 0,
-    hero: { x: CW / 2, tx: CW / 2, y: HERO_Y },
-    gate: null, speed: 118, combo: 0, best: 0, scroll: 0,
-    fx: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
-    review: null, reviewT: 0, t: 0
+    state: 'ready', layer: 0, hearts: MAX_HEARTS, candy: 12, score: 0,
+    heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
+    gates, speed: .60, combo: 0, best: 0, phase: 0,
+    fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
+    review: null, reviewT: 0, stall: 0, t: 0, coins: 0
   };
 }
+let G = null;
 
-function makeGate(){
-  const used = shuffle(BANK.slice()).slice(0, 4);
-  const answer = used[0];
-  const opts = shuffle(used.map(w => w[0]));
-  return {
-    y: GATE_Y, cn: answer[1], ans: answer[0], opts,
-    correct: opts.indexOf(answer[0]), picked: -1, done: false, ok: false, glow: 0
-  };
+/* ============ 输入 ============ */
+function toCanvas(e){
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * CW, y: (e.clientY - r.top) / r.height * CH };
 }
-
-/* ===== 输入 ===== */
-function pos(e){ return { x: e.clientX / window.innerWidth * CW, y: e.clientY / window.innerHeight * CH }; }
-let dragging = false;
+let drag = false, dragX = 0;
 cv.addEventListener('pointerdown', e => {
-  if (!AC) { try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
-  const p = pos(e);
-  if (G.state === 'ready'){ if (p.y > 640) startRun(); return; }
-  if (G.state === 'over'){ if (p.y > 700) newRun(); return; }
-  if (G.state === 'run'){ dragging = true; G.hero.tx = p.x; }
+  if (!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
+  const p = toCanvas(e);
+  if (G.state === 'ready'){ if (p.y > 660) startRun(); return; }
+  if (G.state === 'over'){ if (p.y > 660) newRun(); return; }
+  if (G.state !== 'run') return;
+  drag = true; dragX = p.x;
+  steer(p.x);
 });
-cv.addEventListener('pointermove', e => {
-  if (!dragging || G.state !== 'run') return;
-  G.hero.tx = pos(e).x;
+cv.addEventListener('pointermove', e => { if (drag && G.state === 'run') steer(toCanvas(e).x); });
+cv.addEventListener('pointerup', () => { drag = false; });
+window.addEventListener('keydown', e => {
+  if (G.state !== 'run') return;
+  if (e.key === 'ArrowLeft' || e.key === 'a') G.heroLane = clamp(G.heroLane - 1, 0, 3);
+  if (e.key === 'ArrowRight' || e.key === 'd') G.heroLane = clamp(G.heroLane + 1, 0, 3);
 });
-cv.addEventListener('pointerup', () => { dragging = false; });
+function steer(x){
+  // 点哪条车道往哪条车道去（取最近车道），横移靠平滑逼近，不能瞬移
+  let best = 0, bd = 1e9;
+  for (let i = 0; i < 4; i++){ const d = Math.abs(LANES[i] - x); if (d < bd){ bd = d; best = i; } }
+  G.heroLane = best;
+}
 
 function startRun(){
-  G.state = 'run'; G.gate = makeGate();
-  tone(520, .1, 'triangle', .05);
+  G.state = 'run'; tone(520, .1, 'triangle', .05); G.msgT = 99;
 }
-function newRun(){
-  const best = G.best;
-  G = newGame(); G.best = best; G.state = 'ready';
-}
+function newRun(){ const best = G.best; G = newGame(); G.best = best; }
 
-/* ===== 结算 ===== */
-function judge(c){
-  const g = G.gate;
-  if (!g || g.done) return;
-  g.done = true; g.picked = c;
-  const ok = c === g.correct;
-  g.ok = ok;
+/* ============ 判定 ============ */
+function resolve(idx){
+  const g = G.gates[idx]; if (!g || g.dead) return;
+  const lane = Math.round(clamp(G.heroLane, 0, 3));
+  const ok = lane === g.set.correct;
+  g.set.hit = lane; g.dead = true;
 
   if (ok){
     G.combo++;
-    const mul = Math.min(4, 1 + Math.floor(G.combo / 3));
-    G.candy = Math.min(9999, Math.round(G.candy * 2 * (1 + (mul - 1) * .25)));
+    const mul = Math.min(5, 1 + Math.floor(G.combo / 4));
+    const gain = 10 * mul;
+    G.candy = Math.min(9999, G.candy + gain);
+    G.coins += gain;
     G.score += 100 * mul;
     G.layer++;
-    G.speed = Math.min(280, 118 + G.layer * 7);
+    G.speed = Math.min(1.42, .60 + G.layer * .025);
     G.best = Math.max(G.best, G.layer);
-    G.flash = .7; G.flashCol = '#9ef2c2';
-    G.msg = '穿门 +' + (100 * mul); G.msgT = 0;
-    [660, 880, 1180].forEach((f, i) => setTimeout(() => tone(f, .1, 'triangle', .05), i * 70));
-    setTimeout(() => { if (G.state === 'run' && G.gate && !G.gate.ok){ G.gate = makeGate(); G.hero.y = HERO_Y; } }, 240);
-  } else {
-    G.combo = 0;
-    G.hearts--;
-    G.candy = Math.max(0, Math.round(G.candy / 2));
-    G.flash = .7; G.flashCol = '#ff8a8a'; G.shake = 1;
-    G.review = { cn: g.cn, ans: g.ans }; G.reviewT = 0;
-    tone(180, .28, 'sawtooth', .05);
-    if (G.hearts <= 0){
-      setTimeout(() => { G.state = 'over'; tone(220, .6, 'sine', .06); }, 900);
-    } else {
-      setTimeout(() => { if (G.state === 'run'){ G.gate = makeGate(); G.hero.y = HERO_Y + 40; } }, 1200);
+    G.flash = .55; G.flashCol = '#9ef2c2';
+    G.msg = '穿门 +' + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
+    G.pop.push({ x: LANES[g.set.correct], y: 640, t: 0, txt: '+' + gain });
+    for (let i = 0; i < 12; i++){
+      G.fx.push({ x: LANES[g.set.correct] + (Math.random() - .5) * 70, y: 700 - Math.random() * 150,
+        vx: (Math.random() - .5) * 90, vy: -Math.random() * 130 - 30, t: 0, life: .7, c: '#9ef2c2', r: 2 + Math.random() * 3 });
     }
+    [660, 880, 1180].forEach((f, i) => setTimeout(() => tone(f, .09, 'triangle', .045), i * 65));
+  } else {
+    G.combo = 0; G.hearts--;
+    G.candy = Math.max(0, Math.round(G.candy * .85));
+    G.flash = .8; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .16;
+    G.review = { cn: g.set.cn, ans: g.set.ans, lane: g.set.correct }; G.reviewT = 0;
+    tone(150, .3, 'sawtooth', .055);
+    for (let i = 0; i < 16; i++){
+      G.fx.push({ x: LANES[lane] + (Math.random() - .5) * 80, y: 690 - Math.random() * 120,
+        vx: (Math.random() - .5) * 160, vy: -Math.random() * 90, t: 0, life: .6, c: '#ff8f8f', r: 2 + Math.random() * 3 });
+    }
+    if (G.hearts <= 0) setTimeout(() => { if (G.hearts <= 0){ G.state = 'over'; tone(200, .6, 'sine', .06); } }, 620);
   }
+
+  const trim = G.gates.filter(x => !x.dead).slice(-1)[0];
+  G.gates.push({ z: (trim ? trim.z : .9) + GAP, set: makeSet(lane) });
 }
 
-/* ===== 更新 ===== */
+/* ============ 更新 ============ */
 function update(dt){
   if (!G) return;
-  G.t += dt; G.msgT += dt; G.reviewT += dt;
-  G.flash = Math.max(0, G.flash - dt * 1.8);
-  G.shake = Math.max(0, G.shake - dt * 2.4);
+  G.t += dt; G.msgT += dt; G.reviewT += dt; G.phase = (G.phase + (G.state === 'run' ? G.speed * dt : 0)) % 1;
+  G.flash = Math.max(0, G.flash - dt * 1.6);
+  G.shake = Math.max(0, G.shake - dt * 2.2);
 
-  G.hero.x += (G.hero.tx - G.hero.x) * Math.min(1, dt * 9);
-  G.hero.x = Math.max(PAD + 20, Math.min(CW - PAD - 20, G.hero.x));
+  // 横移平滑
+  G.heroX += (LANES[clamp(Math.round(G.heroLane),0,3)] - G.heroX) * Math.min(1, dt * 9);
+  // 用连续 lane 值做插值更顺
+  const li = clamp(G.heroLane, 0, 3), i0 = Math.floor(li), i1 = Math.min(3, i0 + 1), fr = li - i0;
+  const tx = LANES[i0] * (1 - fr) + LANES[i1] * fr;
+  G.heroX += (tx - G.heroX) * Math.min(1, dt * 10);
 
-  if (G.state === 'run' && G.gate){
-    G.hero.y -= G.gate.done ? G.speed * dt * .9 : G.speed * dt;
-    G.scroll = (G.scroll + (G.gate.done ? G.speed * dt * .9 : G.speed * dt) * .4) % 120;
-    if (!G.gate.done && G.hero.y <= G.gate.y + 104){
-      const c = Math.max(0, Math.min(COLS - 1, Math.floor((G.hero.x - PAD) / GW)));
-      G.hero.y = G.gate.y + 104;
-      judge(c);
-      if (G.gate && G.gate.ok) G.climb = 1;
-    }
-    if (G.gate.done && G.gate.ok && G.hero.y < 120){
-      G.gate = makeGate(); G.hero.y = HERO_Y;
-    }
-  }
-  if (G.gate && G.gate.done) G.gate.glow = Math.max(0, G.gate.glow - dt * 2);
+  if (G.state !== 'run') return;
 
-  for (const f of G.fx) f.t += dt;
-  G.fx = G.fx.filter(f => f.t < .9);
+  // 门推进：已穿过的门加速掠出
+  for (const g of G.gates) g.z -= (g.dead ? Math.max(1.7, G.speed * 1.7) : G.speed) * dt;
+  G.gates = G.gates.filter(g => !(g.dead && g.z < -.30));
+  let live = null;
+  for (const g of G.gates) if (!g.dead && (!live || g.z < live.z)) live = g;
+  if (live && live.z <= JUDGE_Z) resolve(G.gates.indexOf(live));
+
+  for (const f of G.fx){ f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 260 * dt; }
+  G.fx = G.fx.filter(f => f.t < f.life);
+  for (const p of G.pop) p.t += dt;
+  G.pop = G.pop.filter(p => p.t < 1);
+
+  // 速度从撞门减速中恢复
+  const target = Math.min(1.42, .60 + G.layer * .025);
+  if (G.speed < target) G.speed = Math.min(target, G.speed + dt * .5);
 }
 
-/* ===== 绘制 ===== */
-function bg(){
-  const g = ctx.createLinearGradient(0, 0, 0, CH);
-  g.addColorStop(0, '#123227'); g.addColorStop(.5, '#0e2a21'); g.addColorStop(1, '#0a2018');
-  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, CH + 80);
-  // 台阶光带
-  ctx.save();
-  const off = G ? (G.scroll || 0) : 0;
-  for (let i = 0; i < 16; i++){
-    const y = CH - i * 60 + off - 300;
-    ctx.globalAlpha = .05 + i * .004;
-    ctx.fillStyle = '#7ef0a6';
-    ctx.fillRect(0, y, CW, 2);
+/* ============ 绘制 ============ */
+function sky(){
+  const g = ctx.createLinearGradient(0, 0, 0, HORIZON + 40);
+  g.addColorStop(0, '#16303c'); g.addColorStop(.72, '#2b5049'); g.addColorStop(1, '#3a5f52');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, HORIZON + 80);
+
+  // 地平线暖光
+  const rg = ctx.createRadialGradient(CW / 2, HORIZON, 10, CW / 2, HORIZON, 250);
+  rg.addColorStop(0, 'rgba(255,201,138,0.42)'); rg.addColorStop(1, 'rgba(255,201,138,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, HORIZON - 230, CW, 400);
+
+  // 远景森林剪影
+  ctx.save(); ctx.fillStyle = 'rgba(9,28,24,0.75)';
+  const base = HORIZON + 2;
+  for (let i = 0; i <= 22; i++){
+    const x = i * 22 - 10, h = 26 + ((i * 37) % 30);
+    ctx.beginPath();
+    ctx.moveTo(x - 16, base); ctx.lineTo(x, base - h); ctx.lineTo(x + 16, base);
+    ctx.closePath(); ctx.fill();
   }
   ctx.restore();
-  // 侧边藤蔓
-  ctx.save(); ctx.globalAlpha = .18; ctx.fillStyle = '#3f8f68';
-  ctx.fillRect(-20, 0, 26, CH); ctx.fillRect(CW - 6, 0, 30, CH);
+
+  // 地面
+  const gg = ctx.createLinearGradient(0, HORIZON, 0, CH);
+  gg.addColorStop(0, '#204a38'); gg.addColorStop(.35, '#17352a'); gg.addColorStop(1, '#0f251c');
+  ctx.fillStyle = gg; ctx.fillRect(-40, HORIZON, CW + 80, CH - HORIZON + 40);
+}
+
+function road(){
+  // 梯形路面
+  const nearL = 4, nearR = CW - 4, farL = CW / 2 - 40, farR = CW / 2 + 40;
+  ctx.save();
+  const rg = ctx.createLinearGradient(0, HORIZON, 0, CH);
+  rg.addColorStop(0, 'rgba(65,84,77,0.55)'); rg.addColorStop(1, 'rgba(58,76,70,0.95)');
+  ctx.beginPath();
+  ctx.moveTo(nearL, CH + 20); ctx.lineTo(nearR, CH + 20);
+  ctx.lineTo(farR, HORIZON + 4); ctx.lineTo(farL, HORIZON + 4);
+  ctx.closePath(); ctx.fillStyle = rg; ctx.fill();
+  ctx.restore();
+
+  // 车道分隔线（3 条，随深度汇聚）
+  ctx.save();
+  for (let i = 1; i <= 3; i++){
+    const xn = (LANES[i - 1] + LANES[i]) / 2, xf = CW / 2 + (xn - CW / 2) * .10;
+    ctx.strokeStyle = 'rgba(255,255,255,0.055)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(xn, CH + 20); ctx.lineTo(xf, HORIZON + 4); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 流动横纹（速度感）
+  const N = 7;
+  ctx.save();
+  for (let k = 0; k < N; k++){
+    let z = (G.phase + k / N) % 1;
+    if (z > .985) continue;
+    const y = groundY(z), s = 1 - .855 * Math.pow(z, 1.15);
+    const w = (CW * .5 + 150) * s * .5 + 24;
+    ctx.globalAlpha = .03 + .07 * (1 - z);
+    ctx.fillStyle = '#d8fff0';
+    ctx.fillRect(CW / 2 - w, y, w * 2, 1.6 + 5 * s);
+  }
+  ctx.restore();
+
+  // 放射速度线（越跑越明显）
+  if (G.state === 'run'){
+    ctx.save();
+    const sp = clamp((G.speed - .5) / .9, 0, 1);
+    ctx.globalAlpha = .03 + .06 * sp; ctx.strokeStyle = '#d9fff0'; ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++){
+      const a = (i / 14) * Math.PI * 2 + G.phase * .4;
+      const r0 = 150 + 60 * Math.sin(G.t * 2 + i);
+      const x0 = CW / 2 + Math.cos(a) * r0 * 1.5, y0 = 520 + Math.sin(a) * r0;
+      const x1 = CW / 2 + Math.cos(a) * (r0 + 90) * 1.5, y1 = 520 + Math.sin(a) * (r0 + 90);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 路肩光带
+  ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = '#7ef0c0';
+  ctx.beginPath(); ctx.moveTo(2, CH); ctx.lineTo(26, CH); ctx.lineTo(CW / 2 - 44, HORIZON); ctx.lineTo(CW / 2 - 50, HORIZON); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(CW - 2, CH); ctx.lineTo(CW - 26, CH); ctx.lineTo(CW / 2 + 44, HORIZON); ctx.lineTo(CW / 2 + 50, HORIZON); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function PADX(i){ return LANES[0] - 47 + i * 102 - 51; }
+
+function scenery(){
+  // 两侧糖果/树，按 z 滚动
+  const N = 7;
+  for (let side = -1; side <= 1; side += 2){
+    for (let k = 0; k < N; k++){
+      let z = (G.phase * 1.0 + (k + (side > 0 ? .5 : 0)) / N) % 1;
+      if (z > .96 || z < .02) continue;
+      const t = z, s = 1 - .855 * Math.pow(t, 1.15);
+      const y = groundY(z);
+      const off = (215 - 130 * s) * -side + (side > 0 ? 0 : 0);
+      const x = CW / 2 + (side > 0 ? 1 : -1) * (215 * (1 - t * .92) + 26);
+      const h = (54 + (k % 3) * 16) * s;
+      const w = h * .72;
+      ctx.save();
+      ctx.globalAlpha = .55 + .45 * (1 - t);
+      // 糖果树：锥形 + 糖粒
+      ctx.fillStyle = k % 3 === 0 ? '#2f6b53' : k % 3 === 1 ? '#356f4d' : '#2a5f4a';
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w / 2, y);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4b3a2a'; ctx.fillRect(x - 2 * s, y - h * .12, 4 * s, h * .16);
+      if (s > .34){
+        ctx.fillStyle = k % 2 ? 'rgba(255,209,102,0.8)' : 'rgba(255,150,190,0.75)';
+        ctx.beginPath(); ctx.arc(x - w * .18, y - h * .55, 3.4 * s + 1, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + w * .16, y - h * .72, 2.8 * s + .8, 0, 7); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+}
+
+function gatePath(cx, yb, w, h){
+  const x0 = cx - w / 2, x1 = cx + w / 2, r = w / 2;
+  const yt = yb - h, cy = yt + r;
+  ctx.beginPath();
+  ctx.moveTo(x0, yb);
+  ctx.lineTo(x0, cy);
+  ctx.arc(cx, cy, r, Math.PI, 0, false);
+  ctx.lineTo(x1, yb);
+  ctx.closePath();
+}
+
+function drawGateShape(cx, yb, w, h, style){
+  const s = style.s;
+  // 落地影
+  ctx.save(); ctx.globalAlpha = .28; ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(cx, yb + 3, w * .60, Math.max(2, 7 * s), 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // 门体
+  gatePath(cx, yb, w, h);
+  const g = ctx.createLinearGradient(0, yb - h, 0, yb);
+  g.addColorStop(0, style.fillTop); g.addColorStop(.45, style.fillMid); g.addColorStop(1, style.fillBot);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = Math.max(1.2, 3.2 * s);
+  ctx.strokeStyle = style.frame; ctx.stroke();
+
+  // 门洞（内拱向内收）
+  if (w > 34){
+    const iw = w * .80, ih = h * .90;
+    gatePath(cx, yb - h * .05, iw, ih);
+    ctx.fillStyle = 'rgba(3,14,11,0.62)'; ctx.fill();
+    // 拱顶内光
+    ctx.save(); ctx.globalAlpha = .5;
+    const lg = ctx.createLinearGradient(0, yb - h, 0, yb - h * .45);
+    lg.addColorStop(0, 'rgba(126,240,192,0.20)'); lg.addColorStop(1, 'rgba(126,240,192,0)');
+    ctx.fillStyle = lg; gatePath(cx, yb - h * .05, iw, ih); ctx.fill(); ctx.restore();
+  }
+}
+
+function gateLabel(text, cx, yb, w, h, style){
+  if (w < 46) return;
+  const plateH = Math.max(12, h * .24);
+  const plateW = w * .78;
+  const py = yb - h * .46 - plateH / 2;
+  ctx.save();
+  rr(cx - plateW / 2, py, plateW, plateH, plateH * .3);
+  ctx.fillStyle = style.plate; ctx.fill();
+  if (w > 64){
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.stroke();
+  }
+  let fs = Math.min(23, Math.max(9, w * .255));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  while (ctx.measureText(text).width > plateW - 12 && fs > 8){
+    fs -= .8; ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  }
+  if (ctx.measureText(text).width > plateW - 6){ ctx.restore(); return; }
+  ctx.fillStyle = style.text;
+  ctx.fillText(text, cx, py + plateH / 2 + 1);
+  ctx.restore();
+}
+
+function drawGates(){
+  // 远 → 近
+  const list = G.gates.slice().sort((a, b) => b.z - a.z);
+  for (const g of list){
+    if (g.z > .82 || g.z < -.30) continue;
+    const st = g.set;
+    for (let lane = 0; lane < 4; lane++){
+      if (g.dead && lane !== st.correct && lane !== st.hit) continue;
+      const p = gpos(lane, g.z);
+      const w = GATE_W * p.s, h = GATE_H * p.s;
+      ctx.save(); ctx.globalAlpha = p.a;
+      const isAns = lane === st.correct;
+      let style;
+      if (g.dead && st.hit != null){
+        if (isAns) style = { frame: '#a8ffcd', fillTop: 'rgba(110,225,165,0.92)', fillMid: 'rgba(70,190,130,0.9)', fillBot: 'rgba(46,158,104,0.9)', plate: 'rgba(255,255,255,0.72)', text: '#06251a', s: p.s };
+        else if (lane === st.hit) style = { frame: 'rgba(255,140,140,0.95)', fillTop: 'rgba(170,66,66,0.85)', fillMid: 'rgba(140,48,48,0.82)', fillBot: 'rgba(104,34,34,0.82)', plate: 'rgba(255,205,205,0.42)', text: '#ffe6e6', s: p.s };
+        else style = { frame: 'rgba(110,140,130,0.22)', fillTop: 'rgba(14,36,29,0.6)', fillMid: 'rgba(11,30,24,0.6)', fillBot: 'rgba(8,24,19,0.6)', plate: 'rgba(255,255,255,0.06)', text: 'rgba(220,240,230,0.28)', s: p.s };
+      } else {
+        style = { frame: 'rgba(126,240,192,0.78)', fillTop: 'rgba(46,96,76,0.96)', fillMid: 'rgba(20,56,44,0.96)', fillBot: 'rgba(9,32,25,0.96)', plate: 'rgba(255,255,255,0.16)', text: '#eafff1', s: p.s };
+      }
+      drawGateShape(p.x, p.y, w, h, style);
+      if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
+      ctx.restore();
+      // 正确门在判定后脉冲
+      if (g.dead && isAns && g.z > 0){
+        ctx.save(); ctx.globalAlpha = .25 + .25 * Math.sin(G.t * 9);
+        gatePath(p.x, p.y, w, h);
+        ctx.strokeStyle = '#eafff1'; ctx.lineWidth = Math.max(2, 7 * p.s); ctx.stroke(); ctx.restore();
+      }
+    }
+  }
+}
+
+function drawHero(){
+  const x = G.heroX, y = 762;
+  ctx.save();
+  // 影子
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.beginPath(); ctx.ellipse(x, y + 44, 30, 9, 0, 0, 7); ctx.fill();
+  // 跑步尘土
+  if (G.state === 'run'){
+    const k = (G.t * 8) % 1;
+    ctx.globalAlpha = .22 * (1 - k);
+    ctx.fillStyle = '#cfeee0';
+    for (let i = 0; i < 3; i++){
+      ctx.beginPath(); ctx.arc(x - 14 + i * 13, y + 34 + k * 14, 3 + k * 6, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  const bob = Math.sin(G.t * 12) * 3.2;
+  const tilt = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0009;
+  ctx.translate(x, y + bob); ctx.rotate(tilt); ctx.translate(-x, -y);
+  ctx.drawImage(IMG.frog, x - 41, y - 41, 82, 82);
+  ctx.restore();
+
+  // 车道指示
+  if (G.state === 'run'){
+    ctx.save(); ctx.globalAlpha = .26; ctx.strokeStyle = '#9ef2c2'; ctx.lineWidth = 2;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath(); ctx.moveTo(x, y + 56); ctx.lineTo(x, y + 92); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawFx(){
+  ctx.save();
+  for (const f of G.fx){
+    const a = 1 - f.t / f.life;
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.fillStyle = f.c;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.6 + a * 0.6), 0, 7); ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  for (const p of G.pop){
+    ctx.globalAlpha = Math.max(0, 1 - p.t);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 24px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText(p.txt, p.x, p.y - p.t * 70);
+  }
   ctx.restore();
 }
 
 function hud(){
   ctx.save();
-  ctx.fillStyle = 'rgba(6,20,15,0.62)'; rr(14, 16, 128, 44, 22); ctx.fill();
-  ctx.drawImage(IMG.candy, 20, 23, 28, 28);
-  ctx.fillStyle = '#eafff1'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  // 糖果
+  ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(14, 16, 128, 44, 22); ctx.fill();
+  if (IMG.candy.complete) ctx.drawImage(IMG.candy, 20, 23, 28, 28);
+  ctx.fillStyle = '#f2fbf6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.font = '800 19px "PingFang SC","Noto Sans SC",sans-serif';
   ctx.fillText(String(G.candy), 54, 39);
 
-  ctx.fillStyle = 'rgba(6,20,15,0.62)'; rr(CW - 14 - 104, 16, 104, 44, 22); ctx.fill();
+  // 层数
+  ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(CW - 14 - 104, 16, 104, 44, 22); ctx.fill();
   ctx.textAlign = 'center'; ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('第 ' + (G.layer + 1) + ' 层', CW - 66, 39);
+  ctx.fillText('第 ' + (G.layer + 1) + ' 关', CW - 66, 39);
 
-  for (let i = 0; i < 3; i++){
-    const x = CW / 2 - 22 + i * 22, y = 246;
+  // 心
+  for (let i = 0; i < MAX_HEARTS; i++){
+    const x = CW / 2 - 24 + i * 24, y = 42;
     ctx.fillStyle = i < G.hearts ? '#ff7b8a' : 'rgba(255,255,255,.16)';
     ctx.beginPath();
-    ctx.moveTo(x, y + 6);
-    ctx.bezierCurveTo(x - 9, y - 4, x - 15, y + 6, x, y + 17);
-    ctx.bezierCurveTo(x + 15, y + 6, x + 9, y - 4, x, y + 6);
+    ctx.moveTo(x, y + 5);
+    ctx.bezierCurveTo(x - 9, y - 5, x - 14, y + 5, x, y + 15);
+    ctx.bezierCurveTo(x + 14, y + 5, x + 9, y - 5, x, y + 5);
     ctx.fill();
   }
+
+  // 连击
+  if (G.combo >= 2){
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffd166';
+    ctx.font = '900 16px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('连对 ' + G.combo, CW - 18, 78);
+  }
   ctx.restore();
 }
 
-function questionCard(){
-  if (!G.gate) return;
-  const y = 132, h = 92, w = CW - 76;
+function question(){
+  const g = G.gates[0];
   ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.06)'; rr(34, y - 4, w + 8, h + 8, 22); ctx.fill();
-  ctx.fillStyle = '#fbfaf3'; rr(38, y, w, h, 20); ctx.fill();
+  // 题目卡
+  const w = CW - 68, h = 88, y = 78;
+  ctx.fillStyle = 'rgba(255,255,255,0.05)'; rr(30, y - 5, w + 8, h + 10, 24); ctx.fill();
+  ctx.fillStyle = '#fbfaf3'; rr(34, y, w, h, 20); ctx.fill();
 
-  const cn = G.gate.cn;
-  ctx.fillStyle = '#22302a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  let fs = 40;
+  const cn = g ? g.set.cn : '';
+  let fs = 38;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#22302a';
   ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
-  while (ctx.measureText(cn).width > w - 40 && fs > 20){
+  while (ctx.measureText(cn).width > w - 42 && fs > 20){
     fs -= 2; ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
   }
-  ctx.fillText(cn, CW / 2, y + h / 2 - 6);
-
-  ctx.fillStyle = 'rgba(34,48,42,0.45)';
-  ctx.font = '600 12.5px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('穿进写着对应英文的那道门', CW / 2, y + h - 18);
+  ctx.fillText(cn, CW / 2, y + h / 2 - 9);
+  ctx.fillStyle = 'rgba(34,48,42,0.42)';
+  ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('跑进写着对应英文的门', CW / 2, y + h - 20);
   ctx.restore();
-}
 
-function archPath(ox, y, w, h, inset){
-  const r = (w - inset * 2) / 2;
-  ctx.beginPath();
-  ctx.moveTo(ox + inset, y + h);
-  ctx.lineTo(ox + inset, y + inset + r);
-  ctx.arc(ox + w / 2, y + inset + r, r, Math.PI, 0);
-  ctx.lineTo(ox + w - inset, y + h);
-  ctx.closePath();
-}
-
-function drawGate(){
-  const g = G.gate; if (!g) return;
-  const y = g.y;
-  for (let c = 0; c < COLS; c++){
-    const x = PAD + c * GW;
-    const w = GW - 8;
-    const ox = x + 4;
-    let frame = 'rgba(160,255,205,0.6)', fill = 'rgba(16,52,38,0.92)', text = '#e8fff1';
-    if (g.done){
-      if (c === g.correct){ frame = '#a8ffcd'; fill = 'rgba(58,178,120,0.6)'; text = '#08251a'; }
-      else if (c === g.picked){ frame = '#ff9090'; fill = 'rgba(152,52,52,0.5)'; text = '#ffe2e2'; }
-      else { frame = 'rgba(120,150,140,0.22)'; fill = 'rgba(10,30,24,0.55)'; text = 'rgba(220,240,230,0.3)'; }
-    }
-    ctx.save();
-
-    // 底影
-    ctx.globalAlpha = .35; ctx.fillStyle = '#000';
-    archPath(ox + 3, y + 6, w, GATE_H, 0); ctx.fill();
-    ctx.globalAlpha = 1;
-
-    // 门体
-    archPath(ox, y, w, GATE_H, 0);
-    ctx.fillStyle = fill; ctx.fill();
-    ctx.strokeStyle = frame; ctx.lineWidth = 3; ctx.stroke();
-
-    // 内拱凹面
-    archPath(ox, y + 3, w, GATE_H - 3, 9);
-    ctx.fillStyle = 'rgba(5,22,16,0.55)'; ctx.fill();
-
-    if (g.done && c === g.correct){
-      ctx.globalAlpha = .3 + .3 * Math.sin(G.t * 8);
-      archPath(ox, y, w, GATE_H, 0);
-      ctx.strokeStyle = '#eafff1'; ctx.lineWidth = 8; ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-
-    // 门内单词匾
-    const plW = w - 12, plH = 44;
-    const plY = y + GATE_H * 0.62 - plH / 2;
-    ctx.fillStyle = g.done && c === g.correct ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.14)';
-    rr(ox + 6, plY, plW, plH, 12); ctx.fill();
-
-    ctx.fillStyle = text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    let fs = 27;
-    ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
-    while (ctx.measureText(g.opts[c]).width > plW - 12 && fs > 11){
-      fs--; ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
-    }
-    ctx.fillText(g.opts[c], ox + w / 2, plY + plH / 2 + 1);
-    ctx.restore();
-  }
-}
-
-function stairs(){
-  const y0 = 828;
-  ctx.save();
-  for (let i = 0; i < 4; i++){
-    const y = y0 + i * 22;
-    ctx.fillStyle = i % 2 ? 'rgba(120,200,160,0.10)' : 'rgba(120,200,160,0.06)';
-    rr(30 - i * 6, y, CW - 60 + i * 12, 20, 9); ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawHero(){
-  const x = G.hero.x, y = G.hero.y;
-  ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath(); ctx.ellipse(x, y + 46, 30, 10, 0, 0, 7); ctx.fill();
-  const bob = Math.sin(G.t * 5) * 3;
-  ctx.drawImage(IMG.frog, x - 38, y - 38 + bob, 76, 76);
-  ctx.restore();
-  // 目标列指示
-  if (G.state === 'run' && G.gate && !G.gate.done){
-    ctx.save(); ctx.globalAlpha = .3; ctx.strokeStyle = '#9ef2c2'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x, y - 86); ctx.lineTo(x, y - 56); ctx.stroke();
+  // 门组贴近时，在门上方浮一条同文案小条（减少视线跳跃）
+  if (g && g.z > .04 && g.z < .78){
+    const p = gpos(1.5 | 0, g.z);
+    const a = clamp((.78 - g.z) / .24, 0, 1) * clamp((g.z - .04) / .08, 0, 1);
+    const barY = groundY(g.z) - GATE_H * p.s - 18;
+    ctx.save(); ctx.globalAlpha = a * .95;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 20px "PingFang SC","Noto Sans SC",sans-serif';
+    const tw = ctx.measureText(cn).width + 34;
+    ctx.fillStyle = 'rgba(6,22,17,0.86)'; rr(CW / 2 - tw / 2, barY - 17, tw, 34, 17); ctx.fill();
+    ctx.strokeStyle = 'rgba(158,242,194,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#eafff1'; ctx.fillText(cn, CW / 2, barY + 1);
     ctx.restore();
   }
 }
 
 function message(){
-  if (G.msg && G.msgT < 1.3){
-    ctx.save(); ctx.globalAlpha = Math.min(1, 1.3 - G.msgT);
+  if (G.msg && G.msgT < 1.2){
+    ctx.save(); ctx.globalAlpha = Math.min(1, 1.2 - G.msgT);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.font = '800 21px "PingFang SC","Noto Sans SC",sans-serif';
     const w = ctx.measureText(G.msg).width + 44;
-    ctx.fillStyle = 'rgba(6,20,15,0.9)'; rr(CW / 2 - w / 2, 574, w, 46, 23); ctx.fill();
-    ctx.fillStyle = '#9ef2c2'; ctx.fillText(G.msg, CW / 2, 598);
+    ctx.fillStyle = 'rgba(6,20,15,0.9)'; rr(CW / 2 - w / 2, 214, w, 44, 22); ctx.fill();
+    ctx.fillStyle = '#9ef2c2'; ctx.fillText(G.msg, CW / 2, 237);
     ctx.restore();
   }
-  if (G.review && G.reviewT < 1.6 && G.state === 'run'){
-    ctx.save(); ctx.globalAlpha = Math.min(1, 1.6 - G.reviewT);
-    const txt = G.review.ans + ' = ' + G.review.cn;
+  if (G.review && G.reviewT < 1.5 && G.state === 'run'){
+    ctx.save(); ctx.globalAlpha = Math.min(1, 1.5 - G.reviewT);
+    const txt = G.review.cn + ' = ' + G.review.ans;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
-    const w = ctx.measureText(txt).width + 48;
-    ctx.fillStyle = 'rgba(255,120,120,0.18)'; rr(CW / 2 - w / 2, 632, w, 44, 22); ctx.fill();
-    ctx.fillStyle = '#ffd7d7'; ctx.fillText(txt, CW / 2, 655);
+    ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
+    const w = ctx.measureText(txt).width + 40;
+    ctx.fillStyle = 'rgba(255,120,120,0.2)'; rr(CW / 2 - w / 2, 192, w, 40, 20); ctx.fill();
+    ctx.fillStyle = '#ffd7d7'; ctx.fillText(txt, CW / 2, 212);
+    ctx.restore();
+    // 正确车道高亮
+    const lx = LANES[G.review.lane];
+    ctx.save(); ctx.globalAlpha = (1 - G.reviewT / 1.5) * .55;
+    ctx.fillStyle = '#9ef2c2';
+    ctx.beginPath(); ctx.moveTo(lx, 268); ctx.lineTo(lx - 12, 248); ctx.lineTo(lx + 12, 248); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
 }
 
-function readyPanel(){
-  ctx.fillStyle = 'rgba(6,14,11,0.86)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+function panelReady(){
+  ctx.fillStyle = 'rgba(6,14,11,0.92)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#eafff1';
   ctx.font = '900 40px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('答题门', CW / 2, 250);
-  ctx.fillStyle = 'rgba(200,255,225,0.55)';
+  ctx.fillText('答题门 · 跑酷', CW / 2, 196);
+  ctx.fillStyle = 'rgba(200,255,225,0.6)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('按释义选门，穿对一层一层往上走', CW / 2, 296);
-  ctx.drawImage(IMG.frog, CW / 2 - 60, 350, 120, 120);
+  ctx.fillText('四扇门迎面冲来，只有一扇写着正确英文', CW / 2, 240);
+  if (IMG.frog.complete) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
 
-  const rules = ['上方是中文释义', '下方一排门写着英文', '拖住角色选对的那道门', '答错扣一颗心，糖果减半'];
-  ctx.fillStyle = 'rgba(230,255,240,0.72)';
+  const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%', '速度越来越快，连对金币翻倍'];
+  ctx.fillStyle = 'rgba(230,255,240,0.74)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 520 + i * 32));
+  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 456 + i * 32));
 
-  ctx.fillStyle = '#8cf5b4';
-  rr(60, 700, CW - 120, 60, 30); ctx.fill();
+  ctx.fillStyle = '#8cf5b4'; rr(60, 660, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('开始', CW / 2, 730);
-  ctx.fillStyle = 'rgba(200,255,225,0.4)';
+  ctx.fillText('开跑', CW / 2, 692);
+  ctx.fillStyle = 'rgba(200,255,225,0.42)';
   ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('最高 ' + G.best + ' 层', CW / 2, 790);
+  ctx.fillText('最高 ' + G.best + ' 关', CW / 2, 748);
 }
 
-function overPanel(){
-  ctx.fillStyle = 'rgba(6,14,11,0.93)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+function panelOver(){
+  ctx.fillStyle = 'rgba(6,14,11,0.94)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ff9a9a';
   ctx.font = '900 34px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('三心用完', CW / 2, 250);
+  ctx.fillText('三心用完', CW / 2, 240);
   ctx.fillStyle = '#eafff1';
   ctx.font = '900 62px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText(String(G.layer), CW / 2, 340);
+  ctx.fillText(String(G.layer), CW / 2, 330);
   ctx.fillStyle = 'rgba(200,255,225,0.55)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('层 · 糖果 ' + G.candy + ' · 最高 ' + G.best + ' 层', CW / 2, 392);
-
-  ctx.fillStyle = '#8cf5b4';
-  rr(60, 700, CW - 120, 60, 30); ctx.fill();
+  ctx.fillText('关 · 糖果 ' + G.candy + ' · 最高 ' + G.best + ' 组', CW / 2, 382);
+  ctx.fillStyle = '#8cf5b4'; rr(60, 660, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('再来一次', CW / 2, 730);
+  ctx.fillText('再来一次', CW / 2, 692);
 }
 
 function render(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.fillStyle = '#0b1a14'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
+  ctx.fillStyle = '#0e1d18'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
   ctx.save(); ctx.translate(OX, OY); ctx.scale(S, S);
-  if (G.shake > 0) ctx.translate((Math.random() - .5) * 8 * G.shake, (Math.random() - .5) * 8 * G.shake);
-  bg();
-  stairs();
-  if (G.state !== 'ready'){ hud(); questionCard(); drawHero(); drawGate(); message(); }
+  if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
+
+  sky(); road(); scenery();
+  if (G.state !== 'ready'){ drawGates(); drawHero(); drawFx(); }
   if (G.flash > 0){
-    ctx.globalAlpha = G.flash * .2; ctx.fillStyle = G.flashCol;
-    ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.globalAlpha = 1;
+    ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
+    ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
   }
-  if (G.state === 'ready') readyPanel();
-  if (G.state === 'over') overPanel();
+  if (G.state !== 'ready'){ hud(); question(); message(); }
+  if (G.state === 'ready') panelReady();
+  if (G.state === 'over') panelOver();
   ctx.restore();
 }
 
@@ -560,6 +786,8 @@ function loop(now){
 }
 resize(); G = newGame(); requestAnimationFrame(loop);
 Object.defineProperty(window, 'G', { get: () => G });
+window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy: G.candy,
+  z0: +G.gates[0].z.toFixed(3), correct: G.gates[0].set.correct, cn: G.gates[0].set.cn, lane: Math.round(G.heroLane) });
 @@ENDSCRIPT@@
 </body>
 </html>
@@ -3755,7 +3983,6 @@ Object.defineProperty(window, 'G', { get: () => G });
 </body>
 </html>
 </script>
-
 <script>
 (function(){
   var stage = document.getElementById('stage');
