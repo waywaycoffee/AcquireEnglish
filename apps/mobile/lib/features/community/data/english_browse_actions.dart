@@ -37,16 +37,37 @@ Future<String?> ensureEnglishBrowseEpisode(
 
   final bool authorized = item.source.trim().toLowerCase() == 'authorized';
   if (authorized) {
-    final LibraryEpisodeItem? existing = findAuthorizedEpisode(
-      ref.read(libraryCatalogProvider),
-      item,
-    );
-    if (existing != null) return existing.id;
     final bool unlocked = await resolveModuleUnlocked(ref, 'video');
     if (!unlocked) return null;
     final LibraryCourseData? course = buildAuthorizedChannelCourse(item);
     final LibraryEpisodeItem? episode = course?.episodes.firstOrNull;
     if (course == null || episode == null) return null;
+    final LibraryEpisodeItem? existing = findAuthorizedEpisode(
+      ref.read(libraryCatalogProvider),
+      item,
+    );
+    if (existing != null) {
+      // Stale imports often lack softsub URLs — refresh from feed/catalog guess.
+      final String? en = episode.enSubtitleAsset;
+      final String? zh = episode.cnSubtitleAsset;
+      final bool refreshEn = isUsableSubtitlePath(en) &&
+          (en ?? '').trim() != (existing.enSubtitleAsset ?? '').trim();
+      final bool refreshZh = isUsableSubtitlePath(zh) &&
+          (zh ?? '').trim() != (existing.cnSubtitleAsset ?? '').trim();
+      final bool videoStale = (existing.videoAsset ?? '').trim() !=
+          (episode.videoAsset ?? '').trim();
+      if (refreshEn || refreshZh || videoStale) {
+        await ref.read(libraryCatalogProvider.notifier).updateEpisodeLocalMedia(
+              courseId: course.id,
+              episodeId: existing.id,
+              videoAsset: episode.videoAsset,
+              sourceUrl: episode.sourceUrl,
+              enSubtitlePath: refreshEn ? en : null,
+              zhSubtitlePath: refreshZh ? zh : null,
+            );
+      }
+      return existing.id;
+    }
     final bool ok = await ref.read(libraryCatalogProvider.notifier).importCourse(
           course,
           unlimitedPersonalLibrary: unlocked,

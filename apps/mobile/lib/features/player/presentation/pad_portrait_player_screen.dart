@@ -39,6 +39,7 @@ import '../../import_course/data/bilibili_multipage.dart';
 import '../../import_course/data/netdisk_local_download.dart';
 import '../../import_course/data/subtitle_source_policy.dart';
 import '../../import_course/domain/bilibili_import.dart';
+import '../../community/data/authorized_channel_course_builder.dart';
 import 'hardsub_asr_repair.dart';
 import '../../library/domain/episode_local_ready.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -722,6 +723,10 @@ class PadPortraitPlayerScreenState
 
     if (widget.onlinePreview) {
       state.isPlaying = widget.autoPlay;
+      // Preview used to skip softsubs entirely — OSS/authorized feed cards
+      // already carry catalog EN/ZH URLs and must show them on first open.
+      await _attachCatalogSoftsubsForPreview(resource);
+      if (!mounted) return;
       setState(() => _isBootstrapping = false);
       await _initVideo();
       return;
@@ -758,6 +763,13 @@ class PadPortraitPlayerScreenState
     // Bilibili: pull official subs + force local MP4 before the player opens.
     String? enSub = resource.englishSubtitleAsset;
     String? zhSub = resource.chineseSubtitleAsset;
+    if (!isUsableSubtitlePath(enSub) || !isUsableSubtitlePath(zhSub)) {
+      final ({String? en, String? zh}) guessed = _guessOssSoftsubsBesideVideo(
+        resource.videoAsset ?? resource.episode?.sourceUrl,
+      );
+      enSub ??= guessed.en;
+      zhSub ??= guessed.zh;
+    }
     // Netdisk: /api/imports/{id}/srt needs auth — pull to local files first so
     // the player does not treat softsubs as missing and start ASR.
     final LibraryCourseData? netdiskCourse = resource.course;
@@ -1614,6 +1626,96 @@ class PadPortraitPlayerScreenState
     );
     SubtitleCompletionScheduler.instance.kick(delay: Duration.zero);
     _showMessage('检测到串台字幕，已自动清除并重新生成');
+  }
+
+  /// Online preview must still load catalog softsubs (OSS/authorized cards).
+  Future<void> _attachCatalogSoftsubsForPreview(
+    PlayerCourseLookupResult resource,
+  ) async {
+    String? enSub = resource.englishSubtitleAsset;
+    String? zhSub = resource.chineseSubtitleAsset;
+    if (!isUsableSubtitlePath(enSub) || !isUsableSubtitlePath(zhSub)) {
+      final ({String? en, String? zh}) guessed = _guessOssSoftsubsBesideVideo(
+        resource.videoAsset ?? resource.episode?.sourceUrl,
+      );
+      enSub ??= guessed.en;
+      zhSub ??= guessed.zh;
+    }
+    if (!isUsableSubtitlePath(enSub) && !isUsableSubtitlePath(zhSub)) {
+      return;
+    }
+    try {
+      List<PlayerSubtitleLine> resolved = const <PlayerSubtitleLine>[];
+      bool officialEnglish = false;
+      if (isUsableSubtitlePath(enSub)) {
+        final List<PlayerSubtitleLine> englishLines =
+            await loadSubtitleLines(enSub!);
+        List<PlayerSubtitleLine> chineseLines = const <PlayerSubtitleLine>[];
+        if (isUsableSubtitlePath(zhSub)) {
+          chineseLines = await loadSubtitleLines(zhSub!);
+        }
+        resolved = mergeSubtitleLines(
+          englishLines: englishLines,
+          chineseLines: chineseLines,
+        );
+        officialEnglish = resolved.any(
+          (PlayerSubtitleLine line) => isReliableOcrEnglish(line.english),
+        );
+      } else if (isUsableSubtitlePath(zhSub)) {
+        resolved = normalizeChineseOnlySubtitleLines(
+          await loadSubtitleLines(zhSub!),
+        );
+      }
+      if (!mounted || resolved.isEmpty) {
+        return;
+      }
+      setState(() {
+        state
+          ..loadLines(resolved, initialStartTime: widget.initialStartTime)
+          ..setSubtitleMode(
+            SubtitleDisplayMode.normalize(
+              ref.read(learningSettingsProvider).subtitleMode,
+            ),
+          );
+        _hasOfficialEnglish = officialEnglish;
+        _referenceSubtitleLines = resolved;
+        _usingAiSubtitles = false;
+        _usingAsrSentences = false;
+      });
+    } catch (e) {
+      // ignore: avoid_print
+      print('preview.softsub load error: $e');
+    }
+  }
+
+  /// When catalog omitted softsub URLs, guess oss-redirect next to the mp4.
+  ({String? en, String? zh}) _guessOssSoftsubsBesideVideo(String? videoPath) {
+    final String raw = (videoPath ?? '').trim();
+    if (!looksLikeApiContentMediaPath(raw)) {
+      return (en: null, zh: null);
+    }
+    final Uri? uri = Uri.tryParse(raw);
+    final String rel = uri?.queryParameters['rel'] ?? '';
+    if (rel.isEmpty || !rel.toLowerCase().endsWith('.mp4')) {
+      return (en: null, zh: null);
+    }
+    final String enRel = softsubRelBesideVideo(rel, 'en');
+    final String zhRel = softsubRelBesideVideo(rel, 'zh');
+    String? en;
+    String? zh;
+    if (enRel.isNotEmpty) {
+      en = Uri(
+        path: uri!.path.isEmpty ? '/api/content/media/oss-redirect' : uri.path,
+        queryParameters: <String, String>{'rel': enRel},
+      ).toString();
+    }
+    if (zhRel.isNotEmpty) {
+      zh = Uri(
+        path: uri!.path.isEmpty ? '/api/content/media/oss-redirect' : uri.path,
+        queryParameters: <String, String>{'rel': zhRel},
+      ).toString();
+    }
+    return (en: en, zh: zh);
   }
 
   /// Drop catalog/persisted CC that belongs to a different BV than this episode.
