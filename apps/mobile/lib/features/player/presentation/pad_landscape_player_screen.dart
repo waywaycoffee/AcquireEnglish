@@ -1517,6 +1517,9 @@ class PadLandscapePlayerScreenState
     void Function(double? progress, String message)? onProgress,
   }) async {
     final String trimmed = source.trim();
+    if (looksLikeApiContentMediaPath(trimmed)) {
+      return (uri: trimmed, headers: null);
+    }
     final bool looksLocal =
         trimmed.isNotEmpty &&
         !trimmed.startsWith('http://') &&
@@ -1552,11 +1555,15 @@ class PadLandscapePlayerScreenState
         candidate = fallback;
       }
     }
+    if (looksLikeApiContentMediaPath(candidate)) {
+      return (uri: candidate, headers: null);
+    }
     final bool candidateLocal =
         candidate.isNotEmpty &&
         !candidate.startsWith('http://') &&
         !candidate.startsWith('https://') &&
-        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate);
+        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate) &&
+        !looksLikeApiContentMediaPath(candidate);
     if (isNetdiskPlayUrl(candidate)) {
       final PlayerCourseLookupResult lookup = resolvePlayerCourseForEpisode(
         courses: ref.read(libraryCatalogProvider),

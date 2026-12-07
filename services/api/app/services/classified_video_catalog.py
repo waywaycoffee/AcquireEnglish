@@ -162,6 +162,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         watch = str(row.get("watch_url") or "").strip() or oss_redirect_path(rel)
     # bvid field is reused as a stable opaque id for authorized imports.
     opaque = item_id or rel.replace("/", "-")
+    en_rel = str(row.get("subtitle_en_rel") or "").strip()
+    zh_rel = str(row.get("subtitle_zh_rel") or "").strip()
     return DailyFeedItemOut(
         id=item_id or f"loose-oss-{opaque}",
         bvid=opaque,
@@ -175,6 +177,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         tags=tags,
         source="authorized",
         reason="interest_loose",
+        subtitleEnUrl=oss_redirect_path(en_rel) if en_rel else None,
+        subtitleZhUrl=oss_redirect_path(zh_rel) if zh_rel else None,
     )
 
 

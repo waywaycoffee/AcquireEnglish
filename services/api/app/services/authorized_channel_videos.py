@@ -72,6 +72,13 @@ def _item_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         duration_sec = float(duration) if duration is not None else None
     except (TypeError, ValueError):
         duration_sec = None
+    en_rel = str(row.get("subtitle_en_rel") or "").strip()
+    zh_rel = str(row.get("subtitle_zh_rel") or "").strip()
+    if not en_rel and video_rel.endswith(".mp4"):
+        # Convention: beside the clip — {id}.en.srt
+        en_rel = f"{video_rel[:-4]}.en.srt"
+    if not zh_rel and video_rel.endswith(".mp4"):
+        zh_rel = f"{video_rel[:-4]}.zh.srt"
     return DailyFeedItemOut(
         id=str(row.get("id") or f"authorized-{channel}-{youtube_id}"),
         bvid=youtube_id,
@@ -85,6 +92,8 @@ def _item_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         tags=tags,
         source="authorized",
         reason="authorized_channel",
+        subtitleEnUrl=oss_redirect_path(en_rel) if en_rel else None,
+        subtitleZhUrl=oss_redirect_path(zh_rel) if zh_rel else None,
     )
 
 

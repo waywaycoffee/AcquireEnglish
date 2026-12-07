@@ -37,12 +37,16 @@ def test_oss_row_prefers_video_rel_over_youtube_watch_url() -> None:
             "watch_url": "https://www.youtube.com/watch?v=demo",
             "topic": "daily_life",
             "level": "A1",
+            "subtitle_en_rel": "videos/youtube_songs/demo.en.srt",
+            "subtitle_zh_rel": "videos/youtube_songs/demo.zh.srt",
         }
     )
     assert item is not None
     assert item.source == "authorized"
     assert item.watchUrl.startswith("/api/content/media/oss-redirect?rel=")
     assert "videos%2Fyoutube_songs%2Fdemo.mp4" in item.watchUrl
+    assert item.subtitleEnUrl and "demo.en.srt" in item.subtitleEnUrl
+    assert item.subtitleZhUrl and "demo.zh.srt" in item.subtitleZhUrl
 
 
 def test_loose_catalog_has_interest_topics():
