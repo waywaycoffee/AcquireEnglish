@@ -128,6 +128,11 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         watch = str(row.get("watch_url") or "").strip()
         if not watch:
             watch = f"https://www.bilibili.com/video/{bvid}"
+        # Softsubs live on OSS (subtitles/bilibili/<BV>/en.srt|zh.srt). The
+        # player only learns about them through these URLs — without them the
+        # episode looks like a burned-in 硬字幕 course and shows the ASR CTA.
+        sub_en_rel = str(row.get("subtitle_en_rel") or "").strip()
+        sub_zh_rel = str(row.get("subtitle_zh_rel") or "").strip()
         return DailyFeedItemOut(
             id=item_id or f"loose-bili-{bvid}",
             bvid=bvid,
@@ -136,6 +141,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
             authorId="bilibili",
             coverUrl=cover,
             durationSec=duration_sec,
+            subtitleEnUrl=oss_redirect_path(sub_en_rel) if sub_en_rel else None,
+            subtitleZhUrl=oss_redirect_path(sub_zh_rel) if sub_zh_rel else None,
             watchUrl=watch,
             description=str(row.get("notes") or "").strip() or None,
             tags=tags,
