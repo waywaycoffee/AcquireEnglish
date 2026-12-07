@@ -176,21 +176,36 @@ const SRC = {
   mush:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DIXzbskiEoIGBRxvgFHc1a2wnHf',
   bg:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhJbbd7y1ocqcHx5znrcKU7nndg',
   bg2:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KHzybarewoe49HxE5pgcObrtnl8',
-  bg3:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IQoHbhZQGomD2CxjlPAcLs1Fnix'
+  bg3:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IQoHbhZQGomD2CxjlPAcLs1Fnix',
+  // 怪物 / 障碍版（同样三套场景，路两侧夹着对手）
+  bgM:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FB08b5O4eo9rKxx5TMCcOHQNnve',
+  bg2M:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ROqgbjOqio4oo1xsNrlcn0Lxnrg',
+  bg3M:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Eno8bwJAGoasrgxYSGScaX0Onyd'
 };
 const IMG = {};
-['frog','candy','bg','bg2','bg3','line','tree','mush','cat','pup','gate'].forEach(function(k){ IMG[k] = new Image(); });
-function loadImg(k, next){
+['frog','candy','bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush','cat','pup','gate'].forEach(function(k){ IMG[k] = new Image(); });
+// 就绪判断：不用 complete/onload 单标志（headless 与缓存命中时都不可靠），
+// 一律看 naturalWidth，配合 ready 双保险
+function imgReady(im){ return !!(im && (im.ready === true || im.naturalWidth > 0)); }
+function loadImg(k){
   const im = new Image();
-  im.onload = function(){ this.ready = true; if (next) next(); };
-  im.onerror = function(){ this.ready = false; if (next) next(); };
+  im.decoding = 'async';
+  im.onload = function(){ im.ready = true; };
+  im.onerror = function(){ im.ready = false; };
   im.src = SRC[k]; IMG[k] = im;
 }
 // 角色与 HUD 先加载；场景图串行，避免同时抢连接导致某张一直不完成
 loadImg('frog'); loadImg('candy');
-loadImg('bg', function(){ loadImg('bg2', function(){ loadImg('bg3', function(){
-  loadImg('line', function(){ loadImg('tree', function(){ loadImg('mush'); }); });
-}); }); });
+// 场景图串行，避免同时抢连接；ready 用 imgReady（naturalWidth）判定
+function loadChain(keys, i){
+  if (i >= keys.length) return;
+  loadImg(keys[i]);
+  const im = IMG[keys[i]];
+  const step = function(){ loadChain(keys, i + 1); };
+  im.addEventListener('load', step, {once: true});
+  im.addEventListener('error', step, {once: true});
+}
+loadChain(['bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush'], 0);
 
 let AC = null;
 function tone(f, d, t, v){
@@ -390,14 +405,28 @@ function update(dt){
 }
 
 /* ============ 绘制 ============ */
-function sceneIdx(){ return Math.floor((G.layer || 0) / 3) % 3; }   // 每 3 关换一套场景
+// 调试 / 演示：?scene=0..2 锁场景，?monster=0|1 锁普通或怪物版
+const QS = new URLSearchParams(location.search || '');
+const FORCE_SCENE = QS.has('scene') ? clamp(+QS.get('scene') | 0, 0, 2) : null;
+const FORCE_MON = QS.has('monster') ? (+QS.get('monster') ? 1 : 0) : null;
+
+function sceneIdx(){ return FORCE_SCENE != null ? FORCE_SCENE : Math.floor((G.layer || 0) / 3) % 3; }   // 每 3 关换一套场景
 function isDay(){ return sceneIdx() === 1; }
-function bgFor(){ return [IMG.bg, IMG.bg2, IMG.bg3][sceneIdx()]; }
+// 怪物版：6 关一个循环，后半段换成"路两侧有对手"的那套场景
+function monsterMode(){ return FORCE_MON != null ? FORCE_MON === 1 : Math.floor((G.layer || 0) / 6) % 2 === 1; }
+function bgFor(){
+  const i = sceneIdx();
+  if (monsterMode()){
+    const m = [IMG.bgM, IMG.bg2M, IMG.bg3M][i];
+    if (imgReady(m)) return m;
+  }
+  return [IMG.bg, IMG.bg2, IMG.bg3][i];
+}
 let lastBg = null;
 function bgPick(){                 // 新场景未就绪时沿用上一张，避免闪回矢量图
   const im = bgFor();
-  if (im && im.ready){ lastBg = im; return im; }
-  return (lastBg && lastBg.ready) ? lastBg : null;
+  if (imgReady(im)){ lastBg = im; return im; }
+  return imgReady(lastBg) ? lastBg : null;
 }
 function bgReady(){ return !!bgPick(); }
 
@@ -426,7 +455,7 @@ function sky(){
   ctx.fillStyle = rg; ctx.fillRect(0, HORIZON - 230, CW, 400);
 
   // 远景森林剪影
-  if (IMG.line.ready){
+  if (imgReady(IMG.line)){
     const lw = CW + 40, lh = lw * 814 / 2896;
     ctx.save(); ctx.globalAlpha = .85;
     ctx.drawImage(IMG.line, -20, HORIZON + 6 - lh * .86, lw, lh);
@@ -529,7 +558,7 @@ function scenery(){
       const w = h * (useMush ? .86 : .92);
       ctx.save();
       ctx.globalAlpha = .55 + .45 * (1 - t);
-      if (img.ready){
+      if (imgReady(img)){
         ctx.filter = 'brightness(.60) saturate(.82)';
         ctx.drawImage(img, x - w / 2, y - h, w, h);
         ctx.filter = 'none';
@@ -580,6 +609,17 @@ function drawGateShape(cx, yb, w, h, style){
   }
   if (style.tint){ gatePath(cx, yb, w, h); ctx.fillStyle = style.tint; ctx.fill(); }
 
+  // 实体拱门：厚门框（深色骨 + 亮糖霜边）
+  if (w > 38){
+    const th = Math.max(1.8, w * .075);
+    ctx.save();
+    gatePath(cx, yb, w, h);
+    ctx.lineWidth = th * 1.9; ctx.strokeStyle = 'rgba(6,40,31,0.55)'; ctx.stroke();
+    gatePath(cx, yb, w, h);
+    ctx.lineWidth = th; ctx.strokeStyle = 'rgba(216,255,238,0.50)'; ctx.stroke();
+    ctx.restore();
+  }
+
   // 门洞（内拱向内收）—— 半透发光玻璃，能透出背景道路
   if (w > 34){
     const iw = w * .80, ih = h * .90;
@@ -596,6 +636,55 @@ function drawGateShape(cx, yb, w, h, style){
     const lg = ctx.createLinearGradient(0, yb - h, 0, yb - h * .45);
     lg.addColorStop(0, 'rgba(160,255,220,0.34)'); lg.addColorStop(1, 'rgba(160,255,220,0)');
     ctx.fillStyle = lg; gatePath(cx, yb - h * .05, iw, ih); ctx.fill(); ctx.restore();
+  }
+}
+
+/* 糖果灯笼 + 糖果球顶：实体拱门的装饰件 */
+function gateOrnament(cx, yb, w, h, style){
+  if (w < 52) return;
+  const yt = yb - h, s = style.s, dead = !!style.tint;
+  // 拱顶糖果球
+  const rC = Math.max(2.4, w * .085), cyC = yt - rC * .5;
+  const halo = ctx.createRadialGradient(cx, cyC, 1, cx, cyC, rC * 3.4);
+  halo.addColorStop(0, dead ? 'rgba(255,200,200,0.30)' : 'rgba(255,214,235,0.42)');
+  halo.addColorStop(1, 'rgba(255,214,235,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cyC, rC * 3.4, 0, 7); ctx.fill();
+  const bg = ctx.createRadialGradient(cx - rC * .35, cyC - rC * .4, rC * .1, cx, cyC, rC);
+  if (dead){ bg.addColorStop(0, '#ffd7d7'); bg.addColorStop(1, '#c06a6a'); }
+  else { bg.addColorStop(0, '#fff3fa'); bg.addColorStop(.55, '#ff9ec8'); bg.addColorStop(1, '#e0559a'); }
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cyC, rC, 0, 7); ctx.fill();
+  ctx.globalAlpha *= .85;
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.beginPath(); ctx.arc(cx - rC * .3, cyC - rC * .32, rC * .28, 0, 7); ctx.fill();
+  ctx.globalAlpha /= .85;
+
+  // 左右糖果灯笼：挂在拱肩内缘（横向不越门，避免与相邻门相撞）
+  const ly = yb - h * .80;
+  for (let k = 0; k < 2; k++){
+    const sgn = k === 0 ? -1 : 1, lx = cx + sgn * w * .235;
+    const lw = Math.max(4, w * .19), lh = lw * 1.15;
+    // 挂绳
+    ctx.strokeStyle = 'rgba(20,60,46,0.55)'; ctx.lineWidth = Math.max(.8, 1.1 * s);
+    ctx.beginPath(); ctx.moveTo(lx, ly - lh * 1.5); ctx.lineTo(lx, ly - lh * .55); ctx.stroke();
+    // 暖光
+    const lg2 = ctx.createRadialGradient(lx, ly, lw * .2, lx, ly, lw * 3.2);
+    lg2.addColorStop(0, dead ? 'rgba(255,190,190,0.42)' : 'rgba(255,226,150,0.55)');
+    lg2.addColorStop(1, 'rgba(255,226,150,0)');
+    ctx.fillStyle = lg2; ctx.beginPath(); ctx.arc(lx, ly, lw * 3.2, 0, 7); ctx.fill();
+    // 灯身
+    const bgr = ctx.createLinearGradient(lx - lw, ly, lx + lw, ly);
+    if (dead){ bgr.addColorStop(0, '#8a4343'); bgr.addColorStop(.5, '#d98b8b'); bgr.addColorStop(1, '#8a4343'); }
+    else { bgr.addColorStop(0, '#e8743c'); bgr.addColorStop(.45, '#ffd07a'); bgr.addColorStop(1, '#e8743c'); }
+    ctx.fillStyle = bgr;
+    ctx.beginPath(); ctx.ellipse(lx, ly, lw * .62, lh * .52, 0, 0, 7); ctx.fill();
+    // 顶盖 / 底座
+    ctx.fillStyle = dead ? 'rgba(90,50,50,0.9)' : 'rgba(58,120,86,0.92)';
+    rr(lx - lw * .34, ly - lh * .62, lw * .68, Math.max(1.1, lh * .16), 1); ctx.fill();
+    rr(lx - lw * .30, ly + lh * .44, lw * .60, Math.max(1, lh * .14), 1); ctx.fill();
+    // 流苏
+    ctx.strokeStyle = dead ? 'rgba(200,140,140,0.7)' : 'rgba(255,214,140,0.85)';
+    ctx.lineWidth = Math.max(.7, .9 * s);
+    ctx.beginPath(); ctx.moveTo(lx, ly + lh * .58); ctx.lineTo(lx, ly + lh * .86); ctx.stroke();
   }
 }
 
@@ -648,6 +737,7 @@ function drawGates(){
       }
       if (g.dead){ style.fillTop = 'rgba(255,255,255,0.10)'; style.fillMid = 'rgba(255,255,255,0.07)'; style.fillBot = 'rgba(255,255,255,0.05)'; }
       drawGateShape(p.x, p.y, w, h, style);
+      gateOrnament(p.x, p.y, w, h, style);
       if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
       ctx.restore();
       // 正确门在判定后脉冲
@@ -663,23 +753,42 @@ function drawGates(){
 function drawHero(){
   const x = G.heroX, y = 802;
   ctx.save();
-  // 影子
-  ctx.fillStyle = 'rgba(0,0,0,0.32)';
-  ctx.beginPath(); ctx.ellipse(x, y + 56, 38, 11, 0, 0, 7); ctx.fill();
-  // 跑步尘土
-  if (G.state === 'run'){
-    const k = (G.t * 8) % 1;
-    ctx.globalAlpha = .22 * (1 - k);
-    ctx.fillStyle = '#cfeee0';
-    for (let i = 0; i < 3; i++){
-      ctx.beginPath(); ctx.arc(x - 14 + i * 13, y + 34 + k * 14, 3 + k * 6, 0, 7); ctx.fill();
+  // —— 跑步循环：蹬地 → 腾空 → 落地压扁（squash & stretch）——
+  const period = .34, running = G.state === 'run';
+  const p = running ? (G.t / period) % 1 : 0;
+  const hop = running ? Math.sin(p * Math.PI) : 0;        // 0→1→0 腾空
+  const land = running ? Math.pow(1 - hop, 5) : 0;        // 触地瞬间≈1
+  const lift = hop * 16;                                  // 最高抬 16px
+  const sy = 1 + .09 * hop - .11 * land;                  // 腾空拉长 / 落地压扁
+  const sx = 1 - .06 * hop + .09 * land;
+  const sway = running ? Math.sin(p * Math.PI * 2) * 2.4 : 0;
+  const lean = running ? .018 + hop * .035 : .006;         // 前倾
+
+  // 每步一次扬尘
+  if (running){
+    const step = Math.floor(G.t / period);
+    if (G._step !== step){
+      G._step = step;
+      for (let i = 0; i < 3; i++){
+        G.fx.push({ x: x + (i - 1) * 11 + (Math.random() - .5) * 8, y: y + 50,
+          vx: (i - 1) * 30 + (Math.random() - .5) * 16, vy: -14 - Math.random() * 20,
+          t: 0, life: .40, r: 3 + Math.random() * 2.4, c: 'rgba(220,244,232,0.50)' });
+      }
     }
-    ctx.globalAlpha = 1;
   }
-  const bob = Math.sin(G.t * 12) * 3.2;
-  const tilt = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0009;
-  ctx.translate(x, y + bob); ctx.rotate(tilt); ctx.translate(-x, -y);
-  if (IMG.frog.ready) ctx.drawImage(IMG.frog, x - 53, y - 53, 106, 106);
+
+  // 影子：随腾空缩小、变淡
+  ctx.save();
+  ctx.globalAlpha = .32 * (1 - lift / 44);
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(x, y + 56, 38 * (1 - lift / 95), 11 * (1 - lift / 72), 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // 身体：以脚底为支点挤压伸展
+  const footY = y + 53;
+  const steer = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0010;
+  ctx.translate(x + sway, footY); ctx.rotate(steer + lean); ctx.scale(sx, sy);
+  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, -53, -106, 106, 106);
   ctx.restore();
 
   // 车道指示
@@ -715,7 +824,7 @@ function hud(){
   ctx.save();
   // 糖果
   ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(14, 16, 128, 44, 22); ctx.fill();
-  if (IMG.candy.ready) ctx.drawImage(IMG.candy, 20, 23, 28, 28);
+  if (imgReady(IMG.candy)) ctx.drawImage(IMG.candy, 20, 23, 28, 28);
   ctx.fillStyle = '#f2fbf6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.font = '800 19px "PingFang SC","Noto Sans SC",sans-serif';
   ctx.fillText(String(G.candy), 54, 39);
@@ -788,10 +897,10 @@ function question(){
     ctx.save(); ctx.globalAlpha = a * .95;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 20px "PingFang SC","Noto Sans SC",sans-serif';
-    const tw = ctx.measureText(cn).width + 34;
+    const tw = ctx.measureText(big).width + 34;
     ctx.fillStyle = 'rgba(6,22,17,0.86)'; rr(CW / 2 - tw / 2, barY - 17, tw, 34, 17); ctx.fill();
     ctx.strokeStyle = 'rgba(158,242,194,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.fillStyle = '#eafff1'; ctx.fillText(cn, CW / 2, barY + 1);
+    ctx.fillStyle = '#eafff1'; ctx.fillText(big, CW / 2, barY + 1);
     ctx.restore();
   }
 }
@@ -842,7 +951,7 @@ function panelReady(){
   ctx.fillStyle = 'rgba(200,255,225,0.62)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
   ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 254);
-  if (IMG.frog.ready) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
+  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
 
   const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%', '速度越来越快，连对金币翻倍'];
   ctx.fillStyle = 'rgba(230,255,240,0.74)';
