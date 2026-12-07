@@ -285,14 +285,14 @@ function makeSet(avoidLane){
 function newGame(){
   const gates = [];
   for (let i = 0; i < POOL; i++){
-    gates.push({ z: .55 + i * GAP, set: makeSet(null) });
+    gates.push({ z: .55 + i * GAP, set: makeSet(null), block: null });
   }
   return {
     state: 'ready', layer: 0, hearts: MAX_HEARTS, candy: 12, score: 0,
     heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
     gates, speed: DIFF.spd, combo: 0, best: bestOf(), phase: 0,
     fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
-    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0
+    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0, missStreak: 0, chase: null, boost: 0
   };
 }
 let G = null;
@@ -326,9 +326,20 @@ cv.addEventListener('pointerdown', e => {
   steer(p.x);
 });
 cv.addEventListener('pointermove', e => { if (drag && G.state === 'run') steer(toCanvas(e).x); });
-cv.addEventListener('pointerup', () => { drag = false; });
+cv.addEventListener('pointerup', () => { drag = false; upPrev = null; });
+
+// 上滑加速（追猎时）
+let upPrev = null, upAcc = 0;
+cv.addEventListener('pointerdown', e => { upAcc = 0; upPrev = toCanvas(e).y; });
+cv.addEventListener('pointermove', e => {
+  if (!G.chase || upPrev == null) return;
+  const yy = toCanvas(e).y;
+  upAcc += upPrev - yy; upPrev = yy;
+  if (upAcc > 18){ upAcc = 0; boostChase(); }
+});
 window.addEventListener('keydown', e => {
   if (G.state !== 'run') return;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W'){ boostChase(); return; }
   if (e.key === 'ArrowLeft' || e.key === 'a') G.heroLane = clamp(G.heroLane - 1, 0, 3);
   if (e.key === 'ArrowRight' || e.key === 'd') G.heroLane = clamp(G.heroLane + 1, 0, 3);
 });
@@ -352,7 +363,7 @@ function resolve(idx){
   g.set.hit = lane; g.dead = true;
 
   if (ok){
-    G.combo++; G.anim = { k: 'cheer', t: 0 };
+    G.combo++; G.anim = { k: 'cheer', t: 0 }; G.missStreak = 0;
     const mul = Math.min(5, 1 + Math.floor(G.combo / 4));
     const gain = Math.round(10 * mul * DIFF.mult);
     G.candy = Math.min(9999, G.candy + gain);
@@ -375,6 +386,8 @@ function resolve(idx){
     G.candy = Math.max(0, Math.round(G.candy * .85));
     G.flash = .8; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .16;
     G.anim = { k: 'hurt', t: 0 }; G.claw = 1;
+    G.missStreak = (G.missStreak || 0) + 1;
+    if (G.missStreak >= 2 && !G.chase && G.hearts > 0){ G.missStreak = 0; startChase(); }
     G.review = { cn: g.set.cn, ans: g.set.ans, lane: g.set.correct }; G.reviewT = 0;
     tone(150, .3, 'sawtooth', .055);
     for (let i = 0; i < 16; i++){
@@ -385,7 +398,35 @@ function resolve(idx){
   }
 
   const trim = G.gates.filter(x => !x.dead).slice(-1)[0];
-  G.gates.push({ z: (trim ? trim.z : .9) + GAP, set: makeSet(lane) });
+  G.gates.push({ z: (trim ? trim.z : .9) + GAP, set: makeSet(lane), block: rollBlock(lane) });
+}
+
+/* ============ 挡道怪 & 追猎 ============ */
+// 挡道：只在第 3 关后出现，占一条绝不是答案的车道（不泄题，只减选项）
+function rollBlock(correctLane){
+  if (G.layer < 3) return null;
+  if (Math.random() > .42) return null;
+  const pool = [0, 1, 2, 3].filter(l => l !== correctLane);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function startChase(){
+  G.chase = { p: .02 };
+  G.boost = 0;
+  G.msg = '怪物追上来了 · 上滑加速'; G.msgT = 0;
+  tone(170, .5, 'sawtooth', .06);
+}
+
+function boostChase(){
+  if (!G.chase) return;
+  G.boost = Math.min(1, G.boost + .52);
+  G.chase.p = Math.max(0, G.chase.p - .13);
+  for (let i = 0; i < 8; i++){
+    G.fx.push({ x: G.heroX + (Math.random() - .5) * 70, y: 820 - Math.random() * 40,
+      vx: (Math.random() - .5) * 60, vy: 60 + Math.random() * 90, t: 0, life: .38,
+      r: 3 + Math.random() * 2, c: 'rgba(210,255,235,0.55)' });
+  }
+  tone(680 + Math.random() * 80, .07, 'triangle', .04);
 }
 
 /* ============ 更新 ============ */
@@ -395,6 +436,23 @@ function update(dt){
   G.flash = Math.max(0, G.flash - dt * 1.6);
   G.shake = Math.max(0, G.shake - dt * 2.2);
   G.claw = Math.max(0, G.claw - dt * 1.1);
+  G.boost = Math.max(0, G.boost - dt * .42);
+  if (G.chase){
+    const c = G.chase;
+    let dp = (.055 + .013 * DIFF.mult) * (1 - .55 * G.boost);
+    if (G.boost > .1) dp -= .080 * G.boost;
+    c.p = clamp(c.p + dp * dt, 0, 1.2);
+    if (c.p <= 0){
+      G.chase = null; G.candy = Math.min(9999, G.candy + 20);
+      G.msg = '甩开怪物 · 糖果 +20'; G.msgT = 0; tone(760, .18, 'sine', .05);
+    } else if (c.p >= 1){
+      G.chase = null; G.boost = 0; G.hearts = Math.max(0, G.hearts - 1);
+      G.flash = .9; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .18;
+      G.anim = { k: 'hurt', t: 0 }; G.claw = 1;
+      tone(140, .45, 'sawtooth', .07);
+      if (G.hearts <= 0) setTimeout(() => { if (G.hearts <= 0){ G.state = 'over'; tone(200, .6, 'sine', .06); } }, 640);
+    }
+  }
   if (G.anim){ G.anim.t += dt; const lim = G.anim.k === 'cheer' ? .60 : G.anim.k === 'hurt' ? .75 : G.anim.k === 'dash' ? .85 : 9;
     if (G.anim.k !== 'idle' && G.anim.k !== 'run' && G.anim.t > lim) G.anim = { k: G.state === 'run' ? 'run' : 'idle', t: 0 }; }
 
@@ -408,7 +466,7 @@ function update(dt){
   if (G.state !== 'run') return;
 
   // 门推进：已穿过的门加速掠出
-  for (const g of G.gates) g.z -= (g.dead ? Math.max(1.7, G.speed * 1.7) : G.speed) * dt;
+  for (const g of G.gates) g.z -= (g.dead ? Math.max(1.7, G.speed * 1.7) : G.speed * (1 + .65 * G.boost)) * dt;
   G.gates = G.gates.filter(g => !(g.dead && g.z < -.30));
   let live = null;
   for (const g of G.gates) if (!g.dead && (!live || g.z < live.z)) live = g;
@@ -756,9 +814,14 @@ function drawGates(){
         style = { frame: 'rgba(170,250,214,0.85)', tint: null, fillTop: 'rgba(58,132,106,0.52)', fillMid: 'rgba(24,74,58,0.60)', fillBot: 'rgba(10,38,30,0.70)', plate: 'rgba(240,255,250,0.94)', text: '#07261c', s: p.s };
       }
       if (g.dead){ style.fillTop = 'rgba(255,255,255,0.10)'; style.fillMid = 'rgba(255,255,255,0.07)'; style.fillBot = 'rgba(255,255,255,0.05)'; }
+      const blocked = !g.dead && g.block === lane;
+      if (blocked){
+        style = { frame: 'rgba(150,120,120,0.20)', tint: null, fillTop: 'rgba(20,44,36,0.74)', fillMid: 'rgba(13,33,26,0.80)', fillBot: 'rgba(8,24,19,0.84)', plate: 'rgba(8,26,20,0.55)', text: 'rgba(200,230,215,0.18)', s: p.s };
+      }
       drawGateShape(p.x, p.y, w, h, style);
       gateOrnament(p.x, p.y, w, h, style);
-      if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
+      if (blocked) drawBlocker(p.x, p.y, w, h, p.s, p.a);
+      else if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
       ctx.restore();
       // 正确门在判定后脉冲
       if (g.dead && isAns && g.z > 0){
@@ -768,6 +831,125 @@ function drawGates(){
       }
     }
   }
+}
+
+// 挡道怪：蹲在门口把那条路堵死
+function drawBlocker(x, y, w, h, s, a){
+  const bob = Math.sin(G.t * 3.1 + x * .05) * 3 * s;
+  const cx = x, by = y + bob;
+  const bw = w * .86, bh = h * .50;
+  ctx.save();
+  ctx.globalAlpha = a;
+  // 暗底
+  const bg = ctx.createRadialGradient(cx, by - bh * .45, 4, cx, by - bh * .45, bw * .72);
+  bg.addColorStop(0, 'rgba(40,18,34,0.92)'); bg.addColorStop(1, 'rgba(14,8,16,0.35)');
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .42, bw * .56, bh * .58, 0, 0, 7); ctx.fill();
+  // 身体
+  ctx.fillStyle = '#3a2438';
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .40, bw * .42, bh * .48, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,190,140,0.16)';
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .22, bw * .26, bh * .24, 0, 0, 7); ctx.fill();
+  // 耳朵
+  ctx.fillStyle = '#3a2438';
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .26, by - bh * .74);
+    ctx.lineTo(cx + sd * bw * .36, by - bh * 1.02);
+    ctx.lineTo(cx + sd * bw * .10, by - bh * .86);
+    ctx.closePath(); ctx.fill();
+  }
+  // 眼睛
+  for (const sd of [-1, 1]){
+    const ex = cx + sd * bw * .17, ey = by - bh * .58;
+    const gl = ctx.createRadialGradient(ex, ey, 1, ex, ey, 12 * s);
+    gl.addColorStop(0, 'rgba(255,214,120,0.95)'); gl.addColorStop(1, 'rgba(255,140,60,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(ex, ey, 12 * s, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd98a';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 4.2 * s, 5.2 * s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#241018';
+    ctx.beginPath(); ctx.ellipse(ex, ey + .6 * s, 1.5 * s, 3 * s, 0, 0, 7); ctx.fill();
+  }
+  // 嘴 + 牙
+  ctx.strokeStyle = 'rgba(255,150,160,0.75)'; ctx.lineWidth = Math.max(1.4, 2.2 * s);
+  ctx.beginPath(); ctx.arc(cx, by - bh * .34, bw * .16, .12 * Math.PI, .88 * Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,248,240,0.9)';
+  for (let i = -1; i <= 1; i++){
+    ctx.beginPath();
+    ctx.moveTo(cx + i * bw * .10 - 2 * s, by - bh * .365);
+    ctx.lineTo(cx + i * bw * .10 + 2 * s, by - bh * .365);
+    ctx.lineTo(cx + i * bw * .10, by - bh * .335);
+    ctx.closePath(); ctx.fill();
+  }
+  // 爪子搭在门框上
+  ctx.strokeStyle = '#4a2e42'; ctx.lineWidth = Math.max(2, 5 * s); ctx.lineCap = 'round';
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .30, by - bh * .46);
+    ctx.quadraticCurveTo(cx + sd * bw * .62, by - bh * .30, cx + sd * bw * .60, by - bh * .02);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// 追猎怪：从画面底部压上来
+function drawChase(){
+  if (!G.chase) return;
+  const p = clamp(G.chase.p, 0, 1);
+  if (p < .04) return;
+  const baseY = CH + 150 - p * 320;          // p=1 时逼近角色脚边
+  const sc = .55 + p * .85;
+  const cx = CW / 2 + (G.heroX - CW / 2) * .35;
+  ctx.save();
+  // 底部暗雾
+  const fog = ctx.createLinearGradient(0, baseY - 60 * sc, 0, CH);
+  fog.addColorStop(0, 'rgba(22,6,18,0)');
+  fog.addColorStop(.55, 'rgba(22,6,18,' + (0.30 + .35 * p).toFixed(3) + ')');
+  fog.addColorStop(1, 'rgba(12,3,10,' + (0.62 + .25 * p).toFixed(3) + ')');
+  ctx.fillStyle = fog; ctx.fillRect(0, baseY - 60 * sc, CW, CH - baseY + 60 * sc);
+  // 身体
+  const bw = 150 * sc, bh = 170 * sc;
+  ctx.fillStyle = 'rgba(30,12,26,0.94)';
+  ctx.beginPath(); ctx.ellipse(cx, baseY + bh * .5, bw * .5, bh * .55, 0, 0, 7); ctx.fill();
+  // 耳朵
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .22, baseY + bh * .12);
+    ctx.lineTo(cx + sd * bw * .40, baseY - bh * .34);
+    ctx.lineTo(cx + sd * bw * .06, baseY - bh * .02);
+    ctx.closePath(); ctx.fill();
+  }
+  // 眼睛
+  for (const sd of [-1, 1]){
+    const ex = cx + sd * bw * .17, ey = baseY + bh * .26;
+    const gl = ctx.createRadialGradient(ex, ey, 2, ex, ey, 26 * sc);
+    gl.addColorStop(0, 'rgba(255,90,90,0.95)'); gl.addColorStop(1, 'rgba(255,60,60,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(ex, ey, 26 * sc, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd0d4';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 5.5 * sc, 7 * sc, 0, 0, 7); ctx.fill();
+  }
+  // 牙
+  ctx.fillStyle = 'rgba(255,248,244,0.92)';
+  for (let i = -2; i <= 2; i++){
+    ctx.beginPath();
+    ctx.moveTo(cx + i * bw * .10 - 3.4 * sc, baseY + bh * .44);
+    ctx.lineTo(cx + i * bw * .10 + 3.4 * sc, baseY + bh * .44);
+    ctx.lineTo(cx + i * bw * .10, baseY + bh * .52);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  // 提示：上滑加速
+  ctx.save();
+  const pulse = .6 + .4 * Math.sin(G.t * 7);
+  ctx.globalAlpha = .85 * pulse;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 20px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = '#ffe6a8';
+  const hintY = 332;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 8;
+  ctx.fillText('↑ 上滑加速甩开它', CW / 2, hintY);
+  ctx.restore();
 }
 
 function drawHero(){
@@ -787,6 +969,7 @@ function drawHero(){
   let sx = 1 - .06 * hop + .09 * land;
   let rot = running ? .018 + hop * .035 : .008;
   let offX = 0, alpha = 1, hurtFlash = 0, dashLv = 0, cheerLv = 0;
+  if (G.boost > 0) dashLv = Math.max(dashLv, G.boost * .9);
 
   // —— 待机：呼吸起伏 ——
   if (!running){
@@ -1160,7 +1343,7 @@ function render(){
   if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
 
   sky(); road(); scenery();
-  if (G.state !== 'ready'){ drawGates(); drawHero(); drawFx(); }
+  if (G.state !== 'ready'){ drawGates(); drawChase(); drawHero(); drawFx(); }
   if (G.flash > 0){
     ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
     ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
