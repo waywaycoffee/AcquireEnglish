@@ -110,13 +110,20 @@ function groundY(z){
 /* ============ 状态 ============ */
 const MAX_HEARTS = 3, POOL = 3, GAP = .50, JUDGE_Z = .10;
 
+const DIRS = ['mix', 'cn2en', 'en2cn'];
+let DIR = 'mix';                       // 混合 / 中译英 / 英译中
+
 function makeSet(avoidLane){
   const pick = shuffle(BANK.slice()).slice(0, 4);
   const ans = pick[0];
-  const opts = shuffle(pick.map(w => w[0]));
-  let correct = opts.indexOf(ans[0]);
+  let dir = DIR === 'mix' ? (Math.random() < .5 ? 'cn2en' : 'en2cn') : DIR;
+  const toCn = dir === 'en2cn';        // 题面英文，门上是中文
+  const opts = shuffle(pick.map(w => toCn ? w[1] : w[0]));
+  const right = toCn ? ans[1] : ans[0];
+  let correct = opts.indexOf(right);
   if (avoidLane != null && correct === avoidLane) correct = (correct + 1) % 4;
-  return { cn: ans[1], ans: ans[0], opts, correct, hit: null, dead: false };
+  return { dir, toCn, cn: ans[1], ans: ans[0], big: toCn ? ans[0] : ans[1],
+    opts, correct, hit: null, dead: false };
 }
 
 function newGame(){
@@ -143,7 +150,15 @@ let drag = false, dragX = 0;
 cv.addEventListener('pointerdown', e => {
   if (!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
   const p = toCanvas(e);
-  if (G.state === 'ready'){ if (p.y > 660) startRun(); return; }
+  if (G.state === 'ready'){
+    if (p.y > 556 && p.y < 602){                 // 方向切换
+      const i = clamp(Math.floor((p.x - 40) / ((CW - 80) / 3)), 0, 2);
+      DIR = DIRS[i]; tone(660, .07, 'sine', .05);
+      return;
+    }
+    if (p.y > 660) startRun();
+    return;
+  }
   if (G.state === 'over'){ if (p.y > 660) newRun(); return; }
   if (G.state !== 'run') return;
   drag = true; dragX = p.x;
@@ -613,17 +628,25 @@ function question(){
   ctx.fillStyle = cg; rr(34, y, w, h, 20); ctx.fill();
   ctx.lineWidth = 1.6; ctx.strokeStyle = day ? 'rgba(255,255,255,0.85)' : 'rgba(160,250,210,0.55)'; ctx.stroke();
 
-  const cn = g ? g.set.cn : '';
-  let fs = 38;
+  const big = g ? g.set.big : '';
+  const toCn = g ? g.set.toCn : false;
+  let fs = toCn ? 34 : 38;                 // 英文题面字号略小
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = day ? '#1d3a2e' : '#f2fff9';
   ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
-  while (ctx.measureText(cn).width > w - 42 && fs > 20){
+  while (ctx.measureText(big).width > w - 42 && fs > 18){
     fs -= 2; ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
   }
-  ctx.fillText(cn, CW / 2, y + h / 2 - 9);
+  const twBig = ctx.measureText(big).width;
+  if (twBig > w - 36){                      // 超长英文词横向压缩，绝不溢出卡片
+    const k = (w - 36) / twBig, my = y + h / 2 - 9;
+    ctx.save(); ctx.translate(CW / 2, my); ctx.scale(k, 1); ctx.translate(-CW / 2, -my);
+    ctx.fillText(big, CW / 2, my); ctx.restore();
+  } else {
+    ctx.fillText(big, CW / 2, y + h / 2 - 9);
+  }
   ctx.fillStyle = day ? 'rgba(30,58,46,0.55)' : 'rgba(180,240,215,0.62)';
   ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('跑进写着对应英文的门', CW / 2, y + h - 20);
+  ctx.fillText(toCn ? '跑进写着对应中文的门' : '跑进写着对应英文的门', CW / 2, y + h - 20);
   ctx.restore();
 
   // 门组贴近时，在门上方浮一条同文案小条（减少视线跳跃）
@@ -687,13 +710,26 @@ function panelReady(){
   ctx.fillText('答题门 · 跑酷', CW / 2, 210);
   ctx.fillStyle = 'rgba(200,255,225,0.62)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('四扇门迎面冲来，只有一扇写着正确英文', CW / 2, 254);
+  ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 254);
   if (IMG.frog.ready) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
 
   const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%', '速度越来越快，连对金币翻倍'];
   ctx.fillStyle = 'rgba(230,255,240,0.74)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
   rules.forEach((r, i) => ctx.fillText(r, CW / 2, 440 + i * 32));
+
+  // 答题方向：混合 / 中→英 / 英→中
+  const chips = [['mix', '混合'], ['cn2en', '中→英'], ['en2cn', '英→中']];
+  const cwid = (CW - 80) / 3;
+  ctx.font = '800 15px "PingFang SC","Noto Sans SC",sans-serif';
+  chips.forEach((c, i) => {
+    const on = DIR === c[0], x0 = 40 + i * cwid;
+    ctx.fillStyle = on ? '#8cf5b4' : 'rgba(255,255,255,0.10)';
+    rr(x0 + 4, 556, cwid - 8, 44, 22); ctx.fill();
+    if (!on){ ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(160,250,210,0.30)'; ctx.stroke(); }
+    ctx.fillStyle = on ? '#0c2a1c' : 'rgba(220,250,236,0.82)';
+    ctx.fillText(c[1], x0 + cwid / 2, 579);
+  });
 
   ctx.fillStyle = '#8cf5b4'; rr(60, 616, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
