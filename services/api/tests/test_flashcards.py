@@ -384,3 +384,52 @@ def test_pack_takes_over_after_free_quota(client):
     resp = client.post("/api/flashcards", json={"pool_ids": ids})
     assert resp.status_code == 402
     assert "加量包" in resp.json()["detail"]
+
+
+def _seed_monthly(user_id: int, month_limit: int = 1) -> None:
+    """把用户的闪卡额度行改成已订阅状态（1 张月度额度，到期日在一年后）。"""
+    import sqlite3
+    from datetime import datetime, timedelta
+
+    key = datetime.now().date().isoformat()[:7]
+    expires = (datetime.now() + timedelta(days=365)).strftime(
+        "%Y-%m-%d %H:%M:%S.000000+00:00"
+    )
+    conn = sqlite3.connect(_TMP_DB)
+    try:
+        conn.execute(
+            "INSERT INTO user_flashcard_quotas "
+            "(user_id, free_used, free_limit, plan, period_key, month_used, "
+            "month_limit, pass_expires) "
+            "VALUES (?, 0, 3, 'monthly', ?, 0, ?, ?) "
+            "ON CONFLICT(user_id) DO UPDATE SET "
+            "plan='monthly', period_key=excluded.period_key, "
+            "month_used=0, month_limit=excluded.month_limit, "
+            "pass_expires=excluded.pass_expires",
+            (user_id, key, month_limit, expires),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def test_subscription_is_exclusive(client):
+    """独占订阅：订阅期内只吃月度额度，免费与加量包都不动；用尽即 402。"""
+    _seed_monthly(client.user_id, month_limit=1)
+    _seed_pack(client.user_id, quantity=3)
+
+    ids = _collect(client, ["sub_a", "sub_b", "sub_c"])
+    first = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert first.status_code == 201, first.text
+    quota = client.get("/api/flashcards/quota").json()
+    assert quota["plan"] == "monthly"
+    assert quota["month_left"] == 0
+    assert quota["free_used"] == 0       # 免费额度没被吃掉
+    assert quota["pack_left"] == 3       # 加量包没被吃掉
+    assert quota["subscription_exclusive"] is True
+
+    ids2 = _collect(client, ["sub_d", "sub_e", "sub_f"])
+    second = client.post("/api/flashcards", json={"pool_ids": ids2})
+    assert second.status_code == 402
+    assert "订阅" in second.json()["detail"]
+    assert client.get("/api/flashcards/quota").json()["pack_left"] == 3

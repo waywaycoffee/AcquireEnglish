@@ -41,6 +41,9 @@ _DAILY_CAP_DETAIL = "今日闪卡已达上限（每天最多 6 张），明天�
 # 加量包在权益系统里的承载：efficiency / flashcard_pack / quantity=张数
 _PACK_KIND = "efficiency"
 _PACK_REF = "flashcard_pack"
+# 独占订阅：订阅期内只用月度额度，免费体验与加量包保留到订阅结束后。
+# 改成 False 即变为「订阅额度用尽后可继续消耗加量包」。
+_SUBSCRIPTION_EXCLUSIVE = True
 
 
 def _today() -> str:
@@ -131,6 +134,7 @@ def _quota_out(row: UserFlashcardQuota, today: str) -> dict:
         "price_per_card": 0.8,
         "price_monthly": 9,
         "daily_limit": _DAILY_SUCCESS_CAP,
+        "subscription_exclusive": _SUBSCRIPTION_EXCLUSIVE,
     }
 
 
@@ -393,19 +397,25 @@ async def create_card(
     quota_row = await _quota(db, user.id)
     info = _quota_out(quota_row, day_key)
     # 扣费顺序：包月当月额度 → 免费体验 → 加量包余额。
-    if info["plan"] == "monthly" and info["month_left"] > 0:
-        charge = "monthly"
-    elif info["plan"] != "monthly" and info["free_left"] > 0:
-        charge = "free"
-    else:
-        # 包月额度用尽或免费体验用尽时，改扣加量包；扣减放到故事生成成功之后。
-        if await _pack_left(db, user.id) > 0:
-            charge = "pack"
-        elif info["plan"] == "monthly":
+    if info["plan"] == "monthly":
+        # 独占订阅：订阅期内只吃月度额度，免费体验与加量包都不消耗（留到订阅结束后再用）。
+        if info["month_left"] > 0:
+            charge = "monthly"
+        elif not _SUBSCRIPTION_EXCLUSIVE:
+            charge = "pack" if await _pack_left(db, user.id) > 0 else ""
+        else:
+            charge = ""
+        if not charge:
             raise HTTPException(
                 402,
-                "本月闪卡额度已用完，可购买加量包（10 张 ¥7 / 30 张 ¥18）",
+                "本月闪卡额度已用完（订阅期内不消耗免费额度与加量包，额度会在订阅结束后启用）",
             )
+    elif info["free_left"] > 0:
+        charge = "free"
+    else:
+        # 免费体验用尽时改扣加量包；扣减放到故事生成成功之后。
+        if await _pack_left(db, user.id) > 0:
+            charge = "pack"
         else:
             raise HTTPException(
                 402,

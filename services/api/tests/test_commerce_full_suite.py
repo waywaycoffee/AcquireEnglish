@@ -54,7 +54,9 @@ async def test_catalog_includes_efficiency_and_direct():
         res = await client.get("/api/commerce/catalog")
         assert res.status_code == 200
         body = res.json()
-        assert body.get("efficiency") == []
+        # 效率档只保留单词闪卡加量包（10 张 ¥7 / 30 张 ¥18），其余仍为空。
+        efficiency = {e["sku_code"] for e in body.get("efficiency", [])}
+        assert efficiency == {"flashcard.pack.10", "flashcard.pack.30"}
         assert body.get("direct") == []
         assert body.get("combos") == []
         membership = {m["sku_code"] for m in body.get("membership", [])}
