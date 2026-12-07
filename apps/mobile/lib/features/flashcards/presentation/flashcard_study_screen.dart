@@ -326,6 +326,7 @@ class _CardFront extends StatelessWidget {
                     status: card.status,
                     retrying: retrying,
                     onRetry: onRetry,
+                    words: card.words,
                   ),
                 Positioned(
                   top: 12,
@@ -449,11 +450,13 @@ class _ScenePlaceholder extends StatelessWidget {
     this.status = 'READY',
     this.retrying = false,
     this.onRetry,
+    this.words = const <FlashcardWord>[],
   });
 
   final String status;
   final bool retrying;
   final VoidCallback? onRetry;
+  final List<FlashcardWord> words;
 
   @override
   Widget build(BuildContext context) {
@@ -467,57 +470,163 @@ class _ScenePlaceholder extends StatelessWidget {
           colors: <Color>[Color(0xFFFDF6EA), Color(0xFFE9F0F7)],
         ),
       ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            if (busy)
-              const SizedBox(
+      child: busy
+          ? const Center(
+              child: SizedBox(
                 width: 26,
                 height: 26,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.2,
                   color: Color(0xFF8A9AAE),
                 ),
-              )
-            else
-              Icon(
-                failed ? Icons.image_not_supported_outlined : Icons.landscape_outlined,
-                size: 44,
-                color: const Color(0xFFB7C6D8),
               ),
-            const SizedBox(height: 12),
-            Text(
-              busy
-                  ? '插画生成中…'
-                  : failed
-                  ? '插画生成失败'
-                  : '还没有插画',
-              style: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF8A9AAE),
+            )
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      const Icon(
+                        Icons.text_fields_rounded,
+                        size: 16,
+                        color: Color(0xFF9AAABC),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          failed ? '插画生成失败 · 纯排版卡' : '插画未生成 · 纯排版卡',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                            color: Color(0xFF9AAABC),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  for (int i = 0; i < words.length; i += 1) ...<Widget>[
+                    if (i > 0) const SizedBox(height: 12),
+                    _TypoWordLine(index: i + 1, word: words[i]),
+                  ],
+                  if (onRetry != null) ...<Widget>[
+                    const SizedBox(height: 18),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton(
+                        onPressed: onRetry,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: VocabTheme.accent,
+                          visualDensity: VisualDensity.compact,
+                          side: BorderSide(
+                            color: VocabTheme.accent.withValues(alpha: 0.5),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                        ),
+                        child: Text(failed ? '重新生成插画' : '生成插画'),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-            if (!busy && onRetry != null) ...<Widget>[
-              const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: onRetry,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: VocabTheme.accent,
-                  side: BorderSide(
-                    color: VocabTheme.accent.withValues(alpha: 0.5),
+    );
+  }
+}
+
+/// 纯排版卡的一行：序号 + 词 + 音标 + 中文。
+class _TypoWordLine extends StatelessWidget {
+  const _TypoWordLine({required this.index, required this.word});
+
+  final int index;
+  final FlashcardWord word;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Container(
+          width: 20,
+          height: 20,
+          margin: const EdgeInsets.only(top: 2),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: VocabTheme.accent.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(7),
+          ),
+          child: Text(
+            '$index',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: VocabTheme.accent,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      word.lemma,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w900,
+                        height: 1.1,
+                        color: Color(0xFF243447),
+                      ),
+                    ),
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(11),
+                  if (word.ipa.isNotEmpty) ...<Widget>[
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        word.ipa,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFF8A9AAE),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (word.gloss.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(
+                  word.gloss,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: Color(0xFF5B6B7F),
                   ),
                 ),
-                child: Text(failed ? '重新生成' : '生成插画'),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
