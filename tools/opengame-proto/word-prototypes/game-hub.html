@@ -196,16 +196,8 @@ function loadImg(k){
 }
 // 角色与 HUD 先加载；场景图串行，避免同时抢连接导致某张一直不完成
 loadImg('frog'); loadImg('candy');
-// 场景图串行，避免同时抢连接；ready 用 imgReady（naturalWidth）判定
-function loadChain(keys, i){
-  if (i >= keys.length) return;
-  loadImg(keys[i]);
-  const im = IMG[keys[i]];
-  const step = function(){ loadChain(keys, i + 1); };
-  im.addEventListener('load', step, {once: true});
-  im.addEventListener('error', step, {once: true});
-}
-loadChain(['bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush'], 0);
+// 全部并行加载（每张 ~500px 宽，总量小）；就绪统一走 imgReady(naturalWidth)
+['bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush'].forEach(function(k){ loadImg(k); });
 
 let AC = null;
 function tone(f, d, t, v){
@@ -259,6 +251,24 @@ const MAX_HEARTS = 3, POOL = 3, GAP = .50, JUDGE_Z = .10;
 const DIRS = ['mix', 'cn2en', 'en2cn'];
 let DIR = 'mix';                       // 混合 / 中译英 / 英译中
 
+/* 难度 = 跑酷速度；越快得分越高（倍率同时作用于糖果、金币、分数） */
+const DIFFS = [
+  { k: 'easy', nm: '悠闲', spd: .50, cap: 1.06, mult: 1.0 },
+  { k: 'norm', nm: '标准', spd: .62, cap: 1.40, mult: 1.4 },
+  { k: 'hard', nm: '疾风', spd: .84, cap: 1.92, mult: 1.9 }
+];
+const QS_ALL = new URLSearchParams(location.search || '');
+let DIFF = DIFFS.filter(d => d.k === QS_ALL.get('diff'))[0] || DIFFS[1];
+const BEST = {};
+DIFFS.forEach(function(d){ let v = 0; try{ v = +localStorage.getItem('wg_best_' + d.k) || 0; }catch(_){} BEST[d.k] = v; });
+function bestOf(){ return BEST[DIFF.k] || 0; }
+function saveBest(n){
+  if (n > (BEST[DIFF.k] || 0)){
+    BEST[DIFF.k] = n;
+    try{ localStorage.setItem('wg_best_' + DIFF.k, String(n)); }catch(_){}
+  }
+}
+
 function makeSet(avoidLane){
   const pick = shuffle(BANK.slice()).slice(0, 4);
   const ans = pick[0];
@@ -280,7 +290,7 @@ function newGame(){
   return {
     state: 'ready', layer: 0, hearts: MAX_HEARTS, candy: 12, score: 0,
     heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
-    gates, speed: .60, combo: 0, best: 0, phase: 0,
+    gates, speed: DIFF.spd, combo: 0, best: bestOf(), phase: 0,
     fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
     review: null, reviewT: 0, stall: 0, t: 0, coins: 0
   };
@@ -297,12 +307,17 @@ cv.addEventListener('pointerdown', e => {
   if (!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
   const p = toCanvas(e);
   if (G.state === 'ready'){
-    if (p.y > 556 && p.y < 602){                 // 方向切换
-      const i = clamp(Math.floor((p.x - 40) / ((CW - 80) / 3)), 0, 2);
-      DIR = DIRS[i]; tone(660, .07, 'sine', .05);
+    const ci = clamp(Math.floor((p.x - 40) / ((CW - 80) / 3)), 0, 2);
+    if (p.y > 464 && p.y < 506){                 // 出题方向
+      DIR = DIRS[ci]; tone(660, .07, 'sine', .05);
       return;
     }
-    if (p.y > 660) startRun();
+    if (p.y > 534 && p.y < 578){                 // 难度
+      DIFF = DIFFS[ci]; G.best = bestOf();
+      tone(560, .09, 'sine', .05);
+      return;
+    }
+    if (p.y > 596) startRun();
     return;
   }
   if (G.state === 'over'){ if (p.y > 660) newRun(); return; }
@@ -327,7 +342,7 @@ function steer(x){
 function startRun(){
   G.state = 'run'; tone(520, .1, 'triangle', .05); G.msgT = 99;
 }
-function newRun(){ const best = G.best; G = newGame(); G.best = best; }
+function newRun(){ const b = Math.max(G.best, bestOf()); G = newGame(); G.best = b; }
 
 /* ============ 判定 ============ */
 function resolve(idx){
@@ -339,13 +354,14 @@ function resolve(idx){
   if (ok){
     G.combo++;
     const mul = Math.min(5, 1 + Math.floor(G.combo / 4));
-    const gain = 10 * mul;
+    const gain = Math.round(10 * mul * DIFF.mult);
     G.candy = Math.min(9999, G.candy + gain);
     G.coins += gain;
-    G.score += 100 * mul;
+    G.score += Math.round(100 * mul * DIFF.mult);
     G.layer++;
-    G.speed = Math.min(1.42, .60 + G.layer * .025);
+    G.speed = Math.min(DIFF.cap, DIFF.spd + G.layer * .028);
     G.best = Math.max(G.best, G.layer);
+    saveBest(G.layer);
     G.flash = .55; G.flashCol = '#9ef2c2';
     G.msg = '穿门 +' + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
     G.pop.push({ x: LANES[g.set.correct], y: 640, t: 0, txt: '+' + gain });
@@ -831,8 +847,11 @@ function hud(){
 
   // 层数
   ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(CW - 14 - 104, 16, 104, 44, 22); ctx.fill();
-  ctx.textAlign = 'center'; ctx.font = '800 18px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('第 ' + (G.layer + 1) + ' 关', CW - 66, 39);
+  ctx.textAlign = 'center'; ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('第 ' + (G.layer + 1) + ' 关', CW - 66, 31);
+  ctx.globalAlpha = .62; ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(DIFF.nm + ' ×' + DIFF.mult, CW - 66, 49);
+  ctx.globalAlpha = 1;
 
   // 心
   for (let i = 0; i < MAX_HEARTS; i++){
@@ -941,43 +960,64 @@ function glassCard(y0, h){
   ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(150,245,205,0.45)'; ctx.stroke();
 }
 
-function panelReady(){
-  ctx.fillStyle = 'rgba(5,14,12,0.55)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
-  glassCard(148, 604);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#eafff1';
-  ctx.font = '900 40px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('答题门 · 跑酷', CW / 2, 210);
-  ctx.fillStyle = 'rgba(200,255,225,0.62)';
-  ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 254);
-  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
-
-  const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%', '速度越来越快，连对金币翻倍'];
-  ctx.fillStyle = 'rgba(230,255,240,0.74)';
-  ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 440 + i * 32));
-
-  // 答题方向：混合 / 中→英 / 英→中
-  const chips = [['mix', '混合'], ['cn2en', '中→英'], ['en2cn', '英→中']];
+function chipRow(list, y, h, isOn, label, sub){
   const cwid = (CW - 80) / 3;
-  ctx.font = '800 15px "PingFang SC","Noto Sans SC",sans-serif';
-  chips.forEach((c, i) => {
-    const on = DIR === c[0], x0 = 40 + i * cwid;
+  list.forEach((c, i) => {
+    const on = isOn(c[0]), x0 = 40 + i * cwid;
     ctx.fillStyle = on ? '#8cf5b4' : 'rgba(255,255,255,0.10)';
-    rr(x0 + 4, 556, cwid - 8, 44, 22); ctx.fill();
+    rr(x0 + 4, y, cwid - 8, h, h / 2); ctx.fill();
     if (!on){ ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(160,250,210,0.30)'; ctx.stroke(); }
     ctx.fillStyle = on ? '#0c2a1c' : 'rgba(220,250,236,0.82)';
-    ctx.fillText(c[1], x0 + cwid / 2, 579);
+    ctx.font = '800 15px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(label(c, on), x0 + cwid / 2, y + (sub ? h / 2 - 8 : h / 2));
+    if (sub){
+      ctx.globalAlpha = on ? .75 : .5;
+      ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(sub(c), x0 + cwid / 2, y + h / 2 + 10);
+      ctx.globalAlpha = 1;
+    }
   });
+}
 
-  ctx.fillStyle = '#8cf5b4'; rr(60, 616, CW - 120, 62, 31); ctx.fill();
+function panelReady(){
+  ctx.fillStyle = 'rgba(5,14,12,0.55)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  glassCard(120, 692);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 38px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('答题门 · 跑酷', CW / 2, 178);
+  ctx.fillStyle = 'rgba(200,255,225,0.62)';
+  ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 216);
+  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, CW / 2 - 52, 240, 104, 104);
+
+  const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%'];
+  ctx.fillStyle = 'rgba(230,255,240,0.74)';
+  ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
+  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 380 + i * 26));
+
+  // 答题方向
+  ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = 'rgba(180,245,214,0.55)';
+  ctx.fillText('出题方向', CW / 2, 452);
+  chipRow([['mix', '混合'], ['cn2en', '中→英'], ['en2cn', '英→中']], 464, 42,
+    k => DIR === k, c => c[1]);
+
+  // 难度（速度 = 难度，倍率 = 得分）
+  ctx.fillStyle = 'rgba(180,245,214,0.55)';
+  ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('难度 · 越快得分越高', CW / 2, 522);
+  chipRow(DIFFS.map(d => [d.k, d.nm, d.mult]), 534, 44,
+    k => DIFF.k === k, c => c[1], c => '×' + c[2]);
+
+  ctx.fillStyle = '#8cf5b4'; rr(60, 606, CW - 120, 58, 29); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('开跑', CW / 2, 648);
+  ctx.fillText('开跑', CW / 2, 636);
+
   ctx.fillStyle = 'rgba(200,255,225,0.45)';
-  ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('最高 ' + G.best + ' 关 · 每 3 关换一个场景', CW / 2, 706);
+  ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('本难度最高 ' + bestOf() + ' 关 · 每 3 关换一个场景', CW / 2, 748);
 }
 
 function panelOver(){
@@ -992,7 +1032,10 @@ function panelOver(){
   ctx.fillText(String(G.layer), CW / 2, 372);
   ctx.fillStyle = 'rgba(200,255,225,0.58)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('关 · 糖果 ' + G.candy + ' · 最高 ' + G.best + ' 组', CW / 2, 424);
+  ctx.fillText('关 · 糖果 ' + G.candy + ' · 得分 ' + G.score, CW / 2, 424);
+  ctx.fillStyle = 'rgba(200,255,225,0.42)';
+  ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(DIFF.nm + ' ×' + DIFF.mult + ' · 本难度最高 ' + G.best + ' 关', CW / 2, 458);
   ctx.fillStyle = '#8cf5b4'; rr(60, 536, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
