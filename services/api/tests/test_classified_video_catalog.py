@@ -1,9 +1,29 @@
 from app.schemas import DailyFeedItemOut
 from app.services.classified_video_catalog import (
+    _has_teaching_pip_chrome,
+    _is_loose_ready,
     _row_to_feed,
     list_loose_feed_items,
     merge_loose_catalog_into_feed,
 )
+
+
+def test_teaching_pip_chrome_rows_are_not_loose_ready() -> None:
+    row = {
+        "id": "loose-bili-film-BV1phynYEEBx",
+        "source_type": "bilibili",
+        "catalog_ready": True,
+        "license_status": "cleared",
+        "title": "影视合集｜老友记影子跟读",
+        "external_id": "BV1phynYEEBx",
+    }
+    assert _has_teaching_pip_chrome(row) is True
+    assert _is_loose_ready(row) is False
+    assert all(
+        "BV1phynYEEBx" not in (item.bvid or "")
+        and "看美剧学" not in (item.title or "")
+        for item in list_loose_feed_items()
+    )
 
 
 def test_oss_row_prefers_video_rel_over_youtube_watch_url() -> None:

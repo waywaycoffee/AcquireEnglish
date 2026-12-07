@@ -201,25 +201,6 @@
       ]
     },
     {
-      "id": "friends-shadowing",
-      "source": "bilibili",
-      "creator_id": "3546778123111346",
-      "display_name": "万物棱镜",
-      "avatar_url": "https://i2.hdslb.com/bfs/face/46d3c4a47c3d94d0e089e6a3423ebb7198e81919.jpg",
-      "profile_url": "https://space.bilibili.com/3546778123111346",
-      "blurb": "看美剧学英语 · 《老友记》影子跟读精讲",
-      "videos": [
-        {
-          "bvid": "BV1phynYEEBx",
-          "title": "看美剧学英语【老友记】逐句讲解影子跟读",
-          "watch_url": "https://www.bilibili.com/video/BV1phynYEEBx",
-          "cover_url": "http://i0.hdslb.com/bfs/archive/dd2f2229213b2f776df25f29a9e1042ff565cc22.png",
-          "duration_sec": 57011,
-          "seed_pages": "1-3"
-        }
-      ]
-    },
-    {
       "id": "minecraft-easy-english",
       "source": "public_series",
       "creator_id": "minecraft-easy-english",

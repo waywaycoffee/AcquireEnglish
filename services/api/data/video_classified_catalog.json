@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-06T22:13:42.343872+00:00",
+ "generated_at": "2026-12-07T00:19:23.557529+00:00",
  "taxonomy_version": "v4",
  "oss_scanned_at": "2026-12-05T22:03:43.577155+00:00",
  "oss_bucket": "acquireenglish",
@@ -24,9 +24,9 @@
   }
  },
  "summary": {
-  "video_items": 369,
-  "catalog_ready": 361,
-  "not_ready": 8,
+  "video_items": 374,
+  "catalog_ready": 364,
+  "not_ready": 10,
   "by_series": {
    "(none)": 206,
    "bob": 30,
@@ -70,7 +70,12 @@
    "loose-bilibili-workplace-BV1RfAuzyE2b",
    "loose-bilibili-workplace-BV1gMLnzYE8a"
   ],
-  "asr_skip_anthology_at": "2026-12-06T20:25:03.901886+00:00"
+  "asr_skip_anthology_at": "2026-12-06T20:25:03.901886+00:00",
+  "teaching_pip_chrome_excluded": [
+   "loose-bili-film-BV1phynYEEBx",
+   "loose-bilibili-film-BV1CmnnzYEpt"
+  ],
+  "teaching_pip_chrome_excluded_at": "2026-12-07T00:19:23.557192+00:00"
  },
  "items": [
   {
@@ -8099,14 +8104,14 @@
    "playback_kind": "resolve",
    "watch_url": "https://www.bilibili.com/video/BV1phynYEEBx",
    "in_reco50_catalog": false,
-   "catalog_ready": true,
+   "catalog_ready": false,
    "demo_only": false,
    "legacy_column_hint": "interest_film",
    "derived_channels": [
     "interest",
     "recommend"
    ],
-   "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed",
+   "notes": "池内候选；需抽样确认英语口播后改为 locked | skill_ingest_analyzed | excluded_teaching_pip_chrome",
    "classification": {
     "confidence": 0.9,
     "reasons": [
@@ -12588,14 +12593,14 @@
    "playback_kind": "resolve",
    "watch_url": "https://www.bilibili.com/video/BV1CmnnzYEpt",
    "in_reco50_catalog": false,
-   "catalog_ready": true,
+   "catalog_ready": false,
    "demo_only": false,
    "legacy_column_hint": "interest_film",
    "derived_channels": [
     "interest",
     "recommend"
    ],
-   "notes": "strict EN-spoken bili-search | media_salvage | deepseek_translate | skill_ingest_analyzed",
+   "notes": "strict EN-spoken bili-search | media_salvage | deepseek_translate | skill_ingest_analyzed | excluded_teaching_pip_chrome",
    "classification": {
     "confidence": 0.9,
     "reasons": [

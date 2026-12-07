@@ -48,8 +48,34 @@ def oss_redirect_path(relative: str) -> str:
     return f"/api/content/media/oss-redirect?rel={quote(rel, safe='')}"
 
 
+# Bilibili「看美剧学」teaching edits burn an inset drama window + side
+# phonetic chrome into the frame. Learners read that as an App PiP; keep
+# them out of shelves (prefer clean OSS drama clips instead).
+_TEACHING_PIP_TITLE_MARKERS = (
+    "看美剧学",
+    "逐句讲解影子跟读",
+    "老友记影子跟读",
+)
+_TEACHING_PIP_BVIDS = frozenset(
+    {
+        "BV1phynYEEBx",
+        "BV1CmnnzYEpt",
+    }
+)
+
+
+def _has_teaching_pip_chrome(row: dict[str, Any]) -> bool:
+    ext = str(row.get("external_id") or "").strip()
+    if ext in _TEACHING_PIP_BVIDS:
+        return True
+    blob = f"{row.get('title') or ''} {row.get('notes') or ''}"
+    return any(marker in blob for marker in _TEACHING_PIP_TITLE_MARKERS)
+
+
 def _is_loose_ready(row: dict[str, Any]) -> bool:
     if row.get("demo_only"):
+        return False
+    if _has_teaching_pip_chrome(row):
         return False
     if str(row.get("license_status") or "").strip().lower() != "cleared":
         return False
@@ -310,6 +336,8 @@ def list_series_hook_items(
     by_series: dict[str, list[dict[str, Any]]] = {}
     for row in raw_items:
         if not isinstance(row, dict) or row.get("demo_only"):
+            continue
+        if _has_teaching_pip_chrome(row):
             continue
         if str(row.get("license_status") or "").strip().lower() != "cleared":
             continue
