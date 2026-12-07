@@ -292,7 +292,7 @@ function newGame(){
     heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
     gates, speed: DIFF.spd, combo: 0, best: bestOf(), phase: 0,
     fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
-    review: null, reviewT: 0, stall: 0, t: 0, coins: 0
+    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0
   };
 }
 let G = null;
@@ -340,7 +340,7 @@ function steer(x){
 }
 
 function startRun(){
-  G.state = 'run'; tone(520, .1, 'triangle', .05); G.msgT = 99;
+  G.state = 'run'; G.anim = { k: 'dash', t: 0 }; tone(520, .1, 'triangle', .05); G.msgT = 99;
 }
 function newRun(){ const b = Math.max(G.best, bestOf()); G = newGame(); G.best = b; }
 
@@ -352,7 +352,7 @@ function resolve(idx){
   g.set.hit = lane; g.dead = true;
 
   if (ok){
-    G.combo++;
+    G.combo++; G.anim = { k: 'cheer', t: 0 };
     const mul = Math.min(5, 1 + Math.floor(G.combo / 4));
     const gain = Math.round(10 * mul * DIFF.mult);
     G.candy = Math.min(9999, G.candy + gain);
@@ -374,6 +374,7 @@ function resolve(idx){
     G.combo = 0; G.hearts--;
     G.candy = Math.max(0, Math.round(G.candy * .85));
     G.flash = .8; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .16;
+    G.anim = { k: 'hurt', t: 0 }; G.claw = 1;
     G.review = { cn: g.set.cn, ans: g.set.ans, lane: g.set.correct }; G.reviewT = 0;
     tone(150, .3, 'sawtooth', .055);
     for (let i = 0; i < 16; i++){
@@ -393,6 +394,9 @@ function update(dt){
   G.t += dt; G.msgT += dt; G.reviewT += dt; G.phase = (G.phase + (G.state === 'run' ? G.speed * dt : 0)) % 1;
   G.flash = Math.max(0, G.flash - dt * 1.6);
   G.shake = Math.max(0, G.shake - dt * 2.2);
+  G.claw = Math.max(0, G.claw - dt * 1.1);
+  if (G.anim){ G.anim.t += dt; const lim = G.anim.k === 'cheer' ? .60 : G.anim.k === 'hurt' ? .75 : G.anim.k === 'dash' ? .85 : 9;
+    if (G.anim.k !== 'idle' && G.anim.k !== 'run' && G.anim.t > lim) G.anim = { k: G.state === 'run' ? 'run' : 'idle', t: 0 }; }
 
   // 横移平滑
   G.heroX += (LANES[clamp(Math.round(G.heroLane),0,3)] - G.heroX) * Math.min(1, dt * 9);
@@ -768,52 +772,159 @@ function drawGates(){
 
 function drawHero(){
   const x = G.heroX, y = 802;
-  ctx.save();
-  // —— 跑步循环：蹬地 → 腾空 → 落地压扁（squash & stretch）——
-  const period = .34, running = G.state === 'run';
-  const p = running ? (G.t / period) % 1 : 0;
-  const hop = running ? Math.sin(p * Math.PI) : 0;        // 0→1→0 腾空
-  const land = running ? Math.pow(1 - hop, 5) : 0;        // 触地瞬间≈1
-  const lift = hop * 16;                                  // 最高抬 16px
-  const sy = 1 + .09 * hop - .11 * land;                  // 腾空拉长 / 落地压扁
-  const sx = 1 - .06 * hop + .09 * land;
-  const sway = running ? Math.sin(p * Math.PI * 2) * 2.4 : 0;
-  const lean = running ? .018 + hop * .035 : .006;         // 前倾
+  const running = G.state === 'run';
+  const A = G.anim || (G.anim = { k: 'idle', t: 0 }), at = A.t;
 
-  // 每步一次扬尘
+  // —— 步频随速度变化：跑得越快，迈步越密 ——
+  const period = clamp(.42 - (G.speed - .45) * .18, .23, .46);
+  const p = running ? (G.t / period) % 1 : 0;
+  const hop = running ? Math.sin(p * Math.PI) : 0;      // 0→1→0 腾空
+  const land = running ? Math.pow(1 - hop, 5) : 0;      // 触地瞬间≈1
+  const sway = running ? Math.sin(p * Math.PI * 2) * 2.4 : 0;
+
+  let lift = hop * 16;
+  let sy = 1 + .09 * hop - .11 * land;
+  let sx = 1 - .06 * hop + .09 * land;
+  let rot = running ? .018 + hop * .035 : .008;
+  let offX = 0, alpha = 1, hurtFlash = 0, dashLv = 0, cheerLv = 0;
+
+  // —— 待机：呼吸起伏 ——
+  if (!running){
+    const br = Math.sin(G.t * 2.1);
+    sx = 1 - .012 * br; sy = 1 + .018 * br;
+  }
+
+  // —— 动作层：起跑冲刺 / 穿门欢呼 / 撞门踉跄 ——
+  if (A.k === 'dash' && at < .85){
+    const k = 1 - at / .85;
+    dashLv = k;
+    lift += 10 * k; rot += .16 * k; sy += .06 * k; sx -= .04 * k;
+  } else if (A.k === 'cheer' && at < .60){
+    const k = at / .60, up = Math.sin(Math.min(1, k * 1.35) * Math.PI);
+    cheerLv = up;
+    lift += up * 34;
+    rot += Math.sin(k * Math.PI * 2) * .18;
+    sy += .12 * up; sx -= .08 * up;
+  } else if (A.k === 'hurt' && at < .75){
+    const k = 1 - at / .75;
+    offX = Math.sin(at * 46) * 7 * k;
+    lift -= 6 * k;
+    rot -= .30 * k;
+    sx += .10 * k; sy -= .09 * k;
+    alpha = .55 + .45 * Math.abs(Math.sin(at * 30));
+    hurtFlash = k;
+  }
+
+  // —— 每步一次扬尘：数量随速度 ——
   if (running){
     const step = Math.floor(G.t / period);
     if (G._step !== step){
       G._step = step;
-      for (let i = 0; i < 3; i++){
-        G.fx.push({ x: x + (i - 1) * 11 + (Math.random() - .5) * 8, y: y + 50,
-          vx: (i - 1) * 30 + (Math.random() - .5) * 16, vy: -14 - Math.random() * 20,
+      const n = G.speed > 1.1 ? 4 : 3;
+      for (let i = 0; i < n; i++){
+        G.fx.push({ x: x + (i - (n - 1) / 2) * 11 + (Math.random() - .5) * 8, y: y + 50,
+          vx: (i - (n - 1) / 2) * 30 + (Math.random() - .5) * 16, vy: -14 - Math.random() * 20,
           t: 0, life: .40, r: 3 + Math.random() * 2.4, c: 'rgba(220,244,232,0.50)' });
       }
     }
   }
 
-  // 影子：随腾空缩小、变淡
+  // —— 影子：随腾空缩小、变淡 ——
   ctx.save();
-  ctx.globalAlpha = .32 * (1 - lift / 44);
+  ctx.globalAlpha = .32 * (1 - Math.max(0, lift) / 44);
   ctx.fillStyle = '#000';
-  ctx.beginPath(); ctx.ellipse(x, y + 56, 38 * (1 - lift / 95), 11 * (1 - lift / 72), 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + 56, 38 * (1 - Math.max(0, lift) / 95), 11 * (1 - Math.max(0, lift) / 72), 0, 0, 7); ctx.fill();
   ctx.restore();
 
-  // 身体：以脚底为支点挤压伸展
+  // —— 换道拖影：横移越快越明显 ——
+  const vx = x - (G.px || x);
+  if (running && Math.abs(vx) > 1.6 && imgReady(IMG.frog)){
+    for (let i = 1; i <= 2; i++){
+      ctx.save();
+      ctx.globalAlpha = .16 / i;
+      const gx = x - vx * .05 * i, gy = y - lift;
+      ctx.drawImage(IMG.frog, gx - 53 * sx, gy - 106 * sy + 53, 106 * sx, 106 * sy);
+      ctx.restore();
+    }
+  }
+  G.px = x;
+
+  // —— 冲刺速度线 ——
+  if (dashLv > 0){
+    ctx.save(); ctx.globalAlpha = .32 * dashLv; ctx.strokeStyle = '#dff7ea'; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++){
+      const lx = x + (i - 1.5) * 26, ly = y + 6 + i * 9;
+      ctx.lineWidth = 2.4 - i * .3;
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + 46 + 24 * dashLv); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // —— 身体：以脚底为支点挤压伸展 ——
   const footY = y + 53;
-  const steer = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0010;
-  ctx.translate(x + sway, footY); ctx.rotate(steer + lean); ctx.scale(sx, sy);
+  const steer = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0022;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x + sway + offX, footY - Math.max(0, lift) + Math.min(0, lift)); ctx.rotate(steer + rot); ctx.scale(sx, sy);
+  if (hurtFlash > 0) ctx.filter = 'saturate(0.45) brightness(1.12)';
   if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, -53, -106, 106, 106);
+  ctx.filter = 'none';
   ctx.restore();
 
-  // 车道指示
-  if (G.state === 'run'){
+  // —— 欢呼星光 ——
+  if (cheerLv > .35){
+    ctx.save();
+    ctx.globalAlpha = (cheerLv - .35) / .65 * .9;
+    ctx.fillStyle = '#ffe9a8';
+    for (let i = 0; i < 5; i++){
+      const ang = -Math.PI / 2 + (i - 2) * .5, r = 46 + cheerLv * 20 + (i % 2) * 8;
+      star(x + Math.cos(ang) * r, footY - 66 + Math.sin(ang) * r, 3 + (i % 2) * 1.8);
+    }
+    ctx.restore();
+  }
+
+  // —— 车道指示 ——
+  if (running){
     ctx.save(); ctx.globalAlpha = .26; ctx.strokeStyle = '#9ef2c2'; ctx.lineWidth = 2;
     ctx.setLineDash([6, 8]);
     ctx.beginPath(); ctx.moveTo(x, y + 56); ctx.lineTo(x, y + 92); ctx.stroke();
     ctx.restore();
   }
+}
+
+function star(cx, cy, r){
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++){
+    const a = i * Math.PI / 4, rr2 = i % 2 ? r * .38 : r;
+    const px = cx + Math.cos(a) * rr2, py = cy + Math.sin(a) * rr2;
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+// 撞错门：怪物从两侧扑咬 —— 边缘爪痕 + 暗角压边
+function drawClaw(){
+  if (!(G.claw > 0)) return;
+  const a = Math.min(1, G.claw * 1.6);
+  ctx.save();
+  // 暗角
+  const vg = ctx.createRadialGradient(CW / 2, 620, 150, CW / 2, 620, CW * .92);
+  vg.addColorStop(0, 'rgba(110,0,18,0)'); vg.addColorStop(1, 'rgba(110,0,18,' + (0.30 * a).toFixed(3) + ')');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, CW, CH);
+
+  // 左右各三道自边缘向内下划的爪痕
+  ctx.globalAlpha = a * .62; ctx.lineCap = 'round';
+  for (const side of [-1, 1]){
+    const edge = side < 0 ? 0 : CW;
+    for (let i = 0; i < 3; i++){
+      const bx = edge + side * (-8 - i * 10), by = 400 + i * 34;
+      const tx = edge + side * (62 - i * 8), ty = by + 156;
+      ctx.strokeStyle = 'rgba(255,72,94,0.85)'; ctx.lineWidth = 5 - i;
+      ctx.beginPath(); ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(edge + side * 12, by + 74, tx, ty); ctx.stroke();
+    }
+  }
+  ctx.restore();
 }
 
 function drawFx(){
@@ -1054,6 +1165,7 @@ function render(){
     ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
     ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
   }
+  if (G.state !== 'ready') drawClaw();
   if (G.state !== 'ready'){ hud(); question(); message(); }
   if (G.state === 'ready') panelReady();
   if (G.state === 'over') panelOver();
