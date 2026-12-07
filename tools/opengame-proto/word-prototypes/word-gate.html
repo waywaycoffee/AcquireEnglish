@@ -44,7 +44,8 @@ const SRC = {
   tree:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QItrbfFn5oNXRWxO2E6cBVIJndf',
   mush:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DIXzbskiEoIGBRxvgFHc1a2wnHf',
   bg:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SpH2bgRreoFtJJxW1H1cHG8NnJb',
-  bg2:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XxnLbfBMDoj4IuxQ3lLcsgcyn4p'
+  bg2:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XxnLbfBMDoj4IuxQ3lLcsgcyn4p',
+  bg3:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VtDtb62DfolOc5x3bk6cmLZnnch'
 };
 const IMG = {};
 for (const k in SRC){ const im = new Image(); im.src = SRC[k]; IMG[k] = im; }
@@ -232,9 +233,9 @@ function update(dt){
 }
 
 /* ============ 绘制 ============ */
-function sceneIdx(){ return Math.floor((G.layer || 0) / 3) % 2; }   // 每 3 关换一套场景
+function sceneIdx(){ return Math.floor((G.layer || 0) / 3) % 3; }   // 每 3 关换一套场景
 function isDay(){ return sceneIdx() === 1; }
-function bgFor(){ return isDay() ? IMG.bg2 : IMG.bg; }
+function bgFor(){ return [IMG.bg, IMG.bg2, IMG.bg3][sceneIdx()]; }
 function bgReady(){ const im = bgFor(); return !!im && im.complete && im.naturalWidth > 0; }
 
 function sky(){
@@ -247,7 +248,7 @@ function sky(){
     ctx.drawImage(im, (CW - dw) / 2, -30 + (CH + 60 - dh) / 2, dw, dh);
     // 顶部压暗，保证题干卡可读
     const vg = ctx.createLinearGradient(0, 0, 0, 210);
-    vg.addColorStop(0, isDay() ? 'rgba(18,44,60,0.42)' : 'rgba(6,20,18,0.72)');
+    vg.addColorStop(0, isDay() ? 'rgba(18,44,60,0.42)' : (sceneIdx() === 2 ? 'rgba(8,18,46,0.72)' : 'rgba(6,20,18,0.72)'));
     vg.addColorStop(1, 'rgba(6,20,18,0)');
     ctx.fillStyle = vg; ctx.fillRect(0, -30, CW, 240);
     return;

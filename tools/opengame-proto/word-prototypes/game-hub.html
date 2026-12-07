@@ -129,7 +129,8 @@
   <iframe id="frame" allow="autoplay"></iframe>
 </div>
 
-<script type="text/plain" id="src-gate"><!doctype html>
+<script type="text/plain" id="src-gate">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -169,7 +170,14 @@ const SRC = {
   frog:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc',
   cat:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fl9rbmimjoqtoAxhCaWcKGeRn0X',
   pup:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W6CCbb8waoLI2yxiimqcz1wmn1N',
-  candy: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad'
+  candy: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad',
+  gate:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GZnmbgRNaoEQEox1LYzc5BMInme',
+  line:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QbE0bs3TUonuVQxM4StcRgLunLh',
+  tree:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QItrbfFn5oNXRWxO2E6cBVIJndf',
+  mush:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DIXzbskiEoIGBRxvgFHc1a2wnHf',
+  bg:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SpH2bgRreoFtJJxW1H1cHG8NnJb',
+  bg2:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XxnLbfBMDoj4IuxQ3lLcsgcyn4p',
+  bg3:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VtDtb62DfolOc5x3bk6cmLZnnch'
 };
 const IMG = {};
 for (const k in SRC){ const im = new Image(); im.src = SRC[k]; IMG[k] = im; }
@@ -201,23 +209,23 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.rando
 
 /* ============ 透视映射（伪 3D，可控且稳定） ============ */
 const LANES = [70, 166, 264, 360];        // 近处四车道中心
-const GATE_W = 96, GATE_H = 158;
+const GATE_W = 86, GATE_H = 158;
 const HORIZON = 300;
 
 function gpos(lane, z){
   if (z < 0){                                   // 已穿过：向上放大掠出画面
     const k = -z;
-    return { x: LANES[lane], y: 706 - 1050 * k, s: 1 + 3.2 * k, a: clamp(1 - 4.2 * k, 0, 1) };
+    return { x: LANES[lane], y: 742 - 1090 * k, s: 1 + 3.2 * k, a: clamp(1 - 6.0 * k, 0, 1) };
   }
   const t = clamp(z, 0, 1);
   const s = 1 - .66 * Math.pow(t, .95);            // 1 → 0.34
-  const y = 706 - 400 * Math.pow(t, .86);          // 706 → 306
+  const y = 742 - 436 * Math.pow(t, .86);          // 742 → 306
   const x = LANES[lane] + (CW / 2 - LANES[lane]) * Math.pow(t, 1.32);
   return { x, y, s, a: 1 };
 }
 function groundY(z){
   const t = clamp(z, 0, 1);
-  return 706 - 400 * Math.pow(t, .86);
+  return 742 - 436 * Math.pow(t, .86);
 }
 
 /* ============ 状态 ============ */
@@ -357,7 +365,26 @@ function update(dt){
 }
 
 /* ============ 绘制 ============ */
+function sceneIdx(){ return Math.floor((G.layer || 0) / 3) % 3; }   // 每 3 关换一套场景
+function isDay(){ return sceneIdx() === 1; }
+function bgFor(){ return [IMG.bg, IMG.bg2, IMG.bg3][sceneIdx()]; }
+function bgReady(){ const im = bgFor(); return !!im && im.complete && im.naturalWidth > 0; }
+
 function sky(){
+  // 若有整图背景（魔触场景），按 cover 铺满整屏
+  if (bgReady()){
+    const im = bgFor();
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const sc = Math.max(CW / iw, (CH + 60) / ih);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(im, (CW - dw) / 2, -30 + (CH + 60 - dh) / 2, dw, dh);
+    // 顶部压暗，保证题干卡可读
+    const vg = ctx.createLinearGradient(0, 0, 0, 210);
+    vg.addColorStop(0, isDay() ? 'rgba(18,44,60,0.42)' : (sceneIdx() === 2 ? 'rgba(8,18,46,0.72)' : 'rgba(6,20,18,0.72)'));
+    vg.addColorStop(1, 'rgba(6,20,18,0)');
+    ctx.fillStyle = vg; ctx.fillRect(0, -30, CW, 240);
+    return;
+  }
   const g = ctx.createLinearGradient(0, 0, 0, HORIZON + 40);
   g.addColorStop(0, '#16303c'); g.addColorStop(.72, '#2b5049'); g.addColorStop(1, '#3a5f52');
   ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, HORIZON + 80);
@@ -368,15 +395,22 @@ function sky(){
   ctx.fillStyle = rg; ctx.fillRect(0, HORIZON - 230, CW, 400);
 
   // 远景森林剪影
-  ctx.save(); ctx.fillStyle = 'rgba(9,28,24,0.75)';
-  const base = HORIZON + 2;
-  for (let i = 0; i <= 22; i++){
-    const x = i * 22 - 10, h = 26 + ((i * 37) % 30);
-    ctx.beginPath();
-    ctx.moveTo(x - 16, base); ctx.lineTo(x, base - h); ctx.lineTo(x + 16, base);
-    ctx.closePath(); ctx.fill();
+  if (IMG.line.complete && IMG.line.naturalWidth){
+    const lw = CW + 40, lh = lw * 814 / 2896;
+    ctx.save(); ctx.globalAlpha = .85;
+    ctx.drawImage(IMG.line, -20, HORIZON + 6 - lh * .86, lw, lh);
+    ctx.restore();
+  } else {
+    ctx.save(); ctx.fillStyle = 'rgba(9,28,24,0.75)';
+    const base = HORIZON + 2;
+    for (let i = 0; i <= 22; i++){
+      const x = i * 22 - 10, h = 26 + ((i * 37) % 30);
+      ctx.beginPath();
+      ctx.moveTo(x - 16, base); ctx.lineTo(x, base - h); ctx.lineTo(x + 16, base);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
   }
-  ctx.restore();
 
   // 地面
   const gg = ctx.createLinearGradient(0, HORIZON, 0, CH);
@@ -385,8 +419,10 @@ function sky(){
 }
 
 function road(){
+  const hasBg = bgReady();
   // 梯形路面
   const nearL = 4, nearR = CW - 4, farL = CW / 2 - 40, farR = CW / 2 + 40;
+  if (!hasBg){
   ctx.save();
   const rg = ctx.createLinearGradient(0, HORIZON, 0, CH);
   rg.addColorStop(0, 'rgba(65,84,77,0.55)'); rg.addColorStop(1, 'rgba(58,76,70,0.95)');
@@ -404,6 +440,7 @@ function road(){
     ctx.beginPath(); ctx.moveTo(xn, CH + 20); ctx.lineTo(xf, HORIZON + 4); ctx.stroke();
   }
   ctx.restore();
+  }
 
   // 流动横纹（速度感）
   const N = 7;
@@ -435,6 +472,7 @@ function road(){
   }
 
   // 路肩光带
+  if (hasBg) return;
   ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = '#7ef0c0';
   ctx.beginPath(); ctx.moveTo(2, CH); ctx.lineTo(26, CH); ctx.lineTo(CW / 2 - 44, HORIZON); ctx.lineTo(CW / 2 - 50, HORIZON); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(CW - 2, CH); ctx.lineTo(CW - 26, CH); ctx.lineTo(CW / 2 + 44, HORIZON); ctx.lineTo(CW / 2 + 50, HORIZON); ctx.closePath(); ctx.fill();
@@ -443,6 +481,7 @@ function road(){
 function PADX(i){ return LANES[0] - 47 + i * 102 - 51; }
 
 function scenery(){
+  if (bgReady()) return;
   // 两侧糖果/树，按 z 滚动
   const N = 7;
   for (let side = -1; side <= 1; side += 2){
@@ -452,21 +491,21 @@ function scenery(){
       const t = z, s = 1 - .855 * Math.pow(t, 1.15);
       const y = groundY(z);
       const off = (215 - 130 * s) * -side + (side > 0 ? 0 : 0);
-      const x = CW / 2 + (side > 0 ? 1 : -1) * (215 * (1 - t * .92) + 26);
-      const h = (54 + (k % 3) * 16) * s;
-      const w = h * .72;
+      const x = CW / 2 + (side > 0 ? 1 : -1) * (215 * (1 - t * .92) + 40);
+      const useMush = (k + (side > 0 ? 1 : 0)) % 3 === 2;
+      const img = useMush ? IMG.mush : IMG.tree;
+      const h = (useMush ? 62 : 92) * s + (useMush ? 8 : 20) * s * (k % 3);
+      const w = h * (useMush ? .86 : .92);
       ctx.save();
       ctx.globalAlpha = .55 + .45 * (1 - t);
-      // 糖果树：锥形 + 糖粒
-      ctx.fillStyle = k % 3 === 0 ? '#2f6b53' : k % 3 === 1 ? '#356f4d' : '#2a5f4a';
-      ctx.beginPath();
-      ctx.moveTo(x - w / 2, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w / 2, y);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#4b3a2a'; ctx.fillRect(x - 2 * s, y - h * .12, 4 * s, h * .16);
-      if (s > .34){
-        ctx.fillStyle = k % 2 ? 'rgba(255,209,102,0.8)' : 'rgba(255,150,190,0.75)';
-        ctx.beginPath(); ctx.arc(x - w * .18, y - h * .55, 3.4 * s + 1, 0, 7); ctx.fill();
-        ctx.beginPath(); ctx.arc(x + w * .16, y - h * .72, 2.8 * s + .8, 0, 7); ctx.fill();
+      if (img.complete && img.naturalWidth){
+        ctx.filter = 'brightness(.60) saturate(.82)';
+        ctx.drawImage(img, x - w / 2, y - h, w, h);
+        ctx.filter = 'none';
+      } else {
+        ctx.fillStyle = k % 3 === 0 ? '#2f6b53' : '#356f4d';
+        ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w / 2, y);
+        ctx.closePath(); ctx.fill();
       }
       ctx.restore();
     }
@@ -491,39 +530,56 @@ function drawGateShape(cx, yb, w, h, style){
   ctx.beginPath(); ctx.ellipse(cx, yb + 3, w * .60, Math.max(2, 7 * s), 0, 0, 7); ctx.fill();
   ctx.restore();
 
-  // 门体
+  // 门体（矢量：20→200px 连续缩放不失真）
   gatePath(cx, yb, w, h);
   const g = ctx.createLinearGradient(0, yb - h, 0, yb);
   g.addColorStop(0, style.fillTop); g.addColorStop(.45, style.fillMid); g.addColorStop(1, style.fillBot);
   ctx.fillStyle = g; ctx.fill();
   ctx.lineWidth = Math.max(1.2, 3.2 * s);
-  ctx.strokeStyle = style.frame; ctx.stroke();
+  ctx.strokeStyle = style.frame || 'rgba(150,225,195,0.72)';
+  if (!style.tint){ ctx.shadowColor = 'rgba(140,255,205,0.42)'; ctx.shadowBlur = 15 * s; }
+  ctx.stroke();
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+  // 拱顶糖果辉光，让门从背景里跳出来
+  if (!style.tint){
+    const yt = yb - h, r = w / 2;
+    const rg = ctx.createRadialGradient(cx, yt + r * .95, 2, cx, yt + r * .95, w * .95);
+    rg.addColorStop(0, 'rgba(190,255,228,0.34)'); rg.addColorStop(1, 'rgba(190,255,228,0)');
+    ctx.fillStyle = rg; gatePath(cx, yb, w, h); ctx.fill();
+  }
+  if (style.tint){ gatePath(cx, yb, w, h); ctx.fillStyle = style.tint; ctx.fill(); }
 
-  // 门洞（内拱向内收）
+  // 门洞（内拱向内收）—— 半透发光玻璃，能透出背景道路
   if (w > 34){
     const iw = w * .80, ih = h * .90;
     gatePath(cx, yb - h * .05, iw, ih);
-    ctx.fillStyle = 'rgba(3,14,11,0.62)'; ctx.fill();
+    const ig = ctx.createLinearGradient(0, yb - h, 0, yb);
+    ig.addColorStop(0, 'rgba(196,255,238,0.26)');
+    ig.addColorStop(.55, 'rgba(120,225,199,0.14)');
+    ig.addColorStop(1, 'rgba(24,74,63,0.20)');
+    ctx.fillStyle = ig; ctx.fill();
+    ctx.lineWidth = Math.max(1, 1.6 * s);
+    ctx.strokeStyle = 'rgba(190,255,232,0.42)'; ctx.stroke();
     // 拱顶内光
-    ctx.save(); ctx.globalAlpha = .5;
+    ctx.save(); ctx.globalAlpha = .6;
     const lg = ctx.createLinearGradient(0, yb - h, 0, yb - h * .45);
-    lg.addColorStop(0, 'rgba(126,240,192,0.20)'); lg.addColorStop(1, 'rgba(126,240,192,0)');
+    lg.addColorStop(0, 'rgba(160,255,220,0.34)'); lg.addColorStop(1, 'rgba(160,255,220,0)');
     ctx.fillStyle = lg; gatePath(cx, yb - h * .05, iw, ih); ctx.fill(); ctx.restore();
   }
 }
 
 function gateLabel(text, cx, yb, w, h, style){
   if (w < 46) return;
-  const plateH = Math.max(12, h * .24);
-  const plateW = w * .78;
-  const py = yb - h * .46 - plateH / 2;
+  const plateH = Math.max(14, h * .27);
+  const plateW = w * .84;
+  const py = yb - h * .52 - plateH / 2;
   ctx.save();
   rr(cx - plateW / 2, py, plateW, plateH, plateH * .3);
   ctx.fillStyle = style.plate; ctx.fill();
   if (w > 64){
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.stroke();
   }
-  let fs = Math.min(23, Math.max(9, w * .255));
+  let fs = Math.min(25, Math.max(9, w * .285));
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
   while (ctx.measureText(text).width > plateW - 12 && fs > 8){
@@ -549,12 +605,13 @@ function drawGates(){
       const isAns = lane === st.correct;
       let style;
       if (g.dead && st.hit != null){
-        if (isAns) style = { frame: '#a8ffcd', fillTop: 'rgba(110,225,165,0.92)', fillMid: 'rgba(70,190,130,0.9)', fillBot: 'rgba(46,158,104,0.9)', plate: 'rgba(255,255,255,0.72)', text: '#06251a', s: p.s };
-        else if (lane === st.hit) style = { frame: 'rgba(255,140,140,0.95)', fillTop: 'rgba(170,66,66,0.85)', fillMid: 'rgba(140,48,48,0.82)', fillBot: 'rgba(104,34,34,0.82)', plate: 'rgba(255,205,205,0.42)', text: '#ffe6e6', s: p.s };
-        else style = { frame: 'rgba(110,140,130,0.22)', fillTop: 'rgba(14,36,29,0.6)', fillMid: 'rgba(11,30,24,0.6)', fillBot: 'rgba(8,24,19,0.6)', plate: 'rgba(255,255,255,0.06)', text: 'rgba(220,240,230,0.28)', s: p.s };
+        if (isAns) style = { frame: 'rgba(225,255,240,0.95)', tint: 'rgba(120,255,180,0.32)', fillTop: 'rgba(110,225,165,0.92)', fillMid: 'rgba(70,190,130,0.9)', fillBot: 'rgba(46,158,104,0.9)', plate: 'rgba(255,255,255,0.96)', text: '#06401f', s: p.s };
+        else if (lane === st.hit) style = { frame: 'rgba(255,150,150,0.95)', tint: 'rgba(230,60,60,0.42)', fillTop: 'rgba(170,66,66,0.85)', fillMid: 'rgba(140,48,48,0.82)', fillBot: 'rgba(104,34,34,0.82)', plate: 'rgba(255,226,226,0.94)', text: '#6b1010', s: p.s };
+        else style = { frame: 'rgba(110,140,130,0.2)', tint: null, fillTop: 'rgba(14,36,29,0.6)', fillMid: 'rgba(11,30,24,0.6)', fillBot: 'rgba(8,24,19,0.6)', plate: 'rgba(6,24,18,0.4)', text: 'rgba(220,240,230,0.28)', s: p.s };
       } else {
-        style = { frame: 'rgba(126,240,192,0.78)', fillTop: 'rgba(46,96,76,0.96)', fillMid: 'rgba(20,56,44,0.96)', fillBot: 'rgba(9,32,25,0.96)', plate: 'rgba(255,255,255,0.16)', text: '#eafff1', s: p.s };
+        style = { frame: 'rgba(170,250,214,0.85)', tint: null, fillTop: 'rgba(58,132,106,0.52)', fillMid: 'rgba(24,74,58,0.60)', fillBot: 'rgba(10,38,30,0.70)', plate: 'rgba(240,255,250,0.94)', text: '#07261c', s: p.s };
       }
+      if (g.dead){ style.fillTop = 'rgba(255,255,255,0.10)'; style.fillMid = 'rgba(255,255,255,0.07)'; style.fillBot = 'rgba(255,255,255,0.05)'; }
       drawGateShape(p.x, p.y, w, h, style);
       if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
       ctx.restore();
@@ -569,11 +626,11 @@ function drawGates(){
 }
 
 function drawHero(){
-  const x = G.heroX, y = 762;
+  const x = G.heroX, y = 802;
   ctx.save();
   // 影子
   ctx.fillStyle = 'rgba(0,0,0,0.32)';
-  ctx.beginPath(); ctx.ellipse(x, y + 44, 30, 9, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + 56, 38, 11, 0, 0, 7); ctx.fill();
   // 跑步尘土
   if (G.state === 'run'){
     const k = (G.t * 8) % 1;
@@ -587,7 +644,7 @@ function drawHero(){
   const bob = Math.sin(G.t * 12) * 3.2;
   const tilt = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0009;
   ctx.translate(x, y + bob); ctx.rotate(tilt); ctx.translate(-x, -y);
-  ctx.drawImage(IMG.frog, x - 41, y - 41, 82, 82);
+  ctx.drawImage(IMG.frog, x - 53, y - 53, 106, 106);
   ctx.restore();
 
   // 车道指示
@@ -658,18 +715,24 @@ function question(){
   ctx.save();
   // 题目卡
   const w = CW - 68, h = 88, y = 78;
-  ctx.fillStyle = 'rgba(255,255,255,0.05)'; rr(30, y - 5, w + 8, h + 10, 24); ctx.fill();
-  ctx.fillStyle = '#fbfaf3'; rr(34, y, w, h, 20); ctx.fill();
+  const day = isDay();
+  ctx.fillStyle = day ? 'rgba(255,255,255,0.30)' : 'rgba(150,255,215,0.10)';
+  rr(30, y - 5, w + 8, h + 10, 24); ctx.fill();
+  const cg = ctx.createLinearGradient(0, y, 0, y + h);
+  if (day){ cg.addColorStop(0, 'rgba(255,255,255,0.94)'); cg.addColorStop(1, 'rgba(240,252,248,0.94)'); }
+  else { cg.addColorStop(0, 'rgba(14,52,44,0.90)'); cg.addColorStop(1, 'rgba(6,28,23,0.90)'); }
+  ctx.fillStyle = cg; rr(34, y, w, h, 20); ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = day ? 'rgba(255,255,255,0.85)' : 'rgba(160,250,210,0.55)'; ctx.stroke();
 
   const cn = g ? g.set.cn : '';
   let fs = 38;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#22302a';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = day ? '#1d3a2e' : '#f2fff9';
   ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
   while (ctx.measureText(cn).width > w - 42 && fs > 20){
     fs -= 2; ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
   }
   ctx.fillText(cn, CW / 2, y + h / 2 - 9);
-  ctx.fillStyle = 'rgba(34,48,42,0.42)';
+  ctx.fillStyle = day ? 'rgba(30,58,46,0.55)' : 'rgba(180,240,215,0.62)';
   ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
   ctx.fillText('跑进写着对应英文的门', CW / 2, y + h - 20);
   ctx.restore();
@@ -696,8 +759,8 @@ function message(){
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 21px "PingFang SC","Noto Sans SC",sans-serif';
     const w = ctx.measureText(G.msg).width + 44;
-    ctx.fillStyle = 'rgba(6,20,15,0.9)'; rr(CW / 2 - w / 2, 214, w, 44, 22); ctx.fill();
-    ctx.fillStyle = '#9ef2c2'; ctx.fillText(G.msg, CW / 2, 237);
+    ctx.fillStyle = 'rgba(6,20,15,0.9)'; rr(CW / 2 - w / 2, 248, w, 42, 21); ctx.fill();
+    ctx.fillStyle = '#9ef2c2'; ctx.fillText(G.msg, CW / 2, 270);
     ctx.restore();
   }
   if (G.review && G.reviewT < 1.5 && G.state === 'run'){
@@ -706,8 +769,8 @@ function message(){
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
     const w = ctx.measureText(txt).width + 40;
-    ctx.fillStyle = 'rgba(255,120,120,0.2)'; rr(CW / 2 - w / 2, 192, w, 40, 20); ctx.fill();
-    ctx.fillStyle = '#ffd7d7'; ctx.fillText(txt, CW / 2, 212);
+    ctx.fillStyle = 'rgba(255,120,120,0.2)'; rr(CW / 2 - w / 2, 182, w, 38, 19); ctx.fill();
+    ctx.fillStyle = '#ffd7d7'; ctx.fillText(txt, CW / 2, 201);
     ctx.restore();
     // 正确车道高亮
     const lx = LANES[G.review.lane];
@@ -791,8 +854,10 @@ window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy:
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-story"><!doctype html>
+<script type="text/plain" id="src-story">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1095,8 +1160,10 @@ resetStage();
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-runner"><!doctype html>
+<script type="text/plain" id="src-runner">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -1768,8 +1835,10 @@ requestAnimationFrame(loop);
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-derby"><!doctype html>
+<script type="text/plain" id="src-derby">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -2508,8 +2577,10 @@ window.G = G;
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-pairs"><!doctype html>
+<script type="text/plain" id="src-pairs">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -2793,8 +2864,10 @@ Object.defineProperty(window,'G',{get:()=>G});
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-pinball"><!doctype html>
+<script type="text/plain" id="src-pinball">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -3444,8 +3517,10 @@ Object.defineProperty(window, 'G', { get: () => G });
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
-<script type="text/plain" id="src-defense"><!doctype html>
+<script type="text/plain" id="src-defense">
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -3982,6 +4057,7 @@ Object.defineProperty(window, 'G', { get: () => G });
 @@ENDSCRIPT@@
 </body>
 </html>
+
 </script>
 <script>
 (function(){
