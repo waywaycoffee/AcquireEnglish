@@ -236,6 +236,10 @@ class DailyFeedItemOut(BaseModel):
     tags: list[str] = []
     source: str = "bilibili"
     reason: str = "interest"  # interest | followed | english_browse | youtube_browse
+    # Softsubs for OSS / authorized rows (oss-redirect paths). Optional so
+    # Bilibili-only cards stay unchanged.
+    subtitleEnUrl: str | None = None
+    subtitleZhUrl: str | None = None
 
 
 class YoutubeBrowseContributeIn(BaseModel):

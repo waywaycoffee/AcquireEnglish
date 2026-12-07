@@ -2027,6 +2027,11 @@ class PadPortraitPlayerScreenState
     void Function(double? progress, String message)? onProgress,
   }) async {
     final String trimmed = source.trim();
+    // OSS / API media must stream (createPlayerMediaUri absolutizes). Treating
+    // `/api/content/media/oss-redirect?…` as a local File throws and never plays.
+    if (looksLikeApiContentMediaPath(trimmed)) {
+      return (uri: trimmed, headers: null);
+    }
     final bool looksLocal =
         trimmed.isNotEmpty &&
         !trimmed.startsWith('http://') &&
@@ -2069,11 +2074,15 @@ class PadPortraitPlayerScreenState
         candidate = fallback;
       }
     }
+    if (looksLikeApiContentMediaPath(candidate)) {
+      return (uri: candidate, headers: null);
+    }
     final bool candidateLocal =
         candidate.isNotEmpty &&
         !candidate.startsWith('http://') &&
         !candidate.startsWith('https://') &&
-        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate);
+        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate) &&
+        !looksLikeApiContentMediaPath(candidate);
     // Netdisk: download current episode first for smooth local play; stream only
     // as fallback. Progressive MKV over Baidu is the main stutter/black source.
     if (isNetdiskPlayUrl(candidate)) {

@@ -840,6 +840,8 @@ class AcquireDailyFeedItemDto {
     this.tags = const <String>[],
     this.source = 'bilibili',
     this.reason = 'interest',
+    this.subtitleEnUrl,
+    this.subtitleZhUrl,
   });
 
   factory AcquireDailyFeedItemDto.fromJson(Map<String, dynamic> json) =>
@@ -858,6 +860,10 @@ class AcquireDailyFeedItemDto {
             .toList(growable: false),
         source: json['source'] as String? ?? 'bilibili',
         reason: json['reason'] as String? ?? 'interest',
+        subtitleEnUrl:
+            (json['subtitleEnUrl'] ?? json['subtitle_en_url']) as String?,
+        subtitleZhUrl:
+            (json['subtitleZhUrl'] ?? json['subtitle_zh_url']) as String?,
       );
 
   final String id;
@@ -874,6 +880,8 @@ class AcquireDailyFeedItemDto {
 
   /// `interest` | `followed`
   final String reason;
+  final String? subtitleEnUrl;
+  final String? subtitleZhUrl;
 
   bool get isFollowed => reason == 'followed' || tags.contains('followed');
 
@@ -890,6 +898,8 @@ class AcquireDailyFeedItemDto {
     'tags': tags,
     'source': source,
     'reason': reason,
+    'subtitleEnUrl': subtitleEnUrl,
+    'subtitleZhUrl': subtitleZhUrl,
   };
 }
 
