@@ -649,47 +649,57 @@ function message(){
   }
 }
 
+function glassCard(y0, h){
+  const x0 = 26, w = CW - 52;
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + h);
+  g.addColorStop(0, 'rgba(9,34,27,0.88)'); g.addColorStop(1, 'rgba(4,17,14,0.92)');
+  ctx.fillStyle = g; rr(x0, y0, w, h, 30); ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(150,245,205,0.45)'; ctx.stroke();
+}
+
 function panelReady(){
-  ctx.fillStyle = 'rgba(6,14,11,0.92)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.fillStyle = 'rgba(5,14,12,0.55)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  glassCard(148, 604);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#eafff1';
   ctx.font = '900 40px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('答题门 · 跑酷', CW / 2, 196);
-  ctx.fillStyle = 'rgba(200,255,225,0.6)';
+  ctx.fillText('答题门 · 跑酷', CW / 2, 210);
+  ctx.fillStyle = 'rgba(200,255,225,0.62)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('四扇门迎面冲来，只有一扇写着正确英文', CW / 2, 240);
+  ctx.fillText('四扇门迎面冲来，只有一扇写着正确英文', CW / 2, 254);
   if (IMG.frog.complete) ctx.drawImage(IMG.frog, CW / 2 - 58, 286, 116, 116);
 
   const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%', '速度越来越快，连对金币翻倍'];
   ctx.fillStyle = 'rgba(230,255,240,0.74)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 456 + i * 32));
+  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 440 + i * 32));
 
-  ctx.fillStyle = '#8cf5b4'; rr(60, 660, CW - 120, 62, 31); ctx.fill();
+  ctx.fillStyle = '#8cf5b4'; rr(60, 616, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('开跑', CW / 2, 692);
-  ctx.fillStyle = 'rgba(200,255,225,0.42)';
+  ctx.fillText('开跑', CW / 2, 648);
+  ctx.fillStyle = 'rgba(200,255,225,0.45)';
   ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('最高 ' + G.best + ' 关', CW / 2, 748);
+  ctx.fillText('最高 ' + G.best + ' 关 · 每 3 关换一个场景', CW / 2, 706);
 }
 
 function panelOver(){
-  ctx.fillStyle = 'rgba(6,14,11,0.94)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  ctx.fillStyle = 'rgba(5,14,12,0.62)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  glassCard(228, 420);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ff9a9a';
-  ctx.font = '900 34px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('三心用完', CW / 2, 240);
+  ctx.font = '900 32px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('三心用完', CW / 2, 292);
   ctx.fillStyle = '#eafff1';
-  ctx.font = '900 62px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText(String(G.layer), CW / 2, 330);
-  ctx.fillStyle = 'rgba(200,255,225,0.55)';
+  ctx.font = '900 64px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.layer), CW / 2, 372);
+  ctx.fillStyle = 'rgba(200,255,225,0.58)';
   ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('关 · 糖果 ' + G.candy + ' · 最高 ' + G.best + ' 组', CW / 2, 382);
-  ctx.fillStyle = '#8cf5b4'; rr(60, 660, CW - 120, 62, 31); ctx.fill();
+  ctx.fillText('关 · 糖果 ' + G.candy + ' · 最高 ' + G.best + ' 组', CW / 2, 424);
+  ctx.fillStyle = '#8cf5b4'; rr(60, 536, CW - 120, 62, 31); ctx.fill();
   ctx.fillStyle = '#0c2a1c';
   ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
-  ctx.fillText('再来一次', CW / 2, 692);
+  ctx.fillText('再来一次', CW / 2, 568);
 }
 
 function render(){
