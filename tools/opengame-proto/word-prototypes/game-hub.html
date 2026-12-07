@@ -52,7 +52,16 @@
 <div class="wrap">
   <div class="brand"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc" alt=""><span>塔塔森林 · TATA FOREST</span></div>
   <h1>游戏入口</h1>
-  <p class="sub">七款都用同一套萌宠和词库。弹珠台产糖果、糖果升萌宠、萌宠守塔，是塔塔那条主线；其余几款是同一套题目的不同玩法形态。</p>
+  <p class="sub">八款：七款单词玩法，加一款小王子整本书伴读对照。弹珠台产糖果、糖果升萌宠、萌宠守塔，是塔塔那条主线；其余几款是同一套题目的不同玩法形态。</p>
+
+  <div class="card" data-key="prince" data-name="小王子·伴读对照">
+    <div class="art"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R8Lub6Ic6odGNFxvk2Rc3rpGnic" alt=""></div>
+    <div class="meta">
+      <div class="name">小王子·伴读对照 <span class="tag new">新做 · 分层复用</span></div>
+      <div class="desc">同一批背景+立绘拼出 8 幕：A 朗读版安静读，B 动画版带运镜和答题门。用来试"长篇怎么省图"。</div>
+      <div class="go">去读 →</div>
+    </div>
+  </div>
 
   <div class="card" data-key="gate" data-name="酷跑森林">
     <div class="art"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc" alt=""></div>
@@ -118,7 +127,7 @@
     </div>
   </div>
 
-  <p class="note">七款都是同一套词库 + 同一批萌宠素材<br>数值和手感都还在第一版，点进去随便试，卡住就点左上角返回</p>
+  <p class="note">八款共用同一套词库与素材体系<br>数值和手感都还在第一版，点进去随便试，卡住就点左上角返回</p>
 </div>
 
 <div id="stage">
@@ -129,6 +138,508 @@
   <iframe id="frame" allow="autoplay"></iframe>
 </div>
 
+<script type="text/plain" id="src-prince"><!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小王子 · 分层复用版</title>
+<style>
+:root{--paper:#f7f2e7;--ink:#2c2a26;--ink2:#6b6659;--gold:#c8a24a;--line:rgba(60,50,30,.14);--card:#fffdf7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#e9e2d2;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",Arial,sans-serif;color:var(--ink)}
+body{display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:460px;min-height:100vh;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.12)}
+.top{padding:12px 16px 10px;background:linear-gradient(180deg,#fffdf6,#f7f2e7);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.ttl{display:flex;align-items:baseline;gap:8px}
+.ttl h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.5px;font-family:Georgia,"Songti SC",serif}
+.ttl span{font-size:11px;color:var(--ink2)}
+.tabs{display:flex;gap:8px;margin-top:9px}
+.tab{flex:1;padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:#fffdf7;font-size:13px;color:var(--ink2);text-align:center;cursor:pointer;line-height:1.25;transition:.18s}
+.tab b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.tab small{font-size:10px;opacity:.7}
+.tab.on{background:linear-gradient(180deg,#fff9e9,#f3e7c9);border-color:rgba(200,162,74,.55);box-shadow:0 2px 10px rgba(200,162,74,.18)}
+.tab.on b{color:#8a6a21}
+#film{display:none}
+.stage{position:relative;height:calc(100dvh - 132px);max-height:860px;min-height:460px;overflow:hidden;background:#0c0d11}
+.bgwrap{position:absolute;inset:0;overflow:hidden}
+.bgwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform;transition:transform 0s linear}
+.castwrap{position:absolute;inset:0;pointer-events:none}
+.cast{position:absolute;transform-origin:50% 100%;opacity:0;transition:opacity .7s ease}
+.cast.in{opacity:1}
+.cast.shadow:after{content:'';position:absolute;left:50%;bottom:-3px;width:78%;height:13px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(40,25,10,.42),rgba(40,25,10,0) 72%);filter:blur(1.5px);pointer-events:none}
+.cast img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(40,25,10,.22))}
+.cast .inner{width:100%;height:100%;animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.1%) rotate(.35deg)}}
+.cast.sway .inner{animation:sway 5.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-.8%) rotate(.8deg)}}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,16,.62) 0%,rgba(8,10,16,.10) 26%,rgba(8,10,16,.06) 52%,rgba(8,10,16,.58) 82%,rgba(8,10,16,.88) 100%)}
+.tone{position:absolute;inset:0;pointer-events:none;transition:background 1.2s ease;background:transparent;mix-blend-mode:multiply}
+.fhud{position:absolute;top:0;left:0;right:0;padding:13px 15px 0;display:flex;align-items:center;gap:10px;z-index:14;color:#fff}
+.dots{display:flex;gap:5px;flex:1}
+.dot{height:3px;border-radius:2px;background:rgba(255,255,255,.22);flex:1;transition:.3s}
+.dot.on{background:rgba(255,220,150,.95)}
+.dot.done{background:rgba(255,255,255,.55)}
+.hbtn{font-size:11px;padding:5px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.3);color:#fff;cursor:pointer;line-height:1;backdrop-filter:blur(6px)}
+.subs{position:absolute;left:0;right:0;bottom:88px;padding:0 20px;z-index:12;text-align:center;color:#fff;pointer-events:none}
+.subs .se{transition:opacity .45s;font-family:Georgia,serif;font-size:20px;line-height:1.5;text-shadow:0 2px 16px rgba(0,0,0,.8);min-height:30px}
+.subs .sz{transition:opacity .45s;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.8);margin-top:7px;text-shadow:0 1px 10px rgba(0,0,0,.75);min-height:20px}
+.fbar{position:absolute;left:0;right:0;bottom:0;padding:9px 15px 36px;display:flex;gap:9px;align-items:center;z-index:16}
+.fbar button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.11);color:#fff;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
+.fbar button.pri{background:linear-gradient(180deg,rgba(255,222,150,.36),rgba(255,196,90,.2));border-color:rgba(255,220,150,.62);font-weight:600}
+.quiz{position:absolute;inset:0;z-index:20;background:rgba(6,8,12,.80);display:flex;flex-direction:column;justify-content:center;padding:0 16px;opacity:0;pointer-events:none;transition:.35s}
+.quiz.on{opacity:1;pointer-events:auto}
+.qh{text-align:center;color:#ffe8b4;font-size:11px;letter-spacing:3px;margin-bottom:6px}
+.qz{text-align:center;color:#fff;font-size:19px;line-height:1.4;margin-bottom:4px;font-family:Georgia,"Songti SC",serif}
+.qs{text-align:center;color:rgba(255,255,255,.62);font-size:12px;margin-bottom:16px}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.gate{position:relative;border-radius:44px 44px 8px 8px;border:2px solid rgba(180,220,200,.5);background:linear-gradient(180deg,rgba(58,132,106,.4),rgba(10,38,30,.62));padding:26px 10px 20px;min-height:112px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fffdf3;font-size:13.5px;line-height:1.35;cursor:pointer;transition:.18s}
+.gate .lamp{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#ffe2a8,#ff9d5c);box-shadow:0 0 11px rgba(255,180,110,.85)}
+.gate .lamp.l{left:15px}.gate .lamp.r{right:15px}
+.gate:active{transform:scale(.985)}
+.gate.ok{border-color:#9fe8b6;background:linear-gradient(180deg,rgba(120,220,160,.5),rgba(20,90,55,.7));box-shadow:0 0 24px rgba(140,240,180,.45)}
+.gate.no{border-color:#ff9a9a;background:linear-gradient(180deg,rgba(220,90,90,.48),rgba(90,20,20,.68));animation:shk .3s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.qfb{text-align:center;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.84);min-height:20px;line-height:1.5}
+#read{padding:14px 16px 110px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 3px 14px rgba(90,70,30,.06)}
+.scene{position:relative;height:250px;overflow:hidden;background:#ddd}
+.scene .bgi{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover}
+.scene .cimg{position:absolute;bottom:0;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(40,25,10,.25))}
+.scene .cap{position:absolute;left:12px;bottom:9px;font-size:11px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);letter-spacing:.4px;z-index:3}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,0) 45%,rgba(0,0,0,.34))}
+.body{padding:15px 16px 84px}
+.h2{font-family:Georgia,"Songti SC",serif;font-size:18px;margin:0 0 11px;line-height:1.3}
+.line{display:flex;gap:10px;padding:9px 9px 9px 7px;border-radius:12px;cursor:pointer;transition:.16s;align-items:flex-start;border:1px solid transparent}
+.line:hover{background:rgba(200,162,74,.06)}
+.line.on{background:linear-gradient(90deg,rgba(200,162,74,.16),rgba(200,162,74,.03));border-color:rgba(200,162,74,.35)}
+.line .num{flex:0 0 16px;font-size:11px;color:var(--ink2);padding-top:3px}
+.line .txt{flex:1}
+.line .en{display:block;font-size:15px;line-height:1.55;font-family:Georgia,serif;color:#232019}
+.line .zh{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2);margin-top:3px}
+.line .play{flex:0 0 20px;font-size:13px;color:var(--gold);padding-top:2px;opacity:.55}
+.line.on .play{opacity:1}
+.words{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.wc{border:1px dashed rgba(200,162,74,.5);background:rgba(255,250,235,.7);border-radius:10px;padding:5px 9px;font-size:11.5px;line-height:1.35}
+.wc b{font-family:Georgia,serif;font-size:12.5px;color:#8a6a21;display:block}
+.wc i{font-style:normal;color:var(--ink2)}
+.mini{margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+.mini .q{font-size:12.5px;margin-bottom:8px;line-height:1.5}
+.mini .q em{font-style:normal;color:#8a6a21;font-family:Georgia,serif}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer;transition:.15s;text-align:left;line-height:1.3;color:var(--ink)}
+.opt.ok{background:#e8f5e9;border-color:#7cb87f;color:#1d5b22}
+.opt.no{background:#fdeaea;border-color:#d98a8a;color:#8c2a2a}
+.fb{margin-top:8px;font-size:12px;color:var(--ink2);line-height:1.5}
+.bill{margin:20px 16px 0;padding:15px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.bill h3{margin:0 0 4px;font-size:14px}
+.bill .sub{margin:0 0 12px;font-size:11px;color:var(--ink2);line-height:1.6}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.bcell{background:rgba(200,162,74,.07);border:1px solid rgba(200,162,74,.22);border-radius:11px;padding:9px 6px;text-align:center}
+.bcell b{display:block;font-size:18px;color:#8a6a21;font-family:Georgia,serif;line-height:1.1}
+.bcell span{font-size:10.5px;color:var(--ink2)}
+.libar{display:flex;flex-wrap:wrap;gap:6px}
+.libchip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 7px;font-size:10.5px;color:var(--ink2)}
+.libchip b{color:#8a6a21;font-weight:600}
+.bnote{margin-top:11px;font-size:11px;color:var(--ink2);line-height:1.7;border-top:1px dashed var(--line);padding-top:9px}
+.vote{margin:14px 16px 30px;padding:15px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+.vote h3{margin:0 0 5px;font-size:14px}
+.vote p{margin:0 0 11px;font-size:11.5px;color:var(--ink2);line-height:1.6}
+.vrow{display:flex;gap:8px}
+.vrow button{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer;line-height:1.3}
+.vrow button.pick{background:linear-gradient(180deg,#fff6de,#f4e4bd);border-color:rgba(200,162,74,.6);font-weight:600}
+.vres{margin-top:9px;font-size:12px;color:var(--ink2)}
+.vres b{color:#8a6a21}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="ttl"><h1>小王子</h1><span>第一章 · 分层复用版</span></div>
+    <div class="tabs">
+      <div class="tab on" data-mode="read"><b>A 朗读版</b><small>背景+立绘拼贴</small></div>
+      <div class="tab" data-mode="film"><b>B 动画互动版</b><small>镜头运动 · 答题门</small></div>
+    </div>
+  </div>
+
+  <div id="read"></div>
+
+  <div id="film">
+    <div class="stage" id="stage">
+      <div class="bgwrap"><img id="bgA" alt=""><img id="bgB" alt="" style="opacity:0"></div>
+      <div class="castwrap" id="cast"></div>
+      <div class="tone" id="tone"></div>
+      <div class="veil"></div>
+      <div class="fhud"><div class="dots" id="dots"></div><button class="hbtn" id="ttsBtn">🔊 旁白 关</button></div>
+      <div class="subs"><div class="se" id="se"></div><div class="sz" id="sz"></div></div>
+      <div class="fbar"><button id="prevBtn">上一幕</button><button class="pri" id="nextBtn">继续</button></div>
+      <div class="quiz" id="quiz">
+        <div class="qh" id="qh">答 题 门</div>
+        <div class="qz" id="qz"></div>
+        <div class="qs" id="qs"></div>
+        <div class="gates" id="gates"></div>
+        <div class="qfb" id="qfb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bill">
+    <h3>这套的资产账单</h3>
+    <p class="sub">全部画面由「背景 × 角色 × 镜头」组合而成，不按句子出图。下面是这套样本实际用到的素材。</p>
+    <div class="bgrid">
+      <div class="bcell"><b id="bImg">11</b><span>张图</span></div>
+      <div class="bcell"><b id="bShot">8</b><span>幕 / 镜头</span></div>
+      <div class="bcell"><b id="bLine">21</b><span>句台词</span></div>
+    </div>
+    <div class="libar" id="libar"></div>
+    <div class="bnote" id="bnote"></div>
+  </div>
+
+  <div class="vote">
+    <h3>你更喜欢哪一套？</h3>
+    <p>两套用的是同一批分层素材，只换呈现方式。</p>
+    <div class="vrow"><button data-v="A">A 朗读版</button><button data-v="B">B 动画互动版</button><button data-v="C">两套结合</button></div>
+    <div class="vres" id="vres"></div>
+  </div>
+</div>
+
+<script>
+const M = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
+const LIB = {
+  bg: {
+    crash: { src: M+'D8trbCfdtoEMfixzuEJc6EFgnXc', name:'沙漠迫降地' },
+    coast: { src: M+'CpcYbb0ZaoMGnjxIdp1cJlVrnAf', name:'海岸沙丘' },
+    dune:  { src: M+'Ppv6byKscoka0Yx4RELcKdvAnEx', name:'沙漠空地' },
+    box:   { src: M+'S3zRbfYE1o0LvDxYtyZc9UtFnrh', name:'木箱' },
+    stars: { src: M+'DIhobyGnbo4gq5xwXERcb5hLnle', name:'星空沙丘' }
+  },
+  ch: {
+    stand: { src: M+'R8Lub6Ic6odGNFxvk2Rc3rpGnic', name:'王子·站立侧望' },
+    write: { src: M+'BYRQbKi6qo4Qk0xqnfncaP3mnee', name:'王子·坐地写信' },
+    look:  { src: M+'TknPbaE5aoKE4fxai77cwJXFn2c', name:'王子·仰望惊喜' },
+    smile: { src: M+'DJfXbidwYo9bcYxtmO9cctggnde', name:'王子·背手微笑' },
+    pilot: { src: M+'IeLubjuIvoSi7oxgRbzcMIEXn9c', name:'飞行员·蹲姿' },
+    sheep: { src: M+'Q6ribN0SQoC2flx2yZTcxNNenmM', name:'小羊·蜷卧' }
+  }
+};
+
+const SHOTS = [
+  { bg:'crash', cam:{from:{s:1.04,x:0,y:0},to:{s:1.16,x:-3,y:-2}},
+    cast:[{who:'pilot',x:.42,y:.71,h:.38,anim:'bob',noShadow:1}], title:'迫降',
+    en:['My plane broke down in the desert.',
+        'Far from any town, I had to spend the night alone.',
+        'I fell asleep on the sand, a thousand miles from home.'],
+    zh:['我的飞机在沙漠里抛锚了。','离任何城镇都很远，我只能独自过夜。','我在沙地上睡着了，离家有一千英里。'],
+    words:[['break down','抛锚、出故障'],['desert','沙漠'],['alone','独自']],
+    quiz:{q:'broke down 是什么意思？',sub:'根据第一句判断',opts:['抛锚了、坏了','起飞了','加满了油','降落了'],ans:0,key:'broke down'} },
+
+  { bg:'stars', cam:{from:{s:1.12,x:2,y:3},to:{s:1.02,x:-1,y:-1}},
+    cast:[], title:'沙漠的夜',
+    en:['Night fell. The desert turned blue.','There was no sound but the wind.'],
+    zh:['夜幕落下来，沙漠变成了蓝色。','除了风声，什么都没有。'],
+    words:[['fall (fell)','落下、降临'],['sound','声音']],
+    quiz:{q:'“沙漠”的英文是？',sub:'The desert turned blue.',opts:['desert','dessert','desk','dress'],ans:0,key:'desert'} },
+
+  { bg:'coast', cam:{from:{s:1.14,x:6,y:4},to:{s:1.0,x:-4,y:-1}},
+    cast:[{who:'stand',x:.5,y:.79,h:.47,anim:'sway'}], title:'清晨的小声音',
+    en:['At sunrise, a small voice woke me up.','"Please ... draw me a sheep!"','I turned around. A little boy was standing there.'],
+    zh:['日出时，一个小小的声音把我叫醒了。','“请……给我画一只羊吧！”','我转过身。一个小男孩站在那里。'],
+    words:[['sunrise','日出'],['voice','声音'],['draw','画'],['turn around','转过身']],
+    quiz:{q:'“画”用哪个词？',sub:'请给我画一只羊',opts:['draw','drink','drive','drop'],ans:0,key:'draw'} },
+
+  { bg:'dune', cam:{from:{s:1.02,x:-5,y:0},to:{s:1.20,x:4,y:-3}},
+    cast:[{who:'smile',x:.5,y:.83,h:.50,anim:'sway'}], title:'他从哪里来',
+    en:['He told me he came from a small planet.','It was no bigger than a house.','On it there were three volcanoes and one rose.'],
+    zh:['他告诉我，他来自一颗很小的星球。','它不比一座房子大。','上面有三座火山，还有一朵玫瑰。'],
+    words:[['planet','星球'],['volcano','火山'],['rose','玫瑰']],
+    quiz:{q:'planet 指的是什么？',sub:'他来自一颗很小的 planet',opts:['星球','飞机','沙漠','房子'],ans:0,key:'planet'} },
+
+  { bg:'dune', cam:{from:{s:1.18,x:3,y:2},to:{s:1.04,x:-2,y:0}},
+    cast:[{who:'write',x:.52,y:.81,h:.45,anim:'bob'}], title:'画一只羊',
+    en:['I drew a sheep. He shook his head.','I drew another one. He laughed.','Then I drew a box: "The sheep you want is inside."'],
+    zh:['我画了一只羊。他摇了摇头。','我又画了一只。他笑了。','然后我画了一个箱子：“你要的羊就在里面。”'],
+    words:[['shake one\'s head','摇头'],['inside','在里面'],['laugh','笑']],
+    quiz:{q:'“摇头”怎么说？',sub:'He shook his head.',opts:['shake one\'s head','nod','wave','clap'],ans:0,key:'shook his head'} },
+
+  { bg:'box', cam:{from:{s:1.16,x:0,y:0},to:{s:1.03,x:0,y:-2}},
+    cast:[{who:'sheep',x:.5,y:.68,h:.25,anim:'bob',at:2,noShadow:1}], title:'箱子里的羊',
+    en:['He smiled. "That is exactly what I wanted."','So the sheep was in the box, and he was happy.'],
+    zh:['他笑了：“这正是我想要的。”','于是羊就在箱子里，他很高兴。'],
+    words:[['exactly','正是、恰好'],['happy','高兴的']],
+    quiz:{q:'exactly 最接近哪个意思？',sub:'That is exactly what I wanted.',opts:['正是、恰好','大概','也许','从来不'],ans:0,key:'exactly'} },
+
+  { bg:'stars', cam:{from:{s:1.02,x:0,y:6},to:{s:1.18,x:0,y:-4}},
+    cast:[{who:'look',x:.5,y:.77,h:.43,anim:'sway'}], title:'夜空里的笑声',
+    en:['He looked up at the stars.','"When you look at the sky at night, you will hear my laughter."','I did not understand then. I understand now.'],
+    zh:['他抬头看着星星。','“当你在夜里看天空时，你会听见我的笑声。”','那时我没有明白。现在我明白了。'],
+    words:[['laughter','笑声'],['understand','明白'],['sky','天空']],
+    quiz:{q:'“明白、理解”用哪个词？',sub:'现在我明白了。',opts:['understand','stand','study','start'],ans:0,key:'understand'} },
+
+  { bg:'coast', cam:{from:{s:1.22,x:-6,y:-2},to:{s:1.04,x:3,y:2}},
+    cast:[{who:'stand',x:.62,y:.80,h:.42,anim:'sway',flip:true}], title:'尾声',
+    en:['Somewhere in the desert, a small boy is laughing.','And when you look at the stars, you hear it too.'],
+    zh:['在沙漠的某个地方，一个小男孩正在笑。','当你仰望星空时，你也会听见。'],
+    words:[['somewhere','某个地方'],['laugh','笑']],
+    quiz:{q:'somewhere 是什么意思？',sub:'Somewhere in the desert...',opts:['某个地方','有时候','某人','某件事'],ans:0,key:'somewhere'} }
+];
+
+let voiceOn=false, enVoice=null;
+function pickVoice(){
+  if(!window.speechSynthesis) return null;
+  const vs=speechSynthesis.getVoices()||[];
+  return vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Natural|Aria|Zira/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if(window.speechSynthesis){ enVoice=pickVoice(); speechSynthesis.onvoiceschanged=()=>{enVoice=pickVoice();}; }
+function speak(text,rate){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=rate||.92; u.pitch=1.03;
+    if(!enVoice) enVoice=pickVoice();
+    if(enVoice) u.voice=enVoice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){ try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} }
+
+const readEl=document.getElementById('read');
+const KEY=['A','B','C','D'];
+SHOTS.forEach((s,si)=>{
+  const sec=document.createElement('section'); sec.className='sec';
+  const main=(s.cast||[])[0];
+  const charHtml=main?`<img class="cimg" loading="lazy" src="${LIB.ch[main.who].src}" style="left:${Math.round(main.x*100)}%;height:${Math.round(main.h*118)}%;transform:translateX(-50%)${main.flip?' scaleX(-1)':''}" alt="">`:'';
+  sec.innerHTML=`
+    <div class="scene">
+      <img class="bgi" loading="lazy" src="${LIB.bg[s.bg].src}" alt="">
+      ${charHtml}
+      <div class="shade"></div>
+      <span class="cap">第 ${si+1} 幕 · ${s.title}</span>
+    </div>
+    <div class="body">
+      <h2 class="h2">第 ${si+1} 幕 · ${s.title}</h2>
+      <div class="lines"></div>
+      <div class="words">${s.words.map(w=>`<div class="wc"><b>${w[0]}</b><i>${w[1]}</i></div>`).join('')}</div>
+      <div class="mini">
+        <div class="q">小测：${s.quiz.q} <em>${s.quiz.sub}</em></div>
+        <div class="opts"></div><div class="fb"></div>
+      </div>
+    </div>`;
+  const lines=sec.querySelector('.lines');
+  s.en.forEach((en,li)=>{
+    const row=document.createElement('div'); row.className='line';
+    row.innerHTML=`<span class="num">${li+1}</span><span class="txt"><span class="en">${en}</span><span class="zh">${s.zh[li]}</span></span><span class="play">▶</span>`;
+    row.addEventListener('click',()=>{
+      lines.querySelectorAll('.line').forEach(x=>x.classList.remove('on'));
+      row.classList.add('on'); speak(en,.92);
+    });
+    lines.appendChild(row);
+  });
+  const optBox=sec.querySelector('.opts'), fb=sec.querySelector('.fb');
+  s.quiz.opts.forEach((o,oi)=>{
+    const b=document.createElement('button'); b.className='opt'; b.textContent=KEY[oi]+'. '+o;
+    b.addEventListener('click',()=>{
+      if(optBox.dataset.done) return;
+      if(oi===s.quiz.ans){
+        optBox.dataset.done='1'; b.classList.add('ok');
+        fb.textContent='答对了 ✓ 这个词在英文里是 '+s.quiz.key+'。';
+        speak(s.en[0],.9);
+      } else { b.classList.add('no'); fb.textContent='再看一眼题目，答案就在上面某一句里。'; }
+    });
+    optBox.appendChild(b);
+  });
+  readEl.appendChild(sec);
+});
+
+const stage=document.getElementById('stage'), bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB');
+const castEl=document.getElementById('cast'), toneEl=document.getElementById('tone');
+const dotsEl=document.getElementById('dots'), seEl=document.getElementById('se'), szEl=document.getElementById('sz');
+const quizEl=document.getElementById('quiz'), qhEl=document.getElementById('qh'), qzEl=document.getElementById('qz'), qsEl=document.getElementById('qs');
+const gatesEl=document.getElementById('gates'), qfbEl=document.getElementById('qfb');
+SHOTS.forEach(()=>{ const d=document.createElement('div'); d.className='dot'; dotsEl.appendChild(d); });
+
+let cur=0, lineI=0, timer=null, phase='sub', shotDur=8000;
+const NIGHT={1:'rgba(30,45,95,.30)',6:'rgba(20,30,80,.34)'};
+const _pre=new Set();
+function preloadFrom(i){
+  for(let k=i;k<Math.min(i+2,SHOTS.length);k++){
+    const sh=SHOTS[k];
+    const urls=[LIB.bg[sh.bg].src, ...(sh.cast||[]).map(c=>LIB.ch[c.who].src)];
+    urls.forEach(u=>{ if(_pre.has(u))return; _pre.add(u); const im=new Image(); im.src=u; });
+  }
+}
+function clearTimer(){ if(timer){ clearTimeout(timer); timer=null; } }
+
+function showShot(i){
+  clearTimer(); hush();
+  cur=Math.max(0,Math.min(SHOTS.length-1,i));
+  const s=SHOTS[cur];
+
+  const front=(bgA.style.opacity==='0')?bgA:bgB;
+  const back=(front===bgA)?bgB:bgA;
+  back.src=LIB.bg[s.bg].src;
+  back.style.transition='none';
+  back.style.transform=`scale(${s.cam.from.s}) translate(${s.cam.from.x}%, ${s.cam.from.y}%)`;
+  back.style.opacity='1';
+  front.style.opacity='0';
+
+  castEl.innerHTML='';
+  (s.cast||[]).forEach(c=>{
+    const def=LIB.ch[c.who];
+    const d=document.createElement('div');
+    d.className='cast '+(c.anim==='sway'?'sway':'')+(c.noShadow?'':' shadow');
+    const hpx=c.h*stage.clientHeight;
+    d.style.height=hpx+'px';
+    d.style.left=(c.x*100)+'%';
+    d.style.bottom=((1-c.y)*100)+'%';
+    d.style.width=(hpx*0.75)+'px';
+    d.style.marginLeft=(-hpx*0.375)+'px';
+    if(c.flip) d.style.transform='scaleX(-1)';
+    d.dataset.at=(c.at==null?0:c.at);
+    d.innerHTML=`<div class="inner"><img src="${def.src}" alt=""></div>`;
+    castEl.appendChild(d);
+  });
+  revealCast(0);
+
+  toneEl.style.background=NIGHT[cur]||'transparent';
+  preloadFrom(cur+1);
+
+  [...dotsEl.children].forEach((d,k)=>{ d.classList.toggle('on',k===cur); d.classList.toggle('done',k<cur); });
+
+  shotDur=s.en.reduce((a,t)=>a+Math.max(2100,950+t.length*58),0);
+  lineI=0; phase='sub'; quizEl.classList.remove('on');
+  document.querySelector('.fbar').style.visibility='visible';
+  seEl.textContent=''; seEl.style.opacity=1;
+  szEl.textContent='画面加载中…'; szEl.style.opacity=1;
+  document.getElementById('nextBtn').textContent='继续';
+
+  const need=[LIB.bg[s.bg].src, ...(s.cast||[]).map(c=>LIB.ch[c.who].src)];
+  let left=need.length, started=false;
+  const go=()=>{
+    if(started||cur!==i) return;
+    started=true;
+    szEl.textContent='';
+    requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+      back.style.transition=`transform ${shotDur}ms linear`;
+      back.style.transform=`scale(${s.cam.to.s}) translate(${s.cam.to.x}%, ${s.cam.to.y}%)`;
+    });});
+    stepLine();
+  };
+  need.forEach(u=>{
+    const im=new Image();
+    im.onload=im.onerror=()=>{ if(--left<=0) go(); };
+    im.src=u;
+  });
+  if(!need.length) go();
+  setTimeout(go,7000);
+}
+
+function revealCast(lineIdx){
+  [...castEl.children].forEach(d=>{ if(+d.dataset.at<=lineIdx) d.classList.add('in'); });
+}
+
+function stepLine(){
+  clearTimer();
+  const s=SHOTS[cur];
+  revealCast(lineI);
+  if(lineI>=s.en.length){ toQuiz(); return; }
+  seEl.style.opacity=0; szEl.style.opacity=0;
+  setTimeout(()=>{
+    seEl.textContent=s.en[lineI];
+    szEl.textContent=s.zh[lineI];
+    seEl.style.opacity=1; szEl.style.opacity=1;
+    if(voiceOn) speak(s.en[lineI],.9);
+  },110);
+  const dur=Math.max(2100,950+s.en[lineI].length*58);
+  timer=setTimeout(()=>{ lineI++; stepLine(); },dur);
+}
+
+function toQuiz(){
+  clearTimer();
+  const s=SHOTS[cur]; phase='quiz';
+  qhEl.textContent='第 '+(cur+1)+' 幕 · 答 题 门';
+  qzEl.textContent=s.quiz.q;
+  qsEl.textContent=s.quiz.sub;
+  qfbEl.textContent=''; gatesEl.innerHTML=''; gatesEl.dataset.done='';
+  s.quiz.opts.forEach((o,oi)=>{
+    const g=document.createElement('div'); g.className='gate';
+    g.innerHTML=`<span class="lamp l"></span><span class="lamp r"></span><span>${KEY[oi]}. ${o}</span>`;
+    g.addEventListener('click',()=>answer(g,oi));
+    gatesEl.appendChild(g);
+  });
+  quizEl.classList.add('on');
+  document.querySelector('.fbar').style.visibility='hidden';
+}
+
+function answer(el,oi){
+  const s=SHOTS[cur];
+  if(gatesEl.dataset.done) return;
+  if(oi===s.quiz.ans){
+    gatesEl.dataset.done='1'; el.classList.add('ok');
+    qfbEl.textContent='穿过正确门 ✓ 一起读一遍：'+s.en[0];
+    speak(s.en[0],.9);
+    document.querySelector('.fbar').style.visibility='visible';
+    document.getElementById('nextBtn').textContent=cur<SHOTS.length-1?'下一幕':'看完了';
+  } else {
+    el.classList.add('no');
+    qfbEl.textContent='这扇门不是答案。再听一遍句子，想想关键词的意思。';
+    speak(s.en[0],.86);
+  }
+}
+
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  if(phase==='quiz'&&!gatesEl.dataset.done) return;
+  if(cur<SHOTS.length-1) showShot(cur+1); else showShot(0);
+});
+document.getElementById('prevBtn').addEventListener('click',()=>showShot(cur-1));
+document.getElementById('ttsBtn').addEventListener('click',e=>{
+  voiceOn=!voiceOn;
+  e.currentTarget.textContent=voiceOn?'🔊 旁白 开':'🔊 旁白 关';
+  if(!voiceOn) hush(); else speak(SHOTS[cur].en[Math.min(lineI,SHOTS[cur].en.length-1)],.9);
+});
+
+const readWrap=document.getElementById('read'), filmWrap=document.getElementById('film');
+let mode='read';
+function setMode(m){
+  mode=m; hush();
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===m));
+  readWrap.style.display=m==='read'?'block':'none';
+  filmWrap.style.display=m==='film'?'block':'none';
+  if(m==='film'){ bgA.style.opacity='1'; bgB.style.opacity='0'; showShot(cur); }
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+
+const nBg=Object.keys(LIB.bg).length, nCh=Object.keys(LIB.ch).length;
+const nLine=SHOTS.reduce((a,s)=>a+s.en.length,0);
+document.getElementById('bImg').textContent=nBg+nCh;
+document.getElementById('bShot').textContent=SHOTS.length;
+document.getElementById('bLine').textContent=nLine;
+document.getElementById('libar').innerHTML=
+  Object.values(LIB.bg).map(b=>`<span class="libchip">背景 <b>${b.name}</b></span>`).join('')+
+  Object.values(LIB.ch).map(c=>`<span class="libchip">立绘 <b>${c.name}</b></span>`).join('');
+document.getElementById('bnote').innerHTML=
+  `这套样本用 <b>${nBg}</b> 张背景 + <b>${nCh}</b> 张透明立绘，拼出 <b>${SHOTS.length}</b> 幕、<b>${nLine}</b> 句台词、<b>${SHOTS.length}</b> 个运镜镜头。<br>`+
+  `按句出图要 ${nLine} 张以上；分层之后，下一章新增只需要补 1～2 张新背景，立绘和镜头语言全部复用。`;
+
+const voteEl=document.getElementById('vres');
+const VMAP={A:'A 朗读版',B:'B 动画互动版',C:'两套结合'};
+function renderVote(){
+  let v=''; try{ v=localStorage.getItem('prince_vote')||''; }catch(e){}
+  document.querySelectorAll('.vrow button').forEach(b=>b.classList.toggle('pick',b.dataset.v===v));
+  voteEl.innerHTML=v?`你的选择：<b>${VMAP[v]}</b>　（本地记录，可随时改）`:'还没有选择。';
+}
+document.querySelectorAll('.vrow button').forEach(b=>{
+  b.addEventListener('click',()=>{ try{ localStorage.setItem('prince_vote',b.dataset.v); }catch(e){} renderVote(); });
+});
+renderVote();
+
+setMode('read');
+preloadFrom(0);
+window.__prince={showShot,setMode,toQuiz,SHOTS,LIB,state:()=>({mode,cur,lineI,phase})};
+@@ENDSCRIPT@@
+</body>
+</html>
+</script>
 <script type="text/plain" id="src-gate"><!doctype html>
 <html lang="zh-CN">
 <head>
@@ -292,7 +803,7 @@ function newGame(){
     heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
     gates, speed: DIFF.spd, combo: 0, best: bestOf(), phase: 0,
     fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
-    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0, missStreak: 0, chase: null, boost: 0
+    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0, missStreak: 0, chase: null, boost: 0, knock: null
   };
 }
 let G = null;
@@ -374,7 +885,9 @@ function resolve(idx){
     G.best = Math.max(G.best, G.layer);
     saveBest(G.layer);
     G.flash = .55; G.flashCol = '#9ef2c2';
-    G.msg = '穿门 +' + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
+    const knocked = g.block === lane;
+    if (knocked) knockBlocker(g);
+    G.msg = (knocked ? '撞开挡路怪 +' : '穿门 +') + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
     G.pop.push({ x: LANES[g.set.correct], y: 640, t: 0, txt: '+' + gain });
     for (let i = 0; i < 12; i++){
       G.fx.push({ x: LANES[g.set.correct] + (Math.random() - .5) * 70, y: 700 - Math.random() * 150,
@@ -402,12 +915,34 @@ function resolve(idx){
 }
 
 /* ============ 挡道怪 & 追猎 ============ */
-// 挡道：只在第 3 关后出现，占一条绝不是答案的车道（不泄题，只减选项）
-function rollBlock(correctLane){
-  if (G.layer < 3) return null;
-  if (Math.random() > .42) return null;
+// 挡道模式：mix = 默认，约 6 成守正确门、4 成占错误道（有怪≠答案，保留 4 选 1）
+// right = 只守正确门（撞开才能过）；wrong = 只占错误道（该门变暗隐藏词牌）
+const BLOCK_MODE = (() => { try { const v = new URLSearchParams(location.search).get('block'); return v === 'wrong' || v === 'right' ? v : 'mix'; } catch (_) { return 'mix'; } })();
+
+function wrongLane(correctLane){
   const pool = [0, 1, 2, 3].filter(l => l !== correctLane);
   return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function rollBlock(correctLane){
+  if (G.layer < 3) return null;
+  if (Math.random() > .55) return null;
+  if (BLOCK_MODE === 'wrong') return wrongLane(correctLane);
+  if (BLOCK_MODE === 'right') return correctLane;
+  return Math.random() < .62 ? correctLane : wrongLane(correctLane);
+}
+
+// 撞开挡路怪：冲击波 + 怪被弹飞
+function knockBlocker(g){
+  const lane = g.block; if (lane == null) return;
+  const p = gpos(lane, Math.max(0, g.z));
+  G.knock = { x: p.x, y: p.y + GATE_H * p.s * .30, s: p.s, t: 0 };
+  for (let i = 0; i < 16; i++){
+    G.fx.push({ x: p.x + (Math.random() - .5) * 46, y: p.y + GATE_H * p.s * .28 + (Math.random() - .5) * 30,
+      vx: (Math.random() - .5) * 190, vy: -60 - Math.random() * 150, t: 0, life: .55,
+      r: 2 + Math.random() * 3, c: Math.random() > .5 ? '#ffd166' : '#ffb0c4' });
+  }
+  tone(440, .12, 'square', .05);
 }
 
 function startChase(){
@@ -436,6 +971,7 @@ function update(dt){
   G.flash = Math.max(0, G.flash - dt * 1.6);
   G.shake = Math.max(0, G.shake - dt * 2.2);
   G.claw = Math.max(0, G.claw - dt * 1.1);
+  if (G.knock){ G.knock.t += dt; if (G.knock.t > .6) G.knock = null; }
   G.boost = Math.max(0, G.boost - dt * .42);
   if (G.chase){
     const c = G.chase;
@@ -815,13 +1351,13 @@ function drawGates(){
       }
       if (g.dead){ style.fillTop = 'rgba(255,255,255,0.10)'; style.fillMid = 'rgba(255,255,255,0.07)'; style.fillBot = 'rgba(255,255,255,0.05)'; }
       const blocked = !g.dead && g.block === lane;
-      if (blocked){
-        style = { frame: 'rgba(150,120,120,0.20)', tint: null, fillTop: 'rgba(20,44,36,0.74)', fillMid: 'rgba(13,33,26,0.80)', fillBot: 'rgba(8,24,19,0.84)', plate: 'rgba(8,26,20,0.55)', text: 'rgba(200,230,215,0.18)', s: p.s };
-      }
       drawGateShape(p.x, p.y, w, h, style);
       gateOrnament(p.x, p.y, w, h, style);
-      if (blocked) drawBlocker(p.x, p.y, w, h, p.s, p.a);
-      else if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
+      if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
+      // 怪形态统一：不论守正确门还是占错误道，都蹲在门前路面，门色与词牌都不变
+      // → 出现挡道怪不等于正确门，玩家必须真读词牌
+      if (blocked) drawBlocker(p.x, p.y, w, h, p.s, p.a, true);
+      if (blocked && p.s > .30) gateLabel(st.opts[lane], p.x, p.y, w, h, style);   // 词牌压在怪之上，保持可读
       ctx.restore();
       // 正确门在判定后脉冲
       if (g.dead && isAns && g.z > 0){
@@ -833,13 +1369,21 @@ function drawGates(){
   }
 }
 
-// 挡道怪：蹲在门口把那条路堵死
-function drawBlocker(x, y, w, h, s, a){
+// 挡道怪：wrong 模式蹲在门口堵路；right 模式站在门前路面，撞开才能过
+function drawBlocker(x, y, w, h, s, a, onRoad){
   const bob = Math.sin(G.t * 3.1 + x * .05) * 3 * s;
-  const cx = x, by = y + bob;
-  const bw = w * .86, bh = h * .50;
+  const cx = x;
+  const by = onRoad ? y + h * .58 + bob : y + bob;
+  const bw = onRoad ? w * 1.16 : w * .86;
+  const bh = onRoad ? h * .58 : h * .50;
   ctx.save();
   ctx.globalAlpha = a;
+  if (onRoad){
+    // 路面落影
+    ctx.globalAlpha = a * .34; ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(cx, by + 5 * s, bw * .40, Math.max(2, 9 * s), 0, 0, 7); ctx.fill();
+    ctx.globalAlpha = a;
+  }
   // 暗底
   const bg = ctx.createRadialGradient(cx, by - bh * .45, 4, cx, by - bh * .45, bw * .72);
   bg.addColorStop(0, 'rgba(40,18,34,0.92)'); bg.addColorStop(1, 'rgba(14,8,16,0.35)');
@@ -889,6 +1433,27 @@ function drawBlocker(x, y, w, h, s, a){
     ctx.quadraticCurveTo(cx + sd * bw * .62, by - bh * .30, cx + sd * bw * .60, by - bh * .02);
     ctx.stroke();
   }
+  ctx.restore();
+}
+
+// 撞开挡路怪：冲击波 + 怪被弹飞
+function drawKnock(){
+  if (!G.knock) return;
+  const k = G.knock, t = clamp(k.t / .6, 0, 1), e = 1 - t;
+  const dy = -t * 160 * k.s, dx = Math.sin(t * 3.2) * 24 * k.s;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, .5 * e);
+  ctx.strokeStyle = '#ffe6a8'; ctx.lineWidth = Math.max(1.5, 7 * k.s * e);
+  ctx.beginPath(); ctx.ellipse(k.x, k.y, (24 + t * 150) * k.s, (10 + t * 70) * k.s, 0, 0, 7); ctx.stroke();
+  ctx.globalAlpha = Math.max(0, e * .95);
+  ctx.translate(k.x + dx, k.y + dy);
+  ctx.rotate(t * 2.6);
+  const r = 21 * k.s * (1 - .3 * t);
+  ctx.fillStyle = '#3a2438';
+  ctx.beginPath(); ctx.ellipse(0, 0, r, r * 1.04, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffd98a';
+  ctx.beginPath(); ctx.ellipse(-r * .34, -r * .16, r * .15, r * .19, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(r * .34, -r * .16, r * .15, r * .19, 0, 0, 7); ctx.fill();
   ctx.restore();
 }
 
@@ -1343,7 +1908,7 @@ function render(){
   if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
 
   sky(); road(); scenery();
-  if (G.state !== 'ready'){ drawGates(); drawChase(); drawHero(); drawFx(); }
+  if (G.state !== 'ready'){ drawGates(); drawKnock(); drawChase(); drawHero(); drawFx(); }
   if (G.flash > 0){
     ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
     ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
@@ -1366,8 +1931,7 @@ window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy:
   z0: +G.gates[0].z.toFixed(3), correct: G.gates[0].set.correct, cn: G.gates[0].set.cn, lane: Math.round(G.heroLane) });
 @@ENDSCRIPT@@
 </body>
-</html>
-</script>
+</html></script>
 <script type="text/plain" id="src-story"><!doctype html>
 <html lang="zh-CN">
 <head>
