@@ -227,7 +227,7 @@ create table word_flashcard_attempts (
 | 期 | 范围 |
 | --- | --- |
 | P0 | 跨模块词袋 + 背单词抽卡开包 + 故事生成 + 异步出图 + 卡册 + 稀有度视觉 + 翻卡 + 中译英判分 + 免费 3 次配额 |
-| P1 | 日期归档与「待翻译」提醒；独占订阅与加量包；出图失败自动降级为纯排版卡 |
+| P1 | 日期归档与「待翻译」提醒；独占订阅与加量包；（已完成）出图失败自动降级为纯排版卡 |
 | P2 | 闪卡接入 FSRS 复习；导出图片分享；连拍成「本周故事集」 |
 
 ## 13. 已定结论（2026-12-06）
@@ -261,7 +261,7 @@ create table word_flashcard_attempts (
 4. 落盘 `misc/flashcards/{user_id}/{card_id}.png`：OSS 已配置则传 OSS，同时保留本地副本；
 5. `status=ILLUSTRATED`，`image_key` 落库；`image_url` 由 `content_media.public_url()` 生成（OSS 公读/签名 URL 或 `/media/misc/...`）。
 
-失败处理：单次重试 1 次，仍失败则 `status=FAILED`，**不扣额度**；客户端卡面显示「插画生成失败 + 重新生成」，走 `POST /{id}/illustrate` 重跑。
+失败处理：单次重试 1 次，仍失败则 `status=FAILED`，**不扣额度**；客户端卡面降级为**纯排版卡**（序号 + 词 + 音标 + 中文），不再是空白占位，用户可直接用排版卡复习；重新出图走 `POST /{id}/illustrate`。
 
 ### 关键参数
 
@@ -274,6 +274,7 @@ create table word_flashcard_attempts (
 
 - 按张单价 ¥0.5 → ¥0.8（后端 `flashcards.py` 的 `price_per_card` 与 402 文案、客户端 `FlashcardQuota` 默认值、hub 页文案同步）；包月 ¥9/30 张与每日 6 张上限不变。
 - 语法模块补收词入口：`GrammarExampleText` 逐词可点 → `WordLookupPopupCard(flashcardModule: 'grammar', flashcardRefId: nodeId)`；后端 `_ALLOWED_MODULES` 早已含 `grammar`，无需改动。
+- P1「出图失败自动降级为纯排版卡」落地：`flashcard_study_screen.dart` 的 `_ScenePlaceholder` 改为排版视图，`READY`（未出图）与 `FAILED`（出图失败）都直接以「序号 + 词 + 音标 + 中文」呈现，按钮文案区分「生成插画 / 重新生成插画」。额度退还逻辑不变。
 
 ### 启用条件
 
