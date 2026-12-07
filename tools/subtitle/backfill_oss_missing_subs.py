@@ -34,6 +34,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -275,8 +276,9 @@ def translate(
         chunk = cues[start : start + batch]
         numbered = "\n".join(f"{i + 1}. {c['text']}" for i, c in enumerate(chunk))
         prompt = (
-            "把下面的英文字幕逐条翻译成简体中文，保持条数和顺序，每行以“序号. ”开头，"
-            "不要合并、不要解释、不要添加说明：\n" + numbered
+            "你是字幕翻译。把下面每条英文字幕翻译成简体中文，只做翻译，禁止创作、禁止描写画面、"
+            "禁止加粗或加任何标记。输出条数与顺序必须与输入一致，每行格式为“序号. 译文”：\n"
+            + numbered
         )
         payload = json.dumps(
             {
@@ -284,24 +286,53 @@ def translate(
                 "think": think,
                 "stream": False,
                 "messages": [{"role": "user", "content": prompt}],
-                "options": {"temperature": 0.2},
+                "options": {"temperature": 0.0},
             },
             ensure_ascii=False,
         ).encode("utf-8")
         raw = ""
+        # urllib intermittently hangs against the local ollama endpoint on this
+        # host (system proxy / WinINET interference). curl is reliable, so use
+        # it and fall back to urllib only when curl is unavailable.
+        curl = shutil.which("curl")
+        tmp_payload = Path(tempfile.gettempdir()) / "ae_subtitle_translate.json"
+        if curl:
+            tmp_payload.write_bytes(payload)
         for attempt in range(3):
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {os.environ.get('SUBTITLE_LLM_KEY', 'local')}",
-                },
-                method="POST",
-            )
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
-                    body = json.loads(resp.read().decode("utf-8"))
+                if curl:
+                    proc = subprocess.run(
+                        [
+                            curl,
+                            "-s",
+                            "-m",
+                            "300",
+                            "-X",
+                            "POST",
+                            endpoint,
+                            "-H",
+                            "Content-Type: application/json",
+                            "-H",
+                            f"Authorization: Bearer {os.environ.get('SUBTITLE_LLM_KEY', 'local')}",
+                            "--data-binary",
+                            "@" + str(tmp_payload),
+                        ],
+                        capture_output=True,
+                        timeout=320,
+                    )
+                    body = json.loads(proc.stdout.decode("utf-8", "replace") or "{}")
+                else:
+                    req = urllib.request.Request(
+                        endpoint,
+                        data=payload,
+                        headers={
+                            "Content-Type": "application/json",
+                            "Authorization": f"Bearer {os.environ.get('SUBTITLE_LLM_KEY', 'local')}",
+                        },
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=300) as resp:
+                        body = json.loads(resp.read().decode("utf-8"))
                 raw = ((body.get("message") or {}).get("content") or "").strip()
                 if not raw:
                     raw = (
@@ -312,7 +343,7 @@ def translate(
                     ).strip()
                 if raw:
                     break
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, subprocess.TimeoutExpired) as exc:
                 log(f"    翻译重试 {attempt + 1}/3：{exc}")
                 time.sleep(2 * (attempt + 1))
                 raw = ""
@@ -325,7 +356,15 @@ def translate(
                 mapping[int(m.group(1))] = m.group(2).strip()
         for idx, cue in enumerate(chunk, 1):
             zh = mapping.get(idx) or ""
-            if not zh or not _HAN.search(zh):
+            src_len = max(len(cue["text"]), 1)
+            # Reject drift: empty, non-Chinese, markdown noise, or wildly longer
+            # than the source line (the model likes to invent scene narration).
+            if (
+                not zh
+                or not _HAN.search(zh)
+                or "**" in zh
+                or len(zh) > max(40, src_len * 4)
+            ):
                 zh = cue["text"]
             out.append({"start": cue["start"], "end": cue["end"], "text": zh})
     return out
