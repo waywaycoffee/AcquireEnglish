@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:common_learn_english/features/player/presentation/widgets/ai_grammar_analysis_sheet.dart';
+import 'package:common_learn_english/features/authentication/presentation/auth_session.dart';
 import 'package:common_learn_english/features/settings/data/api_usage_ledger.dart';
+import 'package:common_learn_english/features/settings/presentation/developer_mode_provider.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
 import 'package:common_learn_english/features/shared/data/word_lookup_service.dart';
 import 'package:common_learn_english/features/shared/domain/sentence_grammar_analysis.dart';
@@ -240,6 +242,9 @@ void main() {
         overrides: [
           wordLookupServiceProvider.overrideWithValue(service),
           learningSettingsProvider.overrideWith(_GrammarSettingsNotifier.new),
+          // 解析链路现在「先登录 → 云端 → 本地模型」，需要已登录 + 开发者模式才走本地 service。
+          authSessionProvider.overrideWith(_LoggedInAuth.new),
+          developerModeProvider.overrideWith(_DevMode.new),
         ],
         child: const MaterialApp(
           home: Scaffold(
@@ -252,16 +257,30 @@ void main() {
       ),
     );
 
-    expect(find.text('正在分析句子结构与语法点…'), findsOneWidget);
+    expect(find.text('云端解析中…通常 2–5 秒'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('句子结构'), findsOneWidget);
-    expect(find.text('语法要点'), findsOneWidget);
+    // 章节标题现在是带序号前缀的（如「2. 句子结构」）。
+    expect(find.textContaining('句子结构'), findsWidgets);
+    expect(find.textContaining('语法要点'), findsWidgets);
     expect(find.textContaining('情态动词'), findsWidgets);
     await tester.drag(find.byType(ListView).last, const Offset(0, -400));
     await tester.pumpAndSettle();
-    expect(find.text('学习提示'), findsOneWidget);
+    expect(find.textContaining('学习提示'), findsWidgets);
     expect(find.textContaining('may have'), findsWidgets);
   });
+}
+
+class _LoggedInAuth extends AuthSession {
+  @override
+  AuthSessionState build() => const AuthSessionState(
+    accessToken: 'test-token',
+    email: 'tutor@example.com',
+  );
+}
+
+class _DevMode extends DeveloperModeNotifier {
+  @override
+  bool build() => true;
 }
 
 class _GrammarSettingsNotifier extends LearningSettingsNotifier {

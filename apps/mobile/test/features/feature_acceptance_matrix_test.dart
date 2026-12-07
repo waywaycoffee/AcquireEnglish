@@ -23,7 +23,9 @@ void main() {
         defaults.oralCoachPipelineUrl,
         'https://acquireenglish.curlhairai.com/coach',
       );
-      expect(defaults.usesOralCoachPipeline, isTrue);
+      // 2026-12 产品默认改为「本地 TTS」（头像+配音，不占 GPU）；视频陪练管线为可选。
+      expect(defaults.oralCoachBackend, '本地 TTS');
+      expect(defaults.usesOralCoachPipeline, isFalse);
     });
 
     test('拼写错误的管线域名会被纠正为 curlhairai', () {

@@ -1,4 +1,5 @@
 import 'package:common_learn_english/features/home/presentation/pad_home_screen.dart';
+import 'package:common_learn_english/features/membership/domain/module_access.dart';
 import 'package:common_learn_english/features/player/presentation/full_transcript_reader.dart';
 import 'package:common_learn_english/features/player/presentation/pad_portrait_player_screen.dart';
 import 'package:common_learn_english/features/player/presentation/player_mock_state.dart';
@@ -77,6 +78,9 @@ class _SubtitleListHarnessState extends State<_SubtitleListHarness> {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // 播放页现在有会员门槛（VideoPlaybackGate）；会员短路缓存等价于已解锁用户。
+  setUp(() => rememberModuleUnlock('video'));
+
   testWidgets('renders pad home shell', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1366, 1024);
     tester.view.devicePixelRatio = 1;
@@ -143,13 +147,16 @@ void main() {
     );
     await _pumpFrames(tester);
 
-    final Finder speedChip = find.byKey(
-      const ValueKey<String>('study-chip-speed'),
-    );
+    // 倍速入口已并入播放器底部工具条（PopupMenuButton tooltip「倍速」）。
+    final Finder speedChip = find.byTooltip('倍速');
     expect(speedChip, findsOneWidget);
-    final PopupMenuButton<String> menu = tester.widget<PopupMenuButton<String>>(
-      speedChip,
-    );
+    final PopupMenuButton<String> menu =
+        tester.widget<PopupMenuButton<String>>(
+          find.ancestor(
+            of: speedChip,
+            matching: find.byType(PopupMenuButton<String>),
+          ),
+        );
     menu.onSelected!('1.25×');
     await _pumpFrames(tester);
 

@@ -234,7 +234,24 @@ void main() {
 class _SavedWords extends WordBookNotifier {
   @override
   List<WordEntry> build() => const [
-    WordEntry(word: 'fabric', favorite: true, occurrences: []),
+    // 情景记忆只收「有真实场景出处」的收藏词（无 occurrences 的云同步词会被过滤）。
+    WordEntry(
+      word: 'fabric',
+      favorite: true,
+      occurrences: <WordOccurrence>[
+        WordOccurrence(
+          episodeId: 'peppa-01',
+          course: '佩普',
+          episode: '第 1 集',
+          time: '00:10',
+          sentence: 'The fabric is soft.',
+          chinese: '这块布很柔软。',
+          count: 1,
+          lineKeys: <String>['peppa-01:1'],
+          contexts: <WordContext>[],
+        ),
+      ],
+    ),
   ];
 }
 

@@ -80,7 +80,8 @@ void main() {
     expect(find.text('VIP 磨耳朵'), findsNothing);
     expect(find.byKey(const ValueKey<String>('video-home-vip-entry')),
         findsNothing);
-    expect(find.text('B站'), findsOneWidget);
+    // 频道胶囊 + 每张课程卡来源标签都会出现「B站」。
+    expect(find.text('B站'), findsWidgets);
     expect(find.text('油管'), findsOneWidget);
     expect(find.text('美剧'), findsOneWidget);
     expect(find.text('全英'), findsOneWidget);
@@ -127,9 +128,13 @@ void main() {
       ),
     );
     expect(find.text('搜索台词'), findsOneWidget);
-    expect(find.text('00:00:09'), findsOneWidget);
+    // 台词本改为「序号 + 原文/译文」展示，时间戳不再单列。
+    expect(
+      find.textContaining('Hello storm', findRichText: true),
+      findsWidgets,
+    );
     expect(find.text('字幕词汇'), findsOneWidget);
-    expect(find.text('导出 PDF'), findsOneWidget);
+    expect(find.text('导出PDF'), findsOneWidget);
     expect(find.text('听写'), findsWidgets);
     expect(find.text('练习'), findsWidgets);
     await tester.enterText(
@@ -167,8 +172,12 @@ void main() {
         ),
       ),
     );
-    expect(find.text('确认导出 PDF'), findsOneWidget);
-    expect(find.text('调整'), findsOneWidget);
+    // 导出 CTA 收敛为右上角「导出」（key: pdf-confirm-export）；「调整版式」弹层已移除。
+    expect(
+      find.byKey(const ValueKey<String>('pdf-confirm-export')),
+      findsOneWidget,
+    );
+    expect(find.text('导出'), findsOneWidget);
     expect(find.text('附录 · 字幕词汇（词频）'), findsOneWidget);
     expect(find.textContaining('storm · 出现3次'), findsOneWidget);
   });

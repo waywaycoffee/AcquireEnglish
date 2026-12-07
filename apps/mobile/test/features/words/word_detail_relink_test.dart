@@ -73,6 +73,10 @@ void main() {
       }
 
       Future<void> revealOriginalSentences() async {
+        // ignore: avoid_print
+        print('SCROLLABLES=' + find.byType(Scrollable).evaluate().length.toString() +
+            ' TEXTS=' +
+            tester.widgetList<Text>(find.byType(Text)).map((Text t) => t.data ?? t.textSpan?.toPlainText() ?? '').take(20).join(' | '));
         await tester.scrollUntilVisible(
           find.textContaining('单词原句 ·'),
           300,

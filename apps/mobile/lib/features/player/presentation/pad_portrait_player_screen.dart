@@ -629,7 +629,10 @@ class PadPortraitPlayerScreenState
     try {
       ref.read(companionMediaHostRegistryProvider).clearVideo();
     } catch (_) {}
-    ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
+    // 卸载后 ref 不可用（Riverpod 会抛 Using ref ... unmounted），静默兜底。
+    try {
+      ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
+    } catch (_) {}
     final Player? live = _videoPlayer;
     if (live != null) {
       unawaited(live.pause());

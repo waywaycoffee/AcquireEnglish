@@ -96,7 +96,7 @@ void main() {
       examTag: 'ZK',
     );
     expect(result.words.length, 2);
-    expect(result.book.disclaimer, contains('lilinji/English'));
+    expect(result.book.disclaimer, contains('CC BY-NC-SA'));
     expect(result.book.examTag, 'ZK');
     expect(result.book.title, 'demo');
   });

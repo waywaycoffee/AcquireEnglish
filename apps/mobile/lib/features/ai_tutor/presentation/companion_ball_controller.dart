@@ -147,6 +147,9 @@ class CompanionBallController extends Notifier<CompanionBallState> {
   Future<void> _hydrate() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
+      // provider 可能在 prefs 读取期间被销毁（页面卸载/测试结束），此时写 state 会抛
+      // "Cannot use the Ref ... after it has been disposed"。
+      if (!ref.mounted) return;
       if (_dirty) return;
       final CompanionTeachPolicy mode = CompanionTeachPolicyX.parse(
         prefs.getString(kCompanionTeachPolicyPrefsKey),
@@ -161,6 +164,7 @@ class CompanionBallController extends Notifier<CompanionBallState> {
       );
       syncPendingFromStore();
     } catch (_) {
+      if (!ref.mounted) return;
       state = state.copyWith(hydrated: true);
     }
   }

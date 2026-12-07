@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/membership/domain/module_access.dart';
 import 'package:common_learn_english/features/player/presentation/player_screen.dart';
 import 'package:common_learn_english/features/player/presentation/pad_portrait_player_screen.dart';
 import 'package:common_learn_english/features/shared/presentation/app_orientation.dart'
@@ -13,6 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // 播放器有会员门槛；测试环境未登录，先放行 video 模块，才能看到播放器外壳。
+  setUp(() => rememberModuleUnlock('video'));
 
   Future<MethodCall?> captureOrientationCall(
     Future<void> Function() action,
@@ -64,6 +67,9 @@ void main() {
         child: MaterialApp(home: PlayerScreen(episodeId: 'intern-ep3')),
       ),
     );
+    // 会员门槛是异步放行的，先跑一帧 microtask + rebuild。
+    await tester.pump();
+    await tester.pump();
     expect(find.byType(PadPortraitPlayerScreen), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());

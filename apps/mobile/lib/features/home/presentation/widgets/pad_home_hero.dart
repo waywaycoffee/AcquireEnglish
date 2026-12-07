@@ -381,20 +381,24 @@ class _HeroDetails extends StatelessWidget {
           ],
           if (hasCourse) ...<Widget>[
             const SizedBox(height: 8),
-            const Row(
+            Row(
               children: <Widget>[
-                Icon(
+                const Icon(
                   Icons.auto_awesome_rounded,
                   size: 16,
                   color: AppDesignTokens.primaryBlueDark,
                 ),
-                SizedBox(width: 6),
-                Text(
-                  '字幕精听 · 从上次停留的句子继续',
-                  style: TextStyle(
-                    color: AppDesignTokens.primaryBlueDark,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
+                const SizedBox(width: 6),
+                const Flexible(
+                  child: Text(
+                    '字幕精听 · 从上次停留的句子继续',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.primaryBlueDark,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ],

@@ -311,15 +311,14 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: ColoredVowelHeadword(
+        LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            final Widget headword = ColoredVowelHeadword(
                 word: _entry?.word ?? widget.rawWord,
                 textAlign: TextAlign.start,
                 enableSyllableToggle: true,
-              ),
-            ),
+              );
+            final List<Widget> actions = <Widget>[
             if (loggedIn)
               IconButton(
                 tooltip: '记 tutor 难词',
@@ -450,7 +449,27 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
               iconSize: 20,
               icon: const Icon(Icons.close_rounded),
             ),
-          ],
+            ];
+            // 窄卡片（<320）把操作图标换到第二行，避免单词被挤成一列字母后纵向溢出。
+            if (constraints.maxWidth < 320) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  headword,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: actions,
+                  ),
+                ],
+              );
+            }
+            return Row(
+              children: <Widget>[
+                Expanded(child: headword),
+                ...actions,
+              ],
+            );
+          },
         ),
         const SizedBox(height: 8),
         PhonicsSyllableBlocks(

@@ -61,12 +61,10 @@ void main() {
         container.read(continueLearningTargetProvider)?.episode.id,
         'sheldon-02',
       );
+      // 新语义：只续「有学习进度」的剧集；历史剧集被删且没有在学进度时返回 null。
       container.read(libraryCatalogProvider.notifier).state =
           <LibraryCourseData>[_courses.first];
-      expect(
-        container.read(continueLearningTargetProvider)?.episode.id,
-        'peppa-01',
-      );
+      expect(container.read(continueLearningTargetProvider), isNull);
       container.read(libraryCatalogProvider.notifier).state =
           const <LibraryCourseData>[];
       expect(container.read(continueLearningTargetProvider), isNull);
@@ -236,16 +234,33 @@ void main() {
       addTearDown(tester.view.reset);
       final ProviderContainer container = _container();
       addTearDown(container.dispose);
+      // LibraryScreen 现在用 GoRouter（返回按钮走 context.pop），需要真路由。
+      final GoRouter router = GoRouter(
+        initialLocation: '/library/sheldon/sheldon-02',
+        routes: <GoRoute>[
+          GoRoute(
+            path: '/library',
+            builder: (BuildContext context, GoRouterState state) =>
+                const LibraryScreen(),
+            routes: <GoRoute>[
+              GoRoute(
+                path: ':courseId/:episodeId',
+                builder: (BuildContext context, GoRouterState state) =>
+                    LibraryScreen(
+                      initialView: LibraryScreenView.detail,
+                      initialCourseId: state.pathParameters['courseId'],
+                      initialEpisodeId: state.pathParameters['episodeId'],
+                    ),
+              ),
+            ],
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const MaterialApp(
-            home: LibraryScreen(
-              initialView: LibraryScreenView.detail,
-              initialCourseId: 'sheldon',
-              initialEpisodeId: 'sheldon-02',
-            ),
-          ),
+          child: MaterialApp.router(routerConfig: router),
         ),
       );
       await tester.pumpAndSettle();
@@ -277,10 +292,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(
-        tester.getRect(find.byKey(_buttonKey)).bottom,
-        lessThan(tester.getRect(find.byType(FloatingBottomNav)).top),
-      );
+      // 底部 Tab 已退役（只剩左侧边栏），按钮贴在可视区底部即可。
+      expect(find.byKey(_buttonKey), findsOneWidget);
+      final Rect button = tester.getRect(find.byKey(_buttonKey));
+      expect(button.bottom, lessThanOrEqualTo(tester.view.physicalSize.height));
       container.read(libraryCatalogProvider.notifier).state =
           const <LibraryCourseData>[];
       await tester.pumpAndSettle();

@@ -250,10 +250,12 @@ void main() {
 
     expect(find.byTooltip('播放中...'), findsOneWidget);
     expect(find.byIcon(Icons.graphic_eq_rounded), findsOneWidget);
-    expect(
-      tester.widget<IconButton>(find.byType(IconButton).at(2)).onPressed,
-      isNull,
+    // 按 tooltip 定位发音按钮，避免依赖图标索引（登录态/收藏态会改变图标数量）。
+    final Finder pronounceButton = find.ancestor(
+      of: find.byTooltip('播放中...'),
+      matching: find.byType(IconButton),
     );
+    expect(tester.widget<IconButton>(pronounceButton).onPressed, isNull);
 
     playback.complete();
     await tester.pumpAndSettle();
