@@ -1,4 +1,4 @@
-/// 单词闪卡：跨模块词袋 → 3–5 词抽卡 → 5W1H 故事 + 中译英判分。
+/// 单词闪卡：跨模块词袋 → 5–10 词抽卡 → 5W1H 故事 + 中译英判分。
 ///
 /// 后端接口见 `services/api/app/routers/flashcards.py`。
 class PoolWord {

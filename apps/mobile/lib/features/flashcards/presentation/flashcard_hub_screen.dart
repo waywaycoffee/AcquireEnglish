@@ -115,18 +115,18 @@ class _PickTabState extends ConsumerState<_PickTab> {
     setState(() {
       if (_picked.contains(id)) {
         _picked.remove(id);
-      } else if (_picked.length < 5) {
+      } else if (_picked.length < 10) {
         _picked.add(id);
       } else {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(const SnackBar(content: Text('一张卡最多 5 个词，先取消一个')));
+          ..showSnackBar(const SnackBar(content: Text('一张卡最多 10 个词，先取消一个')));
       }
     });
   }
 
   Future<void> _create() async {
-    if (_creating || _picked.length < 3) return;
+    if (_creating || _picked.length < 5) return;
     setState(() => _creating = true);
     final FlashcardPoolState pool = ref.read(flashcardPoolProvider);
     final List<String> lemmas = <String>[
@@ -238,7 +238,7 @@ class _PickTabState extends ConsumerState<_PickTab> {
               Row(
                 children: <Widget>[
                   Text(
-                    '选 3–5 个今天想加深理解的词',
+                    '选 5–10 个今天想加深理解的词',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
@@ -247,11 +247,11 @@ class _PickTabState extends ConsumerState<_PickTab> {
                   ),
                   const Spacer(),
                   Text(
-                    '已选 $count / 5',
+                    '已选 $count / 10',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: count >= 3 ? VocabTheme.accent : VocabTheme.textMuted,
+                      color: count >= 5 ? VocabTheme.accent : VocabTheme.textMuted,
                     ),
                   ),
                 ],
@@ -362,7 +362,7 @@ class _PackHero extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '选 3–5 词 · 一次开出 1 张场景故事卡',
+                  '选 5–10 词 · 一次开出 1 张场景故事卡',
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.35,
@@ -620,7 +620,7 @@ class _CreateBar extends StatelessWidget {
                   ],
                 )
               : Text(
-                  count < 3 ? '再选 ${3 - count} 个词' : '用这 $count 个词开包',
+                  count < 5 ? '再选 ${5 - count} 个词' : '用这 $count 个词开包',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w900,

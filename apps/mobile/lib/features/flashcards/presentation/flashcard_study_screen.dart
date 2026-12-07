@@ -484,7 +484,6 @@ class _ScenePlaceholder extends StatelessWidget {
           : Padding(
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
@@ -511,10 +510,21 @@ class _ScenePlaceholder extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  for (int i = 0; i < words.length; i += 1) ...<Widget>[
-                    if (i > 0) const SizedBox(height: 12),
-                    _TypoWordLine(index: i + 1, word: words[i]),
-                  ],
+                  // 3–10 词都可能出现，词多时行距收紧并允许滚动，避免卡面溢出。
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          for (int i = 0; i < words.length; i += 1) ...<Widget>[
+                            if (i > 0)
+                              SizedBox(height: words.length > 6 ? 8 : 12),
+                            _TypoWordLine(index: i + 1, word: words[i]),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
                   if (onRetry != null) ...<Widget>[
                     const SizedBox(height: 18),
                     Align(

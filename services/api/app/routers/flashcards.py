@@ -55,14 +55,17 @@ def _month_key(day_key: str) -> str:
 
 
 def _rarity_for_words(words: list[dict], modules: list[str]) -> str:
-    """N/R/SR/SSR from word count + source diversity (visual collection tier)."""
+    """N/R/SR/SSR from word count + source diversity (visual collection tier).
+
+    一张卡 3–10 词，词越多、来源越杂，档位越高（10 词跨 2 个模块才到 SSR）。
+    """
     n = len(words)
     sources = {m for m in modules if m}
-    if n >= 5 and len(sources) >= 2:
+    if n >= 10 and len(sources) >= 2:
         return "SSR"
-    if n >= 5:
+    if n >= 8:
         return "SR"
-    if n >= 4:
+    if n >= 6:
         return "R"
     return "N"
 
@@ -93,7 +96,7 @@ class CandidateIn(BaseModel):
 
 
 class CreateCardIn(BaseModel):
-    pool_ids: list[int] = Field(min_length=1, max_length=5)
+    pool_ids: list[int] = Field(min_length=1, max_length=10)
     day_key: str | None = Field(default=None, max_length=10)
 
 
@@ -379,8 +382,9 @@ async def create_card(
 ) -> dict:
     day_key = (payload.day_key or _today())[:10]
     ids = list(dict.fromkeys(payload.pool_ids))
-    if not 3 <= len(ids) <= 5:
-        raise HTTPException(422, "一次需要选 3–5 个词")
+    # 一张卡最多 10 词（客户端从 5 词起），下限保留 3 词兼容既有调用方与旧卡口径。
+    if not 3 <= len(ids) <= 10:
+        raise HTTPException(422, "一次需要选 3–10 个词")
     rows = (
         await db.execute(
             select(WordCandidate).where(

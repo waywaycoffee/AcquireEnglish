@@ -85,7 +85,7 @@ class FlashcardsClient {
     return FlashcardQuota.fromJson(resp.data ?? const <String, dynamic>{});
   }
 
-  /// 用 3–5 个池内词生成一张闪卡（含故事，耗时可达数十秒）。
+  /// 用 5–10 个池内词生成一张闪卡（含故事，耗时可达数十秒）。
   Future<({FlashcardCard card, FlashcardQuota quota})> createCard(
     List<int> poolIds,
   ) async {

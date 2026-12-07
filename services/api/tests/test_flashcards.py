@@ -100,7 +100,7 @@ def test_create_card_and_grade(client):
     assert card["status"] == "READY"
     assert len(card["words"]) == 5
     assert card["story_zh"].startswith("早高峰")
-    assert card["rarity"] == "SR"  # 5 words, same module → SR
+    assert card["rarity"] == "N"  # 5 words, same module → N（8 词才到 SR）
     assert resp.json()["quota"]["free_used"] == 1
 
     # Consumed candidates leave the pool.
@@ -147,6 +147,22 @@ def test_requires_three_to_five_words(client):
     ids = _collect(client, ["lantern", "octopus"])
     resp = client.post("/api/flashcards", json={"pool_ids": ids})
     assert resp.status_code == 422
+
+
+def test_rejects_more_than_ten_words(client):
+    """一张卡最多 10 词，11 词直接 422。"""
+    ids = _collect(client, [f"cap{i}word" for i in range(11)])
+    resp = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert resp.status_code == 422
+    assert "10" in str(resp.json())
+
+
+def test_ten_words_single_module_is_sr(client):
+    """10 词但只有 1 个来源模块 → SR；跨模块才升 SSR。"""
+    ids = _collect(client, [f"tier{i}word" for i in range(10)])
+    card = client.post("/api/flashcards", json={"pool_ids": ids}).json()["card"]
+    assert len(card["words"]) == 10
+    assert card["rarity"] == "SR"
 
 
 def test_free_quota_blocks_fourth_card(client):
@@ -263,6 +279,11 @@ def test_ssr_promotes_to_ur_after_illustration(client, tmp_path, monkeypatch):
         ("charlie", "reading"),
         ("delta", "vocab"),
         ("echo", "video"),
+        ("foxtrot", "reading"),
+        ("golf", "vocab"),
+        ("hotel", "video"),
+        ("india", "reading"),
+        ("juliet", "vocab"),
     ):
         resp = client.post(
             "/api/flashcards/pool",

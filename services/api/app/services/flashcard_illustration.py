@@ -142,6 +142,13 @@ def build_prompt(words: list[dict], plan: dict) -> str:
         hint = _pos_hint(str(item.get("pos") or ""))
         objects.append(f"{lemma}（{gloss or '该词所指'} · {hint}）")
 
+    crowded = (
+        "目标词较多：按前景 2–3 个、中景 3–4 个、背景其余的分层排布，"
+        "每个物件都要完整可辨，不要互相遮挡或缩到看不清。"
+        if len(objects) >= 8
+        else ""
+    )
+
     return "\n".join(
         [
             "竖版 3:4 单幅场景插画，为一张英语单词记忆闪卡配图。",
@@ -150,7 +157,8 @@ def build_prompt(words: list[dict], plan: dict) -> str:
             "画面必须清楚画出以下目标词所指的实物或动作，每个都要能被一眼认出，"
             "分布在画面的不同位置、互不遮挡：" + "、".join(objects) + "。"
             "动词要画出清楚的肢体动作，形容词/副词用姿态、表情或环境元素表达；"
-            "确实画不出来的词，就用最接近的姿势或场景细节暗示，绝不写字。",
+            "确实画不出来的词就用最接近的姿势或场景细节暗示，绝不写字。",
+            *( [crowded] if crowded else [] ),
             "整体要有荒诞、幽默、略微超现实的感觉，但物件造型写实可辨认。",
             _NO_TEXT_BLOCK,
             _LIGHT_BLOCK,

@@ -16,14 +16,15 @@ _PROMPT_VERSION = "word-flashcard-story-v1"
 
 _STORY_PROMPT = (
     "你在为中国的英语学习者制作「单词闪卡」的背面故事。"
-    "给定 3–5 个目标英文词（或短语），你要写一个中文短故事，要求：\n"
+    "给定 3–10 个目标英文词（或短语），你要写一个中文短故事，要求：\n"
     "1) 必须同时具备 5W1H 六要素：who 人物、where 地点、when 时间、"
     "what 发生了什么、why 为什么、how 怎么发生的；缺任何一项都算不合格。\n"
     "2) 荒诞但画面清晰：荒诞来自「设定错位」（例如一只穿西装的章鱼在早高峰地铁里给乘客算命），"
     "不要靠堆砌无意义的名词，也不要写成童话说教。\n"
-    "3) 目标词的英文不能在故事里出现，故事只用中文；但五个词各自要有明确、自然的中文落点，"
-    "让学习者翻译时能自然用上这五个英文词，不能为了塞词硬凑。\n"
-    "4) 60–90 字，3–5 句，适合一次性翻译成 40–60 个英文词。\n"
+    "3) 目标词的英文不能在故事里出现，故事只用中文；但每个词都要有明确、自然的中文落点，"
+    "让学习者翻译时能自然用上这些英文词，不能为了塞词硬凑。\n"
+    "4) 词少时 60–90 字、3–5 句（40–60 个英文词）；词到 8–10 个时放宽到 90–140 字、4–7 句"
+    "（60–100 个英文词），保证每个词都有着落。\n"
     "5) 除目标词以外，用词控制在 A2–B1，不要出现生僻词。\n"
     "6) 情节里不要出现屏幕、手机、平板、显示器、电脑界面、弹窗、字幕、招牌、招牌字、"
     "书本内页这类「天然带文字」的东西——这些元素会让配图里冒出字母和乱码。"
@@ -65,7 +66,7 @@ def _clean_words(words: list[dict]) -> list[dict]:
                 "gloss": str(item.get("gloss") or "").strip()[:200],
             }
         )
-        if len(out) >= 5:
+        if len(out) >= 10:
             break
     return out
 
@@ -74,7 +75,7 @@ def _normalise_story(payload: object, words: list[dict]) -> dict:
     if not isinstance(payload, dict):
         raise StoryGenerationError("payload 不是对象")
     story = re.sub(r"\s+", "", str(payload.get("story_zh") or "")).strip()
-    if not 40 <= len(story) <= 160:
+    if not 40 <= len(story) <= 220:
         raise StoryGenerationError(f"故事长度不合格：{len(story)} 字")
     plan_raw = payload.get("plan")
     if not isinstance(plan_raw, dict):
