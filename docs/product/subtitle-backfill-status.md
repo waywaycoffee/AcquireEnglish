@@ -6,19 +6,23 @@
 
 按 OSS 实际对象逐个 HEAD 校验（不是看清单字段），全库 398 条视频的真实情况：
 
-| 分类 | 条目 | EN 字幕 | ZH 字幕 |
+| 分类 | 条目 | 承载方式 | 双语字幕 |
 | --- | --- | --- | --- |
-| `see_talk` | 100 | 100/100 | 100/100 |
-| `walk` | 6 | 6/6 | 6/6 |
-| `bob` | 30 | 30/30 | 30/30 |
-| `volka` | 22 | 22/22 | 22/22 |
-| `minecraft-easy-english` | 2 | 2/2 | 2/2 |
-| `desperate-housewives`（精华片） | 3 | 3/3 | 3/3 |
-| 无包散片（youtube_songs 等） | 29 | 29/29 | 29/29 |
-| `misc/word_clips` 单词发音片 | 8 | 0/8 | 0/8 |
+| 见 `see_talk` 系列 | 100 | OSS mp4 | 100/100 |
+| `walk` | 6 | OSS mp4 | 6/6 |
+| `bob` | 30 | OSS mp4 | 30/30 |
+| `volka` | 22 | OSS mp4 | 22/22 |
+| `minecraft-easy-english` | 2 | OSS mp4 | 2/2 |
+| `desperate-housewives`（精华片） | 3 | OSS mp4 | 3/3 |
+| 无包散片（youtube_songs 等） | 29 | OSS mp4 | 29/29 |
+| B 站外链条目 | 198 | `playback_kind=resolve`，字幕在 `subtitles/bilibili/<BV>/` | 198/198 |
+| **小计（正式内容）** | **390** | | **390/390** |
+| `misc/word_clips` 演示占位片 | 8 | OSS mp4 | 0/8（按设计不做） |
 
-- **390/398 条 EN+ZH 双语齐备**；清单 `subtitle_langs` / `en_status` / `zh_status` 已与 OSS 事实一致（逐条重算后无差异）。
-- 剩下 8 条 `misc/word_clips/*.mp4` 是 12 秒的单词发音短片，关掉 VAD 后 whisper 仍只输出幻觉词 "You"，属**无人声/无有效语音**，做字幕没有意义，按"不生成"处理。
+- **正式内容 390/390 条 EN+ZH 双语齐备**：192 条 OSS 自托管视频走 `<stem>.en.srt` / `<stem>.zh.srt`；198 条 B 站条目走 `subtitles/bilibili/<BV>/en.srt` + `zh.srt`，全部存在的对象都逐条 HEAD 校验通过。
+- 清单 `subtitle_langs` / `en_status` / `zh_status` 已与 OSS 事实一致（逐条重算后无差异，回写脚本报"更新条目 0"）。
+- 剩下 8 条 `misc/word_clips/*.mp4`（`mvp_sample`、`teach_apple_01`、`teach_happy_01`、`teach_ielts_01`、`teach_pet_01`、`teach_school_01`、`teach_travel_01`、`teach_weekend_01`）在清单里标了 `demo_only: true`、`notes: 演示/占位小片…不进正式播放流与派生频道`，也就是**本来就不该进播放流**的 12 秒占位素材。关掉 VAD 后 whisper 仍只输出幻觉词 "You"，说明无有效人声。因此不做字幕是正确的，不需要为它开例外。
+
 
 ## 二、性能与坑（重要，别再踩）
 
@@ -104,7 +108,7 @@ tools\subtitle\.venv\Scripts\python.exe -u -X utf8 tools\subtitle\backfill_oss_m
 
 ## 五、剩余待办
 
-1. **8 条 `misc/word_clips` 单词发音片**：12 秒无有效人声，暂不生成字幕；如果产品侧需要，应按词条文本直接生成固定时间轴字幕，而不是走 ASR。
+1. **8 条 `misc/word_clips` 演示占位片**：清单已标 `demo_only: true`、不进入播放流与派生频道，12 秒无有效人声，**按设计不做字幕**。若要清理，应从清单里剔除而不是补字幕。
 2. **歌曲类字幕质量**：`videos/youtube_songs` 的 20 条已补齐双语，但 ASR 只识别到零散片段，产品上是否展示需要产品侧决定（建议改为歌词人工校对或隐藏字幕开关）。
 3. **本地重复产物**：`tools\subtitle\cache\missing_subs` 里 `see_talk` 100 条 + `walk` 6 条的 mp4/srt 是重复产物（OSS 已有），可清理约 1.65GB。
 4. **Bob/Volka 的 ZH**：本轮已全部完成（30/30、22/22），此项关闭。
