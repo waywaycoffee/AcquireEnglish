@@ -23,6 +23,11 @@ from app.models import (
 )
 from app.services import flashcard_illustration as art_svc
 from app.services import flashcard_story as story_svc
+from app.services.user_assets import (
+    consume_entitlement,
+    grant_entitlement,
+    list_active_entitlements,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +38,9 @@ _ALLOWED_MODULES = {"vocab", "video", "reading", "grammar"}
 # PRD rate limit: max successful story creates per user per day_key.
 _DAILY_SUCCESS_CAP = 6
 _DAILY_CAP_DETAIL = "今日闪卡已达上限（每天最多 6 张），明天再来"
+# 加量包在权益系统里的承载：efficiency / flashcard_pack / quantity=张数
+_PACK_KIND = "efficiency"
+_PACK_REF = "flashcard_pack"
 
 
 def _today() -> str:
@@ -126,6 +134,40 @@ def _quota_out(row: UserFlashcardQuota, today: str) -> dict:
     }
 
 
+async def _pack_left(db: AsyncSession, user_id: int) -> int:
+    """加量包剩余张数：汇总 efficiency/flashcard_pack 权益的剩余数量。"""
+    rows = await list_active_entitlements(db, user_id)
+    return sum(
+        int(row.quantity or 0)
+        for row in rows
+        if row.asset_kind == _PACK_KIND
+        and row.asset_ref == _PACK_REF
+        and int(row.quantity or 0) > 0
+    )
+
+
+def _pack_skus() -> list[dict]:
+    from app.services.commerce.catalog import EFFICIENCY_SKUS
+
+    out: list[dict] = []
+    for spec in EFFICIENCY_SKUS:
+        if spec.get("ref_id") != _PACK_REF:
+            continue
+        price_cents = int(spec.get("price_cents") or 0)
+        cards = int(spec.get("grant_quantity") or 0)
+        out.append(
+            {
+                "sku_code": spec["sku_code"],
+                "title": spec["title"],
+                "cards": cards,
+                "price": round(price_cents / 100, 2),
+                "unit_price": round(price_cents / 100 / cards, 2) if cards else 0,
+                "duration_days": int(spec.get("duration_days") or 180),
+            }
+        )
+    return out
+
+
 async def _daily_created_count(
     db: AsyncSession, user_id: int, day_key: str
 ) -> int:
@@ -145,8 +187,22 @@ async def _refund_quota_once(session: AsyncSession, card: WordFlashcard) -> bool
     charge = (getattr(card, "quota_charge", None) or "").strip().lower()
     if charge in ("", "refunded"):
         return False
-    if charge not in ("free", "monthly"):
+    if charge not in ("free", "monthly", "pack"):
         return False
+    if charge == "pack":
+        # 加量包失败也归还 1 张，期限沿用 180 天口径。
+        await grant_entitlement(
+            session,
+            card.user_id,
+            asset_kind=_PACK_KIND,
+            asset_ref=_PACK_REF,
+            source="flashcard_refund",
+            quantity=1,
+            duration_days=180,
+            meta={"reason": "illustration_failed", "card_id": card.id},
+        )
+        card.quota_charge = "refunded"
+        return True
     quota_row = await session.get(UserFlashcardQuota, card.user_id)
     if quota_row is None:
         card.quota_charge = "refunded"
@@ -294,7 +350,21 @@ async def quota(
     db: AsyncSession = Depends(get_db),
 ) -> dict:
     row = await _quota(db, user.id)
-    return _quota_out(row, _today())
+    info = _quota_out(row, _today())
+    info["pack_left"] = await _pack_left(db, user.id)
+    return info
+
+
+@router.get("/packs")
+async def packs(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """加量包：剩余张数 + 在售 SKU（购买走 commerce 商品目录）。"""
+    return {
+        "pack_left": await _pack_left(db, user.id),
+        "skus": _pack_skus(),
+    }
 
 
 @router.post("", status_code=201)
@@ -322,11 +392,25 @@ async def create_card(
         raise HTTPException(429, _DAILY_CAP_DETAIL)
     quota_row = await _quota(db, user.id)
     info = _quota_out(quota_row, day_key)
-    if info["plan"] == "monthly":
-        if info["month_left"] <= 0:
-            raise HTTPException(402, "本月闪卡额度已用完")
-    elif info["free_left"] <= 0:
-        raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.8 或包月 ¥9/30 张")
+    # 扣费顺序：包月当月额度 → 免费体验 → 加量包余额。
+    if info["plan"] == "monthly" and info["month_left"] > 0:
+        charge = "monthly"
+    elif info["plan"] != "monthly" and info["free_left"] > 0:
+        charge = "free"
+    else:
+        # 包月额度用尽或免费体验用尽时，改扣加量包；扣减放到故事生成成功之后。
+        if await _pack_left(db, user.id) > 0:
+            charge = "pack"
+        elif info["plan"] == "monthly":
+            raise HTTPException(
+                402,
+                "本月闪卡额度已用完，可购买加量包（10 张 ¥7 / 30 张 ¥18）",
+            )
+        else:
+            raise HTTPException(
+                402,
+                "免费闪卡次数已用完，可按张 ¥0.8、包月 ¥9/30 张或买加量包（10 张 ¥7 / 30 张 ¥18）",
+            )
     ordered = sorted(
         rows, key=lambda r: r.created_at or datetime.now(timezone.utc)
     )
@@ -348,7 +432,6 @@ async def create_card(
         raise HTTPException(502, f"故事生成失败：{exc}") from exc
     except RuntimeError as exc:
         raise HTTPException(503, "故事生成服务暂未开通") from exc
-    charge = "monthly" if info["plan"] == "monthly" else "free"
     card = WordFlashcard(
         id=secrets.token_hex(16),
         user_id=user.id,
@@ -365,14 +448,25 @@ async def create_card(
     if charge == "monthly":
         quota_row.month_used = info["month_used"] + 1
         quota_row.period_key = _month_key(day_key)
-    else:
+    elif charge == "free":
         quota_row.free_used += 1
+    else:  # pack
+        await consume_entitlement(
+            db,
+            user.id,
+            asset_kind=_PACK_KIND,
+            asset_ref=_PACK_REF,
+            quantity=1,
+            reason="flashcard_create",
+        )
     for row in rows:
         row.card_id = card.id
     await db.commit()
     await db.refresh(card)
     _schedule_illustration(card.id)
-    return {"card": _card_out(card), "quota": _quota_out(quota_row, day_key)}
+    out_quota = _quota_out(quota_row, day_key)
+    out_quota["pack_left"] = await _pack_left(db, user.id)
+    return {"card": _card_out(card), "quota": out_quota}
 
 
 @router.get("")

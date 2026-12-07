@@ -217,6 +217,7 @@ class FlashcardQuota {
     this.monthLeft = 30,
     this.pricePerCard = 0.8,
     this.priceMonthly = 9,
+    this.packLeft = 0,
   });
 
   final String plan;
@@ -228,6 +229,9 @@ class FlashcardQuota {
   final int monthLeft;
   final double pricePerCard;
   final double priceMonthly;
+
+  /// 加量包剩余张数（与包月/免费额度独立叠加）。
+  final int packLeft;
 
   bool get isMonthly => plan == 'monthly';
   int get left => isMonthly ? monthLeft : freeLeft;
@@ -247,6 +251,7 @@ class FlashcardQuota {
     monthLeft: (json['month_left'] as num?)?.toInt() ?? 0,
     pricePerCard: (json['price_per_card'] as num?)?.toDouble() ?? 0.8,
     priceMonthly: (json['price_monthly'] as num?)?.toDouble() ?? 9,
+    packLeft: (json['pack_left'] as num?)?.toInt() ?? 0,
   );
 }
 

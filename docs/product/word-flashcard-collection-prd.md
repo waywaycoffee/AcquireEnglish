@@ -218,7 +218,21 @@ create table word_flashcard_attempts (
 - 包月 ¥9 / 20 张（转化 10% 时毛利率 10%，成本 5.58，加价 1.61×，仍不达 2×）；
 - 免费额度降到 1 张（转化 32% 时达标）。
 
-加量包不单独售卖，超额统一按张 ¥0.8。
+加量包（2026-12-07 新增，原「不单独售卖」作废）：
+
+| 产品 | 价格 | 折合单价 | 成本（¥0.14/张） | 毛利率 | 加价倍数 | 有效期 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 加量包 10 张 | ¥7 | ¥0.70 | ¥1.40 | **80%** | **5.0×** | 180 天 |
+| 加量包 30 张 | ¥18 | ¥0.60 | ¥4.20 | **77%** | **4.3×** | 180 天 |
+
+两档都低于按张 ¥0.8、高于包月 ¥0.3，作用是给「包月额度月中用完、又不想订阅」的用户一个中间档，同时把加价倍数守在 4× 以上。
+
+实现口径：
+
+- 商品走 commerce 的 efficiency SKU（`flashcard.pack.10` / `flashcard.pack.30`），`grant_quantity=10/30`、`duration_days=180`，支付到账后落成 `efficiency / flashcard_pack` 权益；支付链路复用会员页的微信支付。
+- 扣减顺序：**包月当月额度 → 免费体验 → 加量包**；加量包支持叠加购买、按最近到期优先消耗。
+- 出图失败时，按扣减来源原路退还 1 张（加量包以再发放 1 张权益的方式退还）。
+- 只读接口：`GET /api/flashcards/packs`（剩余张数 + 在售 SKU）、`GET /api/flashcards/quota` 的 `pack_left`。
 
 配额落库在 `user_flashcard_quota`（`user_id, free_used, plan, period_key, month_used`），计数在 `POST /api/flashcards` 成功创建时 +1；免费额度用尽返回 `402 FREE_QUOTA_EXHAUSTED`，客户端弹订阅页。
 
@@ -227,7 +241,7 @@ create table word_flashcard_attempts (
 | 期 | 范围 |
 | --- | --- |
 | P0 | 跨模块词袋 + 背单词抽卡开包 + 故事生成 + 异步出图 + 卡册 + 稀有度视觉 + 翻卡 + 中译英判分 + 免费 3 次配额 |
-| P1 | 日期归档与「待翻译」提醒；独占订阅与加量包；（已完成）出图失败自动降级为纯排版卡 |
+| P1 | 日期归档与「待翻译」提醒；（已完成）出图失败自动降级为纯排版卡；（已完成）加量包 10 张 ¥7 / 30 张 ¥18（180 天） |
 | P2 | 闪卡接入 FSRS 复习；导出图片分享；连拍成「本周故事集」 |
 
 ## 13. 已定结论（2026-12-06）
@@ -275,6 +289,8 @@ create table word_flashcard_attempts (
 - 按张单价 ¥0.5 → ¥0.8（后端 `flashcards.py` 的 `price_per_card` 与 402 文案、客户端 `FlashcardQuota` 默认值、hub 页文案同步）；包月 ¥9/30 张与每日 6 张上限不变。
 - 语法模块补收词入口：`GrammarExampleText` 逐词可点 → `WordLookupPopupCard(flashcardModule: 'grammar', flashcardRefId: nodeId)`；后端 `_ALLOWED_MODULES` 早已含 `grammar`，无需改动。
 - P1「出图失败自动降级为纯排版卡」落地：`flashcard_study_screen.dart` 的 `_ScenePlaceholder` 改为排版视图，`READY`（未出图）与 `FAILED`（出图失败）都直接以「序号 + 词 + 音标 + 中文」呈现，按钮文案区分「生成插画 / 重新生成插画」。额度退还逻辑不变。
+- P1「加量包」落地（后端）：`services/api/app/services/commerce/catalog.py` 的 `EFFICIENCY_SKUS` 增加 `flashcard.pack.10`（¥7/10 张）与 `flashcard.pack.30`（¥18/30 张），`duration_days=180`；`routers/flashcards.py` 增加 `GET /packs`、`quota.pack_left`、扣减顺序「包月 → 免费 → 加量包」与加量包失败退还 1 张。测试 `tests/test_flashcards.py` 13 条全绿（新增 2 条：SKU 目录、免费额度用尽后由加量包接上）。
+- 客户端：`FlashcardQuota.packLeft` 解析与 hub 额度横幅显示、402 兜底文案改为「闪卡额度已用完」、额度弹窗补充加量包档位。
 
 ### 启用条件
 

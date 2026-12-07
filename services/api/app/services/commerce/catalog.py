@@ -156,7 +156,37 @@ LEGACY_MODULE_CODES: set[str] = set(LEGACY_MODULE_ALIASES.keys())
 
 # Combos / efficiency / direct packs retired from storefront (kept inactive in DB).
 COMBO_SKUS: list[dict] = []
-EFFICIENCY_SKUS: list[dict] = []
+# 单词闪卡加量包：一次性买断 N 张，180 天有效，可与包月额度叠加使用。
+EFFICIENCY_SKUS: list[dict] = [
+    {
+        "sku_code": "flashcard.pack.10",
+        "kind": "efficiency",
+        "title": "单词闪卡加量包 · 10 张",
+        "ref_id": "flashcard_pack",
+        "price_cents": 700,
+        "grant_quantity": 10,
+        "duration_days": 180,
+        "meta": {
+            "list_price_cents": 800,
+            "effect": "单词闪卡 +10 张，180 天有效",
+            "unit_price_cents": 70,
+        },
+    },
+    {
+        "sku_code": "flashcard.pack.30",
+        "kind": "efficiency",
+        "title": "单词闪卡加量包 · 30 张",
+        "ref_id": "flashcard_pack",
+        "price_cents": 1800,
+        "grant_quantity": 30,
+        "duration_days": 180,
+        "meta": {
+            "list_price_cents": 2400,
+            "effect": "单词闪卡 +30 张，180 天有效",
+            "unit_price_cents": 60,
+        },
+    },
+]
 DIRECT_SKUS: list[dict] = []
 
 # Short membership card — only sellable Pro duration.

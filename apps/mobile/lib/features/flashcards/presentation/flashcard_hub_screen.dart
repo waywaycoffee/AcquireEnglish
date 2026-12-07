@@ -188,7 +188,7 @@ class _PickTabState extends ConsumerState<_PickTab> {
                 Text('闪卡额度已用完', style: titleStyle),
                 const SizedBox(height: 8),
                 Text(
-                  '免费体验 3 张已用完。继续抽卡：¥0.8/张 · 包月 ¥9/30 张。',
+                  '免费体验 3 张已用完。继续抽卡：¥0.8/张 · 包月 ¥9/30 张 · 加量包 10 张 ¥7 / 30 张 ¥18（180 天有效）。',
                   style: TextStyle(
                     color: AppDesignTokens.textSecondary,
                     height: 1.45,
@@ -388,6 +388,8 @@ class _QuotaBanner extends StatelessWidget {
     final FlashcardQuota? q = quota.asData?.value;
     final String line = q == null
         ? '正在获取额度…'
+        : q.packLeft > 0
+        ? '还可抽 ${q.left} 张 · 加量包 ${q.packLeft} 张 · 插画生成后会自动补到卡面'
         : '还可抽 ${q.left} 张 · 插画生成后会自动补到卡面';
     return Container(
       width: double.infinity,

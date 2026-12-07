@@ -328,3 +328,59 @@ def test_illustration_failure_refund_is_idempotent(client, monkeypatch):
     again = client.post("/api/flashcards", json={"pool_ids": ids2})
     assert again.status_code == 201, again.text
     assert again.json()["quota"]["free_used"] == 1
+
+
+def _seed_pack(user_id: int, quantity: int = 10) -> None:
+    """直接写库塞一张加量包权益（跳过支付链路）。"""
+    import sqlite3
+
+    conn = sqlite3.connect(_TMP_DB)
+    try:
+        conn.execute(
+            "INSERT OR REPLACE INTO user_entitlements "
+            "(user_id, asset_kind, asset_ref, source, status, quantity, meta_json) "
+            "VALUES (?, 'efficiency', 'flashcard_pack', 'test', 'active', ?, '{}')",
+            (user_id, quantity),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def test_pack_sku_catalog(client):
+    """/packs 暴露两个加量包 SKU 与剩余张数。"""
+    body = client.get("/api/flashcards/packs").json()
+    assert body["pack_left"] == 0
+    skus = {s["sku_code"]: s for s in body["skus"]}
+    assert skus["flashcard.pack.10"]["cards"] == 10
+    assert skus["flashcard.pack.10"]["price"] == 7.0
+    assert skus["flashcard.pack.10"]["unit_price"] == 0.7
+    assert skus["flashcard.pack.30"]["cards"] == 30
+    assert skus["flashcard.pack.30"]["price"] == 18.0
+    assert skus["flashcard.pack.30"]["unit_price"] == 0.6
+    assert skus["flashcard.pack.30"]["duration_days"] == 180
+
+
+def test_pack_takes_over_after_free_quota(client):
+    """免费 3 张用完后，加量包接上；每抽一张扣 1，用尽后 402 提到加量包。"""
+    _seed_pack(client.user_id, quantity=2)
+    assert client.get("/api/flashcards/quota").json()["pack_left"] == 2
+
+    for round_ in range(3):
+        ids = _collect(client, [f"pack{round_}a", f"pack{round_}b", f"pack{round_}c"])
+        assert client.post(
+            "/api/flashcards", json={"pool_ids": ids}
+        ).status_code == 201
+
+    # 免费额度已尽，第 4、5 张走加量包
+    for round_ in range(3, 5):
+        ids = _collect(client, [f"pack{round_}a", f"pack{round_}b", f"pack{round_}c"])
+        resp = client.post("/api/flashcards", json={"pool_ids": ids})
+        assert resp.status_code == 201, resp.text
+        assert resp.json()["card"]["id"]
+    assert client.get("/api/flashcards/quota").json()["pack_left"] == 0
+
+    ids = _collect(client, ["pack5a", "pack5b", "pack5c"])
+    resp = client.post("/api/flashcards", json={"pool_ids": ids})
+    assert resp.status_code == 402
+    assert "加量包" in resp.json()["detail"]
