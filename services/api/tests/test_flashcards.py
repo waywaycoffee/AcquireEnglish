@@ -55,6 +55,13 @@ def client(monkeypatch, request):
         }
 
     monkeypatch.setattr(flashcard_story, "generate_story", fake_story)
+
+    # 成卡后的插画是后台任务：默认 stub 掉，避免真实出图（无密钥 / 跨事件循环信号量）
+    # 触发「失败退款」，让额度断言依赖执行时序。插画链路由专门用例显式调 _run_illustration。
+    from app.routers import flashcards as router_mod
+
+    monkeypatch.setattr(router_mod, "_schedule_illustration", lambda card_id: None)
+
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
         id=user_id, email="flashcard@example.com"
     )
