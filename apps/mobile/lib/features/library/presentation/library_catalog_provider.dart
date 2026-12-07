@@ -1789,8 +1789,23 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     );
     final String? prevEnKey = bilibiliIdKeyFromPath(previous.enSubtitleAsset);
     final String? prevZhKey = bilibiliIdKeyFromPath(previous.cnSubtitleAsset);
-    final bool prevEnAligned = bilibiliMediaKeysAligned(prevEnKey, nextSourceKey);
-    final bool prevZhAligned = bilibiliMediaKeysAligned(prevZhKey, nextSourceKey);
+    // Non-Bilibili remote softsubs (OSS oss-redirect) have no BV key — keep them.
+    bool keepPrevRemoteSoftsub(String? path) {
+      if (!isRemoteSubtitlePath(path)) {
+        return false;
+      }
+      final String p = path!.trim();
+      return !p.contains('/bilibili/') &&
+          !p.contains(r'\bilibili\') &&
+          !p.contains(
+            '${Platform.pathSeparator}bilibili${Platform.pathSeparator}',
+          );
+    }
+
+    final bool prevEnAligned = bilibiliMediaKeysAligned(prevEnKey, nextSourceKey) ||
+        keepPrevRemoteSoftsub(previous.enSubtitleAsset);
+    final bool prevZhAligned = bilibiliMediaKeysAligned(prevZhKey, nextSourceKey) ||
+        keepPrevRemoteSoftsub(previous.cnSubtitleAsset);
     final String? mergedEn = nextHasEn
         ? next.enSubtitleAsset
         : (prevHasEn && prevEnAligned
