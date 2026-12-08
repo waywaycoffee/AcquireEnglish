@@ -571,7 +571,7 @@
    "youtube_id": "93gOOsREkLQ",
    "youtube_watch_url": "https://www.youtube.com/watch?v=93gOOsREkLQ",
    "duration_sec": 366,
-   "size_bytes": 65995038,
+   "size_bytes": 41007065,
    "source": "oss+authorized",
    "in_reco50_catalog": true,
    "catalog_ready": true,
@@ -584,7 +584,11 @@
    "playback_kind": "oss",
    "external_id": "93gOOsREkLQ",
    "cover_rel": null,
-   "content_language": "en"
+   "content_language": "en",
+   "video_codec": "h264",
+   "video_height": 540,
+   "faststart": true,
+   "normalized_at": "2026-12-08T01:11:12"
   },
   {
    "id": "authorized-bob-EVu1pi2LE50",
@@ -618,7 +622,7 @@
    "youtube_id": "EVu1pi2LE50",
    "youtube_watch_url": "https://www.youtube.com/watch?v=EVu1pi2LE50",
    "duration_sec": 1189,
-   "size_bytes": 87277405,
+   "size_bytes": 75135834,
    "source": "oss+authorized",
    "in_reco50_catalog": true,
    "catalog_ready": true,
@@ -631,7 +635,11 @@
    "playback_kind": "oss",
    "external_id": "EVu1pi2LE50",
    "cover_rel": null,
-   "content_language": "en"
+   "content_language": "en",
+   "video_codec": "h264",
+   "video_height": 540,
+   "faststart": true,
+   "normalized_at": "2026-12-08T01:12:52"
   },
   {
    "id": "authorized-bob-K1s2lv4cpw0",
@@ -22848,5 +22856,8 @@
    ],
    "notes": "双语字幕已在 OSS，视频/音频本体未按本清单计为 mp4；挂英语学习包"
   }
- ]
+ ],
+ "meta": {
+  "normalized_at": "2026-12-08T01:12:52"
+ }
 }
