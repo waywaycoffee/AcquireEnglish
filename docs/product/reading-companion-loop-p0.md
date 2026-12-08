@@ -87,9 +87,25 @@ ORM 模型：`app/models.py` → `ReadingCompanionSession` / `ReadingCompanionTu
 | --- | --- | --- |
 | POST | `/sessions` | 开启 / 复用伴读会话；入参 material_type、material_id、current_chunk、meta |
 | GET | `/state?session_id=` | 返回会话状态、块状态、计数与历史轮次 |
+| POST | `/turn/question` | T1 出题：依据当前块生成一道理解题；通道全失败返回 `ok:false` |
 | POST | `/turn` | 提交一轮作答；返回双维判定、反馈、是否需跟读 / 重答 |
 | POST | `/turns/{turn_id}/readback` | 提交规范句跟读分数，判定达标；超限记 reteach |
 | POST | `/block/finish` | 块收口，定 passed / reteach，可推进到 next_chunk |
+
+### 4.0 `/turn/question` 入参
+
+```json
+{
+  "session_id": "cmp_xxxxxxxxxxxx",
+  "chunk_text": "The five brothers lived with their father.",
+  "chunk_ref": "c1",
+  "reference_points": ["He picked an apple from the magistrate's garden."],
+  "level": "A2",
+  "question_level": "L1"
+}
+```
+
+返回：`{ "ok": true, "question": "Why did the brother go to jail?", "chunk_ref": "c1", "question_level": "L1" }`；全通道不可用时 `{ "ok": false, "reason": "question_unavailable", "question": "" }`。
 
 ### 4.1 `/turn` 入参
 
@@ -144,11 +160,17 @@ ORM 模型：`app/models.py` → `ReadingCompanionSession` / `ReadingCompanionTu
 
 ## 8. 验证
 
-- 单测：`tests/test_reading_companion.py`，14 例通过（分支矩阵、归一化、闸门、降级、会话复用、跟读达标 / 超限 reteach、块收口推进）。
-- 回归：`test_tutor_curriculum_fsm / test_tutor_companion_mode / test_learn_loop` 25 例通过，无破坏。
-- 应用导入与 5 条路由挂载校验通过。
+- 单测：`tests/test_reading_companion.py`，18 例通过（分支矩阵、归一化、JSON 解析、闸门、降级、会话复用、跟读达标 / 超限 reteach、块收口推进、出题三级兜底与降级、会话归属校验）。
+- 回归：`test_tutor_curriculum_fsm / test_tutor_companion_mode` 通过；`test_learn_loop` 整组通过（混合跑时个别用例存在既有的跨文件临时 DB 隔离问题，单独运行通过，与本次改动无关）。
+- 应用导入与 6 条 companion 路由挂载校验通过；前端两个新增文件 `flutter analyze` 无 issue。
+
+## 8.1 前端最小通路（本批）
+
+- 数据层：`apps/mobile/lib/features/reading/data/reading_companion_client.dart`，对齐 6 个端点（sessions / state / turn/question / turn / readback / block/finish），鉴权与 baseUrl 复用既有 `authSessionProvider`、`learningSettingsProvider`。
+- 页面：`features/reading/presentation/reading_companion_screen.dart`，气泡式对话，状态覆盖 出题 → 作答 → 反馈（表扬 / 提示重答 / 规范句）→ 跟读收口；题目与规范句复用既有 `speakReadingText` 播 TTS。
+- 本版作答走文本输入；跟读按钮先以占位达标分提交，服务侧只判达标与计数。
 
 ## 9. P1 / P2 待办（未在本批落地）
 
-- **P1**：规范句即时跟读回路接入既有 ASR 打分服务（当前分数由前端回传）；块级状态持久化到阅读进度；提示语块 / 句型从素材语块池取，而非模型自由生成。
+- **P1**：录音输入接入既有 ASR 转写；跟读分数接既有相似度打分服务（替换占位分）；阅读器 / 悬浮球入口与素材上下文（materialId、当前块文本、参考要点）打通；块级状态持久化到阅读进度；提示语块 / 句型从素材语块池取，而非模型自由生成。
 - **P2**：回指式表扬文案强化；错句标签统计与小结回流 FSRS 句型卡；会话级跨端续接；基于错误数据的主题 / 语块分层。

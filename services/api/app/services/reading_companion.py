@@ -175,15 +175,52 @@ def build_judge_user_prompt(
     )
 
 
+QUESTION_SYSTEM = (
+    "你是爱快英语的伴读出题助手。依据阅读块原文与参考要点，生成一道简短的英文理解题。\n"
+    "L1 以事实题为主（who/what/where/why），句子简短，匹配给定级别；锁定同源词池，"
+    "不引入超纲词，不输出答案，不输出选项。"
+)
+
+
 def build_question_prompt(
-    *, chunk_text: str, level: str = "", question_level: str = "L1"
+    *,
+    chunk_text: str,
+    reference_points: list[str] | None = None,
+    level: str = "",
+    question_level: str = "L1",
 ) -> str:
+    points = "\n".join(f"- {p}" for p in (reference_points or []) if p)
+    points_block = f"参考要点：\n{points}\n\n" if points else ""
     return (
         f"级别：{level or '未指定'}；问题难度：{question_level}（L1 事实题为主）。\n"
-        f"依据下面阅读块生成一道简短的英文理解题，锁定同源词池，不引入超纲词：\n"
-        f"{chunk_text[:3000]}\n\n"
-        "只输出题目本身（英文问句），不要答案。"
+        f"阅读块原文：\n{chunk_text[:3000]}\n\n"
+        f"{points_block}"
+        "只输出题目本身（一句英文问句），不要答案。"
     )
+
+
+def _clean_question(text: str | None) -> str:
+    """清洗模型出题结果：优先解析 JSON 的 question 字段，否则去代码块/引号、
+    取首句、截断长度。"""
+    if not text:
+        return ""
+    cleaned = text.strip()
+    parsed = _parse_json_object(cleaned)
+    if isinstance(parsed, dict) and parsed.get("question"):
+        cleaned = str(parsed["question"])
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    cleaned = cleaned.strip().strip('"').strip("'").strip()
+    # 优先截到问号；否则取第一句句号
+    m = re.search(r"[^.!?]*\?", cleaned)
+    if m:
+        cleaned = m.group(0).strip()
+    else:
+        m2 = re.search(r"[^.!?]*[.!?]", cleaned)
+        if m2:
+            cleaned = m2.group(0).strip()
+    cleaned = cleaned[:200].strip()
+    return cleaned
 
 
 # ---------------- LLM 三级兜底（对齐 basic_lesson 模式） ----------------
@@ -277,6 +314,77 @@ async def judge_answer(
         if payload and payload.get("meaning_status"):
             return payload
     return None
+
+
+# ---------------- 出题三级兜底（T1） ----------------
+
+
+async def _question_via_deeptutor(user_prompt: str) -> str | None:
+    if not deeptutor.is_configured():
+        return None
+    try:
+        result = await deeptutor.ask(
+            deeptutor.endpoint(),
+            [
+                {"role": "system", "content": QUESTION_SYSTEM},
+                {"role": "user", "content": user_prompt},
+            ],
+            capability="chat",
+        )
+        return _clean_question(result.text) or None
+    except deeptutor.DeepTutorUnavailable as exc:
+        log.warning("companion question deeptutor unavailable: %s", exc)
+        return None
+
+
+async def _question_via_local(user_prompt: str) -> str | None:
+    if not os.environ.get("TUTOR_OLLAMA_BASE_URL"):
+        return None
+    schema = {
+        "type": "object",
+        "properties": {"question": {"type": "string"}},
+        "required": ["question"],
+    }
+    content = await tutor_local_model.generate_json(
+        QUESTION_SYSTEM, user_prompt, schema=schema
+    )
+    parsed = _parse_json_object(content)
+    return _clean_question(str((parsed or {}).get("question") or "")) or None
+
+
+async def _question_via_deepseek(user_prompt: str) -> str | None:
+    llm = resolve_deepseek()
+    if not llm.get("key"):
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=40.0, trust_env=False) as client:
+            resp = await client.post(
+                f"{llm['base']}/chat/completions",
+                headers={"Authorization": f"Bearer {llm['key']}"},
+                json={
+                    "model": llm["model"],
+                    "temperature": 0.3,
+                    "max_tokens": 120,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": QUESTION_SYSTEM
+                            + '\n只输出 JSON：{"question": "..."}。',
+                        },
+                        {"role": "user", "content": user_prompt},
+                    ],
+                },
+            )
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+        parsed = _parse_json_object(content)
+        if parsed and parsed.get("question"):
+            return _clean_question(str(parsed["question"])) or None
+        return _clean_question(content) or None
+    except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
+        log.warning("companion question deepseek failed: %s", type(exc).__name__)
+        return None
 
 
 # ---------------- 仓储 ----------------
@@ -375,6 +483,49 @@ def _turn_dict(turn: ReadingCompanionTurn) -> dict[str, Any]:
 
 
 # ---------------- 轮次动作 ----------------
+
+
+async def prepare_question(
+    db: AsyncSession,
+    *,
+    user_id: int,
+    session_id: str,
+    chunk_text: str,
+    chunk_ref: str = "",
+    reference_points: list[str] | None = None,
+    level: str = "",
+    question_level: str = "L1",
+) -> dict[str, Any]:
+    """T1 出题：依据当前块生成一道理解题。通道全失败降级为不可用，不阻断阅读。"""
+    session = await _get_session(db, session_id)
+    if session is None or session.user_id != user_id:
+        raise KeyError("companion session not found")
+
+    user_prompt = build_question_prompt(
+        chunk_text=chunk_text,
+        reference_points=reference_points,
+        level=level,
+        question_level=question_level,
+    )
+    for generator in (
+        _question_via_deeptutor,
+        _question_via_local,
+        _question_via_deepseek,
+    ):
+        question = await generator(user_prompt)
+        if question:
+            return {
+                "ok": True,
+                "question": question,
+                "chunk_ref": chunk_ref,
+                "question_level": question_level,
+            }
+    return {
+        "ok": False,
+        "reason": "question_unavailable",
+        "question": "",
+        "chunk_ref": chunk_ref,
+    }
 
 
 async def submit_answer(

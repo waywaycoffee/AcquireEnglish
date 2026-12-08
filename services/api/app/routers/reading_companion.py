@@ -28,6 +28,15 @@ class StartIn(BaseModel):
     meta: dict[str, Any] | None = None
 
 
+class QuestionIn(BaseModel):
+    session_id: str = Field(..., min_length=8, max_length=64)
+    chunk_text: str = Field(default="", max_length=4000)
+    chunk_ref: str = Field(default="", max_length=80)
+    reference_points: list[str] | None = None
+    level: str = Field(default="", max_length=20)
+    question_level: str = Field(default="L1", max_length=8)
+
+
 class TurnIn(BaseModel):
     session_id: str = Field(..., min_length=8, max_length=64)
     prompt_text: str = Field(..., min_length=1, max_length=500)
@@ -95,6 +104,27 @@ async def get_state(
     if state is None:
         raise HTTPException(404, "伴读会话不存在")
     return state
+
+
+@router.post("/turn/question")
+async def prepare_question(
+    body: QuestionIn,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    try:
+        return await rc.prepare_question(
+            db,
+            user_id=int(user.id),
+            session_id=body.session_id,
+            chunk_text=body.chunk_text.strip(),
+            chunk_ref=body.chunk_ref.strip(),
+            reference_points=body.reference_points,
+            level=body.level.strip(),
+            question_level=body.question_level.strip() or "L1",
+        )
+    except KeyError as exc:
+        raise HTTPException(404, "伴读会话不存在") from exc
 
 
 @router.post("/turn")

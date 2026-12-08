@@ -255,3 +255,82 @@ async def test_judge_unavailable_degrades_gracefully(monkeypatch: pytest.MonkeyP
         )
     assert result["ok"] is False
     assert result["turn"]["outcome"] == rc.OUTCOME_SKIPPED
+
+
+# ---------------- 出题（T1） ----------------
+
+
+def test_clean_question_strips_fence_quotes_and_takes_first_question():
+    assert (
+        rc._clean_question('```json\n{"question": "Why did he go to jail?"}\n```')
+        == "Why did he go to jail?"
+    )
+    assert rc._clean_question('  "What did she open?"  ') == "What did she open?"
+    assert rc._clean_question(None) == ""
+    assert rc._clean_question("No punctuation here") == "No punctuation here"
+
+
+async def test_prepare_question_returns_from_first_available_channel(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    async def fake_deepext(_prompt):
+        return "Why did the brother go to jail?"
+
+    async def fake_local(_prompt):
+        return None
+
+    async def fake_deepseek(_prompt):
+        return "Should not be called."
+
+    monkeypatch.setattr(rc, "_question_via_deeptutor", fake_deepext)
+    monkeypatch.setattr(rc, "_question_via_local", fake_local)
+    monkeypatch.setattr(rc, "_question_via_deepseek", fake_deepseek)
+    session_id = await _start_session()
+
+    async with SessionLocal() as db:
+        result = await rc.prepare_question(
+            db,
+            user_id=1,
+            session_id=session_id,
+            chunk_text="The five brothers lived with their father.",
+            chunk_ref="c1",
+            reference_points=["He picked an apple from the garden."],
+            level="A2",
+        )
+    assert result["ok"] is True
+    assert result["question"] == "Why did the brother go to jail?"
+    assert result["chunk_ref"] == "c1"
+
+
+async def test_prepare_question_degrades_when_all_channels_down(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    async def none_channel(_prompt):
+        return None
+
+    monkeypatch.setattr(rc, "_question_via_deeptutor", none_channel)
+    monkeypatch.setattr(rc, "_question_via_local", none_channel)
+    monkeypatch.setattr(rc, "_question_via_deepseek", none_channel)
+    session_id = await _start_session()
+
+    async with SessionLocal() as db:
+        result = await rc.prepare_question(
+            db,
+            user_id=1,
+            session_id=session_id,
+            chunk_text="Some passage.",
+        )
+    assert result["ok"] is False
+    assert result["reason"] == "question_unavailable"
+    assert result["question"] == ""
+
+
+async def test_prepare_question_rejects_unknown_session():
+    async with SessionLocal() as db:
+        with pytest.raises(KeyError):
+            await rc.prepare_question(
+                db,
+                user_id=1,
+                session_id="cmp_not_exists",
+                chunk_text="x",
+            )
