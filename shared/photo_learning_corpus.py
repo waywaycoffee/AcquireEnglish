@@ -19,10 +19,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
-SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka')
+SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka', 'atlas')
 LEVEL_ORDER: tuple[str, ...] = ('a1', 'a2', 'b1', 'b2')
 
 DEFAULT_CORPUS_PATH = Path(__file__).resolve().parent / 'data' / 'photo_learning_corpus.seed.jsonl'
+IMPORTED_CORPUS_PATH = DEFAULT_CORPUS_PATH.with_name('photo_learning_corpus.imported.jsonl')
 
 # 只做最小同义词映射，避免把语料扩成一张巨型词表。
 SYNONYMS: dict[str, str] = {
@@ -84,6 +85,8 @@ def normalize_source(source: str | None) -> str:
         'bob-in-canadian': 'bob',
         'bobincanadian': 'bob',
         'canadian': 'bob',
+        'word_atlas': 'atlas',
+        'atlas': 'atlas',
     }
     value = aliases.get(value, value)
     return value if value in SOURCE_KEYS else 'bbc'
@@ -207,17 +210,44 @@ def _cached_rows(path_str: str, mtime: float) -> tuple[CorpusRow, ...]:
     return tuple(load_corpus(path_str))
 
 
-def get_corpus(path: str | Path | None = None) -> list[CorpusRow]:
-    target = Path(path) if path else DEFAULT_CORPUS_PATH
+def _mtime(path: Path) -> float:
     try:
-        mtime = target.stat().st_mtime
+        return path.stat().st_mtime
     except OSError:
-        return []
-    return list(_cached_rows(str(target), mtime))
+        return 0.0
+
+
+@lru_cache(maxsize=2)
+def _cached_default(seed_mtime: float, imported_mtime: float) -> tuple[CorpusRow, ...]:
+    del seed_mtime, imported_mtime
+    rows = load_corpus(DEFAULT_CORPUS_PATH)
+    if IMPORTED_CORPUS_PATH.is_file():
+        rows.extend(load_corpus(IMPORTED_CORPUS_PATH))
+    seen: set[tuple[str, str, str]] = set()
+    merged: list[CorpusRow] = []
+    for row in rows:
+        key = (row.source, row.item_tag, row.en.lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(row)
+    return tuple(merged)
+
+
+def get_corpus(path: str | Path | None = None) -> list[CorpusRow]:
+    if path is not None:
+        target = Path(path)
+        try:
+            mtime = target.stat().st_mtime
+        except OSError:
+            return []
+        return list(_cached_rows(str(target), mtime))
+    return list(_cached_default(_mtime(DEFAULT_CORPUS_PATH), _mtime(IMPORTED_CORPUS_PATH)))
 
 
 def clear_corpus_cache() -> None:
     _cached_rows.cache_clear()
+    _cached_default.cache_clear()
 
 
 def _match(

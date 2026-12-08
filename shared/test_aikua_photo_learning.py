@@ -129,8 +129,10 @@ def test_corpus_lookup_plural_alias_and_cross_source():
     assert hit and hit['item_tag'] == 'butterfly' and hit['origin'] == 'corpus'
     cat = corpus.lookup('kitten', source='volka', level='a1')
     assert cat and cat['item_tag'] == 'cat'
-    assert corpus.lookup('laptop', source='bbc') is None
+    assert corpus.lookup('qxvzznotaword', source='bbc') is None
     assert corpus.lookup('', source='bbc') is None
+    library = corpus.lookup('library', source='bbc', level='a1')
+    assert library and library['source'] == 'atlas' and library['match'] == 'cross_source'
 
 
 def test_lookup_respects_source_when_cross_source_disabled():
@@ -141,15 +143,16 @@ def test_lookup_respects_source_when_cross_source_disabled():
 
 
 def test_lookup_many_splits_hits_and_misses():
-    hits, misses = corpus.lookup_many(['cat', 'dog', 'laptop'], source='volka', level='a1')
+    hits, misses = corpus.lookup_many(['cat', 'dog', 'qxvzznotaword'], source='volka', level='a1')
     assert {row['item_tag'] for row in hits} == {'cat', 'dog'}
-    assert misses == ['laptop']
+    assert misses == ['qxvzznotaword']
 
 
 def test_corpus_stats():
     stats = corpus.stats()
-    assert stats['rows'] >= 20
-    assert set(stats['by_source']) == {'bbc', 'bob', 'volka'}
+    assert stats['rows'] >= 7000
+    assert stats['by_source']['atlas'] >= 7000
+    assert set(stats['by_source']) == {'bbc', 'bob', 'volka', 'atlas'}
     assert sum(stats['by_source'].values()) == stats['rows']
 
 

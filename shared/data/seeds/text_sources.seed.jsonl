@@ -1,0 +1,13 @@
+// corpus text-source register
+{"source_key":"hand","title":"手写骨架句","source_type":"ai_original","license_note":"shared/data/seeds/corpus_sentences.seed.jsonl 原 15 条，用来跑通拍照取句。","risk_level":"low"}
+{"source_key":"word_atlas","title":"情景插画词书","source_type":"ai_original","license_note":"services/api/data/syllabus/word_atlas_*.json。词库声明 CC BY 4.0，例句是词书内已有 example。","license_url":"","risk_level":"low"}
+{"source_key":"grammar_club","title":"语法俱乐部例句","source_type":"adapted","license_note":"第1–14、16–20、22章用本地已抽取例句；第15、21章例句为 AI 生成。不收录章节正文。","license_url":"https://github.com/llwslc/grammar-club","risk_level":"medium"}
+{"source_key":"oral_core_9000","title":"英语核心口语句型","source_type":"adapted","license_note":"第1–5课来自 subs/*/en.srt 里的英文；第6–151课的字幕只有中文课名，英文跟读句按课名生成。","risk_level":"medium"}
+{"source_key":"reading_pd","title":"公版阅读试读","source_type":"authorized","license_note":"tools/reading_samples 公版试读中截出的完整短句，并配了中文。","risk_level":"low"}
+{"source_key":"photo_seed","title":"识物示例句","source_type":"ai_original","license_note":"photo_learning_corpus.seed.jsonl 原 21 条。BBC/Bob/Volka 的 media 名是占位，不是原始字幕文件。","risk_level":"medium"}
+{"source_key":"photo_bbc_srt","title":"BBC 样例字幕","source_type":"adapted","license_note":"tools/photo_learning/samples/bbc_sample.srt 的四句。仓库里没有更多 BBC/Bob/Volka 字幕。","risk_level":"medium"}
+{"source_key":"reading_onestop","title":"OneStopEnglish","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/onestop，CC BY-SA 4.0。每篇最多 8 个短句。","risk_level":"low"}
+{"source_key":"reading_lit2go","title":"Lit2Go","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/lit2go 公版章节，每本最多 8 个短句。","risk_level":"low"}
+{"source_key":"reading_se-classics","title":"Standard Ebooks","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/se-classics 公版，每本最多 8 个短句。","risk_level":"low"}
+{"source_key":"reading_freekids","title":"Free Kids Books","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/freekids，每本最多 8 个短句。","risk_level":"low"}
+{"source_key":"reading_newsinlevels","title":"News in Levels","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/newsinlevels，每篇最多 8 个短句。","risk_level":"low"}
