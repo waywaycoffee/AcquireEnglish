@@ -1,0 +1,1362 @@
+{
+ "085_修仙_灵田之后": {
+  "title": "守玉条款",
+  "why": "核心冲突就在残卷末尾“得玉者，须以诚心守之”。",
+  "avg": 4.2,
+  "fid_own": 5,
+  "fid_other": 1,
+  "delta": 4,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.6
+ },
+ "148_修仙_石阶不语": {
+  "title": "哑伯刻谁",
+  "why": "哑伯“用錾子点了点石阶”，不答话",
+  "avg": 4.2,
+  "fid_own": 5,
+  "fid_other": 1,
+  "delta": 4,
+  "scores": {
+   "fidelity": 5,
+   "gap": 5,
+   "tension": 4,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.6
+ },
+ "394_修仙_药园之下": {
+  "title": "指尖符灰",
+  "why": "画错起笔那一瞬的真实动作，碎在手心里。",
+  "avg": 4.0,
+  "fid_own": 5,
+  "fid_other": 1,
+  "delta": 4,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.4
+ },
+ "113_修仙_闭关的规矩": {
+  "title": "少十七粒",
+  "why": "数字直接来自账目，读者会问：十七粒去了哪？谁让他瞒着？",
+  "avg": 4.6,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 5
+  },
+  "pass": true,
+  "sort": 6.3999999999999995
+ },
+ "454_修仙_符箓未眠": {
+  "title": "谁画错起笔",
+  "why": "符纸在指间碎成灰，他才明白这一道画错了起笔，疑问句直指核心失误。",
+  "avg": 4.6,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 5
+  },
+  "pass": true,
+  "sort": 6.3999999999999995
+ },
+ "127_修仙_石阶之外": {
+  "title": "挖够三十斤",
+  "why": "“任务：今日挖矿满三十斤”，动宾句直接落在系统任务上。",
+  "avg": 3.8,
+  "fid_own": 5,
+  "fid_other": 1,
+  "delta": 4,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 3,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.199999999999999
+ },
+ "182_修仙_灵田不语": {
+  "title": "守田玉牌",
+  "why": "奶奶塞进他手心的玉牌上刻着“守田”，书名直接落在这一具体物象上。",
+  "avg": 4.2,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.0
+ },
+ "195_修仙_剑冢之上": {
+  "title": "火候差一线",
+  "why": "丹炉差一线整炉废，谁把这一线算错了？",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 1,
+  "delta": 3,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.6
+ },
+ "199_修仙_剑冢之外": {
+  "title": "杯底收据",
+  "why": "杯底压着半张收据，日期被水洇开，书名落在“半张收据”这个物象上。",
+  "avg": 4.2,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 6.0
+ },
+ "207_修仙_剑冢之后": {
+  "title": "收据洇了",
+  "why": "日期被水洇开了，一个具体到能问“洇了哪一天”的细节",
+  "avg": 4.0,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.8
+ },
+ "203_修仙_剑冢之下": {
+  "title": "册子翻到薄",
+  "why": "那本册子越翻越薄，末几页只剩几行急字，是全书的线索物。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "268_修仙_丹房不熄": {
+  "title": "你早就知道",
+  "why": "原话一句，说出口后屋里静了很久，他早就知道的是哪件事？",
+  "avg": 3.0,
+  "fid_own": 2,
+  "fid_other": 2,
+  "delta": 0,
+  "scores": {
+   "fidelity": 2,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 3
+  },
+  "pass": false,
+  "sort": 3.0
+ },
+ "375_修仙_洞天长明": {
+  "title": "钟敲三下",
+  "why": "读者会问：三下钟响之后，他为什么还站在原处不动？",
+  "avg": 3.6,
+  "fid_own": 3,
+  "fid_other": 2,
+  "delta": 1,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.2
+ },
+ "323_修仙_云海长明": {
+  "title": "账对不上",
+  "why": "正文原话“每一笔都对得上”，状态句反说账目让人发沉。",
+  "avg": 3.0,
+  "fid_own": 2,
+  "fid_other": 4,
+  "delta": -2,
+  "scores": {
+   "fidelity": 2,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 3
+  },
+  "pass": false,
+  "sort": 3.0
+ },
+ "367_修仙_洞天不熄": {
+  "title": "空杯压纸",
+  "why": "杯底压着半张收据，杯与纸是全书唯一具体线索",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "417_修仙_药园不语": {
+  "title": "末页太急",
+  "why": "状态句；正文有“末几页只剩几行字，写得很急”，指向册子末页。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "426_修仙_药园长明": {
+  "title": "谁改了数",
+  "why": "“改动很细”，那一栏数字被人改过，不留神看不出来，疑问句让读者想问改的到底是谁。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 1,
+  "delta": 3,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.8
+ },
+ "379_修仙_药园之上": {
+  "title": "药园的土",
+  "why": "正文原话“袖口还沾着药园的土”，名词短语，问这土和丹炉什么关系。",
+  "avg": 3.4,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 3
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "135_修仙_石阶之后": {
+  "title": "十两怎凑",
+  "why": "“离报名要交的十两还差得远”，一个具体数目顶住全书，读者想问：一个杂役怎么凑？",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 1,
+  "delta": 3,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.4
+ },
+ "165_修仙_灵田初开": {
+  "title": "撕开的页",
+  "why": "“前后两页被人小心地撕开过”，缺口是全书线索的起点",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "152_修仙_石阶不熄": {
+  "title": "谁定药价",
+  "why": "“得由参展几家一起定”，疑问句落在丹药会的定价权上",
+  "avg": 4.2,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.4
+ },
+ "215_修仙_剑冢有光": {
+  "title": "谁动过柜格",
+  "why": "疑问落在“没人动过”这句否认上，读者会想问到底谁动过。",
+  "avg": 4.2,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.4
+ },
+ "233_修仙_丹房之上": {
+  "title": "本子带体温",
+  "why": "“还带着体温”，状态句，落在递来的本子上。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "250_修仙_丹房之后": {
+  "title": "碎成灰的符",
+  "why": "正文原话“碎成灰”，名词短语落在关键物象上，读者会问：这道符本来该画成什么样？",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.2
+ },
+ "277_修仙_云海之上": {
+  "title": "墨迹蹭花了",
+  "why": "状态句；正文“墨迹被指腹蹭花了一点”，被蹭花的字正是要读者去认的那一行。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "285_修仙_云海初开": {
+  "title": "谁撕了页",
+  "why": "“前后两页被人小心地撕开过”，疑问直指残卷缺口",
+  "avg": 4.2,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 5
+  },
+  "pass": true,
+  "sort": 5.4
+ },
+ "336_修仙_洞天初开": {
+  "title": "无落款信",
+  "why": "“没有落款”是旧信封里那张对折纸的关键特征。",
+  "avg": 4.2,
+  "fid_own": 5,
+  "fid_other": 3,
+  "delta": 2,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.4
+ },
+ "088_修仙_剑冢初开": {
+  "title": "柴刀抵债",
+  "why": "动宾句，落在“柴刀”与“抵债”两处原话上",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "101_修仙_灵田之外": {
+  "title": "数不对",
+  "why": "书名落在“数目还是对不上”这件具体事上，读者会问：到底数什么数不对？",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "071_修仙_守药园那一夜": {
+  "title": "笼门开着",
+  "why": "原文“笼门敞着”，金丝雀不肯飞，读者会问它为何不飞。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "156_修仙_石阶长明": {
+  "title": "钝剑的人",
+  "why": "“他握着那柄钝剑”，人物称呼指向演武场站到天黑的他",
+  "avg": 3.8,
+  "fid_own": 3,
+  "fid_other": 2,
+  "delta": 1,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "160_修仙_灵田之上": {
+  "title": "钝剑站着",
+  "why": "用“钝剑”和“站到天黑”的状态句，让人想问：剑都钝了还站着等什么？",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "173_修仙_灵田未眠": {
+  "title": "撕开那页",
+  "why": "本子“前后两页被人小心地撕开过”，动作具体，问的是谁撕的。",
+  "avg": 3.4,
+  "fid_own": 3,
+  "fid_other": 2,
+  "delta": 1,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 3
+  },
+  "pass": false,
+  "sort": 4.0
+ },
+ "187_修仙_灵田不熄": {
+  "title": "火候差线",
+  "why": "丹炉底下的火候差了一线，整炉药便算废了——差一线是全书最紧的物象",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "191_修仙_灵田长明": {
+  "title": "半张收据",
+  "why": "日期被水洇开了，是全书最实的线索",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "219_修仙_剑冢不语": {
+  "title": "桌角旧钥匙",
+  "why": "他把旧钥匙放在桌角，名词短语直指物象",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 4.8
+ },
+ "223_修仙_剑冢不熄": {
+  "title": "敲三下钟",
+  "why": "山门钟敲三下，他为什么偏偏数得那么清？",
+  "avg": 3.6,
+  "fid_own": 3,
+  "fid_other": 3,
+  "delta": 0,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 3.6
+ },
+ "246_修仙_丹房之下": {
+  "title": "苔下碑",
+  "why": "石碑半埋在土里，字迹被苔痕盖了大半，能问出碑上原字。",
+  "avg": 4.0,
+  "fid_own": 5,
+  "fid_other": 3,
+  "delta": 2,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "259_修仙_丹房有光": {
+  "title": "火废一炉",
+  "why": "火候差一线整炉药废是动作加结果，读者会问：谁负责看火？为什么偏偏那一线没守住？",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "314_修仙_云海不语": {
+  "title": "谁改了数字",
+  "why": "“那一栏数字被人改过”，疑问直指改动者。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "399_修仙_药园之后": {
+  "title": "谁挪开茶杯",
+  "why": "从老人把茶杯挪开给纸腾位置来，立刻让人问为什么挪。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "389_修仙_药园初开": {
+  "title": "谁改的数字",
+  "why": "源于“那一栏数字被人改过”，疑问句，具体到一栏数字，不是抽象主题。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "409_修仙_药园有光": {
+  "title": "残卷末页",
+  "why": "“末几页只剩几行字”，物象落在残卷与末页上。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "450_修仙_符箓之后": {
+  "title": "改过的数",
+  "why": "那一栏数字被谁改过，改成了多少，为什么改",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "458_修仙_符箓有光": {
+  "title": "缺口对得上",
+  "why": "动作+判断；读者会问是谁撕的、为什么撕得这么齐",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 4,
+  "delta": 0,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.0
+ },
+ "442_修仙_符箓之下": {
+  "title": "符纸碎时",
+  "why": "开头与结尾都落在“符纸在指间碎成灰”，是状态句，读者会问：碎了之后他查出什么？",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "122_修仙_石阶之上": {
+  "title": "三号垄沟",
+  "why": "具体的地点和编号，读者会问：三号垄沟发生了什么？",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "139_修仙_石阶未眠": {
+  "title": "火候差一线",
+  "why": "“火候差了一线”，状态句写丹炉边那一线之差，具体可问。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "242_修仙_丹房初开": {
+  "title": "本子缺页",
+  "why": "正文里“本子摊到中间那一页”前后被撕开，缺口对得上，书名落在缺页这个实物上。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "238_修仙_丹房之外": {
+  "title": "没坐下的人",
+  "why": "动作。读者会问：他站在自己屋里，为什么不敢坐？",
+  "avg": 3.8,
+  "fid_own": 3,
+  "fid_other": 3,
+  "delta": 0,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 3.8
+ },
+ "254_修仙_丹房未眠": {
+  "title": "账册薄了",
+  "why": "正文说“越往后翻越薄”，末页写得急，账册是查线索的物象",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "302_修仙_云海未眠": {
+  "title": "翻薄册",
+  "why": "那本册子越往后翻越薄，动宾句落在册子上，读者会问：后面几页谁撕的",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "349_修仙_洞天未眠": {
+  "title": "缺口对上",
+  "why": "前后两页被撕开又对得上，读者会问：撕的人是谁，想藏掉什么？",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "359_修仙_洞天不语": {
+  "title": "挪开茶杯",
+  "why": "老人把茶杯挪开给纸腾位置的细节，动作本身带着避讳，能让人问：他在给什么让位？",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "384_修仙_药园之外": {
+  "title": "别翻那页",
+  "why": "“没有落款”的纸摊在中间，动宾句制造禁令感。",
+  "avg": 4.4,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 5
+  },
+  "pass": false,
+  "sort": 5.0
+ },
+ "421_修仙_药园不熄": {
+  "title": "谁改数字",
+  "why": "“数字被人改过”，直接指向少年最想问的那句话",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "434_修仙_符箓之外": {
+  "title": "指尖成灰",
+  "why": "一道画错的起笔在指间碎成灰，读者会问：他为什么现在才明白？",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.2
+ },
+ "430_修仙_符箓之上": {
+  "title": "钥匙齿亮",
+  "why": "从磨亮的钥匙齿长出来，指向有人多年反复开门这一具体动作，别处用不了。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.0
+ },
+ "438_修仙_符箓初开": {
+  "title": "起笔错了",
+  "why": "他画错的那一笔起笔，是从什么时候开始错的？",
+  "avg": 4.0,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 5.8
+ },
+ "463_修仙_符箓不语": {
+  "title": "半张日期",
+  "why": "收据被水洇开只剩半张日期，读者会问：那天发生了什么？",
+  "avg": 4.2,
+  "fid_own": 4,
+  "fid_other": 4,
+  "delta": 0,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.2
+ },
+ "066_修仙_石阶之下": {
+  "title": "帕子比苔脏",
+  "why": "一句对白里的具体话：谁当面这样笑他？",
+  "avg": 4.4,
+  "fid_own": 5,
+  "fid_other": 2,
+  "delta": 3,
+  "scores": {
+   "fidelity": 5,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 5
+  },
+  "pass": true,
+  "sort": 6.2
+ },
+ "131_修仙_石阶初开": {
+  "title": "越翻越薄",
+  "why": "册子越往后越薄、末页字写得急，自带追问：后面几页谁撕的",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 4.8
+ },
+ "211_修仙_剑冢未眠": {
+  "title": "差一线的火",
+  "why": "丹炉火候只差一线整炉就废，这一线是谁定的",
+  "avg": 3.8,
+  "fid_own": 3,
+  "fid_other": 3,
+  "delta": 0,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 3.8
+ },
+ "228_修仙_剑冢长明": {
+  "title": "谁没敲门",
+  "why": "有人在外间“没敲门”，疑问句直指那张空椅子上的答案",
+  "avg": 3.6,
+  "fid_own": 3,
+  "fid_other": 3,
+  "delta": 0,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 3.6
+ },
+ "272_修仙_丹房长明": {
+  "title": "谁先翻纸",
+  "why": "疑问句；两个人“谁都不肯先伸手去翻”，一张纸钉住两个人。",
+  "avg": 4.2,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.8
+ },
+ "310_修仙_云海有光": {
+  "title": "苔下石碑",
+  "why": "秘境入口的石碑半埋在土里，字迹被苔痕盖了大半，名词短语让人想问：苔下写了什么？",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 2,
+  "delta": 2,
+  "scores": {
+   "fidelity": 4,
+   "gap": 3,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": true,
+  "sort": 4.8
+ },
+ "143_修仙_石阶有光": {
+  "title": "柜顶那格",
+  "why": "“最上面那格柜子”，老人指过，东西一直放着没人动。",
+  "avg": 3.6,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.2
+ },
+ "169_修仙_灵田之下": {
+  "title": "响两声就断",
+  "why": "读者会问：那通电话是谁打来的，为什么只说两句就断？",
+  "avg": 3.6,
+  "fid_own": 3,
+  "fid_other": 3,
+  "delta": 0,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 3.6
+ },
+ "264_修仙_丹房不语": {
+  "title": "钝剑站到黑",
+  "why": "他握着那柄“钝剑”，在演武场站到天黑，状态句落在具体物象上。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "289_修仙_云海之下": {
+  "title": "册子薄了",
+  "why": "“册子越往后翻越薄”，状态句，指向那本越翻越少的册子。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "297_修仙_云海之后": {
+  "title": "末页写急了",
+  "why": "“末几页只剩几行字，写得很急”，状态句，残卷末页的笔迹是线索",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "319_修仙_云海不熄": {
+  "title": "空椅之答",
+  "why": "答案就摆在那张空椅子上，名词短语收束。",
+  "avg": 3.6,
+  "fid_own": 3,
+  "fid_other": 2,
+  "delta": 1,
+  "scores": {
+   "fidelity": 3,
+   "gap": 4,
+   "tension": 4,
+   "language": 3,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.2
+ },
+ "332_修仙_洞天之外": {
+  "title": "钝剑对账",
+  "why": "“握着那柄钝剑”对“账目一栏栏念过去”，人物动作与核心物象对撞。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "341_修仙_洞天之下": {
+  "title": "谁撕的页",
+  "why": "直接逼出一句具体追问：谁小心撕开这两页、想藏哪栏数字。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "345_修仙_洞天之后": {
+  "title": "册子越薄",
+  "why": "“册子越往后翻越薄”，状态句，让人想问薄到末页还剩什么",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "328_修仙_洞天之上": {
+  "title": "钥匙齿磨亮",
+  "why": "桌角那把用了多年的旧钥匙，齿都磨光了，指向某个被反复开合的秘密。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "354_修仙_洞天有光": {
+  "title": "撕开的本子",
+  "why": "正文写“前后两页被人小心地撕开过”，本子缺口是查证的核心线索。",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "404_修仙_药园未眠": {
+  "title": "钝剑站天黑",
+  "why": "演武场没人来催的那一晚，是主角独有的熬。",
+  "avg": 4.0,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 4,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.6
+ },
+ "177_修仙_灵田有光": {
+  "title": "夹页人",
+  "why": "“分开夹进不同的页里”，夹页是少年的动作",
+  "avg": 3.8,
+  "fid_own": 4,
+  "fid_other": 3,
+  "delta": 1,
+  "scores": {
+   "fidelity": 4,
+   "gap": 4,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ },
+ "281_修仙_云海之外": {
+  "title": "谁定的规矩",
+  "why": "“从来不是靠天赋定的”，这句反问直指长老那句话。",
+  "avg": 3.8,
+  "fid_own": 3,
+  "fid_other": 2,
+  "delta": 1,
+  "scores": {
+   "fidelity": 3,
+   "gap": 5,
+   "tension": 3,
+   "language": 4,
+   "memorability": 4
+  },
+  "pass": false,
+  "sort": 4.3999999999999995
+ }
+}

@@ -28,6 +28,7 @@ import '../../player/presentation/asr_subtitle_cache.dart';
 import '../../player/presentation/subtitle_file_persist.dart';
 import '../../subtitle_completion/shared_bilibili_subtitle_sync.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../data/authorized_cover_paths.dart';
 import '../data/course_pack_mapper.dart';
 import 'course_directory_relink.dart';
 import 'library_mock_data.dart';
@@ -104,8 +105,36 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       decoded
           .map(_healInternalIdTitles)
           .map(_healDramaPlaceholderCover)
+          .map(_healAuthorizedCover)
           .toList(growable: false),
     );
+  }
+
+  /// 旧数据里授权课程封面存的是 i.ytimg.com，大陆网络必然白块；按课程 id
+  /// 还原频道与 YouTube id，改成服务端抽帧封面。
+  LibraryCourseData _healAuthorizedCover(LibraryCourseData course) {
+    final String id = course.id;
+    if (!id.startsWith('authorized-')) return course;
+    final bool legacy = isLegacyYoutubeCover(course.coverImage);
+    if (!legacy && course.coverImage.trim().isNotEmpty) return course;
+    final String rest = id.substring('authorized-'.length);
+    final int dash = rest.indexOf('-');
+    if (dash <= 0) return course;
+    final String channel = rest.substring(0, dash);
+    final String youtubeId = rest.substring(dash + 1);
+    final String cover = authorizedFrameCoverPath(
+      channel: channel,
+      youtubeId: youtubeId,
+    );
+    if (cover.isEmpty) return course;
+    final List<LibraryEpisodeItem> episodes = course.episodes
+        .map(
+          (LibraryEpisodeItem e) => isLegacyYoutubeCover(e.coverImage) || e.coverImage.trim().isEmpty
+              ? e.copyWith(coverImage: cover)
+              : e,
+        )
+        .toList(growable: false);
+    return course.copyWith(coverImage: cover, episodes: episodes);
   }
 
   List<LibraryCourseData> _assembleCatalog(List<LibraryCourseData> saved) {

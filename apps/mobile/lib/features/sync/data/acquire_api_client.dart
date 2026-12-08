@@ -905,6 +905,24 @@ class AcquireDailyFeedItemDto {
 
   bool get isFollowed => reason == 'followed' || tags.contains('followed');
 
+  AcquireDailyFeedItemDto copyWith({String? coverUrl, String? id}) =>
+      AcquireDailyFeedItemDto(
+        id: id ?? this.id,
+        bvid: bvid,
+        title: title,
+        watchUrl: watchUrl,
+        author: author,
+        authorId: authorId,
+        coverUrl: coverUrl ?? this.coverUrl,
+        durationSec: durationSec,
+        description: description,
+        tags: tags,
+        source: source,
+        reason: reason,
+        subtitleEnUrl: subtitleEnUrl,
+        subtitleZhUrl: subtitleZhUrl,
+      );
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
     'bvid': bvid,

@@ -1,3 +1,4 @@
+import '../../library/data/authorized_cover_paths.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../sync/data/acquire_api_client.dart';
 
@@ -21,7 +22,10 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
       ? item.id.trim()
       : 'authorized-$channelKey-${youtubeId.isEmpty ? 'video' : youtubeId}';
   final String episodeId = '$courseId-ep1';
-  final String cover = (item.coverUrl ?? '').trim();
+  final String rawCover = (item.coverUrl ?? '').trim();
+  final String cover = rawCover.isNotEmpty && !isLegacyYoutubeCover(rawCover)
+      ? rawCover
+      : authorizedFrameCoverPath(channel: channelKey, youtubeId: youtubeId);
   final String enSub = _authorizedSubtitleUrl(
     feedUrl: item.subtitleEnUrl,
     watchUrl: watch,
@@ -73,9 +77,7 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
         ? 'Authorized ${item.author} lesson with English captions.'
         : item.description!.trim(),
     coverImage: cover.isEmpty
-        ? (youtubeId.isEmpty
-            ? ''
-            : 'https://i.ytimg.com/vi/$youtubeId/hqdefault.jpg')
+        ? authorizedFrameCoverPath(channel: channelKey, youtubeId: youtubeId)
         : cover,
     totalEpisodes: 1,
     completedEpisodes: 0,

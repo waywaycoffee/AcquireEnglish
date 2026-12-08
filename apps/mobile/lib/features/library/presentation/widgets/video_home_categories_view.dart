@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
+import '../../data/authorized_cover_paths.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
@@ -207,6 +208,15 @@ String videoFeedSubtitleBadge(AcquireDailyFeedItemDto item) {
     return '双语';
   }
   return '仅英';
+}
+
+/// 授权频道（authorized-<channel>-<youtubeId>）的封面：缓存里可能还是
+/// i.ytimg.com，大陆不可达；按 id 还原抽帧接口地址。
+String _effectiveFeedCover(AcquireDailyFeedItemDto item) {
+  final String normalized = _normalizeFeedCoverUrl(item.coverUrl);
+  return _normalizeFeedCoverUrl(
+    authorizedFeedCover(id: item.id, coverUrl: normalized),
+  );
 }
 
 String _normalizeFeedCoverUrl(String? raw) {
@@ -690,7 +700,7 @@ class _PosterCard extends ConsumerWidget {
             fit: StackFit.expand,
             children: <Widget>[
               if (f != null)
-                _FeedPosterCover(url: _normalizeFeedCoverUrl(f.coverUrl))
+                _FeedPosterCover(url: _effectiveFeedCover(f))
               else
                 EnsuringCoursePoster(
                   course: c!,

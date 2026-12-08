@@ -1,0 +1,18 @@
+{
+  "stem": "079_逆袭_重来之上",
+  "done": true,
+  "registered_at": "2026-12-08T00:44:11+08:00",
+  "owner": "auto-mac",
+  "chapters": {
+    "1": "04545bdf8a5ea154b3e3fc89509b247e06ad9fd5",
+    "2": "789a1585d0c24f3a61e0ea54404fdd35081e0a72",
+    "3": "90bd0fea618bd4d56b8e659e789728c8d3100b45",
+    "4": "da768a4866d593adfbda70c9b754f7ffbd9261b4",
+    "5": "20b98a16a3c06800c79b8a43b62c09fda42b5545",
+    "6": "a44feacc73f941d8876a3b6e80e15fa2a44441de",
+    "7": "dbf6aec5f2f5c4887d48f4a6ca7ca804dd13c7b2",
+    "8": "45a1c3108c7e88c22b4ac2d201a86b019e00c74d"
+  },
+  "percentile": 0.0,
+  "verdict": "PASS"
+}

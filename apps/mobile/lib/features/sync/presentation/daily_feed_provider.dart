@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../library/data/authorized_cover_paths.dart';
 import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/auth_session.dart';
@@ -144,11 +146,13 @@ class DailyFeedNotifier extends Notifier<List<AcquireDailyFeedItemDto>> {
     }
     try {
       final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
-      return list
+      final List<AcquireDailyFeedItemDto> items = list
           .cast<Map<String, dynamic>>()
           .map(AcquireDailyFeedItemDto.fromJson)
           .where(_isUsableRecommendation)
           .toList(growable: false);
+      // 旧缓存里的授权片封面仍是 i.ytimg.com，大陆打不开；读盘即改写。
+      return items.map(_withAuthorizedCover).toList(growable: false);
     } catch (_) {
       return const <AcquireDailyFeedItemDto>[];
     }
@@ -206,6 +210,11 @@ class DailyFeedNotifier extends Notifier<List<AcquireDailyFeedItemDto>> {
     ).get('$_feedSyncedAtKey:$_account');
     return day != _localDay(DateTime.now());
   }
+}
+
+AcquireDailyFeedItemDto _withAuthorizedCover(AcquireDailyFeedItemDto item) {
+  final String cover = authorizedFeedCover(id: item.id, coverUrl: item.coverUrl ?? '');
+  return cover == item.coverUrl ? item : item.copyWith(coverUrl: cover);
 }
 
 /// Keep interest + followed recommendations; API already prefers English samples.

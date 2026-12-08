@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""20 部试点：先分配独有记号 → 写故事设计 → 逐章写作 → 过闸。
+
+  python3 pilot_gen.py --plan                  # 只做记号分配 + 故事设计
+  python3 pilot_gen.py --write 113_修仙_闭关的规矩
+  python3 pilot_gen.py --write-all --workers 4
+  python3 pilot_gen.py --check 113_修仙_闭关的规矩
+"""
+import argparse, json, os, re, sys, glob, threading
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from title_score import load_cfg
+from title_unique import call
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+TASKS = os.path.join(BASE, "agent_tasks")
+PILOT = os.path.join(BASE, "pilot")
+PLAN = os.path.join(PILOT, "plan")
+os.makedirs(PLAN, exist_ok=True)
+
+BOOKS = [
+    "113_修仙_闭关的规矩", "148_修仙_石阶不语", "203_修仙_剑冢之下",
+    "246_修仙_丹房之下", "379_修仙_药园之上",
+    "099_末世_静默守夜", "107_末世_北门名单", "137_末世_荒原未落",
+    "210_末世_断电之后", "305_末世_铁门第七日",
+    "132_穿越_隔世之后", "174_穿越_错位之前", "247_穿越_借来不还",
+    "320_穿越_旧朝之后", "446_穿越_渡口之前",
+    "011_都市_三点的人", "100_都市_夜班的人", "175_都市_天台之后",
+    "266_都市_便利店之前", "391_都市_旧巷之后",
+]
+
+# 题材物质世界（只许从这里领记号；全库唯一由脚本保证）
+POOL = {
+    "修仙": ["竹扫帚", "竹筐", "豁口柴刀", "镐头", "磨刀石", "冷馍", "陶罐", "井绳",
+             "铜钟", "油灯", "草鞋", "木牌", "石臼", "柴担", "瓦罐", "铁钳",
+             "药锄", "布囊", "火折子", "蒲团", "石锁", "竹尺", "麻绳", "铁砧"],
+    "末世": ["净水片", "铁皮罐头", "汽油桶", "手摇电筒", "绷带", "无线电", "沙袋",
+             "蜡烛", "信号旗", "铁锹", "药盒", "水囊", "防风火柴", "铁钩", "绳索"],
+    "穿越": ["铜钱", "油纸伞", "竹简", "绣囊", "木簪", "炭盆", "油灯", "瓦罐",
+             "粗陶碗", "旧铜镜", "算盘珠", "麻布包", "青瓷盏", "铜锁", "蒲扇"],
+    "都市": ["公交卡", "保温杯", "雨伞", "快递盒", "便利店小票", "门禁卡", "塑料袋",
+             "旧车票", "充电线", "记事贴", "药盒", "折叠凳", "纸箱", "值班表"],
+}
+NUM = ["三年", "十七天", "九级", "四十二步", "第八次", "两更天", "三百二十粒",
+       "十两", "六个人", "三遍", "七盏灯", "十九岁", "四更", "两个月", "第五道",
+       "八千七百步", "二十一天", "四次", "十一人", "六百里", "九十九下", "两年半",
+       "三十七块", "十二更", "五百钱", "十八天", "三次", "七十二级"]
+
+PLAN_PROMPT = """你是一位出版编辑，正在给一本英语学习连载小说定稿前的「故事设计表」。读者是初高中学生，读小说顺便记单词。这本书共 8 章，每章约 1400–1600 汉字。
+
+这本书刚被查出问题：原稿是和另外几十本同一个模子倒出来的，句子可以互相替换。现在要重做，办法是**先给它两样全库唯一的东西，再让故事围着这两样东西长**：
+
+- 物件：__OBJ__
+- 数字/动作：__NUM__
+
+要求：
+1. 这两样必须成为故事**真实用得上的东西**：物件至少出现在第 1、3、5、8 章，数字/动作至少出现在第 2、4、6、8 章，每次出现都推动情节，不是随口一提。
+2. 给三个中文人物（姓名各不重复、有身份差异、有亲疏关系），一个埋到第 8 章才翻的反转。
+3. 八章各有明确事件，不许写「翻本子、看纸、数数」这类空转段落。每章结尾要有具体的新麻烦。
+4. 题材必须自洽：__GENRE__。现代物件（手机、屏幕、电话、电脑、汽车、西装、咖啡等）除下方词表里明确给出的单词外，一律不许写进故事。
+
+第 1 章到第 8 章的英文词表（必须每个词都找到落点）：
+__WORDS__
+
+只输出 JSON：
+{"object":"__OBJ__","number":"__NUM__",
+ "characters":[{"name":"","role":"","want":""},…3个],
+ "secret":"第 8 章才翻的反转，40 字内",
+ "beats":["第1章：…","第2章：…",…8条，每条 25 字内，须写明该章物件与数字/动作怎么用],
+ "title_hint":["三个 2–5 字候选书名，从物件与数字里长出来"]}"""
+
+CH_PROMPT = """你在写一本英语学习连载小说的一章。读者是初高中学生。这是全库重做的版本，要求比原稿严得多。
+
+【故事设计表】
+__BIBLE__
+
+【本章是第 __N__ 章，前情结尾】
+__PREV__
+
+【本章必须用掉的词，标注形态一个字都不许改】
+__MARKS__
+
+写作要求：
+1. **1400–1800 个汉字**（不含英文与标注里的中文）。自然段 12–20 段。不要写超过 1900 字。
+2. 每个词都要落在具体情节节点上：谁在什么地方、正在做什么、为什么此刻需要它。词与词之间要有因果、时间或空间关系。
+3. 每个词**只标一次**，标注字符串逐字照上面给的，不许改写、不许调换中英顺序。
+4. **任何一行（自然段）里最多 2 个标注**。超过就拆段。
+4b. 本章词表共 __CNT__ 个词，**必须全部出现，一个不漏，每个只标一次**。写完后自己逐个核对，少一个都要补进情节里（不是加在句尾凑数，而是给它安排一个真实用处）。
+5. 绝对禁止：整段罗列词表；分号串词；「想起X；想起Y」排比；把词念出来/抄出来/数出来；空洞句（「谁也没有动」「这句话说出口就收不回来」「X 还在原处」「一切看上去都还正常」）。
+6. 题材自洽：__GENRE__。除本章词表自带的现代词以外，不许出现手机、屏幕、电话、电脑、汽车、咖啡、西装等现代物件。
+7. 本章必须让「__OBJ__」与「__NUM__」按设计表出场，且推动情节。
+8. 开头直接进场景或动作，不要总结前情；结尾留一个具体的新麻烦。
+9. 只输出正文，不要章名、不要 markdown、不要任何说明。
+
+现在开始写第 __N__ 章。"""
+
+
+def load_task(book):
+    return json.load(open(os.path.join(TASKS, book + ".json"), encoding="utf-8"))
+
+
+def pick_anchors(books):
+    """每本书从题材池里领一个物件、一个数字，全库唯一。"""
+    used_o, used_n = set(), set()
+    out = {}
+    for b in books:
+        g = b.split("_")[1]
+        po, pn = POOL[g], NUM
+        # 用书号做偏移，保证可复现
+        idx = int(b.split("_")[0])
+        o = None
+        for k in range(len(po)):
+            cand = po[(idx + k) % len(po)]
+            if cand not in used_o:
+                o = cand; break
+        n = None
+        for k in range(len(pn)):
+            cand = pn[(idx * 3 + k) % len(pn)]
+            if cand not in used_n:
+                n = cand; break
+        used_o.add(o); used_n.add(n)
+        out[b] = {"object": o, "number": n}
+    return out
+
+
+def plan_book(book, anchors, key, url, model):
+    d = load_task(book)
+    g = d["genre"]
+    words = []
+    for pc in d["per_chapter"]:
+        ws = [w["word"] for w in pc["words"]]
+        words.append("第%d章：%s" % (pc["no"], "、".join(ws)))
+    p = (PLAN_PROMPT.replace("__OBJ__", anchors["object"]).replace("__NUM__", anchors["number"])
+         .replace("__GENRE__", g).replace("__WORDS__", "\n".join(words)))
+    o = call(p, {"book": book}, key, url, model, temp=0.9)
+    o.update({"book": book, "genre": g, "object": anchors["object"], "number": anchors["number"]})
+    json.dump(o, open(os.path.join(PLAN, book + ".json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    return book, o
+
+
+def marks_block(d, n):
+    pc = d["per_chapter"][n - 1]
+    lines = []
+    for w in pc["words"]:
+        lines.append("%s （%s，%s）" % (w["mark"], w["word"], "本章首现" if w["first"] else "复现"))
+    return "\n".join(lines)
+
+
+def write_chapter(book, n, key, url, model):
+    d = load_task(book)
+    plan = json.load(open(os.path.join(PLAN, book + ".json"), encoding="utf-8"))
+    prev = ""
+    if n > 1:
+        f = os.path.join(PILOT, "%s.ch%02d.md" % (book, n - 1))
+        if os.path.exists(f):
+            t = open(f, encoding="utf-8").read()
+            prev = t.strip()[-260:]
+    bible = "物件：%s\n数字/动作：%s\n人物：%s\n反转：%s\n八章设计：\n%s" % (
+        plan["object"], plan["number"],
+        "；".join("%s（%s，想%s）" % (c["name"], c["role"], c["want"]) for c in plan["characters"]),
+        plan["secret"],
+        "\n".join(plan["beats"]))
+    p = (CH_PROMPT.replace("__BIBLE__", bible).replace("__PREV__", prev or "（这是第一章）")
+         .replace("__MARKS__", marks_block(d, n)).replace("__N__", str(n))
+         .replace("__CNT__", str(len(d["per_chapter"][n - 1]["words"])))
+         .replace("__GENRE__", d["genre"]).replace("__OBJ__", plan["object"])
+         .replace("__NUM__", plan["number"]))
+    body = json.dumps({"model": model,
+                       "messages": [{"role": "user",
+                                     "content": p + "\n\n（以上为要求。请直接输出本章正文。）"}],
+                       "temperature": 0.95, "max_tokens": 2400}).encode()
+    import urllib.request
+    req = urllib.request.Request(url.rstrip("/") + "/chat/completions", data=body,
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": "Bearer " + key})
+    with urllib.request.urlopen(req, timeout=240) as r:
+        txt = json.loads(r.read().decode())["choices"][0]["message"]["content"]
+    txt = re.sub(r"^#+\s*第\s*\d+\s*章[^\n]*\n", "", txt.strip())
+    txt = re.sub(r"^\*\*[^\n]*\*\*\n", "", txt)
+    return txt.strip()
+
+
+def validate(book, n, txt):
+    d = load_task(book)
+    pc = d["per_chapter"][n - 1]
+    hz = len(re.findall(r"[\u4e00-\u9fa5]", txt))
+    paras = [p for p in txt.split("\n") if p.strip()]
+    mx = max((len(re.findall(r"【", p)) for p in paras), default=0)
+    miss, dup = [], []
+    for w in pc["words"]:
+        c = txt.count(w["mark"])
+        if c == 0:
+            # 允许形态偏差：找 word 与 gloss 是否都在
+            miss.append(w["mark"])
+        elif c > 1:
+            dup.append(w["mark"])
+    return {"hz": hz, "mx": mx, "miss": miss, "dup": dup, "paras": len(paras),
+            "ok": hz >= 1400 and mx <= 2 and not miss and not dup}
+
+
+def write_one(book, n, key, url, model, tries=4):
+    f = os.path.join(PILOT, "%s.ch%02d.md" % (book, n))
+    if os.path.exists(f):
+        txt = open(f, encoding="utf-8").read()
+        v = validate(book, n, txt)
+        if v["ok"]:
+            return f, v
+    fb = ""
+    for a in range(tries):
+        try:
+            txt = write_chapter(book, n, key, url, model) + fb
+        except Exception as e:
+            print("   ! call fail", book, n, str(e)[:60]); continue
+        v = validate(book, n, txt)
+        if v["ok"]:
+            open(f, "w", encoding="utf-8").write(txt.strip() + "\n")
+            return f, v
+        open(f, "w", encoding="utf-8").write(txt.strip() + "\n")
+        print("   ~ %s ch%d 第%d轮 汉字%d 段峰%d 漏%d 重%d" %
+              (book.split("_")[0], n, a + 1, v["hz"], v["mx"], len(v["miss"]), len(v["dup"])))
+        fb = ("\n\n【上一版问题，必须改】\n- 漏标词（必须补，一个不许少）：%s\n- 重复标注：%s\n- 单段最多标注 %d 个（必须 ≤2）\n- 汉字 %d，要求 1400–1800\n请整章重写，不是局部修改。"
+              % ("、".join(v["miss"][:30]), "、".join(v["dup"][:10]), v["mx"], v["hz"]))
+    return f, v
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--write")
+    ap.add_argument("--write-all", action="store_true")
+    ap.add_argument("--workers", type=int, default=4)
+    args = ap.parse_args()
+    key, url, model = load_cfg()
+    anchors = pick_anchors(BOOKS)
+    json.dump(anchors, open(os.path.join(PILOT, "锚点分配.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+
+    if args.plan:
+        todo = [b for b in BOOKS if not os.path.exists(os.path.join(PLAN, b + ".json"))]
+        print("待设计 %d" % len(todo))
+        with ThreadPoolExecutor(args.workers) as ex:
+            for b, o in ex.map(lambda b: plan_book(b, anchors[b], key, url, model), todo):
+                print("  ✓", b, "|", " / ".join(o.get("title_hint", [])))
+        print("→", PLAN)
+        sys.exit(0)
+
+    books = [args.write] if args.write else BOOKS
+    def job(b):
+        bad = 0
+        for n in range(1, 9):
+            f, v = write_one(b, n, key, url, model)
+            if not v["ok"]:
+                bad += 1
+                print("  ✗ %s ch%d 未达标 漏%d 峰%d 字%d" % (b.split("_")[0], n,
+                      len(v["miss"]), v["mx"], v["hz"]))
+        print("  ✓ %s 完成，未达标 %d/8" % (b.split("_")[0], bad))
+        return b
+    with ThreadPoolExecutor(args.workers if args.write_all else 1) as ex:
+        list(ex.map(job, books))
