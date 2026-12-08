@@ -63,6 +63,30 @@ class ReadingCompanionClient {
     return _asMap(response.data);
   }
 
+  /// 语音作答转写：复用既有 DashScope ASR 链路，返回 `{text}`。
+  /// 音频为客户端录制的 m4a；转写失败由前端降级到文本输入。
+  Future<Map<String, dynamic>> transcribe({
+    required List<int> bytes,
+    String filename = 'answer.m4a',
+  }) async {
+    final FormData form = FormData.fromMap(<String, dynamic>{
+      'audio': MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+      ),
+    });
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      _resolve('api/learn-loop/tutor/asr'),
+      data: form,
+      options: Options(
+        headers: _headers,
+        receiveTimeout: const Duration(seconds: 120),
+        sendTimeout: const Duration(seconds: 60),
+      ),
+    );
+    return _asMap(response.data);
+  }
+
   /// T1 出题：依据当前块生成一道理解题。通道全失败时返回 `ok: false`。
   Future<Map<String, dynamic>> prepareQuestion({
     required String sessionId,

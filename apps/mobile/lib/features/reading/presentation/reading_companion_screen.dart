@@ -1,16 +1,26 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../player/data/pronunciation_providers.dart';
+import '../../player/domain/pronunciation_assessment.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../sync/data/acquire_api_client.dart';
 import '../data/reading_companion_client.dart';
 import '../data/reading_tts.dart';
 
-/// 受控伴读对话页（最小通路）：提问 → 口述作答 → 双维反馈 → 规范句跟读收口。
+/// 受控伴读对话页：提问 → 口述/文字作答 → 双维反馈 → 规范句跟读收口。
 ///
-/// 说明：本版作答走文本输入；语音转写（ASR）与跟读相似度打分复用既有链路，
-/// 排在 P1 接入。跟读按钮当前以占位达标分提交，服务侧只判定达标与计数。
+/// 作答支持按住/点按录音转写（复用既有 DashScope ASR），文本输入保留兜底；
+/// 跟读打分复用既有腾讯 SOE 发音评测，取真实 SuggestedScore / accuracy，
+/// 评测不可用时提示重试，不伪造达标分。
 class ReadingCompanionScreen extends ConsumerStatefulWidget {
   const ReadingCompanionScreen({
     super.key,
@@ -54,6 +64,16 @@ class _ReadingCompanionScreenState
     extends ConsumerState<ReadingCompanionScreen> {
   final List<_ChatMsg> _messages = <_ChatMsg>[];
   final TextEditingController _answerController = TextEditingController();
+  final AudioRecorder _answerRecorder = AudioRecorder();
+
+  // 跟读 PCM16 录音聚合。
+  PronunciationMicrophone? _readbackMic;
+  StreamSubscription<Uint8List>? _readbackSub;
+  final List<Uint8List> _readbackChunks = <Uint8List>[];
+  bool _readbackRecording = false;
+
+  bool _answeringRecording = false;
+  String? _answerRecordingPath;
 
   ReadingCompanionClient get _client => ReadingCompanionClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
@@ -78,6 +98,9 @@ class _ReadingCompanionScreenState
 
   @override
   void dispose() {
+    unawaited(_answerRecorder.dispose());
+    unawaited(_readbackSub?.cancel());
+    unawaited(_readbackMic?.dispose());
     _answerController.dispose();
     super.dispose();
   }
@@ -150,10 +173,88 @@ class _ReadingCompanionScreenState
     }
   }
 
+  Future<void> _toggleAnswerRecording() async {
+    if (_busy || _awaitingReadback) return;
+    if (_answeringRecording) {
+      await _stopAnswerRecording();
+      return;
+    }
+    final bool allowed = await _answerRecorder.hasPermission();
+    if (!allowed) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('需要麦克风权限才能语音作答')),
+      );
+      return;
+    }
+    final Directory dir = await getTemporaryDirectory();
+    final String path =
+        '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}.m4a';
+    await _answerRecorder.start(
+      const RecordConfig(),
+      path: path,
+    );
+    if (!mounted) return;
+    setState(() {
+      _answeringRecording = true;
+      _answerRecordingPath = path;
+    });
+  }
+
+  Future<void> _stopAnswerRecording() async {
+    final String? recorded = await _answerRecorder.stop();
+    final String filePath = (recorded ?? _answerRecordingPath ?? '').trim();
+    setState(() {
+      _answeringRecording = false;
+      _answerRecordingPath = null;
+    });
+    if (filePath.isEmpty || !File(filePath).existsSync()) return;
+    final List<int> bytes = await File(filePath).readAsBytes();
+    try {
+      if (bytes.length < 256) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('录音太短，多说一会儿再提交')),
+        );
+        return;
+      }
+      if (_busy) return;
+      setState(() => _busy = true);
+      final Map<String, dynamic> asr =
+          await _client.transcribe(bytes: bytes);
+      final String text = '${asr['text'] ?? ''}'.trim();
+      if (!mounted) return;
+      if (text.isEmpty) {
+        setState(() => _busy = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('没听清，请靠近麦克风再说一次')),
+        );
+        return;
+      }
+      setState(() => _busy = false);
+      await _submitAnswerText(text);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('语音识别暂不可用，可改用打字')),
+      );
+    } finally {
+      try {
+        await File(filePath).delete();
+      } catch (_) {}
+    }
+  }
+
   Future<void> _submitAnswer() async {
+    final String spoken = _answerController.text.trim();
+    if (spoken.isEmpty || _busy) return;
+    await _submitAnswerText(spoken);
+  }
+
+  Future<void> _submitAnswerText(String spoken) async {
     final String? sessionId = _sessionId;
     final String? question = _currentQuestion;
-    final String spoken = _answerController.text.trim();
     if (sessionId == null || question == null || spoken.isEmpty || _busy) {
       return;
     }
@@ -241,14 +342,117 @@ class _ReadingCompanionScreenState
     }
   }
 
-  Future<void> _submitReadback() async {
-    final String? turnId = _currentTurnId;
-    if (turnId == null || _busy) return;
+  Future<void> _toggleReadbackRecording() async {
+    if (_busy) return;
+    if (_readbackRecording) {
+      await _stopReadbackAndScore();
+      return;
+    }
+    final PronunciationMicrophone mic =
+        _readbackMic ?? ref.read(pronunciationMicrophoneFactoryProvider)();
+    _readbackMic = mic;
+    final bool allowed = await mic.requestPermission();
+    if (!mounted) return;
+    if (!allowed) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('需要麦克风权限才能录制跟读')),
+      );
+      return;
+    }
+    try {
+      final Stream<Uint8List> stream = await mic.start();
+      if (!mounted) return;
+      _readbackChunks.clear();
+      setState(() => _readbackRecording = true);
+      _readbackSub = stream.listen(
+        _readbackChunks.add,
+        onError: (Object _) {
+          if (mounted) setState(() => _readbackRecording = false);
+          unawaited(_stopReadbackAndScore(discard: true));
+        },
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _readbackRecording = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('无法启动录音，请检查麦克风权限')),
+      );
+    }
+  }
+
+  Future<void> _stopReadbackAndScore({bool discard = false}) async {
+    if (!_readbackRecording) return;
+    setState(() => _readbackRecording = false);
+    final PronunciationMicrophone? mic = _readbackMic;
+    bool shouldDiscard = discard;
+    try {
+      await _readbackSub?.cancel();
+      await mic?.stop();
+    } catch (_) {
+      shouldDiscard = true;
+    }
+    _readbackSub = null;
+
+    final String? reference = _modelSentence?.trim();
+    final List<Uint8List> chunks = List<Uint8List>.from(_readbackChunks);
+    _readbackChunks.clear();
+
+    if (shouldDiscard || reference == null || reference.isEmpty) return;
+    final Uint8List pcm = Uint8List.fromList(
+      chunks.expand((Uint8List e) => e).toList(),
+    );
+    if (pcm.length < 6400) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('录音太短，再多读一会儿这句')),
+      );
+      return;
+    }
+    final Pcm16MonoAudio audio = Pcm16MonoAudio(
+      bytes: pcm,
+      sampleRate: Pcm16MonoAudio.expectedSampleRate,
+    ).trimSilence();
+    if (audio.bytes.isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('没录到清晰的人声，请再读一遍')),
+      );
+      return;
+    }
+
     setState(() => _busy = true);
     try {
-      // TODO(P1): 接入既有 ASR 相似度打分，替换占位达标分。
+      final AcquireApiClient api = ref.read<AcquireApiClient>(
+        acquireApiClientProvider,
+      );
+      final Object? raw = await api.evaluateRecording(reference, audio.bytes);
+      final PronunciationAssessmentResult? result =
+          PronunciationAssessmentResult.tryParse(raw);
+      final double? rawScore = result?.suggestedScore ?? result?.accuracy;
+      if (rawScore == null || !rawScore.isFinite) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('发音评测暂不可用，请再听一遍后重试')),
+        );
+        return;
+      }
+      final int score = rawScore.round().clamp(0, 100);
+      await _submitReadbackScore(score);
+    } catch (exc) {
+      if (!mounted) return;
+      setState(() => _error = '跟读评测失败：$exc');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _submitReadbackScore(int score) async {
+    final String? turnId = _currentTurnId;
+    if (turnId == null) return;
+    setState(() => _busy = true);
+    try {
       final Map<String, dynamic> result =
-          await _client.submitReadback(turnId: turnId, score: 90);
+          await _client.submitReadback(turnId: turnId, score: score);
       if (!mounted) return;
       final bool passed = result['passed'] == true;
       setState(() {
@@ -256,7 +460,9 @@ class _ReadingCompanionScreenState
         _messages.add(
           _ChatMsg(
             role: 'ai',
-            text: passed ? '跟读达标，说得不错。' : '再跟读一遍这句。',
+            text: passed
+                ? '跟读达标，说得不错。'
+                : '这句还可以再读准一点，再跟一遍。',
             kind: 'note',
           ),
         );
@@ -417,9 +623,16 @@ class _ReadingCompanionScreenState
                 label: const Text('播放'),
               ),
               const Spacer(),
-              ElevatedButton(
-                onPressed: _busy ? null : _submitReadback,
-                child: const Text('跟读完成'),
+              ElevatedButton.icon(
+                onPressed:
+                    _busy ? null : _toggleReadbackRecording,
+                style: _readbackRecording
+                    ? ElevatedButton.styleFrom(
+                        backgroundColor: AppDesignTokens.dangerSoft,
+                      )
+                    : null,
+                icon: Icon(_readbackRecording ? Icons.stop : Icons.mic),
+                label: Text(_readbackRecording ? '结束并评分' : '跟读录音'),
               ),
             ],
           ),
@@ -454,6 +667,14 @@ class _ReadingCompanionScreenState
             ),
           ),
           const SizedBox(width: 10),
+          IconButton(
+            onPressed: canSend ? _toggleAnswerRecording : null,
+            icon: Icon(
+              _answeringRecording ? Icons.stop_circle : Icons.mic,
+              color: _answeringRecording ? AppDesignTokens.dangerSoft : null,
+            ),
+            tooltip: _answeringRecording ? '结束并转写' : '语音作答',
+          ),
           IconButton(
             onPressed: canSend ? _submitAnswer : null,
             icon: const Icon(Icons.send),

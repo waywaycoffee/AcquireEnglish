@@ -169,9 +169,15 @@ ORM 模型：`app/models.py` → `ReadingCompanionSession` / `ReadingCompanionTu
 - 数据层：`apps/mobile/lib/features/reading/data/reading_companion_client.dart`，对齐 6 个端点（sessions / state / turn/question / turn / readback / block/finish），鉴权与 baseUrl 复用既有 `authSessionProvider`、`learningSettingsProvider`。
 - 页面：`features/reading/presentation/reading_companion_screen.dart`，气泡式对话，状态覆盖 出题 → 作答 → 反馈（表扬 / 提示重答 / 规范句）→ 跟读收口；题目与规范句复用既有 `speakReadingText` 播 TTS。
 - 入口：阅读器工具条「AI 伴读」按钮（`reading_reader_screen.dart` 的 `_openCompanion`），以当前文章 `doc.id`、slice 内原文 `plainText`、`level` 作为素材上下文直推伴读页；参考要点暂留空，由后端基于原文出题。
-- 本版作答走文本输入；跟读按钮先以占位达标分提交，服务侧只判达标与计数。
+- 文本输入始终保留为兜底；语音链路见 8.2。
 
-## 9. P1 / P2 待办（未在本批落地）
+## 8.2 P1 语音链路（本批）
 
-- **P1**：录音输入接入既有 ASR 转写；跟读分数接既有相似度打分服务（替换占位分）；块级状态持久化到阅读进度；提示语块 / 句型从素材语块池取，而非模型自由生成；为出题补充素材侧参考要点（当前留空，后端依据原文生成）。
-- **P2**：回指式表扬文案强化；错句标签统计与小结回流 FSRS 句型卡；会话级跨端续接；基于错误数据的主题 / 语块分层。
+- **作答转写**：输入栏麦克风录制 m4a，经 `/api/learn-loop/tutor/asr`（DashScope）转写为文本后提交一轮判定；识别为空 / 服务不可用时提示并回退到打字，不阻断。
+- **跟读打分**：跟读卡片录制 PCM16 16kHz 单声道（`RecordPronunciationMicrophone`），裁首尾静音后上传 `/api/pronunciation/evaluate-audio`（腾讯 SOE），取 `SuggestedScore / PronAccuracy` 归一到 0–100 提交 readback；评测返回无法解析或不可用时提示重试，不再伪造达标分。
+- **状态持久化口径**：块级状态（`block_state`、`passed_count`、`reteach_count`、`total_turns`、`current_chunk`）已落 `reading_companion_sessions` 表；与既有媒体学习状态表按 `media_identity_id` 关联，阅读文档暂无对应 identity，跨表回写留待素材侧补齐映射后再做。
+
+## 9. 待办（未在本批落地）
+
+- **P1 剩余**：块级 / 伴读结果回写到既有阅读进度（待阅读文档与媒体 identity 映射补齐）；提示语块 / 句型从素材语块池检索取词，而非仅靠 prompt 约束同源词；为出题补充素材侧参考要点（当前 `reference_points` 接口已贯通，素材字段暂缺，后端依据原文生成）。
+- **P2**：会话级跨端续接与历史轮次回放；回指式表扬文案强化；错句标签统计与小结回流 FSRS 句型卡；基于错误数据的主题 / 语块分层。
