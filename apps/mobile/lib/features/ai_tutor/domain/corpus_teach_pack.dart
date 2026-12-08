@@ -32,11 +32,18 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
   final List<dynamic> templates = _asList(pack['glue_templates']);
   final List<dynamic> synonyms = _asList(pack['synonyms']);
   final List<dynamic> transforms = _asList(pack['transforms']);
+  final List<dynamic> videoExamples = _asList(pack['video_examples']);
+  final List<dynamic> videoRelated = _asList(pack['video_related']);
   final Map<String, dynamic> wordMeta = pack['word_meta'] is Map<String, dynamic>
       ? pack['word_meta'] as Map<String, dynamic>
       : const <String, dynamic>{};
 
-  if (sentences.isEmpty && verbs.isEmpty && templates.isEmpty) return null;
+  if (sentences.isEmpty &&
+      verbs.isEmpty &&
+      templates.isEmpty &&
+      videoExamples.isEmpty) {
+    return null;
+  }
 
   final StringBuffer buf = StringBuffer();
   buf.writeln('语料库例句 · 未调用讲解模型');
@@ -100,6 +107,31 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
     }
     final String joined = synWords.join(' / ');
     if (joined.isNotEmpty) buf.writeln('近义：$joined');
+  }
+
+  for (final dynamic row in videoExamples.take(2)) {
+    if (row is! Map) continue;
+    final String en = '${row['en'] ?? ''}'.trim();
+    if (en.isEmpty) continue;
+    final String zh = '${row['zh'] ?? ''}'.trim();
+    final String media = '${row['media'] ?? ''}'.trim();
+    final String zhPart = zh.isEmpty ? '' : '（$zh）';
+    final String mediaPart = media.isEmpty ? '' : ' · 原剧：$media';
+    buf.writeln('原剧：$en$zhPart$mediaPart');
+  }
+
+  if (videoRelated.isNotEmpty) {
+    final List<String> relatedWords = <String>[];
+    for (final dynamic row in videoRelated) {
+      final String word = row is Map
+          ? '${row['item_tag'] ?? ''}'.trim()
+          : '$row'.trim();
+      if (word.isNotEmpty) relatedWords.add(word);
+      if (relatedWords.length >= 3) break;
+    }
+    if (relatedWords.isNotEmpty) {
+      buf.writeln('同场景：${relatedWords.join(' / ')}');
+    }
   }
 
   return buf.toString().trim();

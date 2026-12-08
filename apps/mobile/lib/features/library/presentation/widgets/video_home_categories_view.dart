@@ -12,6 +12,7 @@ import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
@@ -62,6 +63,96 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   required List<LibraryCourseData> courses,
   int limit = 12,
   bool allowCuratedFallback = false,
+}) {
+  // 每行都要对整个 feed + 片库做一次关键词打分；而进度更新会让
+  // libraryCatalog 的列表对象整体换新（进度每几秒变一次），按对象身份缓存
+  // 等于每几秒全量重算一次。这里改用「结构签名」：只有条目集合/标题变化才
+  // 失效，进度变化直接复用上一次的入选顺序。
+  final int signature = _shelfStructureSignature(feed, courses);
+  if (signature != _shelfCacheSignature) {
+    _shelfCacheSignature = signature;
+    _shelfCache.clear();
+  }
+  final String cacheKey =
+      '${category.id}|$limit|${allowCuratedFallback ? 1 : 0}|${category.kind.name}';
+  final List<String>? cachedKeys = _shelfCache[cacheKey];
+  if (cachedKeys != null) {
+    return _resolveShelfKeys(cachedKeys, feed, courses);
+  }
+  final Stopwatch sw = Stopwatch()..start();
+  final List<VideoHomeShelfItem> computed = _computeShelfItems(
+    category: category,
+    feed: feed,
+    courses: courses,
+    limit: limit,
+    allowCuratedFallback: allowCuratedFallback,
+  );
+  _shelfCache[cacheKey] = computed
+      .map((VideoHomeShelfItem item) => item.key)
+      .toList(growable: false);
+  if (FrameJankMeter.enabled) {
+    // ignore: avoid_print
+    print('[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
+        'feed=${feed.length} courses=${courses.length} out=${computed.length}');
+  }
+  return computed;
+}
+
+/// 结构签名：只反映「有哪些条目、标题是什么」，不含进度/时长等易变字段。
+int _shelfStructureSignature(
+  List<AcquireDailyFeedItemDto> feed,
+  List<LibraryCourseData> courses,
+) {
+  int hash = 17;
+  hash = hash * 31 + feed.length;
+  for (final AcquireDailyFeedItemDto item in feed) {
+    hash = (hash * 31 + item.id.hashCode + item.title.length) & 0x3fffffff;
+  }
+  hash = hash * 31 + courses.length;
+  for (final LibraryCourseData course in courses) {
+    hash = (hash * 31 + course.id.hashCode + course.title.length) & 0x3fffffff;
+  }
+  return hash;
+}
+
+/// 用缓存的 key 顺序，重新绑定到当前对象（进度、封面等取最新值）。
+List<VideoHomeShelfItem> _resolveShelfKeys(
+  List<String> keys,
+  List<AcquireDailyFeedItemDto> feed,
+  List<LibraryCourseData> courses,
+) {
+  final Map<String, AcquireDailyFeedItemDto> feedByKey =
+      <String, AcquireDailyFeedItemDto>{};
+  for (final AcquireDailyFeedItemDto item in feed) {
+    feedByKey['f:${item.watchUrl.isNotEmpty ? item.watchUrl : item.id}'] = item;
+  }
+  final Map<String, LibraryCourseData> courseById = <String, LibraryCourseData>{};
+  for (final LibraryCourseData course in courses) {
+    courseById[course.id] = course;
+  }
+  final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[];
+  for (final String key in keys) {
+    final AcquireDailyFeedItemDto? f = feedByKey[key];
+    if (f != null) {
+      out.add(VideoHomeShelfItem.feed(f));
+      continue;
+    }
+    final String courseId = key.substring(2);
+    final LibraryCourseData? c = courseById[courseId];
+    if (c != null) out.add(VideoHomeShelfItem.course(c));
+  }
+  return out;
+}
+
+int _shelfCacheSignature = 0;
+final Map<String, List<String>> _shelfCache = <String, List<String>>{};
+
+List<VideoHomeShelfItem> _computeShelfItems({
+  required VideoHomeCategory category,
+  required List<AcquireDailyFeedItemDto> feed,
+  required List<LibraryCourseData> courses,
+  required int limit,
+  required bool allowCuratedFallback,
 }) {
   // 英语学习：只放有集数的课程包，进行中的优先，其次按集数。
   if (category.kind == VideoColumnKind.course) {

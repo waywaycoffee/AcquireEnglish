@@ -1398,7 +1398,35 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     );
   }
 
+  Timer? _persistDebounce;
+  bool _persistDirty = false;
+
+  /// 播放中的进度更新每几秒一次，每次都整库序列化会在 UI isolate 上抖帧；
+  /// 这里把非 compact（进度类）写入合并成 4 秒一次，并在应用退到后台时立即落盘。
   Future<void> _persistImportedCourses({bool compact = true}) async {
+    if (!compact) {
+      _persistDirty = true;
+      _persistDebounce?.cancel();
+      _persistDebounce = Timer(const Duration(seconds: 4), () {
+        _persistDirty = false;
+        unawaited(_persistImportedCoursesNow(compact: false));
+      });
+      return;
+    }
+    _persistDebounce?.cancel();
+    _persistDirty = false;
+    await _persistImportedCoursesNow(compact: compact);
+  }
+
+  /// 立即落盘（生命周期暂停时调用）。
+  Future<void> flushPendingProgress() async {
+    if (!_persistDirty) return;
+    _persistDebounce?.cancel();
+    _persistDirty = false;
+    await _persistImportedCoursesNow(compact: false);
+  }
+
+  Future<void> _persistImportedCoursesNow({bool compact = true}) async {
     await _waitUntilCatalogHydrated();
     if (!Hive.isBoxOpen('prefs')) {
       return;
