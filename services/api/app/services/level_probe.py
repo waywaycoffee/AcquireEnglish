@@ -178,6 +178,17 @@ def _probe_system_prompt(
         indent=0,
     )
     goal = goal_code or "未设定"
+    playbook = ""
+    try:
+        from shared.aikua_playbook import module_policy_block
+    except ImportError:  # pragma: no cover
+        try:
+            from aikua_playbook import module_policy_block  # type: ignore
+        except ImportError:
+            module_policy_block = None  # type: ignore
+    if module_policy_block is not None:
+        playbook = module_policy_block("level_probe")
+    playbook_bit = f"\n{playbook}" if playbook else ""
     return (
         "你是爱快英语「六维水平探针」面试官。根据 rubric 出题、评判，更新 soft 观察分。"
         "仅用 JSON 回复（无 Markdown 围栏外文字）。"
@@ -186,6 +197,8 @@ def _probe_system_prompt(
         + f"\n本轮 turn_index={turn_index}，最多 {max_turns} 轮。"
         "优先覆盖 confidence 低或未覆盖的维度；口语维可给 speaking_shadow_sentence。"
         "监听/写作勿跳过。"
+        "每次只问一道题，不要提前展示答案；根据回答动态调整难度。"
+        f"{playbook_bit}"
         f"\n输出 JSON 必须符合 schema:\n{schema}"
     )
 

@@ -22,24 +22,41 @@ _slots = asyncio.Semaphore(2)
 _cache: OrderedDict[tuple[int, str], dict] = OrderedDict()
 _SCRIPT_VERSION = "today-story-v2"
 
-_PROMPT = (
-    "You write short English stories for Chinese learners of English. "
-    "Given target vocabulary, optional chunks, and optional sentences the learner "
-    "already met today, write ONE short story. "
-    "Requirements: "
-    "1) Natural, idiomatic American or British English — no Chinglish. "
-    "2) 5 to 8 sentences, total under 120 words. "
-    "3) Suitable for spoken shadowing (simple clauses, clear rhythm). "
-    "4) CEFR A2–B1 unless the words force higher. "
-    "5) Do not invent definitions; just use the words correctly. "
-    "6) Use each chunk as a whole phrase. Do not split a chunk or replace it. "
-    "7) Do not add content words beyond the target words, the chunks, the given "
-    "sentences, and ordinary function words (the, a, and, to, of, in, on). "
-    "8) Bold a target word or chunk with ** ** once when first used. "
-    'Return JSON only: {"title":"...","story":"full paragraph",'
-    '"sentences":["sent1","sent2",...]} where sentences split the story '
-    "for read-aloud practice (no speaker labels)."
-)
+def _story_system_prompt() -> str:
+    playbook = ""
+    try:
+        from shared.aikua_playbook import module_policy_block
+    except ImportError:  # pragma: no cover
+        try:
+            from aikua_playbook import module_policy_block  # type: ignore
+        except ImportError:
+            module_policy_block = None  # type: ignore
+    if module_policy_block is not None:
+        playbook = module_policy_block("story_from_words")
+    base = (
+        "You write short English stories for Chinese learners of English. "
+        "Given target vocabulary, optional chunks, and optional sentences the learner "
+        "already met today, write ONE short story. "
+        "Requirements: "
+        "1) Natural, idiomatic American or British English — no Chinglish. "
+        "2) 5 to 8 sentences, total under 120 words. "
+        "3) Suitable for spoken shadowing (simple clauses, clear rhythm). "
+        "4) CEFR A2–B1 unless the words force higher. "
+        "5) Do not invent definitions; just use the words correctly. "
+        "6) Use each chunk as a whole phrase. Do not split a chunk or replace it. "
+        "7) Do not add content words beyond the target words, the chunks, the given "
+        "sentences, and ordinary function words (the, a, and, to, of, in, on). "
+        "8) Bold a target word or chunk with ** ** once when first used. "
+        "9) Prefer common natural expressions; weave review words into context; "
+        "limit new content words per sentence. "
+        'Return JSON only: {"title":"...","story":"full paragraph",'
+        '"sentences":["sent1","sent2",...]} where sentences split the story '
+        "for read-aloud practice (no speaker labels)."
+    )
+    return f"{base}\n\n{playbook}" if playbook else base
+
+
+_PROMPT = _story_system_prompt()
 
 
 class StoryFromWordsBody(BaseModel):

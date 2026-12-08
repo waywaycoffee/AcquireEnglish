@@ -342,6 +342,24 @@ def compose_system_prompt(
     else:
         body = get_prompt(prompt_key, mode=mode_key)
     parts.append(body)
+    if prompt_key in {
+        'main_realtime',
+        'main_realtime_light',
+        'vad_interrupt',
+        'silence_timeout',
+        'error_recover',
+    }:
+        try:
+            from shared.aikua_playbook import module_policy_block
+        except ImportError:  # pragma: no cover
+            try:
+                from aikua_playbook import module_policy_block  # type: ignore
+            except ImportError:
+                module_policy_block = None  # type: ignore
+        if module_policy_block is not None:
+            playbook = module_policy_block('digital_human_oral')
+            if playbook:
+                parts.append(playbook)
     if include_tts_rule and mode_key == 'fullduplex' and prompt_key not in {
         'video_script',
         'video_script_light',

@@ -260,7 +260,20 @@ def compose_photo_coach_prompt(
         '英文句子必须可直接朗读，送 TTS 前会去掉表情标记；'
         '中文只做简短解释。'
     )
-    return f'{body}\n\n{tts}'
+    playbook = ''
+    try:
+        from shared.aikua_playbook import module_policy_block
+    except ImportError:  # pragma: no cover
+        try:
+            from aikua_playbook import module_policy_block  # type: ignore
+        except ImportError:
+            module_policy_block = None  # type: ignore
+    if module_policy_block is not None:
+        playbook = module_policy_block('photo_learning')
+    parts = [body, tts]
+    if playbook:
+        parts.append(playbook)
+    return '\n\n'.join(parts)
 
 
 def emotion_for(intent: str) -> str:

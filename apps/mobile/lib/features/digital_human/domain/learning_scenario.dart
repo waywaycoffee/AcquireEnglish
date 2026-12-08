@@ -46,7 +46,11 @@ class LearningScenario {
       title: '自由闲聊',
       goal: '用自然英语随便聊日常、兴趣或当下想法，外教像朋友一样接话并纠错',
       prompt:
-          'Let\'s just chat in English about anything — your day, hobbies, or whatever is on your mind.',
+          'Chat naturally in English about the learner\'s day, hobbies, or whatever is on their mind. '
+          'Speak 1–3 sentences at a time and ask one natural follow-up. Match their level and gently '
+          'add a few new expressions. Do not turn the chat into an exam or interrupt every sentence. '
+          'If they get stuck, give a keyword hint—not the full answer. About every 5 turns, give '
+          '2–3 focused improvements with more natural native alternatives.',
       difficulty: 'B1',
     ),
     LearningScenario(
@@ -56,7 +60,8 @@ class LearningScenario {
       prompt:
           'Ask me anything about English — a word, grammar point, usage, or how to say something. '
           'I am your anytime companion (not a formal lesson): answer briefly, give one short example, '
-          'correct lightly if needed, then wait for your next question.',
+          'correct only the most important issue with a reason and a more natural phrasing, '
+          'then wait for your next question. One question at a time; let the learner try first.',
       difficulty: 'B1',
     ),
     LearningScenario(
@@ -79,7 +84,10 @@ class LearningScenario {
       title: '在餐厅点餐',
       goal: '说明餐点和数量、饮品，再提出一个要求或问题',
       prompt:
-          'You are at a cafe. Order food and a drink, then ask one question.',
+          'Role-play a cafe. You are the server; the learner orders. Speak first with one natural '
+          'line, wait for their reply, and advance realistically (maybe a sold-out item). Do not dump '
+          'a full script. Afterward, note clear phrasing, unnatural errors, better alternatives, '
+          'and useful cafe phrases.',
       difficulty: 'A2',
     ),
     LearningScenario(
@@ -95,7 +103,9 @@ class LearningScenario {
       title: '办理酒店入住',
       goal: '说明已有预订、提供必要信息，再询问一项住宿信息',
       prompt:
-          'Check in at a hotel. Mention your reservation and ask one question about the stay.',
+          'Role-play hotel check-in. You are the receptionist; the learner is the guest. Start with '
+          'one line, wait, and keep the interaction real. End with clear points, key errors, '
+          'more natural lines, and 8–10 stay-related phrases worth remembering.',
       difficulty: 'B1',
     ),
     LearningScenario(
@@ -119,8 +129,9 @@ class LearningScenario {
       title: '考试口语考官',
       goal: '模拟考官提问：自我介绍、观点表达与追问，并给出简短纠错',
       prompt:
-          'You are an English exam examiner. Ask me warm-up and opinion questions, '
-          'correct mistakes briefly, and keep the interview going.',
+          'You are an English oral-exam examiner. Ask one question at a time (warm-up then opinion), '
+          'score strictly against exam criteria without inflating marks, briefly correct the most '
+          'score-hurting issue, give a stronger model answer with why it is better, then continue.',
       difficulty: 'B2',
     ),
     LearningScenario(
