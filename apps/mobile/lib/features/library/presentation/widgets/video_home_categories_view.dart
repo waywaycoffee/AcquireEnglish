@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
+import '../../data/authorized_cover_paths.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
 import '../../../import_course/presentation/bilibili_collection_reservation.dart';
@@ -11,6 +12,7 @@ import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
@@ -61,6 +63,96 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
   required List<LibraryCourseData> courses,
   int limit = 12,
   bool allowCuratedFallback = false,
+}) {
+  // 每行都要对整个 feed + 片库做一次关键词打分；而进度更新会让
+  // libraryCatalog 的列表对象整体换新（进度每几秒变一次），按对象身份缓存
+  // 等于每几秒全量重算一次。这里改用「结构签名」：只有条目集合/标题变化才
+  // 失效，进度变化直接复用上一次的入选顺序。
+  final int signature = _shelfStructureSignature(feed, courses);
+  if (signature != _shelfCacheSignature) {
+    _shelfCacheSignature = signature;
+    _shelfCache.clear();
+  }
+  final String cacheKey =
+      '${category.id}|$limit|${allowCuratedFallback ? 1 : 0}|${category.kind.name}';
+  final List<String>? cachedKeys = _shelfCache[cacheKey];
+  if (cachedKeys != null) {
+    return _resolveShelfKeys(cachedKeys, feed, courses);
+  }
+  final Stopwatch sw = Stopwatch()..start();
+  final List<VideoHomeShelfItem> computed = _computeShelfItems(
+    category: category,
+    feed: feed,
+    courses: courses,
+    limit: limit,
+    allowCuratedFallback: allowCuratedFallback,
+  );
+  _shelfCache[cacheKey] = computed
+      .map((VideoHomeShelfItem item) => item.key)
+      .toList(growable: false);
+  if (FrameJankMeter.enabled) {
+    // ignore: avoid_print
+    print('[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
+        'feed=${feed.length} courses=${courses.length} out=${computed.length}');
+  }
+  return computed;
+}
+
+/// 结构签名：只反映「有哪些条目、标题是什么」，不含进度/时长等易变字段。
+int _shelfStructureSignature(
+  List<AcquireDailyFeedItemDto> feed,
+  List<LibraryCourseData> courses,
+) {
+  int hash = 17;
+  hash = hash * 31 + feed.length;
+  for (final AcquireDailyFeedItemDto item in feed) {
+    hash = (hash * 31 + item.id.hashCode + item.title.length) & 0x3fffffff;
+  }
+  hash = hash * 31 + courses.length;
+  for (final LibraryCourseData course in courses) {
+    hash = (hash * 31 + course.id.hashCode + course.title.length) & 0x3fffffff;
+  }
+  return hash;
+}
+
+/// 用缓存的 key 顺序，重新绑定到当前对象（进度、封面等取最新值）。
+List<VideoHomeShelfItem> _resolveShelfKeys(
+  List<String> keys,
+  List<AcquireDailyFeedItemDto> feed,
+  List<LibraryCourseData> courses,
+) {
+  final Map<String, AcquireDailyFeedItemDto> feedByKey =
+      <String, AcquireDailyFeedItemDto>{};
+  for (final AcquireDailyFeedItemDto item in feed) {
+    feedByKey['f:${item.watchUrl.isNotEmpty ? item.watchUrl : item.id}'] = item;
+  }
+  final Map<String, LibraryCourseData> courseById = <String, LibraryCourseData>{};
+  for (final LibraryCourseData course in courses) {
+    courseById[course.id] = course;
+  }
+  final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[];
+  for (final String key in keys) {
+    final AcquireDailyFeedItemDto? f = feedByKey[key];
+    if (f != null) {
+      out.add(VideoHomeShelfItem.feed(f));
+      continue;
+    }
+    final String courseId = key.substring(2);
+    final LibraryCourseData? c = courseById[courseId];
+    if (c != null) out.add(VideoHomeShelfItem.course(c));
+  }
+  return out;
+}
+
+int _shelfCacheSignature = 0;
+final Map<String, List<String>> _shelfCache = <String, List<String>>{};
+
+List<VideoHomeShelfItem> _computeShelfItems({
+  required VideoHomeCategory category,
+  required List<AcquireDailyFeedItemDto> feed,
+  required List<LibraryCourseData> courses,
+  required int limit,
+  required bool allowCuratedFallback,
 }) {
   // 英语学习：只放有集数的课程包，进行中的优先，其次按集数。
   if (category.kind == VideoColumnKind.course) {
@@ -209,6 +301,15 @@ String videoFeedSubtitleBadge(AcquireDailyFeedItemDto item) {
   return '仅英';
 }
 
+/// 授权频道（authorized-<channel>-<youtubeId>）的封面：缓存里可能还是
+/// i.ytimg.com，大陆不可达；按 id 还原抽帧接口地址。
+String _effectiveFeedCover(AcquireDailyFeedItemDto item) {
+  final String normalized = _normalizeFeedCoverUrl(item.coverUrl);
+  return _normalizeFeedCoverUrl(
+    authorizedFeedCover(id: item.id, coverUrl: normalized),
+  );
+}
+
 String _normalizeFeedCoverUrl(String? raw) {
   final String trimmed = (raw ?? '').trim();
   if (trimmed.startsWith('//')) {
@@ -287,163 +388,181 @@ class VideoHomeCategoriesView extends ConsumerWidget {
       }
     }
     final bool isExamSeason = _isExamSeason(DateTime.now());
+    // Keep enough decoded posters in memory while flinging the home list.
+    final ImageCache images = PaintingBinding.instance.imageCache;
+    if (images.maximumSize < 250) {
+      images.maximumSize = 250;
+    }
+    if (images.maximumSizeBytes < 120 << 20) {
+      images.maximumSizeBytes = 120 << 20;
+    }
+
+    // Header (chrome + title + tools [+ empty]) then one row per rail.
+    // Eager ListView(children: …) used to mount every horizontal poster at
+    // once and stampede frame-cover through a single API worker.
+    const int headerCount = 1;
+    final int itemCount = headerCount + rails.length;
 
     return SafeArea(
       bottom: false,
-      child: ListView(
+      child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-        children: <Widget>[
-          ShellTopChrome(
-            searchHint: '搜索视频',
-            filesLabeled: true,
-            onSearchTap: onSearch,
-            onFilesTap: onOpenFiles,
-          ),
-          Text(
-            '视频',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w900,
-              color: AppDesignTokens.textPrimary,
-              height: 1.05,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '今日更新 · 课程 · 追更 · 兴趣 · 推荐',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              height: 1.3,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 12),
-          _VideoToolsRow(
-            onDrama: () => onOpenChannel?.call('drama'),
-            onDubbing: () => onOpenChannel?.call('dubbing'),
-            onEarGrind: () => onOpenChannel?.call('ear'),
-            onFiles: onOpenFiles,
-          ),
-          if (feed.isEmpty) ...<Widget>[
-            const SizedBox(height: 18),
-            _EmptyFeedCard(
-              onOpenPrefs: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const LearningPreferencesScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-          for (final VideoHomeCategory cat in rails) ...<Widget>[
-            if (cat.id == firstInterestId)
-              Padding(
-                padding: const EdgeInsets.only(top: 24, bottom: 2),
-                child: Row(
-                  children: <Widget>[
-                    Text(
-                      '你的兴趣频道',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      '已按所选排序 · 可随时调整',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppDesignTokens.textSecondary,
-                      ),
-                    ),
-                  ],
+        cacheExtent: 720,
+        itemCount: itemCount,
+        itemBuilder: (BuildContext context, int index) {
+          if (index == 0) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                ShellTopChrome(
+                  searchHint: '搜索视频',
+                  filesLabeled: true,
+                  onSearchTap: onSearch,
+                  onFilesTap: onOpenFiles,
                 ),
-              ),
-            Builder(
-              builder: (BuildContext context) {
-                final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
-                  category: cat,
-                  feed: feed,
-                  courses: courses,
-                  limit: 10,
-                  allowCuratedFallback: true,
-                );
-                // Keep interest rails visible even when the feed is thin —
-                // users expect their chosen topics on the home.
-                if (items.isEmpty &&
-                    cat.kind != VideoColumnKind.curated &&
-                    cat.kind != VideoColumnKind.interest) {
-                  return const SizedBox.shrink();
-                }
-                final bool isCourseRail =
-                    cat.kind == VideoColumnKind.course;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    const SizedBox(height: 22),
-                    _SectionHeader(
-                      title: cat.title,
-                      subtitle: cat.subtitle,
-                      actionLabel: isCourseRail ? '全部课程' : '更多',
-                      onAction: () => onMore(cat),
-                    ),
-                    if (isCourseRail) ...<Widget>[
-                      const SizedBox(height: 6),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: _MiniChip(
-                          label: isExamSeason
-                              ? '考季 · 考试专项（四六级 / 雅思 / 托福）'
-                              : '考试专项 · 四六级 / 雅思 / 托福',
-                          emphasized: isExamSeason,
-                          onTap: () {
-                            final VideoHomeCategory? exam =
-                                videoCategoryById('exam');
-                            if (exam != null) onMore(exam);
-                          },
+                Text(
+                  '视频',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                    color: AppDesignTokens.textPrimary,
+                    height: 1.05,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '今日更新 · 课程 · 追更 · 兴趣 · 推荐',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                    color: AppDesignTokens.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _VideoToolsRow(
+                  onDrama: () => onOpenChannel?.call('drama'),
+                  onDubbing: () => onOpenChannel?.call('dubbing'),
+                  onEarGrind: () => onOpenChannel?.call('ear'),
+                  onFiles: onOpenFiles,
+                ),
+                if (feed.isEmpty) ...<Widget>[
+                  const SizedBox(height: 18),
+                  _EmptyFeedCard(
+                    onOpenPrefs: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LearningPreferencesScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ],
+            );
+          }
+
+          final VideoHomeCategory cat = rails[index - headerCount];
+          final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
+            category: cat,
+            feed: feed,
+            courses: courses,
+            limit: 10,
+            allowCuratedFallback: true,
+          );
+          // Keep interest rails visible even when the feed is thin —
+          // users expect their chosen topics on the home.
+          if (items.isEmpty &&
+              cat.kind != VideoColumnKind.curated &&
+              cat.kind != VideoColumnKind.interest) {
+            return const SizedBox.shrink();
+          }
+          final bool isCourseRail = cat.kind == VideoColumnKind.course;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (cat.id == firstInterestId)
+                Padding(
+                  padding: const EdgeInsets.only(top: 24, bottom: 2),
+                  child: Row(
+                    children: <Widget>[
+                      Text(
+                        '你的兴趣频道',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '已按所选排序 · 可随时调整',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppDesignTokens.textSecondary,
                         ),
                       ),
                     ],
-                    const SizedBox(height: 10),
-                    if (items.isEmpty)
-                      Text(
-                        '这一栏暂时没有内容，点「更多」打开完整列表。',
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12,
-                        ),
-                      )
-                    else
-                      SizedBox(
-                        height: 148,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: items.length,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(width: 12),
-                          itemBuilder: (BuildContext context, int index) {
-                            final VideoHomeShelfItem item = items[index];
-                            if (item.feed != null) {
-                              return _PosterCard.feed(item.feed!);
-                            }
-                            return _PosterCard.course(
-                              item.course!,
-                              onOpen: () => onOpenCourse(item.course!),
-                            );
-                          },
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ],
-        ],
+                  ),
+                ),
+              const SizedBox(height: 22),
+              _SectionHeader(
+                title: cat.title,
+                subtitle: cat.subtitle,
+                actionLabel: isCourseRail ? '全部课程' : '更多',
+                onAction: () => onMore(cat),
+              ),
+              if (isCourseRail) ...<Widget>[
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: _MiniChip(
+                    label: isExamSeason
+                        ? '考季 · 考试专项（四六级 / 雅思 / 托福）'
+                        : '考试专项 · 四六级 / 雅思 / 托福',
+                    emphasized: isExamSeason,
+                    onTap: () {
+                      final VideoHomeCategory? exam = videoCategoryById('exam');
+                      if (exam != null) onMore(exam);
+                    },
+                  ),
+                ),
+              ],
+              const SizedBox(height: 10),
+              if (items.isEmpty)
+                Text(
+                  '这一栏暂时没有内容，点「更多」打开完整列表。',
+                  style: TextStyle(
+                    color: AppDesignTokens.textSecondary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
+                )
+              else
+                SizedBox(
+                  height: 148,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    cacheExtent: 480,
+                    addAutomaticKeepAlives: false,
+                    itemCount: items.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    itemBuilder: (BuildContext context, int posterIndex) {
+                      final VideoHomeShelfItem item = items[posterIndex];
+                      if (item.feed != null) {
+                        return _PosterCard.feed(item.feed!);
+                      }
+                      return _PosterCard.course(
+                        item.course!,
+                        onOpen: () => onOpenCourse(item.course!),
+                      );
+                    },
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -672,7 +791,7 @@ class _PosterCard extends ConsumerWidget {
             fit: StackFit.expand,
             children: <Widget>[
               if (f != null)
-                _FeedPosterCover(url: _normalizeFeedCoverUrl(f.coverUrl))
+                _FeedPosterCover(url: _effectiveFeedCover(f))
               else
                 EnsuringCoursePoster(
                   course: c!,
@@ -781,6 +900,8 @@ class _FeedPosterCover extends StatelessWidget {
     return CoverImage(
       path: url,
       fit: BoxFit.cover,
+      // Poster tile is ~110–140 logical px tall; decode near that size.
+      cacheExtent: 160,
       errorBuilder: (_, __, ___) => ColoredBox(
         color: AppDesignTokens.softGray,
         child: Icon(

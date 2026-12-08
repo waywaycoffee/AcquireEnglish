@@ -26,16 +26,9 @@ class CoverImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final String normalized = _normalizeRemote(path);
     final bool remote = _isRemote(normalized);
-    final bool bilibili = remote && _isBilibili(normalized);
-    final ImageProvider<Object>? provider = remote
-        ? NetworkImage(
-            normalized,
-            // Only attach Bilibili Referer for bilibili CDNs — ECS drama
-            // covers (/media/misc/drama-covers) reject foreign Referer.
-            headers: _remoteHeadersFor(normalized),
-          )
-        : coverImageProviderForPath(normalized);
-    if (provider == null) {
+    final ImageProvider<Object>? localProvider =
+        remote ? null : coverImageProviderForPath(normalized);
+    if (!remote && localProvider == null) {
       return _buildFallback(
         context,
         StateError('Unsupported or empty local cover path: $path'),
@@ -55,9 +48,10 @@ class CoverImage extends StatelessWidget {
         // Bucket sizes to reuse cached thumbnails while resizing the window.
         // Bound the longest edge and preserve the source aspect ratio.
         final int decodeSize = ((pixelSize / 64).ceil() * 64).clamp(64, 2048);
-        // Bilibili CDN + ResizeImage has dropped Referer on some Android
-        // stacks — use Image.network so headers + cacheWidth both apply.
-        if (remote && bilibili) {
+        // Prefer Image.network for all remotes: cacheWidth-only keeps aspect,
+        // and avoids ResizeImage(NetworkImage) which re-decodes on rebuilds
+        // and was a major source of video-home jank when many posters paint.
+        if (remote) {
           return Image.network(
             normalized,
             headers: _remoteHeadersFor(normalized),
@@ -66,12 +60,11 @@ class CoverImage extends StatelessWidget {
             gaplessPlayback: true,
             filterQuality: FilterQuality.low,
             cacheWidth: decodeSize,
-            cacheHeight: decodeSize,
           );
         }
         return Image(
           image: ResizeImage(
-            provider,
+            localProvider!,
             width: decodeSize,
             height: decodeSize,
             policy: ResizeImagePolicy.fit,

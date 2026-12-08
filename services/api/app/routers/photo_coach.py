@@ -37,6 +37,7 @@ class PhotoCoachItemOut(BaseModel):
     item_id: str = ""
     match: str = ""
     media: str = ""
+    start: float = 0.0
 
 
 class PhotoCoachOut(BaseModel):

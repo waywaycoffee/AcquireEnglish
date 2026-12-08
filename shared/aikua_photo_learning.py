@@ -21,7 +21,7 @@ _PACK_PATH = (
     / 'aikua_photo_learning_prompts.json'
 )
 
-SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka')
+SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka', 'other')
 
 LEGAL_EMOTIONS = frozenset(
     {'平静', '微笑', '思考', '点头', '抬手示意', '轻思考', '认真倾听'}
@@ -52,6 +52,11 @@ _FALLBACK_SOURCES: dict[str, dict[str, Any]] = {
         'key': 'volka',
         'label': 'Volka（极简启蒙）',
         'style': '极简重复启蒙：3 到 6 个词超短句，固定句式，适合低龄跟读。',
+    },
+    'other': {
+        'key': 'other',
+        'label': '基础生活词（自制例句）',
+        'style': '自制基础例句：无对应原剧视频，短句、生活场景，便于当场跟读联想。',
     },
 }
 

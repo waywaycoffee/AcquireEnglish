@@ -152,7 +152,7 @@ def test_corpus_stats():
     stats = corpus.stats()
     assert stats['rows'] >= 7000
     assert stats['by_source']['atlas'] >= 7000
-    assert set(stats['by_source']) == {'bbc', 'bob', 'volka', 'atlas'}
+    assert set(stats['by_source']) == {'bbc', 'bob', 'volka', 'other', 'atlas'}
     assert sum(stats['by_source'].values()) == stats['rows']
 
 

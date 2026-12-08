@@ -247,6 +247,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.detached) {
       unawaited(earGrind.onAppLifecycle(AppLifecycleHint.background));
+      // 合并写入的播放进度在退后台时必须立刻落盘，避免被杀进程丢进度。
+      unawaited(
+        ref.read(libraryCatalogProvider.notifier).flushPendingProgress(),
+      );
     } else if (state == AppLifecycleState.resumed) {
       unawaited(earGrind.onAppLifecycle(AppLifecycleHint.foreground));
       // Keep non-fullscreen routes portrait after returning from background.

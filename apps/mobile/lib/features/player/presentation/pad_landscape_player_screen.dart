@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:media_kit/media_kit.dart';
+
+import '../../../constants/endpoints.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 import '../../../router/app_router.dart';
@@ -1367,9 +1369,10 @@ class PadLandscapePlayerScreenState
           : (isNetdiskStream ? '正在连接网盘视频…' : null);
     });
 
-    // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
-    final bool wantsLargeBuffer =
-        isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Large demuxer cache for progressive HTTP / OSS — local 2h MKV must stay small.
+    final bool wantsLargeBuffer = isBilibili ||
+        isNetdiskPlayUrl(_videoAsset) ||
+        looksLikeApiContentMediaPath(_videoAsset);
     // Kill any still-disposing previous study player before opening another.
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;
@@ -1428,12 +1431,12 @@ class PadLandscapePlayerScreenState
           ),
           play: false,
         );
-      }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 8));
+      }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 20));
       if (!mounted || !identical(_videoPlayer, player)) return;
       await waitForPlayerReady(
         player,
         timeout: Duration(
-          seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 8),
+          seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 20),
         ),
         requireVideoSize: isNetdiskStream && !playingLocalFile,
       );
@@ -1516,7 +1519,16 @@ class PadLandscapePlayerScreenState
     String source, {
     void Function(double? progress, String message)? onProgress,
   }) async {
-    final String trimmed = source.trim();
+    final String raw = source.trim();
+    // Feed may hand back a server-relative media path; players need absolute.
+    final String trimmed = (raw.startsWith('/api/') || raw.startsWith('/media/'))
+        ? '${Endpoints.normalizeBaseUrl(Endpoints.baseUrl).replaceAll(RegExp(r'/$'), '')}$raw'
+        : raw;
+    // OSS / API media must stream (createPlayerMediaUri absolutizes). Treating
+    // `/api/content/media/oss-redirect?…` as a local File throws and never plays.
+    if (looksLikeApiContentMediaPath(trimmed)) {
+      return (uri: trimmed, headers: null);
+    }
     final bool looksLocal =
         trimmed.isNotEmpty &&
         !trimmed.startsWith('http://') &&
@@ -1552,11 +1564,15 @@ class PadLandscapePlayerScreenState
         candidate = fallback;
       }
     }
+    if (looksLikeApiContentMediaPath(candidate)) {
+      return (uri: candidate, headers: null);
+    }
     final bool candidateLocal =
         candidate.isNotEmpty &&
         !candidate.startsWith('http://') &&
         !candidate.startsWith('https://') &&
-        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate);
+        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate) &&
+        !looksLikeApiContentMediaPath(candidate);
     if (isNetdiskPlayUrl(candidate)) {
       final PlayerCourseLookupResult lookup = resolvePlayerCourseForEpisode(
         courses: ref.read(libraryCatalogProvider),

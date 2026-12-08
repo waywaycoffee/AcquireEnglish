@@ -24,6 +24,8 @@ SEED_FILES: dict[str, str] = {
     'synonyms': 'synonyms.seed.jsonl',
     'transforms': 'transforms.seed.jsonl',
     'grammar_points': 'grammar_points.seed.jsonl',
+    'grammar_links': 'grammar_links.seed.jsonl',
+    'phrases': 'phrases.seed.jsonl',
     'exam_questions': 'exam_questions.seed.jsonl',
     'text_sources': 'text_sources.seed.jsonl',
 }
@@ -156,6 +158,19 @@ def validate_row(name: str, row: dict[str, Any], index: int = 0) -> list[str]:
             _require(row, field, issues)
         _check_cefr(row.get('cefr'), issues, 'cefr')
 
+    elif name == 'grammar_links':
+        _require(row, 'pattern', issues)
+        _require(row, 'point_id', issues)
+        if str(row.get('point_id') or '') not in valid_point_ids():
+            issues.append('point_id:unknown')
+
+    elif name == 'phrases':
+        _require(row, 'base_word', issues)
+        _require(row, 'phrase', issues)
+        if str(row.get('pos')) not in POS_TAGS:
+            issues.append('bad_pos')
+        _check_cefr(row.get('cefr'), issues, 'cefr')
+
     elif name == 'text_sources':
         for field in ('source_key', 'title'):
             _require(row, field, issues)
@@ -255,6 +270,58 @@ def grammar_points() -> list[dict[str, Any]]:
 
 def valid_point_ids() -> set[str]:
     return {str(row.get('point_id')) for row in load_seed('grammar_points')}
+
+
+def grammar_for_patterns(patterns: Iterable[str]) -> list[dict[str, Any]]:
+    """按命中句的句型挂接语法点；同一 point_id 去重，返回旁挂卡片字段。"""
+    wanted = {str(p or '').strip() for p in patterns if str(p or '').strip()}
+    if not wanted:
+        return []
+    points = {str(r.get('point_id')): r for r in load_seed('grammar_points')}
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for link in load_seed('grammar_links'):
+        if str(link.get('pattern') or '') not in wanted:
+            continue
+        pid = str(link.get('point_id') or '')
+        if pid in seen or pid not in points:
+            continue
+        seen.add(pid)
+        point = points[pid]
+        out.append({
+            'point_id': pid,
+            'name': point.get('name'),
+            'category': point.get('category'),
+            'cefr': point.get('cefr'),
+            'exams': point.get('exams') or [],
+            'description': point.get('description'),
+            'note': link.get('note') or '',
+        })
+    return out
+
+
+def phrases_for(
+    word: str,
+    scene: str | None = None,
+    limit: int = 4,
+) -> list[dict[str, Any]]:
+    """按锚点词取固定搭配 / 语块；场景命中标签者排前，不命中也保留。"""
+    key = normalize_object(word)
+    if not key:
+        return []
+    out: list[dict[str, Any]] = []
+    for row in load_seed('phrases'):
+        if normalize_object(row.get('base_word', '')) != key:
+            continue
+        tags = row.get('scene_tags') or []
+        scene_score = 1 if scene and scene in tags else 0
+        item = dict(row)
+        item['scene_score'] = scene_score
+        out.append(item)
+    out.sort(key=lambda r: (-r['scene_score'], r.get('cefr') or 'C1'))
+    for item in out:
+        item.pop('scene_score', None)
+    return out[:max(0, limit)]
 
 
 def synonyms_for(word: str, pos: str | None = None) -> list[dict[str, Any]]:

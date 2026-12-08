@@ -23,6 +23,7 @@ import 'features/subtitle_completion/subtitle_overlay_entry.dart';
 import 'features/sync/presentation/daily_feed_background.dart';
 import 'flavors/app_flavor.dart';
 import 'hive/hive.dart';
+import 'features/shared/presentation/perf/frame_jank_meter.dart';
 import 'my_app.dart';
 
 /// Try using const constructors as much as possible!
@@ -84,6 +85,8 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
       ),
     ),
   );
+
+  FrameJankMeter.start();
 
   /// Add this line to get the error stack trace in release mode
   FlutterError.demangleStackTrace = (StackTrace stack) {

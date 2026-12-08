@@ -12,6 +12,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/7fUk5bVvjCk.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/7fUk5bVvjCk/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=7fUk5bVvjCk",
       "tags": [
@@ -39,6 +40,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/TS7RqMBKic8.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/TS7RqMBKic8/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=TS7RqMBKic8",
       "tags": [
@@ -66,6 +68,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/LijxpZx9sko.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/LijxpZx9sko.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/LijxpZx9sko.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/LijxpZx9sko/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=LijxpZx9sko",
       "tags": [
@@ -108,7 +111,8 @@
         "work"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 902
+      "duration_sec": 902,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/Tie9Rpqkooc.zh.srt"
     },
     {
       "id": "authorized-bob-gutKBwuG2bw",
@@ -120,6 +124,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/gutKBwuG2bw.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/gutKBwuG2bw/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=gutKBwuG2bw",
       "tags": [
@@ -147,6 +152,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/ZGcBNibwSrY.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/ZGcBNibwSrY/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=ZGcBNibwSrY",
       "tags": [
@@ -189,7 +195,8 @@
         "weather"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 546
+      "duration_sec": 546,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/WHzCk_R89Lc.zh.srt"
     },
     {
       "id": "authorized-bob-T8AL1Oj-Agc",
@@ -216,7 +223,8 @@
         "vlog"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 839
+      "duration_sec": 839,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/T8AL1Oj-Agc.zh.srt"
     },
     {
       "id": "authorized-bob-A0cphlxU3Bo",
@@ -243,7 +251,8 @@
         "pronounce"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 561
+      "duration_sec": 561,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/A0cphlxU3Bo.zh.srt"
     },
     {
       "id": "authorized-bob-brusTwS0wUY",
@@ -270,7 +279,8 @@
         "family"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 669
+      "duration_sec": 669,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/brusTwS0wUY.zh.srt"
     },
     {
       "id": "authorized-bob-ecF1y2bI2T4",
@@ -297,7 +307,8 @@
         "daily"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 465
+      "duration_sec": 465,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/ecF1y2bI2T4.zh.srt"
     },
     {
       "id": "authorized-bob-t78zZyF3Pq4",
@@ -324,7 +335,8 @@
         "daily"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 678
+      "duration_sec": 678,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/t78zZyF3Pq4.zh.srt"
     },
     {
       "id": "authorized-bob-91kCarRIu70",
@@ -351,7 +363,8 @@
         "money"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 593
+      "duration_sec": 593,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/91kCarRIu70.zh.srt"
     },
     {
       "id": "authorized-bob-WHYMGNbPv2U",
@@ -378,7 +391,8 @@
         "home"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 612
+      "duration_sec": 612,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/WHYMGNbPv2U.zh.srt"
     },
     {
       "id": "authorized-bob-MYX7RVOf3Yc",
@@ -405,7 +419,8 @@
         "travel"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 764
+      "duration_sec": 764,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/MYX7RVOf3Yc.zh.srt"
     },
     {
       "id": "authorized-bob-EebIaiwNh9k",
@@ -432,7 +447,8 @@
         "grocery_food"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 683
+      "duration_sec": 683,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/EebIaiwNh9k.zh.srt"
     },
     {
       "id": "authorized-bob-NG-de6quWkE",
@@ -459,7 +475,8 @@
         "grocery_food"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 319
+      "duration_sec": 319,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/NG-de6quWkE.zh.srt"
     },
     {
       "id": "authorized-bob-93gOOsREkLQ",
@@ -471,6 +488,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/93gOOsREkLQ.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/93gOOsREkLQ/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=93gOOsREkLQ",
       "tags": [
@@ -498,6 +516,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/EVu1pi2LE50.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/EVu1pi2LE50/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=EVu1pi2LE50",
       "tags": [
@@ -540,7 +559,8 @@
         "tech"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 1360
+      "duration_sec": 1360,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/Qsyr7YTss4s.zh.srt"
     },
     {
       "id": "authorized-bob-L1hN5VdAT2w",
@@ -552,6 +572,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/L1hN5VdAT2w.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/L1hN5VdAT2w/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=L1hN5VdAT2w",
       "tags": [
@@ -579,6 +600,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/Tn0iwIqmsQc.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/Tn0iwIqmsQc/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=Tn0iwIqmsQc",
       "tags": [
@@ -606,6 +628,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/-IL7nMICkbE.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/-IL7nMICkbE/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=-IL7nMICkbE",
       "tags": [
@@ -648,7 +671,8 @@
         "home"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 1244
+      "duration_sec": 1244,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/njYWKGzuEr4.zh.srt"
     },
     {
       "id": "authorized-bob-wXw0HvG077M",
@@ -675,7 +699,8 @@
         "health"
       ],
       "description": "Authorized Learn English with Bob the Canadian · EN CC · OSS hosted · curated reco",
-      "duration_sec": 1286
+      "duration_sec": 1286,
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/wXw0HvG077M.zh.srt"
     },
     {
       "id": "authorized-bob-0fSCTS6gftw",
@@ -687,6 +712,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/0fSCTS6gftw.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/0fSCTS6gftw/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=0fSCTS6gftw",
       "tags": [
@@ -714,6 +740,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/NkRrQSN1kj4.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/NkRrQSN1kj4/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=NkRrQSN1kj4",
       "tags": [
@@ -741,6 +768,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/K1s2lv4cpw0.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/K1s2lv4cpw0/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=K1s2lv4cpw0",
       "tags": [
@@ -768,6 +796,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/RQAWAS-c7xw.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/RQAWAS-c7xw/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=RQAWAS-c7xw",
       "tags": [
@@ -795,6 +824,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/bob/wwAfHE4DUiI.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/wwAfHE4DUiI/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=wwAfHE4DUiI",
       "tags": [
@@ -822,6 +852,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/lxoMNDsktlY.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/lxoMNDsktlY/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=lxoMNDsktlY",
       "tags": [
@@ -862,7 +893,8 @@
         "daily"
       ],
       "description": "Authorized Volka English · EN CC · OSS hosted · curated reco",
-      "duration_sec": 1512
+      "duration_sec": 1512,
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/SFzVkofz5sk.zh.srt"
     },
     {
       "id": "authorized-volka-XrKJaFygiYs",
@@ -874,6 +906,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/XrKJaFygiYs.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/XrKJaFygiYs/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=XrKJaFygiYs",
       "tags": [
@@ -900,6 +933,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/0mvcPhHRzU4.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/0mvcPhHRzU4/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=0mvcPhHRzU4",
       "tags": [
@@ -926,6 +960,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/52PPAI1BNS0.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/52PPAI1BNS0/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=52PPAI1BNS0",
       "tags": [
@@ -952,6 +987,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/zZyYCNKI--8.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/zZyYCNKI--8/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=zZyYCNKI--8",
       "tags": [
@@ -978,6 +1014,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/ErP_AKE3riY.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/ErP_AKE3riY/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=ErP_AKE3riY",
       "tags": [
@@ -1004,6 +1041,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/RAlM77xHvgs.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/RAlM77xHvgs/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=RAlM77xHvgs",
       "tags": [
@@ -1030,6 +1068,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/xLiBdvd_Vzc.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/xLiBdvd_Vzc/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=xLiBdvd_Vzc",
       "tags": [
@@ -1056,6 +1095,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/3F1oQQhtqJ8.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/3F1oQQhtqJ8/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=3F1oQQhtqJ8",
       "tags": [
@@ -1082,6 +1122,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/XK6c8s2ATpM.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/XK6c8s2ATpM/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=XK6c8s2ATpM",
       "tags": [
@@ -1108,6 +1149,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/Sx4OG2S5A4Y.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/Sx4OG2S5A4Y/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=Sx4OG2S5A4Y",
       "tags": [
@@ -1134,6 +1176,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/r_boen7zCMg.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/r_boen7zCMg.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/r_boen7zCMg.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/r_boen7zCMg/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=r_boen7zCMg",
       "tags": [
@@ -1160,6 +1203,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/mgfBmnD04Q8.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/mgfBmnD04Q8/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=mgfBmnD04Q8",
       "tags": [
@@ -1186,6 +1230,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/6I4VAwCwp9Y.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/6I4VAwCwp9Y/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=6I4VAwCwp9Y",
       "tags": [
@@ -1212,6 +1257,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/H5qcIEH1iVs.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/H5qcIEH1iVs/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=H5qcIEH1iVs",
       "tags": [
@@ -1238,6 +1284,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/d87Q17LTUis.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/d87Q17LTUis.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/d87Q17LTUis.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/d87Q17LTUis/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=d87Q17LTUis",
       "tags": [
@@ -1264,6 +1311,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/LTVk3yUb5Mg.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/LTVk3yUb5Mg/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=LTVk3yUb5Mg",
       "tags": [
@@ -1290,6 +1338,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/3ZFzbhjvmwA.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/3ZFzbhjvmwA/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=3ZFzbhjvmwA",
       "tags": [
@@ -1316,6 +1365,7 @@
       "license_status": "cleared",
       "video_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.mp4",
       "subtitle_en_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.en.srt",
+      "subtitle_zh_rel": "misc/word_clips/samples/volka/VvsdY-Ipbjs.zh.srt",
       "cover_url": "https://i.ytimg.com/vi/VvsdY-Ipbjs/hqdefault.jpg",
       "youtube_watch_url": "https://www.youtube.com/watch?v=VvsdY-Ipbjs",
       "tags": [

@@ -221,6 +221,8 @@ class SceneWordRecognizer {
             anchorX: cloud[i].anchorX,
             anchorY: cloud[i].anchorY,
             skipNetworkLookup: cloud[i].chinese.trim().isNotEmpty,
+            corpus: cloud[i].corpus,
+            scene: cloud[i].scene,
           ),
       ],
     );
@@ -469,6 +471,8 @@ class SceneWordRecognizer {
     double? anchorY,
     bool skipNetworkLookup = false,
     bool offlineOnly = false,
+    Map<String, dynamic> corpus = const <String, dynamic>{},
+    String scene = '',
   }) async {
     String phonetic = '';
     String chinese = chineseHint.trim().isNotEmpty
@@ -514,6 +518,8 @@ class SceneWordRecognizer {
       anchorX: ax.clamp(0.12, 0.88),
       anchorY: ay.clamp(0.18, 0.78),
       source: source,
+      scene: scene,
+      corpus: corpus,
     );
   }
 

@@ -174,6 +174,27 @@ def get_bytes(relative: str) -> bytes:
     return result.read()
 
 
+def open_object_stream(
+    relative: str,
+    *,
+    byte_start: int | None = None,
+    byte_end: int | None = None,
+):
+    """Open a readable OSS object stream, optionally limited to a byte range.
+
+    ``byte_end`` is inclusive (HTTP Range / oss2 convention).
+    """
+    if not oss_configured():
+        raise RuntimeError("OSS is not configured")
+    key = object_key_for_relative(relative)
+    if byte_start is None and byte_end is None:
+        return _bucket().get_object(key)
+    start = int(byte_start or 0)
+    if byte_end is None:
+        return _bucket().get_object(key, byte_range=(start, None))
+    return _bucket().get_object(key, byte_range=(start, int(byte_end)))
+
+
 def put_file(relative: str, local_path: Path, *, content_type: str | None = None) -> str:
     if not oss_configured():
         raise RuntimeError("OSS is not configured")

@@ -102,8 +102,10 @@ StudyPlaybackTuning studyPlaybackTuning(StudyPlaybackPlatform platform) {
   return switch (platform) {
     StudyPlaybackPlatform.android => const StudyPlaybackTuning(
       localBufferBytes: 24 * mb,
-      networkBufferBytes: 48 * mb,
-      networkReadaheadSeconds: 5,
+      // HTTPS OSS playback on mobile networks: a deeper demuxer window keeps
+      // short stalls (cell handover, Wi-Fi roam) from reaching the surface.
+      networkBufferBytes: 64 * mb,
+      networkReadaheadSeconds: 8,
       backBufferSeconds: 2,
       hardwareAcceleration: true,
     ),
@@ -150,6 +152,11 @@ Future<void> applyStudyPlaybackTuning(
       ('cache', 'yes'),
       ('demuxer-readahead-secs', '${tuning.networkReadaheadSeconds}'),
       ('cache-secs', '${tuning.networkReadaheadSeconds}'),
+      // OSS playback is plain HTTPS: survive a dropped range request instead
+      // of freezing the video, and do not give up on a slow first byte.
+      ('http-reconnect', 'yes'),
+      ('network-timeout', '45'),
+      ('cache-pause-wait', '1'),
     ],
   ];
   for (final (String name, String value) in properties) {

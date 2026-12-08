@@ -825,6 +825,20 @@ class AcquireCourseDto {
   final List<AcquireLessonDto> lessons;
 }
 
+/// Feeds may hand back server-relative media paths (`/api/content/media/...`).
+/// The player treats a leading `/` as a device file, so absolutize here.
+String? _absoluteMediaUrl(String? raw) {
+  final String value = (raw ?? '').trim();
+  if (value.isEmpty) return null;
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return value;
+  }
+  if (!value.startsWith('/')) return value;
+  final String base = Endpoints.normalizeBaseUrl(Endpoints.baseUrl)
+      .replaceAll(RegExp(r'/$'), '');
+  return '$base$value';
+}
+
 /// Interest-based Bilibili recommendation (not a library course pack).
 class AcquireDailyFeedItemDto {
   const AcquireDailyFeedItemDto({
@@ -840,6 +854,8 @@ class AcquireDailyFeedItemDto {
     this.tags = const <String>[],
     this.source = 'bilibili',
     this.reason = 'interest',
+    this.subtitleEnUrl,
+    this.subtitleZhUrl,
   });
 
   factory AcquireDailyFeedItemDto.fromJson(Map<String, dynamic> json) =>
@@ -849,15 +865,23 @@ class AcquireDailyFeedItemDto {
         title: json['title'] as String? ?? '',
         author: json['author'] as String? ?? '',
         authorId: json['authorId'] as String?,
-        coverUrl: (json['coverUrl'] ?? json['cover_url']) as String?,
+        coverUrl: _absoluteMediaUrl(
+          (json['coverUrl'] ?? json['cover_url']) as String?,
+        ),
         durationSec: (json['durationSec'] as num?)?.toDouble(),
-        watchUrl: json['watchUrl'] as String? ?? '',
+        watchUrl: _absoluteMediaUrl(json['watchUrl'] as String?) ?? '',
         description: json['description'] as String?,
         tags: (json['tags'] as List<dynamic>? ?? const <dynamic>[])
             .map((dynamic e) => e.toString())
             .toList(growable: false),
         source: json['source'] as String? ?? 'bilibili',
         reason: json['reason'] as String? ?? 'interest',
+        subtitleEnUrl: _absoluteMediaUrl(
+          (json['subtitleEnUrl'] ?? json['subtitle_en_url']) as String?,
+        ),
+        subtitleZhUrl: _absoluteMediaUrl(
+          (json['subtitleZhUrl'] ?? json['subtitle_zh_url']) as String?,
+        ),
       );
 
   final String id;
@@ -872,10 +896,32 @@ class AcquireDailyFeedItemDto {
   final List<String> tags;
   final String source;
 
+  /// Server-provided English / Chinese softsub URLs (absolute or relative).
+  final String? subtitleEnUrl;
+  final String? subtitleZhUrl;
+
   /// `interest` | `followed`
   final String reason;
 
   bool get isFollowed => reason == 'followed' || tags.contains('followed');
+
+  AcquireDailyFeedItemDto copyWith({String? coverUrl, String? id}) =>
+      AcquireDailyFeedItemDto(
+        id: id ?? this.id,
+        bvid: bvid,
+        title: title,
+        watchUrl: watchUrl,
+        author: author,
+        authorId: authorId,
+        coverUrl: coverUrl ?? this.coverUrl,
+        durationSec: durationSec,
+        description: description,
+        tags: tags,
+        source: source,
+        reason: reason,
+        subtitleEnUrl: subtitleEnUrl,
+        subtitleZhUrl: subtitleZhUrl,
+      );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
@@ -890,6 +936,8 @@ class AcquireDailyFeedItemDto {
     'tags': tags,
     'source': source,
     'reason': reason,
+    'subtitleEnUrl': subtitleEnUrl,
+    'subtitleZhUrl': subtitleZhUrl,
   };
 }
 

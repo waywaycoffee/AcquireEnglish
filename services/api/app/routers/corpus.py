@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Query
+from pydantic import BaseModel, Field
+
+from app.services import corpus_retrieval
 
 
 def _shared_dir() -> Path:
@@ -99,3 +102,33 @@ def corpus_lesson(
 def corpus_grammar_points(limit: Annotated[int, Query(ge=1, le=500)] = 200) -> dict:
     rows = grammar_points()
     return {'ok': True, 'items': rows[:limit], 'total': len(rows)}
+
+
+class SourceRefIn(BaseModel):
+    kind: str = ''
+    pointer: str = ''
+
+
+class RetrieveIn(BaseModel):
+    material_type: str = 'reading'
+    material_id: str = ''
+    excerpt: str = ''
+    passage: str = ''
+    bind_object: str = ''
+    scene: str = ''
+    atoms: list[str] = Field(default_factory=list)
+    level: str = ''
+    exam: str = ''
+    source_ref: SourceRefIn = Field(default_factory=SourceRefIn)
+
+
+@router.post("/retrieve")
+def corpus_retrieve(body: RetrieveIn) -> dict:
+    """统一检索出口：各模块填 FocusContext，返回同一结构的语料内容包。
+
+    命中 seed 语料时 ``matched=True``；未命中 ``matched=False``，
+    由调用方决定是否走 LLM 兜底（兜底须限词表、记日志）。
+    """
+    context = body.model_dump()
+    context['source_ref'] = body.source_ref.model_dump()
+    return corpus_retrieval.retrieve(context)

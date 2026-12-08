@@ -1,3 +1,4 @@
+import 'reading_lexile.dart';
 import 'reading_title_zh.dart';
 
 enum ReadingSourceType { import, builtin, video, catalog }
@@ -85,6 +86,13 @@ class ReadingDoc {
 
   /// `The Wonderful Wizard of Oz（绿野仙踪）`
   String get displayTitle => readingDisplayTitle(title, titleZh: titleZh);
+
+  /// 蓝思：有等级走 CEFR 对照区间，否则按正文近似估算。
+  String get lexileLabel {
+    final String byLevel = readingLexileFromLevel(level);
+    if (byLevel.isNotEmpty) return byLevel;
+    return readingLexileEstimateForText(plainText);
+  }
 
   /// Fill missing Chinese titles for already-saved library docs.
   ReadingDoc withEnrichedTitle() {

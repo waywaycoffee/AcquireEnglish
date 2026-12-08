@@ -61,6 +61,7 @@ import 'reading_chapter_illustrations_provider.dart';
 import '../domain/reading_chapter_anchors.dart';
 import '../domain/reading_chapter_illustrations.dart';
 import 'reading_chunk_provider.dart';
+import 'reading_companion_screen.dart';
 import 'reading_digital_human_ball.dart';
 import 'reading_library_provider.dart';
 import 'reading_page_quiz.dart';
@@ -361,6 +362,20 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           '?slice=${slice.sliceIndex + 1}',
         );
     }
+  }
+
+  Future<void> _openCompanion(ReadingDoc doc) async {
+    await _stopContinuous();
+    if (!mounted) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ReadingCompanionScreen(
+          materialId: doc.id,
+          chunkText: doc.plainText,
+          level: doc.level,
+        ),
+      ),
+    );
   }
 
   Widget _buildSliceEndCta() {
@@ -666,6 +681,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                   : Icons.play_arrow_rounded,
                             ),
                             label: Text(_continuousPlaying ? '停止朗读' : '朗读'),
+                          ),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: foreground,
+                            ),
+                            onPressed: () => unawaited(_openCompanion(doc)),
+                            icon: const Icon(Icons.record_voice_over_rounded),
+                            label: const Text('AI 伴读'),
                           ),
                         ],
                       ),

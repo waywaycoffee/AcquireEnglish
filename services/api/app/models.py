@@ -2131,3 +2131,132 @@ class UserFlashcardQuota(Base):
     pass_expires: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+
+
+class ReadingCompanionSession(Base):
+    """受控伴读会话：会话级状态（方案 §3.2 S0–S4）。
+
+    块级问答闭环挂在阅读 / 口语环节内部；本会话记录当前块、块级状态与
+    通过 / 需巩固计数。自由话题对练仍走 tutor_sessions，不在此表。
+    """
+
+    __tablename__ = "reading_companion_sessions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "material_type", "material_id", name="uq_companion_material"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    material_type: Mapped[str] = mapped_column(String(24), default="reading", index=True)
+    material_id: Mapped[str] = mapped_column(String(120), default="", index=True)
+    # 当前块引用：块号 / 句序 id，由上游阅读结构给出
+    current_chunk: Mapped[str] = mapped_column(String(80), default="")
+    # pending | active | passed | reteach | skipped
+    block_state: Mapped[str] = mapped_column(String(16), default="pending")
+    passed_count: Mapped[int] = mapped_column(Integer, default=0)
+    reteach_count: Mapped[int] = mapped_column(Integer, default=0)
+    total_turns: Mapped[int] = mapped_column(Integer, default=0)
+    upstream_session_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    meta_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class ReadingCompanionTurn(Base):
+    """伴读轮次：一问一答的双维判定与跟读记录（方案 §3.3 T1–T6）。"""
+
+    __tablename__ = "reading_companion_turns"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    turn_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    session_id: Mapped[str] = mapped_column(String(64), index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    chunk_ref: Mapped[str] = mapped_column(String(80), default="")
+    turn_no: Mapped[int] = mapped_column(Integer, default=1)
+    prompt_text: Mapped[str] = mapped_column(Text, default="")
+    spoken_text: Mapped[str] = mapped_column(Text, default="")
+    # correct | partial | wrong
+    meaning_status: Mapped[str] = mapped_column(String(16), default="")
+    # ok | minor_error | heavy_error
+    form_status: Mapped[str] = mapped_column(String(16), default="")
+    error_tags: Mapped[list] = mapped_column(JSON, default=list)
+    model_sentence: Mapped[str] = mapped_column(Text, default="")
+    hint_used: Mapped[list] = mapped_column(JSON, default=list)
+    readback_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    readback_attempts: Mapped[int] = mapped_column(Integer, default=0)
+    # praise | model_readback | hint_retry | reteach | skipped
+    outcome: Mapped[str] = mapped_column(String(16), default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+
+class SeasonPointsEvent(Base):
+    """赛季积分流水（幂等）。学习与游戏行为分池记账，唯一键防重复上报。"""
+
+    __tablename__ = "season_points_events"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "day_key", "kind", "ref_id", name="uq_season_point_event"
+        ),
+        Index("ix_season_points_scope", "season_id", "week_no", "user_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    # 赛季标识：S{iso_year}-C{cycle:02d}，4 周一个赛季
+    season_id: Mapped[str] = mapped_column(String(24), index=True)
+    week_no: Mapped[int] = mapped_column(Integer, default=1)
+    # 客户端 UTC+8 的日期，服务端归一后写入
+    day_key: Mapped[str] = mapped_column(String(10), index=True)
+    # 学习池 learn / 游戏池 game
+    pool: Mapped[str] = mapped_column(String(8), default="learn", index=True)
+    kind: Mapped[str] = mapped_column(String(32), index=True)
+    ref_id: Mapped[str] = mapped_column(String(64), default="")
+    points: Mapped[int] = mapped_column(Integer, default=0)
+    event_time: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+
+class SeasonStanding(Base):
+    """名次物化表：每 (赛季, 周) 一个用户一行，周 0 表示赛季累计。"""
+
+    __tablename__ = "season_standings"
+    __table_args__ = (
+        UniqueConstraint(
+            "season_id", "week_no", "user_id", name="uq_season_standing"
+        ),
+        Index("ix_season_standing_board", "season_id", "week_no", "total"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    season_id: Mapped[str] = mapped_column(String(24), index=True)
+    week_no: Mapped[int] = mapped_column(Integer, default=0)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    learn_points: Mapped[int] = mapped_column(Integer, default=0)
+    game_points: Mapped[int] = mapped_column(Integer, default=0)
+    # 总榜分：learn + min(game, 300)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    suspect: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

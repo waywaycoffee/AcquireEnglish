@@ -236,6 +236,11 @@ class DailyFeedItemOut(BaseModel):
     tags: list[str] = []
     source: str = "bilibili"
     reason: str = "interest"  # interest | followed | english_browse | youtube_browse
+    # Explicit softsub URLs (absolute or server-relative). Feed clients used to
+    # guess them from the mp4 path; self-hosted songs keep subs under
+    # `subtitles/<ns>/<vid>/en.srt`, so hand them over instead of guessing.
+    subtitleEnUrl: str | None = None
+    subtitleZhUrl: str | None = None
 
 
 class YoutubeBrowseContributeIn(BaseModel):

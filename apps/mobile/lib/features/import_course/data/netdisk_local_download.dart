@@ -860,9 +860,32 @@ bool prefersNetdiskLandscapePlayback(LibraryCourseData? course) {
   return false;
 }
 
+/// Relative or absolute API/OSS media that must stream (not open as File).
+bool looksLikeApiContentMediaPath(String? raw) {
+  final String value = (raw ?? '').trim();
+  if (value.isEmpty) {
+    return false;
+  }
+  if (value.startsWith('/api/content/media/') || value.startsWith('/media/')) {
+    return true;
+  }
+  final String lower = value.toLowerCase();
+  if (lower.contains('/api/content/media/')) {
+    return true;
+  }
+  return lower.contains('/media/course/') ||
+      lower.contains('/media/foundation/') ||
+      lower.contains('/media/oral/') ||
+      lower.contains('/media/reading/') ||
+      lower.contains('/media/misc/');
+}
+
 bool isRemoteStreamVideoAsset(String? path) {
   final String value = path?.trim() ?? '';
-  return value.startsWith('http://') || value.startsWith('https://');
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return true;
+  }
+  return looksLikeApiContentMediaPath(value);
 }
 
 bool isNetdiskDownloadInFlight(String courseId) =>

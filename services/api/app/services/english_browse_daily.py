@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from urllib.parse import quote
 import json
 import logging
 from datetime import date
@@ -56,8 +57,20 @@ def _stable_rank(bvid: str, day: str) -> str:
     return hashlib.sha256(f"{day}:shared:{bvid}".encode("utf-8")).hexdigest()
 
 
+_MIN_SUBTITLED_BROWSE = 18
+
+
+def _sub_path(rel: str) -> str | None:
+    if not rel:
+        return None
+    return f"/api/content/media/oss-redirect?rel={quote(rel, safe='')}"
+
+
 def _hit_to_dict(hit: Any) -> dict[str, Any]:
+    from app.services.classified_video_catalog import bilibili_subtitle_rels
+
     tags = [hit.matched_tag] if hit.matched_tag else []
+    en_rel, zh_rel = bilibili_subtitle_rels(str(getattr(hit, "bvid", "") or ""))
     return {
         "id": f"bili-{hit.bvid}",
         "bvid": hit.bvid,
@@ -71,6 +84,8 @@ def _hit_to_dict(hit: Any) -> dict[str, Any]:
         "tags": tags,
         "source": "bilibili",
         "reason": "english_browse",
+        "subtitleEnUrl": _sub_path(en_rel),
+        "subtitleZhUrl": _sub_path(zh_rel),
     }
 
 
@@ -140,7 +155,21 @@ async def _build_daily_list(level: str, *, cookie: str | None) -> list[dict[str,
                 tags.append(UNVERIFIED_TAG)
             item = {**item, "tags": tags}
             pending.append(item)
-    return (english + pending)[:ENGLISH_BROWSE_MAX]
+    # 有双字幕的优先（能直接跟读），缺字幕的排后面；带字幕足够多时
+    # 干脆只保留带字幕的（实时搜索里没入库的片子 OSS 上没有字幕）。
+    def _sub_rank(item: dict[str, Any]) -> int:
+        return 0 if (item.get("subtitleEnUrl") and item.get("subtitleZhUrl")) else 1
+
+    english.sort(key=_sub_rank)
+    pending.sort(key=_sub_rank)
+    merged = english + pending
+    with_subs = [
+        it for it in merged
+        if it.get("subtitleEnUrl") and it.get("subtitleZhUrl")
+    ]
+    if len(with_subs) >= _MIN_SUBTITLED_BROWSE:
+        merged = with_subs
+    return merged[:ENGLISH_BROWSE_MAX]
 
 
 async def get_shared_daily_browse(
