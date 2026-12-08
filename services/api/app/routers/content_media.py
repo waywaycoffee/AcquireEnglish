@@ -12,8 +12,8 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import RedirectResponse, Response
+from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile, status
+from fastapi.responses import RedirectResponse, Response, StreamingResponse
 
 from app.services import content_media as cm
 from app.services import drama_covers as drama_covers_svc
@@ -129,11 +129,11 @@ def _redirect_to_oss(rel: str) -> RedirectResponse:
 
 
 def _head_oss_metadata(rel: str) -> Response:
-    """Answer media_kit/libmpv HEAD probes without following a GET-signed URL.
+    """Answer media_kit/libmpv HEAD probes on the API URL.
 
     Aliyun V4 signatures are method-scoped: a GET-signed Location returns 403
-    on HEAD, so players that probe first never start. Return size/type here
-    and keep the GET handler as a 302 to the signed object URL.
+    on HEAD. Video/audio GET is proxied (see ``_stream_oss_media``) so the
+    player never needs to HEAD the signed OSS URL.
     """
     safe = _safe_oss_relative(rel)
     if not oss_storage.oss_configured():
@@ -153,6 +153,94 @@ def _head_oss_metadata(rel: str) -> Response:
     )
 
 
+
+_STREAM_SUFFIXES = (
+    ".mp4",
+    ".m4a",
+    ".mp3",
+    ".aac",
+    ".wav",
+    ".webm",
+    ".mov",
+    ".m3u8",
+    ".ts",
+)
+
+
+def _parse_byte_range(range_header: str | None, length: int) -> tuple[int, int] | None:
+    """Return inclusive (start, end) or None for a full-entity response."""
+    if not range_header or length <= 0:
+        return None
+    value = range_header.strip()
+    if not value.lower().startswith("bytes="):
+        return None
+    spec = value.split("=", 1)[1].strip()
+    if "," in spec:
+        # Multipart ranges are uncommon for media players; serve whole entity.
+        return None
+    start_s, _, end_s = spec.partition("-")
+    try:
+        if start_s == "":
+            # suffix bytes: bytes=-500
+            suffix = int(end_s)
+            if suffix <= 0:
+                return None
+            start = max(0, length - suffix)
+            end = length - 1
+        else:
+            start = int(start_s)
+            end = int(end_s) if end_s else (length - 1)
+    except ValueError:
+        return None
+    if start < 0 or start >= length or end < start:
+        return None
+    end = min(end, length - 1)
+    return start, end
+
+
+def _stream_oss_media(rel: str, request: Request) -> Response:
+    """Proxy OSS bytes with Range so media_kit never HEADs a GET-signed URL.
+
+    Doubao root cause: GET oss-redirect → 302 → signed OSS URL; media_kit then
+    HEADs that Location and Aliyun returns 403 (signature is method-scoped).
+    Keep HEAD metadata on this path and stream GET/Range from ECS→OSS.
+    """
+    safe = _safe_oss_relative(rel)
+    if not oss_storage.oss_configured():
+        raise HTTPException(status_code=503, detail="OSS not configured")
+    length = _cached_length(safe)
+    if length is None:
+        raise HTTPException(status_code=404, detail="object not found")
+    length = int(length)
+    ctype = mimetypes.guess_type(safe)[0] or "application/octet-stream"
+    byte_range = _parse_byte_range(request.headers.get("range"), length)
+    if byte_range is None:
+        stream = oss_storage.open_object_stream(safe)
+        return StreamingResponse(
+            stream,
+            status_code=200,
+            media_type=ctype,
+            headers={
+                "Content-Length": str(length),
+                "Accept-Ranges": "bytes",
+                "Cache-Control": "private, max-age=60",
+            },
+        )
+    start, end = byte_range
+    stream = oss_storage.open_object_stream(safe, byte_start=start, byte_end=end)
+    return StreamingResponse(
+        stream,
+        status_code=206,
+        media_type=ctype,
+        headers={
+            "Content-Length": str(end - start + 1),
+            "Content-Range": f"bytes {start}-{end}/{length}",
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "private, max-age=60",
+        },
+    )
+
+
 @router.get("/drama-covers")
 async def drama_covers_status() -> dict:
     """List curated US-drama posters cached under misc/drama-covers on ECS."""
@@ -161,9 +249,17 @@ async def drama_covers_status() -> dict:
 
 @router.get("/oss-redirect")
 async def oss_media_redirect(
+    request: Request,
     rel: str = _OSS_REDIRECT_REL_QUERY,
-) -> RedirectResponse:
-    """302 to a fresh public/signed OSS URL (private bucket safe for players)."""
+) -> Response:
+    """Stream video/audio (Range) or 302 light assets to a signed OSS URL.
+
+    Video/audio must not 302: media_kit follows Location then HEADs the
+    GET-signed URL → 403. Images/subtitles stay on cheap 302.
+    """
+    safe = _safe_oss_relative(rel)
+    if safe.lower().endswith(_STREAM_SUFFIXES):
+        return _stream_oss_media(safe, request)
     return _redirect_to_oss(rel)
 
 
@@ -176,8 +272,11 @@ async def oss_media_redirect_head(
 
 
 @router.get("/oss/{rel:path}")
-async def oss_media_redirect_by_path(rel: str) -> RedirectResponse:
+async def oss_media_redirect_by_path(request: Request, rel: str) -> Response:
     """Path form of oss-redirect; nginx falls back here for missing /media/…"""
+    safe = _safe_oss_relative(rel)
+    if safe.lower().endswith(_STREAM_SUFFIXES):
+        return _stream_oss_media(safe, request)
     return _redirect_to_oss(rel)
 
 
