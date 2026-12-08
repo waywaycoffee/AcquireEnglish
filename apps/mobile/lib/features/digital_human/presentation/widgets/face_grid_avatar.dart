@@ -27,7 +27,7 @@ class FaceGridAvatar extends StatefulWidget {
     this.expressionOverride,
     this.fallbackAsset,
     this.fit = BoxFit.cover,
-    this.filterQuality = FilterQuality.medium,
+    this.filterQuality = FilterQuality.low,
     this.motionEnabled = true,
     this.motionScale = 1,
     this.blinkEnabled = true,
@@ -158,10 +158,6 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       vsync: this,
       duration: const Duration(milliseconds: 420),
     );
-    if (widget.motionEnabled) {
-      _breathe.repeat(reverse: true);
-      _sway.repeat();
-    }
     WidgetsBinding.instance.addObserver(this);
     _loadManifest();
     _scheduleNextBlink();
@@ -171,6 +167,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // TickerMode / inheriteds are only safe after dependencies attach.
+    _syncMicroMotion();
     _precacheFrames();
   }
 
@@ -189,14 +187,10 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       });
       _loadManifest();
     }
-    if (oldWidget.motionEnabled != widget.motionEnabled) {
-      if (widget.motionEnabled) {
-        _breathe.repeat(reverse: true);
-        _sway.repeat();
-      } else {
-        _breathe.stop();
-        _sway.stop();
-      }
+    if (oldWidget.motionEnabled != widget.motionEnabled ||
+        oldWidget.motion != widget.motion ||
+        oldWidget.motionScale != widget.motionScale) {
+      _syncMicroMotion();
     }
     if (oldWidget.blinkEnabled != widget.blinkEnabled) {
       _cancelBlinkTimers();
@@ -210,6 +204,11 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       _applyMotionState(
         force: oldWidget.expressionOverride != widget.expressionOverride,
       );
+      if (oldWidget.char == widget.char &&
+          (oldWidget.motion != widget.motion ||
+              oldWidget.expressionOverride != widget.expressionOverride)) {
+        _precacheHotFrames();
+      }
     }
   }
 
@@ -217,10 +216,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // 退到后台就别空转定时器与动画；回前台重新排一次。
     if (state == AppLifecycleState.resumed) {
-      if (widget.motionEnabled) {
-        _breathe.repeat(reverse: true);
-        _sway.repeat();
-      }
+      _syncMicroMotion();
       _scheduleNextBlink();
       _scheduleNod();
     } else {
@@ -229,6 +225,47 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       _breathe.stop();
       _sway.stop();
       _nod.stop();
+    }
+  }
+
+  /// Idle faces stay still — breathe/sway only while speaking / listening /
+  /// thinking / reacting. Forever `.repeat()` was rebuilding ~60fps even when
+  /// the coach was just sitting on a tab.
+  bool get _wantMicroMotion {
+    if (!widget.motionEnabled || widget.motionScale <= 0.01) {
+      return false;
+    }
+    if (!TickerMode.of(context)) {
+      return false;
+    }
+    switch (widget.motion) {
+      case CoachMotion.idle:
+        return false;
+      case CoachMotion.speaking:
+      case CoachMotion.listening:
+      case CoachMotion.thinking:
+      case CoachMotion.encouraging:
+      case CoachMotion.celebrating:
+        return true;
+    }
+  }
+
+  void _syncMicroMotion() {
+    if (!mounted) {
+      return;
+    }
+    if (_wantMicroMotion) {
+      if (!_breathe.isAnimating) {
+        _breathe.repeat(reverse: true);
+      }
+      if (!_sway.isAnimating) {
+        _sway.repeat();
+      }
+    } else {
+      _breathe.stop();
+      _sway.stop();
+      _breathe.value = 0;
+      _sway.value = 0;
     }
   }
 
@@ -259,28 +296,54 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     _applyMotionState(force: true);
   }
 
-  /// 高分辨率帧首解要 10–30ms，第一次出现会白闪一帧；进舞台时先备好当前角色。
+  /// 高分辨率帧首解要 10–30ms，第一次出现会白闪一帧。
+  /// 只预热当前表情 ± 口型 + 眨眼，避免一进舞台就解码 24+ 张整脸。
   void _precacheFrames() {
     if (_precached || _manifest == null) {
       return;
     }
     _precached = true;
-    final FaceGridManifest manifest = _manifest!;
-    for (final FaceExpression expr in FaceExpression.values) {
-      for (int level = 0; level <= expr.maxMouthLevel; level++) {
-        _precache(faceGridAssetPath(
-          char: widget.char,
-          expression: expr,
-          mouthLevel: level,
-        ));
-        final String? mid = manifest.midFrame(expr, level);
-        if (mid != null) {
-          _precache(mid);
-        }
+    _precacheHotFrames();
+  }
+
+  void _precacheHotFrames() {
+    if (_manifest == null) {
+      return;
+    }
+    final FaceExpression expr =
+        widget.expressionOverride ?? faceExpressionFor(widget.motion);
+    for (int level = 0; level <= expr.maxMouthLevel; level++) {
+      _precache(faceGridAssetPath(
+        char: widget.char,
+        expression: expr,
+        mouthLevel: level,
+      ));
+      final String? mid = _manifest!.midFrame(expr, level);
+      if (mid != null) {
+        _precache(mid);
       }
-      if (manifest.hasBlink(expr)) {
-        _precache(faceBlinkAssetPath(char: widget.char, expression: expr));
+    }
+    if (_manifest!.hasBlink(expr)) {
+      _precache(faceBlinkAssetPath(char: widget.char, expression: expr));
+    }
+    // Neutral + demo are the most common switches during teaching talk.
+    for (final FaceExpression extra in <FaceExpression>[
+      FaceExpression.neutral,
+      FaceExpression.demo,
+    ]) {
+      if (extra == expr) {
+        continue;
       }
+      _precache(faceGridAssetPath(
+        char: widget.char,
+        expression: extra,
+        mouthLevel: 0,
+      ));
+      _precache(faceGridAssetPath(
+        char: widget.char,
+        expression: extra,
+        mouthLevel: extra.maxMouthLevel,
+      ));
     }
   }
 
@@ -598,42 +661,47 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       ],
     );
 
-    if (!widget.motionEnabled) {
-      return tinted;
+    if (!widget.motionEnabled || !_wantMicroMotion) {
+      return RepaintBoundary(child: tinted);
     }
 
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        // 位移类幅度按显示宽度换算：76px 头像上 5px 点头等于 6.6% 的位移，
-        // 看上去是整张脸在晃。以 280px 为基准等比缩放，小尺寸自然收敛。
-        final double span = constraints.maxWidth.isFinite
-            ? constraints.maxWidth
-            : 280.0;
-        final double px = (span / 280.0).clamp(0.25, 1.6);
-        return AnimatedBuilder(
-      animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
-      builder: (BuildContext context, Widget? child) {
-        final double ms = widget.motionScale.clamp(0.0, 1.2);
-        final double breath = Curves.easeInOut.transform(_breathe.value);
-        final double sway = sin(_sway.value * 2 * pi);
-        // 点头：0→1 的一次正弦包络，前倾 3.2°，落回原位。
-        final double nodEnvelope = sin(_nod.value * pi);
-        return Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, 0.0015)
-            // 幅度按 motionScale 缩放：系统"移除动画"时用 0.35，保留"活着"的手感。
-            ..translate(sway * 3.2 * ms * px, nodEnvelope * 5.0 * ms * px)
-            ..rotateZ(sway * 0.019 * ms)
-            ..rotateX(nodEnvelope * 0.055 * ms)
-            // 基线略放大，摆动时四周不露底（底色与帧内底色一致，露了也同色）。
-            ..scale(1 + (0.018 + 0.012 * breath) * ms),
-          child: child,
-        );
-      },
-      child: tinted,
-    );
-      },
+    return RepaintBoundary(
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          // 位移类幅度按显示宽度换算：76px 头像上 5px 点头等于 6.6% 的位移，
+          // 看上去是整张脸在晃。以 280px 为基准等比缩放，小尺寸自然收敛。
+          final double span = constraints.maxWidth.isFinite
+              ? constraints.maxWidth
+              : 280.0;
+          final double px = (span / 280.0).clamp(0.25, 1.6);
+          return AnimatedBuilder(
+            animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
+            builder: (BuildContext context, Widget? child) {
+              final double ms = widget.motionScale.clamp(0.0, 1.2);
+              final double breath = Curves.easeInOut.transform(_breathe.value);
+              final double sway = sin(_sway.value * 2 * pi);
+              // 点头：0→1 的一次正弦包络，前倾 3.2°，落回原位。
+              final double nodEnvelope = sin(_nod.value * pi);
+              return Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.0015)
+                  // 幅度按 motionScale 缩放：系统"移除动画"时用 0.35，保留"活着"的手感。
+                  ..translate(
+                    sway * 3.2 * ms * px,
+                    nodEnvelope * 5.0 * ms * px,
+                  )
+                  ..rotateZ(sway * 0.019 * ms)
+                  ..rotateX(nodEnvelope * 0.055 * ms)
+                  // 基线略放大，摆动时四周不露底（底色与帧内底色一致，露了也同色）。
+                  ..scale(1 + (0.018 + 0.012 * breath) * ms),
+                child: child,
+              );
+            },
+            child: tinted,
+          );
+        },
+      ),
     );
   }
 
@@ -665,6 +733,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       fit: widget.fit,
       gaplessPlayback: true,
       filterQuality: widget.filterQuality,
+      cacheWidth: 480,
       errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
           const ColoredBox(color: Color(0xFF2A2038)),
     );

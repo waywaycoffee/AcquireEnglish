@@ -691,8 +691,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _coachMouth = CoachViseme.open;
       _speechFaceHint = hint;
     });
-    // 80ms 一拍：音节内部的短闭口（约 100ms）至少要跨过一拍才看得见。
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
+    // 120ms 一拍：够读出口型，又少拖整页 coach setState。
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 120), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
         return;
       }

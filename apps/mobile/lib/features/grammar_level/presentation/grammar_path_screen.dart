@@ -467,7 +467,20 @@ class _PathCanvasState extends State<_PathCanvas>
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Only pulse the current node while this route is actively ticking.
+    if (TickerMode.of(context)) {
+      if (!_pulse.isAnimating) {
+        _pulse.repeat(reverse: true);
+      }
+    } else {
+      _pulse.stop();
+    }
+  }
 
   @override
   void dispose() {
@@ -498,6 +511,15 @@ class _PathCanvasState extends State<_PathCanvas>
         ),
     ];
 
+    final Widget pathPaint = CustomPaint(
+      painter: _PathPainter(
+        centers: centers,
+        stops: widget.stops,
+        lit: GrammarTheme.lime,
+        dim: const Color(0xFF3A4150),
+      ),
+    );
+
     return AnimatedBuilder(
       animation: _pulse,
       builder: (BuildContext context, Widget? _) {
@@ -505,16 +527,7 @@ class _PathCanvasState extends State<_PathCanvas>
         return Stack(
           clipBehavior: Clip.none,
           children: <Widget>[
-            Positioned.fill(
-              child: CustomPaint(
-                painter: _PathPainter(
-                  centers: centers,
-                  stops: widget.stops,
-                  lit: GrammarTheme.lime,
-                  dim: const Color(0xFF3A4150),
-                ),
-              ),
-            ),
+            Positioned.fill(child: pathPaint),
             for (int i = 0; i < widget.stops.length; i++)
               Positioned(
                 left: centers[i].dx - (i == widget.currentIndex ? 74 : 41),
