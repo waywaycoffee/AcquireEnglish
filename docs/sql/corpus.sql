@@ -128,3 +128,50 @@ CREATE TABLE IF NOT EXISTS sentence_transform_template (
   KEY idx_base_pattern (base_pattern),
   KEY idx_target_cefr (target_cefr)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='句型升级模板';
+
+-- 视频素材登记：BBC / Bob in Canadian / Volka / B 站等视频本体、字幕、封面在此挂资源编号。
+-- 语料条目只存 resource_id + start 时间点，不重复存视频文件路径。
+CREATE TABLE IF NOT EXISTS ik_media_video_source (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(255) NOT NULL COMMENT '剧集 / 集标题，如 BBC Life · S01E01',
+  episode VARCHAR(64) NULL COMMENT '集号，可空',
+  channel ENUM('bbc','bob','volka','bilibili','other') NOT NULL DEFAULT 'other' COMMENT '来源渠道',
+  duration_sec INT NULL COMMENT '片长（秒）',
+  file_path VARCHAR(512) NULL COMMENT '视频文件路径 / OSS key',
+  subtitle_path VARCHAR(512) NULL COMMENT '字幕文件路径（SRT/VTT/JSON）',
+  thumbnail_path VARCHAR(512) NULL COMMENT '封面图路径',
+  scene_tags JSON NULL COMMENT '["outdoor","animal","home"]，粗生活场景分类',
+  license_note VARCHAR(512) NULL COMMENT '授权 / 改写说明',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_channel (channel),
+  KEY idx_scene (scene_tags)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='视频素材资源登记';
+
+-- 拍照 / 视频例句落地行：与 shared/data/photo_learning_corpus.seed.jsonl 字段对齐。
+-- resource_id 关联 ik_media_video_source；未登记来源不进推荐池（对齐版权口径）。
+CREATE TABLE IF NOT EXISTS ik_photo_corpus_item (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  item_tag VARCHAR(128) NOT NULL COMMENT '锚点具体名词，归一后小写',
+  aliases JSON NULL COMMENT '别名 / 复数 / 昵称，["cats","kitten"]',
+  source_channel ENUM('bbc','bob','volka','other') NOT NULL DEFAULT 'other',
+  level VARCHAR(8) NOT NULL DEFAULT 'a2' COMMENT 'a1/a2/b1/b2',
+  topic VARCHAR(64) NULL COMMENT '话题：nature/home/school/play/street...',
+  scene_tags JSON NULL COMMENT '标签：outdoor/animal/plant/food...',
+  en TEXT NOT NULL COMMENT '原剧 / 例句英文',
+  zh TEXT NULL COMMENT '简短中文释义',
+  ask VARCHAR(255) NULL COMMENT '引导问句',
+  resource_id BIGINT UNSIGNED NULL COMMENT '关联 ik_media_video_source.id',
+  start_sec DOUBLE NULL DEFAULT 0 COMMENT '在原片的回跳时间点（秒）',
+  media_label VARCHAR(255) NULL COMMENT '文本出处，资源编号落地前的临时展示字段',
+  quality_status ENUM('draft','reviewed','blocked') NOT NULL DEFAULT 'draft',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uniq_tag_source_en (item_tag, source_channel, en(191)),
+  KEY idx_tag (item_tag),
+  KEY idx_resource (resource_id),
+  KEY idx_scene (scene_tags),
+  CONSTRAINT fk_photo_item_resource
+    FOREIGN KEY (resource_id) REFERENCES ik_media_video_source (id)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='拍照识物 / 视频例句语料';

@@ -113,6 +113,13 @@ Focus.bind_object / lemma / grammar_id
 
 视频整段、PDF 整页、原图 **不**嵌进聊天；媒体仍走 OSS / 模块播放器。
 
+统一检索包附加两层视频旁挂（来自拍照/视频专用种子，不进出题/判题）：
+
+- `video_examples`：锚点词在原剧里的例句，字段 `source / item_tag / en / zh / ask / topic / media / start / tags / level`；`start` 为回跳原片秒点。
+- `video_related`：按 `topic/tags` 画像带出的同场景相邻词词条，结构同上，不含锚点词及其别名。
+
+两层均只作讲解卡片旁挂；伴读气泡不把整条例句清单当话术念出。
+
 ### 5.3 入库（喂语料时）
 
 | 原料 | Atom | SourceRef |

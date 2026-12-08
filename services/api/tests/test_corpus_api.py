@@ -11,6 +11,7 @@ from app.routers.corpus import (
     corpus_stats,
 )
 from app.routers.exam_bank import pick, question_coverage
+from app.services import corpus_retrieval
 
 
 def test_routes_registered():
@@ -108,3 +109,38 @@ def test_retrieve_unknown_object_degrades_to_none():
     assert data['verbs'] == []
     assert data['transforms'] == []
     assert data['word_meta'] == {}
+
+
+def test_retrieve_video_examples_from_photo_seed():
+    body = RetrieveIn(material_type='photo', bind_object='cat')
+    data = corpus_retrieve(body)
+    assert data['video_examples']
+    example = data['video_examples'][0]
+    assert example['source'] == 'volka'
+    assert example['media']
+    assert isinstance(example['start'], float)
+    assert example['en']
+
+
+def test_retrieve_video_example_bbc_outdoor_noun():
+    body = RetrieveIn(material_type='photo', bind_object='butterfly')
+    data = corpus_retrieve(body)
+    assert data['video_examples']
+    assert data['video_examples'][0]['source'] == 'bbc'
+
+
+def test_compact_pack_exposes_video_examples():
+    body = RetrieveIn(material_type='photo', bind_object='cat')
+    data = corpus_retrieve(body)
+    packed = corpus_retrieval.compact_pack(data)
+    assert 'video_examples' in packed
+    assert packed['video_examples'] == data['video_examples']
+
+
+def test_video_related_shares_scene_and_excludes_anchor():
+    body = RetrieveIn(material_type='photo', bind_object='cat')
+    data = corpus_retrieve(body)
+    related_tags = [row['item_tag'] for row in data['video_related']]
+    assert 'cat' not in related_tags
+    assert 'dog' in related_tags
+    assert all('media' in row and 'start' in row for row in data['video_related'])

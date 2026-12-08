@@ -220,6 +220,7 @@ def build_row(
     ask: str = '',
     topic: str = '',
     aliases: list[str] | None = None,
+    tags: list[str] | None = None,
 ) -> dict[str, Any]:
     slug = re.sub(r'[^a-z0-9]+', '-', f'{source}-{tag}-{level}').strip('-')
     digest = int(hashlib.md5(sentence.en.encode('utf-8')).hexdigest()[:8], 16) % 100000
@@ -235,7 +236,7 @@ def build_row(
         'ask': ask or f'Can you point to the {tag}?',
         'media': media,
         'start': round(sentence.start, 2),
-        'tags': [],
+        'tags': tags or [],
     }
 
 
@@ -338,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
                 tag = normalize_word(str(label.get('item_tag') or tag)) or tag
                 row_level = normalize_level(str(label.get('level') or level))
                 aliases = [str(x) for x in (label.get('aliases') or []) if str(x).strip()]
+                label_tags = [str(x) for x in (label.get('tags') or []) if str(x).strip()]
                 row = build_row(
                     tag, sentence,
                     source=source, level=row_level,
@@ -346,6 +348,7 @@ def main(argv: list[str] | None = None) -> int:
                     ask=str(label.get('ask') or ''),
                     topic=str(label.get('topic') or args.topic or category),
                     aliases=aliases,
+                    tags=label_tags or ([category] if category else []),
                 )
             else:
                 if args.online:
@@ -356,6 +359,7 @@ def main(argv: list[str] | None = None) -> int:
                     source=source, level=level,
                     media=args.media or path.stem,
                     topic=args.topic or category,
+                    tags=[category] if category else [],
                 )
             all_rows.append(row)
 

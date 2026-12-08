@@ -29,6 +29,8 @@ def test_compose_prefers_corpus_and_reports_misses():
     for item in result['items']:
         assert item['en']
         assert item['ask'].endswith('?')
+        assert isinstance(item['start'], float)
+        assert item['media']
 
 
 def test_compose_respects_limit_and_source_style():

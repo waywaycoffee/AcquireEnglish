@@ -44,6 +44,7 @@ class SceneRecognizeIn(BaseModel):
     image_base64: str = Field(min_length=32, max_length=2_500_000)
     mime: str = Field(default="image/jpeg", max_length=32)
     seed_labels: list[SceneSeedLabelIn] = Field(default_factory=list)
+    scene: str = Field(default="", max_length=32)
     limit: int = Field(default=8, ge=1, le=12)
 
 
@@ -54,6 +55,7 @@ class SceneLabelOut(BaseModel):
     anchor_x: float = 0.5
     anchor_y: float = 0.42
     source: str = "cloud"
+    scene: str = ""
     corpus: dict[str, Any] | None = None
 
 
@@ -145,12 +147,20 @@ async def scene_recognize(
             detail=f"云端识物失败：{exc}",
         ) from exc
     model = (settings.scene_vl_model or "qwen3-vl-plus").strip() or "qwen3-vl-plus"
+    # 整图场景：前端显式传入优先；否则取 VL 标签里首个非空粗场景。
+    scene = payload.scene.strip()
+    if not scene:
+        for row in items:
+            scene = str(row.get("scene") or "").strip()
+            if scene:
+                break
     labels: list[SceneLabelOut] = []
     for row in items:
         word = str(row["word"]).strip()
         corpus_pack = corpus_retrieval.retrieve({
             'material_type': 'photo',
             'bind_object': word,
+            'scene': scene,
             'source_ref': {'kind': 'photo', 'pointer': image_hash[:12]},
         })
         labels.append(
@@ -161,6 +171,7 @@ async def scene_recognize(
                 anchor_x=float(row.get("anchor_x") or 0.5),
                 anchor_y=float(row.get("anchor_y") or 0.42),
                 source="cloud",
+                scene=str(row.get("scene") or scene or ""),
                 corpus=corpus_retrieval.compact_pack(corpus_pack)
                 if corpus_pack.get('matched')
                 else None,
