@@ -71,7 +71,43 @@ def compact_pack(pack: dict[str, Any]) -> dict[str, Any]:
         'verbs': pack.get('verbs'),
         'glue_templates': pack.get('glue_templates'),
         'synonyms': pack.get('synonyms'),
+        'transforms': pack.get('transforms'),
+        'word_meta': pack.get('word_meta'),
     }
+
+
+def _word_meta_from_sentences(sentences: list[dict[str, Any]], obj: str) -> dict[str, Any]:
+    """从例句 core_words 聚合锚点词元属性（词性 / 级别 / 考纲）；找不到返回空。"""
+    for sentence in sentences:
+        for word in sentence.get('core_words') or []:
+            token = corpus_seed.normalize_object(str(word.get('word') or ''))
+            if token == obj:
+                return {
+                    'word': word.get('word'),
+                    'pos': word.get('pos'),
+                    'cefr': word.get('cefr'),
+                    'exams': word.get('exams') or [],
+                }
+    return {}
+
+
+def _transforms_for_sentences(sentences: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """按命中句子的 pattern 挂句式转换；去重后返回。"""
+    patterns = {
+        str(row.get('pattern') or '').strip()
+        for row in sentences
+        if str(row.get('pattern') or '').strip()
+    }
+    out: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for pattern in patterns:
+        for row in corpus_seed.transforms_for(base_pattern=pattern):
+            key = (str(row.get('base_pattern') or ''), str(row.get('advanced_pattern') or ''))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(dict(row))
+    return out
 
 
 def retrieve(context: dict[str, Any]) -> dict[str, Any]:
@@ -122,6 +158,9 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
     # 不计入"命中锚点"，只作为脚手架随包返回。
     matched = bool(sentences or verbs)
 
+    transforms = _transforms_for_sentences(sentences)
+    word_meta = _word_meta_from_sentences(sentences, obj)
+
     source_ref = context.get('source_ref') or {}
     if not isinstance(source_ref, dict):
         source_ref = {}
@@ -139,6 +178,8 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
         'verbs': verbs,
         'glue_templates': templates,
         'synonyms': synonyms,
+        'transforms': transforms,
+        'word_meta': word_meta,
         'source_ref': {
             'kind': str(source_ref.get('kind') or material_type),
             'pointer': str(source_ref.get('pointer') or ''),

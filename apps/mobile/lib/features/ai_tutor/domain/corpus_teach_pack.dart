@@ -7,7 +7,7 @@ library;
 
 /// 从英文上下句中抽可作锚点的词（长度 ≥3，去重，取前 [limit] 个）。
 List<String> extractAtoms(String excerpt, {int limit = 4}) {
-  final RegExp token = RegExp(r"[a-zA-Z']+");
+  final RegExp token = RegExp("[a-zA-Z']+");
   final List<String> out = <String>[];
   final Set<String> seen = <String>{};
   for (final RegExpMatch m in token.allMatches(excerpt)) {
@@ -31,12 +31,22 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
   final List<dynamic> verbs = _asList(pack['verbs']);
   final List<dynamic> templates = _asList(pack['glue_templates']);
   final List<dynamic> synonyms = _asList(pack['synonyms']);
+  final List<dynamic> transforms = _asList(pack['transforms']);
+  final Map<String, dynamic> wordMeta = pack['word_meta'] is Map<String, dynamic>
+      ? pack['word_meta'] as Map<String, dynamic>
+      : const <String, dynamic>{};
 
   if (sentences.isEmpty && verbs.isEmpty && templates.isEmpty) return null;
 
   final StringBuffer buf = StringBuffer();
   buf.writeln('语料库例句 · 未调用讲解模型');
-  if (object.isNotEmpty) buf.writeln('锚点：$object');
+  final List<String> metaParts = <String>[];
+  if (object.isNotEmpty) metaParts.add(object);
+  final String pos = '${wordMeta['pos'] ?? ''}'.trim();
+  final String cefr = '${wordMeta['cefr'] ?? ''}'.trim();
+  if (pos.isNotEmpty) metaParts.add(pos);
+  if (cefr.isNotEmpty) metaParts.add(cefr);
+  if (metaParts.isNotEmpty) buf.writeln('锚点：${metaParts.join(' · ')}');
   buf.writeln();
 
   int shown = 0;
@@ -69,10 +79,21 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
     if (filled.isNotEmpty) buf.writeln('句式：$filled');
   }
 
+  for (final dynamic row in transforms.take(2)) {
+    if (row is! Map) continue;
+    final String advanced = '${row['advanced_pattern'] ?? ''}'.trim();
+    if (advanced.isEmpty) continue;
+    final String explain = '${row['explain'] ?? ''}'.trim();
+    buf.writeln(
+      '升级：$advanced${explain.isEmpty ? '' : '（$explain）'}',
+    );
+  }
+
   if (synonyms.isNotEmpty) {
     final List<String> synWords = <String>[];
     for (final dynamic s in synonyms) {
-      final dynamic word = s is Map ? s['word'] : s;
+      final dynamic word =
+          s is Map ? (s['advanced_word'] ?? s['word']) : s;
       final String text = '$word'.trim();
       if (text.isNotEmpty) synWords.add(text);
       if (synWords.length >= 4) break;

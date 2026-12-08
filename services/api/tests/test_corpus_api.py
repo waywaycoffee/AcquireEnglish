@@ -84,6 +84,12 @@ def test_retrieve_photo_hit_combines_pack():
     assert data['glue_templates']
     assert data['source_ref']['kind'] == 'photo'
     assert data['source_ref']['pointer'] == 'cam'
+    # 句式转换按命中句 pattern 挂载；词元属性从 core_words 聚合。
+    assert data['transforms']
+    assert all('advanced_pattern' in row for row in data['transforms'])
+    assert data['word_meta']['word'] == 'cup'
+    assert data['word_meta']['pos'] == 'noun'
+    assert data['word_meta']['cefr'] == 'A1'
 
 
 def test_retrieve_atoms_fallback_anchor():
@@ -100,3 +106,5 @@ def test_retrieve_unknown_object_degrades_to_none():
     assert data['fallback'] == 'none'
     assert data['sentences'] == []
     assert data['verbs'] == []
+    assert data['transforms'] == []
+    assert data['word_meta'] == {}

@@ -507,17 +507,6 @@ def _corpus_pack(
     })
 
 
-def _corpus_points(pack: dict[str, Any], limit: int = 3) -> list[str]:
-    """命中的梯度句转成参考要点（英文为主，附中文释义），限条数避免挤占原文。"""
-    points: list[str] = []
-    for sentence in pack.get('sentences', [])[:limit]:
-        en = str(sentence.get('sentence_en') or '').strip()
-        cn = str(sentence.get('sentence_cn') or '').strip()
-        if en:
-            points.append(en + (f"（{cn}）" if cn else ""))
-    return points
-
-
 def _compact_corpus(pack: dict[str, Any]) -> dict[str, Any]:
     return corpus_retrieval.compact_pack(pack)
 
@@ -549,11 +538,11 @@ async def prepare_question(
         excerpt=chunk_text,
         level=level,
     )
-    merged_points = list(reference_points or []) + _corpus_points(corpus_pack)
 
+    # 语料包只作讲解联想返回前端，不并入出题参考要点；出题依据仍为原文与既有要点。
     user_prompt = build_question_prompt(
         chunk_text=chunk_text,
-        reference_points=merged_points,
+        reference_points=reference_points,
         level=level,
         question_level=question_level,
     )
@@ -620,11 +609,11 @@ async def submit_answer(
         excerpt=chunk_text,
         level=level,
     )
-    merged_points = list(reference_points or []) + _corpus_points(corpus_pack)
 
+    # 评判依据为原文与既有参考要点；语料包不参与判定，仅随结果返回讲解。
     judge = await judge_answer(
         chunk_text=chunk_text,
-        reference_points=merged_points,
+        reference_points=reference_points or [],
         prompt_text=prompt_text,
         spoken_text=spoken_text,
         level=level,
