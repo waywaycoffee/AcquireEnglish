@@ -45,6 +45,7 @@ class Endpoints {
   static const String phrases = 'api/phrases';
   static const String preferences = 'api/preferences';
   static const String dailyFeed = 'api/feed/daily';
+  static const String videoManifest = 'api/feed/video-manifest';
   static const String englishBrowseFeed = 'api/feed/english-browse';
   static const String youtubeBrowseFeed = 'api/feed/youtube-browse';
   static const String youtubeBrowseMeta = 'api/feed/youtube-browse/meta';

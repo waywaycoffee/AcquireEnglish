@@ -40,6 +40,18 @@ const int _kSyncCatalogJsonChars = 48 * 1024;
 
 Object? decodeLibraryCatalogJson(String raw) => jsonDecode(raw);
 
+/// 片库"结构签名"：只反映有哪些课/集、标题多长，不含进度与时长。
+/// 播放进度 tick 会让列表整体换新，但签名不变，列表页可据此跳过重算。
+int catalogStructureSignature(List<LibraryCourseData> courses) {
+  int hash = 17;
+  hash = hash * 31 + courses.length;
+  for (final LibraryCourseData course in courses) {
+    hash = (hash * 31 + course.id.hashCode + course.title.length) & 0x3fffffff;
+    hash = (hash * 31 + course.episodes.length) & 0x3fffffff;
+  }
+  return hash;
+}
+
 final NotifierProvider<LibraryCatalogNotifier, List<LibraryCourseData>>
 libraryCatalogProvider =
     NotifierProvider<LibraryCatalogNotifier, List<LibraryCourseData>>(

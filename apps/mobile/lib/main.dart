@@ -23,6 +23,7 @@ import 'features/subtitle_completion/subtitle_overlay_entry.dart';
 import 'features/sync/presentation/daily_feed_background.dart';
 import 'flavors/app_flavor.dart';
 import 'hive/hive.dart';
+import 'features/shared/presentation/media/cover_disk_cache.dart';
 import 'features/shared/presentation/perf/frame_jank_meter.dart';
 import 'my_app.dart';
 
@@ -109,6 +110,10 @@ Future<void> _bootPlatformAfterBetaNotice() async {
   await Future<void>.delayed(const Duration(milliseconds: 1800));
   await registerDailyFeedBackground();
   await _finishAndroidBoot();
+  // 封面磁盘缓存目录要在首帧后尽早解析，之后列表才能同步命中本地文件。
+  try {
+    await CoverDiskCache.init();
+  } catch (_) {}
 }
 
 Future<void> _finishAndroidBoot() async {
