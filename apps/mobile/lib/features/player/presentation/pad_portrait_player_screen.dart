@@ -721,13 +721,12 @@ class PadPortraitPlayerScreenState
     _videoAsset = resource.videoAsset;
 
     if (widget.onlinePreview) {
+      // 小鹦式开播：视频先流式起来，softsub 并行挂上，不堵首帧。
       state.isPlaying = widget.autoPlay;
-      // Preview used to skip softsubs entirely — OSS/authorized feed cards
-      // already carry catalog EN/ZH URLs and must show them on first open.
-      await _attachCatalogSoftsubsForPreview(resource);
-      if (!mounted) return;
       setState(() => _isBootstrapping = false);
-      await _initVideo();
+      final Future<void> videoInitFuture = _initVideo();
+      unawaited(_attachCatalogSoftsubsForPreview(resource));
+      await videoInitFuture;
       return;
     }
 
@@ -1962,8 +1961,10 @@ class PadPortraitPlayerScreenState
     final bool isNetdiskStream =
         isNetdiskPlayUrl(_videoAsset) ||
         (netdiskCourseLookup != null && isNetdiskCourse(netdiskCourseLookup));
-    // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
-    final bool wantsLargeBuffer = isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Large demuxer cache for progressive HTTP / OSS — local 2h MKV must stay small.
+    final bool wantsLargeBuffer = isBilibili ||
+        isNetdiskPlayUrl(_videoAsset) ||
+        looksLikeApiContentMediaPath(_videoAsset);
     // Kill any still-disposing previous study player before opening another.
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;

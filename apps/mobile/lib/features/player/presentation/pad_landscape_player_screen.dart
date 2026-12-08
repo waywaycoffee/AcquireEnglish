@@ -1369,9 +1369,10 @@ class PadLandscapePlayerScreenState
           : (isNetdiskStream ? '正在连接网盘视频…' : null);
     });
 
-    // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
-    final bool wantsLargeBuffer =
-        isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Large demuxer cache for progressive HTTP / OSS — local 2h MKV must stay small.
+    final bool wantsLargeBuffer = isBilibili ||
+        isNetdiskPlayUrl(_videoAsset) ||
+        looksLikeApiContentMediaPath(_videoAsset);
     // Kill any still-disposing previous study player before opening another.
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;
