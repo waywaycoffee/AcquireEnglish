@@ -2131,3 +2131,72 @@ class UserFlashcardQuota(Base):
     pass_expires: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+
+
+class ReadingCompanionSession(Base):
+    """受控伴读会话：会话级状态（方案 §3.2 S0–S4）。
+
+    块级问答闭环挂在阅读 / 口语环节内部；本会话记录当前块、块级状态与
+    通过 / 需巩固计数。自由话题对练仍走 tutor_sessions，不在此表。
+    """
+
+    __tablename__ = "reading_companion_sessions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "material_type", "material_id", name="uq_companion_material"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    material_type: Mapped[str] = mapped_column(String(24), default="reading", index=True)
+    material_id: Mapped[str] = mapped_column(String(120), default="", index=True)
+    # 当前块引用：块号 / 句序 id，由上游阅读结构给出
+    current_chunk: Mapped[str] = mapped_column(String(80), default="")
+    # pending | active | passed | reteach | skipped
+    block_state: Mapped[str] = mapped_column(String(16), default="pending")
+    passed_count: Mapped[int] = mapped_column(Integer, default=0)
+    reteach_count: Mapped[int] = mapped_column(Integer, default=0)
+    total_turns: Mapped[int] = mapped_column(Integer, default=0)
+    upstream_session_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    meta_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class ReadingCompanionTurn(Base):
+    """伴读轮次：一问一答的双维判定与跟读记录（方案 §3.3 T1–T6）。"""
+
+    __tablename__ = "reading_companion_turns"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    turn_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    session_id: Mapped[str] = mapped_column(String(64), index=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    chunk_ref: Mapped[str] = mapped_column(String(80), default="")
+    turn_no: Mapped[int] = mapped_column(Integer, default=1)
+    prompt_text: Mapped[str] = mapped_column(Text, default="")
+    spoken_text: Mapped[str] = mapped_column(Text, default="")
+    # correct | partial | wrong
+    meaning_status: Mapped[str] = mapped_column(String(16), default="")
+    # ok | minor_error | heavy_error
+    form_status: Mapped[str] = mapped_column(String(16), default="")
+    error_tags: Mapped[list] = mapped_column(JSON, default=list)
+    model_sentence: Mapped[str] = mapped_column(Text, default="")
+    hint_used: Mapped[list] = mapped_column(JSON, default=list)
+    readback_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    readback_attempts: Mapped[int] = mapped_column(Integer, default=0)
+    # praise | model_readback | hint_retry | reteach | skipped
+    outcome: Mapped[str] = mapped_column(String(16), default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )

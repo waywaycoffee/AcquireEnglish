@@ -88,6 +88,7 @@ from app.routers import (
     word_clips,
     wordbook_backup,
     wordbooks,
+    reading_companion,
 )
 
 
@@ -236,6 +237,7 @@ app.include_router(syllabus_books.router, prefix="/api")
 app.include_router(wordbooks.router, prefix="/api")
 app.include_router(reading_speech.router, prefix="/api")
 app.include_router(reading_speech.voices_router, prefix="/api")
+app.include_router(reading_companion.router, prefix="/api")
 app.include_router(pregen_cache.router, prefix="/api")
 
 # Audio/video served from ECS disk only — never bundled into the mobile APK.
