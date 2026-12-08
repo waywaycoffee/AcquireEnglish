@@ -2200,3 +2200,63 @@ class ReadingCompanionTurn(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), index=True
     )
+
+
+class SeasonPointsEvent(Base):
+    """赛季积分流水（幂等）。学习与游戏行为分池记账，唯一键防重复上报。"""
+
+    __tablename__ = "season_points_events"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "day_key", "kind", "ref_id", name="uq_season_point_event"
+        ),
+        Index("ix_season_points_scope", "season_id", "week_no", "user_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    # 赛季标识：S{iso_year}-C{cycle:02d}，4 周一个赛季
+    season_id: Mapped[str] = mapped_column(String(24), index=True)
+    week_no: Mapped[int] = mapped_column(Integer, default=1)
+    # 客户端 UTC+8 的日期，服务端归一后写入
+    day_key: Mapped[str] = mapped_column(String(10), index=True)
+    # 学习池 learn / 游戏池 game
+    pool: Mapped[str] = mapped_column(String(8), default="learn", index=True)
+    kind: Mapped[str] = mapped_column(String(32), index=True)
+    ref_id: Mapped[str] = mapped_column(String(64), default="")
+    points: Mapped[int] = mapped_column(Integer, default=0)
+    event_time: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+
+
+class SeasonStanding(Base):
+    """名次物化表：每 (赛季, 周) 一个用户一行，周 0 表示赛季累计。"""
+
+    __tablename__ = "season_standings"
+    __table_args__ = (
+        UniqueConstraint(
+            "season_id", "week_no", "user_id", name="uq_season_standing"
+        ),
+        Index("ix_season_standing_board", "season_id", "week_no", "total"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    season_id: Mapped[str] = mapped_column(String(24), index=True)
+    week_no: Mapped[int] = mapped_column(Integer, default=0)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    learn_points: Mapped[int] = mapped_column(Integer, default=0)
+    game_points: Mapped[int] = mapped_column(Integer, default=0)
+    # 总榜分：learn + min(game, 300)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    suspect: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

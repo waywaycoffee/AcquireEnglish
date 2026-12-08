@@ -130,6 +130,7 @@ import '../features/onboarding/presentation/first_open_onboarding_screen.dart';
 import '../features/onboarding/presentation/onboarding_provider.dart';
 import '../features/navigation/presentation/battle_hub_screen.dart';
 import '../features/navigation/presentation/navigation_destination.dart';
+import '../features/season/presentation/season_screen.dart';
 import '../features/shared/presentation/pad/pad_scaffold.dart';
 
 part 'app_router.g.dart';
@@ -579,6 +580,10 @@ GoRouter goRouter(Ref ref) {
       path: '/study-play',
       builder: (BuildContext context, GoRouterState state) =>
           const StudyPlayScreen(),
+    ).fade(),
+    GoRoute(
+      path: SeasonScreen.route,
+      builder: (BuildContext context, GoRouterState state) => const SeasonScreen(),
     ).fade(),
     GoRoute(
       path: '/avatar/shop',
