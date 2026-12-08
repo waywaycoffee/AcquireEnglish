@@ -308,6 +308,7 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
               ),
             ),
             const SizedBox(height: 10),
+            _CorpusStrip(labels: widget.labels),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -515,6 +516,131 @@ class _FloatingWordChip extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CorpusStrip extends StatelessWidget {
+  const _CorpusStrip({required this.labels});
+
+  final List<SceneWordLabel> labels;
+
+  List<Map<String, dynamic>> _cards() {
+    final List<Map<String, dynamic>> out = <Map<String, dynamic>>[];
+    for (final SceneWordLabel label in labels) {
+      if (!label.hasCorpus) continue;
+      final List<dynamic> examples =
+          (label.corpus['video_examples'] as List<dynamic>?) ?? const [];
+      if (examples.isEmpty) continue;
+      final List<dynamic> related =
+          (label.corpus['video_related'] as List<dynamic>?) ?? const [];
+      out.add(<String, dynamic>{
+        'label': label,
+        'examples': examples,
+        'related': related,
+      });
+      if (out.length >= 2) break;
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> cards = _cards();
+    if (cards.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: 116,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        itemCount: cards.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        itemBuilder: (BuildContext context, int index) {
+          final Map<String, dynamic> card = cards[index];
+          final SceneWordLabel label = card['label'] as SceneWordLabel;
+          final List<dynamic> examples =
+              card['examples'] as List<dynamic>;
+          final List<dynamic> related =
+              card['related'] as List<dynamic>;
+          final Map<String, dynamic> first =
+              examples.first is Map
+                  ? Map<String, dynamic>.from(examples.first as Map)
+                  : const <String, dynamic>{};
+          final String en = '${first['en'] ?? ''}'.trim();
+          final String zh = '${first['zh'] ?? ''}'.trim();
+          final String media = '${first['media'] ?? ''}'.trim();
+          final double start =
+              (first['start'] as num?)?.toDouble() ?? 0.0;
+          final String relatedText = related
+              .map((dynamic r) => r is Map ? '${r['item_tag'] ?? ''}'.trim() : '')
+              .where((String w) => w.isNotEmpty)
+              .take(3)
+              .join(' / ');
+          return Container(
+            width: 250,
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.16),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  label.chinese.isEmpty
+                      ? label.word
+                      : '${label.word} · ${label.chinese}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                if (en.isNotEmpty)
+                  Text(
+                    zh.isEmpty ? en : '$en（$zh）',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      fontSize: 12,
+                      height: 1.35,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                const SizedBox(height: 4),
+                if (media.isNotEmpty)
+                  Text(
+                    start > 0 ? '$media · ${start.toStringAsFixed(0)}s' : media,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.55),
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                if (relatedText.isNotEmpty)
+                  Text(
+                    '同场景：$relatedText',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.65),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

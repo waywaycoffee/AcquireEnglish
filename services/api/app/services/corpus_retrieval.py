@@ -124,10 +124,10 @@ def _video_examples(
     level: str | None,
     limit: int = 3,
 ) -> list[dict[str, Any]]:
-    """从拍照/视频专用种子取锚点词的原剧例句（bbc / bob / volka）。
+    """从拍照/视频专用种子取锚点词例句（bbc / bob / volka / other）。
 
     场景仅作软排序：命中标签/话题与场景词有交集的排前，不命中也保留主词条目；
-    条目的 ``media / start`` 用于回跳原片时间点。
+    ``media / start`` 用于回跳原片时间点；other 为无原剧素材的自制基础例句，media 留空。
     """
     target = photo_learning_corpus.normalize_word(obj)
     if not target:

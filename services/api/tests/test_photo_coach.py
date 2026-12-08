@@ -4,9 +4,9 @@ from app.routers.photo_coach import PhotoCoachIn, PhotoCoachItemOut
 from app.services.photo_coach import compose_photo_items, options
 
 
-def test_options_exposes_three_sources_and_levels():
+def test_options_exposes_sources_and_levels():
     data = options()
-    assert {row['key'] for row in data['sources']} == {'bbc', 'bob', 'volka'}
+    assert {row['key'] for row in data['sources']} == {'bbc', 'bob', 'volka', 'other'}
     assert {row['name'] for row in data['levels']} == {'入门', '初中', '高中', '雅思'}
     assert data['corpus']['rows'] >= 20
 

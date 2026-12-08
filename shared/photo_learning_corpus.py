@@ -19,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
-SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka')
+SOURCE_KEYS: tuple[str, ...] = ('bbc', 'bob', 'volka', 'other')
 LEVEL_ORDER: tuple[str, ...] = ('a1', 'a2', 'b1', 'b2')
 
 DEFAULT_CORPUS_PATH = Path(__file__).resolve().parent / 'data' / 'photo_learning_corpus.seed.jsonl'
