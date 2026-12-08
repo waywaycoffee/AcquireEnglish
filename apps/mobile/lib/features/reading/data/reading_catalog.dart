@@ -7,6 +7,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../../constants/endpoints.dart';
 import '../domain/reading_doc.dart';
+import '../domain/reading_lexile.dart';
 import '../domain/reading_title_zh.dart';
 import 'reading_cover_cache.dart';
 import 'reading_ingest.dart';
@@ -231,6 +232,9 @@ class ReadingCatalogEntry {
 
   String get displayTitle => readingDisplayTitle(title, titleZh: titleZh);
 
+  /// CEFR 等级换算出的蓝思区间，等级缺失时为空。
+  String get lexileLabel => readingLexileFromLevel(level);
+
   String get stableDocId {
     final Digest digest = sha1.convert(utf8.encode(id));
     return 'catalog_${digest.toString().substring(0, 16)}';
@@ -307,10 +311,13 @@ kStandardEbooksFeatured =
         titleZh: '白鲸',
         author: 'Herman Melville',
       ),
+      // Standard Ebooks has no public GitHub source repo for Twenty Thousand
+      // Leagues (its slug redirects to a translator edition that was never
+      // published); Journey keeps a working Jules Verne in the shelf.
       (
-        path: 'jules-verne/twenty-thousand-leagues-under-the-seas',
-        title: 'Twenty Thousand Leagues Under the Seas',
-        titleZh: '海底两万里',
+        path: 'jules-verne/journey-to-the-center-of-the-earth/f-a-malleson',
+        title: 'Journey to the Center of the Earth',
+        titleZh: '地心游记',
         author: 'Jules Verne',
       ),
       (
@@ -1294,6 +1301,12 @@ class ReadingCatalogClient {
     for (final String slug in slugs) {
       final String url =
           'https://github.com/standardebooks/$slug/archive/refs/heads/master.zip';
+      // Server-side unzip first: illustrated editions ship 30–110 MB of art and
+      // phones (and the API relay) time out on the raw archive.
+      final String? apiText = await _standardEbookTextViaApi(url);
+      if (apiText != null) {
+        return _standardEbookDoc(entry, apiText);
+      }
       try {
         final Response<List<int>> response = await _dio.get<List<int>>(
           url,
@@ -1312,31 +1325,53 @@ class ReadingCatalogClient {
         if (text.trim().isEmpty) {
           throw StateError('未能从源码包提取正文');
         }
-        final String zh =
-            readingTitleZhFor(entry.title, titleZh: entry.titleZh) ?? '';
-        final String? cover =
-            featuredReadingCoverRelativeForTitle(entry.title) ??
-            (entry.id == kDefaultWizardOfOzEntry.id
-                ? kWizardOfOzCoverRelative
-                : null);
-        return ReadingDoc(
-          id: entry.stableDocId,
-          title: readingDisplayTitle(entry.title, titleZh: zh),
-          titleZh: zh,
-          sourceType: ReadingSourceType.catalog,
-          level: entry.level,
-          plainText: text,
-          sourceLabel: 'Standard Ebooks',
-          courseTitle: '公版文本 · Standard Ebooks 排版（CC0）。仅供个人学习。',
-          episodeTitle: entry.subtitle,
-          coverUrl: cover ?? '',
-          createdAt: DateTime.now(),
-        );
+        return _standardEbookDoc(entry, text);
       } catch (e) {
         lastError = e;
       }
     }
     throw StateError('Standard Ebooks 下载失败：$lastError');
+  }
+
+  Future<String?> _standardEbookTextViaApi(String zipUrl) async {
+    try {
+      final Response<String> response = await _dio.get<String>(
+        '${_apiBaseUrl}api/reading/source-text',
+        queryParameters: <String, dynamic>{'url': zipUrl},
+        options: Options(
+          responseType: ResponseType.plain,
+          followRedirects: true,
+          receiveTimeout: const Duration(seconds: 120),
+        ),
+      );
+      final String text = (response.data ?? '').trim();
+      return text.length < 200 ? null : text;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  ReadingDoc _standardEbookDoc(ReadingCatalogEntry entry, String text) {
+    final String zh =
+        readingTitleZhFor(entry.title, titleZh: entry.titleZh) ?? '';
+    final String? cover =
+        featuredReadingCoverRelativeForTitle(entry.title) ??
+        (entry.id == kDefaultWizardOfOzEntry.id
+            ? kWizardOfOzCoverRelative
+            : null);
+    return ReadingDoc(
+      id: entry.stableDocId,
+      title: readingDisplayTitle(entry.title, titleZh: zh),
+      titleZh: zh,
+      sourceType: ReadingSourceType.catalog,
+      level: entry.level,
+      plainText: text,
+      sourceLabel: 'Standard Ebooks',
+      courseTitle: '公版文本 · Standard Ebooks 排版（CC0）。仅供个人学习。',
+      episodeTitle: entry.subtitle,
+      coverUrl: cover ?? '',
+      createdAt: DateTime.now(),
+    );
   }
 
   static List<String> _standardEbooksGithubSlugs(String path) {

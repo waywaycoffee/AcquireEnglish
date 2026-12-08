@@ -55,8 +55,6 @@ PLAN: dict[str, dict] = {
         # 儿歌按「歌名」搜才拿得到 1–4 分钟单曲；按频道名搜回来全是几十分钟合集。
         "queries": [
             # 启蒙动画单集：5–10 分钟一集，句子短、场景固定，对零基础同样成立
-            ("Didi's Day 英文 动画 单集", "daily_life"),
-            ("Maisy 英文 动画 单集 小鼠波波", "daily_life"),
             ("小鼠波波 英文 动画", "daily_life"),
             ("English Singsing 英语 动画", "campus"),
             ("Alphablocks 英文 动画", "campus"),
@@ -89,10 +87,7 @@ PLAN: dict[str, dict] = {
             ("three little pigs 英文儿歌", "daily_life"),
             ("good morning song 英文儿歌", "daily_life"),
             ("英语启蒙 动画 单集", "campus"),
-            ("Didi's Day 英文", "daily_life"),
             ("小鼠波波 英文", "daily_life"),
-            ("Peppa Pig 英文 单集", "campus"),
-            ("Bluey 英文 动画", "campus"),
             ("Wheels on the Bus 英文儿歌 单曲", "daily_life"),
             ("Baa Baa Black Sheep 英文儿歌", "daily_life"),
             ("Hickory Dickory Dock 英文儿歌", "daily_life"),
@@ -108,6 +103,17 @@ PLAN: dict[str, dict] = {
             ("I'm a Little Teapot 英文儿歌", "daily_life"),
             ("The Farmer in the Dell 英文", "daily_life"),
             ("Skip to My Lou 英文儿歌", "daily_life"),
+            # 主流启蒙品牌（用户点名：Wow English、SSS、Blippi 等），只抓单集
+            ("Wow English 英文 单集", "campus"),
+            ("Wow English Steve and Maggie 英文", "campus"),
+            ("Steve and Maggie 英文 动画", "campus"),
+            ("Super Simple Songs 英文儿歌 单曲", "daily_life"),
+            ("SSS 英文儿歌 单曲", "daily_life"),
+            ("Blippi 英文 动画", "campus"),
+            ("Cocomelon 英文儿歌 单曲", "daily_life"),
+            ("Gogo Loves English 单集", "campus"),
+            ("Big Muzzy 英文 单集", "campus"),
+            ("Alphablocks 英文 单集", "campus"),
             ("Three Little Kittens 英文儿歌", "daily_life"),
             ("Six Little Ducks 英文儿歌", "daily_life"),
             ("Hey Diddle Diddle 英文儿歌", "daily_life"),
@@ -128,9 +134,18 @@ PLAN: dict[str, dict] = {
         "accept": ["A0"],
     },
     "A1": {
+        # 低幼动画连续剧（Peppa Pig / Bluey / Maisy / Didi's Day）：句子短、
+        # 场景重复，但语速和话轮密度高于 A0 儿歌，按 A1 收。
         "queries": [
             ("初级英语 慢速 简单对话 入门", "daily_life"),
             ("easy english 慢速 对话 初级", "daily_life"),
+            ("Peppa Pig 英文 单集", "campus"),
+            ("小猪佩奇 英文 单集", "campus"),
+            ("Bluey 英文 动画 单集", "campus"),
+            ("Maisy 英文 动画 单集", "daily_life"),
+            ("Didi's Day 英文 单集", "daily_life"),
+            ("Wow English 对话 单集", "campus"),
+            ("Blippi 英文 单集", "campus"),
         ],
         "dur": (120, 600),
         "accept": ["A0", "A1"],
@@ -139,10 +154,6 @@ PLAN: dict[str, dict] = {
         # A2 = 日常场景 + 语速略慢。实测数据里成人口播对话基本落在 B1，
         # 真正稳在 A2 的是低龄英语动画（对成年初学者正好是 A2 难度）。
         "queries": [
-            ("Peppa Pig 英文 单集", "campus"),
-            ("Bluey 英文 动画", "campus"),
-            ("Maisy 英文 动画", "campus"),
-            ("Didi's Day 英文", "daily_life"),
             ("英语 启蒙 动画 日常 对话", "daily_life"),
             ("slow english story for beginners", "campus"),
             ("VOA Learning English 慢速", "campus"),
@@ -343,11 +354,11 @@ def measure(srt: str, words: set[str]) -> dict:
         all_tokens += toks
         # 官方 CC 的一条常是多句连写，按句末标点切句后再算句长
         for sent in re.split(r"[.!?,;:\u3002\uff01\uff1f\uff0c\uff1b\uff1a]+", text):
-            words = TOKEN_RE.findall(sent)
-            if words:
-                per_cue.append(len(words))
+            sent_tokens = TOKEN_RE.findall(sent)
+            if sent_tokens:
+                per_cue.append(len(sent_tokens))
     total = len(all_tokens)
-    if total < 20:
+    if total < 12:
         return {"ok": False, "reason": f"too_few_words:{total}"}
     types = Counter(all_tokens)
     coverage = sum(1 for t in all_tokens if t in words) / total
@@ -566,8 +577,11 @@ async def process_candidate(
     m = measure(english, words)
     if not m.get("ok"):
         return {"bvid": bvid, "status": "reject", "reason": m.get("reason") or "measure_failed", "title": title}
-    min_fn = 0.12 if m["word_count"] <= 500 else 0.18
-    min_wpm = 0 if m["word_count"] <= 300 else 25
+    # 幼儿启蒙片子句子极短（"Hello! Good bye!"），虚词占比天然低，
+    # A0 档放宽门限，避免把纯英短句误判成中文口播。
+    base_fn = 0.12 if m["word_count"] <= 500 else 0.18
+    min_fn = min(base_fn, 0.05) if target == "A0" else base_fn
+    min_wpm = 0 if m["word_count"] <= 300 or target == "A0" else 25
     if m["function_rate"] < min_fn or (m.get("words_per_min") or 0) < min_wpm:
         return {
             "bvid": bvid, "status": "reject", "reason": "not_english_speech",

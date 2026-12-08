@@ -396,6 +396,7 @@ class _ReadingCatalogScreenState extends ConsumerState<ReadingCatalogScreen> {
             subtitle: Text(
               <String>[
                 if (entry.level.isNotEmpty) entry.level,
+                if (entry.lexileLabel.isNotEmpty) entry.lexileLabel,
                 if (entry.subtitle.isNotEmpty &&
                     entry.kind == ReadingCatalogEntryKind.folder)
                   entry.subtitle,
