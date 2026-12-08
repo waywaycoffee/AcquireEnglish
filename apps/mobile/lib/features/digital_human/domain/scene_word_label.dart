@@ -8,9 +8,11 @@ class SceneWordLabel {
     this.anchorX = 0.5,
     this.anchorY = 0.42,
     this.source = 'local',
+    this.corpus = const <String, dynamic>{},
   });
 
   factory SceneWordLabel.fromJson(Map<String, dynamic> json) {
+    final Object? rawCorpus = json['corpus'];
     return SceneWordLabel(
       word: (json['word'] as String? ?? '').trim().toLowerCase(),
       phonetic: (json['phonetic'] as String? ?? '').trim(),
@@ -19,6 +21,11 @@ class SceneWordLabel {
       anchorX: (json['anchor_x'] as num?)?.toDouble() ?? 0.5,
       anchorY: (json['anchor_y'] as num?)?.toDouble() ?? 0.42,
       source: (json['source'] as String? ?? 'cloud').trim(),
+      corpus: rawCorpus is Map<String, dynamic>
+          ? rawCorpus
+          : (rawCorpus is Map
+              ? Map<String, dynamic>.from(rawCorpus)
+              : const <String, dynamic>{}),
     );
   }
 
@@ -34,6 +41,11 @@ class SceneWordLabel {
   /// `local` (ML Kit) or `cloud` (VL refine).
   final String source;
 
+  /// Unified corpus pack from `/learning/corpus/retrieve` (empty if not hit).
+  final Map<String, dynamic> corpus;
+
+  bool get hasCorpus => corpus['matched'] == true;
+
   SceneWordLabel copyWith({
     String? word,
     String? phonetic,
@@ -42,6 +54,7 @@ class SceneWordLabel {
     double? anchorX,
     double? anchorY,
     String? source,
+    Map<String, dynamic>? corpus,
   }) {
     return SceneWordLabel(
       word: word ?? this.word,
@@ -51,6 +64,7 @@ class SceneWordLabel {
       anchorX: anchorX ?? this.anchorX,
       anchorY: anchorY ?? this.anchorY,
       source: source ?? this.source,
+      corpus: corpus ?? this.corpus,
     );
   }
 
@@ -62,5 +76,6 @@ class SceneWordLabel {
         'anchor_x': anchorX,
         'anchor_y': anchorY,
         'source': source,
+        'corpus': corpus,
       };
 }

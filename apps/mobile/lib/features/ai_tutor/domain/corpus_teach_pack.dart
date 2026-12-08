@@ -1,0 +1,88 @@
+/// 把统一检索返回的语料包格式化成可直接展示的讲解文本。
+///
+/// 仅在后端 `matched=true` 时返回非空文本；未命中返回 `null`，
+/// 由调用方继续走 LLM 兜底。呈现遵循合同 §5.2：只出锚点卡 / 语料卡，
+/// 不把整段媒体塞进气泡。
+library;
+
+/// 从英文上下句中抽可作锚点的词（长度 ≥3，去重，取前 [limit] 个）。
+List<String> extractAtoms(String excerpt, {int limit = 4}) {
+  final RegExp token = RegExp(r"[a-zA-Z']+");
+  final List<String> out = <String>[];
+  final Set<String> seen = <String>{};
+  for (final RegExpMatch m in token.allMatches(excerpt)) {
+    final String word = m.group(0)!.toLowerCase();
+    if (word.length < 3 || seen.contains(word)) continue;
+    seen.add(word);
+    out.add(word);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+String? formatCorpusTeachPack(Map<String, dynamic> pack) {
+  if (pack['matched'] != true) return null;
+  final Map<String, dynamic> anchor = pack['anchor'] is Map<String, dynamic>
+      ? pack['anchor'] as Map<String, dynamic>
+      : const <String, dynamic>{};
+  final String object = '${anchor['object'] ?? ''}'.trim();
+
+  final List<dynamic> sentences = _asList(pack['sentences']);
+  final List<dynamic> verbs = _asList(pack['verbs']);
+  final List<dynamic> templates = _asList(pack['glue_templates']);
+  final List<dynamic> synonyms = _asList(pack['synonyms']);
+
+  if (sentences.isEmpty && verbs.isEmpty && templates.isEmpty) return null;
+
+  final StringBuffer buf = StringBuffer();
+  buf.writeln('语料库例句 · 未调用讲解模型');
+  if (object.isNotEmpty) buf.writeln('锚点：$object');
+  buf.writeln();
+
+  int shown = 0;
+  for (final dynamic row in sentences) {
+    if (shown >= 3) break;
+    if (row is! Map) continue;
+    final String en = '${row['sentence_en'] ?? ''}'.trim();
+    if (en.isEmpty) continue;
+    final String cn = '${row['sentence_cn'] ?? ''}'.trim();
+    final String cnPart = cn.isEmpty ? '' : '（$cn）';
+    buf.writeln('· $en$cnPart');
+    shown++;
+  }
+
+  if (verbs.isNotEmpty) {
+    final List<String> verbWords = <String>[];
+    for (final dynamic v in verbs) {
+      final String text = '$v'.trim();
+      if (text.isNotEmpty) verbWords.add(text);
+      if (verbWords.length >= 3) break;
+    }
+    final String joined = verbWords.join(' / ');
+    if (joined.isNotEmpty) buf.writeln('搭配动词：$joined');
+  }
+
+  for (final dynamic row in templates.take(2)) {
+    if (row is! Map) continue;
+    final String filled =
+        '${row['filled'] ?? row['template_text'] ?? ''}'.trim();
+    if (filled.isNotEmpty) buf.writeln('句式：$filled');
+  }
+
+  if (synonyms.isNotEmpty) {
+    final List<String> synWords = <String>[];
+    for (final dynamic s in synonyms) {
+      final dynamic word = s is Map ? s['word'] : s;
+      final String text = '$word'.trim();
+      if (text.isNotEmpty) synWords.add(text);
+      if (synWords.length >= 4) break;
+    }
+    final String joined = synWords.join(' / ');
+    if (joined.isNotEmpty) buf.writeln('近义：$joined');
+  }
+
+  return buf.toString().trim();
+}
+
+List<dynamic> _asList(Object? value) =>
+    value is List<dynamic> ? value : const <dynamic>[];

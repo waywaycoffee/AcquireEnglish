@@ -1,7 +1,15 @@
 """语料库 / 题型库路由测试（直接调端点函数 + 路由注册检查）。"""
 
 from app.main import app
-from app.routers.corpus import corpus_glue_templates, corpus_lesson, corpus_sentences, corpus_stats
+from app.routers.corpus import (
+    RetrieveIn,
+    SourceRefIn,
+    corpus_glue_templates,
+    corpus_lesson,
+    corpus_retrieve,
+    corpus_sentences,
+    corpus_stats,
+)
 from app.routers.exam_bank import pick, question_coverage
 
 
@@ -51,3 +59,44 @@ def test_coverage_endpoint_reports_gaps():
     data = question_coverage(min_per_point=2)
     assert data['counts']
     assert isinstance(data['gaps'], dict)
+
+
+def test_retrieve_route_registered():
+    paths = {route.path for route in app.routes}
+    assert '/api/learning/corpus/retrieve' in paths
+
+
+def test_retrieve_photo_hit_combines_pack():
+    body = RetrieveIn(
+        material_type='photo',
+        bind_object='cup',
+        scene='kitchen',
+        source_ref=SourceRefIn(kind='photo', pointer='cam'),
+    )
+    data = corpus_retrieve(body)
+    assert data['ok'] is True
+    assert data['matched'] is True
+    assert data['fallback'] == 'seed'
+    assert data['anchor']['object'] == 'cup'
+    assert data['anchor']['material_type'] == 'photo'
+    assert data['sentences']
+    assert data['verbs']
+    assert data['glue_templates']
+    assert data['source_ref']['kind'] == 'photo'
+    assert data['source_ref']['pointer'] == 'cam'
+
+
+def test_retrieve_atoms_fallback_anchor():
+    body = RetrieveIn(material_type='reading', atoms=['cup'], excerpt='This is a cup.')
+    data = corpus_retrieve(body)
+    assert data['anchor']['object'] == 'cup'
+    assert data['matched'] is True
+
+
+def test_retrieve_unknown_object_degrades_to_none():
+    body = RetrieveIn(material_type='reading', bind_object='ufo')
+    data = corpus_retrieve(body)
+    assert data['matched'] is False
+    assert data['fallback'] == 'none'
+    assert data['sentences'] == []
+    assert data['verbs'] == []

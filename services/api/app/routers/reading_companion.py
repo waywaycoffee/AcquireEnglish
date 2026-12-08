@@ -35,6 +35,9 @@ class QuestionIn(BaseModel):
     reference_points: list[str] | None = None
     level: str = Field(default="", max_length=20)
     question_level: str = Field(default="L1", max_length=8)
+    bind_object: str = Field(default="", max_length=80)
+    scene: str = Field(default="", max_length=40)
+    atoms: list[str] | None = None
 
 
 class TurnIn(BaseModel):
@@ -45,6 +48,9 @@ class TurnIn(BaseModel):
     chunk_text: str = Field(default="", max_length=4000)
     reference_points: list[str] | None = None
     level: str = Field(default="", max_length=20)
+    bind_object: str = Field(default="", max_length=80)
+    scene: str = Field(default="", max_length=40)
+    atoms: list[str] | None = None
 
 
 class ReadbackIn(BaseModel):
@@ -122,6 +128,9 @@ async def prepare_question(
             reference_points=body.reference_points,
             level=body.level.strip(),
             question_level=body.question_level.strip() or "L1",
+            bind_object=body.bind_object.strip(),
+            scene=body.scene.strip(),
+            atoms=body.atoms,
         )
     except KeyError as exc:
         raise HTTPException(404, "伴读会话不存在") from exc
@@ -144,6 +153,9 @@ async def submit_turn(
             chunk_text=body.chunk_text.strip(),
             reference_points=body.reference_points,
             level=body.level.strip(),
+            bind_object=body.bind_object.strip(),
+            scene=body.scene.strip(),
+            atoms=body.atoms,
         )
     except KeyError as exc:
         raise HTTPException(404, "伴读会话不存在") from exc

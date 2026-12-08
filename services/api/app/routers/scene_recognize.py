@@ -19,6 +19,7 @@ from app.database import get_db
 from app.deps import get_current_user
 from app.models import ScenePhotoQuota, User
 from app.services.scene_vl import refine_scene_labels
+from app.services import corpus_retrieval
 from app.services.user_assets import list_active_entitlements
 
 router = APIRouter(prefix="/learning", tags=["learning"])
@@ -53,6 +54,7 @@ class SceneLabelOut(BaseModel):
     anchor_x: float = 0.5
     anchor_y: float = 0.42
     source: str = "cloud"
+    corpus: dict[str, Any] | None = None
 
 
 class SceneRecognizeOut(BaseModel):
@@ -143,18 +145,29 @@ async def scene_recognize(
             detail=f"云端识物失败：{exc}",
         ) from exc
     model = (settings.scene_vl_model or "qwen3-vl-plus").strip() or "qwen3-vl-plus"
-    return SceneRecognizeOut(
-        labels=[
+    labels: list[SceneLabelOut] = []
+    for row in items:
+        word = str(row["word"]).strip()
+        corpus_pack = corpus_retrieval.retrieve({
+            'material_type': 'photo',
+            'bind_object': word,
+            'source_ref': {'kind': 'photo', 'pointer': image_hash[:12]},
+        })
+        labels.append(
             SceneLabelOut(
-                word=str(row["word"]),
+                word=word,
                 chinese=str(row.get("chinese") or ""),
                 confidence=float(row.get("confidence") or 0.8),
                 anchor_x=float(row.get("anchor_x") or 0.5),
                 anchor_y=float(row.get("anchor_y") or 0.42),
                 source="cloud",
+                corpus=corpus_retrieval.compact_pack(corpus_pack)
+                if corpus_pack.get('matched')
+                else None,
             )
-            for row in items
-        ],
+        )
+    return SceneRecognizeOut(
+        labels=labels,
         model=model,
         refined=True,
     )

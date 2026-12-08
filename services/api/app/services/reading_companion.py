@@ -22,7 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import ReadingCompanionSession, ReadingCompanionTurn
-from app.services import deeptutor, tutor_local_model
+from app.services import corpus_retrieval, deeptutor, tutor_local_model
 from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
@@ -485,6 +485,43 @@ def _turn_dict(turn: ReadingCompanionTurn) -> dict[str, Any]:
 # ---------------- 轮次动作 ----------------
 
 
+def _corpus_pack(
+    session: ReadingCompanionSession,
+    *,
+    bind_object: str,
+    scene: str,
+    atoms: list[str] | None,
+    excerpt: str,
+    level: str,
+) -> dict[str, Any]:
+    """按会话素材上下文取统一语料包（未命中 matched=False，由本流程降级）。"""
+    return corpus_retrieval.retrieve({
+        'material_type': session.material_type,
+        'material_id': session.material_id,
+        'bind_object': bind_object,
+        'scene': scene,
+        'atoms': atoms or [],
+        'excerpt': excerpt,
+        'level': level,
+        'source_ref': {'kind': session.material_type, 'pointer': session.material_id},
+    })
+
+
+def _corpus_points(pack: dict[str, Any], limit: int = 3) -> list[str]:
+    """命中的梯度句转成参考要点（英文为主，附中文释义），限条数避免挤占原文。"""
+    points: list[str] = []
+    for sentence in pack.get('sentences', [])[:limit]:
+        en = str(sentence.get('sentence_en') or '').strip()
+        cn = str(sentence.get('sentence_cn') or '').strip()
+        if en:
+            points.append(en + (f"（{cn}）" if cn else ""))
+    return points
+
+
+def _compact_corpus(pack: dict[str, Any]) -> dict[str, Any]:
+    return corpus_retrieval.compact_pack(pack)
+
+
 async def prepare_question(
     db: AsyncSession,
     *,
@@ -495,15 +532,28 @@ async def prepare_question(
     reference_points: list[str] | None = None,
     level: str = "",
     question_level: str = "L1",
+    bind_object: str = "",
+    scene: str = "",
+    atoms: list[str] | None = None,
 ) -> dict[str, Any]:
     """T1 出题：依据当前块生成一道理解题。通道全失败降级为不可用，不阻断阅读。"""
     session = await _get_session(db, session_id)
     if session is None or session.user_id != user_id:
         raise KeyError("companion session not found")
 
+    corpus_pack = _corpus_pack(
+        session,
+        bind_object=bind_object,
+        scene=scene,
+        atoms=atoms,
+        excerpt=chunk_text,
+        level=level,
+    )
+    merged_points = list(reference_points or []) + _corpus_points(corpus_pack)
+
     user_prompt = build_question_prompt(
         chunk_text=chunk_text,
-        reference_points=reference_points,
+        reference_points=merged_points,
         level=level,
         question_level=question_level,
     )
@@ -519,12 +569,14 @@ async def prepare_question(
                 "question": question,
                 "chunk_ref": chunk_ref,
                 "question_level": question_level,
+                "corpus": _compact_corpus(corpus_pack),
             }
     return {
         "ok": False,
         "reason": "question_unavailable",
         "question": "",
         "chunk_ref": chunk_ref,
+        "corpus": _compact_corpus(corpus_pack),
     }
 
 
@@ -539,6 +591,9 @@ async def submit_answer(
     chunk_text: str = "",
     reference_points: list[str] | None = None,
     level: str = "",
+    bind_object: str = "",
+    scene: str = "",
+    atoms: list[str] | None = None,
 ) -> dict[str, Any]:
     """提交一轮作答：双维判定 → 分支决策 → 落库。
 
@@ -557,9 +612,19 @@ async def submit_answer(
             "block_state": BLOCK_SKIPPED,
         }
 
+    corpus_pack = _corpus_pack(
+        session,
+        bind_object=bind_object,
+        scene=scene,
+        atoms=atoms,
+        excerpt=chunk_text,
+        level=level,
+    )
+    merged_points = list(reference_points or []) + _corpus_points(corpus_pack)
+
     judge = await judge_answer(
         chunk_text=chunk_text,
-        reference_points=reference_points or [],
+        reference_points=merged_points,
         prompt_text=prompt_text,
         spoken_text=spoken_text,
         level=level,
@@ -604,6 +669,7 @@ async def submit_answer(
             "reason": "judge_unavailable",
             "turn": _turn_dict(turn),
             "block_state": session.block_state,
+            "corpus": _compact_corpus(corpus_pack),
         }
 
     meaning = normalize_meaning(judge.get("meaning_status"))
@@ -657,6 +723,7 @@ async def submit_answer(
         "need_retry": outcome == OUTCOME_HINT_RETRY,
         "turn": _turn_dict(turn),
         "block_state": session.block_state,
+        "corpus": _compact_corpus(corpus_pack),
     }
 
 
