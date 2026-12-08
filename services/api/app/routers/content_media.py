@@ -206,12 +206,20 @@ def _parse_byte_range(range_header: str | None, length: int) -> tuple[int, int] 
     return start, end
 
 
+_IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
+_SMALL_IMAGE_MAX_BYTES = 1_000_000
+
+
 def _stream_oss_media(rel: str, request: Request) -> Response:
     """Proxy OSS bytes with Range so media_kit never HEADs a GET-signed URL.
 
     Doubao root cause: GET oss-redirect → 302 → signed OSS URL; media_kit then
     HEADs that Location and Aliyun returns 403 (signature is method-scoped).
     Keep HEAD metadata on this path and stream GET/Range from ECS→OSS.
+
+    Small cover images are buffered and returned with a long public
+    Cache-Control so nginx / the phone can reuse them (bucket force-download
+    makes signed OSS 302 unusable for NetworkImage).
     """
     safe = _safe_oss_relative(rel)
     if not oss_storage.oss_configured():
@@ -221,8 +229,24 @@ def _stream_oss_media(rel: str, request: Request) -> Response:
         raise HTTPException(status_code=404, detail="object not found")
     length = int(length)
     ctype = mimetypes.guess_type(safe)[0] or "application/octet-stream"
+    is_image = safe.lower().endswith(_IMAGE_SUFFIXES)
+    cache_control = (
+        "public, max-age=604800" if is_image else "private, max-age=60"
+    )
     byte_range = _parse_byte_range(request.headers.get("range"), length)
     if byte_range is None:
+        if is_image and 0 < length <= _SMALL_IMAGE_MAX_BYTES:
+            body = b"".join(oss_storage.open_object_stream(safe))
+            return Response(
+                content=body,
+                status_code=200,
+                media_type=ctype,
+                headers={
+                    "Content-Length": str(len(body)),
+                    "Accept-Ranges": "bytes",
+                    "Cache-Control": cache_control,
+                },
+            )
         stream = oss_storage.open_object_stream(safe)
         return StreamingResponse(
             stream,
@@ -231,7 +255,7 @@ def _stream_oss_media(rel: str, request: Request) -> Response:
             headers={
                 "Content-Length": str(length),
                 "Accept-Ranges": "bytes",
-                "Cache-Control": "private, max-age=60",
+                "Cache-Control": cache_control,
             },
         )
     start, end = byte_range
@@ -244,7 +268,7 @@ def _stream_oss_media(rel: str, request: Request) -> Response:
             "Content-Length": str(end - start + 1),
             "Content-Range": f"bytes {start}-{end}/{length}",
             "Accept-Ranges": "bytes",
-            "Cache-Control": "private, max-age=60",
+            "Cache-Control": cache_control,
         },
     )
 
