@@ -43,7 +43,7 @@ def test_safe_oss_relative_rejects_other_paths(rel: str) -> None:
 def test_oss_redirect_head_returns_metadata_not_signed_location(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """media_kit HEADs first; do not 302 to a GET-only signed URL."""
+    """media_kit HEADs first; video GET must stream (not 302 to GET-signed URL)."""
     rel = "reading/see_talk/001/video.mp4"
     monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)
     monkeypatch.setattr(oss_storage, "object_content_length", lambda _rel: 1_048_576)
@@ -51,6 +51,16 @@ def test_oss_redirect_head_returns_metadata_not_signed_location(
         oss_storage,
         "public_url_for_relative",
         lambda _rel: "https://example.invalid/signed-get-only",
+    )
+
+    class _FakeStream:
+        def __iter__(self):
+            yield b"abcdefghij"
+
+    monkeypatch.setattr(
+        oss_storage,
+        "open_object_stream",
+        lambda _rel, byte_start=None, byte_end=None: _FakeStream(),
     )
     client = TestClient(app)
     head = client.head(f"/api/content/media/oss-redirect?rel={rel}")
@@ -62,8 +72,37 @@ def test_oss_redirect_head_returns_metadata_not_signed_location(
 
     monkeypatch.setattr(oss_storage, "object_exists", lambda _rel: True)
     get = client.get(f"/api/content/media/oss-redirect?rel={rel}", follow_redirects=False)
+    assert get.status_code == 200
+    assert get.headers.get("accept-ranges") == "bytes"
+    assert get.headers.get("content-length") == "1048576"
+    assert "location" not in {k.lower() for k in get.headers.keys()}
+    assert get.content == b"abcdefghij"
+
+    ranged = client.get(
+        f"/api/content/media/oss-redirect?rel={rel}",
+        headers={"Range": "bytes=0-3"},
+        follow_redirects=False,
+    )
+    assert ranged.status_code == 206
+    assert ranged.headers.get("content-range") == "bytes 0-3/1048576"
+    assert ranged.headers.get("content-length") == "4"
+
+
+def test_oss_redirect_still_302_for_softsub_assets(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    rel = "reading/see_talk/001/video.en.srt"
+    monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)
+    monkeypatch.setattr(oss_storage, "object_exists", lambda _rel: True)
+    monkeypatch.setattr(
+        oss_storage,
+        "public_url_for_relative",
+        lambda _rel: "https://example.invalid/signed-srt",
+    )
+    client = TestClient(app)
+    get = client.get(f"/api/content/media/oss-redirect?rel={rel}", follow_redirects=False)
     assert get.status_code == 302
-    assert get.headers.get("location") == "https://example.invalid/signed-get-only"
+    assert get.headers.get("location") == "https://example.invalid/signed-srt"
 
 
 def test_oss_path_head_matches_query_form(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -79,6 +118,7 @@ def test_oss_path_head_matches_query_form(monkeypatch: pytest.MonkeyPatch) -> No
 def test_head_oss_metadata_404_when_missing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)
     monkeypatch.setattr(oss_storage, "object_content_length", lambda _rel: None)
+    content_media_router._LENGTH_CACHE.clear()
     with pytest.raises(HTTPException) as exc:
         content_media_router._head_oss_metadata("reading/see_talk/001/video.mp4")
     assert exc.value.status_code == 404
