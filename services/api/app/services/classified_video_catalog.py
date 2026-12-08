@@ -47,6 +47,22 @@ def clear_classified_catalog_cache() -> None:
     _CATALOG_CACHE = None
 
 
+def _frame_cover_path(video_rel: str) -> str:
+    """从 OSS mp4 抽帧的封面地址（服务端生成并缓存到 OSS）。"""
+    rel = (video_rel or "").strip().lstrip("/")
+    path = f"/api/content/media/frame-cover?rel={quote(rel, safe='')}"
+    base = (settings.media_public_base or "").strip().rstrip("/")
+    return f"{base}{path}" if base else path
+
+
+def _cover_blocked(url: str) -> bool:
+    """大陆不可达或会过期的封面：YouTube 缩略图、http 热链、空值。"""
+    low = url.strip().lower()
+    if not low:
+        return True
+    return "ytimg.com" in low or "youtube.com" in low or low.startswith("http://")
+
+
 def oss_redirect_path(relative: str) -> str:
     """Absolute URL for an OSS-backed media path.
 
@@ -157,12 +173,16 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         duration_sec = None
 
     item_id = str(row.get("id") or "").strip()
+    video_rel = str(row.get("video_rel") or "").strip()
     cover_url = str(row.get("cover_url") or "").strip()
     cover_rel = str(row.get("cover_rel") or "").strip()
     # Mirrored OSS cover first: B站 hotlinks are http:// and expire, which
-    # shows up as blank covers on release builds.
+    # shows up as blank covers on release builds. OSS 片源若封面还是 YouTube
+    # 缩略图（i.ytimg.com 大陆不可达），改为从 mp4 抽帧，彻底去掉外部依赖。
     if cover_rel:
         cover = oss_redirect_path(cover_rel)
+    elif source_type == "oss" and video_rel and _cover_blocked(cover_url):
+        cover = _frame_cover_path(video_rel)
     elif cover_url:
         cover = cover_url
     else:
@@ -201,7 +221,7 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         )
 
     # Default: OSS mp4 via authorized-shaped feed item (App preview path).
-    rel = str(row.get("video_rel") or "").strip()
+    rel = video_rel
     if not rel:
         return None
     # When the catalog marks the row as OSS-hosted, always play the object —
