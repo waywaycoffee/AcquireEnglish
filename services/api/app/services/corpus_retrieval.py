@@ -73,8 +73,10 @@ def compact_pack(pack: dict[str, Any]) -> dict[str, Any]:
         'verbs': pack.get('verbs'),
         'glue_templates': pack.get('glue_templates'),
         'synonyms': pack.get('synonyms'),
+        'phrases': pack.get('phrases'),
         'transforms': pack.get('transforms'),
         'word_meta': pack.get('word_meta'),
+        'grammar_points': pack.get('grammar_points'),
         'video_examples': pack.get('video_examples'),
         'video_related': pack.get('video_related'),
     }
@@ -219,6 +221,7 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
     verbs: list[str] = []
     templates: list[dict[str, Any]] = []
     synonyms: list[dict[str, Any]] = []
+    phrases: list[dict[str, Any]] = []
 
     if obj:
         sentences = corpus_seed.sentences_for_object(
@@ -229,6 +232,7 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
             obj, scene=scene or None, limit=4,
         )
         synonyms = corpus_seed.synonyms_for(obj)
+        phrases = corpus_seed.phrases_for(obj, scene=scene or None, limit=4)
 
         # 跨场景降级：场景过滤后专属句 / 动词全空时，去掉场景再取一次。
         if scene and not sentences and not verbs:
@@ -237,6 +241,7 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
             )
             verbs = corpus_seed.related_verbs(obj)
             templates = corpus_seed.glue_templates(obj, limit=4)
+            phrases = corpus_seed.phrases_for(obj, limit=4)
 
     # 句子 / 绑定动词是对象专属语料；胶水模板为通用槽模板，未知对象也能填充，
     # 不计入"命中锚点"，只作为脚手架随包返回。视频例句来自专用种子，单独一层旁挂。
@@ -247,6 +252,12 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
 
     transforms = _transforms_for_sentences(sentences)
     word_meta = _word_meta_from_sentences(sentences, obj)
+
+    sentence_patterns = {
+        str(row.get('pattern') or '').strip() for row in sentences
+        if str(row.get('pattern') or '').strip()
+    }
+    grammar = corpus_seed.grammar_for_patterns(sentence_patterns)
 
     source_ref = context.get('source_ref') or {}
     if not isinstance(source_ref, dict):
@@ -265,8 +276,10 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
         'verbs': verbs,
         'glue_templates': templates,
         'synonyms': synonyms,
+        'phrases': phrases,
         'transforms': transforms,
         'word_meta': word_meta,
+        'grammar_points': grammar,
         'video_examples': video_examples,
         'video_related': video_related,
         'source_ref': {

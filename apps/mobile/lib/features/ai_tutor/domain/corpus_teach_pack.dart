@@ -31,6 +31,8 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
   final List<dynamic> verbs = _asList(pack['verbs']);
   final List<dynamic> templates = _asList(pack['glue_templates']);
   final List<dynamic> synonyms = _asList(pack['synonyms']);
+  final List<dynamic> phrases = _asList(pack['phrases']);
+  final List<dynamic> grammar = _asList(pack['grammar_points']);
   final List<dynamic> transforms = _asList(pack['transforms']);
   final List<dynamic> videoExamples = _asList(pack['video_examples']);
   final List<dynamic> videoRelated = _asList(pack['video_related']);
@@ -79,6 +81,19 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
     if (joined.isNotEmpty) buf.writeln('搭配动词：$joined');
   }
 
+  if (phrases.isNotEmpty) {
+    final List<String> phraseParts = <String>[];
+    for (final dynamic row in phrases) {
+      if (row is! Map) continue;
+      final String phrase = '${row['phrase'] ?? ''}'.trim();
+      if (phrase.isEmpty) continue;
+      final String cn = '${row['cn'] ?? ''}'.trim();
+      phraseParts.add(cn.isEmpty ? phrase : '$phrase（$cn）');
+      if (phraseParts.length >= 3) break;
+    }
+    if (phraseParts.isNotEmpty) buf.writeln('语块：${phraseParts.join(' / ')}');
+  }
+
   for (final dynamic row in templates.take(2)) {
     if (row is! Map) continue;
     final String filled =
@@ -93,6 +108,21 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
     final String explain = '${row['explain'] ?? ''}'.trim();
     buf.writeln(
       '升级：$advanced${explain.isEmpty ? '' : '（$explain）'}',
+    );
+  }
+
+  for (final dynamic row in grammar.take(2)) {
+    if (row is! Map) continue;
+    final String name = '${row['name'] ?? ''}'.trim();
+    if (name.isEmpty) continue;
+    final String cefr = '${row['cefr'] ?? ''}'.trim();
+    final String description = '${row['description'] ?? ''}'.trim();
+    final String note = '${row['note'] ?? ''}'.trim();
+    final String tail = description.isNotEmpty
+        ? description
+        : note;
+    buf.writeln(
+      '语法：$name${cefr.isEmpty ? '' : '（$cefr）'}${tail.isEmpty ? '' : ' · $tail'}',
     );
   }
 

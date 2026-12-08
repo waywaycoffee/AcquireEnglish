@@ -175,3 +175,30 @@ CREATE TABLE IF NOT EXISTS ik_photo_corpus_item (
     FOREIGN KEY (resource_id) REFERENCES ik_media_video_source (id)
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='拍照识物 / 视频例句语料';
+
+-- 固定搭配 / 语块：按锚点词检索，遇词带出词组与释义，不作出题判题。
+CREATE TABLE IF NOT EXISTS ik_phrase (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  base_word VARCHAR(128) NOT NULL COMMENT '锚点词，归一后小写',
+  phrase VARCHAR(255) NOT NULL COMMENT '语块 / 固定搭配',
+  cn VARCHAR(255) NULL COMMENT '中文释义',
+  pos ENUM('noun','verb','adj','adv','prep','conj','pron','det','other') NOT NULL DEFAULT 'noun',
+  cefr VARCHAR(8) NULL,
+  scene_tags JSON NULL COMMENT '["kitchen","daily"]',
+  example VARCHAR(512) NULL COMMENT '短例句，便于跟读',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (id),
+  KEY idx_base_word (base_word, pos),
+  KEY idx_scene (scene_tags)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='固定搭配 / 语块种子';
+
+-- 句型 → 语法点关联：按命中句 pattern 挂接对应语法点旁挂卡片。
+CREATE TABLE IF NOT EXISTS grammar_link_map (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  base_pattern VARCHAR(255) NOT NULL COMMENT '对齐 sentence / transform 的 pattern',
+  point_id VARCHAR(128) NOT NULL COMMENT '语法点 id，对齐 grammar_points.point_id',
+  note VARCHAR(255) NULL COMMENT '挂接说明，给用户看',
+  PRIMARY KEY (id),
+  KEY idx_pattern (base_pattern),
+  KEY idx_point (point_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='句型到语法点的关联映射';

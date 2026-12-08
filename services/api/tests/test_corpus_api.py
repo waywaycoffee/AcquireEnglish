@@ -144,3 +144,31 @@ def test_video_related_shares_scene_and_excludes_anchor():
     assert 'cat' not in related_tags
     assert 'dog' in related_tags
     assert all('media' in row and 'start' in row for row in data['video_related'])
+
+
+def test_retrieve_exposes_phrases_and_compact_pack():
+    body = RetrieveIn(material_type='photo', bind_object='cup', scene='kitchen')
+    data = corpus_retrieve(body)
+    assert data['phrases']
+    assert all('phrase' in row and 'cn' in row for row in data['phrases'])
+    packed = corpus_retrieval.compact_pack(data)
+    assert packed['phrases'] == data['phrases']
+
+
+def test_retrieve_grammar_points_linked_by_pattern():
+    body = RetrieveIn(material_type='reading', bind_object='cup')
+    data = corpus_retrieve(body)
+    assert data['grammar_points']
+    point_ids = {row['point_id'] for row in data['grammar_points']}
+    assert 'tense.present_simple' in point_ids
+    sample = data['grammar_points'][0]
+    assert sample['name'] and sample['cefr'] and sample['description']
+    packed = corpus_retrieval.compact_pack(data)
+    assert packed['grammar_points'] == data['grammar_points']
+
+
+def test_retrieve_unknown_object_has_no_phrases_or_grammar():
+    body = RetrieveIn(material_type='reading', bind_object='ufo')
+    data = corpus_retrieve(body)
+    assert data['phrases'] == []
+    assert data['grammar_points'] == []

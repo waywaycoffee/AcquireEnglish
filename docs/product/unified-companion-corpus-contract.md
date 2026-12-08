@@ -120,6 +120,11 @@ Focus.bind_object / lemma / grammar_id
 
 两层均只作讲解卡片旁挂；伴读气泡不把整条例句清单当话术念出。
 
+统一检索包另挂两层语言知识旁挂（同样不进出题 / 判题 prompt）：
+
+- `phrases`：锚点词的固定搭配 / 语块，字段 `base_word / phrase / cn / pos / cefr / scene_tags / example`；遇词联想词组与释义，按场景软排序。
+- `grammar_points`：按命中句 `pattern` 关联出的语法点子集，字段 `point_id / name / category / cefr / exams / description / note`；只挂当前句型涉及的点，不回传全量语法表。
+
 ### 5.3 入库（喂语料时）
 
 | 原料 | Atom | SourceRef |
