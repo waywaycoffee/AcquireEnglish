@@ -168,9 +168,10 @@ ORM 模型：`app/models.py` → `ReadingCompanionSession` / `ReadingCompanionTu
 
 - 数据层：`apps/mobile/lib/features/reading/data/reading_companion_client.dart`，对齐 6 个端点（sessions / state / turn/question / turn / readback / block/finish），鉴权与 baseUrl 复用既有 `authSessionProvider`、`learningSettingsProvider`。
 - 页面：`features/reading/presentation/reading_companion_screen.dart`，气泡式对话，状态覆盖 出题 → 作答 → 反馈（表扬 / 提示重答 / 规范句）→ 跟读收口；题目与规范句复用既有 `speakReadingText` 播 TTS。
+- 入口：阅读器工具条「AI 伴读」按钮（`reading_reader_screen.dart` 的 `_openCompanion`），以当前文章 `doc.id`、slice 内原文 `plainText`、`level` 作为素材上下文直推伴读页；参考要点暂留空，由后端基于原文出题。
 - 本版作答走文本输入；跟读按钮先以占位达标分提交，服务侧只判达标与计数。
 
 ## 9. P1 / P2 待办（未在本批落地）
 
-- **P1**：录音输入接入既有 ASR 转写；跟读分数接既有相似度打分服务（替换占位分）；阅读器 / 悬浮球入口与素材上下文（materialId、当前块文本、参考要点）打通；块级状态持久化到阅读进度；提示语块 / 句型从素材语块池取，而非模型自由生成。
+- **P1**：录音输入接入既有 ASR 转写；跟读分数接既有相似度打分服务（替换占位分）；块级状态持久化到阅读进度；提示语块 / 句型从素材语块池取，而非模型自由生成；为出题补充素材侧参考要点（当前留空，后端依据原文生成）。
 - **P2**：回指式表扬文案强化；错句标签统计与小结回流 FSRS 句型卡；会话级跨端续接；基于错误数据的主题 / 语块分层。
