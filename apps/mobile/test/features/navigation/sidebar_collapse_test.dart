@@ -14,6 +14,7 @@ Widget _app() => const ProviderScope(
     child: MaterialApp(
       home: Scaffold(
         body: CollapsibleSidebarLayout(
+          sidebarExtent: 200,
           sidebar: SizedBox(width: 200, child: Text('sidebar')),
           content: Center(child: Text('content')),
         ),

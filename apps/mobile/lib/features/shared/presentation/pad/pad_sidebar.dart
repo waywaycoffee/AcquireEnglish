@@ -15,6 +15,20 @@ class PadSidebar extends ConsumerStatefulWidget {
 
   final AppNavDestination current;
 
+  /// Card width when the window is narrow / wide.
+  static const double compactWidth = 196;
+  static const double wideWidth = 220;
+
+  /// Left gap between the window edge and the card (see [build]).
+  static const double leftMargin = 14;
+
+  /// Total laid-out width, used by [CollapsibleSidebarLayout] so the content
+  /// column can be sized in one pass instead of animating the split.
+  static double extentOf(BuildContext context) {
+    final double width = MediaQuery.sizeOf(context).width;
+    return (width < 1180 ? compactWidth : wideWidth) + leftMargin;
+  }
+
   @override
   ConsumerState<PadSidebar> createState() => _PadSidebarState();
 }
@@ -124,9 +138,9 @@ class _PadSidebarState extends ConsumerState<PadSidebar> {
         AppNavDestination.sidebarRailDestinations;
 
     return Container(
-      width: compact ? 196 : 220,
+      width: compact ? PadSidebar.compactWidth : PadSidebar.wideWidth,
       margin: EdgeInsets.fromLTRB(
-        14,
+        PadSidebar.leftMargin,
         topInset + windowControlsInset + 14,
         0,
         14,

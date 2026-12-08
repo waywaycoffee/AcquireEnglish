@@ -127,6 +127,9 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
         child: widget.showNavigation
             ? CollapsibleSidebarLayout(
                 forceExpanded: tourActive,
+                sidebarExtent: useIconRail
+                    ? AppNavRail.width
+                    : PadSidebar.extentOf(context),
                 sidebar: useIconRail
                     ? AppNavRail(
                         key: tourActive ? FeatureTourKeys.bottomNav : null,

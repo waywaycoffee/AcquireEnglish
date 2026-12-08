@@ -12,10 +12,19 @@ import 'sidebar_collapsed_provider.dart';
 /// Hit testing matches [PadBackButton] reliability: opaque material button,
 /// 44×44 minimum, elevated above scrolling content so ListView/PageView
 /// gestures cannot swallow the tap.
+///
+/// Performance contract: the content column is given its final width on the
+/// first frame after a toggle, so a collapse/expand costs **one** layout pass.
+/// The slide is done with a paint-time [Transform] on the rail only; animating
+/// the split width instead forced the whole page (lists, grids, network images)
+/// to re-layout on every frame, which is what made the toggle feel janky.
+/// The rail also stays mounted while collapsed so its state and preloaded
+/// content survive the toggle.
 class CollapsibleSidebarLayout extends ConsumerWidget {
   const CollapsibleSidebarLayout({
     required this.sidebar,
     required this.content,
+    required this.sidebarExtent,
     super.key,
     this.forceExpanded = false,
   });
@@ -23,66 +32,85 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
   final Widget sidebar;
   final Widget content;
 
+  /// Laid-out width of [sidebar] (including its own margin), e.g. 72 for
+  /// [AppNavRail] or 210/234 for [PadSidebar].
+  final double sidebarExtent;
+
   /// e.g. feature tour needs the rail visible.
   final bool forceExpanded;
 
   static const Key handleKey = Key('sidebar-toggle-handle');
+
+  /// Short enough to read as a slide, not as a slow animation.
+  static const Duration slideDuration = Duration(milliseconds: 140);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bool collapsed =
         !forceExpanded && ref.watch(sidebarCollapsedProvider);
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final double extent = sidebarExtent;
+    final double seamX = collapsed ? 0 : extent;
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(end: collapsed ? 0 : 1),
-      duration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 220),
+      duration: reduceMotion ? Duration.zero : slideDuration,
       curve: Curves.easeOutCubic,
       builder: (BuildContext context, double factor, Widget? _) {
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        return Stack(
+          clipBehavior: Clip.none,
           children: <Widget>[
-            if (factor > 0.001)
-              ClipRect(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: factor,
-                  child: GestureDetector(
-                    onLongPress: forceExpanded
-                        ? null
-                        : () => ref
-                            .read(sidebarCollapsedProvider.notifier)
-                            .toggle(),
-                    child: sidebar,
-                  ),
-                ),
+            Positioned.fill(
+              child: Padding(
+                padding: EdgeInsets.only(left: seamX),
+                child: content,
               ),
-            Expanded(
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: <Widget>[
-                  Positioned.fill(child: content),
-                  if (!forceExpanded)
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: 48,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: _SidebarEdgeHandle(
-                          collapsed: collapsed,
-                          onTap: () => ref
-                              .read(sidebarCollapsedProvider.notifier)
-                              .toggle(),
+            ),
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: extent,
+              child: IgnorePointer(
+                ignoring: collapsed,
+                // Stays mounted (state and preloads survive the toggle) but is
+                // taken out of painting/hit-testing once fully slid out.
+                child: Offstage(
+                  offstage: collapsed && factor <= 0.001,
+                  child: ClipRect(
+                    child: Transform.translate(
+                      offset: Offset(-extent * (1 - factor), 0),
+                      child: RepaintBoundary(
+                        child: GestureDetector(
+                          onLongPress: forceExpanded
+                              ? null
+                              : () => ref
+                                  .read(sidebarCollapsedProvider.notifier)
+                                  .toggle(),
+                          child: sidebar,
                         ),
                       ),
                     ),
-                ],
+                  ),
+                ),
               ),
             ),
+            if (!forceExpanded)
+              Positioned(
+                left: seamX,
+                top: 0,
+                bottom: 0,
+                width: 48,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: _SidebarEdgeHandle(
+                    collapsed: collapsed,
+                    onTap: () => ref
+                        .read(sidebarCollapsedProvider.notifier)
+                        .toggle(),
+                  ),
+                ),
+              ),
           ],
         );
       },

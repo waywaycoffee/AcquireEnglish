@@ -259,7 +259,12 @@ class _TapPictureBookReaderScreenState
     final String en = first.englishAudioUrl.trim();
     if (en.isNotEmpty) {
       // Warm decoder without autoplay; first user/page play reuses buffer.
-      unawaited(_player.open(Media(en), play: false));
+      // A failed warm-up must not surface as an unhandled async error.
+      unawaited(() async {
+        try {
+          await _player.open(Media(en), play: false);
+        } catch (_) {}
+      }());
     }
   }
 
@@ -282,7 +287,20 @@ class _TapPictureBookReaderScreenState
       _position = Duration.zero;
       _duration = Duration.zero;
     });
-    await _player.open(Media(url), play: true);
+    try {
+      await _player.open(Media(url), play: true);
+    } catch (_) {
+      // Media host/CDN failed (e.g. 403 on the asset host). Say so instead of
+      // leaving the page silently "playing nothing".
+      if (!mounted) return;
+      setState(() {
+        _audioKind = _TapAudioKind.idle;
+        _playing = false;
+        _position = Duration.zero;
+        _duration = Duration.zero;
+      });
+      _toast('音频加载失败，请检查网络后重试');
+    }
   }
 
   Future<void> _playSentenceKaraoke(TapPicturePage page) async {
@@ -600,7 +618,11 @@ class _TapPictureBookReaderScreenState
 
   Future<void> _togglePagePlayback(TapPicturePage page) async {
     final bool hasSentence = TapBookPlayAll.pageHasSentenceAudio(page);
-    if (!hasSentence && !_playAll) return;
+    if (!hasSentence && !_playAll) {
+      // Some OCR packs have pages without narration; do not fail silently.
+      _toast('这一页还没有配音');
+      return;
+    }
     if (_playing &&
         (_audioKind == _TapAudioKind.englishPage ||
             _audioKind == _TapAudioKind.chinesePage)) {
