@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,11 @@ VIDEO_CRF = 24
 VIDEO_MAXRATE = "800k"
 AUDIO_KBPS = "96k"
 
+# Some machines ship a tiny bash "ffprobe shim" that only answers duration.
+# Prefer a real ffmpeg binary and fall back to parsing `ffmpeg -i` stderr.
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+FFPROBE = os.environ.get("FFPROBE") or shutil.which("ffprobe") or "ffprobe"
+
 
 def bucket() -> oss2.Bucket:
     ak = os.environ.get("OSS_AK") or os.environ.get("OSS_ACCESS_KEY_ID")
@@ -63,17 +69,79 @@ def key_for(rel: str) -> str:
     return f"{KEY_PREFIX}/{rel}" if KEY_PREFIX else rel
 
 
+def _probe_via_ffmpeg(path: Path) -> dict[str, Any]:
+    """Parse stream metadata from ffmpeg -i when ffprobe is missing/shimmed."""
+    proc = subprocess.run(
+        [FFMPEG, "-hide_banner", "-i", str(path)],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    text = proc.stderr or ""
+    codec = None
+    width = height = 0
+    kbps = 0
+    duration = 0.0
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", text)
+    if m:
+        duration = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    m = re.search(
+        r"Video:\s*([A-Za-z0-9_]+)(?:\s|\().*?,\s*(\d{2,5})x(\d{2,5})",
+        text,
+        re.DOTALL,
+    )
+    if m:
+        codec = m.group(1).lower()
+        width, height = int(m.group(2)), int(m.group(3))
+    m = re.search(r"Video:.*?(\d+)\s*kb/s", text, re.DOTALL)
+    if m:
+        kbps = int(m.group(1))
+    else:
+        m = re.search(r"bitrate:\s*(\d+)\s*kb/s", text)
+        if m:
+            kbps = int(m.group(1))
+    # Brand hint when stream line is incomplete (truncated download / odd mux).
+    if not codec:
+        head = path.read_bytes()[:64]
+        if b"av01" in head or b"av1C" in head:
+            codec = "av1"
+        elif b"avc1" in head:
+            codec = "h264"
+    return {
+        "codec": codec,
+        "width": width,
+        "height": height,
+        "kbps": kbps,
+        "duration": duration,
+    }
+
+
 def probe(path: Path) -> dict[str, Any]:
-    raw = subprocess.run(
-        [
-            "ffprobe", "-v", "error", "-select_streams", "v:0",
-            "-show_entries", "stream=codec_name,width,height,bit_rate",
-            "-show_entries", "format=duration,bit_rate",
-            "-of", "json", str(path),
-        ],
-        capture_output=True, text=True, timeout=120,
-    ).stdout
-    data = json.loads(raw or "{}")
+    raw = ""
+    err = ""
+    try:
+        proc = subprocess.run(
+            [
+                FFPROBE, "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=codec_name,width,height,bit_rate",
+                "-show_entries", "format=duration,bit_rate",
+                "-of", "json", str(path),
+            ],
+            capture_output=True, text=True, timeout=120,
+        )
+        raw = proc.stdout or ""
+        err = proc.stderr or ""
+    except (OSError, subprocess.SubprocessError):
+        return _probe_via_ffmpeg(path)
+
+    if "shim" in err.lower() or not raw.strip():
+        return _probe_via_ffmpeg(path)
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return _probe_via_ffmpeg(path)
+
     stream = (data.get("streams") or [{}])[0]
     fmt = data.get("format") or {}
     try:
@@ -84,13 +152,16 @@ def probe(path: Path) -> dict[str, Any]:
         duration = float(fmt.get("duration") or 0)
     except ValueError:
         duration = 0.0
-    return {
+    info = {
         "codec": stream.get("codec_name"),
         "width": int(stream.get("width") or 0),
         "height": int(stream.get("height") or 0),
         "kbps": kbps,
         "duration": duration,
     }
+    if not info.get("codec"):
+        return _probe_via_ffmpeg(path)
+    return info
 
 
 def is_faststart(path: Path) -> bool:
@@ -119,7 +190,7 @@ def needs_transcode(info: dict[str, Any], faststart: bool) -> tuple[bool, list[s
 def transcode(src: Path, dst: Path) -> None:
     subprocess.run(
         [
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
             "-i", str(src),
             "-vf", f"scale=-2:'min({MAX_HEIGHT},ih)'",
             "-c:v", "libx264", "-preset", "veryfast",
@@ -254,11 +325,11 @@ def main() -> int:
                 f"{result.get('reasons', [])} {result.get('error', '')}",
                 flush=True,
             )
-            if idx % 5 == 0:
+            if not args.dry_run and idx % 5 == 0:
                 PROGRESS.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    PROGRESS.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
     if not args.dry_run:
+        PROGRESS.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
         catalog.setdefault("meta", {})["normalized_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
         CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
     summary = {
