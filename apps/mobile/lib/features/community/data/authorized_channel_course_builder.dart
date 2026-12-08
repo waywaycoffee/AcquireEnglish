@@ -1,11 +1,11 @@
+import '../../library/data/authorized_cover_paths.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../sync/data/acquire_api_client.dart';
 
-/// Build a playable library course for Bob/Volka authorized videos.
+/// Build a playable library course for Bob/Volka / catalog OSS videos.
 ///
-/// V1.3: video plays from YouTube (`watchUrl`); English softsubs come from OSS
-/// (`misc/word_clips/samples/{bob|volka}/{id}.en.srt` via oss-redirect).
-/// Legacy OSS mp4 watchUrls still work as offline fallback.
+/// Prefer feed `subtitleEnUrl` / `subtitleZhUrl` (catalog-accurate). Fall back
+/// to guessing softsub rels beside an OSS mp4 watchUrl.
 LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
   if (item.source.trim().toLowerCase() != 'authorized') {
     return null;
@@ -22,12 +22,44 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
       ? item.id.trim()
       : 'authorized-$channelKey-${youtubeId.isEmpty ? 'video' : youtubeId}';
   final String episodeId = '$courseId-ep1';
-  final String cover = (item.coverUrl ?? '').trim();
-  final String enSub = _authorizedEnSubtitleUrl(
+  final String rawCover = (item.coverUrl ?? '').trim();
+  final String cover = rawCover.isNotEmpty && !isLegacyYoutubeCover(rawCover)
+      ? rawCover
+      : authorizedFrameCoverPath(channel: channelKey, youtubeId: youtubeId);
+  final String enSub = _authorizedSubtitleUrl(
+    feedUrl: item.subtitleEnUrl,
     watchUrl: watch,
     channel: channelKey,
     youtubeId: youtubeId,
+    lang: 'en',
   );
+  final String zhSub = _authorizedSubtitleUrl(
+    feedUrl: item.subtitleZhUrl,
+    watchUrl: watch,
+    channel: channelKey,
+    youtubeId: youtubeId,
+    lang: 'zh',
+  );
+
+  final List<LibrarySubtitleTrackItem> tracks = <LibrarySubtitleTrackItem>[];
+  if (enSub.isNotEmpty) {
+    tracks.add(
+      LibrarySubtitleTrackItem(
+        languageCode: 'en',
+        languageLabel: 'English',
+        path: enSub,
+      ),
+    );
+  }
+  if (zhSub.isNotEmpty) {
+    tracks.add(
+      LibrarySubtitleTrackItem(
+        languageCode: 'zh',
+        languageLabel: '中文',
+        path: zhSub,
+      ),
+    );
+  }
 
   return LibraryCourseData(
     id: courseId,
@@ -45,9 +77,7 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
         ? 'Authorized ${item.author} lesson with English captions.'
         : item.description!.trim(),
     coverImage: cover.isEmpty
-        ? (youtubeId.isEmpty
-            ? ''
-            : 'https://i.ytimg.com/vi/$youtubeId/hqdefault.jpg')
+        ? authorizedFrameCoverPath(channel: channelKey, youtubeId: youtubeId)
         : cover,
     totalEpisodes: 1,
     completedEpisodes: 0,
@@ -62,7 +92,7 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
         numberStr: '1',
         title: item.title,
         durationMinutes: ((item.durationSec ?? 600) / 60).round().clamp(1, 180),
-        hasChineseSubtitles: false,
+        hasChineseSubtitles: zhSub.isNotEmpty,
         hasEnglishSubtitles: enSub.isNotEmpty,
         completed: false,
         progressPercent: 0,
@@ -70,30 +100,29 @@ LibraryCourseData? buildAuthorizedChannelCourse(AcquireDailyFeedItemDto item) {
         videoAsset: watch,
         sourceUrl: watch,
         enSubtitleAsset: enSub.isEmpty ? null : enSub,
-        subtitleTracks: enSub.isEmpty
-            ? const <LibrarySubtitleTrackItem>[]
-            : <LibrarySubtitleTrackItem>[
-                LibrarySubtitleTrackItem(
-                  languageCode: 'en',
-                  languageLabel: 'English',
-                  path: enSub,
-                ),
-              ],
+        cnSubtitleAsset: zhSub.isEmpty ? null : zhSub,
+        subtitleTracks: tracks,
       ),
     ],
   );
 }
 
-String _authorizedEnSubtitleUrl({
+String _authorizedSubtitleUrl({
+  required String? feedUrl,
   required String watchUrl,
   required String channel,
   required String youtubeId,
+  required String lang,
 }) {
-  final String fromOssMp4 = _subtitleRedirectFromOssMp4Watch(watchUrl);
+  final String fromFeed = (feedUrl ?? '').trim();
+  if (fromFeed.isNotEmpty) {
+    return fromFeed;
+  }
+  final String fromOssMp4 = _subtitleRedirectFromOssMp4Watch(watchUrl, lang);
   if (fromOssMp4.isNotEmpty) {
     return fromOssMp4;
   }
-  if (youtubeId.isEmpty) {
+  if (lang != 'en' || youtubeId.isEmpty) {
     return '';
   }
   final String ch = channel == 'volka' ? 'volka' : 'bob';
@@ -104,21 +133,48 @@ String _authorizedEnSubtitleUrl({
   ).toString();
 }
 
-String _subtitleRedirectFromOssMp4Watch(String watchUrl) {
-  // Legacy: /api/content/media/oss-redirect?rel=.../id.mp4 → .../id.en.srt
+/// Guess softsub rel next to an OSS mp4 when the feed omitted subtitle URLs.
+///
+/// Layouts:
+/// - `…/foo.mp4` → `…/foo.{lang}.srt` (Bob, see_talk `video.en.srt`)
+/// - `…/NN/video.mp4` or `…/hl/…/video.mp4` → prefer `…/en.srt` when the stem
+///   is exactly `video` under course/ (minecraft / drama hl). see_talk keeps
+///   `video.en.srt` via the first rule when path starts with `reading/`.
+String _subtitleRedirectFromOssMp4Watch(String watchUrl, String lang) {
   final Uri? uri = Uri.tryParse(watchUrl);
   if (uri == null) {
     return '';
   }
   final String rel = uri.queryParameters['rel'] ?? '';
-  if (rel.isEmpty || !rel.endsWith('.mp4')) {
+  if (rel.isEmpty || !rel.toLowerCase().endsWith('.mp4')) {
     return '';
   }
-  final String srtRel = '${rel.substring(0, rel.length - 4)}.en.srt';
+  final String srtRel = softsubRelBesideVideo(rel, lang);
+  if (srtRel.isEmpty) {
+    return '';
+  }
   return Uri(
     path: uri.path.isEmpty ? '/api/content/media/oss-redirect' : uri.path,
     queryParameters: <String, String>{'rel': srtRel},
   ).toString();
+}
+
+/// Shared softsub naming next to an OSS video relative path.
+String softsubRelBesideVideo(String videoRel, String lang) {
+  final String rel = videoRel.trim().replaceAll('\\', '/');
+  if (!rel.toLowerCase().endsWith('.mp4')) {
+    return '';
+  }
+  final String code = lang.trim().toLowerCase();
+  if (code != 'en' && code != 'zh') {
+    return '';
+  }
+  // course/{slug}/NN/video.mp4 and …/hl/{clip}/video.mp4 use folder en.srt.
+  if (rel.startsWith('course/') && rel.endsWith('/video.mp4')) {
+    return '${rel.substring(0, rel.length - 'video.mp4'.length)}$code.srt';
+  }
+  // Default: stem.en.srt beside the mp4 (reading/see_talk, bob clips, …).
+  return '${rel.substring(0, rel.length - 4)}.$code.srt';
 }
 
 LibraryEpisodeItem? findAuthorizedEpisode(

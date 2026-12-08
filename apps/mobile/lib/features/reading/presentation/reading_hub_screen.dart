@@ -120,7 +120,10 @@ class _ReadingHubScreenState extends ConsumerState<ReadingHubScreen> {
                 ),
               ),
               subtitle: Text(
-                widget.selectForStudy ? '点下方加入今日计划' : '选择操作',
+                <String>[
+                  widget.selectForStudy ? '点下方加入今日计划' : '选择操作',
+                  if (doc.lexileLabel.isNotEmpty) doc.lexileLabel,
+                ].join(' · '),
                 style: TextStyle(color: AppDesignTokens.textSecondary),
               ),
             ),

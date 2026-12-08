@@ -28,6 +28,7 @@ import '../../player/presentation/asr_subtitle_cache.dart';
 import '../../player/presentation/subtitle_file_persist.dart';
 import '../../subtitle_completion/shared_bilibili_subtitle_sync.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../data/authorized_cover_paths.dart';
 import '../data/course_pack_mapper.dart';
 import 'course_directory_relink.dart';
 import 'library_mock_data.dart';
@@ -104,8 +105,36 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       decoded
           .map(_healInternalIdTitles)
           .map(_healDramaPlaceholderCover)
+          .map(_healAuthorizedCover)
           .toList(growable: false),
     );
+  }
+
+  /// 旧数据里授权课程封面存的是 i.ytimg.com，大陆网络必然白块；按课程 id
+  /// 还原频道与 YouTube id，改成服务端抽帧封面。
+  LibraryCourseData _healAuthorizedCover(LibraryCourseData course) {
+    final String id = course.id;
+    if (!id.startsWith('authorized-')) return course;
+    final bool legacy = isLegacyYoutubeCover(course.coverImage);
+    if (!legacy && course.coverImage.trim().isNotEmpty) return course;
+    final String rest = id.substring('authorized-'.length);
+    final int dash = rest.indexOf('-');
+    if (dash <= 0) return course;
+    final String channel = rest.substring(0, dash);
+    final String youtubeId = rest.substring(dash + 1);
+    final String cover = authorizedFrameCoverPath(
+      channel: channel,
+      youtubeId: youtubeId,
+    );
+    if (cover.isEmpty) return course;
+    final List<LibraryEpisodeItem> episodes = course.episodes
+        .map(
+          (LibraryEpisodeItem e) => isLegacyYoutubeCover(e.coverImage) || e.coverImage.trim().isEmpty
+              ? e.copyWith(coverImage: cover)
+              : e,
+        )
+        .toList(growable: false);
+    return course.copyWith(coverImage: cover, episodes: episodes);
   }
 
   List<LibraryCourseData> _assembleCatalog(List<LibraryCourseData> saved) {
@@ -1369,7 +1398,35 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     );
   }
 
+  Timer? _persistDebounce;
+  bool _persistDirty = false;
+
+  /// 播放中的进度更新每几秒一次，每次都整库序列化会在 UI isolate 上抖帧；
+  /// 这里把非 compact（进度类）写入合并成 4 秒一次，并在应用退到后台时立即落盘。
   Future<void> _persistImportedCourses({bool compact = true}) async {
+    if (!compact) {
+      _persistDirty = true;
+      _persistDebounce?.cancel();
+      _persistDebounce = Timer(const Duration(seconds: 4), () {
+        _persistDirty = false;
+        unawaited(_persistImportedCoursesNow(compact: false));
+      });
+      return;
+    }
+    _persistDebounce?.cancel();
+    _persistDirty = false;
+    await _persistImportedCoursesNow(compact: compact);
+  }
+
+  /// 立即落盘（生命周期暂停时调用）。
+  Future<void> flushPendingProgress() async {
+    if (!_persistDirty) return;
+    _persistDebounce?.cancel();
+    _persistDirty = false;
+    await _persistImportedCoursesNow(compact: false);
+  }
+
+  Future<void> _persistImportedCoursesNow({bool compact = true}) async {
     await _waitUntilCatalogHydrated();
     if (!Hive.isBoxOpen('prefs')) {
       return;
@@ -1789,8 +1846,23 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
     );
     final String? prevEnKey = bilibiliIdKeyFromPath(previous.enSubtitleAsset);
     final String? prevZhKey = bilibiliIdKeyFromPath(previous.cnSubtitleAsset);
-    final bool prevEnAligned = bilibiliMediaKeysAligned(prevEnKey, nextSourceKey);
-    final bool prevZhAligned = bilibiliMediaKeysAligned(prevZhKey, nextSourceKey);
+    // Non-Bilibili remote softsubs (OSS oss-redirect) have no BV key — keep them.
+    bool keepPrevRemoteSoftsub(String? path) {
+      if (!isRemoteSubtitlePath(path)) {
+        return false;
+      }
+      final String p = path!.trim();
+      return !p.contains('/bilibili/') &&
+          !p.contains(r'\bilibili\') &&
+          !p.contains(
+            '${Platform.pathSeparator}bilibili${Platform.pathSeparator}',
+          );
+    }
+
+    final bool prevEnAligned = bilibiliMediaKeysAligned(prevEnKey, nextSourceKey) ||
+        keepPrevRemoteSoftsub(previous.enSubtitleAsset);
+    final bool prevZhAligned = bilibiliMediaKeysAligned(prevZhKey, nextSourceKey) ||
+        keepPrevRemoteSoftsub(previous.cnSubtitleAsset);
     final String? mergedEn = nextHasEn
         ? next.enSubtitleAsset
         : (prevHasEn && prevEnAligned

@@ -57,6 +57,8 @@ PER_CREATOR_LIMIT = 8
 MAX_FOLLOWED_CREATORS = 6
 # Hard ceiling: reco50 + interest 散片(~140) + live B 站 hits.
 MAX_TOTAL_ITEMS = 220
+# Authorized (Bob/Volka) rows are a taste of the shelf, not the whole shelf.
+ENGLISH_BROWSE_AUTHORIZED_HEAD = 8
 # Soft deadline for English-audio sampling — never blocks returning the feed.
 AUDIO_SAMPLE_WAIT_SEC = 4.0
 
@@ -333,10 +335,14 @@ async def english_browse_feed(
             cookie=cookie,
             force_rebuild=force,
         )
+        # No pre-truncation here: slicing before the loose catalog merge let
+        # 36 authorized YouTube rows fill the whole window, so level shelves
+        # showed no A0/A1 clips at all and every item failed on CN networks.
         return merge_loose_catalog_into_feed(
-            merge_authorized_into_feed(browse, limit=ENGLISH_BROWSE_MAX),
+            merge_authorized_into_feed(browse),
             limit=ENGLISH_BROWSE_MAX,
             level=resolved_level,
+            max_authorized=ENGLISH_BROWSE_AUTHORIZED_HEAD,
         )
 
     # Live keyword search (not the shared daily shelf).

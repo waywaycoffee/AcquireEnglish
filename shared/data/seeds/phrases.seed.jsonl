@@ -1,0 +1,28 @@
+{"phrase_id":"phrase.cup-of","base_word":"cup","phrase":"a cup of","cn":"一杯（饮品）","pos":"noun","cefr":"A1","scene_tags":["kitchen","daily"],"example":"a cup of water"}
+{"phrase_id":"phrase.cup-into","base_word":"cup","phrase":"pour ... into the cup","cn":"把……倒进杯子","pos":"noun","cefr":"A2","scene_tags":["kitchen"],"example":"I pour water into the cup."}
+{"phrase_id":"phrase.apple-an","base_word":"apple","phrase":"an apple","cn":"一个苹果","pos":"noun","cefr":"A1","scene_tags":["food","daily"],"example":"This is an apple."}
+{"phrase_id":"phrase.apple-pick","base_word":"apple","phrase":"pick an apple","cn":"摘一个苹果","pos":"verb","cefr":"A2","scene_tags":["park","food"],"example":"She picks an apple from the tree."}
+{"phrase_id":"phrase.apple-juice","base_word":"apple","phrase":"apple juice","cn":"苹果汁","pos":"noun","cefr":"A1","scene_tags":["food","kitchen"],"example":"a glass of apple juice"}
+{"phrase_id":"phrase.water-drink","base_word":"water","phrase":"drink water","cn":"喝水","pos":"verb","cefr":"A1","scene_tags":["daily","kitchen"],"example":"Drink some water."}
+{"phrase_id":"phrase.water-glass","base_word":"water","phrase":"a glass of water","cn":"一杯水","pos":"noun","cefr":"A1","scene_tags":["kitchen","daily"],"example":"a glass of warm water"}
+{"phrase_id":"phrase.tree-under","base_word":"tree","phrase":"under the tree","cn":"在树下","pos":"noun","cefr":"A1","scene_tags":["park","outdoor"],"example":"The bench is under the tree."}
+{"phrase_id":"phrase.tree-climb","base_word":"tree","phrase":"climb a tree","cn":"爬树","pos":"verb","cefr":"A2","scene_tags":["park","outdoor"],"example":"The boy can climb the tree."}
+{"phrase_id":"phrase.bottle-of","base_word":"bottle","phrase":"a bottle of","cn":"一瓶（饮品）","pos":"noun","cefr":"A1","scene_tags":["kitchen","daily"],"example":"a bottle of water"}
+{"phrase_id":"phrase.bottle-water","base_word":"bottle","phrase":"water bottle","cn":"水壶；水瓶","pos":"noun","cefr":"A1","scene_tags":["daily","outdoor"],"example":"My water bottle is blue."}
+{"phrase_id":"phrase.egg-boiled","base_word":"egg","phrase":"a boiled egg","cn":"一个煮鸡蛋","pos":"noun","cefr":"A2","scene_tags":["food","kitchen"],"example":"I have a boiled egg for breakfast."}
+{"phrase_id":"phrase.egg-fried","base_word":"egg","phrase":"fried egg","cn":"煎蛋","pos":"noun","cefr":"A2","scene_tags":["food","kitchen"],"example":"a plate of fried egg"}
+{"phrase_id":"phrase.bench-sit","base_word":"bench","phrase":"sit on the bench","cn":"坐在长椅上","pos":"verb","cefr":"A1","scene_tags":["park","street"],"example":"We sit on the bench."}
+{"phrase_id":"phrase.book-read","base_word":"book","phrase":"read a book","cn":"读书；看书","pos":"verb","cefr":"A1","scene_tags":["school","home"],"example":"He is reading a book."}
+{"phrase_id":"phrase.book-story","base_word":"book","phrase":"a story book","cn":"一本故事书","pos":"noun","cefr":"A1","scene_tags":["school","home"],"example":"This is a story book."}
+{"phrase_id":"phrase.car-by","base_word":"car","phrase":"by car","cn":"乘汽车","pos":"noun","cefr":"A1","scene_tags":["street","daily"],"example":"We go there by car."}
+{"phrase_id":"phrase.car-get-in","base_word":"car","phrase":"get in the car","cn":"上车","pos":"verb","cefr":"A2","scene_tags":["street","daily"],"example":"She gets in the car."}
+{"phrase_id":"phrase.dog-walk","base_word":"dog","phrase":"walk the dog","cn":"遛狗","pos":"verb","cefr":"A2","scene_tags":["park","daily"],"example":"He walks the dog every day."}
+{"phrase_id":"phrase.dog-pet","base_word":"dog","phrase":"a pet dog","cn":"一只宠物狗","pos":"noun","cefr":"A1","scene_tags":["home","daily"],"example":"They have a pet dog."}
+{"phrase_id":"phrase.cat-feed","base_word":"cat","phrase":"feed the cat","cn":"喂猫","pos":"verb","cefr":"A2","scene_tags":["home","daily"],"example":"I feed the cat in the morning."}
+{"phrase_id":"phrase.ball-play","base_word":"ball","phrase":"play with a ball","cn":"玩球","pos":"verb","cefr":"A1","scene_tags":["play","toys"],"example":"The kids play with a ball."}
+{"phrase_id":"phrase.ball-kick","base_word":"ball","phrase":"kick the ball","cn":"踢球","pos":"verb","cefr":"A2","scene_tags":["play","park"],"example":"He kicks the ball."}
+{"phrase_id":"phrase.chair-sit","base_word":"chair","phrase":"sit on the chair","cn":"坐在椅子上","pos":"verb","cefr":"A1","scene_tags":["home","daily"],"example":"Please sit on the chair."}
+{"phrase_id":"phrase.door-open","base_word":"door","phrase":"open the door","cn":"开门","pos":"verb","cefr":"A1","scene_tags":["home","daily"],"example":"Open the door, please."}
+{"phrase_id":"phrase.door-knock","base_word":"door","phrase":"knock on the door","cn":"敲门","pos":"verb","cefr":"A2","scene_tags":["home","daily"],"example":"Someone knocks on the door."}
+{"phrase_id":"phrase.window-look","base_word":"window","phrase":"look out of the window","cn":"往窗外看","pos":"verb","cefr":"A2","scene_tags":["home","daily"],"example":"She looks out of the window."}
+{"phrase_id":"phrase.bag-school","base_word":"bag","phrase":"a school bag","cn":"一个书包","pos":"noun","cefr":"A1","scene_tags":["school","daily"],"example":"This is my school bag."}

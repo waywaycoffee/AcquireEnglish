@@ -1,7 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:path_provider/path_provider.dart';
+
+import '../../../constants/endpoints.dart';
 
 import '../../library/presentation/library_mock_data.dart';
 import '../../player/data/softsub_paths.dart';
@@ -113,6 +116,27 @@ Future<String?> existingOfficialBilibiliSubtitle({
     return null;
   }
   final Directory docs = await getApplicationDocumentsDirectory();
+  final String? cached = await _findLocalOfficialSubtitle(
+    docs: docs,
+    keys: keys,
+    fileName: fileName,
+  );
+  if (cached != null) {
+    return cached;
+  }
+  return _downloadOfficialSubtitleFromServer(
+    docs: docs,
+    bvKey: keys.first,
+    fileName: fileName,
+  );
+}
+
+/// Local lookup only (no network) for one BV folder list + file name.
+Future<String?> _findLocalOfficialSubtitle({
+  required Directory docs,
+  required List<String> keys,
+  required String fileName,
+}) async {
   final Directory root = Directory('${docs.path}/bilibili');
   if (!root.existsSync()) {
     return null;
@@ -133,6 +157,62 @@ Future<String?> existingOfficialBilibiliSubtitle({
     }
   }
   return null;
+}
+
+/// BV ids whose server-side softsub fetch already failed this session.
+final Set<String> _serverSoftsubMisses = <String>{};
+
+/// Fallback: pull the OSS copy (`subtitles/bilibili/<BV>/<en|zh>.srt`).
+///
+/// The catalog has carried both tracks for every cleared B站 row, but the
+/// player only looked at `Documents/bilibili/<BV>/`, which is populated by the
+/// manual official-CC download. Result: almost every clip claimed "当前视频没有
+/// 可跟读字幕". Fetch once, cache on disk, then the normal local lookup hits.
+Future<String?> _downloadOfficialSubtitleFromServer({
+  required Directory docs,
+  required String bvKey,
+  required String fileName,
+}) async {
+  final String bv = bvKey.split('-').first.trim();
+  if (bv.isEmpty || _serverSoftsubMisses.contains('$bv/$fileName')) {
+    return null;
+  }
+  final String base =
+      Endpoints.normalizeBaseUrl(Endpoints.baseUrl).replaceAll(RegExp(r'/$'), '');
+  final String rel = 'subtitles/bilibili/$bv/$fileName';
+  final String url =
+      '$base/api/content/media/oss-redirect?rel=${Uri.encodeComponent(rel)}';
+  try {
+    final Response<List<int>> res = await Dio().get<List<int>>(
+      url,
+      options: Options(
+        responseType: ResponseType.bytes,
+        followRedirects: true,
+        receiveTimeout: const Duration(seconds: 25),
+        sendTimeout: const Duration(seconds: 10),
+      ),
+    );
+    final List<int>? bytes = res.data;
+    if (bytes == null || bytes.length < 64) {
+      _serverSoftsubMisses.add('$bv/$fileName');
+      return null;
+    }
+    final String text = utf8.decode(bytes, allowMalformed: true);
+    if (!text.contains('-->')) {
+      _serverSoftsubMisses.add('$bv/$fileName');
+      return null;
+    }
+    final Directory dir = Directory('${docs.path}/bilibili/$bv');
+    if (!dir.existsSync()) {
+      dir.createSync(recursive: true);
+    }
+    final File file = File('${dir.path}${Platform.pathSeparator}$fileName');
+    await file.writeAsBytes(bytes, flush: true);
+    return isUsableSubtitlePath(file.path) ? file.path : null;
+  } catch (_) {
+    _serverSoftsubMisses.add('$bv/$fileName');
+    return null;
+  }
 }
 
 bool isRemoteSubtitlePath(String? path) {

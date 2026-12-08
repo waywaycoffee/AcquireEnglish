@@ -1,0 +1,13 @@
+{"pattern":"This is a [NP].","point_id":"tense.present_simple","note":"主系表陈述事物，一般现在时"}
+{"pattern":"This is a [adj] [NP].","point_id":"tense.present_simple","note":"主系表带形容词修饰，一般现在时"}
+{"pattern":"The [NP] is [adj].","point_id":"tense.present_simple","note":"主语 + be + 形容词，一般现在时"}
+{"pattern":"There is a [adj] [NP] in the [NP].","point_id":"tense.present_simple","note":"There be 存在句，一般现在时"}
+{"pattern":"I [verb] [NP].","point_id":"tense.present_simple","note":"主语 + 动词原形陈述习惯，一般现在时"}
+{"pattern":"I like [NP].","point_id":"tense.present_simple","note":"表达喜好，一般现在时"}
+{"pattern":"We can [verb] [adj] [NP] here.","point_id":"modal.can","note":"can 表能力或许可"}
+{"pattern":"You can [verb] [NP] from this [NP].","point_id":"modal.can","note":"can 表能够做某事"}
+{"pattern":"Could you [verb] the [NP] for me?","point_id":"modal.can","note":"could 是 can 的委婉请求形式"}
+{"pattern":"I am [verb]-ing [NP] into the [NP].","point_id":"nonfinite.gerund","note":"动词 -ing 形式，现在进行时"}
+{"pattern":"[Subject] is [verb]-ing a [NP] in the [NP].","point_id":"nonfinite.gerund","note":"动词 -ing 形式，现在进行时"}
+{"pattern":"The [subject] are [verb]-ing the [NP] [adv].","point_id":"nonfinite.gerund","note":"动词 -ing 形式，现在进行时"}
+{"pattern":"This [NP] is made of [NP].","point_id":"voice.passive","note":"be made of 被动结构，表材料"}

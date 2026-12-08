@@ -46,11 +46,12 @@ _DEFAULT_YTDLP = _TOOLS / ".venv" / "bin" / "yt-dlp"
 _DEFAULT_CACHE = _TOOLS / "cache"
 _DEFAULT_WHITELIST = _TOOLS / "tmp" / "yt_en_srt_whitelist.json"
 
-# Prefer H.264 MP4 ≤720p to keep first-batch sizes sane.
+# Prefer real H.264 (avc1). YouTube "best mp4" at ≤720 is often AV1, which
+# soft-decodes poorly on many Android phones (stuck / hot / A-V desync).
 _FORMAT = (
-    "bv*[height<=720][ext=mp4]+ba[ext=m4a]/"
-    "b[height<=720][ext=mp4]/"
-    "bv*[height<=720]+ba/"
+    "bv*[height<=720][vcodec^=avc1][ext=mp4]+ba[ext=m4a]/"
+    "bv*[height<=540][vcodec^=avc1]+ba[ext=m4a]/"
+    "b[height<=720][vcodec^=avc1]/"
     "b[height<=720]/b"
 )
 

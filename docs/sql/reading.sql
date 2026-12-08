@@ -119,3 +119,51 @@ CREATE TABLE IF NOT EXISTS ik_read_hit_knowledge (
   PRIMARY KEY (id),
   KEY idx_user_article (user_id, article_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='阅读命中知识点快照';
+
+-- 9. 受控伴读会话（块级问答闭环；ORM 表 reading_companion_sessions）
+-- 与读后集中讨论（ik_reading_speech）并存：本表记录块级当场问答的会话与块状态。
+CREATE TABLE IF NOT EXISTS reading_companion_sessions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  session_id VARCHAR(64) NOT NULL,
+  user_id BIGINT UNSIGNED NOT NULL,
+  material_type VARCHAR(24) NOT NULL DEFAULT 'reading',
+  material_id VARCHAR(120) NOT NULL DEFAULT '',
+  current_chunk VARCHAR(80) NOT NULL DEFAULT '',
+  block_state VARCHAR(16) NOT NULL DEFAULT 'pending' COMMENT 'pending/active/passed/reteach/skipped',
+  passed_count INT NOT NULL DEFAULT 0,
+  reteach_count INT NOT NULL DEFAULT 0,
+  total_turns INT NOT NULL DEFAULT 0,
+  upstream_session_id VARCHAR(64) NULL,
+  meta_json TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_companion_session (session_id),
+  UNIQUE KEY uk_companion_material (user_id, material_type, material_id),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='受控伴读会话';
+
+-- 10. 伴读轮次：双维判定 + 规范句 + 跟读记录（ORM 表 reading_companion_turns）
+CREATE TABLE IF NOT EXISTS reading_companion_turns (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  turn_id VARCHAR(64) NOT NULL,
+  session_id VARCHAR(64) NOT NULL,
+  user_id BIGINT UNSIGNED NOT NULL,
+  chunk_ref VARCHAR(80) NOT NULL DEFAULT '',
+  turn_no INT NOT NULL DEFAULT 1,
+  prompt_text TEXT NULL,
+  spoken_text TEXT NULL,
+  meaning_status VARCHAR(16) NOT NULL DEFAULT '' COMMENT 'correct/partial/wrong',
+  form_status VARCHAR(16) NOT NULL DEFAULT '' COMMENT 'ok/minor_error/heavy_error',
+  error_tags JSON NULL COMMENT 'tense/article/preposition/word_order/chunk/grammar/pronunciation/other',
+  model_sentence TEXT NULL,
+  hint_used JSON NULL,
+  readback_score INT NULL COMMENT 'ASR 相似度 0~100，复用既有打分链路',
+  readback_attempts INT NOT NULL DEFAULT 0,
+  outcome VARCHAR(16) NOT NULL DEFAULT '' COMMENT 'praise/model_readback/hint_retry/reteach/skipped',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_companion_turn (turn_id),
+  KEY idx_session (session_id),
+  KEY idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='伴读轮次记录';

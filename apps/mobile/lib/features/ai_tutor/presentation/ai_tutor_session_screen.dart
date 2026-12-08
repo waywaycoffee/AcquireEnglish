@@ -23,11 +23,13 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
+import '../data/corpus_client.dart';
 import '../data/video_kp_sidecar_loader.dart';
 import '../domain/companion_explain_cache.dart';
 import '../domain/companion_mode.dart';
 import '../domain/companion_teach_policy.dart';
 import '../domain/companion_voice_intent.dart';
+import '../domain/corpus_teach_pack.dart';
 import '../domain/line_teachability.dart';
 import '../domain/tutor_focus_material.dart';
 import '../domain/tutor_reply_audio.dart';
@@ -151,6 +153,11 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   double? _timeSeconds;
 
   LearnLoopClient _loop() => LearnLoopClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
+  CorpusClient _corpus() => CorpusClient(
         apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
         authToken: ref.read(authSessionProvider).accessToken,
       );
@@ -465,18 +472,33 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         : (_timedMediaId.trim().isNotEmpty
             ? _timedMediaId.trim()
             : widget.materialId.trim());
-    if (material.isEmpty) return null;
     final VideoKpSidecar? sidecar =
         await videoKpSidecarLoader.loadForEpisodeId(material);
-    if (sidecar == null) return null;
     final double? t = _timeSeconds;
     final int? startMs = t == null ? null : (t * 1000).round();
     final int? endMs = startMs == null ? null : startMs + 4000;
-    return sidecar.formatTeachPack(
+    final String? preset = sidecar?.formatTeachPack(
       excerpt: _contextExcerpt,
       lineStartMs: startMs,
       lineEndMs: endMs,
     );
+    if (preset != null && preset.trim().isNotEmpty) return preset;
+
+    // 侧车未命中：统一检索出口取 seed 语料包，仍未命中再交 LLM 兜底。
+    try {
+      final Map<String, dynamic> pack = await _corpus().retrieve(
+        materialType: _focus.materialType.trim().isEmpty
+            ? 'episode'
+            : _focus.materialType.trim(),
+        materialId: material,
+        excerpt: _contextExcerpt,
+        atoms: extractAtoms(_contextExcerpt),
+        sourceRefPointer: material,
+      );
+      return formatCorpusTeachPack(pack);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _sendExplain({

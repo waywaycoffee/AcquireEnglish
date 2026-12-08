@@ -58,6 +58,7 @@ def _item_from_corpus(row: dict[str, Any]) -> dict[str, Any]:
         'item_id': row.get('id') or '',
         'match': row.get('match') or '',
         'media': row.get('media') or '',
+        'start': float(row.get('start') or 0.0),
     }
 
 
@@ -119,6 +120,7 @@ async def generate_item(
         'item_id': '',
         'match': 'generated',
         'media': '',
+        'start': 0.0,
     }
 
 

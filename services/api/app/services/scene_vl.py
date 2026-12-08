@@ -15,15 +15,28 @@ _JSON_ARRAY_RE = re.compile(r"\[[\s\S]*\]")
 _SYSTEM = (
     "You label real-world photos for English learners. "
     "Return ONLY a JSON array, no markdown. Each item: "
-    '{"word":"laptop","chinese":"笔记本电脑","confidence":0.9,"anchor_x":0.42,"anchor_y":0.55}. '
+    '{"word":"laptop","chinese":"笔记本电脑","confidence":0.9,"anchor_x":0.42,"anchor_y":0.55,"scene":"home"}. '
     "Rules: ONLY nouns you can clearly see in THIS photo; never invent objects. "
     "English word lowercase (1-2 tokens); chinese short Simplified Chinese; "
     "confidence 0-1; anchor_x/y are approximate object centers (0-1). "
+    "scene is the coarse life setting, one of: home, kitchen, outdoor, park, "
+    "street, school, playground, shop, toys, nature, food, daily. "
     "Prefer the most salient specific objects (e.g. laptop, stool, kettlebell) "
     "over abstract tags like food/plant/product/object. "
     "If seed_labels disagree with the photo, IGNORE the seeds. "
     "Max 8 items."
 )
+
+# 粗生活场景白名单；不在表内的一律回落空，交由前端 / 检索降级处理。
+SCENE_KEYS: frozenset[str] = frozenset({
+    'home', 'kitchen', 'outdoor', 'park', 'street', 'school',
+    'playground', 'shop', 'toys', 'nature', 'food', 'daily',
+})
+
+
+def _normalize_scene(value: Any) -> str:
+    scene = re.sub(r'[^a-z]+', '', str(value or '').strip().lower())
+    return scene if scene in SCENE_KEYS else ''
 
 
 def _clamp01(value: Any, default: float) -> float:
@@ -76,6 +89,7 @@ def _normalize_items(raw: Any) -> list[dict[str, Any]]:
                 "confidence": _clamp01(item.get("confidence"), 0.8),
                 "anchor_x": _clamp01(item.get("anchor_x"), 0.5),
                 "anchor_y": _clamp01(item.get("anchor_y"), 0.42),
+                "scene": _normalize_scene(item.get("scene")),
             }
         )
         if len(out) >= 8:

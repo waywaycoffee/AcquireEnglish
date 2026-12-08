@@ -4,6 +4,20 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+
+def test_scene_vl_scene_whitelist_normalized():
+    from app.services.scene_vl import _normalize_scene, _normalize_items
+
+    assert _normalize_scene('Park') == 'park'
+    assert _normalize_scene('car') == ''
+    items = _normalize_items([
+        {'word': 'cat', 'chinese': '猫', 'scene': 'home'},
+        {'word': 'bus', 'chinese': '公交', 'scene': 'street'},
+    ])
+    assert items[0]['scene'] == 'home'
+    assert items[1]['scene'] == 'street'
+
+
 @pytest.mark.asyncio
 async def test_daily_photo_quota_is_atomic_and_retries_are_free(tmp_path):
     from app.database import Base

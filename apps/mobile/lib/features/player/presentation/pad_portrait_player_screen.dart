@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
 import 'package:media_kit/media_kit.dart';
+
+import '../../../constants/endpoints.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 import '../../../config/theme/theme_logic.dart';
@@ -39,6 +41,7 @@ import '../../import_course/data/bilibili_multipage.dart';
 import '../../import_course/data/netdisk_local_download.dart';
 import '../../import_course/data/subtitle_source_policy.dart';
 import '../../import_course/domain/bilibili_import.dart';
+import '../../community/data/authorized_channel_course_builder.dart';
 import 'hardsub_asr_repair.dart';
 import '../../library/domain/episode_local_ready.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -718,9 +721,12 @@ class PadPortraitPlayerScreenState
     _videoAsset = resource.videoAsset;
 
     if (widget.onlinePreview) {
+      // 小鹦式开播：视频先流式起来，softsub 并行挂上，不堵首帧。
       state.isPlaying = widget.autoPlay;
       setState(() => _isBootstrapping = false);
-      await _initVideo();
+      final Future<void> videoInitFuture = _initVideo();
+      unawaited(_attachCatalogSoftsubsForPreview(resource));
+      await videoInitFuture;
       return;
     }
 
@@ -755,6 +761,13 @@ class PadPortraitPlayerScreenState
     // Bilibili: pull official subs + force local MP4 before the player opens.
     String? enSub = resource.englishSubtitleAsset;
     String? zhSub = resource.chineseSubtitleAsset;
+    if (!isUsableSubtitlePath(enSub) || !isUsableSubtitlePath(zhSub)) {
+      final ({String? en, String? zh}) guessed = _guessOssSoftsubsBesideVideo(
+        resource.videoAsset ?? resource.episode?.sourceUrl,
+      );
+      enSub ??= guessed.en;
+      zhSub ??= guessed.zh;
+    }
     // Netdisk: /api/imports/{id}/srt needs auth — pull to local files first so
     // the player does not treat softsubs as missing and start ASR.
     final LibraryCourseData? netdiskCourse = resource.course;
@@ -1613,6 +1626,96 @@ class PadPortraitPlayerScreenState
     _showMessage('检测到串台字幕，已自动清除并重新生成');
   }
 
+  /// Online preview must still load catalog softsubs (OSS/authorized cards).
+  Future<void> _attachCatalogSoftsubsForPreview(
+    PlayerCourseLookupResult resource,
+  ) async {
+    String? enSub = resource.englishSubtitleAsset;
+    String? zhSub = resource.chineseSubtitleAsset;
+    if (!isUsableSubtitlePath(enSub) || !isUsableSubtitlePath(zhSub)) {
+      final ({String? en, String? zh}) guessed = _guessOssSoftsubsBesideVideo(
+        resource.videoAsset ?? resource.episode?.sourceUrl,
+      );
+      enSub ??= guessed.en;
+      zhSub ??= guessed.zh;
+    }
+    if (!isUsableSubtitlePath(enSub) && !isUsableSubtitlePath(zhSub)) {
+      return;
+    }
+    try {
+      List<PlayerSubtitleLine> resolved = const <PlayerSubtitleLine>[];
+      bool officialEnglish = false;
+      if (isUsableSubtitlePath(enSub)) {
+        final List<PlayerSubtitleLine> englishLines =
+            await loadSubtitleLines(enSub!);
+        List<PlayerSubtitleLine> chineseLines = const <PlayerSubtitleLine>[];
+        if (isUsableSubtitlePath(zhSub)) {
+          chineseLines = await loadSubtitleLines(zhSub!);
+        }
+        resolved = mergeSubtitleLines(
+          englishLines: englishLines,
+          chineseLines: chineseLines,
+        );
+        officialEnglish = resolved.any(
+          (PlayerSubtitleLine line) => isReliableOcrEnglish(line.english),
+        );
+      } else if (isUsableSubtitlePath(zhSub)) {
+        resolved = normalizeChineseOnlySubtitleLines(
+          await loadSubtitleLines(zhSub!),
+        );
+      }
+      if (!mounted || resolved.isEmpty) {
+        return;
+      }
+      setState(() {
+        state
+          ..loadLines(resolved, initialStartTime: widget.initialStartTime)
+          ..setSubtitleMode(
+            SubtitleDisplayMode.normalize(
+              ref.read(learningSettingsProvider).subtitleMode,
+            ),
+          );
+        _hasOfficialEnglish = officialEnglish;
+        _referenceSubtitleLines = resolved;
+        _usingAiSubtitles = false;
+        _usingAsrSentences = false;
+      });
+    } catch (e) {
+      // ignore: avoid_print
+      print('preview.softsub load error: $e');
+    }
+  }
+
+  /// When catalog omitted softsub URLs, guess oss-redirect next to the mp4.
+  ({String? en, String? zh}) _guessOssSoftsubsBesideVideo(String? videoPath) {
+    final String raw = (videoPath ?? '').trim();
+    if (!looksLikeApiContentMediaPath(raw)) {
+      return (en: null, zh: null);
+    }
+    final Uri? uri = Uri.tryParse(raw);
+    final String rel = uri?.queryParameters['rel'] ?? '';
+    if (rel.isEmpty || !rel.toLowerCase().endsWith('.mp4')) {
+      return (en: null, zh: null);
+    }
+    final String enRel = softsubRelBesideVideo(rel, 'en');
+    final String zhRel = softsubRelBesideVideo(rel, 'zh');
+    String? en;
+    String? zh;
+    if (enRel.isNotEmpty) {
+      en = Uri(
+        path: uri!.path.isEmpty ? '/api/content/media/oss-redirect' : uri.path,
+        queryParameters: <String, String>{'rel': enRel},
+      ).toString();
+    }
+    if (zhRel.isNotEmpty) {
+      zh = Uri(
+        path: uri!.path.isEmpty ? '/api/content/media/oss-redirect' : uri.path,
+        queryParameters: <String, String>{'rel': zhRel},
+      ).toString();
+    }
+    return (en: en, zh: zh);
+  }
+
   /// Drop catalog/persisted CC that belongs to a different BV than this episode.
   Future<({String? en, String? zh, bool dropped})> _filterForeignSubtitles({
     required PlayerCourseLookupResult resource,
@@ -1858,8 +1961,10 @@ class PadPortraitPlayerScreenState
     final bool isNetdiskStream =
         isNetdiskPlayUrl(_videoAsset) ||
         (netdiskCourseLookup != null && isNetdiskCourse(netdiskCourseLookup));
-    // Large demuxer cache only for progressive HTTP — local 2h MKV + 48MB OOMs.
-    final bool wantsLargeBuffer = isBilibili || isNetdiskPlayUrl(_videoAsset);
+    // Large demuxer cache for progressive HTTP / OSS — local 2h MKV must stay small.
+    final bool wantsLargeBuffer = isBilibili ||
+        isNetdiskPlayUrl(_videoAsset) ||
+        looksLikeApiContentMediaPath(_videoAsset);
     // Kill any still-disposing previous study player before opening another.
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;
@@ -1927,14 +2032,14 @@ class PadPortraitPlayerScreenState
           ),
           play: false,
         );
-      }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 8));
+      }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 20));
       if (!mounted || !identical(_videoPlayer, player)) return;
       await applyStudyPlaybackTuning(player, network: !playingLocalFile);
       // Netdisk MKV: wait for real video size so we do not play audio-only black.
       await waitForPlayerReady(
         player,
         timeout: Duration(
-          seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 8),
+          seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 20),
         ),
         requireVideoSize: isNetdiskStream && !playingLocalFile,
       );
@@ -2023,7 +2128,16 @@ class PadPortraitPlayerScreenState
     String source, {
     void Function(double? progress, String message)? onProgress,
   }) async {
-    final String trimmed = source.trim();
+    final String raw = source.trim();
+    // Feed may hand back a server-relative media path; players need absolute.
+    final String trimmed = (raw.startsWith('/api/') || raw.startsWith('/media/'))
+        ? '${Endpoints.normalizeBaseUrl(Endpoints.baseUrl).replaceAll(RegExp(r'/$'), '')}$raw'
+        : raw;
+    // OSS / API media must stream (createPlayerMediaUri absolutizes). Treating
+    // `/api/content/media/oss-redirect?…` as a local File throws and never plays.
+    if (looksLikeApiContentMediaPath(trimmed)) {
+      return (uri: trimmed, headers: null);
+    }
     final bool looksLocal =
         trimmed.isNotEmpty &&
         !trimmed.startsWith('http://') &&
@@ -2066,11 +2180,15 @@ class PadPortraitPlayerScreenState
         candidate = fallback;
       }
     }
+    if (looksLikeApiContentMediaPath(candidate)) {
+      return (uri: candidate, headers: null);
+    }
     final bool candidateLocal =
         candidate.isNotEmpty &&
         !candidate.startsWith('http://') &&
         !candidate.startsWith('https://') &&
-        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate);
+        !OfficialSkillCourseMedia.looksLikeEcsMediaPath(candidate) &&
+        !looksLikeApiContentMediaPath(candidate);
     // Netdisk: download current episode first for smooth local play; stream only
     // as fallback. Progressive MKV over Baidu is the main stutter/black source.
     if (isNetdiskPlayUrl(candidate)) {

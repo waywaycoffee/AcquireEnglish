@@ -7,13 +7,17 @@ existing authorized preview import path. Bilibili rows keep source=bilibili.
 
 from __future__ import annotations
 
+from app.config import settings
+
 import json
 import logging
 from pathlib import Path
+from functools import lru_cache
 from typing import Any
 from urllib.parse import quote, unquote
 
 from app.schemas import DailyFeedItemOut
+from app.services import oss_storage
 
 logger = logging.getLogger(__name__)
 
@@ -43,9 +47,33 @@ def clear_classified_catalog_cache() -> None:
     _CATALOG_CACHE = None
 
 
+def _frame_cover_path(video_rel: str) -> str:
+    """从 OSS mp4 抽帧的封面地址（服务端生成并缓存到 OSS）。"""
+    rel = (video_rel or "").strip().lstrip("/")
+    path = f"/api/content/media/frame-cover?rel={quote(rel, safe='')}"
+    base = (settings.media_public_base or "").strip().rstrip("/")
+    return f"{base}{path}" if base else path
+
+
+def _cover_blocked(url: str) -> bool:
+    """大陆不可达或会过期的封面：YouTube 缩略图、http 热链、空值。"""
+    low = url.strip().lower()
+    if not low:
+        return True
+    return "ytimg.com" in low or "youtube.com" in low or low.startswith("http://")
+
+
 def oss_redirect_path(relative: str) -> str:
+    """Absolute URL for an OSS-backed media path.
+
+    Feed clients (player + cover widgets) treat a leading ``/`` path as a
+    device file, so serve an absolute URL; relative stays only as a fallback
+    when no public base is configured.
+    """
     rel = (relative or "").strip().lstrip("/")
-    return f"/api/content/media/oss-redirect?rel={quote(rel, safe='')}"
+    path = f"/api/content/media/oss-redirect?rel={quote(rel, safe='')}"
+    base = (settings.media_public_base or "").strip().rstrip("/")
+    return f"{base}{path}" if base else path
 
 
 # Bilibili「看美剧学」teaching edits burn an inset drama window + side
@@ -90,6 +118,39 @@ def _is_loose_ready(row: dict[str, Any]) -> bool:
     return bool(str(row.get("external_id") or "").strip())
 
 
+@lru_cache(maxsize=1024)
+def _bilibili_sub_exists(bvid: str, lang: str) -> bool:
+    """B站散片的字幕在 OSS 按 BV 目录存放，目录行里常没写 rel。"""
+    try:
+        return oss_storage.object_exists(f"subtitles/bilibili/{bvid}/{lang}.srt")
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@lru_cache(maxsize=2048)
+def bilibili_subtitle_rels(bvid: str) -> tuple[str, str]:
+    """给 B 站片源补中英字幕 rel：先查已入库目录，再按约定探 OSS 对象。"""
+    bvid = bvid.strip()
+    if not bvid:
+        return ("", "")
+    try:
+        catalog = _load_catalog()
+    except Exception:  # noqa: BLE001
+        catalog = {}
+    for row in catalog.get("items") or []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("external_id") or "").strip() != bvid:
+            continue
+        en = str(row.get("subtitle_en_rel") or "").strip()
+        zh = str(row.get("subtitle_zh_rel") or "").strip()
+        if en or zh:
+            return (en, zh)
+    en = f"subtitles/bilibili/{bvid}/en.srt" if _bilibili_sub_exists(bvid, "en") else ""
+    zh = f"subtitles/bilibili/{bvid}/zh.srt" if _bilibili_sub_exists(bvid, "zh") else ""
+    return (en, zh)
+
+
 def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
     title = str(row.get("title") or "").strip()
     if not title:
@@ -112,12 +173,18 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         duration_sec = None
 
     item_id = str(row.get("id") or "").strip()
+    video_rel = str(row.get("video_rel") or "").strip()
     cover_url = str(row.get("cover_url") or "").strip()
     cover_rel = str(row.get("cover_rel") or "").strip()
-    if cover_url:
-        cover = cover_url
-    elif cover_rel:
+    # Mirrored OSS cover first: B站 hotlinks are http:// and expire, which
+    # shows up as blank covers on release builds. OSS 片源若封面还是 YouTube
+    # 缩略图（i.ytimg.com 大陆不可达），改为从 mp4 抽帧，彻底去掉外部依赖。
+    if cover_rel:
         cover = oss_redirect_path(cover_rel)
+    elif source_type == "oss" and video_rel and _cover_blocked(cover_url):
+        cover = _frame_cover_path(video_rel)
+    elif cover_url:
+        cover = cover_url
     else:
         cover = None
 
@@ -128,6 +195,14 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         watch = str(row.get("watch_url") or "").strip()
         if not watch:
             watch = f"https://www.bilibili.com/video/{bvid}"
+        # Softsubs live on OSS (subtitles/bilibili/<BV>/en.srt|zh.srt). Probe
+        # when catalog omitted paths so the player can 秒出 instead of ASR CTA.
+        sub_en_rel = str(row.get("subtitle_en_rel") or "").strip()
+        sub_zh_rel = str(row.get("subtitle_zh_rel") or "").strip()
+        if not sub_en_rel and _bilibili_sub_exists(bvid, "en"):
+            sub_en_rel = f"subtitles/bilibili/{bvid}/en.srt"
+        if not sub_zh_rel and _bilibili_sub_exists(bvid, "zh"):
+            sub_zh_rel = f"subtitles/bilibili/{bvid}/zh.srt"
         return DailyFeedItemOut(
             id=item_id or f"loose-bili-{bvid}",
             bvid=bvid,
@@ -136,6 +211,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
             authorId="bilibili",
             coverUrl=cover,
             durationSec=duration_sec,
+            subtitleEnUrl=oss_redirect_path(sub_en_rel) if sub_en_rel else None,
+            subtitleZhUrl=oss_redirect_path(sub_zh_rel) if sub_zh_rel else None,
             watchUrl=watch,
             description=str(row.get("notes") or "").strip() or None,
             tags=tags,
@@ -144,7 +221,7 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         )
 
     # Default: OSS mp4 via authorized-shaped feed item (App preview path).
-    rel = str(row.get("video_rel") or "").strip()
+    rel = video_rel
     if not rel:
         return None
     # When the catalog marks the row as OSS-hosted, always play the object —
@@ -155,6 +232,10 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         watch = str(row.get("watch_url") or "").strip() or oss_redirect_path(rel)
     # bvid field is reused as a stable opaque id for authorized imports.
     opaque = item_id or rel.replace("/", "-")
+    sub_en_rel = str(row.get("subtitle_en_rel") or "").strip()
+    sub_zh_rel = str(row.get("subtitle_zh_rel") or "").strip()
+    sub_en = oss_redirect_path(sub_en_rel) if sub_en_rel else None
+    sub_zh = oss_redirect_path(sub_zh_rel) if sub_zh_rel else None
     return DailyFeedItemOut(
         id=item_id or f"loose-oss-{opaque}",
         bvid=opaque,
@@ -163,6 +244,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         authorId="catalog",
         coverUrl=cover,
         durationSec=duration_sec,
+        subtitleEnUrl=sub_en,
+        subtitleZhUrl=sub_zh,
         watchUrl=watch,
         description=str(row.get("notes") or "").strip() or None,
         tags=tags,
@@ -183,6 +266,11 @@ _TOPIC_ORDER = (
 
 # CEFR ordering used for i+1-ish rail balancing (A0 = 零基础 first).
 _LEVEL_ORDER = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}
+
+
+def _norm_level(value: str | None) -> str:
+    code = (value or "").strip().upper()
+    return code if code in _LEVEL_ORDER else ""
 
 
 AUDIO_LANG_EN = "en"
@@ -308,7 +396,16 @@ def list_loose_feed_items(
         if not progressed:
             break
         index += 1
-    return _prefer_level(out, level)
+    preferred = _prefer_level(out, level)
+    if _norm_level(level) == "A0":
+        # Zero-basics shelf: kids songs/animation only. Neighbour levels leak
+        # adult workplace/tech clips in, which is not an A0 experience.
+        return [
+            item
+            for item in preferred
+            if any(str(tag).upper() == "A0" for tag in item.tags)
+        ]
+    return preferred
 
 
 def _episode_no(row: dict[str, Any]) -> int:
@@ -403,6 +500,7 @@ def merge_loose_catalog_into_feed(
     level: str | None = None,
     include_series_hooks: bool = True,
     english_only: bool = True,
+    max_authorized: int | None = None,
 ) -> list[DailyFeedItemOut]:
     """Insert cleared 散片 after authorized Bob/Volka, before live B 站 hits.
 
@@ -424,11 +522,13 @@ def merge_loose_catalog_into_feed(
     loose = list_loose_feed_items(
         level=level, english_only=english_only, exclude_media=seen_media
     )
+    # 双字幕齐全的先上货架：缺字幕的片子点进去没法跟读，排在后面。
+    loose.sort(key=lambda it: 0 if (it.subtitleEnUrl and it.subtitleZhUrl) else 1)
     hooks = (
         list_series_hook_items(
             level=level, english_only=english_only, exclude_media=seen_media
         )
-        if include_series_hooks
+        if include_series_hooks and _norm_level(level) != "A0"
         else []
     )
     if not loose and not hooks:
@@ -472,6 +572,26 @@ def merge_loose_catalog_into_feed(
     loose_kept = _keep(loose)
     hooks_kept = _keep(hooks)
 
+    # Authorized rows may dominate the window; cap them so level-specific
+    # clips (A0 songs / A1 starters) always have room. A0 is zero-basics: no
+    # spoken-lesson rows, songs/animation only. Other levels keep rows within
+    # one CEFR step, closest first.
+    if max_authorized is not None and max_authorized >= 0:
+        want = _norm_level(level)
+        if want == "A0":
+            auth = []
+        elif want:
+            order = {code: idx for idx, code in enumerate(_LEVEL_ORDER)}
+
+            def _dist(item: DailyFeedItemOut) -> int:
+                lvls = [t for t in item.tags if t in order]
+                if not lvls:
+                    return 9
+                return min(abs(order[t] - order[want]) for t in lvls)
+
+            auth = [it for it in auth if _dist(it) <= 1]
+            auth.sort(key=_dist)
+        auth = auth[: int(max_authorized)]
     if limit is None:
         merged = auth + loose_kept + hooks_kept + rest
     else:
@@ -479,5 +599,22 @@ def merge_loose_catalog_into_feed(
         # visible window so a "看完这条" has somewhere to continue.
         head = max(0, int(limit * 0.6))
         merged = auth + loose_kept[:head] + hooks_kept + loose_kept[head:] + rest
-        return merged[: max(0, limit)]
-    return merged
+        return _drop_bare_rows(merged, limit)
+    return _drop_bare_rows(merged, limit)
+
+
+_MIN_SUBTITLED_FEED = 18
+
+
+def _drop_bare_rows(items: list[DailyFeedItemOut], limit: int | None) -> list[DailyFeedItemOut]:
+    """中英字幕可一起加载的片优先；字幕供给够时，无字幕行不进货架。
+
+    无字幕的片子点进去没法跟读，用户只能手动开 CC，体验断档。因此当整条
+    货架里带双字幕的条目达到 [_MIN_SUBTITLED_FEED] 时，直接把无字幕行剔掉，
+    由带字幕的片补位。
+    """
+    both = [it for it in items if it.subtitleEnUrl and it.subtitleZhUrl]
+    if len(both) < _MIN_SUBTITLED_FEED:
+        return items[:limit] if limit is not None else items
+    kept = [it for it in items if it.subtitleEnUrl and it.subtitleZhUrl]
+    return kept[:limit] if limit is not None else kept

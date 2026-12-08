@@ -7,6 +7,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../../constants/endpoints.dart';
 import '../domain/reading_doc.dart';
+import '../domain/reading_lexile.dart';
 import '../domain/reading_title_zh.dart';
 import 'reading_cover_cache.dart';
 import 'reading_ingest.dart';
@@ -230,6 +231,9 @@ class ReadingCatalogEntry {
   final int sizeBytes;
 
   String get displayTitle => readingDisplayTitle(title, titleZh: titleZh);
+
+  /// 书目蓝思：仅有等级时给对照区间，正文加载后在详情/阅读页再补估算。
+  String get lexileLabel => readingLexileFromLevel(level);
 
   String get stableDocId {
     final Digest digest = sha1.convert(utf8.encode(id));
