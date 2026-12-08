@@ -25,6 +25,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../../../router/app_router.dart';
+import '../../../router/rail_branch_stack.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
@@ -181,6 +182,8 @@ class _LearningHomeLoaded extends ConsumerStatefulWidget {
 class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   final GlobalKey _vocabKey = GlobalKey();
   final ScrollController _scrollController = ScrollController();
+  Widget? _cachedRail;
+  int? _railSig;
 
   HomeInpageTab get _homeTab =>
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
@@ -446,7 +449,27 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       HomeInpageTab.settings => '目标、词书、水平与数字人',
     };
 
-    return WelcomeProClaimHost(
+    final bool railActive = RailBranchActive.of(context);
+    final int railSig = Object.hash(
+      _homeTab.index,
+      readingFingerprint,
+      wordsToday,
+      phrasesToday,
+      sentencesToday,
+      activityBits.streak,
+      activityBits.todayMin,
+      activityBits.totalDays,
+      activityBits.totalMin,
+      dailyNewLimit,
+      identityHashCode(iPlus1Async),
+      articles.length,
+    );
+    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
+      return _cachedRail!;
+    }
+    _railSig = railSig;
+
+    final Widget built = WelcomeProClaimHost(
       child: PadScaffold(
         currentDestination: _railDestination,
         showContinueLearning: false,
@@ -962,6 +985,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
+    _cachedRail = built;
+    return built;
   }
 }
 
