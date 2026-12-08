@@ -105,6 +105,37 @@ def test_oss_redirect_still_302_for_softsub_assets(
     assert get.headers.get("location") == "https://example.invalid/signed-srt"
 
 
+def test_oss_redirect_streams_cover_images_not_302(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Cover tiles use NetworkImage; 302→signed OSS breaks HEAD/force-download."""
+    rel = "covers/oss/oss-bob-0DSc4v57rb0.jpg"
+    jpeg = b"\xff\xd8\xff\xd9"
+
+    class _FakeStream:
+        def __iter__(self):
+            yield jpeg
+
+    monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)
+    monkeypatch.setattr(oss_storage, "object_content_length", lambda _rel: len(jpeg))
+    monkeypatch.setattr(
+        oss_storage,
+        "open_object_stream",
+        lambda _rel, byte_start=None, byte_end=None: _FakeStream(),
+    )
+    monkeypatch.setattr(
+        oss_storage,
+        "public_url_for_relative",
+        lambda _rel: "https://example.invalid/signed-cover",
+    )
+    client = TestClient(app)
+    get = client.get(f"/api/content/media/oss-redirect?rel={rel}", follow_redirects=False)
+    assert get.status_code == 200
+    assert get.headers.get("content-type", "").startswith("image/")
+    assert "location" not in {k.lower() for k in get.headers.keys()}
+    assert get.content == jpeg
+
+
 def test_oss_path_head_matches_query_form(monkeypatch: pytest.MonkeyPatch) -> None:
     rel = "misc/word_clips/samples/bob/0fSCTS6gftw.mp4"
     monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)

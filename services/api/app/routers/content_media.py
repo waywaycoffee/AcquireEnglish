@@ -154,6 +154,10 @@ def _head_oss_metadata(rel: str) -> Response:
 
 
 
+# Video/audio AND cover images must stream: Android NetworkImage follows a
+# 302 to a GET-signed OSS URL, then often HEADs / hits force-download and
+# paints a blank tile (same class of failure as media_kit on mp4). Softsubs
+# stay on cheap 302 below.
 _STREAM_SUFFIXES = (
     ".mp4",
     ".m4a",
@@ -164,6 +168,10 @@ _STREAM_SUFFIXES = (
     ".mov",
     ".m3u8",
     ".ts",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
 )
 
 
@@ -252,10 +260,11 @@ async def oss_media_redirect(
     request: Request,
     rel: str = _OSS_REDIRECT_REL_QUERY,
 ) -> Response:
-    """Stream video/audio (Range) or 302 light assets to a signed OSS URL.
+    """Stream video/audio/covers (Range) or 302 light text assets to OSS.
 
-    Video/audio must not 302: media_kit follows Location then HEADs the
-    GET-signed URL → 403. Images/subtitles stay on cheap 302.
+    Video/audio/images must not 302: clients follow Location then HEAD the
+    GET-signed URL → 403 (or force-download breaks NetworkImage). Softsubs
+    (.srt/.vtt/…) stay on cheap 302.
     """
     safe = _safe_oss_relative(rel)
     if safe.lower().endswith(_STREAM_SUFFIXES):
@@ -300,22 +309,24 @@ def _frame_lock(key: str) -> threading.Lock:
 
 @router.get("/frame-cover")
 async def frame_cover(
+    request: Request,
     rel: str = Query(..., max_length=512, description="video object rel path"),
     t: float = Query(2.0, ge=0.0, le=600.0, description="seek seconds"),
     w: int = Query(640, ge=160, le=1280, description="output width"),
-) -> RedirectResponse:
+) -> Response:
     """Cover derived from the video's own first frame.
 
     Chinese networks cannot load YouTube thumbnails (``i.ytimg.com``), so feeds
     that used to hotlink them showed empty covers. Render a frame from the
-    OSS-hosted mp4 once, cache it under ``covers/frames/`` and redirect.
+    OSS-hosted mp4 once, cache it under ``covers/frames/``, then stream the
+    JPEG through this API (no 302 to a GET-signed OSS URL).
     """
     safe = _safe_oss_relative(rel)
     if not safe or not safe.lower().endswith((".mp4", ".mov", ".webm")):
         raise HTTPException(status_code=404, detail="unsupported rel")
     key = f"covers/frames/{hashlib.sha1(f'{safe}|{w}'.encode()).hexdigest()[:20]}.jpg"
     if oss_storage.object_exists(key):
-        return _redirect_to_oss(key)
+        return _stream_oss_media(key, request)
     source = oss_storage.public_url_for_relative(safe)
     if not source:
         raise HTTPException(status_code=503, detail="oss not configured")
@@ -324,7 +335,7 @@ async def frame_cover(
         raise HTTPException(status_code=429, detail="cover busy")
     try:
         if oss_storage.object_exists(key):
-            return _redirect_to_oss(key)
+            return _stream_oss_media(key, request)
         with tempfile.TemporaryDirectory() as bucket:
             out = Path(bucket) / "frame.jpg"
             cmd = [
@@ -354,7 +365,7 @@ async def frame_cover(
             oss_storage.put_file(key, out, content_type="image/jpeg")
     finally:
         lock.release()
-    return _redirect_to_oss(key)
+    return _stream_oss_media(key, request)
 
 
 @router.get("/manifest")
