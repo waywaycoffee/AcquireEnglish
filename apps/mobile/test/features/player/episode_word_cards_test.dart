@@ -121,4 +121,69 @@ void main() {
     expect(suggested, isNotEmpty);
     expect(suggested.first.text.toLowerCase(), 'habitat');
   });
+
+  test('findLineIndexForCard maps a card back to its subtitle line', () {
+    const List<PlayerSubtitleLine> lines = <PlayerSubtitleLine>[
+      PlayerSubtitleLine(
+        startTime: '00:00',
+        english: 'We just checked in',
+        chinese: '',
+        startMs: 0,
+        endMs: 4000,
+      ),
+      PlayerSubtitleLine(
+        startTime: '00:06',
+        english: 'The lift is on your left',
+        chinese: '',
+        startMs: 6000,
+        endMs: 12000,
+      ),
+    ];
+
+    // Timed card: inside the second line.
+    expect(
+      findLineIndexForCard(
+        const EpisodeWordCard(
+          id: 'suggested:lift',
+          text: 'lift',
+          kind: EpisodeCardKind.word,
+          favorited: false,
+          source: 'suggested',
+          startMs: 8000,
+        ),
+        lines,
+      ),
+      1,
+    );
+    // Untimed card with an example sentence: match the exact line.
+    expect(
+      findLineIndexForCard(
+        const EpisodeWordCard(
+          id: 'suggested:checked',
+          text: 'checked',
+          kind: EpisodeCardKind.word,
+          favorited: false,
+          source: 'suggested',
+          exampleEn: 'We just checked in',
+        ),
+        lines,
+      ),
+      0,
+    );
+    // Nothing matches → null, so callers can tell the learner instead of
+    // jumping somewhere arbitrary.
+    expect(
+      findLineIndexForCard(
+        const EpisodeWordCard(
+          id: 'suggested:zebra',
+          text: 'zebra',
+          kind: EpisodeCardKind.word,
+          favorited: false,
+          source: 'suggested',
+        ),
+        lines,
+      ),
+      isNull,
+    );
+  });
 }

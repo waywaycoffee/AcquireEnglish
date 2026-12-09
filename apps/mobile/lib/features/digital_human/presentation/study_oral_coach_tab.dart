@@ -197,6 +197,7 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
     this.openSceneMenu = false,
     this.hintEnable = true,
     this.embedded = false,
+    this.sessionBudget,
     this.onConfirmedLearnerTurn,
     super.key,
   });
@@ -224,6 +225,11 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
 
   /// Opened as in-player sheet / float (compact chrome).
   final bool embedded;
+
+  /// Overrides this entry's talking time. The default stays 3 minutes; the
+  /// episode finish page asks for 5. `null` keeps the in-page default so the
+  /// mid-video sheet and free chat are untouched.
+  final Duration? sessionBudget;
   final ValueChanged<String>? onConfirmedLearnerTurn;
 
   @override
@@ -235,6 +241,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   static const int _maxRecordingBytes =
       Pcm16MonoAudio.expectedSampleRate * 2 * 60;
   static const Duration _sessionBudget = Duration(minutes: 3);
+
+  /// This entry's talking time: caller override, else [_sessionBudget].
+  Duration get _budget => widget.sessionBudget ?? _sessionBudget;
   static const int _questTargetUtterances = 10;
 
   final OralCoachPipelineClient _pipelineClient = OralCoachPipelineClient();
@@ -476,6 +485,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   @override
   void initState() {
     super.initState();
+    _sessionLeft = _budget;
     // Do not `.repeat()` until speaking/listening — idle atlas is still, and a
     // forever ticker rebuilt the 3×3 sprite every frame (jank).
     _orbPulse = AnimationController(
@@ -506,6 +516,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final String want = (preferredId ?? '').trim();
     if (want.isNotEmpty) {
       for (final LearningScenario item in pool) {
+        if (item.id == want) return item;
+      }
+      // Remote task lists do not carry our local seeds (e.g. `episode_story`);
+      // keep the requested scenario instead of silently swapping the topic.
+      for (final LearningScenario item in LearningScenario.seeds) {
         if (item.id == want) return item;
       }
     }
@@ -2472,14 +2487,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   void _armSessionClock() {
     _sessionStartedAt = DateTime.now();
-    _sessionLeft = _sessionBudget;
+    _sessionLeft = _budget;
     _sessionTicker?.cancel();
     _sessionTicker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _sessionStartedAt == null) {
         return;
       }
       final Duration elapsed = DateTime.now().difference(_sessionStartedAt!);
-      final Duration left = _sessionBudget - elapsed;
+      final Duration left = _budget - elapsed;
       final Duration next = left.isNegative ? Duration.zero : left;
       setState(() {
         _sessionLeft = next;
@@ -3924,7 +3939,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _quotaConsumed = false;
       _busy = false;
       _coachSpeaking = false;
-      _sessionLeft = _sessionBudget;
+      _sessionLeft = _budget;
       _error = null;
       _status = '已结束 · 点麦克风重新开始';
     });

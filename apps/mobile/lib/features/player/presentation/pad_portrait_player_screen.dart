@@ -150,6 +150,7 @@ import 'widgets/study_shell_tokens.dart';
 import 'widgets/study_top_bar.dart';
 import 'widgets/player_video_options.dart';
 import 'widgets/study_word_cards_tab.dart';
+import 'widgets/episode_finish_page.dart';
 import 'widgets/tutorial_overlay.dart';
 import '../../onboarding/data/feature_tour_prefs.dart';
 import 'episode_study_progress_provider.dart';
@@ -360,6 +361,7 @@ class PadPortraitPlayerScreenState
   HardsubMosaicBand _hardsubMosaicBand = const HardsubMosaicBand();
   int _subtitleLocateEpoch = 0;
   bool _oralCoachOpen = false;
+  bool _finishPageOpen = false;
   Offset _coachOrbOffset = const Offset(14, 120);
   bool _pausedForLookup = false;
   bool _blindListening = false;
@@ -3397,6 +3399,9 @@ class PadPortraitPlayerScreenState
         return;
       }
       _stopVideo();
+      // Episodes end on a page: speak with this episode's lines, or take the
+      // word cards. Looping modes restart above, so they never land here.
+      unawaited(_openEpisodeFinishPage());
     });
     _syncTranscriptReader();
     _videoWidthSubscription = player.stream.width.listen((int? width) {
@@ -3999,6 +4004,58 @@ class PadPortraitPlayerScreenState
       state.isPlaying = false;
     });
     unawaited(_videoPlayer?.pause());
+  }
+
+  /// Episode finish page. The learner's choice comes back as a result.
+  Future<void> _openEpisodeFinishPage() async {
+    if (_finishPageOpen || !mounted || _isBootstrapping) {
+      return;
+    }
+    _finishPageOpen = true;
+    final PlayerCourseLookupResult courseContext =
+        resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
+    try {
+      final EpisodeFinishResult? result = await Navigator.of(context)
+          .push<EpisodeFinishResult>(
+            MaterialPageRoute<EpisodeFinishResult>(
+              builder: (_) => EpisodeFinishPage(
+                episodeId: widget.episodeId,
+                courseTitle: courseContext.course?.title ?? '',
+                episodeTitle: courseContext.episode?.title ?? '',
+                lines: state.lines,
+              ),
+            ),
+          );
+      if (!mounted || result == null) {
+        return;
+      }
+      final EpisodeWordCard? card = result.card;
+      if (card == null) {
+        await _replayEpisodeFromStart();
+        return;
+      }
+      _handleJumpToWordCard(card);
+    } finally {
+      _finishPageOpen = false;
+    }
+  }
+
+  Future<void> _replayEpisodeFromStart() async {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      state.selectLine(0);
+      state.isPlaying = true;
+      _videoPosition = Duration.zero;
+      state.positionMs = 0;
+    });
+    PlayerSystemMediaControls.updatePlaybackState(isPlaying: true);
+    await _videoPlayer?.seek(Duration.zero);
+    await _videoPlayer?.play();
   }
 
   /// Prefer catalog-local media so Android MediaExtractor can cut a WAV.

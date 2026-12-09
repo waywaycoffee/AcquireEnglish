@@ -240,6 +240,41 @@ List<EpisodeWordCard> buildEpisodeWordCards({
   return result;
 }
 
+/// Finds the subtitle line a card was mined from, for jump-back-from-finish.
+int? findLineIndexForCard(EpisodeWordCard card, List<PlayerSubtitleLine> lines) {
+  if (lines.isEmpty) return null;
+  if (card.startMs != null) {
+    final int index = lines.indexWhere(
+      (PlayerSubtitleLine line) =>
+          line.startMs <= card.startMs! && card.startMs! < line.endMs,
+    );
+    if (index >= 0) return index;
+    // Nearest line by start time.
+    int best = 0;
+    int bestDelta = 1 << 30;
+    for (int i = 0; i < lines.length; i++) {
+      final int delta = (lines[i].startMs - card.startMs!).abs();
+      if (delta < bestDelta) {
+        bestDelta = delta;
+        best = i;
+      }
+    }
+    return best;
+  }
+  final String? example = card.exampleEn?.trim().toLowerCase();
+  if (example != null && example.isNotEmpty) {
+    final int index = lines.indexWhere(
+      (PlayerSubtitleLine line) => line.english.trim().toLowerCase() == example,
+    );
+    if (index >= 0) return index;
+  }
+  final String needle = card.text.toLowerCase();
+  final int index = lines.indexWhere(
+    (PlayerSubtitleLine line) => line.english.toLowerCase().contains(needle),
+  );
+  return index >= 0 ? index : null;
+}
+
 int? _rankForCardText(String text, int? Function(String lemma) freqRankOf) {
   final List<String> tokens = _tokenize(text);
   if (tokens.isEmpty) return null;
