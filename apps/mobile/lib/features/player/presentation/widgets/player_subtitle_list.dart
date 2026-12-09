@@ -77,6 +77,7 @@ class PlayerSubtitleList extends StatefulWidget {
     this.onRegenerateAiSubtitles,
     this.onResetEpisodeSubtitles,
     this.onRerecognizeEnglish,
+    this.onStartProofread,
     this.onRerecognizeChinese,
     this.onDeleteAiSubtitles,
     this.onRegenerateAiLine,
@@ -175,6 +176,9 @@ class PlayerSubtitleList extends StatefulWidget {
 
   /// Separate EN ASR / ZH translate actions (preferred over a single dialog).
   final VoidCallback? onRerecognizeEnglish;
+
+  /// Opens the line-by-line proofreading pass over the loaded cues.
+  final VoidCallback? onStartProofread;
   final VoidCallback? onRerecognizeChinese;
   final VoidCallback? onDeleteAiSubtitles;
   final Future<void> Function(int index)? onRegenerateAiLine;
@@ -2054,6 +2058,12 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   icon: Icon(Icons.my_location_rounded, color: toolbarColor),
                   label: Text('定位当前', style: TextStyle(color: toolbarColor)),
                 ),
+                if (widget.onStartProofread != null)
+                  TextButton.icon(
+                    onPressed: widget.onStartProofread,
+                    icon: Icon(Icons.fact_check_outlined, color: toolbarColor),
+                    label: Text('逐行校对', style: TextStyle(color: toolbarColor)),
+                  ),
                 if (widget.onRerecognizeEnglish != null)
                   TextButton.icon(
                     onPressed: widget.onRerecognizeEnglish,

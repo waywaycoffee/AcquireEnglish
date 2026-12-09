@@ -151,6 +151,7 @@ import 'widgets/study_top_bar.dart';
 import 'widgets/player_video_options.dart';
 import 'widgets/study_word_cards_tab.dart';
 import 'widgets/episode_finish_page.dart';
+import 'widgets/subtitle_proofread_screen.dart';
 import 'widgets/tutorial_overlay.dart';
 import '../../onboarding/data/feature_tour_prefs.dart';
 import 'episode_study_progress_provider.dart';
@@ -3974,6 +3975,84 @@ class PadPortraitPlayerScreenState
     );
   }
 
+  /// 逐行校对：听一句、改一句、留一条笔记，退出时一次写回。
+  Future<void> _openProofreadWizard() async {
+    if (state.lines.isEmpty) {
+      _showMessage('还没有可校对的字幕');
+      return;
+    }
+    final List<PlayerSubtitleLine> before = List<PlayerSubtitleLine>.of(
+      state.lines,
+    );
+    final Map<int, String> notesBefore = Map<int, String>.of(
+      _lineNotesByStartMs,
+    );
+    final SubtitleProofreadResult? result =
+        await Navigator.of(context).push<SubtitleProofreadResult>(
+          MaterialPageRoute<SubtitleProofreadResult>(
+            builder: (_) => SubtitleProofreadScreen(
+              lines: before,
+              initialNotes: notesBefore,
+              onPlayLine: (PlayerSubtitleLine line) async {
+                await _videoPlayer?.pause();
+                await _videoPlayer?.seek(
+                  Duration(milliseconds: line.startMs),
+                );
+                await _videoPlayer?.play();
+              },
+              onStopPlayback: () => unawaited(_videoPlayer?.pause()),
+            ),
+          ),
+        );
+    if (!mounted || result == null) return;
+
+    final Map<int, String> locks = <int, String>{};
+    for (int i = 0; i < result.lines.length && i < before.length; i++) {
+      final PlayerSubtitleLine next = result.lines[i];
+      if (next.english.trim() != before[i].english.trim()) {
+        locks[next.startMs] = next.english.trim();
+      }
+    }
+    if (locks.isNotEmpty) {
+      final Map<int, String> merged = <int, String>{
+        ...await loadManualEnglishLocks(episodeId: widget.episodeId),
+        ...locks,
+      };
+      await saveManualEnglishLocks(
+        episodeId: widget.episodeId,
+        locks: merged,
+      );
+    }
+    setState(() {
+      state.replaceLines(
+        result.lines,
+        preferredSubtitleMode: state.subtitleMode,
+      );
+      _lineNotesByStartMs
+        ..clear()
+        ..addAll(result.notes);
+      if (result.openWordCards) {
+        _studyTab = StudyModeTab.wordCards;
+      }
+    });
+    if (result.notes.length != notesBefore.length ||
+        result.notes.entries.any(
+          (MapEntry<int, String> e) => notesBefore[e.key] != e.value,
+        )) {
+      await saveEpisodeLineNotes(
+        episodeId: widget.episodeId,
+        notes: _lineNotesByStartMs,
+      );
+    }
+    if (mounted) {
+      _showMessage(
+        locks.isEmpty && result.notes.isEmpty
+            ? '校对完成'
+            : '已保存 ${locks.length} 处修改',
+      );
+    }
+  }
+
   Future<void> _editLineNote(int index, String note) async {
     if (!mounted || index < 0 || index >= state.lines.length) {
       return;
@@ -5338,6 +5417,9 @@ class PadPortraitPlayerScreenState
             isPlaying: state.isPlaying,
             onTogglePlaying: _handleTogglePlaying,
             onPronounce: _stopVideo,
+            onStartProofread: state.hasLines
+                ? () => unawaited(_openProofreadWizard())
+                : null,
             onRerecognizeEnglish: _aiEnglishActionDisabled
                 ? null
                 : () => unawaited(_handleAiEnglishAction()),

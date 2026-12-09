@@ -42,6 +42,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
     this.onRegenerateAiSubtitles,
     this.onResetEpisodeSubtitles,
     this.onRerecognizeEnglish,
+    this.onStartProofread,
     this.onRerecognizeChinese,
     this.onDeleteAiSubtitles,
     this.onRegenerateAiLine,
@@ -116,6 +117,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
   final VoidCallback? onRegenerateAiSubtitles;
   final VoidCallback? onResetEpisodeSubtitles;
   final VoidCallback? onRerecognizeEnglish;
+  final VoidCallback? onStartProofread;
   final VoidCallback? onRerecognizeChinese;
   final VoidCallback? onDeleteAiSubtitles;
   final Future<void> Function(int index)? onRegenerateAiLine;
@@ -214,6 +216,7 @@ class _PlayerTranscriptPanelState extends State<PlayerTranscriptPanel> {
       onRegenerateAiSubtitles: widget.onRegenerateAiSubtitles,
       onResetEpisodeSubtitles: widget.onResetEpisodeSubtitles,
       onRerecognizeEnglish: widget.onRerecognizeEnglish,
+      onStartProofread: widget.onStartProofread,
       onRerecognizeChinese: widget.onRerecognizeChinese,
       onDeleteAiSubtitles: widget.onDeleteAiSubtitles,
       onRegenerateAiLine: widget.onRegenerateAiLine,
