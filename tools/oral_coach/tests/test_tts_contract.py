@@ -36,5 +36,5 @@ def test_edge_fallback_uses_catalog_voice_per_persona(monkeypatch, tmp_path):
     monkeypatch.setitem(sys.modules, 'edge_tts', SimpleNamespace(Communicate=Communicate))
     asyncio.run(EdgeTts().synthesize('Hi', str(tmp_path / 'e.mp3'), voice='longanfengyue', digital_human_id='emma', language='en'))
     assert calls[-1] == 'en-US-JennyNeural'
-    assert _edge_voice_for(voice=None, digital_human_id='leo', language='en') == 'en-US-GuyNeural'
+    assert _edge_voice_for(voice=None, digital_human_id='leo', language='en') == 'en-GB-RyanNeural'
     assert _edge_voice_for(voice=None, digital_human_id='arun', language='en') == 'en-IN-PrabhatNeural'

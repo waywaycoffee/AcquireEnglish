@@ -79,18 +79,19 @@ _MALE_PERSONAS = frozenset({
 # Never collapse every female→Aria / male→Guy: that erases the selected avatar.
 _PERSONA_EDGE_VOICES: dict[str, tuple[str, str]] = {
     # id: (en, zh)
+    # Adult male EN fallback: en-GB-RyanNeural (user-selected sample 08).
     'mia': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
-    'leo': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
+    'leo': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
     'emma': ('en-US-JennyNeural', 'zh-CN-XiaoyiNeural'),
     'arun': ('en-IN-PrabhatNeural', 'zh-CN-YunjianNeural'),
     'olivia': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'luna': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'nora': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'ivy': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
-    'alexander': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
-    'adrian': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
-    'james': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
-    'ryan': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
+    'alexander': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
+    'adrian': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
+    'james': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
+    'ryan': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
     'finley': ('en-US-ChristopherNeural', 'zh-CN-YunxiNeural'),
     'miles': ('en-US-ChristopherNeural', 'zh-CN-YunxiNeural'),
     'ruby': ('en-US-AnaNeural', 'zh-CN-XiaoxiaoNeural'),
@@ -118,7 +119,7 @@ def _edge_voice_for(*, voice: str | None, digital_human_id: str | None, language
     male = persona in _MALE_PERSONAS
     if chinese:
         return 'zh-CN-YunxiNeural' if male else 'zh-CN-XiaoxiaoNeural'
-    return 'en-US-GuyNeural' if male else 'en-US-AriaNeural'
+    return 'en-GB-RyanNeural' if male else 'en-US-AriaNeural'
 
 
 def _is_edge_voice(voice: str | None) -> bool:

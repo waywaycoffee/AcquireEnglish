@@ -4,7 +4,8 @@
 Pipeline (no GPU): Poppler/Tesseract OCR -> book.json -> Edge TTS (wordTimings)
 -> validate -> tapbook_package_export -> optional ECS upload.
 
-Default English voice: en-GB-SoniaNeural (user-selected sample).
+Default English voice: en-GB-SoniaNeural (female sample).
+English male option when needed: en-GB-RyanNeural (tmp/voice_samples/08).
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ LOCK_PATH = WORK_ROOT / ".worker.lock"
 STATUS_PATH = WORK_ROOT / "batch_status.json"
 
 DEFAULT_VOICE_EN = "en-GB-SoniaNeural"
+DEFAULT_VOICE_EN_MALE = "en-GB-RyanNeural"
 DEFAULT_VOICE_ZH = "zh-CN-XiaoxiaoNeural"
 PLACEHOLDER_ZH = "（待译）"
 
@@ -520,7 +522,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pdf", type=Path, help="single PDF")
     parser.add_argument("--pdf-dir", type=Path, help="directory of PDFs")
-    parser.add_argument("--voice-en", default=DEFAULT_VOICE_EN)
+    parser.add_argument(
+        "--voice-en",
+        default=DEFAULT_VOICE_EN,
+        help=f"English Edge voice (default female {DEFAULT_VOICE_EN}; male option {DEFAULT_VOICE_EN_MALE})",
+    )
     parser.add_argument("--voice-zh", default=DEFAULT_VOICE_ZH)
     parser.add_argument("--dpi", type=int, default=150)
     parser.add_argument("--concurrency", type=int, default=1)

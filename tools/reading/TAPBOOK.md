@@ -62,7 +62,8 @@ python tools\reading\tapbook_upload_to_ecs.py `
 
 纯文字扫描 PDF → 本机 OCR + **Edge TTS**（不占 GPU）→ 导出 / 可选上传。
 
-- 默认英音：**`en-GB-SoniaNeural`**（试听选定）
+- 默认英音女声：**`en-GB-SoniaNeural`**（试听选定）
+- 英文男声备选：**`en-GB-RyanNeural`**（`tmp/voice_samples/08_Ryan_GB_male.mp3`）
 - 默认中音：`zh-CN-XiaoxiaoNeural`
 - 工作目录：`tools/tapbook/.work/magazines/`
 - 进度：`tools/tapbook/.work/magazines/batch_status.json`
@@ -83,6 +84,9 @@ powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps
 ```powershell
 tools\tapbook\.venv-tapbook\Scripts\python tools\reading\magazine_tapbook_batch.py `
   --pdf D:\magazines\one.pdf --voice-en en-GB-SoniaNeural --max-books 1
+
+# 需要英文男声时：
+#   --voice-en en-GB-RyanNeural
 ```
 
 词义 / 句译初期为「（待译）」占位，便于先出点读音频与 `wordTimings`；人工校对后再改 `book.json`。

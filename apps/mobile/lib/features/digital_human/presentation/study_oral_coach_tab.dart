@@ -1780,7 +1780,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           digitalHumanId: settings.selectedDigitalHuman.id,
           ttsVoice: _podcastSingleHost
               ? _coachVoice(persona)
-              : (host ? 'en-US-AriaNeural' : 'en-US-GuyNeural'),
+              : (host ? 'en-US-AriaNeural' : 'en-GB-RyanNeural'),
         );
         if (!mounted || generation != _podcastGeneration) return;
         if (result == null) throw StateError('播客音频暂不可用');
