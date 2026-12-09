@@ -50,6 +50,7 @@ import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
+import '../domain/oral_round_summary.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/scene_word_label.dart';
 import '../domain/tutor_lesson_steps.dart';
@@ -198,6 +199,7 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
     this.hintEnable = true,
     this.embedded = false,
     this.sessionBudget,
+    this.onRoundFinished,
     this.onConfirmedLearnerTurn,
     super.key,
   });
@@ -230,6 +232,10 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
   /// episode finish page asks for 5. `null` keeps the in-page default so the
   /// mid-video sheet and free chat are untouched.
   final Duration? sessionBudget;
+
+  /// When set, the round report is handed to the caller instead of being shown
+  /// as a dialog inside the chat page. Used by the prep → chat → report flow.
+  final ValueChanged<OralRoundSummary>? onRoundFinished;
   final ValueChanged<String>? onConfirmedLearnerTurn;
 
   @override
@@ -3947,7 +3953,32 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _saveHistory();
     await _cartoonTts.stop();
     await _speechPlayer?.stop();
-    if (mounted) _showRoundSummary();
+    if (!mounted) return;
+    final ValueChanged<OralRoundSummary>? onRoundFinished =
+        widget.onRoundFinished;
+    if (onRoundFinished != null) {
+      onRoundFinished(_buildRoundSummary());
+      return;
+    }
+    _showRoundSummary();
+  }
+
+  OralRoundSummary _buildRoundSummary() {
+    final double? avgPron = _roundPronScores.isEmpty
+        ? null
+        : _roundPronScores.reduce((double a, double b) => a + b) /
+              _roundPronScores.length;
+    return OralRoundSummary(
+      topicLabel: _topicLabel,
+      turns: _lastRoundTurns,
+      questDone: _questUtterances,
+      questTarget: _questTargetUtterances,
+      dueReview: _lastDueReviewCount,
+      wrongItems: _lastWrongItemCount,
+      pronAvg: avgPron,
+      expressions: _lastRoundExpressions,
+      lessonTitle: _isGuidedTutorLesson ? '外教课' : '',
+    );
   }
 
   void _showRoundSummary() {

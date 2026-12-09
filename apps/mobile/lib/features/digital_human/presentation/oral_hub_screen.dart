@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import 'oral_session_flow.dart';
 
 /// Independent 口语 rail column: coach, core course, peer practice.
 class OralHubScreen extends ConsumerWidget {
@@ -62,10 +64,31 @@ class OralHubScreen extends ConsumerWidget {
             accent: accent,
             ink: ink,
             muted: muted,
+            icon: Icons.calendar_month_rounded,
+            title: '本周口语',
+            subtitle: '七天、一天四步：讲解 → 开口 → 发音 → 小测',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const OralPlanScreen()),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _OralEntryCard(
+            card: card,
+            border: border,
+            accent: accent,
+            ink: ink,
+            muted: muted,
             icon: Icons.record_voice_over_rounded,
             title: '数字人陪练',
-            subtitle: '自由闲聊、情景角色与即时反馈',
-            onTap: () => context.push('/digital-human'),
+            subtitle: '自由闲聊：先看准备页，练完给一张报告',
+            onTap: () => openOralSession(
+              context,
+              const OralSessionRequest(
+                title: '自由聊',
+                subtitle: '想说什么就说什么，外教负责把话题接着往下带',
+                scenarioId: 'freechat',
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           _OralEntryCard(
