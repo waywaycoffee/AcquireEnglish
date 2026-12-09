@@ -47,7 +47,8 @@ BILINGUAL_VOICES = PLUS_VOICES | frozenset({
     'longchuanshu_v3.6',
 })
 PERSONA_VOICES = {
-    'mia': 'longanfengyue_v3.1',
+    # Warm bilingual CosyVoice — selected Chinese companion default.
+    'mia': 'longanfengyue',
     'leo': 'xunanchuan_v3.1',
     'emma': VOICE_PREFIX + 'norahu',
     'arun': VOICE_PREFIX + 'adriangao',
