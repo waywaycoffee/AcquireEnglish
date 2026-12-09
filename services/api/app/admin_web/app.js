@@ -50,6 +50,7 @@
     dashboard: "可视化看板",
     feedback: "软件优化建议",
     tts: "TTS 进度监控",
+    routing: "算力链路切换",
     voices: "朗读音色选择",
     uploads: "上传资料监控",
     "exam-assets": "考试资料审核",
@@ -73,6 +74,13 @@
   const ttsState = { auto_refresh: false, selectedId: null };
   let ttsRefreshTimer = null;
   const voicesState = { catalog: [], selected: new Set() };
+  const routingState = { data: null, lanes: [
+    { key: "tts_batch", title: "批量 TTS" },
+    { key: "tts_online", title: "在线短 TTS" },
+    { key: "image_batch", title: "批量出图" },
+    { key: "asr_batch", title: "批量 ASR" },
+    { key: "asr_online", title: "在线 ASR" },
+  ]};
   const uploadsState = {
     offset: 0,
     limit: 40,
@@ -783,6 +791,111 @@
       } 种音色`;
     }
     await loadVoices();
+  }
+
+  function renderRouting() {
+    const data = routingState.data || {};
+    const labels = data.labels || {};
+    const effective = data.effective || {};
+    const badge = $("routingBadge");
+    if (badge) {
+      const presetLabel =
+        data.preset === "local_gpu_first"
+          ? "本机 GPU 优先"
+          : data.preset === "cloud_bailian"
+            ? "全走云端"
+            : "自定义";
+      badge.textContent = `· ${presetLabel}`;
+    }
+    const note = $("routingNote");
+    if (note && data.note) note.textContent = data.note;
+    document.querySelectorAll(".routing-preset").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.preset === data.preset);
+    });
+    const eff = $("routingEffective");
+    if (eff) {
+      const chips = [
+        ["ECS drain", effective.ecs_tts_drain_allowed ? "开" : "关"],
+        ["云 TTS RPC", effective.cloud_tts_rpc_allowed ? "开" : "关"],
+        ["出图", effective.image_provider || "-"],
+        ["在线 ASR", effective.online_asr_provider || "-"],
+        ["批量 ASR", effective.batch_asr_provider || "-"],
+      ];
+      eff.innerHTML = chips
+        .map(
+          ([k, v]) =>
+            `<div class="stat"><span class="muted">${escapeHtml(k)}</span><strong>${escapeHtml(
+              String(v)
+            )}</strong></div>`
+        )
+        .join("");
+    }
+    const lanes = $("routingLanes");
+    if (lanes) {
+      lanes.innerHTML = routingState.lanes
+        .map((lane) => {
+          const opts = labels[lane.key] || {};
+          const current = data[lane.key] || "";
+          const options = Object.entries(opts)
+            .map(
+              ([value, label]) =>
+                `<option value="${escapeHtml(value)}" ${
+                  value === current ? "selected" : ""
+                }>${escapeHtml(label)}</option>`
+            )
+            .join("");
+          return `<div class="routing-lane">
+            <label for="routing_${lane.key}">${escapeHtml(lane.title)}</label>
+            <select id="routing_${lane.key}" data-lane="${lane.key}">${options}</select>
+            <div class="hint">当前：${escapeHtml(String(opts[current] || current || "-"))}</div>
+          </div>`;
+        })
+        .join("");
+    }
+    const status = $("routingStatus");
+    if (status) {
+      const path = data.persist_path ? ` · ${data.persist_path}` : "";
+      status.textContent = data.updated_at
+        ? `上次保存：${data.updated_at} · ${data.updated_by || "admin"}${path}`
+        : `尚未自定义；默认本机 GPU 批处理（文件将在首次保存时写入）${path}`;
+    }
+  }
+
+  async function loadRouting() {
+    const data = await api("/compute-routing");
+    routingState.data = data;
+    renderRouting();
+  }
+
+  async function applyRoutingPreset(preset) {
+    const data = await api("/compute-routing", {
+      method: "PUT",
+      body: JSON.stringify({ preset }),
+    });
+    routingState.data = data;
+    renderRouting();
+    const status = $("routingStatus");
+    if (status) {
+      status.textContent = `已一键切换并生效 · ${data.updated_at || ""} · preset=${data.preset}`;
+    }
+  }
+
+  async function saveRoutingCustom() {
+    const body = {};
+    routingState.lanes.forEach((lane) => {
+      const el = $(`routing_${lane.key}`);
+      if (el && el.value) body[lane.key] = el.value;
+    });
+    const data = await api("/compute-routing", {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+    routingState.data = data;
+    renderRouting();
+    const status = $("routingStatus");
+    if (status) {
+      status.textContent = `已保存自定义链路 · ${data.updated_at || ""}`;
+    }
   }
 
   async function loadTts() {
@@ -3112,6 +3225,10 @@
       loadTts().catch((e) => alert(e.message));
       return;
     }
+    if (state.tab === "routing") {
+      loadRouting().catch((e) => alert(e.message));
+      return;
+    }
     if (state.tab === "voices") {
       loadVoices().catch((e) => alert(e.message));
       return;
@@ -3142,6 +3259,7 @@
       if (btn.dataset.tab === "dashboard") loadDashboard().catch((e) => alert(e.message));
       if (btn.dataset.tab === "feedback") loadFeedback().catch((e) => alert(e.message));
       if (btn.dataset.tab === "tts") loadTts().catch((e) => alert(e.message));
+      if (btn.dataset.tab === "routing") loadRouting().catch((e) => alert(e.message));
       if (btn.dataset.tab === "voices") loadVoices().catch((e) => alert(e.message));
       if (btn.dataset.tab === "uploads") loadUploads().catch((e) => alert(e.message));
       if (btn.dataset.tab === "exam-assets") loadExamAssets().catch((e) => alert(e.message));
@@ -3151,6 +3269,22 @@
       if (btn.dataset.tab === "resources") loadResources().catch((e) => alert(e.message));
       if (btn.dataset.tab === "fingerprint") loadFingerprint().catch((e) => alert(e.message));
       if (btn.dataset.tab === "community") loadCommunityPosts().catch((e) => alert(e.message));
+    });
+  });
+  on("routingRefreshBtn", "click", () => {
+    loadRouting().catch((e) => alert(e.message));
+  });
+  on("routingSaveCustomBtn", "click", () => {
+    saveRoutingCustom().catch((e) => alert(e.message));
+  });
+  document.querySelectorAll(".routing-preset").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = btn.dataset.preset;
+      if (!preset) return;
+      const label =
+        preset === "local_gpu_first" ? "本机 GPU 优先" : "全走云端";
+      if (!confirm(`确认一键切换到「${label}」？立即对 ECS 服务生效。`)) return;
+      applyRoutingPreset(preset).catch((e) => alert(e.message));
     });
   });
   on("ttsFilterForm", "submit", (e) => {

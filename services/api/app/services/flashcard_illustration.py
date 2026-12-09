@@ -159,15 +159,26 @@ def build_prompt(words: list[dict], plan: dict) -> str:
 
 
 class IllustrationError(RuntimeError):
-    """Ark 不可用 / 生成失败 / 下载失败。"""
+    """Ark / wanx 不可用 / 生成失败 / 下载失败 / 被算力链路关掉。"""
 
 
 def _ark_ready() -> bool:
     return bool((settings.ark_api_key or "").strip())
 
 
-async def generate_png(prompt: str) -> bytes:
-    """Call Ark images/generations and return raw image bytes."""
+def _dashscope_ready() -> bool:
+    return bool((settings.dashscope_api_key or "").strip())
+
+
+async def _download_image(url: str) -> bytes:
+    async with httpx.AsyncClient(timeout=120) as client:
+        got = await client.get(url)
+    if got.status_code >= 400:
+        raise IllustrationError(f"下载生成图失败 {got.status_code}")
+    return got.content
+
+
+async def _generate_png_ark(prompt: str) -> bytes:
     if not _ark_ready():
         raise IllustrationError("ARK_API_KEY 未配置")
     payload: dict = {
@@ -211,12 +222,86 @@ async def generate_png(prompt: str) -> bytes:
     url = str(first.get("url") or "").strip()
     if not url:
         raise IllustrationError("Ark 返回缺少图片地址")
-    # Seedream 2K PNG can be multi‑MB; ECS→TOS download needs headroom.
-    async with httpx.AsyncClient(timeout=120) as client:
-        got = await client.get(url)
-    if got.status_code >= 400:
-        raise IllustrationError(f"下载生成图失败 {got.status_code}")
-    return got.content
+    return await _download_image(url)
+
+
+async def _generate_png_wanx(prompt: str) -> bytes:
+    """DashScope wanx2.1 async text2image (billable per image)."""
+    if not _dashscope_ready():
+        raise IllustrationError("DASHSCOPE_API_KEY 未配置")
+    api_key = settings.dashscope_api_key.strip()
+    body = {
+        "model": "wanx2.1-t2i-turbo",
+        "input": {
+            "prompt": prompt,
+            "negative_prompt": (
+                "text, letters, words, chinese characters, numbers, watermark, "
+                "logo, qr code, barcode, signature, caption"
+            ),
+        },
+        "parameters": {"size": "1024*1024", "n": 1, "prompt_extend": False},
+    }
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "X-DashScope-Async": "enable",
+    }
+    async with _slots:
+        async with httpx.AsyncClient(timeout=60) as client:
+            created = await client.post(
+                "https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis",
+                headers=headers,
+                json=body,
+            )
+            if created.status_code >= 400:
+                raise IllustrationError(
+                    f"wanx {created.status_code}: {created.text[:300]}"
+                )
+            task_id = str(
+                ((created.json() or {}).get("output") or {}).get("task_id") or ""
+            )
+            if not task_id:
+                raise IllustrationError("wanx 未返回 task_id")
+            image_url = ""
+            for _ in range(40):
+                await asyncio.sleep(1.5)
+                polled = await client.get(
+                    f"https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                )
+                if polled.status_code >= 400:
+                    raise IllustrationError(
+                        f"wanx poll {polled.status_code}: {polled.text[:200]}"
+                    )
+                output = (polled.json() or {}).get("output") or {}
+                status = str(output.get("task_status") or "")
+                if status == "SUCCEEDED":
+                    results = output.get("results") or []
+                    if results and isinstance(results[0], dict):
+                        image_url = str(results[0].get("url") or "")
+                    break
+                if status in {"FAILED", "CANCELED", "UNKNOWN"}:
+                    raise IllustrationError(
+                        f"wanx_{status}: {str(output.get('message') or '')[:200]}"
+                    )
+            if not image_url:
+                raise IllustrationError("wanx_timeout")
+    return await _download_image(image_url)
+
+
+async def generate_png(prompt: str) -> bytes:
+    """Generate card art according to admin compute-routing image_batch."""
+    from app.services.compute_routing import image_provider
+
+    provider = image_provider()
+    if provider in {"local_gpu", "off"}:
+        raise IllustrationError(
+            "云端出图已关闭（算力链路=本机 GPU / off）。"
+            "请在 7900 XTX 批跑后上传，或后台切到「全走云端」/ ark / wanx。"
+        )
+    if provider == "wanx":
+        return await _generate_png_wanx(prompt)
+    return await _generate_png_ark(prompt)
 
 
 def store_png(user_id: int, card_id: str, data: bytes) -> str:

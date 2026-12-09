@@ -1132,3 +1132,64 @@ async def put_reading_voices(
         saved["default_male"],
     )
     return {"ok": True, **saved}
+
+
+class ComputeRoutingBody(BaseModel):
+    """One-click preset or per-lane overrides for local GPU vs cloud spend."""
+
+    preset: str = ""
+    tts_batch: str = ""
+    tts_online: str = ""
+    image_batch: str = ""
+    asr_batch: str = ""
+    asr_online: str = ""
+    note: str = Field(default="", max_length=500)
+
+
+@router.get("/compute-routing")
+async def get_compute_routing(_: None = Depends(require_admin_token)):
+    """Local GPU vs Bailian/Ark routing knobs for batch + online lanes."""
+    from app.services import compute_routing as cr
+
+    return {"ok": True, **cr.snapshot()}
+
+
+@router.put("/compute-routing")
+async def put_compute_routing(
+    body: ComputeRoutingBody,
+    _: None = Depends(require_admin_token),
+):
+    from app.services import compute_routing as cr
+
+    preset = (body.preset or "").strip()
+    kwargs: dict[str, Any] = {
+        "updated_by": resolved_admin_username() or "admin",
+    }
+    if preset in cr.PRESETS:
+        kwargs["preset"] = preset
+    else:
+        if body.tts_batch:
+            kwargs["tts_batch"] = body.tts_batch
+        if body.tts_online:
+            kwargs["tts_online"] = body.tts_online
+        if body.image_batch:
+            kwargs["image_batch"] = body.image_batch
+        if body.asr_batch:
+            kwargs["asr_batch"] = body.asr_batch
+        if body.asr_online:
+            kwargs["asr_online"] = body.asr_online
+        if body.note.strip():
+            kwargs["note"] = body.note.strip()
+        if len(kwargs) <= 1:
+            raise HTTPException(400, "请选择一键预设，或至少改一条链路")
+    saved = cr.save(**kwargs)
+    _audit_log.warning(
+        "admin compute-routing preset=%s tts_batch=%s tts_online=%s image=%s asr_batch=%s asr_online=%s",
+        saved.get("preset"),
+        saved.get("tts_batch"),
+        saved.get("tts_online"),
+        saved.get("image_batch"),
+        saved.get("asr_batch"),
+        saved.get("asr_online"),
+    )
+    return {"ok": True, **saved}
