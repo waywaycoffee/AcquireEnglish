@@ -108,15 +108,23 @@ def _auth_and_region():
     return auth, region
 
 
+def _server_endpoint() -> str:
+    """Endpoint for ECS↔OSS Put/Get/HEAD (prefer VPC internal)."""
+    return (settings.oss_internal_endpoint or settings.oss_endpoint or "").strip()
+
+
+def using_internal_endpoint() -> bool:
+    host = _server_endpoint().removeprefix("https://").removeprefix("http://")
+    return "-internal." in host or host.endswith("-internal.aliyuncs.com")
+
+
 @lru_cache(maxsize=1)
 def _bucket():
     import oss2
 
     auth, region = _auth_and_region()
-    endpoint = _normalized_endpoint(
-        settings.oss_internal_endpoint or settings.oss_endpoint
-    )
-    # Large media migrations need a long socket timeout on the public uplink.
+    endpoint = _normalized_endpoint(_server_endpoint())
+    # Internal VPC links are fast; keep a long timeout for multi-GB parts either way.
     return oss2.Bucket(
         auth,
         endpoint,
@@ -201,12 +209,13 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
     key = object_key_for_relative(relative)
     headers = object_headers(relative, content_type)
     if local_path.stat().st_size >= 8 * 1024 * 1024:
-        # Saturate the ECS public uplink and retain multipart checkpoints when
-        # a multi-GB migration is interrupted.
+        # Saturate the ECS↔OSS link and retain multipart checkpoints when a
+        # multi-GB migration is interrupted.
         import oss2
 
-        # Prefer fewer threads on public endpoints: high parallelism trips
-        # write timeouts on modest ECS uplinks (resumable still helps).
+        # Public uplink: keep concurrency low (timeouts on small ECS NICs).
+        # Same-region internal endpoint: raise threads — no public egress fee.
+        threads = 6 if using_internal_endpoint() else 2
         oss2.resumable_upload(
             _bucket(),
             key,
@@ -214,7 +223,7 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
             headers=headers,
             multipart_threshold=8 * 1024 * 1024,
             part_size=16 * 1024 * 1024,
-            num_threads=2,
+            num_threads=threads,
         )
     else:
         _bucket().put_object_from_file(key, str(local_path), headers=headers)

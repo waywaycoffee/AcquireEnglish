@@ -67,6 +67,8 @@ OSS_ENABLED=1
 OSS_ACCESS_KEY_ID=...
 OSS_ACCESS_KEY_SECRET=...
 OSS_ENDPOINT=oss-cn-guangzhou.aliyuncs.com
+# Same-region ECS Put/Get/HEAD — Aliyun VPC internal (no public egress fee).
+# App / signed playback URLs ALWAYS use OSS_ENDPOINT + OSS_PUBLIC_BASE (never -internal).
 OSS_INTERNAL_ENDPOINT=oss-cn-guangzhou-internal.aliyuncs.com
 OSS_REGION=cn-guangzhou
 OSS_BUCKET=your-bucket
@@ -75,6 +77,16 @@ OSS_PUBLIC_BASE=https://your-bucket.oss-cn-guangzhou.aliyuncs.com
 OSS_PUBLIC_READ=0
 OSS_SIGNED_URL_TTL_SECONDS=21600
 OSS_KEEP_LOCAL_CACHE=1
+```
+
+**启用内网 Endpoint 前先连通性检查**（同地域 ECS 才通；不通时务必留空 `OSS_INTERNAL_ENDPOINT`，否则上传/HEAD 会挂死）：
+
+```bash
+# 应在数秒内返回（403/404 也算通）；超时 = 内网不可达
+curl -o /dev/null -w "%{http_code} %{time_connect}\n" --connect-timeout 3 \
+  https://oss-cn-guangzhou-internal.aliyuncs.com/
+# 广州生产机曾出现：公网 oss-cn-guangzhou 正常，但 -internal VIP（100.64/10）与
+# 元数据 100.100.100.200 均超时 → 先别开内网，继续只用 OSS_ENDPOINT 公网。
 ```
 
 5. 安装依赖并全量上传（约数 GB，可重复跑）：
