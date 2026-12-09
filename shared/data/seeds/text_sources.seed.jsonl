@@ -6,8 +6,11 @@
 {"source_key":"reading_pd","title":"公版阅读试读","source_type":"authorized","license_note":"tools/reading_samples 公版试读中截出的完整短句，并配了中文。","risk_level":"low"}
 {"source_key":"photo_seed","title":"识物示例句","source_type":"ai_original","license_note":"photo_learning_corpus.seed.jsonl 原 21 条。BBC/Bob/Volka 的 media 名是占位，不是原始字幕文件。","risk_level":"medium"}
 {"source_key":"photo_bbc_srt","title":"BBC 样例字幕","source_type":"adapted","license_note":"tools/photo_learning/samples/bbc_sample.srt 的四句。仓库里没有更多 BBC/Bob/Volka 字幕。","risk_level":"medium"}
-{"source_key":"reading_onestop","title":"OneStopEnglish","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/onestop，CC BY-SA 4.0。每篇最多 8 个短句。","risk_level":"low"}
-{"source_key":"reading_lit2go","title":"Lit2Go","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/lit2go 公版章节，每本最多 8 个短句。","risk_level":"low"}
-{"source_key":"reading_se-classics","title":"Standard Ebooks","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/se-classics 公版，每本最多 8 个短句。","risk_level":"low"}
-{"source_key":"reading_freekids","title":"Free Kids Books","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/freekids，每本最多 8 个短句。","risk_level":"low"}
-{"source_key":"reading_newsinlevels","title":"News in Levels","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/newsinlevels，每篇最多 8 个短句。","risk_level":"low"}
+{"source_key":"reading_onestop","title":"OneStopEnglish","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/onestop，CC BY-SA 4.0。每篇最多 8 个短句。中文是学习用译文。","risk_level":"low"}
+{"source_key":"reading_lit2go","title":"Lit2Go","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/lit2go 公版章节，每本最多 8 个短句。中文是学习用译文。","risk_level":"low"}
+{"source_key":"reading_se-classics","title":"Standard Ebooks","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/se-classics 公版，每本最多 8 个短句。中文是学习用译文。","risk_level":"low"}
+{"source_key":"reading_freekids","title":"Free Kids Books","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/freekids，每本最多 8 个短句。中文是学习用译文。","risk_level":"low"}
+{"source_key":"reading_newsinlevels","title":"News in Levels","source_type":"authorized","license_note":"tmp/reading-ebooks-ingest/newsinlevels，每篇最多 8 个短句。中文是学习用译文。","risk_level":"low"}
+{"source_key":"reading_raz","title":"RAZ 点读版","source_type":"authorized","license_note":"ECS 上已入库的 raz-*/book.json。每本最多 8 句，页内中文一并收录。网盘里其余 PDF 还没抽到这台机器。","risk_level":"low"}
+{"source_key":"youtube_bob","title":"Bob 英文字幕","source_type":"authorized","license_note":"ECS 上已有的 Bob 英文字幕，每条最多 16 个完整句。白名单其余视频这台机器访问不了 YouTube。","risk_level":"medium"}
+{"source_key":"youtube_volka","title":"Volka 英文字幕","source_type":"authorized","license_note":"ECS 上已有的 Volka 英文字幕，每条最多 16 个完整句。","risk_level":"medium"}

@@ -37,6 +37,9 @@ ORAL_PATH = ROOT / 'tools' / 'oral_core_9000' / 'manifest.json'
 ORAL_SUBS = ROOT / 'tools' / 'oral_core_9000' / 'subs'
 READING_DIR = ROOT / 'tools' / 'reading_samples'
 EBOOK_ROOT = ROOT / 'tmp' / 'reading-ebooks-ingest'
+RAZ_LINES = Path(__file__).resolve().parent / 'raz_lines.jsonl'
+YOUTUBE_LINES = Path(__file__).resolve().parent / 'youtube_lines.jsonl'
+EBOOK_ZH_DIR = Path(__file__).resolve().parent
 PHOTO_SEED = SHARED / 'data' / 'photo_learning_corpus.seed.jsonl'
 BBC_SRT = ROOT / 'tools' / 'photo_learning' / 'samples' / 'bbc_sample.srt'
 YT_CACHE = ROOT / 'tools' / 'word_clips' / 'cache' / 'samples'
@@ -341,6 +344,67 @@ def ebook_sentences() -> list[tuple[str, str, str, str]]:
     return found
 
 
+def ebook_zh_map() -> dict[str, str]:
+    found: dict[str, str] = {}
+    paths = sorted(EBOOK_ZH_DIR.glob('_ebook_zh_*.json'))
+    combined = EBOOK_ZH_DIR / 'ebook_zh.json'
+    if combined.is_file():
+        paths.append(combined)
+    for path in paths:
+        try:
+            rows = json.loads(path.read_text(encoding='utf-8-sig'))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(rows, dict):
+            for en, zh in rows.items():
+                if str(zh).strip():
+                    found[' '.join(str(en).split())] = str(zh).strip()
+            continue
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            en = ' '.join(str(row.get('en') or '').split())
+            zh = str(row.get('zh') or '').strip()
+            if en and zh:
+                found[en] = zh
+    return found
+
+
+def raz_cefr(level: str) -> str:
+    key = level.strip().upper()
+    if key in {'AA', 'A', 'B', 'C'}:
+        return 'A1'
+    if key in {'D', 'E', 'F', 'G'}:
+        return 'A2'
+    if key in {'H', 'I', 'J', 'K', 'L', 'M'}:
+        return 'B1'
+    return 'B2'
+
+
+def youtube_lines() -> list[dict]:
+    if not YOUTUBE_LINES.is_file():
+        return []
+    rows: list[dict] = []
+    for line in YOUTUBE_LINES.read_text(encoding='utf-8-sig').splitlines():
+        line = line.strip()
+        if line.startswith('{'):
+            rows.append(json.loads(line))
+    return rows
+
+
+def raz_sentences() -> list[dict]:
+    if not RAZ_LINES.is_file():
+        return []
+    rows: list[dict] = []
+    for line in RAZ_LINES.read_text(encoding='utf-8-sig').splitlines():
+        line = line.strip()
+        if line.startswith('{'):
+            rows.append(json.loads(line))
+    return rows
+
+
 def srt_english_cues(path: Path) -> list[str]:
     if not path.is_file():
         return []
@@ -518,6 +582,7 @@ def main() -> None:
             quality_status='draft',
         ))
 
+    translations = ebook_zh_map()
     for source_key, title, ref, sentence in ebook_sentences():
         level = 'B1'
         if source_key.endswith('onestop'):
@@ -526,7 +591,7 @@ def main() -> None:
             level = 'A2'
         add_sentence(row_for(
             sentence_en=sentence,
-            sentence_cn='',
+            sentence_cn=translations.get(' '.join(sentence.split()), ''),
             bind=anchor_from_text(sentence, lexicon),
             cefr=level,
             scene='reading',
@@ -535,6 +600,56 @@ def main() -> None:
             source_ref=ref,
             quality_status='draft',
         ))
+
+    for row in raz_sentences():
+        sentence = str(row.get('en') or '')
+        add_sentence(row_for(
+            sentence_en=sentence,
+            sentence_cn=str(row.get('zh') or ''),
+            bind=anchor_from_text(sentence, lexicon),
+            cefr=raz_cefr(str(row.get('raz_level') or 'A')),
+            scene='reading',
+            source_key='reading_raz',
+            source_title=str(row.get('title') or 'RAZ'),
+            source_ref=str(row.get('book_id') or ''),
+            quality_status='draft',
+        ))
+
+    for row in youtube_lines():
+        sentence = str(row.get('en') or '')
+        chinese = str(row.get('zh') or '')
+        channel = str(row.get('channel') or 'bob')
+        if channel not in {'bob', 'volka'}:
+            channel = 'bob'
+        video_id = str(row.get('video_id') or '')
+        bind = anchor_from_text(sentence, lexicon)
+        add_sentence(row_for(
+            sentence_en=sentence,
+            sentence_cn=chinese,
+            bind=bind,
+            cefr='A2' if channel == 'volka' else 'B1',
+            scene='daily',
+            source_key=f'youtube_{channel}',
+            source_title=str(row.get('title') or video_id),
+            source_ref=f'{video_id}@{row.get("start")}',
+            quality_status='draft',
+        ))
+        if not bind or not sentence[:1].isupper():
+            continue
+        photos.append({
+            'id': f'{channel}-srt-{video_id}-{int(float(row.get("start") or 0) * 1000)}',
+            'source': channel,
+            'item_tag': normalize_word(bind),
+            'aliases': [],
+            'level': 'a2',
+            'topic': 'daily',
+            'en': sentence,
+            'zh': chinese,
+            'ask': f'Can you say something about the {bind}?',
+            'media': video_id,
+            'start': float(row.get('start') or 0),
+            'tags': ['srt', channel],
+        })
 
     for tag, sentence, chinese in BBC_LINES:
         add_sentence(row_for(
@@ -660,36 +775,57 @@ def main() -> None:
             'source_key': 'reading_onestop',
             'title': 'OneStopEnglish',
             'source_type': 'authorized',
-            'license_note': 'tmp/reading-ebooks-ingest/onestop，CC BY-SA 4.0。每篇最多 8 个短句。',
+            'license_note': 'tmp/reading-ebooks-ingest/onestop，CC BY-SA 4.0。每篇最多 8 个短句。中文是学习用译文。',
             'risk_level': 'low',
         },
         {
             'source_key': 'reading_lit2go',
             'title': 'Lit2Go',
             'source_type': 'authorized',
-            'license_note': 'tmp/reading-ebooks-ingest/lit2go 公版章节，每本最多 8 个短句。',
+            'license_note': 'tmp/reading-ebooks-ingest/lit2go 公版章节，每本最多 8 个短句。中文是学习用译文。',
             'risk_level': 'low',
         },
         {
             'source_key': 'reading_se-classics',
             'title': 'Standard Ebooks',
             'source_type': 'authorized',
-            'license_note': 'tmp/reading-ebooks-ingest/se-classics 公版，每本最多 8 个短句。',
+            'license_note': 'tmp/reading-ebooks-ingest/se-classics 公版，每本最多 8 个短句。中文是学习用译文。',
             'risk_level': 'low',
         },
         {
             'source_key': 'reading_freekids',
             'title': 'Free Kids Books',
             'source_type': 'authorized',
-            'license_note': 'tmp/reading-ebooks-ingest/freekids，每本最多 8 个短句。',
+            'license_note': 'tmp/reading-ebooks-ingest/freekids，每本最多 8 个短句。中文是学习用译文。',
             'risk_level': 'low',
         },
         {
             'source_key': 'reading_newsinlevels',
             'title': 'News in Levels',
             'source_type': 'authorized',
-            'license_note': 'tmp/reading-ebooks-ingest/newsinlevels，每篇最多 8 个短句。',
+            'license_note': 'tmp/reading-ebooks-ingest/newsinlevels，每篇最多 8 个短句。中文是学习用译文。',
             'risk_level': 'low',
+        },
+        {
+            'source_key': 'reading_raz',
+            'title': 'RAZ 点读版',
+            'source_type': 'authorized',
+            'license_note': 'ECS 上已入库的 raz-*/book.json。每本最多 8 句，页内中文一并收录。网盘里其余 PDF 还没抽到这台机器。',
+            'risk_level': 'low',
+        },
+        {
+            'source_key': 'youtube_bob',
+            'title': 'Bob 英文字幕',
+            'source_type': 'authorized',
+            'license_note': 'ECS 上已有的 Bob 英文字幕，每条最多 16 个完整句。白名单其余视频这台机器访问不了 YouTube。',
+            'risk_level': 'medium',
+        },
+        {
+            'source_key': 'youtube_volka',
+            'title': 'Volka 英文字幕',
+            'source_type': 'authorized',
+            'license_note': 'ECS 上已有的 Volka 英文字幕，每条最多 16 个完整句。',
+            'risk_level': 'medium',
         },
     ]
 
