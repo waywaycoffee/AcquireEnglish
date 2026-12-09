@@ -2,6 +2,8 @@
 
 Alibaba open-source **Qwen3-TTS** ([QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), Apache-2.0). This folder runs **CustomVoice 0.6B** on the Windows GPU box — not on ECS, not in the APK.
 
+**本机字幕 + TTS 选型**：TTS 用本目录 0.6B；字幕 EN→ZH 用 `qwen2.5:3b`，不要用 27B 聊天模型扛翻译。见 [`docs/LOCAL_SUBTITLE_TTS_MODELS.md`](../../docs/LOCAL_SUBTITLE_TTS_MODELS.md)。同一张卡上勿与 Whisper / 大 LLM 满载并行。
+
 ## One-time setup
 
 ```powershell
