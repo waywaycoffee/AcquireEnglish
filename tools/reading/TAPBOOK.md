@@ -58,6 +58,35 @@ python tools\reading\tapbook_upload_to_ecs.py `
 
 可选：后续可增加与 `tools/reading/tts_worker.py` 同类的 **本机队列 worker**，由 ECS 触发构建任务并回写 `media/reading/tapbooks/`（当前垂直切片为手动/脚本入库）。
 
+## 扫描杂志批量本机入库（5060 Ti）
+
+纯文字扫描 PDF → 本机 OCR + **Edge TTS**（不占 GPU）→ 导出 / 可选上传。
+
+- 默认英音：**`en-GB-SoniaNeural`**（试听选定）
+- 默认中音：`zh-CN-XiaoxiaoNeural`
+- 工作目录：`tools/tapbook/.work/magazines/`
+- 进度：`tools/tapbook/.work/magazines/batch_status.json`
+- 与 `tts_worker` / `gpu_worker` **默认互斥**（`-Force` 才并行）
+
+```powershell
+# 单本（先不上传）
+powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps1 `
+  -Pdf D:\magazines\one.pdf -Force
+
+# 目录批量，每次最多 N 本，上传 ECS
+powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps1 `
+  -PdfDir D:\magazines -MaxBooks 3 -Upload -Force
+```
+
+直接 Python：
+
+```powershell
+tools\tapbook\.venv-tapbook\Scripts\python tools\reading\magazine_tapbook_batch.py `
+  --pdf D:\magazines\one.pdf --voice-en en-GB-SoniaNeural --max-books 1
+```
+
+词义 / 句译初期为「（待译）」占位，便于先出点读音频与 `wordTimings`；人工校对后再改 `book.json`。
+
 ## ECS 布局
 
 ```text
