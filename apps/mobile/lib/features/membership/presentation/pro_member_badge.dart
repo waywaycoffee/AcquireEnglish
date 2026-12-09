@@ -5,7 +5,12 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/user_assets_service.dart';
 import '../../sync/presentation/user_assets_provider.dart';
 
+/// 阶段性全免费：true 时按已开通 Pro 处理，解锁 Pro 功能入口与复习能力。
+/// 恢复收费时置为 false，回到按权益判断。
+const bool kFreeAccessMode = true;
+
 bool isProMembership(String? activeMembership) {
+  if (kFreeAccessMode) return true;
   final String value = (activeMembership ?? '').trim().toLowerCase();
   return value == 'pro' || value.contains('pro');
 }

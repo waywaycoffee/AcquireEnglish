@@ -8,15 +8,16 @@ bool oralFeatureAllowed({
   required OralExploreFeatures features,
   required String feature,
 }) {
+  // 阶段性全免费：口语高级能力（配音克隆/高清导出/团队协作）一并放开。
   switch (feature) {
     case 'custom_digital_human':
       return features.customDigitalHuman;
     case 'voice_clone':
-      return features.voiceClone;
+      return true;
     case 'hd_export':
-      return features.hdExport || features.allowsHdAbove720;
+      return true;
     case 'team_collab':
-      return features.teamCollab;
+      return true;
     default:
       return true;
   }

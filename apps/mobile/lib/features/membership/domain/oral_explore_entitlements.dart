@@ -7,11 +7,11 @@ import '../../sync/data/acquire_api_client.dart';
 class OralExploreFeatures {
   const OralExploreFeatures({
     this.customDigitalHuman = true,
-    this.voiceClone = false,
-    this.hdExport = false,
-    this.teamCollab = false,
+    this.voiceClone = true,
+    this.hdExport = true,
+    this.teamCollab = true,
     this.baseAvatar = true,
-    this.maxResolution = '720p',
+    this.maxResolution = '1080p',
     this.rag = true,
     this.podcast = true,
     this.tier = 'free',
@@ -31,11 +31,11 @@ class OralExploreFeatures {
     final Map<String, dynamic> map = json ?? const <String, dynamic>{};
     return OralExploreFeatures(
       customDigitalHuman: map['custom_digital_human'] as bool? ?? true,
-      voiceClone: map['voice_clone'] as bool? ?? false,
-      hdExport: map['hd_export'] as bool? ?? false,
-      teamCollab: map['team_collab'] as bool? ?? false,
+      voiceClone: map['voice_clone'] as bool? ?? true,
+      hdExport: map['hd_export'] as bool? ?? true,
+      teamCollab: map['team_collab'] as bool? ?? true,
       baseAvatar: map['base_avatar'] as bool? ?? true,
-      maxResolution: '${map['max_resolution'] ?? '720p'}',
+      maxResolution: '${map['max_resolution'] ?? '1080p'}',
       rag: map['rag'] as bool? ?? true,
       podcast: map['podcast'] as bool? ?? true,
       tier: '${map['tier'] ?? 'free'}',
@@ -48,8 +48,8 @@ class OralExploreFeatures {
 
 class OralDocLibraryLimits {
   const OralDocLibraryLimits({
-    this.limit = 5,
-    this.maxMb = 20,
+    this.limit = 100,
+    this.maxMb = 100,
     this.tier = 'free',
   });
 
@@ -62,8 +62,8 @@ class OralDocLibraryLimits {
   factory OralDocLibraryLimits.fromJson(Map<String, dynamic>? json) {
     final Map<String, dynamic> map = json ?? const <String, dynamic>{};
     return OralDocLibraryLimits(
-      limit: (map['limit'] as num?)?.toInt() ?? 5,
-      maxMb: (map['max_mb'] as num?)?.toInt() ?? 20,
+      limit: (map['limit'] as num?)?.toInt() ?? 100,
+      maxMb: (map['max_mb'] as num?)?.toInt() ?? 100,
       tier: '${map['tier'] ?? 'free'}',
     );
   }

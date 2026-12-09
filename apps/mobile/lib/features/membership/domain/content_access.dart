@@ -1,5 +1,8 @@
 import 'free_trial_seeds.dart';
 
+/// 阶段性全免费：内容一律视为免费，不显示会员锁标、不按来源拦截。
+const bool kFreeAccessMode = true;
+
 /// Whether a catalog row is on the permanent free list or needs 高级会员.
 enum ResourceAccessTier { free, member }
 
@@ -63,6 +66,7 @@ bool videoResourceIsFree({
   Iterable<String> urls = const <String>[],
   int? pageHint,
 }) {
+  if (kFreeAccessMode) return true;
   if (isFoundationCourseId(courseId) || isFoundationCourseId(episodeId)) {
     return true;
   }
@@ -149,6 +153,7 @@ bool readingResourceIsFree({
   String sourceType = '',
   String sourceLabel = '',
 }) {
+  if (kFreeAccessMode) return true;
   final String kind = sourceType.trim().toLowerCase();
   if (kind == 'import' || kind == 'video') return false;
   final String label = sourceLabel.trim();

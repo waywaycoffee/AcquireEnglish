@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     )
 
     production_mode: bool = False
+    # 阶段性全免费：关闭所有 Pro/模块/周期配额的访问拦截，功能先对所有人开放。
+    # 恢复收费时置为 False（或在 .env 设 FREE_ACCESS_MODE=false），权益与配额即回到原逻辑。
+    free_access_mode: bool = True
     app_name: str = "AcquireEnglish API"
     deeptutor_ws_url: str = ""
     # Optional HTTP base for DeepTutor Memory API (defaults from DEEPTUTOR_WS_URL host).

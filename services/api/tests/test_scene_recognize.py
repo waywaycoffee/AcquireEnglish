@@ -20,10 +20,12 @@ def test_scene_vl_scene_whitelist_normalized():
 
 @pytest.mark.asyncio
 async def test_daily_photo_quota_is_atomic_and_retries_are_free(tmp_path):
+    from app.config import settings
     from app.database import Base
     from app.models import User, UserEntitlement
     from app.routers.scene_recognize import _reserve_photo_quota
 
+    settings.free_access_mode = False
     engine = create_async_engine(f"sqlite+aiosqlite:///{(tmp_path / 'quota.db').as_posix()}")
     sessions = async_sessionmaker(engine, expire_on_commit=False)
     try:
@@ -55,4 +57,5 @@ async def test_daily_photo_quota_is_atomic_and_retries_are_free(tmp_path):
             await db.commit()
         assert await reserve("another") == 200
     finally:
+        settings.free_access_mode = True
         await engine.dispose()

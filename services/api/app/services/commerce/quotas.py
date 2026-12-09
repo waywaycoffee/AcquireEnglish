@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.models import UsageCounter
 from app.services.commerce.catalog import (
     MODULE_DEFS,
@@ -159,6 +160,16 @@ async def resolve_limit(
     free = FREE_CAPS.get(metric) or FREE_CAPS.get(
         "upload" if metric == "upload_month" else ""
     )
+    if settings.free_access_mode:
+        # 阶段性全免费：给一个足够大的软上限，周期计数仍保留但不再耗尽拦截。
+        return {
+            "metric": metric,
+            "period": (free or {}).get("period", "month"),
+            "limit": 10_000_000,
+            "tier": "free",
+            "modules": [],
+            "title": (free or {}).get("title"),
+        }
     paid_modules = await _active_paid_modules(db, user_id)
     relevant = METRIC_MODULE_HINT.get(metric, [])
     if module_code:
@@ -255,7 +266,7 @@ async def consume_quota(
 ) -> dict:
     status = await quota_status(db, user_id, metric, module_code=module_code)
     need = max(1, int(amount))
-    if status["remaining"] < need and not allow_negative:
+    if status["remaining"] < need and not allow_negative and not settings.free_access_mode:
         raise QuotaExhausted(status)
     row = await _get_counter(db, user_id, metric, str(status["period_key"]))
     row.count = int(row.count or 0) + need
@@ -269,6 +280,12 @@ async def consume_quota(
 def doc_library_limits_for_modules(paid_modules: set[str] | list[str]) -> dict:
     codes = {str(c).strip() for c in paid_modules if str(c).strip()}
     caps = PAID_MODULE_CAPS.get("digital_human") or {}
+    if settings.free_access_mode:
+        return {
+            "limit": 100,
+            "max_mb": 100,
+            "tier": "free",
+        }
     if "digital_human" in codes or "pro" in codes:
         return {
             "limit": int(caps.get("doc_libraries") or DEFAULT_ORAL_DOC_LIBRARIES),

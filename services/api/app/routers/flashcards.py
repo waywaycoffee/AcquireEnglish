@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.database import SessionLocal, get_db
 from app.deps import get_current_user
 from app.models import (
@@ -322,11 +323,12 @@ async def create_card(
         raise HTTPException(429, _DAILY_CAP_DETAIL)
     quota_row = await _quota(db, user.id)
     info = _quota_out(quota_row, day_key)
-    if info["plan"] == "monthly":
-        if info["month_left"] <= 0:
-            raise HTTPException(402, "本月闪卡额度已用完")
-    elif info["free_left"] <= 0:
-        raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.8 或包月 ¥9/30 张")
+    if not settings.free_access_mode:
+        if info["plan"] == "monthly":
+            if info["month_left"] <= 0:
+                raise HTTPException(402, "本月闪卡额度已用完")
+        elif info["free_left"] <= 0:
+            raise HTTPException(402, "免费闪卡次数已用完，可按张 ¥0.8 或包月 ¥9/30 张")
     ordered = sorted(
         rows, key=lambda r: r.created_at or datetime.now(timezone.utc)
     )
