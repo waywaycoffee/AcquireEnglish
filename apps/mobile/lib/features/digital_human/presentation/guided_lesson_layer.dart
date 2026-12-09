@@ -289,7 +289,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     // 80ms 一拍：音节内部的短闭口（约 100ms）至少要跨过一拍才看得见。
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
+    // 120ms is enough for mouth beats; 80ms was rebuilding the whole lesson
+    // layer ~12×/s and fighting scroll/rail work.
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 120), (_) {
       if (!mounted || _mouthTimeline == null || _mouthClockStart == null) {
         return;
       }

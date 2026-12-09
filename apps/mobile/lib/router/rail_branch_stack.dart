@@ -68,11 +68,11 @@ class _RailBranchSlot extends StatelessWidget {
           excluding: !active,
           child: RailBranchActive(
             active: active,
-            child: RepaintBoundary(
-              child: Opacity(
-                opacity: active ? 1 : 0,
-                child: child,
-              ),
+            // Offstage skips painting hidden rails (Opacity(0) still composited
+            // and was a steady GPU tax after visiting several tabs).
+            child: Offstage(
+              offstage: !active,
+              child: RepaintBoundary(child: child),
             ),
           ),
         ),

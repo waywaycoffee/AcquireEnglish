@@ -397,7 +397,7 @@ class _AiTutorPhotoChatScreenState
     _mouthStartFallback = null;
     _mouthClock = DateTime.now();
     _mouthTicker?.cancel();
-    _mouthTicker = Timer.periodic(const Duration(milliseconds: 80), (_) {
+    _mouthTicker = Timer.periodic(const Duration(milliseconds: 120), (_) {
       final DateTime? clock = _mouthClock;
       final CoachAnimationTimeline? tl = _mouthTimeline;
       if (!mounted || tl == null || clock == null) return;

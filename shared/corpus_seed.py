@@ -27,12 +27,13 @@ SEED_FILES: dict[str, str] = {
     'grammar_links': 'grammar_links.seed.jsonl',
     'phrases': 'phrases.seed.jsonl',
     'exam_questions': 'exam_questions.seed.jsonl',
+    'text_sources': 'text_sources.seed.jsonl',
 }
 
 SENTENCE_TYPES = frozenset({'noun', 'action'})
 GLUE_CATEGORIES = frozenset({'aux', 'power_verb', 'prep', 'conj', 'determiner'})
 POS_TAGS = frozenset({'noun', 'verb', 'adj', 'adv', 'prep', 'conj', 'pron', 'det', 'other'})
-CEFR = frozenset({'PreA1', 'A1', 'A2', 'B1', 'B2', 'C1'})
+CEFR = frozenset({'PreA1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'})
 
 # 最小归一化：只处理复数与常见同义实物，避免每次拍照都落空
 _ALIASES = {
@@ -66,8 +67,16 @@ def load_seed(name: str) -> tuple[dict[str, Any], ...]:
     if not filename:
         raise KeyError(f'unknown seed: {name}')
     path = SEED_DIR / filename
-    if not path.exists():
-        return ()
+    imported = SEED_DIR / filename.replace('.seed.jsonl', '.imported.jsonl')
+    rows: list[dict[str, Any]] = []
+    for candidate in (path, imported):
+        rows.extend(_read_jsonl(candidate))
+    return tuple(rows)
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
     rows: list[dict[str, Any]] = []
     for line in path.read_text(encoding='utf-8').splitlines():
         line = line.strip()
@@ -79,7 +88,7 @@ def load_seed(name: str) -> tuple[dict[str, Any], ...]:
             continue
         if isinstance(item, dict):
             rows.append(item)
-    return tuple(rows)
+    return rows
 
 
 def _require(row: dict[str, Any], field: str, issues: list[str]) -> None:
@@ -161,6 +170,14 @@ def validate_row(name: str, row: dict[str, Any], index: int = 0) -> list[str]:
         if str(row.get('pos')) not in POS_TAGS:
             issues.append('bad_pos')
         _check_cefr(row.get('cefr'), issues, 'cefr')
+
+    elif name == 'text_sources':
+        for field in ('source_key', 'title'):
+            _require(row, field, issues)
+        if str(row.get('source_type') or '') not in {'ai_original', 'authorized', 'adapted'}:
+            issues.append('bad_source_type')
+        if str(row.get('risk_level') or 'low') not in {'low', 'medium', 'high'}:
+            issues.append('bad_risk_level')
 
     elif name == 'exam_questions':
         _require(row, 'stem', issues)
@@ -283,15 +300,6 @@ def grammar_for_patterns(patterns: Iterable[str]) -> list[dict[str, Any]]:
     return out
 
 
-def synonyms_for(word: str, pos: str | None = None) -> list[dict[str, Any]]:
-    key = normalize_object(word)
-    return [
-        dict(row) for row in load_seed('synonyms')
-        if normalize_object(row.get('base_word', '')) == key
-        and (not pos or row.get('pos') == pos)
-    ]
-
-
 def phrases_for(
     word: str,
     scene: str | None = None,
@@ -314,6 +322,15 @@ def phrases_for(
     for item in out:
         item.pop('scene_score', None)
     return out[:max(0, limit)]
+
+
+def synonyms_for(word: str, pos: str | None = None) -> list[dict[str, Any]]:
+    key = normalize_object(word)
+    return [
+        dict(row) for row in load_seed('synonyms')
+        if normalize_object(row.get('base_word', '')) == key
+        and (not pos or row.get('pos') == pos)
+    ]
 
 
 def transforms_for(base_pattern: str | None = None, target_cefr: str | None = None) -> list[dict[str, Any]]:

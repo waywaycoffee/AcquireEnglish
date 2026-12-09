@@ -38,8 +38,8 @@ def test_sentences_filter_by_exam():
 
 
 def test_unknown_object_returns_empty():
-    assert corpus_seed.sentences_for_object('spaceship') == []
-    assert corpus_seed.related_verbs('spaceship') == []
+    assert corpus_seed.sentences_for_object('qxvzznotaword') == []
+    assert corpus_seed.related_verbs('qxvzznotaword') == []
 
 
 def test_glue_templates_fill_noun_slot():
@@ -68,6 +68,20 @@ def test_synonyms_and_transforms_lookup():
 
 def test_stats_totals():
     counts = corpus_seed.stats()
-    assert counts['sentences'] >= 15
+    assert counts['sentences'] >= 8000
     assert counts['object_verb'] >= 12
-    assert sum(counts.values()) >= 80
+    assert counts['text_sources'] >= 6
+    assert sum(counts.values()) >= 8000
+
+
+def test_imported_libraries_are_queryable():
+    rows = corpus_seed.load_seed('sentences')
+    keys = {row.get('source_key') for row in rows}
+    assert {'word_atlas', 'grammar_club', 'oral_core_9000', 'reading_pd'} <= keys
+    assert corpus_seed.sentences_for_object('library', limit=3)
+    grammar = [row for row in rows if row.get('source_key') == 'grammar_club']
+    assert len(grammar) >= 100
+    assert any('Chapter15' in str(row.get('source_ref')) for row in grammar)
+    oral = [row for row in rows if row.get('source_key') == 'oral_core_9000']
+    assert len(oral) >= 500
+    assert all(str(row.get('sentence_cn') or '').strip() for row in oral)

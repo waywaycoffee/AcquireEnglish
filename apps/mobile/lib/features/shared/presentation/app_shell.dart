@@ -42,6 +42,7 @@ class AppShell extends StatelessWidget {
     final Widget content = currentDestination == null
         ? centered
         : CollapsibleSidebarLayout(
+            sidebarExtent: AppNavRail.width,
             sidebar: AppNavRail(current: currentDestination!),
             content: centered,
           );

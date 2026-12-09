@@ -19,12 +19,26 @@ from app.services import api_usage as usage_svc
 
 router = APIRouter(prefix="/writing", tags=["writing"])
 
+def _writing_playbook_suffix() -> str:
+    try:
+        from shared.aikua_playbook import module_policy_block
+    except ImportError:  # pragma: no cover
+        try:
+            from aikua_playbook import module_policy_block  # type: ignore
+        except ImportError:
+            return ""
+    return module_policy_block("writing")
+
+
 _RUBRIC_PROMPTS = {
     "generic": (
-        "You are an English writing coach. Return ONLY JSON with keys: "
+        "You are an English writing coach. Preserve the learner's meaning and tone. "
+        "Distinguish hard errors from correct-but-unnatural phrasing. "
+        "Return ONLY JSON with keys: "
         "summary, issues (array of {type, excerpt, suggestion, rewrite}), "
         "rewrite_full, scores (object). Types: grammar|vocab|clarity|structure. "
-        "Do not invent official exam bands unless rubric requests them."
+        "Do not invent official exam bands unless rubric requests them. "
+        "End summary with three concrete next-time focus points."
     ),
     "zhongkao": (
         "You are a Zhongkao (中考) English writing teacher. Return ONLY JSON with keys: "
@@ -249,6 +263,9 @@ async def _llm_grade(
     model = os.getenv("OPENAI_MODEL", os.getenv("DEEPSEEK_MODEL", "deepseek-chat"))
     provider = "deepseek" if "deepseek" in base.lower() or "deepseek" in model.lower() else "openai"
     system = _RUBRIC_PROMPTS.get(rubric, _RUBRIC_PROMPTS["generic"])
+    playbook = _writing_playbook_suffix()
+    if playbook:
+        system = f"{system}\n\n{playbook}"
     user = (
         f"Rubric: {rubric}\nTitle: {title or '(none)'}\n"
         f"Prompt: {prompt or '(free writing)'}\n\nEssay:\n{text}"

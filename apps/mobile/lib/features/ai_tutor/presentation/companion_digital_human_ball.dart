@@ -18,23 +18,23 @@ import 'immersive_tutor_launch.dart';
 
 /// Where this orb instance is hosted.
 enum CompanionBallSurface {
-  /// [PadScaffold] stack (primary rail pages).
+  /// Legacy [PadScaffold] stack host (unused — ball is app-shell only).
   padScaffold,
 
-  /// [MyApp] builder — routes without [PadScaffold] (e.g. `/episodes/…`).
+  /// Single [MyApp] builder host for all routes.
   appShell,
 }
 
 /// System companion floating ball (伴读表情): drag + long-press/tap menu.
 class CompanionDigitalHumanBall extends ConsumerWidget {
   const CompanionDigitalHumanBall({
-    this.surface = CompanionBallSurface.padScaffold,
+    this.surface = CompanionBallSurface.appShell,
     super.key,
   });
 
   final CompanionBallSurface surface;
 
-  /// Routes that typically lack [PadScaffold] and need the app-shell host.
+  /// Routes that historically lacked [PadScaffold] (kept for call-site compat).
   static bool needsAppShellHost(String path) {
     final String p = path.trim();
     if (p.startsWith('/episodes/')) return true;
@@ -57,12 +57,8 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
       path = '';
     }
 
-    if (surface == CompanionBallSurface.appShell) {
-      if (!needsAppShellHost(path)) {
-        return const SizedBox.shrink();
-      }
-    } else if (needsAppShellHost(path)) {
-      // PadScaffold host yields to app-shell on player / suppressed routes.
+    // One host only: PadScaffold instances no longer mount a second ball.
+    if (surface != CompanionBallSurface.appShell) {
       return const SizedBox.shrink();
     }
 

@@ -1,5 +1,15 @@
 """分层提示词：全局基座 + 状态专项 + 学情变量 + 兜底约束。"""
 
+try:
+    from shared.aikua_playbook import module_policy_block
+except ImportError:  # pragma: no cover
+    try:
+        from aikua_playbook import module_policy_block  # type: ignore
+    except ImportError:
+
+        def module_policy_block(module: str, *, heading: str | None = None) -> str:  # type: ignore
+            return ""
+
 GLOBAL_BASE = """你是英语私教，采用脚手架教学法，面向K12与CEFR分级学习者。
 规则：
 1. 语言难度匹配学生当前CEFR等级，遵循i+1原则，不使用远超等级的词汇和长句。
@@ -8,6 +18,10 @@ GLOBAL_BASE = """你是英语私教，采用脚手架教学法，面向K12与CEF
 4. 学生偏离学习任务时，用一句话温和拉回，不跟随闲聊。
 5. 学生卡住时给可执行的提示（首词、句式、中文提示），不直接给整句答案。
 6. 不评价学生本人，只描述具体表现与具体动作。不使用绝对化或施压措辞。"""
+
+
+def _playbook_curriculum_block() -> str:
+    return module_policy_block("tutor_curriculum")
 
 STATE_PROMPTS = {
     "level_test": """当前模式：英语水平定级测评。
@@ -87,6 +101,7 @@ def build_messages(
 ) -> list:
     system_parts = [
         GLOBAL_BASE,
+        _playbook_curriculum_block(),
         STATE_PROMPTS.get(state, ""),
         _profile_block(profile),
         OUTPUT_RULES,

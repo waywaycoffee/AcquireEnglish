@@ -18,6 +18,16 @@ from __future__ import annotations
 import re
 from typing import Any
 
+try:
+    from shared.aikua_playbook import module_policy_block
+except ImportError:  # pragma: no cover - flat layout / ECS path
+    try:
+        from aikua_playbook import module_policy_block  # type: ignore
+    except ImportError:
+
+        def module_policy_block(module: str, *, heading: str | None = None) -> str:  # type: ignore
+            return ""
+
 PERSONA_MARKER = "【爱快英语·伴学人格】"
 # Backward-compatible marker still recognized in apply_persona_to_messages.
 _LEGACY_PERSONA_MARKER = "【爱快英语·导师人格】"
@@ -118,6 +128,10 @@ CHAT_SYSTEM_CORE = f"""{PERSONA_MARKER}
 {_SPOKEN_BASE.strip()}
 {_SPOKEN_CN_TEACHER.strip()}
 """
+
+
+def _playbook_block() -> str:
+    return module_policy_block("tutor_persona")
 
 TAPBOOK_FOLLOWUPS: tuple[str, ...] = (
     "这个词怎么读",
@@ -224,6 +238,9 @@ def build_chat_system(
     material_block = material_type_block(mtype)
     if material_block:
         bits.append(material_block)
+    playbook = _playbook_block()
+    if playbook:
+        bits.append(playbook)
     bits.append(
         "当前口语模式："
         + (

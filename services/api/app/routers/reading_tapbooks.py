@@ -244,6 +244,29 @@ def _scan_packaged_books(*, known_ids: set[str] | None = None) -> list[dict[str,
     return found
 
 
+def _cover_relpath_for(book_id: str, preferred: str) -> str:
+    """Cheap cover resolution for the shelf cards.
+
+    Magazine packs ship only page assets (no cover.jpg), so the shelf used to
+    point at a 404 object and showed an empty card. One stat per book keeps
+    the shelf open as cheap as before — do not parse book.json here.
+    """
+    book_dir = _tapbooks_root() / book_id
+    rel = preferred.strip() or "cover.jpg"
+    if (book_dir / rel).is_file():
+        return rel
+    for candidate in (
+        "cover.jpg",
+        "cover.png",
+        "assets/page-001.jpg",
+        "assets/page-000.jpg",
+        "assets/page-1.jpg",
+    ):
+        if (book_dir / candidate).is_file():
+            return candidate
+    return rel
+
+
 @router.get("")
 async def list_tapbooks() -> dict[str, Any]:
     global _list_cache_at, _list_cache_payload
@@ -272,7 +295,11 @@ async def list_tapbooks() -> dict[str, Any]:
     books = []
     for book_id in sorted(by_id.keys()):
         item = by_id[book_id]
-        item.setdefault("cover_url", _public_book_url(book_id, "cover.jpg"))
+        if not item.get("cover_url"):
+            cover_rel = _cover_relpath_for(
+                book_id, str(item.get("cover_relpath") or "cover.jpg")
+            )
+            item["cover_url"] = _public_book_url(book_id, cover_rel)
         item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
         books.append(item)
     payload = {

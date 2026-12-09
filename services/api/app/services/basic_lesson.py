@@ -126,7 +126,25 @@ _SCENE_SCHEMA = {
     },
 }
 
+_PLAYBOOK_LESSON_HINT = ""
+try:
+    from shared.aikua_playbook import module_policy_block
+
+    _PLAYBOOK_LESSON_HINT = module_policy_block("basic_lesson")
+except ImportError:  # pragma: no cover
+    try:
+        from aikua_playbook import module_policy_block  # type: ignore
+
+        _PLAYBOOK_LESSON_HINT = module_policy_block("basic_lesson")
+    except ImportError:
+        _PLAYBOOK_LESSON_HINT = ""
+
 _PROMPT_ZH = """你是爱快英语「每天一节课」伴学的课件编排器。根据给定素材与目标词，生成一节正式课堂课件。
+
+# 教学策略（来自语言学习 Prompt 手册）
+- 优先高频、马上能用的表达，不堆砌生僻词。
+- 讲解→例句→易混提醒→练习的节奏；练习题设计成一次可完成的小题。
+- 对齐学习者水平，先让学员尝试再给完整答案。
 
 # 硬性约束
 1. 只输出 JSON，不要 Markdown 围栏或闲聊。
@@ -318,7 +336,10 @@ def _normalize_explain_style(raw: str | None) -> str:
 
 
 def _prompt_for_style(style: str) -> str:
-    return _PROMPT_EN if style == "en_teacher" else _PROMPT_ZH
+    base = _PROMPT_EN if style == "en_teacher" else _PROMPT_ZH
+    if _PLAYBOOK_LESSON_HINT:
+        return f"{base}\n\n{_PLAYBOOK_LESSON_HINT}"
+    return base
 
 
 def _has_cjk(text: str | None) -> bool:
