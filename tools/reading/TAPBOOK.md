@@ -60,14 +60,14 @@ python tools\reading\tapbook_upload_to_ecs.py `
 
 ## 扫描杂志批量本机入库（5060 Ti）
 
-纯文字扫描 PDF → 本机 OCR + **Edge TTS**（不占 GPU）→ 导出 / 可选上传。
+纯文字扫描 PDF → 本机 OCR + **CosyVoice 配音**（DashScope，默认不占本机 GPU）→ 导出 / 可选上传。
 
-- 默认英音女声：**`en-GB-SoniaNeural`**（试听选定）
-- 英文男声备选：**`en-GB-RyanNeural`**（`tmp/voice_samples/08_Ryan_GB_male.mp3`）
-- 默认中音：`zh-CN-XiaoxiaoNeural`
+- 默认中英男声：**`xunanchuan_v3.1`（许南川）**
+- Edge 女声回退：`--voice-en en-GB-SoniaNeural --voice-zh zh-CN-XiaoxiaoNeural`
 - 工作目录：`tools/tapbook/.work/magazines/`
 - 进度：`tools/tapbook/.work/magazines/batch_status.json`
 - 与 `tts_worker` / `gpu_worker` **默认互斥**（`-Force` 才并行）
+- 需本机 `services/api/.env` 的 `DASHSCOPE_API_KEY`
 
 ```powershell
 # 单本（先不上传）
@@ -83,10 +83,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps
 
 ```powershell
 tools\tapbook\.venv-tapbook\Scripts\python tools\reading\magazine_tapbook_batch.py `
-  --pdf D:\magazines\one.pdf --voice-en en-GB-SoniaNeural --max-books 1
-
-# 需要英文男声时：
-#   --voice-en en-GB-RyanNeural
+  --pdf D:\magazines\one.pdf --voice-en xunanchuan_v3.1 --voice-zh xunanchuan_v3.1 --max-books 1
 ```
 
 词义 / 句译初期为「（待译）」占位，便于先出点读音频与 `wordTimings`；人工校对后再改 `book.json`。
