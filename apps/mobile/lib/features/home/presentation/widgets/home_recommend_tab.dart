@@ -62,6 +62,38 @@ List<AcquireDailyFeedItemDto> _prioritizeSubtitleReadyFeed({
   return sorted.take(limit).toList(growable: false);
 }
 
+int _recommendSignature = 0;
+List<AcquireDailyFeedItemDto> _recommendCache = const <AcquireDailyFeedItemDto>[];
+
+/// 推荐列表的打分会遍历整份片库的每一集做子串匹配，成本随片库规模线性上涨，
+/// 而播放进度每几秒就让片库列表换新一次。这里按"feed 结构 + 片库结构"签名
+/// 做记忆化：签名不变就直接复用上次结果，进度 tick 不再重算。
+List<AcquireDailyFeedItemDto> _memoPrioritizedFeed({
+  required List<AcquireDailyFeedItemDto> feed,
+  required List<LibraryCourseData> courses,
+  required int limit,
+}) {
+  int hash = 19;
+  hash = hash * 31 + limit;
+  for (final AcquireDailyFeedItemDto item in feed) {
+    hash = (hash * 31 +
+            item.id.hashCode +
+            item.title.length +
+            (item.coverUrl ?? '').length) &
+        0x3fffffff;
+  }
+  hash = (hash * 31 + catalogStructureSignature(courses)) & 0x3fffffff;
+  if (hash == _recommendSignature) return _recommendCache;
+  final List<AcquireDailyFeedItemDto> computed = _prioritizeSubtitleReadyFeed(
+    feed: feed,
+    courses: courses,
+    limit: limit,
+  );
+  _recommendSignature = hash;
+  _recommendCache = computed;
+  return computed;
+}
+
 /// Home 「推荐」tab — videos / books / courses (approved mock).
 class HomeRecommendTabBody extends ConsumerWidget {
   const HomeRecommendTabBody({
@@ -81,7 +113,7 @@ class HomeRecommendTabBody extends ConsumerWidget {
     final Color card = AppDesignTokens.appWhite;
     final Color border = AppDesignTokens.borderGray;
     final List<LibraryCourseData> courses = ref.watch(libraryCatalogProvider);
-    final List<AcquireDailyFeedItemDto> feed = _prioritizeSubtitleReadyFeed(
+    final List<AcquireDailyFeedItemDto> feed = _memoPrioritizedFeed(
       feed: ref.watch(dailyFeedProvider),
       courses: courses,
       limit: videoLimit,

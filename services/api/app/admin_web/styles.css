@@ -402,6 +402,58 @@ th { color: var(--muted); font-weight: 700; }
 .tts-row { cursor: pointer; }
 .tts-row:hover td { background: rgba(47, 93, 58, 0.06); }
 .tts-voices { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.routing-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.routing-preset.active {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.routing-effective {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.routing-effective .stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.routing-lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.routing-lane {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.routing-lane label {
+  font-size: 13px;
+  font-weight: 700;
+}
+.routing-lane select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+.routing-lane .hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
 .voice-defaults {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

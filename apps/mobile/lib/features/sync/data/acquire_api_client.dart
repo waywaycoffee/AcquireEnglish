@@ -1561,6 +1561,37 @@ class AcquireApiClient {
         .toList(growable: false);
   }
 
+  /// 版本化视频目录清单：服务端每次返回同一份（同一天的频道内容），
+  /// 版本号变了才需要更新本地索引。
+  Future<({String version, List<AcquireDailyFeedItemDto> items})>
+  videoManifest({String? level}) async {
+    final Response<dynamic> response = await _dio.get(
+      Endpoints.videoManifest,
+      queryParameters: <String, dynamic>{
+        if (level != null && level.trim().isNotEmpty) 'level': level.trim(),
+      },
+      options: Options(
+        receiveTimeout: const Duration(seconds: 12),
+        extra: const <String, Object>{'dio_cache_interceptor_force_refresh': true},
+      ),
+    );
+    final Map<String, dynamic> data =
+        (response.data as Map<dynamic, dynamic>).cast<String, dynamic>();
+    final List<AcquireDailyFeedItemDto> items =
+        (data['items'] as List<dynamic>? ?? const <dynamic>[])
+            .cast<Map<String, dynamic>>()
+            .map(AcquireDailyFeedItemDto.fromJson)
+            .where(
+              (AcquireDailyFeedItemDto item) =>
+                  item.bvid.isNotEmpty && item.watchUrl.isNotEmpty,
+            )
+            .toList(growable: false);
+    return (
+      version: data['version'] as String? ?? '',
+      items: items,
+    );
+  }
+
   /// Library search bar: direct Bilibili keyword search.
   Future<List<AcquireDailyFeedItemDto>> searchBilibiliVideos(
     String query, {

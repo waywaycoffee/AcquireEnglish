@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
+import '../../../shared/presentation/media/cover_disk_cache.dart';
+import '../../../sync/data/video_catalog_index.dart';
 import '../../data/authorized_cover_paths.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
@@ -96,6 +98,37 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
         'feed=${feed.length} courses=${courses.length} out=${computed.length}');
   }
   return computed;
+}
+
+int _prewarmSignature = -1;
+
+/// 首屏后把 feed 封面按顺序预热到磁盘（并发 4，最多 60 张）。
+/// 条目集合稳定，所以之后打开页面是读文件而不是逐张发请求。
+void _prewarmFeedCovers(List<AcquireDailyFeedItemDto> feed) {
+  if (feed.isEmpty) return;
+  final List<String> urls = <String>[];
+  for (final AcquireDailyFeedItemDto item in feed) {
+    final String cover = authorizedFeedCover(id: item.id, coverUrl: item.coverUrl ?? '');
+    if (cover.isNotEmpty) urls.add(cover);
+    if (urls.length >= 60) break;
+  }
+  if (urls.isEmpty) return;
+  int hash = 17;
+  for (final String u in urls) {
+    hash = (hash * 31 + u.length) & 0x3fffffff;
+  }
+  if (hash == _prewarmSignature) return;
+  _prewarmSignature = hash;
+  unawaited(
+    CoverDiskCache.prewarm(
+      urls,
+      concurrency: 4,
+      headers: const <String, String>{
+        'User-Agent':
+            'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+      },
+    ),
+  );
 }
 
 /// 结构签名：只反映「有哪些条目、标题是什么」，不含进度/时长等易变字段。
@@ -369,6 +402,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
+    // 本地目录索引：条目集合稳定，封面预热与兜底列表都走它，不依赖实时拼装。
+    final VideoCatalogIndex? catalogIndex =
+        ref.watch(videoCatalogIndexProvider).asData?.value;
     final profile = ref.watch(onboardingProvider);
     final AsyncValue<VideoTaxonomyData> taxonomyAsync = ref.watch(
       videoTaxonomyProvider,
@@ -387,6 +423,9 @@ class VideoHomeCategoriesView extends ConsumerWidget {
         break;
       }
     }
+    final List<AcquireDailyFeedItemDto> indexItems =
+        catalogIndex?.items ?? const <AcquireDailyFeedItemDto>[];
+    _prewarmFeedCovers(indexItems.isNotEmpty ? indexItems : feed);
     final bool isExamSeason = _isExamSeason(DateTime.now());
     // Keep enough decoded posters in memory while flinging the home list.
     final ImageCache images = PaintingBinding.instance.imageCache;

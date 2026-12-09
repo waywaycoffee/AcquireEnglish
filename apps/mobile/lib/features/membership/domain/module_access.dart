@@ -11,6 +11,10 @@ export 'free_trial_seeds.dart'
 
 final Map<String, DateTime> _moduleUnlockUntil = <String, DateTime>{};
 
+/// 阶段性全免费：true 时所有模块/功能先对所有人开放，跳过 Pro 与模块权益校验。
+/// 恢复收费时置为 false，回到原权益判断链路。
+const bool kFreeAccessMode = true;
+
 /// True when this process already confirmed [moduleCode] recently.
 bool isModuleUnlockCached(String moduleCode) {
   final DateTime? until = _moduleUnlockUntil[moduleCode.trim()];
@@ -100,6 +104,7 @@ bool assetsUnlockModule(Map<String, dynamic>? assets, String moduleCode) {
 
 /// Resolves full module unlock (Pro / trial / module 年卡·月卡).
 Future<bool> resolveModuleUnlocked(WidgetRef ref, String moduleCode) async {
+  if (kFreeAccessMode) return true;
   if (kFreeModuleCodes.contains(moduleCode.trim())) return true;
   if (isModuleUnlockCached(moduleCode)) return true;
   if (!ref.read(authSessionProvider).isLoggedIn) return false;

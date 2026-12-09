@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:ui' show FramePhase;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
@@ -18,6 +18,9 @@ class FrameJankMeter {
   static int _frames = 0;
   static int _worstBuild = 0;
   static int _worstRaster = 0;
+  static int? _windowStartUs;
+  static int? _lastVsyncUs;
+  static int _missedVsync = 0;
 
   static void start() {
     if (!enabled) return;
@@ -28,6 +31,7 @@ class FrameJankMeter {
 
   static void _onTimings(List<FrameTiming> timings) {
     for (final FrameTiming t in timings) {
+      final int vsyncUs = t.timestampInMicroseconds(FramePhase.vsyncStart);
       _frames += 1;
       _build.add(t.buildDuration.inMicroseconds);
       _raster.add(t.rasterDuration.inMicroseconds);
@@ -36,6 +40,15 @@ class FrameJankMeter {
       if (buildUs > 16000 || rasterUs > 16000) _janky += 1;
       if (buildUs > _worstBuild) _worstBuild = buildUs;
       if (rasterUs > _worstRaster) _worstRaster = rasterUs;
+      _windowStartUs ??= vsyncUs;
+      final int? last = _lastVsyncUs;
+      if (last != null && vsyncUs > last) {
+        // 61Hz/120Hz 设备按 16.67ms 为一帧下限估算漏掉的 vsync 次数。
+        final int gapUs = vsyncUs - last;
+        final int slots = (gapUs / 16667.0).round();
+        if (slots > 1) _missedVsync += slots - 1;
+      }
+      _lastVsyncUs = vsyncUs;
     }
     if (_frames >= 120) _flush();
   }
@@ -51,9 +64,13 @@ class FrameJankMeter {
     final int p95b = _pct(_build, 0.95);
     final int p50r = _pct(_raster, 0.50);
     final int p95r = _pct(_raster, 0.95);
+    final int windowUs =
+        (_lastVsyncUs ?? 0) - (_windowStartUs ?? 0);
+    final double fps = windowUs > 0 ? (_frames * 1e6 / windowUs) : 0;
     // ignore: avoid_print
-    print('[perf] frames=$_frames janky=$_janky '
-        '(${(_janky * 100 / _frames).toStringAsFixed(1)}%) '
+    print('[perf] frames=$_frames fps=${fps.toStringAsFixed(1)} '
+        'missedVsync=$_missedVsync '
+        'janky=$_janky (${(_frames == 0 ? 0 : _janky * 100 / _frames).toStringAsFixed(1)}%) '
         'build p50=${p50b ~/ 1000}ms p95=${p95b ~/ 1000}ms max=${_worstBuild ~/ 1000}ms | '
         'raster p50=${p50r ~/ 1000}ms p95=${p95r ~/ 1000}ms max=${_worstRaster ~/ 1000}ms');
     _frames = 0;
@@ -62,5 +79,7 @@ class FrameJankMeter {
     _raster.clear();
     _worstBuild = 0;
     _worstRaster = 0;
+    _windowStartUs = null;
+    _missedVsync = 0;
   }
 }

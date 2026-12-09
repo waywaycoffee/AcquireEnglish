@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.models import (
     Order,
     OrderItem,
@@ -518,6 +519,8 @@ async def user_has_module_access(
     Accepts current product codes (video/reading/exam/vocab/digital_human/course)
     and legacy content×capability codes; legacy entitlements unlock mapped buckets.
     """
+    if settings.free_access_mode:
+        return True
     from app.services.commerce.catalog import (
         entitlement_refs_for_module,
         is_free_module,

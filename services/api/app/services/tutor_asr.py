@@ -16,6 +16,20 @@ async def transcribe_tutor_audio(
     language: str = "zh",
 ) -> str:
     from app.config import settings
+    from app.services.compute_routing import (
+        cloud_asr_online_allowed,
+        online_asr_provider,
+    )
+
+    provider = online_asr_provider()
+    if provider == "off":
+        raise ValueError("语音识别已关闭（算力链路）")
+    if provider == "local_gpu":
+        raise ValueError(
+            "在线 ASR 已切到本机 Whisper；请启动 GPU worker，或后台改回百炼"
+        )
+    if not cloud_asr_online_allowed():
+        raise ValueError("语音识别暂未开通")
 
     key = (settings.dashscope_api_key or "").strip()
     if not key:

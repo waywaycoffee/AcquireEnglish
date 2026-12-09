@@ -88,6 +88,9 @@ def _decode_image(payload: SceneRecognizeIn) -> tuple[str, str]:
 
 
 async def _reserve_photo_quota(db: AsyncSession, user_id: int, image_hash: str) -> None:
+    if settings.free_access_mode:
+        await db.commit()
+        return
     entitlements = await list_active_entitlements(db, user_id)
     if any(row.asset_kind == "membership" and row.asset_ref == "pro" for row in entitlements):
         await db.commit()

@@ -68,6 +68,17 @@ async def attach_reply_audio(
 
     from app.config import settings
 
+    from app.services.compute_routing import online_tts_allowed, online_tts_provider
+
+    tts_lane = online_tts_provider()
+    if not online_tts_allowed() or tts_lane == "local_gpu":
+        out["tts_error"] = (
+            "tts_off" if tts_lane == "off" else "tts_local_gpu_only"
+        )
+        timings["total_ms"] = int((time.perf_counter() - t_total) * 1000)
+        out["timings"] = timings
+        return out
+
     if not (settings.dashscope_api_key or "").strip():
         out["tts_error"] = "no_dashscope"
         timings["total_ms"] = int((time.perf_counter() - t_total) * 1000)

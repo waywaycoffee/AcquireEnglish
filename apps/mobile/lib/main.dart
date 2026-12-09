@@ -23,6 +23,7 @@ import 'features/subtitle_completion/subtitle_overlay_entry.dart';
 import 'features/sync/presentation/daily_feed_background.dart';
 import 'flavors/app_flavor.dart';
 import 'hive/hive.dart';
+import 'features/shared/presentation/media/cover_disk_cache.dart';
 import 'features/shared/presentation/perf/frame_jank_meter.dart';
 import 'my_app.dart';
 
@@ -49,6 +50,14 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   await EasyLocalization.ensureInitialized();
   initializeVideoPlayerBackend();
   await initHive();
+  // 图片缓存上限：默认 100MB/1000 张，对 6GB 机的低内存手机过大，容易触发 GC 抖动。
+  PaintingBinding.instance.imageCache
+    ..maximumSize = 200
+    ..maximumSizeBytes = 48 << 20;
+  // 封面缓存目录必须早于首帧解析，否则首屏只能走网络逐张解码（“一张一张出”）。
+  try {
+    await CoverDiskCache.init();
+  } catch (_) {}
   // 单词音素表（CMUdict 离线生成）；失败时 phonemesForWord 自动回落拼写规则。
   await PhonemeLexicon.instance.load();
   phonemeLexiconLookup = PhonemeLexicon.instance.lookup;
@@ -109,6 +118,10 @@ Future<void> _bootPlatformAfterBetaNotice() async {
   await Future<void>.delayed(const Duration(milliseconds: 1800));
   await registerDailyFeedBackground();
   await _finishAndroidBoot();
+  // 封面磁盘缓存目录要在首帧后尽早解析，之后列表才能同步命中本地文件。
+  try {
+    await CoverDiskCache.init();
+  } catch (_) {}
 }
 
 Future<void> _finishAndroidBoot() async {

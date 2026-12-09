@@ -39,18 +39,13 @@ async def run(command: dict) -> dict | None:
         hit = rsc.lookup_url(text=text, voice=voice, language=language)
         if hit is not None:
             return hit
-        import os
+        from app.services.compute_routing import cloud_tts_rpc_allowed
 
-        allow_cloud = (os.environ.get("READING_ALLOW_CLOUD_TTS") or "").strip().lower() in (
-            "1",
-            "true",
-            "yes",
-            "on",
-        )
-        if not allow_cloud:
+        if not cloud_tts_rpc_allowed():
             raise RuntimeError(
-                "cloud_tts_disabled: set READING_ALLOW_CLOUD_TTS=1 only when "
-                "local/GPU TTS is unavailable and cloud spend is accepted"
+                "cloud_tts_disabled: use 5060 Ti TTS worker, or flip admin "
+                "「算力链路」to 全走云端 / tts_batch=dashscope "
+                "(legacy env READING_ALLOW_CLOUD_TTS=1 only applies before first save)"
             )
         if not (settings.dashscope_api_key or "").strip():
             raise RuntimeError("DASHSCOPE_API_KEY missing on ECS")

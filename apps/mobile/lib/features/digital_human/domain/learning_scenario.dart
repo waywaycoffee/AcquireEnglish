@@ -26,7 +26,8 @@ class LearningScenario {
   final String prompt;
   final String difficulty;
 
-  bool get isVideoGrounded => id == 'video_line';
+  /// Grounded in this episode's subtitles (current line or the whole episode).
+  bool get isVideoGrounded => id == 'video_line' || id == 'episode_story';
 
   bool get isFreeChat => id == 'freechat';
 
@@ -122,6 +123,17 @@ class LearningScenario {
       goal: '对一个日常话题给出观点并说明一个理由',
       prompt:
           'Share your opinion about learning English with apps, and give one reason.',
+      difficulty: 'B1',
+    ),
+    LearningScenario(
+      id: 'episode_story',
+      title: '本集剧情对话',
+      goal: '用这一集的人物、情节和台词聊五分钟：先复述发生了什么，再说说自己的看法',
+      prompt:
+          'The learner has just finished this episode. Ground the chat in the episode subtitles: ask '
+          'what happened, who did what, and why, then let them retell a short part in their own words. '
+          'Correct only the most important issue, give one more natural way to say it, and keep going. '
+          'About every four turns, ask for their own opinion about the story or a character.',
       difficulty: 'B1',
     ),
     LearningScenario(

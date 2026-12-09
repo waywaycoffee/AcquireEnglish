@@ -14,6 +14,7 @@ import json
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.models import ProductSku
 
 # Free-tier browse: ~5 permanent seeded items remain open without module purchase.
@@ -442,6 +443,18 @@ def module_features(module_code: str | None) -> dict:
 
 def oral_explore_features_for_modules(unlocked: set[str] | list[str]) -> dict:
     """Effective oral-tier flags. Explore SKU keeps custom avatars; blocks clone/HD/team."""
+    if settings.free_access_mode:
+        return {
+            "custom_digital_human": True,
+            "voice_clone": True,
+            "hd_export": True,
+            "team_collab": True,
+            "base_avatar": True,
+            "max_resolution": "1080p",
+            "rag": True,
+            "podcast": True,
+            "tier": "free",
+        }
     codes = {str(c).strip() for c in unlocked if str(c).strip()}
     if "digital_human" not in codes and "pro" not in codes:
         # No paid oral module — still expose defaults so App can hide premium CTAs.

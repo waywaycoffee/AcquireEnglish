@@ -142,13 +142,12 @@ def _configured() -> bool:
 def _ecs_tts_drain_allowed() -> bool:
     """ECS CosyVoice drain is separate from RPC cloud TTS.
 
-    READING_ALLOW_CLOUD_TTS only gates on-demand RPC synthesize. Queue drain
-    (which can burn hours of DashScope) needs READING_ALLOW_ECS_TTS_DRAIN=1.
+    Prefer admin compute-routing (ops console one-click). Until a routing file
+    exists, fall back to READING_ALLOW_ECS_TTS_DRAIN=1.
     """
-    import os
+    from app.services.compute_routing import ecs_tts_drain_allowed
 
-    raw = (os.environ.get("READING_ALLOW_ECS_TTS_DRAIN") or "").strip().lower()
-    return raw in {"1", "true", "yes", "on"}
+    return ecs_tts_drain_allowed()
 
 
 def _spawn_book_drain(*, doc_id: str, voice: str, user_id: int | None) -> None:
@@ -687,7 +686,8 @@ async def book_pregen_ecs_fallback(
             status_code=403,
             detail=(
                 "ECS TTS drain disabled — keep tools/reading/tts_worker.py "
-                "running on the 5060 Ti (set READING_ALLOW_ECS_TTS_DRAIN=1 to opt in)"
+                "running on the 5060 Ti, or flip admin「算力链路」to "
+                "全走云端 / tts_batch=dashscope"
             ),
         )
     if not _configured():

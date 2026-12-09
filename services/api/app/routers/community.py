@@ -922,6 +922,19 @@ async def transcribe_post(
     audio_path = _resolve_oral_audio_path(meta)
     if audio_path is None:
         raise HTTPException(400, "帖子没有可转写的 ECS 跟读音频")
+    from app.services.compute_routing import (
+        cloud_asr_online_allowed,
+        online_asr_provider,
+    )
+
+    asr_provider = online_asr_provider()
+    if asr_provider == "off":
+        raise HTTPException(403, "在线 ASR 已关闭（算力链路）")
+    if asr_provider == "local_gpu" or not cloud_asr_online_allowed():
+        raise HTTPException(
+            403,
+            "在线 ASR 已切到本机 Whisper；请用 GPU worker 批处理，或后台改回百炼",
+        )
     api_key = (settings.dashscope_api_key or "").strip()
     if not api_key:
         raise HTTPException(503, "服务端未配置 DASHSCOPE_API_KEY，无法转写")

@@ -1,8 +1,12 @@
+import 'dart:async';
 import 'dart:math' as math;
+
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 
 import '../../../../constants/endpoints.dart';
+import 'cover_disk_cache.dart';
 import 'cover_image_provider.dart';
 
 class CoverImage extends StatelessWidget {
@@ -52,9 +56,22 @@ class CoverImage extends StatelessWidget {
         // and avoids ResizeImage(NetworkImage) which re-decodes on rebuilds
         // and was a major source of video-home jank when many posters paint.
         if (remote) {
+          final Map<String, String> headers = _remoteHeadersFor(normalized);
+          final File? cached = CoverDiskCache.cachedFile(normalized);
+          if (cached != null) {
+            return Image(
+              image: CoverDiskCache.provider(cached, decodeSize),
+              fit: fit,
+              errorBuilder: errorBuilder,
+              gaplessPlayback: true,
+              filterQuality: FilterQuality.low,
+            );
+          }
+          // 冷启动首屏：先用网络图顶上，同时落盘，下一次进入直接读文件。
+          unawaited(CoverDiskCache.ensure(normalized, headers: headers));
           return Image.network(
             normalized,
-            headers: _remoteHeadersFor(normalized),
+            headers: headers,
             fit: fit,
             errorBuilder: errorBuilder,
             gaplessPlayback: true,

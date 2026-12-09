@@ -50,6 +50,7 @@ import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
+import '../domain/oral_round_summary.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/scene_word_label.dart';
 import '../domain/tutor_lesson_steps.dart';
@@ -197,6 +198,8 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
     this.openSceneMenu = false,
     this.hintEnable = true,
     this.embedded = false,
+    this.sessionBudget,
+    this.onRoundFinished,
     this.onConfirmedLearnerTurn,
     super.key,
   });
@@ -224,6 +227,15 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
 
   /// Opened as in-player sheet / float (compact chrome).
   final bool embedded;
+
+  /// Overrides this entry's talking time. The default stays 3 minutes; the
+  /// episode finish page asks for 5. `null` keeps the in-page default so the
+  /// mid-video sheet and free chat are untouched.
+  final Duration? sessionBudget;
+
+  /// When set, the round report is handed to the caller instead of being shown
+  /// as a dialog inside the chat page. Used by the prep → chat → report flow.
+  final ValueChanged<OralRoundSummary>? onRoundFinished;
   final ValueChanged<String>? onConfirmedLearnerTurn;
 
   @override
@@ -235,6 +247,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   static const int _maxRecordingBytes =
       Pcm16MonoAudio.expectedSampleRate * 2 * 60;
   static const Duration _sessionBudget = Duration(minutes: 3);
+
+  /// This entry's talking time: caller override, else [_sessionBudget].
+  Duration get _budget => widget.sessionBudget ?? _sessionBudget;
   static const int _questTargetUtterances = 10;
 
   final OralCoachPipelineClient _pipelineClient = OralCoachPipelineClient();
@@ -476,6 +491,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   @override
   void initState() {
     super.initState();
+    _sessionLeft = _budget;
     // Do not `.repeat()` until speaking/listening — idle atlas is still, and a
     // forever ticker rebuilt the 3×3 sprite every frame (jank).
     _orbPulse = AnimationController(
@@ -506,6 +522,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final String want = (preferredId ?? '').trim();
     if (want.isNotEmpty) {
       for (final LearningScenario item in pool) {
+        if (item.id == want) return item;
+      }
+      // Remote task lists do not carry our local seeds (e.g. `episode_story`);
+      // keep the requested scenario instead of silently swapping the topic.
+      for (final LearningScenario item in LearningScenario.seeds) {
         if (item.id == want) return item;
       }
     }
@@ -2472,14 +2493,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   void _armSessionClock() {
     _sessionStartedAt = DateTime.now();
-    _sessionLeft = _sessionBudget;
+    _sessionLeft = _budget;
     _sessionTicker?.cancel();
     _sessionTicker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || _sessionStartedAt == null) {
         return;
       }
       final Duration elapsed = DateTime.now().difference(_sessionStartedAt!);
-      final Duration left = _sessionBudget - elapsed;
+      final Duration left = _budget - elapsed;
       final Duration next = left.isNegative ? Duration.zero : left;
       setState(() {
         _sessionLeft = next;
@@ -3924,7 +3945,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _quotaConsumed = false;
       _busy = false;
       _coachSpeaking = false;
-      _sessionLeft = _sessionBudget;
+      _sessionLeft = _budget;
       _error = null;
       _status = '已结束 · 点麦克风重新开始';
     });
@@ -3932,7 +3953,32 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _saveHistory();
     await _cartoonTts.stop();
     await _speechPlayer?.stop();
-    if (mounted) _showRoundSummary();
+    if (!mounted) return;
+    final ValueChanged<OralRoundSummary>? onRoundFinished =
+        widget.onRoundFinished;
+    if (onRoundFinished != null) {
+      onRoundFinished(_buildRoundSummary());
+      return;
+    }
+    _showRoundSummary();
+  }
+
+  OralRoundSummary _buildRoundSummary() {
+    final double? avgPron = _roundPronScores.isEmpty
+        ? null
+        : _roundPronScores.reduce((double a, double b) => a + b) /
+              _roundPronScores.length;
+    return OralRoundSummary(
+      topicLabel: _topicLabel,
+      turns: _lastRoundTurns,
+      questDone: _questUtterances,
+      questTarget: _questTargetUtterances,
+      dueReview: _lastDueReviewCount,
+      wrongItems: _lastWrongItemCount,
+      pronAvg: avgPron,
+      expressions: _lastRoundExpressions,
+      lessonTitle: _isGuidedTutorLesson ? '外教课' : '',
+    );
   }
 
   void _showRoundSummary() {

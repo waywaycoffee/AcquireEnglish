@@ -52,6 +52,7 @@
       <button type="button" data-tab="dashboard" class="tab active">看板</button>
       <button type="button" data-tab="feedback" class="tab">优化建议</button>
       <button type="button" data-tab="tts" class="tab">TTS 进度</button>
+      <button type="button" data-tab="routing" class="tab">算力链路</button>
       <button type="button" data-tab="voices" class="tab">音色选择</button>
       <button type="button" data-tab="uploads" class="tab">上传资料监控</button>
       <button type="button" data-tab="exam-assets" class="tab">考试资料审核</button>
@@ -98,6 +99,34 @@
           <button id="feedbackNext" class="btn ghost" type="button">下一页</button>
         </div>
         <p class="muted">App「设置 → 软件优化建议」与首页「优化建议」提交；仅后台可见，不进社区。</p>
+      </div>
+    </section>
+    <section id="panel-routing" class="tab-panel hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>算力链路切换 <span id="routingBadge" class="muted"></span></h2>
+          <div class="search">
+            <button id="routingRefreshBtn" class="btn ghost" type="button">刷新</button>
+          </div>
+        </div>
+        <p class="muted" id="routingNote">
+          一键切换批处理走本机 GPU（5060 Ti / 7900 XTX）还是阿里云百炼/方舟；在线短链路默认可仍走云端。写入 ECS media/misc/compute_routing.json，立即生效。
+        </p>
+        <div class="routing-presets" id="routingPresets">
+          <button type="button" class="btn primary routing-preset" data-preset="local_gpu_first">
+            一键：本机 GPU 优先
+          </button>
+          <button type="button" class="btn routing-preset" data-preset="cloud_bailian">
+            一键：全走云端
+          </button>
+        </div>
+        <div class="routing-effective" id="routingEffective"></div>
+        <div class="routing-lanes" id="routingLanes"></div>
+        <div class="panel-head" style="margin-top:18px">
+          <h3>自定义单路</h3>
+          <button id="routingSaveCustomBtn" class="btn primary" type="button">保存自定义</button>
+        </div>
+        <p id="routingStatus" class="muted"></p>
       </div>
     </section>
     <section id="panel-voices" class="tab-panel hidden">

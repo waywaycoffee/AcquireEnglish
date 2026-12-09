@@ -253,7 +253,8 @@ class ReadingProgress {
 /// Soft quota hooks for membership / free-tier personal libraries.
 /// Free promise: personal reading uploads stay ≥15 (default headroom 50).
 class ReadingQuota {
-  const ReadingQuota({this.maxImportDocs = 50, this.maxVideoDocs = 30});
+  // 阶段性全免费：放宽个人书库上限，仅作软上限不再拦截导入。
+  const ReadingQuota({this.maxImportDocs = 10000, this.maxVideoDocs = 10000});
 
   final int maxImportDocs;
   final int maxVideoDocs;

@@ -102,6 +102,8 @@ import 'widgets/player_transcript_panel.dart';
 import 'widgets/player_video_panel.dart';
 import 'widgets/pronunciation_assessment_dialog.dart';
 import 'subtitle_chunk_lexicon_provider.dart';
+import '../domain/episode_word_cards.dart';
+import 'widgets/episode_finish_page.dart';
 import 'widgets/subtitle_chunk_highlight.dart';
 import 'widgets/subtitle_vocabulary_highlight.dart';
 
@@ -149,6 +151,7 @@ class PadLandscapePlayerScreenState
   bool _videoReady = false;
   bool _videoLoading = false;
   bool _isBootstrapping = true;
+  bool _finishPageOpen = false;
   bool _videoIsPlaying = false;
   Duration _videoDuration = Duration.zero;
   Duration _videoPositionValue = Duration.zero;
@@ -2629,6 +2632,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     ) {
       if (completed) {
         _stopVideo();
+        unawaited(_openEpisodeFinishPage());
       }
     });
     _syncTranscriptReader();
@@ -2966,6 +2970,64 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       state.isPlaying = false;
     });
     unawaited(_videoPlayer?.pause());
+  }
+
+  /// Episode finish page — same two offers as portrait. Portrait also handles
+  /// whole/AB loop restarts before it reaches here.
+  Future<void> _openEpisodeFinishPage() async {
+    if (_finishPageOpen || !mounted || _isBootstrapping) {
+      return;
+    }
+    _finishPageOpen = true;
+    final PlayerCourseLookupResult courseContext =
+        resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
+    try {
+      final EpisodeFinishResult? result = await Navigator.of(context)
+          .push<EpisodeFinishResult>(
+            MaterialPageRoute<EpisodeFinishResult>(
+              builder: (_) => EpisodeFinishPage(
+                episodeId: widget.episodeId,
+                courseTitle: courseContext.course?.title ?? '',
+                episodeTitle: courseContext.episode?.title ?? '',
+                lines: state.lines,
+              ),
+            ),
+          );
+      if (!mounted || result == null) {
+        return;
+      }
+      final EpisodeWordCard? card = result.card;
+      if (card == null) {
+        await _replayEpisodeFromStart();
+        return;
+      }
+      final int? lineIndex = findLineIndexForCard(card, state.lines);
+      if (lineIndex == null) {
+        _showMessage('未找到对应字幕句');
+        return;
+      }
+      _goToLine(lineIndex);
+    } finally {
+      _finishPageOpen = false;
+    }
+  }
+
+  Future<void> _replayEpisodeFromStart() async {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      state.selectLine(0);
+      state.isPlaying = true;
+      _videoPosition = Duration.zero;
+      state.positionMs = 0;
+    });
+    PlayerSystemMediaControls.updatePlaybackState(isPlaying: true);
+    await _videoPlayer?.seek(Duration.zero);
+    await _videoPlayer?.play();
   }
 
   PronunciationTargetSelection _selectPronunciationForLine(int index) =>

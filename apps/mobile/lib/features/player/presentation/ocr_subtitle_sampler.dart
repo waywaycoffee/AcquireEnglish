@@ -28,12 +28,22 @@ class OcrSubtitleSampler {
     this.interval = const Duration(milliseconds: 350),
     // English hardsubs sit above Chinese — take a taller lower band.
     this.bottomBandRatio = 0.48,
+    // Explicit band handed in by the learner (drag-on-screen wizard). When
+    // omitted the band stays the historical bottom slice.
+    double? bandTopRatio,
+    double? bandBottomRatio,
     this.captureFrame,
     this.recognizeText,
-  });
+  })  : bandTopRatio =
+            (bandTopRatio ?? (1 - bottomBandRatio)).clamp(0.0, 0.94),
+        bandBottomRatio = (bandBottomRatio ?? 1.0).clamp(0.06, 1.0);
 
   final Duration interval;
   final double bottomBandRatio;
+
+  /// Vertical slice of the frame that holds the burned-in subtitle, 0 = top.
+  final double bandTopRatio;
+  final double bandBottomRatio;
   final OcrFrameCapturer? captureFrame;
   final OcrTextRecognizer? recognizeText;
 
@@ -139,7 +149,7 @@ class OcrSubtitleSampler {
       if (_cancelled || frame == null || frame.isEmpty) {
         return;
       }
-      final Uint8List band = cropBottomBand(frame, bottomBandRatio);
+      final Uint8List band = cropBand(frame, bandTopRatio, bandBottomRatio);
       final List<String> blocks = await (recognizeText ?? _recognizeWithMlKit)(
         band,
       );
@@ -316,6 +326,33 @@ class OcrSubtitleSampler {
     }
     final String joined = buffer.toString().trim();
     return joined.isEmpty ? line.text : joined;
+  }
+
+  /// Crops [topRatio]..[bottomRatio] of a JPEG frame for hard-subtitle OCR.
+  static Uint8List cropBand(
+    Uint8List jpegBytes,
+    double topRatio,
+    double bottomRatio,
+  ) {
+    final img.Image? decoded = img.decodeImage(jpegBytes);
+    if (decoded == null) {
+      return jpegBytes;
+    }
+    final double safeTop = topRatio.clamp(0.0, 0.94);
+    final double safeBottom = bottomRatio.clamp(safeTop + 0.05, 1.0);
+    final int y = (decoded.height * safeTop).round().clamp(0, decoded.height);
+    final int height = ((decoded.height * safeBottom).round() - y).clamp(
+      1,
+      decoded.height - y,
+    );
+    final img.Image band = img.copyCrop(
+      decoded,
+      x: 0,
+      y: y,
+      width: decoded.width,
+      height: height,
+    );
+    return Uint8List.fromList(img.encodeJpg(band, quality: 85));
   }
 
   /// Crops the lower [ratio] of a JPEG frame for hard-subtitle OCR.

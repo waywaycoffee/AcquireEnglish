@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
+import time
 from datetime import date
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -529,4 +531,80 @@ async def youtube_browse_contribute(
         body.level,
         payload,
         replace=bool(body.replace),
+    )
+
+# ---------------------------------------------------------------- catalog manifest
+# 竞品（小鹦看看）的"打开就全出来"来自把条目固定的目录提前落盘、每日只拉增量。
+# 这里提供一个带版本号的目录清单：客户端整包落盘成索引，版本没变就直接用本地，
+# 版本变了才更新 —— 列表渲染不再依赖实时拼装。
+_MANIFEST_TTL_SECONDS = 600.0
+_MANIFEST_CACHE: dict[str, tuple[float, dict]] = {}
+
+
+def _manifest_item(item: DailyFeedItemOut) -> dict:
+    return {
+        "id": item.id,
+        "bvid": item.bvid,
+        "title": item.title,
+        "author": item.author,
+        "coverUrl": item.coverUrl,
+        "durationSec": item.durationSec,
+        "watchUrl": item.watchUrl,
+        "description": item.description,
+        "tags": list(item.tags),
+        "source": item.source,
+        "reason": item.reason,
+        "subtitleEnUrl": item.subtitleEnUrl,
+        "subtitleZhUrl": item.subtitleZhUrl,
+    }
+
+
+async def _build_video_manifest(level: str) -> dict:
+    browse = await get_shared_daily_browse(level, cookie=None)
+    merged = merge_loose_catalog_into_feed(
+        merge_authorized_into_feed(browse),
+        limit=ENGLISH_BROWSE_MAX,
+        level=level,
+        max_authorized=ENGLISH_BROWSE_AUTHORIZED_HEAD,
+    )
+    items = [_manifest_item(item) for item in merged]
+    fingerprint = json.dumps(
+        [[i["id"], i["coverUrl"], i["title"]] for i in items],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return {
+        "level": level,
+        "version": hashlib.sha1(fingerprint.encode()).hexdigest()[:16],
+        "generatedAt": int(time.time()),
+        "count": len(items),
+        "items": items,
+    }
+
+
+@router.get("/video-manifest")
+async def video_manifest(
+    request: Request,
+    level: str | None = Query(default=None, max_length=16),
+) -> Response:
+    """Versioned catalog index for the video home (client caches it on disk)."""
+    resolved = normalize_level(level, default="A2")
+    cached = _MANIFEST_CACHE.get(resolved)
+    now = time.monotonic()
+    if cached is not None and now - cached[0] < _MANIFEST_TTL_SECONDS:
+        payload = cached[1]
+    else:
+        payload = await _build_video_manifest(resolved)
+        _MANIFEST_CACHE[resolved] = (now, payload)
+
+    etag = f'W/"{payload["version"]}"'
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers={"ETag": etag})
+    return Response(
+        content=json.dumps(payload, ensure_ascii=False),
+        media_type="application/json",
+        headers={
+            "ETag": etag,
+            "Cache-Control": "public, max-age=120",
+        },
     )

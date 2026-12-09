@@ -16,6 +16,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
 import app.models  # noqa: F401
+from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.main import app as fastapi_app
 from app.models import ProductSku, UserEntitlement
@@ -26,6 +27,8 @@ from app.models import Order
 
 @pytest_asyncio.fixture(autouse=True)
 async def _prepare_db():
+    # 本套件验证付费履约、配额耗尽与 paywall 口径，回到收费模式。
+    settings.free_access_mode = False
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)

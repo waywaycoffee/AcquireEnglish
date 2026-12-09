@@ -59,3 +59,28 @@ def test_v4_region_can_be_derived_from_endpoint(monkeypatch) -> None:
     monkeypatch.setattr(settings, "oss_region", "")
     endpoint = settings.oss_endpoint.split(".", 1)[0].removeprefix("oss-")
     assert endpoint == "cn-guangzhou"
+
+
+def test_server_bucket_prefers_internal_endpoint(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "oss_enabled", True)
+    monkeypatch.setattr(settings, "oss_bucket", "ae-media")
+    monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
+    monkeypatch.setattr(
+        settings,
+        "oss_internal_endpoint",
+        "oss-cn-guangzhou-internal.aliyuncs.com",
+    )
+    monkeypatch.setattr(settings, "oss_access_key_id", "ak")
+    monkeypatch.setattr(settings, "oss_access_key_secret", "sk")
+    oss_storage.clear_bucket_cache()
+    assert oss_storage.using_internal_endpoint() is True
+    assert oss_storage._server_endpoint().endswith("-internal.aliyuncs.com")
+    # Playback signatures must stay on the public endpoint host family.
+    monkeypatch.setattr(settings, "oss_public_read", True)
+    monkeypatch.setattr(settings, "oss_public_base", "")
+    monkeypatch.setattr(settings, "oss_key_prefix", "media")
+    url = oss_storage.public_url_for_relative("reading/a.mp3")
+    assert url is not None
+    assert "internal" not in url
+    assert "oss-cn-guangzhou.aliyuncs.com" in url
+    oss_storage.clear_bucket_cache()
