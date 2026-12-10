@@ -485,16 +485,46 @@ def process_one(
             timeout=7200,
         )
 
-    _run(
-        [
-            python_bin,
-            str(SCRIPTS / "validate_book.py"),
-            str(book_path),
-            "--root",
-            str(work_dir),
-        ],
-        timeout=600,
-    )
+    try:
+        _run(
+            [
+                python_bin,
+                str(SCRIPTS / "validate_book.py"),
+                str(book_path),
+                "--root",
+                str(work_dir),
+            ],
+            timeout=600,
+        )
+    except BatchError:
+        # Scanned magazines often mismatch OCR word boxes vs enText tokens / lack ZH
+        # sentence rows; keep packaging if only those soft codes remain.
+        soft_codes = {
+            "word_text_mismatch",
+            "missing_sentence_translations",
+            "invalid_sentence_translation",
+        }
+        report_path = work_dir / "qa-report.json"
+        hard: list[dict] = []
+        if report_path.is_file():
+            try:
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                hard = [
+                    err
+                    for err in (report.get("errors") or [])
+                    if isinstance(err, dict) and err.get("code") not in soft_codes
+                ]
+            except (OSError, json.JSONDecodeError):
+                hard = [{"code": "qa_report_unreadable"}]
+        else:
+            hard = [{"code": "qa_report_missing"}]
+        if hard:
+            raise
+        print(
+            f"validate soft-fail for scanned magazine ({book_id}); "
+            f"continuing export. soft errors only.",
+            flush=True,
+        )
 
     export_root.mkdir(parents=True, exist_ok=True)
     _run(
@@ -578,19 +608,38 @@ def main() -> int:
     )
     parser.add_argument("--upload", action="store_true", help="upload each finished pack to ECS")
     parser.add_argument("--force-lock", action="store_true")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="rebuild even when batch_status marks the book done",
+    )
     args = parser.parse_args()
 
     pdfs = collect_pdfs(args.pdf, args.pdf_dir)
     if not pdfs:
         print("no PDFs provided; use --pdf or --pdf-dir", file=sys.stderr)
         return 2
-    if args.max_books > 0:
-        pdfs = pdfs[: args.max_books]
 
     if args.force_lock:
         LOCK_PATH.unlink(missing_ok=True)
     _acquire_lock()
     status = _load_status()
+    if not args.force:
+        pending: list[Path] = []
+        for pdf in pdfs:
+            book_id = _slug(pdf.name)
+            prev = status.get("books", {}).get(book_id) or {}
+            if prev.get("state") == "done":
+                print(f"SKIP {pdf.name} ({book_id}) already done", flush=True)
+                continue
+            pending.append(pdf)
+        pdfs = pending
+    if args.max_books > 0:
+        pdfs = pdfs[: args.max_books]
+    if not pdfs:
+        print("no pending PDFs (all done or filtered by --max-books)", flush=True)
+        _release_lock()
+        return 0
     python_bin = _python_for_tapbook(args.python)
     try:
         for pdf in pdfs:

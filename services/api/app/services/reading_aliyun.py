@@ -105,7 +105,8 @@ class QwenAudioTts:
             })
 
         audio = bytearray()
-        async with asyncio.timeout(30):
+        # Magazine page clips / longer bilingual lines need more than 30s wall time.
+        async with asyncio.timeout(120):
             async with connect(ENDPOINT, additional_headers={'Authorization': f'Bearer {self.api_key}'}) as socket:
                 await socket.send(event(
                     'run-task',

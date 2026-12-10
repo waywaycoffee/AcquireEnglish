@@ -64,10 +64,12 @@ python tools\reading\tapbook_upload_to_ecs.py `
 
 - 默认中英男声：**`xunanchuan_v3.1`（许南川）**
 - Edge 女声回退：`--voice-en en-GB-SoniaNeural --voice-zh zh-CN-XiaoxiaoNeural`
+- 源 PDF：OSS `media/reading/magazines/mg_*.pdf`（可经 ECS `/tmp/mag_inbox_mg` 拉到本机 `pdf_inbox`）
 - 工作目录：`tools/tapbook/.work/magazines/`
-- 进度：`tools/tapbook/.work/magazines/batch_status.json`
-- 与 `tts_worker` / `gpu_worker` **默认互斥**（`-Force` 才并行）
-- 需本机 `services/api/.env` 的 `DASHSCOPE_API_KEY`
+- 进度：`tools/tapbook/.work/magazines/batch_status.json`（`state=done` 会自动 SKIP，除非 `--force`）
+- 与 `tts_worker` / `gpu_worker` **默认互斥**（`-Force` 才并行，并带 `--force-lock`）
+- DashScope：本机 `services/api/.env` 的 `DASHSCOPE_API_KEY`，或脚本 SSH `acquireenglish` 读取 ECS `.env`
+- 长页 Cosy 自动按 ~280 字切片再 ffmpeg 拼接；OCR `word_text_mismatch` / 待译句译对扫描杂志为 soft-fail，仍导出上传
 
 ```powershell
 # 单本（先不上传）

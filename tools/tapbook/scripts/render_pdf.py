@@ -21,13 +21,22 @@ class ToolError(RuntimeError):
 
 def run_tool(command: list[str], *, timeout: int = 120) -> subprocess.CompletedProcess[str]:
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
+        # Windows consoles often default to GBK; Poppler/Tesseract emit UTF-8/Latin-1.
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
     except FileNotFoundError as exc:
         raise ToolError(f"required tool not found: {command[0]}") from exc
     except subprocess.TimeoutExpired as exc:
         raise ToolError(f"tool timed out after {timeout}s: {command[0]}") from exc
     if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
+        detail = ((result.stderr or "") or (result.stdout or "")).strip()
         raise ToolError(f"{command[0]} failed (exit {result.returncode}): {detail[:500]}")
     return result
 
@@ -156,7 +165,7 @@ def render(input_pdf: Path, output_dir: Path, dpi: int = 150, ocr_lang: str = "e
 
         extracted = run_tool(["pdftotext", "-f", str(page_number), "-l", str(page_number), "-layout", str(input_pdf), "-"])
         text_path = text_dir / f"{page_id}.txt"
-        text_path.write_text(extracted.stdout, encoding="utf-8")
+        text_path.write_text(extracted.stdout or "", encoding="utf-8")
 
         ocr = run_tool(["tesseract", str(image_path), "stdout", "-l", ocr_lang, "tsv"], timeout=180)
         ocr_path = ocr_dir / f"{page_id}.json"

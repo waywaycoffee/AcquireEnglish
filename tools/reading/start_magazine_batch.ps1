@@ -95,6 +95,7 @@ $argsList = @(
 if ($Pdf) { $argsList += @("--pdf", $Pdf) }
 if ($PdfDir) { $argsList += @("--pdf-dir", $PdfDir) }
 if ($Upload) { $argsList += "--upload" }
+if ($Force) { $argsList += "--force-lock" }
 
 Write-Host "Logging to $Log"
 Write-Host "Voice EN=$VoiceEn ZH=$VoiceZh"

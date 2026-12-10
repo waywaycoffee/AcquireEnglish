@@ -139,12 +139,101 @@ def atomic_json(path: Path, payload: dict) -> None:
     os.replace(tmp, path)
 
 
+# Keep chunks short: QwenAudioTts websocket timeout is modest; long pages must slice.
+MAX_COSY_CHARS = 280
+
+
+def split_tts_chunks(text: str, limit: int = MAX_COSY_CHARS) -> list[str]:
+    """Split long page text so CosyVoice + websocket timeout stay reliable."""
+    spoken = normalize_text(text)
+    if len(spoken) <= limit:
+        return [spoken] if spoken else []
+    parts: list[str] = []
+    buf = ""
+    # Prefer sentence boundaries; fall back to hard slices.
+    pieces = re.split(r"(?<=[.!?。！？；;])\s+", spoken)
+    for piece in pieces:
+        if not piece:
+            continue
+        if len(piece) > limit:
+            if buf:
+                parts.append(buf)
+                buf = ""
+            for i in range(0, len(piece), limit):
+                parts.append(piece[i : i + limit])
+            continue
+        candidate = f"{buf} {piece}".strip() if buf else piece
+        if len(candidate) <= limit:
+            buf = candidate
+        else:
+            parts.append(buf)
+            buf = piece
+    if buf:
+        parts.append(buf)
+    return parts
+
+
+def concat_mp3(parts: list[Path], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if len(parts) == 1:
+        shutil.copyfile(parts[0], out_path)
+        return
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        # Naive byte join often works for same-bitrate Cosy MP3 frames.
+        with out_path.open("wb") as dest:
+            for part in parts:
+                dest.write(part.read_bytes())
+        return
+    listing = out_path.with_suffix(".concat.txt")
+    listing.write_text(
+        "".join(f"file '{p.resolve().as_posix()}'\n" for p in parts),
+        encoding="utf-8",
+    )
+    try:
+        result = subprocess.run(
+            [
+                ff,
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(listing),
+                "-c",
+                "copy",
+                str(out_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0 or not out_path.is_file() or out_path.stat().st_size < 64:
+            raise RuntimeError((result.stderr or result.stdout or "ffmpeg concat failed")[:300])
+    finally:
+        listing.unlink(missing_ok=True)
+
+
 async def synthesize_one(tts, text: str, voice: str, out_path: Path, retries: int) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    chunks = split_tts_chunks(text)
+    if not chunks:
+        raise RuntimeError("empty TTS text")
     last: Exception | None = None
     for attempt in range(retries):
+        tmp_parts: list[Path] = []
         try:
-            await tts.synthesize(text, str(out_path), voice=voice, language="en")
+            if len(chunks) == 1:
+                await tts.synthesize(chunks[0], str(out_path), voice=voice, language="en")
+            else:
+                for i, chunk in enumerate(chunks):
+                    part = out_path.with_suffix(f".part{i:02d}.mp3")
+                    tmp_parts.append(part)
+                    await tts.synthesize(chunk, str(part), voice=voice, language="en")
+                    if not part.is_file() or part.stat().st_size < 64:
+                        raise RuntimeError(f"empty CosyVoice chunk {i}")
+                concat_mp3(tmp_parts, out_path)
             if out_path.is_file() and out_path.stat().st_size > 64:
                 return
             raise RuntimeError("empty CosyVoice audio")
@@ -154,7 +243,10 @@ async def synthesize_one(tts, text: str, voice: str, out_path: Path, retries: in
                 out_path.unlink(missing_ok=True)
             if attempt + 1 < retries:
                 await asyncio.sleep(0.4 * (2**attempt))
-    raise RuntimeError(str(last or "CosyVoice failed"))
+        finally:
+            for part in tmp_parts:
+                part.unlink(missing_ok=True)
+    raise RuntimeError(str(last or "CosyVoice failed") or repr(last))
 
 
 async def build_audio(
@@ -189,7 +281,9 @@ async def build_audio(
     def add_job(kind: str, text: str, voice: str, rel: str, page_index: int | None = None) -> dict:
         spoken = normalize_text(text)
         key_id = cache_key(spoken, voice)
-        identity = f"{kind}:{key_id}"
+        # Words share one mp3 per text; page clips must keep unique paths even when
+        # placeholder ZH repeats ("本页译文待补。"), otherwise only zh-001.mp3 is written.
+        identity = f"{kind}:{rel}" if kind.endswith("-page") else f"{kind}:{key_id}"
         if identity in seen:
             for existing in jobs:
                 if existing["identity"] == identity:
@@ -282,6 +376,36 @@ async def build_audio(
                 )
 
     await asyncio.gather(*(run_job(job) for job in jobs))
+
+    # Heal page clips that share identical text (placeholder ZH): copy first good file.
+    by_cache: dict[str, Path] = {}
+    for job in jobs:
+        path = root / job["path"]
+        if path.is_file() and path.stat().st_size > 64:
+            by_cache.setdefault(job["cacheKey"], path)
+    for job in jobs:
+        dest = root / job["path"]
+        src = by_cache.get(job["cacheKey"])
+        if src is None:
+            continue
+        if not dest.is_file() or dest.stat().st_size < 64:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+        if job["path"] not in results and dest.is_file() and dest.stat().st_size > 64:
+            results[job["path"]] = {
+                "cacheKey": job["cacheKey"],
+                "textHash": job["textHash"],
+                "kind": job["kind"],
+                "voice": job["voice"],
+                "bytes": dest.stat().st_size,
+                "wordTimings": [],
+                "copiedFrom": str(src.relative_to(root)).replace("\\", "/"),
+            }
+    errors = [
+        err
+        for err in errors
+        if not ((root / str(err.get("path") or "")).is_file() and (root / str(err.get("path") or "")).stat().st_size > 64)
+    ]
 
     for page in book["pages"]:
         index = int(page["index"])
