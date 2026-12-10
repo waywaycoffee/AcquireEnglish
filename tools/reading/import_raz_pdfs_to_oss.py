@@ -29,18 +29,47 @@ def log(message: str) -> None:
     print(message, flush=True)
 
 
+def call_with_retry(action, label: str):
+    """OSS lookups sit outside the per-book try; a DNS blip must not stop the run."""
+    delay = 5
+    for attempt in range(1, 6):
+        try:
+            return action()
+        except Exception as exc:  # noqa: BLE001
+            if attempt == 5:
+                raise
+            log(f"retry {label} {attempt} {type(exc).__name__}")
+            time.sleep(delay)
+            delay = min(delay * 2, 60)
+    raise RuntimeError(label)
+
+
 async def upload_one(client: OpenListClient, row: dict[str, str], tmp: Path) -> str:
     book_id = row["book_id"]
     relative = f"reading/raz-pdf/{book_id}.pdf"
-    if oss_storage.object_exists(relative):
+    if call_with_retry(lambda: oss_storage.object_exists(relative), book_id):
         return "skip-oss"
     if (TAPBOOKS / book_id).is_dir():
         return "skip-tapbook"
     src = f"{OPENLIST_ROOT}/{row['source_rel']}"
-    data = await client.download_bytes(src, max_bytes=80 * 1024 * 1024)
+    delay = 5
+    data = b""
+    for attempt in range(1, 6):
+        try:
+            data = await client.download_bytes(src, max_bytes=80 * 1024 * 1024)
+            break
+        except Exception as exc:  # noqa: BLE001
+            if attempt == 5:
+                raise
+            log(f"retry download {book_id} {attempt} {type(exc).__name__}")
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 60)
     tmp.write_bytes(data)
     try:
-        oss_storage.put_file(relative, tmp, content_type="application/pdf")
+        call_with_retry(
+            lambda: oss_storage.put_file(relative, tmp, content_type="application/pdf"),
+            book_id,
+        )
     finally:
         tmp.unlink(missing_ok=True)
     return f"ok {len(data)}"
@@ -61,7 +90,15 @@ async def main() -> None:
     queued = 0
     for row in rows:
         book_id = row["book_id"]
-        if (TAPBOOKS / book_id).is_dir() or oss_storage.object_exists(f"reading/raz-pdf/{book_id}.pdf"):
+        try:
+            already = (TAPBOOKS / book_id).is_dir() or call_with_retry(
+                lambda: oss_storage.object_exists(f"reading/raz-pdf/{book_id}.pdf"), book_id
+            )
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            log(f"FAIL {book_id} {type(exc).__name__}: {exc}"[:300])
+            continue
+        if already:
             skipped += 1
             continue
         queued += 1
