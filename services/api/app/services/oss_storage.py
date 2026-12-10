@@ -108,13 +108,67 @@ def _auth_and_region():
     return auth, region
 
 
+def _endpoint_host(value: str) -> str:
+    host = (value or "").strip()
+    return host.removeprefix("https://").removeprefix("http://").split("/", 1)[0]
+
+
+def _tcp_reachable(host: str, port: int = 443, timeout: float = 2.0) -> bool:
+    """True when TCP connect succeeds quickly (used to avoid hung internal OSS)."""
+    import socket
+
+    host = _endpoint_host(host)
+    if not host:
+        return False
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except OSError:
+        return False
+    for family, socktype, proto, _canon, sockaddr in infos:
+        try:
+            with socket.socket(family, socktype, proto) as sock:
+                sock.settimeout(timeout)
+                sock.connect(sockaddr)
+                return True
+        except OSError:
+            continue
+    return False
+
+
+@lru_cache(maxsize=1)
+def _resolved_server_endpoint() -> str:
+    """Prefer VPC internal Put/Get/HEAD; fall back to public if unreachable.
+
+    Aliyun OSS internal VIPs live in 100.64/10. Tailscale also claims that
+    CGNAT range — if internal TCP fails, keep using the public endpoint so
+    media uploads do not hang for ``connect_timeout`` seconds.
+    """
+    public = (settings.oss_endpoint or "").strip()
+    internal = (settings.oss_internal_endpoint or "").strip()
+    if not internal:
+        return public
+    if _endpoint_host(internal) == _endpoint_host(public):
+        return public
+    if _tcp_reachable(internal, timeout=2.0):
+        logger.info("OSS server transport: internal endpoint %s", internal)
+        return internal
+    logger.warning(
+        "OSS internal endpoint %s is unreachable from this host "
+        "(often Tailscale CGNAT 100.64/10 hijacking Aliyun VIP); "
+        "falling back to public endpoint %s",
+        internal,
+        public,
+    )
+    return public
+
+
 def _server_endpoint() -> str:
-    """Endpoint for ECS↔OSS Put/Get/HEAD (prefer VPC internal)."""
-    return (settings.oss_internal_endpoint or settings.oss_endpoint or "").strip()
+    """Endpoint for ECS↔OSS Put/Get/HEAD (prefer reachable VPC internal)."""
+    return _resolved_server_endpoint() or (settings.oss_endpoint or "").strip()
 
 
 def using_internal_endpoint() -> bool:
-    host = _server_endpoint().removeprefix("https://").removeprefix("http://")
+    host = _endpoint_host(_server_endpoint())
     return "-internal." in host or host.endswith("-internal.aliyuncs.com")
 
 
@@ -124,13 +178,14 @@ def _bucket():
 
     auth, region = _auth_and_region()
     endpoint = _normalized_endpoint(_server_endpoint())
-    # Internal VPC links are fast; keep a long timeout for multi-GB parts either way.
+    # Prefer a modest connect timeout so a bad route fails fast; transfers
+    # still use the SDK's longer read timeouts for multi-GB parts.
     return oss2.Bucket(
         auth,
         endpoint,
         settings.oss_bucket.strip(),
         region=region,
-        connect_timeout=600,
+        connect_timeout=30,
     )
 
 
@@ -159,6 +214,7 @@ def object_headers(relative: str, content_type: str | None = None) -> dict[str, 
 
 
 def clear_bucket_cache() -> None:
+    _resolved_server_endpoint.cache_clear()
     _bucket.cache_clear()
     _public_bucket.cache_clear()
 

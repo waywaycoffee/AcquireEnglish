@@ -72,6 +72,7 @@ def test_server_bucket_prefers_internal_endpoint(monkeypatch) -> None:
     )
     monkeypatch.setattr(settings, "oss_access_key_id", "ak")
     monkeypatch.setattr(settings, "oss_access_key_secret", "sk")
+    monkeypatch.setattr(oss_storage, "_tcp_reachable", lambda *_a, **_k: True)
     oss_storage.clear_bucket_cache()
     assert oss_storage.using_internal_endpoint() is True
     assert oss_storage._server_endpoint().endswith("-internal.aliyuncs.com")
@@ -83,4 +84,18 @@ def test_server_bucket_prefers_internal_endpoint(monkeypatch) -> None:
     assert url is not None
     assert "internal" not in url
     assert "oss-cn-guangzhou.aliyuncs.com" in url
+    oss_storage.clear_bucket_cache()
+
+
+def test_server_bucket_falls_back_when_internal_unreachable(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
+    monkeypatch.setattr(
+        settings,
+        "oss_internal_endpoint",
+        "oss-cn-guangzhou-internal.aliyuncs.com",
+    )
+    monkeypatch.setattr(oss_storage, "_tcp_reachable", lambda *_a, **_k: False)
+    oss_storage.clear_bucket_cache()
+    assert oss_storage._server_endpoint() == "oss-cn-guangzhou.aliyuncs.com"
+    assert oss_storage.using_internal_endpoint() is False
     oss_storage.clear_bucket_cache()
