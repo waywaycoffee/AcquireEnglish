@@ -503,6 +503,7 @@ def process_one(
             "word_text_mismatch",
             "missing_sentence_translations",
             "invalid_sentence_translation",
+            "ambiguous_word_hotspots",
         }
         report_path = work_dir / "qa-report.json"
         hard: list[dict] = []

@@ -12,7 +12,8 @@ param(
   [switch]$Force
 )
 
-$ErrorActionPreference = "Stop"
+# Stop on real script errors, but do not abort when Python writes JSON diagnostics to stderr.
+$ErrorActionPreference = "Continue"
 $Root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $TapVenvPy = Join-Path $Root "tools\tapbook\.venv-tapbook\Scripts\python.exe"
 $Batch = Join-Path $PSScriptRoot "magazine_tapbook_batch.py"
