@@ -506,9 +506,11 @@ class OpenListClient:
     async def download_bytes(self, path: str, *, max_bytes: int = 300 * 1024 * 1024) -> bytes:
         """Download a file with a hard size cap; prefer the driver's signed raw_url."""
         url = await self.resolve_public_url(path)
+        # Baidu raw_url often streams at ~15–50 KB/s; multi‑MB PDFs need a long read window.
+        timeout = httpx.Timeout(connect=30.0, read=900.0, write=120.0, pool=120.0)
         async with httpx.AsyncClient(
             follow_redirects=True,
-            timeout=120.0,
+            timeout=timeout,
             headers={"User-Agent": "pan.baidu.com"},
         ) as client:
             async with client.stream("GET", url) as resp:
