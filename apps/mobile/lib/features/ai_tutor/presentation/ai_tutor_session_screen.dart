@@ -64,6 +64,7 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
     this.explainPrompt = '',
     this.skipAutoExplainHint = '',
     this.offerTeachPack = false,
+    this.discussionQuestions = const <Map<String, String>>[],
     super.key,
   });
 
@@ -97,6 +98,9 @@ class AiTutorSessionScreen extends ConsumerStatefulWidget {
 
   /// Show「我不懂」entry for the paid teach pack (unified companion contract).
   final bool offerTeachPack;
+
+  /// 绘本 / 小说读完后的讨论题。空则回落到语料检索。
+  final List<Map<String, String>> discussionQuestions;
 
   @override
   ConsumerState<AiTutorSessionScreen> createState() =>
@@ -472,8 +476,16 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         : (_timedMediaId.trim().isNotEmpty
             ? _timedMediaId.trim()
             : widget.materialId.trim());
-    final VideoKpSidecar? sidecar =
-        await videoKpSidecarLoader.loadForEpisodeId(material);
+    final String materialType = _focus.materialType.trim();
+    if (materialType == 'reading' || materialType == 'tapbook') {
+      final String? discussion =
+          formatDiscussionTeachPack(widget.discussionQuestions);
+      if (discussion != null && discussion.trim().isNotEmpty) return discussion;
+    }
+    final VideoKpSidecar? sidecar = materialType == 'reading' ||
+            materialType == 'tapbook'
+        ? null
+        : await videoKpSidecarLoader.loadForEpisodeId(material);
     final double? t = _timeSeconds;
     final int? startMs = t == null ? null : (t * 1000).round();
     final int? endMs = startMs == null ? null : startMs + 4000;

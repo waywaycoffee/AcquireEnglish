@@ -23,6 +23,7 @@ class ImmersiveTutorLaunchContext {
     this.materialId = '',
     this.materialType = 'episode',
     this.chinese = '',
+    this.discussionQuestions = const <Map<String, String>>[],
   });
 
   final String contextExcerpt;
@@ -32,6 +33,9 @@ class ImmersiveTutorLaunchContext {
   final String materialId;
   final String materialType;
   final String chinese;
+
+  /// 书的预置精讲包：fact / opinion / transfer。
+  final List<Map<String, String>> discussionQuestions;
 
   factory ImmersiveTutorLaunchContext.fromSubtitleLine({
     required PlayerSubtitleLine line,
@@ -263,6 +267,7 @@ Future<CompanionTeachSessionResult?> showImmersiveTutorSheet(
           explainPrompt: prompt,
           skipAutoExplainHint: '',
           offerTeachPack: !doAuto,
+          discussionQuestions: launch.discussionQuestions,
         ),
       );
     },

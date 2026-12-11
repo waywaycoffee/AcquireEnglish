@@ -38,6 +38,7 @@ class PhotoCoachItemOut(BaseModel):
     match: str = ""
     media: str = ""
     start: float = 0.0
+    quality_status: str = ""
 
 
 class PhotoCoachOut(BaseModel):

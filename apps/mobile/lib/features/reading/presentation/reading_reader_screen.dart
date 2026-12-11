@@ -61,7 +61,6 @@ import 'reading_chapter_illustrations_provider.dart';
 import '../domain/reading_chapter_anchors.dart';
 import '../domain/reading_chapter_illustrations.dart';
 import 'reading_chunk_provider.dart';
-import 'reading_companion_screen.dart';
 import 'reading_digital_human_ball.dart';
 import 'reading_library_provider.dart';
 import 'reading_page_quiz.dart';
@@ -370,14 +369,19 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   Future<void> _openCompanion(ReadingDoc doc) async {
     await _stopContinuous();
     if (!mounted) return;
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => ReadingCompanionScreen(
-          materialId: doc.id,
-          chunkText: doc.plainText,
-          level: doc.level,
-        ),
+    final String text = doc.plainText.trim();
+    final String excerpt = text.length > 240 ? text.substring(0, 240) : text;
+    final String passage = text.length > 800 ? text.substring(0, 800) : text;
+    await openImmersiveTutorOrGrammar(
+      context,
+      ref,
+      launch: ImmersiveTutorLaunchContext.fromReading(
+        docId: doc.id,
+        focusedSentence: excerpt,
+        pageOrDocPassage: passage.isEmpty ? excerpt : passage,
       ),
+      episodeId: 'reading:${doc.id}',
+      asSheet: true,
     );
   }
 
@@ -794,6 +798,15 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             percent: percent < 0.002 ? 0.002 : percent,
           ),
     );
+  }
+
+  /// 返回阅读库；若阅读器本身就是首个路由（冷启动直达），pop 会直接退出应用。
+  void _goBack() {
+    if (context.canPop()) {
+      context.pop();
+      return;
+    }
+    context.go('/reading');
   }
 
   void _openPage(ReadingDoc doc, int index) {
@@ -2692,7 +2705,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         showContinueLearning: false,
         topBar: PadTopBar(
           title: '阅读',
-          leading: PadBackButton(onPressed: () => context.pop()),
+          leading: PadBackButton(onPressed: _goBack),
         ),
         body: Center(
           child: CircularProgressIndicator(color: AppDesignTokens.navAccent),
@@ -2706,7 +2719,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         showContinueLearning: false,
         topBar: PadTopBar(
           title: '阅读',
-          leading: PadBackButton(onPressed: () => context.pop()),
+          leading: PadBackButton(onPressed: _goBack),
         ),
         body: Center(
           child: Text(
@@ -2776,7 +2789,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
             : (_mode == ReadingStudyMode.immersion
                   ? '沉浸 · ${_ttsGender.labelCn} · 连续朗读${_slowMode ? ' · 慢读' : ''}$rateLabel'
                   : '精读 · ${_ttsGender.labelCn} · 难词(>$_freqThreshold)${_slowMode ? ' · 慢读' : ''}$rateLabel'),
-        leading: PadBackButton(onPressed: () => context.pop()),
+        leading: PadBackButton(onPressed: _goBack),
         actions: <Widget>[
           TextButton(
             key: const Key('reading-eye-care-toggle'),

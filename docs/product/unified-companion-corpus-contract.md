@@ -18,7 +18,7 @@
 | 项 | 结论 |
 |---|---|
 | 语料检索 | **现阶段**继续 `object+scene` SQL/JSONL（`/api/learning/corpus/*`）。全量模糊搜再上 **ECS Meilisearch**；端上 mimir 作可选离线子集，不阻塞 MVP |
-| 拆卡/溯源 | 对照 **hengya**：AI 出草稿 → **人工/运营待审** → 入库；不把未审 LLM 句推进推荐池 |
+| 拆卡/溯源 | AI 出草稿 → **AI 自动审核**（不通过则丢弃）→ `quality_status=ai_reviewed` 后可进推荐；不再等人工待审 |
 | 卡片动效 | 保留现有开包；卡册箔光优先评估 **holo_card**（MIT，pub 0.1.0）；截图确认后再合入 |
 | 宠物 | **只扩展 word_guard**；Capygotchi 的 hunger/happy **本期不做**家园层 |
 | 公开句库 | Tatoeba / CEFR-SP 仅作补源与分级校准，须过 `ik_corpus_text_source` |
@@ -135,7 +135,7 @@ Focus.bind_object / lemma / grammar_id
 | 考试 | 考点句 + exams | `exam` |
 
 未登记 `ik_corpus_text_source` → `quality_status` 不得进推荐。  
-hengya 启示：**拆卡可 AI，上架必须待审。**
+模型句必须先过 AI 审核；`ai_reviewed` 才能进推荐池。审核不通过的句子不返回、不入库。
 
 ### 5.4 索引演进
 

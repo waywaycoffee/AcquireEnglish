@@ -1,6 +1,6 @@
 # book-to-skill × AI 伴读 × 语料库
 
-把教材 / 绘本 / 小说（自有或公版）接到 AcquireEnglish 的两条内容管线：
+把已授权的教材 / 绘本 / 小说（不限公版）接到 AcquireEnglish 的两条内容管线：
 
 1. **数字人 AI 伴读**（绘本 + 小说）— 共享层教案 / 讨论题 / 跟读句，可选生成 Agent skill。
 2. **语料库** — reading 文稿种子、主库句子候选、word_clips（有字幕时）、photo_learning（识物句时）。
@@ -214,7 +214,7 @@ python tools/reading/book_to_skill_to_seeds.py \
 
 | 目标 | 顺序 |
 |------|------|
-| 公版小说伴读上架 | `/book-to-skill` → `--mode companion` + `--mode reading` → TTS/插图 OSS → 审校入库 |
+| 已授权书伴读上架 | `/book-to-skill` → `--mode companion` + `--mode reading` → TTS/插图 OSS → AI 审核后入库 |
 | 教学法书 → 教练 Agent | `/book-to-skill` → `.agents/skills/<slug>/` → 口语/语法流程引用 |
 | 有声书进 word_clips | 对齐出 `.srt` → `--mode word_clips` 或 `srt_to_seeds.py` |
 | 方案未定先对齐 | `/grill-me` 问伴读范围 → 再跑 book-to-skill |
@@ -225,6 +225,6 @@ python tools/reading/book_to_skill_to_seeds.py \
 ## 安全与合规
 
 - skills.sh 对上游标了较高风险分（含本地抽取脚本）：**先读再跑**，只用可信文件。
-- 版权书：个人学习副本走 `import_local_epubs` / personal ECS 路径，勿当公网种子、勿 `license_status=cleared`。
-- 公版 / 书面授权才可 `cleared`。
+- 已授权资源都走 book-to-skill，不限于公版。
+- `license_status=cleared` 仍要有授权记录。未授权副本不进公网种子。
 - 不要把 Secret / `.env` / 媒体二进制提交进 git。

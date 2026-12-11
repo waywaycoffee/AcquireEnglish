@@ -169,3 +169,26 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
 
 List<dynamic> _asList(Object? value) =>
     value is List<dynamic> ? value : const <dynamic>[];
+
+/// 绘本 / 小说的预置精讲包：读完后的讨论题，不现场生成。
+///
+/// 每题需要 `en`。`tier` 为 fact / opinion / transfer，`zh` 是一行中文提示。
+String? formatDiscussionTeachPack(List<Map<String, String>> questions) {
+  final List<Map<String, String>> ready = questions
+      .where((Map<String, String> row) => (row['en'] ?? '').trim().isNotEmpty)
+      .toList(growable: false);
+  if (ready.isEmpty) return null;
+  const Map<String, String> labels = <String, String>{
+    'fact': '事实',
+    'opinion': '观点',
+    'transfer': '迁移',
+  };
+  final StringBuffer buf = StringBuffer()..writeln('读后讨论 · 未调用讲解模型');
+  for (final Map<String, String> row in ready.take(3)) {
+    final String tier = labels[row['tier'] ?? ''] ?? '讨论';
+    final String zh = (row['zh'] ?? '').trim();
+    final String zhPart = zh.isEmpty ? '' : '（$zh）';
+    buf.writeln('$tier：${row['en']!.trim()}$zhPart');
+  }
+  return buf.toString().trim();
+}

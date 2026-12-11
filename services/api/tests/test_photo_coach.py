@@ -14,7 +14,7 @@ def test_options_exposes_sources_and_levels():
 def test_compose_prefers_corpus_and_reports_misses():
     result = asyncio.run(
         compose_photo_items(
-            words=['cat', 'butterflies', 'laptop'],
+            words=['cat', 'butterflies', 'zyzzxrock'],
             source='bbc',
             level='初中',
             limit=4,
@@ -24,7 +24,7 @@ def test_compose_prefers_corpus_and_reports_misses():
     words = [item['word'] for item in result['items']]
     assert 'butterfly' in words
     assert all(item['origin'] == 'corpus' for item in result['items'])
-    assert 'laptop' in result['missing']
+    assert 'zyzzxrock' in result['missing']
     assert result['generated'] == []
     for item in result['items']:
         assert item['en']
@@ -53,6 +53,53 @@ def test_empty_words_returns_nothing_but_keeps_contract():
     assert result['items'] == []
     assert result['words'] == []
     assert result['missing'] == []
+
+
+def test_model_line_needs_ai_pass_and_drops_a_sales_pitch():
+    from app.services.photo_coach import local_contract_ok, review_model_item
+
+    pitch = {
+        'word': 'bottle',
+        'en': 'Buy this bottle today.',
+        'zh': '买这个。',
+        'ask': 'Do you like it?',
+    }
+    assert local_contract_ok(pitch) is False
+
+    ok = {
+        'word': 'bottle',
+        'en': 'This is a bottle.',
+        'zh': '这是瓶子。',
+        'ask': 'What color is it?',
+    }
+
+    async def approve(_item):
+        return True
+
+    reviewed = asyncio.run(review_model_item(ok, reviewer=approve))
+    assert reviewed is not None
+    assert reviewed['quality_status'] == 'ai_reviewed'
+
+    async def reject(_item):
+        return False
+
+    assert asyncio.run(review_model_item(ok, reviewer=reject)) is None
+
+
+def test_danger_word_uses_safety_line_without_a_model():
+    result = asyncio.run(
+        compose_photo_items(
+            words=['snake'],
+            source='bbc',
+            level='初中',
+            allow_llm=True,
+            persist_reviewed=False,
+        )
+    )
+    assert result['items']
+    assert result['items'][0]['origin'] == 'safety'
+    assert result['items'][0]['en'] == 'Stay back, please.'
+    assert result['generated'] == []
 
 
 def test_router_schema_defaults():

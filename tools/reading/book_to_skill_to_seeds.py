@@ -184,17 +184,17 @@ def build_companion(
             {
                 "tier": "fact",
                 "en": "",
-                "zh_hint": "读完后：事实题（谁/什么/哪里）— 人工或 Agent 填写",
+                "zh_hint": "读完后：事实题（谁/什么/哪里）— AI 审核通过后写入",
             },
             {
                 "tier": "opinion",
                 "en": "",
-                "zh_hint": "读完后：观点题 — 人工或 Agent 填写",
+                "zh_hint": "读完后：观点题 — AI 审核通过后写入",
             },
             {
                 "tier": "transfer",
                 "en": "",
-                "zh_hint": "读完后：迁移题（生活联系）— 人工或 Agent 填写",
+                "zh_hint": "读完后：迁移题（生活联系）— AI 审核通过后写入",
             },
         ],
         "teach_script_outline": [

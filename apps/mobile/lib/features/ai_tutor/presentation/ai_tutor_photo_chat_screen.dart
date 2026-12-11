@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../constants/endpoints.dart';
 import '../../../data/repository/network_repository.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/domain/daily_review.dart';
@@ -30,6 +31,7 @@ import '../../shared/presentation/word_lookup_popup.dart';
 import '../../sync/presentation/user_assets_provider.dart';
 import '../../words/domain/scene_memory_rules.dart';
 import '../../words/presentation/word_book_provider.dart';
+import '../domain/photo_coach_line.dart';
 import '../domain/tutor_focus_material.dart';
 import 'companion_course_chrome.dart';
 
@@ -72,6 +74,7 @@ class _AiTutorPhotoChatScreenState
   String? _photoSessionId;
 
   final Map<String, Future<String?>> _wordLessons = <String, Future<String?>>{};
+  List<PhotoCoachLine> _coachLines = const <PhotoCoachLine>[];
 
   @override
   void initState() {
@@ -290,7 +293,13 @@ class _AiTutorPhotoChatScreenState
 
   String _lessonExtra(List<String> focus, CoachExplainStyle style) {
     final String joined = focus.join(', ');
-    return style.speaksChinese
+    final String coach = _coachLines
+        .map(
+          (PhotoCoachLine line) =>
+              'EN: ${line.en}\nZH: ${line.zh}\nASK: ${line.ask}',
+        )
+        .join('\n');
+    final String body = style.speaksChinese
         ? '拍照识物词精讲，保留词：$joined。请覆盖全部保留词（不要只讲其中一个），'
               '结合眼前场景讲词根/用法与语法现象，并各给一句可跟读例句。'
               '课程须含：1) 一次「用自己的话说」自由表达（type=quiz_express，mic_state=on，'
@@ -308,6 +317,8 @@ class _AiTutorPhotoChatScreenState
               'idiomatically; 2) shadowing; 3) multiple-choice; 4) CN→EN '
               'translate. Teacher style: pure foreign teacher — English-only '
               'narration, board, and prompts.';
+    if (coach.isEmpty) return body;
+    return '已审语料句，开课必须沿用这些句子，不要另写一句：\n$coach\n$body';
   }
 
   LearnLoopClient _lessonClient() => LearnLoopClient(
@@ -467,6 +478,49 @@ class _AiTutorPhotoChatScreenState
     }
   }
 
+  Future<void> _speakFromPhotoCoach(List<SceneWordLabel> labels) async {
+    final List<String> words = labels
+        .map((SceneWordLabel label) => label.word.trim())
+        .where((String word) => word.isNotEmpty)
+        .take(4)
+        .toList(growable: false);
+    List<PhotoCoachLine> lines = const <PhotoCoachLine>[];
+    if (ref.read(authSessionProvider).isLoggedIn && words.isNotEmpty) {
+      try {
+        final Response<dynamic> response = await ref
+            .read(networkRepositoryProvider)
+            .post(
+              Endpoints.learningPhotoCoach,
+              data: <String, dynamic>{
+                'words': words,
+                'source': 'bbc',
+                'level': '初中',
+                'limit': 4,
+              },
+              options: Options(
+                sendTimeout: const Duration(seconds: 20),
+                receiveTimeout: const Duration(seconds: 70),
+              ),
+            );
+        lines = PhotoCoachLine.parseList(response.data);
+      } catch (_) {
+        lines = const <PhotoCoachLine>[];
+      }
+    }
+    if (!mounted) return;
+    if (lines.isNotEmpty) {
+      setState(() => _coachLines = lines);
+    }
+    final bool speaksChinese = ref.read(coachExplainStyleProvider).speaksChinese;
+    final String spoken = PhotoCoachLine.spokenLine(
+      lines,
+      speaksChinese: speaksChinese,
+    );
+    await _sayTeacherLine(
+      spoken.isNotEmpty ? spoken : _teacherLineForPhoto(labels),
+    );
+  }
+
   /// 识别完先说一句，把词名念出来；没说词就是"什么也没看到"。
   String _teacherLineForPhoto(List<SceneWordLabel> words) {
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
@@ -532,6 +586,7 @@ class _AiTutorPhotoChatScreenState
       _photoSessionId =
           DateTime.now().millisecondsSinceEpoch.toRadixString(36);
       _wordLessons.clear();
+      _coachLines = const <PhotoCoachLine>[];
       _progress = 0.28;
       _status = '正在上传并识别画面…';
     });
@@ -619,7 +674,7 @@ class _AiTutorPhotoChatScreenState
         unawaited(_persistTodayQuota(nextUsed));
       }
       if (labels.isNotEmpty) {
-        unawaited(_sayTeacherLine(_teacherLineForPhoto(labels)));
+        unawaited(_speakFromPhotoCoach(labels));
         _kickPrefetch();
         Future<void>.delayed(const Duration(milliseconds: 600), () {
           if (mounted && _progress == 1.0 && !_busy) {
