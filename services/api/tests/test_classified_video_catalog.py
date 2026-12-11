@@ -110,3 +110,37 @@ def test_merge_loose_after_authorized():
         )
         live_idx = next(i for i, x in enumerate(merged) if x.id == "bili-BV1xx")
         assert auth_idx < loose_idx < live_idx
+
+
+def test_authorized_total_cap_leaves_room_for_loose(monkeypatch):
+    """频道条目 + 系列入口合计不超过上限，其余位置留给散片。"""
+    from app.services import classified_video_catalog as cat
+
+    def _item(i: int, *, reason: str, source: str = "authorized"):
+        return DailyFeedItemOut(
+            id=f"{source}-{reason}-{i}",
+            bvid=f"BV{i}",
+            title=f"row {i}",
+            watchUrl=f"https://example.com/{i}",
+            source=source,
+            reason=reason,
+            subtitleEnUrl=f"https://example.com/{i}/en.srt",
+            subtitleZhUrl=f"https://example.com/{i}/zh.srt",
+        )
+
+    auth = [_item(i, reason="authorized_channel") for i in range(8)]
+    hooks = [_item(100 + i, reason="series_hook") for i in range(6)]
+    loose = [_item(200 + i, reason="interest_loose", source="bilibili") for i in range(30)]
+    monkeypatch.setattr(cat, "list_loose_feed_items", lambda **kw: list(loose))
+    monkeypatch.setattr(cat, "list_series_hook_items", lambda **kw: list(hooks))
+
+    merged = cat.merge_loose_catalog_into_feed(
+        auth,
+        limit=36,
+        max_authorized=8,
+        max_authorized_total=12,
+    )
+    authorized_rows = [x for x in merged if x.reason in {"authorized_channel", "series_hook"}]
+    assert len(authorized_rows) == 12
+    assert any(x.reason == "interest_loose" for x in merged)
+    assert len(merged) == 36

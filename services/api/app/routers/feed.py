@@ -61,6 +61,9 @@ MAX_FOLLOWED_CREATORS = 6
 MAX_TOTAL_ITEMS = 220
 # Authorized (Bob/Volka) rows are a taste of the shelf, not the whole shelf.
 ENGLISH_BROWSE_AUTHORIZED_HEAD = 8
+# Channel rows + series hooks 合计上限：36 格货架里 authorized 只占 12 格，
+# 其余留给 200 条 OSS 散片，避免官方片单把散片挤没。
+ENGLISH_BROWSE_AUTHORIZED_TOTAL = 12
 # Soft deadline for English-audio sampling — never blocks returning the feed.
 AUDIO_SAMPLE_WAIT_SEC = 4.0
 
@@ -345,6 +348,7 @@ async def english_browse_feed(
             limit=ENGLISH_BROWSE_MAX,
             level=resolved_level,
             max_authorized=ENGLISH_BROWSE_AUTHORIZED_HEAD,
+            max_authorized_total=ENGLISH_BROWSE_AUTHORIZED_TOTAL,
         )
 
     # Live keyword search (not the shared daily shelf).
@@ -566,6 +570,7 @@ async def _build_video_manifest(level: str) -> dict:
         limit=ENGLISH_BROWSE_MAX,
         level=level,
         max_authorized=ENGLISH_BROWSE_AUTHORIZED_HEAD,
+        max_authorized_total=ENGLISH_BROWSE_AUTHORIZED_TOTAL,
     )
     items = [_manifest_item(item) for item in merged]
     fingerprint = json.dumps(

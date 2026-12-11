@@ -501,6 +501,7 @@ def merge_loose_catalog_into_feed(
     include_series_hooks: bool = True,
     english_only: bool = True,
     max_authorized: int | None = None,
+    max_authorized_total: int | None = None,
 ) -> list[DailyFeedItemOut]:
     """Insert cleared 散片 after authorized Bob/Volka, before live B 站 hits.
 
@@ -592,6 +593,18 @@ def merge_loose_catalog_into_feed(
             auth = [it for it in auth if _dist(it) <= 1]
             auth.sort(key=_dist)
         auth = auth[: int(max_authorized)]
+    # Channel rows + series hooks share one budget: together they must not eat
+    # more than [max_authorized_total] slots of the window, otherwise the
+    # 散片 rail gets squeezed out of a 36-slot shelf.
+    if max_authorized_total is not None and max_authorized_total >= 0:
+        budget = int(max_authorized_total)
+        if len(auth) > budget:
+            auth = auth[:budget]
+        budget -= len(auth)
+        if budget <= 0:
+            hooks_kept = []
+        else:
+            hooks_kept = hooks_kept[:budget]
     if limit is None:
         merged = auth + loose_kept + hooks_kept + rest
     else:
