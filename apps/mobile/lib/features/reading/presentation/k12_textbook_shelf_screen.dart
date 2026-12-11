@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../exam/domain/exam_registry.dart';
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/k12_textbook_catalog.dart';
 import '../domain/k12_textbook_media.dart';
@@ -21,6 +24,7 @@ class K12TextbookShelfScreen extends ConsumerStatefulWidget {
     this.initialGradeId,
     this.initialStage,
     this.embedded = false,
+    this.asModule = false,
   });
 
   final String? initialGradeId;
@@ -28,6 +32,9 @@ class K12TextbookShelfScreen extends ConsumerStatefulWidget {
 
   /// When true, render body only (no Scaffold/AppBar) for exam hub tabs.
   final bool embedded;
+
+  /// When true, render as a left-rail module page (shared PadScaffold top bar).
+  final bool asModule;
 
   @override
   ConsumerState<K12TextbookShelfScreen> createState() =>
@@ -335,6 +342,33 @@ class _K12TextbookShelfScreenState
     );
 
     if (widget.embedded) return body;
+
+    if (widget.asModule) {
+      return PadScaffold(
+        currentDestination: AppNavDestination.textbooks,
+        showContinueLearning: false,
+        topBar: PadTopBar(
+          title: 'K12 教材',
+          description: '人教 / 北师大 / 译林等课本 · 翻页跟读 · 字幕与缩放',
+          leading: padSidebarRevealLeading(ref),
+          actions: <Widget>[
+            IconButton(
+              tooltip: '刷新有声教材',
+              onPressed:
+                  _loadingMedia ? null : () => unawaited(_refreshReadyBooks()),
+              icon: _loadingMedia
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh_rounded),
+            ),
+          ],
+        ),
+        body: body,
+      );
+    }
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,

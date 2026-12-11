@@ -1343,7 +1343,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.textbooks.route,
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                _railPage(state, const K12TextbookShelfScreen()),
+                _railPage(state, const K12TextbookShelfScreen(asModule: true)),
           ),
         ],
       ),
