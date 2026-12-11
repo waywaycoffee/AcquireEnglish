@@ -4,6 +4,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../data/app_update_service.dart';
 
+/// 构建期开关：`--dart-define=APP_UPDATE_OFF=true` 后本包不再检查/下载/安装更新。
+/// 用于性能评测包、离线演示包，避免跑测途中被官网包覆盖。
+const bool kAppUpdateDisabled = bool.fromEnvironment('APP_UPDATE_OFF');
+
 const String kAppUpdateDismissedVersionKey = 'app_update_dismissed_version_v1';
 
 /// Legacy daily throttle key (kept for old installs; no longer gates checks).
@@ -56,6 +60,10 @@ class AppUpdateNotifier extends Notifier<AppUpdateState> {
   AppUpdateState build() => const AppUpdateState();
 
   Future<void> check({bool auto = false}) async {
+    if (kAppUpdateDisabled) {
+      state = const AppUpdateState(message: '本构建已关闭更新检查。');
+      return;
+    }
     state = AppUpdateState(isChecking: true, fromAutoCheck: auto);
     try {
       final PackageInfo packageInfo = await PackageInfo.fromPlatform();
@@ -97,6 +105,7 @@ class AppUpdateNotifier extends Notifier<AppUpdateState> {
   /// Home launch: always hit the official manifest (tiny JSON). Soft prompts
   /// still respect per-version dismiss; forced updates never do.
   Future<void> maybeAutoCheck() async {
+    if (kAppUpdateDisabled) return;
     await check(auto: true);
   }
 

@@ -61,7 +61,8 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
   static const bool _perfBuild = bool.fromEnvironment('PERF_LOG');
 
   Future<void> _autoCheckAppUpdate() async {
-    if (_perfBuild) return;
+    // 评测包/演示包：构建期直接关掉更新，避免跑测途中被官网包覆盖。
+    if (_perfBuild || kAppUpdateDisabled) return;
     await ref.read(appUpdateProvider.notifier).maybeAutoCheck();
     if (!mounted) return;
     final AppUpdateState state = ref.read(appUpdateProvider);

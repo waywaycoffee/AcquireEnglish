@@ -68,8 +68,11 @@ CODE="${VERSION##*+}"
 log "本次构建号 ${VERSION}"
 
 log "构建中"
+# EXTRA_ARGS 可传入额外 --dart-define 等参数，例如
+# EXTRA_ARGS="--dart-define=APP_UPDATE_OFF=true --dart-define=PERF_LOG=true"
+# shellcheck disable=SC2086
 ( cd "$MOBILE" && "$FLUTTER" build apk --release --flavor prod --no-pub \
-    --target-platform android-arm64 )
+    --target-platform android-arm64 ${EXTRA_ARGS:-} )
 
 APK="$MOBILE/build/app/outputs/flutter-apk/app-prod-release.apk"
 mkdir -p "$OUT_DIR"
