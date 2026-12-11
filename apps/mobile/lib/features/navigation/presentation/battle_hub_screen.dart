@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../season/presentation/season_screen.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../word_guard/presentation/forest_guard_web_screen.dart';
 import '../../word_guard/presentation/word_guard_mini_entry.dart';
@@ -34,6 +35,19 @@ class BattleHubScreen extends StatelessWidget {
                       onTap: () => Navigator.of(context).push<void>(
                         MaterialPageRoute<void>(
                           builder: (_) => const ForestGuardWebScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.emoji_events_outlined),
+                      title: const Text('赛季排行'),
+                      subtitle: const Text('周榜与赛季榜：学习分 + 游戏分'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SeasonScreen(),
                         ),
                       ),
                     ),

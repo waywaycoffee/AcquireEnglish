@@ -17,6 +17,7 @@ import '../../library/presentation/library_catalog_provider.dart';
 import '../../membership/presentation/pro_member_badge.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../reading/presentation/reading_library_provider.dart';
+import '../../season/data/season_reporter.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/user_assets_provider.dart';
 import '../../vocab/data/vocab_chunk_mastery_store.dart';
@@ -1239,6 +1240,7 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
       unawaited(
         ref.read(wordGuardCollectiblesProvider.notifier).onReviewGood(),
       );
+      unawaited(ref.read(seasonReporterProvider).reviewCard(key));
     }
     // Keep the words-page streak in sync with the authoritative FSRS path.
     await ref.read(wordBookProvider.notifier).bumpReviewStreak();

@@ -22,6 +22,7 @@ import '../../word_guard/presentation/word_guard_mini_entry.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../season/data/season_reporter.dart';
 import '../../shared/audio/success_sfx.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -2993,6 +2994,10 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
   }
 
   Future<void> _grantWordGuardSessionClear() async {
+    final DateTime now = DateTime.now();
+    final String dayKey =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    unawaited(ref.read(seasonReporterProvider).dailyCheckin(dayKey));
     final WordGuardEarnResult earn = await ref
         .read(wordGuardCollectiblesProvider.notifier)
         .onReviewSessionClear();

@@ -1,6 +1,14 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
+import '../../authentication/presentation/auth_session.dart';
+import '../../reading/data/reading_companion_client.dart';
+import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/boss_speak_providers.dart';
 import '../data/boss_speak_store.dart';
@@ -45,7 +53,10 @@ class BossSpeakSheet extends ConsumerStatefulWidget {
 class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
   late BossSpeakLoop _loop;
   final TextEditingController _input = TextEditingController();
+  final AudioRecorder _recorder = AudioRecorder();
   bool _busy = false;
+  bool _recording = false;
+  String? _recordingPath;
 
   @override
   void initState() {
@@ -53,10 +64,88 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
     _loop = BossSpeakLoop(turn: widget.turn, rules: widget.rules);
   }
 
+  ReadingCompanionClient get _client => ReadingCompanionClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      );
+
   @override
   void dispose() {
     _input.dispose();
+    unawaited(_recorder.dispose());
     super.dispose();
+  }
+
+  /// 点按录音：再点一次结束，转写后直接提交判分。
+  Future<void> _toggleRecording() async {
+    if (_busy) return;
+    if (_recording) {
+      await _stopRecording();
+      return;
+    }
+    final bool allowed = await _recorder.hasPermission();
+    if (!allowed) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('需要麦克风权限才能语音作答')),
+      );
+      return;
+    }
+    final Directory dir = await getTemporaryDirectory();
+    final String path =
+        '${dir.path}/boss-speak-${DateTime.now().millisecondsSinceEpoch}.m4a';
+    await _recorder.start(const RecordConfig(), path: path);
+    if (!mounted) return;
+    setState(() {
+      _recording = true;
+      _recordingPath = path;
+    });
+  }
+
+  Future<void> _stopRecording() async {
+    final String? recorded = await _recorder.stop();
+    final String filePath = (recorded ?? _recordingPath ?? '').trim();
+    if (mounted) {
+      setState(() {
+        _recording = false;
+        _recordingPath = null;
+      });
+    }
+    if (filePath.isEmpty || !File(filePath).existsSync()) return;
+    try {
+      final List<int> bytes = await File(filePath).readAsBytes();
+      if (bytes.length < 256) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('录音太短，多说一会儿再提交')),
+        );
+        return;
+      }
+      if (!mounted) return;
+      setState(() => _busy = true);
+      final Map<String, dynamic> asr = await _client.transcribe(bytes: bytes);
+      final String text = '${asr['text'] ?? ''}'.trim();
+      if (!mounted) return;
+      setState(() => _busy = false);
+      if (text.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('没听清，靠近麦克风再说一次')),
+        );
+        return;
+      }
+      _input.text = text;
+      await _submit();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('语音识别暂不可用，可改用打字')),
+      );
+    } finally {
+      try {
+        await File(filePath).delete();
+      } catch (_) {}
+    }
   }
 
   BossSpeakState get _s => _loop.state;
@@ -202,6 +291,15 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
                       icon: const Icon(Icons.lightbulb_outline, size: 18),
                       label: const Text('提示'),
                     ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonalIcon(
+                    onPressed: _busy ? null : _toggleRecording,
+                    icon: Icon(
+                      _recording ? Icons.stop_circle_outlined : Icons.mic_none,
+                      size: 18,
+                    ),
+                    label: Text(_recording ? '停止并提交' : '按住说话'),
+                  ),
                   const Spacer(),
                   if (s.canSkip)
                     TextButton(onPressed: _skip, child: const Text('跳过')),

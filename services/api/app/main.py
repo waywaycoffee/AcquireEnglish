@@ -24,6 +24,7 @@ from app.routers import (
     study_pk,
     study_play,
     season,
+    boss_speak,
     community_social,
     exam_assets,
     writing,
@@ -175,6 +176,7 @@ app.include_router(community_groups.router, prefix="/api")
 app.include_router(study_desk.router, prefix="/api")
 app.include_router(study_pk.router, prefix="/api")
 app.include_router(season.router, prefix="/api")
+app.include_router(boss_speak.router, prefix="/api")
 app.include_router(study_play.router, prefix="/api")
 app.include_router(community_social.router, prefix="/api")
 app.include_router(exam_assets.router, prefix="/api")

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../season/data/season_reporter.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
@@ -87,6 +88,15 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
   Future<void> _grantIfCleared() async {
     if (_granted || !widget.result.cleared) return;
     _granted = true;
+    final WordGuardResult result = widget.result;
+    final String stageId =
+        'td:${result.bookTitle.trim().isEmpty ? 'today' : result.bookTitle.trim()}';
+    unawaited(
+      ref.read(seasonReporterProvider).towerDefenseFirstClear(
+            stageId,
+            threeStars: result.wrongWords.isEmpty && result.cleared,
+          ),
+    );
     final WordGuardEarnResult earn = await ref
         .read(wordGuardCollectiblesProvider.notifier)
         .onForestClear(correctCount: widget.result.correctCount);

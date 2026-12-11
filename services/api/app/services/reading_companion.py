@@ -226,14 +226,16 @@ def _clean_question(text: str | None) -> str:
 # ---------------- LLM 三级兜底（对齐 basic_lesson 模式） ----------------
 
 
-async def _judge_via_deeptutor(user_prompt: str) -> dict[str, Any] | None:
+async def _judge_via_deeptutor(
+    user_prompt: str, system_prompt: str = JUDGE_SYSTEM
+) -> dict[str, Any] | None:
     if not deeptutor.is_configured():
         return None
     try:
         result = await deeptutor.ask(
             deeptutor.endpoint(),
             [
-                {"role": "system", "content": JUDGE_SYSTEM},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
             capability="chat",
@@ -244,7 +246,9 @@ async def _judge_via_deeptutor(user_prompt: str) -> dict[str, Any] | None:
         return None
 
 
-async def _judge_via_local(user_prompt: str) -> dict[str, Any] | None:
+async def _judge_via_local(
+    user_prompt: str, system_prompt: str = JUDGE_SYSTEM
+) -> dict[str, Any] | None:
     if not os.environ.get("TUTOR_OLLAMA_BASE_URL"):
         return None
     schema = {
@@ -260,12 +264,14 @@ async def _judge_via_local(user_prompt: str) -> dict[str, Any] | None:
         "required": ["meaning_status", "form_status"],
     }
     content = await tutor_local_model.generate_json(
-        JUDGE_SYSTEM, user_prompt, schema=schema
+        system_prompt, user_prompt, schema=schema
     )
     return _parse_json_object(content)
 
 
-async def _judge_via_deepseek(user_prompt: str) -> dict[str, Any] | None:
+async def _judge_via_deepseek(
+    user_prompt: str, system_prompt: str = JUDGE_SYSTEM
+) -> dict[str, Any] | None:
     llm = resolve_deepseek()
     if not llm.get("key"):
         return None
@@ -280,7 +286,7 @@ async def _judge_via_deepseek(user_prompt: str) -> dict[str, Any] | None:
                     "max_tokens": 600,
                     "response_format": {"type": "json_object"},
                     "messages": [
-                        {"role": "system", "content": JUDGE_SYSTEM},
+                        {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
                     ],
                 },
@@ -312,6 +318,17 @@ async def judge_answer(
     for judge in (_judge_via_deeptutor, _judge_via_local, _judge_via_deepseek):
         payload = await judge(user_prompt)
         if payload and payload.get("meaning_status"):
+            return payload
+    return None
+
+
+async def judge_with_system(
+    system_prompt: str, user_prompt: str
+) -> dict[str, Any] | None:
+    """用指定系统提示走同一套三级兜底；供 Boss 口语等其它闭环复用。"""
+    for judge in (_judge_via_deeptutor, _judge_via_local, _judge_via_deepseek):
+        payload = await judge(user_prompt, system_prompt)
+        if payload:
             return payload
     return None
 
