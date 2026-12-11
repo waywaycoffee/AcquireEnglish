@@ -120,13 +120,28 @@ def build_one(row: dict[str, str]) -> str:
             bound += 1
             audio_source = "pdf_embedded"
             alignment = {"method": "annotation_page"}
-        elif text:
-            audio_name = f"page-{index:03d}.mp3"
-            word_timings = asyncio.run(edge_synth(text, work / audio_name))
-            tts_pages += 1
-            audio_source = "tts"
-            fallback = "no_embedded_clip" if not prefer_tts else "manifest_tts"
-            alignment = {"method": "edge_word_boundary"}
+        else:
+            if not text:
+                # Scanned / image-only page: OCR then TTS so 点读 is still possible.
+                try:
+                    from PIL import Image
+                    import pytesseract
+                    import io
+
+                    img = Image.open(io.BytesIO((work / image_name).read_bytes()))
+                    text = " ".join(pytesseract.image_to_string(img, lang="eng").split())
+                    if text:
+                        fallback = "ocr_tesseract"
+                except Exception as ocr_exc:  # noqa: BLE001
+                    log(f"ocr-fail {book_id} p{index} {type(ocr_exc).__name__}")
+            if text:
+                audio_name = f"page-{index:03d}.mp3"
+                word_timings = asyncio.run(edge_synth(text, work / audio_name))
+                tts_pages += 1
+                audio_source = "tts"
+                if not fallback:
+                    fallback = "no_embedded_clip" if not prefer_tts else "manifest_tts"
+                alignment = {"method": "edge_word_boundary"}
 
         pages.append(
             {
