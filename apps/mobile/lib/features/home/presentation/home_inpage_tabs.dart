@@ -59,30 +59,50 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? colors.accent : colors.card,
-      elevation: selected ? 2 : 0,
-      shadowColor: const Color(0x33000000),
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
+    // Material 的 elevation 变化是带动画的，切换时每帧都要重绘阴影，
+    // 在 60fps 采样里表现为 20–40ms 的 raster 尖峰。这里改成静态 BoxShadow，
+    // 切换瞬间直接换掉，不再逐帧插值。
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
+        boxShadow: selected
+            ? const <BoxShadow>[
+                BoxShadow(
+                  color: Color(0x33000000),
+                  blurRadius: 6,
+                  offset: Offset(0, 2),
+                ),
+              ]
+            : const <BoxShadow>[],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
         child: Ink(
           decoration: BoxDecoration(
+            color: selected ? colors.accent : colors.card,
             borderRadius: BorderRadius.circular(14),
-            border: selected
-                ? null
-                : Border.all(color: colors.border),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: selected ? colors.accentOn : colors.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 14,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: selected
+                      ? null
+                      : Border.all(color: colors.border),
+                ),
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: selected ? colors.accentOn : colors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 14,
+                  ),
+                ),
               ),
             ),
           ),
