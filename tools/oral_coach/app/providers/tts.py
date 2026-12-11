@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..config import Settings
 from .base import TtsResult
-from .qwen_audio_tts import BILINGUAL_VOICES, VOICES, QwenAudioTts
+from .qwen_audio_tts import BILINGUAL_VOICES, PERSONA_VOICES, VOICES, QwenAudioTts
 
 logger = logging.getLogger(__name__)
 
@@ -79,19 +79,18 @@ _MALE_PERSONAS = frozenset({
 # Never collapse every female→Aria / male→Guy: that erases the selected avatar.
 _PERSONA_EDGE_VOICES: dict[str, tuple[str, str]] = {
     # id: (en, zh)
-    # Adult male EN fallback: en-GB-RyanNeural (user-selected sample 08).
     'mia': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
-    'leo': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
+    'leo': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
     'emma': ('en-US-JennyNeural', 'zh-CN-XiaoyiNeural'),
     'arun': ('en-IN-PrabhatNeural', 'zh-CN-YunjianNeural'),
     'olivia': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'luna': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'nora': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
     'ivy': ('en-US-AriaNeural', 'zh-CN-XiaoxiaoNeural'),
-    'alexander': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
-    'adrian': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
-    'james': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
-    'ryan': ('en-GB-RyanNeural', 'zh-CN-YunxiNeural'),
+    'alexander': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
+    'adrian': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
+    'james': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
+    'ryan': ('en-US-GuyNeural', 'zh-CN-YunxiNeural'),
     'finley': ('en-US-ChristopherNeural', 'zh-CN-YunxiNeural'),
     'miles': ('en-US-ChristopherNeural', 'zh-CN-YunxiNeural'),
     'ruby': ('en-US-AnaNeural', 'zh-CN-XiaoxiaoNeural'),
@@ -109,6 +108,38 @@ def _is_cloud_voice(voice: str | None) -> bool:
     return name.startswith('long') or name.startswith('qwen-') or '-loong' in name
 
 
+def bilingual_speaker_for(digital_human_id: str | None) -> str:
+    """One Mandarin+English speaker when the catalog voice is English-only.
+
+    Edge zh/en neural pairs (Xiaoyi then Jenny) change timbre inside a mixed
+    sentence. CosyVoice bilingual ids keep the same person.
+    """
+    persona = (digital_human_id or '').strip().lower()
+    mapped = PERSONA_VOICES.get(persona, '')
+    if mapped in BILINGUAL_VOICES:
+        return mapped
+    if persona in {'ruby', 'sophie'}:
+        return 'longpaopao_v3.6'
+    if persona in _MALE_PERSONAS or persona == 'arun':
+        return 'longshu_v3.1'
+    return 'longanfengyue'
+
+
+def choose_coach_speaker(*, voice: str | None, digital_human_id: str | None, language: str | None) -> tuple[str, str]:
+    """Return ('qwen'|'edge', voice id) for a single utterance."""
+    voice_name = (voice or '').strip()
+    chinese = (language or '').lower().startswith('zh')
+    if chinese and voice_name in VOICES:
+        return 'qwen', bilingual_speaker_for(digital_human_id)
+    if chinese and _is_edge_voice(voice_name) and not _is_cloud_voice(voice_name):
+        return 'edge', voice_name or _edge_voice_for(
+            voice=voice, digital_human_id=digital_human_id, language=language,
+        )
+    if _is_edge_voice(voice_name) and not _is_cloud_voice(voice_name):
+        return 'edge', voice_name
+    return 'qwen', voice_name
+
+
 def _edge_voice_for(*, voice: str | None, digital_human_id: str | None, language: str | None) -> str:
     """Edge Neural fallback for the *selected* digital-human, not a global default."""
     chinese = (language or '').lower().startswith('zh')
@@ -119,7 +150,7 @@ def _edge_voice_for(*, voice: str | None, digital_human_id: str | None, language
     male = persona in _MALE_PERSONAS
     if chinese:
         return 'zh-CN-YunxiNeural' if male else 'zh-CN-XiaoxiaoNeural'
-    return 'en-GB-RyanNeural' if male else 'en-US-AriaNeural'
+    return 'en-US-GuyNeural' if male else 'en-US-AriaNeural'
 
 
 def _is_edge_voice(voice: str | None) -> bool:
@@ -137,18 +168,12 @@ class CoachTts:
 
     async def synthesize(self, text: str, out_path: str, *, voice: str | None = None, digital_human_id: str | None = None, language: str | None = None) -> TtsResult:
         options = dict(voice=voice, digital_human_id=digital_human_id, language=language)
-        chinese = (language or '').lower().startswith('zh')
-        voice_name = (voice or '').strip()
-        # English-only Qwen voices / explicit Edge ids: Chinese replies use Edge.
-        if chinese and (voice_name in VOICES or _is_edge_voice(voice_name)):
-            if voice_name in VOICES or _is_cloud_voice(voice_name):
-                options['voice'] = _edge_voice_for(
-                    voice=voice,
-                    digital_human_id=digital_human_id,
-                    language=language,
-                )
-            return await self.edge.synthesize(text, out_path, **options)
-        if _is_edge_voice(voice_name) and not _is_cloud_voice(voice_name):
+        provider, speaker = choose_coach_speaker(
+            voice=voice, digital_human_id=digital_human_id, language=language,
+        )
+        if speaker:
+            options['voice'] = speaker
+        if provider == 'edge':
             return await self.edge.synthesize(text, out_path, **options)
         # Prefer Qwen: unknown ids are remapped to the persona default.
         try:

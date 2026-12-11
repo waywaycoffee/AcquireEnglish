@@ -677,13 +677,17 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
   }
 
-  /// CosyVoice / Qwen-Audio id for the currently selected digital human.
-  String get _personaCloudVoice {
-    final DigitalHumanPersona persona =
-        ref.read(learningSettingsProvider).selectedDigitalHuman;
-    final String recommended = (persona.recommendedVoiceId ?? '').trim();
-    if (recommended.isNotEmpty) return recommended;
-    return bilingualVoiceIdForPersona(persona);
+  /// One timbre for this line. Chinese beats stay on a bilingual speaker so
+  /// an English-only persona voice does not hand the Han span to another voice.
+  String _speechVoiceFor(String text) {
+    final DhSegment? seg = _current;
+    final bool lessonIsChinese = seg != null &&
+        RegExp(r'[\u4e00-\u9fff]').hasMatch(seg.narration);
+    return lessonSpeechVoice(
+      persona: _selectedPersona,
+      text: text,
+      sameSpeakerAsChinese: lessonIsChinese,
+    );
   }
 
   DigitalHumanPersona get _selectedPersona =>
@@ -727,7 +731,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
         rawBaseUrl: pipeline,
         text: text,
         digitalHumanId: _selectedPersona.id,
-        ttsVoice: _personaCloudVoice,
+        ttsVoice: _speechVoiceFor(text),
         language: _ttsLanguageFor(text).startsWith('zh') ? 'zh' : 'en',
         latencyBudget: const Duration(milliseconds: 1400),
       );
@@ -751,7 +755,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     if (!aliyun.isAvailable) return null;
     try {
       final String? url = await aliyun
-          .resolveAudioUrl(text, voice: _personaCloudVoice)
+          .resolveAudioUrl(text, voice: _speechVoiceFor(text))
           .timeout(const Duration(milliseconds: 1800));
       if (url == null || url.trim().isEmpty) return null;
       _rememberSpeechUrl(text, url);
@@ -823,10 +827,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
           _rememberSpeechUrl(line, baked);
           continue;
         }
+        final String narration = script.segments[i].narration.trim();
+        final String demo = script.segments[i].demoText.trim();
         if (baked.isNotEmpty &&
-            line == script.segments[i].narration.trim() &&
+            line == narration &&
             (script.segments[i].kind == 'explain' ||
-                script.segments[i].kind == 'summary')) {
+                script.segments[i].kind == 'summary') &&
+            (demo.isEmpty || demo == narration)) {
           _rememberSpeechUrl(line, baked);
           continue;
         }
@@ -840,8 +847,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
     final List<String> lines = <String>[];
     for (final DhSegment seg in script.segments) {
       final String baked = seg.demoAudioUrl.trim();
+      final String demo = seg.demoText.trim();
+      final String narration = seg.narration.trim();
       for (final String line in _speechLinesForSegment(seg)) {
-        if (baked.isNotEmpty) {
+        // The baked clip is the demo (or the narration when they are the
+        // same line). Binding it to every line played the English take
+        // under the Chinese sentence and the timbre jumped.
+        final bool bakedMatches = baked.isNotEmpty &&
+            (line == demo || (demo.isEmpty && line == narration));
+        if (bakedMatches) {
           _rememberSpeechUrl(line, baked);
         }
         lines.add(line);
@@ -1030,11 +1044,14 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer>
       'demoAudio=${seg.demoAudioUrl.trim().isEmpty ? '-' : '有'}',
     );
     try {
-      // Lecture/summary: prefer pregenerated OSS audio on demo_audio_url.
-      final String? recorded = (seg.kind == 'explain' || seg.kind == 'summary') &&
-              seg.demoAudioUrl.trim().isNotEmpty
-          ? seg.demoAudioUrl.trim()
-          : null;
+      // Lecture/summary: play the pregenerated clip only when it is this
+      // line. A Chinese narration must not reuse the English demo take.
+      final String baked = seg.demoAudioUrl.trim();
+      final String demo = seg.demoText.trim();
+      final bool bakedIsThisLine = baked.isNotEmpty &&
+          (seg.kind == 'explain' || seg.kind == 'summary') &&
+          (demo.isEmpty || demo == spoken);
+      final String? recorded = bakedIsThisLine ? baked : null;
       await _speakUtterance(spoken, recordedUrl: recorded);
     } catch (e, st) {
       _dhLog('narration', '播放抛错：$e\n${st.toString().split('\n').first}');

@@ -84,6 +84,27 @@ String bilingualVoiceIdForPersona(DigitalHumanPersona persona) {
   return persona.isFemaleVoice ? 'longanfengyue' : 'longshu_v3.1';
 }
 
+/// One speaker for a lesson line.
+///
+/// English-only Qwen voices (Nora Hu 等) cannot hold Mandarin. A mixed line
+/// such as「看着 couch」is then read by two timbres in one breath. Any Han
+/// in the line, or a Chinese beat that continues into an English model
+/// sentence, stays on the persona's bilingual voice.
+String lessonSpeechVoice({
+  required DigitalHumanPersona persona,
+  required String text,
+  bool sameSpeakerAsChinese = false,
+}) {
+  final String recommended = (persona.recommendedVoiceId ?? '').trim();
+  final bool chinese = RegExp(r'[\u4e00-\u9fff]').hasMatch(text);
+  if (chinese || sameSpeakerAsChinese) {
+    if (isBilingualCoachVoice(recommended)) return recommended;
+    return bilingualVoiceIdForPersona(persona);
+  }
+  if (recommended.isNotEmpty) return recommended;
+  return bilingualVoiceIdForPersona(persona);
+}
+
 /// Voices offered in the picker: Asian personas stay on bilingual-only.
 List<CoachEnglishVoice> coachVoicesForPersona(DigitalHumanPersona persona) =>
     persona.isAsianAppearance ? coachBilingualVoices : coachVoices;

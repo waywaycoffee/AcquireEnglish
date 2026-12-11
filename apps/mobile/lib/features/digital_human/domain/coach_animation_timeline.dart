@@ -156,12 +156,13 @@ class CoachAnimationTimeline {
         );
       }
       if (w < words.length - 1) {
-        // 标点后停顿更长更实；普通词边界只留一个短闭口。
-        final double gapUnits = word.pauseAfter ? .42 : .16;
+        // 标点才真正闭嘴。词与词之间只收到半开，避免每两个字整张嘴砸上。
+        final bool breath = word.pauseAfter;
+        final double gapUnits = breath ? .42 : .08;
         specs.add(
           _CueSpec(
             units: gapUnits * (1 + jitter.nextDouble() * .25),
-            shape: CoachViseme.closed,
+            shape: breath ? CoachViseme.closed : CoachViseme.rounded,
           ),
         );
       }
@@ -218,6 +219,26 @@ class CoachAnimationTimeline {
         CoachMouthCue(
           startMs: cues.last.endMs,
           endMs: totalMs,
+          shape: CoachViseme.closed,
+        ),
+      );
+    }
+    if (cues.last.shape != CoachViseme.closed &&
+        cues.last.endMs - cues.last.startMs > 120) {
+      final CoachMouthCue last = cues.removeLast();
+      final int split = last.endMs - 90;
+      cues.add(
+        CoachMouthCue(
+          startMs: last.startMs,
+          endMs: split,
+          shape: last.shape,
+          charStart: last.charStart,
+        ),
+      );
+      cues.add(
+        CoachMouthCue(
+          startMs: split,
+          endMs: last.endMs,
           shape: CoachViseme.closed,
         ),
       );
@@ -368,14 +389,14 @@ List<_SpeechWord> _segmentSpeech(String text) {
       while (j < text.length && _cjkChar.hasMatch(text[j])) {
         j++;
       }
-      // 汉字按两个字一"词"切：逐字闭口会读成咀嚼，整句不断口又像连读的机器音。
+      // 按一句气口切，不要每两个字就闭一次嘴。两字一闭会把整张脸打成一跳一跳。
       int start = i;
       while (start < j) {
-        final int size = j - start >= 2 ? 2 : 1;
+        final int size = j - start >= 6 ? 6 : (j - start);
         words.add(
           _SpeechWord(
-            syllables: size,
-            unitPerSyllable: 1.25,
+            syllables: size >= 4 ? 2 : 1,
+            unitPerSyllable: 1.25 * (size >= 4 ? size / 2 : size),
             charStart: start,
             charLength: size,
           ),

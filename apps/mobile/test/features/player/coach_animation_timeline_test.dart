@@ -54,6 +54,23 @@ void main() {
     expect(short.cues.last.endMs, 400);
   });
 
+  test('chinese lines do not slam the mouth shut every two characters', () {
+    const String text = '看着眼前这些东西，用自己的话跟我说一说。';
+    final CoachAnimationTimeline timeline = CoachAnimationTimeline.estimate(
+      text,
+      const Duration(seconds: 6),
+    );
+    final int closed = timeline.cues
+        .where((CoachMouthCue cue) => cue.shape == CoachViseme.closed)
+        .length;
+    expect(closed, lessThan(6));
+    expect(
+      timeline.cues.any((CoachMouthCue cue) => cue.shape == CoachViseme.wide ||
+          cue.shape == CoachViseme.open),
+      isTrue,
+    );
+  });
+
   test('rejects overlapping cues', () {
     expect(
       () => CoachAnimationTimeline(const <CoachMouthCue>[
