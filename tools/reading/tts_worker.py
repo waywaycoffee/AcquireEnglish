@@ -28,21 +28,48 @@ POLL = float(os.environ.get("READING_TTS_POLL", "5"))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
 
 
+_SSH_TRANSIENT = (
+    "connection closed",
+    "closed by remote",
+    "closed by",
+    "connection reset",
+    "broken pipe",
+    "timed out",
+    "connection timed out",
+    "banner exchange",
+    "not responding",
+    "kex_exchange",
+    "connection refused",
+    "unknown error",
+)
+
+
+def _is_ssh_transient(message: str) -> bool:
+    low = (message or "").lower()
+    return any(needle in low for needle in _SSH_TRANSIENT)
+
+
 def rpc(payload: dict) -> dict | None:
     timeout = 900 if payload.get("action") in ("synthesize", "complete", "upload") else 120
+    # Public ECS SSH drops often; upload/complete must outlast flaky banner exchange.
+    max_attempts = 8 if payload.get("action") in ("upload", "complete", "heartbeat") else 5
     last_err = ""
-    for attempt in range(1, 4):
+    for attempt in range(1, max_attempts + 1):
         result = subprocess.run(
             [
                 "ssh",
                 "-o",
                 "BatchMode=yes",
                 "-o",
-                "ConnectTimeout=10",
+                "ConnectTimeout=25",
                 "-o",
-                "ServerAliveInterval=15",
+                "ConnectionAttempts=3",
                 "-o",
-                "ServerAliveCountMax=3",
+                "TCPKeepAlive=yes",
+                "-o",
+                "ServerAliveInterval=10",
+                "-o",
+                "ServerAliveCountMax=6",
                 SSH_HOST,
                 "cd /opt/acquireenglish/services/api && "
                 ".venv/bin/python -m app.services.reading_tts_rpc",
@@ -66,22 +93,11 @@ def rpc(payload: dict) -> dict | None:
                 raise RuntimeError(str(data["error"]))
             return data
         last_err = (result.stderr or result.stdout or "").strip()
-        transient = any(
-            needle in last_err.lower()
-            for needle in (
-                "connection closed",
-                "connection reset",
-                "broken pipe",
-                "timed out",
-                "connection timed out",
-                "kex_exchange",
-            )
-        )
-        if not transient or attempt >= 3:
+        if not _is_ssh_transient(last_err) or attempt >= max_attempts:
             break
-        wait = min(8.0, 1.5 * attempt)
+        wait = min(30.0, 2.0 * attempt)
         print(
-            f"rpc retry {attempt}/3 after SSH glitch: {last_err[:160]}",
+            f"rpc retry {attempt}/{max_attempts} after SSH glitch: {last_err[:160]}",
             file=sys.stderr,
             flush=True,
         )
@@ -214,12 +230,15 @@ def fill_job(job: dict) -> None:
         )
     except Exception as exc:  # noqa: BLE001
         print(f"fail {job_id}: {exc}", file=sys.stderr, flush=True)
+        # Always try to release the lease. fail() requeues when attempts < 5.
+        # SSH blips often cannot reach fail RPC — lease then expires via
+        # requeue_stale_working on the next claim cycle.
         try:
             rpc(
                 {
                     "action": "fail",
                     "job": {"id": job_id, "lease": lease},
-                    "error": str(exc),
+                    "error": str(exc)[:500],
                 }
             )
         except Exception:  # noqa: BLE001
