@@ -46,6 +46,8 @@ class _TapPictureBookReaderScreenState
   bool _loading = true;
   int _pageIndex = 0;
   int _karaokeIndex = -1;
+  /// Caption bar follows one sentence at a time — see [TapCaptionSegment].
+  int _segmentIndex = 0;
   TapPictureWord? _activeHotspotWord;
   /// Caption/canvas selection for the word action strip (跟读/收藏/问).
   String _actionWord = '';
@@ -181,6 +183,11 @@ class _TapPictureBookReaderScreenState
       if (next != _karaokeIndex) {
         _karaokeIndex = next;
         _activeHotspotWord = glow;
+        // 字幕栏跟着当前朗读位置走，只显示当前这一句
+        _segmentIndex = TapKaraokeClock.segmentIndexForToken(
+          TapKaraokeClock.captionSegments(page),
+          next,
+        );
       }
     });
   }
@@ -654,12 +661,16 @@ class _TapPictureBookReaderScreenState
     }
   }
 
-  void _onZoomInteraction(ScaleUpdateDetails _) {
-    final double scale = _zoomController.value.getMaxScaleOnAxis();
+  /// 放大后禁用横向翻页，否则拖动画布会被 PageView 抢走。
+  void _applyZoomScale(double scale) {
     final bool allowSwipe = scale <= 1.05;
     if (allowSwipe != _pageSwipeEnabled) {
       setState(() => _pageSwipeEnabled = allowSwipe);
     }
+  }
+
+  void _onZoomInteraction(ScaleUpdateDetails _) {
+    _applyZoomScale(_zoomController.value.getMaxScaleOnAxis());
   }
 
   ImmersiveTutorLaunchContext _companionLaunchForPage(TapPicturePage page) {
@@ -695,6 +706,126 @@ class _TapPictureBookReaderScreenState
     final TapPictureBookMedia? book = _book;
     if (book == null || book.pages.isEmpty) return null;
     return book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+  }
+
+  /// 当前页的字幕分段（一句一段，长句再切短）。
+  List<TapCaptionSegment> get _segments {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return const <TapCaptionSegment>[];
+    return TapKaraokeClock.captionSegments(page);
+  }
+
+  /// 上/下一句：只切字幕，播放中顺带把音频挪到这一句的开头。
+  Future<void> _seekSegment(int delta) async {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return;
+    final List<TapCaptionSegment> segments = _segments;
+    if (segments.isEmpty) return;
+    final int next = (_segmentIndex + delta).clamp(0, segments.length - 1);
+    if (next == _segmentIndex) return;
+    final TapCaptionSegment segment = segments[next];
+    setState(() => _segmentIndex = next);
+    if (_duration.inMilliseconds <= 0) return;
+    double seconds;
+    if (page.wordTimings.isNotEmpty &&
+        segment.startToken < page.wordTimings.length) {
+      seconds = page.wordTimings[segment.startToken].start;
+    } else {
+      final int total = TapKaraokeClock.captionTokens(page).length;
+      seconds = total <= 0
+          ? 0
+          : _duration.inMilliseconds / 1000.0 * segment.startToken / total;
+    }
+    await _player.seek(Duration(milliseconds: (seconds * 1000).round()));
+  }
+
+  /// 整页原文（默认收在字幕栏里，按需展开）。
+  Future<void> _openFullText() async {
+    final TapPicturePage? page = _currentPage;
+    if (page == null) return;
+    await _player.pause();
+    if (!mounted) return;
+    final List<String> tokens = TapKaraokeClock.captionTokens(page);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppDesignTokens.appWhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext sheetContext) {
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.45,
+          minChildSize: 0.25,
+          maxChildSize: 0.9,
+          builder:
+              (BuildContext context, ScrollController scrollController) {
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: AppDesignTokens.borderGray,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    '本页原文',
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      controller: scrollController,
+                      child: Wrap(
+                        spacing: 3,
+                        runSpacing: 6,
+                        children: <Widget>[
+                          for (int i = 0; i < tokens.length; i++)
+                            _KaraokeWordChip(
+                              text: tokens[i],
+                              highlighted: _karaokeIndex == i,
+                              selected: _actionTokenIndex == i,
+                              favorited: _isWordFavorited(tokens[i]),
+                              onTap: () {
+                                Navigator.of(sheetContext).pop();
+                                unawaited(_playCaptionWord(page, i));
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (page.zhText.trim().isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(
+                      page.zhText.trim(),
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 14,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   String get _pageEnText {
@@ -1172,6 +1303,7 @@ class _TapPictureBookReaderScreenState
               setState(() {
                 _pageIndex = i;
                 _karaokeIndex = -1;
+                _segmentIndex = 0;
                 _activeHotspotWord = null;
                 _actionWord = '';
                 _actionMeaning = '';
@@ -1212,6 +1344,7 @@ class _TapPictureBookReaderScreenState
                   hotspotMode: _hotspotOutlines || _pointRead,
                   zoomController: _zoomController,
                   onZoomInteraction: _onZoomInteraction,
+                  onZoomScale: _applyZoomScale,
                   onTapAt: (Offset local, Size size) =>
                       _onPageTap(page, local, size),
                 ),
@@ -1222,6 +1355,8 @@ class _TapPictureBookReaderScreenState
         _CaptionBar(
           page: current,
           karaokeIndex: _karaokeIndex,
+          segmentIndex: _segmentIndex,
+          segments: TapKaraokeClock.captionSegments(current),
           playing: _playing &&
               (_audioKind == _TapAudioKind.englishPage ||
                   _audioKind == _TapAudioKind.chinesePage),
@@ -1244,6 +1379,9 @@ class _TapPictureBookReaderScreenState
           onSelectMode: (TapPlaybackMode m) => unawaited(_setMode(m)),
           onSeek: (double v) => unawaited(_seekPlayback(v)),
           onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
+          onPrevSegment: () => unawaited(_seekSegment(-1)),
+          onNextSegment: () => unawaited(_seekSegment(1)),
+          onOpenFullText: () => unawaited(_openFullText()),
           onShadowPage: () => unawaited(_shadowPageOrWord()),
           onShadowWord: () => unawaited(
             _shadowPageOrWord(word: _actionWord),
@@ -1306,6 +1444,7 @@ class _PageCanvas extends StatefulWidget {
     required this.hotspotMode,
     required this.zoomController,
     required this.onZoomInteraction,
+    required this.onZoomScale,
     required this.onTapAt,
   });
 
@@ -1314,6 +1453,7 @@ class _PageCanvas extends StatefulWidget {
   final bool hotspotMode;
   final TransformationController zoomController;
   final GestureScaleUpdateCallback onZoomInteraction;
+  final ValueChanged<double> onZoomScale;
   final void Function(Offset local, Size frameSize) onTapAt;
 
   @override
@@ -1379,6 +1519,82 @@ class _PageCanvasState extends State<_PageCanvas> {
     stream.addListener(listener);
   }
 
+  /// 缩放按钮组：PDF 阅读器式的 − / 百分比 / ＋，不抢点词手势。
+  Widget _zoomPad() {
+    return ValueListenableBuilder<Matrix4>(
+      valueListenable: widget.zoomController,
+      builder: (BuildContext context, Matrix4 matrix, Widget? _) {
+        final double scale = matrix.getMaxScaleOnAxis();
+        final bool zoomed = scale > 1.05;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            _zoomButton(
+              icon: Icons.remove_rounded,
+              onTap: scale > 0.95 ? () => _zoomStep(1 / 1.4) : null,
+            ),
+            Container(
+              constraints: const BoxConstraints(minWidth: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
+                border: Border.all(color: AppDesignTokens.borderGray),
+              ),
+              child: Text(
+                '${(scale * 100).round()}%',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: zoomed
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.textSecondary,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            _zoomButton(
+              icon: Icons.add_rounded,
+              onTap: scale < 5.6 ? () => _zoomStep(1.4) : null,
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _zoomButton({required IconData icon, required VoidCallback? onTap}) {
+    final bool enabled = onTap != null;
+    return Material(
+      color: AppDesignTokens.appWhite.withValues(alpha: 0.92),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          width: 30,
+          height: 30,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Icon(
+            icon,
+            size: 16,
+            color: enabled
+                ? AppDesignTokens.textPrimary
+                : AppDesignTokens.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _zoomStep(double factor) {
+    final double current = widget.zoomController.value.getMaxScaleOnAxis();
+    final double target = (current * factor).clamp(0.9, 6.0);
+    if ((target - current).abs() < 0.005) return;
+    widget.zoomController.value = Matrix4.identity()..scale(target);
+    widget.onZoomScale(target);
+  }
+
   @override
   Widget build(BuildContext context) {
     final double aspect = _imageAspect ?? (3 / 4);
@@ -1403,11 +1619,16 @@ class _PageCanvasState extends State<_PageCanvas> {
                 borderRadius: BorderRadius.circular(12),
                 child: InteractiveViewer(
                   transformationController: widget.zoomController,
-                  minScale: 1.0,
-                  maxScale: 4.0,
+                  minScale: 0.9,
+                  maxScale: 6.0,
                   panEnabled: true,
                   scaleEnabled: true,
-                  onInteractionUpdate: widget.onZoomInteraction,
+                  onInteractionUpdate: (ScaleUpdateDetails details) {
+                    widget.onZoomInteraction(details);
+                    widget.onZoomScale(
+                      widget.zoomController.value.getMaxScaleOnAxis(),
+                    );
+                  },
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTapUp: (TapUpDetails details) {
@@ -1462,30 +1683,37 @@ class _PageCanvasState extends State<_PageCanvas> {
                             ),
                           ),
                         Positioned(
-                          right: 10,
-                          top: 10,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppDesignTokens.appWhite.withValues(
-                                alpha: 0.92,
+                          right: 8,
+                          top: 8,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: <Widget>[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppDesignTokens.appWhite.withValues(
+                                    alpha: 0.92,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: AppDesignTokens.borderGray,
+                                  ),
+                                ),
+                                child: Text(
+                                  widget.hotspotMode ? '点词·可缩放' : '点击播放·可缩放',
+                                  style: TextStyle(
+                                    color: AppDesignTokens.navAccent,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: AppDesignTokens.borderGray,
-                              ),
-                            ),
-                            child: Text(
-                              widget.hotspotMode ? '点词·可缩放' : '点击播放·可缩放',
-                              style: TextStyle(
-                                color: AppDesignTokens.navAccent,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                              const SizedBox(height: 6),
+                              _zoomPad(),
+                            ],
                           ),
                         ),
                       ],
@@ -1576,6 +1804,8 @@ class _CaptionBar extends StatelessWidget {
   const _CaptionBar({
     required this.page,
     required this.karaokeIndex,
+    required this.segmentIndex,
+    required this.segments,
     required this.playing,
     required this.mode,
     required this.position,
@@ -1589,6 +1819,9 @@ class _CaptionBar extends StatelessWidget {
     required this.onSelectMode,
     required this.onSeek,
     required this.onTapWord,
+    required this.onPrevSegment,
+    required this.onNextSegment,
+    required this.onOpenFullText,
     required this.onShadowPage,
     required this.onShadowWord,
     required this.onCollectWord,
@@ -1600,6 +1833,8 @@ class _CaptionBar extends StatelessWidget {
 
   final TapPicturePage page;
   final int karaokeIndex;
+  final int segmentIndex;
+  final List<TapCaptionSegment> segments;
   final bool playing;
   final TapPlaybackMode mode;
   final Duration position;
@@ -1613,6 +1848,9 @@ class _CaptionBar extends StatelessWidget {
   final ValueChanged<TapPlaybackMode> onSelectMode;
   final ValueChanged<double> onSeek;
   final ValueChanged<int> onTapWord;
+  final VoidCallback onPrevSegment;
+  final VoidCallback onNextSegment;
+  final VoidCallback onOpenFullText;
   final VoidCallback onShadowPage;
   final VoidCallback onShadowWord;
   final VoidCallback onCollectWord;
@@ -1641,7 +1879,7 @@ class _CaptionBar extends StatelessWidget {
           color: selected
               ? AppDesignTokens.navAccent
               : AppDesignTokens.textSecondary,
-          fontSize: 12,
+          fontSize: 11,
           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
         ),
         side: BorderSide(
@@ -1650,7 +1888,7 @@ class _CaptionBar extends StatelessWidget {
               : AppDesignTokens.borderGray,
         ),
         backgroundColor: AppDesignTokens.appWhite,
-        visualDensity: VisualDensity.compact,
+        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     );
@@ -1693,19 +1931,76 @@ class _CaptionBar extends StatelessWidget {
     );
   }
 
+  /// 播放器式小按钮：图标 + 可选文字，高度压到 32。
+  Widget _barButton({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback? onTap,
+    bool filled = false,
+  }) {
+    final bool enabled = onTap != null;
+    final Color tone = enabled ? color : AppDesignTokens.textSecondary;
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: Material(
+        color: filled ? tone.withValues(alpha: 0.12) : Colors.transparent,
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(999),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(icon, size: 17, color: tone),
+                if (label.isNotEmpty) ...<Widget>[
+                  const SizedBox(width: 3),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: tone,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
-    final String zh = page.zhText;
+    final TapCaptionSegment? segment = segments.isEmpty
+        ? null
+        : segments[segmentIndex.clamp(0, segments.length - 1)];
+    final int from = segment?.startToken ?? 0;
+    final int to = segment?.endToken ?? tokens.length;
+    final String zh = segment == null
+        ? page.zhText.trim()
+        : TapKaraokeClock.zhForSegment(
+            page.zhText,
+            segmentIndex,
+            segments.length,
+          );
     final bool hasAudio = TapBookPlayAll.pageHasSentenceAudio(page);
-    final bool playAll = mode == TapPlaybackMode.playAll;
     final bool hasAction = actionWord.trim().isNotEmpty;
     final double progress = duration.inMilliseconds <= 0
         ? 0
-        : (position.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
+        : (position.inMilliseconds / duration.inMilliseconds)
+            .clamp(0.0, 1.0);
+    final bool canPrev = segmentIndex > 0;
+    final bool canNext = segments.isNotEmpty && segmentIndex < segments.length - 1;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
       decoration: BoxDecoration(
         color: AppDesignTokens.appWhite,
         border: Border(top: BorderSide(color: AppDesignTokens.borderGray)),
@@ -1714,32 +2009,26 @@ class _CaptionBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: <Widget>[
-                _modeChip(TapPlaybackMode.page),
-                _modeChip(TapPlaybackMode.playAll),
-                _modeChip(TapPlaybackMode.pointRead),
-              ],
-            ),
-          ),
-          const SizedBox(height: 4),
+          // ① 进度条 —— 与视频播放一致：播放键在最左，时间在两端
           Row(
             children: <Widget>[
               IconButton(
                 tooltip: playing ? '暂停' : '播放本页',
-                onPressed: hasAudio || playAll ? onTogglePlay : null,
+                onPressed: hasAudio || playing ? onTogglePlay : null,
+                visualDensity: VisualDensity.compact,
                 icon: Icon(
-                  playing ? Icons.pause_circle_filled : Icons.play_circle_filled,
-                  color: hasAudio || playAll
+                  playing
+                      ? Icons.pause_circle_filled_rounded
+                      : Icons.play_circle_fill_rounded,
+                  color: hasAudio || playing
                       ? AppDesignTokens.navAccent
                       : AppDesignTokens.textSecondary,
-                  size: 34,
+                  size: 32,
                 ),
               ),
               Expanded(
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     SliderTheme(
                       data: SliderTheme.of(context).copyWith(
@@ -1760,129 +2049,170 @@ class _CaptionBar extends StatelessWidget {
                         inactiveColor: AppDesignTokens.borderGray,
                       ),
                     ),
-                    Row(
-                      children: <Widget>[
-                        Text(
-                          _fmt(position),
-                          style: TextStyle(
-                            color: AppDesignTokens.textSecondary,
-                            fontSize: 11,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Row(
+                        children: <Widget>[
+                          Text(
+                            _fmt(position),
+                            style: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                              fontSize: 10,
+                            ),
                           ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          _fmt(duration),
-                          style: TextStyle(
-                            color: AppDesignTokens.textSecondary,
-                            fontSize: 11,
+                          const Spacer(),
+                          Text(
+                            _fmt(duration),
+                            style: TextStyle(
+                              color: AppDesignTokens.textSecondary,
+                              fontSize: 10,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
               IconButton(
-                tooltip: '跟读本页',
-                onPressed: onShadowPage,
-                icon: Icon(
-                  Icons.mic_rounded,
-                  color: AppDesignTokens.brandGreen,
-                ),
-              ),
-              IconButton(
                 tooltip: '重置缩放',
                 onPressed: onResetZoom,
+                visualDensity: VisualDensity.compact,
                 icon: Icon(
                   Icons.zoom_out_map_rounded,
+                  size: 20,
                   color: AppDesignTokens.textSecondary,
                 ),
               ),
             ],
           ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: tokens.isNotEmpty
-                    ? Wrap(
-                        spacing: 2,
-                        runSpacing: 4,
-                        children: <Widget>[
-                          for (int i = 0; i < tokens.length; i++)
-                            _KaraokeWordChip(
-                              text: tokens[i],
-                              highlighted: karaokeIndex == i,
-                              selected: selectedTokenIndex == i ||
-                                  (hasAction &&
-                                      normalizeLexeme(tokens[i]) ==
-                                          normalizeLexeme(actionWord)),
-                              favorited: favoritedTokens.contains(i),
-                              onTap: () => onTapWord(i),
+          // ② 当前这一句 —— 只显示正在读的句子，不再把整页英文铺开
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(top: 2),
+            padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+            decoration: BoxDecoration(
+              color: AppDesignTokens.softGray,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 92),
+                  child: SingleChildScrollView(
+                    child: tokens.isNotEmpty
+                        ? Wrap(
+                            spacing: 2,
+                            runSpacing: 3,
+                            children: <Widget>[
+                              for (int i = from;
+                                  i < to && i < tokens.length;
+                                  i++)
+                                if (i >= 0)
+                                  _KaraokeWordChip(
+                                    text: tokens[i],
+                                    highlighted: karaokeIndex == i,
+                                    selected: selectedTokenIndex == i ||
+                                        (hasAction &&
+                                            normalizeLexeme(tokens[i]) ==
+                                                normalizeLexeme(actionWord)),
+                                    favorited: favoritedTokens.contains(i),
+                                    onTap: () => onTapWord(i),
+                                  ),
+                            ],
+                          )
+                        : Text(
+                            page.enText.isNotEmpty ? page.enText : '本页暂无英文',
+                            style: TextStyle(
+                              color: AppDesignTokens.textPrimary,
+                              fontSize: 15,
+                              height: 1.35,
                             ),
-                        ],
-                      )
-                    : Text(
-                        page.enText.isNotEmpty ? page.enText : '本页暂无英文',
-                        style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
-                          fontSize: 15,
-                          height: 1.35,
-                        ),
+                          ),
+                  ),
+                ),
+                if (zh.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    zh,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 12.5,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          // ③ 句导航 + 收藏 + 跟读 + 全文 + 模式
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: <Widget>[
+                _barButton(
+                  icon: Icons.chevron_left_rounded,
+                  label: '',
+                  color: AppDesignTokens.textPrimary,
+                  onTap: canPrev ? onPrevSegment : null,
+                ),
+                if (segments.length > 1)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: Text(
+                      '${segmentIndex + 1}/${segments.length}',
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
                       ),
-              ),
-              const SizedBox(width: 8),
-              TextButton.icon(
-                onPressed: page.enText.trim().isEmpty && tokens.isEmpty
-                    ? null
-                    : onCollectSentence,
-                icon: Icon(
-                  sentenceFavorited
+                    ),
+                  ),
+                _barButton(
+                  icon: Icons.chevron_right_rounded,
+                  label: '',
+                  color: AppDesignTokens.textPrimary,
+                  onTap: canNext ? onNextSegment : null,
+                ),
+                _barButton(
+                  icon: sentenceFavorited
                       ? Icons.star_rounded
                       : Icons.star_outline_rounded,
-                  size: 18,
+                  label: sentenceFavorited ? '已收藏' : '收藏本句',
                   color: sentenceFavorited
                       ? AppDesignTokens.orange
-                      : AppDesignTokens.textSecondary,
+                      : AppDesignTokens.textPrimary,
+                  onTap: page.enText.trim().isEmpty && tokens.isEmpty
+                      ? null
+                      : onCollectSentence,
+                  filled: sentenceFavorited,
                 ),
-                label: Text(
-                  sentenceFavorited ? '已收藏本句' : '收藏本句',
-                  style: TextStyle(
-                    color: sentenceFavorited
-                        ? AppDesignTokens.orange
-                        : AppDesignTokens.textPrimary,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                  ),
+                _barButton(
+                  icon: Icons.record_voice_over_rounded,
+                  label: '跟读',
+                  color: AppDesignTokens.brandGreen,
+                  onTap: onShadowPage,
                 ),
-                style: TextButton.styleFrom(
-                  backgroundColor: AppDesignTokens.softGray,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(999),
-                  ),
+                _barButton(
+                  icon: Icons.notes_rounded,
+                  label: '全文',
+                  color: AppDesignTokens.textSecondary,
+                  onTap: onOpenFullText,
                 ),
-              ),
-            ],
-          ),
-          if (zh.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(
-              zh,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 14,
-                height: 1.35,
-              ),
+                const SizedBox(width: 2),
+                _modeChip(TapPlaybackMode.page),
+                _modeChip(TapPlaybackMode.playAll),
+                _modeChip(TapPlaybackMode.pointRead),
+              ],
             ),
-          ],
+          ),
+          // ④ 选中词的动作条
           if (hasAction) ...<Widget>[
-            const SizedBox(height: 10),
+            const SizedBox(height: 6),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(10, 8, 6, 8),

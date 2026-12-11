@@ -152,6 +152,24 @@ class TapPictureBookMedia {
       );
 }
 
+/// One caption line in the player-style subtitle bar.
+///
+/// [startToken] is inclusive and [endToken] exclusive over
+/// [TapKaraokeClock.captionTokens].
+class TapCaptionSegment {
+  const TapCaptionSegment({
+    required this.startToken,
+    required this.endToken,
+    required this.text,
+  });
+
+  final int startToken;
+  final int endToken;
+  final String text;
+
+  int get tokenCount => endToken - startToken;
+}
+
 /// Karaoke helpers for caption highlight synced to English narration clock.
 class TapKaraokeClock {
   TapKaraokeClock._();
@@ -259,6 +277,93 @@ class TapKaraokeClock {
       if (ocr.contains(spoken) || spoken.contains(ocr)) return true;
     }
     return false;
+  }
+
+  static final RegExp _sentenceEnd = RegExp(r'[.!?。！？]["”’)]*$');
+  static final RegExp _softBreak = RegExp(r'[,;:，；：—–]["”’)]*$');
+  static const int _maxSegmentTokens = 16;
+
+  /// 字幕分段：先按句末标点切句，单句过长再按逗号切短。
+  ///
+  /// 绘本一页常是一整段英文，整段铺进字幕栏会把页面图挤得很小；
+  /// 这里切成「一句一行」的段，字幕栏只跟当前段。
+  static List<TapCaptionSegment> captionSegments(TapPicturePage page) {
+    final List<String> tokens = captionTokens(page);
+    if (tokens.isEmpty) return const <TapCaptionSegment>[];
+    final List<TapCaptionSegment> out = <TapCaptionSegment>[];
+    int start = 0;
+    for (int i = 0; i < tokens.length; i++) {
+      final bool last = i == tokens.length - 1;
+      if (!last && !_sentenceEnd.hasMatch(tokens[i])) continue;
+      for (final List<int> part in _splitLong(tokens, start, i + 1)) {
+        out.add(
+          TapCaptionSegment(
+            startToken: part[0],
+            endToken: part[1],
+            text: tokens.sublist(part[0], part[1]).join(' ').trim(),
+          ),
+        );
+      }
+      start = i + 1;
+    }
+    return List<TapCaptionSegment>.unmodifiable(out);
+  }
+
+  /// 超长句按逗号/分号切成不超过 [_maxSegmentTokens] 个词的小段。
+  static List<List<int>> _splitLong(List<String> tokens, int from, int to) {
+    if (to - from <= _maxSegmentTokens) {
+      return <List<int>>[<int>[from, to]];
+    }
+    final List<List<int>> out = <List<int>>[];
+    int start = from;
+    for (int i = from; i < to - 1; i++) {
+      final int count = i + 1 - start;
+      final bool hard = count >= _maxSegmentTokens;
+      final bool soft = count >= 7 && _softBreak.hasMatch(tokens[i]);
+      if (hard || soft) {
+        out.add(<int>[start, i + 1]);
+        start = i + 1;
+      }
+    }
+    if (start < to) out.add(<int>[start, to]);
+    return out;
+  }
+
+  /// 当前 token 落在第几段；token 未知时退回第一段。
+  static int segmentIndexForToken(
+    List<TapCaptionSegment> segments,
+    int tokenIndex,
+  ) {
+    if (segments.isEmpty || tokenIndex < 0) return 0;
+    for (int i = 0; i < segments.length; i++) {
+      if (tokenIndex >= segments[i].startToken &&
+          tokenIndex < segments[i].endToken) {
+        return i;
+      }
+    }
+    return tokenIndex >= segments.last.endToken ? segments.length - 1 : 0;
+  }
+
+  /// 中文按句对齐：中英句数相等就一对一，否则按比例取最近的中文句。
+  static String zhForSegment(String zh, int index, int count) {
+    final String text = zh.trim();
+    if (text.isEmpty || count <= 0) return '';
+    final List<String> parts = _zhSentences(text);
+    if (parts.isEmpty) return text;
+    if (parts.length == count) {
+      return parts[index.clamp(0, parts.length - 1)];
+    }
+    if (parts.length == 1) return parts.first;
+    final int i = (index * parts.length / count).floor();
+    return parts[i.clamp(0, parts.length - 1)];
+  }
+
+  static List<String> _zhSentences(String zh) {
+    return RegExp(r'[^。！？!?…]+[。！？!?…]*')
+        .allMatches(zh)
+        .map((RegExpMatch m) => m.group(0)!.trim())
+        .where((String s) => s.isNotEmpty)
+        .toList(growable: false);
   }
 
   /// When timings are missing, spread highlight by character weight across

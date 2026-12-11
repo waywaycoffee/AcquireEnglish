@@ -7,8 +7,12 @@ import 'package:media_kit/media_kit.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../player/domain/pronunciation_assessment.dart';
+import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../words/presentation/word_book_provider.dart';
 import '../data/k12_textbook_audio_cache.dart';
+import '../domain/caption_lines.dart';
 import '../domain/k12_pdf_audio_sync.dart';
 import '../domain/k12_textbook_media.dart';
 
@@ -46,6 +50,17 @@ class _K12TextbookStudyScreenState
   late final PdfViewerController _pdfController;
   StreamSubscription<bool>? _completedSub;
 
+  /// 打开后的 PDF 文档，用来按页抽取文字做字幕与跟读参考。
+  PdfDocument? _doc;
+  final Map<int, String> _pageTextCache = <int, String>{};
+  List<CaptionLine> _lines = const <CaptionLine>[];
+  int _activeLine = 0;
+  Duration _position = Duration.zero;
+  Duration _duration = Duration.zero;
+  double _rate = 1.0;
+  StreamSubscription<Duration>? _positionSub;
+  StreamSubscription<Duration>? _durationSub;
+
   @override
   void initState() {
     super.initState();
@@ -59,20 +74,478 @@ class _K12TextbookStudyScreenState
       if (!done || !mounted) return;
       unawaited(_onTrackCompleted());
     });
+    _positionSub = _player.stream.position.listen((Duration value) {
+      if (!mounted) return;
+      setState(() {
+        _position = value;
+        _activeLine = _lineForPosition();
+      });
+    });
+    _durationSub = _player.stream.duration.listen((Duration value) {
+      if (!mounted) return;
+      setState(() => _duration = value);
+    });
     unawaited(_load());
   }
 
   @override
   void dispose() {
     unawaited(_completedSub?.cancel() ?? Future<void>.value());
+    unawaited(_positionSub?.cancel() ?? Future<void>.value());
+    unawaited(_durationSub?.cancel() ?? Future<void>.value());
     unawaited(_player.dispose());
     super.dispose();
+  }
+
+  /// 整段音频没有句级时间戳，只能按句长比例估当前句。
+  int _lineForPosition() {
+    if (_lines.isEmpty) return 0;
+    final int total = _duration.inMilliseconds;
+    if (total <= 0) return _activeLine.clamp(0, _lines.length - 1);
+    return captionLineForRatio(_lines, _position.inMilliseconds / total);
+  }
+
+  /// 抽当前页文字并按句切分。已抽过的页直接命中缓存。
+  Future<void> _loadPageLines(int page) async {
+    final PdfDocument? doc = _doc;
+    if (doc == null || page < 1 || page > doc.pages.length) return;
+    String? text = _pageTextCache[page];
+    if (text == null) {
+      try {
+        final PdfPageRawText? raw = await doc.pages[page - 1].loadText();
+        text = raw?.fullText ?? '';
+      } catch (_) {
+        text = '';
+      }
+      _pageTextCache[page] = text;
+    }
+    if (!mounted || _pageNumber != page) return;
+    setState(() {
+      _lines = splitCaptionLines(text!);
+      _activeLine = _lineForPosition();
+    });
+  }
+
+  Future<void> _seekLine(int delta) async {
+    if (_lines.isEmpty) return;
+    final int next = (_activeLine + delta).clamp(0, _lines.length - 1);
+    if (next == _activeLine) return;
+    final Duration target = _seekTargetForLine(next);
+    setState(() => _activeLine = next);
+    await _player.seek(target);
+  }
+
+  Duration _seekTargetForLine(int index) {
+    final int total = _duration.inMilliseconds;
+    if (total <= 0 || _lines.isEmpty) return _position;
+    final int words = _lines.last.endWord;
+    if (words <= 0) return Duration.zero;
+    final int offset = _lines[index].startWord;
+    final int ms = (total * offset / words).round().clamp(0, total);
+    return Duration(milliseconds: ms);
+  }
+
+  String get _activeLineText => _lines.isEmpty
+      ? ''
+      : _lines[_activeLine.clamp(0, _lines.length - 1)].text;
+
+  bool _isLineFavorited(String english) {
+    if (english.trim().isEmpty) return false;
+    return ref
+        .read(wordBookProvider.notifier)
+        .containsFavoriteSentence(
+          english: english,
+          lineKey: 'k12:${widget.mediaBookId}:p$_pageNumber:l$_activeLine',
+          episodeId: 'k12:${widget.mediaBookId}',
+        );
+  }
+
+  Future<void> _collectLine() async {
+    final String english = _activeLineText.trim();
+    final K12TextbookMedia? book = _book;
+    if (english.isEmpty || book == null) return;
+    if (_isLineFavorited(english)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('本句已在词书')));
+      return;
+    }
+    final bool ok = ref
+        .read(wordBookProvider.notifier)
+        .addFavoriteWord(
+          rawWord: english,
+          episodeId: 'k12:${widget.mediaBookId}',
+          course:
+              '教材 · ${book.displayTitle.isNotEmpty ? book.displayTitle : widget.catalogTitle}',
+          episode: '第 $_pageNumber 页',
+          time: 'p$_pageNumber',
+          lineKey: 'k12:${widget.mediaBookId}:p$_pageNumber:l$_activeLine',
+          sentence: english,
+          chinese: '',
+          cardKind: VocabCardKind.pattern,
+        );
+    if (!ok) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('无法收藏本句')));
+      return;
+    }
+    ref.read(wordBookProvider.notifier).enrollForReview(english);
+    setState(() {});
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('已收藏本句并进入复习')));
+  }
+
+  Future<void> _shadowLine() async {
+    final String text = _activeLineText.trim();
+    if (text.isEmpty) return;
+    final bool wasPlaying = _playing;
+    if (wasPlaying) await _player.pause();
+    if (!mounted) return;
+    await showPronunciationAssessmentDialog(
+      context,
+      target: PronunciationAssessmentTarget.wordOnly(text),
+      readingPractice: true,
+      episodeId: 'k12:${widget.mediaBookId}',
+    );
+  }
+
+  Future<void> _cycleRate() async {
+    final List<double> steps = <double>[1.0, 1.25, 1.5, 0.75];
+    final int index = steps.indexOf(_rate);
+    final double next = steps[(index + 1) % steps.length];
+    await _player.setRate(next);
+    if (mounted) setState(() => _rate = next);
+  }
+
+  /// PDF 缩放三连：− / 百分比 / ＋，浮在页面右上角。
+  Widget _zoomPad() {
+    return ValueListenableBuilder<Matrix4>(
+      valueListenable: _pdfController,
+      builder: (BuildContext context, Matrix4 _, Widget? __) {
+        final int percent = (_pdfController.currentZoom * 100).round();
+        return Material(
+          color: AppDesignTokens.appWhite,
+          elevation: 2,
+          borderRadius: BorderRadius.circular(22),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _zoomButton(
+                  icon: Icons.remove_rounded,
+                  onTap: () => unawaited(_pdfController.zoomDown()),
+                ),
+                SizedBox(
+                  width: 46,
+                  child: Text(
+                    '$percent%',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ),
+                _zoomButton(
+                  icon: Icons.add_rounded,
+                  onTap: () => unawaited(_pdfController.zoomUp()),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _zoomButton({required IconData icon, required VoidCallback onTap}) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(7),
+        child: Icon(icon, size: 18, color: AppDesignTokens.textPrimary),
+      ),
+    );
+  }
+
+  String _fmt(Duration value) {
+    final int totalSeconds = value.inSeconds;
+    final String m = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+    final String s = (totalSeconds % 60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
+
+  /// 视频播放器式的底部条：当前句 + 进度 + 上一句/下一句 + 收藏 + 跟读 + 倍速。
+  Widget _playerBar(K12TextbookMedia book) {
+    final K12TextbookLesson? current = _playingSeq == null
+        ? null
+        : _lessonBySeq(_playingSeq!);
+    final int totalMs = _duration.inMilliseconds;
+    final int posMs = _position.inMilliseconds.clamp(
+      0,
+      totalMs > 0 ? totalMs : 0,
+    );
+    final String line = _activeLineText;
+    final bool favorited = _isLineFavorited(line);
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 6, 12, 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _lines.isEmpty ? null : _openLinesSheet,
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        line.isEmpty ? '本页暂无可读文本' : line,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.35,
+                          fontWeight: line.isEmpty
+                              ? FontWeight.w400
+                              : FontWeight.w600,
+                          color: line.isEmpty
+                              ? AppDesignTokens.textSecondary
+                              : AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                    ),
+                    if (_lines.isNotEmpty) ...<Widget>[
+                      const SizedBox(width: 8),
+                      Text(
+                        '${_activeLine + 1}/${_lines.length}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      Icon(
+                        Icons.unfold_more_rounded,
+                        size: 16,
+                        color: AppDesignTokens.textSecondary,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              Row(
+                children: <Widget>[
+                  Text(
+                    _fmt(_position),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                  Expanded(
+                    child: SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        trackHeight: 2,
+                        thumbShape: const RoundSliderThumbShape(
+                          enabledThumbRadius: 6,
+                        ),
+                        overlayShape: const RoundSliderOverlayShape(
+                          overlayRadius: 12,
+                        ),
+                      ),
+                      child: Slider(
+                        value: posMs.toDouble(),
+                        max: totalMs > 0 ? totalMs.toDouble() : 1,
+                        onChanged: totalMs > 0
+                            ? (double value) => unawaited(
+                                _player.seek(
+                                  Duration(milliseconds: value.round()),
+                                ),
+                              )
+                            : null,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    _fmt(_duration),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                children: <Widget>[
+                  _barIcon(
+                    icon: Icons.skip_previous_rounded,
+                    tooltip: '上一句',
+                    onTap: _lines.isEmpty
+                        ? null
+                        : () => unawaited(_seekLine(-1)),
+                  ),
+                  _barIcon(
+                    icon: _caching
+                        ? Icons.hourglass_top_rounded
+                        : _playing
+                        ? Icons.pause_circle_filled_rounded
+                        : Icons.play_circle_fill_rounded,
+                    tooltip: _playing ? '暂停' : '播放',
+                    size: 32,
+                    color: AppDesignTokens.brandGreen,
+                    onTap: current == null
+                        ? null
+                        : () => unawaited(_toggle(current)),
+                  ),
+                  _barIcon(
+                    icon: Icons.skip_next_rounded,
+                    tooltip: '下一句',
+                    onTap: _lines.isEmpty
+                        ? null
+                        : () => unawaited(_seekLine(1)),
+                  ),
+                  const Spacer(),
+                  _barIcon(
+                    icon: favorited
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_border_rounded,
+                    tooltip: '收藏本句',
+                    color: favorited
+                        ? AppDesignTokens.brandGreen
+                        : AppDesignTokens.textPrimary,
+                    onTap: line.isEmpty
+                        ? null
+                        : () => unawaited(_collectLine()),
+                  ),
+                  _barIcon(
+                    icon: Icons.record_voice_over_outlined,
+                    tooltip: '跟读本句',
+                    onTap: line.isEmpty ? null : () => unawaited(_shadowLine()),
+                  ),
+                  TextButton(
+                    onPressed: () => unawaited(_cycleRate()),
+                    child: Text(
+                      _rate == 1.0
+                          ? '1.0×'
+                          : '${_rate.toStringAsFixed(2).replaceAll(RegExp(r'0$'), '')}×',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ),
+                  _barIcon(
+                    icon: Icons.queue_music_rounded,
+                    tooltip: '课次列表',
+                    onTap: _showAudioSheet,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _barIcon({
+    required IconData icon,
+    required String tooltip,
+    VoidCallback? onTap,
+    double size = 22,
+    Color? color,
+  }) {
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onTap,
+      visualDensity: VisualDensity.compact,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+      icon: Icon(
+        icon,
+        size: size,
+        color: onTap == null
+            ? AppDesignTokens.textSecondary
+            : (color ?? AppDesignTokens.textPrimary),
+      ),
+    );
+  }
+
+  /// 全文抽屉：这一页所有句子，点一句就跳过去。
+  Future<void> _openLinesSheet() async {
+    final List<CaptionLine> lines = _lines;
+    if (lines.isEmpty) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppDesignTokens.appWhite,
+      showDragHandle: true,
+      builder: (BuildContext ctx) {
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.45,
+          maxChildSize: 0.85,
+          builder: (BuildContext context, ScrollController controller) {
+            return ListView.separated(
+              controller: controller,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+              itemCount: lines.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (BuildContext context, int index) {
+                final bool active = index == _activeLine;
+                return ListTile(
+                  dense: true,
+                  selected: active,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Text(
+                    '${index + 1}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: active
+                          ? AppDesignTokens.brandGreen
+                          : AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                  title: Text(
+                    lines[index].text,
+                    style: TextStyle(
+                      fontSize: 14,
+                      height: 1.4,
+                      color: active
+                          ? AppDesignTokens.brandGreen
+                          : AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    unawaited(_player.seek(_seekTargetForLine(index)));
+                    setState(() => _activeLine = index);
+                  },
+                );
+              },
+            );
+          },
+        );
+      },
+    );
   }
 
   void _onPageChanged(int? page) {
     if (page == null) return;
     final bool pageChanged = page != _pageNumber;
     _pageNumber = page;
+    unawaited(_loadPageLines(page));
     if (!pageChanged) {
       if (mounted) setState(() {});
       return;
@@ -188,6 +661,15 @@ class _K12TextbookStudyScreenState
         final PdfPageRawText? raw = await page.loadText();
         texts.add(raw?.fullText ?? '');
       }
+      for (int i = 0; i < texts.length; i++) {
+        _pageTextCache[i + 1] = texts[i];
+      }
+      if (mounted && _lines.isEmpty) {
+        setState(() {
+          _lines = splitCaptionLines(_pageTextCache[_pageNumber] ?? '');
+          _activeLine = _lineForPosition();
+        });
+      }
       final K12PdfAudioSyncMap sync = buildK12PdfAudioSyncMap(
         lessons: book.lessons,
         pageTexts: texts,
@@ -238,9 +720,9 @@ class _K12TextbookStudyScreenState
         }
       });
       if (!fromPageSync) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('音频下载失败，请重试：$error')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('音频下载失败，请重试：$error')));
       }
     }
   }
@@ -284,9 +766,9 @@ class _K12TextbookStudyScreenState
   Future<void> _showAudioSheet() async {
     final K12TextbookMedia? book = _book;
     if (book == null || book.lessons.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('这本教材还没有课次音频')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('这本教材还没有课次音频')));
       return;
     }
     await showModalBottomSheet<void>(
@@ -319,8 +801,9 @@ class _K12TextbookStudyScreenState
         : (widget.catalogTitle.isEmpty ? '英语教材' : widget.catalogTitle);
     final String pdfUrl = book?.pdfUrl.trim() ?? '';
     final Uri? pdfUri = pdfUrl.isEmpty ? null : Uri.tryParse(pdfUrl);
-    final K12TextbookLesson? current =
-        _playingSeq == null ? null : _lessonBySeq(_playingSeq!);
+    final K12TextbookLesson? current = _playingSeq == null
+        ? null
+        : _lessonBySeq(_playingSeq!);
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
@@ -339,9 +822,7 @@ class _K12TextbookStudyScreenState
                 }
               },
               icon: Icon(
-                _followPages
-                    ? Icons.sync_rounded
-                    : Icons.sync_disabled_rounded,
+                _followPages ? Icons.sync_rounded : Icons.sync_disabled_rounded,
                 color: _followPages
                     ? AppDesignTokens.brandGreen
                     : AppDesignTokens.textSecondary,
@@ -372,10 +853,7 @@ class _K12TextbookStudyScreenState
                       style: TextStyle(color: AppDesignTokens.textPrimary),
                     ),
                     const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: _load,
-                      child: const Text('重试'),
-                    ),
+                    FilledButton(onPressed: _load, child: const Text('重试')),
                   ],
                 ),
               ),
@@ -437,89 +915,94 @@ class _K12TextbookStudyScreenState
                     ),
                   ),
                 Expanded(
-                  child: PdfViewer.uri(
-                    pdfUri,
-                    controller: _pdfController,
-                    params: PdfViewerParams(
-                      backgroundColor: AppDesignTokens.softWhite,
-                      onPageChanged: _onPageChanged,
-                      onViewerReady: (PdfDocument document, PdfViewerController _) {
-                        // Align against the same document the viewer already
-                        // downloaded — do not open a second OSS PDF copy.
-                        Future<void>.microtask(() {
-                          if (!mounted) return;
-                          final int page = _pdfController.pageNumber ?? _pageNumber;
-                          _pageNumber = page;
-                          unawaited(_alignFromViewerDocument(document));
-                        });
-                      },
-                      loadingBannerBuilder:
-                          (
-                            BuildContext context,
-                            int bytesDownloaded,
-                            int? totalBytes,
-                          ) {
-                            final double? progress =
-                                totalBytes == null || totalBytes <= 0
-                                ? null
-                                : bytesDownloaded / totalBytes;
-                            return Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  SizedBox(
-                                    width: 160,
-                                    child: LinearProgressIndicator(
-                                      value: progress,
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned.fill(
+                        child: PdfViewer.uri(
+                          pdfUri,
+                          controller: _pdfController,
+                          params: PdfViewerParams(
+                            backgroundColor: AppDesignTokens.softWhite,
+                            onPageChanged: _onPageChanged,
+                            onViewerReady:
+                                (PdfDocument document, PdfViewerController _) {
+                                  // Align against the same document the viewer already
+                                  // downloaded — do not open a second OSS PDF copy.
+                                  _doc = document;
+                                  Future<void>.microtask(() {
+                                    if (!mounted) return;
+                                    final int page =
+                                        _pdfController.pageNumber ??
+                                        _pageNumber;
+                                    _pageNumber = page;
+                                    unawaited(_loadPageLines(page));
+                                    unawaited(
+                                      _alignFromViewerDocument(document),
+                                    );
+                                  });
+                                },
+                            loadingBannerBuilder:
+                                (
+                                  BuildContext context,
+                                  int bytesDownloaded,
+                                  int? totalBytes,
+                                ) {
+                                  final double? progress =
+                                      totalBytes == null || totalBytes <= 0
+                                      ? null
+                                      : bytesDownloaded / totalBytes;
+                                  return Center(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        SizedBox(
+                                          width: 160,
+                                          child: LinearProgressIndicator(
+                                            value: progress,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          '正在加载课本 PDF…',
+                                          style: TextStyle(
+                                            color:
+                                                AppDesignTokens.textSecondary,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  Text(
-                                    '正在加载课本 PDF…',
-                                    style: TextStyle(
-                                      color: AppDesignTokens.textSecondary,
+                                  );
+                                },
+                            errorBannerBuilder:
+                                (
+                                  BuildContext context,
+                                  Object error,
+                                  StackTrace? stackTrace,
+                                  PdfDocumentRef documentRef,
+                                ) {
+                                  return Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(24),
+                                      child: Text(
+                                        'PDF 打开失败：$error',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          color: AppDesignTokens.textPrimary,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                      errorBannerBuilder:
-                          (
-                            BuildContext context,
-                            Object error,
-                            StackTrace? stackTrace,
-                            PdfDocumentRef documentRef,
-                          ) {
-                            return Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(24),
-                                child: Text(
-                                  'PDF 打开失败：$error',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: AppDesignTokens.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                    ),
+                                  );
+                                },
+                          ),
+                        ),
+                      ),
+                      Positioned(top: 10, right: 10, child: _zoomPad()),
+                    ],
                   ),
                 ),
+                if (book != null && book.lessons.isNotEmpty) _playerBar(book),
               ],
             ),
-      floatingActionButton: book != null && book.lessons.isNotEmpty
-          ? FloatingActionButton.extended(
-              onPressed: _showAudioSheet,
-              backgroundColor: AppDesignTokens.brandGreen,
-              foregroundColor: AppDesignTokens.onAccent,
-              icon: Icon(
-                _playing ? Icons.pause_rounded : Icons.headphones_rounded,
-              ),
-              label: Text(_followPages ? '跟读中' : '听课'),
-            )
-          : null,
     );
   }
 }
@@ -570,7 +1053,10 @@ class _AudioLessonList extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '正在下载到手机…',
-            style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 12),
+            style: TextStyle(
+              color: AppDesignTokens.textSecondary,
+              fontSize: 12,
+            ),
           ),
         ],
         const SizedBox(height: 12),
