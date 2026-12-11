@@ -179,6 +179,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   List<String> _pages = const <String>[];
   List<int?> _chapterIndexByPage = const <int?>[];
   bool _loadingPageQuiz = false;
+  // 分片排版状态：长文逐页切分，期间让出事件循环，避免首帧卡死。
+  bool _paginating = false;
+  int _paginateGeneration = 0;
 
   // Serial-slice mode (long books): the reader only sees one day-sized slice.
   ReadingSeriesSlice? _slice;
@@ -765,6 +768,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       return;
     }
     _ensurePages(doc);
+    if (_pages.isEmpty) {
+      // 还在分片排版：直接按字符偏移定位，排完就跳过去。
+      unawaited(_paginate(doc, anchor: anchor.charOffset));
+      return;
+    }
     final String needle = anchor.title.length > 28
         ? anchor.title.substring(0, 28)
         : anchor.title;
@@ -814,29 +822,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
 
   void _ensurePages(ReadingDoc doc) {
     if (_pagedDocId == doc.id && _pages.isNotEmpty) return;
-    _pagedDocId = doc.id;
-    _splitPages(doc);
-    _chapterIndexByPage = chapterIndexByPage(_pages);
-    final int? sliceStart = _slice?.charStart;
-    final int? initialOffset = sliceStart == null
-        ? widget.initialOffset
-        : (widget.initialOffset == null
-              ? null
-              : widget.initialOffset! - sliceStart);
-    if (initialOffset != null && initialOffset >= 0 && _pages.isNotEmpty) {
-      int cursor = 0;
-      for (int index = 0; index < _pages.length; index++) {
-        final start = doc.plainText.indexOf(_pages[index], cursor);
-        if (start < 0) break;
-        cursor = start + _pages[index].length;
-        if (initialOffset < cursor) {
-          _pageIndex = index;
-          _scrollToArticleOffset(initialOffset - start);
-          return;
-        }
-      }
-    }
-    _restorePageFromProgress(doc);
+    if (_paginating && _pagedDocId == doc.id) return;
+    unawaited(_paginate(doc));
   }
 
   void _restorePageFromProgress(ReadingDoc doc) {
@@ -868,6 +855,13 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   int _pageIndexForCharOffset(ReadingDoc doc, int offset) {
     if (_pages.isEmpty) return 0;
     final int target = offset.clamp(0, doc.plainText.length);
+    // 页区间已按顺序切好，直接用它定位；逐页 indexOf 在长篇上是 O(n²) 扫描。
+    if (_pageRanges.length == _pages.length && _pageRanges.isNotEmpty) {
+      for (int index = 0; index < _pageRanges.length; index++) {
+        if (target < _pageRanges[index].end) return index;
+      }
+      return _pageRanges.length - 1;
+    }
     int cursor = 0;
     for (int index = 0; index < _pages.length; index++) {
       final int start = doc.plainText.indexOf(_pages[index], cursor);
@@ -907,33 +901,90 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   void _repaginate(ReadingDoc doc) {
     final int anchor = _pageBaseOffset;
     _pagedDocId = null;
-    setState(() => _splitPages(doc, anchor: anchor));
-    if (_scroll.hasClients) _scroll.jumpTo(0);
+    unawaited(_paginate(doc, anchor: anchor));
   }
 
   /// 按实际渲染高度切页：固定字数在换字号后会溢出或半屏空。
-  void _splitPages(ReadingDoc doc, {int? anchor}) {
+  ///
+  /// 分片执行：每切几页就让出一次事件循环。整本长篇一次性排版会长时间占满
+  /// UI 线程，进入阅读时表现为“卡死”，这里改成逐页产出 + 让出。
+  Future<void> _paginate(ReadingDoc doc, {int? anchor}) async {
+    final int gen = ++_paginateGeneration;
+    _pagedDocId = doc.id;
+    _paginating = true;
+    final String body = doc.plainText;
     final Size screen = MediaQuery.sizeOf(context);
     final double width = screen.width - 44;
     // 顶部标题、页导航和底部安全区约占 38%，剩下给正文。
     final double height = (screen.height * 0.62).clamp(240.0, 900.0);
-    final List<TextRange> ranges = BookPaginator.ranges(
-      text: doc.plainText,
-      style: TextStyle(
-        fontSize: _fontSize,
-        height: _lineHeight,
-        fontFamily: 'Georgia',
-      ),
-      maxWidth: width,
-      maxHeight: height,
+    final TextStyle style = TextStyle(
+      fontSize: _fontSize,
+      height: _lineHeight,
+      fontFamily: 'Georgia',
     );
-    _pageRanges = ranges;
-    _pages = <String>[
-      for (final TextRange r in ranges) doc.plainText.substring(r.start, r.end),
-    ];
-    if (anchor != null) {
-      _pageIndex = BookPaginator.pageIndexForOffset(ranges, anchor);
+
+    final List<TextRange> ranges = <TextRange>[];
+    final List<String> pages = <String>[];
+    int start = 0;
+    int sinceYield = 0;
+    while (start < body.length) {
+      final int end = BookPaginator.nextPageEnd(
+        body,
+        start,
+        style: style,
+        maxWidth: width,
+        maxHeight: height,
+      );
+      if (end <= start) break;
+      ranges.add(TextRange(start: start, end: end));
+      pages.add(body.substring(start, end));
+      start = end;
+      if (++sinceYield >= 6) {
+        sinceYield = 0;
+        await Future<void>.delayed(Duration.zero);
+        if (!mounted || gen != _paginateGeneration) return;
+      }
     }
+    if (!mounted || gen != _paginateGeneration) return;
+
+    setState(() {
+      _pageRanges = ranges.isEmpty
+          ? <TextRange>[TextRange(start: 0, end: body.length)]
+          : ranges;
+      _pages = pages.isEmpty ? <String>[body] : pages;
+      _chapterIndexByPage = chapterIndexByPage(_pages);
+      _paginating = false;
+      // 切页结果变了：旧的交互标注/生词页缓存作废，重新按当前页准备。
+      _interactiveReady = false;
+      _interactivePage = -1;
+      _glossPageIndex = -1;
+      if (anchor != null) {
+        _pageIndex = BookPaginator.pageIndexForOffset(_pageRanges, anchor);
+      }
+    });
+    if (!mounted || gen != _paginateGeneration) return;
+    if (anchor != null) {
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      _schedulePrepareInteractive(doc);
+      return;
+    }
+    final int? sliceStart = _slice?.charStart;
+    final int? initialOffset = sliceStart == null
+        ? widget.initialOffset
+        : (widget.initialOffset == null
+              ? null
+              : widget.initialOffset! - sliceStart);
+    if (initialOffset != null && initialOffset >= 0 && _pages.isNotEmpty) {
+      setState(() => _pageIndex = _pageIndexForCharOffset(doc, initialOffset));
+      final int pageStart = _pageIndex < _pageRanges.length
+          ? _pageRanges[_pageIndex].start
+          : 0;
+      _scrollToArticleOffset(initialOffset - pageStart);
+      _schedulePrepareInteractive(doc);
+      return;
+    }
+    setState(() => _restorePageFromProgress(doc));
+    _schedulePrepareInteractive(doc);
   }
 
   int get _pageBaseOffset {
@@ -1327,7 +1378,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           unawaited(
             api
                 .readingSpeech(page, voiceId)
-                .timeout(const Duration(seconds: 90), onTimeout: () => ''),
+                .timeout(const Duration(seconds: 90), onTimeout: () => '')
+                .catchError((Object _) => ''),
           );
         }
       }
@@ -1479,7 +1531,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         unawaited(
           api
               .readingSpeech(nextText, voiceId)
-              .timeout(const Duration(seconds: 90), onTimeout: () => ''),
+              .timeout(const Duration(seconds: 90), onTimeout: () => '')
+              .catchError((Object _) => ''),
         );
       }
     }
@@ -2943,6 +2996,32 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 28),
+                                if (_pages.isEmpty && doc.plainText.trim().isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 12),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: <Widget>[
+                                        SizedBox(
+                                          width: 14,
+                                          height: 14,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: fg.withValues(alpha: 0.5),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          '正在排版…',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: fg.withValues(alpha: 0.6),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 if (_mode.showChunkLegend || showChinese)
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 10),
