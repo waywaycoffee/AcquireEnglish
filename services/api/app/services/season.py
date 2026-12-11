@@ -15,13 +15,15 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import (
-    CommunityFollow,
-    CommunityStudyGroupMember,
-    SeasonPointsEvent,
-    SeasonStanding,
-    User,
-)
+from app.models import SeasonPointsEvent, SeasonStanding, User
+
+# 好友 / 小组榜依赖社区模型；只跑基础服务的老环境可能还没有这些表，
+# 缺了就退化成空榜，不让整个赛季接口起不来。
+try:  # pragma: no cover - 依赖部署环境
+    from app.models import CommunityFollow, CommunityStudyGroupMember
+except ImportError:  # pragma: no cover
+    CommunityFollow = None  # type: ignore[assignment]
+    CommunityStudyGroupMember = None  # type: ignore[assignment]
 
 TZ_CN = ZoneInfo("Asia/Shanghai")
 
@@ -387,8 +389,12 @@ async def my_status(db: AsyncSession, user_id: int) -> dict:
 
 def _scope_user_ids(db: AsyncSession, user_id: int, scope: str, group_id: int | None):
     if scope == "friends":
+        if CommunityFollow is None:
+            return select(User.id).where(User.id == -1)
         return select(CommunityFollow.target_id).where(CommunityFollow.user_id == user_id)
     if scope == "group":
+        if CommunityStudyGroupMember is None:
+            return select(User.id).where(User.id == -1)
         return select(CommunityStudyGroupMember.user_id).where(
             CommunityStudyGroupMember.group_id == group_id
         )
@@ -413,11 +419,14 @@ async def leaderboard(
 
     scope_ids: set[int] | None = None
     if scope == "friends":
-        mine = {user_id}
-        mine |= set((await db.execute(_scope_user_ids(db, user_id, "friends", None).union(
-            select(CommunityFollow.user_id).where(CommunityFollow.target_id == user_id)
-        ))).scalars())
-        scope_ids = mine
+        if CommunityFollow is None:
+            scope_ids = {user_id}
+        else:
+            mine = {user_id}
+            mine |= set((await db.execute(_scope_user_ids(db, user_id, "friends", None).union(
+                select(CommunityFollow.user_id).where(CommunityFollow.target_id == user_id)
+            ))).scalars())
+            scope_ids = mine
     elif scope == "group":
         if not group_id:
             scope_ids = set()

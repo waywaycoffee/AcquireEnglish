@@ -1,15 +1,22 @@
 """Boss 中译英判题：语义 + 形式两维，说中文单独标记。
 
-与伴读判题共用同一套三级兜底通道（DeepTutor / 本地模型 / DeepSeek），
-但换了系统提示：这里只判「中文题面 → 英文作答」这一件事，不纠阅读理解。
+自带三级兜底（DeepTutor / 本地模型 / DeepSeek），不依赖阅读伴读模块，
+可以单独部署到只跑基础服务的老环境。
 """
 
 from __future__ import annotations
 
+import json
+import logging
+import os
 import re
 from typing import Any
 
-from app.services import reading_companion as rc
+import httpx
+
+from app.services import deeptutor, tutor_local_model
+
+log = logging.getLogger(__name__)
 
 BOSS_JUDGE_SYSTEM = (
     "你是爱快英语的口语判题助手。孩子看到一句中文，要用英文说出来（塔防 Boss 战）。\n"
@@ -25,13 +32,33 @@ BOSS_JUDGE_SYSTEM = (
 )
 
 _CHINESE = re.compile(r"[\u4e00-\u9fff]")
-
 _MEANING = {"correct", "partial", "wrong"}
 _FORM = {"ok", "minor_error", "minor", "heavy_error", "heavy", "wrong"}
 
 
 def has_chinese(text: str) -> bool:
     return bool(_CHINESE.search(text or ""))
+
+
+def _parse_json_object(text: str | None) -> dict[str, Any] | None:
+    if not text:
+        return None
+    cleaned = re.sub(r"^```(?:json)?\s*", "", text.strip())
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        parsed = json.loads(cleaned)
+        return parsed if isinstance(parsed, dict) else None
+    except (ValueError, TypeError):
+        pass
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start >= 0 and end > start:
+        try:
+            parsed = json.loads(cleaned[start : end + 1])
+            return parsed if isinstance(parsed, dict) else None
+        except (ValueError, TypeError):
+            return None
+    return None
 
 
 def build_user_prompt(
@@ -51,6 +78,89 @@ def build_user_prompt(
     )
 
 
+async def _via_deeptutor(
+    system_prompt: str, user_prompt: str
+) -> dict[str, Any] | None:
+    if not deeptutor.is_configured():
+        return None
+    try:
+        result = await deeptutor.ask(
+            deeptutor.endpoint(),
+            [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            capability="chat",
+        )
+        return _parse_json_object(result.text)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("boss judge deeptutor unavailable: %s", type(exc).__name__)
+        return None
+
+
+async def _via_local(system_prompt: str, user_prompt: str) -> dict[str, Any] | None:
+    if not os.environ.get("TUTOR_OLLAMA_BASE_URL"):
+        return None
+    schema = {
+        "type": "object",
+        "properties": {
+            "meaning_status": {"type": "string"},
+            "form_status": {"type": "string"},
+            "error_tags": {"type": "array", "items": {"type": "string"}},
+            "model_sentence": {"type": "string"},
+            "praise": {"type": "string"},
+        },
+        "required": ["meaning_status", "form_status"],
+    }
+    try:
+        content = await tutor_local_model.generate_json(
+            system_prompt, user_prompt, schema=schema
+        )
+        return _parse_json_object(content)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("boss judge local model failed: %s", type(exc).__name__)
+        return None
+
+
+async def _via_deepseek(system_prompt: str, user_prompt: str) -> dict[str, Any] | None:
+    from app.services.llm_env import resolve_deepseek
+
+    llm = resolve_deepseek()
+    if not llm.get("key"):
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=40.0, trust_env=False) as client:
+            resp = await client.post(
+                f"{llm['base']}/chat/completions",
+                headers={"Authorization": f"Bearer {llm['key']}"},
+                json={
+                    "model": llm["model"],
+                    "temperature": 0.3,
+                    "max_tokens": 600,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                },
+            )
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+        return _parse_json_object(content)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("boss judge deepseek failed: %s", type(exc).__name__)
+        return None
+
+
+async def judge_payload(system_prompt: str, user_prompt: str) -> dict[str, Any] | None:
+    """三级兜底；抽成独立函数便于测试替换。"""
+    for channel in (_via_deeptutor, _via_local, _via_deepseek):
+        payload = await channel(system_prompt, user_prompt)
+        if payload and payload.get("meaning_status"):
+            return payload
+    return None
+
+
 def normalize_grade(
     payload: dict[str, Any] | None,
     *,
@@ -65,7 +175,7 @@ def normalize_grade(
     if meaning not in _MEANING:
         meaning = "partial" if spoken_text.strip() else "wrong"
     if form not in _FORM:
-        form = "heavy_error" if spoken_text.strip() else "heavy_error"
+        form = "heavy_error"
     if form in {"minor", "minor_error"}:
         form = "minor_error"
     elif form in {"heavy", "heavy_error", "wrong"}:
@@ -163,7 +273,7 @@ async def grade_answer(
 ) -> dict[str, Any]:
     payload: dict[str, Any] | None = None
     try:
-        payload = await rc.judge_with_system(
+        payload = await judge_payload(
             BOSS_JUDGE_SYSTEM,
             build_user_prompt(
                 prompt_zh=prompt_zh,

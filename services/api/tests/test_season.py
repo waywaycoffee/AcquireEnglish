@@ -6,7 +6,8 @@ os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test_season.db"
 os.environ["AUTH_SMS_MOCK"] = "true"
 os.environ["AUTH_WECHAT_MOCK"] = "true"
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import pytest
 import pytest_asyncio
@@ -16,6 +17,9 @@ import app.models  # noqa: F401
 from app.database import Base, engine
 from app.main import app as fastapi_app
 from app.services import season as svc
+
+# 上报接口只接受“今天或昨天”，测试用当天日期出题，避免日期一变就红。
+TODAY = datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
 
 
 @pytest_asyncio.fixture(autouse=True)
@@ -62,9 +66,9 @@ async def test_report_idempotent_and_caps():
 
         body = {
             "events": [
-                {"kind": "review_card", "ref_id": "w-001", "event_time": "2026-12-08T09:00:00+08:00"},
-                {"kind": "review_card", "ref_id": "w-001", "event_time": "2026-12-08T09:00:05+08:00"},
-                {"kind": "phrase_new", "ref_id": "p-001", "event_time": "2026-12-08T09:10:00+08:00"},
+                {"kind": "review_card", "ref_id": "w-001", "event_time": f"{TODAY}T09:00:00+08:00"},
+                {"kind": "review_card", "ref_id": "w-001", "event_time": f"{TODAY}T09:00:05+08:00"},
+                {"kind": "phrase_new", "ref_id": "p-001", "event_time": f"{TODAY}T09:10:00+08:00"},
             ]
         }
         first = await client.post("/api/season/report", headers=headers, json=body)
@@ -92,7 +96,7 @@ async def test_review_card_daily_cap_60():
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         headers = await _login(client, "13900003002")
         events = [
-            {"kind": "review_card", "ref_id": f"w-{i:03d}", "event_time": "2026-12-08T10:00:00+08:00"}
+            {"kind": "review_card", "ref_id": f"w-{i:03d}", "event_time": f"{TODAY}T10:00:00+08:00"}
             for i in range(80)
         ]
         res = await client.post("/api/season/report", headers=headers, json={"events": events})
@@ -108,7 +112,7 @@ async def test_game_cap_and_season_ceiling():
         headers = await _login(client, "13900003003")
         # 单日游戏池上限 30：4 次首通（8/次）只计 24，再加三星通关也只到 30
         events = [
-            {"kind": "td_clear", "ref_id": f"stage-{i}", "event_time": "2026-12-08T20:00:00+08:00"}
+            {"kind": "td_clear", "ref_id": f"stage-{i}", "event_time": f"{TODAY}T20:00:00+08:00"}
             for i in range(6)
         ]
         res = await client.post("/api/season/report", headers=headers, json={"events": events})
@@ -125,7 +129,7 @@ async def test_grammar_stars_points_and_daily_events():
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         headers = await _login(client, "13900003004")
         events = [
-            {"kind": "grammar_level", "ref_id": f"L1-{i}", "stars": 3, "event_time": "2026-12-08T21:00:00+08:00"}
+            {"kind": "grammar_level", "ref_id": f"L1-{i}", "stars": 3, "event_time": f"{TODAY}T21:00:00+08:00"}
             for i in range(4)
         ]
         res = await client.post("/api/season/report", headers=headers, json={"events": events})
@@ -155,7 +159,7 @@ async def test_leaderboard_ordering_and_nearby():
         for i, n in enumerate([2, 5, 9]):
             headers = await _login(client, f"1390000410{i}")
             events = [
-                {"kind": "phrase_new", "ref_id": f"p-{i}-{k}", "event_time": "2026-12-08T09:00:00+08:00"}
+                {"kind": "phrase_new", "ref_id": f"p-{i}-{k}", "event_time": f"{TODAY}T09:00:00+08:00"}
                 for k in range(n)
             ]
             await client.post("/api/season/report", headers=headers, json={"events": events})
@@ -179,7 +183,7 @@ async def test_suspect_flag_for_abnormal_day():
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         headers = await _login(client, "13900003007")
         events = [
-            {"kind": "review_card", "ref_id": f"s-{i}", "event_time": "2026-12-08T11:00:00+08:00"}
+            {"kind": "review_card", "ref_id": f"s-{i}", "event_time": f"{TODAY}T11:00:00+08:00"}
             for i in range(320)
         ]
         # 单次最多 200 条，分两批上报；两批时间戳都在同一分钟，属于伪造特征

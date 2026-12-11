@@ -71,7 +71,7 @@ async def test_grade_falls_back_when_channels_down(monkeypatch):
     async def _boom(_system, _user):
         return None
 
-    monkeypatch.setattr(svc.rc, "judge_with_system", _boom)
+    monkeypatch.setattr(svc, "judge_payload", _boom)
     out = await svc.grade_answer(
         prompt_zh="用 benefit 说：每天读书对你很有好处。",
         model_sentence="Reading every day benefits you a lot.",
@@ -88,7 +88,7 @@ async def test_grade_chinese_fallback_is_penalizable(monkeypatch):
     async def _boom(_system, _user):
         return None
 
-    monkeypatch.setattr(svc.rc, "judge_with_system", _boom)
+    monkeypatch.setattr(svc, "judge_payload", _boom)
     out = await svc.grade_answer(
         prompt_zh="用 benefit 说：每天读书对你很有好处。",
         model_sentence="Reading every day benefits you a lot.",
@@ -106,7 +106,7 @@ async def test_grade_uses_llm_payload(monkeypatch):
         return {"meaning_status": "correct", "form_status": "minor_error",
                 "error_tags": ["article"], "model_sentence": MODEL, "praise": "好"}
 
-    monkeypatch.setattr(svc.rc, "judge_with_system", _ok)
+    monkeypatch.setattr(svc, "judge_payload", _ok)
     out = await svc.grade_answer(
         prompt_zh="每天读书对我很有好处。",
         model_sentence=MODEL,
@@ -134,7 +134,7 @@ async def test_judge_endpoint_requires_auth_and_grades(monkeypatch):
         return {"meaning_status": "correct", "form_status": "ok",
                 "model_sentence": MODEL, "error_tags": []}
 
-    monkeypatch.setattr(svc.rc, "judge_with_system", _ok)
+    monkeypatch.setattr(svc, "judge_payload", _ok)
 
     transport = ASGITransport(app=fastapi_app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
