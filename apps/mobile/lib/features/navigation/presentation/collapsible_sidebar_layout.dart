@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../shared/presentation/perf/perf_layout_probe.dart';
 import 'sidebar_collapsed_provider.dart';
 
 /// Row layout: [sidebar] + [content] where the sidebar can be hidden/shown.
@@ -46,6 +48,13 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    void toggle() {
+      final bool willExpand = ref.read(sidebarCollapsedProvider);
+      // 计量器未启用时 beginTx 是空操作。
+      FrameJankMeter.beginTx(willExpand ? 'sidebar.expand' : 'sidebar.collapse');
+      ref.read(sidebarCollapsedProvider.notifier).toggle();
+    }
+
     final bool collapsed =
         !forceExpanded && ref.watch(sidebarCollapsedProvider);
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
@@ -63,7 +72,9 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
             Positioned.fill(
               child: Padding(
                 padding: EdgeInsets.only(left: seamX),
-                child: content,
+                child: FrameJankMeter.enabled
+                    ? PerfLayoutProbe(name: 'shell.content', child: content)
+                    : content,
               ),
             ),
             Positioned(
@@ -82,11 +93,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
                       offset: Offset(-extent * (1 - factor), 0),
                       child: RepaintBoundary(
                         child: GestureDetector(
-                          onLongPress: forceExpanded
-                              ? null
-                              : () => ref
-                                  .read(sidebarCollapsedProvider.notifier)
-                                  .toggle(),
+                          onLongPress: forceExpanded ? null : toggle,
                           child: sidebar,
                         ),
                       ),
@@ -105,9 +112,7 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
                   alignment: Alignment.centerLeft,
                   child: _SidebarEdgeHandle(
                     collapsed: collapsed,
-                    onTap: () => ref
-                        .read(sidebarCollapsedProvider.notifier)
-                        .toggle(),
+                    onTap: toggle,
                   ),
                 ),
               ),

@@ -85,6 +85,11 @@ class FrameJankMeter {
   /// 帧时间戳（vsync）与本地墙钟的固定差值，用于把"点击时刻"换算到帧时钟。
   /// vsync 时间戳并不是 epoch 基准，所以每次收到一批帧都重新标定一次。
   static int _vsyncWallOffsetUs = 0;
+  // 帧间隔（相邻 post-frame 的时间差）：不依赖 vsync 时钟基准，用来直接反映
+  // "这一下卡不卡"——间隔超过一帧（16.7ms）就说明那一帧被拖长了。
+  static final List<int> _txIntervals = <int>[];
+  static int _txLastTsUs = 0;
+  static DateTime? _txDeadline;
 
   /// 开始统计一次交互，[window] 内（默认 600ms）到达的帧都算进来。
   static void beginTx(String name,
@@ -100,6 +105,10 @@ class FrameJankMeter {
     _txWorstBuild = 0;
     _txWorstRaster = 0;
     _txStartUs = DateTime.now().microsecondsSinceEpoch - _vsyncWallOffsetUs;
+    _txIntervals.clear();
+    _txLastTsUs = 0;
+    _txDeadline = DateTime.now().add(window);
+    SchedulerBinding.instance.addPostFrameCallback(_txTick);
     _txWindowUs = window.inMicroseconds;
     // FrameTiming 是批量上报的（Flutter 最多约 1 秒一批），所以要等一批到达后
     // 再按 vsync 时间戳归集，不能按"到达时刻"算。
@@ -128,6 +137,24 @@ class FrameJankMeter {
     if (rasterUs > _txWorstRaster) _txWorstRaster = rasterUs;
   }
 
+  /// 逐帧记录时间戳差；过了窗口就落盘，不再续约，避免常驻回调。
+  static void _txTick(Duration _) {
+    if (_txName == null) return;
+    final int tsUs =
+        SchedulerBinding.instance.currentFrameTimeStamp.inMicroseconds;
+    if (_txLastTsUs != 0) {
+      final int delta = tsUs - _txLastTsUs;
+      if (delta > 0 && delta < 400000) _txIntervals.add(delta);
+    }
+    _txLastTsUs = tsUs;
+    final DateTime? deadline = _txDeadline;
+    if (deadline != null && DateTime.now().isAfter(deadline)) {
+      _flushTx();
+      return;
+    }
+    SchedulerBinding.instance.addPostFrameCallback(_txTick);
+  }
+
   static String _ms(int us) => (us / 1000).toStringAsFixed(1);
 
   static void _flushTx() {
@@ -139,7 +166,15 @@ class FrameJankMeter {
     final int p95b = _txBuild.isEmpty ? 0 : _pct(_txBuild, 0.95);
     final int p50r = _txRaster.isEmpty ? 0 : _pct(_txRaster, 0.50);
     final int p95r = _txRaster.isEmpty ? 0 : _pct(_txRaster, 0.95);
-    _emit('[perf] tx $name frames=$_txFrames layouts=$_txLayouts '
+    final int p50i = _txIntervals.isEmpty ? 0 : _pct(_txIntervals, 0.50);
+    final int p95i = _txIntervals.isEmpty ? 0 : _pct(_txIntervals, 0.95);
+    final int maxI =
+        _txIntervals.isEmpty ? 0 : _txIntervals.reduce((int a, int b) => a > b ? a : b);
+    final int slow = _txIntervals.where((int v) => v > 16700).length;
+    final int verySlow = _txIntervals.where((int v) => v > 33400).length;
+    _emit('[perf] tx $name frames=$_txFrames intervals=${_txIntervals.length} '
+        'iv p50=${_ms(p50i)} p95=${_ms(p95i)} max=${_ms(maxI)} '
+        'slow=$slow verySlow=$verySlow layouts=$_txLayouts '
         'janky=$_txJanky '
         'build p50=${_ms(p50b)} p95=${_ms(p95b)} max=${_ms(_txWorstBuild)} '
         'raster p50=${_ms(p50r)} p95=${_ms(p95r)} max=${_ms(_txWorstRaster)} '
@@ -152,6 +187,9 @@ class FrameJankMeter {
     _txRaster.clear();
     _txWorstBuild = 0;
     _txWorstRaster = 0;
+    _txIntervals.clear();
+    _txLastTsUs = 0;
+    _txDeadline = null;
   }
 
   static void _onTimings(List<FrameTiming> timings) {
@@ -187,7 +225,9 @@ class FrameJankMeter {
     final int wallUs = DateTime.now().microsecondsSinceEpoch;
     if (_lastVsyncUs != null && _lastVsyncUs! > 0) {
       final int offset = wallUs - _lastVsyncUs!;
-      if (offset >= 0 && offset < 5000000) _vsyncWallOffsetUs = offset;
+      // Android 上 vsync 时间戳是开机后的单调时钟（不是 epoch），差值可达
+      // 10^15 微秒量级，所以这里不做上限假设，只要不是负数就采用。
+      if (offset >= 0) _vsyncWallOffsetUs = offset;
     }
   }
 
