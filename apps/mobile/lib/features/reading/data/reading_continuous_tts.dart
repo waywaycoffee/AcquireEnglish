@@ -143,6 +143,28 @@ List<ReadingSpeakUnit> splitReadingSpeakChunks(
   return chunks;
 }
 
+/// Match ECS `_doc_segment`: lowercase, non-alnum to `-`, trim hyphens, cap 80.
+String readingSharedPackSegment(String raw, {String fallback = 'doc'}) {
+  var cleaned = raw
+      .trim()
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9_\-]+'), '-');
+  cleaned = cleaned.replaceAll(RegExp(r'^-+|-+$'), '');
+  if (cleaned.length > 80) cleaned = cleaned.substring(0, 80);
+  return cleaned.isEmpty ? fallback : cleaned;
+}
+
+/// Public OSS pack, no login: `/media/reading/packs/{doc}/{voice}/page-{n}.json`.
+String readingSharedPackRelativePath({
+  required String docId,
+  required String voice,
+  required int pageIndex,
+}) {
+  final String doc = readingSharedPackSegment(docId);
+  final String voiceSeg = readingSharedPackSegment(voice, fallback: 'default');
+  return 'media/reading/packs/$doc/$voiceSeg/page-$pageIndex.json';
+}
+
 /// Map pack sentence rows → absolute audio URLs keyed by normalized text.
 Map<String, String> readingPackUrlByText(
   Map<String, dynamic>? pack, {

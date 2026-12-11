@@ -1325,6 +1325,30 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final AcquireApiClient api = ref.read(acquireApiClientProvider);
     final String voiceId = _ttsGender.aliyunVoiceId;
     try {
+      // Finished books already have public packs. Read those before any
+      // authenticated enqueue, so a stale login cannot hide existing audio.
+      // Oz (and the other long novels) were packed as longanfengyue.
+      final List<String> publishedVoices = <String>[
+        voiceId,
+        if (voiceId != 'longanfengyue') 'longanfengyue',
+      ];
+      for (final String publishedVoice in publishedVoices) {
+        final Map<String, dynamic>? published = await api
+            .fetchPublishedReadingSpeechPack(
+              relativePath: readingSharedPackRelativePath(
+                docId: doc.id,
+                voice: publishedVoice,
+                pageIndex: pageIndex,
+              ),
+              voice: voiceId,
+            );
+        if (published == null) continue;
+        final Map<String, String> publishedUrls = readingPackUrlByText(
+          published,
+          absoluteUrl: api.absoluteReadingMediaUrl,
+        );
+        if (readingPackHasPlayableAudio(publishedUrls)) return published;
+      }
       final Map<String, dynamic>? enqueued = await api
           .enqueueReadingSpeechPregen(
             docId: doc.id,
@@ -1414,26 +1438,6 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       return;
     }
     if (!await _allowReadingAudio()) return;
-    // Long novels still enqueue full-book packs on 5060 Ti, but never block
-    // continuous read — fall back to on-demand ECS page/chunk TTS.
-    if (readingDocNeedsCloudPrep(doc)) {
-      final ReadingBookPrepStatus? prep = ref
-          .read(readingBookPrepProvider(doc.id))
-          .asData
-          ?.value;
-      if (mounted && (prep == null || !prep.ready)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              prep == null
-                  ? '全书 AI 配音仍在后台准备，先连续朗读本节'
-                  : '全书配音中：${prep.progressLabel} · 先连续朗读本节',
-            ),
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      }
-    }
     final int generation = ++_continuousGeneration;
     // Never tokenize / synth the whole novel — page-scoped only (crash fix).
     _ensurePages(doc);
@@ -1471,7 +1475,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       pack,
     );
     final bool usePack =
-        packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
+        packUnits.isNotEmpty && readingPackHasPlayableAudio(packUrls);
 
     // Pack ready → play pack sentence URLs (no CosyVoice RTT).
     // Else one page-level synth (pages ≤1800; API allows 2000) or chunks.

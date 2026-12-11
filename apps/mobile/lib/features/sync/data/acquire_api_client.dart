@@ -4002,6 +4002,38 @@ class AcquireApiClient {
     }
   }
 
+  /// Public page pack on `/media/reading/...` (no auth). 404/502 → null.
+  Future<Map<String, dynamic>?> fetchPublishedReadingSpeechPack({
+    required String relativePath,
+    required String voice,
+  }) async {
+    final String path = relativePath.trim();
+    if (path.isEmpty) return null;
+    final String url = absoluteReadingMediaUrl(path);
+    try {
+      final Response<dynamic> response = await _dio.get(
+        url,
+        options: Options(
+          validateStatus: (int? status) =>
+              status != null &&
+              (status == 200 || status == 404 || status == 502),
+          receiveTimeout: const Duration(seconds: 8),
+          extra: const <String, Object>{
+            'dio_cache_interceptor_force_refresh': true,
+          },
+        ),
+      );
+      if (response.statusCode != 200 || response.data is! Map) return null;
+      final Map<String, dynamic> pack = response.data is Map<String, dynamic>
+          ? response.data as Map<String, dynamic>
+          : Map<String, dynamic>.from(response.data as Map);
+      seedReadingSpeechPackUrls(pack: pack, voice: voice);
+      return pack;
+    } on DioException {
+      return null;
+    }
+  }
+
   /// GET shared page pack when pregen finished (404 → null).
   Future<Map<String, dynamic>?> fetchReadingSpeechPack({
     required String docId,
