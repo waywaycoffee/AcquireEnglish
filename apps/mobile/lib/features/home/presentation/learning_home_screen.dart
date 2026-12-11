@@ -196,8 +196,14 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
             : ScrollController(),
       );
 
-  HomeInpageTab get _homeTab =>
+  /// Tab 选择走本地状态，不再 `context.go` 重进路由。
+  /// 之前每次切 tab 都会重建整个 /home 页面（build 131–164ms），
+  /// 本类的元素树缓存也随之丢掉，保活等于白做。
+  late HomeInpageTab _tab =
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
+
+  HomeInpageTab get _homeTab =>
+      widget.focusVocab ? HomeInpageTab.settings : _tab;
 
   /// Rail stays on 学习; 推荐/配置 are in-page tabs.
   AppNavDestination get _railDestination => AppNavDestination.home;
@@ -996,13 +1002,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                           HomeInpageTabBar(
                             value: _homeTab,
                             onChanged: (HomeInpageTab next) {
-                              final String route = switch (next) {
-                                HomeInpageTab.study => '/home',
-                                HomeInpageTab.recommend =>
-                                  '/home?tab=recommend',
-                                HomeInpageTab.settings => '/home?tab=config',
-                              };
-                              context.go(route);
+                              if (next == _homeTab) return;
+                              setState(() => _tab = next);
                             },
                           ),
                         ],
