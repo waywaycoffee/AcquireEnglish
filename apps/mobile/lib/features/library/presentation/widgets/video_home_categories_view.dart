@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,9 +94,9 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
       .map((VideoHomeShelfItem item) => item.key)
       .toList(growable: false);
   if (FrameJankMeter.enabled) {
-    // ignore: avoid_print
-    print('[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
-        'feed=${feed.length} courses=${courses.length} out=${computed.length}');
+    dev.log('[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
+        'feed=${feed.length} courses=${courses.length} out=${computed.length}',
+        name: 'perf');
   }
   return computed;
 }
@@ -119,16 +120,23 @@ void _prewarmFeedCovers(List<AcquireDailyFeedItemDto> feed) {
   }
   if (hash == _prewarmSignature) return;
   _prewarmSignature = hash;
-  unawaited(
-    CoverDiskCache.prewarm(
-      urls,
-      concurrency: 4,
-      headers: const <String, String>{
-        'User-Agent':
-            'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
-      },
-    ),
-  );
+  const Map<String, String> headers = <String, String>{
+    'User-Agent':
+        'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+  };
+  // 切片预热：先把首屏 12 张补齐，剩下的等首帧稳定后再补第二批。
+  // 一次性并发 60 张会和首屏排版抢 IO，反而让封面一张一张往外蹦。
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(
+      CoverDiskCache.prewarm(urls.take(12), concurrency: 2, headers: headers),
+    );
+    if (urls.length <= 12) return;
+    Future<void>.delayed(const Duration(milliseconds: 1200), () {
+      unawaited(
+        CoverDiskCache.prewarm(urls.skip(12), concurrency: 2, headers: headers),
+      );
+    });
+  });
 }
 
 /// 结构签名：只反映「有哪些条目、标题是什么」，不含进度/时长等易变字段。
@@ -427,14 +435,8 @@ class VideoHomeCategoriesView extends ConsumerWidget {
         catalogIndex?.items ?? const <AcquireDailyFeedItemDto>[];
     _prewarmFeedCovers(indexItems.isNotEmpty ? indexItems : feed);
     final bool isExamSeason = _isExamSeason(DateTime.now());
-    // Keep enough decoded posters in memory while flinging the home list.
-    final ImageCache images = PaintingBinding.instance.imageCache;
-    if (images.maximumSize < 250) {
-      images.maximumSize = 250;
-    }
-    if (images.maximumSizeBytes < 120 << 20) {
-      images.maximumSizeBytes = 120 << 20;
-    }
+    // 图片缓存上限统一在 main.dart 设置；页面内抬高会把别的页面挤到 swap，
+    // 低内存机上表现为整机发卡。
 
     // Header (chrome + title + tools [+ empty]) then one row per rail.
     // Eager ListView(children: …) used to mount every horizontal poster at

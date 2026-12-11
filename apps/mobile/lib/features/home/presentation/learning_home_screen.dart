@@ -36,6 +36,7 @@ import 'pad_home_screen.dart' show DailyRecommendSection;
 import 'product_feedback_sheet.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/home_config_product_cards.dart';
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
@@ -314,6 +315,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch buildWatch = Stopwatch()..start();
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
@@ -340,6 +342,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         : '';
     final ReadingLibraryState readingLibrary =
         ref.read(readingLibraryProvider);
+    final Stopwatch seg = Stopwatch()..start();
+    FrameJankMeter.span('page.read', seg.elapsedMicroseconds);
+    seg.reset();
     final ({
       int words,
       int phrases,
@@ -399,6 +404,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       // Fallback while lexicon loads: keep a short builtin slice.
       return readingLibrary.builtin.take(3).toList(growable: false);
     }();
+    FrameJankMeter.span('page.watch', seg.elapsedMicroseconds);
+    seg.reset();
     final Color bg = AppDesignTokens.softWhite;
     final Color surface = AppDesignTokens.appWhite;
     final Color ink = AppDesignTokens.textPrimary;
@@ -468,6 +475,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       return _cachedRail!;
     }
     _railSig = railSig;
+    FrameJankMeter.span('home.build.prep', buildWatch.elapsedMicroseconds);
 
     final Widget built = WelcomeProClaimHost(
       child: PadScaffold(
@@ -566,12 +574,15 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                       ),
                     ),
                     Expanded(
-                      child: ListView(
+                      child: CustomScrollView(
                         controller: _scrollController,
                         cacheExtent: 480,
-                        addAutomaticKeepAlives: false,
-                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
-                        children: switch (_homeTab) {
+                        slivers: <Widget>[
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
+                            sliver: SliverList(
+                              delegate: SliverChildListDelegate(
+                                switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
                               Row(
                                 children: <Widget>[
@@ -974,7 +985,11 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                           HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),
                             ]
-                        },
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

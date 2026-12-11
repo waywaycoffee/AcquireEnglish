@@ -42,6 +42,7 @@ import '../../../reading/presentation/reading_library_provider.dart';
 import '../../../settings/presentation/settings_provider.dart';
 import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../../words/domain/syllabus_book.dart';
@@ -890,7 +891,9 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch buildWatch = Stopwatch()..start();
     final String account = ref.watch(studyAccountProvider);
+    final Stopwatch seg = Stopwatch()..start();
     // Only watch fields that paint this card. Action handlers use ref.read.
     ref
       ..watch(
@@ -924,22 +927,32 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         ),
       )
       ..watch(readingActiveSliceProvider)
-      ..watch(
-        wordBookProvider.select(
-          (List<WordEntry> words) => _photoOcrStatsFingerprint(words),
-        ),
-      )
       ..watch(readingLibraryProvider.select((ReadingLibraryState s) => s.ready));
+    FrameJankMeter.span('card.watchMain', seg.elapsedMicroseconds);
+    seg.reset();
+    ref.watch(
+      wordBookProvider.select(
+        (List<WordEntry> words) => _photoOcrStatsFingerprint(words),
+      ),
+    );
+    FrameJankMeter.span('card.watchWords', seg.elapsedMicroseconds);
+    FrameJankMeter.span('card.watch', seg.elapsedMicroseconds);
     final DateTime today = DateTime.now();
     final TodayJourneyStore store = TodayJourneyStore(account, today);
     _scheduleProgressSync(store);
     final TodayStudyPlan plan = store.studyPlan;
+    seg.reset();
+    FrameJankMeter.span('card.store', seg.elapsedMicroseconds);
     final int due = _unifiedDueCount();
     final TodayLearningStep? nextStep = _nextLearningStep(store);
+    seg.reset();
+    FrameJankMeter.span('card.due', seg.elapsedMicroseconds);
     final List<JourneyActivity> todayVideos =
         store.selectedMaterials(TodayStudyTrack.video);
     final List<JourneyActivity> todayReadings =
         store.selectedMaterials(TodayStudyTrack.reading);
+    seg.reset();
+    FrameJankMeter.span('card.materials', seg.elapsedMicroseconds);
     final SyllabusBook? activeBook = ref.watch(syllabusBooksProvider).activeBook;
     final ReadingActiveSlice? readingSlice =
         ref.watch(readingActiveSliceProvider);
@@ -953,6 +966,8 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     );
     final ({int shotsToday, int collectedWords}) photoStats =
         _photoOcrStats(ref.read(wordBookProvider), today);
+    FrameJankMeter.span('card.photo', seg.elapsedMicroseconds);
+    FrameJankMeter.span('todayCard.prep', buildWatch.elapsedMicroseconds);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

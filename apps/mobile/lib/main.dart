@@ -50,10 +50,12 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   await EasyLocalization.ensureInitialized();
   initializeVideoPlayerBackend();
   await initHive();
-  // 图片缓存上限：默认 100MB/1000 张，对 6GB 机的低内存手机过大，容易触发 GC 抖动。
+  // 图片缓存上限：唯一一处设置，页面里不要再各自调高。
+  // 默认 100MB/1000 张对低内存机过大，封面解码后每张约 0.3–1MB，
+  // 64MB 足够覆盖首屏 + 两屏惯性滚动，再大只是在和系统 swap 抢内存。
   PaintingBinding.instance.imageCache
-    ..maximumSize = 200
-    ..maximumSizeBytes = 48 << 20;
+    ..maximumSize = 180
+    ..maximumSizeBytes = 64 << 20;
   // 封面缓存目录必须早于首帧解析，否则首屏只能走网络逐张解码（“一张一张出”）。
   try {
     await CoverDiskCache.init();

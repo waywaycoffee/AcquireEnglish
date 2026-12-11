@@ -56,7 +56,12 @@ class _PadHomeScreenState extends ConsumerState<PadHomeScreen> {
     });
   }
 
+  /// 性能测试包（--dart-define=PERF_LOG=true）不自动检查更新，
+  /// 否则一启动就会被官网正式包覆盖，导致本地构建的计量开关失效。
+  static const bool _perfBuild = bool.fromEnvironment('PERF_LOG');
+
   Future<void> _autoCheckAppUpdate() async {
+    if (_perfBuild) return;
     await ref.read(appUpdateProvider.notifier).maybeAutoCheck();
     if (!mounted) return;
     final AppUpdateState state = ref.read(appUpdateProvider);

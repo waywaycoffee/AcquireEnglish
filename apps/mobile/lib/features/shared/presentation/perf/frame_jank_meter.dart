@@ -1,7 +1,11 @@
+import 'dart:async';
+import 'dart:developer' as dev;
+import 'dart:io';
 import 'dart:ui' show FramePhase;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// 轻量帧耗时计量：仅在 `--dart-define=PERF_LOG=true` 或 profile 模式启用，
 /// 用 logcat 汇总 build / raster 的 p50 / p95 / 卡顿帧比例，便于定位掉帧。
@@ -22,22 +26,150 @@ class FrameJankMeter {
   static int? _lastVsyncUs;
   static int _missedVsync = 0;
 
+  static File? _sink;
+
   static void start() {
+    // release 构建里 `print` / `developer.log` 常常进不了 logcat，
+    // 所以除了 log 还写一份到应用外部目录，`adb pull` 即可取回数据。
+    _openSink().then((_) => _emit(
+        '[perf] meter enabled=$enabled perfLog=$_flag profile=$kProfileMode'));
     if (!enabled) return;
     SchedulerBinding.instance.addTimingsCallback(_onTimings);
-    // ignore: avoid_print
-    print('[perf] frame meter started (perfLog=$_flag profile=$kProfileMode)');
+    // 只有帧数达到阈值才落盘会丢掉"短暂交互"（切页、点按钮）的数据，
+    // 补一个 2 秒定时 flush，保证低帧场景也有记录。
+    Timer.periodic(const Duration(seconds: 2), (_) {
+      if (_frames > 0) _flush();
+    });
+  }
+
+  static Future<void> _openSink() async {
+    try {
+      final Directory? ext = await getExternalStorageDirectory();
+      final Directory base = ext ?? await getApplicationSupportDirectory();
+      final Directory dir = Directory('${base.path}/perf');
+      await dir.create(recursive: true);
+      _sink = File('${dir.path}/frame.log');
+      await _sink!.writeAsString(
+          '--- session ${DateTime.now().toIso8601String()} ---\n',
+          mode: FileMode.append);
+    } catch (_) {
+      _sink = null;
+    }
+  }
+
+  static void _emit(String message) {
+    dev.log(message, name: 'perf');
+    final File? sink = _sink;
+    if (sink == null) return;
+    final String stamp = DateTime.now().toIso8601String().substring(11, 23);
+    unawaited(sink
+        .writeAsString('$stamp $message\n', mode: FileMode.append, flush: false)
+        .catchError((Object _) => sink));
+  }
+
+  // ---- 单次交互（tx）窗口 ----
+  // 后台轮询式的 2 秒窗口会把"点一下按钮"这种短暂交互抹平，这里给具体交互
+  // （侧栏收起/展开）单独开窗：只统这次交互触发的帧，附带期间的布局次数。
+
+  static String? _txName;
+  static int _txFrames = 0;
+  static int _txJanky = 0;
+  static int _txLayouts = 0;
+  static final List<int> _txBuild = <int>[];
+  static final List<int> _txRaster = <int>[];
+  static int _txWorstBuild = 0;
+  static int _txWorstRaster = 0;
+  static Timer? _txTimer;
+  static int _txStartUs = 0;
+  static int _txWindowUs = 0;
+  /// 帧时间戳（vsync）与本地墙钟的固定差值，用于把"点击时刻"换算到帧时钟。
+  /// vsync 时间戳并不是 epoch 基准，所以每次收到一批帧都重新标定一次。
+  static int _vsyncWallOffsetUs = 0;
+
+  /// 开始统计一次交互，[window] 内（默认 600ms）到达的帧都算进来。
+  static void beginTx(String name,
+      {Duration window = const Duration(milliseconds: 600)}) {
+    if (!enabled) return;
+    _txTimer?.cancel();
+    _txName = name;
+    _txFrames = 0;
+    _txJanky = 0;
+    _txLayouts = 0;
+    _txBuild.clear();
+    _txRaster.clear();
+    _txWorstBuild = 0;
+    _txWorstRaster = 0;
+    _txStartUs = DateTime.now().microsecondsSinceEpoch - _vsyncWallOffsetUs;
+    _txWindowUs = window.inMicroseconds;
+    // FrameTiming 是批量上报的（Flutter 最多约 1 秒一批），所以要等一批到达后
+    // 再按 vsync 时间戳归集，不能按"到达时刻"算。
+    _txTimer = Timer(window + const Duration(milliseconds: 1300), _flushTx);
+  }
+
+  /// 统计交互窗口内的布局次数（`RenderBox.performLayout` 命中数）。
+  /// 这是这次优化真正要压下去的指标：旧实现每帧都会重排整页。
+  static void countLayout() {
+    if (_txName == null) return;
+    _txLayouts += 1;
+  }
+
+  static void _txFrame(int buildUs, int rasterUs, int vsyncUs) {
+    if (_txName == null) return;
+    // 只归集这次交互窗口内 vsync 的帧。
+    if (vsyncUs < _txStartUs ||
+        vsyncUs > _txStartUs + _txWindowUs + 20000) {
+      return;
+    }
+    _txFrames += 1;
+    _txBuild.add(buildUs);
+    _txRaster.add(rasterUs);
+    if (buildUs > 16000 || rasterUs > 16000) _txJanky += 1;
+    if (buildUs > _txWorstBuild) _txWorstBuild = buildUs;
+    if (rasterUs > _txWorstRaster) _txWorstRaster = rasterUs;
+  }
+
+  static String _ms(int us) => (us / 1000).toStringAsFixed(1);
+
+  static void _flushTx() {
+    final String? name = _txName;
+    if (name == null) return;
+    _txTimer?.cancel();
+    _txTimer = null;
+    final int p50b = _txBuild.isEmpty ? 0 : _pct(_txBuild, 0.50);
+    final int p95b = _txBuild.isEmpty ? 0 : _pct(_txBuild, 0.95);
+    final int p50r = _txRaster.isEmpty ? 0 : _pct(_txRaster, 0.50);
+    final int p95r = _txRaster.isEmpty ? 0 : _pct(_txRaster, 0.95);
+    _emit('[perf] tx $name frames=$_txFrames layouts=$_txLayouts '
+        'janky=$_txJanky '
+        'build p50=${_ms(p50b)} p95=${_ms(p95b)} max=${_ms(_txWorstBuild)} '
+        'raster p50=${_ms(p50r)} p95=${_ms(p95r)} max=${_ms(_txWorstRaster)} '
+        '(ms)');
+    _txName = null;
+    _txFrames = 0;
+    _txJanky = 0;
+    _txLayouts = 0;
+    _txBuild.clear();
+    _txRaster.clear();
+    _txWorstBuild = 0;
+    _txWorstRaster = 0;
   }
 
   static void _onTimings(List<FrameTiming> timings) {
     for (final FrameTiming t in timings) {
       final int vsyncUs = t.timestampInMicroseconds(FramePhase.vsyncStart);
+      final int? prev = _lastVsyncUs;
+      // 前后台切换、页面暂停会让帧序列出现几百毫秒以上的断档，
+      // 这段时间没有帧不等于掉帧，直接开新窗口，避免 fps 被空闲时间稀释。
+      if (prev != null && vsyncUs - prev > 500000) {
+        _resetWindow(vsyncUs);
+      }
       _frames += 1;
       _build.add(t.buildDuration.inMicroseconds);
       _raster.add(t.rasterDuration.inMicroseconds);
       final int buildUs = t.buildDuration.inMicroseconds;
       final int rasterUs = t.rasterDuration.inMicroseconds;
       if (buildUs > 16000 || rasterUs > 16000) _janky += 1;
+      _txFrame(buildUs, rasterUs, vsyncUs);
       if (buildUs > _worstBuild) _worstBuild = buildUs;
       if (rasterUs > _worstRaster) _worstRaster = rasterUs;
       _windowStartUs ??= vsyncUs;
@@ -51,6 +183,33 @@ class FrameJankMeter {
       _lastVsyncUs = vsyncUs;
     }
     if (_frames >= 120) _flush();
+    // 标定帧时钟 → 墙钟的偏移（取本批最后一帧），供交互窗口对齐。
+    final int wallUs = DateTime.now().microsecondsSinceEpoch;
+    if (_lastVsyncUs != null && _lastVsyncUs! > 0) {
+      final int offset = wallUs - _lastVsyncUs!;
+      if (offset >= 0 && offset < 5000000) _vsyncWallOffsetUs = offset;
+    }
+  }
+
+  static void _resetWindow(int vsyncUs) {
+    _frames = 0;
+    _janky = 0;
+    _build.clear();
+    _raster.clear();
+    _worstBuild = 0;
+    _worstRaster = 0;
+    _missedVsync = 0;
+    _windowStartUs = vsyncUs;
+    _lastVsyncUs = vsyncUs;
+  }
+
+  /// 记录一段同步耗时（build 内的重活）。超过 [_spanFloorUs] 才落盘，
+  /// 用来把"哪一段代码吃掉了这一帧"从猜测变成数字。
+  static const int _spanFloorUs = 8000;
+
+  static void span(String name, int microseconds) {
+    if (!enabled || microseconds < _spanFloorUs) return;
+    _emit('[perf] span $name=${microseconds ~/ 1000}ms');
   }
 
   static int _pct(List<int> values, double p) {
@@ -67,8 +226,7 @@ class FrameJankMeter {
     final int windowUs =
         (_lastVsyncUs ?? 0) - (_windowStartUs ?? 0);
     final double fps = windowUs > 0 ? (_frames * 1e6 / windowUs) : 0;
-    // ignore: avoid_print
-    print('[perf] frames=$_frames fps=${fps.toStringAsFixed(1)} '
+    _emit('[perf] frames=$_frames fps=${fps.toStringAsFixed(1)} '
         'missedVsync=$_missedVsync '
         'janky=$_janky (${(_frames == 0 ? 0 : _janky * 100 / _frames).toStringAsFixed(1)}%) '
         'build p50=${p50b ~/ 1000}ms p95=${p95b ~/ 1000}ms max=${_worstBuild ~/ 1000}ms | '
