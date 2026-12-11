@@ -119,6 +119,13 @@ class TodayActivityCard extends ConsumerStatefulWidget {
 }
 
 class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
+  // 词书整本遍历代价高（上千条 × 两次），只在词书对象或日期变化时重算。
+  List<WordEntry>? _statsWords;
+  String? _statsDay;
+  String _statsFingerprint = '';
+  int _statsShots = 0;
+  int _statsCollected = 0;
+
   bool _busy = false;
   bool _syncScheduled = false;
 
@@ -1229,8 +1236,26 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   /// Stable select key so unrelated favorite edits do not rebuild this card.
-  static String _photoOcrStatsFingerprint(List<WordEntry> favorites) {
-    final String day = reviewDayKey(DateTime.now());
+  void _ensurePhotoStats(List<WordEntry> favorites, String day) {
+    if (identical(_statsWords, favorites) && _statsDay == day) return;
+    _statsWords = favorites;
+    _statsDay = day;
+    _statsFingerprint = _computePhotoStatsFingerprint(favorites, day);
+    final ({int shotsToday, int collectedWords}) value =
+        _computePhotoOcrStats(favorites, day);
+    _statsShots = value.shotsToday;
+    _statsCollected = value.collectedWords;
+  }
+
+  String _photoOcrStatsFingerprint(List<WordEntry> favorites) {
+    _ensurePhotoStats(favorites, reviewDayKey(DateTime.now()));
+    return _statsFingerprint;
+  }
+
+  static String _computePhotoStatsFingerprint(
+    List<WordEntry> favorites,
+    String day,
+  ) {
     final StringBuffer buf = StringBuffer(day);
     for (final WordEntry entry in favorites) {
       if (!entry.favorite) continue;
@@ -1253,7 +1278,14 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     List<WordEntry> favorites,
     DateTime today,
   ) {
-    final String day = reviewDayKey(today);
+    _ensurePhotoStats(favorites, reviewDayKey(today));
+    return (shotsToday: _statsShots, collectedWords: _statsCollected);
+  }
+
+  static ({int shotsToday, int collectedWords}) _computePhotoOcrStats(
+    List<WordEntry> favorites,
+    String day,
+  ) {
     final Set<String> shotKeys = <String>{};
     int collected = 0;
     for (final WordEntry entry in favorites) {
