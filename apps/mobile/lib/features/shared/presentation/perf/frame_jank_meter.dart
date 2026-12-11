@@ -122,6 +122,13 @@ class FrameJankMeter {
     _txLayouts += 1;
   }
 
+  /// 记录一次子树重排的实际耗时；超过阈值才落盘，用来区分"重排慢"还是
+  /// "重排之外还有别的重活"。
+  static void layoutCost(String name, int microseconds) {
+    if (!enabled) return;
+    span('layout.$name', microseconds);
+  }
+
   static void _txFrame(int buildUs, int rasterUs, int vsyncUs) {
     if (_txName == null) return;
     // 只归集这次交互窗口内 vsync 的帧。

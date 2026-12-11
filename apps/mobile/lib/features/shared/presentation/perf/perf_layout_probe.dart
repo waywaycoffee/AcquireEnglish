@@ -15,13 +15,22 @@ class PerfLayoutProbe extends SingleChildRenderObjectWidget {
   final String name;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _ProbeRenderBox();
+  RenderObject createRenderObject(BuildContext context) =>
+      _ProbeRenderBox(name);
 }
 
 class _ProbeRenderBox extends RenderProxyBox {
+  _ProbeRenderBox(this.name);
+
+  /// 用于把"这一次重排花了多久"单独记一行日志。
+  final String name;
+
   @override
   void performLayout() {
     FrameJankMeter.countLayout();
+    final Stopwatch sw = Stopwatch()..start();
     super.performLayout();
+    sw.stop();
+    FrameJankMeter.layoutCost(name, sw.elapsedMicroseconds);
   }
 }

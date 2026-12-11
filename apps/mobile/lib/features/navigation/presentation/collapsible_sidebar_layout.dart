@@ -70,8 +70,9 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
           clipBehavior: Clip.none,
           children: <Widget>[
             Positioned.fill(
-              child: Padding(
-                padding: EdgeInsets.only(left: seamX),
+              child: _contentLayer(
+                seamX: seamX,
+                extent: extent,
                 child: FrameJankMeter.enabled
                     ? PerfLayoutProbe(name: 'shell.content', child: content)
                     : content,
@@ -119,6 +120,32 @@ class CollapsibleSidebarLayout extends ConsumerWidget {
           ],
         );
       },
+    );
+  }
+
+  /// 手机等窄屏（侧栏是一条导航条）用绘制期位移：内容整体右移、右侧被侧栏压住，
+  /// 不触发布局。宽屏（平板侧栏）仍然让位排版，否则会白白压掉 220dp 内容。
+  static const double _shiftInsteadOfReflowMaxExtent = 100;
+
+  Widget _contentLayer({
+    required double seamX,
+    required double extent,
+    required Widget child,
+  }) {
+    if (seamX == 0 && extent <= _shiftInsteadOfReflowMaxExtent) {
+      return child;
+    }
+    if (extent <= _shiftInsteadOfReflowMaxExtent) {
+      return ClipRect(
+        child: Transform.translate(
+          offset: Offset(seamX, 0),
+          child: child,
+        ),
+      );
+    }
+    return Padding(
+      padding: EdgeInsets.only(left: seamX),
+      child: child,
     );
   }
 }
