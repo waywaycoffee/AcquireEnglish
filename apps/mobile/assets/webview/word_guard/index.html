@@ -287,6 +287,8 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
 
 let explosions = [], turret, enemies, bullets, cards, choices, wave, waveTime, spawned, fire, health, power, rate, spread, kills, upgrades, boostT = 0;
 let pickRoundActive = false, lastTappedEnemy = null, choiceRound = [];
+// 每波最多一只 Boss，用来触发「中译英」挑战。
+let bossSpawned = false;
 const HOST_FIRE_BASE = 0.62;
 const HOST_FIRE_BOOST = 0.12;
 const CHOICE_SPEED = 26;
@@ -301,6 +303,7 @@ function init() {
   wave = 1;
   waveTime = 0;
   spawned = 0;
+  bossSpawned = false;
   fire = 0;
   health = 10;
   power = 2;
@@ -349,14 +352,22 @@ function fireVolley() {
 
 function spawnEnemy(kind) {
   const lane = enemies.length % 3;
+  const resolved = kind == null ? spawned % 3 : kind;
+  // 第 3 波起，每波第一个 2 号怪升格为 Boss，血量更厚、推进更慢。
+  const isBoss = resolved === 2 && wave >= 3 && !bossSpawned;
+  if (isBoss) bossSpawned = true;
+  const baseHp = 1 + Math.floor(wave / 3);
+  const hp = isBoss ? baseHp * 6 : baseHp;
   enemies.push({
     x: 60 + lane * 120,
     y: 110,
-    hp: 1 + Math.floor(wave / 3),
-    max: 1 + Math.floor(wave / 3),
-    kind: kind == null ? spawned % 3 : kind,
+    hp,
+    max: hp,
+    kind: resolved,
+    boss: isBoss,
+    challenged: false,
     flash: 0,
-    speed: 38 + wave * 3,
+    speed: isBoss ? 20 + wave * 1.2 : 38 + wave * 3,
   });
   spawned++;
 }
@@ -392,6 +403,7 @@ function advanceWave() {
   wave++;
   waveTime = 0;
   spawned = 0;
+  bossSpawned = false;
   pop(T('新一波 ', 'WAVE ') + wave);
   notifyHost('wave', snapshot());
 }
@@ -422,6 +434,10 @@ function update(dt) {
   for (const e of enemies) {
     e.flash = Math.max(0, (e.flash || 0) - dt);
     e.y += e.speed * dt;
+    if (e.boss && !e.challenged && hostDriven && e.y >= 240) {
+      e.challenged = true;
+      notifyHost('boss', { wave, id: 'boss-w' + wave, health: e.hp, maxHp: e.max });
+    }
     for (const b of bullets) {
       if (b.y > -30 && Math.abs(b.x - e.x) < 21 && Math.abs(b.y - e.y) < 22) {
         e.hp -= power;
@@ -752,6 +768,37 @@ window.AcquireWordGuard = {
     hit();
     pop(T('怪潮来袭!', 'INCOMING!'), 180, 260, '#ff8a80');
     notifyHost('wrong', snapshot());
+  },
+  /** 口语作答达标：重创 Boss 并让全场减速。 */
+  bossStrike(dmg) {
+    const d = Math.max(1, Number(dmg) || 3);
+    const boss = enemies.find(e => e.boss && !e.dead);
+    if (boss) {
+      boss.hp -= d;
+      boss.flash = .3;
+      burst(boss.x, boss.y, '#8fe6bd', 18);
+      pop(T('口语压制!', 'SPEECH STRIKE!'), boss.x, boss.y - 24, '#8fe6bd');
+      if (boss.hp <= 0) {
+        boss.dead = true;
+        kills++;
+        score += 40;
+        explosions.push({ x: boss.x, y: boss.y, t: 0 });
+        impact(boss.x, boss.y, '#ffe295', 40);
+      }
+    }
+    for (const e of enemies) e.speed = Math.max(18, e.speed * .85);
+    wake();
+    boostT = 1.1;
+    notifyHost('kills', snapshot());
+  },
+  /** 没说出来 / 说中文：Boss 提速。 */
+  bossEnrage() {
+    const boss = enemies.find(e => e.boss && !e.dead);
+    if (boss) boss.flash = .4;
+    for (const e of enemies) e.speed = Math.min(140, e.speed * 1.25);
+    hit();
+    pop(T('Boss 提速!', 'BOSS ENRAGED!'), 180, 240, '#ff8a80');
+    notifyHost('boss_done', snapshot());
   },
   setHealth(h) {
     const next = Math.max(0, Math.min(10, Number(h) || 0));

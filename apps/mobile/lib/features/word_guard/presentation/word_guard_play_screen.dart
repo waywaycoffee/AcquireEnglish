@@ -9,12 +9,16 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../router/rail_branch_stack.dart';
 
+import '../../boss_speak/data/boss_speak_turns.dart';
+import '../../boss_speak/domain/boss_speak_loop.dart';
+import '../../boss_speak/presentation/boss_speak_sheet.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
@@ -90,6 +94,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   bool _branchActive = true;
   int _arenaWave = 1;
   int _arenaKills = 0;
+
+  /// Boss 口语挑战：同屏只允许一轮，避免多次弹层叠加。
+  bool _bossBusy = false;
+  final Set<String> _bossDone = <String>{};
 
   WordGuardCard? get _current =>
       _deck.isEmpty || _index >= _deck.length ? null : _deck[_index];
@@ -240,6 +248,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
           setState(() {});
         case 'lost':
           unawaited(_finish(cleared: false));
+        case 'boss':
+          applySnapshot(raw);
+          unawaited(_onArenaBoss(raw));
         case 'pick':
           final String id = '${raw['id'] ?? ''}';
           final String label = '${raw['label'] ?? ''}';
@@ -256,6 +267,67 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
           break;
       }
     } catch (_) {}
+  }
+
+  /// Boss 推进到中段时，用当天学过的语块做一次「中译英」挑战。
+  ///
+  /// 答对：重创 Boss 并减速全场；说中文/放弃：Boss 提速。
+  Future<void> _onArenaBoss(Map<dynamic, dynamic> raw) async {
+    if (!mounted || _bossBusy) return;
+    final String id = '${raw['id'] ?? ''}';
+    if (id.isNotEmpty && _bossDone.contains(id)) return;
+    _bossBusy = true;
+    if (id.isNotEmpty) _bossDone.add(id);
+
+    final int wave = raw['wave'] is num ? (raw['wave'] as num).toInt() : _arenaWave;
+    await _runArenaLifecycle('pause()');
+    if (!mounted) {
+      _bossBusy = false;
+      return;
+    }
+
+    const BossTurnBuilder builder = BossTurnBuilder();
+    final BossSpeakTurn? turn = builder.fromPhrases(
+          ref.read(phraseBookProvider),
+          wave: wave,
+        ) ??
+        builder.fromCard(_current, wave: wave);
+
+    if (turn == null) {
+      _bossBusy = false;
+      await _runArenaLifecycle('resume()');
+      return;
+    }
+
+    final BossSpeakState? result = await BossSpeakSheet.show(context, turn: turn);
+    if (!mounted) {
+      _bossBusy = false;
+      return;
+    }
+
+    final BossGrade? grade = result?.grade;
+    final bool passed = grade?.isClean ?? false;
+    final bool partially =
+        grade != null && (grade.needsReadback || (result?.savedToBook ?? false));
+    await _runArena(
+      passed || partially ? 'bossStrike(4)' : 'bossEnrage()',
+    );
+    await _runArenaLifecycle('resume()');
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            passed
+                ? '说对了，Boss 被口语压制，全场减速。'
+                : (partially
+                    ? '表达已收藏，Boss 受到部分压制。'
+                    : 'Boss 提速了，下一波再拦它。'),
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+    _bossBusy = false;
   }
 
   Future<void> _onArenaLeak() async {
