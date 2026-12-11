@@ -9,6 +9,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
@@ -383,8 +385,14 @@ class PadPortraitPlayerScreenState
   bool _dictationPracticeOn = true;
 
   @override
+  /// 打开页面的计时起点：用来区分「同步准备」「视频就绪」「字幕就绪」三段。
+  final Stopwatch _openWatch = Stopwatch()..start();
+  bool _spannedVideoReady = false;
+
   void initState() {
     super.initState();
+    _openWatch.reset();
+    _openWatch.start();
     _showListenTip = !readPlayerListenTipSeen();
     _studyTab = switch (widget.videoPlanActivity) {
       'words' => StudyModeTab.wordCards,
@@ -2084,6 +2092,13 @@ class PadPortraitPlayerScreenState
       final List<SubtitleTrack> embeddedTracks = embeddedSubtitleTracks(
         player.state.tracks.subtitle,
       );
+      if (!_spannedVideoReady) {
+        _spannedVideoReady = true;
+        FrameJankMeter.span(
+          'player.videoReady',
+          _openWatch.elapsedMilliseconds * 1000,
+        );
+      }
       setState(() {
         _embeddedSubtitleTracks = embeddedTracks;
         _selectedEmbeddedSubtitleId = null;
@@ -4413,6 +4428,7 @@ class PadPortraitPlayerScreenState
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch buildWatch = Stopwatch()..start();
     if (_isFullscreenOpen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !_isFullscreenOpen) {
@@ -4497,6 +4513,7 @@ class PadPortraitPlayerScreenState
         _handleOpenFullscreen(course?.episodes ?? const <LibraryEpisodeItem>[]);
       });
     }
+    FrameJankMeter.span('player.build.prep', buildWatch.elapsedMicroseconds);
     final Uri libraryDetailUri = Uri(
       path: SGRoute.library.route,
       queryParameters: <String, String>{
