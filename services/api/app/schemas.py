@@ -51,6 +51,11 @@ class TokenOut(BaseModel):
     is_new_user: bool = False
 
 
+class TokenRefreshIn(BaseModel):
+    device_id: str | None = Field(default=None, max_length=128)
+    device_label: str | None = Field(default=None, max_length=120)
+
+
 class SmsSendIn(BaseModel):
     phone: str = Field(min_length=8, max_length=20)
 

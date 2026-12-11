@@ -93,7 +93,7 @@ Future<void> saveReadingTtsGender(ReadingTtsGender gender) async {
 String readingSpeechFailureMessage(Object error) {
   if (error is DioException) {
     final int? code = error.response?.statusCode;
-    if (code == 401 || code == 403) {
+    if (code == 401) {
       return '请先登录后再使用朗读';
     }
     if (code == 503) {
@@ -107,9 +107,6 @@ String readingSpeechFailureMessage(Object error) {
     }
   }
   final String raw = '$error';
-  if (raw.contains('401') || raw.toLowerCase().contains('unauthorized')) {
-    return '请先登录后再使用朗读';
-  }
   if (raw.contains('503')) {
     return '评测服务暂未开通，请稍后重试';
   }

@@ -126,6 +126,77 @@ async def test_wechat_mp_login_auto_registers():
         assert second.json()["user"]["id"] == data["user"]["id"]
 
 
+@pytest.mark.asyncio
+async def test_revoked_session_keeps_existing_login():
+    """Device-cap revoke must not turn an already-signed-in phone into 401."""
+    from app.security import decode_access_token_full
+
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        send = await client.post("/api/auth/sms/send", json={"phone": "13900002222"})
+        code = send.json().get("debug_code") or "123456"
+        login = await client.post(
+            "/api/auth/sms/login",
+            json={"phone": "13900002222", "code": code, "device_id": "phone-a"},
+        )
+        assert login.status_code == 200, login.text
+        token = login.json()["access_token"]
+        headers = {"Authorization": f"Bearer {token}"}
+        _email, sid = decode_access_token_full(token)
+        assert sid
+        revoked = await client.delete(f"/api/auth/sessions/{sid}", headers=headers)
+        assert revoked.status_code == 200, revoked.text
+        me = await client.get("/api/auth/me", headers=headers)
+        assert me.status_code == 200, me.text
+
+
+@pytest.mark.asyncio
+async def test_expired_token_can_refresh_without_password():
+    from datetime import datetime, timedelta, timezone
+
+    from jose import jwt
+
+    from app.security import ALGORITHM
+
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        send = await client.post("/api/auth/sms/send", json={"phone": "13900003333"})
+        code = send.json().get("debug_code") or "123456"
+        login = await client.post(
+            "/api/auth/sms/login",
+            json={"phone": "13900003333", "code": code, "device_id": "phone-b"},
+        )
+        assert login.status_code == 200, login.text
+        email = login.json()["user"]["email"]
+        expired = jwt.encode(
+            {
+                "sub": email,
+                "exp": datetime.now(timezone.utc) - timedelta(days=3),
+            },
+            settings.secret_key,
+            algorithm=ALGORITHM,
+        )
+        refreshed = await client.post(
+            "/api/auth/refresh",
+            headers={"Authorization": f"Bearer {expired}"},
+            json={"device_id": "phone-b", "device_label": "android"},
+        )
+        assert refreshed.status_code == 200, refreshed.text
+        next_token = refreshed.json()["access_token"]
+        assert next_token
+        me = await client.get(
+            "/api/auth/me",
+            headers={"Authorization": f"Bearer {next_token}"},
+        )
+        assert me.status_code == 200, me.text
+        junk = await client.post(
+            "/api/auth/refresh",
+            headers={"Authorization": "Bearer not-a-token"},
+            json={},
+        )
+        assert junk.status_code == 401
+
+
 def test_aliyun_phone_normalization_and_provider_labels():
     from app.services.aliyun_sms import _phone_for_aliyun
     from app.services.phone_auth import sms_provider

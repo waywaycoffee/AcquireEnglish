@@ -14,6 +14,7 @@ from app.schemas import (
     SmsSendIn,
     SmsSendOut,
     TokenOut,
+    TokenRefreshIn,
     UserCreate,
     UserLogin,
     UserOut,
@@ -21,6 +22,7 @@ from app.schemas import (
 )
 from app.security import (
     create_access_token,
+    decode_access_token_refreshable,
     decode_access_token_full,
     hash_password,
     verify_password,
@@ -360,6 +362,35 @@ async def wechat_mp_login(
         is_new_user=is_new,
         device_id=payload.device_id,
         device_label=payload.device_label or "wechat-miniprogram",
+    )
+
+
+@router.post("/refresh", response_model=TokenOut)
+async def refresh_access_token(
+    payload: TokenRefreshIn | None = None,
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: AsyncSession = Depends(get_db),
+) -> TokenOut:
+    """Issue a new token for a phone that is already signed in.
+
+    Accepts a still-signed access token even after `exp`, within the refresh
+    grace window, and even when its session row was revoked by the device cap.
+    """
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    email, _session_id = decode_access_token_refreshable(credentials.credentials)
+    if not email:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    result = await db.execute(select(User).where(User.email == email))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    body = payload or TokenRefreshIn()
+    return await _token_for(
+        db,
+        user,
+        device_id=body.device_id,
+        device_label=body.device_label or "refresh",
     )
 
 

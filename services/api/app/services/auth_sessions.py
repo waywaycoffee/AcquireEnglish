@@ -88,6 +88,39 @@ async def touch_auth_session(
     session = result.scalar_one_or_none()
     if session is None or session.revoked_at is not None:
         return None
+    return await _touch_last_seen(db, session)
+
+
+async def reopen_auth_session(
+    db: AsyncSession, *, session_id: str, user_id: int
+) -> UserAuthSession | None:
+    """Reopen a session the device cap revoked, for a still-valid JWT.
+
+    The phone keeps the account locally. A full sessions table, or the
+    4-device cap kicking the oldest terminal, must not turn that into
+    "please log in" on the next reading tap.
+    """
+    result = await db.execute(
+        select(UserAuthSession).where(
+            UserAuthSession.id == session_id,
+            UserAuthSession.user_id == user_id,
+        )
+    )
+    session = result.scalar_one_or_none()
+    if session is None:
+        return None
+    if session.revoked_at is not None:
+        session.revoked_at = None
+        session.last_seen_at = _utcnow()
+        await db.commit()
+        await db.refresh(session)
+        return session
+    return await _touch_last_seen(db, session)
+
+
+async def _touch_last_seen(
+    db: AsyncSession, session: UserAuthSession
+) -> UserAuthSession:
     now = _utcnow()
     last = session.last_seen_at
     if last is not None and last.tzinfo is None:

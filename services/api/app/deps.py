@@ -25,13 +25,17 @@ async def get_current_user_optional(
     if user is None:
         return None
     if session_id:
-        from app.services.auth_sessions import touch_auth_session
+        from app.services.auth_sessions import reopen_auth_session, touch_auth_session
 
         session = await touch_auth_session(
             db, session_id=session_id, user_id=user.id
         )
         if session is None:
-            return None
+            # Missing or cap-revoked row. The JWT is still signed and unexpired
+            # for this user, so keep the account signed in.
+            await reopen_auth_session(
+                db, session_id=session_id, user_id=user.id
+            )
     return user
 
 

@@ -4,9 +4,12 @@ import 'dart:developer' as developer;
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../constants/endpoints.dart';
+import '../../features/authentication/data/device_identity.dart';
+import '../../features/authentication/presentation/auth_session.dart';
 import '../../utils/cachefor_extension.dart';
 
 part 'network_repository.g.dart';
@@ -73,7 +76,8 @@ class NetworkRepository extends _$NetworkRepository {
       )
       ..add(
         DioCacheInterceptor(options: CacheOptions(store: MemCacheStore())),
-      ); // dio_cache_interceptor
+      ) // dio_cache_interceptor
+      ..add(_AuthRecoveryInterceptor(dio, ref));
     return dio;
   }
 
@@ -125,5 +129,147 @@ class NetworkRepository extends _$NetworkRepository {
       state.options.baseUrl = baseUrl;
     }
     return state.post(path, data: data, queryParameters: queryParameters);
+  }
+}
+
+const String _kAuthAccessTokenKey = 'authAccessToken';
+
+/// Attaches the saved account token, and renews it once when the server
+/// still says 401. Reading aloud was showing「请先登录」after the device-cap
+/// or the 7-day token dropped a session the phone still considered logged in.
+class _AuthRecoveryInterceptor extends Interceptor {
+  _AuthRecoveryInterceptor(this._dio, this._ref);
+
+  final Dio _dio;
+  final Ref _ref;
+  Future<String?>? _refreshing;
+
+  String? _storedToken() {
+    if (!Hive.isBoxOpen('prefs')) return null;
+    final String token =
+        (Hive.box<String>('prefs').get(_kAuthAccessTokenKey) ?? '').trim();
+    return token.isEmpty ? null : token;
+  }
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    if (options.extra['skip_auth_stamp'] == true) {
+      handler.next(options);
+      return;
+    }
+    final String? token = _storedToken();
+    if (token != null) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
+    handler.next(options);
+  }
+
+  bool _shouldRecover(DioException error) {
+    if (error.response?.statusCode != 401) return false;
+    if (error.requestOptions.extra['auth_retried'] == true) return false;
+    final String path = error.requestOptions.path.toLowerCase();
+    if (path.contains('auth/refresh') ||
+        path.contains('auth/login') ||
+        path.contains('auth/register') ||
+        path.contains('auth/sms') ||
+        path.contains('auth/wechat') ||
+        path.contains('auth/email')) {
+      return false;
+    }
+    return _storedToken() != null;
+  }
+
+  Future<String?> _refresh() {
+    final Future<String?>? pending = _refreshing;
+    if (pending != null) return pending;
+    final Future<String?> work = _refreshOnce();
+    _refreshing = work;
+    return work.whenComplete(() {
+      if (identical(_refreshing, work)) _refreshing = null;
+    });
+  }
+
+  Future<String?> _refreshOnce() async {
+    final String? token = _storedToken();
+    if (token == null) return null;
+    final Dio bare = Dio(
+      BaseOptions(
+        baseUrl: _dio.options.baseUrl,
+        connectTimeout: const Duration(seconds: 12),
+        receiveTimeout: const Duration(seconds: 20),
+        headers: <String, dynamic>{
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+          if ('${_dio.options.headers['x-api-key'] ?? ''}'.isNotEmpty)
+            'x-api-key': _dio.options.headers['x-api-key'],
+        },
+      ),
+    );
+    try {
+      final String deviceId = await resolveAcquireDeviceId();
+      final Response<dynamic> response = await bare.post<dynamic>(
+        'api/auth/refresh',
+        data: <String, dynamic>{
+          'device_id': deviceId,
+          'device_label': acquireDeviceLabel(),
+        },
+      );
+      final Object? data = response.data;
+      if (data is! Map) return null;
+      final Map<String, dynamic> json = data is Map<String, dynamic>
+          ? data
+          : Map<String, dynamic>.from(data);
+      final String next = '${json['access_token'] ?? ''}'.trim();
+      if (next.isEmpty) return null;
+      final Object? user = json['user'];
+      final Map<String, dynamic> profile = user is Map<String, dynamic>
+          ? user
+          : (user is Map
+                ? Map<String, dynamic>.from(user)
+                : <String, dynamic>{});
+      final String email = '${profile['email'] ?? ''}'.trim();
+      if (email.isNotEmpty) {
+        await _ref.read(authSessionProvider.notifier).signIn(
+          accessToken: next,
+          email: email,
+          displayName: profile['display_name'] as String?,
+          memberNo: profile['member_no'] as String?,
+        );
+      } else if (Hive.isBoxOpen('prefs')) {
+        await Hive.box<String>('prefs').put(_kAuthAccessTokenKey, next);
+        _dio.options.headers['Authorization'] = 'Bearer $next';
+      }
+      return next;
+    } on DioException {
+      return null;
+    } finally {
+      bare.close(force: true);
+    }
+  }
+
+  @override
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    if (!_shouldRecover(err)) {
+      handler.next(err);
+      return;
+    }
+    final String? next = await _refresh();
+    if (next == null || next.isEmpty) {
+      handler.next(err);
+      return;
+    }
+    final RequestOptions req = err.requestOptions;
+    req.headers['Authorization'] = 'Bearer $next';
+    req.extra['auth_retried'] = true;
+    try {
+      final Response<dynamic> response = await _dio.fetch<dynamic>(req);
+      handler.resolve(response);
+    } on DioException catch (retryError) {
+      handler.next(retryError);
+    }
   }
 }
