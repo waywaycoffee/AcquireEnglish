@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../data/repository/network_repository.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
@@ -309,6 +311,9 @@ class _AiTutorPhotoChatScreenState
   }
 
   LearnLoopClient _lessonClient() => LearnLoopClient(
+    // Shared client renews a 401 once. A private Dio kept the stale bearer
+    // and the photo lesson calls failed without ever hitting /auth/refresh.
+    dio: ref.read(networkRepositoryProvider),
     apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
     authToken: ref.read(authSessionProvider).accessToken,
   );
@@ -329,6 +334,8 @@ class _AiTutorPhotoChatScreenState
             );
         final String id = '${lesson['script_id'] ?? ''}'.trim();
         if (id.isNotEmpty && lesson['source'] != 'fallback') return id;
+      } on DioException catch (error) {
+        if (error.response?.statusCode == 401) rethrow;
       } catch (_) {}
       return null;
     });
@@ -694,6 +701,10 @@ class _AiTutorPhotoChatScreenState
           }
           prepError = '${failed.join('、')} 的课件未就绪，再次开课只重试这些词';
         }
+      } on DioException catch (error) {
+        prepError = error.response?.statusCode == 401
+            ? '登录已失效，请重新登录后再开课'
+            : '课件组装失败，请再次点击开课重试';
       } catch (_) {
         prepError = '课件组装失败，请再次点击开课重试';
       }
