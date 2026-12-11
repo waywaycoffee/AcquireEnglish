@@ -64,7 +64,7 @@ python tools\reading\tapbook_upload_to_ecs.py `
 
 - 默认中英男声：**`xunanchuan_v3.1`（许南川）**
 - Edge 女声回退：`--voice-en en-GB-SoniaNeural --voice-zh zh-CN-XiaoxiaoNeural`
-- 源 PDF：OSS `media/reading/magazines/mg_*.pdf`（可经 ECS `/tmp/mag_inbox_mg` 拉到本机 `pdf_inbox`）
+- 源 PDF：OSS `media/reading/magazines/mg_*.pdf`（经 ECS AuthV4 拉到本机 `pdf_inbox`）
 - 工作目录：`tools/tapbook/.work/magazines/`
 - 进度：`tools/tapbook/.work/magazines/batch_status.json`（`state=done` 会自动 SKIP，除非 `--force`）
 - 与 `tts_worker` / `gpu_worker` **默认互斥**（`-Force` 才并行，并带 `--force-lock`）
@@ -72,13 +72,21 @@ python tools\reading\tapbook_upload_to_ecs.py `
 - 长页 Cosy 自动按 ~280 字切片再 ffmpeg 拼接；OCR `word_text_mismatch` / 待译句译对扫描杂志为 soft-fail，仍导出上传
 
 ```powershell
-# 单本（先不上传）
-powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps1 `
-  -Pdf D:\magazines\one.pdf -Force
+# 全量：OSS 拉齐 mg_001..094 → Cosy 许南川 → 校验/导出 → 上传 ECS（跳过已 done）
+powershell -ExecutionPolicy Bypass -File .\tools\reading\run_magazine_full_batch.ps1 -Force
 
-# 目录批量，每次最多 N 本，上传 ECS
+# 仅本机已有 PDF 续跑（不拉 OSS）
+powershell -ExecutionPolicy Bypass -File .\tools\reading\run_magazine_full_batch.ps1 -Force -SkipPull
+
+# 单本 / 小批量
 powershell -ExecutionPolicy Bypass -File .\tools\reading\start_magazine_batch.ps1 `
-  -PdfDir D:\magazines -MaxBooks 3 -Upload -Force
+  -PdfDir D:\magazines -MaxBooks 0 -Upload -Force
+```
+
+拉 PDF（AuthV4，经 ECS）：
+
+```powershell
+services\api\.venv\Scripts\python tools\reading\pull_magazine_pdfs_ecs.py --start 1 --end 94
 ```
 
 直接 Python：

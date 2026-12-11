@@ -59,6 +59,20 @@ if (-not (Get-Command pdftoppm -ErrorAction SilentlyContinue)) {
   }
 }
 
+# Tesseract commonly installs outside PATH for non-interactive shells.
+if (-not (Get-Command tesseract -ErrorAction SilentlyContinue)) {
+  foreach ($candidate in @(
+      "C:\Program Files\Tesseract-OCR",
+      "C:\Program Files (x86)\Tesseract-OCR"
+    )) {
+    if (Test-Path (Join-Path $candidate "tesseract.exe")) {
+      $env:PATH = ($candidate + ";" + $env:PATH)
+      Write-Host "PATH+= $candidate"
+      break
+    }
+  }
+}
+
 foreach ($tool in @("pdftoppm", "pdfinfo", "pdftotext", "tesseract")) {
   if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
     Write-Host "Missing tool: $tool (install Poppler + Tesseract and reopen shell)"
