@@ -30,6 +30,24 @@ void main() {
     );
   });
 
+  test('corpus script shows the cloze and not a made-up question', () {
+    final String? text = formatCompanionScripts(<Map<String, dynamic>>[
+      <String, dynamic>{
+        'lemma': 'cup',
+        'gloss': '这是一个杯子。',
+        'why': 'This is a [NP].',
+        'example': 'This is a cup.',
+        'questions': <Map<String, String>>[
+          <String, String>{'step': 'start', 'en': 'This is a ____.'},
+          <String, String>{'step': 'stuck', 'en': 'Say: This is a cup.'},
+        ],
+      },
+    ]);
+    expect(text, contains('预置伴读稿'));
+    expect(text, contains('先问：This is a ____.'));
+    expect(text, contains('答不上：Say: This is a cup.'));
+  });
+
   test('discussion questions become the book teach pack', () {
     final String? pack = formatDiscussionTeachPack(<Map<String, String>>[
       <String, String>{'tier': 'fact', 'en': 'Who is at the door?', 'zh': '谁在门口'},

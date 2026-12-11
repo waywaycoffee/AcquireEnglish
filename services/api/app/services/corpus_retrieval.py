@@ -31,6 +31,7 @@ _SHARED = _shared_dir()
 if str(_SHARED) not in sys.path:
     sys.path.insert(0, str(_SHARED))
 
+import companion_pack  # noqa: E402
 import corpus_seed  # noqa: E402
 import photo_learning_corpus  # noqa: E402
 
@@ -263,6 +264,19 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(source_ref, dict):
         source_ref = {}
 
+    lemmas: list[str] = []
+    if obj:
+        lemmas.append(obj)
+    for atom in context.get('atoms') or []:
+        token = str(atom or '').strip()
+        if token:
+            lemmas.append(token)
+    scripts = companion_pack.scripts_for_lemmas(
+        lemmas, scene=scene or None, level=level, limit=3,
+    )
+    if scripts and not matched:
+        matched = True
+
     return {
         'ok': True,
         'matched': matched,
@@ -282,6 +296,7 @@ def retrieve(context: dict[str, Any]) -> dict[str, Any]:
         'grammar_points': grammar,
         'video_examples': video_examples,
         'video_related': video_related,
+        'companion_scripts': scripts,
         'source_ref': {
             'kind': str(source_ref.get('kind') or material_type),
             'pointer': str(source_ref.get('pointer') or ''),

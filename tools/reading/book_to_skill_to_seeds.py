@@ -4,7 +4,9 @@
 Modes:
   companion  — 数字人伴读教案草稿 JSON（chunks + discussion placeholders）
   reading    — 阅读文章草稿 JSON（段落；无音频，媒体仍走 OSS）
-  corpus     — corpus_sentences 候选 JSONL（bind_object 待填）
+  corpus     — corpus_sentences 候选 JSONL（bind_object 待填）。
+               并入 seeds 之后跑 tools/companion/build_lemma_packs.py，
+               伴读稿只从这些语料句生成。
   word_clips — 转调 tools/word_clips/srt_to_seeds.py（需要 --srt）
 
 Upstream skill: .agents/skills/book-to-skill/

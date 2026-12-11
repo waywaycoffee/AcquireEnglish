@@ -36,6 +36,7 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
   final List<dynamic> transforms = _asList(pack['transforms']);
   final List<dynamic> videoExamples = _asList(pack['video_examples']);
   final List<dynamic> videoRelated = _asList(pack['video_related']);
+  final List<dynamic> scripts = _asList(pack['companion_scripts']);
   final Map<String, dynamic> wordMeta = pack['word_meta'] is Map<String, dynamic>
       ? pack['word_meta'] as Map<String, dynamic>
       : const <String, dynamic>{};
@@ -43,7 +44,8 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
   if (sentences.isEmpty &&
       verbs.isEmpty &&
       templates.isEmpty &&
-      videoExamples.isEmpty) {
+      videoExamples.isEmpty &&
+      scripts.isEmpty) {
     return null;
   }
 
@@ -150,6 +152,12 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
     buf.writeln('原剧：$en$zhPart$mediaPart');
   }
 
+  final String? script = formatCompanionScripts(pack['companion_scripts']);
+  if (script != null) {
+    buf.writeln();
+    buf.writeln(script);
+  }
+
   if (videoRelated.isNotEmpty) {
     final List<String> relatedWords = <String>[];
     for (final dynamic row in videoRelated) {
@@ -169,6 +177,43 @@ String? formatCorpusTeachPack(Map<String, dynamic> pack) {
 
 List<dynamic> _asList(Object? value) =>
     value is List<dynamic> ? value : const <dynamic>[];
+
+/// 语料库预置稿：讲解句加一轮挖空提问。没有英文题干则不显示。
+String? formatCompanionScripts(Object? raw) {
+  final List<dynamic> rows = _asList(raw);
+  if (rows.isEmpty) return null;
+  final StringBuffer buf = StringBuffer()..writeln('预置伴读稿 · 未调用讲解模型');
+  var wrote = false;
+  for (final dynamic row in rows.take(3)) {
+    if (row is! Map) continue;
+    final String lemma = '${row['lemma'] ?? ''}'.trim();
+    final String gloss = '${row['gloss'] ?? ''}'.trim();
+    final String example = '${row['example'] ?? ''}'.trim();
+    final String why = '${row['why'] ?? ''}'.trim();
+    if (example.isEmpty && gloss.isEmpty) continue;
+    wrote = true;
+    if (lemma.isNotEmpty) buf.writeln('【$lemma】');
+    if (gloss.isNotEmpty) buf.writeln('释义：$gloss');
+    if (why.isNotEmpty) buf.writeln('句型：$why');
+    if (example.isNotEmpty) buf.writeln('跟读：$example');
+    final List<dynamic> questions = _asList(row['questions']);
+    for (final dynamic question in questions.take(3)) {
+      if (question is! Map) continue;
+      final String en = '${question['en'] ?? ''}'.trim();
+      if (en.isEmpty) continue;
+      final String step = '${question['step'] ?? ''}'.trim();
+      final String label = switch (step) {
+        'start' => '先问',
+        'stuck' => '答不上',
+        'ok' => '下一问',
+        _ => '提问',
+      };
+      buf.writeln('$label：$en');
+    }
+  }
+  if (!wrote) return null;
+  return buf.toString().trim();
+}
 
 /// 绘本 / 小说的预置精讲包：读完后的讨论题，不现场生成。
 ///
