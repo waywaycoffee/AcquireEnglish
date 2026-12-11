@@ -927,6 +927,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final List<String> pages = <String>[];
     int start = 0;
     int sinceYield = 0;
+    // 长篇先放前几页出来，用户不必等整本切完。
+    bool firstChunkPublished = false;
     while (start < body.length) {
       final int end = BookPaginator.nextPageEnd(
         body,
@@ -943,6 +945,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         sinceYield = 0;
         await Future<void>.delayed(Duration.zero);
         if (!mounted || gen != _paginateGeneration) return;
+        if (!firstChunkPublished && pages.length >= 6) {
+          firstChunkPublished = true;
+          setState(() {
+            _pageRanges = List<TextRange>.of(ranges);
+            _pages = List<String>.of(pages);
+            _chapterIndexByPage = chapterIndexByPage(_pages);
+          });
+        }
       }
     }
     if (!mounted || gen != _paginateGeneration) return;
@@ -3000,7 +3010,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 28),
-                                if (_pages.isEmpty && doc.plainText.trim().isNotEmpty)
+                                if (_paginating && doc.plainText.trim().isNotEmpty)
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 12),
                                     child: Row(
@@ -3017,7 +3027,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
-                                          '正在排版…',
+                                          _pages.isEmpty
+                                              ? '正在排版…'
+                                              : '正在排版后续页面…',
                                           style: TextStyle(
                                             fontSize: 12,
                                             color: fg.withValues(alpha: 0.6),
