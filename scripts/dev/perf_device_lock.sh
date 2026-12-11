@@ -16,7 +16,24 @@ shift || true
 
 case "$CMD" in
   start)
-    NOTE="${*:-性能跑测}"
+    FORCE=0
+    ARGS=()
+    for a in "$@"; do
+      if [[ "$a" == "--force" ]]; then FORCE=1; else ARGS+=("$a"); fi
+    done
+    if [[ "${#ARGS[@]}" -gt 0 ]]; then NOTE="${ARGS[*]}"; else NOTE="性能跑测"; fi
+    # 已有别人在跑测：默认拒绝抢占，避免把正在测的包顶掉（之前就踩过）。
+    if [[ -f "$LOCK" ]]; then
+      OLD_PID=$(awk -F= '/^by_pid=/{print $2}' "$LOCK" || true)
+      if [[ -n "${OLD_PID:-}" && "$OLD_PID" != "$$" ]] && kill -0 "$OLD_PID" 2>/dev/null; then
+        if [[ "$FORCE" != "1" ]]; then
+          echo "设备已被另一路跑测占用，拒绝抢占：" >&2
+          sed 's/^/    /' "$LOCK" >&2
+          echo "确认对方已结束可加 --force 覆盖：$0 start --force \"<说明>\"" >&2
+          exit 4
+        fi
+      fi
+    fi
     {
       printf 'since=%s\n' "$(date '+%Y-%m-%d %H:%M:%S')"
       printf 'by_pid=%s\n' "$$"
@@ -26,6 +43,15 @@ case "$CMD" in
     echo "结束请执行：scripts/dev/perf_device_lock.sh stop"
     ;;
   stop)
+    FORCE_STOP=0
+    for a in "$@"; do [[ "$a" == "--force" ]] && FORCE_STOP=1; done
+    if [[ -f "$LOCK" && "$FORCE_STOP" != "1" ]]; then
+      CUR_PID=$(awk -F= '/^by_pid=/{print $2}' "$LOCK" || true)
+      if [[ -n "${CUR_PID:-}" && "$CUR_PID" != "$$" ]] && kill -0 "$CUR_PID" 2>/dev/null; then
+        echo "该占用属于另一路跑测（pid=$CUR_PID），未释放；确认结束可加 --force" >&2
+        exit 4
+      fi
+    fi
     rm -f "$LOCK"
     echo "已释放设备占用"
     ;;

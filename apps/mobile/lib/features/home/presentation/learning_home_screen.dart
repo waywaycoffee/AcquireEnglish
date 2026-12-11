@@ -183,8 +183,18 @@ class _LearningHomeLoaded extends ConsumerStatefulWidget {
 class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   final GlobalKey _vocabKey = GlobalKey();
   final ScrollController _scrollController = ScrollController();
-  Widget? _cachedRail;
-  int? _railSig;
+  // 每个 tab 一份滚动控制器 + 保活的滚动视图，切回时不重建元素树。
+  final Map<HomeInpageTab, ScrollController> _tabScrolls =
+      <HomeInpageTab, ScrollController>{};
+  final Map<HomeInpageTab, ({int dataSig, Widget view})> _tabViews =
+      <HomeInpageTab, ({int dataSig, Widget view})>{};
+
+  ScrollController _scrollFor(HomeInpageTab tab) => _tabScrolls.putIfAbsent(
+        tab,
+        () => tab == HomeInpageTab.study
+            ? _scrollController
+            : ScrollController(),
+      );
 
   HomeInpageTab get _homeTab =>
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
@@ -298,7 +308,12 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    for (final ScrollController controller in _tabScrolls.values) {
+      controller.dispose();
+    }
+    if (!_tabScrolls.containsKey(HomeInpageTab.study)) {
+      _scrollController.dispose();
+    }
     super.dispose();
   }
 
@@ -456,9 +471,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       HomeInpageTab.settings => '目标、词书、水平与数字人',
     };
 
-    final bool railActive = RailBranchActive.of(context);
-    final int railSig = Object.hash(
-      _homeTab.index,
+    final int dataSig = Object.hash(
       readingFingerprint,
       wordsToday,
       phrasesToday,
@@ -471,118 +484,23 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       identityHashCode(iPlus1Async),
       articles.length,
     );
-    if (_cachedRail != null && (!railActive || railSig == _railSig)) {
-      return _cachedRail!;
-    }
-    _railSig = railSig;
+    // 整页级缓存已移除：它在 rail 非激活态会无条件复用旧结果，
+    // 导致首页主体偶发空白（release 下无报错、重进才恢复）。
     FrameJankMeter.span('home.build.prep', buildWatch.elapsedMicroseconds);
 
-    final Widget built = WelcomeProClaimHost(
-      child: PadScaffold(
-        currentDestination: _railDestination,
-        showContinueLearning: false,
-        body: ColoredBox(
-          color: bg,
-          child: SafeArea(
-            bottom: false,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          const ShellTopChrome(
-                            searchHint: '搜索视频',
-                            filesLabeled: true,
-                          ),
-                          Text(
-                            'ACQUIRE ENGLISH',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.65,
-                              color: AppDesignTokens.brandTeal,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Text(
-                                      pageTitle,
-                                      style: TextStyle(
-                                        fontSize: 26,
-                                        fontWeight: FontWeight.w900,
-                                        color: ink,
-                                        height: 1.05,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      pageSubtitle,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        height: 1.3,
-                                        color: muted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: '优化建议',
-                                visualDensity: VisualDensity.compact,
-                                onPressed: () =>
-                                    showProductFeedbackSheet(context, ref),
-                                icon: Icon(
-                                  Icons.lightbulb_outline,
-                                  color: accent,
-                                ),
-                              ),
-                              IconButton(
-                                tooltip: '我的',
-                                visualDensity: VisualDensity.compact,
-                                onPressed: () => context.go('/settings'),
-                                icon: Icon(
-                                  Icons.person_outline,
-                                  color: accent,
-                                ),
-                              ),
-                            ],
-                          ),
-                          HomeInpageTabBar(
-                            value: _homeTab,
-                            onChanged: (HomeInpageTab next) {
-                              final String route = switch (next) {
-                                HomeInpageTab.study => '/home',
-                                HomeInpageTab.recommend =>
-                                  '/home?tab=recommend',
-                                HomeInpageTab.settings => '/home?tab=config',
-                              };
-                              context.go(route);
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: CustomScrollView(
-                        controller: _scrollController,
-                        cacheExtent: 480,
-                        slivers: <Widget>[
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
-                            sliver: SliverList(
-                              delegate: SliverChildListDelegate(
-                                switch (_homeTab) {
+    // 三个 tab 的滚动视图各自保活，切回来直接复用元素树，不再整页重建。
+    if (_tabViews[_homeTab]?.dataSig != dataSig) {
+      _tabViews[_homeTab] = (
+        dataSig: dataSig,
+        view: CustomScrollView(
+          controller: _scrollFor(_homeTab),
+          cacheExtent: 480,
+          slivers: <Widget>[
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate(
+                  switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
                               Row(
                                 children: <Widget>[
@@ -985,10 +903,117 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                           HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),
                             ]
-                                },
-                              ),
+                                                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final Widget built = WelcomeProClaimHost(
+      child: PadScaffold(
+        currentDestination: _railDestination,
+        showContinueLearning: false,
+        body: ColoredBox(
+          color: bg,
+          child: SafeArea(
+            bottom: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          const ShellTopChrome(
+                            searchHint: '搜索视频',
+                            filesLabeled: true,
+                          ),
+                          Text(
+                            'ACQUIRE ENGLISH',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.65,
+                              color: AppDesignTokens.brandTeal,
                             ),
                           ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      pageTitle,
+                                      style: TextStyle(
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w900,
+                                        color: ink,
+                                        height: 1.05,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      pageSubtitle,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        height: 1.3,
+                                        color: muted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: '优化建议',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () =>
+                                    showProductFeedbackSheet(context, ref),
+                                icon: Icon(
+                                  Icons.lightbulb_outline,
+                                  color: accent,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: '我的',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () => context.go('/settings'),
+                                icon: Icon(
+                                  Icons.person_outline,
+                                  color: accent,
+                                ),
+                              ),
+                            ],
+                          ),
+                          HomeInpageTabBar(
+                            value: _homeTab,
+                            onChanged: (HomeInpageTab next) {
+                              final String route = switch (next) {
+                                HomeInpageTab.study => '/home',
+                                HomeInpageTab.recommend =>
+                                  '/home?tab=recommend',
+                                HomeInpageTab.settings => '/home?tab=config',
+                              };
+                              context.go(route);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: IndexedStack(
+                        index: _homeTab.index,
+                        children: <Widget>[
+                          for (final HomeInpageTab tab in HomeInpageTab.values)
+                            _tabViews[tab]?.view ?? const SizedBox.expand(),
                         ],
                       ),
                     ),
@@ -1000,7 +1025,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
-    _cachedRail = built;
     return built;
   }
 }
