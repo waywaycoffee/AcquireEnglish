@@ -17,6 +17,7 @@
 - **构建并装机一律走 `scripts/dev/apk_build_queue.sh [semver]`**：它取顺序锁 → 等别的会话的 `flutter build apk` 跑完 → 取号 → 构建 → 把产物复制到 `~/acquireenglish-builds/` → 装机并回读设备 versionCode 确认。产物共用目录 `build/app/outputs/flutter-apk/` 会被并行会话覆盖，不要再从这个路径直接取包。
 - 装机后发现设备版本不是本次产物，视为被并行会话覆盖：明确报告，不要反复重装抢号。
 - 性能评测包、演示包必须加 `EXTRA_ARGS="--dart-define=APP_UPDATE_OFF=true"`（可叠加 `--dart-define=PERF_LOG=true`）：本包跳过应用内更新检查与安装。注意它挡不住并行会话在测试机上装包，跑测前需确认设备 `versionCode` 与本次产物一致。
+- **性能测试机为独占资源**：`b1481470`（小米 23127PN0CC）跑测期间用 `scripts/dev/perf_device_lock.sh start "<场景>"` 占住、测完 `stop`。占用期间 `apk_build_queue.sh` 会在构建前就退出（退出码 3），不会抢掉正在测的包；本人确需装机时显式 `ALLOW_DURING_PERF=1`。
 
 ## 音视频只走 OSS / API（禁止打进 APK）
 

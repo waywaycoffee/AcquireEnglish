@@ -60,7 +60,21 @@ wait_other_builds() {
   done
 }
 
+PERF_LOCK="$HOME/.acquireenglish-perf-device.lock"
+
+# 性能跑测期间设备被独占：不构建也不装机，避免抢掉别人正在测的包。
+# 需要强制覆盖时显式设 ALLOW_DURING_PERF=1。
+assert_device_free() {
+  if [[ -f "$PERF_LOCK" && "${ALLOW_DURING_PERF:-0}" != "1" ]]; then
+    log "设备被性能跑测独占，跳过本次构建与装机："
+    sed 's/^/    /' "$PERF_LOCK"
+    log "跑测结束后执行 scripts/dev/perf_device_lock.sh stop；确需强制可设 ALLOW_DURING_PERF=1"
+    exit 3
+  fi
+}
+
 acquire_lock
+assert_device_free
 wait_other_builds
 
 VERSION="$(bash "$REPO/scripts/dev/next_version_code.sh" "${SEMVER}")"
@@ -84,6 +98,8 @@ if [[ "$BUILT_CODE" != "$CODE" ]]; then
   log "产物版本号与预期不一致，终止"
   exit 1
 fi
+
+assert_device_free
 
 if ! "$ADB" devices 2>/dev/null | tr -d "\r" | grep -q "device$"; then
   log "没有在线设备，跳过装机"
