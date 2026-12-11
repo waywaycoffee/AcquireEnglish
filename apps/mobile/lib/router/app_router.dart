@@ -1341,6 +1341,15 @@ StatefulShellRoute _primaryRailShell() {
       StatefulShellBranch(
         routes: <RouteBase>[
           GoRoute(
+            path: AppNavDestination.textbooks.route,
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                _railPage(state, const K12TextbookShelfScreen()),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: <RouteBase>[
+          GoRoute(
             path: '/exam',
             pageBuilder: (BuildContext context, GoRouterState state) {
               return _railPage(state, const ExamHomeScreen());

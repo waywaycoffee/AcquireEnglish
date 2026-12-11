@@ -88,6 +88,14 @@ enum AppNavDestination {
     icon: Icons.touch_app_outlined,
     activeIcon: Icons.touch_app_rounded,
   ),
+  textbooks(
+    route: '/textbooks',
+    label: '教材',
+    title: 'K12 教材',
+    subtitle: '人教/译林等课本 PDF + 课次音频；翻页跟读、字幕与缩放。',
+    icon: Icons.menu_book_outlined,
+    activeIcon: Icons.menu_book_rounded,
+  ),
   serialManga(
     route: '/serial-manga',
     label: '漫剧',
@@ -224,6 +232,7 @@ enum AppNavDestination {
         privateTutor,
         serialManga,
         tapReading,
+        textbooks,
         exam,
         battle,
         discover,
