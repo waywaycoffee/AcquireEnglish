@@ -10,6 +10,13 @@
 - 多台设备且无法确定目标时再询问；未连接或未授权时说明原因，不声称安装成功。
 - 安装或推送失败时继续排查并明确报告结果；不要强推远端或通过卸载清除用户数据。
 
+## 版本号与并行构建（多会话同时开发时必读）
+
+- **构建号（versionCode）唯一权威是 `apps/mobile/version_code.txt`**，由 `scripts/dev/next_version_code.sh` 分配：`next = max(仓库计数, 手机已装 versionCode) + 1`，写回文件并改 `pubspec.yaml` 的 `version: <semver>+<number>`。
+- 禁止手写构建号，禁止用 `9.9.999`、`99999` 这类虚高号强推覆盖别人的安装。版本名（semver）照常小步递增，构建号只由脚本给。
+- **构建并装机一律走 `scripts/dev/apk_build_queue.sh [semver]`**：它取顺序锁 → 等别的会话的 `flutter build apk` 跑完 → 取号 → 构建 → 把产物复制到 `~/acquireenglish-builds/` → 装机并回读设备 versionCode 确认。产物共用目录 `build/app/outputs/flutter-apk/` 会被并行会话覆盖，不要再从这个路径直接取包。
+- 装机后发现设备版本不是本次产物，视为被并行会话覆盖：明确报告，不要反复重装抢号。
+
 ## 音视频只走 OSS / API（禁止打进 APK）
 
 - **禁止**把语音、视频文件打进 App（勿放入 `apps/mobile/assets` 或任何随 APK 发布的资源目录）。
