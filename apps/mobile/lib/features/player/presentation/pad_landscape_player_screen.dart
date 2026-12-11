@@ -12,6 +12,8 @@ import 'package:media_kit/media_kit.dart';
 import '../../../constants/endpoints.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
+import 'video_playback_guard.dart';
+
 import '../../../router/app_router.dart';
 import '../../guide/presentation/guide_screen.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
@@ -1385,6 +1387,8 @@ class PadLandscapePlayerScreenState
     // Own the player before opening media so leaving during initialization
     // also releases its decoder and native video output.
     _videoPlayer = player;
+    // 登记到视频闸门：被新页面盖住或切后台时统一暂停，避免后台继续出声。
+    VideoPlaybackGuard.instance.attach(player);
     StudyPlaybackCoordinator.claim(player);
     final int initialPositionMs = state.positionMs;
 
@@ -2574,6 +2578,7 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
 
     final Player player = _videoPlayer!;
     _videoPlayer = null;
+    VideoPlaybackGuard.instance.detach(player);
     StudyPlaybackCoordinator.release(player);
     _videoController = null;
     _videoIsPlaying = false;
@@ -5292,13 +5297,15 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     if (controller == null) {
       return null;
     }
-        return Video(
-          controller: controller,
-          controls: null,
-      subtitleViewConfiguration: kHiddenSubtitleViewConfiguration,
-          pauseUponEnteringBackgroundMode: false,
-          filterQuality: FilterQuality.medium,
-    );
+        return PauseVideoWhenHidden(
+          child: Video(
+            controller: controller,
+            controls: null,
+            subtitleViewConfiguration: kHiddenSubtitleViewConfiguration,
+            pauseUponEnteringBackgroundMode: false,
+            filterQuality: FilterQuality.medium,
+          ),
+        );
   }
 }
 

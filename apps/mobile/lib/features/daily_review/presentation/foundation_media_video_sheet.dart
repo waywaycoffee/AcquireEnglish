@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../player/presentation/video_playback_guard.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
@@ -43,6 +45,7 @@ class _FoundationMediaVideoSheetState extends State<_FoundationMediaVideoSheet> 
   @override
   void initState() {
     super.initState();
+    VideoPlaybackGuard.instance.attach(_player);
     unawaited(_open());
   }
 
@@ -57,6 +60,7 @@ class _FoundationMediaVideoSheetState extends State<_FoundationMediaVideoSheet> 
 
   @override
   void dispose() {
+    VideoPlaybackGuard.instance.detach(_player);
     unawaited(_player.dispose());
     super.dispose();
   }
@@ -104,7 +108,9 @@ class _FoundationMediaVideoSheetState extends State<_FoundationMediaVideoSheet> 
                               style: const TextStyle(color: Colors.white),
                             ),
                           )
-                        : Video(controller: _controller),
+                        : PauseVideoWhenHidden(
+                            child: Video(controller: _controller),
+                          ),
                   ),
                 ),
               ),

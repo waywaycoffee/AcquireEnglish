@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../player/presentation/video_playback_guard.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
@@ -56,6 +58,7 @@ class _ReviewClipPlayerSheetState extends State<_ReviewClipPlayerSheet> {
   @override
   void initState() {
     super.initState();
+    VideoPlaybackGuard.instance.attach(_player);
     unawaited(_open());
   }
 
@@ -87,6 +90,7 @@ class _ReviewClipPlayerSheetState extends State<_ReviewClipPlayerSheet> {
 
   @override
   void dispose() {
+    VideoPlaybackGuard.instance.detach(_player);
     _looping = false;
     unawaited(_positionSub?.cancel());
     unawaited(_player.dispose());
@@ -140,7 +144,9 @@ class _ReviewClipPlayerSheetState extends State<_ReviewClipPlayerSheet> {
                               ),
                             ),
                           )
-                        : Video(controller: _controller),
+                        : PauseVideoWhenHidden(
+                            child: Video(controller: _controller),
+                          ),
                   ),
                 ),
               ),

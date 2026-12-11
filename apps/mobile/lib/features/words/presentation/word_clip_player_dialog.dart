@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../player/presentation/video_playback_guard.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:media_kit/media_kit.dart';
@@ -92,6 +94,7 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
     }
     try {
       final Player player = Player();
+      VideoPlaybackGuard.instance.attach(player);
       final VideoController controller = VideoController(player);
       await player.open(Media(src), play: false);
       final Duration start = Duration(
@@ -269,6 +272,7 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
     final Player? player = _player;
     _player = null;
     if (player != null) {
+      VideoPlaybackGuard.instance.detach(player);
       unawaited(player.dispose());
     }
     super.dispose();
@@ -373,7 +377,9 @@ class _WordClipPlayerDialogState extends ConsumerState<WordClipPlayerDialog> {
                               emptyUrl: !clip.hasStream,
                             )
                           else
-                            Video(controller: _controller!),
+                            PauseVideoWhenHidden(
+                              child: Video(controller: _controller!),
+                            ),
                           if (!_loading && !_degraded)
                             Positioned(
                               left: 10,

@@ -46,6 +46,7 @@ import '../features/learning_modules/phonics_nessy_course_screen.dart';
 // ignore_for_file: prefer_function_declarations_over_variables
 
 import 'package:flutter/material.dart';
+import '../features/player/presentation/video_playback_guard.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -204,6 +205,9 @@ GoRouter goRouter(Ref ref) {
   // Cold start: splash → login → onboarding → home.
   // Vocab placement is skippable; home reminds until completed.
   initialLocation: coldStart(),
+  // 路由一变就掐掉视频声音：页面被新页面盖住时不会 dispose，
+  // 不处理就会出现“界面已经切走、视频还在后台出声”。
+  observers: <NavigatorObserver>[VideoPlaybackRouteObserver()],
   redirect: (BuildContext context, GoRouterState state) {
     final bool done = readOnboardingCompletedSync();
     final bool splashDone = readSessionSplashDone();

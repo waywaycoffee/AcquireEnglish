@@ -16,6 +16,7 @@ import 'features/digital_human/domain/phoneme_hint_for_word.dart';
 import 'features/digital_human/domain/phoneme_lexicon.dart';
 import 'features/import_course/domain/video_cover_extractor.dart';
 import 'features/player/presentation/player_backend.dart';
+import 'features/player/presentation/video_playback_guard.dart';
 import 'features/player/presentation/transcript_reader_window.dart';
 import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/subtitle_completion/subtitle_completion_runtime.dart';
@@ -49,6 +50,8 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   await _configureDesktopWindow();
   await EasyLocalization.ensureInitialized();
   initializeVideoPlayerBackend();
+  // 切到后台/被系统隐藏时把视频声音收掉，避免锁屏后继续出声。
+  VideoPlaybackLifecycleGuard.instance.register();
   await initHive();
   // 图片缓存上限：唯一一处设置，页面里不要再各自调高。
   // 默认 100MB/1000 张对低内存机过大，封面解码后每张约 0.3–1MB，

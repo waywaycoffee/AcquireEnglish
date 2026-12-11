@@ -17,6 +17,8 @@ import 'package:media_kit/media_kit.dart';
 import '../../../constants/endpoints.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
+import 'video_playback_guard.dart';
+
 import '../../../config/theme/theme_logic.dart';
 import '../../../router/app_router.dart';
 import '../../daily_path/domain/course_plan.dart';
@@ -1977,6 +1979,8 @@ class PadPortraitPlayerScreenState
     // Own the player before opening media so leaving during initialization
     // also releases its decoder and native video output.
     _videoPlayer = player;
+    // 登记到视频闸门：被新页面盖住或切后台时统一暂停，避免后台继续出声。
+    VideoPlaybackGuard.instance.attach(player);
     StudyPlaybackCoordinator.claim(player);
     final int initialPositionMs = state.positionMs;
 
@@ -3329,6 +3333,7 @@ class PadPortraitPlayerScreenState
 
     final Player player = _videoPlayer!;
     _videoPlayer = null;
+    VideoPlaybackGuard.instance.detach(player);
     StudyPlaybackCoordinator.release(player);
     _videoController = null;
     _videoIsPlaying = false;
@@ -8609,12 +8614,15 @@ class PadPortraitPlayerScreenState
     }
     // Never paint media_kit softsubs on the video surface — hardsubs are
     // already in the frame, and learners read the list under the player.
-    return Video(
-      controller: controller,
-      controls: null,
-      subtitleViewConfiguration: kHiddenSubtitleViewConfiguration,
-      pauseUponEnteringBackgroundMode: false,
-      filterQuality: FilterQuality.medium,
+    // 被切走的 tab / 被遮住的画面不会 dispose，靠这里把声音停掉。
+    return PauseVideoWhenHidden(
+      child: Video(
+        controller: controller,
+        controls: null,
+        subtitleViewConfiguration: kHiddenSubtitleViewConfiguration,
+        pauseUponEnteringBackgroundMode: false,
+        filterQuality: FilterQuality.medium,
+      ),
     );
   }
 }
