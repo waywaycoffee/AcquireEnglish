@@ -3987,6 +3987,11 @@ class PadPortraitPlayerScreenState
     final Map<int, String> notesBefore = Map<int, String>.of(
       _lineNotesByStartMs,
     );
+    final PlayerCourseLookupResult courseContext =
+        resolvePlayerCourseForEpisode(
+          courses: ref.read(libraryCatalogProvider),
+          episodeId: widget.episodeId,
+        );
     final SubtitleProofreadResult? result =
         await Navigator.of(context).push<SubtitleProofreadResult>(
           MaterialPageRoute<SubtitleProofreadResult>(
@@ -4001,6 +4006,8 @@ class PadPortraitPlayerScreenState
                 await _videoPlayer?.play();
               },
               onStopPlayback: () => unawaited(_videoPlayer?.pause()),
+              onCollectWord: (String word) =>
+                  _handleCollectWord(word, courseContext),
             ),
           ),
         );
@@ -4021,6 +4028,23 @@ class PadPortraitPlayerScreenState
       await saveManualEnglishLocks(
         episodeId: widget.episodeId,
         locks: merged,
+      );
+    }
+    final Map<int, String> zhLocks = <int, String>{};
+    for (int i = 0; i < result.lines.length && i < before.length; i++) {
+      final PlayerSubtitleLine next = result.lines[i];
+      if (next.chinese.trim() != before[i].chinese.trim()) {
+        zhLocks[next.startMs] = next.chinese.trim();
+      }
+    }
+    if (zhLocks.isNotEmpty) {
+      final Map<int, String> mergedZh = <int, String>{
+        ...await loadManualChineseLocks(episodeId: widget.episodeId),
+        ...zhLocks,
+      };
+      await saveManualChineseLocks(
+        episodeId: widget.episodeId,
+        locks: mergedZh,
       );
     }
     setState(() {
@@ -4045,11 +4069,8 @@ class PadPortraitPlayerScreenState
       );
     }
     if (mounted) {
-      _showMessage(
-        locks.isEmpty && result.notes.isEmpty
-            ? '校对完成'
-            : '已保存 ${locks.length} 处修改',
-      );
+      final int changed = locks.length + zhLocks.length;
+      _showMessage(changed == 0 ? '校对完成' : '已保存 $changed 处修改');
     }
   }
 

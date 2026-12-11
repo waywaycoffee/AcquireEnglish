@@ -26,6 +26,7 @@ class SubtitleProofreadScreen extends StatefulWidget {
     required this.initialNotes,
     required this.onPlayLine,
     required this.onStopPlayback,
+    this.onCollectWord,
     super.key,
   });
 
@@ -34,6 +35,9 @@ class SubtitleProofreadScreen extends StatefulWidget {
   final Future<void> Function(PlayerSubtitleLine line) onPlayLine;
   final VoidCallback onStopPlayback;
 
+  /// Collects one word from the current line into the word book.
+  final ValueChanged<String>? onCollectWord;
+
   @override
   State<SubtitleProofreadScreen> createState() =>
       _SubtitleProofreadScreenState();
@@ -41,8 +45,12 @@ class SubtitleProofreadScreen extends StatefulWidget {
 
 class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
   late final List<TextEditingController> _english;
+  late final List<TextEditingController> _chinese;
   late final Map<int, String> _notes;
   late final Set<int> _checked;
+
+  /// Words already sent to the word book during this pass.
+  final Set<String> _collected = <String>{};
   int _index = 0;
   bool _playing = false;
   bool _openWordCards = false;
@@ -54,12 +62,19 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
       for (final PlayerSubtitleLine line in widget.lines)
         TextEditingController(text: line.english),
     ];
+    _chinese = <TextEditingController>[
+      for (final PlayerSubtitleLine line in widget.lines)
+        TextEditingController(text: line.chinese),
+    ];
     _notes = Map<int, String>.of(widget.initialNotes);
   }
 
   @override
   void dispose() {
     for (final TextEditingController controller in _english) {
+      controller.dispose();
+    }
+    for (final TextEditingController controller in _chinese) {
       controller.dispose();
     }
     super.dispose();
@@ -154,18 +169,24 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
                           _checked.add(_index);
                         }),
                       ),
-                      if (_current.chinese.trim().isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            _current.chinese,
-                            style: TextStyle(
-                              color: AppDesignTokens.textSecondary,
-                              fontSize: 13,
-                              height: 1.4,
-                            ),
-                          ),
+                      TextField(
+                        controller: _chinese[_index],
+                        minLines: 1,
+                        maxLines: 3,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 13.5,
+                          height: 1.4,
                         ),
+                        decoration: const InputDecoration(
+                          labelText: '中文字幕（可改）',
+                          border: InputBorder.none,
+                          isDense: true,
+                        ),
+                        onChanged: (_) => setState(() {
+                          _checked.add(_index);
+                        }),
+                      ),
                     ],
                   ),
                 ),
@@ -185,6 +206,38 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
                     ),
                   ],
                 ),
+                if (widget.onCollectWord != null) ...<Widget>[
+                  const SizedBox(height: 10),
+                  Text(
+                    '点一个词收进生词本',
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: <Widget>[
+                      for (final String word in _lineWords(_current))
+                        ActionChip(
+                          label: Text(
+                            _collected.contains(word) ? '$word ✓' : word,
+                            style: const TextStyle(fontSize: 12.5),
+                          ),
+                          backgroundColor: _collected.contains(word)
+                              ? AppDesignTokens.brandGreen.withValues(alpha: 0.16)
+                              : AppDesignTokens.appWhite,
+                          onPressed: () {
+                            if (_collected.contains(word)) return;
+                            widget.onCollectWord!(word);
+                            setState(() => _collected.add(word));
+                          },
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 16),
                 TextFormField(
                   key: ValueKey<int>(_current.startMs),
@@ -286,13 +339,29 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
     widget.onPlayLine(_current);
   }
 
+  /// Words offered for one-tap collection: 3+ letters, once each.
+  List<String> _lineWords(PlayerSubtitleLine line) {
+    final Set<String> seen = <String>{};
+    for (final RegExpMatch match
+        in RegExp("[A-Za-z][A-Za-z'-]{2,}").allMatches(line.english)) {
+      seen.add(match.group(0)!);
+    }
+    return seen.take(12).toList(growable: false);
+  }
+
   void _finish() {
     _stopPlayback();
     final List<PlayerSubtitleLine> edited = <PlayerSubtitleLine>[];
     for (int i = 0; i < widget.lines.length; i++) {
       final String text = _english[i].text.trim();
+      final String zh = _chinese[i].text.trim();
       final PlayerSubtitleLine line = widget.lines[i];
-      edited.add(text.isEmpty ? line : line.copyWith(english: text));
+      edited.add(
+        line.copyWith(
+          english: text.isEmpty ? null : text,
+          chinese: zh.isEmpty ? null : zh,
+        ),
+      );
     }
     Navigator.of(context).pop(
       SubtitleProofreadResult(
