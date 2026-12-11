@@ -112,19 +112,35 @@ async def lifespan(_: FastAPI):
         load_into_settings()
     except Exception:  # noqa: BLE001
         pass
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-        await ensure_schema_columns(conn)
-    async with SessionLocal() as session:
-        await ensure_default_skus(session)
-        await ensure_commerce_skus(session)
-        from app.services.community_seed import ensure_community_seed
-        from app.services.cosmetics_seed import ensure_cosmetics_catalog
-        from app.services.owner_pro_seed import ensure_default_pro_users
+    async def _startup_db() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            await ensure_schema_columns(conn)
+        async with SessionLocal() as session:
+            await ensure_default_skus(session)
+            await ensure_commerce_skus(session)
+            from app.services.community_seed import ensure_community_seed
+            from app.services.cosmetics_seed import ensure_cosmetics_catalog
+            from app.services.owner_pro_seed import ensure_default_pro_users
 
-        await ensure_community_seed(session)
-        await ensure_cosmetics_catalog(session)
-        await ensure_default_pro_users(session)
+            await ensure_community_seed(session)
+            await ensure_cosmetics_catalog(session)
+            await ensure_default_pro_users(session)
+
+    # 多 worker 同时启动会并发建表 / 灌种子，Postgres 上表现为
+    # duplicate key（pg_type_typname_nsp_index）或 deadlock，直接让某个 worker 起不来。
+    # 用会话级 advisory lock 串行化，后到的 worker 拿到锁时表已存在，走 checkfirst 空跑。
+    if engine.dialect.name.startswith("postgres"):
+        from sqlalchemy import text
+
+        async with engine.connect() as lock_conn:
+            await lock_conn.execute(text("SELECT pg_advisory_lock(918273645)"))
+            try:
+                await _startup_db()
+            finally:
+                await lock_conn.execute(text("SELECT pg_advisory_unlock(918273645)"))
+    else:
+        await _startup_db()
     start_background_worker()
     # CMUdict 首次查询要解压 3.6MB，放后台线程预热，避免第一个音素请求等 1s。
     from app.services import phoneme_hints
