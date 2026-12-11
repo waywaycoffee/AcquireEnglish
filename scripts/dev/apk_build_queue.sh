@@ -21,6 +21,12 @@ AAPT="${AAPT:-/Users/way/Library/Android/sdk/build-tools/36.0.0/aapt}"
 OUT_DIR="$HOME/acquireenglish-builds"
 LOCK_DIR="/tmp/acquireenglish-apk.lock"
 PKG="com.acquire.english"
+if [[ -z "${ADB_SERIAL:-}" ]]; then
+  ADB_SERIAL="$("$ADB" devices 2>/dev/null | tr -d '\r' | awk '$2=="device"{print $1; exit}')"
+fi
+if [[ -z "${ADB_SERIAL:-}" ]]; then
+  ADB_SERIAL=""  # 没有在线设备时不带 -s，交给调用方处理
+fi
 MAX_WAIT=${MAX_WAIT:-3600}
 
 SEMVER="${1:-}"
@@ -81,15 +87,15 @@ if ! "$ADB" devices 2>/dev/null | tr -d "\r" | grep -q "device$"; then
   exit 0
 fi
 
-INSTALLED="$("$ADB" shell dumpsys package "$PKG" | tr -d "\r" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
+INSTALLED="$("$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell dumpsys package "$PKG" | tr -d "\r" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
 if [[ -n "$INSTALLED" ]] && (( INSTALLED > CODE )); then
   log "设备已是更高版本 ${INSTALLED}，跳过装机"
   exit 0
 fi
 
 log "安装"
-"$ADB" install -r "$SNAP" | tail -1
-AFTER="$("$ADB" shell dumpsys package "$PKG" | tr -d "\r" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
+"$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} install -r "$SNAP" | tail -1
+AFTER="$("$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell dumpsys package "$PKG" | tr -d "\r" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
 if [[ "$AFTER" == "$CODE" ]]; then
   log "装机完成，设备版本 ${AFTER}"
 else

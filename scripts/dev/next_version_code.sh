@@ -16,6 +16,12 @@ MOBILE="$REPO/apps/mobile"
 COUNTER="$MOBILE/version_code.txt"
 ADB="${ADB:-/Users/way/Library/Android/sdk/platform-tools/adb}"
 PKG="com.acquire.english"
+if [[ -z "${ADB_SERIAL:-}" ]]; then
+  ADB_SERIAL="$("$ADB" devices 2>/dev/null | tr -d '\r' | awk '$2=="device"{print $1; exit}')"
+fi
+if [[ -z "${ADB_SERIAL:-}" ]]; then
+  ADB_SERIAL=""  # 没有在线设备时不带 -s，交给调用方处理
+fi
 LOCK_DIR="/tmp/acquireenglish-version.lock"
 
 [[ -f "$COUNTER" ]] || echo 0 > "$COUNTER"
@@ -41,7 +47,7 @@ FROM_FILE="${FROM_FILE:-0}"
 
 FROM_DEVICE=0
 if "$ADB" devices 2>/dev/null | tr -d "\r" | grep -q "device$"; then
-  FROM_DEVICE="$("$ADB" shell dumpsys package "$PKG" 2>/dev/null | tr -d "\r" \
+  FROM_DEVICE="$("$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell dumpsys package "$PKG" 2>/dev/null | tr -d "\r" \
     | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
   FROM_DEVICE="${FROM_DEVICE:-0}"
 fi
