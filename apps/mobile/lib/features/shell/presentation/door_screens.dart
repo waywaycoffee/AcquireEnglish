@@ -1,0 +1,416 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../word_guard/presentation/wg_hall_screen.dart';
+import '../../word_guard/presentation/wg_pet_room_screen.dart';
+import 'shell_page.dart';
+
+/// 读读: 小说、绘本、杂志、漫画.
+class ReadDoorScreen extends StatefulWidget {
+  const ReadDoorScreen({super.key});
+
+  @override
+  State<ReadDoorScreen> createState() => _ReadDoorScreenState();
+}
+
+class _ReadDoorScreenState extends State<ReadDoorScreen> {
+  int _index = 0;
+
+  static const List<({String label, String title, String subtitle, String route})>
+      _tabs = <({String label, String title, String subtitle, String route})>[
+    (
+      label: '小说',
+      title: '接着读',
+      subtitle: '书架上的下一页',
+      route: '/reading/catalog',
+    ),
+    (
+      label: '绘本',
+      title: '点一句，听一句',
+      subtitle: '绘本跟读',
+      route: '/reading/tapbooks',
+    ),
+    (
+      label: '杂志',
+      title: '短文章',
+      subtitle: 'VOA 和分级新闻',
+      route: '/reading/catalog?source=voa',
+    ),
+    (
+      label: '漫画',
+      title: '今日漫剧',
+      subtitle: '词书里的词，串成一集',
+      route: '/serial-manga',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final ({String label, String route, String subtitle, String title}) tab =
+        _tabs[_index];
+    return ShellPage(
+      destination: AppNavDestination.reading,
+      title: '读读',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        children: <Widget>[
+          _Segment(
+            labels: _tabs.map((tab) => tab.label).toList(growable: false),
+            index: _index,
+            onChanged: (int value) => setState(() => _index = value),
+          ),
+          const SizedBox(height: 16),
+          _OpenCard(
+            eyebrow: '接着昨天',
+            title: tab.title,
+            subtitle: tab.subtitle,
+            action: '打开${tab.label}',
+            onPressed: () => context.go(tab.route),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 学学: 单词、语法、课本、测验.
+class StudyDoorScreen extends StatefulWidget {
+  const StudyDoorScreen({super.key});
+
+  @override
+  State<StudyDoorScreen> createState() => _StudyDoorScreenState();
+}
+
+class _StudyDoorScreenState extends State<StudyDoorScreen> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ShellPage(
+      destination: AppNavDestination.words,
+      title: '学学',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        children: <Widget>[
+          _Segment(
+            labels: const <String>['单词', '语法', '课本', '测验'],
+            index: _index,
+            onChanged: (int value) => setState(() => _index = value),
+          ),
+          const SizedBox(height: 16),
+          switch (_index) {
+            0 => _OpenCard(
+                eyebrow: '富词卡',
+                title: '今天到期的词',
+                subtitle: '精讲、例句、词根、拼读，一张卡背完',
+                action: '开始背',
+                onPressed: () => context.go('/review/session?due=1'),
+              ),
+            1 => _OpenCard(
+                eyebrow: '语法',
+                title: '知识点和图谱',
+                subtitle: '初高中语法，按路径往下走',
+                action: '打开语法',
+                onPressed: () => context.go('/grammar'),
+              ),
+            2 => _OpenCard(
+                eyebrow: '课本',
+                title: '教材',
+                subtitle: '人教、译林和新概念',
+                action: '打开课本',
+                onPressed: () => context.go('/reading/textbooks'),
+              ),
+            _ => _OpenCard(
+                eyebrow: '测验',
+                title: '专项、模考、错题本',
+                subtitle: '考试收在这里',
+                action: '去测验',
+                onPressed: () => context.go('/exam'),
+              ),
+          },
+        ],
+      ),
+    );
+  }
+}
+
+/// 玩玩: 游戏系统、宠物系统、成长系统.
+class PlayDoorScreen extends StatelessWidget {
+  const PlayDoorScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ShellPage(
+      destination: AppNavDestination.battle,
+      title: '玩玩',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        children: <Widget>[
+          _OpenCard(
+            eyebrow: '游戏系统',
+            title: '森林守卫',
+            subtitle: '学习攒糖果，听音辨词，守住这一关',
+            action: '继续这一关',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          _OpenCard(
+            eyebrow: '宠物系统',
+            title: '宠物房',
+            subtitle: '弹珠养成的那只，在这里',
+            action: '去看宠物',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const WgPetRoomScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          _OpenCard(
+            eyebrow: '成长系统',
+            title: '这周的收获',
+            subtitle: '情景记忆和投入',
+            action: '打开成长',
+            onPressed: () => context.go('/growth'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 我的: 资源（原社区）和设置.
+class MineDoorScreen extends StatelessWidget {
+  const MineDoorScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ShellPage(
+      destination: AppNavDestination.settings,
+      title: '我的',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        children: <Widget>[
+          _LinkRow(
+            icon: Icons.groups_outlined,
+            title: '资源',
+            subtitle: '真题、素材和互评',
+            onTap: () => context.go('/discover'),
+          ),
+          const SizedBox(height: 12),
+          _LinkRow(
+            icon: Icons.settings_outlined,
+            title: '设置',
+            subtitle: '目标、水平、播放与界面',
+            onTap: () => context.go('/settings/preferences'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Segment extends StatelessWidget {
+  const _Segment({
+    required this.labels,
+    required this.index,
+    required this.onChanged,
+  });
+
+  final List<String> labels;
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Row(
+          children: <Widget>[
+            for (int i = 0; i < labels.length; i++)
+              Expanded(
+                child: Material(
+                  color: i == index
+                      ? AppDesignTokens.navAccentSoft
+                      : AppDesignTokens.appWhite,
+                  borderRadius: BorderRadius.circular(10),
+                  child: InkWell(
+                    onTap: () => onChanged(i),
+                    borderRadius: BorderRadius.circular(10),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        labels[i],
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: i == index
+                              ? AppDesignTokens.navAccent
+                              : AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OpenCard extends StatelessWidget {
+  const _OpenCard({
+    required this.eyebrow,
+    required this.title,
+    required this.subtitle,
+    required this.action,
+    required this.onPressed,
+  });
+
+  final String eyebrow;
+  final String title;
+  final String subtitle;
+  final String action;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppDesignTokens.appWhite,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppDesignTokens.borderGray),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              eyebrow,
+              style: TextStyle(
+                color: AppDesignTokens.navAccent,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              title,
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              height: 44,
+              child: FilledButton(
+                onPressed: onPressed,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.navAccent,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: Text(
+                  action,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppDesignTokens.borderGray),
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(icon, color: AppDesignTokens.navAccent, size: 20),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      title,
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

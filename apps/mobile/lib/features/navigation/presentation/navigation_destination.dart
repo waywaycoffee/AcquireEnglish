@@ -245,6 +245,107 @@ enum AppNavDestination {
 
   static const int bottomBarVisibleCount = 5;
 
+  /// Phone shell: 看看、读读、拍拍、学学、玩玩、我的.
+  static const List<AppNavDestination> shellDestinations = <AppNavDestination>[
+    library,
+    reading,
+    oralCoach,
+    words,
+    battle,
+    settings,
+  ];
+
+  /// Which of the six doors is highlighted for [this] destination.
+  AppNavDestination get shellTab {
+    switch (this) {
+      case library:
+      case home:
+      case homeRecommend:
+      case homeConfig:
+      case importCourse:
+      case guide:
+        return library;
+      case reading:
+      case tapReading:
+      case serialManga:
+        return reading;
+      case oralCoach:
+      case privateTutor:
+      case aiTutor:
+        return oralCoach;
+      case words:
+      case grammar:
+      case textbooks:
+      case exam:
+      case review:
+        return words;
+      case battle:
+      case growth:
+      case phrases:
+        return battle;
+      case settings:
+      case discover:
+        return settings;
+    }
+  }
+
+  String get shellLabel {
+    switch (shellTab) {
+      case library:
+        return '看看';
+      case reading:
+        return '读读';
+      case oralCoach:
+        return '拍拍';
+      case words:
+        return '学学';
+      case battle:
+        return '玩玩';
+      case settings:
+        return '我的';
+      default:
+        return label;
+    }
+  }
+
+  IconData get shellIcon {
+    switch (shellTab) {
+      case library:
+        return LucideIcons.clapperboard;
+      case reading:
+        return LucideIcons.bookOpen;
+      case oralCoach:
+        return LucideIcons.camera;
+      case words:
+        return LucideIcons.layers;
+      case battle:
+        return LucideIcons.gamepad2;
+      case settings:
+        return LucideIcons.user;
+      default:
+        return icon;
+    }
+  }
+
+  String get shellRoute {
+    switch (shellTab) {
+      case library:
+        return library.route;
+      case reading:
+        return reading.route;
+      case oralCoach:
+        return oralCoach.route;
+      case words:
+        return words.route;
+      case battle:
+        return battle.route;
+      case settings:
+        return settings.route;
+      default:
+        return route;
+    }
+  }
+
   /// Destinations offered from overflow / more menus.
   static List<AppNavDestination> get moreMenuDestinations =>
       values

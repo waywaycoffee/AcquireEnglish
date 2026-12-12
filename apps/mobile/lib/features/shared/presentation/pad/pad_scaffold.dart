@@ -5,16 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../ear_grind/data/ear_grind_controller.dart';
 import '../../../ear_grind/presentation/widgets/ear_grind_floating_cd.dart';
-import '../../../navigation/presentation/app_nav_rail.dart';
-import '../../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
+import '../../../navigation/presentation/shell_tab_bar.dart';
 import '../../../navigation/presentation/sidebar_collapsed_provider.dart';
-import '../../../onboarding/presentation/feature_tour_keys.dart';
 import '../../../onboarding/presentation/feature_tour_overlay.dart';
 import '../../../onboarding/presentation/feature_tour_provider.dart';
 import '../continue_learning_button.dart';
 import 'app_design_tokens.dart';
-import 'pad_sidebar.dart';
 
 class PadScaffold extends ConsumerStatefulWidget {
   const PadScaffold({
@@ -97,8 +94,6 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final Size size = MediaQuery.sizeOf(context);
-    final bool useIconRail = size.width < 840;
     final Color scaffoldColor =
         widget.backgroundColor ?? AppDesignTokens.softWhite;
     final bool tourActive = ref.watch(
@@ -125,19 +120,14 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
         top: false,
         bottom: false,
         child: widget.showNavigation
-            ? CollapsibleSidebarLayout(
-                forceExpanded: tourActive,
-                sidebarExtent: useIconRail
-                    ? AppNavRail.width
-                    : PadSidebar.extentOf(context),
-                sidebar: useIconRail
-                    ? AppNavRail(
-                        key: tourActive ? FeatureTourKeys.bottomNav : null,
-                        current: widget.currentDestination,
-                        attachTourKeys: tourActive,
-                      )
-                    : PadSidebar(current: widget.currentDestination),
-                content: content,
+            ? Column(
+                children: <Widget>[
+                  Expanded(child: content),
+                  ShellTabBar(
+                    current: widget.currentDestination,
+                    attachTourKeys: tourActive,
+                  ),
+                ],
               )
             : content,
       ),

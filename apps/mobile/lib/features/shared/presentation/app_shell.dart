@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../navigation/presentation/app_nav_rail.dart';
-import '../../navigation/presentation/collapsible_sidebar_layout.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../navigation/presentation/shell_tab_bar.dart';
 import 'pad/app_design_tokens.dart';
 
 class AppShell extends StatelessWidget {
@@ -41,10 +40,11 @@ class AppShell extends StatelessWidget {
 
     final Widget content = currentDestination == null
         ? centered
-        : CollapsibleSidebarLayout(
-            sidebarExtent: AppNavRail.width,
-            sidebar: AppNavRail(current: currentDestination!),
-            content: centered,
+        : Column(
+            children: <Widget>[
+              Expanded(child: centered),
+              ShellTabBar(current: currentDestination!),
+            ],
           );
 
     return Scaffold(

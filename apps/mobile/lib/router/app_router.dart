@@ -73,6 +73,8 @@ import '../features/player/presentation/subtitle_vocab_freq_screen.dart';
 import '../features/learner_model/domain/learner_skill_profile.dart';
 import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
+import '../features/shell/presentation/door_screens.dart';
+import '../features/shell/presentation/watch_feed_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
 import '../features/player/presentation/player_screen.dart';
 import '../features/tv/presentation/tv_home_screen.dart';
@@ -131,7 +133,6 @@ import '../features/onboarding/presentation/auth_source_guide_screen.dart';
 import '../features/onboarding/presentation/auth_sources_settings_screen.dart';
 import '../features/onboarding/presentation/first_open_onboarding_screen.dart';
 import '../features/onboarding/presentation/onboarding_provider.dart';
-import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/navigation/presentation/navigation_destination.dart';
 import '../features/season/presentation/season_screen.dart';
 import '../features/shared/presentation/pad/pad_scaffold.dart';
@@ -200,7 +201,7 @@ GoRouter goRouter(Ref ref) {
     if (!readSessionSplashDone()) return '/onboarding/auth-guide';
     if (!signedIn) return SGRoute.login.route;
     if (!readOnboardingCompletedSync()) return '/onboarding';
-    return SGRoute.home.route;
+    return SGRoute.library.route;
   }
 
   return GoRouter(
@@ -1242,6 +1243,9 @@ StatefulShellRoute _primaryRailShell() {
               final String initialView =
                   state.uri.queryParameters['view'] ?? 'list';
               final String tab = (state.uri.queryParameters['tab'] ?? '').trim();
+              if (state.uri.queryParameters.isEmpty) {
+                return _railPage(state, const WatchFeedScreen());
+              }
               return _railPage(
                 state,
                 LibraryScreen(
@@ -1281,12 +1285,13 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: '/reading',
             pageBuilder: (BuildContext context, GoRouterState state) {
+              final bool selectForStudy =
+                  state.uri.queryParameters['selectForStudy'] == '1';
               return _railPage(
                 state,
-                ReadingHubScreen(
-                  selectForStudy:
-                      state.uri.queryParameters['selectForStudy'] == '1',
-                ),
+                selectForStudy
+                    ? const ReadingHubScreen(selectForStudy: true)
+                    : const ReadDoorScreen(),
               );
             },
           ),
@@ -1298,6 +1303,9 @@ StatefulShellRoute _primaryRailShell() {
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
               final String? tabQ = state.uri.queryParameters['tab'];
+              if (tabQ == null || tabQ.trim().isEmpty) {
+                return _railPage(state, const StudyDoorScreen());
+              }
               final int tab = switch (tabQ) {
                 'graph' || 'map' || 'roots' => 1,
                 'list' || 'scene' || 'chunk' => 2,
@@ -1383,8 +1391,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              // 游戏首屏 = 森林守卫大厅；关卡地图、弹珠台、宠物房都从这里进。
-              return _railPage(state, const WgHallScreen());
+              return _railPage(state, const PlayDoorScreen());
             },
           ),
         ],
@@ -1436,8 +1443,16 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: SGRoute.settings.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const SettingsScreen());
+              return _railPage(state, const MineDoorScreen());
             },
+            routes: <RouteBase>[
+              GoRoute(
+                path: 'preferences',
+                pageBuilder: (BuildContext context, GoRouterState state) {
+                  return _railPage(state, const SettingsScreen());
+                },
+              ),
+            ],
           ),
         ],
       ),
