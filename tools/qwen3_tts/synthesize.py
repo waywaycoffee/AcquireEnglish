@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,10 @@ except ImportError:
     from config import map_reading_voice, resolve_model_path
 
 _MODEL: Any = None
+
+# Batched generate_custom_voice is ~3–6× faster than one sentence at a time
+# (measured on 5060 Ti: batch8 ≈ 5.8× vs sequential).
+DEFAULT_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "12")))
 
 
 def _pick_attn() -> str:
@@ -44,6 +49,15 @@ def get_model():
     return _MODEL
 
 
+def _normalize_lang(language: str | None, mapped: dict[str, str]) -> str:
+    lang = language or mapped.get("language") or "Auto"
+    if lang.lower() in ("en", "english"):
+        return "English"
+    if lang.lower() in ("zh", "cn", "chinese"):
+        return "Chinese"
+    return lang
+
+
 def synthesize_wav(
     text: str,
     out_wav: Path,
@@ -57,19 +71,14 @@ def synthesize_wav(
     if not text:
         raise ValueError("empty text")
     mapped = map_reading_voice(voice)
-    lang = language or mapped.get("language") or "Auto"
-    if lang.lower() in ("en", "english"):
-        lang = "English"
-    elif lang.lower() in ("zh", "cn", "chinese"):
-        lang = "Chinese"
-
+    lang = _normalize_lang(language, mapped)
     model = get_model()
-    instruct = mapped.get("instruct") or ""
+    # 0.6B CustomVoice ignores instruct inside qwen_tts; pass None explicitly.
     wavs, sr = model.generate_custom_voice(
         text=text,
         language=lang,
         speaker=mapped["speaker"],
-        instruct=instruct,
+        instruct=None,
     )
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out_wav), wavs[0], sr)
@@ -94,6 +103,67 @@ def wav_to_mp3(wav_path: Path, mp3_path: Path) -> bool:
         check=False,
     )
     return result.returncode == 0 and mp3_path.is_file() and mp3_path.stat().st_size > 64
+
+
+def synthesize_batch_wavs(
+    texts: list[str],
+    *,
+    voice: str = "longanfengyue",
+    language: str | None = None,
+) -> tuple[list[Any], int]:
+    """Generate wav arrays for many sentences in one GPU forward (batched)."""
+    cleaned: list[str] = []
+    for raw in texts:
+        text = " ".join((raw or "").split())
+        if not text:
+            raise ValueError("empty text in batch")
+        cleaned.append(text)
+    if not cleaned:
+        return [], 24000
+    mapped = map_reading_voice(voice)
+    lang = _normalize_lang(language, mapped)
+    speaker = mapped["speaker"]
+    n = len(cleaned)
+    model = get_model()
+    wavs, sr = model.generate_custom_voice(
+        text=cleaned,
+        language=[lang] * n,
+        speaker=[speaker] * n,
+        instruct=None,
+    )
+    return list(wavs), int(sr)
+
+
+def synthesize_batch_to_mp3s(
+    texts: list[str],
+    out_dir: Path,
+    *,
+    voice: str = "longanfengyue",
+    language: str = "en",
+) -> list[Path]:
+    """Batch-GPU synthesize then parallel ffmpeg encode to mp3 files."""
+    import soundfile as sf
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    wavs, sr = synthesize_batch_wavs(texts, voice=voice, language=language)
+    wav_paths: list[Path] = []
+    mp3_paths: list[Path] = []
+    for i, wav in enumerate(wavs):
+        wav_path = out_dir / f"{i}.wav"
+        mp3_path = out_dir / f"{i}.mp3"
+        sf.write(str(wav_path), wav, sr)
+        wav_paths.append(wav_path)
+        mp3_paths.append(mp3_path)
+
+    def _enc(pair: tuple[Path, Path]) -> bool:
+        return wav_to_mp3(pair[0], pair[1])
+
+    with ThreadPoolExecutor(max_workers=min(8, max(1, len(wav_paths)))) as pool:
+        oks = list(pool.map(_enc, zip(wav_paths, mp3_paths)))
+    if not all(oks):
+        bad = [i for i, ok in enumerate(oks) if not ok]
+        raise RuntimeError(f"ffmpeg mp3 encode failed for indices {bad}")
+    return mp3_paths
 
 
 def synthesize_to_mp3(

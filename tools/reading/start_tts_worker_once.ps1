@@ -2,8 +2,8 @@
 # Used by install_tts_worker.ps1 (Startup folder). Safe on every logon.
 param(
   [switch]$Foreground,
-  # Parallel page workers on one 5060 Ti (each loads ~4–5 GiB). Default 2 after
-  # measured ~1.7× throughput vs single despite mild contention.
+  # With QWEN3_TTS_BATCH=8, one worker saturates the GPU better than two
+  # contending sequential workers. Override via -Workers or READING_TTS_WORKERS.
   [int]$Workers = 0
 )
 
@@ -18,10 +18,13 @@ $env:READING_TTS_PROVIDER = $provider
 if (-not (($env:READING_TTS_SSH -as [string]).Trim())) {
   $env:READING_TTS_SSH = "acquireenglish-ts"
 }
+if (-not (($env:QWEN3_TTS_BATCH -as [string]).Trim())) {
+  $env:QWEN3_TTS_BATCH = "12"
+}
 if ($Workers -le 0) {
   $fromEnv = 0
   [void][int]::TryParse(($env:READING_TTS_WORKERS -as [string]), [ref]$fromEnv)
-  $Workers = if ($fromEnv -gt 0) { $fromEnv } else { 2 }
+  $Workers = if ($fromEnv -gt 0) { $fromEnv } else { 1 }
 }
 if ($Workers -lt 1) { $Workers = 1 }
 if ($Workers -gt 3) { $Workers = 3 }

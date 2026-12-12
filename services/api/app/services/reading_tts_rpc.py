@@ -75,6 +75,28 @@ async def run(command: dict) -> dict | None:
 
         data = base64.b64decode(b64)
         return rsc.save_bytes(data, text=text, voice=voice, language=language)
+    if action == "upload_batch":
+        # One SSH round-trip for a page chunk (paired with batched GPU synth).
+        import base64
+
+        raw_items = command.get("items")
+        if not isinstance(raw_items, list) or not raw_items:
+            raise RuntimeError("items required")
+        if len(raw_items) > 32:
+            raise RuntimeError("upload_batch capped at 32 items")
+        out: list[dict] = []
+        for raw in raw_items:
+            if not isinstance(raw, dict):
+                raise RuntimeError("invalid upload_batch item")
+            text = rsc.normalize_speech_text(str(raw.get("text") or ""))
+            voice = str(raw.get("voice") or "longanfengyue")
+            language = str(raw.get("language") or "en")
+            b64 = raw.get("mp3_b64")
+            if not text or not isinstance(b64, str) or not b64:
+                raise RuntimeError("text + mp3_b64 required in batch item")
+            data = base64.b64decode(b64)
+            out.append(rsc.save_bytes(data, text=text, voice=voice, language=language))
+        return {"items": out}
     raise RuntimeError(f"unknown action: {action}")
 
 

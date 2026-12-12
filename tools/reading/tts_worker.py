@@ -1,8 +1,7 @@
 """RTX 5060 Ti worker: claim reading TTS jobs from ECS and fill shared packs.
 
 Flow mirrors tools/subtitle/gpu_worker.py:
-  SSH RPC claim → synthesize each sentence (Qwen3-TTS on 5060 Ti) →
-  upload/cache on ECS → complete → shared + personal packs.
+  SSH RPC claim → batched Qwen3-TTS on 5060 Ti → upload_batch on ECS → complete.
 
 Env:
   READING_TTS_PROVIDER    qwen3_local only (dashscope/CosyVoice forbidden)
@@ -11,6 +10,7 @@ Env:
   READING_TTS_POLL        seconds between empty claims (default 5)
   READING_TTS_HB_EVERY    heartbeat every N sentences (default 5)
   READING_TTS_HB_SECONDS  or every N seconds, whichever first (default 60)
+  QWEN3_TTS_BATCH         sentences per GPU generate call (default 12)
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ POLL = float(os.environ.get("READING_TTS_POLL", "5"))
 HB_EVERY = max(1, int(os.environ.get("READING_TTS_HB_EVERY", "5")))
 HB_SECONDS = max(15.0, float(os.environ.get("READING_TTS_HB_SECONDS", "60")))
 LEASE_SECONDS = float(os.environ.get("READING_TTS_LEASE_SECONDS", "1800"))
+SYNTH_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "12")))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
 if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
     raise SystemExit(
@@ -130,54 +131,27 @@ def rpc(payload: dict) -> dict | None:
     raise RuntimeError(f"ECS reading TTS RPC failed: {last_err}")
 
 
-def synthesize_qwen3_local(text: str, voice: str, out_path: Path) -> bool:
+def _qwen_root() -> Path | None:
+    root = Path(__file__).resolve().parents[1] / "qwen3_tts"
+    return root if root.is_dir() else None
+
+
+def synthesize_batch_local(texts: list[str], voice: str, out_dir: Path) -> list[Path]:
     if TTS_PROVIDER != "qwen3_local":
-        return False
-    qwen_root = Path(__file__).resolve().parents[1] / "qwen3_tts"
-    if not qwen_root.is_dir():
-        print("qwen3_local: missing tools/qwen3_tts", file=sys.stderr)
-        return False
-    try:
-        if str(qwen_root) not in sys.path:
-            sys.path.insert(0, str(qwen_root))
-        from synthesize import synthesize_to_file  # type: ignore
+        raise RuntimeError("only qwen3_local supports batch synth")
+    qwen_root = _qwen_root()
+    if qwen_root is None:
+        raise RuntimeError("qwen3_local: missing tools/qwen3_tts")
+    if str(qwen_root) not in sys.path:
+        sys.path.insert(0, str(qwen_root))
+    from synthesize import synthesize_batch_to_mp3s  # type: ignore
 
-        return synthesize_to_file(
-            text, out_path, voice=voice, language="en"
-        )
-    except Exception as exc:  # noqa: BLE001
-        print(f"qwen3_local synth failed: {exc}", file=sys.stderr)
-        return False
+    return synthesize_batch_to_mp3s(texts, out_dir, voice=voice, language="en")
 
 
-def synthesize_local(text: str, voice: str, out_path: Path) -> bool:
-    if TTS_PROVIDER == "qwen3_local":
-        return synthesize_qwen3_local(text, voice, out_path)
-    # CosyVoice / dashscope path intentionally dead — never call cloud TTS.
-    return False
-
-
-def _maybe_heartbeat(
-    *,
-    job_id: str,
-    lease: str,
-    sentence_i: int,
-    last_hb_at: float,
-    last_hb_i: int,
-    force: bool = False,
-) -> tuple[float, int]:
-    now = time.monotonic()
-    due = force or (sentence_i - last_hb_i >= HB_EVERY) or (now - last_hb_at >= HB_SECONDS)
-    if not due:
-        return last_hb_at, last_hb_i
-    rpc(
-        {
-            "action": "heartbeat",
-            "job": {"id": job_id, "lease": lease},
-            "state": "working",
-        }
-    )
-    return now, sentence_i
+def _chunks(items: list, size: int):
+    for i in range(0, len(items), size):
+        yield items[i : i + size]
 
 
 def fill_job(job: dict) -> None:
@@ -193,8 +167,7 @@ def fill_job(job: dict) -> None:
     upload_s = 0.0
     n_synth = 0
     try:
-        last_hb_at = time.monotonic()
-        last_hb_i = -1
+        pending: list[tuple[int, str]] = []
         for i, item in enumerate(sentences):
             if not isinstance(item, dict):
                 continue
@@ -203,42 +176,80 @@ def fill_job(job: dict) -> None:
                 continue
             if item.get("ready") and item.get("audio_url"):
                 continue
-            saved = None
+            pending.append((i, text))
+
+        last_hb_at = time.monotonic()
+        for batch in _chunks(pending, SYNTH_BATCH):
+            idxs = [i for i, _ in batch]
+            texts = [t for _, t in batch]
             with tempfile.TemporaryDirectory(prefix="reading-tts-") as folder:
-                mp3 = Path(folder) / "out.mp3"
                 ts = time.monotonic()
-                if synthesize_local(text, voice, mp3):
-                    synth_s += time.monotonic() - ts
-                    n_synth += 1
-                    tu = time.monotonic()
-                    saved = rpc(
+                mp3_paths = synthesize_batch_local(texts, voice, Path(folder))
+                synth_s += time.monotonic() - ts
+                n_synth += len(texts)
+                if len(mp3_paths) != len(texts):
+                    raise RuntimeError(
+                        f"batch size mismatch synth={len(mp3_paths)} texts={len(texts)}"
+                    )
+                # Read bytes before tempdir cleanup.
+                items = [
+                    {
+                        "text": text,
+                        "voice": voice,
+                        "language": "en",
+                        "mp3_b64": base64.b64encode(mp3.read_bytes()).decode("ascii"),
+                    }
+                    for text, mp3 in zip(texts, mp3_paths)
+                ]
+
+            uploaded = None
+            tu = time.monotonic()
+            try:
+                uploaded = rpc({"action": "upload_batch", "items": items})
+            except RuntimeError as exc:
+                if "upload_batch" not in str(exc) and "unknown action" not in str(exc).lower():
+                    raise
+                uploaded = None
+            upload_s += time.monotonic() - tu
+            results = (uploaded or {}).get("items") if isinstance(uploaded, dict) else None
+            if not isinstance(results, list) or len(results) != len(texts):
+                # Older ECS without upload_batch: fall back to per-sentence upload.
+                results = []
+                tu = time.monotonic()
+                for it in items:
+                    one = rpc(
                         {
                             "action": "upload",
-                            "text": text,
+                            "text": it["text"],
                             "voice": voice,
                             "language": "en",
-                            "mp3_b64": base64.b64encode(mp3.read_bytes()).decode(
-                                "ascii"
-                            ),
+                            "mp3_b64": it["mp3_b64"],
                         }
                     )
-                    upload_s += time.monotonic() - tu
-            if not saved:
-                # Cloud synthesize RPC is banned; do not call it.
-                raise RuntimeError(f"synthesize failed for sentence {i}")
-            sentences[i] = {
-                "text": text,
-                "hash": saved.get("hash"),
-                "audio_url": saved.get("audio_url"),
-                "ready": True,
-            }
-            last_hb_at, last_hb_i = _maybe_heartbeat(
-                job_id=job_id,
-                lease=lease,
-                sentence_i=i,
-                last_hb_at=last_hb_at,
-                last_hb_i=last_hb_i,
-            )
+                    if not one:
+                        raise RuntimeError("upload failed after batch synth")
+                    results.append(one)
+                upload_s += time.monotonic() - tu
+            for i, text, saved in zip(idxs, texts, results):
+                if not isinstance(saved, dict) or not saved.get("audio_url"):
+                    raise RuntimeError(f"synthesize/upload failed for sentence {i}")
+                sentences[i] = {
+                    "text": text,
+                    "hash": saved.get("hash"),
+                    "audio_url": saved.get("audio_url"),
+                    "ready": True,
+                }
+            now = time.monotonic()
+            if now - last_hb_at >= HB_SECONDS or len(batch) >= HB_EVERY:
+                rpc(
+                    {
+                        "action": "heartbeat",
+                        "job": {"id": job_id, "lease": lease},
+                        "state": "working",
+                    }
+                )
+                last_hb_at = now
+
         rpc(
             {
                 "action": "complete",
@@ -249,7 +260,7 @@ def fill_job(job: dict) -> None:
         elapsed = time.monotonic() - t0
         print(
             f"done {job_id} doc={job.get('doc_id')} page={job.get('page_index')} "
-            f"n={len(sentences)} synth={n_synth} "
+            f"n={len(sentences)} synth={n_synth} batch={SYNTH_BATCH} "
             f"synth_s={synth_s:.1f} upload_s={upload_s:.1f} total_s={elapsed:.1f} "
             f"ssh={SSH_HOST}",
             flush=True,
@@ -274,8 +285,8 @@ def fill_job(job: dict) -> None:
 def loop_forever() -> None:
     print(
         f"reading TTS worker started provider={TTS_PROVIDER} ssh={SSH_HOST} "
-        f"hb_every={HB_EVERY}/{HB_SECONDS:.0f}s lease={LEASE_SECONDS:.0f}s "
-        f"(5060 Ti → ECS packs)",
+        f"batch={SYNTH_BATCH} hb_every={HB_EVERY}/{HB_SECONDS:.0f}s "
+        f"lease={LEASE_SECONDS:.0f}s (5060 Ti → ECS packs)",
         flush=True,
     )
     while True:
