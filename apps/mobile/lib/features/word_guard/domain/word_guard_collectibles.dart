@@ -95,27 +95,27 @@ class WordGuardItemDef {
 
 const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
   WordGuardPetDef(
-    id: WordGuardPetId.frogGuard,
-    name: '守卫蛙',
-    emoji: '🐸',
-    blurb: '新手默认出战；复习攒资源可进化变强。',
+    id: WordGuardPetId.mushScout,
+    name: '小蘑菇',
+    emoji: '🍄',
+    blurb: '爱快英语的默认伙伴；举着放大镜帮你把词找出来。',
     candyCost: 0,
     shardCost: 0,
-    baseAtk: 30,
-    baseHp: 120,
-    baseArmor: 25,
-    starter: true,
-  ),
-  WordGuardPetDef(
-    id: WordGuardPetId.mushScout,
-    name: '菌菌侦察',
-    emoji: '🍄',
-    blurb: '日常复习碎片解锁；对局里协助清怪。',
-    candyCost: 25,
-    shardCost: 8,
     baseAtk: 26,
     baseHp: 110,
     baseArmor: 22,
+    starter: true,
+  ),
+  WordGuardPetDef(
+    id: WordGuardPetId.frogGuard,
+    name: '守卫蛙',
+    emoji: '🐸',
+    blurb: '复习攒糖果可解锁；举盾挡在前面，替你挨一轮。',
+    candyCost: 25,
+    shardCost: 8,
+    baseAtk: 30,
+    baseHp: 120,
+    baseArmor: 25,
   ),
   WordGuardPetDef(
     id: WordGuardPetId.frostCat,
@@ -159,7 +159,7 @@ WordGuardItemDef itemDef(WordGuardItemId id) =>
 
 /// Fixed starter profile for the post-learning mini-game (no cultivation).
 WordGuardCombatProfile wordGuardMiniCombatProfile() {
-  final WordGuardPetDef lead = petDef(WordGuardPetId.frogGuard);
+  final WordGuardPetDef lead = petDef(WordGuardPetId.mushScout);
   return WordGuardCombatProfile(
     pet: lead,
     stage: WordGuardPetStage.hatchling,
@@ -177,8 +177,8 @@ class WordGuardCollectiblesState {
     this.shards = 0,
     this.lifetimeCandy = 0,
     this.lifetimeShards = 0,
-    this.unlockedPets = const <String>{'frogGuard'},
-    this.equippedPetId = 'frogGuard',
+    this.unlockedPets = const <String>{'mushScout'},
+    this.equippedPetId = 'mushScout',
     this.items = const <String, int>{},
     this.candyEarnedToday = 0,
     this.earnDayKey = '',
@@ -194,7 +194,7 @@ class WordGuardCollectiblesState {
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
     final Object? petsRaw = json['unlockedPets'];
-    final Set<String> pets = <String>{'frogGuard'};
+    final Set<String> pets = <String>{'mushScout'};
     if (petsRaw is List<Object?>) {
       for (final Object? p in petsRaw) {
         if (p != null) pets.add('$p');
@@ -218,7 +218,7 @@ class WordGuardCollectiblesState {
       lifetimeCandy: (json['lifetimeCandy'] as num?)?.toInt() ?? candy,
       lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
       unlockedPets: pets,
-      equippedPetId: '${json['equippedPetId'] ?? 'frogGuard'}',
+      equippedPetId: '${json['equippedPetId'] ?? 'mushScout'}',
       items: readIntMap(json['items']),
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
       earnDayKey: '${json['earnDayKey'] ?? ''}',
@@ -283,7 +283,7 @@ class WordGuardCollectiblesState {
     for (final WordGuardPetId id in WordGuardPetId.values) {
       if (id.name == equippedPetId) return id;
     }
-    return WordGuardPetId.frogGuard;
+    return WordGuardPetId.mushScout;
   }
 
   int itemCount(WordGuardItemId id) => items[id.name] ?? 0;

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/pet_alive.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 学习同伴使用的那一刻的语气。
@@ -51,24 +52,24 @@ class PetCompanionHint extends ConsumerWidget {
   static const Map<PetCompanionMood, List<String>> _lines =
       <PetCompanionMood, List<String>>{
     PetCompanionMood.waiting: <String>[
-      '我先看别处，你自己想。',
-      '这词我好像见过，你想想看。',
-      '不着急，想不起来也没事。',
+      '我举着放大镜，你先想。',
+      '这词我有印象，你翻翻看。',
+      '不着急，找不到也没事。',
     ],
     PetCompanionMood.reveal: <String>[
-      '哦——原来是这个意思。',
-      '记一下，回头我考你。',
-      '我们一起把它收进兜里。',
+      '找到了，原来长这样。',
+      '记在书页上，回头我翻。',
+      '这个词我们收好了。',
     ],
     PetCompanionMood.cheer: <String>[
-      '这个稳了，我也记住了。',
-      '又拿下一张，继续。',
-      '不错，比刚才快。',
+      '这一页翻得漂亮。',
+      '又捡到一个，继续。',
+      '比刚才快了不少。',
     ],
     PetCompanionMood.soft: <String>[
       '没事，这个词我也容易混。',
-      '忘了才要再见一次，正常。',
-      '先过，明天它自己会回来。',
+      '忘一次才记得住，正常。',
+      '先过，它明天还会回来。',
     ],
   };
 
@@ -95,16 +96,20 @@ class PetCompanionHint extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.asset(
-              WordGuardAssets.petIcon(pet.id),
-              width: size,
-              height: size,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Text(
-                pet.emoji,
-                style: TextStyle(fontSize: size * 0.6),
+          PetAlive(
+            breath: 1.05,
+            float: 1.2,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                WordGuardAssets.petIcon(pet.id),
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Text(
+                  pet.emoji,
+                  style: TextStyle(fontSize: size * 0.6),
+                ),
               ),
             ),
           ),
