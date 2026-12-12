@@ -13,6 +13,7 @@ import '../domain/learning_milestone_progress.dart';
 import 'growth_badge_controller.dart';
 import 'growth_provider.dart';
 import 'learning_milestone_provider.dart';
+import 'six_skill_card.dart';
 
 /// In-page tabs on `/growth` (情景记忆 / 成长可视化).
 enum GrowthHubTab { scene, viz }
@@ -56,8 +57,9 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
 
   void _openBadgesIfRequested() {
     try {
-      final String? badges =
-          GoRouterState.of(context).uri.queryParameters['badges'];
+      final String? badges = GoRouterState.of(
+        context,
+      ).uri.queryParameters['badges'];
       if (badges == '1') {
         context.go('/growth/badges');
         return;
@@ -91,9 +93,7 @@ class _GrowthScreenState extends ConsumerState<GrowthScreen> {
       backgroundColor: AppDesignTokens.softWhite,
       topBar: PadTopBar(
         title: '成长',
-        description: sceneTab
-            ? '视频 · 阅读 · 拍照 收藏可回原句'
-            : '投入轨迹、收获与勋章；水平另算',
+        description: sceneTab ? '视频 · 阅读 · 拍照 收藏可回原句' : '投入轨迹、收获与勋章；水平另算',
         leading: padSidebarRevealLeading(ref),
         actions: <Widget>[
           if (sceneTab)
@@ -220,8 +220,9 @@ class _GrowthVisualizationBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final UserGrowth growth = ref.watch(userGrowthProvider);
-    final GrowthBadgeUiState badgeState =
-        ref.watch(growthBadgeControllerProvider);
+    final GrowthBadgeUiState badgeState = ref.watch(
+      growthBadgeControllerProvider,
+    );
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final bool compact = constraints.maxWidth < 760;
@@ -240,6 +241,8 @@ class _GrowthVisualizationBody extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
+                    const SixSkillCard(),
+                    const SizedBox(height: 14),
                     _WeekHero(growth: growth),
                     const SizedBox(height: 14),
                     _JourneyEntryCard(
@@ -500,16 +503,19 @@ class _WeekHero extends StatelessWidget {
                                     child: FractionallySizedBox(
                                       heightFactor: day.minutes <= 0
                                           ? 0.05
-                                          : (day.minutes / maxMinutes)
-                                              .clamp(0.08, 1.0),
+                                          : (day.minutes / maxMinutes).clamp(
+                                              0.08,
+                                              1.0,
+                                            ),
                                       widthFactor: 1,
                                       child: DecoratedBox(
                                         decoration: BoxDecoration(
                                           color: day.minutes > 0
                                               ? AppDesignTokens.brandGreen
                                               : AppDesignTokens.softGray,
-                                          borderRadius:
-                                              BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -546,11 +552,11 @@ class _PreferenceCard extends StatelessWidget {
   final List<GrowthModuleShare> shares;
 
   IconData _iconFor(String label) => switch (label) {
-        '视频' => Icons.play_circle_outline_rounded,
-        '阅读' => Icons.menu_book_outlined,
-        '背词' => Icons.checklist_rounded,
-        _ => Icons.more_horiz_rounded,
-      };
+    '视频' => Icons.play_circle_outline_rounded,
+    '阅读' => Icons.menu_book_outlined,
+    '背词' => Icons.checklist_rounded,
+    _ => Icons.more_horiz_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -640,10 +646,7 @@ class _HarvestCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const _SectionHeader(
-            icon: Icons.emoji_events_outlined,
-            title: '收获',
-          ),
+          const _SectionHeader(icon: Icons.emoji_events_outlined, title: '收获'),
           const SizedBox(height: 14),
           Row(
             children: <Widget>[
@@ -819,8 +822,9 @@ class _PreviewBadge extends StatelessWidget {
               boxShadow: on
                   ? <BoxShadow>[
                       BoxShadow(
-                        color:
-                            AppDesignTokens.brandGreen.withValues(alpha: 0.28),
+                        color: AppDesignTokens.brandGreen.withValues(
+                          alpha: 0.28,
+                        ),
                         blurRadius: 12,
                       ),
                     ]
@@ -871,10 +875,7 @@ class _LevelGoalCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const _SectionHeader(
-            icon: Icons.bar_chart_rounded,
-            title: '水平',
-          ),
+          const _SectionHeader(icon: Icons.bar_chart_rounded, title: '水平'),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
@@ -884,10 +885,7 @@ class _LevelGoalCard extends StatelessWidget {
             ),
             child: Row(
               children: <Widget>[
-                Icon(
-                  Icons.flag_outlined,
-                  color: AppDesignTokens.brandGreen,
-                ),
+                Icon(Icons.flag_outlined, color: AppDesignTokens.brandGreen),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

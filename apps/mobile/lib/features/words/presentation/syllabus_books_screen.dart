@@ -788,6 +788,22 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
               ),
             ),
           ),
+          if (!widget.selectForStudy) ...<Widget>[
+            _HeaderAction(
+              theme: theme,
+              tooltip: '词表',
+              icon: Icons.list_alt_rounded,
+              onTap: () {
+                final String id = ref.read(syllabusBooksProvider).activeBookId;
+                if (id.isEmpty) {
+                  _snack(context, '先选定一本正在学的词书');
+                  return;
+                }
+                context.push(syllabusBookBrowseRoute(id));
+              },
+            ),
+            const SizedBox(width: 8),
+          ],
           _HeaderAction(
             theme: theme,
             tooltip: '搜索',

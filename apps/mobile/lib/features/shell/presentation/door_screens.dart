@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
+import '../../words/presentation/syllabus_book_browse_screen.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
 import 'shell_page.dart';
 
 /// 读读: 小说、绘本、杂志、漫画.
@@ -18,14 +21,11 @@ class ReadDoorScreen extends StatefulWidget {
 class _ReadDoorScreenState extends State<ReadDoorScreen> {
   int _index = 0;
 
-  static const List<({String label, String title, String subtitle, String route})>
-      _tabs = <({String label, String title, String subtitle, String route})>[
-    (
-      label: '小说',
-      title: '接着读',
-      subtitle: '书架上的下一页',
-      route: '/reading/catalog',
-    ),
+  static const List<
+    ({String label, String title, String subtitle, String route})
+  >
+  _tabs = <({String label, String title, String subtitle, String route})>[
+    (label: '小说', title: '接着读', subtitle: '书架上的下一页', route: '/reading/catalog'),
     (
       label: '绘本',
       title: '点一句，听一句',
@@ -75,16 +75,66 @@ class _ReadDoorScreenState extends State<ReadDoorScreen> {
   }
 }
 
-/// 学学: 单词、语法、课本、测验.
-class StudyDoorScreen extends StatefulWidget {
+/// 今日学习里的课程，加上音素示范。
+const List<({String title, String subtitle, String route, IconData icon})>
+kStudyCourses =
+    <({String title, String subtitle, String route, IconData icon})>[
+      (
+        title: '国际音标',
+        subtitle: 'BBC 跟读和基础练习',
+        route: '/courses/british-ipa',
+        icon: Icons.graphic_eq,
+      ),
+      (
+        title: '美式音标',
+        subtitle: '慢速跟读，20 个音',
+        route: '/courses/american-ipa',
+        icon: Icons.record_voice_over_outlined,
+      ),
+      (
+        title: '自然拼读',
+        subtitle: '字母组合和示范词',
+        route: '/courses/phonics',
+        icon: Icons.spellcheck,
+      ),
+      (
+        title: '应用语块',
+        subtitle: '整句学，直接用',
+        route: '/learn/chunks',
+        icon: Icons.chat_bubble_outline,
+      ),
+      (
+        title: '场景对话',
+        subtitle: '在情境里开口',
+        route: '/learn/dialogue',
+        icon: Icons.forum_outlined,
+      ),
+      (
+        title: '核心口语 9000 句',
+        subtitle: '情景课，跟读再开口',
+        route: '/courses/oral-core-9000',
+        icon: Icons.school_outlined,
+      ),
+      (
+        title: '音素示范',
+        subtitle: '看口型，听这一音怎么发',
+        route: '/phoneme-lab',
+        icon: Icons.face_retouching_natural_outlined,
+      ),
+    ];
+
+/// 学学: 单词、语法、课本、测验、课程.
+class StudyDoorScreen extends ConsumerStatefulWidget {
   const StudyDoorScreen({super.key});
 
   @override
-  State<StudyDoorScreen> createState() => _StudyDoorScreenState();
+  ConsumerState<StudyDoorScreen> createState() => _StudyDoorScreenState();
 }
 
-class _StudyDoorScreenState extends State<StudyDoorScreen> {
+class _StudyDoorScreenState extends ConsumerState<StudyDoorScreen> {
   int _index = 0;
+
+  static const List<String> _labels = <String>['单词', '语法', '课本', '测验', '课程'];
 
   @override
   Widget build(BuildContext context) {
@@ -95,43 +145,125 @@ class _StudyDoorScreenState extends State<StudyDoorScreen> {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
           _Segment(
-            labels: const <String>['单词', '语法', '课本', '测验'],
+            labels: _labels,
             index: _index,
             onChanged: (int value) => setState(() => _index = value),
           ),
           const SizedBox(height: 16),
           switch (_index) {
-            0 => _OpenCard(
-                eyebrow: '富词卡',
-                title: '今天到期的词',
-                subtitle: '精讲、例句、词根、拼读，一张卡背完',
-                action: '开始背',
-                onPressed: () => context.go('/review/session?due=1'),
-              ),
+            0 => _WordSection(
+              bookTitle: ref.watch(syllabusBooksProvider).activeBook?.title,
+              onReview: () => context.go('/review/session?due=1'),
+              onPickBook: () => context.push('/words/syllabus'),
+              onFlashcards: () => context.push('/words/flashcards'),
+              onWordList: () {
+                final String id = ref.read(syllabusBooksProvider).activeBookId;
+                if (id.isEmpty) {
+                  context.push('/words/syllabus');
+                  return;
+                }
+                context.push(syllabusBookBrowseRoute(id));
+              },
+            ),
             1 => _OpenCard(
-                eyebrow: '语法',
-                title: '知识点和图谱',
-                subtitle: '初高中语法，按路径往下走',
-                action: '打开语法',
-                onPressed: () => context.go('/grammar'),
-              ),
+              eyebrow: '语法',
+              title: '知识点和图谱',
+              subtitle: '初高中语法，按路径往下走',
+              action: '打开语法',
+              onPressed: () => context.go('/grammar'),
+            ),
             2 => _OpenCard(
-                eyebrow: '课本',
-                title: '教材',
-                subtitle: '人教、译林和新概念',
-                action: '打开课本',
-                onPressed: () => context.go('/reading/textbooks'),
-              ),
-            _ => _OpenCard(
-                eyebrow: '测验',
-                title: '专项、模考、错题本',
-                subtitle: '考试收在这里',
-                action: '去测验',
-                onPressed: () => context.go('/exam'),
-              ),
+              eyebrow: '课本',
+              title: '教材',
+              subtitle: '人教、译林和新概念',
+              action: '打开课本',
+              onPressed: () => context.go('/reading/textbooks'),
+            ),
+            3 => _OpenCard(
+              eyebrow: '测验',
+              title: '专项、模考、错题本',
+              subtitle: '考试收在这里',
+              action: '去测验',
+              onPressed: () => context.go('/exam'),
+            ),
+            _ => const _CourseSection(),
           },
         ],
       ),
+    );
+  }
+}
+
+class _WordSection extends StatelessWidget {
+  const _WordSection({
+    required this.bookTitle,
+    required this.onReview,
+    required this.onPickBook,
+    required this.onFlashcards,
+    required this.onWordList,
+  });
+
+  final String? bookTitle;
+  final VoidCallback onReview;
+  final VoidCallback onPickBook;
+  final VoidCallback onFlashcards;
+  final VoidCallback onWordList;
+
+  @override
+  Widget build(BuildContext context) {
+    final String title = (bookTitle ?? '').trim();
+    return Column(
+      children: <Widget>[
+        _OpenCard(
+          eyebrow: '富词卡',
+          title: '今天到期的词',
+          subtitle: '精讲、例句、词根、拼读，一张卡背完',
+          action: '开始背',
+          onPressed: onReview,
+        ),
+        const SizedBox(height: 12),
+        _LinkRow(
+          icon: Icons.menu_book_outlined,
+          title: '选词书',
+          subtitle: title.isEmpty ? '先挑一本正在背的' : '正在背「$title」',
+          onTap: onPickBook,
+        ),
+        const SizedBox(height: 12),
+        _LinkRow(
+          icon: Icons.style_outlined,
+          title: '单词闪卡',
+          subtitle: '视频、阅读里收藏的词',
+          onTap: onFlashcards,
+        ),
+        const SizedBox(height: 12),
+        _LinkRow(
+          icon: Icons.list_alt_rounded,
+          title: '词表',
+          subtitle: title.isEmpty ? '选好词书后看已学和未学' : '「$title」的已学和未学',
+          onTap: onWordList,
+        ),
+      ],
+    );
+  }
+}
+
+class _CourseSection extends StatelessWidget {
+  const _CourseSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        for (int i = 0; i < kStudyCourses.length; i++) ...<Widget>[
+          _LinkRow(
+            icon: kStudyCourses[i].icon,
+            title: kStudyCourses[i].title,
+            subtitle: kStudyCourses[i].subtitle,
+            onTap: () => context.push(kStudyCourses[i].route),
+          ),
+          if (i != kStudyCourses.length - 1) const SizedBox(height: 12),
+        ],
+      ],
     );
   }
 }
@@ -177,7 +309,7 @@ class PlayDoorScreen extends StatelessWidget {
           _OpenCard(
             eyebrow: '成长系统',
             title: '这周的收获',
-            subtitle: '情景记忆和投入',
+            subtitle: '情景记忆、投入和六维',
             action: '打开成长',
             onPressed: () => context.go('/growth'),
           ),
@@ -257,7 +389,7 @@ class _Segment extends StatelessWidget {
                         labels[i],
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: labels.length > 4 ? 12 : 13,
                           fontWeight: FontWeight.w700,
                           color: i == index
                               ? AppDesignTokens.navAccent
