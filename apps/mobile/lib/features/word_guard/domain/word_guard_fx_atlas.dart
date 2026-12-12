@@ -70,13 +70,16 @@ class WordGuardFxAtlas {
         json['anims'] as Map<String, dynamic>;
     final Map<String, WordGuardFxAnim> anims = <String, WordGuardFxAnim>{};
     for (final MapEntry<String, dynamic> entry in animsJson.entries) {
-      final String name = entry.key;
+      // atlas 里的键带 `anim-` 前缀，调用方用的是短名（candy-burst 等）。
+      final String rawKey = entry.key;
+      final String name =
+          rawKey.startsWith('anim-') ? rawKey.substring(5) : rawKey;
       final Map<String, dynamic> meta = entry.value as Map<String, dynamic>;
       final int count = meta['frames'] as int;
       final List<WordGuardFxFrame> frames = <WordGuardFxFrame>[];
       for (int i = 1; i <= count; i++) {
         final Map<String, dynamic> f =
-            framesJson['$name/f$i'] as Map<String, dynamic>;
+            framesJson['$rawKey/f$i'] as Map<String, dynamic>;
         frames.add(
           WordGuardFxFrame(
             f['p'] as int,
