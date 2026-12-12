@@ -5,6 +5,24 @@ import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../learning_dashboard_provider.dart';
 import 'read_aloud_report_card.dart';
 
+/// Opens the existing today-vs-yesterday log from the home footer row.
+void showTodayStudyLogSheet(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppDesignTokens.appWhite,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (BuildContext context) {
+      return const SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
+          child: LearningActivityStatsCard(),
+        ),
+      );
+    },
+  );
+}
+
 /// Home card: today activity counts with today-vs-yesterday deltas + period sheet.
 class LearningActivityStatsCard extends ConsumerWidget {
   const LearningActivityStatsCard({super.key});
@@ -78,6 +96,7 @@ class LearningActivityStatsCard extends ConsumerWidget {
   void _openPeriodSheet(BuildContext context, LearningDashboardStats stats) {
     showModalBottomSheet<void>(
       context: context,
+      backgroundColor: AppDesignTokens.appWhite,
       showDragHandle: true,
       builder: (BuildContext context) {
         return SafeArea(
