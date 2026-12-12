@@ -17,6 +17,7 @@ import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import '../domain/word_guard_td.dart';
 import 'boss_quiz_sheet.dart';
+import 'fx/ink_red_intro.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
@@ -593,7 +594,8 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
         _deck.isEmpty ? null : _deck[_deckIndex % _deck.length];
     return Scaffold(
       backgroundColor: WgPalette.night,
-      body: WgBackdrop(
+      body: InkRedIntro(
+        child: WgBackdrop(
         asset: WgLaneArt.ofZone(widget.stage.zoneId),
         scrim: 0.22,
         child: SafeArea(
@@ -650,6 +652,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
                       ],
                     ),
         ),
+        ),
       ),
     );
   }
@@ -692,7 +695,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
               widthFactor: (m.hp / m.maxHp).clamp(0.0, 1.0),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: low ? WgPalette.candy : WgPalette.leaf,
+                  color: low ? WgPalette.danger : WgPalette.leaf,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

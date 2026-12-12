@@ -1,20 +1,34 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/brand_palette.dart';
 import '../../domain/word_guard_assets.dart';
 
 /// Word Guard 视觉层：所有面板、按钮、背景都取自 `assets/word_guard/` 的
 /// 魔触出图（21 张 UI + 4 张整屏 + 6 张分区战场），代码只负责排版与状态。
+///
+/// 取色一律转引 [BrandPalette]，与主 App 共用同一套基底与语义：
+/// 底色墨、红只表危险、金橙只表奖励、绿只做场景。
 class WgPalette {
   WgPalette._();
 
-  static const Color ink = Color(0xFF2E3A2F);
+  static const Color ink = BrandPalette.inkOnPaper;
   static const Color inkSoft = Color(0xFF5C6B5B);
   static const Color cream = Color(0xFFFFF8E7);
-  static const Color leaf = Color(0xFF5FA845);
-  static const Color leafDark = Color(0xFF2F6B2C);
-  static const Color candy = Color(0xFFF0663F);
-  static const Color gold = Color(0xFFFFC23C);
-  static const Color night = Color(0xFF17251C);
+
+  /// 场景色：地形与植物专用，不做界面底、不做按钮主色。
+  static const Color leaf = BrandPalette.leaf;
+  static const Color leafDark = BrandPalette.leafDark;
+
+  /// 奖励语义。
+  static const Color candy = BrandPalette.candy;
+  static const Color gold = BrandPalette.gold;
+
+  /// 深墨底：与主 App 同色，替换原来的纯深绿。
+  static const Color night = BrandPalette.inkBase;
+
+  /// 危险语义：掉血、Boss 攻击、答错。唯一允许用红的地方。
+  static const Color danger = BrandPalette.danger;
+  static const Color dangerDeep = BrandPalette.dangerDeep;
 }
 
 /// 整屏背景 + 统一暗角，保证白字可读。
