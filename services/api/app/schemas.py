@@ -246,6 +246,11 @@ class DailyFeedItemOut(BaseModel):
     # `subtitles/<ns>/<vid>/en.srt`, so hand them over instead of guessing.
     subtitleEnUrl: str | None = None
     subtitleZhUrl: str | None = None
+    # 入库时就打好的固定分类：skill_tag（口语场景/跟读/听讲解/复述/词组）
+    # 与 topic_tags（daily_life/film/gaming/tech/travel/workplace/campus/news）。
+    # 客户端直接按这两个字段分组，不再对每条标题做关键词打分。
+    skillTag: str | None = None
+    topicTags: list[str] = []
 
 
 class YoutubeBrowseContributeIn(BaseModel):

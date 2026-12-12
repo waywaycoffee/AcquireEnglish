@@ -856,6 +856,8 @@ class AcquireDailyFeedItemDto {
     this.reason = 'interest',
     this.subtitleEnUrl,
     this.subtitleZhUrl,
+    this.skillTag,
+    this.topicTags = const <String>[],
   });
 
   factory AcquireDailyFeedItemDto.fromJson(Map<String, dynamic> json) =>
@@ -882,6 +884,12 @@ class AcquireDailyFeedItemDto {
         subtitleZhUrl: _absoluteMediaUrl(
           (json['subtitleZhUrl'] ?? json['subtitle_zh_url']) as String?,
         ),
+        skillTag: (json['skillTag'] ?? json['skill_tag']) as String?,
+        topicTags:
+            ((json['topicTags'] ?? json['topic_tags']) as List<dynamic>? ??
+                    const <dynamic>[])
+                .map((dynamic e) => e.toString())
+                .toList(growable: false),
       );
 
   final String id;
@@ -903,6 +911,10 @@ class AcquireDailyFeedItemDto {
   /// `interest` | `followed`
   final String reason;
 
+  /// 服务端入库时打好的固定分类；有值时首页直接分组，不做关键词匹配。
+  final String? skillTag;
+  final List<String> topicTags;
+
   bool get isFollowed => reason == 'followed' || tags.contains('followed');
 
   AcquireDailyFeedItemDto copyWith({String? coverUrl, String? id}) =>
@@ -921,6 +933,8 @@ class AcquireDailyFeedItemDto {
         reason: reason,
         subtitleEnUrl: subtitleEnUrl,
         subtitleZhUrl: subtitleZhUrl,
+        skillTag: skillTag,
+        topicTags: topicTags,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -938,6 +952,8 @@ class AcquireDailyFeedItemDto {
     'reason': reason,
     'subtitleEnUrl': subtitleEnUrl,
     'subtitleZhUrl': subtitleZhUrl,
+    'skillTag': skillTag,
+    'topicTags': topicTags,
   };
 }
 

@@ -162,6 +162,7 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         if str(t).strip()
     ]
     tags = ["interest", "recommend", "loose", *topics]
+    skill_tag = str(row.get("skill_tag") or "").strip() or None
     level = str(row.get("level") or "").strip()
     if level:
         tags.append(level)
@@ -218,6 +219,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
             tags=tags,
             source="bilibili",
             reason="interest_loose",
+            skillTag=skill_tag,
+            topicTags=topics,
         )
 
     # Default: OSS mp4 via authorized-shaped feed item (App preview path).
@@ -251,6 +254,8 @@ def _row_to_feed(row: dict[str, Any]) -> DailyFeedItemOut | None:
         tags=tags,
         source="authorized",
         reason="interest_loose",
+        skillTag=skill_tag,
+        topicTags=topics,
     )
 
 

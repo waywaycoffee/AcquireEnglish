@@ -185,6 +185,41 @@ List<VideoHomeShelfItem> _resolveShelfKeys(
   return out;
 }
 
+/// 服务端入库分类 → 首页货架的固定映射。
+/// 条目只要带上 topic_tags / skill_tag，就直接按标签归行，不再对标题跑
+/// 关键词打分（那是冷启时几千次字符串匹配的来源）。
+const Map<String, String> _kServerTopicByRail = <String, String>{
+  'interest_travel': 'travel',
+  'interest_drama': 'film',
+  'interest_games': 'gaming',
+  'interest_campus': 'campus',
+  'interest_business': 'workplace',
+  'interest_tech': 'tech',
+  'interest_daily': 'daily_life',
+};
+
+const Map<String, List<String>> _kServerSkillByRail = <String, List<String>>{
+  'oral': <String>['oral_scene', 'shadowing'],
+  'ted': <String>['listening_explain'],
+};
+
+/// null = 该条目没有服务端标签，调用方继续走关键词兜底。
+bool? _serverRailMatch(VideoHomeCategory category, AcquireDailyFeedItemDto item) {
+  final String? skill = item.skillTag;
+  final bool hasSkill = skill != null && skill.isNotEmpty;
+  final bool hasTopic = item.topicTags.isNotEmpty;
+  if (!hasSkill && !hasTopic) return null;
+  final List<String>? skills = _kServerSkillByRail[category.id];
+  if (skills != null) {
+    return hasSkill && skills.contains(skill);
+  }
+  final String? topic = _kServerTopicByRail[category.id];
+  if (topic != null) {
+    return hasTopic && item.topicTags.contains(topic);
+  }
+  return null;
+}
+
 int _shelfCacheSignature = 0;
 final Map<String, List<String>> _shelfCache = <String, List<String>>{};
 
@@ -217,6 +252,8 @@ List<VideoHomeShelfItem> _computeShelfItems({
   final List<AcquireDailyFeedItemDto> feedHits = feed.where((
     AcquireDailyFeedItemDto item,
   ) {
+    final bool? serverMatch = _serverRailMatch(category, item);
+    if (serverMatch != null) return serverMatch;
     if (!exclusive) {
       return category.matchesFeed(
         title: item.title,
