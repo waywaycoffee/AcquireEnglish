@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/reward_events.dart';
 
 const String _storageBase = 'word_guard_collectibles_v1';
 
@@ -23,6 +24,25 @@ class WordGuardCollectiblesNotifier
   }
 
   String get _account => ref.read(studyAccountProvider);
+
+  RewardBus get _bus => ref.read(rewardBusProvider);
+
+  void _emitReward({int candy = 0, int shards = 0, String source = ''}) {
+    if (candy > 0) {
+      _bus.emit(RewardEvent(
+        kind: RewardKind.candy,
+        amount: candy,
+        source: source,
+      ));
+    }
+    if (shards > 0) {
+      _bus.emit(RewardEvent(
+        kind: RewardKind.shard,
+        amount: shards,
+        source: source,
+      ));
+    }
+  }
 
   WordGuardCollectiblesState _load() {
     if (!Hive.isBoxOpen('prefs')) {
@@ -95,6 +115,11 @@ class WordGuardCollectiblesNotifier
     if (candyDelta == 0 && shardDelta == 0) {
       return const WordGuardEarnResult();
     }
+    _emitReward(
+      candy: candyDelta,
+      shards: shardDelta,
+      source: 'review',
+    );
     final StringBuffer msg = StringBuffer('复习奖励');
     if (candyDelta > 0) msg.write(' +$candyDelta 糖果');
     if (shardDelta > 0) msg.write(' +$shardDelta 碎片');
@@ -118,6 +143,7 @@ class WordGuardCollectiblesNotifier
       candyEarnedToday: next.candyEarnedToday + candy,
     );
     await _persist(next);
+    _emitReward(candy: candy, shards: shards, source: 'reviewSession');
     return const WordGuardEarnResult(
       candyDelta: candy,
       shardDelta: shards,
@@ -137,6 +163,7 @@ class WordGuardCollectiblesNotifier
       candyEarnedToday: next.candyEarnedToday + candy,
     );
     await _persist(next);
+    _emitReward(candy: candy, shards: 1, source: 'forest');
     return WordGuardEarnResult(
       candyDelta: candy,
       shardDelta: 1,
@@ -162,6 +189,12 @@ class WordGuardCollectiblesNotifier
         equippedPetId: id.name,
       ),
     );
+    _bus.emit(RewardEvent(
+      kind: RewardKind.pet,
+      amount: 1,
+      label: '解锁 ${def.name}',
+      source: 'bag',
+    ));
     return WordGuardEarnResult(message: '解锁 ${def.emoji} ${def.name}！');
   }
 
@@ -222,4 +255,78 @@ class WordGuardCollectiblesNotifier
     if (!state.isPetUnlocked(id)) return;
     await _persist(state.copyWith(equippedPetId: id.name));
   }
+
+  /// 进化到下一档的糖果花费：T1→T2 60，T2→T3 150。
+  static int evolutionCost(int tier) => switch (tier) {
+        1 => 60,
+        2 => 150,
+        _ => 0,
+      };
+
+  /// 进化：先落盘形态，再由界面播演出（避免动画中途被杀导致形态丢失）。
+  Future<WordGuardEvolutionOutcome> evolvePet(WordGuardPetId id) async {
+    if (!state.isPetUnlocked(id)) {
+      return const WordGuardEvolutionOutcome(
+        ok: false,
+        message: '还没有这只伙伴',
+      );
+    }
+    final int tier = state.tierOf(id);
+    if (tier >= 3) {
+      return const WordGuardEvolutionOutcome(
+        ok: false,
+        message: '已经是最终形态',
+      );
+    }
+    final int cost = evolutionCost(tier);
+    if (state.candy < cost) {
+      return WordGuardEvolutionOutcome(
+        ok: false,
+        message: '糖果不足（需要 $cost）',
+      );
+    }
+    final int atkBefore = state.combatProfile.atk;
+    final int hpBefore = state.combatProfile.hp;
+    final Map<String, int> tiers = Map<String, int>.from(state.petTiers);
+    tiers[id.name] = tier + 1;
+    await _persist(
+      state.copyWith(
+        candy: state.candy - cost,
+        petTiers: tiers,
+      ),
+    );
+    return WordGuardEvolutionOutcome(
+      ok: true,
+      fromTier: tier,
+      toTier: tier + 1,
+      atkBefore: atkBefore,
+      atkAfter: state.combatProfile.atk,
+      hpBefore: hpBefore,
+      hpAfter: state.combatProfile.hp,
+      message: '进化成功',
+    );
+  }
+}
+
+/// 进化结果，供界面播演出。
+class WordGuardEvolutionOutcome {
+  const WordGuardEvolutionOutcome({
+    required this.ok,
+    this.fromTier = 1,
+    this.toTier = 1,
+    this.atkBefore = 0,
+    this.atkAfter = 0,
+    this.hpBefore = 0,
+    this.hpAfter = 0,
+    this.message = '',
+  });
+
+  final bool ok;
+  final int fromTier;
+  final int toTier;
+  final int atkBefore;
+  final int atkAfter;
+  final int hpBefore;
+  final int hpAfter;
+  final String message;
 }

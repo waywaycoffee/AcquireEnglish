@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/pet_evolution_dialog.dart';
+import 'fx/pet_motion.dart';
 import 'word_guard_collectibles_provider.dart';
 
 Future<void> showWordGuardBagSheet(BuildContext context) {
@@ -84,6 +86,31 @@ class WordGuardBagSheet extends ConsumerWidget {
                   equipped: bag.equippedPet == pet.id,
                   shards: bag.shards,
                   candy: bag.candy,
+                  tier: bag.tierOf(pet.id),
+                  evolveCost: WordGuardCollectiblesNotifier.evolutionCost(
+                    bag.tierOf(pet.id),
+                  ),
+                  onEvolve: () async {
+                    final WordGuardEvolutionOutcome outcome =
+                        await notifier.evolvePet(pet.id);
+                    if (!context.mounted) return;
+                    if (!outcome.ok) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(outcome.message)),
+                      );
+                      return;
+                    }
+                    await showPetEvolutionDialog(
+                      context,
+                      pet: pet,
+                      fromTier: outcome.fromTier,
+                      toTier: outcome.toTier,
+                      atkBefore: outcome.atkBefore,
+                      atkAfter: outcome.atkAfter,
+                      hpBefore: outcome.hpBefore,
+                      hpAfter: outcome.hpAfter,
+                    );
+                  },
                   onEquip: () => notifier.equipPet(pet.id),
                   onUnlockShards: () async {
                     final WordGuardEarnResult r =
@@ -204,6 +231,9 @@ class _PetTile extends StatelessWidget {
     required this.equipped,
     required this.shards,
     required this.candy,
+    required this.tier,
+    required this.evolveCost,
+    required this.onEvolve,
     required this.onEquip,
     required this.onUnlockShards,
     required this.onUnlockCandy,
@@ -214,6 +244,9 @@ class _PetTile extends StatelessWidget {
   final bool equipped;
   final int shards;
   final int candy;
+  final int tier;
+  final int evolveCost;
+  final VoidCallback onEvolve;
   final VoidCallback onEquip;
   final VoidCallback onUnlockShards;
   final VoidCallback onUnlockCandy;
@@ -232,16 +265,19 @@ class _PetTile extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    WordGuardAssets.petIcon(pet.id),
-                    width: 56,
-                    height: 56,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Text(
-                      pet.emoji,
-                      style: const TextStyle(fontSize: 28),
+                PetMotion(
+                  size: 56,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      WordGuardAssets.petIcon(pet.id),
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Text(
+                        pet.emoji,
+                        style: const TextStyle(fontSize: 28),
+                      ),
                     ),
                   ),
                 ),
@@ -251,7 +287,9 @@ class _PetTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        pet.name + (equipped ? ' · 出战中' : ''),
+                        pet.name +
+                            ' · T$tier' +
+                            (equipped ? ' · 出战中' : ''),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           color: AppDesignTokens.textPrimary,
@@ -268,11 +306,17 @@ class _PetTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (unlocked)
+                if (unlocked) ...<Widget>[
+                  if (tier < 3)
+                    TextButton(
+                      onPressed: candy >= evolveCost ? onEvolve : null,
+                      child: Text('进化 $evolveCost'),
+                    ),
                   TextButton(
                     onPressed: equipped ? null : onEquip,
                     child: Text(equipped ? '已出战' : '出战'),
                   ),
+                ],
               ],
             ),
             if (!unlocked && !pet.starter) ...<Widget>[

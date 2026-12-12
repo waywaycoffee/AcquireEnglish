@@ -11,6 +11,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import 'fx/settlement_stars.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_play_screen.dart';
@@ -200,6 +201,23 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 10),
+                      SettlementStars(
+                        stars: widget.result.cleared
+                            ? (widget.result.total == 0
+                                ? 1
+                                : (widget.result.correctCount /
+                                            widget.result.total >=
+                                        0.9
+                                    ? 3
+                                    : widget.result.correctCount /
+                                                widget.result.total >=
+                                            0.7
+                                        ? 2
+                                        : 1))
+                            : 0,
+                        size: 30,
                       ),
                       const SizedBox(height: 6),
                       Text(

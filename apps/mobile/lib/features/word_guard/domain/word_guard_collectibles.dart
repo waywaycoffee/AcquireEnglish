@@ -183,6 +183,7 @@ class WordGuardCollectiblesState {
     this.candyEarnedToday = 0,
     this.earnDayKey = '',
     this.reviewGoodStreak = 0,
+    this.petTiers = const <String, int>{},
   });
 
   final int candy;
@@ -198,6 +199,9 @@ class WordGuardCollectiblesState {
   final String earnDayKey;
   final int reviewGoodStreak;
 
+  /// 每只宠物的进化档位 1–3，缺省 1。
+  final Map<String, int> petTiers;
+
   static const int dailyCandyCap = 40;
 
   WordGuardPetId get equippedPet {
@@ -209,6 +213,8 @@ class WordGuardCollectiblesState {
 
   int itemCount(WordGuardItemId id) => items[id.name] ?? 0;
 
+  int tierOf(WordGuardPetId id) => (petTiers[id.name] ?? 1).clamp(1, 3);
+
   bool isPetUnlocked(WordGuardPetId id) => unlockedPets.contains(id.name);
 
   int get rosterSize => unlockedPets.length;
@@ -216,9 +222,9 @@ class WordGuardCollectiblesState {
   /// Evolution & power come from collected pets + lifetime daily rewards.
   WordGuardCombatProfile get combatProfile {
     final WordGuardPetDef lead = petDef(equippedPet);
-    final WordGuardPetStage stage = switch (rosterSize) {
-      >= 4 => WordGuardPetStage.ultimate,
-      >= 2 => WordGuardPetStage.evolved,
+    final WordGuardPetStage stage = switch (tierOf(lead.id)) {
+      >= 3 => WordGuardPetStage.ultimate,
+      2 => WordGuardPetStage.evolved,
       _ => WordGuardPetStage.hatchling,
     };
     final int growth =
@@ -259,6 +265,7 @@ class WordGuardCollectiblesState {
     int? candyEarnedToday,
     String? earnDayKey,
     int? reviewGoodStreak,
+    Map<String, int>? petTiers,
   }) {
     return WordGuardCollectiblesState(
       candy: candy ?? this.candy,
@@ -271,6 +278,7 @@ class WordGuardCollectiblesState {
       candyEarnedToday: candyEarnedToday ?? this.candyEarnedToday,
       earnDayKey: earnDayKey ?? this.earnDayKey,
       reviewGoodStreak: reviewGoodStreak ?? this.reviewGoodStreak,
+      petTiers: petTiers ?? this.petTiers,
     );
   }
 
@@ -285,6 +293,7 @@ class WordGuardCollectiblesState {
         'candyEarnedToday': candyEarnedToday,
         'earnDayKey': earnDayKey,
         'reviewGoodStreak': reviewGoodStreak,
+        'petTiers': petTiers,
       };
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
@@ -302,6 +311,13 @@ class WordGuardCollectiblesState {
         items['$k'] = (v as num?)?.toInt() ?? 0;
       });
     }
+    final Object? tiersRaw = json['petTiers'];
+    final Map<String, int> tiers = <String, int>{};
+    if (tiersRaw is Map) {
+      tiersRaw.forEach((Object? k, Object? v) {
+        tiers['$k'] = (v as num?)?.toInt() ?? 1;
+      });
+    }
     final int candy = (json['candy'] as num?)?.toInt() ?? 0;
     final int shards = (json['shards'] as num?)?.toInt() ?? 0;
     return WordGuardCollectiblesState(
@@ -315,6 +331,7 @@ class WordGuardCollectiblesState {
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
       earnDayKey: '${json['earnDayKey'] ?? ''}',
       reviewGoodStreak: (json['reviewGoodStreak'] as num?)?.toInt() ?? 0,
+      petTiers: tiers,
     );
   }
 }
