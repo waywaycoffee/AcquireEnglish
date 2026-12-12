@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 124,
+  "title": "(Who) / (whom), (which) and (that)",
+  "titleZh": "关系代词",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Who served you? The woman standing behind the counter.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

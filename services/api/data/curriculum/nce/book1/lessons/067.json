@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 67,
+  "title": ". The weekend Ax",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "gaa Listen to the tape then answer this question.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "! What are the Johnsons going to do at the weekend?",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "TRE, KEMSAM. AMMA ARBSMTZ?",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "oe",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "MRS. JOHNSON : Hello.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Were you at the butcher’s?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "MRS. WILLIAMS : Yes, I was.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Were you at the butcher's, too?",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "MRS. JOHNSON : No, I wasn’t.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "I was at the greengrocer’s.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "How’s Jimmy today?",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "MRS. WILLIAMS : He’s very well, thank you.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "MRS. JOHNSON : Was he absent from school last week?",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "MRS. WILLIAMS : Yes, he was.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "He was absent on Monday, Tuesday.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Wednesday and Thursday.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "How are you all keeping?",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "MRS. JOHNSON: Very well, thank you.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "We're going to spend three days",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "in the country.",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "We're going to stay at my mother’s",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "for the weekend.",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "MRS. WILLIAMS : Friday, Saturday and Sunday",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "in the country!",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "Aren’t you lucky!",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p136"
+}

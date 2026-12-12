@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 39,
+  "title": "Am I all right?",
+  "titleZh": "我是否痊愈?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "While John Gilbert was in hospital, he asked his doctor to tell him whether his operation had been successful, but the doctor refused to do so.",
+      "cn": "当约翰•吉尔伯特住院的时候,他问医生他的手术是否成功,但医生拒绝告诉他。"
+    },
+    {
+      "id": "1",
+      "en": "The following day, the patient asked for a bedside telephone.",
+      "cn": "第二天,这位病人要了一 部床头电话。"
+    },
+    {
+      "id": "2",
+      "en": "When he was alone, he telephoned the hospital exchange and asked 5 for Doctor Millington.",
+      "cn": "当房里只剩他一个人时,他挂通了医院的交换台,要求与米灵顿医生讲话。"
+    },
+    {
+      "id": "3",
+      "en": "When the doctor answered the phone, Mr.",
+      "cn": "当这位医生接过电话 时,吉尔伯特先生说他想询问一个病人的情况,是一位名叫约翰•吉尔伯特的先生o他问吉尔伯特先生的手术 是否成功,医生告诉他手术很成功O然后他又问吉尔伯特先生什么时候可以回家,医生说他在医院还必须再住 上两个星期。"
+    },
+    {
+      "id": "4",
+      "en": "Gilbert said he was inquiring about a certain patient, a Mr.",
+      "cn": "之后,米灵顿医生问打电话的人是否是病人的亲属。"
+    },
+    {
+      "id": "5",
+      "en": "John Gilbert.",
+      "cn": "“不是,”病人回答说,“我就是约翰•吉尔伯 特先生。"
+    },
+    {
+      "id": "6",
+      "en": "He asked if Mr.",
+      "cn": "”"
+    },
+    {
+      "id": "7",
+      "en": "Gilbert's operation had been successful and the doctor told him that it had been.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "He then asked when Mr.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Gilbert would be allowed to go home and the doctor told him that he would have to stay in hosptial for another",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "10 two weeks.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Then Dr.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Millington asked the caller if he was a relative of the patient.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "'No,' the patient answered, ‘I am Mr.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "John Gilbert?",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

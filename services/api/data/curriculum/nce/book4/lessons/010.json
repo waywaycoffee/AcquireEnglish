@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 4,
+  "lesson": 10,
+  "title": "Silicon valley",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Technology trends may push Silicon Valley back to the future.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Carver Mead, a pioneer in integrated circuits and a professor of computer science at the California Institute of Technology, notes there are now workstations that enable engineers to design, test and produce chips right on their desks, much the way an editor creates a newsletter on a Macintosh.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "As the time and cost of making a chip drip to a few days and a few hundred dollars, engineers may soon be free to let their imaginations soar without being penalized by expensive failures.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Mead predicts that inventors will be able to perfect powerful customized chips over a weekend at the office—spawning a new generation of garage start-ups and giving the U.S. a jump on its foreign rivals in getting new products to market fast.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "‘We’ve got more garages with smart people,’ Mead observes.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "‘We really thrive on anarchy.’ And on Asians.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "Already, orientals and Asian Americans constitute the majority of the engineering staffs at many Valley firms.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "And Chinese, Korean, Filipino and Indian engineers are graduating in droves from California’s colleges.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "As the heads of next-generation start-ups, these Asian innovators can draw on customs and languages to forge tighter links with crucial Pacific Rim market.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "For instance, Alex Au, a Stanford Ph.D. from Hong Kong, has set up a Taiwan factory to challenge Japan’s near lock on the memory-chip market.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "India-born N.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Damodar Reddy’s tiny California company reopened an AT&T chip plant in Kansas City last spring with financing from the state of Missouri.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "Before it becomes a retirement village, Silicon Valley may prove a classroom for building a global business.",
+      "cn": ""
+    }
+  ],
+  "source": "book4_pdf"
+}

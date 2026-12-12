@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 34,
+  "title": "Lesson 34",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Dan Robinson has been worried all week.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "Last Tuesday he received a letter from the local police.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "In the letter he was asked to call at the station.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Dan wondered why he was wanted by }he police, but he went to the station yesterday and now he is not worried anymore.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "At the station, he was told by a smiling policeman that his bicycle had been found.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Five days ago, the policeman told him, the bicycle was picked up in a small village four hundred miles away.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "It is now being sent to his home by train.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "Dan was most surprised when he",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "heard the news.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "He was amused too, because he never expected the bicycle to be found.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "It was stolen twenty",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "years ago when Dan was a boy of fifteen!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx_opening"
+}

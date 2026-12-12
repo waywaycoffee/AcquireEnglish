@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 76,
+  "title": "When did you ... ?",
+  "titleZh": "你什么时候 ?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "looked",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "at a photograph",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "jumped off the wall",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "across the park",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "washed",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "worked",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "his hands",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "in an office",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "asked",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "those letters",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "television",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "talked",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "to the salesman",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "thanked",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "her father",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "a question",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "the cupboard",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "painted",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "at the bus stop",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "that bookcase",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "a car like that one",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 31,
+  "title": "Success story",
+  "titleZh": "成功者的故事",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Yesterday afternoon Frank Hawkins was telling me about his experiences as a young man.",
+      "cn": "昨天下午弗兰克•霍金斯向我讲述了他年轻时的经历。"
+    },
+    {
+      "id": "1",
+      "en": "Before he retired, Frank was the head of a very large business company, but as a boy he used to work in a small shop.",
+      "cn": "在退休前,弗兰克是一家非常大的商业公司的经 理,但他小时候却在一家小铺里做工。"
+    },
+    {
+      "id": "2",
+      "en": "It was his job to repair bicycles and at that time he used 5 to work fourteen hours a day.",
+      "cn": "他那时的工作是修理自行车,并且通常是一天工作14个小时。"
+    },
+    {
+      "id": "3",
+      "en": "He saved money for years and in 1958.",
+      "cn": "他靠多 年积蓄,于1958年买下了自己的一个小铺子o 20多岁的时候,弗兰克曾生产飞机零配件o那时他有两个帮手0 几年之后,小铺子已经发展成了一个雇有728人的大工厂o弗兰克回想着他早年的艰难经历和走过的漫长的成 功之路,微笑了。"
+    },
+    {
+      "id": "4",
+      "en": "he bought a small workshop of his own.",
+      "cn": "他正笑着的时候门开了,他的妻子走了进来O她叫他去修理孙子的自行车。"
+    },
+    {
+      "id": "5",
+      "en": "In his twenties Frank used to make spare parts for aeroplanes.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "At that time he had two helpers.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "In a few years the small workshop had become a large factory which",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "employed seven hundred and twenty-eight people.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Frank smiled when he remembered his hard early years and the long road to success.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "He was still smiling when the door opened and his wife came in.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "She wanted him",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "to repair their grandson's bicycle!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

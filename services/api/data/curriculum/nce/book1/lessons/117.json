@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 117,
+  "title": "Tommy's breakfast",
+  "titleZh": "汤米的早餐",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What does she mean by change5 in the last sentence?",
+      "cn": "今天早晨我丈夫走进饭厅时,把一些硬币掉在地上了。"
+    },
+    {
+      "id": "1",
+      "en": "When my husband was going into the dining room this morning, he dropped some coins on the floor.",
+      "cn": "到处都是硬币。"
+    },
+    {
+      "id": "2",
+      "en": "There were coins everywhere.",
+      "cn": "我们虽然找了,但没能把它们全部找到。"
+    },
+    {
+      "id": "3",
+      "en": "We looked for them, but we could not find them all.",
+      "cn": "正当我们吃早饭时,我们的小男孩汤米在地上找到了两枚小硬币O"
+    },
+    {
+      "id": "4",
+      "en": "While we were having breakfast, our little boy, Tommy, found two small coins on the floor.",
+      "cn": "他把这两枚硬币全都放进了嘴里。"
+    },
+    {
+      "id": "5",
+      "en": "He put them both into his mouth. We both tried to get the coins, but it was too late.",
+      "cn": "我们俩都试图把这两枚硬币拿出来,但太迟了。"
+    },
+    {
+      "id": "6",
+      "en": "Tommy had already swallowed them!",
+      "cn": "汤米已经把硬币 咽了卜去!"
+    },
+    {
+      "id": "7",
+      "en": "Later that morning,",
+      "cn": "那天上午的晚些时候,当我正做家务时.我丈夫从办公室打来电话。"
+    },
+    {
+      "id": "8",
+      "en": "when I was doing the housework, my husband phoned me from the office.",
+      "cn": "“汤米怎么样?”他问L我不知道,”我回答说,“今天上午汤米去了 3次厕所了,但我还没看到硬币!”"
+    },
+    {
+      "id": "9",
+      "en": "How's Tommy?' he asked.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "'I don't know/ I answered, ‘Tommy's been to the toilet three times this morning, but I haven't had any change yet!'",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

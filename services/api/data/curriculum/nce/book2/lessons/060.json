@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 60,
+  "title": "The future",
+  "titleZh": "卜算未来",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "At a village fair, I decided to visit a fortune-teller called Madam Bellinsky.",
+      "cn": "在一个乡村集市上,我决定去拜访一位称作别林斯基夫人的算命人。"
+    },
+    {
+      "id": "1",
+      "en": "I went into her tent and she told me to sit down.",
+      "cn": "我走进她的帐篷,她叫我坐下。"
+    },
+    {
+      "id": "2",
+      "en": "After I had given her some money, she looked into a crystal ball and said: 'A relation of yours is coming to see you.",
+      "cn": "我给 了她一些钱后,她便查看着一个水晶球说道:“您的一个亲戚就要来看您了。"
+    },
+    {
+      "id": "3",
+      "en": "She will be arriving this 5 evening and intends to stay for a few days.",
+      "cn": "她将于今天傍晚到达,并准备住上 几天O您--走岀这个帐篷,就会大吃一惊0 一位您很熟悉的女人将向您冲来。"
+    },
+    {
+      "id": "4",
+      "en": "The moment you leave this tent, you will get a big surprise.",
+      "cn": "她会对您说点什么,然后带您离 开这个地方O就是这些O ”"
+    },
+    {
+      "id": "5",
+      "en": "A woman you know well will rush towards you.",
+      "cn": "我一走岀帐篷,就把别林斯基夫人给我算卦的事忘得一干二净了,因为我的妻子正匆匆向我跑来。"
+    },
+    {
+      "id": "6",
+      "en": "She will speak to you and then she will lead you away from this place.",
+      "cn": "“你躲到 哪儿去了?”她不耐烦地问,“再有不到一个小时你姐姐就要到这儿了,我们得去车站接她。"
+    },
+    {
+      "id": "7",
+      "en": "That is all/",
+      "cn": "现在就已经晚了。"
+    },
+    {
+      "id": "8",
+      "en": "As soon as I went outside, 1 forgot all about Madam Bellinsky because my wife hurried towards",
+      "cn": "\" 当她走开时,我也跟着她出了集市0"
+    },
+    {
+      "id": "9",
+      "en": "10 me.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "'Where have you been hiding?' she asked impatiently.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "\"Your sister will be here in less than an hour and we must be at the station to meet her.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "We are late already/ As she walked away, I followed her out of the",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "fair.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

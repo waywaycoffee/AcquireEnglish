@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 51,
+  "title": "A pleasant climate",
+  "titleZh": "宜人的气候",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where do you come from?",
+      "cn": "汉 斯\"你是哪国人? 迪米特里:我是希腊人O"
+    },
+    {
+      "id": "1",
+      "en": "I come from Greece.",
+      "cn": "汉 斯:你们国家的气候怎么样? 迪米特里:气候非常宜人。"
+    },
+    {
+      "id": "2",
+      "en": "What's the climate like",
+      "cn": "汉 斯:春季的天气怎么样?"
+    },
+    {
+      "id": "3",
+      "en": "in your country?",
+      "cn": "迪米特里:3月里常常刮风。"
+    },
+    {
+      "id": "4",
+      "en": "It's very pleasant.",
+      "cn": "4月和5月的天气总是暖洋洋的,但有时下雨。"
+    },
+    {
+      "id": "5",
+      "en": "What's the weather like in spring?",
+      "cn": "汉 斯:夏季的天气如何呢?"
+    },
+    {
+      "id": "6",
+      "en": "It's often windy in March.",
+      "cn": "迪米特里:6月、7月和8月的天气总是炎热的,每天都出太阳。"
+    },
+    {
+      "id": "7",
+      "en": "Ifs always warm in April and May,",
+      "cn": "汉 斯:秋季的天气是冷还是暖呢? ."
+    },
+    {
+      "id": "8",
+      "en": "but it rains sometimes.",
+      "cn": "迪米特里:9月和10月总是很暖和,11月常常就冷了,而且有时下雨。"
+    },
+    {
+      "id": "9",
+      "en": "What's it like in summer?",
+      "cn": "汉 斯:冬季的天气很冷吗?"
+    },
+    {
+      "id": "10",
+      "en": "It's always hot",
+      "cn": "迪米特里:12月、[月和2月常常很冷.有时还下雪。"
+    },
+    {
+      "id": "11",
+      "en": "in June, July and August.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "The sun shines every day.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Is it cold or warm in autumn?",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "It's always warm",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "in September and October.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "It's often cold in November",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "and it rains sometimes.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "Is it very cold in winter?",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Ifs often cold",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "in December, January and February.",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "It snows sometimes.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

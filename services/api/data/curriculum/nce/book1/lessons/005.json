@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 5,
+  "title": "Nice to meet you.",
+  "titleZh": "很高兴见到你。",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Good morning.",
+      "cn": "布莱克先生:早上好。"
+    },
+    {
+      "id": "1",
+      "en": "Good morning, Mr. Blake.",
+      "cn": "学 生:早上好,布莱克先生。"
+    },
+    {
+      "id": "2",
+      "en": "This is Miss Sophie Dupont.",
+      "cn": "布莱克先生:这位是索菲娅•杜邦小姐O索菲娅是个新学生0她是法国人O"
+    },
+    {
+      "id": "3",
+      "en": "Sophie is a new student.",
+      "cn": "布莱克先生:索菲娅,这位是汉斯。"
+    },
+    {
+      "id": "4",
+      "en": "She is French.",
+      "cn": "他是德国人。"
+    },
+    {
+      "id": "5",
+      "en": "Sophie, this is Hans.",
+      "cn": "."
+    },
+    {
+      "id": "6",
+      "en": "He is German.",
+      "cn": "汉 斯:很高兴见到你O"
+    },
+    {
+      "id": "7",
+      "en": "Nice to meet you.",
+      "cn": "布莱克先生:这位是直子。"
+    },
+    {
+      "id": "8",
+      "en": "And this is Naoko.",
+      "cn": "她是日本人。"
+    },
+    {
+      "id": "9",
+      "en": "She's Japanese.",
+      "cn": "直 子:很高兴见到你。"
+    },
+    {
+      "id": "10",
+      "en": "Nice to meet you.",
+      "cn": "布莱克先生:这位是昌宇。"
+    },
+    {
+      "id": "11",
+      "en": "And this is Chang-woo.",
+      "cn": "他是韩国人。"
+    },
+    {
+      "id": "12",
+      "en": "He's Korean.",
+      "cn": "昌 宇:很高兴见到你0"
+    },
+    {
+      "id": "13",
+      "en": "Nice to meet you.",
+      "cn": "布莱克先生"
+    },
+    {
+      "id": "14",
+      "en": "And this is Luming.",
+      "cn": "鲁 明"
+    },
+    {
+      "id": "15",
+      "en": "He's Chinese..",
+      "cn": ":这位是鲁明。"
+    },
+    {
+      "id": "16",
+      "en": "Nice to meet you.",
+      "cn": "他是中国人。"
+    },
+    {
+      "id": "17",
+      "en": "And this is Xiaohui.",
+      "cn": ":很高兴见到你。"
+    },
+    {
+      "id": "18",
+      "en": "She's Chinese, too.",
+      "cn": "布莱克先生"
+    },
+    {
+      "id": "19",
+      "en": "Nice to meet you.",
+      "cn": "晓 惠"
+    }
+  ],
+  "source": "student_docx"
+}

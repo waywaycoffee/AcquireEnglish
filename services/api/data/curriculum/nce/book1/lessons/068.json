@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 68,
+  "title": "Whafs the time?",
+  "titleZh": "几点钟?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "3rd/tr^",
+      "cn": "在我们镇子附近每年都有一场汽车比赛o 1995年举行了一次盛大的比赛0"
+    },
+    {
+      "id": "1",
+      "en": "4th",
+      "cn": "许许多多人都去了赛场。"
+    },
+    {
+      "id": "2",
+      "en": "1st",
+      "cn": "我和我的妻子也去了 o我们的朋友朱莉和杰克也去了。"
+    },
+    {
+      "id": "3",
+      "en": "Where were you on ... ? 你在什么地方?",
+      "cn": "你可以在人群中看 到我们。"
+    },
+    {
+      "id": "4",
+      "en": "When were you at... ?你什么时候在 ?",
+      "cn": "我们站在左面。"
+    },
+    {
+      "id": "5",
+      "en": "church",
+      "cn": "参加比奖的右2()辆汽车。"
+    },
+    {
+      "id": "6",
+      "en": "Sunday, January 1st",
+      "cn": "有英国、法国、德国、意大利、美国和日本的汽车。"
+    },
+    {
+      "id": "7",
+      "en": "school",
+      "cn": "比赛的结尾是激动人心的。"
+    },
+    {
+      "id": "8",
+      "en": "Monday, February 2nd",
+      "cn": "获胜者是比利,斯图尔特0他在第15号车里,其他5辆汽车紧跟在他后 面。"
+    },
+    {
+      "id": "9",
+      "en": "the office",
+      "cn": "在冋家的途中.我妻子对我说:“别开得这样快!你可不是比利,斯图尔特!”"
+    },
+    {
+      "id": "10",
+      "en": "Tuesday, March 3rd",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Wednesday, April 4th",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "the butcher's",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Thursday, May 5th",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "the hairdresser's",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "Friday, June 6th",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "the baker's",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "Saturday, July 7th",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "the dairy",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Sunday, August 8th",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "home",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "Monday, September 9th",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "the grocer's",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "Tuesday, October 10th",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "the greengrocer^",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

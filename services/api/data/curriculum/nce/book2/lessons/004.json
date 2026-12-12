@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 4,
+  "title": "An exciting trip",
+  "titleZh": "激动人心的旅行",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I have just received a letter from my brother, Tim.",
+      "cn": "我刚刚收到弟弟蒂姆的来信,他正在澳大利亚。"
+    },
+    {
+      "id": "1",
+      "en": "He is in Australia.",
+      "cn": "他在那儿已经住了 6个月了。"
+    },
+    {
+      "id": "2",
+      "en": "He has been there for six months.",
+      "cn": "蒂姆是个工程师,正在为 -家大公司工作,并且已经去过澳大利亚的不少地方了。"
+    },
+    {
+      "id": "3",
+      "en": "Tim is an engineer.",
+      "cn": "他刚买了一辆澳大利亚小汽车,现在去了澳大利亚中 部的小镇艾利斯斯普林斯。"
+    },
+    {
+      "id": "4",
+      "en": "He is working for a big firm and he has already visited a great number of different places in Australia.",
+      "cn": "他不久还将到达尔文去,从那里,他再飞往珀斯。"
+    },
+    {
+      "id": "5",
+      "en": "He has just bought an Australian car and has 5 gone to Alice Springs, a small town in the centre of Australia.",
+      "cn": "我弟弟以前从未出过国,因此,他 觉得这次旅行非常激动人心0"
+    },
+    {
+      "id": "6",
+      "en": "He will soon visit Darwin.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "From there, he will fly to Perth.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "My brother has never been abroad before, so he is finding this trip very exciting.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 125,
+  "title": "Tea for two",
+  "titleZh": "两个人一起喝茶",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Can't you come in",
+      "cn": "苏珊:彼得,你现在能进来喝茶吗? 彼得:还不能。"
+    },
+    {
+      "id": "1",
+      "en": "and have tea now, Peter?*",
+      "cn": "我得先给花园浇水。"
+    },
+    {
+      "id": "2",
+      "en": "Not yet.",
+      "cn": "苏珊:你一定得现在浇吗?"
+    },
+    {
+      "id": "3",
+      "en": "must water the garden first.",
+      "cn": "彼得:恐怕我得现在浇。"
+    },
+    {
+      "id": "4",
+      "en": "Do you have to water it now?",
+      "cn": "你看看,干得厉害。"
+    },
+    {
+      "id": "5",
+      "en": "Pm afraid I must.",
+      "cn": "苏珊:真讨厌!"
+    },
+    {
+      "id": "6",
+      "en": "Look at it!",
+      "cn": "彼得:去年夏天也是干得很。"
+    },
+    {
+      "id": "7",
+      "en": "It's terribly dry.",
+      "cn": "你不记得了吗?我不得不每天浇水。"
+    },
+    {
+      "id": "8",
+      "en": "What a nuisance!",
+      "cn": "苏珊:好吧,我一个人喝茶了。"
+    },
+    {
+      "id": "9",
+      "en": "Last summer it was very dry, too. Don't you remember?",
+      "cn": "苏珊:好快啊!你已经浇完了?"
+    },
+    {
+      "id": "10",
+      "en": "I had to water it every day. * SUSAN : Well, Til have tea by myself.",
+      "cn": "彼得:是的。"
+    },
+    {
+      "id": "11",
+      "en": "That was quick!",
+      "cn": "你看看窗外0"
+    },
+    {
+      "id": "12",
+      "en": "Have you finished already?",
+      "cn": "苏珊:下雨了!这就是说,你不必给花园浇水了。"
+    },
+    {
+      "id": "13",
+      "en": "Yes.",
+      "cn": "彼得:这是意想不到的好事。"
+    },
+    {
+      "id": "14",
+      "en": "Look out of the window.",
+      "cn": "这意味着我反倒可以喝茶了。"
+    },
+    {
+      "id": "15",
+      "en": "It,s raining!",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "That means",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "you don't need to water the garden.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "That was a pleasant surprise.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "It means I can have tea, instead.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

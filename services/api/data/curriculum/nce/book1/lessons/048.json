@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 48,
+  "title": "Do you like ・.・?",
+  "titleZh": "你喜欢 吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Do you want...?你想要 吗?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "ss Listen to the tape and answer the questions. 听录音并回答问题o",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

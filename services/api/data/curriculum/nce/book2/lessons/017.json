@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 17,
+  "title": "Always young",
+  "titleZh": "青春常驻",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "My aunt Jennifer is an actress.",
+      "cn": "我的姑姑簷妮弗是位演员,她至少也有35岁了。"
+    },
+    {
+      "id": "1",
+      "en": "She must be at least thirty-five years old.",
+      "cn": "尽管如此,她却常在舞台上扮演小姑娘。"
+    },
+    {
+      "id": "2",
+      "en": "In spite of this, she often appears on the stage as a young girl.",
+      "cn": "詹妮弗很快又 要参加一个新剧的演出。"
+    },
+    {
+      "id": "3",
+      "en": "Jennifer will have to take part in a new play soon.",
+      "cn": "这一次,她将扮演一个17岁的少女o演出时她必须穿一条鲜红色的裙子和黑色的长 筒袜。"
+    },
+    {
+      "id": "4",
+      "en": "This time, she will be a girl of seventeen.",
+      "cn": "去年在演另一个剧时,她不得不穿短袜和一件鲜艳的橘红色的衣服。"
+    },
+    {
+      "id": "5",
+      "en": "In the play, she must appear in a bright 5 red dress and long black stockings.",
+      "cn": "一旦有人问起她有多大年纪,她 总是回答:“亲爱的,长成大人曇可明啊!”"
+    },
+    {
+      "id": "6",
+      "en": "Last year in another play, she",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "had to wear short socks and a bright, orange-coloured dress.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "If anyone ever asks her how old she is, she always answers, 'Darling, it ipust be terrible to be grown up!'",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

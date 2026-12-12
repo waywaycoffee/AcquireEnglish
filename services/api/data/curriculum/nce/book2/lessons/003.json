@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 3,
+  "title": "Please send me a card",
+  "titleZh": "请给我寄一张明信片",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Postcards always spoil my holidays.",
+      "cn": "明信片总搅得我假日不得安宁。"
+    },
+    {
+      "id": "1",
+      "en": "Last summer, I went to Italy.",
+      "cn": "去年夏天,我去了意大利。"
+    },
+    {
+      "id": "2",
+      "en": "I visited museums and sat in public gardens.",
+      "cn": "我参观了博物馆,还去了公园。"
+    },
+    {
+      "id": "3",
+      "en": "A friendly waiter taught me a few words of Italian.",
+      "cn": "一位好客的 服务员教了我几句意大利语,之后还借给我一本书。"
+    },
+    {
+      "id": "4",
+      "en": "Then he lent me a book.",
+      "cn": "我读了几行,但一个字也不懂。"
+    },
+    {
+      "id": "5",
+      "en": "I read a few lines, but I did not understand a word.",
+      "cn": "我每天都想着明信片的 事.假期过得真快,可我还没有给我的朋友们寄过一张明信片。"
+    },
+    {
+      "id": "6",
+      "en": "Every day I thought about 5 postcards.",
+      "cn": "到了最后一天,我作出了一项重大决定。"
+    },
+    {
+      "id": "7",
+      "en": "My holidays passed quickly, but I did not send cards to my friends.",
+      "cn": "我 早早起了床,买来了 37张明信片。"
+    },
+    {
+      "id": "8",
+      "en": "On the last day I made a big decision.",
+      "cn": "我在房间里关了整整一天。"
+    },
+    {
+      "id": "9",
+      "en": "I got up early and bought thirty-seven cards.",
+      "cn": "然而竟连一张明信片也没写成!"
+    },
+    {
+      "id": "10",
+      "en": "I spent the whole day in my room, but I did not write a single card!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

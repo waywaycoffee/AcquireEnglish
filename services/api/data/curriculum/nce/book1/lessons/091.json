@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 91,
+  "title": "Poor Ian!",
+  "titleZh": "可怜的伊恩!",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Has Ian sold his house yet?",
+      "cn": "凯弦琳:伊恩已把他的房*卖掉了吗?"
+    },
+    {
+      "id": "1",
+      "en": "Yes, he has.",
+      "cn": "詹 尼:是的•卖掉了 :他上星期卖掉的。"
+    },
+    {
+      "id": "2",
+      "en": "He sold it last week.",
+      "cn": "凯瑟琳:他□经迁逬新居了叫?"
+    },
+    {
+      "id": "3",
+      "en": "Has:he moved to his new house yet?",
+      "cn": "詹 尼:不\"丿还没有’他仍在这里。"
+    },
+    {
+      "id": "4",
+      "en": "Poor Ian!",
+      "cn": "他打算明天搬家。"
+    }
+  ],
+  "source": "student_docx"
+}

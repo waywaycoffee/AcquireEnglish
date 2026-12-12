@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 7,
+  "title": "Are you a teacher?",
+  "titleZh": "你是教师吗?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I am a new student.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "My name's Robert. SOPHIE : Nice to meet you.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "My name's Sophie.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "Are you French?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "Yes, I am.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "Are you French, too?",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "No, I am not.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "What nationality are you?",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "I'm Italian.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "Are you a teacher? SOPHIE : No, I'm not.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "What's your job? SOPHIE : I'm a keyboard operator.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Whafs your job? ROBERT : I'm an engineer.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

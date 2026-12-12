@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 135,
+  "title": "The latest report",
+  "titleZh": "最新消息",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Are you really",
+      "cn": "记 者:与什小姐,您真的准备退休吗?"
+    },
+    {
+      "id": "1",
+      "en": "going to retire, Miss Marsh?",
+      "cn": "马什小姐:有可能退0我还拿不定主意。"
+    },
+    {
+      "id": "2",
+      "en": "I may.",
+      "cn": "我得问一卜我的未婚夫。"
+    },
+    {
+      "id": "3",
+      "en": "I can't make up my mind.",
+      "cn": "他不会再让我拍电影了 O"
+    },
+    {
+      "id": "4",
+      "en": "I will have to ask my future husband.",
+      "cn": "记 者:您的末婚夫,鸟什小姐?"
+    },
+    {
+      "id": "5",
+      "en": "He won't let me make another film.",
+      "cn": "鸟什小姐:是的' 让我把他给你们介绍一卜。"
+    },
+    {
+      "id": "6",
+      "en": "Your future husband, Miss Marsh? MISS MARSH : Yes. Let me introduce him to you.",
+      "cn": "他叫卡洛斯。"
+    },
+    {
+      "id": "7",
+      "en": "His name is Carlos.",
+      "cn": "下星期我们就要结婚了。"
+    },
+    {
+      "id": "8",
+      "en": "We're going to get married next week.",
+      "cn": "凯 特:看啊,莉兹!这又有一篇关于长伦•鸟什的报道。"
+    },
+    {
+      "id": "9",
+      "en": "Look, Liz!",
+      "cn": "你听,“卡伦•马什:最新消息。"
+    },
+    {
+      "id": "10",
+      "en": "Here's another report about",
+      "cn": "今天 在伦敦旅馆,马什小姐告诉记者她可能要退休。"
+    },
+    {
+      "id": "11",
+      "en": "Karen Marsh.",
+      "cn": "她说她还拿不定主意。"
+    },
+    {
+      "id": "12",
+      "en": "Listen: 'Karen Marsh: The latest.",
+      "cn": "她说她得问问 她的未婚夫o她说她的未婚夫不会再让她拍电影,然后她把我们介绍给卡洛斯,并告 诉我们说他们下星期结婚o ”"
+    },
+    {
+      "id": "13",
+      "en": "At her London Hotel today",
+      "cn": "莉 兹:凯特,这真是条轰动的消息,是不是?"
+    },
+    {
+      "id": "14",
+      "en": "Miss Marsh told reporters she might retire.",
+      "cn": "凯 特:当然啦。"
+    },
+    {
+      "id": "15",
+      "en": "She said she couldn't make up her mind.",
+      "cn": "他将是她的第6个丈夫!"
+    },
+    {
+      "id": "16",
+      "en": "She said she would have to ask her future husband.",
+      "cn": "He said (that) he ...他(曾)说他 He told me (that) he ...他(曾)"
+    },
+    {
+      "id": "17",
+      "en": "She said her future husband would not let her make another film.",
+      "cn": "Listen to the tape and answer the questions. 听录音并回答问题。"
+    },
+    {
+      "id": "18",
+      "en": "Then she introduced us to Carlos and told us they would get married next week/",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "That's sensational news, isn't it,",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "Kate?",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "It certainly is.",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "He'll be her sixth husband!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

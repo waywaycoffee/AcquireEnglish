@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 91,
+  "title": "Three men in a basket",
+  "titleZh": "三人同篮",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "A pilot noticed a balloon which seemed to be making for a Royal Air Force Station nearby.",
+      "cn": "一个飞行员发现了一只气球,它像是正飞往附近的一个皇家空军基地。"
+    },
+    {
+      "id": "1",
+      "en": "He informed the station at once, but no one there was able to explain the mystery.",
+      "cn": "他马上把情况报告了该基地,但那 里的人没有一个能解释这到底是怎么回事。"
+    },
+    {
+      "id": "2",
+      "en": "The officer in the control tower was very angry when he heard the news, because bal- 5 loons can be a great danger to aircraft.",
+      "cn": "控制塔上的官员得知这一消息后,非常气愤,因为气球有可能给飞 机造成极大的危险O他说可能有人正对基地进行侦察,因此命令那个飞行员跟踪那个奇怪的飞行物O飞行员设 法绕着气球飞了 -阵o他看清了气球下面有3个人呆在一只筐里,其中一个举着望远镜。"
+    },
+    {
+      "id": "3",
+      "en": "He said that someone might be spying on the station and the pilot was ordered to keep track of the strange object.",
+      "cn": "当气球飞临基地上空 时\"飞行员看见有一个人在拍照O不久,气球开始降落,在一个停机坪附近着了陆0警察被召来了,但他们却不 能逮捕任何人,因为筐里是两名国会议员和一名基地的指挥官!正如指挥官后来解释的那样,基地的这半边不知 道那半边正在干什么!"
+    },
+    {
+      "id": "4",
+      "en": "The pilot managed to circle the balloon for some time.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "He could make out three men in a basket under it and one of",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "them was holding a pair of binoculars.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "When the balloon was over the station, the pilot saw one of the men 1() taking photographs.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Soon afterwards, the balloon began to descend and it landed near an airfield.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "The police",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "were called in, but they could not arrest anyone, for the basket contained two Members of Parliament and the Commanding Officer of the station!",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "As the Commanding Officer explained later, one half of the station did not know what the other half was doing!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

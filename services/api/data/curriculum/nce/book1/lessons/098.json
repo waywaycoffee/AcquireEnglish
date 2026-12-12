@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 98,
+  "title": "Whose is it?",
+  "titleZh": "它是谁的?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Whose are they?它们是谁的?",
+      "cn": "安迪:啊哟!"
+    }
+  ],
+  "source": "student_docx"
+}

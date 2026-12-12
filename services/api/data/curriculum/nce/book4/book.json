@@ -1,0 +1,490 @@
+{
+  "book_id": "nce-book4",
+  "book_number": 4,
+  "lesson_count_expected": 48,
+  "lesson_count_with_text": 48,
+  "has_media": false,
+  "audio_namespace": "media/reading/nce/nce-book4/audio",
+  "lessons": [
+    {
+      "seq": 1,
+      "lesson": 1,
+      "unit": 1,
+      "title": "Finding Fossil man",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/001.json"
+    },
+    {
+      "seq": 2,
+      "lesson": 2,
+      "unit": 1,
+      "title": "Spare that spider",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/002.json"
+    },
+    {
+      "seq": 3,
+      "lesson": 3,
+      "unit": 1,
+      "title": "Matterhorn man",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/003.json"
+    },
+    {
+      "seq": 4,
+      "lesson": 4,
+      "unit": 1,
+      "title": "Seeing hands",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/004.json"
+    },
+    {
+      "seq": 5,
+      "lesson": 5,
+      "unit": 1,
+      "title": "Youth",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/005.json"
+    },
+    {
+      "seq": 6,
+      "lesson": 6,
+      "unit": 1,
+      "title": "The sporting spirit",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 8,
+      "lesson_rel": "lessons/006.json"
+    },
+    {
+      "seq": 7,
+      "lesson": 7,
+      "unit": 2,
+      "title": "Bats",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/007.json"
+    },
+    {
+      "seq": 8,
+      "lesson": 8,
+      "unit": 2,
+      "title": "Trading standards",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/008.json"
+    },
+    {
+      "seq": 9,
+      "lesson": 9,
+      "unit": 2,
+      "title": "Royal espionage",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 17,
+      "lesson_rel": "lessons/009.json"
+    },
+    {
+      "seq": 10,
+      "lesson": 10,
+      "unit": 2,
+      "title": "Silicon valley",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/010.json"
+    },
+    {
+      "seq": 11,
+      "lesson": 11,
+      "unit": 2,
+      "title": "How to grow old",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 10,
+      "lesson_rel": "lessons/011.json"
+    },
+    {
+      "seq": 12,
+      "lesson": 12,
+      "unit": 2,
+      "title": "Banks and their customers",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/012.json"
+    },
+    {
+      "seq": 13,
+      "lesson": 13,
+      "unit": 3,
+      "title": "The search for oil",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/013.json"
+    },
+    {
+      "seq": 14,
+      "lesson": 14,
+      "unit": 3,
+      "title": "The Butterfly Effect",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/014.json"
+    },
+    {
+      "seq": 15,
+      "lesson": 15,
+      "unit": 3,
+      "title": "Secrecy in industry",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 10,
+      "lesson_rel": "lessons/015.json"
+    },
+    {
+      "seq": 16,
+      "lesson": 16,
+      "unit": 3,
+      "title": "The modern city",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 10,
+      "lesson_rel": "lessons/016.json"
+    },
+    {
+      "seq": 17,
+      "lesson": 17,
+      "unit": 3,
+      "title": "A man-made disease",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/017.json"
+    },
+    {
+      "seq": 18,
+      "lesson": 18,
+      "unit": 3,
+      "title": "Porpoises",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/018.json"
+    },
+    {
+      "seq": 19,
+      "lesson": 19,
+      "unit": 4,
+      "title": "The stuff of dreams",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/019.json"
+    },
+    {
+      "seq": 20,
+      "lesson": 20,
+      "unit": 4,
+      "title": "Snake poison",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/020.json"
+    },
+    {
+      "seq": 21,
+      "lesson": 21,
+      "unit": 4,
+      "title": "William S. Hart and the early ‘Western’ film",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 11,
+      "lesson_rel": "lessons/021.json"
+    },
+    {
+      "seq": 22,
+      "lesson": 22,
+      "unit": 4,
+      "title": "Knowledge and progress",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/022.json"
+    },
+    {
+      "seq": 23,
+      "lesson": 23,
+      "unit": 4,
+      "title": "Bird flight",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/023.json"
+    },
+    {
+      "seq": 24,
+      "lesson": 24,
+      "unit": 4,
+      "title": "Beauty",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 10,
+      "lesson_rel": "lessons/024.json"
+    },
+    {
+      "seq": 25,
+      "lesson": 25,
+      "unit": 5,
+      "title": "Non-auditory effects of noise",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/025.json"
+    },
+    {
+      "seq": 26,
+      "lesson": 26,
+      "unit": 5,
+      "title": "The past life of the earth",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/026.json"
+    },
+    {
+      "seq": 27,
+      "lesson": 27,
+      "unit": 5,
+      "title": "The ‘Vasa’",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/027.json"
+    },
+    {
+      "seq": 28,
+      "lesson": 28,
+      "unit": 5,
+      "title": "Patients and doctors",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 9,
+      "lesson_rel": "lessons/028.json"
+    },
+    {
+      "seq": 29,
+      "lesson": 29,
+      "unit": 5,
+      "title": "The hovercraft",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/029.json"
+    },
+    {
+      "seq": 30,
+      "lesson": 30,
+      "unit": 5,
+      "title": "Exploring the sea-floor",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/030.json"
+    },
+    {
+      "seq": 31,
+      "lesson": 31,
+      "unit": 6,
+      "title": "The sculptor speaks",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 14,
+      "lesson_rel": "lessons/031.json"
+    },
+    {
+      "seq": 32,
+      "lesson": 32,
+      "unit": 6,
+      "title": "Galileo reborn",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/032.json"
+    },
+    {
+      "seq": 33,
+      "lesson": 33,
+      "unit": 6,
+      "title": "Education",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/033.json"
+    },
+    {
+      "seq": 34,
+      "lesson": 34,
+      "unit": 6,
+      "title": "Adolescence",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 13,
+      "lesson_rel": "lessons/034.json"
+    },
+    {
+      "seq": 35,
+      "lesson": 35,
+      "unit": 6,
+      "title": "Space odyssey",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/035.json"
+    },
+    {
+      "seq": 36,
+      "lesson": 36,
+      "unit": 6,
+      "title": "The cost of government",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/036.json"
+    },
+    {
+      "seq": 37,
+      "lesson": 37,
+      "unit": 7,
+      "title": "The process of ageing",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 16,
+      "lesson_rel": "lessons/037.json"
+    },
+    {
+      "seq": 38,
+      "lesson": 38,
+      "unit": 7,
+      "title": "Water and the traveler",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/038.json"
+    },
+    {
+      "seq": 39,
+      "lesson": 39,
+      "unit": 7,
+      "title": "What every writer wants",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 15,
+      "lesson_rel": "lessons/039.json"
+    },
+    {
+      "seq": 40,
+      "lesson": 40,
+      "unit": 7,
+      "title": "Waves",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 12,
+      "lesson_rel": "lessons/040.json"
+    },
+    {
+      "seq": 41,
+      "lesson": 41,
+      "unit": 7,
+      "title": "Training elephants",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 21,
+      "lesson_rel": "lessons/041.json"
+    },
+    {
+      "seq": 42,
+      "lesson": 42,
+      "unit": 7,
+      "title": "Recording an earthquake",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 35,
+      "lesson_rel": "lessons/042.json"
+    },
+    {
+      "seq": 43,
+      "lesson": 43,
+      "unit": 8,
+      "title": "Are there strangers in space?",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 18,
+      "lesson_rel": "lessons/043.json"
+    },
+    {
+      "seq": 44,
+      "lesson": 44,
+      "unit": 8,
+      "title": "Patterns of culture",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 25,
+      "lesson_rel": "lessons/044.json"
+    },
+    {
+      "seq": 45,
+      "lesson": 45,
+      "unit": 8,
+      "title": "Of men and galaxies",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 26,
+      "lesson_rel": "lessons/045.json"
+    },
+    {
+      "seq": 46,
+      "lesson": 46,
+      "unit": 8,
+      "title": "Hobbies",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 28,
+      "lesson_rel": "lessons/046.json"
+    },
+    {
+      "seq": 47,
+      "lesson": 47,
+      "unit": 8,
+      "title": "The great escape",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 30,
+      "lesson_rel": "lessons/047.json"
+    },
+    {
+      "seq": 48,
+      "lesson": 48,
+      "unit": 8,
+      "title": "Planning a share portfolio",
+      "title_zh": "",
+      "has_text": true,
+      "sentence_count": 19,
+      "lesson_rel": "lessons/048.json"
+    }
+  ]
+}

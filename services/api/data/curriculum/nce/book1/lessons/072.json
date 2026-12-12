@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 72,
+  "title": "When did you ... ?",
+  "titleZh": "你什么时候 ?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "r——n Listen to the tape and answer the questions. 听录音并回答问题。",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "1st",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "aired",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "2nd",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "cleaned",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "opened",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "4th",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "sharpened",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "6th",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "listened",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "9th",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "10th",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "stayed",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "11th",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "shaved",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "12th",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "climbed",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "13th",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "telephoned",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "14th",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "called",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "15th",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "emptied",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

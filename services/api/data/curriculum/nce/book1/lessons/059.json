@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 59,
+  "title": "Is that all?",
+  "titleZh": "就这些吗?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "I want some envelopes, please.",
+      "cn": "女十:请给我拿几个信封0"
+    },
+    {
+      "id": "1",
+      "en": "Do you want",
+      "cn": "售货员:您要大号的还是小号的?"
+    },
+    {
+      "id": "2",
+      "en": "the large size or the small size?",
+      "cn": "女士 :请拿大号的。"
+    },
+    {
+      "id": "3",
+      "en": "The large size, please.",
+      "cn": "女上:您有信纸吗?"
+    },
+    {
+      "id": "4",
+      "en": "Do you have any writing paper?",
+      "cn": "售货员:有°"
+    },
+    {
+      "id": "5",
+      "en": "Yes, we do.",
+      "cn": "售货员:我没有小本的信纸,只有大本的。"
+    },
+    {
+      "id": "6",
+      "en": "I don't have any small pads. I only have large ones.",
+      "cn": "您要一本吗?"
+    },
+    {
+      "id": "7",
+      "en": "Do you want a pad?",
+      "cn": "女士 :好,请拿一本。"
+    },
+    {
+      "id": "8",
+      "en": "Yes, please.",
+      "cn": "女 上:我还要些胶水O"
+    },
+    {
+      "id": "9",
+      "en": "And I want some glue.",
+      "cn": "售货员:一瓶胶水."
+    },
+    {
+      "id": "10",
+      "en": "A bottle of glue.",
+      "cn": "女士:我还要一大盒粉笔0"
+    },
+    {
+      "id": "11",
+      "en": "And I want",
+      "cn": "售货员:我只有小盒的。"
+    },
+    {
+      "id": "12",
+      "en": "a large box of chalk, too.",
+      "cn": "您要一盒吗?"
+    },
+    {
+      "id": "13",
+      "en": "I only have small boxes.",
+      "cn": "女上:不了、谢谢。"
+    },
+    {
+      "id": "14",
+      "en": "Do you want one?",
+      "cn": "售货员:就要这些吗。"
+    },
+    {
+      "id": "15",
+      "en": "No, thank you.",
+      "cn": "女 上:就这些,谢谢。"
+    },
+    {
+      "id": "16",
+      "en": "Is that all?",
+      "cn": "售货员:您还要什么吗?"
+    },
+    {
+      "id": "17",
+      "en": "That's all. thank you.",
+      "cn": "女士:我要找的零钱。"
+    },
+    {
+      "id": "18",
+      "en": "What else do you want? LADY : I want my change.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

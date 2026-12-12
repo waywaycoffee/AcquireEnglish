@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 56,
+  "title": "What do they usually do?",
+  "titleZh": "他们通常做什么?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "22nd",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "go",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "23rd",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "washes",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "24th",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "type",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

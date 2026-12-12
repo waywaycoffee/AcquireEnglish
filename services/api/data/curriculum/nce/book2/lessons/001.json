@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 1,
+  "title": "A private conversation",
+  "titleZh": "私人谈话",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Last week I went to the theatre.",
+      "cn": "上星期我去看戏0我的座位很好,戏很有意思,但我却无法欣赏。"
+    },
+    {
+      "id": "1",
+      "en": "I had a very good seat.",
+      "cn": "一青年男子与一青年女子坐在我的身后, 大声地说着话。"
+    },
+    {
+      "id": "2",
+      "en": "The play was very interesting.",
+      "cn": "我非常生气,因为我听不见演员在说什么。"
+    },
+    {
+      "id": "3",
+      "en": "I did not enjoy it.",
+      "cn": "我回过头去怒视着那一男一女,他们却毫不理会。"
+    },
+    {
+      "id": "4",
+      "en": "A young man and a young woman were sitting behind me.",
+      "cn": "最后,我忍不住了,又一次回过头去,生气地说:“我一个字也听不见了!”"
+    },
+    {
+      "id": "5",
+      "en": "They were talking loudly.",
+      "cn": "“不关你的事,”那男的毫不客气地说,“这是私人间的谈话! ”"
+    },
+    {
+      "id": "6",
+      "en": "I got very angry.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "I could not hear the actors.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "I turned round, I looked at 5 the man and the woman angrily.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "They did not pay any attention.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "In the end, I could not bear it.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "I turned round again.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "‘I can't hear a word!' I said angrily.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "'It's none of your business/ the young man said rudely. *This is a private conversation",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

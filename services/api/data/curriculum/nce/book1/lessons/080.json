@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 80,
+  "title": "I must go to the.・・",
+  "titleZh": "我必须去",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "GROCER'S to get some GROCERIES:",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "cheese",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "eggs",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "butter",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "honey",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "beans",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "bananas",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "peas",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "pears",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "oranges",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "GREENGROCER'S to get some FRUIT and VEGETABLES:",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "cabbages",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "chicken",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "beef",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "steak",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "lamb",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "mince",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "BUTCHER'S to get some MEAT:",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "NEWSAGENT'S to get some STATIONERY:",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 54,
+  "title": "What nationality are they?",
+  "titleZh": "他们是哪国人?",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Where do they come from?他们来自哪个国家?",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "20th",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "Pm Australian.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "30th",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "He's Austrian.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "40th",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "He's Canadian.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "come from Australia.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "He comes from Austria.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "He comes from Canada.",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "50th",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "WeTe Chinese.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "60th",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "You're Finnish.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "70th",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "She's Indian.",
+      "cn": ""
+    },
+    {
+      "id": "16",
+      "en": "We come from China.",
+      "cn": ""
+    },
+    {
+      "id": "17",
+      "en": "You come from Finland.",
+      "cn": ""
+    },
+    {
+      "id": "18",
+      "en": "She comes from India.",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "80th",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "You're Japanese.",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "90th",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "I'm Korean.",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "100th",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "You come from Japan.",
+      "cn": ""
+    },
+    {
+      "id": "25",
+      "en": "I come from Korea.",
+      "cn": ""
+    },
+    {
+      "id": "26",
+      "en": "We're Nigerian. We come from Nigeria.",
+      "cn": ""
+    },
+    {
+      "id": "27",
+      "en": "101st",
+      "cn": ""
+    },
+    {
+      "id": "28",
+      "en": "They're Polish.",
+      "cn": ""
+    },
+    {
+      "id": "29",
+      "en": "They come from Poland.",
+      "cn": ""
+    },
+    {
+      "id": "30",
+      "en": "102nd",
+      "cn": ""
+    },
+    {
+      "id": "31",
+      "en": "She comes from Thailand.",
+      "cn": ""
+    },
+    {
+      "id": "32",
+      "en": "She comes from Turkey.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 71,
+  "title": "A famous clock —",
+  "titleZh": "个著名的大钟",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "When you visit London, one of the first things you will see is Big Ben, the famous clock which can be heard all over the world on the B.B.C.",
+      "cn": "当你游览伦敦时.首先看到的东西之一就是“大本”钟,即那座从英国广播公司的广播中全世界都可以听 到它的声音的著名大钟。"
+    },
+    {
+      "id": "1",
+      "en": "If the Houses of Parliament had not been burned down in 1834, the great clock would never have been erected.",
+      "cn": "如果不是国会大厦在1834年被焚毁的话,这座大钟永远也不会建造。"
+    },
+    {
+      "id": "2",
+      "en": "Big Ben takes its name from Sir Benjamin Hall who was responsible for the making of the clock when the new Houses of Parliament were being built.",
+      "cn": "“大本''钟得 名于本杰明•霍尔爵士,因为当建造新的国会大厦时.他负责建造大钟。"
+    },
+    {
+      "id": "3",
+      "en": "It is not only of immense size, but is extremely accurate as well.",
+      "cn": "此钟不仅外型巨大,而且走时也非常准 确。"
+    },
+    {
+      "id": "4",
+      "en": "Officials from Greenwich Observatory have the clock checked twice a day.",
+      "cn": "格林尼治天文台的官员们每天两次派人矫正此钟。"
+    },
+    {
+      "id": "5",
+      "en": "On the B.B.C. you can hear the clock when it is actually striking because microphones are connected to the clock tower.",
+      "cn": "当大钟打点的时候,你可以从英国广播公司的广播中听到,"
+    },
+    {
+      "id": "6",
+      "en": "Big Ben has rarely gone wrong.",
+      "cn": "Unit 3 Lesson 71 因为钟塔上接了麦克风。"
+    },
+    {
+      "id": "7",
+      "en": "Once, however, it failed to give the correct time.",
+      "cn": "'‘大本”钟很少出差错。"
+    },
+    {
+      "id": "8",
+      "en": "A painter who had been working on the tower hung a pot of paint on one of the hands and slowed it down!",
+      "cn": "然而有一次,它却把时间报错了。"
+    }
+  ],
+  "source": "student_docx"
+}

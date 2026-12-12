@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 3,
+  "title": "Sorry, sir.",
+  "titleZh": "对不起,先生。",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "My coat and my umbrella please.",
+      "cn": "请把我的大衣和伞拿给我。"
+    },
+    {
+      "id": "1",
+      "en": "Here is my ticket.",
+      "cn": "这是我(寄存东西)的牌子。"
+    },
+    {
+      "id": "2",
+      "en": "Thank you, sir.",
+      "cn": "谢谢,先生0"
+    },
+    {
+      "id": "3",
+      "en": "Number five.",
+      "cn": "是5号。"
+    },
+    {
+      "id": "4",
+      "en": "Here's your umbrella and your coat.",
+      "cn": "这是您的伞和大衣0"
+    },
+    {
+      "id": "5",
+      "en": "This is not my umbrella. Sorry, sir.",
+      "cn": "这不是我的伞。"
+    },
+    {
+      "id": "6",
+      "en": "Is this your umbrella? No, it isn't.",
+      "cn": "对不起,先生。"
+    },
+    {
+      "id": "7",
+      "en": "Is this it?",
+      "cn": "这把伞是您的吗?"
+    },
+    {
+      "id": "8",
+      "en": "Yes, it is.",
+      "cn": "不,不是!"
+    },
+    {
+      "id": "9",
+      "en": "Thank you very much.",
+      "cn": "这把是吗?"
+    },
+    {
+      "id": "10",
+      "en": "Is this it?",
+      "cn": "是,是这把。"
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 129,
+  "title": "Seventy miles an hour",
+  "titleZh": "时速 70 英里",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Look, Gary!",
+      "cn": "安:瞧,加里!那个警察正朝你挥手呢。"
+    },
+    {
+      "id": "1",
+      "en": "That policeman's waving to you.",
+      "cn": "他要你停下来。"
+    },
+    {
+      "id": "2",
+      "en": "He wants you to stop.",
+      "cn": "警察:你认为你现在是在哪儿?在赛车道上吗?你刚才一定是以每小时70英里的速度开车。"
+    },
+    {
+      "id": "3",
+      "en": "Where do you think you are?",
+      "cn": "加里:我不会开得那样快的0"
+    },
+    {
+      "id": "4",
+      "en": "On a race track?",
+      "cn": "警察:我是以每小时80英里的速度赶上你的0"
+    },
+    {
+      "id": "5",
+      "en": ",You must have been driving",
+      "cn": "警察:难道你没看见限速牌吗?"
+    },
+    {
+      "id": "6",
+      "en": "at seventy miles an hour.",
+      "cn": "加里:恐怕我没有看见,警官。"
+    },
+    {
+      "id": "7",
+      "en": "I can't have been.",
+      "cn": "我一定是思想开小差了。"
+    },
+    {
+      "id": "8",
+      "en": "I was doing eighty",
+      "cn": "安:警官,他思想没有开小差o我刚才正告诉他开慢点O"
+    },
+    {
+      "id": "9",
+      "en": "when I overtook you.",
+      "cn": "加里:所以我才没看见那牌于O"
+    },
+    {
+      "id": "10",
+      "en": "Didn't you see the speed limit?",
+      "cn": "警察:让我看一看你的驾驶执照。"
+    },
+    {
+      "id": "11",
+      "en": "I'm afraid I didn't, officer,",
+      "cn": "警察■-这次我就不罚你款了。"
+    },
+    {
+      "id": "12",
+      "en": "I must have been dreaming.",
+      "cn": "但你最好不要再开得这样快。"
+    },
+    {
+      "id": "13",
+      "en": "He wasn't dreaming, officer.",
+      "cn": "加里:谢谢您。"
+    },
+    {
+      "id": "14",
+      "en": "I was telling him to drive slowly.",
+      "cn": "我以后一定会多加注意。"
+    },
+    {
+      "id": "15",
+      "en": "That's why I didn't see the sign.",
+      "cn": "安-加里,我刚才叫你开慢点吧。"
+    },
+    {
+      "id": "16",
+      "en": "Let me see your driving licence.",
+      "cn": "加里:你总是叫我开慢点,亲爱的。"
+    },
+    {
+      "id": "17",
+      "en": "I won't charge you this time.",
+      "cn": "安:好啦,下次你最好还是听从我的劝告吧!"
+    },
+    {
+      "id": "18",
+      "en": "But you'd better not do it again!",
+      "cn": ""
+    },
+    {
+      "id": "19",
+      "en": "Thank you.",
+      "cn": ""
+    },
+    {
+      "id": "20",
+      "en": "PH certainly be more careful.",
+      "cn": ""
+    },
+    {
+      "id": "21",
+      "en": "I told you to drive slowly, Gary.",
+      "cn": ""
+    },
+    {
+      "id": "22",
+      "en": "You always tell me",
+      "cn": ""
+    },
+    {
+      "id": "23",
+      "en": "to drive slowly, darling.",
+      "cn": ""
+    },
+    {
+      "id": "24",
+      "en": "Well, next time",
+      "cn": ""
+    },
+    {
+      "id": "25",
+      "en": "you'd better take my advice!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

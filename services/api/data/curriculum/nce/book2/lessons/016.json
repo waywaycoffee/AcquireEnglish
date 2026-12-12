@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 16,
+  "title": "A polite request",
+  "titleZh": "彬彬有礼的要求",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "If you park your car in the wrong place, a traffic policeman will soon find it.",
+      "cn": "一旦你把汽车停错了地方,交通警很快就会发现。"
+    },
+    {
+      "id": "1",
+      "en": "You will be very lucky if he lets you go without a ticket.",
+      "cn": "如果他没给你罚款单就放你走了,算你走运。"
+    },
+    {
+      "id": "2",
+      "en": "However, this does not always happen.",
+      "cn": "然而,情 况并不都是这样,交通警有时也很客气。"
+    },
+    {
+      "id": "3",
+      "en": "Traffic police are sometimes very polite.",
+      "cn": "有-•次在瑞典度假,我发现我的车上有这样一个字条:“先生,欢迎您 光临我们的城市。"
+    },
+    {
+      "id": "4",
+      "en": "During a holiday in Sweden, I found this.",
+      "cn": "此处是’禁止停车’区。"
+    },
+    {
+      "id": "5",
+      "en": "note on my car: 'Sir, we welcome you to our city.",
+      "cn": "如果您对我们街上的标牌稍加注意,您在此会过得很愉快的。"
+    },
+    {
+      "id": "6",
+      "en": "This is a “No Parking” area.",
+      "cn": "谨 此提请注意。"
+    },
+    {
+      "id": "7",
+      "en": "You will enjoy your stay here if you pay attention to our street signs.",
+      "cn": "”如果你收到这样的恳求,你是不会不遵照执行的!"
+    },
+    {
+      "id": "8",
+      "en": "This note is only a reminder/ If you receive a request like this, you cannot fail to obey it!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

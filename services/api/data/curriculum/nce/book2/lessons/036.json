@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 36,
+  "title": "Across the Channel",
+  "titleZh": "横渡海峡",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Debbie Hart is going to swim across the English Channel tomonow.",
+      "cn": "黛比•哈特准备明天横渡英吉利海峡。"
+    },
+    {
+      "id": "1",
+      "en": "She is going to set out from the French coast at five o'clock in the morning, Debbie is only eleven years old and she hopes to set up a new world record.",
+      "cn": "她打算早上5点钟从法国海岸出发。"
+    },
+    {
+      "id": "2",
+      "en": "She is a strong swimmer and many people feel 5 that she is sure to succeed.",
+      "cn": "黛比只有11岁,她希望创一 项新的世界纪录°她是一个游泳能手、很多人认为她一定能成功0黛比的父亲将乘一条小船同她一道出发。"
+    },
+    {
+      "id": "3",
+      "en": "Debbie's father will set out with her in a",
+      "cn": "哈 特先生训练她的女儿已经多年了,明天他将焦急地注视着女儿游过这段漫长的距离到达英国。"
+    },
+    {
+      "id": "4",
+      "en": "small boat.",
+      "cn": "黛比计划每两小 时休息-卜.她将喝些饮料,但不吃固体食物。"
+    },
+    {
+      "id": "5",
+      "en": "Mr.",
+      "cn": "黛比的大部分同学将在英国海岸等候她。"
+    },
+    {
+      "id": "6",
+      "en": "Hart has trained his daughter for years.",
+      "cn": "他们当中还会有黛比 的母亲,她本人还是个姑娘时,也曾横渡过英吉利海峡!"
+    },
+    {
+      "id": "7",
+      "en": "Tomorrow he will be watching her anxiously as she swims the long distance to England.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Debbie intends to take short rests every two hours.",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "She",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "will have something to drink but she will not eat any solid food.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "Most of Debbie's school friends will be",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "1() waiting for her on the English coast.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "Among them will be Debbie's mother, who swam the Channel herself",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "when she was a girl.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

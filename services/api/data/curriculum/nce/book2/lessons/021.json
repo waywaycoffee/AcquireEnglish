@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 21,
+  "title": "Mad or not?",
+  "titleZh": "是不是疯了?",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Aeroplanes are slowly driving me mad.",
+      "cn": "K机正在逐渐把我逼疯。"
+    },
+    {
+      "id": "1",
+      "en": "I live near an airport and passing planes can be heard night and day.",
+      "cn": "我住在一个机场附近,过往飞机日夜不绝于耳。"
+    },
+    {
+      "id": "2",
+      "en": "The airport was built years ago, but for some reason it could not be used then.",
+      "cn": "机场是许多年前建的,但由于 某种原因当时未能启用O然而去年机场开始使用了 o有100多人肯定是被噪音逼得已经弃家远去,我是少数 留下來的人中的一个。"
+    },
+    {
+      "id": "3",
+      "en": "Last year, however, it came into use.",
+      "cn": "有时我觉得这房子就要被一架飞过的飞机撞倒。"
+    },
+    {
+      "id": "4",
+      "en": "Over a hundred people must have been 5 driven away from their homes by the noise.",
+      "cn": "他们曾向我提供一大笔钱让我搬走,但 我决定留在这儿。"
+    },
+    {
+      "id": "5",
+      "en": "I am one of the few people left.",
+      "cn": "大家都说我肯定是疯了,也许他们说的是对的。"
+    },
+    {
+      "id": "6",
+      "en": "Sometimes I think this house will be knocked down by a passing plane.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "I have been offered a large sum of money to go away, but I am determined to stay here.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "Everybody says I must be mad and they are probably right.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

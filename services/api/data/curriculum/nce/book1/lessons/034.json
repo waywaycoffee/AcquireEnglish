@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 34,
+  "title": ". What are they doing? Hi] ita?",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "= Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "RSH AM BM.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "cooking",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "crying eating typing '",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "walking waiting : jumping",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p70"
+}

@@ -50,6 +50,34 @@ void main() {
     expect(merged.single.coverUrl, contains('cover.jpg'));
   });
 
+  test('curriculum NCE shelf keeps bundled books without ECS media', () {
+    final List<K12TextbookEntry> local = k12TextbooksForGrade('nce');
+    expect(local, hasLength(4));
+    final List<K12TextbookEntry> merged = mergeK12TextbookShelf(
+      gradeId: 'nce',
+      local: local,
+      mediaRows: const <Map<String, dynamic>>[],
+    );
+    expect(merged, hasLength(4));
+    expect(merged.every((K12TextbookEntry e) => !e.hasMedia), isTrue);
+
+    final List<K12TextbookEntry> ignoreMetaOnly = mergeK12TextbookShelf(
+      gradeId: 'nce',
+      local: local,
+      mediaRows: <Map<String, dynamic>>[
+        <String, dynamic>{
+          'book_id': 'nce-book1',
+          'catalog_id': 'k12-textbook:nce:nce:book1',
+          'grade_id': 'nce',
+          'has_media': false,
+          'title_zh': '新概念英语 第一册',
+        },
+      ],
+    );
+    expect(ignoreMetaOnly, hasLength(4));
+    expect(ignoreMetaOnly.first.hasMedia, isFalse);
+  });
+
   test('lesson display title prefers lesson number', () {
     const K12TextbookLesson lesson = K12TextbookLesson(
       seq: 1,

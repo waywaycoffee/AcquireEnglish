@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 2,
+  "lesson": 40,
+  "title": "Food and talk",
+  "titleZh": "进餐与交谈",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Last week at a dinner party, the hostess asked me to sit next to Mrs.",
+      "cn": "在上星期的一次宴会上,女主人安排我坐在兰伯尔德夫人的身旁。"
+    },
+    {
+      "id": "1",
+      "en": "Rumbold.",
+      "cn": "兰伯尔德夫人是一位身材高大、表情严 肃的女人.穿一件紧身的黑衣服。"
+    },
+    {
+      "id": "2",
+      "en": "Mrs.",
+      "cn": "当我在她身旁坐下来的时候,她甚至连头都没有抬一下O她的眼睛盯着自己 的盘子,不...会儿就忙着吃起来了。"
+    },
+    {
+      "id": "3",
+      "en": "Rumbold was a large, unsmiling lady in a tight black dress.",
+      "cn": "我试图找个话题和她聊聊0"
+    },
+    {
+      "id": "4",
+      "en": "She did not even look up when I took my seat beside her.",
+      "cn": "“•出新剧要来’环球剧场’上演了「’我说,“您去看吗?”"
+    },
+    {
+      "id": "5",
+      "en": "Her eyes were fixed on her plate and in a short time, she was busy eating.",
+      "cn": "“不「’她回答。"
+    },
+    {
+      "id": "6",
+      "en": "I tried to make conversation.",
+      "cn": "“您今年去国外度假吗?”我又问。"
+    },
+    {
+      "id": "7",
+      "en": "'A new play is coming to “The Globe\" soon/ I said.",
+      "cn": "“不她回答。"
+    },
+    {
+      "id": "8",
+      "en": "'Will you be seeing it?'",
+      "cn": "“您就呆在英国吗?”我问。"
+    },
+    {
+      "id": "9",
+      "en": "'No/ she answered.",
+      "cn": "“不;她回答。"
+    },
+    {
+      "id": "10",
+      "en": "'Will you be spending your holidays abroad this year?' I asked.",
+      "cn": "失望之中我问她饭是否吃得满意。"
+    },
+    {
+      "id": "11",
+      "en": "'No,' she answered.",
+      "cn": "“年轻人「’她回答说,“如果你多吃点,少说点,我们两个都会吃得好的广"
+    },
+    {
+      "id": "12",
+      "en": "'Will you be staying in England?1 I asked.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "'No,' she answered.",
+      "cn": ""
+    },
+    {
+      "id": "14",
+      "en": "In despair, I asked her whether she was enjoying her dinner.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "'Young man/ she answered, 'if you ate more and talked less, we would both enjoy our dinner!'",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

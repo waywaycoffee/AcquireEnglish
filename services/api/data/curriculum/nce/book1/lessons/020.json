@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 20,
+  "title": "Look at them! 8#h ei!",
+  "titleZh": "",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "Look at them! 8#h ei!",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "SS Listen to the tape and answer the questions.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "They're big.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "They’re heavy.",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "They’re old. They're old. They’re new.",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "They're tall.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "They’ re short.",
+      "cn": ""
+    }
+  ],
+  "source": "student_pdf_ocr:p42"
+}

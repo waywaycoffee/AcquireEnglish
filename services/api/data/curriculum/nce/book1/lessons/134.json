@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 134,
+  "title": "He said (that) he ...",
+  "titleZh": "他曾说他",
+  "mode": "segments",
+  "langMode": "en",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "He told me (that) he...他曾告诉我说他",
+      "cn": ""
+    },
+    {
+      "id": "1",
+      "en": "tired.",
+      "cn": ""
+    },
+    {
+      "id": "2",
+      "en": "I'm reading.",
+      "cn": ""
+    },
+    {
+      "id": "3",
+      "en": "What did she say?",
+      "cn": ""
+    },
+    {
+      "id": "4",
+      "en": "What did she tell you?",
+      "cn": ""
+    },
+    {
+      "id": "5",
+      "en": "She said (that) she was reading.",
+      "cn": ""
+    },
+    {
+      "id": "6",
+      "en": "She told me (that) she was reading.",
+      "cn": ""
+    },
+    {
+      "id": "7",
+      "en": "We want our dinner.",
+      "cn": ""
+    },
+    {
+      "id": "8",
+      "en": "What did they say?",
+      "cn": ""
+    },
+    {
+      "id": "9",
+      "en": "What did they tell you?",
+      "cn": ""
+    },
+    {
+      "id": "10",
+      "en": "They said (that) they wanted their dinner.",
+      "cn": ""
+    },
+    {
+      "id": "11",
+      "en": "They told me (that) they wanted their dinner.",
+      "cn": ""
+    },
+    {
+      "id": "12",
+      "en": "He said (that) he had finished his homework.",
+      "cn": ""
+    },
+    {
+      "id": "13",
+      "en": "He told me (that) he had finished his homework.",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "book": 1,
+  "lesson": 131,
+  "title": "Don1! be so sure!",
+  "titleZh": "另!l那么肯定!",
+  "mode": "segments",
+  "langMode": "bi",
+  "sentences": [
+    {
+      "id": "0",
+      "en": "What's the problem about deciding on a holiday?",
+      "cn": "乌丁:加里,今年你们打算去哪里度假?"
+    },
+    {
+      "id": "1",
+      "en": "Where are you going to",
+      "cn": "加里:我们可能到国外去,但我不敢肯定。"
+    },
+    {
+      "id": "2",
+      "en": "spend your holidays this year, Gary? GARY : We may go abroad.",
+      "cn": "我妻子想到埃及去,我也想去那儿。"
+    },
+    {
+      "id": "3",
+      "en": "I'm not sure.",
+      "cn": "我们还拿不定主意。"
+    },
+    {
+      "id": "4",
+      "en": "My wife wants to go to Egypt.",
+      "cn": "马丁:你们乘船去,还是乘飞机去?"
+    },
+    {
+      "id": "5",
+      "en": "rd like to go there, too.",
+      "cn": "加里:我们可能乘船去0"
+    },
+    {
+      "id": "6",
+      "en": "We can't make up our minds. MARTIN : Will you travel by sea or by air? GARY : We may travel by sea. MARTIN : It's cheaper, isn't it?",
+      "cn": "马丁 :这更便宜些,是吗?"
+    },
+    {
+      "id": "7",
+      "en": "It may be cheaper,",
+      "cn": "加里:可能是便宜些,但花的时间长。"
+    },
+    {
+      "id": "8",
+      "en": "but it takes a long time.",
+      "cn": "马丁:我肯定你们一定会玩得很痛快。"
+    },
+    {
+      "id": "9",
+      "en": "I'm sure youUl enjoy yourselves. GARY : Don't be so sure.",
+      "cn": "加里:别那么肯定。"
+    },
+    {
+      "id": "10",
+      "en": "We might not go anywhere.",
+      "cn": "我们可能哪里也去不成。"
+    },
+    {
+      "id": "11",
+      "en": "My wife always worries too much.",
+      "cn": "我妻子总是担心这担心那的。"
+    },
+    {
+      "id": "12",
+      "en": "Who's going to look after the dog?",
+      "cn": "谁来照看狗啦,谁来看管 房子啦,谁来照料花园啦,我们每年都碰到这类问题。"
+    },
+    {
+      "id": "13",
+      "en": "Who's going to look after the house?",
+      "cn": "末了,我们呆在家里来照看一切。"
+    },
+    {
+      "id": "14",
+      "en": "Who's going to l<)ok after the garden? We have this problem every year.",
+      "cn": ""
+    },
+    {
+      "id": "15",
+      "en": "In the end, we stay at home and look after everything!",
+      "cn": ""
+    }
+  ],
+  "source": "student_docx"
+}
