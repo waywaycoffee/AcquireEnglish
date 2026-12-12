@@ -176,9 +176,63 @@ class _PathBody extends StatelessWidget {
   const _PathBody({required this.data, required this.onOpen});
   final GrammarPath data;
   final void Function(GrammarPointNode point) onOpen;
+
+  List<Object> get _rows {
+    final String? currentPointId = data.nextPoint?.id;
+    final List<Object> rows = <Object>[];
+    for (int u = 0; u < data.units.length; u++) {
+      final GrammarUnit unit = data.units[u];
+      final List<_PathStop> stops = <_PathStop>[];
+      for (final GrammarPointNode point in unit.points) {
+        for (final GrammarLevelNode level in point.levels) {
+          stops.add(
+            _PathStop(
+              point: point,
+              level: level,
+              label: '${u + 1}.${stops.length + 1}',
+              index: stops.length,
+            ),
+          );
+        }
+      }
+      final int current = currentPointId == null
+          ? -1
+          : stops.indexWhere(
+              (_PathStop stop) =>
+                  stop.playable && stop.point.id == currentPointId,
+            );
+      rows.add(
+        _UnitHeading(
+          unitNo: u + 1,
+          totalUnits: data.units.length,
+          title: unit.title,
+          mastered: stops.where((_PathStop stop) => stop.done).length,
+          total: stops.length,
+          grammarPoints: unit.points.length,
+        ),
+      );
+      if (stops.isEmpty) {
+        rows.add(const _EmptyUnit());
+        continue;
+      }
+      for (int i = 0; i < stops.length; i++) {
+        rows.add(
+          _StopSlot(
+            stop: stops[i],
+            next: i + 1 < stops.length ? stops[i + 1] : null,
+            firstInUnit: i == 0,
+            current: i == current,
+          ),
+        );
+      }
+    }
+    return rows;
+  }
+
   @override
   Widget build(BuildContext context) {
     final GrammarPointNode? next = data.nextPoint;
+    final List<Object> rows = _rows;
     return Column(
       children: <Widget>[
         Padding(
@@ -206,14 +260,26 @@ class _PathBody extends StatelessWidget {
             key: const PageStorageKey<String>('grammar-learning-path'),
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.only(bottom: 24),
-            itemCount: data.units.length,
-            itemBuilder: (BuildContext context, int index) => _UnitSection(
-              unit: data.units[index],
-              unitNo: index + 1,
-              totalUnits: data.units.length,
-              currentPointId: next?.id,
-              onOpen: onOpen,
-            ),
+            // Rows are one node tall. A 40-level unit must not be one child,
+            // or the first frame lays out every node and the pulse repaints them.
+            cacheExtent: 280,
+            itemCount: rows.length,
+            itemBuilder: (BuildContext context, int index) {
+              final Object row = rows[index];
+              if (row is _UnitHeading) {
+                return _UnitBanner(
+                  unitNo: row.unitNo,
+                  totalUnits: row.totalUnits,
+                  title: row.title,
+                  mastered: row.mastered,
+                  total: row.total,
+                  grammarPoints: row.grammarPoints,
+                );
+              }
+              if (row is _EmptyUnit) return row;
+              final _StopSlot slot = row as _StopSlot;
+              return _StopRow(slot: slot, onOpen: onOpen);
+            },
           ),
         ),
         if (next != null)
@@ -336,7 +402,7 @@ class _PathStop {
   /// 单元内序号，显示成 "1.4"。
   final String label;
 
-  /// 单元内序号（从 1 开始）。
+  /// 单元内序号，从 0 开始，用来排蛇形左右偏移。
   final int index;
 
   bool get locked => level.state == 'locked';
@@ -352,117 +418,162 @@ class _PathStop {
   int get stars => level.bestStars.clamp(0, 3);
 }
 
-class _UnitSection extends StatelessWidget {
-  const _UnitSection({
-    required this.unit,
+class _UnitHeading {
+  const _UnitHeading({
     required this.unitNo,
     required this.totalUnits,
-    required this.onOpen,
-    required this.currentPointId,
+    required this.title,
+    required this.mastered,
+    required this.total,
+    required this.grammarPoints,
   });
 
-  /// 节点直径：设计稿一屏能放 4–5 个点，46 是上限附近。
-  static const double nodeSize = 44.0;
-
-  /// 相邻节点的纵向间距。行高越小，跑道越紧凑。
-  static const double rowHeight = 84.0;
-
-  /// 第一个节点上方留给「继续加油」气泡的空间。
-  static const double topPad = 52.0;
-
-  final GrammarUnit unit;
   final int unitNo;
   final int totalUnits;
-  final String? currentPointId;
+  final String title;
+  final int mastered;
+  final int total;
+  final int grammarPoints;
+}
+
+class _StopSlot {
+  const _StopSlot({
+    required this.stop,
+    required this.next,
+    required this.firstInUnit,
+    required this.current,
+  });
+
+  final _PathStop stop;
+  final _PathStop? next;
+  final bool firstInUnit;
+  final bool current;
+}
+
+/// One path node. The list builds only the rows near the viewport.
+class _StopRow extends StatelessWidget {
+  const _StopRow({required this.slot, required this.onOpen});
+
+  /// 节点直径：设计稿一屏能放 4–5 个点。
+  static const double nodeSize = 44.0;
+
+  /// 相邻节点中心的纵向间距。
+  static const double rowHeight = 84.0;
+
+  /// 单元第一个节点上方留给「继续加油」气泡的空间。
+  static const double topPad = 52.0;
+
+  final _StopSlot slot;
   final void Function(GrammarPointNode point) onOpen;
 
-  List<_PathStop> _stops() {
-    final List<_PathStop> out = <_PathStop>[];
-    for (final GrammarPointNode point in unit.points) {
-      for (final GrammarLevelNode level in point.levels) {
-        out.add(
-          _PathStop(
-            point: point,
-            level: level,
-            label: '$unitNo.${out.length + 1}',
-            index: out.length + 1,
-          ),
-        );
-      }
-    }
-    return out;
+  static double offsetX(int index, double amplitude) {
+    const List<int> pattern = <int>[-1, 0, 1, 0];
+    return amplitude * pattern[index % pattern.length];
   }
 
   @override
   Widget build(BuildContext context) {
-    final List<_PathStop> stops = _stops();
-    final int mastered = stops.where((_PathStop s) => s.done).length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        _UnitBanner(
-          unitNo: unitNo,
-          totalUnits: totalUnits,
-          title: unit.title,
-          mastered: mastered,
-          total: stops.length,
-          grammarPoints: unit.points.length,
-        ),
-        if (stops.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(20),
-            child: Text(
-              '本单元题目待填充',
-              style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
-            ),
-          )
-        else
-          LayoutBuilder(
-            builder: (BuildContext context, BoxConstraints box) {
-              final int current = stops.indexWhere(
-                (_PathStop s) =>
-                    s.playable && s.point.id == currentPointId,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints box) {
+        final double width = box.maxWidth;
+        final double amplitude = math.max(46.0, math.min(74.0, width * 0.2));
+        final double nodeTop = slot.firstInUnit ? topPad : 0;
+        final double height = nodeTop + rowHeight;
+        final double x = width / 2 + offsetX(slot.stop.index, amplitude);
+        final Offset center = Offset(x, nodeTop + nodeSize / 2);
+        final _PathStop? next = slot.next;
+        final Offset? nextCenter = next == null
+            ? null
+            : Offset(
+                width / 2 + offsetX(next.index, amplitude),
+                height + nodeSize / 2,
               );
-              return SizedBox(
-                height:
-                    topPad +
-                    rowHeight * (stops.length - 1) +
-                    nodeSize +
-                    46,
-                child: _PathCanvas(
-                  width: box.maxWidth,
-                  stops: stops,
-                  currentIndex: current,
-                  onOpen: onOpen,
+        return SizedBox(
+          height: height,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              if (nextCenter != null)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  width: width,
+                  height: nextCenter.dy,
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _SegmentPainter(
+                        from: center,
+                        to: nextCenter,
+                        done: slot.stop.done,
+                      ),
+                    ),
+                  ),
                 ),
-              );
-            },
+              if (slot.current)
+                Positioned.fill(
+                  child: _PulsingNode(
+                    stop: slot.stop,
+                    centerX: x,
+                    nodeTop: nodeTop,
+                    onTap: () => onOpen(slot.stop.point),
+                  ),
+                )
+              else
+                Positioned(
+                  left: x - 41,
+                  top: nodeTop,
+                  child: _PathNode(
+                    key: ValueKey<String>('grammar-level-${slot.stop.level.id}'),
+                    stop: slot.stop,
+                    size: nodeSize,
+                    expanded: false,
+                    pulsing: false,
+                    pulse: 0,
+                    onTap: () => onOpen(slot.stop.point),
+                  ),
+                ),
+            ],
           ),
-      ],
+        );
+      },
     );
   }
 }
 
-/// 圆点位置与连线的画布。
-/// 左右偏移按 [-1, 0, 1, 0] 循环：走成一条蛇形跑道，节点间距保持一致。
-class _PathCanvas extends StatefulWidget {
-  const _PathCanvas({
-    required this.width,
-    required this.stops,
-    required this.currentIndex,
-    required this.onOpen,
-  });
-
-  final double width;
-  final List<_PathStop> stops;
-  final int currentIndex;
-  final void Function(GrammarPointNode point) onOpen;
+class _EmptyUnit extends StatelessWidget {
+  const _EmptyUnit();
 
   @override
-  State<_PathCanvas> createState() => _PathCanvasState();
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(20),
+      child: Text(
+        '本单元题目待填充',
+        style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
+      ),
+    );
+  }
 }
 
-class _PathCanvasState extends State<_PathCanvas>
+/// Pulses only the current node. Other rows stay still.
+class _PulsingNode extends StatefulWidget {
+  const _PulsingNode({
+    required this.stop,
+    required this.centerX,
+    required this.nodeTop,
+    required this.onTap,
+  });
+
+  final _PathStop stop;
+  final double centerX;
+  final double nodeTop;
+  final VoidCallback onTap;
+
+  @override
+  State<_PulsingNode> createState() => _PulsingNodeState();
+}
+
+class _PulsingNodeState extends State<_PulsingNode>
     with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
@@ -472,11 +583,8 @@ class _PathCanvasState extends State<_PathCanvas>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Only pulse the current node while this route is actively ticking.
     if (TickerMode.of(context)) {
-      if (!_pulse.isAnimating) {
-        _pulse.repeat(reverse: true);
-      }
+      if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
     } else {
       _pulse.stop();
     }
@@ -488,38 +596,8 @@ class _PathCanvasState extends State<_PathCanvas>
     super.dispose();
   }
 
-  double _offsetX(int i, double amplitude) {
-    const List<int> pattern = <int>[-1, 0, 1, 0];
-    return amplitude * pattern[i % pattern.length];
-  }
-
   @override
   Widget build(BuildContext context) {
-    const double nodeSize = _UnitSection.nodeSize;
-    const double rowHeight = _UnitSection.rowHeight;
-    const double topPad = _UnitSection.topPad;
-    final double amplitude = math.max(
-      46.0,
-      math.min(74.0, widget.width * 0.2),
-    );
-
-    final List<Offset> centers = <Offset>[
-      for (int i = 0; i < widget.stops.length; i++)
-        Offset(
-          widget.width / 2 + _offsetX(i, amplitude),
-          topPad + rowHeight * i + nodeSize / 2,
-        ),
-    ];
-
-    final Widget pathPaint = CustomPaint(
-      painter: _PathPainter(
-        centers: centers,
-        stops: widget.stops,
-        lit: GrammarTheme.lime,
-        dim: const Color(0xFF3A4150),
-      ),
-    );
-
     return AnimatedBuilder(
       animation: _pulse,
       builder: (BuildContext context, Widget? _) {
@@ -527,37 +605,26 @@ class _PathCanvasState extends State<_PathCanvas>
         return Stack(
           clipBehavior: Clip.none,
           children: <Widget>[
-            Positioned.fill(child: pathPaint),
-            for (int i = 0; i < widget.stops.length; i++)
-              Positioned(
-                left: centers[i].dx - (i == widget.currentIndex ? 74 : 41),
-                top: centers[i].dy - nodeSize / 2,
-                child: _PathNode(
-                  key: ValueKey<String>(
-                    'grammar-level-${widget.stops[i].level.id}',
-                  ),
-                  stop: widget.stops[i],
-                  size: i == widget.currentIndex ? nodeSize * 1.18 : nodeSize,
-                  expanded: i == widget.currentIndex,
-                  pulsing: i == widget.currentIndex,
-                  pulse: t,
-                  onTap: () => widget.onOpen(widget.stops[i].point),
-                ),
+            Positioned(
+              left: widget.centerX - 74,
+              top: widget.nodeTop,
+              child: _PathNode(
+                key: ValueKey<String>('grammar-level-${widget.stop.level.id}'),
+                stop: widget.stop,
+                size: _StopRow.nodeSize * 1.18,
+                expanded: true,
+                pulsing: true,
+                pulse: t,
+                onTap: widget.onTap,
               ),
-            if (widget.currentIndex >= 0)
-              Positioned(
-                left: centers[widget.currentIndex].dx - 46,
-                top: centers[widget.currentIndex].dy -
-                    nodeSize / 2 -
-                    36 -
-                    4 * t,
-                child: IgnorePointer(
-                  child: _StartBubble(
-                    opacity: 0.8 + 0.2 * t,
-                    label: '继续加油!',
-                  ),
-                ),
+            ),
+            Positioned(
+              left: widget.centerX - 46,
+              top: widget.nodeTop - 36 - 4 * t,
+              child: IgnorePointer(
+                child: _StartBubble(opacity: 0.8 + 0.2 * t, label: '继续加油!'),
               ),
+            ),
           ],
         );
       },
@@ -756,53 +823,37 @@ class _PathNode extends StatelessWidget {
   }
 }
 
-/// 连线：已通关的一段实心，未解锁的一段虚线。
-class _PathPainter extends CustomPainter {
-  _PathPainter({
-    required this.centers,
-    required this.stops,
-    required this.lit,
-    required this.dim,
-  });
+/// 相邻两个节点之间的一段连线。已通关用实线，未解锁用虚线。
+class _SegmentPainter extends CustomPainter {
+  _SegmentPainter({required this.from, required this.to, required this.done});
 
-  final List<Offset> centers;
-  final List<_PathStop> stops;
-  final Color lit;
-  final Color dim;
+  final Offset from;
+  final Offset to;
+  final bool done;
 
   @override
   void paint(Canvas canvas, Size size) {
-    for (int i = 0; i < centers.length - 1; i++) {
-      final Path seg = _segment(centers[i], centers[i + 1]);
-      if (stops[i].done) {
-        canvas.drawPath(
-          seg,
-          Paint()
-            ..color = lit.withValues(alpha: 0.92)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 5
-            ..strokeCap = StrokeCap.round,
-        );
-      } else {
-        _drawDashed(canvas, seg, dim);
-      }
+    final double dy = (to.dy - from.dy).abs() * 0.55;
+    final Path seg = Path()
+      ..moveTo(from.dx, from.dy)
+      ..cubicTo(from.dx, from.dy + dy, to.dx, to.dy - dy, to.dx, to.dy);
+    if (done) {
+      canvas.drawPath(
+        seg,
+        Paint()
+          ..color = GrammarTheme.lime.withValues(alpha: 0.92)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..strokeCap = StrokeCap.round,
+      );
+      return;
     }
-  }
-
-  Path _segment(Offset a, Offset b) {
-    final double dy = (b.dy - a.dy).abs() * 0.55;
-    return Path()
-      ..moveTo(a.dx, a.dy)
-      ..cubicTo(a.dx, a.dy + dy, b.dx, b.dy - dy, b.dx, b.dy);
-  }
-
-  void _drawDashed(Canvas canvas, Path path, Color color) {
     final Paint paint = Paint()
-      ..color = color.withValues(alpha: 0.8)
+      ..color = const Color(0xFF3A4150).withValues(alpha: 0.8)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round;
-    for (final PathMetric metric in path.computeMetrics()) {
+    for (final PathMetric metric in seg.computeMetrics()) {
       double distance = 0;
       const double dash = 7;
       const double gap = 6;
@@ -815,8 +866,8 @@ class _PathPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _PathPainter old) =>
-      old.stops != stops || old.centers != centers;
+  bool shouldRepaint(covariant _SegmentPainter old) =>
+      old.from != from || old.to != to || old.done != done;
 }
 
 
