@@ -5,7 +5,7 @@ from app.services import reading_voice_settings as rvs
 
 def test_reading_voice_settings_roundtrip(tmp_path, monkeypatch):
     monkeypatch.setattr(rvs.settings, "media_cache_dir", str(tmp_path))
-    assert rvs.active_voices() == ["longanfengyue", "xunanchuan_v3.1"]
+    assert rvs.active_voices() == ["longanfengyue_v3.1", "xunanchuan_v3.1"]
 
     saved = rvs.save(
         selected=["longze_v3.1", "longanfengyue", "longshu_v3.1", "longze_v3.1"],

@@ -16,19 +16,6 @@ POST /api/shared-subtitles/jobs（登录）提交 {bvid,page}，重复视频分�
 
 **EN→ZH 必须本机跑**：`SUBTITLE_LLM_MODEL` 默认 `qwen2.5:3b`（与 `deploy/gpu-box-ollama` 一致）。本地译文缺失时，ECS 将任务退回队列，等待工作站重试。
 
-## 本机模型怎么选（字幕 vs TTS vs 写稿）
-
-完整选型表见 [`docs/LOCAL_SUBTITLE_TTS_MODELS.md`](../../docs/LOCAL_SUBTITLE_TTS_MODELS.md)。本 worker 相关默认：
-
-| 环节 | 模型 | 说明 |
-|------|------|------|
-| ASR | faster-whisper `small.en` | `--model` 默认；CUDA 5060 Ti |
-| EN→ZH | `qwen2.5:3b` | `SUBTITLE_LLM_MODEL`；**勿改成 27B** |
-| 阅读 TTS（旁路） | Qwen3-TTS 0.6B | [`tools/qwen3_tts`](../qwen3_tts/README.md)，与字幕翻译分开跑 |
-| 长讲解稿 | `qwen3.5:27b-q4_K_M` 等 | 仅写稿；不要和本 worker 同卡满载抢显存 |
-
-**显存**：同一张卡上同时跑 Whisper + TTS + 27B 易炸；实务上 **TTS 或 Whisper 独占 GPU，翻译用 3B Ollama**。
-
 当前可直接运行 worker 命令持续监听。未配置开机自动启动；电脑重启后需重新运行该命令。
 
 Worker 会通过 heartbeat 上报 `progress_pct` / `progress_message`（准备音频 → 识别 → 翻译 → 入库），App 轮询 `GET /api/shared-subtitles/jobs/{id}` 展示进度条与文案。

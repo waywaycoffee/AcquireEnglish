@@ -13,7 +13,7 @@ def test_plus_voice_routes_before_generic_v31():
         assert voice in tts.BILINGUAL_VOICES
         assert tts.model_for_voice(voice) == "qwen-audio-3.1-tts-plus"
     assert tts.model_for_voice("longshu_v3.1") == "qwen-audio-3.1-tts-flash"
-    assert tts.PERSONA_VOICES["mia"] == "longanfengyue"
+    assert tts.PERSONA_VOICES["mia"] == "longanfengyue_v3.1"
     assert tts.PERSONA_VOICES["leo"] == "xunanchuan_v3.1"
 
 

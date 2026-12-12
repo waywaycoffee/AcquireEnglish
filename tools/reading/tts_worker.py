@@ -32,11 +32,6 @@ HB_SECONDS = max(15.0, float(os.environ.get("READING_TTS_HB_SECONDS", "60")))
 LEASE_SECONDS = float(os.environ.get("READING_TTS_LEASE_SECONDS", "1800"))
 SYNTH_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "8")))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
-if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
-    raise SystemExit(
-        "cosyvoice_forbidden: READING_TTS_PROVIDER=dashscope/CosyVoice is disabled. "
-        "Use qwen3_local on RTX 5060 Ti."
-    )
 
 
 _SSH_TRANSIENT = (

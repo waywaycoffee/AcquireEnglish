@@ -17,7 +17,7 @@ from app.config import settings
 _LOCK = threading.Lock()
 
 # Keep in sync with reading_speech.VOICE_LABELS / BOOK_* defaults.
-DEFAULT_FEMALE = "longanfengyue"
+DEFAULT_FEMALE = "longanfengyue_v3.1"
 DEFAULT_MALE = "xunanchuan_v3.1"
 DEFAULT_SELECTED = [DEFAULT_FEMALE, DEFAULT_MALE]
 

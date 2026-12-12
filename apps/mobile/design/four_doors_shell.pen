@@ -1,0 +1,4590 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page2",
+      "name": "页面 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "page",
+          "x": 0,
+          "y": 0,
+          "name": "四门",
+          "width": 0,
+          "height": 0
+        },
+        {
+          "type": "frame",
+          "id": "VdOv0",
+          "x": 0,
+          "y": 0,
+          "name": "看看",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "U6IJL",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "c6uZ1",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "nmRUS",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZKjt0",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "C1aEp2",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RYneo",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "看看",
+                      "fontFamily": "Inter",
+                      "fontSize": 22,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Knscr",
+                      "name": "搜索",
+                      "width": 32,
+                      "height": 32,
+                      "fill": "$card",
+                      "cornerRadius": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "vQHqj",
+                          "name": "搜索图标",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MD4Pp",
+                  "name": "分类",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Yl4Bo",
+                      "name": "推荐",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pAVcC",
+                          "name": "推荐字",
+                          "fill": "$coral",
+                          "content": "兴趣",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Qeql8",
+                      "name": "合集",
+                      "fill": "$card",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N5tlbd",
+                          "name": "合集字",
+                          "fill": "$muted",
+                          "content": "影视",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m0AFrN",
+                      "name": "美剧",
+                      "fill": "$card",
+                      "cornerRadius": 999,
+                      "padding": [
+                        6,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZlIQf",
+                          "name": "美剧字",
+                          "fill": "$muted",
+                          "content": "卡通",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ej82o",
+                  "name": "瀑布",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "z9soSM",
+                      "name": "左列",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MMtHk",
+                          "name": "The One with the Embryos",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fVN4D",
+                              "name": "封面",
+                              "width": "fill_container",
+                              "height": 168,
+                              "fill": "$well",
+                              "cornerRadius": 8,
+                              "layout": "vertical",
+                              "padding": 8,
+                              "justifyContent": "space_between",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "qUdY1",
+                                  "name": "封面顶",
+                                  "width": "fill_container",
+                                  "justifyContent": "end",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Egmag",
+                                      "name": "小播放",
+                                      "width": 22,
+                                      "height": 22,
+                                      "fill": "$card",
+                                      "cornerRadius": 11,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "k8LSC",
+                                          "name": "小播放图标",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$ink"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "J51h6",
+                                  "name": "合集标",
+                                  "fill": "$card",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    4,
+                                    8
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "i3qDcy",
+                                      "name": "集数",
+                                      "fill": "$ink",
+                                      "content": "合集 · 第 12 集",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "dKv39",
+                              "name": "标题",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The One with the Embryos",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SxFaj",
+                              "name": "作者",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "gwF5P",
+                                  "name": "头像",
+                                  "width": 16,
+                                  "height": 16,
+                                  "fill": "$coralSoft",
+                                  "cornerRadius": 8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Fi4DE",
+                                  "name": "剧名",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Friends",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Oh9Dd",
+                          "name": "The One with the Boobies",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GBeFh",
+                              "name": "封面",
+                              "width": "fill_container",
+                              "height": 132,
+                              "fill": "$well",
+                              "cornerRadius": 8,
+                              "layout": "vertical",
+                              "padding": 8,
+                              "justifyContent": "space_between",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "YlPzM",
+                                  "name": "封面顶",
+                                  "width": "fill_container",
+                                  "justifyContent": "end",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "B05QSc",
+                                      "name": "小播放",
+                                      "width": 22,
+                                      "height": 22,
+                                      "fill": "$card",
+                                      "cornerRadius": 11,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "Aseks",
+                                          "name": "小播放图标",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$ink"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Hc4fx",
+                                  "name": "合集标",
+                                  "fill": "$card",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    4,
+                                    8
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Kmxzd",
+                                      "name": "集数",
+                                      "fill": "$ink",
+                                      "content": "合集 · 第 14 集",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "hU0YX",
+                              "name": "标题",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The One with the Monkey",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mvS74",
+                              "name": "作者",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "eBGO6",
+                                  "name": "头像",
+                                  "width": 16,
+                                  "height": 16,
+                                  "fill": "$coralSoft",
+                                  "cornerRadius": 8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "DCRVu",
+                                  "name": "剧名",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Friends",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wyclb",
+                      "name": "右列",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MT3pd",
+                          "name": "The One with the Dozen Lasagnas",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ALXgP",
+                              "name": "封面",
+                              "width": "fill_container",
+                              "height": 148,
+                              "fill": "$well",
+                              "cornerRadius": 8,
+                              "layout": "vertical",
+                              "padding": 8,
+                              "justifyContent": "space_between",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "bVNZh",
+                                  "name": "封面顶",
+                                  "width": "fill_container",
+                                  "justifyContent": "end",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "YzbL0",
+                                      "name": "小播放",
+                                      "width": 22,
+                                      "height": 22,
+                                      "fill": "$card",
+                                      "cornerRadius": 11,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "C3sVc",
+                                          "name": "小播放图标",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$ink"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "wYBmt",
+                                  "name": "合集标",
+                                  "fill": "$card",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    4,
+                                    8
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "LBF3w",
+                                      "name": "集数",
+                                      "fill": "$ink",
+                                      "content": "合集 · 第 13 集",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "pkMMP",
+                              "name": "标题",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The One with the Dozen Lasagnas",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IHb88",
+                              "name": "作者",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "J3DzpL",
+                                  "name": "头像",
+                                  "width": 16,
+                                  "height": 16,
+                                  "fill": "$coralSoft",
+                                  "cornerRadius": 8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "l9IpQ6",
+                                  "name": "剧名",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Friends",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "rUuFT",
+                          "name": "The One with the Stoned Guy",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "z1XQZi",
+                              "name": "封面",
+                              "width": "fill_container",
+                              "height": 156,
+                              "fill": "$well",
+                              "cornerRadius": 8,
+                              "layout": "vertical",
+                              "padding": 8,
+                              "justifyContent": "space_between",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "EhWZU",
+                                  "name": "封面顶",
+                                  "width": "fill_container",
+                                  "justifyContent": "end",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Q4zg6A",
+                                      "name": "小播放",
+                                      "width": 22,
+                                      "height": 22,
+                                      "fill": "$card",
+                                      "cornerRadius": 11,
+                                      "justifyContent": "center",
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "icon",
+                                          "id": "VtMZo",
+                                          "name": "小播放图标",
+                                          "width": 12,
+                                          "height": 12,
+                                          "icon": "play",
+                                          "library": "lucide",
+                                          "fill": "$ink"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xwxQe",
+                                  "name": "合集标",
+                                  "fill": "$card",
+                                  "cornerRadius": 999,
+                                  "padding": [
+                                    4,
+                                    8
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xDKRw",
+                                      "name": "集数",
+                                      "fill": "$ink",
+                                      "content": "合集 · 第 15 集",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 11,
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "N0SoC",
+                              "name": "标题",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The One with the Stoned Guy",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "afYN4",
+                              "name": "作者",
+                              "width": "fill_container",
+                              "gap": 6,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "vSQKD",
+                                  "name": "头像",
+                                  "width": 16,
+                                  "height": 16,
+                                  "fill": "$coralSoft",
+                                  "cornerRadius": 8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "v5rD5",
+                                  "name": "剧名",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Friends",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JFFJS",
+                  "name": "下一部",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 12,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 8,
+                  "padding": [
+                    10,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nwgnT",
+                      "name": "下一部字",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "下一部合集 · The Office",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "myI7b",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Lk63l",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 4,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nUUDB",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "l90PF",
+                          "name": "看看 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ne1o9",
+                          "name": "看看 Label",
+                          "fill": "$coral",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CRFLU",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "SOhRn",
+                          "name": "阅读 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mmYBG",
+                          "name": "阅读 Label",
+                          "fill": "$muted",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YNegE",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "H1ds8",
+                          "name": "拍拍 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FKgyz",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RFCDE",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "WWH4Y",
+                          "name": "单词 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "z1y8kX",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sbTZA",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "RkI2J",
+                          "name": "游戏 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QBHwz",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c4QgY",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "taaTi",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "SLOmU",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "XBrLV",
+          "x": 446,
+          "y": 0,
+          "name": "阅读",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "lb16K",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "XgRKq",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "fsk5B",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "uYTdj",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pxhB3",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cGuqm",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "读读",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ofd7D",
+                  "name": "读读页签",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$card",
+                  "cornerRadius": 14,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "e5YYfK",
+                      "name": "小说 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Y6Ky6R",
+                          "name": "小说 Seg Label",
+                          "fill": "$coral",
+                          "content": "小说",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WWumh",
+                      "name": "绘本 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EBrYO",
+                          "name": "绘本 Seg Label",
+                          "fill": "$muted",
+                          "content": "绘本",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KtlKs",
+                      "name": "杂志 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Vd9kD",
+                          "name": "杂志 Seg Label",
+                          "fill": "$muted",
+                          "content": "杂志",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "brNgO",
+                      "name": "漫画 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u1g214",
+                          "name": "漫画 Seg Label",
+                          "fill": "$muted",
+                          "content": "漫画",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qHVB6",
+                  "name": "Eyebrow",
+                  "fill": "$coral",
+                  "content": "接着昨天",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "c3uhQ8",
+                  "name": "Article Card",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 8,
+                  "padding": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jtQlp",
+                      "name": "Book Title",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "The Wonderful Wizard of Oz",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "K11dhM",
+                      "name": "Book Meta",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "第 3 章 · 这一页 4 个生词",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E62th",
+                      "name": "继续读",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$coral",
+                      "cornerRadius": 14,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "J2hf7a",
+                          "name": "继续读 Label",
+                          "fill": "$white",
+                          "content": "继续读",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "h3XRSW",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ifcXS",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 4,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "YipXu",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "KEYzr",
+                          "name": "看看 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "f2uZU3",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r3kvAn",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "H6b9Z1",
+                          "name": "阅读 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XmtOi",
+                          "name": "阅读 Label",
+                          "fill": "$coral",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Wnk0J",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "m0pxmY",
+                          "name": "拍拍 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XkDSG",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t0rjT",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "axl4z",
+                          "name": "单词 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "t0MVZ",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wis8V",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "K9tQsx",
+                          "name": "游戏 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "D7EJUL",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AWREF",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "saMcp",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "a3YeU",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N6ujcQ",
+          "x": 892,
+          "y": 0,
+          "name": "阅读·儿童",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "a33Rt5",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "p0CQm",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "g5Hct",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pkMij",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mL2KR",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k2kPC",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "绘本",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "HqJEp",
+                  "name": "Eyebrow",
+                  "fill": "$coral",
+                  "content": "第 4 页 · 一页一句",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "l5VnT",
+                  "name": "Page Art",
+                  "width": "fill_container",
+                  "height": 280,
+                  "fill": "$well",
+                  "cornerRadius": 18,
+                  "layout": "vertical",
+                  "padding": 16,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Yv1yG",
+                      "name": "Page Sentence",
+                      "fill": "$ink",
+                      "content": "This is a red cup.",
+                      "fontFamily": "Inter",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YUSak",
+                  "name": "Lines",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Yt3C4",
+                      "name": "Chinese",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "这是一只红杯子。",
+                      "fontFamily": "Inter",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fj8s1",
+                  "name": "Actions",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Wiptx",
+                      "name": "Listen",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$card",
+                      "cornerRadius": 14,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "gwPgC",
+                          "name": "Listen Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "headphones",
+                          "library": "lucide",
+                          "fill": "$ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yv31p",
+                          "name": "Listen Label",
+                          "fill": "$ink",
+                          "content": "听一遍",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "x3lmN",
+                      "name": "Repeat",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$coral",
+                      "cornerRadius": 14,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D80P4",
+                          "name": "Repeat Label",
+                          "fill": "$white",
+                          "content": "跟我读",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vLDfh",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Z11P8J",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 4,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "uQKm7",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "OUvCk",
+                          "name": "看看 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LRjhP",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GDmxm",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "F85Jl",
+                          "name": "阅读 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "x7PQB",
+                          "name": "阅读 Label",
+                          "fill": "$coral",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iEyfn",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "o0zOzg",
+                          "name": "拍拍 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y6RVDJ",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h9w3Hw",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YrCbn",
+                          "name": "单词 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "m8OEl",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Eqxey",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "zALGH",
+                          "name": "游戏 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "D05df",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eSM8L",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "UY2Nm",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "KwwqT",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "qXiyX",
+          "x": 1338,
+          "y": 0,
+          "name": "拍拍",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "rJGsa",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "l2wTA",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "yrELQ",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "c290U",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "roWKu",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rNcXs",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "拍拍",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "eS5In",
+                  "name": "Oral Eyebrow",
+                  "fill": "$coral",
+                  "content": "接着刚才",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "jioOL",
+                  "name": "Coach Card",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "drhvc",
+                      "name": "Coach Stage",
+                      "width": "fill_container",
+                      "height": 112,
+                      "fill": "$well",
+                      "cornerRadius": 14,
+                      "gap": 12,
+                      "padding": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "AfkRL",
+                          "name": "Coach Face",
+                          "width": 64,
+                          "height": 64,
+                          "fill": "$coralSoft",
+                          "cornerRadius": 32,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "egNHM",
+                              "name": "Coach Icon",
+                              "width": 26,
+                              "height": 26,
+                              "icon": "mic",
+                              "library": "lucide",
+                              "fill": "$coral"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ibySH",
+                          "name": "Coach Lines",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "w1c4A",
+                              "name": "Coach Topic",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "用刚才那句说",
+                              "fontFamily": "Inter",
+                              "fontSize": 18,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "e4prVg",
+                              "name": "Coach Wait",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Friends · 第 12 句，她就问这一句",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OwA9u",
+                      "name": "Continue Talk",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$coral",
+                      "cornerRadius": 14,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zfw1U",
+                          "name": "Continue Talk Label",
+                          "fill": "$white",
+                          "content": "跟她说",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "v2KfYr",
+                  "name": "Oral Section",
+                  "fill": "$ink",
+                  "content": "拍一张",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "jNaVa",
+                  "name": "拍题讲题",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 16,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "OdLRd",
+                      "name": "拍题 Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "camera",
+                      "library": "lucide",
+                      "fill": "$coral"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ROFyA",
+                      "name": "拍题文案",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m3tEeI",
+                          "name": "拍题标题",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "拍题讲题",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ii7YQ",
+                          "name": "拍题说明",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "拍下来，她读题，再讲一步",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v8ylUi",
+                  "name": "能练行",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sJdNK",
+                      "name": "本周口语",
+                      "width": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 16,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "m3dgr",
+                          "name": "本周口语 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yWcw4",
+                          "name": "本周口语 Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "本周口语",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "j2cfTi",
+                          "name": "本周口语 Sub",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "七天四步，手机上就能练",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XkVEy",
+                      "name": "句库",
+                      "width": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 16,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "o3b3uH",
+                          "name": "句库 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "bnIrB",
+                          "name": "句库 Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "句库",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y2e4W",
+                          "name": "句库 Sub",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "核心句，跟读再开口",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vfW3f",
+                  "name": "Photo Strip",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 16,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "QP5t9",
+                      "name": "Cam Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$well",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "MVB1U",
+                          "name": "Cam Icon",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cnKLn",
+                      "name": "Photo Copy",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "psWAk",
+                          "name": "Photo Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "拍给她看",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LQ0hz",
+                          "name": "Photo Sub",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "杯子、菜单、街道，她用一句英语讲",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iwm97",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MCMOn",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 4,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f6zjNK",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "GhSoW",
+                          "name": "看看 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "R99U5y",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ANdW0",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "F7SUq",
+                          "name": "阅读 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nCNBJ",
+                          "name": "阅读 Label",
+                          "fill": "$muted",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q4Zuh",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "T8MS3",
+                          "name": "拍拍 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "T8eYg",
+                          "name": "拍拍 Label",
+                          "fill": "$coral",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dRPsh",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "lTYZt",
+                          "name": "单词 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "S862gY",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rKKXz",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uwY7E",
+                          "name": "游戏 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "G0olXg",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c5lR6m",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AgueA",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TT2OY",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "tvMuX",
+          "x": 1784,
+          "y": 0,
+          "name": "单词",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "u3IcaA",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UDpKs",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "C3sWEB",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wPZMf",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "f6gxK5",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x5s8X",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "学学",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ayjpv",
+                  "name": "学学页签",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$card",
+                  "cornerRadius": 14,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g0VgSC",
+                      "name": "单词 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JwfE5",
+                          "name": "单词 Seg Label",
+                          "fill": "$coral",
+                          "content": "单词",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r7QuXW",
+                      "name": "语法 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bcYPA",
+                          "name": "语法 Seg Label",
+                          "fill": "$muted",
+                          "content": "语法",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fgdyu",
+                      "name": "课本 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LSgNI",
+                          "name": "课本 Seg Label",
+                          "fill": "$muted",
+                          "content": "课本",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MQ7uH",
+                      "name": "测验 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Uw9uB",
+                          "name": "测验 Seg Label",
+                          "fill": "$muted",
+                          "content": "测验",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z8ebmq",
+                  "name": "富词卡",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EukHX",
+                      "name": "词头",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "DmV2O",
+                          "name": "词",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ZquMc",
+                              "name": "单词",
+                              "fill": "$ink",
+                              "content": "cup",
+                              "fontFamily": "Inter",
+                              "fontSize": 32,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "text",
+                              "id": "fWpbc",
+                              "name": "音标",
+                              "fill": "$muted",
+                              "content": "/kʌp/",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "M6Xue8",
+                          "name": "词书标",
+                          "fill": "$well",
+                          "cornerRadius": 12,
+                          "layout": "vertical",
+                          "gap": 2,
+                          "padding": [
+                            8,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tfTFh",
+                              "name": "进度",
+                              "fill": "$coral",
+                              "content": "1/3",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Cydas",
+                              "name": "词书名",
+                              "fill": "$muted",
+                              "content": "这一本",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q15fpt",
+                      "name": "富词页签",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "i7dLN",
+                          "name": "精讲 页",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LMhBW",
+                              "name": "精讲 字",
+                              "fill": "$ink",
+                              "content": "精讲",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kL6Cn",
+                              "name": "下划线",
+                              "width": 24,
+                              "height": 3,
+                              "fill": "$coral",
+                              "cornerRadius": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cqdxg",
+                          "name": "例句/影视 页",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AX0SC",
+                              "name": "例句/影视 字",
+                              "fill": "$muted",
+                              "content": "例句/影视",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qgYEr",
+                          "name": "词根联想 页",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xuseI",
+                              "name": "词根联想 字",
+                              "fill": "$muted",
+                              "content": "词根联想",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gRaJV",
+                          "name": "拼读 页",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ekQJG",
+                              "name": "拼读 字",
+                              "fill": "$muted",
+                              "content": "拼读",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mPKHQ",
+                      "name": "情景",
+                      "width": "fill_container",
+                      "height": 72,
+                      "fill": "$well",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CSY7E",
+                          "name": "情景字",
+                          "fill": "$muted",
+                          "content": "情景插画",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z8b7X7",
+                      "name": "释义",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "杯子",
+                      "fontFamily": "Inter",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y7qNL",
+                      "name": "来源句",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "看看 · This is a red cup.",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q569k",
+                      "name": "记得",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "V04fJO",
+                          "name": "忘记",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "$well",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "psSXr",
+                              "name": "忘记 字",
+                              "fill": "$ink",
+                              "content": "忘记",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V1jo0",
+                          "name": "模糊",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "$well",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KPEQD",
+                              "name": "模糊 字",
+                              "fill": "$ink",
+                              "content": "模糊",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "LnBZV",
+                          "name": "记得",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "$coral",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "w0NtD9",
+                              "name": "记得 字",
+                              "fill": "$white",
+                              "content": "记得",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HPzTJ",
+                          "name": "掌握",
+                          "width": "fill_container",
+                          "height": 36,
+                          "fill": "$well",
+                          "cornerRadius": 10,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yDfq8",
+                              "name": "掌握 字",
+                              "fill": "$ink",
+                              "content": "掌握",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "N3AA4",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Zf8ng",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 4,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "e0Ntk",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JZz3a",
+                          "name": "看看 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "E431QT",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EHbVl",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "XFbRz",
+                          "name": "阅读 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LcEIN",
+                          "name": "阅读 Label",
+                          "fill": "$muted",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "erelJ",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "SNBYe",
+                          "name": "拍拍 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YGyen",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zkVYV",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "cnd6o",
+                          "name": "单词 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QWxVa",
+                          "name": "单词 Label",
+                          "fill": "$coral",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ac8jv",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 24,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JmTGg",
+                          "name": "游戏 Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ihUNu",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RkHny",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "xoNfy",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mjxRD",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "L4jnJ7",
+          "x": 2230,
+          "y": 0,
+          "name": "游戏",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "zMDte",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "wJ9Nj",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "W55J2A",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "F9NWeZ",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KmhqV",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "fdl45",
+                      "name": "Screen Title",
+                      "fill": "$ink",
+                      "content": "玩玩",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "N727HM",
+                  "name": "玩玩页签",
+                  "width": "fill_container",
+                  "height": 40,
+                  "fill": "$card",
+                  "cornerRadius": 14,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "R77AM",
+                      "name": "游戏系统 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hhzwU",
+                          "name": "游戏系统 Seg Label",
+                          "fill": "$coral",
+                          "content": "游戏系统",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fvNdf",
+                      "name": "宠物系统 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QDYYj",
+                          "name": "宠物系统 Seg Label",
+                          "fill": "$muted",
+                          "content": "宠物系统",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jtSu4",
+                      "name": "成长系统 Seg",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 10,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zmUXM",
+                          "name": "成长系统 Seg Label",
+                          "fill": "$muted",
+                          "content": "成长系统",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "U0z0gq",
+                  "name": "Game Eyebrow",
+                  "fill": "$coral",
+                  "content": "接着玩",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "Q2uH4",
+                  "name": "Forest Card",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "G2lN3",
+                      "name": "Woods",
+                      "width": "fill_container",
+                      "height": 132,
+                      "fill": "$well",
+                      "cornerRadius": 14,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Eli0s",
+                          "name": "Tree Icon",
+                          "width": 28,
+                          "height": 28,
+                          "icon": "trees",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ux0Xx",
+                          "name": "Woods Caption",
+                          "fill": "$muted",
+                          "content": "30 关 · 听音辨词",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "QPyaV",
+                      "name": "Forest Title",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "森林守卫",
+                      "fontFamily": "Inter",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lXvsj",
+                      "name": "Forest Meta",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "学习攒糖果，弹珠养成，守住这一关",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S8cPs7",
+                      "name": "继续这一关",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "$coral",
+                      "cornerRadius": 14,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "d4CgZp",
+                          "name": "继续这一关 Label",
+                          "fill": "$white",
+                          "content": "继续这一关",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "y1yzk",
+                  "name": "Season Card",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 16,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "CXcgK",
+                      "name": "Trophy",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "trophy",
+                      "library": "lucide",
+                      "fill": "$coral"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IC8ix",
+                      "name": "Season Copy",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lQI3p",
+                          "name": "Season Title",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "赛季排行",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "KVpz2",
+                          "name": "Season Sub",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "周榜和赛季榜，学习分加游戏分",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "f41vfj",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DY2XM",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "UabHB",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "hBGlu",
+                          "name": "看看 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "X0tPT",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KIZho",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Z7tKg",
+                          "name": "阅读 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "expym",
+                          "name": "阅读 Label",
+                          "fill": "$muted",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ySDHW",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "j3DkBv",
+                          "name": "拍拍 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "UtNr8",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "POjuo",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TxOwU",
+                          "name": "单词 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "PYRTT",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LRovm",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JVTUc",
+                          "name": "游戏 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CIQ7d",
+                          "name": "游戏 Label",
+                          "fill": "$coral",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t5im3",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "azo2H",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "r1tq4",
+                          "name": "我的 Label",
+                          "fill": "$muted",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "a1pBWv",
+          "x": 2676,
+          "y": 0,
+          "name": "我的",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$canvas",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ZkxOl",
+              "name": "Status",
+              "width": "fill_container",
+              "height": 54,
+              "padding": [
+                20,
+                20,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Fg6fI",
+                  "name": "Time",
+                  "fill": "$ink",
+                  "content": "9:41",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "HeaRj",
+                  "name": "Signal",
+                  "fill": "$muted",
+                  "content": "5G",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XVVti",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": [
+                8,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w8fEgg",
+                  "name": "Mine Top",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XTVkw",
+                      "name": "Mine Title",
+                      "fill": "$ink",
+                      "content": "我的",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z6C6gg",
+                  "name": "Account",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MVRs8",
+                      "name": "Avatar",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$coralSoft",
+                      "cornerRadius": 24,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "p8MT8B",
+                          "name": "Avatar Icon",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E8jj1n",
+                      "name": "Account Copy",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IvVSM",
+                          "name": "Account Name",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "会员 · 还剩 86 天",
+                          "fontFamily": "Inter",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IpP4q",
+                          "name": "Account Sub",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "学习目标、播放和界面都在这里",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ozgdd",
+                  "name": "Mine List",
+                  "width": "fill_container",
+                  "fill": "$card",
+                  "cornerRadius": 18,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "padding": [
+                    4,
+                    14
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WB4cx",
+                      "name": "社区 Row",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "XmG8V",
+                          "name": "社区 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "users",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ka3GT",
+                          "name": "社区 Copy",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "a5ewo",
+                              "name": "社区 Title",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "资源",
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ctjEJ",
+                              "name": "社区 Sub",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "真题、素材和互评",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kx1Ys",
+                      "name": "社区 Rule",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZZqmo",
+                      "name": "设置 Row",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "C1FRx",
+                          "name": "设置 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "settings",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wx6PJ",
+                          "name": "设置 Copy",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Jo1B0",
+                              "name": "设置 Title",
+                              "fill": "$ink",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "设置",
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "RG317",
+                              "name": "设置 Sub",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "目标、水平、播放与界面",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l0qF9M",
+              "name": "Tab Wrap",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                0,
+                16,
+                16,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I1K4iM",
+                  "name": "Tab Bar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$card",
+                  "cornerRadius": 32,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "gap": 2,
+                  "padding": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZDFpM",
+                      "name": "看看 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "W7d0Ss",
+                          "name": "看看 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "clapperboard",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CkZrb",
+                          "name": "看看 Label",
+                          "fill": "$muted",
+                          "content": "看看",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pzg07",
+                      "name": "阅读 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "z7fcjH",
+                          "name": "阅读 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "book-open",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YSIhB",
+                          "name": "阅读 Label",
+                          "fill": "$muted",
+                          "content": "读读",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "A9u5ki",
+                      "name": "拍拍 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "SkFze",
+                          "name": "拍拍 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "camera",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DxHgj",
+                          "name": "拍拍 Label",
+                          "fill": "$muted",
+                          "content": "拍拍",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "z7T7VF",
+                      "name": "单词 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "bEFOw",
+                          "name": "单词 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "layers",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y2RnwF",
+                          "name": "单词 Label",
+                          "fill": "$muted",
+                          "content": "学学",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bLJ6t",
+                      "name": "游戏 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$card",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Z6wEC",
+                          "name": "游戏 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "gamepad-2",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "i6gJo",
+                          "name": "游戏 Label",
+                          "fill": "$muted",
+                          "content": "玩玩",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VZEM0",
+                      "name": "我的 Tab",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "$coralSoft",
+                      "cornerRadius": 22,
+                      "layout": "vertical",
+                      "gap": 2,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "tM8qf",
+                          "name": "我的 Icon",
+                          "width": 18,
+                          "height": 18,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$coral"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZJcMn",
+                          "name": "我的 Label",
+                          "fill": "$coral",
+                          "content": "我的",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "canvas": {
+      "type": "color",
+      "value": "#1A1C20"
+    },
+    "card": {
+      "type": "color",
+      "value": "#22252E"
+    },
+    "line": {
+      "type": "color",
+      "value": "#343845"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#F3F4F6"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#9AA0AE"
+    },
+    "coral": {
+      "type": "color",
+      "value": "#F26D5B"
+    },
+    "coralSoft": {
+      "type": "color",
+      "value": "#3D2A28"
+    },
+    "well": {
+      "type": "color",
+      "value": "#2A2E38"
+    },
+    "white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    }
+  },
+  "fileToken": "94582365-9562-4f45-854a-fc7db49b6b4b"
+}

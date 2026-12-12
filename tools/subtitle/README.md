@@ -1,7 +1,5 @@
 # Subtitle fill tools（缺什么补什么）
 
-**本机模型选型**（ASR `small.en` / 译中 `qwen2.5:3b` / TTS Qwen3-TTS 0.6B）：见 [`docs/LOCAL_SUBTITLE_TTS_MODELS.md`](../../docs/LOCAL_SUBTITLE_TTS_MODELS.md) 与 [`GPU_WORKER.md`](GPU_WORKER.md)。
-
 导入课程后，App 按「缺英文 / 缺中文」入队补全。本目录**直接引入**两个开源项目作为桌面端 ASR 引擎：
 
 | 项目 | 路径 | 用途 |
@@ -31,6 +29,22 @@ cd tools/subtitle
 ```
 
 只缺中文时由 Flutter Worker 做 EN→ZH；本 CLI 在 `--need-chinese` 且已有 `--en-in` 时只校验/拷贝英文轨。
+
+## OSS 课程字幕回填（默认自动上传）
+
+```bash
+# EN(+ZH) 生成后默认经 ECS 写入 OSS；不要本地残留
+tools/subtitle/.venv312/bin/python tools/subtitle/backfill_oss_missing_subs.py \
+  --package see_talk --device cpu --compute-type int8
+
+# 仅译中文时同样默认推 OSS
+tools/subtitle/.venv312/bin/python tools/subtitle/translate_en_srt_zh.py --backend ecs
+
+# 补推已有 manifest
+tools/subtitle/.venv312/bin/python tools/subtitle/push_srt_to_oss.py --mode auto
+```
+
+密钥只在 ECS；本机用 `--no-push-oss` 可关掉上传。
 
 ## 与 App 的衔接
 

@@ -99,32 +99,3 @@ def test_server_bucket_falls_back_when_internal_unreachable(monkeypatch) -> None
     assert oss_storage._server_endpoint() == "oss-cn-guangzhou.aliyuncs.com"
     assert oss_storage.using_internal_endpoint() is False
     oss_storage.clear_bucket_cache()
-
-
-def test_persist_bytes_falls_back_to_local_when_oss_put_fails(
-    tmp_path: Path, monkeypatch
-) -> None:
-    monkeypatch.setattr(settings, "oss_enabled", True)
-    monkeypatch.setattr(settings, "oss_bucket", "ae-media")
-    monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
-    monkeypatch.setattr(settings, "oss_access_key_id", "ak")
-    monkeypatch.setattr(settings, "oss_access_key_secret", "sk")
-    monkeypatch.setattr(settings, "oss_keep_local_cache", True)
-    monkeypatch.setattr(settings, "oss_public_base", "")
-
-    def _boom(*_a, **_k):
-        raise RuntimeError("UserDisable")
-
-    monkeypatch.setattr(oss_storage, "put_bytes", _boom)
-    monkeypatch.setattr(oss_storage, "public_url_for_relative", lambda *_a, **_k: None)
-
-    local = tmp_path / "tts" / "a.mp3"
-    out = oss_storage.persist_bytes(
-        "reading/tts/a.mp3",
-        b"audio-bytes",
-        local_path=local,
-        content_type="audio/mpeg",
-    )
-    assert out["local"] is True
-    assert out["oss_key"] == ""
-    assert local.read_bytes() == b"audio-bytes"

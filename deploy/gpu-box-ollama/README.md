@@ -25,8 +25,6 @@
 
 当前 GPU 箱默认 **`qwen2.5:3b`**（`Qwen/Qwen2.5-3B-Instruct`，4bit，省显存）。备选：`qwen2.5:7b` / `qwen3:4b`。不要上 14B/32B。
 
-字幕 EN→ZH **只用 3B**；长讲解稿才动 27B；TTS 走 Qwen3-TTS 0.6B（非本目录）。选型总表：[`docs/LOCAL_SUBTITLE_TTS_MODELS.md`](../../docs/LOCAL_SUBTITLE_TTS_MODELS.md)。
-
 ## 在 5060 Ti 上执行
 
 ### Windows（当前 GPU 箱）

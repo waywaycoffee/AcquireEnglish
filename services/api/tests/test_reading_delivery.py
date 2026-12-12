@@ -50,7 +50,7 @@ def test_reading_voices_lists_default_bilingual() -> None:
 
     async def run() -> None:
         data = await r.list_voices()
-        assert data['default'] == 'longanfengyue'
+        assert data['default'] == 'longanfengyue_v3.1'
         assert data['default'] in data['voices']
         assert data['labels'][data['default']]
         assert data['default_female'] in data['voices']

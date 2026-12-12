@@ -5,7 +5,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import 'game/wg_skin.dart';
-import 'wg_battle_screen.dart';
+import 'wg_rush_battle_screen.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 关卡地图：6 区 × 5 关，用魔触的关卡卡贴图铺底。
@@ -77,7 +77,7 @@ class WgStageMapScreen extends ConsumerWidget {
                       onPlay: (WordGuardStage stage) {
                         Navigator.of(context).push<void>(
                           MaterialPageRoute<void>(
-                            builder: (_) => WgBattleScreen(stage: stage),
+                            builder: (_) => WgRushBattleScreen(stage: stage),
                           ),
                         );
                       },

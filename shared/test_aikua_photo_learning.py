@@ -97,7 +97,7 @@ def test_emotion_for_intents():
 
 def test_list_sources_and_levels():
     sources = list_sources()
-    assert [s['key'] for s in sources] == ['bbc', 'bob', 'volka', 'other']
+    assert [s['key'] for s in sources] == ['bbc', 'bob', 'volka']
     levels = list_levels()
     assert {row['name'] for row in levels} == {'入门', '初中', '高中', '雅思'}
 

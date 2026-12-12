@@ -48,9 +48,7 @@ BILINGUAL_VOICES = PLUS_VOICES | frozenset({
     'longchuanshu_v3.6',
 })
 PERSONA_VOICES = {
-    # Prefer CosyVoice longanfengyue (warm bilingual) over v3.1 — matches
-    # the selected Chinese companion timbre closer to English bilingual feel.
-    'mia': 'longanfengyue',
+    'mia': 'longanfengyue_v3.1',
     'leo': 'xunanchuan_v3.1',
     'emma': VOICE_PREFIX + 'norahu',
     'arun': VOICE_PREFIX + 'adriangao',
@@ -90,7 +88,48 @@ class QwenAudioTts:
         self.api_key = api_key
 
     async def synthesize(self, text: str, out_path: str, *, voice: str | None = None, digital_human_id: str | None = None, language: str | None = None) -> str:
-        raise RuntimeError(
-            'cosyvoice_forbidden: DashScope CosyVoice is disabled. '
-            'Use RTX 5060 Ti Qwen3-TTS (tools/reading/tts_worker.py).'
+        from websockets.asyncio.client import connect
+
+        task_id = str(uuid4())
+        speaker = voice if voice in VOICES or voice in BILINGUAL_VOICES else PERSONA_VOICES.get(
+            (digital_human_id or '').strip().lower(), PERSONA_VOICES['mia']
         )
+        model = model_for_voice(speaker)
+
+        def event(action: str, **payload: object) -> str:
+            return json.dumps({
+                'header': {'action': action, 'task_id': task_id, 'streaming': 'duplex'},
+                'payload': payload,
+            })
+
+        audio = bytearray()
+        async with asyncio.timeout(30):
+            async with connect(ENDPOINT, additional_headers={'Authorization': f'Bearer {self.api_key}'}) as socket:
+                await socket.send(event(
+                    'run-task',
+                    input={},
+                    task_group='audio',
+                    task='tts',
+                    function='SpeechSynthesizer',
+                    model=model,
+                    parameters={'text_type': 'PlainText', 'voice': speaker, 'format': 'mp3', 'sample_rate': 24000},
+                ))
+                if json.loads(await socket.recv())['header'].get('event') != 'task-started':
+                    raise RuntimeError('Qwen Audio TTS could not start.')
+                await socket.send(event('continue-task', input={'text': text}))
+                await socket.send(event('finish-task', input={}))
+                async for frame in socket:
+                    if isinstance(frame, bytes):
+                        audio.extend(frame)
+                        continue
+                    status = json.loads(frame)['header'].get('event')
+                    if status == 'task-failed':
+                        raise RuntimeError('Qwen Audio TTS could not synthesize this reply.')
+                    if status == 'task-finished' and audio:
+                        path = Path(out_path)
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(audio)
+                        return out_path
+                    if status == 'task-finished':
+                        break
+        raise RuntimeError('Qwen Audio TTS returned no audio.')

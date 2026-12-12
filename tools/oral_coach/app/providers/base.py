@@ -72,7 +72,13 @@ class VideoContext:
             scene_bit = f' Live scene: {scene[:800]}.' if scene else ''
             return (
                 'Free casual English chat with a digital-human friend. '
-                'Any everyday topic is welcome; keep it spoken and natural.'
+                'Any everyday topic is welcome; keep it spoken and natural. '
+                'Follow the selected topic initially and the learner naturally after that. '
+                'Ask one concrete question at a time. Do not repeat welcomes or '
+                'unsolicited reassurance when the learner is quiet. '
+                f'Selected topic: {scenario_title}. '
+                f'Conversation guidance: {scenario_prompt}. '
+                f'Prepared questions: {" | ".join(str(t) for t in (self.talk_topics or [])[:8])}. '
                 f'{scene_bit}'
             )
         if scenario_title and task_id not in {'', 'video_line', 'freechat', 'tutor_qa'}:

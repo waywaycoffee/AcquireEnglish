@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Batch-build scanned magazine PDFs into TapBook packs on this PC.
 
-Pipeline: Poppler/Tesseract OCR -> book.json -> Edge TTS (CosyVoice banned)
+Pipeline: Poppler/Tesseract OCR -> book.json -> CosyVoice (default) or Edge TTS
 -> validate -> tapbook_package_export -> optional ECS upload.
 
-Default voices: Edge Neural EN/ZH. CosyVoice / DashScope TTS is forbidden.
+Default voice: CosyVoice xunanchuan_v3.1 (许南川, bilingual male) for EN+ZH.
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ WORK_ROOT = TAPBOOK / ".work" / "magazines"
 LOCK_PATH = WORK_ROOT / ".worker.lock"
 STATUS_PATH = WORK_ROOT / "batch_status.json"
 
-DEFAULT_VOICE_EN = "en-GB-SoniaNeural"
-DEFAULT_VOICE_ZH = "zh-CN-XiaoxiaoNeural"
+DEFAULT_VOICE_EN = "xunanchuan_v3.1"
+DEFAULT_VOICE_ZH = "xunanchuan_v3.1"
 EDGE_VOICE_EN_FALLBACK = "en-GB-SoniaNeural"
 PLACEHOLDER_ZH = "（待译）"
 COSY_VOICE_RE = re.compile(r"^(long|xu|libai)", re.I)
@@ -444,31 +444,46 @@ def process_one(
     book_path.write_text(json.dumps(book, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if _is_cosy_voice(voice_en) or _is_cosy_voice(voice_zh):
-        raise BatchError(
-            "cosyvoice_forbidden: CosyVoice/DashScope TTS is disabled. "
-            f"Use Edge voices (e.g. {EDGE_VOICE_EN_FALLBACK} / zh-CN-XiaoxiaoNeural), "
-            "or 5060 Ti Qwen3-TTS."
+        print(f"CosyVoice audio: en={voice_en} zh={voice_zh}", flush=True)
+        _run(
+            [
+                _python_for_cosy(),
+                str(ROOT / "tools" / "reading" / "magazine_generate_audio_cosy.py"),
+                str(book_path),
+                "--root",
+                str(work_dir),
+                "--voice-en",
+                voice_en,
+                "--voice-zh",
+                voice_zh,
+                "--concurrency",
+                str(max(1, min(2, concurrency))),
+                "--retries",
+                str(retries),
+            ],
+            timeout=7200,
         )
-    print(f"Edge TTS audio: en={voice_en} zh={voice_zh}", flush=True)
-    _run(
-        [
-            python_bin,
-            str(SCRIPTS / "generate_audio.py"),
-            "build",
-            str(book_path),
-            "--root",
-            str(work_dir),
-            "--voice-en",
-            voice_en,
-            "--voice-zh",
-            voice_zh,
-            "--concurrency",
-            str(concurrency),
-            "--retries",
-            str(retries),
-        ],
-        timeout=7200,
-    )
+    else:
+        print(f"Edge TTS audio: en={voice_en} zh={voice_zh}", flush=True)
+        _run(
+            [
+                python_bin,
+                str(SCRIPTS / "generate_audio.py"),
+                "build",
+                str(book_path),
+                "--root",
+                str(work_dir),
+                "--voice-en",
+                voice_en,
+                "--voice-zh",
+                voice_zh,
+                "--concurrency",
+                str(concurrency),
+                "--retries",
+                str(retries),
+            ],
+            timeout=7200,
+        )
 
     try:
         _run(
@@ -579,7 +594,7 @@ def main() -> int:
     parser.add_argument(
         "--voice-en",
         default=DEFAULT_VOICE_EN,
-        help=f"Edge TTS voice (default {DEFAULT_VOICE_EN}); CosyVoice banned",
+        help=f"Default CosyVoice {DEFAULT_VOICE_EN}; Edge fallback e.g. {EDGE_VOICE_EN_FALLBACK}",
     )
     parser.add_argument("--voice-zh", default=DEFAULT_VOICE_ZH)
     parser.add_argument("--dpi", type=int, default=150)
