@@ -47,7 +47,9 @@ class LiveclassLesson {
 
   String get durationLabel {
     if (durationSec <= 0) {
-      final int hint = scenes.isEmpty ? 180 : (180 > 45 * scenes.length ? 180 : 45 * scenes.length);
+      final int hint = scenes.isEmpty
+          ? 180
+          : (180 > 45 * scenes.length ? 180 : 45 * scenes.length);
       return '${(hint / 60).ceil()} 分钟';
     }
     return '${(durationSec / 60).ceil()} 分钟';
@@ -91,20 +93,22 @@ class LiveclassLesson {
     final Map<String, dynamic> replay = payload['replay'] is Map
         ? Map<String, dynamic>.from(payload['replay'] as Map)
         : (script['replay'] is Map
-            ? Map<String, dynamic>.from(script['replay'] as Map)
-            : const <String, dynamic>{});
-    final Object? sceneRaw = papermorph['scenes'] ??
+              ? Map<String, dynamic>.from(script['replay'] as Map)
+              : const <String, dynamic>{});
+    final Object? sceneRaw =
+        papermorph['scenes'] ??
         payload['scene_list'] ??
         script['scene_list'] ??
         script['segments'];
-    final List<dynamic> rows =
-        sceneRaw is List ? List<dynamic>.from(sceneRaw) : const <dynamic>[];
+    final List<dynamic> rows = sceneRaw is List
+        ? List<dynamic>.from(sceneRaw)
+        : const <dynamic>[];
     final List<String> words = (payload['words'] is List)
         ? (payload['words'] as List)
-            .map((dynamic e) => '$e'.trim())
-            .where((String w) => w.isNotEmpty)
-            .take(12)
-            .toList(growable: false)
+              .map((dynamic e) => '$e'.trim())
+              .where((String w) => w.isNotEmpty)
+              .take(12)
+              .toList(growable: false)
         : const <String>[];
     final String id =
         '${payload['lesson_id'] ?? payload['script_id'] ?? papermorph['lesson_id'] ?? 'generated'}'
@@ -126,28 +130,34 @@ class LiveclassLesson {
       title: title,
       source: source,
     );
+    final List<String> segmentAudio = _segmentAudioUrls(script);
     final List<LiveclassScene> scenes = <LiveclassScene>[];
     for (int i = 0; i < rows.length; i++) {
       final Object? row = rows[i];
       if (row is! Map) continue;
       final Map<String, dynamic> m = Map<String, dynamic>.from(row);
-      final String rawKind =
-          '${m['kind'] ?? m['type'] ?? 'explain'}'.trim().toLowerCase();
+      final String rawKind = '${m['kind'] ?? m['type'] ?? 'explain'}'
+          .trim()
+          .toLowerCase();
       final String kind = switch (rawKind) {
         'quiz_spoken' || 'shadow' => 'shadow',
         'quiz_choice' || 'quiz' => 'quiz',
         'summary' => 'summary',
         _ => 'explain',
       };
-      final String sceneTitle =
-          '${m['title'] ?? '环节 ${i + 1}'}'.trim();
-      final String narration =
-          '${m['narration'] ?? m['text'] ?? sceneTitle}'.trim();
-      final String demo =
-          '${m['demo_text'] ?? m['example'] ?? ''}'.trim();
+      final String sceneTitle = '${m['title'] ?? '环节 ${i + 1}'}'.trim();
+      final String narration = '${m['narration'] ?? m['text'] ?? sceneTitle}'
+          .trim();
+      final String demo = '${m['demo_text'] ?? m['example'] ?? ''}'.trim();
+      final String audioFromRow =
+          '${m['demo_audio_url'] ?? m['audio_url'] ?? ''}'.trim();
+      final String audio = audioFromRow.isNotEmpty
+          ? audioFromRow
+          : (i < segmentAudio.length ? segmentAudio[i] : '');
       final Object? q = m['question'];
-      final Map<String, dynamic>? question =
-          q is Map ? Map<String, dynamic>.from(q) : null;
+      final Map<String, dynamic>? question = q is Map
+          ? Map<String, dynamic>.from(q)
+          : null;
       final String quizPrompt =
           '${question?['prompt'] ?? (kind == 'quiz' ? demo : '')}'.trim();
       final List<LiveclassWordCard> cards = <LiveclassWordCard>[];
@@ -160,10 +170,11 @@ class LiveclassLesson {
         }
       }
       if (cards.isEmpty && demo.isNotEmpty) {
-        for (final String token in demo
-            .split(RegExp(r'\s+'))
-            .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
-            .take(4)) {
+        for (final String token
+            in demo
+                .split(RegExp(r'\s+'))
+                .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
+                .take(4)) {
           cards.add(LiveclassWordCard(word: token, gloss: ''));
         }
       }
@@ -183,6 +194,7 @@ class LiveclassLesson {
                       : (words.isNotEmpty ? words.first : 'practice'),
                 )
               : const <LiveclassQuizOption>[],
+          demoAudioUrl: audio,
         ),
       );
     }
@@ -222,10 +234,10 @@ class LiveclassLesson {
     final String focusSentence = '${replay['focus_sentence_en'] ?? ''}'.trim();
     final List<String> focusBoard = (replay['focus_board'] is List)
         ? (replay['focus_board'] as List)
-            .map((dynamic e) => '$e'.trim())
-            .where((String s) => s.isNotEmpty)
-            .take(4)
-            .toList(growable: false)
+              .map((dynamic e) => '$e'.trim())
+              .where((String s) => s.isNotEmpty)
+              .take(4)
+              .toList(growable: false)
         : const <String>[];
     final String unitLabel = '${replay['unit_label'] ?? title}'.trim();
     final String goal =
@@ -242,8 +254,8 @@ class LiveclassLesson {
       focusSentenceEn: focusSentence.isNotEmpty
           ? focusSentence
           : scenes
-              .map((LiveclassScene s) => s.demoText.trim())
-              .firstWhere((String s) => s.isNotEmpty, orElse: () => ''),
+                .map((LiveclassScene s) => s.demoText.trim())
+                .firstWhere((String s) => s.isNotEmpty, orElse: () => ''),
       focusBoard: focusBoard.isNotEmpty
           ? focusBoard
           : vocab.take(3).map((LiveclassVocabItem v) => v.word).toList(),
@@ -267,6 +279,20 @@ class LiveclassLesson {
     }
     return live;
   }
+}
+
+/// Prefetched teacher lines live on DH `script.segments`, not always on
+/// papermorph scenes — pull them by index so the player can play OSS audio.
+List<String> _segmentAudioUrls(Map<String, dynamic> script) {
+  final Object? raw = script['segments'] ?? script['scene_list'];
+  if (raw is! List) return const <String>[];
+  return <String>[
+    for (final Object? row in raw)
+      if (row is Map)
+        '${row['demo_audio_url'] ?? row['audio_url'] ?? ''}'.trim()
+      else
+        '',
+  ];
 }
 
 String _resolveBoardKind({
@@ -368,7 +394,8 @@ List<LiveclassNoteItem> _parseNotes(
       String text = '';
       String stamp = '';
       if (item is Map) {
-        text = '${item['text'] ?? item['note'] ?? item['content'] ?? ''}'.trim();
+        text = '${item['text'] ?? item['note'] ?? item['content'] ?? ''}'
+            .trim();
         stamp = '${item['timestamp'] ?? item['time'] ?? ''}'.trim();
       } else {
         text = '$item'.trim();
@@ -416,7 +443,12 @@ List<LiveclassQuizOption> _syntheticQuizOptions({required String focus}) {
       .join();
   final String answer = clean.isEmpty ? 'practice' : clean;
   return <LiveclassQuizOption>[
-    LiveclassQuizOption(letter: 'A', word: answer, gloss: '本课焦点', correct: true),
+    LiveclassQuizOption(
+      letter: 'A',
+      word: answer,
+      gloss: '本课焦点',
+      correct: true,
+    ),
     const LiveclassQuizOption(
       letter: 'B',
       word: 'borrow',
@@ -448,6 +480,7 @@ class LiveclassScene {
     this.wordCards = const <LiveclassWordCard>[],
     this.quizPrompt = '',
     this.quizOptions = const <LiveclassQuizOption>[],
+    this.demoAudioUrl = '',
   });
 
   /// explain | shadow | quiz | summary
@@ -459,6 +492,9 @@ class LiveclassScene {
   final List<LiveclassWordCard> wordCards;
   final String quizPrompt;
   final List<LiveclassQuizOption> quizOptions;
+
+  /// Prefetched teacher narration (OSS / media). Empty → device TTS.
+  final String demoAudioUrl;
 }
 
 class LiveclassWordCard {
@@ -486,10 +522,7 @@ class LiveclassVocabItem {
 }
 
 class LiveclassNoteItem {
-  const LiveclassNoteItem({
-    required this.text,
-    this.timestamp = '',
-  });
+  const LiveclassNoteItem({required this.text, this.timestamp = ''});
 
   final String text;
   final String timestamp;
@@ -511,209 +544,189 @@ class LiveclassQuizOption {
 
 /// Borrow / return sample — film-still board in dialogue stream.
 LiveclassLesson get sampleFilmBorrowLesson => const LiveclassLesson(
-      id: 'sample_film_borrow_v1',
-      title: '基础课 · 借还书',
-      sourceLabel: 'Friends · S02E05',
-      boardKind: 'film',
-      focusSentenceEn: 'Can I borrow this?',
-      focusBoard: <String>['borrow', 'return', 'recommend'],
-      unitLabel: '基础课 · 借还书',
-      durationSec: 12 * 60,
-      vocab: <LiveclassVocabItem>[
-        LiveclassVocabItem(word: 'borrow', gloss: '借入'),
-        LiveclassVocabItem(word: 'return', gloss: '归还'),
-        LiveclassVocabItem(word: 'recommend', gloss: '推荐'),
+  id: 'sample_film_borrow_v1',
+  title: '基础课 · 借还书',
+  sourceLabel: 'Friends · S02E05',
+  boardKind: 'film',
+  focusSentenceEn: 'Can I borrow this?',
+  focusBoard: <String>['borrow', 'return', 'recommend'],
+  unitLabel: '基础课 · 借还书',
+  durationSec: 12 * 60,
+  vocab: <LiveclassVocabItem>[
+    LiveclassVocabItem(word: 'borrow', gloss: '借入'),
+    LiveclassVocabItem(word: 'return', gloss: '归还'),
+    LiveclassVocabItem(word: 'recommend', gloss: '推荐'),
+  ],
+  notes: <LiveclassNoteItem>[
+    LiveclassNoteItem(timestamp: '02:10', text: '句型：Can I borrow this?'),
+    LiveclassNoteItem(timestamp: '05:40', text: 'borrow = 借入；return = 归还'),
+    LiveclassNoteItem(timestamp: '08:20', text: '跟读：Can I borrow this?'),
+  ],
+  scenes: <LiveclassScene>[
+    LiveclassScene(
+      kind: 'explain',
+      title: '认识 borrow 和 return',
+      narration: '这一幕里，Monica 想从 Joey 那儿借这本书。我们先学这句：Can I borrow this?',
+      demoText: 'Can I borrow this?',
+      boardCaption: 'Can I borrow this?',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'borrow', gloss: '借入（从片中情景）', glyph: '借'),
+        LiveclassWordCard(word: 'return', gloss: '归还（下一幕同片源）', glyph: '还'),
       ],
-      notes: <LiveclassNoteItem>[
-        LiveclassNoteItem(timestamp: '02:10', text: '句型：Can I borrow this?'),
-        LiveclassNoteItem(timestamp: '05:40', text: 'borrow = 借入；return = 归还'),
-        LiveclassNoteItem(timestamp: '08:20', text: '跟读：Can I borrow this?'),
+    ),
+    LiveclassScene(
+      kind: 'shadow',
+      title: '跟读 borrow 的用法',
+      narration: '很好。borrow 是「借入」。你来跟读这句，右下出镜即可。',
+      demoText: 'Can I borrow this?',
+      boardCaption: 'Can I borrow this?',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'Can', gloss: '', glyph: ''),
+        LiveclassWordCard(word: 'I', gloss: '', glyph: ''),
+        LiveclassWordCard(word: 'borrow', gloss: '重点', glyph: '借'),
+        LiveclassWordCard(word: 'this', gloss: '', glyph: ''),
       ],
-      scenes: <LiveclassScene>[
-        LiveclassScene(
-          kind: 'explain',
-          title: '认识 borrow 和 return',
-          narration:
-              '这一幕里，Monica 想从 Joey 那儿借这本书。我们先学这句：Can I borrow this?',
-          demoText: 'Can I borrow this?',
-          boardCaption: 'Can I borrow this?',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'borrow', gloss: '借入（从片中情景）', glyph: '借'),
-            LiveclassWordCard(word: 'return', gloss: '归还（下一幕同片源）', glyph: '还'),
-          ],
+    ),
+    LiveclassScene(
+      kind: 'explain',
+      title: '认识 recommend',
+      narration: '同一课堂继续：recommend 表示推荐给别人。',
+      demoText: 'I recommend this book.',
+      boardCaption: 'I recommend this book.',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'recommend', gloss: '推荐；安利', glyph: '荐'),
+      ],
+    ),
+    LiveclassScene(
+      kind: 'quiz',
+      title: '选对用法',
+      narration: '看板书截图：角色伸手拿书。选对填空词。',
+      demoText: 'Can I ____ this book?',
+      boardCaption: '____ this book?',
+      quizPrompt: 'Can I ____ this book?',
+      quizOptions: <LiveclassQuizOption>[
+        LiveclassQuizOption(
+          letter: 'A',
+          word: 'borrow',
+          gloss: '借入',
+          correct: true,
         ),
-        LiveclassScene(
-          kind: 'shadow',
-          title: '跟读 borrow 的用法',
-          narration: '很好。borrow 是「借入」。你来跟读这句，右下出镜即可。',
-          demoText: 'Can I borrow this?',
-          boardCaption: 'Can I borrow this?',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'Can', gloss: '', glyph: ''),
-            LiveclassWordCard(word: 'I', gloss: '', glyph: ''),
-            LiveclassWordCard(word: 'borrow', gloss: '重点', glyph: '借'),
-            LiveclassWordCard(word: 'this', gloss: '', glyph: ''),
-          ],
+        LiveclassQuizOption(
+          letter: 'B',
+          word: 'return',
+          gloss: '归还',
+          correct: false,
         ),
-        LiveclassScene(
-          kind: 'explain',
-          title: '认识 recommend',
-          narration: '同一课堂继续：recommend 表示推荐给别人。',
-          demoText: 'I recommend this book.',
-          boardCaption: 'I recommend this book.',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(
-              word: 'recommend',
-              gloss: '推荐；安利',
-              glyph: '荐',
-            ),
-          ],
+        LiveclassQuizOption(
+          letter: 'C',
+          word: 'recommend',
+          gloss: '推荐',
+          correct: false,
         ),
-        LiveclassScene(
-          kind: 'quiz',
-          title: '选对用法',
-          narration: '看板书截图：角色伸手拿书。选对填空词。',
-          demoText: 'Can I ____ this book?',
-          boardCaption: '____ this book?',
-          quizPrompt: 'Can I ____ this book?',
-          quizOptions: <LiveclassQuizOption>[
-            LiveclassQuizOption(
-              letter: 'A',
-              word: 'borrow',
-              gloss: '借入',
-              correct: true,
-            ),
-            LiveclassQuizOption(
-              letter: 'B',
-              word: 'return',
-              gloss: '归还',
-              correct: false,
-            ),
-            LiveclassQuizOption(
-              letter: 'C',
-              word: 'recommend',
-              gloss: '推荐',
-              correct: false,
-            ),
-            LiveclassQuizOption(
-              letter: 'D',
-              word: 'lend',
-              gloss: '借出',
-              correct: false,
-            ),
-          ],
-        ),
-        LiveclassScene(
-          kind: 'summary',
-          title: '今天学会了',
-          narration: '带走三张词卡。额度示意：样例课不扣费。',
-          boardCaption: '本课完成',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'borrow', gloss: '借入', glyph: '借'),
-            LiveclassWordCard(word: 'return', gloss: '归还', glyph: '还'),
-            LiveclassWordCard(word: 'recommend', gloss: '推荐', glyph: '荐'),
-          ],
+        LiveclassQuizOption(
+          letter: 'D',
+          word: 'lend',
+          gloss: '借出',
+          correct: false,
         ),
       ],
-    );
+    ),
+    LiveclassScene(
+      kind: 'summary',
+      title: '今天学会了',
+      narration: '带走三张词卡。额度示意：样例课不扣费。',
+      boardCaption: '本课完成',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'borrow', gloss: '借入', glyph: '借'),
+        LiveclassWordCard(word: 'return', gloss: '归还', glyph: '还'),
+        LiveclassWordCard(word: 'recommend', gloss: '推荐', glyph: '荐'),
+      ],
+    ),
+  ],
+);
 
 /// Little Prince sample — novel illustration board in dialogue stream.
 LiveclassLesson get sampleNovelPrinceLesson => const LiveclassLesson(
-      id: 'sample_novel_prince_v1',
-      title: '阅读伴学 · 小王子',
-      sourceLabel: '《小王子》· 狐狸与麦田',
-      boardKind: 'novel',
-      focusSentenceEn:
-          'You become responsible, forever, for what you have tamed.',
-      unitLabel: '阅读伴学 · 小王子',
-      durationSec: 15 * 60,
-      vocab: <LiveclassVocabItem>[
-        LiveclassVocabItem(word: 'tame', gloss: '驯服；建立羁绊'),
-        LiveclassVocabItem(word: 'responsible', gloss: '负责任的'),
+  id: 'sample_novel_prince_v1',
+  title: '阅读伴学 · 小王子',
+  sourceLabel: '《小王子》· 狐狸与麦田',
+  boardKind: 'novel',
+  focusSentenceEn: 'You become responsible, forever, for what you have tamed.',
+  unitLabel: '阅读伴学 · 小王子',
+  durationSec: 15 * 60,
+  vocab: <LiveclassVocabItem>[
+    LiveclassVocabItem(word: 'tame', gloss: '驯服；建立羁绊'),
+    LiveclassVocabItem(word: 'responsible', gloss: '负责任的'),
+  ],
+  notes: <LiveclassNoteItem>[
+    LiveclassNoteItem(timestamp: '03:00', text: '认识 tame：驯服 / 建立羁绊'),
+    LiveclassNoteItem(timestamp: '07:20', text: '跟读：You become responsible…'),
+  ],
+  scenes: <LiveclassScene>[
+    LiveclassScene(
+      kind: 'explain',
+      title: '认识 tame',
+      narration: '狐狸教小王子：真正重要的东西，眼睛看不见。我们先抓住 tame（驯服 / 建立羁绊）。',
+      demoText: 'You become responsible, forever, for what you have tamed.',
+      boardCaption: '狐狸与麦田',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'tame', gloss: '驯服；建立羁绊', glyph: '驯'),
+        LiveclassWordCard(word: 'responsible', gloss: '负责任的', glyph: '责'),
       ],
-      notes: <LiveclassNoteItem>[
-        LiveclassNoteItem(timestamp: '03:00', text: '认识 tame：驯服 / 建立羁绊'),
-        LiveclassNoteItem(
-          timestamp: '07:20',
-          text: '跟读：You become responsible…',
-        ),
+    ),
+    LiveclassScene(
+      kind: 'shadow',
+      title: '跟读关键句',
+      narration: '跟读这句。可以说中文，老师会帮你落到英文。',
+      demoText: 'You become responsible, forever, for what you have tamed.',
+      boardCaption: '狐狸与麦田',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'tame', gloss: '重点', glyph: '驯'),
       ],
-      scenes: <LiveclassScene>[
-        LiveclassScene(
-          kind: 'explain',
-          title: '认识 tame',
-          narration:
-              '狐狸教小王子：真正重要的东西，眼睛看不见。我们先抓住 tame（驯服 / 建立羁绊）。',
-          demoText:
-              'You become responsible, forever, for what you have tamed.',
-          boardCaption: '狐狸与麦田',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'tame', gloss: '驯服；建立羁绊', glyph: '驯'),
-            LiveclassWordCard(
-              word: 'responsible',
-              gloss: '负责任的',
-              glyph: '责',
-            ),
-          ],
+    ),
+    LiveclassScene(
+      kind: 'quiz',
+      title: '选对含义',
+      narration: 'tame 在这段里更接近哪个意思？',
+      demoText: 'tame',
+      boardCaption: '狐狸与麦田',
+      quizPrompt: 'tame 在本段的核心意思是？',
+      quizOptions: <LiveclassQuizOption>[
+        LiveclassQuizOption(
+          letter: 'A',
+          word: '建立羁绊',
+          gloss: 'become responsible',
+          correct: true,
         ),
-        LiveclassScene(
-          kind: 'shadow',
-          title: '跟读关键句',
-          narration: '跟读这句。可以说中文，老师会帮你落到英文。',
-          demoText:
-              'You become responsible, forever, for what you have tamed.',
-          boardCaption: '狐狸与麦田',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'tame', gloss: '重点', glyph: '驯'),
-          ],
+        LiveclassQuizOption(
+          letter: 'B',
+          word: '单纯驯服动物',
+          gloss: 'circus only',
+          correct: false,
         ),
-        LiveclassScene(
-          kind: 'quiz',
-          title: '选对含义',
-          narration: 'tame 在这段里更接近哪个意思？',
-          demoText: 'tame',
-          boardCaption: '狐狸与麦田',
-          quizPrompt: 'tame 在本段的核心意思是？',
-          quizOptions: <LiveclassQuizOption>[
-            LiveclassQuizOption(
-              letter: 'A',
-              word: '建立羁绊',
-              gloss: 'become responsible',
-              correct: true,
-            ),
-            LiveclassQuizOption(
-              letter: 'B',
-              word: '单纯驯服动物',
-              gloss: 'circus only',
-              correct: false,
-            ),
-            LiveclassQuizOption(
-              letter: 'C',
-              word: '匆忙离开',
-              gloss: 'leave fast',
-              correct: false,
-            ),
-            LiveclassQuizOption(
-              letter: 'D',
-              word: '忘记约定',
-              gloss: 'forget',
-              correct: false,
-            ),
-          ],
+        LiveclassQuizOption(
+          letter: 'C',
+          word: '匆忙离开',
+          gloss: 'leave fast',
+          correct: false,
         ),
-        LiveclassScene(
-          kind: 'summary',
-          title: '今天学会了',
-          narration: '带走 tame / responsible。插图只作板书，不跳回原书页。',
-          boardCaption: '本课完成',
-          wordCards: <LiveclassWordCard>[
-            LiveclassWordCard(word: 'tame', gloss: '驯服；羁绊', glyph: '驯'),
-            LiveclassWordCard(
-              word: 'responsible',
-              gloss: '负责任的',
-              glyph: '责',
-            ),
-          ],
+        LiveclassQuizOption(
+          letter: 'D',
+          word: '忘记约定',
+          gloss: 'forget',
+          correct: false,
         ),
       ],
-    );
+    ),
+    LiveclassScene(
+      kind: 'summary',
+      title: '今天学会了',
+      narration: '带走 tame / responsible。插图只作板书，不跳回原书页。',
+      boardCaption: '本课完成',
+      wordCards: <LiveclassWordCard>[
+        LiveclassWordCard(word: 'tame', gloss: '驯服；羁绊', glyph: '驯'),
+        LiveclassWordCard(word: 'responsible', gloss: '负责任的', glyph: '责'),
+      ],
+    ),
+  ],
+);

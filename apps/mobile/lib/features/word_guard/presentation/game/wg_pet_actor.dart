@@ -41,11 +41,10 @@ class WgPetActor extends StatefulWidget {
   State<WgPetActor> createState() => _WgPetActorState();
 }
 
-class _WgPetActorState extends State<WgPetActor>
-    with TickerProviderStateMixin {
+class _WgPetActorState extends State<WgPetActor> with TickerProviderStateMixin {
   late final AnimationController _breath = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2400),
+    duration: const Duration(milliseconds: 1800),
   )..repeat();
 
   late final AnimationController _act = AnimationController(
@@ -80,13 +79,13 @@ class _WgPetActorState extends State<WgPetActor>
 
   void _scheduleMood() {
     _moodTimer?.cancel();
-    _moodTimer = Timer(Duration(milliseconds: 4200 + _rng.nextInt(3600)), () {
+    _moodTimer = Timer(Duration(milliseconds: 2200 + _rng.nextInt(2400)), () {
       if (!mounted) return;
       final int roll = _rng.nextInt(10);
-      if (roll < 5) {
+      if (roll < 6) {
         _play(WgPetAction.play);
-      } else if (roll < 7) {
-        _play(WgPetAction.rest, hold: Duration(seconds: 2 + _rng.nextInt(2)));
+      } else if (roll < 8) {
+        _play(WgPetAction.rest, hold: Duration(seconds: 1 + _rng.nextInt(2)));
       } else {
         setState(() => _mode = WgPetAction.idle);
         _scheduleMood();
@@ -145,8 +144,10 @@ class _WgPetActorState extends State<WgPetActor>
           fit: BoxFit.cover,
           alignment: const Alignment(0, -0.12),
           errorBuilder: (_, __, ___) => Center(
-            child:
-                Text(def.emoji, style: TextStyle(fontSize: widget.size * 0.5)),
+            child: Text(
+              def.emoji,
+              style: TextStyle(fontSize: widget.size * 0.5),
+            ),
           ),
         ),
       ),
@@ -157,10 +158,11 @@ class _WgPetActorState extends State<WgPetActor>
       builder: (BuildContext context, Widget? child) {
         final double bt = _breath.value * 2 * math.pi;
         final double at = _act.value;
-        double dy = math.sin(bt) * 2.6;
-        double dx = 0;
-        double scale = 1 + math.sin(bt) * 0.018;
-        double angle = 0;
+        // Idle: visible bob + sway so a still portrait never looks frozen.
+        double dy = math.sin(bt) * 4.8;
+        double dx = math.sin(bt * 0.5) * 1.6;
+        double scale = 1 + math.sin(bt) * 0.045;
+        double angle = math.sin(bt * 0.7) * 0.035;
         double glow = 0;
 
         switch (_mode) {
@@ -168,9 +170,9 @@ class _WgPetActorState extends State<WgPetActor>
             break;
           case WgPetAction.play:
             // 两段小跳 + 左右摆头
-            dy -= math.sin(at * math.pi * 2).abs() * 14;
-            angle = math.sin(at * math.pi * 4) * 0.09;
-            scale += 0.04 * math.sin(at * math.pi * 2).abs();
+            dy -= math.sin(at * math.pi * 2).abs() * 18;
+            angle = math.sin(at * math.pi * 4) * 0.14;
+            scale += 0.07 * math.sin(at * math.pi * 2).abs();
             break;
           case WgPetAction.rest:
             dy += 4;
@@ -228,15 +230,14 @@ class _WgPetActorState extends State<WgPetActor>
             Positioned(
               right: -2,
               top: -10,
-              child: _Bubble(text: 'z', size: 11 + 6 * (0.5 + 0.5 * math.sin(bt))),
+              child: _Bubble(
+                text: 'z',
+                size: 11 + 6 * (0.5 + 0.5 * math.sin(bt)),
+              ),
             ),
           );
           extras.add(
-            Positioned(
-              right: 10,
-              top: -22,
-              child: _Bubble(text: 'z', size: 8),
-            ),
+            Positioned(right: 10, top: -22, child: _Bubble(text: 'z', size: 8)),
           );
         }
         if (_mode == WgPetAction.play || _mode == WgPetAction.win) {
@@ -244,10 +245,7 @@ class _WgPetActorState extends State<WgPetActor>
             Positioned(
               left: -4,
               top: -6,
-              child: _Sparkle(
-                progress: _act.value,
-                color: WgPalette.gold,
-              ),
+              child: _Sparkle(progress: _act.value, color: WgPalette.gold),
             ),
           );
           extras.add(

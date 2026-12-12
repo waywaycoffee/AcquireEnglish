@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
-import 'fx/pet_alive.dart';
 import 'fx/pet_stage_frame.dart';
+import 'game/wg_pet_actor.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 学习同伴使用的那一刻的语气。
@@ -52,27 +51,23 @@ class PetCompanionHint extends ConsumerWidget {
 
   static const Map<PetCompanionMood, List<String>> _lines =
       <PetCompanionMood, List<String>>{
-    PetCompanionMood.waiting: <String>[
-      '我举着放大镜，你先想。',
-      '这词我有印象，你翻翻看。',
-      '不着急，找不到也没事。',
-    ],
-    PetCompanionMood.reveal: <String>[
-      '找到了，原来长这样。',
-      '记在书页上，回头我翻。',
-      '这个词我们收好了。',
-    ],
-    PetCompanionMood.cheer: <String>[
-      '这一页翻得漂亮。',
-      '又捡到一个，继续。',
-      '比刚才快了不少。',
-    ],
-    PetCompanionMood.soft: <String>[
-      '没事，这个词我也容易混。',
-      '忘一次才记得住，正常。',
-      '先过，它明天还会回来。',
-    ],
-  };
+        PetCompanionMood.waiting: <String>[
+          '我举着放大镜，你先想。',
+          '这词我有印象，你翻翻看。',
+          '不着急，找不到也没事。',
+        ],
+        PetCompanionMood.reveal: <String>[
+          '找到了，原来长这样。',
+          '记在书页上，回头我翻。',
+          '这个词我们收好了。',
+        ],
+        PetCompanionMood.cheer: <String>['这一页翻得漂亮。', '又捡到一个，继续。', '比刚才快了不少。'],
+        PetCompanionMood.soft: <String>[
+          '没事，这个词我也容易混。',
+          '忘一次才记得住，正常。',
+          '先过，它明天还会回来。',
+        ],
+      };
 
   String _line(WordGuardPetId id) {
     final List<String> pool = _lines[mood] ?? const <String>['一起学。'];
@@ -87,8 +82,9 @@ class PetCompanionHint extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bool enabled = ref.watch(petCompanionEnabledProvider);
     if (!enabled) return const SizedBox.shrink();
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     final WordGuardPetDef pet = petDef(state.equippedPet);
     final double size = compact ? 34 : 42;
 
@@ -97,25 +93,20 @@ class PetCompanionHint extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          PetAlive(
-            breath: 1.05,
-            float: 1.2,
-            child: PetStageFrame(
-              tier: state.tierOf(pet.id),
-              showHalo: false,
-              child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                WordGuardAssets.petIcon(pet.id),
-                width: size,
-                height: size,
-                fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Text(
-                    pet.emoji,
-                    style: TextStyle(fontSize: size * 0.6),
-                  ),
-                ),
-              ),
+          PetStageFrame(
+            tier: state.tierOf(pet.id),
+            showHalo: false,
+            child: WgPetActor(
+              petId: pet.id,
+              size: size,
+              autoMood: true,
+              action: switch (mood) {
+                PetCompanionMood.cheer => WgPetAction.win,
+                PetCompanionMood.soft => WgPetAction.rest,
+                PetCompanionMood.reveal => WgPetAction.play,
+                PetCompanionMood.waiting => WgPetAction.idle,
+              },
+              actionSeq: mood.index,
             ),
           ),
           const SizedBox(width: 8),

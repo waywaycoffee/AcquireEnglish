@@ -14,8 +14,8 @@ class PetAlive extends StatefulWidget {
   const PetAlive({
     required this.child,
     this.enabled = true,
-    this.breath = 1.03,
-    this.float = 2.0,
+    this.breath = 1.06,
+    this.float = 3.5,
     this.reactOnTap = true,
     super.key,
   });
@@ -39,7 +39,7 @@ class PetAlive extends StatefulWidget {
 class _PetAliveState extends State<PetAlive> with TickerProviderStateMixin {
   late final AnimationController _breath = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2600),
+    duration: const Duration(milliseconds: 1800),
   );
   late final AnimationController _tap = AnimationController(
     vsync: this,
@@ -64,7 +64,7 @@ class _PetAliveState extends State<PetAlive> with TickerProviderStateMixin {
 
   void _scheduleNod() {
     if (_disposed || !widget.enabled) return;
-    final int wait = 4000 + _rnd.nextInt(5000);
+    final int wait = 2200 + _rnd.nextInt(2800);
     Future<void>.delayed(Duration(milliseconds: wait)).then((_) {
       if (_disposed || !mounted || !widget.enabled) return;
       _nod.forward(from: 0).whenComplete(() {
@@ -102,8 +102,9 @@ class _PetAliveState extends State<PetAlive> with TickerProviderStateMixin {
 
           // 点头：0→1 的一次正向倾斜再回正，带一点回弹。
           final double n = Curves.easeInOut.transform(_nod.value);
-          final double nodAngle =
-              n == 0 ? 0 : math.sin(n * math.pi) * 0.035 * math.pi;
+          final double nodAngle = n == 0
+              ? 0
+              : math.sin(n * math.pi) * 0.06 * math.pi;
 
           // 戳一下：前 40% 挤压，随后过冲，末段回弹。
           double sx = 1;

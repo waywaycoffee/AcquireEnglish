@@ -815,16 +815,20 @@ def to_papermorph_lesson(
         )
         narration = str(raw.get("narration") or raw.get("text") or "").strip()[:2000]
         demo = str(raw.get("demo_text") or raw.get("example") or "").strip()[:500]
+        audio = str(
+            raw.get("demo_audio_url") or raw.get("audio_url") or ""
+        ).strip()
         if not narration:
             narration = title_s
-        scenes_out.append(
-            {
-                "kind": kind,
-                "title": title_s,
-                "narration": narration,
-                "demo_text": demo,
-            }
-        )
+        scene_row: dict[str, Any] = {
+            "kind": kind,
+            "title": title_s,
+            "narration": narration,
+            "demo_text": demo,
+        }
+        if audio:
+            scene_row["demo_audio_url"] = audio
+        scenes_out.append(scene_row)
 
     heading = shorten_hook_title(
         (title or "").strip() or str((script or {}).get("title") or ""),

@@ -18,6 +18,7 @@ import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
+import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -1446,11 +1447,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                     ),
                   ],
                 ),
-                child: ClipOval(
-                  child: Image.asset(
-                    WordGuardAssets.petIcon(_profile.pet.id),
-                    fit: BoxFit.cover,
-                  ),
+                alignment: Alignment.center,
+                child: WgPetActor(
+                  petId: _profile.pet.id,
+                  size: 72,
+                  autoMood: !rapid,
+                  action: rapid ? WgPetAction.attack : WgPetAction.idle,
+                  actionSeq: rapid ? (_clock * 3).floor() : 0,
                 ),
               ),
             ],
