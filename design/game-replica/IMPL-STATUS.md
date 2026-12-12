@@ -62,3 +62,10 @@
 - 清理：`screen_ui_*` 4 张设计稿与 `ui_icon_{marble,box,shard}` 3 张误用长图已从包体移除，小店/角标改 emoji。
 - 接线：`scene_forest_gate` 作大厅横幅，`scene_treehouse_hut` 作宠物房页头；补上 `marble-drop`（弹珠起手）、`candy-fly`（弹珠奖励）、`pet-enter`（出战切换）、`ult-charge`（战斗施放技能）四处触发。
 - 版本：0.2.613+600186 已装机。
+
+## 宠物阵容收敛到魔触原产三只（2026-12-12 夜）
+
+- 口径：不再自己出宠物立绘，直接用魔触早已成套产出的三只 —— 糖糖蛙 `pet-frog-candy`、冰霜猫 `pet-cat-frost`、风狐 `pet-fox-wind`。它们与 `anim-evolve`、`anim-pet-enter`、`anim-star-up`、`anim-egg-hatch` 属同一批，进化 / 登场 / 升级动画可直接套用。
+- 下架：小蘑菇 `mushScout`、守卫蛙 `frogGuard`、焰焰虫 `flameWorm`（早期豆包直出，带夜景背景与水印），对应的 12 个三尺寸 webp 与提示词条目一并作废。
+- 默认出战与唯一初始宠物为糖糖蛙；老存档里已下架的宠物 id 在 `WordGuardCollectiblesState.fromJson` 里被过滤，出战宠回落糖糖蛙。
+- 语法关卡 `grammar_stage_screen.dart` 的演员表同步换为糖糖蛙 / 冰霜猫 / 风狐。

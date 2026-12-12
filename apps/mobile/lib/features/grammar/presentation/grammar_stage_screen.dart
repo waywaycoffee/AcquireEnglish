@@ -49,9 +49,9 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> {
   bool _showIntro = true;
 
   static const List<_Actor> _cast = <_Actor>[
-    _Actor('苔菌童', 'assets/word_guard/pet_mushroom_scout_portrait_1024.webp'),
+    _Actor('糖糖蛙', 'assets/word_guard/pet_frog_candy_portrait_1024.webp'),
     _Actor('冰霜猫', 'assets/word_guard/pet_cat_frost_portrait_1024.webp'),
-    _Actor('焰甲虫', 'assets/word_guard/pet_worm_flame_portrait_1024.webp'),
+    _Actor('风狐', 'assets/word_guard/pet_fox_wind_portrait_1024.webp'),
     _Actor('苔石守卫', 'assets/word_guard/boss_tree_forget_portrait_1024.webp'),
   ];
 

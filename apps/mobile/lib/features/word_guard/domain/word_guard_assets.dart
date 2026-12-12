@@ -5,33 +5,12 @@ import 'word_guard_collectibles.dart';
 class WordGuardAssets {
   WordGuardAssets._();
 
-  static const String petFrogGuardIcon =
-      'assets/word_guard/pet_frog_guard_icon_512.webp';
-  static const String petFrogGuardPortrait =
-      'assets/word_guard/pet_frog_guard_portrait_1024.webp';
-  static const String petFrogGuardFull =
-      'assets/word_guard/pet_frog_guard_full_1024.webp';
-
-  static const String petMushroomScoutIcon =
-      'assets/word_guard/pet_mushroom_scout_icon_512.webp';
-  static const String petMushroomScoutPortrait =
-      'assets/word_guard/pet_mushroom_scout_portrait_1024.webp';
-  static const String petMushroomScoutFull =
-      'assets/word_guard/pet_mushroom_scout_full_1024.webp';
-
   static const String petCatFrostIcon =
       'assets/word_guard/pet_cat_frost_icon_512.webp';
   static const String petCatFrostPortrait =
       'assets/word_guard/pet_cat_frost_portrait_1024.webp';
   static const String petCatFrostFull =
       'assets/word_guard/pet_cat_frost_full_1024.webp';
-
-  static const String petWormFlameIcon =
-      'assets/word_guard/pet_worm_flame_icon_512.webp';
-  static const String petWormFlamePortrait =
-      'assets/word_guard/pet_worm_flame_portrait_1024.webp';
-  static const String petWormFlameFull =
-      'assets/word_guard/pet_worm_flame_full_1024.webp';
 
   static const String petFoxWindIcon =
       'assets/word_guard/pet_fox_wind_icon_512.webp';
@@ -98,10 +77,7 @@ class WordGuardAssets {
 
   /// 宠物属性（克制环：水 → 火 → 草 → 岩 → 雷 → 水）
   static String petElementIcon(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.mushScout => iconElementGrass,
-        WordGuardPetId.frogGuard => iconElementWater,
         WordGuardPetId.frostCat => iconElementWater,
-        WordGuardPetId.flameWorm => iconElementFire,
         WordGuardPetId.windFox => iconElementThunder,
         WordGuardPetId.candyFrog => iconElementRock,
       };
@@ -153,18 +129,9 @@ class WordGuardAssets {
 
 
   static const List<String> all = <String>[
-    petFrogGuardIcon,
-    petFrogGuardPortrait,
-    petFrogGuardFull,
-    petMushroomScoutIcon,
-    petMushroomScoutPortrait,
-    petMushroomScoutFull,
     petCatFrostIcon,
     petCatFrostPortrait,
     petCatFrostFull,
-    petWormFlameIcon,
-    petWormFlamePortrait,
-    petWormFlameFull,
     enemyBatTypoIcon,
     enemyBatTypoFull,
     enemySlimeBlurIcon,
@@ -218,28 +185,19 @@ class WordGuardAssets {
   ];
 
   static String petIcon(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frogGuard => petFrogGuardIcon,
-        WordGuardPetId.mushScout => petMushroomScoutIcon,
         WordGuardPetId.frostCat => petCatFrostIcon,
-        WordGuardPetId.flameWorm => petWormFlameIcon,
         WordGuardPetId.windFox => petFoxWindIcon,
         WordGuardPetId.candyFrog => petFrogCandyIcon,
       };
 
   static String petPortrait(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frogGuard => petFrogGuardPortrait,
-        WordGuardPetId.mushScout => petMushroomScoutPortrait,
         WordGuardPetId.frostCat => petCatFrostPortrait,
-        WordGuardPetId.flameWorm => petWormFlamePortrait,
         WordGuardPetId.windFox => petFoxWindPortrait,
         WordGuardPetId.candyFrog => petFrogCandyPortrait,
       };
 
   static String petFull(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frogGuard => petFrogGuardFull,
-        WordGuardPetId.mushScout => petMushroomScoutFull,
         WordGuardPetId.frostCat => petCatFrostFull,
-        WordGuardPetId.flameWorm => petWormFlameFull,
         WordGuardPetId.windFox => petFoxWindFull,
         WordGuardPetId.candyFrog => petFrogCandyFull,
       };

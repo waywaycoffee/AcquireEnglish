@@ -1,11 +1,9 @@
 /// Catalog + inventory for Word Guard Forest (local, no third-party IP).
+/// 宠物阵容只保留魔触已成套产出的三只（立绘 + 进化 / 登场 / 升级动画）。
 enum WordGuardPetId {
-  frogGuard,
-  mushScout,
-  frostCat,
-  flameWorm,
-  windFox,
   candyFrog,
+  frostCat,
+  windFox,
 }
 
 enum WordGuardItemId {
@@ -97,33 +95,22 @@ class WordGuardItemDef {
 
 const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
   WordGuardPetDef(
-    id: WordGuardPetId.mushScout,
-    name: '小蘑菇',
-    emoji: '🍄',
-    blurb: '爱快英语的默认伙伴；举着放大镜帮你把词找出来。',
+    id: WordGuardPetId.candyFrog,
+    name: '糖糖蛙',
+    emoji: '🐸',
+    blurb: '初始伙伴；抱着糖果罐，血厚甲高，顶在最前面替你挡。',
     candyCost: 0,
     shardCost: 0,
-    baseAtk: 26,
-    baseHp: 110,
-    baseArmor: 22,
+    baseAtk: 34,
+    baseHp: 125,
+    baseArmor: 30,
     starter: true,
   ),
   WordGuardPetDef(
-    id: WordGuardPetId.frogGuard,
-    name: '守卫蛙',
-    emoji: '🐸',
-    blurb: '复习攒糖果可解锁；举盾挡在前面，替你挨一轮。',
-    candyCost: 25,
-    shardCost: 8,
-    baseAtk: 30,
-    baseHp: 120,
-    baseArmor: 25,
-  ),
-  WordGuardPetDef(
     id: WordGuardPetId.frostCat,
-    name: '霜霜猫',
+    name: '冰霜猫',
     emoji: '🐱',
-    blurb: '糖果兑换；进化后攻击更高。',
+    blurb: '糖果兑换；披着斗篷的雪原猫，进化后攻击更高。',
     candyCost: 50,
     shardCost: 15,
     baseAtk: 38,
@@ -140,28 +127,6 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     baseAtk: 42,
     baseHp: 100,
     baseArmor: 26,
-  ),
-  WordGuardPetDef(
-    id: WordGuardPetId.candyFrog,
-    name: '糖糖蛙',
-    emoji: '🍬',
-    blurb: '吃糖果长大的蛙，血厚甲高，适合顶在前排。',
-    candyCost: 160,
-    shardCost: 45,
-    baseAtk: 34,
-    baseHp: 125,
-    baseArmor: 30,
-  ),
-  WordGuardPetDef(
-    id: WordGuardPetId.flameWorm,
-    name: '焰焰虫',
-    emoji: '🐛',
-    blurb: '高阶收集宠；终极形态火力最猛。',
-    candyCost: 90,
-    shardCost: 25,
-    baseAtk: 48,
-    baseHp: 130,
-    baseArmor: 32,
   ),
 ];
 
@@ -183,7 +148,7 @@ WordGuardItemDef itemDef(WordGuardItemId id) =>
 
 /// Fixed starter profile for the post-learning mini-game (no cultivation).
 WordGuardCombatProfile wordGuardMiniCombatProfile() {
-  final WordGuardPetDef lead = petDef(WordGuardPetId.mushScout);
+  final WordGuardPetDef lead = petDef(WordGuardPetId.candyFrog);
   return WordGuardCombatProfile(
     pet: lead,
     stage: WordGuardPetStage.hatchling,
@@ -201,8 +166,8 @@ class WordGuardCollectiblesState {
     this.shards = 0,
     this.lifetimeCandy = 0,
     this.lifetimeShards = 0,
-    this.unlockedPets = const <String>{'mushScout', 'frogGuard', 'frostCat'},
-    this.equippedPetId = 'mushScout',
+    this.unlockedPets = const <String>{'candyFrog'},
+    this.equippedPetId = 'candyFrog',
     this.items = const <String, int>{},
     this.candyEarnedToday = 0,
     this.earnDayKey = '',
@@ -219,11 +184,15 @@ class WordGuardCollectiblesState {
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
     final Object? petsRaw = json['unlockedPets'];
-    // 三只初始伙伴常驻：老存档里只有小蘑菇的也会补齐。
-    final Set<String> pets = <String>{'mushScout', 'frogGuard', 'frostCat'};
+    // 阵容已裁到魔触产的三只；老存档里已下架的宠物 id 直接过滤掉。
+    final Set<String> pets = <String>{'candyFrog'};
+    final Set<String> known = WordGuardPetId.values
+        .map((WordGuardPetId e) => e.name)
+        .toSet();
     if (petsRaw is List<Object?>) {
       for (final Object? p in petsRaw) {
-        if (p != null) pets.add('$p');
+        final String id = '$p';
+        if (known.contains(id)) pets.add(id);
       }
     }
     Map<String, int> readIntMap(Object? raw) {
@@ -245,8 +214,7 @@ class WordGuardCollectiblesState {
       lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
       unlockedPets: pets,
       equippedPetId: _migratedEquipped(
-        raw: '${json['equippedPetId'] ?? 'mushScout'}',
-        done: json['petMigratedMush'] == true,
+        raw: '${json['equippedPetId'] ?? 'candyFrog'}',
       ),
       items: readIntMap(json['items']),
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
@@ -276,15 +244,12 @@ class WordGuardCollectiblesState {
     );
   }
 
-  /// 默认宠物从守卫蛙换成小蘑菇时的一次性迁移：
-  /// 老存档里凡是还停在默认出战（frogGuard）的，统一换成 mushScout；
-  /// 迁移过一次后写入标记，之后玩家手动选回守卫蛙不会被覆盖。
-  static String _migratedEquipped({
-    required String raw,
-    required bool done,
-  }) {
-    if (done) return raw;
-    return raw == 'frogGuard' ? 'mushScout' : raw;
+  /// 老存档里已下架的宠物（小蘑菇 / 守卫蛙 / 焰焰虫）统一回落到糖糖蛙。
+  static String _migratedEquipped({required String raw}) {
+    final Set<String> known = WordGuardPetId.values
+        .map((WordGuardPetId e) => e.name)
+        .toSet();
+    return known.contains(raw) ? raw : 'candyFrog';
   }
 
   final int candy;
@@ -336,7 +301,7 @@ class WordGuardCollectiblesState {
     for (final WordGuardPetId id in WordGuardPetId.values) {
       if (id.name == equippedPetId) return id;
     }
-    return WordGuardPetId.mushScout;
+    return WordGuardPetId.candyFrog;
   }
 
   int itemCount(WordGuardItemId id) => items[id.name] ?? 0;
