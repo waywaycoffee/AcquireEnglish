@@ -26,6 +26,7 @@ import 'flavors/app_flavor.dart';
 import 'hive/hive.dart';
 import 'features/shared/presentation/media/cover_disk_cache.dart';
 import 'features/shared/presentation/perf/frame_jank_meter.dart';
+import 'features/shared/presentation/perf/ui_stall_watchdog.dart';
 import 'my_app.dart';
 
 /// Try using const constructors as much as possible!
@@ -101,6 +102,8 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   );
 
   FrameJankMeter.start();
+  UiStallWatchdog.start();
+  UiStallWatchdog.mark('boot');
 
   /// Add this line to get the error stack trace in release mode
   FlutterError.demangleStackTrace = (StackTrace stack) {

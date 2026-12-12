@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../shared/presentation/perf/ui_stall_watchdog.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
@@ -400,6 +401,7 @@ class PadPortraitPlayerScreenState
 
   void initState() {
     super.initState();
+    UiStallWatchdog.mark('player.init');
     _openWatch.reset();
     _openWatch.start();
     _showListenTip = !readPlayerListenTipSeen();
@@ -1990,6 +1992,7 @@ class PadPortraitPlayerScreenState
     // Kill any still-disposing previous study player before opening another.
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;
+    UiStallWatchdog.mark('player.create');
     final Player player = createStudyVideoPlayer(
       largeNetworkBuffer: wantsLargeBuffer,
     );
@@ -2013,6 +2016,7 @@ class PadPortraitPlayerScreenState
       if (isNetdiskStream && mounted) {
         setState(() => _videoErrorText = '正在连接网盘视频…');
       }
+      UiStallWatchdog.mark('player.resolve');
       final ({String uri, Map<String, String>? headers}) media =
           await _resolvePlayableMedia(
             _videoAsset!,
@@ -2040,6 +2044,7 @@ class PadPortraitPlayerScreenState
             ),
           );
       if (!mounted || !identical(_videoPlayer, player)) return;
+      UiStallWatchdog.mark('player.openMedia');
       final bool playingLocalFile =
           !(media.uri.startsWith('http://') ||
               media.uri.startsWith('https://'));

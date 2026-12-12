@@ -259,6 +259,12 @@ class FrameJankMeter {
     _emit('[perf] span $name=${microseconds ~/ 1000}ms');
   }
 
+  /// 直接写一行 perf 记录（用于 UI 心跳/卡死看门狗这类非区间事件）。
+  static void note(String message) {
+    if (!enabled) return;
+    _emit('[perf] $message');
+  }
+
   static final Map<String, int> _accumUs = <String, int>{};
   static final Map<String, int> _accumN = <String, int>{};
 
