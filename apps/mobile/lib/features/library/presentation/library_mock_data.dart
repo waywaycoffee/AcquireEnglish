@@ -217,6 +217,48 @@ bool looksLikeYoutubeCourse(LibraryCourseData course) {
       category == 'youtube';
 }
 
+const String kYoutubeLadderLabel = '视频来自 YouTube，需要梯子观看';
+
+bool urlPointsAtYoutube(String? raw) {
+  final String value = (raw ?? '').trim().toLowerCase();
+  if (value.isEmpty) return false;
+  return value.contains('youtube.com') ||
+      value.contains('youtu.be/') ||
+      value.contains('youtube-nocookie.com');
+}
+
+bool episodePointsAtYoutube(LibraryEpisodeItem episode) {
+  return urlPointsAtYoutube(episode.sourceUrl) ||
+      urlPointsAtYoutube(episode.videoAsset);
+}
+
+bool courseComesFromYoutube(LibraryCourseData course) {
+  if (looksLikeYoutubeCourse(course)) return true;
+  return course.episodes.any(episodePointsAtYoutube);
+}
+
+/// A downloaded file plays without YouTube. An empty or http asset still does.
+bool episodeNeedsYoutubeLadder(
+  LibraryCourseData course,
+  LibraryEpisodeItem episode,
+) {
+  if (!courseComesFromYoutube(course) && !episodePointsAtYoutube(episode)) {
+    return false;
+  }
+  final String asset = (episode.videoAsset ?? '').trim().toLowerCase();
+  return asset.isEmpty ||
+      asset.startsWith('http://') ||
+      asset.startsWith('https://');
+}
+
+bool courseNeedsYoutubeLadder(LibraryCourseData course) {
+  if (course.episodes.isEmpty) return courseComesFromYoutube(course);
+  return course.episodes.any(
+    (LibraryEpisodeItem episode) =>
+        episodeNeedsYoutubeLadder(course, episode),
+  );
+}
+
 /// Prefer a user-renamed episode title, never raw `bilibili-season-*` ids.
 String libraryEpisodeDisplayTitle(
   LibraryCourseData course,

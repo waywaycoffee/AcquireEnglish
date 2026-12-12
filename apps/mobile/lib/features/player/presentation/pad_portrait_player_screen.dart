@@ -4728,6 +4728,26 @@ class PadPortraitPlayerScreenState
                     ),
                   if (course != null &&
                       episode != null &&
+                      episodeNeedsYoutubeLadder(course, episode))
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        playerHorizontalPadding,
+                        0,
+                        playerHorizontalPadding,
+                        6,
+                      ),
+                      child: Text(
+                        kYoutubeLadderLabel,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  if (course != null &&
+                      episode != null &&
                       course.episodes.length > 1)
                     Padding(
                       padding: EdgeInsets.fromLTRB(

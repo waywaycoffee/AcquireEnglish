@@ -47,10 +47,7 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
     return ShellPage(
       destination: AppNavDestination.library,
       title: '看看',
-      trailing: IconButton(
-        onPressed: () => context.go('/library?view=list'),
-        icon: Icon(Icons.search, color: AppDesignTokens.textSecondary),
-      ),
+      clearStatusBar: true,
       child: _Feed(
         lane: _lane,
         fineId: _fine,
@@ -62,6 +59,8 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         }),
         onFine: (String id) => setState(() => _fine = id),
         onOpen: (LibraryCourseData course) => _open(courses, course),
+        onSearch: () => context.go('/library?view=list'),
+        onImport: () => context.push(SGRoute.importCourse.route),
       ),
     );
   }
@@ -237,6 +236,8 @@ class _Feed extends StatelessWidget {
     required this.onLane,
     required this.onFine,
     required this.onOpen,
+    required this.onSearch,
+    required this.onImport,
   });
 
   final WatchLaneId lane;
@@ -246,6 +247,8 @@ class _Feed extends StatelessWidget {
   final ValueChanged<WatchLaneId> onLane;
   final ValueChanged<String> onFine;
   final ValueChanged<LibraryCourseData> onOpen;
+  final VoidCallback onSearch;
+  final VoidCallback onImport;
 
   @override
   Widget build(BuildContext context) {
@@ -258,8 +261,10 @@ class _Feed extends StatelessWidget {
         courses.isNotEmpty && (courses.first.lastStudiedAtMs ?? 0) > 0;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: <Widget>[
+        _FeedActions(onSearch: onSearch, onImport: onImport),
+        const SizedBox(height: 14),
         SizedBox(
           height: 36,
           child: ListView.separated(
@@ -456,7 +461,91 @@ class _CollectionCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+          if (courseNeedsYoutubeLadder(course)) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(
+              kYoutubeLadderLabel,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _FeedActions extends StatelessWidget {
+  const _FeedActions({required this.onSearch, required this.onImport});
+
+  final VoidCallback onSearch;
+  final VoidCallback onImport;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: _ActionButton(
+            icon: Icons.search,
+            label: '搜索视频',
+            onTap: onSearch,
+          ),
+        ),
+        const SizedBox(width: 8),
+        _ActionButton(
+            icon: Icons.file_upload_outlined,
+          label: '导入视频',
+          onTap: onImport,
+        ),
+      ],
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(icon, size: 18, color: AppDesignTokens.textSecondary),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: TextStyle(
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

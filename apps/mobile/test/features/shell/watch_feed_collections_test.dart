@@ -9,6 +9,8 @@ LibraryEpisodeItem _episode(
   String number, {
   int progress = 0,
   bool completed = false,
+  String? sourceUrl,
+  String? videoAsset,
 }) {
   return LibraryEpisodeItem(
     id: id,
@@ -20,6 +22,8 @@ LibraryEpisodeItem _episode(
     completed: completed,
     progressPercent: progress,
     coverImage: '',
+    sourceUrl: sourceUrl,
+    videoAsset: videoAsset,
   );
 }
 
@@ -51,6 +55,32 @@ LibraryCourseData _course(
 }
 
 void main() {
+  test('a YouTube link still on the network asks for a ladder', () {
+    final LibraryCourseData remote = _course(
+      'youtube-abc',
+      episodes: <LibraryEpisodeItem>[
+        _episode('yt-1', '1', sourceUrl: 'https://www.youtube.com/watch?v=abc'),
+      ],
+    );
+    final LibraryCourseData saved = _course(
+      'youtube-abc',
+      episodes: <LibraryEpisodeItem>[
+        _episode(
+          'yt-1',
+          '1',
+          sourceUrl: 'https://www.youtube.com/watch?v=abc',
+          videoAsset: '/storage/emulated/0/Movies/abc.mp4',
+        ),
+      ],
+    );
+    final LibraryCourseData bilibili = _course('bilibili-BV1');
+
+    expect(courseNeedsYoutubeLadder(remote), isTrue);
+    expect(episodeNeedsYoutubeLadder(remote, remote.episodes.first), isTrue);
+    expect(courseNeedsYoutubeLadder(saved), isFalse);
+    expect(courseNeedsYoutubeLadder(bilibili), isFalse);
+  });
+
   test('recent collection stays first without reshuffling the rest', () {
     final List<LibraryCourseData> pinned =
         pinRecentCollections(<LibraryCourseData>[

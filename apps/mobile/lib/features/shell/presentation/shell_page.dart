@@ -11,6 +11,7 @@ class ShellPage extends StatelessWidget {
     required this.title,
     required this.child,
     this.trailing,
+    this.clearStatusBar = false,
     super.key,
   });
 
@@ -19,14 +20,20 @@ class ShellPage extends StatelessWidget {
   final Widget child;
   final Widget? trailing;
 
+  /// Phone status bar otherwise covers the title row.
+  final bool clearStatusBar;
+
   @override
   Widget build(BuildContext context) {
+    final double top = clearStatusBar
+        ? MediaQuery.paddingOf(context).top + 12
+        : 8;
     return PadScaffold(
       currentDestination: destination,
       showContinueLearning: false,
       body: child,
       topBar: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+        padding: EdgeInsets.fromLTRB(20, top, 20, 0),
         child: Row(
           children: <Widget>[
             Text(
