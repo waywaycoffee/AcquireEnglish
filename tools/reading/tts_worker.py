@@ -26,6 +26,11 @@ from pathlib import Path
 SSH_HOST = os.environ.get("READING_TTS_SSH", "acquireenglish")
 POLL = float(os.environ.get("READING_TTS_POLL", "5"))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
+if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
+    raise SystemExit(
+        "cosyvoice_forbidden: READING_TTS_PROVIDER=dashscope/CosyVoice is disabled. "
+        "Use qwen3_local on RTX 5060 Ti."
+    )
 
 
 _SSH_TRANSIENT = (

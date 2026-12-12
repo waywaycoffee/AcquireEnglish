@@ -1,10 +1,10 @@
 ﻿# Start local scanned-magazine TapBook batch.
-# Default voice: CosyVoice xunanchuan_v3.1 (许南川, bilingual male) via DashScope.
+# Default voices: Edge Neural (CosyVoice / DashScope TTS banned).
 param(
   [string]$Pdf = "",
   [string]$PdfDir = "",
-  [string]$VoiceEn = "xunanchuan_v3.1",
-  [string]$VoiceZh = "xunanchuan_v3.1",
+  [string]$VoiceEn = "en-GB-SoniaNeural",
+  [string]$VoiceZh = "zh-CN-XiaoxiaoNeural",
   [int]$MaxBooks = 1,
   [int]$Concurrency = 1,
   [int]$Retries = 5,

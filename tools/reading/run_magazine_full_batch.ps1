@@ -1,9 +1,10 @@
-# Full magazine TapBook pipeline: OCR + CosyVoice xunanchuan + validate + export + ECS upload.
+# Full magazine TapBook pipeline: OCR + Edge TTS + validate + export + ECS upload.
+# CosyVoice / DashScope TTS is forbidden (see gpu-split-no-cosyvoice.mdc).
 # Skips books already marked done in batch_status.json. Loops until pdf_inbox has no pending PDFs.
 param(
   [string]$PdfDir = "",
-  [string]$VoiceEn = "xunanchuan_v3.1",
-  [string]$VoiceZh = "xunanchuan_v3.1",
+  [string]$VoiceEn = "en-GB-SoniaNeural",
+  [string]$VoiceZh = "zh-CN-XiaoxiaoNeural",
   [int]$Concurrency = 1,
   [int]$Retries = 5,
   [int]$MaxRounds = 200,

@@ -1,30 +1,32 @@
 ---
-description: GPU (5060 Ti) workloads must be developed and tested on this local machine
+description: GPU (5060 Ti) for TTS/ASR/avatar; 7900 XTX for LLM — never CosyVoice
 alwaysApply: true
 ---
 
-# GPU work stays on this PC (5060 Ti)
+# GPU：5060 Ti 配音 + 7900 XTX 推理（禁止 CosyVoice）
 
-This developer machine has an **NVIDIA RTX 5060 Ti**. Any feature that needs GPU inference or heavy local ML must be developed, run, and validated **on this machine**, not assumed to run only on ECS/cloud.
+详见 **`gpu-split-no-cosyvoice.mdc`**（同目录，硬性写死）。
 
-## Typical GPU-bound work
+## 本机分工
 
+- **RTX 5060 Ti（本开发机）**：阅读/点读 **TTS**（Qwen3-TTS）、Whisper ASR、数字人/分轨等 **CUDA** 管线。
+- **RX 7900 XTX**：本地 **LLM 推理**（口语/写作/伴读文本等），不要用它硬上未移植的 CUDA TTS。
+- **禁止** DashScope **CosyVoice** / 百炼语音批跑与在线 CosyVoice 配音。
+
+## 典型 5060 工作
+
+- `tools/qwen3_tts` + `tools/reading/tts_worker.py`（`READING_TTS_PROVIDER=qwen3_local`）
 - Whisper / WhisperX / faster-whisper ASR
-- Local TTS / voice cloning / stem separation (Demucs/UVR)
-- LiveTalking / digital-human avatar GPU services
-- Local LLM inference used by oral coach / writing grade when not using cloud API keys
-- Other CUDA / TensorRT / ONNX-GPU pipelines
+- LiveTalking / digital-human、Demucs/UVR 等 CUDA 管线
 
-## Rules of engagement
+## 规则
 
-1. **Develop locally first**: install deps, download models, and prove the pipeline on this PC before documenting ECS deploy steps.
-2. **Do not** require the Guangzhou ECS API box to have a 5060 Ti for day-to-day coding of these features.
-3. ECS may still **call** a GPU service over Tailscale/LAN if one is exposed from this PC (or a dedicated GPU host); keep that as an optional remote endpoint (`WHISPER_*` / oral_coach provider URLs), not as “must train/run models on ECS”.
-4. Mobile APK must never ship large GPU models; App continues to use cloud/API or on-device `whisper.cpp` where already designed.
-5. When choosing providers, prefer: local GPU mock→real on this PC → optional cloud API fallback → ECS only for orchestration/storage.
+1. GPU 推理/配音功能先在本机（对应 GPU）跑通，再写 ECS 编排。
+2. ECS **不得**再跑 `ecs_tts_runner` / CosyVoice drain；队列由 5060 worker 领取。
+3. App 不打大模型进包；继续走 API / 本机 worker。
+4. 优先级：本机 GPU 实跑 →（非 CosyVoice 的）可选云兜底 → ECS 只编排存储。
 
-## When the agent starts GPU-related tasks
+## Agent 开工时
 
-- Check local CUDA / Python venv / model paths on this Windows host.
-- Run smoke tests here (CLI or `tools/*/app`) before changing production ECS only.
-- Say clearly if a step needs the user to start a local GPU service (port, env vars).
+- 确认 5060 CUDA / qwen3 venv；配音用 `start_tts_worker_once.ps1`。
+- 推理任务指向 7900 端点；缺机器时说明，**不要**改回百炼 CosyVoice。

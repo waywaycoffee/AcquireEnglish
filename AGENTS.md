@@ -30,3 +30,10 @@
 - DeepSeek / DashScope / 腾讯 SOE 等 vendor 密钥配置在 ECS `services/api/.env`，App 走 `/api/*` 代理。
 - **禁止**要求正式用户在设置里填写这些密钥；开发者模式 BYOK 仅作调试兜底。
 - 设置云同步（`toSyncJson`）不得上传 API Key / Secret。
+
+## GPU 分工写死（禁止 CosyVoice）
+
+- **禁止**阿里云 CosyVoice / 百炼语音合成（含 `ae-tts-runner`、`ecs_tts_runner`、`tts_batch=dashscope`、杂志 CosyVoice）。
+- **配音 / TTS**：仅 **RTX 5060 Ti** + `qwen3_local`（`tools/reading/tts_worker.py`）。
+- **LLM 推理**：仅 **RX 7900 XTX** 本机端点；勿用百炼批跑顶替。
+- 详见 `.cursor/rules/gpu-split-no-cosyvoice.mdc`。

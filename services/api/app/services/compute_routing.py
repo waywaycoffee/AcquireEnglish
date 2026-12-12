@@ -1,8 +1,10 @@
 """Admin-controlled compute routing: local GPU vs Alibaba Bailian / Ark.
 
 Persisted under ``media_cache_dir/misc/compute_routing.json``.
-One-click presets in the ops console flip batch TTS / image / ASR away from
-cloud spend (5060 Ti + 7900 XTX) while keeping online App paths on ECS proxies.
+
+Hard product rule (2026-12-12): **no CosyVoice / Bailian TTS**. Batch + online
+dubbing stays on RTX 5060 Ti (Qwen3-TTS); LLM inference on RX 7900 XTX.
+``tts_batch=dashscope`` is rejected and drain/RPC CosyVoice gates stay closed.
 """
 
 from __future__ import annotations
@@ -32,14 +34,15 @@ AsrOnline = Literal["dashscope", "local_gpu", "off"]
 PRESETS: dict[str, dict[str, str]] = {
     "local_gpu_first": {
         "tts_batch": "local_gpu",
-        "tts_online": "dashscope",
+        "tts_online": "local_gpu",
         "image_batch": "local_gpu",
         "asr_batch": "local_gpu",
-        "asr_online": "dashscope",
+        "asr_online": "local_gpu",
     },
+    # Kept for admin UI compatibility — TTS is still forced off CosyVoice.
     "cloud_bailian": {
-        "tts_batch": "dashscope",
-        "tts_online": "dashscope",
+        "tts_batch": "local_gpu",
+        "tts_online": "local_gpu",
         "image_batch": "ark",
         "asr_batch": "dashscope",
         "asr_online": "dashscope",
@@ -47,6 +50,7 @@ PRESETS: dict[str, dict[str, str]] = {
 }
 
 _CHOICES = {
+    # dashscope retained only so old JSON loads; _normalize remaps to local_gpu.
     "tts_batch": {"local_gpu", "dashscope"},
     "tts_online": {"dashscope", "local_gpu", "off"},
     "image_batch": {"local_gpu", "ark", "wanx", "off"},
@@ -56,12 +60,12 @@ _CHOICES = {
 
 _LABELS = {
     "tts_batch": {
-        "local_gpu": "本机 GPU（5060 Ti CosyVoice / Qwen3-TTS）",
-        "dashscope": "阿里云百炼 CosyVoice（ECS 可 drain）",
+        "local_gpu": "本机 GPU（5060 Ti Qwen3-TTS；禁止 CosyVoice）",
+        "dashscope": "已禁用（禁止百炼 CosyVoice）",
     },
     "tts_online": {
-        "dashscope": "百炼短句 TTS（伴读/口语在线）",
-        "local_gpu": "本机 GPU（需 Tailscale 常开）",
+        "dashscope": "已禁用（禁止百炼 CosyVoice；请用 5060）",
+        "local_gpu": "本机 5060 Ti Qwen3-TTS（需 Tailscale）",
         "off": "关闭在线 TTS",
     },
     "image_batch": {
@@ -89,18 +93,16 @@ def _path() -> Path:
 
 
 def _default_payload() -> dict[str, Any]:
-    # Pre-save defaults keep today's production behavior (Ark flashcards, DashScope
-    # online ASR/TTS). One-click「本机 GPU 优先」is what turns cloud batch spend off.
     return {
-        "preset": "custom",
+        "preset": "local_gpu_first",
         "tts_batch": "local_gpu",
-        "tts_online": "dashscope",
-        "image_batch": "ark",
+        "tts_online": "local_gpu",
+        "image_batch": "local_gpu",
         "asr_batch": "local_gpu",
-        "asr_online": "dashscope",
+        "asr_online": "local_gpu",
         "updated_at": None,
         "updated_by": None,
-        "note": "尚未保存一键预设。点「本机 GPU 优先」可关掉百炼/万相批处理计费。",
+        "note": "写死：配音仅 5060 Qwen3-TTS；推理仅 7900；禁止 CosyVoice。",
     }
 
 
@@ -118,10 +120,17 @@ def _normalize(raw: dict[str, Any] | None) -> dict[str, Any]:
     preset = str(raw.get("preset") or "").strip()
     if preset not in {"local_gpu_first", "cloud_bailian", "custom"}:
         preset = "custom"
+    tts_batch = _coerce("tts_batch", raw.get("tts_batch"), base["tts_batch"])
+    tts_online = _coerce("tts_online", raw.get("tts_online"), base["tts_online"])
+    # Hard ban: never keep CosyVoice / Bailian TTS routes active.
+    if tts_batch == "dashscope":
+        tts_batch = "local_gpu"
+    if tts_online == "dashscope":
+        tts_online = "local_gpu"
     out = {
         "preset": preset,
-        "tts_batch": _coerce("tts_batch", raw.get("tts_batch"), base["tts_batch"]),
-        "tts_online": _coerce("tts_online", raw.get("tts_online"), base["tts_online"]),
+        "tts_batch": tts_batch,
+        "tts_online": tts_online,
         "image_batch": _coerce(
             "image_batch", raw.get("image_batch"), base["image_batch"]
         ),
@@ -205,9 +214,9 @@ def save(
             current.update(PRESETS[preset_id])
             current["preset"] = preset_id
             current["note"] = (
-                "一键：本机 GPU 批处理，在线短链路仍走百炼。"
+                "一键：5060 配音 + 7900 推理；禁止 CosyVoice。"
                 if preset_id == "local_gpu_first"
-                else "一键：批处理与在线均允许云端计费。"
+                else "云端仅允许非 TTS（如 ASR/出图）；TTS 仍强制本机 5060。"
             )
         else:
             current["preset"] = "custom"
@@ -242,6 +251,12 @@ def save(
         else:
             current["preset"] = "custom"
 
+        # Final clamp — CosyVoice batch/online can never be persisted.
+        if current.get("tts_batch") == "dashscope":
+            current["tts_batch"] = "local_gpu"
+        if current.get("tts_online") == "dashscope":
+            current["tts_online"] = "local_gpu"
+
         current["updated_at"] = datetime.now(timezone.utc).isoformat()
         current["updated_by"] = (updated_by or "admin").strip() or "admin"
         path = _path()
@@ -269,26 +284,18 @@ def _env_truthy(name: str) -> bool:
 
 
 def ecs_tts_drain_allowed() -> bool:
-    """Whether ECS may burn DashScope to drain the reading TTS queue.
-
-    Admin ``tts_batch=dashscope`` enables drain. ``local_gpu`` disables it
-    unless an emergency env override is set *and* admin has not saved yet —
-    once a routing file exists, admin wins over env.
-    """
-    cfg = load()
-    path = _path()
-    if path.is_file():
-        return cfg["tts_batch"] == "dashscope"
-    return _env_truthy("READING_ALLOW_ECS_TTS_DRAIN")
+    """ECS CosyVoice drain is permanently disabled (no Bailian TTS)."""
+    return False
 
 
 def cloud_tts_rpc_allowed() -> bool:
-    """On-demand ECS CosyVoice synthesize for the GPU worker RPC."""
-    cfg = load()
-    path = _path()
-    if path.is_file():
-        return cfg["tts_batch"] == "dashscope"
-    return _env_truthy("READING_ALLOW_CLOUD_TTS")
+    """On-demand ECS CosyVoice synthesize is permanently disabled."""
+    return False
+
+
+def cosyvoice_forbidden() -> bool:
+    """Product hard-ban: DashScope CosyVoice must not run anywhere."""
+    return True
 
 
 def online_tts_provider() -> str:
