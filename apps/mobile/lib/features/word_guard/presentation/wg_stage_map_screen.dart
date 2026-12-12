@@ -199,53 +199,56 @@ class _StageCard extends StatelessWidget {
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
             onTap: unlocked ? onTap : null,
-            child: SizedBox(
+            child: Container(
               height: 84,
-              child: Stack(
-                fit: StackFit.expand,
+              decoration: BoxDecoration(
+                color: unlocked ? WgPalette.paper : const Color(0xFFE7E2D4),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: cleared
+                      ? WgPalette.leaf
+                      : (unlocked ? WgPalette.border : WgPalette.line),
+                  width: cleared ? 1.8 : 1.2,
+                ),
+                boxShadow: unlocked
+                    ? const <BoxShadow>[
+                        BoxShadow(
+                          color: Color(0x1A000000),
+                          blurRadius: 6,
+                          offset: Offset(0, 3),
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Image.asset(
-                    WordGuardAssets.uiPanelStageCard,
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, __, ___) => DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFF4DA),
-                        borderRadius: BorderRadius.circular(14),
+                  if (unlocked)
+                    Text(
+                      '${stage.id}',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        height: 1.0,
+                        fontWeight: FontWeight.w900,
+                        color: WgPalette.ink,
                       ),
+                    )
+                  else
+                    const Icon(Icons.lock_rounded,
+                        size: 18, color: WgPalette.inkSoft),
+                  const SizedBox(height: 3),
+                  Text(
+                    stage.isZoneFinal ? '首领' : '${stage.waveCount} 波',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      color: stage.isZoneFinal
+                          ? WgPalette.danger
+                          : WgPalette.inkSoft,
                     ),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: cleared ? const Color(0x225FA845) : null,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(6),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          unlocked ? '${stage.id}' : '🔒',
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w900,
-                            color: WgPalette.ink,
-                          ),
-                        ),
-                        Text(
-                          stage.isZoneFinal ? '首领' : '${stage.waveCount}波',
-                          style: const TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w700,
-                            color: WgPalette.inkSoft,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        WgStars(count: stars, size: 10),
-                      ],
-                    ),
-                  ),
+                  const SizedBox(height: 3),
+                  WgStars(count: stars, size: 10),
                 ],
               ),
             ),

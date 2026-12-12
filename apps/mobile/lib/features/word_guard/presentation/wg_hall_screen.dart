@@ -6,10 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../daily_review/presentation/daily_review_screen.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
-import '../domain/word_guard_fx_atlas.dart';
 import '../domain/word_guard_stages.dart';
-import 'fx/pet_alive.dart';
-import 'fx/pet_stage_frame.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
@@ -18,39 +15,17 @@ import 'wg_stage_map_screen.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 
-/// 森林大厅：一眼看到宠物、糖果、进度，并进入闯关 / 弹珠台 / 宠物房。
-class WgHallScreen extends ConsumerStatefulWidget {
+/// 森林大厅：宠物、进度、四个玩法入口。
+class WgHallScreen extends ConsumerWidget {
   const WgHallScreen({super.key});
 
   @override
-  ConsumerState<WgHallScreen> createState() => _WgHallScreenState();
-}
-
-class _WgHallScreenState extends ConsumerState<WgHallScreen> {
-  WordGuardFxAtlas? _atlas;
-
-  @override
-  void initState() {
-    super.initState();
-    unawaited(_loadAtlas());
-  }
-
-  Future<void> _loadAtlas() async {
-    try {
-      final WordGuardFxAtlas atlas = await WordGuardFxAtlas.load();
-      if (!mounted) return;
-      setState(() => _atlas = atlas);
-    } catch (_) {}
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final WordGuardCollectiblesState state =
         ref.watch(wordGuardCollectiblesProvider);
     final WordGuardPetDef pet = petDef(state.equippedPet);
     final int nextStage = nextPlayableStageId(state.clearedStageCount);
-    final WordGuardStage stage =
-        stageOf(nextStage) ?? kWordGuardStages.first;
+    final WordGuardStage stage = stageOf(nextStage) ?? kWordGuardStages.first;
 
     void open(Widget page) {
       Navigator.of(context).push<void>(
@@ -62,208 +37,286 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
       backgroundColor: WgPalette.night,
       body: WgBackdrop(
         asset: WordGuardAssets.bgHall,
-        scrim: 0.10,
+        scrim: 0.12,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+            padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Material(
-                      color: Colors.black38,
-                      shape: const CircleBorder(),
-                      child: IconButton(
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const Icon(
-                          Icons.arrow_back_rounded,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                      child: Text(
-                        '单词守卫森林',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w900,
-                          shadows: <Shadow>[
-                            Shadow(color: Colors.black54, blurRadius: 4),
-                          ],
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: '背包',
-                      onPressed: () => unawaited(showWordGuardBagSheet(context)),
-                      icon: const Icon(
-                        Icons.inventory_2_outlined,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
+                _Header(
+                  onBack: () => Navigator.of(context).maybePop(),
+                  onBag: () => unawaited(showWordGuardBagSheet(context)),
                 ),
                 const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: <Widget>[
-                    WgCurrencyChip(
-                      kind: WgCurrency.candy,
-                      value: state.candy,
-                    ),
-                    WgCurrencyChip(
-                      kind: WgCurrency.marble,
-                      value: state.marbles,
-                    ),
-                    WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
-                    WgCurrencyChip(
-                      kind: WgCurrency.shard,
-                      value: state.shards,
-                    ),
-                  ],
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: <Widget>[
+                      WgCurrencyChip(
+                        kind: WgCurrency.candy,
+                        value: state.candy,
+                      ),
+                      const SizedBox(width: 6),
+                      WgCurrencyChip(
+                        kind: WgCurrency.marble,
+                        value: state.marbles,
+                      ),
+                      const SizedBox(width: 6),
+                      WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
+                      const SizedBox(width: 6),
+                      WgCurrencyChip(
+                        kind: WgCurrency.shard,
+                        value: state.shards,
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    GestureDetector(
-                      onTap: () => open(const WgPetRoomScreen()),
-                      child: SizedBox(
-                        width: 132,
-                        height: 132,
-                        child: Stack(
-                          alignment: Alignment.center,
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: WgPanel(
+                        padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            if (_atlas?['pet-enter'] != null)
-                              IgnorePointer(
-                                child: WordGuardFxSprite(
-                                  anim: _atlas!['pet-enter']!,
-                                  height: 132,
-                                ),
-                              ),
-                            PetStageFrame(
-                              tier: state.tierOf(pet.id),
-                              baseSize: 0.82,
-                              child: PetAlive(
-                                breath: 1.04,
-                                float: 1.6,
-                                child: Image.asset(
-                                  WordGuardAssets.petPortrait(pet.id),
-                                  width: 104,
-                                  height: 104,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (_, __, ___) => Text(
-                                    pet.emoji,
-                                    style: const TextStyle(fontSize: 54),
-                                  ),
-                                ),
+                            GestureDetector(
+                              onTap: () => open(const WgPetRoomScreen()),
+                              child: WgPetAvatar(
+                                petId: pet.id,
+                                size: 132,
+                                halo: true,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: WgPaper(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
+                            const SizedBox(height: 10),
                             Text(
-                              '${pet.name} · T${state.tierOf(pet.id)}',
+                              pet.name,
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: 22,
                                 fontWeight: FontWeight.w900,
                                 color: WgPalette.ink,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '已通关 ${state.clearedStageCount}/${kWordGuardStages.length} · '
-                              '${state.totalStars} ★ · 伙伴 ${state.rosterSize}/${kWordGuardPets.length}',
+                              'T${state.tierOf(pet.id)} · Lv.'
+                              '${(state.lifetimeCandy ~/ 30).clamp(1, 8)} · '
+                              '${state.starOfPet(pet.id)} 星',
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
                                 color: WgPalette.inkSoft,
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '下一关：第${stage.id}关 · '
-                              '${zoneOf(stage.zoneId).name}',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: WgPalette.leafDark,
+                            const SizedBox(height: 12),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: <Widget>[
+                                _Stat(
+                                  label: '已通关',
+                                  value: '${state.clearedStageCount}/30',
+                                ),
+                                _Stat(
+                                  label: '星级',
+                                  value: '${state.totalStars} ★',
+                                ),
+                                _Stat(
+                                  label: '伙伴',
+                                  value:
+                                      '${state.rosterSize}/${kWordGuardPets.length}',
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 7,
+                              ),
+                              decoration: BoxDecoration(
+                                color: WgPalette.cream,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: WgPalette.line),
+                              ),
+                              child: Text(
+                                '下一关 · 第 ${stage.id} 关 '
+                                '${zoneOf(stage.zoneId).name} · '
+                                '${stage.waveCount} 波',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: WgPalette.leafDark,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 WgButton(
                   label: '开始闯关',
                   height: 56,
-                  icon: const Icon(
-                    Icons.forest_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
+                  icon: const Icon(Icons.forest_rounded),
                   onPressed: () => open(const WgStageMapScreen()),
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: <Widget>[
                     Expanded(
-                      child: WgButton(
+                      child: _Tile(
+                        icon: Icons.radio_button_checked_rounded,
                         label: '弹珠台',
-                        primary: false,
-                        height: 48,
-                        onPressed: () => open(const WgPachinkoScreen()),
+                        onTap: () => open(const WgPachinkoScreen()),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: WgButton(
+                      child: _Tile(
+                        icon: Icons.pets_rounded,
                         label: '宠物房',
-                        primary: false,
-                        height: 48,
-                        onPressed: () => open(const WgPetRoomScreen()),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: WgButton(
-                        label: '糖果小铺',
-                        primary: false,
-                        height: 44,
-                        onPressed: () => showWgCandyShop(context),
+                        onTap: () => open(const WgPetRoomScreen()),
                       ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: WgButton(
-                        label: '去学一局',
-                        primary: false,
-                        height: 44,
-                        onPressed: () => open(const DailyReviewScreen()),
+                      child: _Tile(
+                        icon: Icons.storefront_rounded,
+                        label: '小铺',
+                        onTap: () => showWgCandyShop(context),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _Tile(
+                        icon: Icons.menu_book_rounded,
+                        label: '去学习',
+                        onTap: () => open(const DailyReviewScreen()),
                       ),
                     ),
                   ],
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.onBack, required this.onBag});
+
+  final VoidCallback onBack;
+  final VoidCallback onBag;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Material(
+          color: Colors.black.withValues(alpha: 0.35),
+          shape: const CircleBorder(),
+          child: IconButton(
+            onPressed: onBack,
+            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+          ),
+        ),
+        const SizedBox(width: 8),
+        const Expanded(
+          child: Text(
+            '森林守卫',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
+              shadows: <Shadow>[Shadow(color: Colors.black54, blurRadius: 4)],
+            ),
+          ),
+        ),
+        Material(
+          color: Colors.black.withValues(alpha: 0.35),
+          shape: const CircleBorder(),
+          child: IconButton(
+            tooltip: '背包',
+            onPressed: onBag,
+            icon: const Icon(Icons.inventory_2_outlined, color: Colors.white),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+            color: WgPalette.ink,
+          ),
+        ),
+        const SizedBox(height: 1),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 11, color: WgPalette.inkSoft),
+        ),
+      ],
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: WgPalette.paper,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          height: 64,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: WgPalette.border),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(icon, size: 22, color: WgPalette.leafDark),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: WgPalette.ink,
+                ),
+              ),
+            ],
           ),
         ),
       ),

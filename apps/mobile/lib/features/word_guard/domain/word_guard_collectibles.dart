@@ -177,7 +177,7 @@ class WordGuardCollectiblesState {
     this.shards = 0,
     this.lifetimeCandy = 0,
     this.lifetimeShards = 0,
-    this.unlockedPets = const <String>{'mushScout'},
+    this.unlockedPets = const <String>{'mushScout', 'frogGuard', 'frostCat'},
     this.equippedPetId = 'mushScout',
     this.items = const <String, int>{},
     this.candyEarnedToday = 0,
@@ -194,7 +194,8 @@ class WordGuardCollectiblesState {
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
     final Object? petsRaw = json['unlockedPets'];
-    final Set<String> pets = <String>{'mushScout'};
+    // 三只初始伙伴常驻：老存档里只有小蘑菇的也会补齐。
+    final Set<String> pets = <String>{'mushScout', 'frogGuard', 'frostCat'};
     if (petsRaw is List<Object?>) {
       for (final Object? p in petsRaw) {
         if (p != null) pets.add('$p');

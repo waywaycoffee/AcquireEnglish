@@ -13,6 +13,7 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import 'fx/settlement_stars.dart';
+import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'wg_battle_screen.dart';
@@ -156,19 +157,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Image.asset(
-                              WordGuardAssets.petPortrait(ally.id),
-                              width: 72,
-                              height: 72,
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => Text(
-                                ally.emoji,
-                                style: const TextStyle(fontSize: 40),
-                              ),
-                            ),
-                          ),
+                          WgPetAvatar(petId: ally.id, size: 72, animate: false),
                           const SizedBox(width: 12),
                           Container(
                             width: 108,

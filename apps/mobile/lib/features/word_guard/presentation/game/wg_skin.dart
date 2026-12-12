@@ -1,34 +1,37 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/brand_palette.dart';
 import '../../domain/word_guard_assets.dart';
+import '../../domain/word_guard_collectibles.dart';
 
-/// Word Guard 视觉层：所有面板、按钮、背景都取自 `assets/word_guard/` 的
-/// 魔触出图（21 张 UI + 4 张整屏 + 6 张分区战场），代码只负责排版与状态。
+/// Word Guard 视觉层。
 ///
-/// 取色一律转引 [BrandPalette]，与主 App 共用同一套基底与语义：
-/// 底色墨、红只表危险、金橙只表奖励、绿只做场景。
+/// 口径：底色、面板、按钮一律用纯色 + 细描边 + 柔和阴影，保证文字清楚；
+/// 魔触出的贴图只做背景与装饰，不再拉满铺在文字底下。
 class WgPalette {
   WgPalette._();
 
   static const Color ink = BrandPalette.inkOnPaper;
   static const Color inkSoft = Color(0xFF5C6B5B);
   static const Color cream = Color(0xFFFFF8E7);
+  static const Color paper = Color(0xFFFFFCF3);
 
-  /// 场景色：地形与植物专用，不做界面底、不做按钮主色。
   static const Color leaf = BrandPalette.leaf;
   static const Color leafDark = BrandPalette.leafDark;
 
-  /// 奖励语义。
   static const Color candy = BrandPalette.candy;
   static const Color gold = BrandPalette.gold;
 
-  /// 深墨底：与主 App 同色，替换原来的纯深绿。
   static const Color night = BrandPalette.inkBase;
 
-  /// 危险语义：掉血、Boss 攻击、答错。唯一允许用红的地方。
   static const Color danger = BrandPalette.danger;
   static const Color dangerDeep = BrandPalette.dangerDeep;
+
+  /// 面板描边：暖木色，低对比。
+  static const Color border = Color(0x2E8A6D3C);
+  static const Color line = Color(0x1F6B5A3C);
 }
 
 /// 整屏背景 + 统一暗角，保证白字可读。
@@ -65,8 +68,8 @@ class WgBackdrop extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: <Color>[
                 Colors.black.withValues(alpha: scrim),
-                Colors.black.withValues(alpha: scrim * 0.5),
-                Colors.black.withValues(alpha: scrim + 0.12),
+                Colors.black.withValues(alpha: scrim * 0.45),
+                Colors.black.withValues(alpha: scrim + 0.18),
               ],
             ),
           ),
@@ -77,53 +80,55 @@ class WgBackdrop extends StatelessWidget {
   }
 }
 
-/// 贴图面板：底图铺满，内部留一圈安全边距放内容。
+/// 干净面板：纯色底 + 细描边 + 柔和阴影。
+///
+/// 保留 `asset` 参数只为兼容旧调用，贴图不再铺在文字底下。
 class WgPanel extends StatelessWidget {
   const WgPanel({
-    required this.asset,
     required this.child,
+    this.asset,
     this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 16),
-    this.radius = 20,
+    this.radius = 22,
     this.tint,
+    this.color,
     super.key,
   });
 
-  final String asset;
+  final String? asset;
   final Widget child;
   final EdgeInsets padding;
   final double radius;
   final Color? tint;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: Image.asset(
-              asset,
-              fit: BoxFit.fill,
-              errorBuilder: (_, __, ___) =>
-                  const ColoredBox(color: Color(0xFFFFF4DA)),
-            ),
+    final Color base = color ?? tint ?? WgPalette.paper;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: base,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: WgPalette.border, width: 1.2),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x24000000),
+            blurRadius: 14,
+            offset: Offset(0, 6),
           ),
-          if (tint != null)
-            Positioned.fill(child: ColoredBox(color: tint!)),
-          Padding(padding: padding, child: child),
         ],
       ),
+      child: Padding(padding: padding, child: child),
     );
   }
 }
 
-/// 主/次按钮：贴图底 + 文字。
+/// 主/次按钮：纯色圆角，文字自带对比，不依赖贴图。
 class WgButton extends StatelessWidget {
   const WgButton({
     required this.label,
     required this.onPressed,
     this.primary = true,
-    this.height = 48,
+    this.height = 52,
     this.icon,
     this.enabled = true,
     super.key,
@@ -139,56 +144,53 @@ class WgButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool live = enabled && onPressed != null;
+    final Color bg = primary ? WgPalette.leaf : WgPalette.paper;
+    final Color fg = primary ? Colors.white : WgPalette.ink;
     return Opacity(
-      opacity: live ? 1 : 0.55,
+      opacity: live ? 1 : 0.5,
       child: Material(
-        color: Colors.transparent,
+        color: bg,
+        borderRadius: BorderRadius.circular(height / 2.6),
+        elevation: primary ? 2 : 0,
+        shadowColor: const Color(0x44000000),
         child: InkWell(
-          borderRadius: BorderRadius.circular(height / 2),
+          borderRadius: BorderRadius.circular(height / 2.6),
           onTap: live ? onPressed : null,
-          child: SizedBox(
+          child: Container(
             height: height,
-            child: Stack(
-              fit: StackFit.expand,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(height / 2.6),
+              border: Border.all(
+                color: primary
+                    ? WgPalette.leafDark.withValues(alpha: 0.55)
+                    : WgPalette.border,
+                width: 1.2,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Image.asset(
-                  primary
-                      ? WordGuardAssets.uiBtnPrimary
-                      : WordGuardAssets.uiBtnSecondary,
-                  fit: BoxFit.fill,
-                  errorBuilder: (_, __, ___) => DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: primary ? WgPalette.leaf : WgPalette.cream,
-                      borderRadius: BorderRadius.circular(height / 2),
-                    ),
+                if (icon != null) ...<Widget>[
+                  IconTheme(
+                    data: IconThemeData(color: fg, size: 18),
+                    child: icon!,
                   ),
-                ),
-                Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      if (icon != null) ...<Widget>[
-                        icon!,
-                        const SizedBox(width: 8),
-                      ],
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w900,
-                          color: primary ? Colors.white : WgPalette.ink,
-                          shadows: primary
-                              ? const <Shadow>[
-                                  Shadow(
-                                    color: Color(0x66000000),
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2,
-                                  ),
-                                ]
-                              : null,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(width: 6),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.15,
+                      fontWeight: FontWeight.w800,
+                      color: fg,
+                    ),
                   ),
                 ),
               ],
@@ -223,6 +225,16 @@ class WgCurrencyChip extends StatelessWidget {
         WgCurrency.shield => WordGuardAssets.uiIconShield,
       };
 
+  /// 素材里的 ui_icon_marble / box / shard 实际是界面长条，不能当图标用，
+  /// 先用 emoji 保证角标一眼能认。
+  static String emojiOf(WgCurrency kind) => switch (kind) {
+        WgCurrency.candy => '🍬',
+        WgCurrency.shard => '💎',
+        WgCurrency.box => '🎁',
+        WgCurrency.marble => '🔮',
+        WgCurrency.shield => '🛡️',
+      };
+
   static String labelOf(WgCurrency kind) => switch (kind) {
         WgCurrency.candy => '糖果',
         WgCurrency.shard => '碎片',
@@ -236,41 +248,37 @@ class WgCurrencyChip extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Container(
           height: 34,
-          padding: const EdgeInsets.fromLTRB(6, 3, 12, 3),
+          padding: const EdgeInsets.fromLTRB(4, 3, 10, 3),
           decoration: BoxDecoration(
-            color: const Color(0xF2FFFDF6),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0x33A98C5A)),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
-                color: Color(0x22000000),
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
+            color: WgPalette.paper,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: WgPalette.border),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Image.asset(
-                iconOf(kind),
-                width: 26,
-                height: 26,
-                errorBuilder: (_, __, ___) => const Icon(
-                  Icons.circle,
-                  size: 18,
-                  color: WgPalette.gold,
+              Container(
+                width: 24,
+                height: 24,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: WgPalette.cream,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  emojiOf(kind),
+                  style: const TextStyle(fontSize: 14, height: 1.0),
                 ),
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 5),
               Text(
                 '$value',
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: FontWeight.w900,
                   color: WgPalette.ink,
                 ),
@@ -283,12 +291,106 @@ class WgCurrencyChip extends StatelessWidget {
   }
 }
 
+/// 宠物头像：圆形裁切 + 描边光圈 + 默认呼吸浮动。
+class WgPetAvatar extends StatefulWidget {
+  const WgPetAvatar({
+    required this.petId,
+    this.size = 64,
+    this.halo = false,
+    this.animate = true,
+    super.key,
+  });
+
+  final WordGuardPetId petId;
+  final double size;
+  final bool halo;
+  final bool animate;
+
+  @override
+  State<WgPetAvatar> createState() => _WgPetAvatarState();
+}
+
+class _WgPetAvatarState extends State<WgPetAvatar>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.animate) _c.repeat();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final WordGuardPetDef def = petDef(widget.petId);
+    final Widget core = Container(
+      width: widget.size,
+      height: widget.size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: WgPalette.cream,
+        border: Border.all(
+          color: widget.halo ? WgPalette.gold : WgPalette.border,
+          width: widget.halo ? 2.4 : 1.4,
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.18),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          WordGuardAssets.petPortrait(widget.petId),
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, -0.12),
+          errorBuilder: (_, __, ___) => Center(
+            child: Text(def.emoji, style: TextStyle(fontSize: widget.size * 0.5)),
+          ),
+        ),
+      ),
+    );
+    if (!widget.animate) return core;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (BuildContext context, Widget? child) {
+        final double t = _c.value * 2 * math.pi;
+        return Transform.translate(
+          offset: Offset(0, math.sin(t) * 2.4),
+          child: Transform.scale(
+            scale: 1 + math.sin(t) * 0.015,
+            child: child,
+          ),
+        );
+      },
+      child: core,
+    );
+  }
+}
+
 /// 1–3 星评价。
 class WgStars extends StatelessWidget {
-  const WgStars({required this.count, this.size = 16, super.key});
+  const WgStars({
+    required this.count,
+    this.size = 16,
+    this.dark = true,
+    super.key,
+  });
 
   final int count;
   final double size;
+  final bool dark;
 
   @override
   Widget build(BuildContext context) {
@@ -299,7 +401,9 @@ class WgStars extends StatelessWidget {
           Icon(
             i < count ? Icons.star_rounded : Icons.star_outline_rounded,
             size: size,
-            color: i < count ? WgPalette.gold : Colors.white70,
+            color: i < count
+                ? WgPalette.gold
+                : (dark ? WgPalette.line : Colors.white70),
           ),
       ],
     );
@@ -320,7 +424,7 @@ class WgLaneArt {
       };
 }
 
-/// 半透明羊皮纸卡片，用于需要大量文字的说明。
+/// 羊皮纸卡片，用于需要大量文字的说明。
 class WgPaper extends StatelessWidget {
   const WgPaper({
     required this.child,
@@ -340,7 +444,7 @@ class WgPaper extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0x339C845A)),
+        border: Border.all(color: WgPalette.border),
         boxShadow: const <BoxShadow>[
           BoxShadow(
             color: Color(0x1F000000),

@@ -175,16 +175,36 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     return pool.take(min(14, pool.length)).toList(growable: false);
   }
 
+  /// 词库里的释义常带词性、多个义项，选项里只留最前的一个短语。
+  static String _shortGloss(String raw) {
+    String t = raw.trim();
+    for (final String sep in <String>[
+      ' vt.', ' vi.', ' v.', ' n.', ' a.', ' ad.', ' adj.', ' adv.',
+      ' prep.', ' conj.', ' pron.', '；', ';', '。', '\n',
+    ]) {
+      final int i = t.indexOf(sep);
+      if (i > 0) t = t.substring(0, i);
+    }
+    for (final String sep in <String>['，', ',']) {
+      final int i = t.indexOf(sep);
+      if (i > 0 && i <= 8) t = t.substring(0, i);
+    }
+    return t.length > 14 ? '${t.substring(0, 14)}…' : t;
+  }
+
   void _prepareOptions() {
     _options.clear();
     if (_deck.isEmpty) return;
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
     final List<String> glosses = <String>[
       for (final WordGuardCard c in _deck)
-        if (c.gloss.trim().isNotEmpty && c.gloss != card.gloss) c.gloss,
+        if (c.gloss.trim().isNotEmpty && c.gloss != card.gloss)
+          _shortGloss(c.gloss),
     ]..shuffle(_rng);
     _options
-      ..add(card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim())
+      ..add(card.gloss.trim().isEmpty
+          ? card.lemma
+          : _shortGloss(card.gloss))
       ..addAll(glosses.take(2));
     if (_options.length < 3) {
       _options.addAll(<String>['护盾', '森林'].where((String s) => !_options.contains(s)));
@@ -220,15 +240,18 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
             'summon' => WordGuardMonsterKind.summon,
             _ => WordGuardMonsterKind.slime,
           };
-    final int baseHp = (4 + _wave + hpMul * 2).round();
+    // 数值口径：小怪 55 基础血 × 区内台阶 × 区倍率，随波次递增；
+    // 对齐设计文档「100 × 台阶 × 区倍率」的骨架，按现有伙伴输出压到 0.55 倍。
+    final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
+    final int baseHp = ((55 + step * 18 + _wave * 22) * hpMul).round();
     final int hp = boss
-        ? (26 * hpMul).round()
+        ? (680 * hpMul + step * 140).round()
         : (kind == WordGuardMonsterKind.slime
             ? baseHp
-            : (baseHp * 1.25).round());
+            : (baseHp * 1.3).round());
     final double speed = boss
-        ? 0.018
-        : (0.030 + _wave * 0.004) *
+        ? 0.016
+        : (0.021 + _wave * 0.0018) *
             switch (kind) {
               WordGuardMonsterKind.flyer => 1.35,
               WordGuardMonsterKind.shield => 0.8,
@@ -288,7 +311,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
         if (_spawnClock <= 0) {
           _spawnMonster();
           _spawned++;
-          _spawnClock = 1.15;
+          _spawnClock = 1.55;
         }
       }
 
@@ -794,43 +817,37 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       ...profile.supportPets.take(2),
     ];
     return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 6,
+      left: 8,
+      right: 8,
+      bottom: 8,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: <Widget>[
           for (final WordGuardPetDef pet in team)
             Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                PetAlive(
-                  breath: 1.04,
-                  float: 1.4,
-                  child: PetStageFrame(
-                    tier: ref.read(wordGuardCollectiblesProvider).tierOf(pet.id),
-                    showHalo: profile.pet.id == pet.id,
-                    child: Image.asset(
-                      WordGuardAssets.petPortrait(pet.id),
-                      width: profile.pet.id == pet.id ? 76 : 58,
-                      height: profile.pet.id == pet.id ? 76 : 58,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Text(
-                        pet.emoji,
-                        style: const TextStyle(fontSize: 34),
-                      ),
-                    ),
-                  ),
+                WgPetAvatar(
+                  petId: pet.id,
+                  size: profile.pet.id == pet.id ? 68 : 56,
+                  halo: profile.pet.id == pet.id,
                 ),
-                Text(
-                  pet.name,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    shadows: <Shadow>[
-                      Shadow(color: Colors.black54, blurRadius: 3),
-                    ],
+                const SizedBox(height: 3),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Text(
+                    pet.name,
+                    style: const TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ],
@@ -1013,28 +1030,24 @@ class _QuestionCard extends StatelessWidget {
             Text(
               lemma,
               style: const TextStyle(
-                fontSize: 22,
+                fontSize: 28,
                 fontWeight: FontWeight.w900,
                 color: WgPalette.ink,
               ),
             ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: <Widget>[
-                for (final String o in options)
-                  SizedBox(
-                    width: (MediaQuery.sizeOf(context).width - 60) / 2,
-                    child: WgButton(
-                      label: o,
-                      primary: false,
-                      height: 40,
-                      onPressed: () => onPick(o),
-                    ),
-                  ),
-              ],
-            ),
+            const SizedBox(height: 10),
+            for (int i = 0; i < options.length; i++) ...<Widget>[
+              SizedBox(
+                width: double.infinity,
+                child: WgButton(
+                  label: options[i],
+                  primary: false,
+                  height: 46,
+                  onPressed: () => onPick(options[i]),
+                ),
+              ),
+              if (i != options.length - 1) const SizedBox(height: 8),
+            ],
           ],
         ),
       ),
@@ -1042,7 +1055,6 @@ class _QuestionCard extends StatelessWidget {
   }
 }
 
-/// 答对掉糖 / 答错护盾 / 首领大招的 atlas 演出。
 class _FxOverlay extends StatefulWidget {
   const _FxOverlay({required this.atlas, required this.kind, super.key});
 

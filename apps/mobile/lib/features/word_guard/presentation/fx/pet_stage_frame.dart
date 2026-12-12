@@ -5,7 +5,10 @@ import '../../../../core/theme/brand_palette.dart';
 /// 进化档位的外在表现：越进化，立绘越大、光环越强。
 ///
 /// 素材只有一套立绘时，也要让玩家一眼看出「它长大了」，
-/// 靠三件事叠出来：尺寸、光晕、底座光。
+/// 靠两件事叠出来：尺寸、外发光。
+///
+/// 注意：这里只用 [DecoratedBox] 包一层，不引入 Stack / Positioned，
+/// 否则 Image 拿不到父级紧约束，会按原图 1024 撑开布局。
 class PetStageFrame extends StatelessWidget {
   const PetStageFrame({
     required this.tier,
@@ -36,74 +39,30 @@ class PetStageFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final int t = tier.clamp(1, 3);
     final double s = baseSize * scaleOf(t);
-    final Widget art = child;
-
     if (!showHalo || t == 1) {
-      return Transform.scale(scale: s, child: art);
+      return Transform.scale(scale: s, child: child);
     }
-
     final bool ultimate = t >= 3;
     return Transform.scale(
       scale: s,
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: <Widget>[
-          // 底座光：越进化越亮，让立绘像「站在光里」。
-          Positioned(
-            bottom: -6,
-            child: Container(
-              width: ultimate ? 96 : 76,
-              height: ultimate ? 26 : 20,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(999),
-                gradient: RadialGradient(
-                  colors: <Color>[
-                    BrandPalette.gold.withValues(alpha: ultimate ? 0.55 : 0.35),
-                    BrandPalette.gold.withValues(alpha: 0),
-                  ],
-                ),
-              ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: BrandPalette.gold.withValues(alpha: ultimate ? 0.34 : 0.22),
+              blurRadius: ultimate ? 26 : 16,
+              spreadRadius: ultimate ? 5 : 2,
             ),
-          ),
-          // 外发光：T3 两层，T2 一层。
-          if (ultimate)
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: BrandPalette.gold.withValues(alpha: 0.28),
-                      blurRadius: 26,
-                      spreadRadius: 6,
-                    ),
-                    BoxShadow(
-                      color: BrandPalette.candy.withValues(alpha: 0.16),
-                      blurRadius: 40,
-                      spreadRadius: 10,
-                    ),
-                  ],
-                ),
+            if (ultimate)
+              BoxShadow(
+                color: BrandPalette.candy.withValues(alpha: 0.18),
+                blurRadius: 40,
+                spreadRadius: 8,
               ),
-            )
-          else
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: BrandPalette.gold.withValues(alpha: 0.22),
-                      blurRadius: 16,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          art,
-        ],
+          ],
+        ),
+        child: child,
       ),
     );
   }

@@ -6,8 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
-import 'fx/pet_alive.dart';
-import 'fx/pet_stage_frame.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -166,35 +164,30 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: WgPanel(
-        asset: WordGuardAssets.uiPanelPetCard,
-        tint: owned ? null : const Color(0x66000000),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      // 不用 ui_panel_petcard 贴图：那是一张成品卡面插画（自带猫和空白条），
+      // 当底图会把内容压在插画上。这里改成干净的羊皮纸底板。
+      child: Container(
+        decoration: BoxDecoration(
+          color: owned ? const Color(0xF7FFFBF0) : const Color(0xE6E8DFC9),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0x339C845A)),
+          boxShadow: const <BoxShadow>[
+            BoxShadow(
+              color: Color(0x33000000),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Container(
-              width: 82,
-              height: 82,
-              decoration: BoxDecoration(
-                color: const Color(0x33FFFFFF),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: PetAlive(
-                breath: 1.05,
-                float: 1.2,
-                child: PetStageFrame(
-                  tier: tier,
-                  child: Image.asset(
-                    WordGuardAssets.petPortrait(pet.id),
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Center(
-                      child:
-                          Text(pet.emoji, style: const TextStyle(fontSize: 40)),
-                    ),
-                  ),
-                ),
-              ),
+            WgPetAvatar(
+              petId: pet.id,
+              size: 84,
+              halo: equipped,
+              animate: owned,
             ),
             const SizedBox(width: 10),
             Expanded(
