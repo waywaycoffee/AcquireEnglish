@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/brand_palette.dart';
 import '../../boss_speak/domain/boss_speak_loop.dart';
 import '../../boss_speak/presentation/boss_speak_sheet.dart';
 import '../../words/domain/syllabus_book.dart';
@@ -15,20 +16,20 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
-import '../domain/word_guard_td.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
-import '../../../core/theme/brand_palette.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
+import 'wg_battle_audio.dart';
+import 'wg_skills.dart';
 
-/// 单词守卫森林 · 小队拉锯战。
+/// 单词守卫森林 · 潮涌守卫战。
 ///
-/// 玩法参考《末日小队》那类竖屏小队射击：小队守在下方，单词怪自上方压下来，
-/// 宠物自动向上射击，玩家拖动小队走位躲避；答对题补能量并触发全场强击，
-/// 攒满能量可以放词爆清场。最后一波首领仍是六题两段（两段选择 + 一段口语）判分放大招。
+/// 参考《僵尸开跑》那类竖屏割草：单词怪成潮从上方压下来，宠物固定在林道上
+/// 自动开火，玩家不控走位——答对题换一张技能卡，再手动决定什么时候放技能。
+/// 技能数值全部由宠物攻击 / 生命 / 护甲推导，养宠越强，同一张卡越狠。
 class WgRushBattleScreen extends ConsumerStatefulWidget {
   const WgRushBattleScreen({
     required this.stage,
@@ -47,13 +48,20 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
 
 class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     with SingleTickerProviderStateMixin {
-  static const int _barrierMax = 100;
-  static const double _fireInterval = 0.34;
+  static const int _skillSlots = 4;
+  static const double _quizAutoEvery = 11;
+  static const double _quizManualCd = 12;
+  static const int _maxAlive = 16;
 
   final Random _rng = Random();
+  final WgBattleAudio _audio = WgBattleAudio.instance;
+
   Ticker? _ticker;
   Duration _last = Duration.zero;
   double _acc = 0;
+
+  /// 战斗内部时钟，技能冷却都用它算。
+  double _clock = 0;
 
   List<WordGuardCard> _deck = <WordGuardCard>[];
   int _deckIndex = 0;
@@ -66,27 +74,36 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Timer? _speakTimer;
   final Set<String> _spokenWords = <String>{};
 
-  final List<WordGuardMonster> _enemies = <WordGuardMonster>[];
-  final Map<String, double> _ex = <String, double>{};
-  final List<_RushBullet> _bullets = <_RushBullet>[];
+  final List<_Mob> _mobs = <_Mob>[];
+  final List<_Bullet> _bullets = <_Bullet>[];
   final List<_FloatText> _floats = <_FloatText>[];
+  final List<_Pulse> _pulses = <_Pulse>[];
+  final List<_Beam> _beams = <_Beam>[];
   final List<WordGuardCard> _markQueue = <WordGuardCard>[];
 
-  double _squadX = 0.5;
-  double _squadY = 0.78;
+  final List<WgSkillSlot> _skills = <WgSkillSlot>[];
 
-  int _barrier = _barrierMax;
-  int _energy = 0;
-  bool _shieldOn = false;
-  double _shieldClock = 0;
-  double _flash = 0;
+  WordGuardCombatProfile _profile = wordGuardMiniCombatProfile();
+  int _barrier = 100;
+  int _barrierMax = 100;
 
   int _wave = 1;
   int _spawned = 0;
-  int _waveSize = 3;
+  int _waveSize = 6;
   double _spawnClock = 0;
-  double _waveGap = 0.8;
+  double _waveGap = 1.0;
+
   double _fireClock = 0;
+  double _quizClock = 0;
+  double _manualCd = 0;
+
+  double _shieldUntil = 0;
+  double _rapidUntil = 0;
+  double _thornUntil = 0;
+  double _thornTick = 0;
+
+  double _shake = 0;
+  double _flash = 0;
 
   int _kills = 0;
   int _lootCandy = 0;
@@ -99,14 +116,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   String? _loadError;
   String _banner = '';
   int _bannerSeq = 0;
-  WordGuardCombatProfile _profile = wordGuardMiniCombatProfile();
 
   int get _maxWaves => widget.stage.waveCount;
   bool get _isBossWave => _wave == _maxWaves;
 
-  WordGuardMonster? get _boss {
-    for (final WordGuardMonster m in _enemies) {
-      if (m.isBoss && !m.dead) return m;
+  _Mob? get _boss {
+    for (final _Mob m in _mobs) {
+      if (m.boss && !m.dead) return m;
     }
     return null;
   }
@@ -127,25 +143,29 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _ticker?.dispose();
     _speakTimer?.cancel();
     unawaited(_tts.stop());
+    unawaited(_audio.stopMusic());
     super.dispose();
   }
 
   Future<void> _bootstrap() async {
     final List<WordGuardCard> deck = _loadDeck();
+    await _audio.prepare();
     if (!mounted) return;
     setState(() {
       _profile = ref.read(wordGuardCollectiblesProvider).combatProfile;
-      _barrier = _profile.barrierMax;
+      _barrierMax = _profile.barrierMax;
+      _barrier = _barrierMax;
       _deck = deck;
       _loading = false;
       _loadError = deck.length < 4 ? '词库太少，先去选一本词书' : null;
       if (_loadError == null) {
         _markQueue
           ..clear()
-          ..addAll(deck);
+          ..addAll(deck.take(10));
         _startWave(reset: true);
       }
     });
+    unawaited(_audio.startMusic());
   }
 
   List<WordGuardCard> _loadDeck() {
@@ -190,10 +210,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ]);
     }
     pool.shuffle(_rng);
-    return pool.take(min(16, pool.length)).toList(growable: false);
+    return pool.take(min(20, pool.length)).toList(growable: false);
   }
 
-  /// 词库里的释义常带词性、多个义项，选项里只留最前的一个短语。
+  /// 词库释义常带词性与多个义项，选项里只留最前的一个短语。
   static String _shortGloss(String raw) {
     String t = raw.trim();
     for (final String sep in <String>[
@@ -210,78 +230,70 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     return t.length > 12 ? '${t.substring(0, 12)}…' : t;
   }
 
-  // ------------------------------------------------------------ 生成节奏
+  // ------------------------------------------------------------ 波次
 
   void _startWave({bool reset = false}) {
     if (reset) {
       _wave = 1;
-      _enemies.clear();
+      _mobs.clear();
       _bullets.clear();
-      _ex.clear();
     }
     _spawned = 0;
     _spawnClock = 0;
-    _waveGap = reset ? 0.8 : 1.4;
-    _waveSize = 3 + _wave + (_isBossWave ? 1 : 0);
+    _waveGap = reset ? 0.8 : 1.1;
+    _waveSize = 4 + _wave * 2 + (_isBossWave ? 1 : 0);
   }
 
-  void _spawnEnemy() {
+  void _spawnMob() {
     final bool boss = _isBossWave && _spawned == _waveSize - 1;
-    // 配装词越多，挂铭牌的词怪越密：每波前 4 只轮流挂牌，保证 6–20 个词都出场。
     final bool marked = !boss &&
         _markQueue.isNotEmpty &&
-        (_spawned < 4 || _enemies.isEmpty);
+        (_spawned == 0 || _spawned == 3 || _mobs.length < 3);
     final WordGuardCard card = marked
         ? _markQueue.removeAt(0)
         : _deck[(_spawned + _wave) % _deck.length];
     final double hpMul = zoneOf(widget.stage.zoneId).hpMul;
     final List<String> pool = widget.stage.enemyPool;
     final String poolWord = pool[_spawned % pool.length];
-    final WordGuardMonsterKind kind = boss
-        ? WordGuardMonsterKind.boss
+    final _MobKind kind = boss
+        ? _MobKind.boss
         : switch (poolWord) {
-            'flyer' => WordGuardMonsterKind.flyer,
-            'shield' => WordGuardMonsterKind.shield,
-            'split' => WordGuardMonsterKind.split,
-            'heal' => WordGuardMonsterKind.heal,
-            'summon' => WordGuardMonsterKind.summon,
-            _ => WordGuardMonsterKind.slime,
+            'flyer' => _MobKind.flyer,
+            'shield' => _MobKind.shield,
+            'split' => _MobKind.split,
+            'heal' => _MobKind.heal,
+            'summon' => _MobKind.summon,
+            _ => _MobKind.slime,
           };
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
     final int baseHp =
-        (90 * (1 + 0.1 * step) * hpMul * (1 + 0.08 * _wave)).round();
+        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.09 * _wave)).round();
     final int hp = boss
-        ? (500 * hpMul * (1 + 0.1 * step)).round()
-        : (kind == WordGuardMonsterKind.slime
-            ? baseHp
-            : (baseHp * 1.35).round());
+        ? (420 * hpMul * (1 + 0.12 * step)).round()
+        : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
     final double speed = boss
-        ? 0.035
-        : (0.052 + _wave * 0.004) *
+        ? 0.030
+        : (0.058 + _wave * 0.0045) *
             switch (kind) {
-              WordGuardMonsterKind.flyer => 1.3,
-              WordGuardMonsterKind.shield => 0.82,
-              WordGuardMonsterKind.heal => 0.88,
+              _MobKind.flyer => 1.28,
+              _MobKind.shield => 0.8,
+              _MobKind.heal => 0.86,
               _ => 1.0,
             };
-    const List<double> lanes = <double>[0.22, 0.5, 0.78];
-    final String id = '${boss ? 'boss' : 'e'}_${_wave}_$_spawned';
-    _enemies.add(
-      WordGuardMonster(
-        id: id,
+    final double x = boss ? 0.5 : (0.12 + _rng.nextDouble() * 0.76);
+    _mobs.add(
+      _Mob(
+        id: '${boss ? 'boss' : 'm'}_${_wave}_$_spawned',
         card: card,
         kind: kind,
         hp: hp,
         maxHp: hp,
         speed: speed,
-        progress: -0.02,
+        x: x,
+        progress: -0.04 - _rng.nextDouble() * 0.04,
         marked: marked,
       ),
     );
-    _ex[id] = boss
-        ? 0.5
-        : (lanes[(_spawned + _wave) % 3] + (_rng.nextDouble() - 0.5) * 0.1)
-            .clamp(0.12, 0.88);
   }
 
   // ------------------------------------------------------------ 主循环
@@ -305,93 +317,138 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   void _simulate(double dt) {
     if (_quizBusy) return;
     setState(() {
-      if (_flash > 0) _flash = max(0, _flash - dt * 2.4);
-      if (_shieldOn) {
-        _shieldClock -= dt;
-        if (_shieldClock <= 0) _shieldOn = false;
+      _clock += dt;
+      if (_shake > 0) _shake = max(0, _shake - dt * 3.2);
+      if (_flash > 0) _flash = max(0, _flash - dt * 2.6);
+      if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
+
+      // 自动抽考只在空场间隙触发，不打断正在进行的战斗。
+      _quizClock += dt;
+      if (_quizClock >= _quizAutoEvery) {
+        final bool calm = _mobs.where((_Mob m) => !m.boss).isEmpty;
+        if (calm) {
+          _quizClock = 0;
+          unawaited(_openQuiz(auto: true));
+        }
       }
 
       _waveGap -= dt;
-      if (_waveGap <= 0 && _spawned < _waveSize && _enemies.length < 9) {
+      if (_waveGap <= 0 &&
+          _spawned < _waveSize &&
+          _mobs.where((_Mob m) => !m.boss).length < _maxAlive) {
         _spawnClock -= dt;
         if (_spawnClock <= 0) {
-          _spawnEnemy();
+          _spawnMob();
           _spawned++;
-          _spawnClock = _isBossWave ? 1.6 : 0.95;
+          _spawnClock = _isBossWave ? 1.8 : 0.42;
         }
       }
 
-      for (final WordGuardMonster m in List<WordGuardMonster>.from(_enemies)) {
-        if (m.dead) continue;
+      for (final _Mob m in List<_Mob>.from(_mobs)) {
+        if (m.hitFlash > 0) m.hitFlash = max(0, m.hitFlash - dt * 5);
         m.age += dt;
-        m.progress += m.speed * dt * (_shieldOn ? 0.45 : 1.0);
-        if (m.kind == WordGuardMonsterKind.summon &&
+        double factor = m.slowUntil > _clock ? 0.45 : 1.0;
+        if (_shieldUntil > _clock) factor *= 0.55;
+        m.progress += m.speed * dt * factor;
+        if (m.kind == _MobKind.summon &&
             m.age > 3.0 &&
-            _enemies.length < 8) {
-          final String nid =
-              '${m.id}n${DateTime.now().microsecondsSinceEpoch}';
+            _mobs.length < _maxAlive + 4) {
           m.age = 0;
-          _enemies.add(
-            WordGuardMonster(
-              id: nid,
+          _mobs.add(
+            _Mob(
+              id: '${m.id}n${DateTime.now().microsecondsSinceEpoch}',
               card: m.card,
-              progress: max(0.0, m.progress - 0.08),
-              hp: max(2, m.maxHp ~/ 3),
-              maxHp: max(2, m.maxHp ~/ 3),
+              progress: max(0.0, m.progress - 0.1),
+              hp: max(3, m.maxHp ~/ 3),
+              maxHp: max(3, m.maxHp ~/ 3),
               speed: m.speed * 1.15,
+              x: (m.x + (_rng.nextDouble() - 0.5) * 0.16).clamp(0.08, 0.92),
             ),
           );
-          _ex[nid] = (_ex[m.id] ?? 0.5) + (_rng.nextDouble() - 0.5) * 0.2;
         }
-        if (m.progress >= 0.94) {
-          _enemies.remove(m);
-          final double ex = _ex.remove(m.id) ?? 0.5;
-          if (!_shieldOn) {
-            _barrier = (_barrier - (m.isBoss ? 34 : 7)).clamp(0, _barrierMax);
+        if (m.progress >= 1.0) {
+          _mobs.remove(m);
+          final bool blocked = _shieldUntil > _clock;
+          final int dmg = m.boss ? 26 : 6;
+          if (!blocked) {
+            _barrier = (_barrier - dmg).clamp(0, _barrierMax);
+            _audio.play(WgSfx.breach);
+            _shake = max(_shake, 0.8);
+            _flash = max(_flash, 0.5);
           }
           _addFloat(
-            x: ex,
-            y: 0.88,
-            text: m.isBoss ? '-34' : '-7',
-            color: WgPalette.danger,
+            x: m.x,
+            y: 0.9,
+            text: blocked ? '挡下' : '-$dmg',
+            color: blocked ? WgPalette.leaf : WgPalette.danger,
+            big: true,
           );
         }
       }
 
+      // 宠物自动开火：射速受连珠影响。
       _fireClock -= dt;
-      if (_fireClock <= 0 && _enemies.isNotEmpty) {
-        _fireClock = _fireInterval;
+      final double interval = _rapidUntil > _clock ? 0.17 : 0.34;
+      if (_fireClock <= 0 && _mobs.isNotEmpty) {
+        _fireClock = interval;
         _fire();
       }
 
-      for (final _RushBullet b in List<_RushBullet>.from(_bullets)) {
-        b.y -= 1.15 * dt;
+      for (final _Bullet b in List<_Bullet>.from(_bullets)) {
+        b.y -= 1.25 * dt;
         if (b.y < 0.02) {
           _bullets.remove(b);
           continue;
         }
-        for (final WordGuardMonster m in _enemies) {
+        for (final _Mob m in _mobs) {
           if (m.dead) continue;
-          final double mx = _ex[m.id] ?? 0.5;
-          final double hitR = m.isBoss ? 0.14 : 0.085;
-          if ((mx - b.x).abs() <= hitR && (m.progress - b.y).abs() <= 0.05) {
-            m.damage(b.power);
+          final double hitR = m.boss ? 0.16 : 0.075;
+          if ((m.x - b.x).abs() <= hitR && (m.progress - b.y).abs() <= 0.055) {
+            _hit(m, b.power);
             _bullets.remove(b);
-            if (m.dead) _onKill(m);
             break;
           }
         }
       }
 
-      for (final _FloatText f in List<_FloatText>.from(_floats)) {
-        f.life -= dt * 0.9;
-        if (f.life <= 0) _floats.remove(f);
+      // 刺环：贴身持续伤害。
+      if (_thornUntil > _clock) {
+        _thornTick -= dt;
+        if (_thornTick <= 0) {
+          _thornTick = 0.4;
+          final int dmg = skillPower(
+            WgSkillId.thornRing,
+            _levelOf(WgSkillId.thornRing),
+            _profile,
+          ).damage;
+          for (final _Mob m in List<_Mob>.from(_mobs)) {
+            if (m.dead) continue;
+            if ((m.x - 0.5).abs() < 0.2 && m.progress > 0.62) {
+              _hit(m, dmg);
+            }
+          }
+        }
       }
 
-      final WordGuardMonster? boss = _boss;
+      for (final _FloatText f in List<_FloatText>.from(_floats)) {
+        f.life -= dt * 0.85;
+        if (f.life <= 0) _floats.remove(f);
+      }
+      for (final _Pulse p in List<_Pulse>.from(_pulses)) {
+        p.life -= dt * 1.8;
+        if (p.life <= 0) _pulses.remove(p);
+      }
+      for (final _Beam b in List<_Beam>.from(_beams)) {
+        b.life -= dt * 2.6;
+        if (b.life <= 0) _beams.remove(b);
+      }
+
+      final _Mob? boss = _boss;
       if (boss != null) {
         if (!_bossPhase1Done) {
           _bossPhase1Done = true;
+          _audio.play(WgSfx.boss);
+          _shake = 1;
           unawaited(_runBossSegment(phase: 1));
         } else if (!_bossPhase2Done && boss.hp <= boss.maxHp * 0.5) {
           _bossPhase2Done = true;
@@ -399,12 +456,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         }
       }
 
-      if (_spawned >= _waveSize && _enemies.isEmpty && _waveGap <= 0) {
+      if (_spawned >= _waveSize && _mobs.isEmpty && _waveGap <= 0) {
         if (_wave >= _maxWaves) {
           unawaited(_finish(cleared: true));
         } else {
           _wave++;
           _startWave();
+          _addFloat(
+            x: 0.5,
+            y: 0.4,
+            text: '第 $_wave 波',
+            color: BrandPalette.gold,
+            big: true,
+          );
         }
       }
       if (_barrier <= 0 && !_finishing) {
@@ -413,49 +477,68 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     });
   }
 
+  int _levelOf(WgSkillId id) {
+    for (final WgSkillSlot s in _skills) {
+      if (s.id == id) return s.level;
+    }
+    return 1;
+  }
+
   void _fire() {
-    WordGuardMonster? target;
-    for (final WordGuardMonster m in _enemies) {
+    _Mob? target;
+    for (final _Mob m in _mobs) {
       if (m.dead) continue;
       if (target == null || m.progress > target.progress) target = m;
     }
     if (target == null) return;
     final int power = max(4, (_profile.atk * 0.45).round());
-    final List<WordGuardPetDef> squad = <WordGuardPetDef>[
-      _profile.pet,
-      ..._profile.supportPets.take(2),
-    ];
-    for (int i = 0; i < squad.length; i++) {
-      final double off = (i - (squad.length - 1) / 2) * 0.07;
-      _bullets.add(
-        _RushBullet(
-          x: (_squadX + off).clamp(0.05, 0.95),
-          y: _squadY - 0.045,
-          power: power,
-        ),
-      );
+    _bullets.add(_Bullet(x: 0.5, y: 0.82, power: power, targetX: target.x));
+    _audio.play(WgSfx.shot);
+  }
+
+  void _hit(_Mob m, int damage, {bool ability = false}) {
+    if (m.dead) return;
+    int taken = damage;
+    if (m.kind == _MobKind.shield && m.hp > m.maxHp * 0.5) {
+      taken = (taken * 0.55).ceil();
     }
-  }
-
-  void _onKill(WordGuardMonster m) {
-    _enemies.remove(m);
-    final double x = _ex.remove(m.id) ?? 0.5;
-    _kills++;
-    _energy = min(100, _energy + (m.isBoss ? 0 : 4));
-    if (m.marked) _collectWord(m);
+    if (m.kind == _MobKind.flyer && !ability) {
+      taken = (taken * 0.6).ceil();
+    }
+    m.hp -= taken;
+    m.hitFlash = 1;
+    // 伤害数字换成这只怪背的单词：每次命中都在眼前重复一遍。
     _addFloat(
-      x: x,
-      y: m.progress.clamp(0.1, 0.8),
-      text: m.marked ? _shortGloss(m.card.gloss) : '+1',
-      color: m.marked ? WgPalette.gold : Colors.white,
-      big: m.marked,
+      x: m.x,
+      y: m.progress.clamp(0.05, 0.9),
+      text: m.card.lemma,
+      color: ability ? BrandPalette.gold : Colors.white,
+      small: !ability,
     );
-    _lootCandy = max(_lootCandy, _kills ~/ 3);
-    _lootShards = max(_lootShards, _kills ~/ 10);
+    if (m.dead) _kill(m);
   }
 
-  /// 标记怪被打死：单词与中文一起飘出，并朗读一遍。
-  void _collectWord(WordGuardMonster m) {
+  void _kill(_Mob m) {
+    _mobs.remove(m);
+    _kills++;
+    _audio.play(WgSfx.kill);
+    if (_kills % 4 == 0) unawaited(_audio.haptic());
+    _pulses.add(
+      _Pulse(
+        x: m.x,
+        y: m.progress,
+        color: BrandPalette.candy,
+        radius: m.boss ? 0.3 : 0.1,
+      ),
+    );
+    if (m.marked) _collectWord(m);
+    _lootCandy = max(_lootCandy, _kills ~/ 4);
+    _lootShards = max(_lootShards, _kills ~/ 12);
+    if (m.boss) _shake = max(_shake, 1);
+  }
+
+  /// 标记怪被打死：英文与中文一起飘出，并朗读一遍。
+  void _collectWord(_Mob m) {
     final WordGuardCard card = m.card;
     final String word = card.lemma.trim();
     if (word.isEmpty) return;
@@ -467,7 +550,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_spokenWords.add(word.toLowerCase())) {
       _speakQueue.add(WgWordCard(lemma: card.lemma, gloss: card.gloss));
       _speakTimer?.cancel();
-      _speakTimer = Timer(const Duration(milliseconds: 380), _flushSpeak);
+      _speakTimer = Timer(const Duration(milliseconds: 360), _flushSpeak);
     }
   }
 
@@ -495,16 +578,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     required String text,
     required Color color,
     bool big = false,
+    bool small = false,
   }) {
-    _floats.add(_FloatText(x: x, y: y, text: text, color: color, big: big));
-    if (_floats.length > 14) _floats.removeAt(0);
+    _floats.add(
+      _FloatText(x: x, y: y, text: text, color: color, big: big, small: small),
+    );
+    if (_floats.length > 18) _floats.removeAt(0);
   }
 
-  // ------------------------------------------------------------ 答题
+  // ------------------------------------------------------------ 答题与选技能
 
-  /// 底部“答题”按钮的手动小考：出一道词卡题，答对充能 + 全场强击。
-  Future<void> _askManualQuiz() async {
+  Future<void> _openQuiz({bool auto = false}) async {
     if (_quizBusy || !mounted || _finishing) return;
+    if (!auto && _manualCd > 0) return;
     _quizBusy = true;
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
     _deckIndex++;
@@ -526,44 +612,86 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         ),
       ],
       onPlay: (String lemma) async {},
-      title: '词卡小考',
+      title: auto ? '路上遇到考官' : '主动抽考',
     );
     if (!mounted) {
       _quizBusy = false;
       return;
     }
+    _asked += outcome.asked;
+    _correct += outcome.correct;
     final bool ok = outcome.asked > 0 && outcome.correct >= outcome.asked;
-    setState(() {
-      if (ok) {
-        _energy = min(100, _energy + 22);
-        _barrier = (_barrier + 3).clamp(0, _barrierMax);
-        _flash = 0.7;
-        final int dmg = max(6, (_profile.atk * 1.6).round());
-        for (final WordGuardMonster m in List<WordGuardMonster>.from(_enemies)) {
-          m.damage(dmg, ability: true);
-          if (m.dead) _onKill(m);
+    if (!auto) _manualCd = _quizManualCd;
+
+    if (ok) {
+      _audio.play(WgSfx.correct);
+      unawaited(_audio.haptic(heavy: true));
+      setState(() {
+        _flash = 0.8;
+        _barrier = (_barrier + 2).clamp(0, _barrierMax);
+        final int dmg = max(8, (_profile.atk * 1.4).round());
+        for (final _Mob m in List<_Mob>.from(_mobs)) {
+          _hit(m, dmg, ability: true);
         }
-        _addFloat(
-          x: 0.5,
-          y: 0.55,
-          text: '答对！全场强击',
-          color: WgPalette.gold,
-          big: true,
-        );
-      } else {
-        _wrong.add(card);
-        _energy = min(100, _energy + 6);
-        if (!_shieldOn) _barrier = (_barrier - 6).clamp(0, _barrierMax);
-        _addFloat(
-          x: 0.5,
-          y: 0.55,
-          text: '答错　屏障 -6',
-          color: WgPalette.danger,
-          big: true,
-        );
+      });
+      // 答对 → 三选一技能卡。
+      final List<WgSkillChoice> choices =
+          rollSkillChoices(owned: _skills, rng: _rng, maxSlots: _skillSlots);
+      if (!mounted) {
+        _quizBusy = false;
+        return;
       }
-    });
+      final WgSkillChoice? picked = await _showSkillPicker(choices);
+      if (picked != null && mounted) {
+        setState(() => _applyChoice(picked));
+      }
+    } else {
+      _audio.play(WgSfx.wrong);
+      setState(() {
+        _wrong.add(card);
+        _barrier = (_barrier - 8).clamp(0, _barrierMax);
+        _shake = 0.7;
+      });
+      _addFloat(
+        x: 0.5,
+        y: 0.5,
+        text: '答错　屏障 -8',
+        color: WgPalette.danger,
+        big: true,
+      );
+    }
     _quizBusy = false;
+  }
+
+  void _applyChoice(WgSkillChoice choice) {
+    for (final WgSkillSlot s in _skills) {
+      if (s.id == choice.id) {
+        s.level = min(3, max(s.level + 1, choice.level));
+        // 升级后立刻回一半冷却，避免升级卡只变成数字。
+        s.readyAt = min(s.readyAt, _clock + s.def.cooldown * 0.5);
+        return;
+      }
+    }
+    if (_skills.length < _skillSlots) {
+      final WgSkillSlot slot = WgSkillSlot(id: choice.id, level: choice.level);
+      slot.readyAt = _clock + 1.2;
+      _skills.add(slot);
+    }
+  }
+
+  Future<WgSkillChoice?> _showSkillPicker(List<WgSkillChoice> choices) async {
+    return showModalBottomSheet<WgSkillChoice>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (BuildContext ctx) {
+        return _SkillPickerSheet(
+          choices: choices,
+          profile: _profile,
+          owned: _skills,
+        );
+      },
+    );
   }
 
   /// 一段首领题 = 两道选择 + 一道口语跟读；两段平均分决定大招伤害。
@@ -606,7 +734,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _quizBusy = false;
       return;
     }
-
     final BossSpeakState? speak = await BossSpeakSheet.show(
       context,
       turn: BossSpeakTurn(
@@ -639,54 +766,134 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _asked += asked;
     _correct += earned.round();
 
-    final WordGuardMonster? boss = _boss;
+    final _Mob? boss = _boss;
     if (boss != null) {
       final double ratio = asked == 0 ? 0 : (earned / asked).clamp(0.0, 1.0);
       final double damage = 0.5 * (0.55 + 0.45 * ratio);
       setState(() {
         _flash = 1;
-        boss.damage((boss.maxHp * damage).round(), ability: true);
-        if (boss.dead) _onKill(boss);
+        _shake = 1;
+        _audio.play(WgSfx.skill);
+        _hit(boss, max(1, (boss.maxHp * damage).round()), ability: true);
       });
     }
     _quizBusy = false;
   }
 
-  // ------------------------------------------------------------ 技能
+  // ------------------------------------------------------------ 技能释放
 
-  void _castBurst() {
-    if (_energy < 100 || _finishing) return;
+  void _cast(WgSkillSlot slot) {
+    if (!slot.ready(_clock) || _finishing) return;
+    final WgSkillPower p = skillPower(slot.id, slot.level, _profile);
+    slot.readyAt = _clock + slot.def.cooldown;
+    _audio.play(WgSfx.skill);
+    unawaited(_audio.haptic(heavy: true));
     setState(() {
-      _energy = 0;
-      _flash = 1;
-      final int dmg = max(10, (_profile.atk * 2.2).round());
-      for (final WordGuardMonster m in List<WordGuardMonster>.from(_enemies)) {
-        m.damage(m.isBoss ? dmg * 4 : dmg * 2, ability: true);
-        if (m.dead) _onKill(m);
+      _flash = max(_flash, 0.55);
+      _shake = max(_shake, 0.6);
+      switch (slot.id) {
+        case WgSkillId.frostNova:
+          for (final _Mob m in List<_Mob>.from(_mobs)) {
+            m.slowUntil = _clock + p.duration;
+            _hit(m, p.damage, ability: true);
+          }
+          _pulses.add(
+            _Pulse(
+              x: 0.5,
+              y: 0.5,
+              color: const Color(0xFF6FC3F7),
+              radius: 0.6,
+            ),
+          );
+        case WgSkillId.chainBolt:
+          final List<_Mob> alive = List<_Mob>.from(_mobs)
+            ..sort((_Mob a, _Mob b) => b.progress.compareTo(a.progress));
+          int jumped = 0;
+          double fx = 0.5;
+          double fy = 0.8;
+          for (final _Mob m in alive) {
+            if (jumped >= p.targets) break;
+            _beams.add(
+              _Beam(
+                x1: fx,
+                y1: fy,
+                x2: m.x,
+                y2: m.progress,
+                color: const Color(0xFFFFD166),
+              ),
+            );
+            fx = m.x;
+            fy = m.progress;
+            _hit(m, p.damage, ability: true);
+            jumped++;
+          }
+        case WgSkillId.meteor:
+          // 找怪物最多的一格落下，不砸空地。
+          double bestX = 0.5;
+          int best = -1;
+          for (int i = 0; i < 6; i++) {
+            final double cx = 0.12 + i * 0.15;
+            int cnt = 0;
+            for (final _Mob m in _mobs) {
+              if ((m.x - cx).abs() < 0.13) cnt++;
+            }
+            if (cnt > best) {
+              best = cnt;
+              bestX = cx;
+            }
+          }
+          double bestY = 0.4;
+          if (_mobs.isNotEmpty) {
+            bestY = _mobs.map((_Mob m) => m.progress).reduce(max);
+          }
+          for (final _Mob m in List<_Mob>.from(_mobs)) {
+            if ((m.x - bestX).abs() < 0.22) _hit(m, p.damage, ability: true);
+          }
+          _pulses.add(
+            _Pulse(
+              x: bestX,
+              y: bestY,
+              color: const Color(0xFFFF8A5B),
+              radius: 0.34,
+            ),
+          );
+        case WgSkillId.healPulse:
+          _barrier = (_barrier + p.heal).clamp(0, _barrierMax);
+          _pulses.add(
+            _Pulse(
+              x: 0.5,
+              y: 0.8,
+              color: const Color(0xFF7ED99A),
+              radius: 0.25,
+            ),
+          );
+        case WgSkillId.guardShield:
+          _shieldUntil = _clock + p.duration;
+        case WgSkillId.rapidFire:
+          _rapidUntil = _clock + p.duration;
+        case WgSkillId.wordBurst:
+          for (final _Mob m in List<_Mob>.from(_mobs)) {
+            _hit(m, p.damage, ability: true);
+          }
+          _pulses.add(
+            _Pulse(
+              x: 0.5,
+              y: 0.5,
+              color: BrandPalette.candy,
+              radius: 0.75,
+            ),
+          );
+        case WgSkillId.thornRing:
+          _thornUntil = _clock + p.duration;
+          _pulses.add(
+            _Pulse(
+              x: 0.5,
+              y: 0.78,
+              color: const Color(0xFFE86FA6),
+              radius: 0.3,
+            ),
+          );
       }
-      _addFloat(
-        x: 0.5,
-        y: 0.5,
-        text: '词爆！',
-        color: WgPalette.gold,
-        big: true,
-      );
-    });
-  }
-
-  void _castShield() {
-    if (_energy < 60 || _finishing) return;
-    setState(() {
-      _energy -= 60;
-      _shieldOn = true;
-      _shieldClock = 4;
-      _addFloat(
-        x: 0.5,
-        y: 0.62,
-        text: '护盾 4 秒',
-        color: WgPalette.leaf,
-        big: true,
-      );
     });
   }
 
@@ -694,6 +901,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_finishing) return;
     _finishing = true;
     _ticker?.stop();
+    await _audio.stopMusic();
     final int stars = !cleared
         ? 0
         : _barrier >= _barrierMax * 0.8
@@ -739,26 +947,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   // ------------------------------------------------------------ 画面
 
-  void _moveSquad(Offset local) {
-    setState(() {
-      _squadX = (local.dx / _arena.width).clamp(0.1, 0.9);
-      _squadY = (local.dy / _arena.height).clamp(0.52, 0.88);
-    });
-  }
-
-  Size _arena = const Size(360, 600);
-
   @override
   Widget build(BuildContext context) {
     final WordGuardCollectiblesState state =
         ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardMonster? boss = _boss;
+    final _Mob? boss = _boss;
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: InkRedIntro(
         child: WgBackdrop(
           asset: WgLaneArt.ofZone(widget.stage.zoneId),
-          scrim: 0.24,
+          scrim: 0.26,
           child: SafeArea(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
@@ -783,87 +982,78 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                             child: LayoutBuilder(
                               builder:
                                   (BuildContext context, BoxConstraints c) {
-                                _arena = c.biggest;
-                                return GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  onPanStart: (DragStartDetails d) =>
-                                      _moveSquad(d.localPosition),
-                                  onPanUpdate: (DragUpdateDetails d) =>
-                                      _moveSquad(d.localPosition),
-                                  child: Stack(
-                                    clipBehavior: Clip.none,
-                                    children: <Widget>[
-                                      for (final WordGuardMonster m in _enemies)
-                                        _enemyView(m, c.biggest),
-                                      for (final _RushBullet b in _bullets)
-                                        _bulletView(b, c.biggest),
-                                      _squadView(c.biggest),
-                                      if (_shieldOn)
-                                        Positioned(
-                                          left: _squadX * c.maxWidth - 62,
-                                          top: _squadY * c.maxHeight - 62,
-                                          child: IgnorePointer(
-                                            child: Container(
-                                              width: 124,
-                                              height: 124,
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: WgPalette.leaf
-                                                    .withValues(alpha: 0.16),
-                                                border: Border.all(
-                                                  color: WgPalette.leaf
-                                                      .withValues(alpha: 0.7),
-                                                  width: 2,
-                                                ),
-                                              ),
+                                return Stack(
+                                  clipBehavior: Clip.none,
+                                  children: <Widget>[
+                                    Transform.translate(
+                                      offset: _shake > 0
+                                          ? Offset(
+                                              sin(_clock * 92) * 7 * _shake,
+                                              cos(_clock * 71) * 5 * _shake,
+                                            )
+                                          : Offset.zero,
+                                      child: Stack(
+                                        clipBehavior: Clip.none,
+                                        children: <Widget>[
+                                          for (final _Mob m in _mobs)
+                                            _mobView(m, c.biggest),
+                                          for (final _Bullet b in _bullets)
+                                            _bulletView(b, c.biggest),
+                                          for (final _Pulse p in _pulses)
+                                            _pulseView(p, c.biggest),
+                                          for (final _Beam b in _beams)
+                                            _beamView(b, c.biggest),
+                                          _petView(c.biggest),
+                                          for (final _FloatText f in _floats)
+                                            _floatView(f, c.biggest),
+                                        ],
+                                      ),
+                                    ),
+                                    if (_flash > 0)
+                                      Positioned.fill(
+                                        child: IgnorePointer(
+                                          child: Container(
+                                            color: BrandPalette.gold.withValues(
+                                              alpha: 0.08 * _flash,
                                             ),
                                           ),
-                                        ),
-                                      for (final _FloatText f in _floats)
-                                        _floatView(f, c.biggest),
-                                      if (_flash > 0)
-                                        Positioned.fill(
-                                          child: IgnorePointer(
-                                            child: Container(
-                                              color: WgPalette.gold.withValues(
-                                                alpha: 0.10 * _flash,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      if (_banner.isNotEmpty)
-                                        Positioned(
-                                          left: 10,
-                                          right: 10,
-                                          top: 6,
-                                          child: IgnorePointer(
-                                            child: _KillBanner(
-                                              key: ValueKey<int>(_bannerSeq),
-                                              text: _banner,
-                                            ),
-                                          ),
-                                        ),
-                                      Positioned(
-                                        left: 6,
-                                        bottom: 10,
-                                        child: _MiniBagChip(
-                                          count: state.wordCards.length,
-                                          onTap: () =>
-                                              showWordGuardBagSheet(context),
                                         ),
                                       ),
-                                    ],
-                                  ),
+                                    if (_banner.isNotEmpty)
+                                      Positioned(
+                                        left: 10,
+                                        right: 10,
+                                        top: 4,
+                                        child: IgnorePointer(
+                                          child: _KillBanner(
+                                            key: ValueKey<int>(_bannerSeq),
+                                            text: _banner,
+                                          ),
+                                        ),
+                                      ),
+                                    Positioned(
+                                      left: 8,
+                                      bottom: 8,
+                                      child: _MiniBagChip(
+                                        count: state.wordCards.length,
+                                        onTap: () =>
+                                            showWordGuardBagSheet(context),
+                                      ),
+                                    ),
+                                  ],
                                 );
                               },
                             ),
                           ),
                           _BottomBar(
+                            skills: _skills,
+                            slots: _skillSlots,
+                            clock: _clock,
                             barrier: _barrier / _barrierMax,
-                            energy: _energy,
-                            onQuiz: _askManualQuiz,
-                            onBurst: _castBurst,
-                            onShield: _castShield,
+                            manualCd: _manualCd,
+                            manualMax: _quizManualCd,
+                            onCast: _cast,
+                            onQuiz: () => _openQuiz(auto: false),
                           ),
                         ],
                       ),
@@ -873,18 +1063,18 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  Widget _enemyView(WordGuardMonster m, Size size) {
-    final double x = (_ex[m.id] ?? 0.5) * size.width;
-    final double y = m.progress.clamp(-0.05, 1.0) * size.height;
-    final double side = m.isBoss ? 104 : 58;
-    // 小怪用带透明通道的蘑菇，其余头像素材是黑底方图，统一裁成圆章。
-    final String asset = m.isBoss
+  Widget _mobView(_Mob m, Size size) {
+    final double x = m.x * size.width;
+    final double y = m.progress * size.height;
+    final double side = m.boss ? 108 : 46;
+    final String asset = m.boss
         ? WordGuardAssets.bossTreeForgetPortrait
-        : m.flying
+        : m.kind == _MobKind.flyer
             ? WordGuardAssets.enemyBatTypoIcon
             : 'assets/word_guard/mob_mushroom_puff.webp';
-    final bool circle = m.isBoss || m.flying;
+    final bool circle = m.boss && m.kind != _MobKind.flyer;
     final bool low = m.hp / m.maxHp < 0.4;
+    final double pop = 1 + m.hitFlash * 0.14;
     return Positioned(
       left: x - side / 2,
       top: y - side / 2,
@@ -893,25 +1083,30 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
               decoration: BoxDecoration(
-                color: const Color(0xF2FFF8E1),
-                borderRadius: BorderRadius.circular(6),
+                color: m.marked
+                    ? const Color(0xF2FFF3C4)
+                    : const Color(0xE6FFFFFF),
+                borderRadius: BorderRadius.circular(5),
+                border: m.marked
+                    ? Border.all(color: BrandPalette.gold, width: 1.2)
+                    : null,
               ),
               child: Text(
                 m.card.lemma,
                 style: const TextStyle(
-                  fontSize: 10,
+                  fontSize: 9,
                   fontWeight: FontWeight.w900,
                   color: WgPalette.ink,
                 ),
               ),
             ),
-            if (!m.isBoss) ...<Widget>[
-              const SizedBox(height: 2),
+            if (!m.boss) ...<Widget>[
+              const SizedBox(height: 1),
               SizedBox(
-                width: side * 0.8,
-                height: 4,
+                width: side * 0.86,
+                height: 3,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(2),
                   child: LinearProgressIndicator(
@@ -924,14 +1119,29 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 ),
               ),
             ],
-            SizedBox(
-              width: side,
-              height: side,
-              child: circle
-                  ? ClipOval(
-                      child: Image.asset(asset, fit: BoxFit.cover),
-                    )
-                  : Image.asset(asset, fit: BoxFit.contain),
+            Transform.scale(
+              scale: pop,
+              child: SizedBox(
+                width: side,
+                height: side,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: <Widget>[
+                    circle
+                        ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
+                        : Image.asset(asset, fit: BoxFit.contain),
+                    if (m.hitFlash > 0)
+                      Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white.withValues(
+                            alpha: 0.45 * m.hitFlash,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -939,20 +1149,48 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  Widget _bulletView(_RushBullet b, Size size) {
+  Widget _bulletView(_Bullet b, Size size) {
     return Positioned(
-      left: b.x * size.width - 5,
-      top: b.y * size.height - 10,
+      left: b.x * size.width - 4,
+      top: b.y * size.height - 9,
       child: IgnorePointer(
         child: Container(
-          width: 10,
-          height: 18,
+          width: 8,
+          height: 16,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(4),
             gradient: const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: <Color>[Color(0xFFFFE9A8), BrandPalette.gold],
+              colors: <Color>[Color(0xFFFFF3C8), BrandPalette.gold],
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: BrandPalette.gold.withValues(alpha: 0.6),
+                blurRadius: 6,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _pulseView(_Pulse p, Size size) {
+    final double t = 1 - p.life.clamp(0.0, 1.0);
+    final double r = p.radius * size.width * (0.5 + t * 1.2);
+    return Positioned(
+      left: p.x * size.width - r,
+      top: p.y * size.height - r,
+      child: IgnorePointer(
+        child: Container(
+          width: r * 2,
+          height: r * 2,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: p.color.withValues(alpha: p.life.clamp(0.0, 1.0)),
+              width: 3,
             ),
           ),
         ),
@@ -960,61 +1198,99 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  Widget _squadView(Size size) {
-    final List<WordGuardPetDef> squad = <WordGuardPetDef>[
-      _profile.pet,
-      ..._profile.supportPets.take(2),
-    ];
+  Widget _beamView(_Beam b, Size size) {
+    final double x1 = b.x1 * size.width;
+    final double y1 = b.y1 * size.height;
+    final double x2 = b.x2 * size.width;
+    final double y2 = b.y2 * size.height;
+    final double dx = x2 - x1;
+    final double dy = y2 - y1;
+    final double len = sqrt(dx * dx + dy * dy);
+    final double angle = atan2(dy, dx);
     return Positioned(
-      left: _squadX * size.width - 58,
-      top: _squadY * size.height - 46,
+      left: x1,
+      top: y1 - 2,
+      child: IgnorePointer(
+        child: Transform.rotate(
+          angle: angle,
+          alignment: Alignment.centerLeft,
+          child: Container(
+            width: len,
+            height: 4,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(2),
+              color: b.color.withValues(alpha: b.life.clamp(0.0, 1.0)),
+              boxShadow: <BoxShadow>[
+                BoxShadow(color: b.color.withValues(alpha: 0.6), blurRadius: 8),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _petView(Size size) {
+    final bool shielded = _shieldUntil > _clock;
+    final bool thorn = _thornUntil > _clock;
+    final bool rapid = _rapidUntil > _clock;
+    return Positioned(
+      left: 0.5 * size.width - 52,
+      top: 0.82 * size.height - 52,
       child: IgnorePointer(
         child: SizedBox(
-          width: 116,
-          height: 100,
+          width: 104,
+          height: 104,
           child: Stack(
-            alignment: Alignment.bottomCenter,
+            alignment: Alignment.center,
             children: <Widget>[
-              Container(
-                width: 92,
-                height: 26,
-                margin: const EdgeInsets.only(bottom: 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(999),
-                  gradient: RadialGradient(
-                    colors: <Color>[
-                      BrandPalette.brandRed.withValues(alpha: 0.35),
-                      Colors.transparent,
-                    ],
+              if (shielded)
+                Container(
+                  width: 104,
+                  height: 104,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: WgPalette.leaf.withValues(alpha: 0.14),
+                    border: Border.all(
+                      color: WgPalette.leaf.withValues(alpha: 0.75),
+                      width: 2,
+                    ),
                   ),
                 ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  for (int i = 0; i < squad.length; i++)
-                    Container(
-                      width: i == 0 ? 68 : 42,
-                      height: i == 0 ? 68 : 42,
-                      margin: EdgeInsets.only(left: i == 0 ? 0 : 4),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: i == 0
-                              ? BrandPalette.gold
-                              : Colors.white.withValues(alpha: 0.7),
-                          width: i == 0 ? 2 : 1.4,
-                        ),
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          WordGuardAssets.petIcon(squad[i].id),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+              if (thorn)
+                Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: const Color(0xFFE86FA6).withValues(alpha: 0.8),
+                      width: 3,
                     ),
-                ],
+                  ),
+                ),
+              Container(
+                width: 78,
+                height: 78,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: rapid ? BrandPalette.candy : BrandPalette.gold,
+                    width: 2.5,
+                  ),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: BrandPalette.brandRed.withValues(alpha: 0.45),
+                      blurRadius: 18,
+                    ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    WordGuardAssets.petIcon(_profile.pet.id),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1025,9 +1301,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   Widget _floatView(_FloatText f, Size size) {
     final double t = f.life.clamp(0.0, 1.0);
+    final double fs = f.big ? 15 : (f.small ? 10 : 12);
     return Positioned(
       left: f.x * size.width - 40,
-      top: (f.y - (1 - t) * 0.06) * size.height,
+      top: (f.y - (1 - t) * 0.05) * size.height,
       child: IgnorePointer(
         child: Opacity(
           opacity: t,
@@ -1037,7 +1314,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               f.text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: f.big ? 13 : 11,
+                fontSize: fs,
                 fontWeight: FontWeight.w900,
                 color: f.color,
                 shadows: const <Shadow>[
@@ -1054,12 +1331,51 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
 // ------------------------------------------------------------------ 数据
 
-class _RushBullet {
-  _RushBullet({required this.x, required this.y, required this.power});
+enum _MobKind { slime, flyer, shield, split, heal, summon, boss }
+
+class _Mob {
+  _Mob({
+    required this.id,
+    required this.card,
+    required this.hp,
+    required this.maxHp,
+    required this.speed,
+    required this.x,
+    this.kind = _MobKind.slime,
+    this.progress = 0,
+    this.boss = false,
+    this.marked = false,
+  });
+
+  final String id;
+  final WordGuardCard card;
+  final _MobKind kind;
+  final double x;
+  final double speed;
+  final bool boss;
+  final bool marked;
+  final int maxHp;
+  int hp;
+  double progress;
+  double age = 0;
+  double hitFlash = 0;
+  double slowUntil = 0;
+
+  bool get dead => hp <= 0;
+}
+
+class _Bullet {
+  _Bullet({
+    required this.x,
+    required this.y,
+    required this.power,
+    required this.targetX,
+  });
 
   final double x;
   double y;
   final int power;
+  final double targetX;
 }
 
 class _FloatText {
@@ -1069,6 +1385,7 @@ class _FloatText {
     required this.text,
     required this.color,
     this.big = false,
+    this.small = false,
   });
 
   final double x;
@@ -1076,10 +1393,229 @@ class _FloatText {
   final String text;
   final Color color;
   final bool big;
+  final bool small;
+  double life = 1;
+}
+
+class _Pulse {
+  _Pulse({
+    required this.x,
+    required this.y,
+    required this.color,
+    required this.radius,
+  });
+
+  final double x;
+  final double y;
+  final Color color;
+  final double radius;
+  double life = 1;
+}
+
+class _Beam {
+  _Beam({
+    required this.x1,
+    required this.y1,
+    required this.x2,
+    required this.y2,
+    required this.color,
+  });
+
+  final double x1;
+  final double y1;
+  final double x2;
+  final double y2;
+  final Color color;
   double life = 1;
 }
 
 // ------------------------------------------------------------------ 组件
+
+class _SkillPickerSheet extends StatelessWidget {
+  const _SkillPickerSheet({
+    required this.choices,
+    required this.profile,
+    required this.owned,
+  });
+
+  final List<WgSkillChoice> choices;
+  final WordGuardCombatProfile profile;
+  final List<WgSkillSlot> owned;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.all(10),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+        decoration: BoxDecoration(
+          color: const Color(0xF7FFFCF3),
+          borderRadius: BorderRadius.circular(BrandPalette.radiusSheet),
+          boxShadow: const <BoxShadow>[
+            BoxShadow(color: Color(0x66000000), blurRadius: 24),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const Icon(
+                  Icons.auto_awesome_rounded,
+                  size: 18,
+                  color: BrandPalette.brandRed,
+                ),
+                const SizedBox(width: 6),
+                const Text(
+                  '答对了，选一张技能',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    color: WgPalette.ink,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '${owned.length}/4 已解锁',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF7A8578),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            for (final WgSkillChoice c in choices)
+              _SkillCard(
+                choice: c,
+                power: skillPower(c.id, c.level, profile),
+                onTap: () => Navigator.of(context).pop(c),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SkillCard extends StatelessWidget {
+  const _SkillCard({
+    required this.choice,
+    required this.power,
+    required this.onTap,
+  });
+
+  final WgSkillChoice choice;
+  final WgSkillPower power;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final WgSkillDef d = skillDef(choice.id);
+    final List<String> bits = <String>[
+      if (power.damage > 0) '伤害 ${power.damage}',
+      if (power.heal > 0) '回血 ${power.heal}',
+      if (power.duration > 0) '持续 ${power.duration.toStringAsFixed(1)}s',
+      '冷却 ${d.cooldown.toStringAsFixed(0)}s',
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(BrandPalette.radiusCard),
+            border: Border.all(
+              color: choice.isUpgrade
+                  ? BrandPalette.gold.withValues(alpha: 0.9)
+                  : d.color.withValues(alpha: 0.5),
+              width: 1.6,
+            ),
+          ),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: d.color.withValues(alpha: 0.18),
+                ),
+                child: Icon(d.icon, size: 22, color: d.color),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Text(
+                          choice.title,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w900,
+                            color: WgPalette.ink,
+                          ),
+                        ),
+                        if (choice.isUpgrade) ...<Widget>[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                              vertical: 1,
+                            ),
+                            decoration: BoxDecoration(
+                              color: BrandPalette.gold.withValues(alpha: 0.22),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: const Text(
+                              '强化',
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF8A6B12),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      choice.subtitle,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF5C6B5B),
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      bits.join(' · '),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF8B958A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: Color(0xFF9AA396),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _TopBar extends StatelessWidget {
   const _TopBar({
@@ -1169,12 +1705,12 @@ class _TopBar extends StatelessWidget {
 class _BossBar extends StatelessWidget {
   const _BossBar({required this.boss});
 
-  final WordGuardMonster boss;
+  final _Mob boss;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 2, 12, 6),
+      padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
       child: Column(
         children: <Widget>[
           Row(
@@ -1215,30 +1751,43 @@ class _BossBar extends StatelessWidget {
 
 class _BottomBar extends StatelessWidget {
   const _BottomBar({
+    required this.skills,
+    required this.slots,
+    required this.clock,
     required this.barrier,
-    required this.energy,
+    required this.manualCd,
+    required this.manualMax,
+    required this.onCast,
     required this.onQuiz,
-    required this.onBurst,
-    required this.onShield,
   });
 
+  final List<WgSkillSlot> skills;
+  final int slots;
+  final double clock;
   final double barrier;
-  final int energy;
+  final double manualCd;
+  final double manualMax;
+  final void Function(WgSkillSlot slot) onCast;
   final VoidCallback onQuiz;
-  final VoidCallback onBurst;
-  final VoidCallback onShield;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[Color(0x00000000), Color(0x99000000)],
+        ),
+      ),
       child: Column(
         children: <Widget>[
           Row(
             children: <Widget>[
               const Icon(
                 Icons.shield_rounded,
-                size: 14,
+                size: 13,
                 color: Colors.white70,
               ),
               const SizedBox(width: 6),
@@ -1248,51 +1797,31 @@ class _BottomBar extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: barrier.clamp(0.0, 1.0),
                     minHeight: 8,
-                    backgroundColor: Colors.black45,
+                    backgroundColor: Colors.black54,
                     valueColor: AlwaysStoppedAnimation<Color>(
                       barrier < 0.35 ? BrandPalette.danger : BrandPalette.leaf,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(
-                '能量 $energy',
-                style: const TextStyle(
-                  color: BrandPalette.gold,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
             ],
           ),
           const SizedBox(height: 8),
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
-              _SkillButton(
-                label: '答题',
-                icon: Icons.quiz_rounded,
-                color: BrandPalette.brandRed,
-                enabled: true,
-                onTap: onQuiz,
-              ),
-              const SizedBox(width: 10),
-              _SkillButton(
-                label: '词爆',
-                icon: Icons.flare_rounded,
-                color: BrandPalette.candy,
-                enabled: energy >= 100,
-                onTap: onBurst,
-              ),
-              const SizedBox(width: 10),
-              _SkillButton(
-                label: '护盾',
-                icon: Icons.verified_user_rounded,
-                color: BrandPalette.leaf,
-                enabled: energy >= 60,
-                onTap: onShield,
-              ),
+              for (int i = 0; i < slots; i++)
+                if (i < skills.length)
+                  _SkillButton(
+                    slot: skills[i],
+                    clock: clock,
+                    onTap: () => onCast(skills[i]),
+                  )
+                else
+                  const _EmptySkillSlot(),
+              const SizedBox(width: 2),
+              _QuizButton(cd: manualCd, max: manualMax, onTap: onQuiz),
             ],
           ),
         ],
@@ -1303,54 +1832,199 @@ class _BottomBar extends StatelessWidget {
 
 class _SkillButton extends StatelessWidget {
   const _SkillButton({
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.enabled,
+    required this.slot,
+    required this.clock,
     required this.onTap,
   });
 
-  final String label;
-  final IconData icon;
-  final Color color;
-  final bool enabled;
+  final WgSkillSlot slot;
+  final double clock;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: enabled ? onTap : null,
-        child: Container(
-          height: 58,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(BrandPalette.radiusCard),
-            color: enabled ? color : Colors.white12,
-            boxShadow: enabled
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: color.withValues(alpha: 0.4),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+    final WgSkillDef d = slot.def;
+    final bool ready = slot.ready(clock);
+    final double p = slot.progress(clock);
+    return GestureDetector(
+      onTap: ready ? onTap : null,
+      child: SizedBox(
+        width: 56,
+        height: 66,
+        child: Column(
+          children: <Widget>[
+            Stack(
+              alignment: Alignment.center,
+              children: <Widget>[
+                SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: CircularProgressIndicator(
+                    value: ready ? 1 : p,
+                    strokeWidth: 3.4,
+                    backgroundColor: Colors.white24,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      ready ? d.color : Colors.white38,
                     ),
-                  ]
-                : null,
+                  ),
+                ),
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: ready ? d.color : const Color(0xFF3A3F44),
+                  ),
+                  child: Icon(
+                    d.icon,
+                    size: 19,
+                    color: ready ? Colors.white : Colors.white54,
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 0.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: BrandPalette.gold,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      'L${slot.level}',
+                      style: const TextStyle(
+                        fontSize: 8,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF3A2A00),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              d.name,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                color: ready ? Colors.white : Colors.white54,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptySkillSlot extends StatelessWidget {
+  const _EmptySkillSlot();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 56,
+      height: 66,
+      child: Column(
+        children: <Widget>[
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white24, width: 1.4),
+              color: Colors.black26,
+            ),
+            child: const Icon(
+              Icons.add_rounded,
+              size: 20,
+              color: Colors.white30,
+            ),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, color: Colors.white, size: 20),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+          const SizedBox(height: 2),
+          const Text(
+            '答题解锁',
+            style: TextStyle(fontSize: 9, color: Colors.white38),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuizButton extends StatelessWidget {
+  const _QuizButton({
+    required this.cd,
+    required this.max,
+    required this.onTap,
+  });
+
+  final double cd;
+  final double max;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool ready = cd <= 0;
+    return GestureDetector(
+      onTap: ready ? onTap : null,
+      child: SizedBox(
+        width: 64,
+        height: 66,
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            SizedBox(
+              width: 60,
+              height: 60,
+              child: CircularProgressIndicator(
+                value: ready ? 1 : (1 - cd / max).clamp(0.0, 1.0),
+                strokeWidth: 4,
+                backgroundColor: Colors.white24,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  ready ? BrandPalette.brandRed : Colors.white30,
                 ),
               ),
-            ],
-          ),
+            ),
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: ready ? BrandPalette.brandRed : const Color(0xFF3A3F44),
+                boxShadow: ready
+                    ? <BoxShadow>[
+                        BoxShadow(
+                          color: BrandPalette.brandRed.withValues(alpha: 0.5),
+                          blurRadius: 14,
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(
+                    Icons.quiz_rounded,
+                    size: 17,
+                    color: ready ? Colors.white : Colors.white54,
+                  ),
+                  Text(
+                    ready ? '答题' : cd.ceil().toString(),
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w900,
+                      color: ready ? Colors.white : Colors.white54,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1449,7 +2123,8 @@ class _KillBannerState extends State<_KillBanner>
       builder: (BuildContext context, Widget? child) {
         final double t = _c.value;
         return Opacity(
-          opacity: t < 0.15 ? t / 0.15 : (1 - (t - 0.15) / 0.85).clamp(0.0, 1.0),
+          opacity:
+              t < 0.15 ? t / 0.15 : (1 - (t - 0.15) / 0.85).clamp(0.0, 1.0),
           child: Transform.translate(offset: Offset(0, -6 * t), child: child),
         );
       },
