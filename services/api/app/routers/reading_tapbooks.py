@@ -72,7 +72,17 @@ def _book_dir(book_id: str) -> Path:
 
 
 def _public_book_url(book_id: str, rel: str) -> str:
-    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{rel.lstrip('/')}")
+    """Prefer ECS ``/media/`` when the asset exists on disk.
+
+    Tapbook pages/audio are written under ``media_cache_dir``. While OSS is
+    disabled or signed URLs break, nginx local media keeps 点读 readable.
+    """
+    clean = rel.lstrip("/")
+    local = _tapbooks_root() / book_id / clean
+    base = (settings.media_public_base or "").rstrip("/")
+    if local.is_file() and base:
+        return f"{base}/media/reading/{_ROOT_NAME}/{book_id}/{clean}"
+    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{clean}")
 
 
 def _load_book_json(book_id: str) -> dict[str, Any]:
