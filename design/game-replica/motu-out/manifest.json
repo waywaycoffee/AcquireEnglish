@@ -1,0 +1,407 @@
+[
+ {
+  "file": "ui/bar-reward.webp",
+  "name": "bar-reward",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 72,
+  "frames": null
+ },
+ {
+  "file": "ui/bg-hall.webp",
+  "name": "bg-hall",
+  "folder": "ui",
+  "w": 928,
+  "h": 1664,
+  "kb": 87,
+  "frames": null
+ },
+ {
+  "file": "ui/bg-map.webp",
+  "name": "bg-map",
+  "folder": "ui",
+  "w": 928,
+  "h": 1664,
+  "kb": 130,
+  "frames": null
+ },
+ {
+  "file": "ui/bg-pachinko.webp",
+  "name": "bg-pachinko",
+  "folder": "ui",
+  "w": 928,
+  "h": 1664,
+  "kb": 57,
+  "frames": null
+ },
+ {
+  "file": "ui/bg-pet-room.webp",
+  "name": "bg-pet-room",
+  "folder": "ui",
+  "w": 928,
+  "h": 1664,
+  "kb": 86,
+  "frames": null
+ },
+ {
+  "file": "ui/btn-primary.webp",
+  "name": "btn-primary",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 64,
+  "frames": null
+ },
+ {
+  "file": "ui/btn-secondary.webp",
+  "name": "btn-secondary",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 58,
+  "frames": null
+ },
+ {
+  "file": "ui/hud-top.webp",
+  "name": "hud-top",
+  "folder": "ui",
+  "w": 1200,
+  "h": 900,
+  "kb": 58,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-box.webp",
+  "name": "icon-box",
+  "folder": "ui",
+  "w": 1200,
+  "h": 669,
+  "kb": 26,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-candy.webp",
+  "name": "icon-candy",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 62,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-egg-element.webp",
+  "name": "icon-egg-element",
+  "folder": "ui",
+  "w": 1200,
+  "h": 669,
+  "kb": 48,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-marble.webp",
+  "name": "icon-marble",
+  "folder": "ui",
+  "w": 1200,
+  "h": 669,
+  "kb": 43,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-shard.webp",
+  "name": "icon-shard",
+  "folder": "ui",
+  "w": 1200,
+  "h": 669,
+  "kb": 45,
+  "frames": null
+ },
+ {
+  "file": "ui/icon-shield.webp",
+  "name": "icon-shield",
+  "folder": "ui",
+  "w": 1200,
+  "h": 669,
+  "kb": 46,
+  "frames": null
+ },
+ {
+  "file": "ui/pachinko-machine.webp",
+  "name": "pachinko-machine",
+  "folder": "ui",
+  "w": 928,
+  "h": 1664,
+  "kb": 93,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-base.webp",
+  "name": "panel-base",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 99,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-daily.webp",
+  "name": "panel-daily",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 78,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-dialog.webp",
+  "name": "panel-dialog",
+  "folder": "ui",
+  "w": 1200,
+  "h": 1200,
+  "kb": 66,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-petcard.webp",
+  "name": "panel-petcard",
+  "folder": "ui",
+  "w": 1104,
+  "h": 1472,
+  "kb": 84,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-shop.webp",
+  "name": "panel-shop",
+  "folder": "ui",
+  "w": 1200,
+  "h": 900,
+  "kb": 73,
+  "frames": null
+ },
+ {
+  "file": "ui/panel-stagecard.webp",
+  "name": "panel-stagecard",
+  "folder": "ui",
+  "w": 1200,
+  "h": 900,
+  "kb": 58,
+  "frames": null
+ },
+ {
+  "file": "anim/anim-candy-burst.webp",
+  "name": "anim-candy-burst",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 72,
+  "frames": 5,
+  "frames_dir": "anim/anim-candy-burst/",
+  "frame_size": [
+   270,
+   771
+  ],
+  "frames_kb": 77
+ },
+ {
+  "file": "anim/anim-candy-fly.webp",
+  "name": "anim-candy-fly",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 73,
+  "frames": 4,
+  "frames_dir": "anim/anim-candy-fly/",
+  "frame_size": [
+   336,
+   767
+  ],
+  "frames_kb": 78
+ },
+ {
+  "file": "anim/anim-egg-appear.webp",
+  "name": "anim-egg-appear",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 55,
+  "frames": 5,
+  "frames_dir": "anim/anim-egg-appear/",
+  "frame_size": [
+   270,
+   771
+  ],
+  "frames_kb": 57
+ },
+ {
+  "file": "anim/anim-egg-hatch.webp",
+  "name": "anim-egg-hatch",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 67,
+  "frames": 4,
+  "frames_dir": "anim/anim-egg-hatch/",
+  "frame_size": [
+   452,
+   376
+  ],
+  "frames_kb": 56
+ },
+ {
+  "file": "anim/anim-evolve.webp",
+  "name": "anim-evolve",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 74,
+  "frames": 8,
+  "frames_dir": "anim/anim-evolve/",
+  "frame_size": [
+   270,
+   380
+  ],
+  "frames_kb": 69
+ },
+ {
+  "file": "anim/anim-marble-drop.webp",
+  "name": "anim-marble-drop",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 71,
+  "frames": 5,
+  "frames_dir": "anim/anim-marble-drop/",
+  "frame_size": [
+   456,
+   250
+  ],
+  "frames_kb": 45
+ },
+ {
+  "file": "anim/anim-marble-hit.webp",
+  "name": "anim-marble-hit",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 80,
+  "frames": 4,
+  "frames_dir": "anim/anim-marble-hit/",
+  "frame_size": [
+   336,
+   767
+  ],
+  "frames_kb": 90
+ },
+ {
+  "file": "anim/anim-pet-enter.webp",
+  "name": "anim-pet-enter",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 67,
+  "frames": 5,
+  "frames_dir": "anim/anim-pet-enter/",
+  "frame_size": [
+   452,
+   376
+  ],
+  "frames_kb": 64
+ },
+ {
+  "file": "anim/anim-result-stars.webp",
+  "name": "anim-result-stars",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 64,
+  "frames": 5,
+  "frames_dir": "anim/anim-result-stars/",
+  "frame_size": [
+   270,
+   251
+  ],
+  "frames_kb": 25
+ },
+ {
+  "file": "anim/anim-shield-on.webp",
+  "name": "anim-shield-on",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 79,
+  "frames": 4,
+  "frames_dir": "anim/anim-shield-on/",
+  "frame_size": [
+   336,
+   767
+  ],
+  "frames_kb": 86
+ },
+ {
+  "file": "anim/anim-star-up.webp",
+  "name": "anim-star-up",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 65,
+  "frames": 6,
+  "frames_dir": "anim/anim-star-up/",
+  "frame_size": [
+   456,
+   250
+  ],
+  "frames_kb": 54
+ },
+ {
+  "file": "anim/anim-ult-charge.webp",
+  "name": "anim-ult-charge",
+  "folder": "anim",
+  "w": 1400,
+  "h": 781,
+  "kb": 87,
+  "frames": 5,
+  "frames_dir": "anim/anim-ult-charge/",
+  "frame_size": [
+   270,
+   250
+  ],
+  "frames_kb": 37
+ },
+ {
+  "file": "screen/ui-battle.webp",
+  "name": "ui-battle",
+  "folder": "screen",
+  "w": 928,
+  "h": 1664,
+  "kb": 93,
+  "frames": null
+ },
+ {
+  "file": "screen/ui-boss.webp",
+  "name": "ui-boss",
+  "folder": "screen",
+  "w": 928,
+  "h": 1664,
+  "kb": 91,
+  "frames": null
+ },
+ {
+  "file": "screen/ui-loadout.webp",
+  "name": "ui-loadout",
+  "folder": "screen",
+  "w": 928,
+  "h": 1664,
+  "kb": 79,
+  "frames": null
+ },
+ {
+  "file": "screen/ui-result.webp",
+  "name": "ui-result",
+  "folder": "screen",
+  "w": 928,
+  "h": 1664,
+  "kb": 77,
+  "frames": null
+ }
+]

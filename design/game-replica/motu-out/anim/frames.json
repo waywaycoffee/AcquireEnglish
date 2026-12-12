@@ -1,0 +1,98 @@
+{
+ "anim-candy-fly": {
+  "frames": 4,
+  "size": [
+   336,
+   767
+  ],
+  "bytes": 79394
+ },
+ "anim-candy-burst": {
+  "frames": 5,
+  "size": [
+   270,
+   771
+  ],
+  "bytes": 78562
+ },
+ "anim-egg-appear": {
+  "frames": 5,
+  "size": [
+   270,
+   771
+  ],
+  "bytes": 58710
+ },
+ "anim-egg-hatch": {
+  "frames": 4,
+  "size": [
+   452,
+   376
+  ],
+  "bytes": 57008
+ },
+ "anim-evolve": {
+  "frames": 8,
+  "size": [
+   270,
+   380
+  ],
+  "bytes": 70622
+ },
+ "anim-marble-drop": {
+  "frames": 5,
+  "size": [
+   456,
+   250
+  ],
+  "bytes": 46564
+ },
+ "anim-marble-hit": {
+  "frames": 4,
+  "size": [
+   336,
+   767
+  ],
+  "bytes": 91662
+ },
+ "anim-pet-enter": {
+  "frames": 5,
+  "size": [
+   452,
+   376
+  ],
+  "bytes": 66030
+ },
+ "anim-result-stars": {
+  "frames": 5,
+  "size": [
+   270,
+   251
+  ],
+  "bytes": 25530
+ },
+ "anim-shield-on": {
+  "frames": 4,
+  "size": [
+   336,
+   767
+  ],
+  "bytes": 87848
+ },
+ "anim-star-up": {
+  "frames": 6,
+  "size": [
+   456,
+   250
+  ],
+  "bytes": 54906
+ },
+ "anim-ult-charge": {
+  "frames": 5,
+  "size": [
+   270,
+   250
+  ],
+  "bytes": 37892
+ }
+}

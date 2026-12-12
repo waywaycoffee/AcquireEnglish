@@ -51,6 +51,47 @@ class WordGuardAssets {
   static const String iconWordCandy =
       'assets/word_guard/icon_word_candy_512.webp';
 
+  // ---- 魔触 UI 套件（面板 / 按钮 / 图标 / 背景）----
+  static const String uiPanelBase = 'assets/word_guard/ui_panel_base.webp';
+  static const String uiPanelDialog = 'assets/word_guard/ui_panel_dialog.webp';
+  static const String uiPanelDaily = 'assets/word_guard/ui_panel_daily.webp';
+  static const String uiPanelStageCard =
+      'assets/word_guard/ui_panel_stagecard.webp';
+  static const String uiPanelShop = 'assets/word_guard/ui_panel_shop.webp';
+  static const String uiPanelPetCard = 'assets/word_guard/ui_panel_petcard.webp';
+  static const String uiBtnPrimary = 'assets/word_guard/ui_btn_primary.webp';
+  static const String uiBtnSecondary = 'assets/word_guard/ui_btn_secondary.webp';
+  static const String uiBarReward = 'assets/word_guard/ui_bar_reward.webp';
+  static const String uiHudTop = 'assets/word_guard/ui_hud_top.webp';
+
+  static const String uiIconCandy = 'assets/word_guard/ui_icon_candy.webp';
+  static const String uiIconMarble = 'assets/word_guard/ui_icon_marble.webp';
+  static const String uiIconBox = 'assets/word_guard/ui_icon_box.webp';
+  static const String uiIconShard = 'assets/word_guard/ui_icon_shard.webp';
+  static const String uiIconShield = 'assets/word_guard/ui_icon_shield.webp';
+  static const String uiIconEggElement =
+      'assets/word_guard/ui_icon_egg_element.webp';
+
+  static const String bgHall = 'assets/word_guard/bg_hall.webp';
+  static const String bgPachinko = 'assets/word_guard/bg_pachinko.webp';
+  static const String bgPetRoom = 'assets/word_guard/bg_pet_room.webp';
+  static const String bgMap = 'assets/word_guard/bg_map.webp';
+  static const String pachinkoMachine =
+      'assets/word_guard/pachinko_machine.webp';
+
+  // ---- 整屏界面参考图（只取配色与布局，文字由代码画）----
+  static const String screenBattle = 'assets/word_guard/screen_ui_battle.webp';
+  static const String screenLoadout =
+      'assets/word_guard/screen_ui_loadout.webp';
+  static const String screenBoss = 'assets/word_guard/screen_ui_boss.webp';
+  static const String screenResult = 'assets/word_guard/screen_ui_result.webp';
+
+  // ---- 奖励/成长动画 atlas（60 帧分两页打包）----
+  static const String fxAtlasA = 'assets/word_guard/atlas_fx_a.webp';
+  static const String fxAtlasB = 'assets/word_guard/atlas_fx_b.webp';
+  static const String fxAtlasManifest = 'assets/word_guard/atlas_fx.json';
+
+
   static const List<String> all = <String>[
     petFrogGuardIcon,
     petFrogGuardPortrait,
