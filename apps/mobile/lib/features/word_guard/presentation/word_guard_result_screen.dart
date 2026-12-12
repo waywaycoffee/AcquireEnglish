@@ -16,7 +16,7 @@ import 'fx/settlement_stars.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
-import 'wg_rush_battle_screen.dart';
+import 'wg_loadout_screen.dart';
 import 'wg_stage_map_screen.dart';
 import '../../ai_tutor/presentation/tutor_quiz_sheet.dart';
 
@@ -336,7 +336,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                     MaterialPageRoute<void>(
                       builder: (_) => stage == null
                           ? const WgStageMapScreen()
-                          : WgRushBattleScreen(stage: stage),
+                          : WgLoadoutScreen(stage: stage),
                     ),
                   );
                 },
@@ -352,7 +352,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                     MaterialPageRoute<void>(
                       builder: (_) => stage == null
                           ? const WgStageMapScreen()
-                          : WgRushBattleScreen(stage: stage),
+                          : WgLoadoutScreen(stage: stage),
                     ),
                   );
                 },

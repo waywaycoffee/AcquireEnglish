@@ -49,7 +49,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     with SingleTickerProviderStateMixin {
   static const int _barrierMax = 100;
   static const double _fireInterval = 0.34;
-  static const double _quizInterval = 16;
 
   final Random _rng = Random();
   Ticker? _ticker;
@@ -88,7 +87,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _spawnClock = 0;
   double _waveGap = 0.8;
   double _fireClock = 0;
-  double _quizClock = 0;
 
   int _kills = 0;
   int _lootCandy = 0;
@@ -144,7 +142,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (_loadError == null) {
         _markQueue
           ..clear()
-          ..addAll(deck.take(8));
+          ..addAll(deck);
         _startWave(reset: true);
       }
     });
@@ -229,9 +227,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   void _spawnEnemy() {
     final bool boss = _isBossWave && _spawned == _waveSize - 1;
+    // 配装词越多，挂铭牌的词怪越密：每波前 4 只轮流挂牌，保证 6–20 个词都出场。
     final bool marked = !boss &&
         _markQueue.isNotEmpty &&
-        (_spawned == 0 || _spawned == 2 || _enemies.length < 2);
+        (_spawned < 4 || _enemies.isEmpty);
     final WordGuardCard card = marked
         ? _markQueue.removeAt(0)
         : _deck[(_spawned + _wave) % _deck.length];
@@ -310,12 +309,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (_shieldOn) {
         _shieldClock -= dt;
         if (_shieldClock <= 0) _shieldOn = false;
-      }
-
-      _quizClock += dt;
-      if (_quizClock >= _quizInterval) {
-        _quizClock = 0;
-        unawaited(_askQuestion(manual: false));
       }
 
       _waveGap -= dt;
@@ -852,8 +845,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                           ),
                                         ),
                                       Positioned(
-                                        right: 6,
-                                        bottom: 12,
+                                        left: 6,
+                                        bottom: 10,
                                         child: _MiniBagChip(
                                           count: state.wordCards.length,
                                           onTap: () =>
@@ -884,12 +877,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Widget _enemyView(WordGuardMonster m, Size size) {
     final double x = (_ex[m.id] ?? 0.5) * size.width;
     final double y = m.progress.clamp(-0.05, 1.0) * size.height;
-    final double side = m.isBoss ? 104 : 54;
+    final double side = m.isBoss ? 104 : 58;
+    // 小怪用带透明通道的蘑菇，其余头像素材是黑底方图，统一裁成圆章。
     final String asset = m.isBoss
         ? WordGuardAssets.bossTreeForgetPortrait
         : m.flying
             ? WordGuardAssets.enemyBatTypoIcon
-            : WordGuardAssets.enemySlimeBlurIcon;
+            : 'assets/word_guard/mob_mushroom_puff.webp';
+    final bool circle = m.isBoss || m.flying;
     final bool low = m.hp / m.maxHp < 0.4;
     return Positioned(
       left: x - side / 2,
@@ -933,7 +928,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             SizedBox(
               width: side,
               height: side,
-              child: Image.asset(asset, fit: BoxFit.contain),
+              child: circle
+                  ? ClipOval(
+                      child: Image.asset(asset, fit: BoxFit.cover),
+                    )
+                  : Image.asset(asset, fit: BoxFit.contain),
             ),
           ],
         ),
@@ -996,12 +995,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
                   for (int i = 0; i < squad.length; i++)
-                    SizedBox(
-                      width: i == 0 ? 72 : 44,
-                      height: i == 0 ? 72 : 46,
-                      child: Image.asset(
-                        WordGuardAssets.petIcon(squad[i].id),
-                        fit: BoxFit.contain,
+                    Container(
+                      width: i == 0 ? 68 : 42,
+                      height: i == 0 ? 68 : 42,
+                      margin: EdgeInsets.only(left: i == 0 ? 0 : 4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: i == 0
+                              ? BrandPalette.gold
+                              : Colors.white.withValues(alpha: 0.7),
+                          width: i == 0 ? 2 : 1.4,
+                        ),
+                      ),
+                      child: ClipOval(
+                        child: Image.asset(
+                          WordGuardAssets.petIcon(squad[i].id),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                 ],
