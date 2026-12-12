@@ -5,26 +5,36 @@ import 'word_guard_collectibles.dart';
 class WordGuardAssets {
   WordGuardAssets._();
 
-  static const String petCatFrostIcon =
-      'assets/word_guard/pet_cat_frost_icon_512.webp';
-  static const String petCatFrostPortrait =
-      'assets/word_guard/pet_cat_frost_portrait_1024.webp';
-  static const String petCatFrostFull =
-      'assets/word_guard/pet_cat_frost_full_1024.webp';
+  static const String petHamsterIcon =
+      'assets/word_guard/pet_hamster_icon_512.webp';
+  static const String petHamsterPortrait =
+      'assets/word_guard/pet_hamster_portrait_1024.webp';
+  static const String petHamsterFull =
+      'assets/word_guard/pet_hamster_full_1024.webp';
 
-  static const String petFoxWindIcon =
-      'assets/word_guard/pet_fox_wind_icon_512.webp';
-  static const String petFoxWindPortrait =
-      'assets/word_guard/pet_fox_wind_portrait_1024.webp';
-  static const String petFoxWindFull =
-      'assets/word_guard/pet_fox_wind_full_1024.webp';
+  static const String petCatSnowIcon =
+      'assets/word_guard/pet_cat_snow_icon_512.webp';
+  static const String petCatSnowPortrait =
+      'assets/word_guard/pet_cat_snow_portrait_1024.webp';
+  static const String petCatSnowFull =
+      'assets/word_guard/pet_cat_snow_full_1024.webp';
 
-  static const String petFrogCandyIcon =
-      'assets/word_guard/pet_frog_candy_icon_512.webp';
-  static const String petFrogCandyPortrait =
-      'assets/word_guard/pet_frog_candy_portrait_1024.webp';
-  static const String petFrogCandyFull =
-      'assets/word_guard/pet_frog_candy_full_1024.webp';
+  static const String petGeckoIcon =
+      'assets/word_guard/pet_gecko_icon_512.webp';
+  static const String petGeckoPortrait =
+      'assets/word_guard/pet_gecko_portrait_1024.webp';
+  static const String petGeckoFull =
+      'assets/word_guard/pet_gecko_full_1024.webp';
+
+  static const String petEmberIcon =
+      'assets/word_guard/pet_ember_icon_512.webp';
+  static const String petEmberPortrait =
+      'assets/word_guard/pet_ember_portrait_1024.webp';
+  static const String petEmberFull =
+      'assets/word_guard/pet_ember_full_1024.webp';
+
+
+
 
   static const String enemyBatTypoIcon =
       'assets/word_guard/enemy_bat_typo_icon_512.webp';
@@ -77,9 +87,10 @@ class WordGuardAssets {
 
   /// 宠物属性（克制环：水 → 火 → 草 → 岩 → 雷 → 水）
   static String petElementIcon(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frostCat => iconElementWater,
-        WordGuardPetId.windFox => iconElementThunder,
-        WordGuardPetId.candyFrog => iconElementRock,
+        WordGuardPetId.hamster => iconElementRock,
+        WordGuardPetId.catSnow => iconElementWater,
+        WordGuardPetId.gecko => iconElementGrass,
+        WordGuardPetId.ember => iconElementFire,
       };
 
   /// 区 1–5 的专属首领，区 6 沿用苔石城的苔藓巨像。
@@ -129,9 +140,18 @@ class WordGuardAssets {
 
 
   static const List<String> all = <String>[
-    petCatFrostIcon,
-    petCatFrostPortrait,
-    petCatFrostFull,
+    petHamsterIcon,
+    petHamsterPortrait,
+    petHamsterFull,
+    petCatSnowIcon,
+    petCatSnowPortrait,
+    petCatSnowFull,
+    petGeckoIcon,
+    petGeckoPortrait,
+    petGeckoFull,
+    petEmberIcon,
+    petEmberPortrait,
+    petEmberFull,
     enemyBatTypoIcon,
     enemyBatTypoFull,
     enemySlimeBlurIcon,
@@ -185,20 +205,20 @@ class WordGuardAssets {
   ];
 
   static String petIcon(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frostCat => petCatFrostIcon,
-        WordGuardPetId.windFox => petFoxWindIcon,
-        WordGuardPetId.candyFrog => petFrogCandyIcon,
+        WordGuardPetId.catSnow => petCatSnowIcon,
+        WordGuardPetId.gecko => petGeckoIcon,
+        WordGuardPetId.hamster => petHamsterIcon, WordGuardPetId.ember => petEmberIcon,
       };
 
   static String petPortrait(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frostCat => petCatFrostPortrait,
-        WordGuardPetId.windFox => petFoxWindPortrait,
-        WordGuardPetId.candyFrog => petFrogCandyPortrait,
+        WordGuardPetId.catSnow => petCatSnowPortrait,
+        WordGuardPetId.gecko => petGeckoPortrait,
+        WordGuardPetId.hamster => petHamsterPortrait, WordGuardPetId.ember => petEmberPortrait,
       };
 
   static String petFull(WordGuardPetId id) => switch (id) {
-        WordGuardPetId.frostCat => petCatFrostFull,
-        WordGuardPetId.windFox => petFoxWindFull,
-        WordGuardPetId.candyFrog => petFrogCandyFull,
+        WordGuardPetId.catSnow => petCatSnowFull,
+        WordGuardPetId.gecko => petGeckoFull,
+        WordGuardPetId.hamster => petHamsterFull, WordGuardPetId.ember => petEmberFull,
       };
 }

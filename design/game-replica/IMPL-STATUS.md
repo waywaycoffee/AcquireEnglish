@@ -69,3 +69,11 @@
 - 下架：小蘑菇 `mushScout`、守卫蛙 `frogGuard`、焰焰虫 `flameWorm`（早期豆包直出，带夜景背景与水印），对应的 12 个三尺寸 webp 与提示词条目一并作废。
 - 默认出战与唯一初始宠物为糖糖蛙；老存档里已下架的宠物 id 在 `WordGuardCollectiblesState.fromJson` 里被过滤，出战宠回落糖糖蛙。
 - 语法关卡 `grammar_stage_screen.dart` 的演员表同步换为糖糖蛙 / 冰霜猫 / 风狐。
+
+## 宠物改为魔触 Q 版四只（2026-12-13 凌晨）
+
+- 口径：用户选定魔触那套 Q 版小宠物卡（白猫 / 仓鼠 / 黑猫 / 绿蜥 / 火兽），要求直接用这套，不再用半写实毛绒立绘。
+- 本轮用魔触 `J190丨Q版·塔塔冒险队·UI`（权重 0.9、1:1）逐只生成 4 张单只立绘：雪铃猫 `pet_cat_snow`、栗栗鼠 `pet_hamster`、苔苔蜥 `pet_gecko`、焰尾兽 `pet_ember`；Mediakit `remove-image-background --scene general` 抠透明底，裁 alpha bbox 后按 1024 / 512 两档导出 webp。原图存 `motu-out/pets/`。
+- 阵容：栗栗鼠（初始，岩 34/125/30）、雪铃猫（50 糖，水 38/105/28）、苔苔蜥（90 糖，草 42/100/26）、焰尾兽（150 糖，火 48/110/32）。黑猫（暗雷）尚未出图，后续可补第五只。
+- 下架：半写实三只 `pet-cat-frost` / `pet-fox-wind` / `pet-frog-candy` 的 12 张三尺寸资产与常量已删除，`enum` 只剩四只；老存档 id 一并回落到栗栗鼠。
+- 动画沿用 `anim-evolve`（仓鼠 / 绿蛙进化）、`anim-pet-enter`（仓鼠登场）、`anim-star-up`、`anim-egg-hatch`。

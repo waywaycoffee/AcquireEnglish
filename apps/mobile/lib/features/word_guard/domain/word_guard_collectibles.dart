@@ -1,9 +1,10 @@
 /// Catalog + inventory for Word Guard Forest (local, no third-party IP).
 /// 宠物阵容只保留魔触已成套产出的三只（立绘 + 进化 / 登场 / 升级动画）。
 enum WordGuardPetId {
-  candyFrog,
-  frostCat,
-  windFox,
+  hamster,
+  catSnow,
+  gecko,
+  ember,
 }
 
 enum WordGuardItemId {
@@ -95,10 +96,10 @@ class WordGuardItemDef {
 
 const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
   WordGuardPetDef(
-    id: WordGuardPetId.candyFrog,
-    name: '糖糖蛙',
-    emoji: '🐸',
-    blurb: '初始伙伴；抱着糖果罐，血厚甲高，顶在最前面替你挡。',
+    id: WordGuardPetId.hamster,
+    name: '栗栗鼠',
+    emoji: '🐹',
+    blurb: '初始伙伴；抱着肚子笑眯眯的沙栗色仓鼠，血厚甲高，顶在最前面。',
     candyCost: 0,
     shardCost: 0,
     baseAtk: 34,
@@ -107,10 +108,10 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     starter: true,
   ),
   WordGuardPetDef(
-    id: WordGuardPetId.frostCat,
-    name: '冰霜猫',
+    id: WordGuardPetId.catSnow,
+    name: '雪铃猫',
     emoji: '🐱',
-    blurb: '糖果兑换；披着斗篷的雪原猫，进化后攻击更高。',
+    blurb: '糖果兑换；戴铃铛的奶白小猫，冰属性，出手稳。',
     candyCost: 50,
     shardCost: 15,
     baseAtk: 38,
@@ -118,15 +119,26 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     baseArmor: 28,
   ),
   WordGuardPetDef(
-    id: WordGuardPetId.windFox,
-    name: '风狐',
-    emoji: '🦊',
-    blurb: '林间跑得最快的伙伴，攻击高、身板薄。',
-    candyCost: 120,
-    shardCost: 35,
+    id: WordGuardPetId.gecko,
+    name: '苔苔蜥',
+    emoji: '🦎',
+    blurb: '林间灵活的小蜥蜴，草属性，攻击高、身板薄。',
+    candyCost: 90,
+    shardCost: 25,
     baseAtk: 42,
     baseHp: 100,
     baseArmor: 26,
+  ),
+  WordGuardPetDef(
+    id: WordGuardPetId.ember,
+    name: '焰尾兽',
+    emoji: '🔥',
+    blurb: '头顶燃着小火苗的高阶伙伴，火属性，输出最猛。',
+    candyCost: 150,
+    shardCost: 40,
+    baseAtk: 48,
+    baseHp: 110,
+    baseArmor: 32,
   ),
 ];
 
@@ -148,7 +160,7 @@ WordGuardItemDef itemDef(WordGuardItemId id) =>
 
 /// Fixed starter profile for the post-learning mini-game (no cultivation).
 WordGuardCombatProfile wordGuardMiniCombatProfile() {
-  final WordGuardPetDef lead = petDef(WordGuardPetId.candyFrog);
+  final WordGuardPetDef lead = petDef(WordGuardPetId.hamster);
   return WordGuardCombatProfile(
     pet: lead,
     stage: WordGuardPetStage.hatchling,
@@ -166,8 +178,8 @@ class WordGuardCollectiblesState {
     this.shards = 0,
     this.lifetimeCandy = 0,
     this.lifetimeShards = 0,
-    this.unlockedPets = const <String>{'candyFrog'},
-    this.equippedPetId = 'candyFrog',
+    this.unlockedPets = const <String>{'hamster'},
+    this.equippedPetId = 'hamster',
     this.items = const <String, int>{},
     this.candyEarnedToday = 0,
     this.earnDayKey = '',
@@ -185,7 +197,7 @@ class WordGuardCollectiblesState {
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
     final Object? petsRaw = json['unlockedPets'];
     // 阵容已裁到魔触产的三只；老存档里已下架的宠物 id 直接过滤掉。
-    final Set<String> pets = <String>{'candyFrog'};
+    final Set<String> pets = <String>{'hamster'};
     final Set<String> known = WordGuardPetId.values
         .map((WordGuardPetId e) => e.name)
         .toSet();
@@ -214,7 +226,7 @@ class WordGuardCollectiblesState {
       lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
       unlockedPets: pets,
       equippedPetId: _migratedEquipped(
-        raw: '${json['equippedPetId'] ?? 'candyFrog'}',
+        raw: '${json['equippedPetId'] ?? 'hamster'}',
       ),
       items: readIntMap(json['items']),
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
@@ -244,12 +256,12 @@ class WordGuardCollectiblesState {
     );
   }
 
-  /// 老存档里已下架的宠物（小蘑菇 / 守卫蛙 / 焰焰虫）统一回落到糖糖蛙。
+  /// 老存档里已下架的宠物统一回落到初始的栗栗鼠。
   static String _migratedEquipped({required String raw}) {
     final Set<String> known = WordGuardPetId.values
         .map((WordGuardPetId e) => e.name)
         .toSet();
-    return known.contains(raw) ? raw : 'candyFrog';
+    return known.contains(raw) ? raw : 'hamster';
   }
 
   final int candy;
@@ -301,7 +313,7 @@ class WordGuardCollectiblesState {
     for (final WordGuardPetId id in WordGuardPetId.values) {
       if (id.name == equippedPetId) return id;
     }
-    return WordGuardPetId.candyFrog;
+    return WordGuardPetId.hamster;
   }
 
   int itemCount(WordGuardItemId id) => items[id.name] ?? 0;
