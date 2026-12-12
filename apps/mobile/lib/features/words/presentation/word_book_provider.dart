@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/account_storage.dart';
@@ -1721,22 +1723,64 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
 
   Map<String, String> _lastPersistedPayload = <String, String>{};
 
+  /// 持久化是这条链上最贵的一步：每条词都要 `jsonEncode` 一次算指纹，
+  /// 再把整本词书编码一次写 Hive。离线词典回填时它会被短时间内连调很多次，
+  /// 以前每次都排队执行，UI 线程被反复占住（鸿蒙实测每秒 8–10 次）。
+  /// 现在同一时刻只跑一次，期间的调用合并成一次补跑；没有真实变化就整个跳过。
+  bool _persisting = false;
+  bool _persistDirty = false;
+  static int _persistProbe = 0;
+
   Future<void> _persist() async {
-    await _waitUntilWordBookHydrated();
-    if (!Hive.isBoxOpen('prefs')) return;
+    if (_persisting) {
+      _persistDirty = true;
+      return;
+    }
+    _persisting = true;
+    try {
+      await _waitUntilWordBookHydrated();
+      if (!Hive.isBoxOpen('prefs')) return;
+      do {
+        _persistDirty = false;
+        await _persistOnce();
+      } while (_persistDirty);
+    } finally {
+      _persisting = false;
+    }
+  }
+
+  Future<void> _persistOnce() async {
+    if (FrameJankMeter.enabled && _persistProbe < 12) {
+      _persistProbe++;
+      final String trace = StackTrace.current
+          .toString()
+          .split('\n')
+          .skip(2)
+          .take(4)
+          .map((String line) =>
+              line.length > 70 ? line.substring(0, 70) : line.trim())
+          .join(' | ');
+      FrameJankMeter.note('wb.persist $trace');
+    }
     final int now = DateTime.now().millisecondsSinceEpoch;
     final Map<String, String> prevPayload = _lastPersistedPayload;
-    final List<WordEntry> next = <WordEntry>[
-      for (final WordEntry item in state)
-        if (prevPayload[item.word] != _entryPayload(item))
-          item.copyWith(updatedAtMs: now)
-        else
-          item,
-    ];
+    bool changed = false;
+    final List<WordEntry> next = <WordEntry>[];
+    final Map<String, String> nextPayload = <String, String>{};
+    for (final WordEntry item in state) {
+      final String payload = _entryPayload(item);
+      nextPayload[item.word] = payload;
+      if (prevPayload[item.word] == payload) {
+        next.add(item);
+      } else {
+        next.add(item.copyWith(updatedAtMs: now));
+        changed = true;
+      }
+    }
+    changed = changed || prevPayload.length != nextPayload.length;
+    _lastPersistedPayload = nextPayload;
+    if (!changed) return;
     state = List<WordEntry>.unmodifiable(next);
-    _lastPersistedPayload = <String, String>{
-      for (final WordEntry item in state) item.word: _entryPayload(item),
-    };
     await Hive.box<String>('prefs').put(
       studyStorageKey(_wordBookStorageKey, _studyAccount),
       jsonEncode(state.map((WordEntry item) => item.toJson()).toList()),

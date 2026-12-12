@@ -12,6 +12,7 @@ import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'package:window_manager/window_manager.dart';
 
 import 'constants/strings.dart';
+import 'features/shared/presentation/perf/provider_update_probe.dart';
 import 'features/digital_human/domain/phoneme_hint_for_word.dart';
 import 'features/digital_human/domain/phoneme_lexicon.dart';
 import 'features/import_course/domain/video_cover_extractor.dart';
@@ -87,6 +88,7 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
 
   runApp(
     ProviderScope(
+      observers: perfProviderObservers(),
       child: EasyLocalization(
         supportedLocales: const <Locale>[
           Locale('zh'),

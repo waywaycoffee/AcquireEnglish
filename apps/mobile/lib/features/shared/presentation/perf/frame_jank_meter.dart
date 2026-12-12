@@ -57,14 +57,22 @@ class FrameJankMeter {
     }
   }
 
+  /// 串行化落盘：之前每条都直接 unawaited 写，多个来源同时写会互相撕行
+  /// （实测出现过 `phase open.mpvOpen` 与帧行碎片混在一起的半行），
+  /// 关键阶段行因此可能丢失。这里改成排队写，保证每行完整。
+  static Future<void> _writeChain = Future<void>.value();
+
   static void _emit(String message) {
     dev.log(message, name: 'perf');
     final File? sink = _sink;
     if (sink == null) return;
     final String stamp = DateTime.now().toIso8601String().substring(11, 23);
-    unawaited(sink
-        .writeAsString('$stamp $message\n', mode: FileMode.append, flush: false)
-        .catchError((Object _) => sink));
+    final String line = '$stamp $message\n';
+    _writeChain = _writeChain.then((_) {
+      return sink
+          .writeAsString(line, mode: FileMode.append, flush: false)
+          .catchError((Object _) => sink);
+    });
   }
 
   // ---- 单次交互（tx）窗口 ----

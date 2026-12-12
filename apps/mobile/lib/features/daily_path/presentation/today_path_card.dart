@@ -3,34 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
-import '../../authentication/presentation/auth_session.dart';
-import '../../daily_review/data/memory_item_store.dart';
-import '../../daily_review/domain/daily_review.dart';
-import '../../daily_review/presentation/daily_review_provider.dart';
-import '../../exam/data/exam_error_book_store.dart';
-import '../../exam/presentation/exam_profile_provider.dart';
-import '../../home/presentation/widgets/home_membership_section.dart';
-import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../onboarding/presentation/feature_tour_keys.dart';
-import '../../player/domain/episode_clip_due.dart';
-import '../../player/presentation/learning_resume_provider.dart';
-import '../../reading/data/reading_gloss.dart';
 import '../../reading/domain/reading_doc.dart';
-import '../../reading/presentation/reading_library_provider.dart';
 import '../../review_hub/presentation/review_hub_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../../sync/data/user_assets_service.dart';
-import '../../sync/presentation/user_assets_provider.dart';
-import '../../words/domain/word_review_settings.dart';
-import '../../words/presentation/learner_level_provider.dart';
-import '../../words/presentation/word_review_settings_provider.dart';
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import '../domain/scene_mastery.dart';
 import '../domain/today_review_summary.dart';
-import '../domain/today_task.dart';
-import 'course_plan_provider.dart';
-import 'today_path_provider.dart';
+import 'today_path_summary_provider.dart';
 
 /// Home · 学习 ·「今日复习」merged card (due · 错题 · 场景掌握 · 近期看过).
 class TodayPathCard extends ConsumerWidget {
@@ -38,98 +20,29 @@ class TodayPathCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final TodayPathState path = ref.watch(todayPathProvider);
-    final DailyReviewState review = ref.watch(dailyReviewProvider);
-    final List<ReviewSource> sources = ref.watch(reviewSourcesProvider);
-    final int newQuota = ref.watch(
-      wordReviewSettingsProvider.select(
-        (WordReviewSettings s) => s.dailyNewLimit,
-      ),
-    );
-    final DateTime now = DateTime.now();
-    final ReviewPlan plan = reviewPlanForLearnerLevel(
-      state: review.withLimit(newQuota.clamp(0, 100)),
-      sources: sources,
-      now: now,
-      threshold: ref.watch(adaptiveReadingFreqThresholdProvider),
-      lexicon: ref.watch(readingFrequencyLexiconProvider).asData?.value,
-    );
-    final TodayReviewDueCounts dueCounts = countDueByKind(
-      due: plan.due,
-      sources: sources,
-    );
-    final int clipDue = countDueClips(
-      memoryItems: ref.watch(memoryItemStoreProvider),
-      records: review.records,
-      now: now,
-    );
-    final int effectiveClips =
-        clipDue > 0 ? clipDue : dueCounts.clips;
+    // 这张卡在首页占不满一屏，但 build 一次要 50–200ms（鸿蒙/安卓都量到过）。
+    // 先把内部各段算力拆开，看清是哪一段在烧 CPU。
+    final Stopwatch _w = Stopwatch()..start();
+    void _lap(String name) {
+      FrameJankMeter.spanAccum('path.$name', _w.elapsedMicroseconds);
+      _w.reset();
+    }
 
-    final String? familyId = ref.watch(examProfileProvider).familyId;
-    final int examErrors = () {
-      final List<ExamErrorItem> all = ref.watch(examErrorBookProvider);
-      if (familyId == null || familyId.isEmpty) {
-        return all.length;
-      }
-      return all
-          .where(
-            (ExamErrorItem e) =>
-                e.familyId == familyId || e.familyId.isEmpty,
-          )
-          .length;
-    }();
-
-    final SceneMasterySnapshot mastery = computeSceneMastery(
-      plans: ref.watch(coursePlanProvider).plans,
-      memoryItems: ref.watch(memoryItemStoreProvider),
-      records: review.records,
-      now: now,
-    );
-
-    final int overdueCount = path.tasks
-        .where((TodayTask t) => t.overdue && !t.doneToday)
-        .length;
-
-    final ContinueLearningTarget? video = ref.watch(
-      continueLearningTargetProvider,
-    );
-    final List<LibraryCourseData> recentCourses = () {
-      final List<LibraryCourseData> studied = ref
-          .watch(recentLearningCoursesProvider)
-          .where(
-            (LibraryCourseData course) =>
-                course.lastStudiedAtMs != null || course.progressPercent > 0,
-          )
-          .toList(growable: true);
-      if (video != null &&
-          !studied.any((LibraryCourseData c) => c.id == video.course.id)) {
-        studied.insert(0, video.course);
-      }
-      return studied.take(8).toList(growable: false);
-    }();
-    final ReadingDoc? continueDoc =
-        ref.watch(readingLibraryProvider).continueDoc;
-
-    final bool loggedIn = ref.watch(authSessionProvider).isLoggedIn;
-    final Map<String, dynamic>? trial =
-        ref.watch(homeTrialProvider).asData?.value;
-    final UserAssetsSnapshot? assets =
-        ref.watch(userAssetsProvider).asData?.value;
-    final bool inTrial = trial?['in_trial'] == true;
-    final bool isMember =
-        (assets?.activeMembership ?? '').trim().isNotEmpty;
-    // FSRS memory path is monthly; after known trial expiry, CTA soft-gates.
-    // Fail open when trial status has not loaded yet.
-    final bool fsrsGated =
-        loggedIn && trial != null && !inTrial && !isMember;
-
-    final bool hasSessionDue =
-        dueCounts.hasSessionDue || effectiveClips > 0;
-    final bool hasAnySignal = hasSessionDue ||
-        examErrors > 0 ||
-        !mastery.isEmpty ||
-        overdueCount > 0;
+    final TodayPathSummary summary = ref.watch(todayPathSummaryProvider);
+    _lap('summary');
+    // 下面这些只是给旧代码留的别名，真正的计算已经搬到
+    // todayPathSummaryProvider（上游不变就不重算）。
+    final TodayReviewDueCounts dueCounts = summary.dueCounts;
+    final int effectiveClips = summary.effectiveClips;
+    final int examErrors = summary.examErrors;
+    final SceneMasterySnapshot mastery = summary.mastery;
+    final int overdueCount = summary.overdueCount;
+    final List<LibraryCourseData> recentCourses = summary.recentCourses;
+    final ReadingDoc? continueDoc = summary.continueDoc;
+    final bool loggedIn = summary.loggedIn;
+    final bool fsrsGated = summary.fsrsGated;
+    final bool hasSessionDue = summary.hasSessionDue;
+    final bool hasAnySignal = summary.hasAnySignal;
 
     final Color ink = AppDesignTokens.textPrimary;
     final Color muted = AppDesignTokens.textSecondary;
@@ -138,7 +51,7 @@ class TodayPathCard extends ConsumerWidget {
     final Color accent = AppDesignTokens.navAccent;
     final Color track = AppDesignTokens.softGray;
 
-    return Container(
+    final Widget built = Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       decoration: BoxDecoration(
         color: card,
@@ -348,6 +261,8 @@ class TodayPathCard extends ConsumerWidget {
         ],
       ),
     );
+    _lap('tree');
+    return built;
   }
 
   static String _ctaLabel({
