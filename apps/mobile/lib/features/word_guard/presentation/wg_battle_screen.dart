@@ -19,6 +19,7 @@ import '../domain/word_guard_td.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
 import 'fx/pet_alive.dart';
+import 'fx/pet_stage_frame.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
@@ -806,14 +807,18 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
                 PetAlive(
                   breath: 1.04,
                   float: 1.4,
-                  child: Image.asset(
-                    WordGuardAssets.petPortrait(pet.id),
-                    width: profile.pet.id == pet.id ? 76 : 58,
-                    height: profile.pet.id == pet.id ? 76 : 58,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Text(
-                      pet.emoji,
-                      style: const TextStyle(fontSize: 34),
+                  child: PetStageFrame(
+                    tier: ref.read(wordGuardCollectiblesProvider).tierOf(pet.id),
+                    showHalo: profile.pet.id == pet.id,
+                    child: Image.asset(
+                      WordGuardAssets.petPortrait(pet.id),
+                      width: profile.pet.id == pet.id ? 76 : 58,
+                      height: profile.pet.id == pet.id ? 76 : 58,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Text(
+                        pet.emoji,
+                        style: const TextStyle(fontSize: 34),
+                      ),
                     ),
                   ),
                 ),

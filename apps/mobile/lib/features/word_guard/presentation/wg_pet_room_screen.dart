@@ -7,6 +7,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
 import 'fx/pet_alive.dart';
+import 'fx/pet_stage_frame.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -182,11 +183,15 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
               child: PetAlive(
                 breath: 1.05,
                 float: 1.2,
-                child: Image.asset(
-                  WordGuardAssets.petPortrait(pet.id),
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => Center(
-                    child: Text(pet.emoji, style: const TextStyle(fontSize: 40)),
+                child: PetStageFrame(
+                  tier: tier,
+                  child: Image.asset(
+                    WordGuardAssets.petPortrait(pet.id),
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => Center(
+                      child:
+                          Text(pet.emoji, style: const TextStyle(fontSize: 40)),
+                    ),
                   ),
                 ),
               ),

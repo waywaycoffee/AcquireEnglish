@@ -5,6 +5,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'fx/pet_alive.dart';
+import 'fx/pet_stage_frame.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 学习同伴使用的那一刻的语气。
@@ -99,16 +100,20 @@ class PetCompanionHint extends ConsumerWidget {
           PetAlive(
             breath: 1.05,
             float: 1.2,
-            child: ClipRRect(
+            child: PetStageFrame(
+              tier: state.tierOf(pet.id),
+              showHalo: false,
+              child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Image.asset(
                 WordGuardAssets.petIcon(pet.id),
                 width: size,
                 height: size,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Text(
-                  pet.emoji,
-                  style: TextStyle(fontSize: size * 0.6),
+                  errorBuilder: (_, __, ___) => Text(
+                    pet.emoji,
+                    style: TextStyle(fontSize: size * 0.6),
+                  ),
                 ),
               ),
             ),
