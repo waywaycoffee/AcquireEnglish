@@ -5,6 +5,7 @@ enum WordGuardPetId {
   catSnow,
   gecko,
   ember,
+  catNight,
 }
 
 enum WordGuardItemId {
@@ -139,6 +140,17 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     baseAtk: 48,
     baseHp: 110,
     baseArmor: 32,
+  ),
+  WordGuardPetDef(
+    id: WordGuardPetId.catNight,
+    name: '夜铃猫',
+    emoji: '🐈‍⬛',
+    blurb: '偷偷跟来的黑猫，暗雷属性，出手快、爆发高。',
+    candyCost: 220,
+    shardCost: 60,
+    baseAtk: 52,
+    baseHp: 98,
+    baseArmor: 24,
   ),
 ];
 
