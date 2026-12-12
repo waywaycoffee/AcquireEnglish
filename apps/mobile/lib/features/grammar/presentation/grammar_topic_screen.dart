@@ -11,6 +11,7 @@ import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
 import '../domain/grammar_knowledge.dart';
 import 'grammar_courseware_screen.dart';
+import 'grammar_stage_screen.dart';
 import 'grammar_theme.dart';
 
 /// `/grammar/topic/:id` — knowledge node + chapter sections on demand.
@@ -89,6 +90,30 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
           brief: item.brief,
           sections: sections.isEmpty ? <GrammarGraphNode>[section] : sections,
           initialSectionIndex: start < 0 ? 0 : start,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openStage(GrammarKnowledgeItem item) async {
+    if (_detail == null) {
+      await _loadSections(item.chapterNumber);
+    }
+    if (!mounted) return;
+    final List<GrammarGraphNode> sections =
+        _detail?.children ?? const <GrammarGraphNode>[];
+    if (sections.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('本章小节还没拉到，稍后再试')),
+      );
+      return;
+    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarStageScreen(
+          chapterTitle: item.name,
+          chapterNumber: item.chapterNumber,
+          sections: sections,
         ),
       ),
     );
@@ -235,6 +260,18 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                         label: Text(
                           _loadingSections ? '正在准备课件…' : '课件模式（大字逐页讲）',
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        style: GrammarTheme.primaryButton,
+                        onPressed: _loadingSections
+                            ? null
+                            : () => _openStage(item),
+                        icon: const Icon(Icons.theater_comedy_rounded, size: 20),
+                        label: const Text('剧场闯关（一幕一幕打）'),
                       ),
                     ),
                   ],

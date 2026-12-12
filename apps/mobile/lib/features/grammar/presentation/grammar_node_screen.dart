@@ -11,6 +11,7 @@ import '../data/grammar_club_graph_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
 import 'grammar_courseware_screen.dart';
+import 'grammar_stage_screen.dart';
 import 'grammar_drill_screen.dart';
 import 'grammar_example_text.dart';
 
@@ -99,6 +100,21 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
           chapterTitle: node.titleZh,
           chapterNumber: chapter ?? 0,
           brief: node.definitionZh,
+          sections: <GrammarGraphNode>[node],
+        ),
+      ),
+    );
+  }
+
+  void _openStage() {
+    final GrammarGraphNode? node = _node;
+    if (node == null) return;
+    final int? chapter = _chapterFromId(node.id) ?? node.chapter;
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarStageScreen(
+          chapterTitle: node.titleZh,
+          chapterNumber: chapter ?? 0,
           sections: <GrammarGraphNode>[node],
         ),
       ),
@@ -266,8 +282,21 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF8CFF00),
+                          foregroundColor: const Color(0xFF102000),
+                          minimumSize: const Size(0, 48),
+                        ),
+                        onPressed: _openStage,
+                        child: const Text('剧场闯关（一幕一幕打）'),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
                         onPressed: _openDrill,
-                        child: const Text('开始练习（含主动输出）'),
+                        child: const Text('文字练习（含主动输出）'),
                       ),
                     ),
                     const SizedBox(height: 10),
