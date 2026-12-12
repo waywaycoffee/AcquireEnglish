@@ -30,9 +30,15 @@
 
 `WordGuardCollectiblesState` 新增：`marbles`、`boxes`、`marblesBoughtToday`、`stageStars`、`petStars`；全部进入 `toJson/fromJson`，仍是 `word_guard_collectibles_v1`（缺字段走默认值，老档可直接升级）。
 
-## 四、待办（下一轮）
+## 四、已完成的行为差异
 
-- 首领六题里的口语跟读段（当前三段都是选择题，复用 `BossSpeakSheet` 即可）。
-- 塔防波次机制词条：flyer / shield / split / heal / summon 目前只影响血量与波数，尚未做行为差异。
-- 弹珠台钉子布局按屏幕自适应（当前固定 6 行）。
-- 大厅宠物待机动画（atlas `pet-enter`）与宠物图鉴页。
+- 首领每段 = 两道选择 + 一道口语跟读（`BossSpeakSheet`），三段平均分决定大招伤害，保底 55%。
+- 怪物机制：flyer 速度 ×1.35 且齐射伤害减半；shield 半血前减伤 50%（带护盾圈）；
+  split 死亡裂成两只半血小怪；heal 每 2.4s 给附近同伴回 2 点；summon 每 3s 召一只小怪（场上上限 5）。
+- 大厅宠物用 atlas `pet-enter` 待机，点击直接进宠物房。
+- 弹珠台钉子按屏幕尺寸重建，不再固定 6 行坐标。
+
+## 五、美术管线口径
+
+魔触出图是当前唯一成品来源；需要补图时把现有宠物立绘 + 面板图作为参考图再生成，
+并统一「粗描边 / 扁平色块 / 低饱和奶油底 / 圆润比例」四条风格约束，避免两套管线各画各的。

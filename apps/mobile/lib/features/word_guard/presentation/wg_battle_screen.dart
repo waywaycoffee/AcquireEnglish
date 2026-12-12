@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../boss_speak/domain/boss_speak_loop.dart';
+import '../../boss_speak/presentation/boss_speak_sheet.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -203,18 +205,60 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     final bool boss = _isBossWave && _spawned == _waveSize - 1;
     final WordGuardCard card = _deck[(_deckIndex + _spawned) % _deck.length];
     final double hpMul = zoneOf(widget.stage.zoneId).hpMul;
+    final List<String> pool = widget.stage.enemyPool;
+    final String poolWord = pool[_spawned % pool.length];
+    final WordGuardMonsterKind kind = boss
+        ? WordGuardMonsterKind.boss
+        : switch (poolWord) {
+            'flyer' => WordGuardMonsterKind.flyer,
+            'shield' => WordGuardMonsterKind.shield,
+            'split' => WordGuardMonsterKind.split,
+            'heal' => WordGuardMonsterKind.heal,
+            'summon' => WordGuardMonsterKind.summon,
+            _ => WordGuardMonsterKind.slime,
+          };
+    final int baseHp = (4 + _wave + hpMul * 2).round();
     final int hp = boss
         ? (26 * hpMul).round()
-        : (4 + _wave + hpMul * 2).round();
+        : (kind == WordGuardMonsterKind.slime
+            ? baseHp
+            : (baseHp * 1.25).round());
+    final double speed = boss
+        ? 0.018
+        : (0.030 + _wave * 0.004) *
+            switch (kind) {
+              WordGuardMonsterKind.flyer => 1.35,
+              WordGuardMonsterKind.shield => 0.8,
+              WordGuardMonsterKind.heal => 0.85,
+              _ => 1.0,
+            };
     _monsters.add(
       WordGuardMonster(
-        id: boss ? 'boss$_wave' : 'm$_wave$_spawned',
+        id: '${boss ? 'boss' : 'm'}$_wave$_spawned',
         card: card,
+        kind: kind,
         hp: hp,
         maxHp: hp,
-        speed: boss ? 0.018 : 0.030 + _wave * 0.004,
+        speed: speed,
       ),
     );
+  }
+
+  /// 分裂怪死亡：原地裂成两只小史莱姆。
+  void _splitMonster(WordGuardMonster dead) {
+    for (int i = 0; i < 2; i++) {
+      final int hp = max(2, dead.maxHp ~/ 3);
+      _monsters.add(
+        WordGuardMonster(
+          id: '${dead.id}s$i${DateTime.now().microsecondsSinceEpoch}',
+          card: dead.card,
+          progress: dead.progress + (i == 0 ? -0.04 : 0.04),
+          hp: hp,
+          maxHp: hp,
+          speed: dead.speed * 1.1,
+        ),
+      );
+    }
   }
 
   void _onTick(Duration elapsed) {
@@ -248,7 +292,32 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       final List<WordGuardMonster> leaked = <WordGuardMonster>[];
       for (final WordGuardMonster m in _monsters) {
         if (m.dead) continue;
+        m.age += dt;
         m.progress += m.speed * dt;
+        if (m.kind == WordGuardMonsterKind.heal &&
+            m.age > 2.4 &&
+            m.age % 2.4 < dt) {
+          for (final WordGuardMonster other in _monsters) {
+            if (other == m || other.dead || other.hp >= other.maxHp) continue;
+            if ((other.progress - m.progress).abs() > 0.22) continue;
+            other.hp = (other.hp + 2).clamp(0, other.maxHp);
+          }
+        }
+        if (m.kind == WordGuardMonsterKind.summon &&
+            m.age > 3.0 &&
+            m.age % 3.0 < dt &&
+            _monsters.length < 5) {
+          _monsters.add(
+            WordGuardMonster(
+              id: '${m.id}n${DateTime.now().microsecondsSinceEpoch}',
+              card: m.card,
+              progress: (m.progress - 0.06).clamp(0.02, 0.98),
+              hp: max(2, m.maxHp ~/ 2),
+              maxHp: max(2, m.maxHp ~/ 2),
+              speed: m.speed * 1.15,
+            ),
+          );
+        }
         if (m.progress >= 1) leaked.add(m);
       }
       for (final WordGuardMonster m in leaked) {
@@ -269,7 +338,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
           _shots.remove(p);
           final WordGuardMonster? target = _findMonster(p.targetId);
           if (target != null) {
-            target.hp -= p.power;
+            target.damage(p.power);
             if (target.dead) _onKill(target);
           }
         }
@@ -328,6 +397,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   }
 
   void _onKill(WordGuardMonster m) {
+    if (m.kind == WordGuardMonsterKind.split) _splitMonster(m);
     _monsters.remove(m);
     _kills++;
     final int candy = _kills ~/ 3;
@@ -340,12 +410,15 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     }
   }
 
+  /// 一段首领题 = 两道选择 + 一道口语跟读；三段平均分决定大招伤害。
   Future<void> _runBossSegment({required int phase}) async {
     if (_bossQuizBusy || !mounted) return;
     _bossQuizBusy = true;
     final List<BossQuizQuestion> questions = <BossQuizQuestion>[];
-    for (int i = 0; i < 3; i++) {
-      final WordGuardCard card = _deck[(_deckIndex + phase * 3 + i) % _deck.length];
+    final List<WordGuardCard> speakCards = <WordGuardCard>[];
+    for (int i = 0; i < 2; i++) {
+      final WordGuardCard card =
+          _deck[(_deckIndex + phase * 2 + i) % _deck.length];
       final List<String> wrongs = <String>[
         for (final WordGuardCard c in _deck)
           if (c.lemma != card.lemma && c.gloss.trim().isNotEmpty) c.gloss,
@@ -360,21 +433,61 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
         ),
       );
     }
+    speakCards.add(_deck[(_deckIndex + phase * 2 + 2) % _deck.length]);
+
+    double earned = 0;
+    int asked = 0;
     final BossQuizOutcome outcome = await showBossQuizSegment(
       context,
       questions: questions,
       onPlay: (String lemma) async {},
       title: phase == 1 ? '首领考验' : '首领再考',
     );
+    asked += outcome.asked;
+    earned += outcome.correct;
     if (!mounted) {
       _bossQuizBusy = false;
       return;
     }
+
+    final WordGuardCard speakCard = speakCards.first;
+    final BossSpeakState? speak = await BossSpeakSheet.show(
+      context,
+      turn: BossSpeakTurn(
+        turnId:
+            'wg-boss-w$_wave-p$phase-${DateTime.now().millisecondsSinceEpoch}',
+        promptZh:
+            '说出这个单词：${speakCard.gloss.isEmpty ? speakCard.lemma : speakCard.gloss}',
+        modelSentence: speakCard.lemma,
+        targetWord: speakCard.lemma,
+        hintCue: speakCard.lemma.isEmpty
+            ? ''
+            : '${speakCard.lemma[0]}${'·' * (speakCard.lemma.length - 1).clamp(0, 8)}',
+      ),
+    );
+    asked += 1;
+    final BossGrade? grade = speak?.grade;
+    if (grade != null && grade.isClean) {
+      earned += 1;
+    } else if (grade != null && grade.needsReadback) {
+      earned += 0.7;
+    } else if (grade != null && grade.meaningOk) {
+      earned += 0.4;
+    } else {
+      _wrong.add(speakCard);
+    }
+    if (!mounted) {
+      _bossQuizBusy = false;
+      return;
+    }
+
     final WordGuardMonster? boss = _boss;
     if (boss != null) {
-      final double damage = 0.5 * (0.55 + 0.45 * outcome.ratio);
+      final double ratio =
+          asked == 0 ? 0 : (earned / asked).clamp(0.0, 1.0);
+      final double damage = 0.5 * (0.55 + 0.45 * ratio);
       setState(() {
-        boss.hp -= (boss.maxHp * damage).round();
+        boss.damage((boss.maxHp * damage).round(), ability: true);
         _fxSeq++;
         _fxKey = 'ult';
         if (boss.dead) _onKill(boss);
@@ -396,7 +509,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
           ref.read(wordGuardCollectiblesProvider).combatProfile;
       setState(() {
         for (final WordGuardMonster m in _monsters) {
-          m.hp -= max(2, (profile.atk * 0.75).round());
+          m.damage(max(2, (profile.atk * 0.75).round()), ability: true);
         }
         for (final WordGuardMonster m in List<WordGuardMonster>.from(_monsters)) {
           if (m.dead) _onKill(m);
@@ -541,13 +654,26 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   }
 
   Widget _monsterView(WordGuardMonster m, Size size) {
-    final bool boss = m.id.startsWith('boss');
+    final bool boss = m.isBoss;
     final double t = m.progress.clamp(0.0, 1.0);
     final double y = size.height * (0.06 + t * 0.62);
     final double x =
         size.width * 0.5 + sin(t * pi * 1.4) * size.width * 0.18;
     final double side = boss ? 112 : 62;
     final bool low = m.hp / m.maxHp < 0.4;
+    final String asset = boss
+        ? 'assets/word_guard/boss_moss_golem.webp'
+        : m.flying
+            ? WordGuardAssets.enemyBatTypoIcon
+            : 'assets/word_guard/mob_mushroom_puff.webp';
+    final String badge = switch (m.kind) {
+      WordGuardMonsterKind.shield => '🛡',
+      WordGuardMonsterKind.heal => '＋',
+      WordGuardMonsterKind.split => '✂',
+      WordGuardMonsterKind.summon => '✨',
+      WordGuardMonsterKind.flyer => '🪽',
+      _ => '',
+    };
     return Positioned(
       left: x - side / 2,
       top: y - side / 2,
@@ -572,16 +698,57 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
             ),
           ),
           const SizedBox(height: 2),
-          Image.asset(
-            boss
-                ? 'assets/word_guard/boss_moss_golem.webp'
-                : 'assets/word_guard/mob_mushroom_puff.webp',
+          SizedBox(
             width: side,
             height: side,
-            fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => Text(
-              boss ? '👹' : '🍄',
-              style: TextStyle(fontSize: side * 0.6),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                Positioned.fill(
+                  child: Image.asset(
+                    asset,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => Center(
+                      child: Text(
+                        boss ? '👹' : '🍄',
+                        style: TextStyle(fontSize: side * 0.6),
+                      ),
+                    ),
+                  ),
+                ),
+                if (m.shielded)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: const Color(0xAA8FD6FF),
+                            width: 3,
+                          ),
+                          color: const Color(0x228FD6FF),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (badge.isNotEmpty)
+                  Positioned(
+                    right: -2,
+                    top: -2,
+                    child: Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      decoration: BoxDecoration(
+                        color: const Color(0xE6FFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        badge,
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ],

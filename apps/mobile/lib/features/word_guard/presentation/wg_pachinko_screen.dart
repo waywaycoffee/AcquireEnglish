@@ -270,8 +270,12 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
               Expanded(
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints c) {
-                    _arenaSize = Size(c.maxWidth, c.maxHeight);
-                    _buildPegs(c.biggest);
+                    final Size next = Size(c.maxWidth, c.maxHeight);
+                    if (next != _arenaSize) {
+                      _arenaSize = next;
+                      _pegs.clear();
+                    }
+                    _buildPegs(next);
                     final double arenaH = c.maxHeight * 0.86;
                     return Stack(
                       children: <Widget>[

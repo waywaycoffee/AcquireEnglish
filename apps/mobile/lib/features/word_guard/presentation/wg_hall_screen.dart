@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../daily_review/presentation/daily_review_screen.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
+import '../domain/word_guard_fx_atlas.dart';
 import '../domain/word_guard_stages.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
@@ -16,11 +17,32 @@ import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 森林大厅：一眼看到宠物、糖果、进度，并进入闯关 / 弹珠台 / 宠物房。
-class WgHallScreen extends ConsumerWidget {
+class WgHallScreen extends ConsumerStatefulWidget {
   const WgHallScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WgHallScreen> createState() => _WgHallScreenState();
+}
+
+class _WgHallScreenState extends ConsumerState<WgHallScreen> {
+  WordGuardFxAtlas? _atlas;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadAtlas());
+  }
+
+  Future<void> _loadAtlas() async {
+    try {
+      final WordGuardFxAtlas atlas = await WordGuardFxAtlas.load();
+      if (!mounted) return;
+      setState(() => _atlas = atlas);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final WordGuardCollectiblesState state =
         ref.watch(wordGuardCollectiblesProvider);
     final WordGuardPetDef pet = petDef(state.equippedPet);
@@ -106,14 +128,33 @@ class WgHallScreen extends ConsumerWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: <Widget>[
-                    Image.asset(
-                      WordGuardAssets.petPortrait(pet.id),
-                      width: 132,
-                      height: 132,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Text(
-                        pet.emoji,
-                        style: const TextStyle(fontSize: 64),
+                    GestureDetector(
+                      onTap: () => open(const WgPetRoomScreen()),
+                      child: SizedBox(
+                        width: 132,
+                        height: 132,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: <Widget>[
+                            if (_atlas?['pet-enter'] != null)
+                              IgnorePointer(
+                                child: WordGuardFxSprite(
+                                  anim: _atlas!['pet-enter']!,
+                                  height: 132,
+                                ),
+                              ),
+                            Image.asset(
+                              WordGuardAssets.petPortrait(pet.id),
+                              width: 104,
+                              height: 104,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => Text(
+                                pet.emoji,
+                                style: const TextStyle(fontSize: 54),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -134,7 +175,7 @@ class WgHallScreen extends ConsumerWidget {
                             const SizedBox(height: 2),
                             Text(
                               '已通关 ${state.clearedStageCount}/${kWordGuardStages.length} · '
-                              '${state.totalStars} ★',
+                              '${state.totalStars} ★ · 伙伴 ${state.rosterSize}/${kWordGuardPets.length}',
                               style: const TextStyle(
                                 fontSize: 11,
                                 color: WgPalette.inkSoft,
