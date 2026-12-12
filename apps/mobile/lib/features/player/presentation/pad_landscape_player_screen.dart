@@ -2183,6 +2183,14 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
         );
   }
 
+  SubtitleCompletionStatusState? _subtitleCompletionStatus() {
+    try {
+      return ref.read(subtitleCompletionStatusProvider);
+    } catch (_) {
+      return null;
+    }
+  }
+
   bool _isEnglishSubtitleGenerationBusy() {
     if (_generatingAiSubtitles || _englishFillInFlight) {
       return true;
@@ -2200,9 +2208,8 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
             (_bilingualPipelineLabel ?? '').trim().isNotEmpty)) {
       return true;
     }
-    final SubtitleCompletionEpisodeUi? fill = ref
-        .read(subtitleCompletionStatusProvider)
-        .forEpisode(widget.episodeId);
+    final SubtitleCompletionEpisodeUi? fill = _subtitleCompletionStatus()
+        ?.forEpisode(widget.episodeId);
     if (fill == null) {
       return false;
     }

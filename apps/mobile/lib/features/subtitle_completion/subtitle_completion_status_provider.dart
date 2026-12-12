@@ -501,7 +501,13 @@ class SubtitleCompletionStatusNotifier
 
     ref.onCancel(() => _poll?.cancel());
     ref.onResume(startPolling);
-    startPolling();
+    // `state` is unreadable until build() returns. The first timer must not
+    // call _nextPollDelay(), which reads state — that throw leaves this
+    // provider in error and the player paints a blank error screen.
+    _poll = Timer(const Duration(seconds: 15), () {
+      if (!ref.mounted) return;
+      unawaited(_pollOnce());
+    });
     return const SubtitleCompletionStatusState();
   }
 

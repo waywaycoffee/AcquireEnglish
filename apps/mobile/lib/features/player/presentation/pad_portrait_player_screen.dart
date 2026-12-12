@@ -3067,6 +3067,16 @@ class PadPortraitPlayerScreenState
         );
   }
 
+  SubtitleCompletionStatusState? _subtitleCompletionStatus() {
+    try {
+      return ref.read(subtitleCompletionStatusProvider);
+    } catch (_) {
+      // A failed status provider must not replace the player with the
+      // release error screen.
+      return null;
+    }
+  }
+
   bool _isEnglishSubtitleGenerationBusy() {
     if (_generatingAiSubtitles || _englishFillInFlight) {
       return true;
@@ -3084,9 +3094,8 @@ class PadPortraitPlayerScreenState
             (_bilingualPipelineLabel ?? '').trim().isNotEmpty)) {
       return true;
     }
-    final SubtitleCompletionEpisodeUi? fill = ref
-        .read(subtitleCompletionStatusProvider)
-        .forEpisode(widget.episodeId);
+    final SubtitleCompletionEpisodeUi? fill = _subtitleCompletionStatus()
+        ?.forEpisode(widget.episodeId);
     if (fill == null) {
       return false;
     }

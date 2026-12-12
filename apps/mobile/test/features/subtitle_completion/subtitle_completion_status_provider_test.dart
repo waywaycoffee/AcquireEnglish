@@ -1,9 +1,19 @@
 import 'package:common_learn_english/features/subtitle_completion/subtitle_completion_queue.dart';
 import 'package:common_learn_english/features/subtitle_completion/subtitle_completion_status_provider.dart';
 import 'package:common_learn_english/features/subtitle_completion/subtitle_fill_label.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('status provider is readable on first build', () {
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(
+      container.read(subtitleCompletionStatusProvider),
+      isA<SubtitleCompletionStatusState>(),
+    );
+  });
+
   test('forCourse shows active banner and progress', () {
     const SubtitleCompletionStatusState state = SubtitleCompletionStatusState(
       byEpisodeId: <String, SubtitleCompletionEpisodeUi>{
