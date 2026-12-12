@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
+import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -183,11 +184,11 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            WgPetAvatar(
+            WgPetActor(
               petId: pet.id,
               size: 84,
               halo: equipped,
-              animate: owned,
+              autoMood: owned,
             ),
             const SizedBox(width: 10),
             Expanded(

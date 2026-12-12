@@ -7,6 +7,7 @@ import '../../daily_review/presentation/daily_review_screen.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
@@ -80,13 +81,9 @@ class WgHallScreen extends ConsumerWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            GestureDetector(
-                              onTap: () => open(const WgPetRoomScreen()),
-                              child: WgPetAvatar(
-                                petId: pet.id,
-                                size: 132,
-                                halo: true,
-                              ),
+                            _HallPet(
+                              petId: pet.id,
+                              onOpen: () => open(const WgPetRoomScreen()),
                             ),
                             const SizedBox(height: 10),
                             Text(
@@ -202,6 +199,118 @@ class WgHallScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 大厅主宠：自动轮换动作，也可以手动逗它玩 / 让它休息。
+class _HallPet extends StatefulWidget {
+  const _HallPet({required this.petId, required this.onOpen});
+
+  final WordGuardPetId petId;
+  final VoidCallback onOpen;
+
+  @override
+  State<_HallPet> createState() => _HallPetState();
+}
+
+class _HallPetState extends State<_HallPet> {
+  WgPetAction _action = WgPetAction.idle;
+  int _seq = 0;
+
+  void _trigger(WgPetAction action) {
+    setState(() {
+      _action = action;
+      _seq++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        GestureDetector(
+          onTap: widget.onOpen,
+          child: SizedBox(
+            width: 150,
+            height: 150,
+            child: Center(
+              child: WgPetActor(
+                petId: widget.petId,
+                size: 132,
+                halo: true,
+                autoMood: _action == WgPetAction.idle,
+                action: _action,
+                actionSeq: _seq,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            _PetChip(
+              icon: Icons.celebration_rounded,
+              label: '逗它玩',
+              onTap: () => _trigger(WgPetAction.play),
+            ),
+            const SizedBox(width: 8),
+            _PetChip(
+              icon: Icons.nightlight_round,
+              label: '让它休息',
+              onTap: () => _trigger(WgPetAction.rest),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _PetChip extends StatelessWidget {
+  const _PetChip({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: WgPalette.cream,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: WgPalette.border),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(icon, size: 14, color: WgPalette.leafDark),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: WgPalette.ink,
+                ),
+              ),
+            ],
           ),
         ),
       ),

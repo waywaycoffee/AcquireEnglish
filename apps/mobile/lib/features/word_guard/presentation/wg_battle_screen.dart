@@ -18,8 +18,7 @@ import '../domain/word_guard_stages.dart';
 import '../domain/word_guard_td.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
-import 'fx/pet_alive.dart';
-import 'fx/pet_stage_frame.dart';
+import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
@@ -59,6 +58,15 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   int _asked = 0;
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
   final List<String> _options = <String>[];
+
+  WgPetAction _petAction = WgPetAction.idle;
+  int _petSeq = 0;
+
+  /// 只改字段，调用点都在已有的 setState 里，避免嵌套 setState。
+  void _playPet(WgPetAction action) {
+    _petAction = action;
+    _petSeq++;
+  }
 
   final List<WordGuardMonster> _monsters = <WordGuardMonster>[];
   final List<WordGuardProjectile> _shots = <WordGuardProjectile>[];
@@ -408,6 +416,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
           ..sort((WordGuardMonster a, WordGuardMonster b) =>
               b.progress.compareTo(a.progress));
     if (alive.isEmpty) return;
+    _playPet(WgPetAction.attack);
     final WordGuardMonster target = alive.first;
     final int hits = max(1, profile.supportPets.length + 1);
     for (int i = 0; i < hits; i++) {
@@ -525,8 +534,9 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   Future<void> _answer(String option) async {
     if (_deck.isEmpty || _finishing) return;
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
-    final String correct =
-        card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim();
+    final String correct = card.gloss.trim().isEmpty
+        ? card.lemma
+        : _shortGloss(card.gloss);
     final bool ok = option == correct;
     _asked++;
     if (ok) {
@@ -553,6 +563,8 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
         }
         _fxSeq++;
         _fxKey = 'shield';
+        _petAction = WgPetAction.hurt;
+        _petSeq++;
       });
     }
     setState(() {
@@ -828,10 +840,12 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
             Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                WgPetAvatar(
+                WgPetActor(
                   petId: pet.id,
                   size: profile.pet.id == pet.id ? 68 : 56,
                   halo: profile.pet.id == pet.id,
+                  action: _petAction,
+                  actionSeq: _petSeq,
                 ),
                 const SizedBox(height: 3),
                 Container(
