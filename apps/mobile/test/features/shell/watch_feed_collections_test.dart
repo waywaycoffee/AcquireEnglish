@@ -1,5 +1,7 @@
 import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
 import 'package:common_learn_english/features/shell/presentation/watch_feed_screen.dart';
+import 'package:common_learn_english/features/shell/presentation/watch_swipe.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 LibraryEpisodeItem _episode(
@@ -23,6 +25,7 @@ LibraryEpisodeItem _episode(
 
 LibraryCourseData _course(
   String id, {
+  String? title,
   int? studiedAt,
   List<LibraryEpisodeItem>? episodes,
 }) {
@@ -30,7 +33,7 @@ LibraryCourseData _course(
       episodes ?? <LibraryEpisodeItem>[_episode('$id-1', '1')];
   return LibraryCourseData(
     id: id,
-    title: id,
+    title: title ?? id,
     description: '',
     sourceLabel: '',
     coverImage: '',
@@ -82,5 +85,68 @@ void main() {
 
     expect(resumeEpisode(course)?.id, 'e2');
     expect(episodeChipLabel(course.episodes[1], 1), '2');
+  });
+
+  test('second row narrows the lane and the first row changes it', () {
+    final List<LibraryCourseData> all = <LibraryCourseData>[
+      _course('trip', title: '日本旅行 vlog'),
+      _course('toon', title: '少儿动画英语'),
+      _course('talk', title: 'TED 演讲'),
+    ];
+
+    expect(
+      watchCoursesFor(
+        all: all,
+        lane: WatchLaneId.recommend,
+        fineId: 'interest_travel',
+      ).map((LibraryCourseData course) => course.id),
+      <String>['trip'],
+    );
+    expect(
+      watchCoursesFor(
+        all: all,
+        lane: WatchLaneId.cartoon,
+        fineId: 'kids',
+      ).map((LibraryCourseData course) => course.id),
+      <String>['toon'],
+    );
+    expect(
+      watchCoursesFor(
+        all: all,
+        lane: WatchLaneId.film,
+        fineId: 'all',
+      ).map((LibraryCourseData course) => course.id),
+      isNot(contains('toon')),
+    );
+    expect(watchFinesFor(WatchLaneId.study).map((WatchFine fine) => fine.label),
+        contains('考试'));
+  });
+
+  test('an upward center swipe goes to the next video', () {
+    WatchSwipeSession.arm(
+      const <WatchSwipeStop>[
+        WatchSwipeStop(courseId: 'a', episodeId: 'a1', title: 'A'),
+        WatchSwipeStop(courseId: 'b', episodeId: 'b1', title: 'B'),
+      ],
+      0,
+    );
+    expect(
+      watchSwipeMove(
+        start: const Offset(160, 200),
+        delta: const Offset(0, -120),
+        size: const Size(400, 800),
+      ),
+      WatchSwipeMove.next,
+    );
+    expect(
+      watchSwipeMove(
+        start: const Offset(20, 200),
+        delta: const Offset(0, -120),
+        size: const Size(400, 800),
+      ),
+      WatchSwipeMove.none,
+    );
+    expect(WatchSwipeSession.step(WatchSwipeMove.next)?.episodeId, 'b1');
+    expect(WatchSwipeSession.step(WatchSwipeMove.next), isNull);
   });
 }

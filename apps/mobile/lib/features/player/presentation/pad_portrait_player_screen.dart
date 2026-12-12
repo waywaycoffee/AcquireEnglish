@@ -135,6 +135,7 @@ import 'widgets/hardsub_mosaic_cover.dart';
 import 'widgets/player_subtitle_list.dart';
 import 'subtitle_chunk_lexicon_provider.dart';
 import 'widgets/player_transcript_panel.dart';
+import '../../shell/presentation/watch_swipe.dart';
 import 'widgets/player_episode_strip.dart';
 import 'widgets/player_video_panel.dart';
 import 'widgets/subtitle_chunk_highlight.dart';
@@ -4744,6 +4745,20 @@ class PadPortraitPlayerScreenState
                         },
                       ),
                     ),
+                  if (WatchSwipeSession.handles(episode?.id ?? '') &&
+                      (WatchSwipeSession.hasNext ||
+                          WatchSwipeSession.hasPrevious))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        '不喜欢就上滑，换一条',
+                        style: TextStyle(
+                          color: AppDesignTokens.textSecondary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
@@ -4767,6 +4782,27 @@ class PadPortraitPlayerScreenState
                                 // video edge; actual toolbar is in a root OverlayEntry.
                                 child: PlayerVideoPanel(
                                   episodeId: widget.episodeId,
+                                  onFeedSwipe: WatchSwipeSession.handles(
+                                    widget.episodeId,
+                                  )
+                                      ? (WatchSwipeMove move) {
+                                          final WatchSwipeStop? stop =
+                                              WatchSwipeSession.step(move);
+                                          if (stop == null || !context.mounted) {
+                                            return;
+                                          }
+                                          context.pushReplacementNamed(
+                                            SGRoute.player.name,
+                                            pathParameters: <String, String>{
+                                              'episodeId': stop.episodeId,
+                                            },
+                                            queryParameters: <String, String>{
+                                              'courseId': stop.courseId,
+                                              'autoplay': '1',
+                                            },
+                                          );
+                                        }
+                                      : null,
                                   showSceneHeader: false,
                                   hideOverlayControls: true,
                                   paintSubtitlesOnVideo: false,

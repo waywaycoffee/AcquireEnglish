@@ -3,14 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'shell_page.dart';
+import 'watch_swipe.dart';
 
-enum _WatchLane { interest, film, cartoon }
+enum WatchLaneId { recommend, film, cartoon, study }
+
+class WatchFine {
+  const WatchFine(this.id, this.label);
+
+  final String id;
+  final String label;
+}
 
 const int _episodePageSize = 20;
 
@@ -24,12 +33,15 @@ class WatchFeedScreen extends ConsumerStatefulWidget {
 }
 
 class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
-  _WatchLane _lane = _WatchLane.interest;
+  WatchLaneId _lane = WatchLaneId.recommend;
+  String _fine = 'all';
 
   @override
   Widget build(BuildContext context) {
-    final List<LibraryCourseData> courses = pinRecentCollections(
-      _coursesFor(ref.watch(libraryCatalogProvider), _lane),
+    final List<LibraryCourseData> courses = watchCoursesFor(
+      all: ref.watch(libraryCatalogProvider),
+      lane: _lane,
+      fineId: _fine,
     );
 
     return ShellPage(
@@ -41,17 +53,34 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
       ),
       child: _Feed(
         lane: _lane,
+        fineId: _fine,
+        fines: watchFinesFor(_lane),
         courses: courses,
-        onLane: (_WatchLane lane) => setState(() => _lane = lane),
-        onOpen: _open,
+        onLane: (WatchLaneId lane) => setState(() {
+          _lane = lane;
+          _fine = 'all';
+        }),
+        onFine: (String id) => setState(() => _fine = id),
+        onOpen: (LibraryCourseData course) => _open(courses, course),
       ),
     );
   }
 
-  void _open(LibraryCourseData course) {
+  void _open(List<LibraryCourseData> courses, LibraryCourseData course) {
     if (course.episodes.isEmpty) return;
-    final LibraryEpisodeItem? resume = resumeEpisode(course);
-    _play(course, resume ?? course.episodes.first);
+    final int start = courses.indexWhere(
+      (LibraryCourseData item) => item.id == course.id,
+    );
+    WatchSwipeSession.arm(<WatchSwipeStop>[
+      for (final LibraryCourseData item in courses)
+        if (item.episodes.isNotEmpty)
+          WatchSwipeStop(
+            courseId: item.id,
+            episodeId: (resumeEpisode(item) ?? item.episodes.first).id,
+            title: item.title,
+          ),
+    ], start < 0 ? 0 : start);
+    _play(course, resumeEpisode(course) ?? course.episodes.first);
   }
 
   void _play(LibraryCourseData course, LibraryEpisodeItem episode) {
@@ -63,42 +92,95 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
   }
 }
 
-List<LibraryCourseData> _coursesFor(
-  List<LibraryCourseData> all,
-  _WatchLane lane,
-) {
+List<WatchFine> watchFinesFor(WatchLaneId lane) {
+  return switch (lane) {
+    WatchLaneId.recommend => const <WatchFine>[
+      WatchFine('all', '全部'),
+      WatchFine('interest_travel', '旅行'),
+      WatchFine('interest_games', '游戏'),
+      WatchFine('interest_campus', '校园'),
+      WatchFine('interest_business', '职场'),
+      WatchFine('interest_tech', '科技'),
+      WatchFine('interest_daily', '日常'),
+      WatchFine('oral', '口语'),
+    ],
+    WatchLaneId.film => const <WatchFine>[
+      WatchFine('all', '全部'),
+      WatchFine('interest_drama', '美剧'),
+      WatchFine('ted', '演讲'),
+    ],
+    WatchLaneId.cartoon => const <WatchFine>[
+      WatchFine('all', '全部'),
+      WatchFine('kids', '少儿'),
+      WatchFine('anime', '动漫'),
+    ],
+    WatchLaneId.study => const <WatchFine>[
+      WatchFine('all', '全部'),
+      WatchFine('oral', '口语'),
+      WatchFine('ted', '演讲'),
+      WatchFine('exam', '考试'),
+    ],
+  };
+}
+
+/// First row picks the lane. Second row narrows it. 推荐 keeps everything.
+List<LibraryCourseData> watchCoursesFor({
+  required List<LibraryCourseData> all,
+  required WatchLaneId lane,
+  required String fineId,
+}) {
   final List<LibraryCourseData> withEpisodes = all
       .where((LibraryCourseData course) => course.episodes.isNotEmpty)
+      .where((LibraryCourseData course) => _inLane(course, lane))
+      .where((LibraryCourseData course) => _matchesFine(course, fineId))
       .toList(growable: false);
+  return pinRecentCollections(withEpisodes);
+}
+
+bool _inLane(LibraryCourseData course, WatchLaneId lane) {
   switch (lane) {
-    case _WatchLane.cartoon:
-      return withEpisodes.where(_isCartoon).toList(growable: false);
-    case _WatchLane.film:
-      return withEpisodes
-          .where((LibraryCourseData course) => !_isCartoon(course))
-          .toList(growable: false);
-    case _WatchLane.interest:
-      final List<LibraryCourseData> started = withEpisodes
-          .where(
-            (LibraryCourseData course) =>
-                course.progressPercent > 0 ||
-                (course.lastStudiedAtMs ?? 0) > 0 ||
-                course.episodes.any(
-                  (LibraryEpisodeItem episode) =>
-                      episode.progressPercent > 0 || episode.completed,
-                ),
-          )
-          .toList(growable: false);
-      return started.isEmpty ? withEpisodes : started;
+    case WatchLaneId.cartoon:
+      return _isCartoon(course);
+    case WatchLaneId.film:
+      return !_isCartoon(course);
+    case WatchLaneId.study:
+      return _matchesCategory(course, 'oral') ||
+          _matchesCategory(course, 'ted') ||
+          _matchesCategory(course, 'exam');
+    case WatchLaneId.recommend:
+      return true;
   }
 }
 
+bool _matchesFine(LibraryCourseData course, String fineId) {
+  if (fineId == 'all') return true;
+  if (fineId == 'kids') {
+    final String blob = _blob(course);
+    return blob.contains('少儿') || blob.contains('儿童');
+  }
+  if (fineId == 'anime') {
+    final String blob = _blob(course);
+    return blob.contains('动漫') || blob.contains('anime');
+  }
+  return _matchesCategory(course, fineId);
+}
+
+bool _matchesCategory(LibraryCourseData course, String id) {
+  final VideoHomeCategory? category = videoCategoryById(id);
+  if (category == null) return false;
+  return category.matchesCourse(course);
+}
+
+String _blob(LibraryCourseData course) {
+  return '${course.category} ${course.title} ${course.description}'.toLowerCase();
+}
+
 bool _isCartoon(LibraryCourseData course) {
-  final String blob = '${course.category} ${course.title} ${course.description}'
-      .toLowerCase();
+  final String blob = _blob(course);
   return blob.contains('动画') ||
       blob.contains('卡通') ||
       blob.contains('少儿') ||
+      blob.contains('动漫') ||
       blob.contains('anime') ||
       blob.contains('cartoon');
 }
@@ -149,14 +231,20 @@ String episodeChipLabel(LibraryEpisodeItem episode, int index) {
 class _Feed extends StatelessWidget {
   const _Feed({
     required this.lane,
+    required this.fineId,
+    required this.fines,
     required this.courses,
     required this.onLane,
+    required this.onFine,
     required this.onOpen,
   });
 
-  final _WatchLane lane;
+  final WatchLaneId lane;
+  final String fineId;
+  final List<WatchFine> fines;
   final List<LibraryCourseData> courses;
-  final ValueChanged<_WatchLane> onLane;
+  final ValueChanged<WatchLaneId> onLane;
+  final ValueChanged<String> onFine;
   final ValueChanged<LibraryCourseData> onOpen;
 
   @override
@@ -172,21 +260,44 @@ class _Feed extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            for (final _WatchLane item in _WatchLane.values) ...<Widget>[
-              _LaneChip(
+        SizedBox(
+          height: 36,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: WatchLaneId.values.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 16),
+            itemBuilder: (BuildContext context, int index) {
+              final WatchLaneId item = WatchLaneId.values[index];
+              final bool selected = item == lane;
+              return _TopTab(
                 label: switch (item) {
-                  _WatchLane.interest => '兴趣',
-                  _WatchLane.film => '影视',
-                  _WatchLane.cartoon => '卡通',
+                  WatchLaneId.recommend => '推荐',
+                  WatchLaneId.film => '影视',
+                  WatchLaneId.cartoon => '动画',
+                  WatchLaneId.study => '学习',
                 },
-                selected: item == lane,
+                selected: selected,
                 onTap: () => onLane(item),
-              ),
-              const SizedBox(width: 8),
-            ],
-          ],
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 32,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: fines.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (BuildContext context, int index) {
+              final WatchFine fine = fines[index];
+              return _LaneChip(
+                label: fine.label,
+                selected: fine.id == fineId,
+                onTap: () => onFine(fine.id),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 12),
         if (courses.isEmpty)
@@ -372,6 +483,54 @@ class _Pill extends StatelessWidget {
             fontSize: 11,
             fontWeight: FontWeight.w700,
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TopTab extends StatelessWidget {
+  const _TopTab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = selected
+        ? AppDesignTokens.textPrimary
+        : AppDesignTokens.textSecondary;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontSize: selected ? 16 : 15,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Container(
+              width: 16,
+              height: 3,
+              decoration: BoxDecoration(
+                color: selected ? AppDesignTokens.navAccent : Colors.transparent,
+                borderRadius: BorderRadius.circular(99),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -18,6 +18,7 @@ import '../player_mock_state.dart';
 import '../player_native_subtitles.dart';
 import '../subtitle_display_mode.dart';
 import '../subtitle_language_sanitize.dart';
+import '../../../shell/presentation/watch_swipe.dart';
 import 'hardsub_mosaic_cover.dart';
 import 'subtitle_chunk_highlight.dart';
 import 'subtitle_vocabulary_highlight.dart';
@@ -102,6 +103,7 @@ class PlayerVideoPanel extends StatefulWidget {
     this.hardsubMosaicBand = const HardsubMosaicBand(),
     this.onHardsubMosaicBandChanged,
     this.onHardsubMosaicDismiss,
+    this.onFeedSwipe,
     super.key,
   });
 
@@ -192,6 +194,9 @@ class PlayerVideoPanel extends StatefulWidget {
   final ValueChanged<HardsubMosaicBand>? onHardsubMosaicBandChanged;
   final VoidCallback? onHardsubMosaicDismiss;
 
+  /// Set when this video was opened from 看看. Center vertical swipe pages the feed.
+  final ValueChanged<WatchSwipeMove>? onFeedSwipe;
+
   static const List<String> kSpeedOptions = <String>[
     '0.5×',
     '0.6×',
@@ -218,6 +223,7 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
   bool _showControls = true;
   String? _gestureHintText;
   _PlayerGestureMode? _gestureMode;
+  WatchSwipeMove _pendingFeedMove = WatchSwipeMove.none;
   Offset? _gestureStartLocalPosition;
   double? _gestureStartProgress;
   double? _gesturePreviewProgress;
@@ -496,6 +502,7 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
   void _handlePointerDown(PointerDownEvent event, Size size) {
     _keyboardFocusNode.requestFocus();
     _gestureMode = null;
+    _pendingFeedMove = WatchSwipeMove.none;
     _gestureStartLocalPosition = event.localPosition;
     _gestureStartProgress = null;
     _gesturePreviewProgress = null;
@@ -547,7 +554,13 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
         _gestureStartProgress =
             live.inMilliseconds / widget.videoDuration.inMilliseconds;
       } else {
-        _gestureMode = start.dx >= size.width / 2
+        final bool feedCenter =
+            widget.onFeedSwipe != null &&
+            start.dx >= size.width * 0.32 &&
+            start.dx <= size.width * 0.68;
+        _gestureMode = feedCenter
+            ? _PlayerGestureMode.feed
+            : start.dx >= size.width / 2
             ? _PlayerGestureMode.volume
             : _PlayerGestureMode.brightness;
       }
@@ -582,6 +595,20 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
         _handleBrightnessChanged(nextBrightness);
         _showGestureHint('亮度 ${(nextBrightness * 100).round()}%');
         return;
+      case _PlayerGestureMode.feed:
+        _pendingFeedMove = watchSwipeMove(
+          start: start,
+          delta: delta,
+          size: size,
+        );
+        _showGestureHint(
+          switch (_pendingFeedMove) {
+            WatchSwipeMove.next => '下一条',
+            WatchSwipeMove.previous => '上一条',
+            WatchSwipeMove.none => '上滑换一条',
+          },
+        );
+        return;
       case null:
         return;
     }
@@ -593,8 +620,14 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
         _gesturePreviewProgress != null) {
       widget.onSeek(_gesturePreviewProgress!);
     }
+    final WatchSwipeMove feedMove = _pendingFeedMove;
+    if (_gestureMode == _PlayerGestureMode.feed &&
+        feedMove != WatchSwipeMove.none) {
+      widget.onFeedSwipe?.call(feedMove);
+    }
     setState(() {
       _gestureMode = null;
+      _pendingFeedMove = WatchSwipeMove.none;
       _gestureStartLocalPosition = null;
       _gestureStartProgress = null;
       _gesturePreviewProgress = null;
@@ -1674,7 +1707,7 @@ class _SubtitleMenuSelection {
   final SubtitleTrack? embeddedTrack;
 }
 
-enum _PlayerGestureMode { seek, volume, brightness }
+enum _PlayerGestureMode { seek, volume, brightness, feed }
 
 enum _PlayerContentFit {
   fill('撑满', 0),
