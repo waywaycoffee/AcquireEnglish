@@ -97,6 +97,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _quizClock = 0;
   double _manualCd = 0;
 
+  /// 手动瞄准：按住战场任意位置，子弹朝手指方向打；松手回到自动锁最前面的怪。
+  Offset? _aimNorm;
+  int? _aimPointer;
+
   double _shieldUntil = 0;
   double _rapidUntil = 0;
   double _thornUntil = 0;
@@ -189,11 +193,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           final String lemma = entry.word.trim();
           if (lemma.isEmpty) continue;
           if (pool.any((WordGuardCard c) => c.lemma == lemma)) continue;
-          final String gloss = (entry.definitionCn ??
-                  entry.offlineDefinitionCn ??
-                  entry.definitionEn ??
-                  '')
-              .trim();
+          final String gloss =
+              (entry.definitionCn ??
+                      entry.offlineDefinitionCn ??
+                      entry.definitionEn ??
+                      '')
+                  .trim();
           if (gloss.isEmpty) continue;
           pool.add(WordGuardCard(lemma: lemma, gloss: gloss));
         }
@@ -217,8 +222,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   static String _shortGloss(String raw) {
     String t = raw.trim();
     for (final String sep in <String>[
-      ' vt.', ' vi.', ' v.', ' n.', ' a.', ' ad.', ' adj.', ' adv.',
-      ' prep.', ' conj.', ' pron.', '；', ';', '。', '\n',
+      ' vt.',
+      ' vi.',
+      ' v.',
+      ' n.',
+      ' a.',
+      ' ad.',
+      ' adj.',
+      ' adv.',
+      ' prep.',
+      ' conj.',
+      ' pron.',
+      '；',
+      ';',
+      '。',
+      '\n',
     ]) {
       final int i = t.indexOf(sep);
       if (i > 0) t = t.substring(0, i);
@@ -246,7 +264,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   void _spawnMob() {
     final bool boss = _isBossWave && _spawned == _waveSize - 1;
-    final bool marked = !boss &&
+    final bool marked =
+        !boss &&
         _markQueue.isNotEmpty &&
         (_spawned == 0 || _spawned == 3 || _mobs.length < 3);
     final WordGuardCard card = marked
@@ -266,20 +285,20 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _ => _MobKind.slime,
           };
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
-    final int baseHp =
-        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.09 * _wave)).round();
+    final int baseHp = (100 * (1 + 0.1 * step) * hpMul * (1 + 0.09 * _wave))
+        .round();
     final int hp = boss
         ? (420 * hpMul * (1 + 0.12 * step)).round()
         : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
     final double speed = boss
         ? 0.030
         : (0.058 + _wave * 0.0045) *
-            switch (kind) {
-              _MobKind.flyer => 1.28,
-              _MobKind.shield => 0.8,
-              _MobKind.heal => 0.86,
-              _ => 1.0,
-            };
+              switch (kind) {
+                _MobKind.flyer => 1.28,
+                _MobKind.shield => 0.8,
+                _MobKind.heal => 0.86,
+                _ => 1.0,
+              };
     final double x = boss ? 0.5 : (0.12 + _rng.nextDouble() * 0.76);
     _mobs.add(
       _Mob(
@@ -303,8 +322,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _last = elapsed;
       return;
     }
-    final double dt =
-        ((elapsed - _last).inMicroseconds / 1000000).clamp(0.0, 0.05);
+    final double dt = ((elapsed - _last).inMicroseconds / 1000000).clamp(
+      0.0,
+      0.05,
+    );
     _last = elapsed;
     if (dt <= 0) return;
     _acc += dt;
@@ -394,16 +415,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _fire();
       }
 
+      const double bulletSpeed = 1.35;
       for (final _Bullet b in List<_Bullet>.from(_bullets)) {
-        b.y -= 1.25 * dt;
-        if (b.y < 0.02) {
+        b.x += b.vx * bulletSpeed * dt;
+        b.y += b.vy * bulletSpeed * dt;
+        if (b.x < -0.1 || b.x > 1.1 || b.y < -0.1 || b.y > 1.1) {
           _bullets.remove(b);
           continue;
         }
         for (final _Mob m in _mobs) {
           if (m.dead) continue;
-          final double hitR = m.boss ? 0.16 : 0.075;
-          if ((m.x - b.x).abs() <= hitR && (m.progress - b.y).abs() <= 0.055) {
+          final double rx = m.boss ? 0.17 : 0.085;
+          final double ry = m.boss ? 0.13 : 0.07;
+          final double nx = (m.x - b.x) / rx;
+          final double ny = (m.progress - b.y) / ry;
+          if (nx * nx + ny * ny <= 1) {
             _hit(m, b.power);
             _bullets.remove(b);
             break;
@@ -484,16 +510,75 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     return 1;
   }
 
+  /// 宠物固定站位（归一化坐标），子弹从这里射出。
+  static const Offset _petAnchor = Offset(0.5, 0.82);
+
   void _fire() {
+    // 有手指按住时朝手指方向打，否则自动锁最靠屏障的怪。
+    final Offset? dir = _aimDir();
+    if (dir == null) return;
+    final int power = max(4, (_profile.atk * 0.45).round());
+    _bullets.add(
+      _Bullet(
+        x: _petAnchor.dx,
+        y: _petAnchor.dy,
+        vx: dir.dx,
+        vy: dir.dy,
+        power: power,
+      ),
+    );
+    _audio.play(WgSfx.shot);
+  }
+
+  Offset? _aimDir() {
+    final Offset? aim = _aimNorm;
+    if (aim != null) {
+      final Offset v = aim - _petAnchor;
+      if (v.distance >= 0.05) return v / v.distance;
+    }
     _Mob? target;
     for (final _Mob m in _mobs) {
       if (m.dead) continue;
       if (target == null || m.progress > target.progress) target = m;
     }
-    if (target == null) return;
-    final int power = max(4, (_profile.atk * 0.45).round());
-    _bullets.add(_Bullet(x: 0.5, y: 0.82, power: power, targetX: target.x));
-    _audio.play(WgSfx.shot);
+    if (target == null) return null;
+    final Offset v = Offset(target.x, target.progress) - _petAnchor;
+    if (v.distance < 0.05) return const Offset(0, -1);
+    return v / v.distance;
+  }
+
+  void _updateAim(Offset local, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+    // 左下角背包按钮不当作瞄准，避免点背包时顺手放一炮。
+    if (local.dx < 150 && local.dy > size.height - 70) return;
+    final Offset next = Offset(
+      (local.dx / size.width).clamp(0.0, 1.0),
+      (local.dy / size.height).clamp(0.0, 1.0),
+    );
+    if (_aimNorm != null && (_aimNorm! - next).distance < 0.003) return;
+    _aimNorm = next;
+  }
+
+  void _onAimDown(PointerDownEvent e, Size size) {
+    if (_aimPointer != null) return;
+    _aimPointer = e.pointer;
+    setState(() => _updateAim(e.localPosition, size));
+  }
+
+  void _onAimMove(PointerMoveEvent e, Size size) {
+    if (e.pointer != _aimPointer) return;
+    _updateAim(e.localPosition, size);
+  }
+
+  void _onAimUp(PointerEvent e) {
+    if (e.pointer != _aimPointer) return;
+    _aimPointer = null;
+    _clearAim();
+  }
+
+  void _clearAim() {
+    if (_aimNorm == null) return;
+    _aimNorm = null;
   }
 
   void _hit(_Mob m, int damage, {bool ability = false}) {
@@ -544,9 +629,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (word.isEmpty) return;
     _bannerSeq++;
     _banner = '${card.lemma}   ${_shortGloss(card.gloss)}';
-    unawaited(ref
-        .read(wordGuardCollectiblesProvider.notifier)
-        .collectWordCard(card.lemma, card.gloss));
+    unawaited(
+      ref
+          .read(wordGuardCollectiblesProvider.notifier)
+          .collectWordCard(card.lemma, card.gloss),
+    );
     if (_spokenWords.add(word.toLowerCase())) {
       _speakQueue.add(WgWordCard(lemma: card.lemma, gloss: card.gloss));
       _speakTimer?.cancel();
@@ -635,8 +722,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         }
       });
       // 答对 → 三选一技能卡。
-      final List<WgSkillChoice> choices =
-          rollSkillChoices(owned: _skills, rng: _rng, maxSlots: _skillSlots);
+      final List<WgSkillChoice> choices = rollSkillChoices(
+        owned: _skills,
+        rng: _rng,
+        maxSlots: _skillSlots,
+      );
       if (!mounted) {
         _quizBusy = false;
         return;
@@ -798,12 +888,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(
-              x: 0.5,
-              y: 0.5,
-              color: const Color(0xFF6FC3F7),
-              radius: 0.6,
-            ),
+            _Pulse(x: 0.5, y: 0.5, color: const Color(0xFF6FC3F7), radius: 0.6),
           );
         case WgSkillId.chainBolt:
           final List<_Mob> alive = List<_Mob>.from(_mobs)
@@ -876,12 +961,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(
-              x: 0.5,
-              y: 0.5,
-              color: BrandPalette.candy,
-              radius: 0.75,
-            ),
+            _Pulse(x: 0.5, y: 0.5, color: BrandPalette.candy, radius: 0.75),
           );
         case WgSkillId.thornRing:
           _thornUntil = _clock + p.duration;
@@ -905,12 +985,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final int stars = !cleared
         ? 0
         : _barrier >= _barrierMax * 0.8
-            ? 3
-            : _barrier >= _barrierMax * 0.4
-                ? 2
-                : 1;
-    final WordGuardCollectiblesNotifier notifier =
-        ref.read(wordGuardCollectiblesProvider.notifier);
+        ? 3
+        : _barrier >= _barrierMax * 0.4
+        ? 2
+        : 1;
+    final WordGuardCollectiblesNotifier notifier = ref.read(
+      wordGuardCollectiblesProvider.notifier,
+    );
     String hint = '';
     if (cleared) {
       await notifier.grantRewards(candy: _lootCandy, shards: _lootShards);
@@ -949,8 +1030,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   @override
   Widget build(BuildContext context) {
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     final _Mob? boss = _boss;
     return Scaffold(
       backgroundColor: WgPalette.night,
@@ -962,101 +1044,111 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _loadError != null
-                    ? Center(
-                        child: Text(
-                          _loadError!,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      )
-                    : Column(
-                        children: <Widget>[
-                          _TopBar(
-                            stage: widget.stage,
-                            wave: _wave,
-                            maxWaves: _maxWaves,
-                            candy: state.candy + _lootCandy,
-                            onQuit: () => Navigator.of(context).maybePop(),
-                          ),
-                          if (boss != null) _BossBar(boss: boss),
-                          Expanded(
-                            child: LayoutBuilder(
-                              builder:
-                                  (BuildContext context, BoxConstraints c) {
-                                return Stack(
-                                  clipBehavior: Clip.none,
-                                  children: <Widget>[
-                                    Transform.translate(
-                                      offset: _shake > 0
-                                          ? Offset(
-                                              sin(_clock * 92) * 7 * _shake,
-                                              cos(_clock * 71) * 5 * _shake,
-                                            )
-                                          : Offset.zero,
-                                      child: Stack(
-                                        clipBehavior: Clip.none,
-                                        children: <Widget>[
-                                          for (final _Mob m in _mobs)
-                                            _mobView(m, c.biggest),
-                                          for (final _Bullet b in _bullets)
-                                            _bulletView(b, c.biggest),
-                                          for (final _Pulse p in _pulses)
-                                            _pulseView(p, c.biggest),
-                                          for (final _Beam b in _beams)
-                                            _beamView(b, c.biggest),
-                                          _petView(c.biggest),
-                                          for (final _FloatText f in _floats)
-                                            _floatView(f, c.biggest),
-                                        ],
-                                      ),
-                                    ),
-                                    if (_flash > 0)
-                                      Positioned.fill(
-                                        child: IgnorePointer(
-                                          child: Container(
-                                            color: BrandPalette.gold.withValues(
-                                              alpha: 0.08 * _flash,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    if (_banner.isNotEmpty)
-                                      Positioned(
-                                        left: 10,
-                                        right: 10,
-                                        top: 4,
-                                        child: IgnorePointer(
-                                          child: _KillBanner(
-                                            key: ValueKey<int>(_bannerSeq),
-                                            text: _banner,
-                                          ),
-                                        ),
-                                      ),
-                                    Positioned(
-                                      left: 8,
-                                      bottom: 8,
-                                      child: _MiniBagChip(
-                                        count: state.wordCards.length,
-                                        onTap: () =>
-                                            showWordGuardBagSheet(context),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
-                          ),
-                          _BottomBar(
-                            skills: _skills,
-                            slots: _skillSlots,
-                            clock: _clock,
-                            barrier: _barrier / _barrierMax,
-                            manualCd: _manualCd,
-                            manualMax: _quizManualCd,
-                            onCast: _cast,
-                            onQuiz: () => _openQuiz(auto: false),
-                          ),
-                        ],
+                ? Center(
+                    child: Text(
+                      _loadError!,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  )
+                : Column(
+                    children: <Widget>[
+                      _TopBar(
+                        stage: widget.stage,
+                        wave: _wave,
+                        maxWaves: _maxWaves,
+                        candy: state.candy + _lootCandy,
+                        onQuit: () => Navigator.of(context).maybePop(),
                       ),
+                      if (boss != null) _BossBar(boss: boss),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (BuildContext context, BoxConstraints c) {
+                            return Listener(
+                              behavior: HitTestBehavior.translucent,
+                              onPointerDown: (PointerDownEvent e) =>
+                                  _onAimDown(e, c.biggest),
+                              onPointerMove: (PointerMoveEvent e) =>
+                                  _onAimMove(e, c.biggest),
+                              onPointerUp: _onAimUp,
+                              onPointerCancel: _onAimUp,
+                              child: Stack(
+                                clipBehavior: Clip.none,
+                                children: <Widget>[
+                                  Transform.translate(
+                                    offset: _shake > 0
+                                        ? Offset(
+                                            sin(_clock * 92) * 7 * _shake,
+                                            cos(_clock * 71) * 5 * _shake,
+                                          )
+                                        : Offset.zero,
+                                    child: Stack(
+                                      clipBehavior: Clip.none,
+                                      children: <Widget>[
+                                        for (final _Mob m in _mobs)
+                                          _mobView(m, c.biggest),
+                                        for (final _Bullet b in _bullets)
+                                          _bulletView(b, c.biggest),
+                                        for (final _Pulse p in _pulses)
+                                          _pulseView(p, c.biggest),
+                                        for (final _Beam b in _beams)
+                                          _beamView(b, c.biggest),
+                                        _petView(c.biggest),
+                                        if (_aimNorm != null)
+                                          _aimView(c.biggest),
+                                        for (final _FloatText f in _floats)
+                                          _floatView(f, c.biggest),
+                                      ],
+                                    ),
+                                  ),
+                                  if (_flash > 0)
+                                    Positioned.fill(
+                                      child: IgnorePointer(
+                                        child: Container(
+                                          color: BrandPalette.gold.withValues(
+                                            alpha: 0.08 * _flash,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (_banner.isNotEmpty)
+                                    Positioned(
+                                      left: 10,
+                                      right: 10,
+                                      top: 4,
+                                      child: IgnorePointer(
+                                        child: _KillBanner(
+                                          key: ValueKey<int>(_bannerSeq),
+                                          text: _banner,
+                                        ),
+                                      ),
+                                    ),
+                                  Positioned(
+                                    left: 8,
+                                    bottom: 8,
+                                    child: _MiniBagChip(
+                                      count: state.wordCards.length,
+                                      onTap: () =>
+                                          showWordGuardBagSheet(context),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      _BottomBar(
+                        skills: _skills,
+                        slots: _skillSlots,
+                        clock: _clock,
+                        barrier: _barrier / _barrierMax,
+                        manualCd: _manualCd,
+                        manualMax: _quizManualCd,
+                        onCast: _cast,
+                        onQuiz: () => _openQuiz(auto: false),
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -1070,8 +1162,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final String asset = m.boss
         ? WordGuardAssets.bossTreeForgetPortrait
         : m.kind == _MobKind.flyer
-            ? WordGuardAssets.enemyBatTypoIcon
-            : 'assets/word_guard/mob_mushroom_puff.webp';
+        ? WordGuardAssets.enemyBatTypoIcon
+        : 'assets/word_guard/mob_mushroom_puff.webp';
     final bool circle = m.boss && m.kind != _MobKind.flyer;
     final bool low = m.hp / m.maxHp < 0.4;
     final double pop = 1 + m.hitFlash * 0.14;
@@ -1151,25 +1243,28 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   Widget _bulletView(_Bullet b, Size size) {
     return Positioned(
-      left: b.x * size.width - 4,
-      top: b.y * size.height - 9,
+      left: b.x * size.width - 8,
+      top: b.y * size.height - 8,
       child: IgnorePointer(
-        child: Container(
-          width: 8,
-          height: 16,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: <Color>[Color(0xFFFFF3C8), BrandPalette.gold],
-            ),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: BrandPalette.gold.withValues(alpha: 0.6),
-                blurRadius: 6,
+        child: Transform.rotate(
+          angle: b.angle + pi / 2,
+          child: Container(
+            width: 8,
+            height: 16,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[Color(0xFFFFF3C8), BrandPalette.gold],
               ),
-            ],
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: BrandPalette.gold.withValues(alpha: 0.6),
+                  blurRadius: 6,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1225,6 +1320,72 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _aimView(Size size) {
+    final Offset aim = _aimNorm!;
+    final double x1 = _petAnchor.dx * size.width;
+    final double y1 = _petAnchor.dy * size.height;
+    final double x2 = aim.dx * size.width;
+    final double y2 = aim.dy * size.height;
+    final double dx = x2 - x1;
+    final double dy = y2 - y1;
+    final double len = sqrt(dx * dx + dy * dy);
+    final double angle = atan2(dy, dx);
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: Stack(
+          children: <Widget>[
+            Positioned(
+              left: x1,
+              top: y1 - 1.5,
+              child: Transform.rotate(
+                angle: angle,
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  width: len,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    gradient: LinearGradient(
+                      colors: <Color>[
+                        BrandPalette.gold.withValues(alpha: 0.05),
+                        BrandPalette.gold.withValues(alpha: 0.32),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: x2 - 23,
+              top: y2 - 23,
+              child: Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: BrandPalette.gold.withValues(alpha: 0.85),
+                    width: 2,
+                  ),
+                ),
+                child: Center(
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: BrandPalette.gold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1368,14 +1529,18 @@ class _Bullet {
   _Bullet({
     required this.x,
     required this.y,
+    required this.vx,
+    required this.vy,
     required this.power,
-    required this.targetX,
   });
 
-  final double x;
+  double x;
   double y;
+  final double vx;
+  final double vy;
   final int power;
-  final double targetX;
+
+  double get angle => atan2(vy, vx);
 }
 
 class _FloatText {
@@ -1605,10 +1770,7 @@ class _SkillCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: Color(0xFF9AA396),
-              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF9AA396)),
             ],
           ),
         ),
@@ -1785,11 +1947,7 @@ class _BottomBar extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
-                Icons.shield_rounded,
-                size: 13,
-                color: Colors.white70,
-              ),
+              const Icon(Icons.shield_rounded, size: 13, color: Colors.white70),
               const SizedBox(width: 6),
               Expanded(
                 child: ClipRRect(
@@ -1957,11 +2115,7 @@ class _EmptySkillSlot extends StatelessWidget {
 }
 
 class _QuizButton extends StatelessWidget {
-  const _QuizButton({
-    required this.cd,
-    required this.max,
-    required this.onTap,
-  });
+  const _QuizButton({required this.cd, required this.max, required this.onTap});
 
   final double cd;
   final double max;
@@ -2073,11 +2227,7 @@ class _MiniBagChip extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            const Icon(
-              Icons.style_rounded,
-              size: 13,
-              color: Colors.white70,
-            ),
+            const Icon(Icons.style_rounded, size: 13, color: Colors.white70),
             const SizedBox(width: 4),
             Text(
               '$count',
@@ -2123,8 +2273,9 @@ class _KillBannerState extends State<_KillBanner>
       builder: (BuildContext context, Widget? child) {
         final double t = _c.value;
         return Opacity(
-          opacity:
-              t < 0.15 ? t / 0.15 : (1 - (t - 0.15) / 0.85).clamp(0.0, 1.0),
+          opacity: t < 0.15
+              ? t / 0.15
+              : (1 - (t - 0.15) / 0.85).clamp(0.0, 1.0),
           child: Transform.translate(offset: Offset(0, -6 * t), child: child),
         );
       },
@@ -2134,9 +2285,7 @@ class _KillBannerState extends State<_KillBanner>
           decoration: BoxDecoration(
             color: const Color(0xE6000000),
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: BrandPalette.gold.withValues(alpha: 0.6),
-            ),
+            border: Border.all(color: BrandPalette.gold.withValues(alpha: 0.6)),
           ),
           child: Text(
             widget.text,
