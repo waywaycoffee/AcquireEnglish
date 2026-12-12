@@ -1,31 +1,32 @@
 ---
-description: Hard GPU split — no CosyVoice/Bailian TTS; 7900=LLM, 5060=TTS only
+description: Hard rule — no CosyVoice; TTS + LLM inference on RTX 5060 Ti
 alwaysApply: true
 ---
 
-# GPU 分工写死（禁止 CosyVoice）
+# GPU 写死（禁止 CosyVoice；推理+配音都用 5060 Ti）
 
 用户硬性规则，**不得以省事、赶工、ECS 离线、管理员开关为由绕过**。
 
 ## 禁止
 
-1. **禁止使用阿里云 CosyVoice / 百炼语音合成**做任何配音、点读、批跑、在线短句 TTS（含 `xunanchuan*`、`longanfengyue` 等 CosyVoice id 走 DashScope）。
+1. **禁止使用阿里云 CosyVoice / 百炼语音合成**做任何配音、点读、批跑、在线短句 TTS。
 2. **禁止**启动或重新 enable `ae-tts-runner` / `ecs_tts_runner.py` / `tts_batch=dashscope` / `READING_TTS_PROVIDER=dashscope`。
-3. **禁止**杂志点读、哈利波特正文、伴读回复等再接 `magazine_generate_audio_cosy.py` 或 DashScope CosyVoice WebSocket。
-4. **禁止**把 LLM 推理默认打到百炼「为了快」；批处理推理走 **7900 XTX**。
+3. **禁止**杂志点读等再接 `magazine_generate_audio_cosy.py` 或 DashScope CosyVoice。
+4. **禁止**把 LLM 推理默认打到百炼「为了快」；本地推理走 **RTX 5060 Ti**（Ollama/CUDA 等），不要默认 DeepSeek/百炼批跑顶替本机。
 
 ## 必须
 
 | 工作负载 | 硬件 | 实现 |
 | --- | --- | --- |
-| 配音 / TTS / 点读语音 | **RTX 5060 Ti** | `tools/qwen3_tts` + `tools/reading/tts_worker.py`（`READING_TTS_PROVIDER=qwen3_local`） |
-| LLM 推理（口语/写作/伴读文本等） | **RX 7900 XTX** | 本机 Ollama/ROCm 或已接好的 7900 端点；不要用百炼批跑顶替 |
-| ASR 批处理 | 优先 5060 Ti Whisper | 勿默认百炼文件转写批跑 |
-| 出图批处理 | 优先 7900 XTX | `image_batch=local_gpu` |
+| 配音 / TTS / 点读语音 | **RTX 5060 Ti** | `tools/qwen3_tts` + `tts_worker.py`（`qwen3_local`） |
+| LLM 推理（口语/写作/伴读文本等） | **RTX 5060 Ti** | 本机 Ollama/CUDA 端点；ECS 只编排 |
+| ASR 批处理 | **RTX 5060 Ti** Whisper | 勿默认百炼文件转写批跑 |
+| 出图批处理 | 优先本机 GPU（5060） | `image_batch=local_gpu` |
+
+7900 XTX 不再作为默认推理卡；有现成服务可作备用，但新接线默认 5060。
 
 ## Agent 行为
 
-- 改配音相关代码时：只接 5060 Qwen3-TTS（或 Edge 等非 CosyVoice 兜底），**永不**重新打开 CosyVoice。
-- 改推理相关代码时：指向 7900 本地端点；ECS 只做编排/存储/代理，不替 GPU 跑 CosyVoice。
-- 发现路由被改成 `tts_batch=dashscope` 或 `ae-tts-runner` 在跑：**立刻关掉并改回 local_gpu**，再继续任务。
-- 与本规则冲突的旧文档/脚本注释：改到的文件顺手改掉，勿沿用「默认 CosyVoice」表述。
+- 配音：只接 5060 Qwen3-TTS（或 Edge 等非 CosyVoice 兜底）。
+- 推理：指向本机 **5060** LLM 端点；缺服务时说明并帮启动，**不要**改回 CosyVoice / 百炼语音。
+- 发现 `tts_batch=dashscope` 或 `ae-tts-runner`：**立刻关掉并改回 local_gpu**。

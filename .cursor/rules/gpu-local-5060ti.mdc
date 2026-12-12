@@ -1,32 +1,28 @@
 ---
-description: GPU (5060 Ti) for TTS/ASR/avatar; 7900 XTX for LLM — never CosyVoice
+description: RTX 5060 Ti for TTS + LLM + ASR — never CosyVoice
 alwaysApply: true
 ---
 
-# GPU：5060 Ti 配音 + 7900 XTX 推理（禁止 CosyVoice）
+# GPU：RTX 5060 Ti（配音 + 推理）（禁止 CosyVoice）
 
-详见 **`gpu-split-no-cosyvoice.mdc`**（同目录，硬性写死）。
+详见 **`gpu-split-no-cosyvoice.mdc`**。
 
-## 本机分工
+## 本机
 
-- **RTX 5060 Ti（本开发机）**：阅读/点读 **TTS**（Qwen3-TTS）、Whisper ASR、数字人/分轨等 **CUDA** 管线。
-- **RX 7900 XTX**：本地 **LLM 推理**（口语/写作/伴读文本等），不要用它硬上未移植的 CUDA TTS。
-- **禁止** DashScope **CosyVoice** / 百炼语音批跑与在线 CosyVoice 配音。
-
-## 典型 5060 工作
-
-- `tools/qwen3_tts` + `tools/reading/tts_worker.py`（`READING_TTS_PROVIDER=qwen3_local`）
-- Whisper / WhisperX / faster-whisper ASR
-- LiveTalking / digital-human、Demucs/UVR 等 CUDA 管线
+- **RTX 5060 Ti（本开发机）**：
+  - **TTS / 配音**：Qwen3-TTS（`tools/reading/tts_worker.py`）
+  - **LLM 推理**：口语/写作/伴读等本地模型（Ollama/CUDA）
+  - Whisper ASR、数字人/分轨等 CUDA 管线
+- **禁止** DashScope CosyVoice / 百炼语音批跑与在线 CosyVoice。
 
 ## 规则
 
-1. GPU 推理/配音功能先在本机（对应 GPU）跑通，再写 ECS 编排。
-2. ECS **不得**再跑 `ecs_tts_runner` / CosyVoice drain；队列由 5060 worker 领取。
-3. App 不打大模型进包；继续走 API / 本机 worker。
-4. 优先级：本机 GPU 实跑 →（非 CosyVoice 的）可选云兜底 → ECS 只编排存储。
+1. 推理与配音都先在 **5060** 跑通，再写 ECS 编排。
+2. ECS **不得**再跑 `ecs_tts_runner` / CosyVoice drain。
+3. App 不打大模型进包。
+4. 优先级：本机 5060 实跑 →（非 CosyVoice）可选云兜底 → ECS 只编排存储。
 
 ## Agent 开工时
 
-- 确认 5060 CUDA / qwen3 venv；配音用 `start_tts_worker_once.ps1`。
-- 推理任务指向 7900 端点；缺机器时说明，**不要**改回百炼 CosyVoice。
+- 确认 5060 CUDA / qwen3 venv / 本地 LLM 服务。
+- 配音：`start_tts_worker_once.ps1`；推理：本机 5060 端点，**不要**改回百炼 CosyVoice。

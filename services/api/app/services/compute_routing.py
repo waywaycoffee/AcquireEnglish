@@ -3,7 +3,7 @@
 Persisted under ``media_cache_dir/misc/compute_routing.json``.
 
 Hard product rule (2026-12-12): **no CosyVoice / Bailian TTS**. Batch + online
-dubbing stays on RTX 5060 Ti (Qwen3-TTS); LLM inference on RX 7900 XTX.
+dubbing and LLM inference stay on RTX 5060 Ti (Qwen3-TTS / local Ollama).
 ``tts_batch=dashscope`` is rejected and drain/RPC CosyVoice gates stay closed.
 """
 
@@ -69,7 +69,7 @@ _LABELS = {
         "off": "关闭在线 TTS",
     },
     "image_batch": {
-        "local_gpu": "本机 GPU（7900 XTX 批跑，云端不出图）",
+        "local_gpu": "本机 GPU（5060 Ti 批跑，云端不出图）",
         "ark": "火山方舟 Seedream（闪卡现路径）",
         "wanx": "百炼万相 wanx（按张计费）",
         "off": "关闭云端出图",
@@ -102,7 +102,7 @@ def _default_payload() -> dict[str, Any]:
         "asr_online": "local_gpu",
         "updated_at": None,
         "updated_by": None,
-        "note": "写死：配音仅 5060 Qwen3-TTS；推理仅 7900；禁止 CosyVoice。",
+        "note": "写死：配音+推理均 5060 Ti；禁止 CosyVoice。",
     }
 
 
@@ -214,9 +214,9 @@ def save(
             current.update(PRESETS[preset_id])
             current["preset"] = preset_id
             current["note"] = (
-                "一键：5060 配音 + 7900 推理；禁止 CosyVoice。"
+                "一键：5060 配音+推理；禁止 CosyVoice。"
                 if preset_id == "local_gpu_first"
-                else "云端仅允许非 TTS（如 ASR/出图）；TTS 仍强制本机 5060。"
+                else "云端仅允许非 TTS（如 ASR/出图）；TTS/推理仍优先本机 5060。"
             )
         else:
             current["preset"] = "custom"
