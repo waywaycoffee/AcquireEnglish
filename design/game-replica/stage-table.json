@@ -1,0 +1,4440 @@
+{
+ "version": 1,
+ "generatedBy": "tools/game-design/gen_stage_table.py",
+ "doc": "design/game-replica/GAME-DESIGN.md",
+ "totalStages": 30,
+ "zones": [
+  {
+   "id": 1,
+   "name": "初春森林",
+   "theme": "mint_forest",
+   "hpMul": 1.0,
+   "unlock": []
+  },
+  {
+   "id": 2,
+   "name": "梅雨湿地",
+   "theme": "rain_wetland",
+   "hpMul": 1.5,
+   "unlock": [
+    "flyer"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "霜雪原",
+   "theme": "frost_field",
+   "hpMul": 2.2,
+   "unlock": [
+    "shield"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "余烬山谷",
+   "theme": "ember_valley",
+   "hpMul": 3.2,
+   "unlock": [
+    "split"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "夜语密林",
+   "theme": "night_grove",
+   "hpMul": 4.6,
+   "unlock": [
+    "heal"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "苔石城",
+   "theme": "moss_citadel",
+   "hpMul": 6.5,
+   "unlock": [
+    "summon"
+   ]
+  }
+ ],
+ "enemies": {
+  "slime": {
+   "hp": 100,
+   "speed": 1.0,
+   "weight": 5,
+   "desc": "基础小怪，直线推进"
+  },
+  "flyer": {
+   "hp": 70,
+   "speed": 1.45,
+   "weight": 3,
+   "desc": "飞行，无视地面前段减速"
+  },
+  "shield": {
+   "hp": 150,
+   "speed": 0.8,
+   "weight": 2,
+   "desc": "护盾，需破盾伤害"
+  },
+  "split": {
+   "hp": 110,
+   "speed": 0.95,
+   "weight": 2,
+   "desc": "死亡分裂两只小型"
+  },
+  "heal": {
+   "hp": 90,
+   "speed": 0.9,
+   "weight": 2,
+   "desc": "为周围怪物回血"
+  },
+  "summon": {
+   "hp": 120,
+   "speed": 0.85,
+   "weight": 2,
+   "desc": "周期性召唤基础小怪"
+  }
+ },
+ "stages": [
+  {
+   "id": 1,
+   "zone": 1,
+   "zoneName": "初春森林",
+   "indexInZone": 1,
+   "theme": "mint_forest",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.0,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.06,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.12,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.18,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.24,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_1_1",
+      "name": "初春森林精英",
+      "hp": 720,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 2,
+   "zone": 1,
+   "zoneName": "初春森林",
+   "indexInZone": 2,
+   "theme": "mint_forest",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.1,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.17,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.23,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.3,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.36,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_1_2",
+      "name": "初春森林精英",
+      "hp": 792,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 3,
+   "zone": 1,
+   "zoneName": "初春森林",
+   "indexInZone": 3,
+   "theme": "mint_forest",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.2,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.27,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.34,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.42,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 13,
+       "hpMul": 1.49,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.56,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_1_3",
+      "name": "初春森林精英",
+      "hp": 864,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 4,
+   "zone": 1,
+   "zoneName": "初春森林",
+   "indexInZone": 4,
+   "theme": "mint_forest",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.3,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.38,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.46,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.53,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 13,
+       "hpMul": 1.61,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.69,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_1_4",
+      "name": "初春森林精英",
+      "hp": 936,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 5,
+   "zone": 1,
+   "zoneName": "初春森林",
+   "indexInZone": 5,
+   "theme": "mint_forest",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.4,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.48,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.57,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.65,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 13,
+       "hpMul": 1.74,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 15,
+       "hpMul": 1.82,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 17,
+       "hpMul": 1.9,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.99,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_vine",
+      "name": "藤蔓守卫",
+      "hp": 2240,
+      "skill": "藤蔓缠绕：短暂定身最前排伙伴",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 6,
+   "zone": 2,
+   "zoneName": "梅雨湿地",
+   "indexInZone": 1,
+   "theme": "rain_wetland",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 1.5,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.59,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 1.68,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 1.77,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.86,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_2_1",
+      "name": "梅雨湿地精英",
+      "hp": 1080,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 7,
+   "zone": 2,
+   "zoneName": "梅雨湿地",
+   "indexInZone": 2,
+   "theme": "rain_wetland",
+   "enemyPool": [
+    "slime",
+    "flyer"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.65,
+       "speedMul": 1.0
+      },
+      {
+       "type": "flyer",
+       "count": 2,
+       "hpMul": 1.65,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 1.75,
+       "speedMul": 1.02
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 1.75,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 1.85,
+       "speedMul": 1.04
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 1.85,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 1.95,
+       "speedMul": 1.06
+      },
+      {
+       "type": "flyer",
+       "count": 4,
+       "hpMul": 1.95,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 2.05,
+       "speedMul": 1.08
+      },
+      {
+       "type": "flyer",
+       "count": 1,
+       "hpMul": 2.05,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_2_2",
+      "name": "梅雨湿地精英",
+      "hp": 1188,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 8,
+   "zone": 2,
+   "zoneName": "梅雨湿地",
+   "indexInZone": 3,
+   "theme": "rain_wetland",
+   "enemyPool": [
+    "slime",
+    "flyer"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.8,
+       "speedMul": 1.0
+      },
+      {
+       "type": "flyer",
+       "count": 2,
+       "hpMul": 1.8,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 1.91,
+       "speedMul": 1.02
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 1.91,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 2.02,
+       "speedMul": 1.04
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 2.02,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 2.12,
+       "speedMul": 1.06
+      },
+      {
+       "type": "flyer",
+       "count": 4,
+       "hpMul": 2.12,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 2.23,
+       "speedMul": 1.08
+      },
+      {
+       "type": "flyer",
+       "count": 5,
+       "hpMul": 2.23,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 2.34,
+       "speedMul": 1.1
+      },
+      {
+       "type": "flyer",
+       "count": 1,
+       "hpMul": 2.34,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_2_3",
+      "name": "梅雨湿地精英",
+      "hp": 1296,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 9,
+   "zone": 2,
+   "zoneName": "梅雨湿地",
+   "indexInZone": 4,
+   "theme": "rain_wetland",
+   "enemyPool": [
+    "slime",
+    "flyer"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 1.95,
+       "speedMul": 1.0
+      },
+      {
+       "type": "flyer",
+       "count": 2,
+       "hpMul": 1.95,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 2.07,
+       "speedMul": 1.02
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 2.07,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 2.18,
+       "speedMul": 1.04
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 2.18,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 2.3,
+       "speedMul": 1.06
+      },
+      {
+       "type": "flyer",
+       "count": 4,
+       "hpMul": 2.3,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 2.42,
+       "speedMul": 1.08
+      },
+      {
+       "type": "flyer",
+       "count": 5,
+       "hpMul": 2.42,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 2.54,
+       "speedMul": 1.1
+      },
+      {
+       "type": "flyer",
+       "count": 1,
+       "hpMul": 2.54,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_2_4",
+      "name": "梅雨湿地精英",
+      "hp": 1404,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 10,
+   "zone": 2,
+   "zoneName": "梅雨湿地",
+   "indexInZone": 5,
+   "theme": "rain_wetland",
+   "enemyPool": [
+    "slime",
+    "flyer"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 2.1,
+       "speedMul": 1.0
+      },
+      {
+       "type": "flyer",
+       "count": 2,
+       "hpMul": 2.1,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 2.23,
+       "speedMul": 1.02
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 2.23,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 2.35,
+       "speedMul": 1.04
+      },
+      {
+       "type": "flyer",
+       "count": 3,
+       "hpMul": 2.35,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 2.48,
+       "speedMul": 1.06
+      },
+      {
+       "type": "flyer",
+       "count": 4,
+       "hpMul": 2.48,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 2.6,
+       "speedMul": 1.08
+      },
+      {
+       "type": "flyer",
+       "count": 5,
+       "hpMul": 2.6,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 2.73,
+       "speedMul": 1.1
+      },
+      {
+       "type": "flyer",
+       "count": 6,
+       "hpMul": 2.73,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 2.86,
+       "speedMul": 1.12
+      },
+      {
+       "type": "flyer",
+       "count": 6,
+       "hpMul": 2.86,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 2.98,
+       "speedMul": 1.14
+      },
+      {
+       "type": "flyer",
+       "count": 2,
+       "hpMul": 2.98,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_toad",
+      "name": "雨沼巨蟾",
+      "hp": 3360,
+      "skill": "暴雨：全场减速，需范围清杂",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 11,
+   "zone": 3,
+   "zoneName": "霜雪原",
+   "indexInZone": 1,
+   "theme": "frost_field",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 2.2,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 2.33,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 2.46,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 2.6,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 2.73,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_3_1",
+      "name": "霜雪原精英",
+      "hp": 1530,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 12,
+   "zone": 3,
+   "zoneName": "霜雪原",
+   "indexInZone": 2,
+   "theme": "frost_field",
+   "enemyPool": [
+    "slime",
+    "shield"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 2.42,
+       "speedMul": 1.0
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 2.42,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 2.57,
+       "speedMul": 1.02
+      },
+      {
+       "type": "shield",
+       "count": 2,
+       "hpMul": 2.57,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 2.71,
+       "speedMul": 1.04
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 2.71,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 2.86,
+       "speedMul": 1.06
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 2.86,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 3.0,
+       "speedMul": 1.08
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 3.0,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_3_2",
+      "name": "霜雪原精英",
+      "hp": 1683,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 13,
+   "zone": 3,
+   "zoneName": "霜雪原",
+   "indexInZone": 3,
+   "theme": "frost_field",
+   "enemyPool": [
+    "slime",
+    "shield"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 2.64,
+       "speedMul": 1.0
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 2.64,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 2.8,
+       "speedMul": 1.02
+      },
+      {
+       "type": "shield",
+       "count": 2,
+       "hpMul": 2.8,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 2.96,
+       "speedMul": 1.04
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 2.96,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 3.12,
+       "speedMul": 1.06
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 3.12,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 3.27,
+       "speedMul": 1.08
+      },
+      {
+       "type": "shield",
+       "count": 4,
+       "hpMul": 3.27,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 3.43,
+       "speedMul": 1.1
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 3.43,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_3_3",
+      "name": "霜雪原精英",
+      "hp": 1836,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 14,
+   "zone": 3,
+   "zoneName": "霜雪原",
+   "indexInZone": 4,
+   "theme": "frost_field",
+   "enemyPool": [
+    "slime",
+    "shield"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 2.86,
+       "speedMul": 1.0
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 2.86,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 3.03,
+       "speedMul": 1.02
+      },
+      {
+       "type": "shield",
+       "count": 2,
+       "hpMul": 3.03,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 3.2,
+       "speedMul": 1.04
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 3.2,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 3.37,
+       "speedMul": 1.06
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 3.37,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 3.55,
+       "speedMul": 1.08
+      },
+      {
+       "type": "shield",
+       "count": 4,
+       "hpMul": 3.55,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 3.72,
+       "speedMul": 1.1
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 3.72,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_3_4",
+      "name": "霜雪原精英",
+      "hp": 1989,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 15,
+   "zone": 3,
+   "zoneName": "霜雪原",
+   "indexInZone": 5,
+   "theme": "frost_field",
+   "enemyPool": [
+    "slime",
+    "shield"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 3.08,
+       "speedMul": 1.0
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 3.08,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 3.26,
+       "speedMul": 1.02
+      },
+      {
+       "type": "shield",
+       "count": 2,
+       "hpMul": 3.26,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 3.45,
+       "speedMul": 1.04
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 3.45,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 3.63,
+       "speedMul": 1.06
+      },
+      {
+       "type": "shield",
+       "count": 3,
+       "hpMul": 3.63,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 3.82,
+       "speedMul": 1.08
+      },
+      {
+       "type": "shield",
+       "count": 4,
+       "hpMul": 3.82,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 4.0,
+       "speedMul": 1.1
+      },
+      {
+       "type": "shield",
+       "count": 4,
+       "hpMul": 4.0,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 12,
+       "hpMul": 4.19,
+       "speedMul": 1.12
+      },
+      {
+       "type": "shield",
+       "count": 5,
+       "hpMul": 4.19,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 4.37,
+       "speedMul": 1.14
+      },
+      {
+       "type": "shield",
+       "count": 1,
+       "hpMul": 4.37,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_frost",
+      "name": "霜角牦",
+      "hp": 4760,
+      "skill": "冰甲：周期性护盾，需破盾",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 16,
+   "zone": 4,
+   "zoneName": "余烬山谷",
+   "indexInZone": 1,
+   "theme": "ember_valley",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 3.2,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 3.39,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 3.58,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 3.78,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 3.97,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_4_1",
+      "name": "余烬山谷精英",
+      "hp": 2070,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 17,
+   "zone": 4,
+   "zoneName": "余烬山谷",
+   "indexInZone": 2,
+   "theme": "ember_valley",
+   "enemyPool": [
+    "slime",
+    "split"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 3.52,
+       "speedMul": 1.0
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 3.52,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 3.73,
+       "speedMul": 1.02
+      },
+      {
+       "type": "split",
+       "count": 2,
+       "hpMul": 3.73,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 3.94,
+       "speedMul": 1.04
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 3.94,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 4.15,
+       "speedMul": 1.06
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 4.15,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 4.36,
+       "speedMul": 1.08
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 4.36,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_4_2",
+      "name": "余烬山谷精英",
+      "hp": 2277,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 18,
+   "zone": 4,
+   "zoneName": "余烬山谷",
+   "indexInZone": 3,
+   "theme": "ember_valley",
+   "enemyPool": [
+    "slime",
+    "split"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 3.84,
+       "speedMul": 1.0
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 3.84,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 4.07,
+       "speedMul": 1.02
+      },
+      {
+       "type": "split",
+       "count": 2,
+       "hpMul": 4.07,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 4.3,
+       "speedMul": 1.04
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 4.3,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 4.53,
+       "speedMul": 1.06
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 4.53,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 4.76,
+       "speedMul": 1.08
+      },
+      {
+       "type": "split",
+       "count": 4,
+       "hpMul": 4.76,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 4.99,
+       "speedMul": 1.1
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 4.99,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_4_3",
+      "name": "余烬山谷精英",
+      "hp": 2484,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 19,
+   "zone": 4,
+   "zoneName": "余烬山谷",
+   "indexInZone": 4,
+   "theme": "ember_valley",
+   "enemyPool": [
+    "slime",
+    "split"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 4.16,
+       "speedMul": 1.0
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 4.16,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 4.41,
+       "speedMul": 1.02
+      },
+      {
+       "type": "split",
+       "count": 2,
+       "hpMul": 4.41,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 4.66,
+       "speedMul": 1.04
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 4.66,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 4.91,
+       "speedMul": 1.06
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 4.91,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 5.16,
+       "speedMul": 1.08
+      },
+      {
+       "type": "split",
+       "count": 4,
+       "hpMul": 5.16,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 5.41,
+       "speedMul": 1.1
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 5.41,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_4_4",
+      "name": "余烬山谷精英",
+      "hp": 2691,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 20,
+   "zone": 4,
+   "zoneName": "余烬山谷",
+   "indexInZone": 5,
+   "theme": "ember_valley",
+   "enemyPool": [
+    "slime",
+    "split"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 4.48,
+       "speedMul": 1.0
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 4.48,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 4.75,
+       "speedMul": 1.02
+      },
+      {
+       "type": "split",
+       "count": 2,
+       "hpMul": 4.75,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 5.02,
+       "speedMul": 1.04
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 5.02,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 5.29,
+       "speedMul": 1.06
+      },
+      {
+       "type": "split",
+       "count": 3,
+       "hpMul": 5.29,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 5.56,
+       "speedMul": 1.08
+      },
+      {
+       "type": "split",
+       "count": 4,
+       "hpMul": 5.56,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 5.82,
+       "speedMul": 1.1
+      },
+      {
+       "type": "split",
+       "count": 4,
+       "hpMul": 5.82,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 12,
+       "hpMul": 6.09,
+       "speedMul": 1.12
+      },
+      {
+       "type": "split",
+       "count": 5,
+       "hpMul": 6.09,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 6.36,
+       "speedMul": 1.14
+      },
+      {
+       "type": "split",
+       "count": 1,
+       "hpMul": 6.36,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_ember",
+      "name": "余烬蜥王",
+      "hp": 6440,
+      "skill": "熔岩喷发：地面灼烧，需护盾伙伴",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 21,
+   "zone": 5,
+   "zoneName": "夜语密林",
+   "indexInZone": 1,
+   "theme": "night_grove",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 4.6,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 4.88,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 5.15,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 5.43,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 5.7,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_5_1",
+      "name": "夜语密林精英",
+      "hp": 2700,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 22,
+   "zone": 5,
+   "zoneName": "夜语密林",
+   "indexInZone": 2,
+   "theme": "night_grove",
+   "enemyPool": [
+    "slime",
+    "heal"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 5.06,
+       "speedMul": 1.0
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 5.06,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 5.36,
+       "speedMul": 1.02
+      },
+      {
+       "type": "heal",
+       "count": 2,
+       "hpMul": 5.36,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 5.67,
+       "speedMul": 1.04
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 5.67,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 5.97,
+       "speedMul": 1.06
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 5.97,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 6.27,
+       "speedMul": 1.08
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 6.27,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_5_2",
+      "name": "夜语密林精英",
+      "hp": 2970,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 23,
+   "zone": 5,
+   "zoneName": "夜语密林",
+   "indexInZone": 3,
+   "theme": "night_grove",
+   "enemyPool": [
+    "slime",
+    "heal"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 5.52,
+       "speedMul": 1.0
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 5.52,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 5.85,
+       "speedMul": 1.02
+      },
+      {
+       "type": "heal",
+       "count": 2,
+       "hpMul": 5.85,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 6.18,
+       "speedMul": 1.04
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 6.18,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 6.51,
+       "speedMul": 1.06
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 6.51,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 6.84,
+       "speedMul": 1.08
+      },
+      {
+       "type": "heal",
+       "count": 4,
+       "hpMul": 6.84,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 7.18,
+       "speedMul": 1.1
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 7.18,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_5_3",
+      "name": "夜语密林精英",
+      "hp": 3240,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 24,
+   "zone": 5,
+   "zoneName": "夜语密林",
+   "indexInZone": 4,
+   "theme": "night_grove",
+   "enemyPool": [
+    "slime",
+    "heal"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 5.98,
+       "speedMul": 1.0
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 5.98,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 6.34,
+       "speedMul": 1.02
+      },
+      {
+       "type": "heal",
+       "count": 2,
+       "hpMul": 6.34,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 6.7,
+       "speedMul": 1.04
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 6.7,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 7.06,
+       "speedMul": 1.06
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 7.06,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 7.42,
+       "speedMul": 1.08
+      },
+      {
+       "type": "heal",
+       "count": 4,
+       "hpMul": 7.42,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 7.77,
+       "speedMul": 1.1
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 7.77,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_5_4",
+      "name": "夜语密林精英",
+      "hp": 3510,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 25,
+   "zone": 5,
+   "zoneName": "夜语密林",
+   "indexInZone": 5,
+   "theme": "night_grove",
+   "enemyPool": [
+    "slime",
+    "heal"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 6.44,
+       "speedMul": 1.0
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 6.44,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 6.83,
+       "speedMul": 1.02
+      },
+      {
+       "type": "heal",
+       "count": 2,
+       "hpMul": 6.83,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 7.21,
+       "speedMul": 1.04
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 7.21,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 7.6,
+       "speedMul": 1.06
+      },
+      {
+       "type": "heal",
+       "count": 3,
+       "hpMul": 7.6,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 7.99,
+       "speedMul": 1.08
+      },
+      {
+       "type": "heal",
+       "count": 4,
+       "hpMul": 7.99,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 8.37,
+       "speedMul": 1.1
+      },
+      {
+       "type": "heal",
+       "count": 4,
+       "hpMul": 8.37,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 12,
+       "hpMul": 8.76,
+       "speedMul": 1.12
+      },
+      {
+       "type": "heal",
+       "count": 5,
+       "hpMul": 8.76,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 9.14,
+       "speedMul": 1.14
+      },
+      {
+       "type": "heal",
+       "count": 1,
+       "hpMul": 9.14,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_night",
+      "name": "夜影枭",
+      "hp": 8400,
+      "skill": "暗影分身：分裂两只半血分身",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 26,
+   "zone": 6,
+   "zoneName": "苔石城",
+   "indexInZone": 1,
+   "theme": "moss_citadel",
+   "enemyPool": [
+    "slime"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 6.5,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 7,
+       "hpMul": 6.89,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 7.28,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 7.67,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 3,
+       "hpMul": 8.06,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_6_1",
+      "name": "苔石城精英",
+      "hp": 3510,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 27,
+   "zone": 6,
+   "zoneName": "苔石城",
+   "indexInZone": 2,
+   "theme": "moss_citadel",
+   "enemyPool": [
+    "slime",
+    "summon"
+   ],
+   "waveCount": 5,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 7.15,
+       "speedMul": 1.0
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 7.15,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 7.58,
+       "speedMul": 1.02
+      },
+      {
+       "type": "summon",
+       "count": 2,
+       "hpMul": 7.58,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 8.01,
+       "speedMul": 1.04
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 8.01,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 8.44,
+       "speedMul": 1.06
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 8.44,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 8.87,
+       "speedMul": 1.08
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 8.87,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_6_2",
+      "name": "苔石城精英",
+      "hp": 3861,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 28,
+   "zone": 6,
+   "zoneName": "苔石城",
+   "indexInZone": 3,
+   "theme": "moss_citadel",
+   "enemyPool": [
+    "slime",
+    "summon"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 7.8,
+       "speedMul": 1.0
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 7.8,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 8.27,
+       "speedMul": 1.02
+      },
+      {
+       "type": "summon",
+       "count": 2,
+       "hpMul": 8.27,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 8.74,
+       "speedMul": 1.04
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 8.74,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 9.2,
+       "speedMul": 1.06
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 9.2,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 9.67,
+       "speedMul": 1.08
+      },
+      {
+       "type": "summon",
+       "count": 4,
+       "hpMul": 9.67,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 10.14,
+       "speedMul": 1.1
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 10.14,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_6_3",
+      "name": "苔石城精英",
+      "hp": 4212,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 29,
+   "zone": 6,
+   "zoneName": "苔石城",
+   "indexInZone": 4,
+   "theme": "moss_citadel",
+   "enemyPool": [
+    "slime",
+    "summon"
+   ],
+   "waveCount": 6,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 8.45,
+       "speedMul": 1.0
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 8.45,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 8.96,
+       "speedMul": 1.02
+      },
+      {
+       "type": "summon",
+       "count": 2,
+       "hpMul": 8.96,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 9.46,
+       "speedMul": 1.04
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 9.46,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 9.97,
+       "speedMul": 1.06
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 9.97,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 10.48,
+       "speedMul": 1.08
+      },
+      {
+       "type": "summon",
+       "count": 4,
+       "hpMul": 10.48,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 2,
+       "hpMul": 10.99,
+       "speedMul": 1.1
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 10.99,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 2
+     },
+     "boss": {
+      "id": "elite_6_4",
+      "name": "苔石城精英",
+      "hp": 4563,
+      "skill": "精英：血量与攻速略高，无特殊机制",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 6,
+    "boxes": 2,
+    "balls": 0
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  },
+  {
+   "id": 30,
+   "zone": 6,
+   "zoneName": "苔石城",
+   "indexInZone": 5,
+   "theme": "moss_citadel",
+   "enemyPool": [
+    "slime",
+    "summon"
+   ],
+   "waveCount": 8,
+   "waves": [
+    {
+     "wave": 1,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 9.1,
+       "speedMul": 1.0
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 9.1,
+       "speedMul": 1.0
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 2,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 5,
+       "hpMul": 9.65,
+       "speedMul": 1.02
+      },
+      {
+       "type": "summon",
+       "count": 2,
+       "hpMul": 9.65,
+       "speedMul": 1.02
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 3,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 6,
+       "hpMul": 10.19,
+       "speedMul": 1.04
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 10.19,
+       "speedMul": 1.04
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 4,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 8,
+       "hpMul": 10.74,
+       "speedMul": 1.06
+      },
+      {
+       "type": "summon",
+       "count": 3,
+       "hpMul": 10.74,
+       "speedMul": 1.06
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 5,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 9,
+       "hpMul": 11.28,
+       "speedMul": 1.08
+      },
+      {
+       "type": "summon",
+       "count": 4,
+       "hpMul": 11.28,
+       "speedMul": 1.08
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 6,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 11,
+       "hpMul": 11.83,
+       "speedMul": 1.1
+      },
+      {
+       "type": "summon",
+       "count": 4,
+       "hpMul": 11.83,
+       "speedMul": 1.1
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 7,
+     "isBoss": false,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 12,
+       "hpMul": 12.38,
+       "speedMul": 1.12
+      },
+      {
+       "type": "summon",
+       "count": 5,
+       "hpMul": 12.38,
+       "speedMul": 1.12
+      }
+     ],
+     "reward": {
+      "candy": 1
+     }
+    },
+    {
+     "wave": 8,
+     "isBoss": true,
+     "enemies": [
+      {
+       "type": "slime",
+       "count": 4,
+       "hpMul": 12.92,
+       "speedMul": 1.14
+      },
+      {
+       "type": "summon",
+       "count": 1,
+       "hpMul": 12.92,
+       "speedMul": 1.14
+      }
+     ],
+     "reward": {
+      "candy": 4
+     },
+     "boss": {
+      "id": "boss_moss",
+      "name": "苔石巨人",
+      "hp": 10920,
+      "skill": "苔石回生：缓慢自愈，需爆发窗口",
+      "questions": 3
+     }
+    }
+   ],
+   "firstClear": {
+    "candy": 8,
+    "boxes": 4,
+    "balls": 1
+   },
+   "repeatClear": {
+    "candyCapPerDay": 20,
+    "note": "重复通关只给糖，计入每日上限"
+   }
+  }
+ ]
+}
