@@ -104,6 +104,11 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   FrameJankMeter.start();
   UiStallWatchdog.start();
   UiStallWatchdog.mark('boot');
+  // 首帧之后换个阶段名，这样「启动期同步阻塞」和「点开视频同步阻塞」
+  // 事后能靠阶段名区分开，不用再靠时间猜。
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    UiStallWatchdog.mark('app.firstFrame');
+  });
 
   /// Add this line to get the error stack trace in release mode
   FlutterError.demangleStackTrace = (StackTrace stack) {
