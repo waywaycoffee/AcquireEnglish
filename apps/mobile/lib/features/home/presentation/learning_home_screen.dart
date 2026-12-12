@@ -32,6 +32,7 @@ import 'product_feedback_sheet.dart';
 import 'widgets/home_config_product_cards.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/today_study_section.dart';
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
@@ -310,6 +311,17 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   }
 
   @override
+  /// PERF 二分区：首页卡顿定位时用 `--dart-define=HOME_SECTION=today,path`
+  /// 只渲染部分区块，看帧率是否恢复。非 PERF_LOG 构建恒为 true，不影响线上。
+  static const String _homeSectionFilter = String.fromEnvironment(
+    'HOME_SECTION',
+  );
+
+  bool _showHomeSection(String id) {
+    if (!FrameJankMeter.enabled || _homeSectionFilter.isEmpty) return true;
+    return _homeSectionFilter.split(',').contains(id);
+  }
+
   Widget build(BuildContext context) {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
@@ -518,13 +530,16 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
                         children: switch (_homeTab) {
                           HomeInpageTab.study => <Widget>[
-                              const TodayStudySection(),
+                              if (_showHomeSection('today'))
+                                const TodayStudySection(),
                               const SizedBox(height: 18),
-                              KeyedSubtree(
-                                key: _vocabKey,
-                                child: const TodayPathCard(),
-                              ),
+                              if (_showHomeSection('path'))
+                                KeyedSubtree(
+                                  key: _vocabKey,
+                                  child: const TodayPathCard(),
+                                ),
                               const SizedBox(height: 16),
+                              if (_showHomeSection('log'))
                               InkWell(
                                 onTap: () => showTodayStudyLogSheet(context),
                                 borderRadius: BorderRadius.circular(8),
