@@ -441,7 +441,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _enemies.remove(m);
     final double x = _ex.remove(m.id) ?? 0.5;
     _kills++;
-    _energy = min(100, _energy + (m.isBoss ? 0 : 2));
+    _energy = min(100, _energy + (m.isBoss ? 0 : 4));
     if (m.marked) _collectWord(m);
     _addFloat(
       x: x,
@@ -502,7 +502,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   // ------------------------------------------------------------ 答题
 
-  Future<void> _askQuestion({bool manual = false}) async {
+  /// 底部“答题”按钮的手动小考：出一道词卡题，答对充能 + 全场强击。
+  Future<void> _askManualQuiz() async {
     if (_quizBusy || !mounted || _finishing) return;
     _quizBusy = true;
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
@@ -525,14 +526,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         ),
       ],
       onPlay: (String lemma) async {},
-      title: manual ? '词卡小考' : '路上遇到考官',
+      title: '词卡小考',
     );
     if (!mounted) {
       _quizBusy = false;
       return;
     }
-    _asked += outcome.asked;
-    _correct += outcome.correct;
     final bool ok = outcome.asked > 0 && outcome.correct >= outcome.asked;
     setState(() {
       if (ok) {
@@ -862,7 +861,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                           _BottomBar(
                             barrier: _barrier / _barrierMax,
                             energy: _energy,
-                            onQuiz: () => _askQuestion(manual: true),
+                            onQuiz: _askManualQuiz,
                             onBurst: _castBurst,
                             onShield: _castShield,
                           ),
@@ -1269,6 +1268,7 @@ class _BottomBar extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               _SkillButton(
                 label: '答题',
