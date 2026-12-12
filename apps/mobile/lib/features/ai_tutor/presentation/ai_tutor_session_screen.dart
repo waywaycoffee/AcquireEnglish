@@ -1397,12 +1397,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
               ),
             ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+                child: Row(
                   children: <Widget>[
-                    _Pill(
+                    _ModeTab(
                       label: _askMode ? '每天一节课' : '每天一节课 ✓',
                       selected: !_askMode,
                       onTap: () {
@@ -1413,7 +1411,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         unawaited(_openGuided());
                       },
                     ),
-                    _Pill(
+                    const SizedBox(width: 16),
+                    _ModeTab(
                       label: _askMode ? '随时问进行中' : '随时问伴读',
                       selected: _askMode,
                       onTap: () => setState(() {
@@ -1421,14 +1420,16 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         _companionMode = CompanionMode.askAnytime;
                       }),
                     ),
+                    const Spacer(),
                     if (_contextPassage.isNotEmpty || _contextExcerpt.isNotEmpty)
-                      _Pill(
+                      _OutlineChip(
                         label: '听概要',
                         selected: false,
-                        accent: true,
                         onTap: () => unawaited(_openListenOverview()),
                       ),
-                    _Pill(
+                    if (_contextPassage.isNotEmpty || _contextExcerpt.isNotEmpty)
+                      const SizedBox(width: 8),
+                    _OutlineChip(
                       label: '出题巩固',
                       selected: false,
                       onTap: () {
@@ -1436,21 +1437,22 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         unawaited(_generateQuiz());
                       },
                     ),
-                    if (_contextExcerpt.isNotEmpty)
-                      _Pill(
+                    if (_contextExcerpt.isNotEmpty) ...<Widget>[
+                      const SizedBox(width: 8),
+                      _OutlineChip(
                         label: '讲解这句',
                         selected: false,
-                        accent: true,
                         onTap: () => unawaited(
                           _send('请结合这句台词，用简明中英讲解重点词汇和语法。'),
                         ),
                       ),
-                    if (_contextExcerpt.isNotEmpty)
-                      _Pill(
+                      const SizedBox(width: 8),
+                      _OutlineChip(
                         label: '记难词',
                         selected: false,
                         onTap: () => unawaited(_markContextHardWord()),
                       ),
+                    ],
                   ],
                 ),
               ),
@@ -1461,17 +1463,16 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   runSpacing: 8,
                   children: <Widget>[
                     for (final TutorFocusMaterial chip in _chips)
-                      _Pill(
+                      _OutlineChip(
                         label: chip.focusLine,
                         selected: chip.materialId == _focus.materialId,
                         onTap: () => _selectChip(chip),
                       ),
                     if (_focus.materialType == 'word' &&
                         wordClipBadgeVisible(_focus.materialId))
-                      _Pill(
+                      _OutlineChip(
                         label: '看影视例句',
                         selected: false,
-                        accent: true,
                         onTap: () => unawaited(
                           launchWordClipForCard(
                             context,
@@ -1557,17 +1558,16 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
                 child: Row(
                   children: <Widget>[
-                    _Pill(
+                    _OutlineChip(
                       label: _voiceDialogue ? '语音对话 ✓' : '语音对话',
                       selected: _voiceDialogue,
-                      accent: true,
                       onTap: () => setState(() {
                         _voiceDialogue = true;
                         _askMode = true;
                       }),
                     ),
                     const SizedBox(width: 8),
-                    _Pill(
+                    _OutlineChip(
                       label: !_voiceDialogue ? '打字答疑 ✓' : '打字答疑',
                       selected: !_voiceDialogue,
                       onTap: () => setState(() {
@@ -1592,7 +1592,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
                   child: Row(
                     children: <Widget>[
-                      _Pill(
+                      _OutlineChip(
                         label: _tutorVoiceStyle == 'cn_teacher'
                             ? '中教腔 ✓'
                             : '中教腔',
@@ -1602,7 +1602,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                         ),
                       ),
                       const SizedBox(width: 8),
-                      _Pill(
+                      _OutlineChip(
                         label: _tutorVoiceStyle == 'native_teacher'
                             ? '外教腔 ✓'
                             : '外教腔',
@@ -1683,10 +1683,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       runSpacing: 6,
                       children: <Widget>[
                         for (final String chip in _quickReplies)
-                          _Pill(
+                          _OutlineChip(
                             label: chip,
                             selected: false,
-                            accent: true,
                             onTap: () {
                               if (_busy) return;
                               unawaited(_send(chip));
@@ -1697,71 +1696,66 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _busy ? null : () => unawaited(_openGuided()),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppDesignTokens.navAccent,
+                      foregroundColor: AppDesignTokens.onAccent,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      '继续语音课',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Expanded(
-                      child: FilledButton(
-                        onPressed:
-                            _busy ? null : () => unawaited(_openGuided()),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppDesignTokens.navAccent,
-                          foregroundColor: AppDesignTokens.onAccent,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          '继续语音课',
-                          style: TextStyle(fontWeight: FontWeight.w800),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _busy
-                            ? null
-                            : () => unawaited(
-                                  _send(
-                                    '请用口语风格简要讲解 ${_focus.materialId} 的核心用法，并给我一句可以马上开口说的例句。',
-                                  ),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => unawaited(
+                                _send(
+                                  '请用口语风格简要讲解 ${_focus.materialId} 的核心用法，并给我一句可以马上开口说的例句。',
                                 ),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppDesignTokens.textPrimary,
-                          side: BorderSide(color: AppDesignTokens.borderGray),
-                          backgroundColor: AppDesignTokens.appWhite,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          '向老师追问',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                              ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppDesignTokens.textSecondary,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: const Text(
+                        '文字追问',
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: _busy
-                            ? null
-                            : () => unawaited(_startVoiceChallenge()),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppDesignTokens.textPrimary,
-                          side: BorderSide(color: AppDesignTokens.borderGray),
-                          backgroundColor: AppDesignTokens.appWhite,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text(
-                          '开口互动',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                    Text(
+                      '·',
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => unawaited(_startVoiceChallenge()),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppDesignTokens.textSecondary,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: const Text(
+                        '开口互动',
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],
@@ -1771,60 +1765,55 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                 SafeArea(
                   top: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                    child: Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: TextField(
-                            controller: _input,
-                            minLines: 1,
-                            maxLines: 4,
-                            enabled: !_busy,
-                            style: TextStyle(color: AppDesignTokens.textPrimary),
-                            decoration: InputDecoration(
-                              hintText: '打字追问老师…',
-                            hintStyle: TextStyle(
-                              color: AppDesignTokens.textSecondary,
-                            ),
-                            filled: true,
-                            fillColor: AppDesignTokens.appWhite,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
-                              borderSide: BorderSide(
-                                color: AppDesignTokens.borderGray,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
-                              borderSide: BorderSide(
-                                color: AppDesignTokens.borderGray,
-                              ),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 12,
-                            ),
-                          ),
-                          onSubmitted: (_) => unawaited(_send()),
+                    padding: const EdgeInsets.fromLTRB(16, 0, 12, 10),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          top: BorderSide(color: AppDesignTokens.borderGray),
                         ),
                       ),
-                        const SizedBox(width: 8),
-                        FilledButton(
-                          onPressed: _busy ? null : () => unawaited(_send()),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppDesignTokens.navAccent,
-                            foregroundColor: AppDesignTokens.onAccent,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: TextField(
+                              controller: _input,
+                              minLines: 1,
+                              maxLines: 4,
+                              enabled: !_busy,
+                              style: TextStyle(
+                                color: AppDesignTokens.textPrimary,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: '打字追问老师…',
+                                hintStyle: TextStyle(
+                                  color: AppDesignTokens.textSecondary,
+                                ),
+                                filled: false,
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 2,
+                                  vertical: 10,
+                                ),
+                              ),
+                              onSubmitted: (_) => unawaited(_send()),
                             ),
                           ),
-                          child: const Text('发送'),
-                        ),
-                      ],
+                          TextButton(
+                            onPressed:
+                                _busy ? null : () => unawaited(_send()),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppDesignTokens.textSecondary,
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            child: const Text(
+                              '发送',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 )
@@ -2034,44 +2023,93 @@ class _DhStage extends StatelessWidget {
   }
 }
 
-class _Pill extends StatelessWidget {
-  const _Pill({
+class _ModeTab extends StatelessWidget {
+  const _ModeTab({
     required this.label,
     required this.selected,
     required this.onTap,
-    this.accent = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final bool accent;
 
   @override
   Widget build(BuildContext context) {
-    final Color fg = selected
-        ? AppDesignTokens.onAccent
-        : (accent ? AppDesignTokens.brandTeal : AppDesignTokens.textPrimary);
-    final Color border = selected
-        ? AppDesignTokens.navAccent
-        : (accent ? AppDesignTokens.brandTeal : AppDesignTokens.borderGray);
     return Material(
-      color: selected ? AppDesignTokens.navAccent : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(20),
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(4),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: selected
+                      ? AppDesignTokens.navAccent
+                      : Colors.transparent,
+                  width: 2,
+                ),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 5),
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: selected
+                      ? AppDesignTokens.navAccent
+                      : AppDesignTokens.textSecondary,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OutlineChip extends StatelessWidget {
+  const _OutlineChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
+            color: Colors.transparent,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: border),
+            border: Border.all(
+              color: selected
+                  ? AppDesignTokens.navAccent.withValues(alpha: 0.55)
+                  : AppDesignTokens.borderGray,
+            ),
           ),
           child: Text(
             label,
             style: TextStyle(
-              color: fg,
-              fontWeight: FontWeight.w700,
+              color: selected
+                  ? AppDesignTokens.navAccent
+                  : AppDesignTokens.textSecondary,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
               fontSize: 12,
             ),
           ),
@@ -2108,65 +2146,64 @@ class _Bubble extends StatelessWidget {
       );
     }
 
-    final Color bg = mine
-        ? AppDesignTokens.navAccent.withValues(alpha: 0.22)
-        : AppDesignTokens.appWhite;
+    final TextStyle bodyStyle = TextStyle(
+      color: mine ? AppDesignTokens.textSecondary : AppDesignTokens.textPrimary,
+      height: 1.5,
+      fontSize: 14,
+    );
 
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            if (!mine) ...<Widget>[
-              ClipOval(
-                child: Image.asset(
-                  personaAsset,
-                  width: 28,
-                  height: 28,
-                  fit: BoxFit.cover,
-                  errorBuilder:
-                      (BuildContext context, Object error, StackTrace? st) {
-                    return CircleAvatar(
-                      radius: 14,
-                      backgroundColor: AppDesignTokens.navAccentSoft,
-                      child: Icon(
-                        Icons.person,
-                        size: 16,
-                        color: AppDesignTokens.navAccent,
-                      ),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 8),
-            ],
-            Flexible(
-              child: Container(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.sizeOf(context).width * 0.72,
-                ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppDesignTokens.borderGray),
-                ),
-                child: Text(
-                  turn.text,
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    height: 1.45,
-                    fontSize: 15,
-                  ),
-                ),
-              ),
+    if (mine) {
+      return Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 10, left: 36),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * 0.78,
             ),
-          ],
+            child: Text(
+              turn.text,
+              textAlign: TextAlign.right,
+              style: bodyStyle,
+            ),
+          ),
         ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ClipOval(
+            child: Image.asset(
+              personaAsset,
+              width: 28,
+              height: 28,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? st) {
+                return CircleAvatar(
+                  radius: 14,
+                  backgroundColor: AppDesignTokens.navAccentSoft,
+                  child: Icon(
+                    Icons.person,
+                    size: 16,
+                    color: AppDesignTokens.navAccent,
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              turn.text,
+              style: bodyStyle,
+            ),
+          ),
+        ],
       ),
     );
   }
