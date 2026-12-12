@@ -190,20 +190,24 @@ class _PetEvolutionViewState extends State<_PetEvolutionView>
                             ),
                           ),
                           const SizedBox(height: 10),
-                          _Bar(
-                            label: '攻击',
-                            ratio: bars,
-                            from: widget.atkBefore,
-                            to: widget.atkAfter,
-                            color: const Color(0xFFE88C6F),
+                          Center(
+                            child: _Bar(
+                              label: '攻击',
+                              ratio: bars,
+                              from: widget.atkBefore,
+                              to: widget.atkAfter,
+                              color: const Color(0xFFE88C6F),
+                            ),
                           ),
                           const SizedBox(height: 6),
-                          _Bar(
-                            label: '生命',
-                            ratio: bars,
-                            from: widget.hpBefore,
-                            to: widget.hpAfter,
-                            color: const Color(0xFF6FB1C7),
+                          Center(
+                            child: _Bar(
+                              label: '生命',
+                              ratio: bars,
+                              from: widget.hpBefore,
+                              to: widget.hpAfter,
+                              color: const Color(0xFF6FB1C7),
+                            ),
                           ),
                         ],
                       ),
@@ -258,9 +262,10 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         SizedBox(
-          width: 40,
+          width: 44,
           child: Text(
             label,
             style: const TextStyle(color: Colors.white70, fontSize: 12),
