@@ -358,13 +358,15 @@ class _TapPictureBookShelfScreenState
             const SizedBox(height: 8),
             _buildCategoryStrip(active),
           ],
-          if (active.id == _razSeriesId) ...<Widget>[
+          if (active.id == _razSeriesId && _selectedRazLevel != null) ...<Widget>[
             const SizedBox(height: 8),
             _buildRazLevelStrip(active),
           ],
           const SizedBox(height: 12),
-          _buildContinueCard(active),
-          const SizedBox(height: 18),
+          if (!(active.id == _razSeriesId && _selectedRazLevel == null))
+            _buildContinueCard(active),
+          if (!(active.id == _razSeriesId && _selectedRazLevel == null))
+            const SizedBox(height: 18),
           ..._buildSections(active, catalog, tileWidth),
           Text(
             '已入库 ${_books.length} 本 · 下拉刷新',
@@ -413,11 +415,13 @@ class _TapPictureBookShelfScreenState
                   _buildCategoryStrip(active),
                   const SizedBox(height: 12),
                 ],
-                if (active.id == _razSeriesId) ...<Widget>[
+                if (active.id == _razSeriesId &&
+                    _selectedRazLevel != null) ...<Widget>[
                   _buildRazLevelStrip(active),
                   const SizedBox(height: 12),
                 ],
-                _buildContinueCard(active),
+                if (!(active.id == _razSeriesId && _selectedRazLevel == null))
+                  _buildContinueCard(active),
                 ..._buildSections(
                   active,
                   catalog,
@@ -446,7 +450,7 @@ class _TapPictureBookShelfScreenState
         : (active.id == _razSeriesId
               ? (_selectedRazLevel != null
                     ? 'Level ${_selectedRazLevel!}'
-                    : '全部级别')
+                    : '按级别选书')
               : active.label);
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 14),
@@ -548,7 +552,7 @@ class _TapPictureBookShelfScreenState
     );
   }
 
-  /// Horizontal paged level tabs for RAZ (aa / a / b … z).
+  /// Breadcrumb strip while inside a RAZ level folder.
   Widget _buildRazLevelStrip(_TapSeriesGroup active) {
     final List<_TapLevelGroup> levels = active.levels;
     if (levels.isEmpty) return const SizedBox.shrink();
@@ -561,9 +565,9 @@ class _TapPictureBookShelfScreenState
         itemBuilder: (BuildContext context, int index) {
           if (index == 0) {
             return _buildFilterChip(
-              label: '全部级别',
+              label: '级别文件夹',
               count: active.count,
-              selected: _selectedRazLevel == null,
+              selected: false,
               compact: true,
               onTap: () => setState(() => _selectedRazLevel = null),
             );
@@ -897,20 +901,207 @@ class _TapPictureBookShelfScreenState
           tileWidth: tileWidth,
         );
       }
-      return <Widget>[
-        for (final _TapLevelGroup level in active.levels)
-          ..._buildSection(
-            title: 'Level ${level.label}',
-            books: level.books,
-            tileWidth: tileWidth,
-            razLevel: level.label,
-          ),
-      ];
+      return <Widget>[_buildRazLevelFolderGrid(active, tileWidth)];
     }
     return _buildSection(
       title: showSeriesHeader ? active.label : '全部绘本',
       books: active.books,
       tileWidth: tileWidth,
+    );
+  }
+
+  Widget _buildRazLevelFolderGrid(_TapSeriesGroup active, double tileWidth) {
+    final List<_TapLevelGroup> levels = active.levels;
+    if (levels.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 48),
+        child: Text(
+          '暂无 RAZ 级别数据',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 13),
+        ),
+      );
+    }
+    // Folder cards are taller (cover + label); derive height from width.
+    final double folderWidth = tileWidth;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '级别文件夹',
+                  style: TextStyle(
+                    color: AppDesignTokens.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                '${levels.length} 级 · ${active.count} 本',
+                style: TextStyle(
+                  color: AppDesignTokens.textSecondary,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Wrap(
+          spacing: 12,
+          runSpacing: 14,
+          children: <Widget>[
+            for (final _TapLevelGroup level in levels)
+              SizedBox(
+                width: folderWidth,
+                child: _buildRazLevelFolder(level),
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+
+  Widget _buildRazLevelFolder(_TapLevelGroup level) {
+    final String cover = level.books
+        .map(_coverUrl)
+        .firstWhere((String url) => url.isNotEmpty, orElse: () => '');
+    final List<String> stack = level.books
+        .map(_coverUrl)
+        .where((String url) => url.isNotEmpty)
+        .take(3)
+        .toList();
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => setState(() => _selectedRazLevel = level.label),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            AspectRatio(
+              aspectRatio: 1.15,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  if (cover.isNotEmpty)
+                    Image.network(
+                      cover,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _coverFallback(),
+                    )
+                  else
+                    _coverFallback(),
+                  Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: <Color>[
+                          Colors.black.withValues(alpha: 0.05),
+                          Colors.black.withValues(alpha: 0.55),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (stack.length > 1)
+                    Positioned(
+                      right: 8,
+                      top: 8,
+                      child: Row(
+                        children: <Widget>[
+                          for (int i = 1; i < stack.length; i++)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(6),
+                                child: Image.network(
+                                  stack[i],
+                                  width: 28,
+                                  height: 36,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) =>
+                                      const SizedBox.shrink(),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  Positioned(
+                    left: 10,
+                    bottom: 10,
+                    right: 10,
+                    child: Row(
+                      children: <Widget>[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppDesignTokens.brandGreen,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            'Level ${level.label}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        Icon(
+                          Icons.folder_open_rounded,
+                          color: Colors.white.withValues(alpha: 0.92),
+                          size: 20,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'Level ${level.label}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${level.books.length} 本绘本 · 点进文件夹',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.textSecondary,
+                      fontSize: 10,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -1029,7 +1220,7 @@ class _TapPictureBookShelfScreenState
     final String bookId = _bookId(row);
     final String title = _bookTitle(row);
     final String cover = _coverUrl(row);
-    final String level = '${row['level'] ?? ''}'.trim();
+    final String level = TapRazLevels.display(TapRazLevels.levelOfRow(row));
     final int pages = _pageCount(row);
     final String seriesId = _seriesIdFor(row);
     final String metaLabel = seriesId == _scienceSeriesId
@@ -1544,7 +1735,9 @@ class _TapPictureBookShelfScreenState
     if (lower == 'book-dash' || lower.contains('book dash')) {
       return 'book-dash';
     }
-    if (lower.contains('raz') || id.startsWith('tap-raz-')) {
+    if (lower.contains('raz') ||
+        id.startsWith('tap-raz-') ||
+        id.startsWith('raz-')) {
       return _razSeriesId;
     }
     if (lower.contains('oxford') || lower.contains('牛津')) return 'oxford';

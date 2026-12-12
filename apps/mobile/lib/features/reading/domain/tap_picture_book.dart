@@ -616,9 +616,23 @@ class TapRazLevels {
     return <String>[for (final String k in keys) byNorm[k]!];
   }
 
-  /// Catalog row `level` field (falls back to empty).
-  static String levelOfRow(Map<String, dynamic> row) =>
-      '${row['level'] ?? ''}'.trim();
+  /// True when [raw] is a RAZ letter level (aa / a…z), not CEFR like A1.
+  static bool isLetterLevel(String raw) {
+    final String n = normalize(raw);
+    return n.isNotEmpty && canonicalOrder.contains(n);
+  }
+
+  /// Prefer `raz_level`, then letter-like `level`, then parse `book_id` (`raz-aa-…`).
+  static String levelOfRow(Map<String, dynamic> row) {
+    final String raz = '${row['raz_level'] ?? row['razLevel'] ?? ''}'.trim();
+    if (isLetterLevel(raz)) return raz;
+    final String level = '${row['level'] ?? ''}'.trim();
+    if (isLetterLevel(level)) return level;
+    final String id = '${row['book_id'] ?? ''}'.trim().toLowerCase();
+    final Match? match = RegExp(r'^raz-(aa|[a-z])(?:-|$)').firstMatch(id);
+    if (match != null) return match.group(1)!;
+    return '';
+  }
 }
 
 /// Sequential whole-book narration helpers (prefer English page audio).

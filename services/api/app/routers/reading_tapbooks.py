@@ -138,7 +138,10 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
             cover_rel = first_image
             cover_path = book_dir / first_image.replace("/", "\\")
 
-    return {
+    raz_level = str(
+        detail.get("raz_level") or raw.get("raz_level") or ""
+    ).strip() or _raz_level_from_book_id(book_id)
+    payload: dict[str, Any] = {
         "book_id": book_id,
         "schema_version": detail.get("schemaVersion") or 1,
         "title": detail.get("title") or raw.get("title"),
@@ -159,21 +162,45 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
         or "TapBook pipeline (PolyForm Noncommercial). Book content rights remain with original publishers.",
         "pipeline": detail.get("pipeline") or raw.get("pipeline") or "tapbook",
     }
+    if raz_level:
+        payload["raz_level"] = raz_level
+    series = str(detail.get("series") or raw.get("series") or "").strip()
+    if not series and book_id.lower().startswith("raz-"):
+        series = "RAZ"
+    if series:
+        payload["series"] = series
+    return payload
+
+
+def _raz_level_from_book_id(book_id: str) -> str:
+    """Parse AA…Z from ids like raz-aa-pasta / raz-a-smile."""
+    name = (book_id or "").strip().lower()
+    if not name.startswith("raz-"):
+        return ""
+    rest = name[4:]
+    if rest.startswith("aa"):
+        return "AA"
+    if rest and rest[0].isalpha() and (len(rest) == 1 or rest[1] in "-_"):
+        return rest[0].upper()
+    return ""
 
 
 def _peek_book_meta(book_json: Path, fallback_id: str) -> dict[str, Any]:
     """Read only the small metadata fields from book.json (avoid full OCR parse)."""
     title = fallback_id
     level = "A1"
+    raz_level = ""
     page_count = 0
     book_id = fallback_id
+    series = ""
+    cover_relpath = "cover.jpg"
     try:
         # Most TapBook JSONs put title/level near the top; cap read for open speed.
         raw = book_json.read_text(encoding="utf-8")
         if len(raw) > 256_000:
             # Huge packs: prefer lightweight markers over full json.loads.
             head = raw[:120_000]
-            for key, default in (("title", title), ("level", level), ("book_id", book_id)):
+            for key in ("title", "level", "raz_level", "book_id", "series", "cover"):
                 needle = f'"{key}"'
                 idx = head.find(needle)
                 if idx < 0:
@@ -190,8 +217,14 @@ def _peek_book_meta(book_json: Path, fallback_id: str) -> dict[str, Any]:
                             title = value
                         elif key == "level" and value:
                             level = value
+                        elif key == "raz_level" and value:
+                            raz_level = value
                         elif key == "book_id" and value:
                             book_id = value
+                        elif key == "series" and value:
+                            series = value
+                        elif key == "cover" and value:
+                            cover_relpath = value
             page_count = head.count('"index"')
             if page_count <= 0:
                 page_count = raw.count('"index"')
@@ -200,6 +233,11 @@ def _peek_book_meta(book_json: Path, fallback_id: str) -> dict[str, Any]:
             if isinstance(detail, dict):
                 title = str(detail.get("title") or title).strip() or title
                 level = str(detail.get("level") or level).strip() or level
+                raz_level = str(detail.get("raz_level") or "").strip()
+                series = str(detail.get("series") or "").strip()
+                cover = str(detail.get("cover") or "").strip()
+                if cover:
+                    cover_relpath = cover
                 pages = detail.get("pages")
                 if isinstance(pages, list):
                     page_count = len(pages)
@@ -207,15 +245,24 @@ def _peek_book_meta(book_json: Path, fallback_id: str) -> dict[str, Any]:
                     book_id = str(detail.get("book_id")).strip() or book_id
     except (OSError, json.JSONDecodeError, ValueError):
         pass
-    return {
+    if not raz_level:
+        raz_level = _raz_level_from_book_id(book_id)
+    if not series and book_id.lower().startswith("raz-"):
+        series = "RAZ"
+    out: dict[str, Any] = {
         "book_id": book_id,
         "title": title,
         "level": level,
         "page_count": page_count,
-        "cover_relpath": "cover.jpg",
+        "cover_relpath": cover_relpath,
         "pipeline": "tapbook",
         "discovered": True,
     }
+    if raz_level:
+        out["raz_level"] = raz_level
+    if series:
+        out["series"] = series
+    return out
 
 
 def _scan_packaged_books(*, known_ids: set[str] | None = None) -> list[dict[str, Any]]:
@@ -252,7 +299,7 @@ def _cover_relpath_for(book_id: str, preferred: str) -> str:
     the shelf open as cheap as before — do not parse book.json here.
     """
     book_dir = _tapbooks_root() / book_id
-    rel = preferred.strip() or "cover.jpg"
+    rel = preferred.strip().lstrip("/") or "cover.jpg"
     if (book_dir / rel).is_file():
         return rel
     for candidate in (
@@ -264,6 +311,17 @@ def _cover_relpath_for(book_id: str, preferred: str) -> str:
     ):
         if (book_dir / candidate).is_file():
             return candidate
+    # RAZ / annot packs keep cover under v3-annot-*/cover.jpg or page-001.jpg.
+    try:
+        for child in sorted(book_dir.iterdir()):
+            if not child.is_dir():
+                continue
+            for name in ("cover.jpg", "cover.png", "page-001.jpg"):
+                hit = child / name
+                if hit.is_file():
+                    return f"{child.name}/{name}"
+    except OSError:
+        pass
     return rel
 
 
@@ -295,11 +353,19 @@ async def list_tapbooks() -> dict[str, Any]:
     books = []
     for book_id in sorted(by_id.keys()):
         item = by_id[book_id]
-        if not item.get("cover_url"):
-            cover_rel = _cover_relpath_for(
-                book_id, str(item.get("cover_relpath") or "cover.jpg")
-            )
-            item["cover_url"] = _public_book_url(book_id, cover_rel)
+        if not str(item.get("raz_level") or "").strip():
+            inferred = _raz_level_from_book_id(book_id)
+            if inferred:
+                item["raz_level"] = inferred
+        if not str(item.get("series") or "").strip() and book_id.lower().startswith(
+            "raz-"
+        ):
+            item["series"] = "RAZ"
+        cover_rel = _cover_relpath_for(
+            book_id,
+            str(item.get("cover_relpath") or item.get("cover") or "cover.jpg"),
+        )
+        item["cover_url"] = _public_book_url(book_id, cover_rel)
         item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
         books.append(item)
     payload = {
