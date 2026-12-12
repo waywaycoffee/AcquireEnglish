@@ -171,6 +171,63 @@ class WordGuardCollectiblesNotifier
     );
   }
 
+  /// 局内战利品落账（击杀累计的糖果 / 碎片），受每日糖果上限约束。
+  Future<WordGuardEarnResult> grantBattleLoot({
+    int candy = 0,
+    int shards = 0,
+  }) async {
+    if (candy <= 0 && shards <= 0) return const WordGuardEarnResult();
+    WordGuardCollectiblesState next = _rollDay(state);
+    final int room = (WordGuardCollectiblesState.dailyCandyCap -
+            next.candyEarnedToday)
+        .clamp(0, candy);
+    if (room <= 0 && shards <= 0) {
+      return const WordGuardEarnResult(message: '今日糖果已达上限');
+    }
+    next = next.copyWith(
+      candy: next.candy + room,
+      shards: next.shards + shards,
+      lifetimeCandy: next.lifetimeCandy + room,
+      lifetimeShards: next.lifetimeShards + shards,
+      candyEarnedToday: next.candyEarnedToday + room,
+    );
+    await _persist(next);
+    _emitReward(candy: room, shards: shards, source: 'battle');
+    return WordGuardEarnResult(
+      candyDelta: room,
+      shardDelta: shards,
+      message: '本局战利品 +$room 糖果 · +$shards 碎片',
+    );
+  }
+
+  /// 关卡首通：记录进度并发放首通奖励。
+  Future<WordGuardEarnResult> markStageCleared({
+    required String stageId,
+    required int candy,
+    required int shards,
+  }) async {
+    if (state.clearedStageIds.contains(stageId)) {
+      return const WordGuardEarnResult();
+    }
+    final Set<String> cleared =
+        Set<String>.from(state.clearedStageIds)..add(stageId);
+    WordGuardCollectiblesState next = _rollDay(state).copyWith(
+      clearedStageIds: cleared,
+      candy: state.candy + candy,
+      shards: state.shards + shards,
+      lifetimeCandy: state.lifetimeCandy + candy,
+      lifetimeShards: state.lifetimeShards + shards,
+      candyEarnedToday: state.candyEarnedToday + candy,
+    );
+    await _persist(next);
+    _emitReward(candy: candy, shards: shards, source: 'stageFirstClear');
+    return WordGuardEarnResult(
+      candyDelta: candy,
+      shardDelta: shards,
+      message: '首通奖励 +$candy 糖果 · +$shards 碎片',
+    );
+  }
+
   Future<WordGuardEarnResult> unlockPetWithShards(WordGuardPetId id) async {
     final WordGuardPetDef def = petDef(id);
     if (def.starter || state.isPetUnlocked(id)) {

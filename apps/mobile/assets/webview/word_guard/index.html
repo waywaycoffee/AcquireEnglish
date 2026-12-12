@@ -366,6 +366,7 @@ function spawnEnemy(kind) {
     kind: resolved,
     boss: isBoss,
     challenged: false,
+    challenged2: false,
     flash: 0,
     speed: isBoss ? 20 + wave * 1.2 : 38 + wave * 3,
   });
@@ -436,7 +437,11 @@ function update(dt) {
     e.y += e.speed * dt;
     if (e.boss && !e.challenged && hostDriven && e.y >= 240) {
       e.challenged = true;
-      notifyHost('boss', { wave, id: 'boss-w' + wave, health: e.hp, maxHp: e.max });
+      notifyHost('boss', { wave, id: 'boss-w' + wave, phase: 1, health: e.hp, maxHp: e.max });
+    }
+    if (e.boss && e.challenged && !e.challenged2 && hostDriven && e.hp <= e.max * 0.5) {
+      e.challenged2 = true;
+      notifyHost('boss', { wave, id: 'boss-w' + wave + '-2', phase: 2, health: e.hp, maxHp: e.max });
     }
     for (const b of bullets) {
       if (b.y > -30 && Math.abs(b.x - e.x) < 21 && Math.abs(b.y - e.y) < 22) {
@@ -787,6 +792,27 @@ window.AcquireWordGuard = {
       }
     }
     for (const e of enemies) e.speed = Math.max(18, e.speed * .85);
+    wake();
+    boostT = 1.1;
+    notifyHost('kills', snapshot());
+  },
+  /** 一段首领题结算：按 Boss 最大血量的比例扣血（0–1）。 */
+  bossDamage(ratio) {
+    const r = Math.max(0, Math.min(1.2, Number(ratio) || 0));
+    const boss = enemies.find(e => e.boss && !e.dead);
+    if (boss) {
+      boss.hp -= boss.max * r;
+      boss.flash = .32;
+      burst(boss.x, boss.y, '#ffe295', 22);
+      pop(T('大招结算!', 'TEAM STRIKE!'), boss.x, boss.y - 24, '#ffe295');
+      if (boss.hp <= 0) {
+        boss.dead = true;
+        kills++;
+        score += 60;
+        explosions.push({ x: boss.x, y: boss.y, t: 0 });
+        impact(boss.x, boss.y, '#ffe295', 48);
+      }
+    }
     wake();
     boostT = 1.1;
     notifyHost('kills', snapshot());

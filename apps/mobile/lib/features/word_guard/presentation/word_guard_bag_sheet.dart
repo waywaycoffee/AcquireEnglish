@@ -6,6 +6,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'fx/pet_evolution_dialog.dart';
 import 'fx/pet_motion.dart';
+import 'pet_companion.dart';
 import 'word_guard_collectibles_provider.dart';
 
 Future<void> showWordGuardBagSheet(BuildContext context) {
@@ -70,7 +71,40 @@ class WordGuardBagSheet extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                decoration: BoxDecoration(
+                  color: AppDesignTokens.softGray,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '宠物同学',
+                            style: TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                          Text(
+                            '学习时它陪在卡片旁边，只搭话，不讲题。',
+                            style: TextStyle(fontSize: 11),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      value: ref.watch(petCompanionEnabledProvider),
+                      onChanged: (bool v) => ref
+                          .read(petCompanionEnabledProvider.notifier)
+                          .set(v),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
               Text(
                 '出战宠物',
                 style: TextStyle(

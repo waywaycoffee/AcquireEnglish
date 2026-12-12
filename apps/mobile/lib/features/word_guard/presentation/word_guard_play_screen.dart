@@ -9,7 +9,6 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../router/rail_branch_stack.dart';
 
-import '../../boss_speak/data/boss_speak_turns.dart';
 import '../../boss_speak/domain/boss_speak_loop.dart';
 import '../../boss_speak/presentation/boss_speak_sheet.dart';
 import '../../daily_review/domain/daily_review.dart';
@@ -18,7 +17,6 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
-import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_review_settings.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
@@ -26,6 +24,8 @@ import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/word_guard_stages.dart';
+import 'boss_quiz_sheet.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_result_screen.dart';
@@ -49,12 +49,16 @@ class WordGuardPlayScreen extends ConsumerStatefulWidget {
   const WordGuardPlayScreen({
     this.forcedDeck,
     this.bookTitle = '',
+    this.stage,
     super.key,
   });
 
   /// When set (e.g. 复盘错题), skip pool loading and use this deck.
   final List<WordGuardCard>? forcedDeck;
   final String bookTitle;
+
+  /// 从森林地图进入时带上关卡；为空表示自由练习（不记首通）。
+  final WordGuardStage? stage;
 
   static const int defaultWordCount = 12;
   static const int barrierMax = 100;
@@ -94,6 +98,12 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
   bool _branchActive = true;
   int _arenaWave = 1;
   int _arenaKills = 0;
+
+  /// 本局累计战利品：击杀换算，结算时一次性落账。
+  int _lootCandy = 0;
+  int _lootShards = 0;
+  int _lootSeq = 0;
+  String _lootBurst = '';
 
   /// Boss 口语挑战：同屏只允许一轮，避免多次弹层叠加。
   bool _bossBusy = false;
@@ -218,6 +228,30 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     }
   }
 
+  /// 每 3 只小怪 +1 糖、每 10 只 +1 碎片；只增不减，可重复调用。
+  void _accrueLoot() {
+    final int candy = _arenaKills ~/ 3;
+    final int shards = _arenaKills ~/ 10;
+    int gainedCandy = candy - _lootCandy;
+    int gainedShards = shards - _lootShards;
+    if (gainedCandy <= 0 && gainedShards <= 0) return;
+    if (gainedCandy < 0) gainedCandy = 0;
+    if (gainedShards < 0) gainedShards = 0;
+    final int seq = _lootSeq + 1;
+    final StringBuffer burst = StringBuffer();
+    if (gainedCandy > 0) burst.write('+$gainedCandy 🍬');
+    if (gainedShards > 0) {
+      if (burst.isNotEmpty) burst.write('  ');
+      burst.write('+$gainedShards ✨');
+    }
+    setState(() {
+      _lootCandy = candy;
+      _lootShards = shards;
+      _lootSeq = seq;
+      _lootBurst = burst.toString();
+    });
+  }
+
   void _onArenaHostMessage(JavaScriptMessage message) {
     try {
       final Object? raw = jsonDecode(message.message);
@@ -230,6 +264,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
         final Object? k = map['kills'];
         if (w is num) _arenaWave = w.toInt();
         if (k is num) _arenaKills = k.toInt();
+        _accrueLoot();
       }
 
       switch (type) {
@@ -269,9 +304,10 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     } catch (_) {}
   }
 
-  /// Boss 推进到中段时，用当天学过的语块做一次「中译英」挑战。
+  /// 首领六题两段：出场问三题，血量过半再问三题，每段各放一次大招。
   ///
-  /// 答对：重创 Boss 并减速全场；说中文/放弃：Boss 提速。
+  /// 一段 = 听音辨义 + 中义选词 + 口语跟读；三题平均得 R，
+  /// 该段大招伤害 = Boss 最大血量 × 0.5 ×（0.55 + 0.45R），全错保底 55%。
   Future<void> _onArenaBoss(Map<dynamic, dynamic> raw) async {
     if (!mounted || _bossBusy) return;
     final String id = '${raw['id'] ?? ''}';
@@ -279,55 +315,190 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     _bossBusy = true;
     if (id.isNotEmpty) _bossDone.add(id);
 
-    final int wave = raw['wave'] is num ? (raw['wave'] as num).toInt() : _arenaWave;
+    final int wave =
+        raw['wave'] is num ? (raw['wave'] as num).toInt() : _arenaWave;
+    final int phase = raw['phase'] is num ? (raw['phase'] as num).toInt() : 1;
     await _runArenaLifecycle('pause()');
     if (!mounted) {
       _bossBusy = false;
       return;
     }
 
-    const BossTurnBuilder builder = BossTurnBuilder();
-    final BossSpeakTurn? turn = builder.fromPhrases(
-          ref.read(phraseBookProvider),
-          wave: wave,
-        ) ??
-        builder.fromCard(_current, wave: wave);
-
-    if (turn == null) {
+    final List<WordGuardCard> words = _bossQuestionWords(phase);
+    if (words.isEmpty) {
       _bossBusy = false;
       await _runArenaLifecycle('resume()');
       return;
     }
 
-    final BossSpeakState? result = await BossSpeakSheet.show(context, turn: turn);
+    double earned = 0;
+    int asked = 0;
+
+    // 1) 听音辨义：听发音，两个中文释义二选一。
+    if (words.length >= 1) {
+      final BossQuizQuestion listenQ = _listenQuestion(words[0]);
+      final BossQuizOutcome r = await showBossQuizSegment(
+        context,
+        questions: <BossQuizQuestion>[listenQ],
+        onPlay: _playBossWord,
+        title: phase == 1 ? '首领考验' : '首领再考',
+      );
+      asked += r.asked;
+      earned += r.correct;
+      _recordBossLeaks(r.leaks);
+    }
     if (!mounted) {
       _bossBusy = false;
       return;
     }
 
-    final BossGrade? grade = result?.grade;
-    final bool passed = grade?.isClean ?? false;
-    final bool partially =
-        grade != null && (grade.needsReadback || (result?.savedToBook ?? false));
-    await _runArena(
-      passed || partially ? 'bossStrike(4)' : 'bossEnrage()',
-    );
+    // 2) 中义选词：给中文释义，四个英文选项。
+    if (words.length >= 2) {
+      final BossQuizQuestion zhQ = _meaningQuestion(words[1]);
+      final BossQuizOutcome r = await showBossQuizSegment(
+        context,
+        questions: <BossQuizQuestion>[zhQ],
+        onPlay: _playBossWord,
+        title: phase == 1 ? '首领考验' : '首领再考',
+      );
+      asked += r.asked;
+      earned += r.correct;
+      _recordBossLeaks(r.leaks);
+    }
+    if (!mounted) {
+      _bossBusy = false;
+      return;
+    }
+
+    // 3) 口语跟读：说出目标词，复用伴读判分（clean=1、需跟读=0.7、语义对=0.4）。
+    if (words.length >= 3) {
+      final WordGuardCard card = words[2];
+      final BossSpeakTurn turn = BossSpeakTurn(
+        turnId: 'wg-boss-w$wave-p$phase-${card.lemma}',
+        promptZh: '说出这个单词：${card.gloss.isEmpty ? card.lemma : card.gloss}',
+        modelSentence: card.lemma,
+        targetWord: card.lemma,
+        hintCue: card.lemma.isEmpty
+            ? ''
+            : '${card.lemma[0]}${'·' * (card.lemma.length - 1).clamp(0, 8)}',
+      );
+      final BossSpeakState? result =
+          await BossSpeakSheet.show(context, turn: turn);
+      asked += 1;
+      final BossGrade? grade = result?.grade;
+      if (grade != null && grade.isClean) {
+        earned += 1;
+      } else if (grade != null && grade.needsReadback) {
+        earned += 0.7;
+      } else if (grade != null && grade.meaningOk) {
+        earned += 0.4;
+      } else {
+        _recordBossLeaks(<String>[card.lemma]);
+      }
+    }
+    if (!mounted) {
+      _bossBusy = false;
+      return;
+    }
+
+    final double ratio = asked == 0 ? 0 : (earned / asked).clamp(0.0, 1.0);
+    final double damage = 0.5 * (0.55 + 0.45 * ratio);
+    await _runArena('bossDamage(${damage.toStringAsFixed(3)})');
     await _runArenaLifecycle('resume()');
     if (mounted) {
+      final int pct = (ratio * 100).round();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            passed
-                ? '说对了，Boss 被口语压制，全场减速。'
-                : (partially
-                    ? '表达已收藏，Boss 受到部分压制。'
-                    : 'Boss 提速了，下一波再拦它。'),
+            '本段 $pct 分 · 大招打掉首领 ${(damage * 100).round()}% 血量',
           ),
           duration: const Duration(seconds: 2),
         ),
       );
     }
     _bossBusy = false;
+  }
+
+  /// 一段三个词：第一段取前三个，第二段取后三个，词不够就循环复用。
+  List<WordGuardCard> _bossQuestionWords(int phase) {
+    if (_deck.isEmpty) return const <WordGuardCard>[];
+    final int base = phase <= 1 ? 0 : 3;
+    final List<WordGuardCard> out = <WordGuardCard>[];
+    for (int i = 0; i < 3; i++) {
+      out.add(_deck[(base + i) % _deck.length]);
+    }
+    return out;
+  }
+
+  BossQuizQuestion _listenQuestion(WordGuardCard card) {
+    final String right = card.gloss.isEmpty ? card.lemma : card.gloss;
+    String other = '';
+    for (final WordGuardCard c in _deck) {
+      if (c.lemma == card.lemma) continue;
+      if (c.gloss.isNotEmpty && c.gloss != right) {
+        other = c.gloss;
+        break;
+      }
+    }
+    final List<String> options = <String>[right, if (other.isNotEmpty) other];
+    if (options.length < 2) {
+      options.add(card.lemma);
+    }
+    options.shuffle(_rng);
+    return BossQuizQuestion(
+      lemma: card.lemma,
+      gloss: right,
+      options: options,
+      correct: right,
+      listen: true,
+    );
+  }
+
+  BossQuizQuestion _meaningQuestion(WordGuardCard card) {
+    final String right = card.lemma;
+    final Set<String> pool = <String>{};
+    for (final WordGuardCard c in _deck) {
+      if (c.lemma != right && c.lemma.trim().isNotEmpty) pool.add(c.lemma);
+    }
+    final List<String> distractors = pool.toList()..shuffle(_rng);
+    final List<String> options = <String>[
+      right,
+      ...distractors.take(3),
+    ]..shuffle(_rng);
+    return BossQuizQuestion(
+      lemma: card.lemma,
+      gloss: card.gloss,
+      options: options,
+      correct: right,
+      listen: false,
+    );
+  }
+
+  void _recordBossLeaks(List<String> lemmas) {
+    for (final String lemma in lemmas) {
+      final String normalized = lemma.trim();
+      if (normalized.isEmpty) continue;
+      if (_wrong.any((WordGuardCard c) => c.lemma == normalized)) continue;
+      final WordGuardCard? found = _deck
+          .where((WordGuardCard c) => c.lemma == normalized)
+          .firstOrNull;
+      if (found != null) _wrong.add(found);
+    }
+  }
+
+  Future<void> _playBossWord(String lemma) async {
+    if (lemma.trim().isEmpty) return;
+    try {
+      final WordGuardCard? card = _deck
+          .where((WordGuardCard c) => c.lemma == lemma)
+          .firstOrNull;
+      await ref.read(wordPronunciationServiceProvider).speak(
+            lemma,
+            recordedUrl:
+                (card == null || card.audioUrl.isEmpty) ? null : card.audioUrl,
+            forceCloud: true,
+          );
+    } catch (_) {}
   }
 
   Future<void> _onArenaLeak() async {
@@ -734,6 +905,7 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
 
   Future<void> _finish({required bool cleared}) async {
     final bool win = cleared && _barrier > 0;
+    _accrueLoot();
     if (win) {
       await _runArena('celebrate()');
       await Future<void>.delayed(const Duration(milliseconds: 480));
@@ -748,9 +920,28 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
       cleared: win,
       bookTitle: _bookTitle,
     );
+    final WordGuardCollectiblesNotifier collectibles =
+        ref.read(wordGuardCollectiblesProvider.notifier);
+    unawaited(collectibles.grantBattleLoot(
+      candy: _lootCandy,
+      shards: _lootShards,
+    ));
+    final WordGuardStage? stage = widget.stage;
+    if (win && stage != null) {
+      unawaited(collectibles.markStageCleared(
+        stageId: stage.key,
+        candy: stage.firstClearCandy,
+        shards: 2,
+      ));
+    }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => WordGuardResultScreen(result: result),
+        builder: (_) => WordGuardResultScreen(
+          result: result,
+          earnHint: _lootCandy > 0 || _lootShards > 0
+              ? '本局战利品 +$_lootCandy 糖果 · +$_lootShards 碎片'
+              : '',
+        ),
       ),
     );
   }
@@ -773,7 +964,9 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
           },
         ),
         title: Text(
-          '单词守卫森林',
+          widget.stage == null
+              ? '单词守卫森林'
+              : '第${widget.stage!.zoneId}区 · 第${widget.stage!.id}关',
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: AppDesignTokens.textPrimary,
@@ -839,6 +1032,15 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                                           .itemCount(
                                             WordGuardItemId.shieldCharm,
                                           ),
+                                      candy: ref
+                                          .watch(wordGuardCollectiblesProvider)
+                                          .candy,
+                                      shards: ref
+                                          .watch(wordGuardCollectiblesProvider)
+                                          .shards,
+                                      lootCandy: _lootCandy,
+                                      lootShards: _lootShards,
+                                      stageWaves: widget.stage?.waveCount,
                                     ),
                                     const SizedBox(height: 6),
                                     _CompactRoundPrompt(
@@ -851,6 +1053,19 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
                                           unawaited(_speakCurrent()),
                                     ),
                                   ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 148,
+                            left: 0,
+                            right: 0,
+                            child: IgnorePointer(
+                              child: Center(
+                                child: _LootBurst(
+                                  seq: _lootSeq,
+                                  text: _lootBurst,
                                 ),
                               ),
                             ),
@@ -885,6 +1100,11 @@ class _HudBar extends StatelessWidget {
     required this.wave,
     required this.kills,
     required this.shields,
+    required this.candy,
+    required this.shards,
+    required this.lootCandy,
+    required this.lootShards,
+    this.stageWaves,
   });
 
   final int barrier;
@@ -894,6 +1114,11 @@ class _HudBar extends StatelessWidget {
   final int wave;
   final int kills;
   final int shields;
+  final int candy;
+  final int shards;
+  final int lootCandy;
+  final int lootShards;
+  final int? stageWaves;
 
   @override
   Widget build(BuildContext context) {
@@ -970,18 +1195,105 @@ class _HudBar extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    '$barrier/$barrierMax · 词 ${index + 1}/$total',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: AppDesignTokens.textSecondary,
-                    ),
+                  Row(
+                    children: <Widget>[
+                      Text(
+                        '$barrier/$barrierMax · 词 ${index + 1}/$total',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                      ),
+                      if (stageWaves != null) ...<Widget>[
+                        const SizedBox(width: 6),
+                        Text(
+                          '共${stageWaves!}波',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppDesignTokens.textSecondary,
+                          ),
+                        ),
+                      ],
+                      const Spacer(),
+                      Text(
+                        '🍬 $candy',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '✨ $shards',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                      if (lootCandy > 0 || lootShards > 0) ...<Widget>[
+                        const SizedBox(width: 8),
+                        Text(
+                          '+${lootCandy + lootShards}',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            color: AppDesignTokens.brandGreen,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 击杀换来的战利品飘字：向上浮动后淡出，900ms。
+class _LootBurst extends StatelessWidget {
+  const _LootBurst({required this.seq, required this.text});
+
+  final int seq;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    if (seq <= 0 || text.isEmpty) return const SizedBox.shrink();
+    return TweenAnimationBuilder<double>(
+      key: ValueKey<int>(seq),
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      builder: (BuildContext context, double t, Widget? child) {
+        return Opacity(
+          opacity: t < 0.7 ? 1 : (1 - (t - 0.7) / 0.3).clamp(0, 1),
+          child: Transform.translate(
+            offset: Offset(0, -22 * t),
+            child: child,
+          ),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: AppDesignTokens.appWhite.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppDesignTokens.brandGreen),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.brandGreen,
+          ),
         ),
       ),
     );

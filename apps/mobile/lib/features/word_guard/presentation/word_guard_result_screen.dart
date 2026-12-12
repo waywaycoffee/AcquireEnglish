@@ -19,9 +19,16 @@ import '../../ai_tutor/presentation/tutor_quiz_sheet.dart';
 
 /// End-of-run summary: stats + 复盘 / 再来 / 返回.
 class WordGuardResultScreen extends ConsumerStatefulWidget {
-  const WordGuardResultScreen({required this.result, super.key});
+  const WordGuardResultScreen({
+    required this.result,
+    this.earnHint = '',
+    super.key,
+  });
 
   final WordGuardResult result;
+
+  /// 局内已经落账的战利品说明（糖果 / 碎片 / 首通），由战斗页传入。
+  final String earnHint;
 
   @override
   ConsumerState<WordGuardResultScreen> createState() =>
@@ -98,11 +105,11 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
             threeStars: result.wrongWords.isEmpty && result.cleared,
           ),
     );
-    final WordGuardEarnResult earn = await ref
-        .read(wordGuardCollectiblesProvider.notifier)
-        .onForestClear(correctCount: widget.result.correctCount);
-    if (!mounted || !earn.changed) return;
-    setState(() => _earnHint = earn.message);
+    if (!mounted) return;
+    // 糖果 / 碎片已在战斗页按击杀与首通结算，这里只做展示，避免重复发奖。
+    if (widget.earnHint.isNotEmpty) {
+      setState(() => _earnHint = widget.earnHint);
+    }
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../season/presentation/season_screen.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../word_guard/presentation/forest_guard_web_screen.dart';
+import '../../word_guard/presentation/word_guard_map_screen.dart';
 import '../../word_guard/presentation/word_guard_mini_entry.dart';
 import 'navigation_destination.dart';
 
@@ -56,7 +57,20 @@ class BattleHubScreen extends StatelessWidget {
                     child: ListTile(
                       leading: const Icon(Icons.hearing),
                       title: const Text('单词守卫'),
-                      subtitle: const Text('听音选词，守住森林'),
+                      subtitle: const Text('6 区 30 关：听音选词，闯关守住森林'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const WordGuardMapScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.bolt),
+                      title: const Text('自由练习一局'),
+                      subtitle: const Text('不记关卡进度，按今天的复习词打一局'),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => openWordGuardMiniGame(context),
                     ),

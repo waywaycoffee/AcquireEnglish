@@ -184,6 +184,7 @@ class WordGuardCollectiblesState {
     this.earnDayKey = '',
     this.reviewGoodStreak = 0,
     this.petTiers = const <String, int>{},
+    this.clearedStageIds = const <String>{},
   });
 
   final int candy;
@@ -202,6 +203,9 @@ class WordGuardCollectiblesState {
   /// 每只宠物的进化档位 1–3，缺省 1。
   final Map<String, int> petTiers;
 
+  /// 已首通（已领首通奖励）的关卡 id。
+  final Set<String> clearedStageIds;
+
   static const int dailyCandyCap = 40;
 
   WordGuardPetId get equippedPet {
@@ -216,6 +220,10 @@ class WordGuardCollectiblesState {
   int tierOf(WordGuardPetId id) => (petTiers[id.name] ?? 1).clamp(1, 3);
 
   bool isPetUnlocked(WordGuardPetId id) => unlockedPets.contains(id.name);
+
+  bool isStageCleared(String stageId) => clearedStageIds.contains(stageId);
+
+  int get clearedStageCount => clearedStageIds.length;
 
   int get rosterSize => unlockedPets.length;
 
@@ -266,6 +274,7 @@ class WordGuardCollectiblesState {
     String? earnDayKey,
     int? reviewGoodStreak,
     Map<String, int>? petTiers,
+    Set<String>? clearedStageIds,
   }) {
     return WordGuardCollectiblesState(
       candy: candy ?? this.candy,
@@ -279,6 +288,7 @@ class WordGuardCollectiblesState {
       earnDayKey: earnDayKey ?? this.earnDayKey,
       reviewGoodStreak: reviewGoodStreak ?? this.reviewGoodStreak,
       petTiers: petTiers ?? this.petTiers,
+      clearedStageIds: clearedStageIds ?? this.clearedStageIds,
     );
   }
 
@@ -294,6 +304,7 @@ class WordGuardCollectiblesState {
         'earnDayKey': earnDayKey,
         'reviewGoodStreak': reviewGoodStreak,
         'petTiers': petTiers,
+        'clearedStageIds': clearedStageIds.toList(growable: false),
       };
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
@@ -318,6 +329,13 @@ class WordGuardCollectiblesState {
         tiers['$k'] = (v as num?)?.toInt() ?? 1;
       });
     }
+    final Object? clearedRaw = json['clearedStageIds'];
+    final Set<String> cleared = <String>{};
+    if (clearedRaw is List<Object?>) {
+      for (final Object? c in clearedRaw) {
+        if (c != null) cleared.add('$c');
+      }
+    }
     final int candy = (json['candy'] as num?)?.toInt() ?? 0;
     final int shards = (json['shards'] as num?)?.toInt() ?? 0;
     return WordGuardCollectiblesState(
@@ -332,6 +350,7 @@ class WordGuardCollectiblesState {
       earnDayKey: '${json['earnDayKey'] ?? ''}',
       reviewGoodStreak: (json['reviewGoodStreak'] as num?)?.toInt() ?? 0,
       petTiers: tiers,
+      clearedStageIds: cleared,
     );
   }
 }

@@ -76,6 +76,7 @@ import 'review_source_context_panel.dart';
 import 'review_spelling_screen.dart';
 import 'word_occurrences_sheet.dart';
 import 'widgets/rich_word_card_panel.dart';
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../words/presentation/word_clip_launch.dart';
 
 class DailyReviewScreen extends ConsumerStatefulWidget {
@@ -2022,6 +2023,13 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 ),
               ),
             ],
+            if (word)
+              PetCompanionHint(
+                mood: _revealed
+                    ? PetCompanionMood.reveal
+                    : PetCompanionMood.waiting,
+                word: source.question,
+              ),
             if (!richWordCard &&
                 word &&
                 (_revealed || (!listenStage && !useCloze && !contrastStage)))

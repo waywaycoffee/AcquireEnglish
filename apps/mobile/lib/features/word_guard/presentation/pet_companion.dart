@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../domain/word_guard_assets.dart';
+import '../domain/word_guard_collectibles.dart';
+import 'word_guard_collectibles_provider.dart';
+
+/// 学习同伴使用的那一刻的语气。
+enum PetCompanionMood {
+  /// 等你回忆，不插话。
+  waiting,
+
+  /// 揭晓答案（看到释义）。
+  reveal,
+
+  /// 自评记得 / 答对。
+  cheer,
+
+  /// 自评忘记 / 答错。
+  soft,
+}
+
+/// 是否让宠物以「同学」身份出现在学习界面。
+class PetCompanionEnabled extends Notifier<bool> {
+  @override
+  bool build() => true;
+
+  void set(bool value) => state = value;
+
+  void toggle() => state = !state;
+}
+
+final NotifierProvider<PetCompanionEnabled, bool> petCompanionEnabledProvider =
+    NotifierProvider<PetCompanionEnabled, bool>(PetCompanionEnabled.new);
+
+/// 宠物同学：和伴学老师不同，它不给讲解、不出题、不评分，
+/// 只是在卡片旁边待着，用一两句话陪着把这关过完。
+class PetCompanionHint extends ConsumerWidget {
+  const PetCompanionHint({
+    required this.mood,
+    this.word = '',
+    this.compact = false,
+    super.key,
+  });
+
+  final PetCompanionMood mood;
+  final String word;
+  final bool compact;
+
+  static const Map<PetCompanionMood, List<String>> _lines =
+      <PetCompanionMood, List<String>>{
+    PetCompanionMood.waiting: <String>[
+      '我先看别处，你自己想。',
+      '这词我好像见过，你想想看。',
+      '不着急，想不起来也没事。',
+    ],
+    PetCompanionMood.reveal: <String>[
+      '哦——原来是这个意思。',
+      '记一下，回头我考你。',
+      '我们一起把它收进兜里。',
+    ],
+    PetCompanionMood.cheer: <String>[
+      '这个稳了，我也记住了。',
+      '又拿下一张，继续。',
+      '不错，比刚才快。',
+    ],
+    PetCompanionMood.soft: <String>[
+      '没事，这个词我也容易混。',
+      '忘了才要再见一次，正常。',
+      '先过，明天它自己会回来。',
+    ],
+  };
+
+  String _line(WordGuardPetId id) {
+    final List<String> pool = _lines[mood] ?? const <String>['一起学。'];
+    final int seed = (word.isEmpty ? id.name : word).codeUnits.fold(
+      7,
+      (int acc, int c) => (acc * 31 + c) & 0x7fffffff,
+    );
+    return pool[seed % pool.length];
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool enabled = ref.watch(petCompanionEnabledProvider);
+    if (!enabled) return const SizedBox.shrink();
+    final WordGuardCollectiblesState state =
+        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardPetDef pet = petDef(state.equippedPet);
+    final double size = compact ? 34 : 42;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: compact ? 6 : 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              WordGuardAssets.petIcon(pet.id),
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Text(
+                pet.emoji,
+                style: TextStyle(fontSize: size * 0.6),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              decoration: BoxDecoration(
+                color: AppDesignTokens.softGray,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(4),
+                  topRight: Radius.circular(12),
+                  bottomLeft: Radius.circular(12),
+                  bottomRight: Radius.circular(12),
+                ),
+              ),
+              child: Text(
+                '${pet.name}：${_line(pet.id)}',
+                style: TextStyle(
+                  fontSize: compact ? 11 : 12,
+                  height: 1.4,
+                  color: AppDesignTokens.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
