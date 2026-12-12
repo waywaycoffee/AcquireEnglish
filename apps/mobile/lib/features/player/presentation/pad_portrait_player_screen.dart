@@ -1993,6 +1993,7 @@ class PadPortraitPlayerScreenState
     await StudyPlaybackCoordinator.stopAll();
     if (!mounted) return;
     UiStallWatchdog.mark('player.create');
+    final Stopwatch _createWatch = Stopwatch()..start();
     final Player player = createStudyVideoPlayer(
       largeNetworkBuffer: wantsLargeBuffer,
     );
@@ -2000,6 +2001,7 @@ class PadPortraitPlayerScreenState
     // also releases its decoder and native video output.
     _videoPlayer = player;
     // 登记到视频闸门：被新页面盖住或切后台时统一暂停，避免后台继续出声。
+    FrameJankMeter.span('player.createPlayer', _createWatch.elapsedMicroseconds);
     VideoPlaybackGuard.instance.attach(player);
     StudyPlaybackCoordinator.claim(player);
     final int initialPositionMs = state.positionMs;
@@ -2053,7 +2055,9 @@ class PadPortraitPlayerScreenState
             ? '正在连接播放器…'
             : (isNetdiskStream && !playingLocalFile ? '正在缓冲画面…' : null);
       });
+      UiStallWatchdog.mark('open.waitInit');
       await waitForVideoInitialization(() async {
+        UiStallWatchdog.mark('open.mpvOpen');
         await player.open(
           Media(
             createPlayerMediaUri(media.uri),
@@ -2063,6 +2067,7 @@ class PadPortraitPlayerScreenState
         );
       }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 20));
       if (!mounted || !identical(_videoPlayer, player)) return;
+      UiStallWatchdog.mark('open.tuning');
       await applyStudyPlaybackTuning(player, network: !playingLocalFile);
       // Netdisk MKV: wait for real video size so we do not play audio-only black.
       await waitForPlayerReady(
@@ -2073,6 +2078,7 @@ class PadPortraitPlayerScreenState
         requireVideoSize: isNetdiskStream && !playingLocalFile,
       );
       if (!mounted || !identical(_videoPlayer, player)) return;
+      UiStallWatchdog.mark('open.readyWait');
       // Hardsubs stay in-frame; never let mpv/libass softsubs cover them.
       await suppressPlayerSoftSubtitles(player);
       await player.setRate(state.playbackRate);
@@ -2106,6 +2112,7 @@ class PadPortraitPlayerScreenState
       final List<SubtitleTrack> embeddedTracks = embeddedSubtitleTracks(
         player.state.tracks.subtitle,
       );
+      UiStallWatchdog.mark('player.ready');
       if (!_spannedVideoReady) {
         _spannedVideoReady = true;
         FrameJankMeter.span(

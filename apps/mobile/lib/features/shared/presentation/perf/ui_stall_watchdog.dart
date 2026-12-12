@@ -27,6 +27,8 @@ class UiStallWatchdog {
   static void mark(String name) {
     if (!FrameJankMeter.enabled) return;
     phase = name;
+    // 无论有没有卡死都留一条时间线，便于事后算相邻阶段之间的耗时。
+    FrameJankMeter.note('phase $name');
   }
 
   static void start() {
