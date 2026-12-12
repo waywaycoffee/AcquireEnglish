@@ -185,7 +185,57 @@ class WordGuardCollectiblesState {
     this.reviewGoodStreak = 0,
     this.petTiers = const <String, int>{},
     this.clearedStageIds = const <String>{},
+    this.marbles = 0,
+    this.boxes = 0,
+    this.marblesBoughtToday = 0,
+    this.stageStars = const <String, int>{},
+    this.petStars = const <String, int>{},
   });
+
+  factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
+    final Object? petsRaw = json['unlockedPets'];
+    final Set<String> pets = <String>{'frogGuard'};
+    if (petsRaw is List<Object?>) {
+      for (final Object? p in petsRaw) {
+        if (p != null) pets.add('$p');
+      }
+    }
+    Map<String, int> readIntMap(Object? raw) {
+      final Map<String, int> out = <String, int>{};
+      if (raw is Map) {
+        raw.forEach((Object? k, Object? v) {
+          out['$k'] = (v as num?)?.toInt() ?? 0;
+        });
+      }
+      return out;
+    }
+
+    final int candy = (json['candy'] as num?)?.toInt() ?? 0;
+    final int shards = (json['shards'] as num?)?.toInt() ?? 0;
+    return WordGuardCollectiblesState(
+      candy: candy,
+      shards: shards,
+      lifetimeCandy: (json['lifetimeCandy'] as num?)?.toInt() ?? candy,
+      lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
+      unlockedPets: pets,
+      equippedPetId: '${json['equippedPetId'] ?? 'frogGuard'}',
+      items: readIntMap(json['items']),
+      candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
+      earnDayKey: '${json['earnDayKey'] ?? ''}',
+      reviewGoodStreak: (json['reviewGoodStreak'] as num?)?.toInt() ?? 0,
+      petTiers: readIntMap(json['petTiers']),
+      clearedStageIds: <String>{
+        if (json['clearedStageIds'] is List<Object?>)
+          for (final Object? c in json['clearedStageIds'] as List<Object?>)
+            if (c != null) '$c',
+      },
+      marbles: (json['marbles'] as num?)?.toInt() ?? 0,
+      boxes: (json['boxes'] as num?)?.toInt() ?? 0,
+      marblesBoughtToday: (json['marblesBoughtToday'] as num?)?.toInt() ?? 0,
+      stageStars: readIntMap(json['stageStars']),
+      petStars: readIntMap(json['petStars']),
+    );
+  }
 
   final int candy;
   final int shards;
@@ -206,7 +256,28 @@ class WordGuardCollectiblesState {
   /// 已首通（已领首通奖励）的关卡 id。
   final Set<String> clearedStageIds;
 
-  static const int dailyCandyCap = 40;
+  /// 弹珠库存与今日已买次数（弹珠 20 糖一颗，日上限 3）。
+  final int marbles;
+  final int marblesBoughtToday;
+
+  /// 进化盒（宠物 T1→T2 需 20，T2→T3 需 70）。
+  final int boxes;
+
+  /// 每关最好评价 0–3 星。
+  final Map<String, int> stageStars;
+
+  /// 每只宠物的星级 0–2（每星 +12%）。
+  final Map<String, int> petStars;
+
+
+
+
+
+
+
+
+
+
 
   WordGuardPetId get equippedPet {
     for (final WordGuardPetId id in WordGuardPetId.values) {
@@ -225,6 +296,21 @@ class WordGuardCollectiblesState {
 
   int get clearedStageCount => clearedStageIds.length;
 
+  int starsOf(String stageKey) => (stageStars[stageKey] ?? 0).clamp(0, 3);
+
+  int get totalStars {
+    int sum = 0;
+    for (final int v in stageStars.values) {
+      sum += v.clamp(0, 3);
+    }
+    return sum;
+  }
+
+  int starOfPet(WordGuardPetId id) => (petStars[id.name] ?? 0).clamp(0, 2);
+
+  bool get canBuyMarbleNow =>
+      marblesBoughtToday < 3 && candy >= WordGuardCollectiblesState.marblePrice;
+
   int get rosterSize => unlockedPets.length;
 
   /// Evolution & power come from collected pets + lifetime daily rewards.
@@ -237,11 +323,13 @@ class WordGuardCollectiblesState {
     };
     final int growth =
         (lifetimeCandy ~/ 8) + (lifetimeShards * 3) + (rosterSize * 10);
-    final int atk = lead.baseAtk + growth + switch (stage) {
+    final int star = starOfPet(lead.id);
+    final int atkRaw = lead.baseAtk + growth + switch (stage) {
           WordGuardPetStage.hatchling => 0,
           WordGuardPetStage.evolved => 12,
           WordGuardPetStage.ultimate => 28,
         };
+    final int atk = (atkRaw * (1 + 0.12 * star)).round();
     final int hp = lead.baseHp + (lifetimeCandy ~/ 4) + rosterSize * 18;
     final int armor = lead.baseArmor +
         (lifetimeShards * 2) +
@@ -262,6 +350,7 @@ class WordGuardCollectiblesState {
     );
   }
 
+
   WordGuardCollectiblesState copyWith({
     int? candy,
     int? shards,
@@ -275,6 +364,11 @@ class WordGuardCollectiblesState {
     int? reviewGoodStreak,
     Map<String, int>? petTiers,
     Set<String>? clearedStageIds,
+    int? marbles,
+    int? boxes,
+    int? marblesBoughtToday,
+    Map<String, int>? stageStars,
+    Map<String, int>? petStars,
   }) {
     return WordGuardCollectiblesState(
       candy: candy ?? this.candy,
@@ -289,8 +383,14 @@ class WordGuardCollectiblesState {
       reviewGoodStreak: reviewGoodStreak ?? this.reviewGoodStreak,
       petTiers: petTiers ?? this.petTiers,
       clearedStageIds: clearedStageIds ?? this.clearedStageIds,
+      marbles: marbles ?? this.marbles,
+      boxes: boxes ?? this.boxes,
+      marblesBoughtToday: marblesBoughtToday ?? this.marblesBoughtToday,
+      stageStars: stageStars ?? this.stageStars,
+      petStars: petStars ?? this.petStars,
     );
   }
+
 
   Map<String, Object?> toJson() => <String, Object?>{
         'candy': candy,
@@ -305,54 +405,20 @@ class WordGuardCollectiblesState {
         'reviewGoodStreak': reviewGoodStreak,
         'petTiers': petTiers,
         'clearedStageIds': clearedStageIds.toList(growable: false),
+        'marbles': marbles,
+        'boxes': boxes,
+        'marblesBoughtToday': marblesBoughtToday,
+        'stageStars': stageStars,
+        'petStars': petStars,
       };
 
-  factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
-    final Object? petsRaw = json['unlockedPets'];
-    final Set<String> pets = <String>{'frogGuard'};
-    if (petsRaw is List<Object?>) {
-      for (final Object? p in petsRaw) {
-        if (p != null) pets.add('$p');
-      }
-    }
-    final Object? itemsRaw = json['items'];
-    final Map<String, int> items = <String, int>{};
-    if (itemsRaw is Map) {
-      itemsRaw.forEach((Object? k, Object? v) {
-        items['$k'] = (v as num?)?.toInt() ?? 0;
-      });
-    }
-    final Object? tiersRaw = json['petTiers'];
-    final Map<String, int> tiers = <String, int>{};
-    if (tiersRaw is Map) {
-      tiersRaw.forEach((Object? k, Object? v) {
-        tiers['$k'] = (v as num?)?.toInt() ?? 1;
-      });
-    }
-    final Object? clearedRaw = json['clearedStageIds'];
-    final Set<String> cleared = <String>{};
-    if (clearedRaw is List<Object?>) {
-      for (final Object? c in clearedRaw) {
-        if (c != null) cleared.add('$c');
-      }
-    }
-    final int candy = (json['candy'] as num?)?.toInt() ?? 0;
-    final int shards = (json['shards'] as num?)?.toInt() ?? 0;
-    return WordGuardCollectiblesState(
-      candy: candy,
-      shards: shards,
-      lifetimeCandy: (json['lifetimeCandy'] as num?)?.toInt() ?? candy,
-      lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
-      unlockedPets: pets,
-      equippedPetId: '${json['equippedPetId'] ?? 'frogGuard'}',
-      items: items,
-      candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
-      earnDayKey: '${json['earnDayKey'] ?? ''}',
-      reviewGoodStreak: (json['reviewGoodStreak'] as num?)?.toInt() ?? 0,
-      petTiers: tiers,
-      clearedStageIds: cleared,
-    );
-  }
+
+
+  static const int dailyCandyCap = 40;
+
+  /// 弹珠单价（糖果）。
+  static const int marblePrice = 20;
+
 }
 
 /// Result of an earn/spend for UI snackbars.

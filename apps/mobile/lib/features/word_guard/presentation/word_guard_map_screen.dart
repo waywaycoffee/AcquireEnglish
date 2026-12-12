@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
-import '../../navigation/presentation/navigation_destination.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import 'forest_guard_web_screen.dart';
+import 'wg_battle_screen.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
-import 'word_guard_play_screen.dart';
 
 /// 森林地图：6 区 × 5 关，只展示与推进关卡，不做配装教学。
 class WordGuardMapScreen extends ConsumerWidget {
@@ -42,7 +42,7 @@ class WordGuardMapScreen extends ConsumerWidget {
             onPlay: (WordGuardStage stage) {
               Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
-                  builder: (_) => WordGuardPlayScreen(stage: stage),
+                  builder: (_) => WgBattleScreen(stage: stage),
                 ),
               );
             },

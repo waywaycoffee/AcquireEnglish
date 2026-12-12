@@ -119,7 +119,7 @@ class WordGuardBagSheet extends ConsumerWidget {
                   unlocked: bag.isPetUnlocked(pet.id),
                   equipped: bag.equippedPet == pet.id,
                   shards: bag.shards,
-                  candy: bag.candy,
+                  candy: bag.boxes,
                   tier: bag.tierOf(pet.id),
                   evolveCost: WordGuardCollectiblesNotifier.evolutionCost(
                     bag.tierOf(pet.id),
@@ -180,7 +180,7 @@ class WordGuardBagSheet extends ConsumerWidget {
                 _ItemTile(
                   item: item,
                   owned: bag.itemCount(item.id),
-                  candy: bag.candy,
+                  candy: bag.boxes,
                   onBuy: () async {
                     final WordGuardEarnResult r =
                         await notifier.buyItem(item.id);
@@ -344,7 +344,7 @@ class _PetTile extends StatelessWidget {
                   if (tier < 3)
                     TextButton(
                       onPressed: candy >= evolveCost ? onEvolve : null,
-                      child: Text('进化 $evolveCost'),
+                      child: Text('进化 $evolveCost 盒'),
                     ),
                   TextButton(
                     onPressed: equipped ? null : onEquip,

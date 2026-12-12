@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../daily_review/presentation/lockscreen_word_clip_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
-import 'word_guard_play_screen.dart';
+import 'wg_hall_screen.dart';
 
 /// Opens the post-learning / review mini-game (no cultivation).
 Future<void> openWordGuardMiniGame(BuildContext context) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
-      builder: (_) => const WordGuardPlayScreen(),
+      builder: (_) => const WgHallScreen(),
     ),
   );
 }

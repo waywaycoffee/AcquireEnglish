@@ -205,16 +205,32 @@ class WordGuardCollectiblesNotifier
     required String stageId,
     required int candy,
     required int shards,
+    int boxes = 0,
+    int stars = 0,
   }) async {
-    if (state.clearedStageIds.contains(stageId)) {
+    final bool firstClear = !state.clearedStageIds.contains(stageId);
+    final Map<String, int> starsMap = Map<String, int>.from(state.stageStars);
+    if (stars > (starsMap[stageId] ?? 0)) starsMap[stageId] = stars;
+    if (!firstClear) {
+      await _persist(
+        state.copyWith(
+          stageStars: starsMap,
+          boxes: state.boxes + boxes,
+        ),
+      );
+      if (boxes > 0) {
+        return WordGuardEarnResult(message: '重刷奖励 +$boxes 进化盒');
+      }
       return const WordGuardEarnResult();
     }
     final Set<String> cleared =
         Set<String>.from(state.clearedStageIds)..add(stageId);
-    WordGuardCollectiblesState next = _rollDay(state).copyWith(
+    final WordGuardCollectiblesState next = _rollDay(state).copyWith(
       clearedStageIds: cleared,
+      stageStars: starsMap,
       candy: state.candy + candy,
       shards: state.shards + shards,
+      boxes: state.boxes + boxes,
       lifetimeCandy: state.lifetimeCandy + candy,
       lifetimeShards: state.lifetimeShards + shards,
       candyEarnedToday: state.candyEarnedToday + candy,
@@ -224,9 +240,112 @@ class WordGuardCollectiblesNotifier
     return WordGuardEarnResult(
       candyDelta: candy,
       shardDelta: shards,
-      message: '首通奖励 +$candy 糖果 · +$shards 碎片',
+      message: '首通奖励 +$candy 糖果 · +$shards 碎片'
+          '${boxes > 0 ? ' · +$boxes 进化盒' : ''}',
     );
   }
+
+  /// 弹珠：20 糖一颗，今日上限 3 颗。
+  Future<WordGuardEarnResult> buyMarble({int count = 1}) async {
+    WordGuardCollectiblesState cur = _rollDay(state);
+    int bought = 0;
+    for (int i = 0; i < count; i++) {
+      if (cur.marblesBoughtToday >= 3) break;
+      if (cur.candy < WordGuardCollectiblesState.marblePrice) break;
+      cur = cur.copyWith(
+        candy: cur.candy - WordGuardCollectiblesState.marblePrice,
+        marbles: cur.marbles + 1,
+        marblesBoughtToday: cur.marblesBoughtToday + 1,
+      );
+      bought++;
+    }
+    if (bought == 0) {
+      return const WordGuardEarnResult(message: '糖果不足或今日已买满 3 颗');
+    }
+    await _persist(cur);
+    return WordGuardEarnResult(message: '兑换 $bought 颗弹珠');
+  }
+
+  /// 糖果买进化盒：12 糖一盒。
+  Future<WordGuardEarnResult> buyBoxes({int count = 1}) async {
+    const int price = 12;
+    int bought = 0;
+    WordGuardCollectiblesState cur = state;
+    for (int i = 0; i < count; i++) {
+      if (cur.candy < price) break;
+      cur = cur.copyWith(candy: cur.candy - price, boxes: cur.boxes + 1);
+      bought++;
+    }
+    if (bought == 0) {
+      return const WordGuardEarnResult(message: '糖果不足（12 糖 / 盒）');
+    }
+    await _persist(cur);
+    return WordGuardEarnResult(message: '进化盒 +$bought');
+  }
+
+  Future<bool> spendMarble() async {
+    if (state.marbles <= 0) return false;
+    await _persist(state.copyWith(marbles: state.marbles - 1));
+    return true;
+  }
+
+  /// 弹珠台 / 关卡结算的通用发奖。
+  Future<WordGuardEarnResult> grantRewards({
+    int candy = 0,
+    int shards = 0,
+    int boxes = 0,
+    int marbles = 0,
+    String message = '',
+  }) async {
+    WordGuardCollectiblesState next = _rollDay(state);
+    final int room =
+        (WordGuardCollectiblesState.dailyCandyCap - next.candyEarnedToday)
+            .clamp(0, candy);
+    next = next.copyWith(
+      candy: next.candy + room,
+      shards: next.shards + shards,
+      boxes: next.boxes + boxes,
+      marbles: next.marbles + marbles,
+      lifetimeCandy: next.lifetimeCandy + room,
+      lifetimeShards: next.lifetimeShards + shards,
+      candyEarnedToday: next.candyEarnedToday + room,
+    );
+    await _persist(next);
+    if (room > 0) {
+      _bus.emit(RewardEvent(
+        kind: RewardKind.candy,
+        amount: room,
+        source: 'pachinko',
+      ));
+    }
+    return WordGuardEarnResult(
+      candyDelta: room,
+      shardDelta: shards,
+      message: message,
+    );
+  }
+
+  /// 升星：10 碎片升 1 星，每只最多 2 星（+24% 攻击）。
+  Future<WordGuardEarnResult> starUpPet(WordGuardPetId id) async {
+    if (!state.isPetUnlocked(id)) {
+      return const WordGuardEarnResult(message: '还没有这只伙伴');
+    }
+    if (starOfPetSafe(id) >= 2) {
+      return const WordGuardEarnResult(message: '已经满星');
+    }
+    const int cost = 10;
+    if (state.shards < cost) {
+      return const WordGuardEarnResult(message: '碎片不足（需要 $cost）');
+    }
+    final Map<String, int> stars = Map<String, int>.from(state.petStars);
+    stars[id.name] = starOfPetSafe(id) + 1;
+    await _persist(
+      state.copyWith(shards: state.shards - cost, petStars: stars),
+    );
+    return WordGuardEarnResult(message: '${petDef(id).name} 升星成功');
+  }
+
+  int starOfPetSafe(WordGuardPetId id) => (state.petStars[id.name] ?? 0).clamp(0, 2);
 
   Future<WordGuardEarnResult> unlockPetWithShards(WordGuardPetId id) async {
     final WordGuardPetDef def = petDef(id);
@@ -313,10 +432,10 @@ class WordGuardCollectiblesNotifier
     await _persist(state.copyWith(equippedPetId: id.name));
   }
 
-  /// 进化到下一档的糖果花费：T1→T2 60，T2→T3 150。
+  /// 进化到下一档的进化盒花费：T1→T2 20，T2→T3 70。
   static int evolutionCost(int tier) => switch (tier) {
-        1 => 60,
-        2 => 150,
+        1 => 20,
+        2 => 70,
         _ => 0,
       };
 
@@ -336,10 +455,10 @@ class WordGuardCollectiblesNotifier
       );
     }
     final int cost = evolutionCost(tier);
-    if (state.candy < cost) {
+    if (state.boxes < cost) {
       return WordGuardEvolutionOutcome(
         ok: false,
-        message: '糖果不足（需要 $cost）',
+        message: '进化盒不足（需要 $cost）',
       );
     }
     final int atkBefore = state.combatProfile.atk;
@@ -348,7 +467,7 @@ class WordGuardCollectiblesNotifier
     tiers[id.name] = tier + 1;
     await _persist(
       state.copyWith(
-        candy: state.candy - cost,
+        boxes: state.boxes - cost,
         petTiers: tiers,
       ),
     );

@@ -1,0 +1,906 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../words/domain/syllabus_book.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
+import '../../words/presentation/word_book_provider.dart';
+import '../domain/word_guard_assets.dart';
+import '../domain/word_guard_collectibles.dart';
+import '../domain/word_guard_fx_atlas.dart';
+import '../domain/word_guard_models.dart';
+import '../domain/word_guard_stages.dart';
+import '../domain/word_guard_td.dart';
+import 'boss_quiz_sheet.dart';
+import 'game/wg_skin.dart';
+import 'word_guard_collectibles_provider.dart';
+import 'word_guard_result_screen.dart';
+
+/// 单词守卫森林 · 原生塔防战斗。
+///
+/// 玩法：怪物沿林间小路推进，宠物自动攻击；答对题触发全体强击并掉落糖果，
+/// 答错屏障受损且前排怪物加速；最后一波的首领需要两段六题放大招。
+class WgBattleScreen extends ConsumerStatefulWidget {
+  const WgBattleScreen({
+    required this.stage,
+    this.forcedDeck,
+    this.bookTitle = '',
+    super.key,
+  });
+
+  final WordGuardStage stage;
+  final List<WordGuardCard>? forcedDeck;
+  final String bookTitle;
+
+  @override
+  ConsumerState<WgBattleScreen> createState() => _WgBattleScreenState();
+}
+
+class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
+    with SingleTickerProviderStateMixin {
+  static const int _barrierMax = 100;
+
+  final Random _rng = Random();
+  Ticker? _ticker;
+  Duration _last = Duration.zero;
+  double _acc = 0;
+
+  List<WordGuardCard> _deck = <WordGuardCard>[];
+  int _deckIndex = 0;
+  int _correct = 0;
+  int _asked = 0;
+  final List<WordGuardCard> _wrong = <WordGuardCard>[];
+  final List<String> _options = <String>[];
+
+  final List<WordGuardMonster> _monsters = <WordGuardMonster>[];
+  final List<WordGuardProjectile> _shots = <WordGuardProjectile>[];
+
+  int _barrier = _barrierMax;
+  int _wave = 1;
+  int _spawned = 0;
+  int _waveSize = 3;
+  double _attackClock = 0;
+  double _spawnClock = 0;
+  double _waveGap = 0;
+  int _kills = 0;
+  bool _bossQuizBusy = false;
+  bool _bossPhase2Done = false;
+  bool _bossPhase1Done = false;
+  bool _finishing = false;
+  bool _loading = true;
+  String? _loadError;
+  int _lootCandy = 0;
+  int _lootShards = 0;
+  int _fxSeq = 0;
+  String _fxKey = '';
+
+  WordGuardFxAtlas? _atlas;
+
+  int get _maxWaves => widget.stage.waveCount;
+  bool get _isBossWave => _wave == _maxWaves;
+  WordGuardMonster? _findMonster(String id) {
+    for (final WordGuardMonster m in _monsters) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+
+  WordGuardMonster? get _boss {
+    for (final WordGuardMonster m in _monsters) {
+      if (m.id.startsWith('boss')) return m;
+    }
+    return null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_bootstrap());
+    _ticker = createTicker(_onTick)..start();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _bootstrap() async {
+    try {
+      _atlas = await WordGuardFxAtlas.load();
+    } catch (_) {}
+    final List<WordGuardCard> deck = _loadDeck();
+    if (!mounted) return;
+    setState(() {
+      _deck = deck;
+      _loading = false;
+      _loadError = deck.length < 4 ? '词库太少，先去选一本词书' : null;
+      if (_loadError == null) {
+        _startWave(reset: true);
+        _prepareOptions();
+      }
+    });
+  }
+
+  List<WordGuardCard> _loadDeck() {
+    final List<WordGuardCard>? forced = widget.forcedDeck;
+    if (forced != null && forced.length >= 4) {
+      return List<WordGuardCard>.from(forced)..shuffle(_rng);
+    }
+    final List<WordGuardCard> pool = <WordGuardCard>[];
+    final SyllabusBooksState syllabus = ref.read(syllabusBooksProvider);
+    final SyllabusBook? book = syllabus.activeBook;
+    if (book != null) {
+      for (final SyllabusWord w in book.words) {
+        final String lemma = w.word.trim();
+        if (lemma.isEmpty) continue;
+        pool.add(WordGuardCard(lemma: lemma, gloss: w.gloss));
+      }
+    }
+    if (pool.length < 6) {
+      try {
+        for (final WordEntry entry in ref.read(wordBookProvider)) {
+          final String lemma = entry.word.trim();
+          if (lemma.isEmpty) continue;
+          if (pool.any((WordGuardCard c) => c.lemma == lemma)) continue;
+          final String gloss = (entry.definitionCn ??
+                  entry.offlineDefinitionCn ??
+                  entry.definitionEn ??
+                  '')
+              .trim();
+          if (gloss.isEmpty) continue;
+          pool.add(WordGuardCard(lemma: lemma, gloss: gloss));
+        }
+      } catch (_) {}
+    }
+    if (pool.length < 4) {
+      pool.addAll(const <WordGuardCard>[
+        WordGuardCard(lemma: 'forest', gloss: '森林'),
+        WordGuardCard(lemma: 'guard', gloss: '守卫'),
+        WordGuardCard(lemma: 'candy', gloss: '糖果'),
+        WordGuardCard(lemma: 'shield', gloss: '护盾'),
+        WordGuardCard(lemma: 'brave', gloss: '勇敢的'),
+        WordGuardCard(lemma: 'whisper', gloss: '低语'),
+      ]);
+    }
+    pool.shuffle(_rng);
+    return pool.take(min(14, pool.length)).toList(growable: false);
+  }
+
+  void _prepareOptions() {
+    _options.clear();
+    if (_deck.isEmpty) return;
+    final WordGuardCard card = _deck[_deckIndex % _deck.length];
+    final List<String> glosses = <String>[
+      for (final WordGuardCard c in _deck)
+        if (c.gloss.trim().isNotEmpty && c.gloss != card.gloss) c.gloss,
+    ]..shuffle(_rng);
+    _options
+      ..add(card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim())
+      ..addAll(glosses.take(2));
+    if (_options.length < 3) {
+      _options.addAll(<String>['护盾', '森林'].where((String s) => !_options.contains(s)));
+    }
+    _options.shuffle(_rng);
+  }
+
+  void _startWave({bool reset = false}) {
+    if (reset) {
+      _wave = 1;
+      _monsters.clear();
+      _shots.clear();
+    }
+    _spawned = 0;
+    _spawnClock = 0;
+    _waveGap = reset ? 0.6 : 1.6;
+    _waveSize = 2 + _wave + (_isBossWave ? 1 : 0);
+  }
+
+  void _spawnMonster() {
+    final bool boss = _isBossWave && _spawned == _waveSize - 1;
+    final WordGuardCard card = _deck[(_deckIndex + _spawned) % _deck.length];
+    final double hpMul = zoneOf(widget.stage.zoneId).hpMul;
+    final int hp = boss
+        ? (26 * hpMul).round()
+        : (4 + _wave + hpMul * 2).round();
+    _monsters.add(
+      WordGuardMonster(
+        id: boss ? 'boss$_wave' : 'm$_wave$_spawned',
+        card: card,
+        hp: hp,
+        maxHp: hp,
+        speed: boss ? 0.018 : 0.030 + _wave * 0.004,
+      ),
+    );
+  }
+
+  void _onTick(Duration elapsed) {
+    if (_loading || _finishing || _loadError != null) {
+      _last = elapsed;
+      return;
+    }
+    final double dt =
+        ((elapsed - _last).inMicroseconds / 1000000).clamp(0.0, 0.05);
+    _last = elapsed;
+    if (dt <= 0) return;
+    _acc += dt;
+    if (_acc < 0.033) return;
+    final double step = _acc;
+    _acc = 0;
+    _simulate(step);
+  }
+
+  void _simulate(double dt) {
+    setState(() {
+      _waveGap -= dt;
+      if (_waveGap <= 0 && _spawned < _waveSize) {
+        _spawnClock -= dt;
+        if (_spawnClock <= 0) {
+          _spawnMonster();
+          _spawned++;
+          _spawnClock = 1.15;
+        }
+      }
+
+      final List<WordGuardMonster> leaked = <WordGuardMonster>[];
+      for (final WordGuardMonster m in _monsters) {
+        if (m.dead) continue;
+        m.progress += m.speed * dt;
+        if (m.progress >= 1) leaked.add(m);
+      }
+      for (final WordGuardMonster m in leaked) {
+        _monsters.remove(m);
+        final int dmg = m.id.startsWith('boss') ? 34 : 8;
+        _barrier = (_barrier - dmg).clamp(0, _barrierMax);
+      }
+
+      _attackClock -= dt;
+      if (_attackClock <= 0 && _monsters.isNotEmpty) {
+        _attackClock = 0.85;
+        _petVolley();
+      }
+
+      for (final WordGuardProjectile p in List<WordGuardProjectile>.from(_shots)) {
+        p.t += dt * 2.4;
+        if (p.t >= 1) {
+          _shots.remove(p);
+          final WordGuardMonster? target = _findMonster(p.targetId);
+          if (target != null) {
+            target.hp -= p.power;
+            if (target.dead) _onKill(target);
+          }
+        }
+      }
+
+      final WordGuardMonster? boss = _boss;
+      if (boss != null) {
+        final double ratio = boss.hp / boss.maxHp;
+        if (!_bossPhase1Done) {
+          _bossPhase1Done = true;
+          unawaited(_runBossSegment(phase: 1));
+        } else if (ratio <= 0.5 && !_bossPhase2Done) {
+          _bossPhase2Done = true;
+          unawaited(_runBossSegment(phase: 2));
+        }
+      }
+
+      if (_spawned >= _waveSize &&
+          _monsters.isEmpty &&
+          _waveGap <= 0 &&
+          leaked.isEmpty) {
+        if (_wave >= _maxWaves) {
+          unawaited(_finish(cleared: true));
+        } else {
+          _wave++;
+          _startWave();
+        }
+      }
+
+      if (_barrier <= 0) {
+        unawaited(_finish(cleared: false));
+      }
+    });
+  }
+
+  void _petVolley() {
+    final WordGuardCombatProfile profile =
+        ref.read(wordGuardCollectiblesProvider).combatProfile;
+    final List<WordGuardMonster> alive =
+        _monsters.where((WordGuardMonster m) => !m.dead).toList()
+          ..sort((WordGuardMonster a, WordGuardMonster b) =>
+              b.progress.compareTo(a.progress));
+    if (alive.isEmpty) return;
+    final WordGuardMonster target = alive.first;
+    final int hits = max(1, profile.supportPets.length + 1);
+    for (int i = 0; i < hits; i++) {
+      _shots.add(
+        WordGuardProjectile(
+          id: 'p${_shots.length}-$i-${DateTime.now().microsecondsSinceEpoch}',
+          fromLeft: i.isEven,
+          targetId: target.id,
+          power: max(1, (profile.atk * 0.22).round()),
+        ),
+      );
+    }
+  }
+
+  void _onKill(WordGuardMonster m) {
+    _monsters.remove(m);
+    _kills++;
+    final int candy = _kills ~/ 3;
+    final int shards = _kills ~/ 10;
+    if (candy > _lootCandy || shards > _lootShards) {
+      _lootCandy = max(_lootCandy, candy);
+      _lootShards = max(_lootShards, shards);
+      _fxSeq++;
+      _fxKey = 'candy';
+    }
+  }
+
+  Future<void> _runBossSegment({required int phase}) async {
+    if (_bossQuizBusy || !mounted) return;
+    _bossQuizBusy = true;
+    final List<BossQuizQuestion> questions = <BossQuizQuestion>[];
+    for (int i = 0; i < 3; i++) {
+      final WordGuardCard card = _deck[(_deckIndex + phase * 3 + i) % _deck.length];
+      final List<String> wrongs = <String>[
+        for (final WordGuardCard c in _deck)
+          if (c.lemma != card.lemma && c.gloss.trim().isNotEmpty) c.gloss,
+      ]..shuffle(_rng);
+      questions.add(
+        BossQuizQuestion(
+          lemma: card.lemma,
+          gloss: card.gloss,
+          options: <String>[card.gloss, ...wrongs.take(3)]..shuffle(_rng),
+          correct: card.gloss,
+          listen: false,
+        ),
+      );
+    }
+    final BossQuizOutcome outcome = await showBossQuizSegment(
+      context,
+      questions: questions,
+      onPlay: (String lemma) async {},
+      title: phase == 1 ? '首领考验' : '首领再考',
+    );
+    if (!mounted) {
+      _bossQuizBusy = false;
+      return;
+    }
+    final WordGuardMonster? boss = _boss;
+    if (boss != null) {
+      final double damage = 0.5 * (0.55 + 0.45 * outcome.ratio);
+      setState(() {
+        boss.hp -= (boss.maxHp * damage).round();
+        _fxSeq++;
+        _fxKey = 'ult';
+        if (boss.dead) _onKill(boss);
+      });
+    }
+    _bossQuizBusy = false;
+  }
+
+  Future<void> _answer(String option) async {
+    if (_deck.isEmpty || _finishing) return;
+    final WordGuardCard card = _deck[_deckIndex % _deck.length];
+    final String correct =
+        card.gloss.trim().isEmpty ? card.lemma : card.gloss.trim();
+    final bool ok = option == correct;
+    _asked++;
+    if (ok) {
+      _correct++;
+      final WordGuardCombatProfile profile =
+          ref.read(wordGuardCollectiblesProvider).combatProfile;
+      setState(() {
+        for (final WordGuardMonster m in _monsters) {
+          m.hp -= max(2, (profile.atk * 0.75).round());
+        }
+        for (final WordGuardMonster m in List<WordGuardMonster>.from(_monsters)) {
+          if (m.dead) _onKill(m);
+        }
+        _fxSeq++;
+        _fxKey = 'candy';
+      });
+    } else {
+      _wrong.add(card);
+      setState(() {
+        _barrier = (_barrier - 9).clamp(0, _barrierMax);
+        if (_monsters.isNotEmpty) {
+          _monsters.reduce((WordGuardMonster a, WordGuardMonster b) =>
+              a.progress >= b.progress ? a : b).progress += 0.06;
+        }
+        _fxSeq++;
+        _fxKey = 'shield';
+      });
+    }
+    setState(() {
+      _deckIndex++;
+      _prepareOptions();
+    });
+  }
+
+  Future<void> _finish({required bool cleared}) async {
+    if (_finishing) return;
+    _finishing = true;
+    _ticker?.stop();
+    final int stars = !cleared
+        ? 0
+        : _barrier >= _barrierMax * 0.8
+            ? 3
+            : _barrier >= _barrierMax * 0.4
+                ? 2
+                : 1;
+    final WordGuardCollectiblesNotifier notifier =
+        ref.read(wordGuardCollectiblesProvider.notifier);
+    String hint = '';
+    if (cleared) {
+      await notifier.grantRewards(
+        candy: _lootCandy,
+        shards: _lootShards,
+      );
+      final WordGuardEarnResult first = await notifier.markStageCleared(
+        stageId: widget.stage.key,
+        candy: widget.stage.firstClearCandy,
+        shards: widget.stage.isZoneFinal ? 2 : 1,
+        boxes: widget.stage.firstClearBoxes,
+        stars: stars,
+      );
+      hint = first.message.isEmpty
+          ? '本局战利品 +$_lootCandy 糖果 · +$_lootShards 碎片'
+          : first.message;
+    }
+    if (!mounted) return;
+    await Navigator.of(context).pushReplacement<void, void>(
+      MaterialPageRoute<void>(
+        builder: (_) => WordGuardResultScreen(
+          result: WordGuardResult(
+            total: max(_asked, 1),
+            correctCount: _correct,
+            wrongWords: _wrong,
+            barrierHp: _barrier,
+            barrierMax: _barrierMax,
+            cleared: cleared,
+            bookTitle: widget.bookTitle,
+          ),
+          earnHint: hint,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final WordGuardCollectiblesState state =
+        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCard? card =
+        _deck.isEmpty ? null : _deck[_deckIndex % _deck.length];
+    return Scaffold(
+      backgroundColor: WgPalette.night,
+      body: WgBackdrop(
+        asset: WgLaneArt.ofZone(widget.stage.zoneId),
+        scrim: 0.22,
+        child: SafeArea(
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _loadError != null
+                  ? Center(child: Text(_loadError!, style: const TextStyle(color: Colors.white)))
+                  : Column(
+                      children: <Widget>[
+                        _TopBar(
+                          stage: widget.stage,
+                          wave: _wave,
+                          maxWaves: _maxWaves,
+                          candy: state.candy,
+                          marbles: state.marbles,
+                          onQuit: () => Navigator.of(context).maybePop(),
+                        ),
+                        const SizedBox(height: 8),
+                        _BarrierBar(value: _barrier / _barrierMax),
+                        Expanded(
+                          child: LayoutBuilder(
+                            builder: (BuildContext context, BoxConstraints c) {
+                              return Stack(
+                                children: <Widget>[
+                                  for (final WordGuardMonster m in _monsters)
+                                    _monsterView(m, c.biggest),
+                                  for (final WordGuardProjectile p in _shots)
+                                    _shotView(p, c.biggest),
+                                  _petRow(c.biggest, state),
+                                  if (_fxKey.isNotEmpty)
+                                    Positioned.fill(
+                                      child: IgnorePointer(
+                                        child: _FxOverlay(
+                                          key: ValueKey<int>(_fxSeq),
+                                          atlas: _atlas,
+                                          kind: _fxKey,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                        if (card != null)
+                          _QuestionCard(
+                            lemma: card.lemma,
+                            options: _options,
+                            onPick: (String o) => unawaited(_answer(o)),
+                            asked: _asked,
+                            correct: _correct,
+                          ),
+                        const SizedBox(height: 8),
+                      ],
+                    ),
+        ),
+      ),
+    );
+  }
+
+  Widget _monsterView(WordGuardMonster m, Size size) {
+    final bool boss = m.id.startsWith('boss');
+    final double t = m.progress.clamp(0.0, 1.0);
+    final double y = size.height * (0.06 + t * 0.62);
+    final double x =
+        size.width * 0.5 + sin(t * pi * 1.4) * size.width * 0.18;
+    final double side = boss ? 112 : 62;
+    final bool low = m.hp / m.maxHp < 0.4;
+    return Positioned(
+      left: x - side / 2,
+      top: y - side / 2,
+      child: Column(
+        children: <Widget>[
+          Container(
+            width: side * 0.72,
+            height: 5,
+            decoration: BoxDecoration(
+              color: Colors.black45,
+              borderRadius: BorderRadius.circular(3),
+            ),
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: (m.hp / m.maxHp).clamp(0.0, 1.0),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: low ? WgPalette.candy : WgPalette.leaf,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Image.asset(
+            boss
+                ? 'assets/word_guard/boss_moss_golem.webp'
+                : 'assets/word_guard/mob_mushroom_puff.webp',
+            width: side,
+            height: side,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => Text(
+              boss ? '👹' : '🍄',
+              style: TextStyle(fontSize: side * 0.6),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _shotView(WordGuardProjectile p, Size size) {
+    final WordGuardMonster? target = _findMonster(p.targetId);
+    final double startX = size.width * (p.fromLeft ? 0.18 : 0.82);
+    final double startY = size.height * 0.86;
+    final double endX = target == null
+        ? size.width * 0.5
+        : size.width * 0.5 +
+            sin(target.progress.clamp(0.0, 1.0) * pi * 1.4) * size.width * 0.18;
+    final double endY = target == null
+        ? size.height * 0.3
+        : size.height * (0.06 + target.progress.clamp(0.0, 1.0) * 0.62);
+    final double x = startX + (endX - startX) * p.t;
+    final double y = startY + (endY - startY) * p.t;
+    return Positioned(
+      left: x - 10,
+      top: y - 10,
+      child: Image.asset(
+        'assets/word_guard/icon_thunder_orb.webp',
+        width: 20,
+        height: 20,
+        errorBuilder: (_, __, ___) => const Text('✨', style: TextStyle(fontSize: 16)),
+      ),
+    );
+  }
+
+  Widget _petRow(Size size, WordGuardCollectiblesState state) {
+    final WordGuardCombatProfile profile = state.combatProfile;
+    final List<WordGuardPetDef> team = <WordGuardPetDef>[
+      profile.pet,
+      ...profile.supportPets.take(2),
+    ];
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 6,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: <Widget>[
+          for (final WordGuardPetDef pet in team)
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Image.asset(
+                  WordGuardAssets.petPortrait(pet.id),
+                  width: profile.pet.id == pet.id ? 76 : 58,
+                  height: profile.pet.id == pet.id ? 76 : 58,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Text(
+                    pet.emoji,
+                    style: const TextStyle(fontSize: 34),
+                  ),
+                ),
+                Text(
+                  pet.name,
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                    shadows: <Shadow>[
+                      Shadow(color: Colors.black54, blurRadius: 3),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.stage,
+    required this.wave,
+    required this.maxWaves,
+    required this.candy,
+    required this.marbles,
+    required this.onQuit,
+  });
+
+  final WordGuardStage stage;
+  final int wave;
+  final int maxWaves;
+  final int candy;
+  final int marbles;
+  final VoidCallback onQuit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(10, 4, 10, 0),
+      child: Row(
+        children: <Widget>[
+          Material(
+            color: Colors.black38,
+            shape: const CircleBorder(),
+            child: IconButton(
+              onPressed: onQuit,
+              icon: const Icon(Icons.close_rounded, color: Colors.white),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '${zoneOf(stage.zoneId).name} · 第 ${stage.id} 关',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w900,
+                    shadows: <Shadow>[Shadow(color: Colors.black54, blurRadius: 3)],
+                  ),
+                ),
+                Text(
+                  '第 $wave / $maxWaves 波',
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          WgCurrencyChip(kind: WgCurrency.marble, value: marbles),
+          const SizedBox(width: 6),
+          WgCurrencyChip(kind: WgCurrency.candy, value: candy),
+        ],
+      ),
+    );
+  }
+}
+
+class _BarrierBar extends StatelessWidget {
+  const _BarrierBar({required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final double v = value.clamp(0.0, 1.0);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Stack(
+        children: <Widget>[
+          Image.asset(
+            WordGuardAssets.uiBarReward,
+            height: 22,
+            width: double.infinity,
+            fit: BoxFit.fill,
+            errorBuilder: (_, __, ___) => Container(
+              height: 22,
+              decoration: BoxDecoration(
+                color: Colors.black38,
+                borderRadius: BorderRadius.circular(11),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: FractionallySizedBox(
+              alignment: Alignment.centerLeft,
+              widthFactor: v,
+              child: Container(
+                margin: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: <Color>[Color(0xFF9BE27A), Color(0xFF4C9B3C)],
+                  ),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+              ),
+            ),
+          ),
+          Center(
+            child: Text(
+              '屏障 ${(v * 100).round()}%',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                shadows: <Shadow>[Shadow(color: Colors.black54, blurRadius: 2)],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuestionCard extends StatelessWidget {
+  const _QuestionCard({
+    required this.lemma,
+    required this.options,
+    required this.onPick,
+    required this.asked,
+    required this.correct,
+  });
+
+  final String lemma;
+  final List<String> options;
+  final void Function(String option) onPick;
+  final int asked;
+  final int correct;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: WgPaper(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const Text(
+                  '挡住它 → 选出正确释义',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: WgPalette.inkSoft,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  '答对 $correct / $asked',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: WgPalette.leafDark,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              lemma,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: WgPalette.ink,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: <Widget>[
+                for (final String o in options)
+                  SizedBox(
+                    width: (MediaQuery.sizeOf(context).width - 60) / 2,
+                    child: WgButton(
+                      label: o,
+                      primary: false,
+                      height: 40,
+                      onPressed: () => onPick(o),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 答对掉糖 / 答错护盾 / 首领大招的 atlas 演出。
+class _FxOverlay extends StatefulWidget {
+  const _FxOverlay({required this.atlas, required this.kind, super.key});
+
+  final WordGuardFxAtlas? atlas;
+  final String kind;
+
+  @override
+  State<_FxOverlay> createState() => _FxOverlayState();
+}
+
+class _FxOverlayState extends State<_FxOverlay>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..forward().whenComplete(() {
+      if (mounted) setState(() {});
+    });
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final WordGuardFxAtlas? atlas = widget.atlas;
+    if (atlas == null) return const SizedBox.shrink();
+    final String name = switch (widget.kind) {
+      'candy' => 'candy-burst',
+      'shield' => 'shield-on',
+      'ult' => 'ult-charge',
+      _ => 'candy-fly',
+    };
+    final WordGuardFxAnim? anim = atlas[name];
+    if (anim == null) return const SizedBox.shrink();
+    return Center(
+      child: WordGuardFxSprite(anim: anim, height: 150, repeat: false),
+    );
+  }
+}

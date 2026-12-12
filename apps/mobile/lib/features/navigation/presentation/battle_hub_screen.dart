@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../season/presentation/season_screen.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../word_guard/presentation/forest_guard_web_screen.dart';
+import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/word_guard_map_screen.dart';
 import '../../word_guard/presentation/word_guard_mini_entry.dart';
 import 'navigation_destination.dart';
@@ -27,6 +28,19 @@ class BattleHubScreen extends StatelessWidget {
                 children: <Widget>[
                   Text('游戏', style: Theme.of(context).textTheme.headlineSmall),
                   const SizedBox(height: 16),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.auto_awesome_outlined),
+                      title: const Text('森林守卫 · 收集与养成'),
+                      subtitle: const Text('学习攒糖果 → 弹珠 → 宠物 → 30 关塔防'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const WgHallScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.forest_outlined),
