@@ -10,6 +10,7 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/grammar_club_graph_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
+import 'grammar_courseware_screen.dart';
 import 'grammar_drill_screen.dart';
 import 'grammar_example_text.dart';
 
@@ -88,6 +89,22 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
     return '系统典型';
   }
 
+  void _openCourseware() {
+    final GrammarGraphNode? node = _node;
+    if (node == null) return;
+    final int? chapter = _chapterFromId(node.id) ?? node.chapter;
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarCoursewareScreen(
+          chapterTitle: node.titleZh,
+          chapterNumber: chapter ?? 0,
+          brief: node.definitionZh,
+          sections: <GrammarGraphNode>[node],
+        ),
+      ),
+    );
+  }
+
   Future<void> _openDrill() async {
     final GrammarGraphNode? node = _node;
     if (node == null) return;
@@ -147,8 +164,8 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                         node!.definitionZh,
                         style: TextStyle(
                           color: AppDesignTokens.textSecondary,
-                          height: 1.5,
-                          fontSize: 14,
+                          height: 1.7,
+                          fontSize: 17,
                         ),
                       ),
                     const SizedBox(height: 18),
@@ -157,7 +174,7 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                       style: TextStyle(
                         color: AppDesignTokens.textPrimary,
                         fontWeight: FontWeight.w900,
-                        fontSize: 17,
+                        fontSize: 19,
                       ),
                     ),
                     if (shown.isNotEmpty)
@@ -221,7 +238,8 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                                 style: TextStyle(
                                   color: AppDesignTokens.textPrimary,
                                   fontWeight: FontWeight.w800,
-                                  height: 1.35,
+                                  fontSize: 19,
+                                  height: 1.5,
                                 ),
                               ),
                             ],
@@ -236,6 +254,15 @@ class _GrammarNodeScreenState extends ConsumerState<GrammarNodeScreen> {
                         ),
                       ),
                     const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _openCourseware,
+                        icon: const Icon(Icons.slideshow_rounded, size: 20),
+                        label: const Text('课件模式（大字逐页讲）'),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(

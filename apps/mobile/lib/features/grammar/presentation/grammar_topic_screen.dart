@@ -10,6 +10,7 @@ import '../data/grammar_knowledge_loader.dart';
 import '../data/grammar_mastery_store.dart';
 import '../domain/grammar_graph.dart';
 import '../domain/grammar_knowledge.dart';
+import 'grammar_courseware_screen.dart';
 import 'grammar_theme.dart';
 
 /// `/grammar/topic/:id` — knowledge node + chapter sections on demand.
@@ -44,6 +45,53 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
     } finally {
       if (mounted) setState(() => _loadingSections = false);
     }
+  }
+
+  Future<void> _openCourseware(GrammarKnowledgeItem item) async {
+    if (_detail == null) {
+      await _loadSections(item.chapterNumber);
+    }
+    if (!mounted) return;
+    final List<GrammarGraphNode> sections = _detail?.children ?? const <GrammarGraphNode>[];
+    if (sections.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('本章小节还没拉到，稍后再试')),
+      );
+      return;
+    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarCoursewareScreen(
+          chapterTitle: item.name,
+          chapterNumber: item.chapterNumber,
+          brief: item.brief,
+          sections: sections,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openCoursewareAt(
+    GrammarKnowledgeItem item,
+    GrammarGraphNode section,
+  ) async {
+    if (_detail == null) {
+      await _loadSections(item.chapterNumber);
+    }
+    if (!mounted) return;
+    final List<GrammarGraphNode> sections = _detail?.children ?? const <GrammarGraphNode>[];
+    final int start = sections.indexWhere((GrammarGraphNode s) => s.id == section.id);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => GrammarCoursewareScreen(
+          chapterTitle: item.name,
+          chapterNumber: item.chapterNumber,
+          brief: item.brief,
+          sections: sections.isEmpty ? <GrammarGraphNode>[section] : sections,
+          initialSectionIndex: start < 0 ? 0 : start,
+        ),
+      ),
+    );
   }
 
   Future<void> _practiceChapter(String clubId) async {
@@ -145,7 +193,8 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                       item.brief,
                       style: const TextStyle(
                         color: GrammarTheme.textSecondary,
-                        height: 1.45,
+                        fontSize: 16,
+                        height: 1.6,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -173,6 +222,20 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                           child: const Text('记一次练习'),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        style: GrammarTheme.primaryButton,
+                        onPressed: _loadingSections
+                            ? null
+                            : () => _openCourseware(item),
+                        icon: const Icon(Icons.slideshow_rounded, size: 20),
+                        label: Text(
+                          _loadingSections ? '正在准备课件…' : '课件模式（大字逐页讲）',
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -256,22 +319,22 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                       style: const TextStyle(
                         color: GrammarTheme.textPrimary,
                         fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        height: 1.35,
                       ),
                     ),
                     subtitle: Text(
                       '${section.examples.length} 典型例',
                       style: const TextStyle(
                         color: GrammarTheme.textMuted,
-                        fontSize: 12,
+                        fontSize: 13,
                       ),
                     ),
                     trailing: const Icon(
                       Icons.play_arrow_rounded,
                       color: GrammarTheme.limeMuted,
                     ),
-                    onTap: () => context.push(
-                      '/grammar/node/${Uri.encodeComponent(section.id)}',
-                    ),
+                    onTap: () => _openCoursewareAt(item, section),
                   ),
               ],
             ],
