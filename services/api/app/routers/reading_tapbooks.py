@@ -72,7 +72,18 @@ def _book_dir(book_id: str) -> Path:
 
 
 def _public_book_url(book_id: str, rel: str) -> str:
-    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{rel.lstrip('/')}")
+    """Prefer ECS ``/media/`` for on-disk tapbook assets.
+
+    Assets are always written under ``media_cache_dir``; OSS may be a mirror.
+    When the Aliyun account is disabled or signed URLs break, nginx local
+    media keeps 点读 readable.
+    """
+    clean = rel.lstrip("/")
+    local = _tapbooks_root() / book_id / clean
+    base = (settings.media_public_base or "").rstrip("/")
+    if local.is_file() and base:
+        return f"{base}/media/reading/{_ROOT_NAME}/{book_id}/{clean}"
+    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{clean}")
 
 
 def _load_book_json(book_id: str) -> dict[str, Any]:
