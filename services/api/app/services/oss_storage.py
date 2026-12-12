@@ -364,7 +364,7 @@ def persist_bytes(
         except Exception as exc:  # noqa: BLE001
             # Account/key outages (e.g. Aliyun UserDisable) must not discard
             # already-synthesized audio when a local cache path is available.
-            logger.exception("OSS put failed for %s (%s)", relative, exc)
+            logger.warning("OSS put failed for %s (%s); keeping local only", relative, exc)
             if local_path is not None and not wrote_local:
                 local_path.parent.mkdir(parents=True, exist_ok=True)
                 local_path.write_bytes(data)
