@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 
 /// 战斗中可选的主动技能。
@@ -23,6 +24,7 @@ class WgSkillDef {
     required this.id,
     required this.name,
     required this.icon,
+    this.art,
     required this.cooldown,
     required this.blurb,
     required this.color,
@@ -31,6 +33,9 @@ class WgSkillDef {
   final WgSkillId id;
   final String name;
   final IconData icon;
+
+  /// 有插画时优先用插画（目前只有雷电球一张），没有就退回 Material 图标。
+  final String? art;
   final double cooldown;
   final String blurb;
   final Color color;
@@ -49,6 +54,7 @@ const List<WgSkillDef> kWgSkills = <WgSkillDef>[
     id: WgSkillId.chainBolt,
     name: '连锁电',
     icon: Icons.bolt_rounded,
+    art: WordGuardAssets.iconThunderOrb,
     cooldown: 7,
     blurb: '打向最靠前的敌人，并向附近 3 个弹跳',
     color: Color(0xFFFFD166),

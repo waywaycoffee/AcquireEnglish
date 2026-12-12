@@ -217,13 +217,26 @@ class WgCurrencyChip extends StatelessWidget {
   final int value;
   final VoidCallback? onTap;
 
+  /// 魔触出的插画资源：糖果球当糖果、宝箱当进化盒、宝石当碎片、盾徽当护盾。
+  /// 这几张是带背景的方图，所以统一用「放大 + 圆形裁切」只取主体。
+  static String artOf(WgCurrency kind) => switch (kind) {
+        WgCurrency.candy => WordGuardAssets.uiBtnPrimary,
+        WgCurrency.box => WordGuardAssets.uiBtnSecondary,
+        WgCurrency.shard => WordGuardAssets.uiBarReward,
+        WgCurrency.shield => WordGuardAssets.uiIconShield,
+        WgCurrency.marble => '',
+      };
+
+  /// 插画放大倍数：`uiIconShield` 本身是干净图标，按原始比例显示。
+  static double artZoomOf(WgCurrency kind) =>
+      kind == WgCurrency.shield ? 1.0 : 1.85;
+
   static String iconOf(WgCurrency kind) => switch (kind) {
         WgCurrency.candy => WordGuardAssets.uiIconCandy,
         _ => '',
       };
 
-  /// 素材里的 marble / box / shard 图标其实是界面长条，已从包体移除，
-  /// 全部改用 emoji，保证角标一眼能认。
+  /// 没有对应插画时的兜底 emoji。
   static String emojiOf(WgCurrency kind) => switch (kind) {
         WgCurrency.candy => '🍬',
         WgCurrency.shard => '💎',
@@ -239,6 +252,28 @@ class WgCurrencyChip extends StatelessWidget {
         WgCurrency.marble => '弹珠',
         WgCurrency.shield => '护盾',
       };
+
+  Widget _fallbackEmoji() => Text(
+        emojiOf(kind),
+        style: const TextStyle(fontSize: 14, height: 1.0),
+      );
+
+  Widget _icon() {
+    final String art = artOf(kind);
+    if (art.isEmpty) return _fallbackEmoji();
+    final double d = 24 * artZoomOf(kind);
+    return OverflowBox(
+      maxWidth: d,
+      maxHeight: d,
+      child: Image.asset(
+        art,
+        width: d,
+        height: d,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _fallbackEmoji(),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -262,14 +297,12 @@ class WgCurrencyChip extends StatelessWidget {
                 width: 24,
                 height: 24,
                 alignment: Alignment.center,
+                clipBehavior: Clip.antiAlias,
                 decoration: const BoxDecoration(
                   color: WgPalette.cream,
                   shape: BoxShape.circle,
                 ),
-                child: Text(
-                  emojiOf(kind),
-                  style: const TextStyle(fontSize: 14, height: 1.0),
-                ),
+                child: _icon(),
               ),
               const SizedBox(width: 5),
               Text(

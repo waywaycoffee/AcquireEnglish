@@ -1738,7 +1738,12 @@ class _SkillCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: d.color.withValues(alpha: 0.18),
                 ),
-                child: Icon(d.icon, size: 22, color: d.color),
+                child: d.art == null
+                    ? Icon(d.icon, size: 22, color: d.color)
+                    : Padding(
+                        padding: const EdgeInsets.all(6),
+                        child: Image.asset(d.art!, fit: BoxFit.contain),
+                      ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -2061,11 +2066,19 @@ class _SkillButton extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: ready ? d.color : const Color(0xFF3A3F44),
                   ),
-                  child: Icon(
-                    d.icon,
-                    size: 19,
-                    color: ready ? Colors.white : Colors.white54,
-                  ),
+                  child: d.art == null
+                      ? Icon(
+                          d.icon,
+                          size: 19,
+                          color: ready ? Colors.white : Colors.white54,
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Opacity(
+                            opacity: ready ? 1 : 0.5,
+                            child: Image.asset(d.art!, fit: BoxFit.contain),
+                          ),
+                        ),
                 ),
                 Positioned(
                   right: 0,

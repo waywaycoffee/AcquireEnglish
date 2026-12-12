@@ -49,6 +49,8 @@ class WordGuardAssets {
 
   static const String bossTreeForgetPortrait =
       'assets/word_guard/boss_tree_forget_portrait_1024.webp';
+  static const String bossMossGolem =
+      'assets/word_guard/boss_moss_golem.webp';
 
   static const String sceneForestGate =
       'assets/word_guard/scene_forest_gate.webp';
@@ -57,6 +59,8 @@ class WordGuardAssets {
 
   static const String iconShieldCharm =
       'assets/word_guard/icon_shield_charm_512.webp';
+  static const String iconThunderOrb =
+      'assets/word_guard/icon_thunder_orb.webp';
   // ---- 魔触缺口补齐：5 区首领 / 4 机制怪 / 5 属性图标 ----
   static const String bossVineWarden =
       'assets/word_guard/boss_vine_warden.webp';
@@ -95,14 +99,14 @@ class WordGuardAssets {
         WordGuardPetId.catNight => iconElementThunder,
       };
 
-  /// 区 1–5 的专属首领，区 6 沿用苔石城的苔藓巨像。
+  /// 区 1–5 的专属首领，区 6 苔石城用苔石巨像。
   static String bossForZone(int zoneId) => switch (zoneId) {
         1 => bossVineWarden,
         2 => bossRainWitch,
         3 => bossIceWarden,
         4 => bossLavaKing,
         5 => bossShadowTwin,
-        _ => bossTreeForgetPortrait,
+        _ => bossMossGolem,
       };
 
   static const String iconWordCandy =
@@ -184,8 +188,8 @@ class WordGuardAssets {
     'assets/word_guard/bg_lane_zone5.webp',
     'assets/word_guard/bg_lane_zone6.webp',
     'assets/word_guard/mob_mushroom_puff.webp',
-    'assets/word_guard/boss_moss_golem.webp',
-    'assets/word_guard/icon_thunder_orb.webp',
+    bossMossGolem,
+    iconThunderOrb,
   ];
 
   static String petIcon(WordGuardPetId id) => switch (id) {

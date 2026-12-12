@@ -269,6 +269,22 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                     final double arenaH = c.maxHeight * 0.86;
                     return Stack(
                       children: <Widget>[
+                        // 魔触出的整机立绘当机台内壁：压暗后垫在钉板下面，
+                        // 既有机器质感，又不会盖住白球和木钉。
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Opacity(
+                              opacity: 0.5,
+                              child: Image.asset(
+                                WordGuardAssets.pachinkoMachine,
+                                fit: BoxFit.cover,
+                                alignment: Alignment.topCenter,
+                                errorBuilder: (_, __, ___) =>
+                                    const SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                        ),
                         Positioned.fill(
                           child: CustomPaint(
                             painter: _PachinkoPainter(
