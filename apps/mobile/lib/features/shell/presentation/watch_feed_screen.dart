@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../home/presentation/widgets/today_study_section.dart';
 import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
@@ -12,7 +13,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'shell_page.dart';
 import 'watch_swipe.dart';
 
-enum WatchLaneId { recommend, film, cartoon, study }
+enum WatchLaneId { inProgress, recommend, film, cartoon, study }
 
 class WatchFine {
   const WatchFine(this.id, this.label);
@@ -33,7 +34,7 @@ class WatchFeedScreen extends ConsumerStatefulWidget {
 }
 
 class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
-  WatchLaneId _lane = WatchLaneId.recommend;
+  WatchLaneId _lane = WatchLaneId.inProgress;
   String _fine = 'all';
 
   @override
@@ -93,6 +94,9 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
 
 List<WatchFine> watchFinesFor(WatchLaneId lane) {
   return switch (lane) {
+    // 我在看 = 首页那张「今日学习」卡片（继续看的视频 + 今日阅读书 + 词句数），
+    // 不参与视频分类筛选，所以没有二级 chip。
+    WatchLaneId.inProgress => const <WatchFine>[],
     WatchLaneId.recommend => const <WatchFine>[
       WatchFine('all', '全部'),
       WatchFine('interest_travel', '旅行'),
@@ -146,6 +150,7 @@ bool _inLane(LibraryCourseData course, WatchLaneId lane) {
       return _matchesCategory(course, 'oral') ||
           _matchesCategory(course, 'ted') ||
           _matchesCategory(course, 'exam');
+    case WatchLaneId.inProgress:
     case WatchLaneId.recommend:
       return true;
   }
@@ -276,6 +281,7 @@ class _Feed extends StatelessWidget {
               final bool selected = item == lane;
               return _TopTab(
                 label: switch (item) {
+                  WatchLaneId.inProgress => '我在看',
                   WatchLaneId.recommend => '推荐',
                   WatchLaneId.film => '影视',
                   WatchLaneId.cartoon => '动画',
@@ -288,24 +294,30 @@ class _Feed extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        SizedBox(
-          height: 32,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: fines.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (BuildContext context, int index) {
-              final WatchFine fine = fines[index];
-              return _LaneChip(
-                label: fine.label,
-                selected: fine.id == fineId,
-                onTap: () => onFine(fine.id),
-              );
-            },
+        if (fines.isNotEmpty) ...<Widget>[
+          SizedBox(
+            height: 32,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: fines.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (BuildContext context, int index) {
+                final WatchFine fine = fines[index];
+                return _LaneChip(
+                  label: fine.label,
+                  selected: fine.id == fineId,
+                  onTap: () => onFine(fine.id),
+                );
+              },
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-        if (courses.isEmpty)
+          const SizedBox(height: 12),
+        ] else
+          const SizedBox(height: 4),
+        if (lane == WatchLaneId.inProgress)
+          // 原首页「今日学习」卡片原样保留，只是从首页搬进看看的第一个页签。
+          const TodayStudySection()
+        else if (courses.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 48),
             child: Text(
