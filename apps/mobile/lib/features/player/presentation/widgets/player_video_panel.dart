@@ -11,6 +11,7 @@ import '../../../settings/presentation/settings_provider.dart'
     show playerFontOptions, playerFontScales;
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/word_lookup_popup.dart';
 import '../../../words/presentation/word_book_provider.dart' show normalizeWord;
 import '../player_mock_state.dart';
@@ -616,6 +617,7 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch buildWatch = Stopwatch()..start();
     final String? overlayText = _overlayText();
     final bool showChinese =
         overlayText != null &&
@@ -653,16 +655,20 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
     );
 
     if (widget.isFullscreen) {
-      return ColoredBox(
+      final Widget fullscreenTree = ColoredBox(
         color: Colors.black,
         child: Center(
           child: AspectRatio(aspectRatio: 16 / 9, child: videoStage),
         ),
       );
+      FrameJankMeter.span('panel.video.build', buildWatch.elapsedMicroseconds);
+      return fullscreenTree;
     }
 
     if (!showChrome) {
-      return AspectRatio(aspectRatio: 16 / 9, child: videoStage);
+      final Widget bareTree = AspectRatio(aspectRatio: 16 / 9, child: videoStage);
+      FrameJankMeter.span('panel.video.build', buildWatch.elapsedMicroseconds);
+      return bareTree;
     }
 
     return DecoratedBox(

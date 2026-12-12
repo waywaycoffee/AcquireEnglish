@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../player_mock_state.dart';
@@ -14,6 +15,7 @@ class PlayerTranscriptPanel extends StatefulWidget {
     required this.subtitleMode,
     this.subtitleLetterCase = '保留原样',
     required this.currentWordIndex,
+    this.wordHighlight,
     required this.fontScale,
     required this.highlightWords,
     required this.subtitleWordHighlightStyle,
@@ -89,6 +91,9 @@ class PlayerTranscriptPanel extends StatefulWidget {
   final String subtitleMode;
   final String subtitleLetterCase;
   final int currentWordIndex;
+
+  /// 透传给字幕表的词级通知器，避免换词时重建整张表。
+  final ValueListenable<int>? wordHighlight;
   final double fontScale;
   final bool highlightWords;
   final String subtitleWordHighlightStyle;
@@ -184,6 +189,7 @@ class _PlayerTranscriptPanelState extends State<PlayerTranscriptPanel> {
       subtitleLetterCase: widget.subtitleLetterCase,
       showCurrentOnly: !widget.studyDarkStyle && _showCurrentOnly,
       currentWordIndex: widget.currentWordIndex,
+      wordHighlight: widget.wordHighlight,
       fontScale: widget.fontScale,
       highlightWords: widget.highlightWords,
       subtitleWordHighlightStyle: widget.subtitleWordHighlightStyle,

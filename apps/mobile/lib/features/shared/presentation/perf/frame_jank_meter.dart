@@ -259,6 +259,17 @@ class FrameJankMeter {
     _emit('[perf] span $name=${microseconds ~/ 1000}ms');
   }
 
+  static final Map<String, int> _accumUs = <String, int>{};
+  static final Map<String, int> _accumN = <String, int>{};
+
+  /// 累计型计时：同一窗口内被调用多次（如字幕列表每行各一次）时，按名字
+  /// 累加总耗时与次数，随窗口一起落盘，避免单次低于门槛就完全看不见。
+  static void spanAccum(String name, int microseconds) {
+    if (!enabled) return;
+    _accumUs[name] = (_accumUs[name] ?? 0) + microseconds;
+    _accumN[name] = (_accumN[name] ?? 0) + 1;
+  }
+
   static int _pct(List<int> values, double p) {
     final List<int> sorted = List<int>.of(values)..sort();
     final int idx = ((sorted.length - 1) * p).round().clamp(0, sorted.length - 1);
@@ -278,6 +289,17 @@ class FrameJankMeter {
         'janky=$_janky (${(_frames == 0 ? 0 : _janky * 100 / _frames).toStringAsFixed(1)}%) '
         'build p50=${p50b ~/ 1000}ms p95=${p95b ~/ 1000}ms max=${_worstBuild ~/ 1000}ms | '
         'raster p50=${p50r ~/ 1000}ms p95=${p95r ~/ 1000}ms max=${_worstRaster ~/ 1000}ms');
+    if (_accumUs.isNotEmpty) {
+      final List<String> parts = <String>[];
+      for (final MapEntry<String, int> e in _accumUs.entries) {
+        parts.add(
+          '${e.key}=${e.value ~/ 1000}ms/${_accumN[e.key] ?? 0}',
+        );
+      }
+      _emit('[perf] acc ${parts.join(' ')}');
+      _accumUs.clear();
+      _accumN.clear();
+    }
     _frames = 0;
     _janky = 0;
     _build.clear();

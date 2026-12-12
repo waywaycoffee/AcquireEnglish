@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../shared/presentation/perf/frame_jank_meter.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
@@ -159,6 +160,10 @@ import 'widgets/subtitle_proofread_screen.dart';
 import 'widgets/tutorial_overlay.dart';
 import '../../onboarding/data/feature_tour_prefs.dart';
 import 'episode_study_progress_provider.dart';
+
+/// 诊断开关：置 true 时播放中不再因词/句变化重建整页，只统计次数。
+/// 仅用于性能归因构建，正常包不开启。
+const bool PERF_MUTE_WORD_UI = bool.fromEnvironment('PERF_MUTE_WORD_UI');
 
 /// Build a whole-episode English excerpt for oral-coach topic generation.
 ///
@@ -325,6 +330,10 @@ class PadPortraitPlayerScreenState
   /// Fullscreen route freezes constructor args; bump this so videoReady/surface
   /// (and loading/error text) stay live — otherwise landscape stays black.
   final ValueNotifier<int> _fullscreenVideoRevision = ValueNotifier<int>(0);
+
+  /// 词级高亮专用通知器（值＝当前词下标）：播放中换词只刷新激活行词条，
+  /// 不再对整页 setState（实测整页重建约 40ms，是播放页掉帧的主因）。
+  final ValueNotifier<int> _wordUiTick = ValueNotifier<int>(0);
   bool _pronunciationDialogActive = false;
   bool _generatingAiSubtitles = false;
   AsrSubtitleCancellationToken? _aiSubtitleCancellationToken;
@@ -3616,6 +3625,7 @@ class PadPortraitPlayerScreenState
     if (!mounted || _ignoreStaleScrubPosition(position)) {
       return;
     }
+    final Stopwatch tickWatch = Stopwatch()..start();
 
     final int? courseEnd = _effectiveDubEndMs;
     final int? courseStart = _effectiveDubStartMs;
@@ -3723,12 +3733,22 @@ class PadPortraitPlayerScreenState
     final bool uiDue = lineChanged || loopRestarted || wordChanged;
     _videoPosition = nextPosition;
     if (uiDue) {
-      setState(() {});
+      if (PERF_MUTE_WORD_UI) {
+        FrameJankMeter.spanAccum('perf.mutedWordUi', 1);
+      } else if (wordChanged && !lineChanged && !loopRestarted) {
+        // 只有词位置变了：视频、顶栏、控制条都不用重建，只通知高亮。
+        FrameJankMeter.spanAccum('perf.wordTickOnly', 1);
+        _wordUiTick.value = state.currentWordIndex;
+      } else {
+        FrameJankMeter.spanAccum('perf.pageRebuild', 1);
+        setState(() {});
+      }
     }
     _syncTranscriptReader();
 
     if (wasPlaying) {
       _trackPlayProgress(position);
+      final Stopwatch epWatch = Stopwatch()..start();
       unawaited(
         ref
             .read(libraryCatalogProvider.notifier)
@@ -3738,6 +3758,7 @@ class PadPortraitPlayerScreenState
               duration: _videoDuration,
             ),
       );
+      FrameJankMeter.spanAccum('progress.epupdate', epWatch.elapsedMicroseconds);
     }
 
     if (loopRestarted) {
@@ -3757,8 +3778,10 @@ class PadPortraitPlayerScreenState
     }
 
     if (!state.hasLines) {
+      FrameJankMeter.spanAccum('progress.tick', tickWatch.elapsedMicroseconds);
       return;
     }
+    FrameJankMeter.spanAccum('progress.tick', tickWatch.elapsedMicroseconds);
   }
 
   List<PlayerSubtitleLine> _withManualEnglish(List<PlayerSubtitleLine> lines) {
@@ -4523,7 +4546,7 @@ class PadPortraitPlayerScreenState
       },
     );
 
-    return Theme(
+    final Widget pageTree = Theme(
       data: Theme.of(context).copyWith(brightness: studyBrightness),
       child: Scaffold(
         backgroundColor: studyColors.background,
@@ -4859,7 +4882,8 @@ class PadPortraitPlayerScreenState
                                   learnedVocabularyWords:
                                       learnedVocabularyWords,
                                   keyVocabularyWords: keyVocabularyWords,
-            onContextGoalReached: _handleContextGoalReached,
+                                  onContextGoalReached:
+                                      _handleContextGoalReached,
                                   chunkHighlighter: chunkHighlighter,
                                 ),
                               ),
@@ -5119,6 +5143,8 @@ class PadPortraitPlayerScreenState
         ),
       ),
     );
+    FrameJankMeter.span('player.build.tree', buildWatch.elapsedMicroseconds);
+    return pageTree;
   }
 
   /// Orb「问我」: 伴学 → proactive teach; else choice sheet.
@@ -5426,6 +5452,7 @@ class PadPortraitPlayerScreenState
             locateEpoch: _subtitleLocateEpoch,
             subtitleMode: state.subtitleMode,
             currentWordIndex: state.currentWordIndex,
+            wordHighlight: _wordUiTick,
             fontScale: settings.fontScale,
             highlightWords: settings.highlightWords,
             subtitleLetterCase: settings.subtitleLetterCase,

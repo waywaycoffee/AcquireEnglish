@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../../../daily_review/data/word_encounter_store.dart';
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/word_lookup_popup.dart';
 import 'ai_grammar_analysis_sheet.dart';
 import '../../../words/presentation/word_book_provider.dart' show normalizeWord;
@@ -36,6 +38,7 @@ class PlayerSubtitleList extends StatefulWidget {
     this.subtitleLetterCase = '保留原样',
     this.showCurrentOnly = false,
     required this.currentWordIndex,
+    this.wordHighlight,
     required this.fontScale,
     required this.highlightWords,
     this.subtitleWordHighlightStyle = '绿色填充',
@@ -124,6 +127,9 @@ class PlayerSubtitleList extends StatefulWidget {
   final String subtitleLetterCase;
   final bool showCurrentOnly;
   final int currentWordIndex;
+
+  /// 词级高亮通知器：只重建激活行的词条，不再让整页/整表跟着重建。
+  final ValueListenable<int>? wordHighlight;
   final double fontScale;
   final bool highlightWords;
   final String subtitleWordHighlightStyle;
@@ -1234,7 +1240,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   : const Color(0xFFB7C2BA);
 
               final bool editingThis = _inlineEditIndex == originalIndex;
-              return InkWell(
+              final Stopwatch rowWatch = Stopwatch()..start();
+              final Widget rowTree = InkWell(
                 key: _rowKeyFor(originalIndex),
                 onTap: editingThis
                     ? null
@@ -1759,14 +1766,13 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     if (showEnglishPrimary)
-                                      _buildWordLine(
-                                        formatSubtitleLetterCase(
+                                      _karaokeWordLine(
+                                        text: formatSubtitleLetterCase(
                                           line.english,
                                           widget.subtitleLetterCase,
                                         ),
-                                        active ? widget.currentWordIndex : null,
-                                        active,
-                                        line.startTime,
+                                        active: active,
+                                        startTime: line.startTime,
                                         shellColors: dark ? shell : null,
                                         timedWords: line.words,
                                       )
@@ -1857,6 +1863,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   ),
                 ),
               );
+              FrameJankMeter.spanAccum('subsrow.build', rowWatch.elapsedMicroseconds);
+              return rowTree;
             },
             separatorBuilder: (_, __) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -2581,6 +2589,41 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
       lineText,
       '$lineText-$index',
       contextTime,
+    );
+  }
+
+  /// 激活行的词条单独订阅词级通知器：换词时只重建这一行的 Wrap，
+  /// 其余行与整张表都不参与重建（实测整页重建约 40ms，是掉帧主因）。
+  Widget _karaokeWordLine({
+    required String text,
+    required bool active,
+    required String startTime,
+    StudyShellColors? shellColors,
+    List<PlayerSubtitleWord> timedWords = const <PlayerSubtitleWord>[],
+  }) {
+    final ValueListenable<int>? listenable = widget.wordHighlight;
+    if (!active || listenable == null) {
+      return _buildWordLine(
+        text,
+        active ? widget.currentWordIndex : null,
+        active,
+        startTime,
+        shellColors: shellColors,
+        timedWords: timedWords,
+      );
+    }
+    return ValueListenableBuilder<int>(
+      valueListenable: listenable,
+      builder: (BuildContext context, int wordIndex, Widget? _) {
+        return _buildWordLine(
+          text,
+          wordIndex,
+          active,
+          startTime,
+          shellColors: shellColors,
+          timedWords: timedWords,
+        );
+      },
     );
   }
 
