@@ -2,6 +2,7 @@ import 'package:common_learn_english/features/player/presentation/player_native_
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
 
 void main() {
   test('keeps only selectable embedded subtitle tracks', () {
@@ -38,6 +39,21 @@ void main() {
     expect(android.networkReadaheadSeconds, 5);
     expect(ios.backBufferSeconds, 1);
     expect(harmony.hardwareAcceleration, isTrue);
+  });
+
+  test('android copies decoded frames into the Flutter texture', () {
+    final VideoControllerConfiguration android = studyVideoControllerConfiguration(
+      targetPlatform: TargetPlatform.android,
+      operatingSystem: 'android',
+    );
+    final VideoControllerConfiguration ios = studyVideoControllerConfiguration(
+      targetPlatform: TargetPlatform.iOS,
+      operatingSystem: 'ios',
+    );
+
+    expect(android.hwdec, 'mediacodec-copy');
+    expect(android.enableHardwareAcceleration, isTrue);
+    expect(ios.hwdec, isNull);
   });
 
   test('detects Harmony independently from Android target platform', () {

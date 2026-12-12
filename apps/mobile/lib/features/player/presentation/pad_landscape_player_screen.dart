@@ -1395,10 +1395,7 @@ class PadLandscapePlayerScreenState
     try {
       final VideoController controller = VideoController(
         player,
-        configuration: VideoControllerConfiguration(
-          enableHardwareAcceleration:
-              defaultTargetPlatform != TargetPlatform.macOS,
-        ),
+        configuration: studyVideoControllerConfiguration(),
       );
       _videoController = controller;
       final ({String uri, Map<String, String>? headers}) media =
@@ -1445,7 +1442,7 @@ class PadLandscapePlayerScreenState
         timeout: Duration(
           seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 20),
         ),
-        requireVideoSize: isNetdiskStream && !playingLocalFile,
+        requireVideoSize: !playingLocalFile,
       );
       if (!mounted || !identical(_videoPlayer, player)) return;
       await suppressPlayerSoftSubtitles(player);

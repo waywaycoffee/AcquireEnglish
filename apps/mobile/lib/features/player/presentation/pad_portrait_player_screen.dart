@@ -2009,10 +2009,7 @@ class PadPortraitPlayerScreenState
     try {
       final VideoController controller = VideoController(
         player,
-        configuration: VideoControllerConfiguration(
-          enableHardwareAcceleration:
-              defaultTargetPlatform != TargetPlatform.macOS,
-        ),
+        configuration: studyVideoControllerConfiguration(),
       );
       _videoController = controller;
       if (isNetdiskStream && mounted) {
@@ -2047,6 +2044,10 @@ class PadPortraitPlayerScreenState
           );
       if (!mounted || !identical(_videoPlayer, player)) return;
       UiStallWatchdog.mark('player.openMedia');
+      // 打开链路的单行汇总：五个时间戳一次写出去，避免多行被并发写撕掉后
+      // 无法还原「5.7 秒花在哪一步」。
+      final Stopwatch _openSw = Stopwatch()..start();
+      final List<String> _openSegs = <String>[];
       final bool playingLocalFile =
           !(media.uri.startsWith('http://') ||
               media.uri.startsWith('https://'));
@@ -2055,8 +2056,13 @@ class PadPortraitPlayerScreenState
             ? '正在连接播放器…'
             : (isNetdiskStream && !playingLocalFile ? '正在缓冲画面…' : null);
       });
+      // 先把「正在缓冲」这帧真正画出去，再做可能同步阻塞的 open，
+      // 用户至少能看到反馈，而不是一块没反应的画面。
+      await WidgetsBinding.instance.endOfFrame;
+      _openSegs.add('paint=${_openSw.elapsedMilliseconds}');
       UiStallWatchdog.mark('open.waitInit');
       await waitForVideoInitialization(() async {
+        _openSegs.add('waitInit=${_openSw.elapsedMilliseconds}');
         UiStallWatchdog.mark('open.mpvOpen');
         await player.open(
           Media(
@@ -2066,6 +2072,7 @@ class PadPortraitPlayerScreenState
           play: false,
         );
       }, timeout: Duration(seconds: isBilibili || isNetdiskStream ? 45 : 20));
+      _openSegs.add('mpvOpen=${_openSw.elapsedMilliseconds}');
       if (!mounted || !identical(_videoPlayer, player)) return;
       UiStallWatchdog.mark('open.tuning');
       await applyStudyPlaybackTuning(player, network: !playingLocalFile);
@@ -2075,8 +2082,11 @@ class PadPortraitPlayerScreenState
         timeout: Duration(
           seconds: isBilibili ? 30 : (isNetdiskStream ? 60 : 20),
         ),
-        requireVideoSize: isNetdiskStream && !playingLocalFile,
+        // OSS/HTTPS often reports duration before the picture size. Mounting
+        // the surface then leaves a white frame while audio plays.
+        requireVideoSize: !playingLocalFile,
       );
+      _openSegs.add('tuning=${_openSw.elapsedMilliseconds}');
       if (!mounted || !identical(_videoPlayer, player)) return;
       UiStallWatchdog.mark('open.readyWait');
       // Hardsubs stay in-frame; never let mpv/libass softsubs cover them.
@@ -2112,6 +2122,8 @@ class PadPortraitPlayerScreenState
       final List<SubtitleTrack> embeddedTracks = embeddedSubtitleTracks(
         player.state.tracks.subtitle,
       );
+      _openSegs.add('readyWait=${_openSw.elapsedMilliseconds}');
+      FrameJankMeter.note('open.trace ${_openSegs.join(' ')}');
       UiStallWatchdog.mark('player.ready');
       if (!_spannedVideoReady) {
         _spannedVideoReady = true;

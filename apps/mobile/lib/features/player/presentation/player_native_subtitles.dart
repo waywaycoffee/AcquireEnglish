@@ -185,3 +185,21 @@ Player createStudyVideoPlayer({
     ),
   );
 }
+
+/// Android `hwdec=auto-safe` picks mediacodec, which draws onto a Surface
+/// Flutter never composites. OSS/HEVC then plays audio over a white texture.
+/// `mediacodec-copy` copies frames into the `vo=gpu` texture the widget shows.
+VideoControllerConfiguration studyVideoControllerConfiguration({
+  TargetPlatform? targetPlatform,
+  String? operatingSystem,
+}) {
+  final StudyPlaybackPlatform platform = resolveStudyPlaybackPlatform(
+    targetPlatform: targetPlatform,
+    operatingSystem: operatingSystem,
+  );
+  final TargetPlatform target = targetPlatform ?? defaultTargetPlatform;
+  return VideoControllerConfiguration(
+    enableHardwareAcceleration: target != TargetPlatform.macOS,
+    hwdec: platform == StudyPlaybackPlatform.android ? 'mediacodec-copy' : null,
+  );
+}
