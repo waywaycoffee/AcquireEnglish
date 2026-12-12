@@ -110,7 +110,7 @@ def build_stage(stage_id: int, zone: dict, stage_idx: int) -> dict:
                     (boss["hp"] if zone_boss else boss["hp"] * 0.45) * stage_boss_scale
                 ),
                 "skill": boss["skill"] if zone_boss else "精英：血量与攻速略高，无特殊机制",
-                "questions": 3,
+                "questions": 6,
             }
             wave["reward"] = {"candy": 4 if zone_boss else 2}
         waves.append(wave)
