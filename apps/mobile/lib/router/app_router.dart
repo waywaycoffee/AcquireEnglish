@@ -131,7 +131,7 @@ import '../features/onboarding/presentation/auth_source_guide_screen.dart';
 import '../features/onboarding/presentation/auth_sources_settings_screen.dart';
 import '../features/onboarding/presentation/first_open_onboarding_screen.dart';
 import '../features/onboarding/presentation/onboarding_provider.dart';
-import '../features/navigation/presentation/battle_hub_screen.dart';
+import '../features/word_guard/presentation/word_guard_map_screen.dart';
 import '../features/navigation/presentation/navigation_destination.dart';
 import '../features/season/presentation/season_screen.dart';
 import '../features/shared/presentation/pad/pad_scaffold.dart';
@@ -1383,7 +1383,8 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const BattleHubScreen());
+              // 游戏首屏 = 森林关卡地图；弹珠台从地图右上角进入。
+              return _railPage(state, const WordGuardMapScreen());
             },
           ),
         ],

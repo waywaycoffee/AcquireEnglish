@@ -289,6 +289,8 @@ let explosions = [], turret, enemies, bullets, cards, choices, wave, waveTime, s
 let pickRoundActive = false, lastTappedEnemy = null, choiceRound = [];
 // 每波最多一只 Boss，用来触发「中译英」挑战。
 let bossSpawned = false;
+// 首领只在这一波出现，由 Flutter 按关卡波数设置。
+let bossWave = 3;
 const HOST_FIRE_BASE = 0.62;
 const HOST_FIRE_BOOST = 0.12;
 const CHOICE_SPEED = 26;
@@ -354,7 +356,7 @@ function spawnEnemy(kind) {
   const lane = enemies.length % 3;
   const resolved = kind == null ? spawned % 3 : kind;
   // 第 3 波起，每波第一个 2 号怪升格为 Boss，血量更厚、推进更慢。
-  const isBoss = resolved === 2 && wave >= 3 && !bossSpawned;
+  const isBoss = resolved === 2 && wave === bossWave && !bossSpawned;
   if (isBoss) bossSpawned = true;
   const baseHp = 1 + Math.floor(wave / 3);
   const hp = isBoss ? baseHp * 6 : baseHp;
@@ -705,6 +707,7 @@ window.__omGame = {
 
 /** Flutter bridge */
 window.AcquireWordGuard = {
+  setBossWave(n) { bossWave = Math.max(1, Math.min(20, Number(n) || 3)); },
   pause() { if (phase === 'playing') phase = 'paused'; },
   resume() { if (phase === 'paused') phase = 'playing'; },
   enableHost() {

@@ -4,21 +4,81 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../navigation/presentation/navigation_destination.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import 'forest_guard_web_screen.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 import 'word_guard_play_screen.dart';
 
 /// 森林地图：6 区 × 5 关，只展示与推进关卡，不做配装教学。
 class WordGuardMapScreen extends ConsumerWidget {
-  const WordGuardMapScreen({super.key});
+  const WordGuardMapScreen({this.asRail = false, super.key});
+
+  /// 作为左侧栏一级页面时套 PadScaffold，保留侧栏。
+  final bool asRail;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final WordGuardCollectiblesState state =
         ref.watch(wordGuardCollectiblesProvider);
     final int nextId = nextPlayableStageId(state.clearedStageCount);
+    final Widget content = ListView(
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+      children: <Widget>[
+        _AssetStrip(state: state),
+        const SizedBox(height: 14),
+        for (final WordGuardZone zone in kWordGuardZones)
+          _ZoneCard(
+            zone: zone,
+            stages: kWordGuardStages
+                .where((WordGuardStage s) => s.zoneId == zone.id)
+                .toList(growable: false),
+            cleared: state.clearedStageIds,
+            nextId: nextId,
+            onPlay: (WordGuardStage stage) {
+              Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => WordGuardPlayScreen(stage: stage),
+                ),
+              );
+            },
+          ),
+      ],
+    );
+
+    void openPegboard() {
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => const ForestGuardWebScreen()),
+      );
+    }
+
+    if (asRail) {
+      return PadScaffold(
+        currentDestination: AppNavDestination.battle,
+        showContinueLearning: false,
+        topBar: PadTopBar(
+          title: '单词守卫森林',
+          description: '6 区 30 关 · 听音辨词守屏障 · 首领六题放大招',
+          actions: <Widget>[
+            IconButton(
+              tooltip: '弹珠台与图鉴',
+              onPressed: openPegboard,
+              icon: const Icon(Icons.casino_outlined),
+            ),
+            IconButton(
+              tooltip: '森林背包',
+              onPressed: () => unawaited(showWordGuardBagSheet(context)),
+              icon: const Icon(Icons.inventory_2_outlined),
+            ),
+          ],
+        ),
+        body: content,
+      );
+    }
 
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
@@ -32,37 +92,18 @@ class WordGuardMapScreen extends ConsumerWidget {
         ),
         actions: <Widget>[
           IconButton(
+            tooltip: '弹珠台与图鉴',
+            onPressed: openPegboard,
+            icon: const Icon(Icons.casino_outlined),
+          ),
+          IconButton(
             tooltip: '森林背包',
             onPressed: () => unawaited(showWordGuardBagSheet(context)),
             icon: const Icon(Icons.inventory_2_outlined),
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
-        children: <Widget>[
-          _AssetStrip(state: state),
-          const SizedBox(height: 14),
-          ...<Widget>[
-            for (final WordGuardZone zone in kWordGuardZones)
-              _ZoneCard(
-                zone: zone,
-                stages: kWordGuardStages
-                    .where((WordGuardStage s) => s.zoneId == zone.id)
-                    .toList(growable: false),
-                cleared: state.clearedStageIds,
-                nextId: nextId,
-                onPlay: (WordGuardStage stage) {
-                  Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(
-                      builder: (_) => WordGuardPlayScreen(stage: stage),
-                    ),
-                  );
-                },
-              ),
-          ],
-        ],
-      ),
+      body: content,
     );
   }
 }

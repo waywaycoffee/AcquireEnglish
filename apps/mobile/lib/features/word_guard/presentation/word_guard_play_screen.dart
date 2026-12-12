@@ -421,11 +421,20 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
 
   /// 一段三个词：第一段取前三个，第二段取后三个，词不够就循环复用。
   List<WordGuardCard> _bossQuestionWords(int phase) {
-    if (_deck.isEmpty) return const <WordGuardCard>[];
+    // 只从「像英文单词」的卡里出题，避开 gina 这类脏词与超长释义。
+    final List<WordGuardCard> pool = _deck
+        .where((WordGuardCard c) =>
+            c.lemma.length >= 3 &&
+            RegExp(r'^[A-Za-z][A-Za-z\-\s]*$').hasMatch(c.lemma) &&
+            c.gloss.isNotEmpty &&
+            c.gloss.length <= 24)
+        .toList(growable: false);
+    final List<WordGuardCard> usable = pool.length >= 3 ? pool : _deck;
+    if (usable.isEmpty) return const <WordGuardCard>[];
     final int base = phase <= 1 ? 0 : 3;
     final List<WordGuardCard> out = <WordGuardCard>[];
     for (int i = 0; i < 3; i++) {
-      out.add(_deck[(base + i) % _deck.length]);
+      out.add(usable[(base + i) % usable.length]);
     }
     return out;
   }
@@ -537,6 +546,11 @@ class _WordGuardPlayScreenState extends ConsumerState<WordGuardPlayScreen>
     final WebViewController? c = _arenaController;
     if (c == null || !_useWebArena) return;
     try {
+      final int bossWave = widget.stage?.waveCount ?? 5;
+      await c.runJavaScript(
+        'window.AcquireWordGuard && '
+        'window.AcquireWordGuard.setBossWave($bossWave);',
+      );
       await c.runJavaScript(
         'window.AcquireWordGuard && window.AcquireWordGuard.enableHost();',
       );
