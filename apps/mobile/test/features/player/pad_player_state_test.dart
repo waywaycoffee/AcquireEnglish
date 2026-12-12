@@ -419,13 +419,12 @@ void main() {
       ),
     );
 
-    expect(
-      tester.state<ScrollableState>(find.byType(Scrollable)).position.pixels,
-      greaterThan(0),
-    );
+    expect(find.text('第5集'), findsOneWidget);
+    expect(find.text('合集 · 共 5 集 · 第 5 集'), findsOneWidget);
+    expect(find.byType(ListView), findsNothing);
   });
 
-  testWidgets('episode strip supports mouse dragging', (
+  testWidgets('episode strip opens the picker instead of a tiled row', (
     WidgetTester tester,
   ) async {
     final List<LibraryEpisodeItem> episodes = List<LibraryEpisodeItem>.generate(
@@ -455,17 +454,11 @@ void main() {
       ),
     );
 
-    await tester.dragFrom(
-      tester.getCenter(find.byType(ListView)),
-      const Offset(-200, 0),
-      kind: PointerDeviceKind.mouse,
-    );
+    expect(find.byType(ListView), findsNothing);
+    await tester.tap(find.text('查看全部'));
     await tester.pumpAndSettle();
-
-    expect(
-      tester.state<ScrollableState>(find.byType(Scrollable)).position.pixels,
-      greaterThan(0),
-    );
+    expect(find.text('第 01 集'), findsOneWidget);
+    expect(find.text('第 05 集'), findsOneWidget);
   });
 
   test('player state can play video-only lesson without subtitles', () {

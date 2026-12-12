@@ -135,6 +135,7 @@ import 'widgets/hardsub_mosaic_cover.dart';
 import 'widgets/player_subtitle_list.dart';
 import 'subtitle_chunk_lexicon_provider.dart';
 import 'widgets/player_transcript_panel.dart';
+import 'widgets/player_episode_strip.dart';
 import 'widgets/player_video_panel.dart';
 import 'widgets/subtitle_chunk_highlight.dart';
 import 'widgets/subtitle_vocabulary_highlight.dart';
@@ -4714,6 +4715,34 @@ class PadPortraitPlayerScreenState
                                 : '在线播放 · 可预约字幕',
                           ),
                       ],
+                    ),
+                  if (course != null &&
+                      episode != null &&
+                      course.episodes.length > 1)
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        playerHorizontalPadding,
+                        4,
+                        playerHorizontalPadding,
+                        4,
+                      ),
+                      child: PlayerEpisodeStrip(
+                        episodes: course.episodes,
+                        activeEpisodeId: episode.id,
+                        onOpenEpisode: (LibraryEpisodeItem next) {
+                          if (next.id == episode.id) return;
+                          context.goNamed(
+                            SGRoute.player.name,
+                            pathParameters: <String, String>{
+                              'episodeId': next.id,
+                            },
+                            queryParameters: <String, String>{
+                              'courseId': course.id,
+                              'autoplay': '1',
+                            },
+                          );
+                        },
+                      ),
                     ),
                   Expanded(
                     child: Padding(

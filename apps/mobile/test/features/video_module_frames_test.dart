@@ -80,21 +80,24 @@ void main() {
     expect(find.text('VIP 磨耳朵'), findsNothing);
     expect(find.byKey(const ValueKey<String>('video-home-vip-entry')),
         findsNothing);
-    expect(find.text('B站'), findsOneWidget);
-    expect(find.text('油管'), findsOneWidget);
-    expect(find.text('美剧'), findsOneWidget);
-    expect(find.text('全英'), findsOneWidget);
+    expect(find.text('B站'), findsNothing);
+    expect(find.text('油管'), findsNothing);
+    expect(find.text('全英'), findsNothing);
+    expect(find.text('频道书架'), findsNothing);
+    expect(find.text('今日'), findsOneWidget);
+    expect(find.text('美剧片单'), findsOneWidget);
     expect(find.text('配音'), findsOneWidget);
     expect(find.text('磨耳朵'), findsOneWidget);
-    expect(find.text('频道书架'), findsNothing);
-    expect(find.text('本地文件'), findsOneWidget);
+    expect(find.text('本地视频'), findsOneWidget);
     expect(find.text('搜索视频'), findsOneWidget);
-    await tester.tap(find.text('本地文件'));
+    await tester.tap(find.text('本地视频'));
     await tester.pump();
     await tester.tap(find.text('磨耳朵'));
     await tester.pump();
     expect(files, 1);
     expect(openedChannel, 'ear');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 20));
   });
 
   testWidgets('script book: CN labels, timestamps, CTAs, line actions', (

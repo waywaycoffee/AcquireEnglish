@@ -1,11 +1,9 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../../library/presentation/library_mock_data.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 
-class PlayerEpisodeStrip extends StatefulWidget {
+class PlayerEpisodeStrip extends StatelessWidget {
   const PlayerEpisodeStrip({
     required this.episodes,
     required this.activeEpisodeId,
@@ -18,72 +16,61 @@ class PlayerEpisodeStrip extends StatefulWidget {
   final ValueChanged<LibraryEpisodeItem> onOpenEpisode;
 
   @override
-  State<PlayerEpisodeStrip> createState() => _PlayerEpisodeStripState();
-}
-
-class _PlayerEpisodeStripState extends State<PlayerEpisodeStrip> {
-  late final ScrollController _scrollController;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController = ScrollController(
-      initialScrollOffset: _activeEpisodeOffset(),
-    );
-  }
-
-  @override
-  void didUpdateWidget(covariant PlayerEpisodeStrip oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.activeEpisodeId != widget.activeEpisodeId) {
-      _scrollController.jumpTo(_activeEpisodeOffset());
-    }
-  }
-
-  double _activeEpisodeOffset() {
-    final int index = widget.episodes.indexWhere(
-      (LibraryEpisodeItem episode) => episode.id == widget.activeEpisodeId,
-    );
-    return index < 0 ? 0 : index * 242.0;
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    if (widget.episodes.isEmpty) {
+    if (episodes.isEmpty) {
       return const SizedBox.shrink();
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Text(
-              '课程目录',
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
+    final int activeIndex = episodes.indexWhere(
+      (LibraryEpisodeItem episode) => episode.id == activeEpisodeId,
+    );
+    final LibraryEpisodeItem active = activeIndex < 0
+        ? episodes.first
+        : episodes[activeIndex];
+    final int shownIndex = activeIndex < 0 ? 0 : activeIndex;
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => _showEpisodePicker(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            children: <Widget>[
+              Icon(
+                Icons.video_library_rounded,
+                size: 18,
+                color: AppDesignTokens.textSecondary,
               ),
-            ),
-            const Spacer(),
-            TextButton(
-              onPressed: () => _showEpisodePicker(context),
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(0, 28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                foregroundColor: AppDesignTokens.isDark
-                    ? AppDesignTokens.brandGreen
-                    : AppDesignTokens.brandGreenDark,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      active.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppDesignTokens.textPrimary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      '合集 · 共 ${episodes.length} 集 · 第 ${shownIndex + 1} 集',
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Text(
+              Text(
                 '查看全部',
                 style: TextStyle(
                   color: AppDesignTokens.isDark
@@ -93,40 +80,10 @@ class _PlayerEpisodeStripState extends State<PlayerEpisodeStrip> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 108,
-          child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(
-              dragDevices: <PointerDeviceKind>{
-                PointerDeviceKind.touch,
-                PointerDeviceKind.mouse,
-                PointerDeviceKind.trackpad,
-                PointerDeviceKind.stylus,
-              },
-            ),
-            child: ListView.separated(
-              controller: _scrollController,
-              padding: EdgeInsets.zero,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (BuildContext context, int index) {
-                final LibraryEpisodeItem episode = widget.episodes[index];
-                final bool isActive = episode.id == widget.activeEpisodeId;
-
-                return GestureDetector(
-                  onTap: () => widget.onOpenEpisode(episode),
-                  child: _EpisodeCard(episode: episode, isActive: isActive),
-                );
-              },
-              separatorBuilder: (_, __) => const SizedBox(width: 12),
-              itemCount: widget.episodes.length,
-            ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -135,15 +92,19 @@ class _PlayerEpisodeStripState extends State<PlayerEpisodeStrip> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('选择剧集'),
+          backgroundColor: AppDesignTokens.appWhite,
+          title: Text(
+            '选择剧集',
+            style: TextStyle(color: AppDesignTokens.textPrimary),
+          ),
           content: SizedBox(
             width: 420,
             height: 420,
             child: ListView.separated(
-              itemCount: widget.episodes.length,
+              itemCount: episodes.length,
               itemBuilder: (BuildContext context, int index) {
-                final LibraryEpisodeItem episode = widget.episodes[index];
-                final bool active = episode.id == widget.activeEpisodeId;
+                final LibraryEpisodeItem episode = episodes[index];
+                final bool active = episode.id == activeEpisodeId;
                 return ListTile(
                   leading: Icon(
                     active
@@ -170,113 +131,7 @@ class _PlayerEpisodeStripState extends State<PlayerEpisodeStrip> {
       },
     );
     if (selected != null) {
-      widget.onOpenEpisode(selected);
+      onOpenEpisode(selected);
     }
-  }
-}
-
-class _EpisodeCard extends StatelessWidget {
-  const _EpisodeCard({
-    required this.episode,
-    required this.isActive,
-    super.key,
-  });
-
-  final LibraryEpisodeItem episode;
-  final bool isActive;
-
-  @override
-  Widget build(BuildContext context) {
-    final String statusText = isActive
-        ? '继续学习'
-        : episode.progressPercent == 100
-        ? '已完成'
-        : '准备开始';
-    return SizedBox(
-      width: 230,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: isActive
-              ? AppDesignTokens.selectedSurface
-              : AppDesignTokens.appWhite,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: isActive
-                ? AppDesignTokens.brandGreen
-                : AppDesignTokens.borderGray,
-            width: isActive ? 2 : 1,
-          ),
-          boxShadow: AppDesignTokens.toyCardShadow,
-        ),
-        child: Row(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: isActive
-                      ? AppDesignTokens.brandGreen
-                      : AppDesignTokens.softGray,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  isActive
-                      ? Icons.play_arrow_rounded
-                      : Icons.menu_book_outlined,
-                  color: isActive
-                      ? AppDesignTokens.onAccent
-                      : AppDesignTokens.textSecondary,
-                ),
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(0, 10, 12, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      statusText,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        color: isActive
-                            ? (AppDesignTokens.isDark
-                                  ? AppDesignTokens.brandGreen
-                                  : const Color(0xFF047857))
-                            : AppDesignTokens.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      episode.title,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        height: 1.2,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      '第${episode.numberStr}集 · ${episode.totalTimeStr ?? '${episode.durationMinutes}:00'} · 完成度 ${episode.progressPercent}%',
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

@@ -14,8 +14,8 @@ enum _WatchLane { interest, film, cartoon }
 
 const int _episodePageSize = 20;
 
-/// 看看: one card per collection. Opening a collection shows a Bilibili-style
-/// episode grid instead of tiling every episode in the feed.
+/// 看看: one card per collection. A tap opens the episode you left off,
+/// the same way a note opens in a feed. Episodes stay behind that card.
 class WatchFeedScreen extends ConsumerStatefulWidget {
   const WatchFeedScreen({super.key});
 
@@ -25,15 +25,12 @@ class WatchFeedScreen extends ConsumerStatefulWidget {
 
 class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
   _WatchLane _lane = _WatchLane.interest;
-  String? _openCourseId;
-  int _episodePage = 0;
 
   @override
   Widget build(BuildContext context) {
     final List<LibraryCourseData> courses = pinRecentCollections(
       _coursesFor(ref.watch(libraryCatalogProvider), _lane),
     );
-    final LibraryCourseData? open = _openCourse(courses);
 
     return ShellPage(
       destination: AppNavDestination.library,
@@ -42,55 +39,19 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         onPressed: () => context.go('/library?view=list'),
         icon: Icon(Icons.search, color: AppDesignTokens.textSecondary),
       ),
-      child: open == null
-          ? _Feed(
-              lane: _lane,
-              courses: courses,
-              onLane: (_WatchLane lane) => setState(() {
-                _lane = lane;
-                _openCourseId = null;
-                _episodePage = 0;
-              }),
-              onOpen: _open,
-            )
-          : _CollectionPicker(
-              course: open,
-              page: _episodePage,
-              onPage: (int page) => setState(() => _episodePage = page),
-              onBack: () => setState(() {
-                _openCourseId = null;
-                _episodePage = 0;
-              }),
-              onPlay: (LibraryEpisodeItem episode) => _play(open, episode),
-            ),
+      child: _Feed(
+        lane: _lane,
+        courses: courses,
+        onLane: (_WatchLane lane) => setState(() => _lane = lane),
+        onOpen: _open,
+      ),
     );
-  }
-
-  LibraryCourseData? _openCourse(List<LibraryCourseData> courses) {
-    final String? id = _openCourseId;
-    if (id == null) return null;
-    for (final LibraryCourseData course in courses) {
-      if (course.id == id && course.episodes.length > 1) return course;
-    }
-    return null;
   }
 
   void _open(LibraryCourseData course) {
     if (course.episodes.isEmpty) return;
-    if (course.episodes.length == 1) {
-      _play(course, course.episodes.single);
-      return;
-    }
     final LibraryEpisodeItem? resume = resumeEpisode(course);
-    final int index = resume == null
-        ? 0
-        : course.episodes.indexWhere(
-            (LibraryEpisodeItem episode) => episode.id == resume.id,
-          );
-    setState(() {
-      _openCourseId = course.id;
-      _episodePage = episodePickerPage(index);
-    });
+    _play(course, resume ?? course.episodes.first);
   }
 
   void _play(LibraryCourseData course, LibraryEpisodeItem episode) {
@@ -410,223 +371,6 @@ class _Pill extends StatelessWidget {
             color: AppDesignTokens.textPrimary,
             fontSize: 11,
             fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CollectionPicker extends StatelessWidget {
-  const _CollectionPicker({
-    required this.course,
-    required this.page,
-    required this.onPage,
-    required this.onBack,
-    required this.onPlay,
-  });
-
-  final LibraryCourseData course;
-  final int page;
-  final ValueChanged<int> onPage;
-  final VoidCallback onBack;
-  final ValueChanged<LibraryEpisodeItem> onPlay;
-
-  @override
-  Widget build(BuildContext context) {
-    final List<LibraryEpisodeItem> episodes = course.episodes;
-    final int pageCount = (episodes.length / _episodePageSize).ceil().clamp(
-      1,
-      999,
-    );
-    final int safePage = page.clamp(0, pageCount - 1);
-    final int start = safePage * _episodePageSize;
-    final int end = (start + _episodePageSize).clamp(0, episodes.length);
-    final LibraryEpisodeItem? resume = resumeEpisode(course);
-    final String resumeLabel = resume == null
-        ? '播放第 ${episodeChipLabel(episodes.first, 0)} 集'
-        : '继续播放 · 第 ${episodeChipLabel(resume, episodes.indexOf(resume))} 集';
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-      children: <Widget>[
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            onPressed: onBack,
-            style: TextButton.styleFrom(
-              foregroundColor: AppDesignTokens.textPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-            ),
-            icon: Icon(
-              Icons.arrow_back_rounded,
-              color: AppDesignTokens.textPrimary,
-            ),
-            label: Text(
-              '返回',
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: ColoredBox(
-              color: AppDesignTokens.softGray,
-              child: LibraryCoursePoster(
-                title: libraryCourseDisplayTitle(course),
-                path: course.coverImage,
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          libraryCourseDisplayTitle(course),
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '共 ${episodes.length} 集',
-          style: TextStyle(
-            color: AppDesignTokens.textSecondary,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: () => onPlay(resume ?? episodes.first),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppDesignTokens.navAccent,
-              foregroundColor: AppDesignTokens.onAccent,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(resumeLabel),
-          ),
-        ),
-        const SizedBox(height: 18),
-        Text(
-          '选集',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        if (pageCount > 1) ...<Widget>[
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              for (int i = 0; i < pageCount; i++)
-                _PageChip(
-                  label:
-                      '${i * _episodePageSize + 1}-${((i + 1) * _episodePageSize).clamp(0, episodes.length)}',
-                  selected: i == safePage,
-                  onTap: () => onPage(i),
-                ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 10),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: end - start,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 5,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 1.7,
-          ),
-          itemBuilder: (BuildContext context, int offset) {
-            final int index = start + offset;
-            final LibraryEpisodeItem episode = episodes[index];
-            final bool current = episode.id == resume?.id;
-            return Material(
-              color: current
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(8),
-              child: InkWell(
-                onTap: () => onPlay(episode),
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: current
-                          ? AppDesignTokens.navAccent
-                          : AppDesignTokens.borderGray,
-                    ),
-                  ),
-                  child: Text(
-                    episodeChipLabel(episode, index),
-                    style: TextStyle(
-                      color: current
-                          ? AppDesignTokens.onAccent
-                          : AppDesignTokens.textPrimary,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
-      ],
-    );
-  }
-}
-
-class _PageChip extends StatelessWidget {
-  const _PageChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected
-          ? AppDesignTokens.navAccentSoft
-          : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: selected
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.textSecondary,
-            ),
           ),
         ),
       ),

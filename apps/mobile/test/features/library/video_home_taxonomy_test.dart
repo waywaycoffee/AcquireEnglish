@@ -189,4 +189,26 @@ void main() {
     expect(ids, contains('interest_travel'));
     expect(ids, contains('interest_daily'));
   });
+
+  test('a series collapses to one shelf card', () {
+    AcquireDailyFeedItemDto feed(String id, List<String> tags) =>
+        AcquireDailyFeedItemDto(
+          id: id,
+          bvid: id,
+          title: id,
+          watchUrl: 'https://example.com/$id',
+          tags: tags,
+        );
+    final List<VideoHomeShelfItem> collapsed = collapseShelfCollections(
+      <VideoHomeShelfItem>[
+        VideoHomeShelfItem.feed(feed('a', <String>['series:friends'])),
+        VideoHomeShelfItem.feed(feed('b', <String>['series:friends'])),
+        VideoHomeShelfItem.feed(feed('c', <String>['loose'])),
+      ],
+    );
+    expect(collapsed.map((VideoHomeShelfItem item) => item.title).toList(),
+        <String>['a', 'c']);
+    expect(collapsed.first.isCollection, isTrue);
+    expect(collapsed.last.isCollection, isFalse);
+  });
 }

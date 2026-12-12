@@ -9,8 +9,6 @@ import '../../../shared/presentation/media/cover_disk_cache.dart';
 import '../../../sync/data/video_catalog_index.dart';
 import '../../data/authorized_cover_paths.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
-import '../../../import_course/data/bilibili_open_or_import.dart';
-import '../../../import_course/presentation/bilibili_collection_reservation.dart';
 import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
 import '../../../shared/presentation/media/cover_image.dart';
@@ -24,7 +22,6 @@ import '../../data/video_taxonomy_provider.dart';
 import '../../domain/episode_local_ready.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
-import 'video_source_badge.dart';
 
 export '../../data/video_home_taxonomy.dart'
     show
@@ -54,6 +51,39 @@ class VideoHomeShelfItem {
   }
 
   String get title => feed?.title ?? libraryCourseDisplayTitle(course!);
+
+  /// `series:<id>` when this feed row is one episode of a multi-video run.
+  String? get seriesKey {
+    final AcquireDailyFeedItemDto? item = feed;
+    if (item == null) return null;
+    for (final String tag in item.tags) {
+      if (tag.startsWith('series:') && tag.length > 'series:'.length) {
+        return tag;
+      }
+    }
+    return null;
+  }
+
+  bool get isCollection {
+    final LibraryCourseData? pack = course;
+    if (pack != null && pack.episodes.length > 1) return true;
+    return seriesKey != null;
+  }
+}
+
+/// One card per 合集. Later episodes of the same `series:` stay behind the hook
+/// instead of tiling every part on the home waterfall.
+List<VideoHomeShelfItem> collapseShelfCollections(
+  List<VideoHomeShelfItem> items,
+) {
+  final Set<String> seenSeries = <String>{};
+  final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[];
+  for (final VideoHomeShelfItem item in items) {
+    final String? series = item.seriesKey;
+    if (series != null && !seenSeries.add(series)) continue;
+    out.add(item);
+  }
+  return out;
 }
 
 /// Filter daily feed + library courses with the same taxonomy matchers.
@@ -314,8 +344,9 @@ List<VideoHomeShelfItem> _computeShelfItems({
     if (byReady != 0) return byReady;
     return a.title.compareTo(b.title);
   });
-  if (deduped.length <= limit) return deduped;
-  return deduped.take(limit).toList(growable: false);
+  final List<VideoHomeShelfItem> collapsed = collapseShelfCollections(deduped);
+  if (collapsed.length <= limit) return collapsed;
+  return collapsed.take(limit).toList(growable: false);
 }
 
 /// 课程包排序权重：已开始未完成 > 未开始 > 已完成，再按集数多少。
@@ -399,32 +430,8 @@ String _normalizeFeedCoverUrl(String? raw) {
   return trimmed;
 }
 
-String _formatDurationSec(double? sec) {
-  if (sec == null || sec <= 0) {
-    return '';
-  }
-  final int total = sec.round();
-  final int m = total ~/ 60;
-  final int s = total % 60;
-  if (m >= 60) {
-    final int h = m ~/ 60;
-    final int mm = m % 60;
-    return '$h:${mm.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-  }
-  return '$m:${s.toString().padLeft(2, '0')}';
-}
-
-String _courseWatchUrl(LibraryCourseData course) {
-  for (final LibraryEpisodeItem ep in course.episodes) {
-    final String url = (ep.sourceUrl ?? '').trim();
-    if (url.isNotEmpty) {
-      return url;
-    }
-  }
-  return '';
-}
-
-/// Video module home — taxonomy rails; feed + 片库 share the same matchers.
+/// Video module home — Xiaohongshu-style chips + a two-column waterfall.
+/// A 合集 is one card; its episodes stay behind that card.
 class VideoHomeCategoriesView extends ConsumerWidget {
   const VideoHomeCategoriesView({
     required this.courses,
@@ -475,170 +482,24 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     // 图片缓存上限统一在 main.dart 设置；页面内抬高会把别的页面挤到 swap，
     // 低内存机上表现为整机发卡。
 
-    // Header (chrome + title + tools [+ empty]) then one row per rail.
-    // Eager ListView(children: …) used to mount every horizontal poster at
-    // once and stampede frame-cover through a single API worker.
-    const int headerCount = 1;
-    final int itemCount = headerCount + rails.length;
-
     return SafeArea(
       bottom: false,
-      child: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-        cacheExtent: 720,
-        itemCount: itemCount,
-        itemBuilder: (BuildContext context, int index) {
-          if (index == 0) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                ShellTopChrome(
-                  searchHint: '搜索视频',
-                  filesLabeled: true,
-                  onSearchTap: onSearch,
-                  onFilesTap: onOpenFiles,
-                ),
-                Text(
-                  '视频',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w900,
-                    color: AppDesignTokens.textPrimary,
-                    height: 1.05,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '今日更新 · 课程 · 追更 · 兴趣 · 推荐',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
-                    color: AppDesignTokens.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _VideoToolsRow(
-                  onDrama: () => onOpenChannel?.call('drama'),
-                  onDubbing: () => onOpenChannel?.call('dubbing'),
-                  onEarGrind: () => onOpenChannel?.call('ear'),
-                  onFiles: onOpenFiles,
-                ),
-                if (feed.isEmpty) ...<Widget>[
-                  const SizedBox(height: 18),
-                  _EmptyFeedCard(
-                    onOpenPrefs: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const LearningPreferencesScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ],
-            );
-          }
-
-          final VideoHomeCategory cat = rails[index - headerCount];
-          final List<VideoHomeShelfItem> items = videoHomeShelfItemsFor(
-            category: cat,
-            feed: feed,
-            courses: courses,
-            limit: 10,
-            allowCuratedFallback: true,
-          );
-          // Keep interest rails visible even when the feed is thin —
-          // users expect their chosen topics on the home.
-          if (items.isEmpty &&
-              cat.kind != VideoColumnKind.curated &&
-              cat.kind != VideoColumnKind.interest) {
-            return const SizedBox.shrink();
-          }
-          final bool isCourseRail = cat.kind == VideoColumnKind.course;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              if (cat.id == firstInterestId)
-                Padding(
-                  padding: const EdgeInsets.only(top: 24, bottom: 2),
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        '你的兴趣频道',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: AppDesignTokens.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '已按所选排序 · 可随时调整',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppDesignTokens.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 22),
-              _SectionHeader(
-                title: cat.title,
-                subtitle: cat.subtitle,
-                actionLabel: isCourseRail ? '全部课程' : '更多',
-                onAction: () => onMore(cat),
-              ),
-              if (isCourseRail) ...<Widget>[
-                const SizedBox(height: 6),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: _MiniChip(
-                    label: isExamSeason
-                        ? '考季 · 考试专项（四六级 / 雅思 / 托福）'
-                        : '考试专项 · 四六级 / 雅思 / 托福',
-                    emphasized: isExamSeason,
-                    onTap: () {
-                      final VideoHomeCategory? exam = videoCategoryById('exam');
-                      if (exam != null) onMore(exam);
-                    },
-                  ),
-                ),
-              ],
-              const SizedBox(height: 10),
-              if (items.isEmpty)
-                Text(
-                  '这一栏暂时没有内容，点「更多」打开完整列表。',
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                  ),
-                )
-              else
-                SizedBox(
-                  height: 148,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    cacheExtent: 480,
-                    addAutomaticKeepAlives: false,
-                    itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 12),
-                    itemBuilder: (BuildContext context, int posterIndex) {
-                      final VideoHomeShelfItem item = items[posterIndex];
-                      if (item.feed != null) {
-                        return _PosterCard.feed(item.feed!);
-                      }
-                      return _PosterCard.course(
-                        item.course!,
-                        onOpen: () => onOpenCourse(item.course!),
-                      );
-                    },
-                  ),
-                ),
-            ],
+      child: _VideoDiscoverBody(
+        rails: rails,
+        firstInterestId: firstInterestId,
+        feed: feed,
+        courses: courses,
+        isExamSeason: isExamSeason,
+        onOpenCourse: onOpenCourse,
+        onMore: onMore,
+        onSearch: onSearch,
+        onOpenFiles: onOpenFiles,
+        onOpenChannel: onOpenChannel,
+        onOpenPrefs: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const LearningPreferencesScreen(),
+            ),
           );
         },
       ),
@@ -646,63 +507,390 @@ class VideoHomeCategoriesView extends ConsumerWidget {
   }
 }
 
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.title,
-    required this.subtitle,
-    this.actionLabel,
-    this.onAction,
+/// Chips pick one channel. The waterfall under them shows that channel only,
+/// and a 合集 is a single card rather than a row of its episodes.
+class _VideoDiscoverBody extends StatefulWidget {
+  const _VideoDiscoverBody({
+    required this.rails,
+    required this.firstInterestId,
+    required this.feed,
+    required this.courses,
+    required this.isExamSeason,
+    required this.onOpenCourse,
+    required this.onMore,
+    required this.onOpenPrefs,
+    this.onSearch,
+    this.onOpenFiles,
+    this.onOpenChannel,
   });
 
-  final String title;
-  final String subtitle;
-  final String? actionLabel;
-  final VoidCallback? onAction;
+  final List<VideoHomeCategory> rails;
+  final String? firstInterestId;
+  final List<AcquireDailyFeedItemDto> feed;
+  final List<LibraryCourseData> courses;
+  final bool isExamSeason;
+  final ValueChanged<LibraryCourseData> onOpenCourse;
+  final ValueChanged<VideoHomeCategory> onMore;
+  final VoidCallback onOpenPrefs;
+  final VoidCallback? onSearch;
+  final VoidCallback? onOpenFiles;
+  final ValueChanged<String>? onOpenChannel;
+
+  @override
+  State<_VideoDiscoverBody> createState() => _VideoDiscoverBodyState();
+}
+
+class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
+  String? _selectedId;
+
+  VideoHomeCategory? get _selected {
+    final List<VideoHomeCategory> rails = widget.rails;
+    if (rails.isEmpty) return null;
+    for (final VideoHomeCategory cat in rails) {
+      if (cat.id == _selectedId) return cat;
+    }
+    return rails.first;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+    final VideoHomeCategory? cat = _selected;
+    final List<VideoHomeShelfItem> items = cat == null
+        ? const <VideoHomeShelfItem>[]
+        : videoHomeShelfItemsFor(
+            category: cat,
+            feed: widget.feed,
+            courses: widget.courses,
+            limit: 24,
+            allowCuratedFallback: true,
+          );
+    final bool isCourseRail = cat?.kind == VideoColumnKind.course;
+    final List<VideoHomeShelfItem> left = <VideoHomeShelfItem>[];
+    final List<VideoHomeShelfItem> right = <VideoHomeShelfItem>[];
+    for (int i = 0; i < items.length; i++) {
+      (i.isEven ? left : right).add(items[i]);
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+      cacheExtent: 720,
       children: <Widget>[
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                title,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 18,
-                ),
-              ),
-              if (subtitle.trim().isNotEmpty) ...<Widget>[
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ],
+        ShellTopChrome(
+          searchHint: '搜索视频',
+          filesLabeled: true,
+          onSearchTap: widget.onSearch,
+          onFilesTap: widget.onOpenFiles,
+        ),
+        Text(
+          '视频',
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w900,
+            color: AppDesignTokens.textPrimary,
+            height: 1.05,
           ),
         ),
-        if (actionLabel != null)
-          TextButton(
-            onPressed: onAction,
-            style: TextButton.styleFrom(
-              foregroundColor: AppDesignTokens.textSecondary,
-              visualDensity: VisualDensity.compact,
-            ),
-            child: Text(
-              actionLabel!,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        const SizedBox(height: 2),
+        Text(
+          '点一个频道往下刷 · 合集收成一张',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            height: 1.3,
+            color: AppDesignTokens.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        _VideoToolsRow(
+          onDrama: () => widget.onOpenChannel?.call('drama'),
+          onDubbing: () => widget.onOpenChannel?.call('dubbing'),
+          onEarGrind: () => widget.onOpenChannel?.call('ear'),
+          onFiles: widget.onOpenFiles,
+        ),
+        if (widget.feed.isEmpty) ...<Widget>[
+          const SizedBox(height: 18),
+          _EmptyFeedCard(onOpenPrefs: widget.onOpenPrefs),
+        ],
+        if (widget.rails.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 14),
+          SizedBox(
+            height: 36,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: widget.rails.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (BuildContext context, int index) {
+                final VideoHomeCategory rail = widget.rails[index];
+                final bool selected = rail.id == cat?.id;
+                return _ChannelChip(
+                  label: rail.title,
+                  selected: selected,
+                  onTap: () => setState(() => _selectedId = rail.id),
+                );
+              },
             ),
           ),
+        ],
+        if (cat != null) ...<Widget>[
+          if (cat.id == widget.firstInterestId) ...<Widget>[
+            const SizedBox(height: 12),
+            Text(
+              '你的兴趣频道 · 已按所选排序',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+          ],
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => widget.onMore(cat),
+              style: TextButton.styleFrom(
+                foregroundColor: AppDesignTokens.textSecondary,
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                minimumSize: const Size(0, 32),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Text(
+                isCourseRail ? '全部课程' : '更多',
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+            ),
+          ),
+          if (isCourseRail) ...<Widget>[
+            const SizedBox(height: 6),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: _MiniChip(
+                label: widget.isExamSeason
+                    ? '考季 · 考试专项（四六级 / 雅思 / 托福）'
+                    : '考试专项 · 四六级 / 雅思 / 托福',
+                emphasized: widget.isExamSeason,
+                onTap: () {
+                  final VideoHomeCategory? exam = videoCategoryById('exam');
+                  if (exam != null) widget.onMore(exam);
+                },
+              ),
+            ),
+          ],
+          const SizedBox(height: 10),
+          if (items.isEmpty)
+            Text(
+              '这一栏暂时没有内容，点「更多」打开完整列表。',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+              ),
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(child: _WaterfallColumn(
+                  items: left,
+                  tallFirst: true,
+                  onOpenCourse: widget.onOpenCourse,
+                )),
+                const SizedBox(width: 10),
+                Expanded(child: _WaterfallColumn(
+                  items: right,
+                  tallFirst: false,
+                  onOpenCourse: widget.onOpenCourse,
+                )),
+              ],
+            ),
+        ],
       ],
+    );
+  }
+}
+
+class _ChannelChip extends StatelessWidget {
+  const _ChannelChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected
+          ? AppDesignTokens.selectedSurface
+          : AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(999),
+        onTap: onTap,
+        child: Container(
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected
+                  ? AppDesignTokens.brandGreen
+                  : AppDesignTokens.borderGray,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+              color: AppDesignTokens.textPrimary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _WaterfallColumn extends StatelessWidget {
+  const _WaterfallColumn({
+    required this.items,
+    required this.tallFirst,
+    required this.onOpenCourse,
+  });
+
+  final List<VideoHomeShelfItem> items;
+  final bool tallFirst;
+  final ValueChanged<LibraryCourseData> onOpenCourse;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        for (int i = 0; i < items.length; i++) ...<Widget>[
+          _WaterfallCard(
+            item: items[i],
+            tall: tallFirst ? i.isEven : i.isOdd,
+            onOpenCourse: onOpenCourse,
+          ),
+          if (i != items.length - 1) const SizedBox(height: 10),
+        ],
+      ],
+    );
+  }
+}
+
+class _WaterfallCard extends ConsumerWidget {
+  const _WaterfallCard({
+    required this.item,
+    required this.tall,
+    required this.onOpenCourse,
+  });
+
+  final VideoHomeShelfItem item;
+  final bool tall;
+  final ValueChanged<LibraryCourseData> onOpenCourse;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AcquireDailyFeedItemDto? feed = item.feed;
+    final LibraryCourseData? course = item.course;
+    final String title = item.title;
+    final bool collection = item.isCollection;
+    final String meta = course != null
+        ? (collection ? '合集 · ${_courseProgressLabel(course)}' : '视频')
+        : <String>[
+            if (collection) '合集',
+            if ((feed?.author ?? '').isNotEmpty) feed!.author,
+          ].join(' · ');
+
+    return Material(
+      color: AppDesignTokens.appWhite,
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          if (feed != null) {
+            unawaited(openEnglishBrowsePreview(context, ref, item: feed));
+            return;
+          }
+          if (course != null) onOpenCourse(course);
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            AspectRatio(
+              aspectRatio: tall ? 0.78 : 1.05,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  if (feed != null)
+                    _FeedPosterCover(url: _effectiveFeedCover(feed))
+                  else
+                    EnsuringCoursePoster(
+                      course: course!,
+                      borderRadius: BorderRadius.zero,
+                      fit: BoxFit.cover,
+                    ),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: <Color>[
+                          Color(0x00000000),
+                          Color(0x99000000),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (collection)
+                    const Positioned(
+                      left: 8,
+                      top: 8,
+                      child: _LangChip(label: '合集', bilingual: false),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppDesignTokens.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      height: 1.25,
+                    ),
+                  ),
+                  if (meta.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      meta,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppDesignTokens.textSecondary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -826,120 +1014,6 @@ class _MiniChip extends StatelessWidget {
   }
 }
 
-class _PosterCard extends ConsumerWidget {
-  const _PosterCard.feed(this.feed)
-      : course = null,
-        onOpen = null;
-
-  const _PosterCard.course(this.course, {required this.onOpen}) : feed = null;
-
-  final AcquireDailyFeedItemDto? feed;
-  final LibraryCourseData? course;
-  final VoidCallback? onOpen;
-
-  static const double width = 210;
-  static const double height = 148;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AcquireDailyFeedItemDto? f = feed;
-    final LibraryCourseData? c = course;
-    final String title = f?.title ?? libraryCourseDisplayTitle(c!);
-    final String badge = f != null
-        ? videoFeedSubtitleBadge(f)
-        : (videoCourseSubtitleBadge(c!) ?? '仅英');
-    final bool bilingual = badge == '双语';
-
-    return SizedBox(
-      width: width,
-      height: height,
-      child: Material(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () {
-            if (f != null) {
-              unawaited(openEnglishBrowsePreview(context, ref, item: f));
-              return;
-            }
-            onOpen?.call();
-          },
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              if (f != null)
-                _FeedPosterCover(url: _effectiveFeedCover(f))
-              else
-                EnsuringCoursePoster(
-                  course: c!,
-                  borderRadius: BorderRadius.zero,
-                  fit: BoxFit.cover,
-                ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: <Color>[
-                      Color(0x22000000),
-                      Color(0x00000000),
-                      Color(0xCC000000),
-                    ],
-                    stops: <double>[0, 0.45, 1],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 10,
-                top: 10,
-                child: Row(
-                  children: <Widget>[
-                    _LangChip(label: badge, bilingual: bilingual),
-                    const SizedBox(width: 6),
-                    if (f != null)
-                      VideoSourceBadge.raw(source: f.source, onDark: true)
-                    else
-                      VideoSourceBadge(course: c!, onDark: true),
-                  ],
-                ),
-              ),
-              if (c != null && c.episodes.isNotEmpty)
-                Positioned(
-                  right: 10,
-                  top: 10,
-                  child: _LangChip(
-                    label: _courseProgressLabel(c),
-                    bilingual: false,
-                  ),
-                ),
-              Positioned(
-                left: 12,
-                right: 12,
-                bottom: 12,
-                child: Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14,
-                    height: 1.25,
-                    shadows: <Shadow>[
-                      Shadow(blurRadius: 8, color: Color(0x88000000)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 String _courseProgressLabel(LibraryCourseData course) {
   final int total = course.episodes.length;
   int done = 0;
@@ -1052,295 +1126,6 @@ class _EmptyFeedCard extends StatelessWidget {
             child: const Text('去设置兴趣'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _FeedVideoListRow extends ConsumerWidget {
-  const _FeedVideoListRow({required this.item});
-
-  final AcquireDailyFeedItemDto item;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final String duration = _formatDurationSec(item.durationSec);
-    final bool verified = item.tags.contains('抽样英语原声');
-    final String voiceStatus = verified ? '英语原声' : '原声待确认';
-    final List<String> metaBits = <String>[
-      if (item.author.isNotEmpty) item.author,
-      if (duration.isNotEmpty) duration,
-      ...item.tags.where(
-        (String t) =>
-            t != '抽样英语原声' &&
-            t != '原声待确认' &&
-            t != '英语原声' &&
-            t != 'followed',
-      ),
-    ];
-    final String meta = metaBits.join(' · ');
-    final String cover = _normalizeFeedCoverUrl(item.coverUrl);
-
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => unawaited(
-          openEnglishBrowsePreview(context, ref, item: item),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: SizedBox(
-                  width: 64,
-                  height: 64,
-                  child: isDisplayableCover(cover)
-                      ? CoverImage(
-                          path: cover,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => ColoredBox(
-                            color: AppDesignTokens.borderGray
-                                .withValues(alpha: 0.45),
-                            child: Icon(
-                              Icons.movie_outlined,
-                              color: AppDesignTokens.textSecondary,
-                            ),
-                          ),
-                        )
-                      : ColoredBox(
-                          color: AppDesignTokens.borderGray
-                              .withValues(alpha: 0.45),
-                          child: Icon(
-                            Icons.movie_outlined,
-                            color: AppDesignTokens.textSecondary,
-                          ),
-                        ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      item.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
-                        height: 1.25,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: <Widget>[
-                        VideoSourceBadge.raw(source: item.source),
-                        if (meta.isNotEmpty) ...<Widget>[
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              meta,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: AppDesignTokens.textSecondary,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '$voiceStatus · 点此试看本集',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: verified
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 4),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  BilibiliCollectionReservation(
-                    key: ValueKey<String>('video-home-reserve-${item.watchUrl}'),
-                    source: item.watchUrl,
-                  ),
-                  IconButton(
-                    tooltip: '下载合集全部视频',
-                    visualDensity: VisualDensity.compact,
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(
-                      minWidth: 36,
-                      minHeight: 36,
-                    ),
-                    icon: Icon(
-                      Icons.download_rounded,
-                      color: AppDesignTokens.textPrimary,
-                    ),
-                    onPressed: () {
-                      unawaited(
-                        downloadBilibiliCollectionForWatchUrl(
-                          context,
-                          ref,
-                          watchUrl: item.watchUrl,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CourseVideoListRow extends ConsumerWidget {
-  const _CourseVideoListRow({
-    required this.course,
-    required this.onOpen,
-  });
-
-  final LibraryCourseData course;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final String watchUrl = _courseWatchUrl(course);
-    final String? badge = videoCourseSubtitleBadge(course);
-    final String meta = <String>[
-      if (course.sourceLabel.trim().isNotEmpty) course.sourceLabel,
-      if (course.level.trim().isNotEmpty) course.level,
-      if (course.episodes.isNotEmpty) '${course.episodes.length} 集',
-      if (badge != null) badge,
-    ].join(' · ');
-
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onOpen,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: SizedBox(
-                  width: 64,
-                  height: 64,
-                  child: EnsuringCoursePoster(
-                    course: course,
-                    borderRadius: BorderRadius.circular(10),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      libraryCourseDisplayTitle(course),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 14,
-                        height: 1.25,
-                      ),
-                    ),
-                    if (meta.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 4),
-                      Text(
-                        meta,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 4),
-                    Text(
-                      '点此进入学习',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (watchUrl.isNotEmpty)
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    BilibiliCollectionReservation(
-                      key: ValueKey<String>('video-home-course-$watchUrl'),
-                      source: watchUrl,
-                    ),
-                    IconButton(
-                      tooltip: '下载合集全部视频',
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(
-                        minWidth: 36,
-                        minHeight: 36,
-                      ),
-                      icon: Icon(
-                        Icons.download_rounded,
-                        color: AppDesignTokens.textPrimary,
-                      ),
-                      onPressed: () {
-                        unawaited(
-                          downloadBilibiliCollectionForWatchUrl(
-                            context,
-                            ref,
-                            watchUrl: watchUrl,
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                )
-              else
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppDesignTokens.textSecondary,
-                ),
-            ],
-          ),
-        ),
       ),
     );
   }
