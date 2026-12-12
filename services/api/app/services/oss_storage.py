@@ -359,13 +359,28 @@ def persist_bytes(
 
     oss_key = ""
     if oss_configured():
-        oss_key = put_bytes(relative, data, content_type=content_type)
+        try:
+            oss_key = put_bytes(relative, data, content_type=content_type)
+        except Exception as exc:  # noqa: BLE001
+            # Account/key outages (e.g. Aliyun UserDisable) must not discard
+            # already-synthesized audio when a local cache path is available.
+            logger.exception("OSS put failed for %s (%s)", relative, exc)
+            if local_path is not None and not wrote_local:
+                local_path.parent.mkdir(parents=True, exist_ok=True)
+                local_path.write_bytes(data)
+                wrote_local = True
+            if not wrote_local:
+                raise
     elif local_path is not None and not wrote_local:
         local_path.parent.mkdir(parents=True, exist_ok=True)
         local_path.write_bytes(data)
         wrote_local = True
 
-    url = public_url_for_relative(relative) or ""
+    url = ""
+    try:
+        url = public_url_for_relative(relative) or ""
+    except Exception:  # noqa: BLE001
+        logger.exception("OSS public URL failed for %s", relative)
     return {
         "relative": relative.replace("\\", "/"),
         "oss_key": oss_key,
