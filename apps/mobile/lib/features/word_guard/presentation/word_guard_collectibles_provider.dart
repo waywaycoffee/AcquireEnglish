@@ -66,6 +66,29 @@ class WordGuardCollectiblesNotifier
     return const WordGuardCollectiblesState();
   }
 
+  /// 击杀标记怪收一张词卡；已收过的只累加次数，返回是否新卡。
+  Future<bool> collectWordCard(String lemma, String gloss) async {
+    final String word = lemma.trim();
+    if (word.isEmpty) return false;
+    final List<WgWordCard> cards =
+        List<WgWordCard>.from(state.wordCards);
+    final int index =
+        cards.indexWhere((WgWordCard c) => c.lemma.toLowerCase() == word.toLowerCase());
+    final bool isNew = index < 0;
+    if (isNew) {
+      cards.add(WgWordCard(lemma: word, gloss: gloss.trim()));
+    } else {
+      final WgWordCard old = cards[index];
+      cards[index] = WgWordCard(
+        lemma: old.lemma,
+        gloss: old.gloss.isEmpty ? gloss.trim() : old.gloss,
+        count: old.count + 1,
+      );
+    }
+    await _persist(state.copyWith(wordCards: cards));
+    return isNew;
+  }
+
   Future<void> _persist(WordGuardCollectiblesState next) async {
     state = next;
     if (!Hive.isBoxOpen('prefs')) return;

@@ -71,6 +71,106 @@ class WordGuardBagSheet extends ConsumerWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 16),
+              Row(
+                children: <Widget>[
+                  Text(
+                    '词卡袋',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${bag.wordCards.length} 张',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '击杀关卡里挂单词铭牌的小怪就会收进来，卡片越多说明过词越广。',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (bag.wordCards.isEmpty)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                  decoration: BoxDecoration(
+                    color: AppDesignTokens.softGray,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '还没有词卡。去打一关，挑挂铭牌的小怪打。',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                )
+              else
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: <Widget>[
+                    for (final WgWordCard c in bag.wordCards.reversed.take(24))
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppDesignTokens.softGray,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Text(
+                                  c.lemma,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w900,
+                                    color: AppDesignTokens.textPrimary,
+                                  ),
+                                ),
+                                if (c.count > 1) ...<Widget>[
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '×${c.count}',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppDesignTokens.textSecondary,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                            Text(
+                              c.gloss,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppDesignTokens.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),

@@ -15,6 +15,7 @@ class WordGuardMonster {
     this.speed = 0.045,
     this.answered = false,
     this.age = 0,
+    this.marked = false,
   });
 
   final String id;
@@ -25,6 +26,9 @@ class WordGuardMonster {
   final int maxHp;
   double speed;
   bool answered;
+
+  /// 标记怪：铭牌挂着本局要记的单词，击杀时朗读并收成词卡。
+  final bool marked;
 
   /// 出场后的存活秒数，给 heal / summon 计时用。
   double age;

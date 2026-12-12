@@ -190,6 +190,7 @@ class WordGuardCollectiblesState {
     this.marblesBoughtToday = 0,
     this.stageStars = const <String, int>{},
     this.petStars = const <String, int>{},
+    this.wordCards = const <WgWordCard>[],
   });
 
   factory WordGuardCollectiblesState.fromJson(Map<String, dynamic> json) {
@@ -238,6 +239,16 @@ class WordGuardCollectiblesState {
       marblesBoughtToday: (json['marblesBoughtToday'] as num?)?.toInt() ?? 0,
       stageStars: readIntMap(json['stageStars']),
       petStars: readIntMap(json['petStars']),
+      wordCards: <WgWordCard>[
+        if (json['wordCards'] is List<Object?>)
+          for (final Object? raw in json['wordCards'] as List<Object?>)
+            if (raw is Map)
+              WgWordCard(
+                lemma: '${raw['lemma'] ?? ''}',
+                gloss: '${raw['gloss'] ?? ''}',
+                count: (raw['count'] as num?)?.toInt() ?? 1,
+              ),
+      ],
     );
   }
 
@@ -283,6 +294,9 @@ class WordGuardCollectiblesState {
 
   /// 每只宠物的星级 0–2（每星 +12%）。
   final Map<String, int> petStars;
+
+  /// 词卡袋：在关卡里击杀标记怪收进来的单词卡。
+  final List<WgWordCard> wordCards;
 
 
 
@@ -384,6 +398,7 @@ class WordGuardCollectiblesState {
     int? marblesBoughtToday,
     Map<String, int>? stageStars,
     Map<String, int>? petStars,
+    List<WgWordCard>? wordCards,
   }) {
     return WordGuardCollectiblesState(
       candy: candy ?? this.candy,
@@ -403,6 +418,7 @@ class WordGuardCollectiblesState {
       marblesBoughtToday: marblesBoughtToday ?? this.marblesBoughtToday,
       stageStars: stageStars ?? this.stageStars,
       petStars: petStars ?? this.petStars,
+      wordCards: wordCards ?? this.wordCards,
     );
   }
 
@@ -426,6 +442,10 @@ class WordGuardCollectiblesState {
         'marblesBoughtToday': marblesBoughtToday,
         'stageStars': stageStars,
         'petStars': petStars,
+    'wordCards': <Map<String, Object?>>[
+      for (final WgWordCard c in wordCards)
+        <String, Object?>{'lemma': c.lemma, 'gloss': c.gloss, 'count': c.count},
+    ],
       };
 
 
@@ -450,4 +470,17 @@ class WordGuardEarnResult {
   final String message;
 
   bool get changed => candyDelta != 0 || shardDelta != 0 || message.isNotEmpty;
+}
+
+/// 词卡袋里的一张词卡：击杀标记怪时收进来，同一词只记一次、可累积次数。
+class WgWordCard {
+  const WgWordCard({
+    required this.lemma,
+    required this.gloss,
+    this.count = 1,
+  });
+
+  final String lemma;
+  final String gloss;
+  final int count;
 }

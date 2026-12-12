@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,6 +18,7 @@ import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import '../domain/word_guard_td.dart';
 import 'boss_quiz_sheet.dart';
+import 'word_guard_bag_sheet.dart';
 import 'fx/ink_red_intro.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
@@ -57,10 +59,19 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   int _correct = 0;
   int _asked = 0;
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
-  final List<String> _options = <String>[];
 
   WgPetAction _petAction = WgPetAction.idle;
   int _petSeq = 0;
+
+  final FlutterTts _tts = FlutterTts();
+  final List<WgWordCard> _speakQueue = <WgWordCard>[];
+  Timer? _speakTimer;
+  final Set<String> _spokenWords = <String>{};
+  final List<_FlyingCard> _flyCards = <_FlyingCard>[];
+  String _killBanner = '';
+  int _killBannerSeq = 0;
+  Size _arena = const Size(360, 520);
+  final List<WordGuardCard> _markQueue = <WordGuardCard>[];
 
   /// 只改字段，调用点都在已有的 setState 里，避免嵌套 setState。
   void _playPet(WgPetAction action) {
@@ -111,6 +122,10 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   @override
   void initState() {
     super.initState();
+    _tts
+      ..setSpeechRate(0.42)
+      ..setVolume(1.0)
+      ..awaitSpeakCompletion(true);
     unawaited(_bootstrap());
     _ticker = createTicker(_onTick)..start();
   }
@@ -118,6 +133,8 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   @override
   void dispose() {
     _ticker?.dispose();
+    _speakTimer?.cancel();
+    unawaited(_tts.stop());
     super.dispose();
   }
 
@@ -132,8 +149,10 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       _loading = false;
       _loadError = deck.length < 4 ? '词库太少，先去选一本词书' : null;
       if (_loadError == null) {
+        _markQueue
+          ..clear()
+          ..addAll(deck.take(6));
         _startWave(reset: true);
-        _prepareOptions();
       }
     });
   }
@@ -200,26 +219,6 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     return t.length > 14 ? '${t.substring(0, 14)}…' : t;
   }
 
-  void _prepareOptions() {
-    _options.clear();
-    if (_deck.isEmpty) return;
-    final WordGuardCard card = _deck[_deckIndex % _deck.length];
-    final List<String> glosses = <String>[
-      for (final WordGuardCard c in _deck)
-        if (c.gloss.trim().isNotEmpty && c.gloss != card.gloss)
-          _shortGloss(c.gloss),
-    ]..shuffle(_rng);
-    _options
-      ..add(card.gloss.trim().isEmpty
-          ? card.lemma
-          : _shortGloss(card.gloss))
-      ..addAll(glosses.take(2));
-    if (_options.length < 3) {
-      _options.addAll(<String>['护盾', '森林'].where((String s) => !_options.contains(s)));
-    }
-    _options.shuffle(_rng);
-  }
-
   void _startWave({bool reset = false}) {
     if (reset) {
       _wave = 1;
@@ -234,7 +233,12 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
 
   void _spawnMonster() {
     final bool boss = _isBossWave && _spawned == _waveSize - 1;
-    final WordGuardCard card = _deck[(_deckIndex + _spawned) % _deck.length];
+    final bool marked = !boss &&
+        _markQueue.isNotEmpty &&
+        (_spawned == 0 || _spawned == 3 || _monsters.isEmpty);
+    final WordGuardCard card = marked
+        ? _markQueue.removeAt(0)
+        : _deck[(_spawned + _wave) % _deck.length];
     final double hpMul = zoneOf(widget.stage.zoneId).hpMul;
     final List<String> pool = widget.stage.enemyPool;
     final String poolWord = pool[_spawned % pool.length];
@@ -248,12 +252,12 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
             'summon' => WordGuardMonsterKind.summon,
             _ => WordGuardMonsterKind.slime,
           };
-    // 数值口径：小怪 55 基础血 × 区内台阶 × 区倍率，随波次递增；
-    // 对齐设计文档「100 × 台阶 × 区倍率」的骨架，按现有伙伴输出压到 0.55 倍。
+    // 数值口径对齐设计文档：小怪 100 × 区内台阶（每关 +10%）× 区倍率 × 波内 +6%。
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
-    final int baseHp = ((55 + step * 18 + _wave * 22) * hpMul).round();
+    final int baseHp =
+        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.06 * _wave)).round();
     final int hp = boss
-        ? (680 * hpMul + step * 140).round()
+        ? (1500 * hpMul * (1 + 0.1 * step)).round()
         : (kind == WordGuardMonsterKind.slime
             ? baseHp
             : (baseHp * 1.3).round());
@@ -274,6 +278,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
         hp: hp,
         maxHp: hp,
         speed: speed,
+        marked: marked,
       ),
     );
   }
@@ -312,6 +317,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   }
 
   void _simulate(double dt) {
+    if (_bossQuizBusy) return;
     setState(() {
       _waveGap -= dt;
       if (_waveGap <= 0 && _spawned < _waveSize) {
@@ -356,8 +362,14 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       }
       for (final WordGuardMonster m in leaked) {
         _monsters.remove(m);
+        if (m.marked) _wrong.add(m.card);
         final int dmg = m.id.startsWith('boss') ? 34 : 8;
         _barrier = (_barrier - dmg).clamp(0, _barrierMax);
+      }
+
+      for (final _FlyingCard c in List<_FlyingCard>.from(_flyCards)) {
+        c.t += dt * 1.6;
+        if (c.t >= 1) _flyCards.remove(c);
       }
 
       _attackClock -= dt;
@@ -435,6 +447,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     if (m.kind == WordGuardMonsterKind.split) _splitMonster(m);
     _monsters.remove(m);
     _kills++;
+    if (m.marked) _collectWord(m);
     final int candy = _kills ~/ 3;
     final int shards = _kills ~/ 10;
     if (candy > _lootCandy || shards > _lootShards) {
@@ -442,6 +455,54 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       _lootShards = max(_lootShards, shards);
       _fxSeq++;
       _fxKey = 'candy';
+    }
+  }
+
+  /// 标记怪死亡：朗读单词 + 中文，并收进词卡袋。
+  void _collectWord(WordGuardMonster m) {
+    final WordGuardCard card = m.card;
+    final String word = card.lemma.trim();
+    if (word.isEmpty) return;
+    final double x = _arena.width * 0.5 +
+        sin(m.progress.clamp(0.0, 1.0) * pi * 1.4) * _arena.width * 0.18;
+    final double y =
+        _arena.height * (0.06 + m.progress.clamp(0.0, 1.0) * 0.62);
+    setState(() {
+      _killBannerSeq++;
+      _killBanner = '${card.lemma}  ${_shortGloss(card.gloss)}';
+      _flyCards.add(_FlyingCard(
+        lemma: card.lemma,
+        gloss: _shortGloss(card.gloss),
+        from: Offset(x, y),
+        to: Offset(_arena.width - 46, _arena.height - 26),
+      ));
+    });
+    unawaited(ref
+        .read(wordGuardCollectiblesProvider.notifier)
+        .collectWordCard(card.lemma, card.gloss));
+    if (_spokenWords.add(word.toLowerCase())) {
+      _speakQueue.add(WgWordCard(lemma: card.lemma, gloss: card.gloss));
+      _speakTimer?.cancel();
+      // 0.4 秒内连续击杀合并成一次朗读，避免排队卡住战斗节奏。
+      _speakTimer = Timer(const Duration(milliseconds: 400), _flushSpeak);
+    }
+  }
+
+  Future<void> _flushSpeak() async {
+    final List<WgWordCard> batch = List<WgWordCard>.from(_speakQueue);
+    _speakQueue.clear();
+    for (final WgWordCard c in batch) {
+      try {
+        await _tts.setLanguage('en-US');
+        await _tts.speak(c.lemma);
+        final String zh = _shortGloss(c.gloss);
+        if (zh.isNotEmpty) {
+          await _tts.setLanguage('zh-CN');
+          await _tts.speak(zh);
+        }
+      } catch (_) {
+        return;
+      }
     }
   }
 
@@ -531,48 +592,6 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     _bossQuizBusy = false;
   }
 
-  Future<void> _answer(String option) async {
-    if (_deck.isEmpty || _finishing) return;
-    final WordGuardCard card = _deck[_deckIndex % _deck.length];
-    final String correct = card.gloss.trim().isEmpty
-        ? card.lemma
-        : _shortGloss(card.gloss);
-    final bool ok = option == correct;
-    _asked++;
-    if (ok) {
-      _correct++;
-      final WordGuardCombatProfile profile =
-          ref.read(wordGuardCollectiblesProvider).combatProfile;
-      setState(() {
-        for (final WordGuardMonster m in _monsters) {
-          m.damage(max(2, (profile.atk * 0.75).round()), ability: true);
-        }
-        for (final WordGuardMonster m in List<WordGuardMonster>.from(_monsters)) {
-          if (m.dead) _onKill(m);
-        }
-        _fxSeq++;
-        _fxKey = 'candy';
-      });
-    } else {
-      _wrong.add(card);
-      setState(() {
-        _barrier = (_barrier - 9).clamp(0, _barrierMax);
-        if (_monsters.isNotEmpty) {
-          _monsters.reduce((WordGuardMonster a, WordGuardMonster b) =>
-              a.progress >= b.progress ? a : b).progress += 0.06;
-        }
-        _fxSeq++;
-        _fxKey = 'shield';
-        _petAction = WgPetAction.hurt;
-        _petSeq++;
-      });
-    }
-    setState(() {
-      _deckIndex++;
-      _prepareOptions();
-    });
-  }
-
   Future<void> _finish({required bool cleared}) async {
     if (_finishing) return;
     _finishing = true;
@@ -627,8 +646,6 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
   Widget build(BuildContext context) {
     final WordGuardCollectiblesState state =
         ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardCard? card =
-        _deck.isEmpty ? null : _deck[_deckIndex % _deck.length];
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: InkRedIntro(
@@ -655,13 +672,37 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
                         Expanded(
                           child: LayoutBuilder(
                             builder: (BuildContext context, BoxConstraints c) {
+                              _arena = c.biggest;
                               return Stack(
+                                clipBehavior: Clip.none,
                                 children: <Widget>[
                                   for (final WordGuardMonster m in _monsters)
                                     _monsterView(m, c.biggest),
                                   for (final WordGuardProjectile p in _shots)
                                     _shotView(p, c.biggest),
                                   _petRow(c.biggest, state),
+                                  for (final _FlyingCard fc in _flyCards)
+                                    _flyingCardView(fc),
+                                  Positioned(
+                                    right: 6,
+                                    bottom: 96,
+                                    child: _MiniBagChip(
+                                      count: state.wordCards.length,
+                                      onTap: () => showWordGuardBagSheet(context),
+                                    ),
+                                  ),
+                                  if (_killBanner.isNotEmpty)
+                                    Positioned(
+                                      left: 12,
+                                      right: 12,
+                                      top: 6,
+                                      child: IgnorePointer(
+                                        child: _KillBanner(
+                                          key: ValueKey<int>(_killBannerSeq),
+                                          text: _killBanner,
+                                        ),
+                                      ),
+                                    ),
                                   if (_fxKey.isNotEmpty)
                                     Positioned.fill(
                                       child: IgnorePointer(
@@ -677,14 +718,6 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
                             },
                           ),
                         ),
-                        if (card != null)
-                          _QuestionCard(
-                            lemma: card.lemma,
-                            options: _options,
-                            onPick: (String o) => unawaited(_answer(o)),
-                            asked: _asked,
-                            correct: _correct,
-                          ),
                         const SizedBox(height: 8),
                       ],
                     ),
@@ -720,6 +753,24 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
       top: y - side / 2,
       child: Column(
         children: <Widget>[
+          if (m.marked && !boss)
+            Container(
+              margin: const EdgeInsets.only(bottom: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xF2FFF8E1),
+                borderRadius: BorderRadius.circular(7),
+                border: Border.all(color: WgPalette.gold, width: 1.2),
+              ),
+              child: Text(
+                m.card.lemma,
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  color: WgPalette.ink,
+                ),
+              ),
+            ),
           Container(
             width: side * 0.72,
             height: 5,
@@ -793,6 +844,55 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _flyingCardView(_FlyingCard c) {
+    final Offset p = Offset.lerp(c.from, c.to, Curves.easeInOut.transform(c.t))!;
+    return Positioned(
+      left: p.dx - 24,
+      top: p.dy - 15,
+      child: IgnorePointer(
+        child: Opacity(
+          opacity: (1 - (c.t - 0.75).clamp(0.0, 1.0) * 3).clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: 1 - 0.35 * c.t,
+            child: Container(
+              width: 48,
+              padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFDF2),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: WgPalette.gold, width: 1.2),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    c.lemma,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.w900,
+                      color: WgPalette.ink,
+                    ),
+                  ),
+                  Text(
+                    c.gloss,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 7,
+                      color: WgPalette.inkSoft,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -994,75 +1094,117 @@ class _BarrierBar extends StatelessWidget {
   }
 }
 
-class _QuestionCard extends StatelessWidget {
-  const _QuestionCard({
+class _FlyingCard {
+  _FlyingCard({
     required this.lemma,
-    required this.options,
-    required this.onPick,
-    required this.asked,
-    required this.correct,
+    required this.gloss,
+    required this.from,
+    required this.to,
   });
 
   final String lemma;
-  final List<String> options;
-  final void Function(String option) onPick;
-  final int asked;
-  final int correct;
+  final String gloss;
+  final Offset from;
+  final Offset to;
+  double t = 0;
+}
+
+class _MiniBagChip extends StatelessWidget {
+  const _MiniBagChip({required this.count, required this.onTap});
+
+  final int count;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: WgPaper(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                const Text(
-                  '挡住它 → 选出正确释义',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: WgPalette.inkSoft,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  '答对 $correct / $asked',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: WgPalette.leafDark,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              lemma,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w900,
-                color: WgPalette.ink,
-              ),
-            ),
-            const SizedBox(height: 10),
-            for (int i = 0; i < options.length; i++) ...<Widget>[
-              SizedBox(
-                width: double.infinity,
-                child: WgButton(
-                  label: options[i],
-                  primary: false,
-                  height: 46,
-                  onPressed: () => onPick(options[i]),
+    return Material(
+      color: Colors.black.withValues(alpha: 0.42),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const Text('🃏', style: TextStyle(fontSize: 12)),
+              const SizedBox(width: 3),
+              Text(
+                '词卡袋 $count',
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
                 ),
               ),
-              if (i != options.length - 1) const SizedBox(height: 8),
             ],
-          ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _KillBanner extends StatefulWidget {
+  const _KillBanner({required this.text, super.key});
+
+  final String text;
+
+  @override
+  State<_KillBanner> createState() => _KillBannerState();
+}
+
+class _KillBannerState extends State<_KillBanner>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (BuildContext context, Widget? child) {
+        final double v = _c.value;
+        // 前 35% 翻牌，后段上浮淡出。
+        final double slide = v < 0.35 ? 0 : -(v - 0.35) / 0.65 * 18;
+        final double opacity = v < 0.35 ? 1 : (1 - (v - 0.35) / 0.65);
+        return Opacity(
+          opacity: opacity.clamp(0.0, 1.0),
+          child: Transform.translate(
+            offset: Offset(0, slide),
+            child: child,
+          ),
+        );
+      },
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: const Color(0xF7FFFDF5),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: WgPalette.gold, width: 1.4),
+            boxShadow: const <BoxShadow>[
+              BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
+            ],
+          ),
+          child: Text(
+            widget.text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w900,
+              color: WgPalette.ink,
+            ),
+          ),
         ),
       ),
     );
