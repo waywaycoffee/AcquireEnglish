@@ -64,6 +64,9 @@ class WgBattleAudio {
   Future<void> prepare() async {
     if (_ready) return;
     try {
+      // 战斗页可能在播放器之前被打开；这里兜一次初始化，失败就整体静音，
+      // 保留触觉与画面反馈，不让音频把战斗页拖垮。
+      MediaKit.ensureInitialized();
       final Directory dir = await getTemporaryDirectory();
       for (final WgSfx kind in WgSfx.values) {
         final File f = File('${dir.path}/wg_sfx_${kind.name}.wav');
