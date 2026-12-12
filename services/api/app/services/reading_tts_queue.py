@@ -276,7 +276,35 @@ def enqueue(
             (doc, voice_id, page),
         ).fetchone()
         now = time.time()
-        if row is not None:
+        book = db.execute(
+            "SELECT state FROM book_jobs WHERE doc_id=? AND voice=?",
+            (doc, voice_id),
+        ).fetchone()
+        book_cancelled = book is not None and book["state"] == "cancelled"
+        if row is not None and (
+            row["state"] == "cancelled" or (book_cancelled and row["state"] != "working")
+        ):
+            # Dropped voice: keep the row so a later enqueue cannot insert a new
+            # queued copy. Never promote cancelled/done pages back to queued.
+            if row["state"] in ("cancelled", "done", "working"):
+                db.execute(
+                    "UPDATE jobs SET payload=?, updated=? WHERE id=?",
+                    (json.dumps(payload), now, row["id"]),
+                )
+            else:
+                db.execute(
+                    "UPDATE jobs SET state='cancelled', lease=NULL, deadline=NULL, "
+                    "payload=?, updated=? WHERE id=?",
+                    (json.dumps(payload), now, row["id"]),
+                )
+            _add_requester(db, row["id"], user_id)
+            out = public(
+                db.execute("SELECT * FROM jobs WHERE id=?", (row["id"],)).fetchone()
+            )
+            requesters = _requesters(
+                db.execute("SELECT requesters FROM jobs WHERE id=?", (row["id"],)).fetchone()
+            )
+        elif row is not None:
             if already:
                 db.execute(
                     "UPDATE jobs SET state=?, payload=?, error=NULL, "
@@ -304,7 +332,10 @@ def enqueue(
             )
         else:
             job_id = uuid.uuid4().hex
-            state = "done" if already else "queued"
+            if book_cancelled:
+                state = "cancelled"
+            else:
+                state = "done" if already else "queued"
             db.execute(
                 "INSERT INTO jobs(id,doc_id,voice,page_index,state,payload,updated) "
                 "VALUES(?,?,?,?,?,?,?)",
@@ -319,7 +350,7 @@ def enqueue(
                     "SELECT requesters FROM jobs WHERE id=?", (job_id,)
                 ).fetchone()
             )
-    if already:
+    if already and out.get("state") == "done":
         write_packs(
             doc_id=doc,
             voice=voice_id,
@@ -648,6 +679,44 @@ def adopt_ready_book_packs(
     return book_status(doc_id=doc, voice=voice_id)
 
 
+def book_voice_activity(doc_id: str) -> dict[str, str]:
+    """Voice id -> ``active`` or ``cancelled`` for rows already stored.
+
+    ``book_jobs.state='cancelled'`` drops that voice even if some page jobs
+    are still ``done``. A voice with only cancelled page rows is cancelled too.
+    """
+    doc = (doc_id or "").strip()
+    if not doc:
+        return {}
+    with connection() as db:
+        books = db.execute(
+            "SELECT voice, state FROM book_jobs WHERE doc_id=?",
+            (doc,),
+        ).fetchall()
+        jobs = db.execute(
+            "SELECT voice, state FROM jobs WHERE doc_id=? GROUP BY voice, state",
+            (doc,),
+        ).fetchall()
+    book_state: dict[str, str] = {}
+    for row in books:
+        book_state[str(row["voice"])] = str(row["state"])
+    job_states: dict[str, set[str]] = {}
+    for row in jobs:
+        job_states.setdefault(str(row["voice"]), set()).add(str(row["state"]))
+    out: dict[str, str] = {}
+    for voice in set(book_state) | set(job_states):
+        if book_state.get(voice) == "cancelled":
+            out[voice] = "cancelled"
+            continue
+        states = job_states.get(voice) or set()
+        if states and states <= {"cancelled"}:
+            out[voice] = "cancelled"
+            continue
+        if states or voice in book_state:
+            out[voice] = "active"
+    return out
+
+
 def enqueue_book(
     *,
     doc_id: str,
@@ -667,6 +736,16 @@ def enqueue_book(
     pages = split_reading_pages(text)
     if not pages or (len(pages) == 1 and not pages[0].strip()):
         raise ValueError("empty book text")
+    with connection() as db:
+        booked = db.execute(
+            "SELECT state FROM book_jobs WHERE doc_id=? AND voice=?",
+            (doc, voice_id),
+        ).fetchone()
+    if booked is not None and booked["state"] == "cancelled":
+        return {
+            **book_status(doc_id=doc, voice=voice_id),
+            "message": "voice_cancelled",
+        }
     text_hash = rsc.speech_hash(text[:8000], voice=voice_id, language="en")
 
     # Same novel under another doc_id (catalog_* vs se:… / re-import) — reuse packs.
@@ -713,7 +792,10 @@ def enqueue_book(
             "VALUES(?,?,?,?,?,?,?) "
             "ON CONFLICT(doc_id,voice) DO UPDATE SET "
             "pages_total=excluded.pages_total, text_hash=excluded.text_hash, "
-            "state=CASE WHEN book_jobs.state='ready' THEN 'ready' ELSE 'queued' END, "
+            "state=CASE "
+            "WHEN book_jobs.state='cancelled' THEN 'cancelled' "
+            "WHEN book_jobs.state='ready' THEN 'ready' "
+            "ELSE 'queued' END, "
             "error=NULL, updated=excluded.updated",
             (doc, voice_id, len(pages), text_hash, "queued", None, now),
         )
@@ -740,8 +822,14 @@ def book_status(*, doc_id: str, voice: str) -> dict:
     working = 0
     failed = 0
     queued = 0
+    cancelled = 0
+    cancelled_idx: set[int] = set()
     for row in page_rows:
         idx = int(row["page_index"])
+        if row["state"] == "cancelled":
+            cancelled += 1
+            cancelled_idx.add(idx)
+            continue
         if _page_ready(doc_id=doc, voice=voice_id, page_index=idx) or row["state"] == "done":
             ready += 1
         elif row["state"] == "working":
@@ -750,20 +838,31 @@ def book_status(*, doc_id: str, voice: str) -> dict:
             failed += 1
         else:
             queued += 1
-    # Count pack files beyond job rows (re-opened books).
-    if book is not None:
-        for idx in range(pages_total):
-            if _page_ready(doc_id=doc, voice=voice_id, page_index=idx):
-                # already counted via jobs; ensure floor
-                pass
+    book_cancelled = book is not None and book["state"] == "cancelled"
+    all_pages_cancelled = bool(page_rows) and cancelled == len(page_rows)
+    # Count pack files beyond job rows (re-opened books). Cancelled pages
+    # are not queued work and must not mark a dropped voice ready.
+    if book is not None and not book_cancelled and not all_pages_cancelled:
         ready = sum(
             1
             for idx in range(pages_total)
-            if _page_ready(doc_id=doc, voice=voice_id, page_index=idx)
+            if idx not in cancelled_idx
+            and _page_ready(doc_id=doc, voice=voice_id, page_index=idx)
         )
     percent = 0 if pages_total <= 0 else int(round(100.0 * ready / pages_total))
-    is_ready = pages_total > 0 and ready >= pages_total
-    if is_ready:
+    is_ready = (
+        pages_total > 0
+        and ready >= pages_total
+        and not book_cancelled
+        and not all_pages_cancelled
+    )
+    if book_cancelled or all_pages_cancelled:
+        state = "cancelled"
+        is_ready = False
+        queued = 0
+        ready = 0
+        percent = 0
+    elif is_ready:
         state = "ready"
     elif failed and ready == 0 and working == 0 and queued == 0:
         state = "failed"
@@ -773,7 +872,7 @@ def book_status(*, doc_id: str, voice: str) -> dict:
         state = "missing"
     else:
         state = "queued"
-    if book is not None and is_ready and book["state"] != "ready":
+    if book is not None and is_ready and book["state"] not in ("ready", "cancelled"):
         with connection() as db:
             db.execute(
                 "UPDATE book_jobs SET state='ready', error=NULL, updated=? "
@@ -810,6 +909,8 @@ def unfinished_page_job_ids(*, doc_id: str, voice: str) -> list[str]:
         ).fetchall()
     out: list[str] = []
     for row in rows:
+        if row["state"] == "cancelled":
+            continue
         if row["state"] == "done" and _page_ready(
             doc_id=doc, voice=voice_id, page_index=int(row["page_index"])
         ):

@@ -1350,10 +1350,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     try {
       // Finished books already have public packs. Read those before any
       // authenticated enqueue, so a stale login cannot hide existing audio.
-      // Oz (and the other long novels) were packed as longanfengyue.
+      // A long novel keeps one voice: 龙安风悦 or 龙泽. Try the reader's
+      // voice first, then the other book-pair id.
       final List<String> publishedVoices = <String>[
         voiceId,
         if (voiceId != 'longanfengyue') 'longanfengyue',
+        if (voiceId != 'longze_v3.1') 'longze_v3.1',
       ];
       for (final String publishedVoice in publishedVoices) {
         final Map<String, dynamic>? published = await api

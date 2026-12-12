@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import random
 import subprocess
 import sys
 from pathlib import Path
@@ -54,8 +55,8 @@ VOICE_LABELS: dict[str, str] = {
     "qwen-audio-3.0-tts-flash-loongryanma": "Ryan Ma · 英音男声",
 }
 NAMES = frozenset(VOICE_LABELS)
-# Expressive CosyVoice defaults — one emotional female + one emotional male.
-# Long novels always pregen both packs onto ECS.
+# Expressive defaults — one emotional female + one emotional male.
+# Each long novel keeps a single assigned voice from this pair.
 BOOK_FEMALE_VOICE = "longanfengyue"
 BOOK_MALE_VOICE = "longze_v3.1"
 DEFAULT_VOICE = "longanfengyue_v3.1"
@@ -239,10 +240,53 @@ def _book_preferred_voice(preferred: str) -> str:
     return female if female in active else active[0]
 
 
-def _book_voices_for_request(preferred: str) -> list[str]:
-    """Long-novel packs use every admin-selected voice (all users share packs)."""
-    del preferred
-    return _active_book_voices()
+def _assigned_book_voices(doc_id: str, preferred: str) -> list[str]:
+    """One voice for this long novel.
+
+    Sticky when jobs or book_jobs already name a non-cancelled voice. If both
+    voices exist and one is cancelled, keep the other. If neither exists yet,
+    pick once from the active female/male pair (stable per doc_id).
+    """
+    activity = rtq.book_voice_activity(doc_id)
+    active = sorted(v for v, state in activity.items() if state == "active")
+    if len(active) == 1:
+        return active
+    if len(active) > 1:
+        pref = _book_preferred_voice(preferred)
+        if pref in active:
+            return [pref]
+        female, male = _active_book_defaults()
+        for candidate in (female, male, *active):
+            if candidate in active:
+                return [candidate]
+        return [active[0]]
+    if activity:
+        cancelled = sorted(v for v, state in activity.items() if state == "cancelled")
+        return cancelled[:1] or [_book_preferred_voice(preferred)]
+    female, male = _active_book_defaults()
+    pair: list[str] = []
+    for voice in (female, male, *BOOK_VOICE_PAIR):
+        if voice and voice not in pair:
+            pair.append(voice)
+    if not pair:
+        return [_book_preferred_voice(preferred)]
+    return [random.Random(doc_id).choice(pair)]
+
+
+def _page_voice_for_doc(doc_id: str, requested: str) -> str:
+    """Page pregen follows an assigned book voice so the other gender is not queued."""
+    activity = rtq.book_voice_activity(doc_id)
+    active = sorted(v for v, state in activity.items() if state == "active")
+    if len(active) == 1:
+        return active[0]
+    if len(active) > 1:
+        if requested in active:
+            return requested
+        pref = _book_preferred_voice(requested)
+        if pref in active:
+            return pref
+        return active[0]
+    return requested
 
 @router.post("")
 @router.post("/")
@@ -457,7 +501,7 @@ async def enqueue_pregen(
     user: User = Depends(get_current_user),
 ) -> dict:
     """Queue one reading page for background TTS → ECS shared + personal packs."""
-    voice = _resolve_voice(body.voice)
+    voice = _page_voice_for_doc(body.doc_id.strip(), _resolve_voice(body.voice))
     try:
         job = rtq.enqueue(
             doc_id=body.doc_id.strip(),
@@ -524,12 +568,25 @@ async def get_speech_pack(
     return pack
 
 
-def _aggregate_book_pair(statuses: list[dict], *, preferred: str) -> dict:
-    """Combine male+female pack progress.
+def _pair_stats(statuses: list[dict]) -> dict:
+    return {
+        str(s.get("voice") or ""): {
+            "ready": bool(s.get("ready")),
+            "percent": int(s.get("percent") or 0),
+            "pages_ready": int(s.get("pages_ready") or 0),
+            "pages_total": int(s.get("pages_total") or 0),
+            "state": s.get("state"),
+            "gender": VOICE_GENDER.get(str(s.get("voice") or ""), ""),
+        }
+        for s in statuses
+    }
 
-    Both voices are always queued onto ECS. Opening is gated on the *preferred*
-    voice (so a stalled secondary voice cannot keep the bar at 0%). Pair stats
-    stay in ``pair`` for UI / ops.
+
+def _aggregate_book_pair(statuses: list[dict], *, preferred: str) -> dict:
+    """Progress for the one voice this long novel kept.
+
+    ``ready`` / percent / pages follow the surviving (non-cancelled) voice.
+    A cancelled preferred voice must not hold the gate at 0%.
     """
     if not statuses:
         return {
@@ -538,6 +595,7 @@ def _aggregate_book_pair(statuses: list[dict], *, preferred: str) -> dict:
             "percent": 0,
             "pages_total": 0,
             "pages_ready": 0,
+            "pages_queued": 0,
             "voice": preferred,
             "voices": [],
             "pair": {},
@@ -545,42 +603,36 @@ def _aggregate_book_pair(statuses: list[dict], *, preferred: str) -> dict:
             "long_novel": True,
             "processor": "shared-tts-queue",
         }
-    preferred_status = next(
-        (s for s in statuses if s.get("voice") == preferred),
-        statuses[0],
-    )
-    pair_ready = all(bool(s.get("ready")) for s in statuses)
-    failed = all(s.get("state") == "failed" for s in statuses)
-    ready = bool(preferred_status.get("ready"))
-    if ready:
-        state = "ready"
-    elif failed:
-        state = "failed"
-    elif any(s.get("state") in ("working", "queued") for s in statuses):
-        state = "working"
-    else:
-        state = str(preferred_status.get("state") or "queued")
+    surviving = [s for s in statuses if s.get("state") != "cancelled"]
+    if not surviving:
+        sample = statuses[0]
+        return {
+            **sample,
+            "ready": False,
+            "state": "cancelled",
+            "percent": 0,
+            "pages_ready": 0,
+            "pages_queued": 0,
+            "voice": str(sample.get("voice") or preferred),
+            "voices": [str(s.get("voice") or "") for s in statuses],
+            "pair": _pair_stats(statuses),
+            "pair_ready": False,
+            "long_novel": True,
+            "processor": "shared-tts-queue",
+            "book_pair": list(BOOK_VOICE_PAIR),
+        }
+    chosen = next((s for s in surviving if s.get("voice") == preferred), surviving[0])
     return {
-        **preferred_status,
-        "voice": preferred,
-        "voices": [str(s.get("voice") or "") for s in statuses],
-        "pair": {
-            str(s.get("voice") or ""): {
-                "ready": bool(s.get("ready")),
-                "percent": int(s.get("percent") or 0),
-                "pages_ready": int(s.get("pages_ready") or 0),
-                "pages_total": int(s.get("pages_total") or 0),
-                "state": s.get("state"),
-                "gender": VOICE_GENDER.get(str(s.get("voice") or ""), ""),
-            }
-            for s in statuses
-        },
-        "pages_total": int(preferred_status.get("pages_total") or 0),
-        "pages_ready": int(preferred_status.get("pages_ready") or 0),
-        "percent": int(preferred_status.get("percent") or 0),
-        "ready": ready,
-        "pair_ready": pair_ready,
-        "state": state,
+        **chosen,
+        "voice": str(chosen.get("voice") or preferred),
+        "voices": [str(chosen.get("voice") or "")],
+        "pair": _pair_stats(statuses),
+        "pages_total": int(chosen.get("pages_total") or 0),
+        "pages_ready": int(chosen.get("pages_ready") or 0),
+        "percent": int(chosen.get("percent") or 0),
+        "ready": bool(chosen.get("ready")),
+        "pair_ready": all(bool(s.get("ready")) for s in surviving),
+        "state": str(chosen.get("state") or "queued"),
         "long_novel": True,
         "processor": "shared-tts-queue",
         "book_pair": list(BOOK_VOICE_PAIR),
@@ -595,11 +647,13 @@ async def enqueue_book_pregen(
 ) -> dict:
     """Queue an entire long novel for cloud TTS (5060 Ti preferred).
 
-    Always synthesizes the emotional female + male pair so each book keeps
-    both voice packs on ECS; clients may still pass a preferred voice.
+    Each book keeps one assigned voice (female 龙安风悦 or male 龙泽).
+    Clients may still pass a preferred voice; it is used only when that
+    voice is already the surviving one, or when the book has no assignment yet.
     """
     preferred = _book_preferred_voice(body.voice)
-    voices = _book_voices_for_request(body.voice)
+    doc_id = body.doc_id.strip()
+    voices = _assigned_book_voices(doc_id, body.voice)
     text = body.text.replace("\r\n", "\n")
     if not rtq.is_long_novel(text):
         # Short articles stay open-immediately; no book gate.
@@ -612,16 +666,19 @@ async def enqueue_book_pregen(
             "long_novel": False,
             "processor": "none",
             "message": "short_article",
-            "voice": preferred,
+            "voice": voices[0] if voices else preferred,
             "voices": voices,
             "book_pair": list(BOOK_VOICE_PAIR),
         }
     statuses: list[dict] = []
     try:
         for voice in voices:
+            if rtq.book_voice_activity(doc_id).get(voice) == "cancelled":
+                statuses.append(rtq.book_status(doc_id=doc_id, voice=voice))
+                continue
             statuses.append(
                 rtq.enqueue_book(
-                    doc_id=body.doc_id.strip(),
+                    doc_id=doc_id,
                     voice=voice,
                     text=text,
                     user_id=user.id,
@@ -633,9 +690,9 @@ async def enqueue_book_pregen(
     if body.process_on_ecs and _configured() and _ecs_tts_drain_allowed():
         for voice in voices:
             status = next((s for s in statuses if s.get("voice") == voice), None)
-            if status and not status.get("ready"):
+            if status and not status.get("ready") and status.get("state") != "cancelled":
                 _spawn_book_drain(
-                    doc_id=body.doc_id.strip(),
+                    doc_id=doc_id,
                     voice=voice,
                     user_id=user.id,
                 )
@@ -654,10 +711,9 @@ async def book_pregen_status(
 ) -> dict:
     del user
     preferred = _book_preferred_voice(voice)
-    voices = _book_voices_for_request(voice)
-    statuses = [
-        rtq.book_status(doc_id=doc_id.strip(), voice=item) for item in voices
-    ]
+    doc = doc_id.strip()
+    voices = _assigned_book_voices(doc, voice)
+    statuses = [rtq.book_status(doc_id=doc, voice=item) for item in voices]
     return _aggregate_book_pair(statuses, preferred=preferred)
 
 
@@ -669,12 +725,15 @@ async def book_pregen_ecs_fallback(
 ) -> dict:
     """Kick ECS filler for unfinished pages when the 5060 Ti worker is offline."""
     preferred = _book_preferred_voice(body.voice)
-    voices = _book_voices_for_request(body.voice)
+    doc_id = body.doc_id.strip()
+    voices = _assigned_book_voices(doc_id, body.voice)
     if body.text.strip():
         try:
             for voice in voices:
+                if rtq.book_voice_activity(doc_id).get(voice) == "cancelled":
+                    continue
                 rtq.enqueue_book(
-                    doc_id=body.doc_id.strip(),
+                    doc_id=doc_id,
                     voice=voice,
                     text=body.text,
                     user_id=user.id,
@@ -695,19 +754,17 @@ async def book_pregen_ecs_fallback(
     del background
     kicked = 0
     for voice in voices:
-        job_ids = rtq.unfinished_page_job_ids(
-            doc_id=body.doc_id.strip(), voice=voice
-        )
+        if rtq.book_voice_activity(doc_id).get(voice) == "cancelled":
+            continue
+        job_ids = rtq.unfinished_page_job_ids(doc_id=doc_id, voice=voice)
         kicked += len(job_ids)
         # Detached serial drainer per voice — avoid flooding CosyVoice / hanging uvicorn.
         _spawn_book_drain(
-            doc_id=body.doc_id.strip(),
+            doc_id=doc_id,
             voice=voice,
             user_id=user.id,
         )
-    statuses = [
-        rtq.book_status(doc_id=body.doc_id.strip(), voice=item) for item in voices
-    ]
+    statuses = [rtq.book_status(doc_id=doc_id, voice=item) for item in voices]
     aggregated = _aggregate_book_pair(statuses, preferred=preferred)
     return {
         **aggregated,

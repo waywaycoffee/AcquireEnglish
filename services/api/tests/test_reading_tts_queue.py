@@ -167,6 +167,47 @@ def test_enqueue_book_adopts_ready_packs_by_text_hash(
     assert pack.get("adopted_from") == "catalog_wizard_a"
 
 
+def test_cancelled_pages_are_not_queued_and_stay_cancelled(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setenv("MEDIA_CACHE_DIR", str(tmp_path))
+    from app.config import settings
+
+    settings.media_cache_dir = str(tmp_path)
+    text = "Toto barked. Dorothy laughed."
+    job = rtq.enqueue(
+        doc_id="ebook-sample",
+        voice="longze_v3.1",
+        page_index=0,
+        text=text,
+        user_id=1,
+    )
+    assert job["state"] == "queued"
+    import time
+
+    with rtq.connection() as db:
+        db.execute("UPDATE jobs SET state='cancelled' WHERE id=?", (job["id"],))
+        db.execute(
+            "INSERT INTO book_jobs(doc_id,voice,pages_total,text_hash,state,error,updated) "
+            "VALUES(?,?,?,?,?,?,?)",
+            ("ebook-sample", "longze_v3.1", 1, "h", "cancelled", None, time.time()),
+        )
+    status = rtq.book_status(doc_id="ebook-sample", voice="longze_v3.1")
+    assert status["state"] == "cancelled"
+    assert status["ready"] is False
+    assert status["pages_queued"] == 0
+    again = rtq.enqueue(
+        doc_id="ebook-sample",
+        voice="longze_v3.1",
+        page_index=0,
+        text=text,
+        user_id=1,
+    )
+    assert again["state"] == "cancelled"
+    kept = rtq.book_voice_activity("ebook-sample")
+    assert kept["longze_v3.1"] == "cancelled"
+
+
 def test_requeue_stale_working_frees_abandoned_leases(
     tmp_path: Path, monkeypatch
 ) -> None:

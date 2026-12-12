@@ -1,9 +1,10 @@
 """Enqueue long-novel TTS jobs on ECS for the local 5060 Ti worker.
 
 Reads ``book.txt`` already uploaded under personal ebooks, calls
-``reading_tts_queue.enqueue_book`` for the emotional voice pair
-(``longanfengyue`` + ``longze_v3.1``), and does **not** spawn ECS drain —
+``reading_tts_queue.enqueue_book`` for one voice (default
+``longanfengyue``), and does **not** spawn ECS drain —
 ``tools/reading/tts_worker.py`` on this PC claims and fills packs.
+Pass ``--voices`` to choose a different id, or several.
 
 Example::
 
@@ -18,8 +19,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-BOOK_VOICES = ("longanfengyue", "longze_v3.1")
-
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
@@ -30,8 +29,8 @@ def main() -> int:
     ap.add_argument("--ssh-host", default="acquireenglish")
     ap.add_argument(
         "--voices",
-        default=",".join(BOOK_VOICES),
-        help="Comma-separated CosyVoice ids (default book pair)",
+        default="longanfengyue",
+        help="Comma-separated voice ids (default: one voice, longanfengyue)",
     )
     args = ap.parse_args()
     voices = [v.strip() for v in args.voices.split(",") if v.strip()]
