@@ -10,7 +10,7 @@ Env:
   READING_TTS_POLL        seconds between empty claims (default 5)
   READING_TTS_HB_EVERY    heartbeat every N sentences (default 5)
   READING_TTS_HB_SECONDS  or every N seconds, whichever first (default 60)
-  QWEN3_TTS_BATCH         sentences per GPU generate call (default 12)
+  QWEN3_TTS_BATCH         sentences per GPU generate call (default 8; 12 can OOM)
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ POLL = float(os.environ.get("READING_TTS_POLL", "5"))
 HB_EVERY = max(1, int(os.environ.get("READING_TTS_HB_EVERY", "5")))
 HB_SECONDS = max(15.0, float(os.environ.get("READING_TTS_HB_SECONDS", "60")))
 LEASE_SECONDS = float(os.environ.get("READING_TTS_LEASE_SECONDS", "1800"))
-SYNTH_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "12")))
+SYNTH_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "8")))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
 if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
     raise SystemExit(

@@ -19,7 +19,7 @@ if (-not (($env:READING_TTS_SSH -as [string]).Trim())) {
   $env:READING_TTS_SSH = "acquireenglish-ts"
 }
 if (-not (($env:QWEN3_TTS_BATCH -as [string]).Trim())) {
-  $env:QWEN3_TTS_BATCH = "12"
+  $env:QWEN3_TTS_BATCH = "8"
 }
 if ($Workers -le 0) {
   $fromEnv = 0

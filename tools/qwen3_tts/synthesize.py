@@ -17,7 +17,8 @@ _MODEL: Any = None
 
 # Batched generate_custom_voice is ~3–6× faster than one sentence at a time
 # (measured on 5060 Ti: batch8 ≈ 5.8× vs sequential).
-DEFAULT_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "12")))
+# batch=12 can OOM on long HP pages (~16GB); 8 is the stable default.
+DEFAULT_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "8")))
 
 
 def _pick_attn() -> str:
