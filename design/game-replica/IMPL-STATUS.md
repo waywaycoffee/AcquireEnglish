@@ -51,3 +51,14 @@
 - 小怪血量改为文档口径 `100 × 区内台阶 × 区倍率 × 波内 +6%`，首领 `1500 × 区倍率 × 台阶`。
 - 进关前「今日弹药」配装页：从当前词书/生词本里勾选 6–20 个词，默认 6 个，可随机；这一局的标记词怪、首领六题、词卡袋全部只出这些词。
 - 取消战斗中的定时自动问答（原每 16 秒弹一次），答题只保留首领两段，以及底部「考官」按钮的手动小考。
+
+## 资产缺口补齐（14 张，魔触生成 + Mediakit 抠图入库）
+
+- 来源：魔触 `J190丨Q版·塔塔冒险队·UI`，1:1，提示词见 `motu-prompts-gap14.md`；原图 PNG 留档 `motu-out/monsters/`。
+- 入库（`apps/mobile/assets/word_guard/`，webp，首领/机制怪 1024、图标 512）：
+  - 5 区首领：`boss_vine_warden` `boss_rain_witch` `boss_ice_warden` `boss_lava_king` `boss_shadow_twin`；区 6 沿用 `boss_tree_forget_portrait`。战斗按 `WordGuardAssets.bossForZone(stage.zoneId)` 取图。
+  - 4 机制怪：`enemy_shield_beetle` `enemy_split_slime` `enemy_heal_mushroom` `enemy_summon_totem`，按 `_MobKind` 分派，飞行怪仍用蝙蝠。
+  - 5 属性图标：`icon_element_{water,fire,grass,rock,thunder}`，宠物卡左上角显示，映射见 `petElementIcon()`。
+- 清理：`screen_ui_*` 4 张设计稿与 `ui_icon_{marble,box,shard}` 3 张误用长图已从包体移除，小店/角标改 emoji。
+- 接线：`scene_forest_gate` 作大厅横幅，`scene_treehouse_hut` 作宠物房页头；补上 `marble-drop`（弹珠起手）、`candy-fly`（弹珠奖励）、`pet-enter`（出战切换）、`ult-charge`（战斗施放技能）四处触发。
+- 版本：0.2.613+600186 已装机。
