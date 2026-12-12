@@ -1,15 +1,16 @@
 """RTX 5060 Ti worker: claim reading TTS jobs from ECS and fill shared packs.
 
 Flow mirrors tools/subtitle/gpu_worker.py:
-  SSH RPC claim → synthesize each sentence (Qwen3-TTS on 5060 Ti by default, or
-  DashScope CosyVoice when READING_TTS_PROVIDER=dashscope) → upload/cache on
-  ECS → complete → shared + personal packs.
+  SSH RPC claim → synthesize each sentence (Qwen3-TTS on 5060 Ti) →
+  upload/cache on ECS → complete → shared + personal packs.
 
 Env:
-  READING_TTS_PROVIDER    qwen3_local (default) | dashscope (DashScope CosyVoice)
-  DASHSCOPE_API_KEY       only when provider=dashscope; optional local key
-  READING_TTS_SSH         default acquireenglish
+  READING_TTS_PROVIDER    qwen3_local only (dashscope/CosyVoice forbidden)
+  READING_TTS_SSH         default acquireenglish-ts (Tailscale); public
+                          acquireenglish is fallback when TS is down
   READING_TTS_POLL        seconds between empty claims (default 5)
+  READING_TTS_HB_EVERY    heartbeat every N sentences (default 5)
+  READING_TTS_HB_SECONDS  or every N seconds, whichever first (default 60)
 """
 from __future__ import annotations
 
@@ -23,8 +24,12 @@ import tempfile
 import time
 from pathlib import Path
 
-SSH_HOST = os.environ.get("READING_TTS_SSH", "acquireenglish")
+# Prefer Tailscale; public ECS SSH is the historical bottleneck (banner/retry storms).
+SSH_HOST = (os.environ.get("READING_TTS_SSH") or "acquireenglish-ts").strip() or "acquireenglish-ts"
 POLL = float(os.environ.get("READING_TTS_POLL", "5"))
+HB_EVERY = max(1, int(os.environ.get("READING_TTS_HB_EVERY", "5")))
+HB_SECONDS = max(15.0, float(os.environ.get("READING_TTS_HB_SECONDS", "60")))
+LEASE_SECONDS = float(os.environ.get("READING_TTS_LEASE_SECONDS", "1800"))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
 if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
     raise SystemExit(
@@ -46,35 +51,50 @@ _SSH_TRANSIENT = (
     "kex_exchange",
     "connection refused",
     "unknown error",
+    "getsockname failed",
+    "not a socket",
 )
-
 
 def _is_ssh_transient(message: str) -> bool:
     low = (message or "").lower()
     return any(needle in low for needle in _SSH_TRANSIENT)
 
 
+def _ssh_base_args() -> list[str]:
+    """SSH flags for ECS RPC.
+
+    Do not enable ControlMaster here: OpenSSH_for_Windows ControlPath sockets
+    fail with ``getsockname failed: Not a socket``. Tailscale + fewer
+    heartbeats is the Windows-safe speedup.
+    """
+    return [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=12",
+        "-o",
+        "ConnectionAttempts=2",
+        "-o",
+        "TCPKeepAlive=yes",
+        "-o",
+        "ServerAliveInterval=15",
+        "-o",
+        "ServerAliveCountMax=4",
+        "-o",
+        "ControlMaster=no",
+    ]
+
+
 def rpc(payload: dict) -> dict | None:
     timeout = 900 if payload.get("action") in ("synthesize", "complete", "upload") else 120
-    # Public ECS SSH drops often; upload/complete must outlast flaky banner exchange.
-    max_attempts = 8 if payload.get("action") in ("upload", "complete", "heartbeat") else 5
+    # Multiplexed TS path rarely needs deep retries; keep a few for upload/complete.
+    max_attempts = 5 if payload.get("action") in ("upload", "complete", "heartbeat") else 3
     last_err = ""
     for attempt in range(1, max_attempts + 1):
         result = subprocess.run(
             [
-                "ssh",
-                "-o",
-                "BatchMode=yes",
-                "-o",
-                "ConnectTimeout=25",
-                "-o",
-                "ConnectionAttempts=3",
-                "-o",
-                "TCPKeepAlive=yes",
-                "-o",
-                "ServerAliveInterval=10",
-                "-o",
-                "ServerAliveCountMax=6",
+                *_ssh_base_args(),
                 SSH_HOST,
                 "cd /opt/acquireenglish/services/api && "
                 ".venv/bin/python -m app.services.reading_tts_rpc",
@@ -100,7 +120,7 @@ def rpc(payload: dict) -> dict | None:
         last_err = (result.stderr or result.stdout or "").strip()
         if not _is_ssh_transient(last_err) or attempt >= max_attempts:
             break
-        wait = min(30.0, 2.0 * attempt)
+        wait = min(15.0, 1.5 * attempt)
         print(
             f"rpc retry {attempt}/{max_attempts} after SSH glitch: {last_err[:160]}",
             file=sys.stderr,
@@ -133,39 +153,48 @@ def synthesize_qwen3_local(text: str, voice: str, out_path: Path) -> bool:
 def synthesize_local(text: str, voice: str, out_path: Path) -> bool:
     if TTS_PROVIDER == "qwen3_local":
         return synthesize_qwen3_local(text, voice, out_path)
-    key = (os.environ.get("DASHSCOPE_API_KEY") or "").strip().lstrip("\ufeff")
-    key = key.strip('"').strip("'")
-    if not key:
-        return False
-    os.environ["DASHSCOPE_API_KEY"] = key
-    # Reuse ECS adapter code if checked out locally; else fall back to RPC.
-    try:
-        sys.path.insert(
-            0,
-            str(Path(__file__).resolve().parents[2] / "services" / "api"),
-        )
-        from app.services.reading_aliyun import QwenAudioTts  # type: ignore
+    # CosyVoice / dashscope path intentionally dead — never call cloud TTS.
+    return False
 
-        import asyncio
 
-        asyncio.run(
-            QwenAudioTts(key).synthesize(text, str(out_path), voice=voice, language="en")
-        )
-        return out_path.is_file() and out_path.stat().st_size > 64
-    except Exception as exc:  # noqa: BLE001
-        print(f"local synth failed, will use ECS: {exc}", file=sys.stderr)
-        return False
+def _maybe_heartbeat(
+    *,
+    job_id: str,
+    lease: str,
+    sentence_i: int,
+    last_hb_at: float,
+    last_hb_i: int,
+    force: bool = False,
+) -> tuple[float, int]:
+    now = time.monotonic()
+    due = force or (sentence_i - last_hb_i >= HB_EVERY) or (now - last_hb_at >= HB_SECONDS)
+    if not due:
+        return last_hb_at, last_hb_i
+    rpc(
+        {
+            "action": "heartbeat",
+            "job": {"id": job_id, "lease": lease},
+            "state": "working",
+        }
+    )
+    return now, sentence_i
 
 
 def fill_job(job: dict) -> None:
     job_id = job["id"]
     lease = job.get("lease") or ""
-    # Voice id comes from the job (Aliyun CosyVoice). Book pregen queues
+    # Voice id comes from the job. Book pregen queues
     # longanfengyue (emotional female) + longze_v3.1 (emotional male).
     voice = job.get("voice") or "longanfengyue"
     payload = job.get("payload") or {}
     sentences = list(payload.get("sentences") or [])
+    t0 = time.monotonic()
+    synth_s = 0.0
+    upload_s = 0.0
+    n_synth = 0
     try:
+        last_hb_at = time.monotonic()
+        last_hb_i = -1
         for i, item in enumerate(sentences):
             if not isinstance(item, dict):
                 continue
@@ -174,13 +203,14 @@ def fill_job(job: dict) -> None:
                 continue
             if item.get("ready") and item.get("audio_url"):
                 continue
-            # Default: Qwen3-TTS (longanfengyue→Serena, longze_v3.1→Ryan). DashScope
-            # when READING_TTS_PROVIDER=dashscope. ECS RPC fallback needs
-            # READING_ALLOW_CLOUD_TTS=1. Always upload/cache onto ECS packs.
             saved = None
             with tempfile.TemporaryDirectory(prefix="reading-tts-") as folder:
                 mp3 = Path(folder) / "out.mp3"
+                ts = time.monotonic()
                 if synthesize_local(text, voice, mp3):
+                    synth_s += time.monotonic() - ts
+                    n_synth += 1
+                    tu = time.monotonic()
                     saved = rpc(
                         {
                             "action": "upload",
@@ -192,21 +222,9 @@ def fill_job(job: dict) -> None:
                             ),
                         }
                     )
+                    upload_s += time.monotonic() - tu
             if not saved:
-                try:
-                    saved = rpc(
-                        {
-                            "action": "synthesize",
-                            "text": text,
-                            "voice": voice,
-                            "language": "en",
-                        }
-                    )
-                except RuntimeError as exc:
-                    if "cloud_tts_disabled" not in str(exc):
-                        raise
-                    saved = None
-            if not saved:
+                # Cloud synthesize RPC is banned; do not call it.
                 raise RuntimeError(f"synthesize failed for sentence {i}")
             sentences[i] = {
                 "text": text,
@@ -214,12 +232,12 @@ def fill_job(job: dict) -> None:
                 "audio_url": saved.get("audio_url"),
                 "ready": True,
             }
-            rpc(
-                {
-                    "action": "heartbeat",
-                    "job": {"id": job_id, "lease": lease},
-                    "state": "working",
-                }
+            last_hb_at, last_hb_i = _maybe_heartbeat(
+                job_id=job_id,
+                lease=lease,
+                sentence_i=i,
+                last_hb_at=last_hb_at,
+                last_hb_i=last_hb_i,
             )
         rpc(
             {
@@ -228,9 +246,12 @@ def fill_job(job: dict) -> None:
                 "payload": {"sentences": sentences},
             }
         )
+        elapsed = time.monotonic() - t0
         print(
             f"done {job_id} doc={job.get('doc_id')} page={job.get('page_index')} "
-            f"n={len(sentences)}",
+            f"n={len(sentences)} synth={n_synth} "
+            f"synth_s={synth_s:.1f} upload_s={upload_s:.1f} total_s={elapsed:.1f} "
+            f"ssh={SSH_HOST}",
             flush=True,
         )
     except Exception as exc:  # noqa: BLE001
@@ -252,12 +273,14 @@ def fill_job(job: dict) -> None:
 
 def loop_forever() -> None:
     print(
-        f"reading TTS worker started provider={TTS_PROVIDER} (5060 Ti → ECS packs)",
+        f"reading TTS worker started provider={TTS_PROVIDER} ssh={SSH_HOST} "
+        f"hb_every={HB_EVERY}/{HB_SECONDS:.0f}s lease={LEASE_SECONDS:.0f}s "
+        f"(5060 Ti → ECS packs)",
         flush=True,
     )
     while True:
         try:
-            job = rpc({"action": "claim", "lease_seconds": 600})
+            job = rpc({"action": "claim", "lease_seconds": LEASE_SECONDS})
             if job is None:
                 time.sleep(POLL)
                 continue
@@ -276,7 +299,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     if args.once:
-        job = rpc({"action": "claim", "lease_seconds": 600})
+        job = rpc({"action": "claim", "lease_seconds": LEASE_SECONDS})
         if job is None:
             print("no jobs", flush=True)
             return

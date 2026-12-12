@@ -1,7 +1,10 @@
 # Start tools/reading/tts_worker.py only if none is already running.
 # Used by install_tts_worker.ps1 (Startup folder). Safe on every logon.
 param(
-  [switch]$Foreground
+  [switch]$Foreground,
+  # Parallel page workers on one 5060 Ti (each loads ~4–5 GiB). Default 2 after
+  # measured ~1.7× throughput vs single despite mild contention.
+  [int]$Workers = 0
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,6 +14,17 @@ $Worker = Join-Path $Root "tools\reading\tts_worker.py"
 $provider = (($env:READING_TTS_PROVIDER -as [string]) -replace '\s', '').ToLower()
 if (-not $provider) { $provider = "qwen3_local" }
 $env:READING_TTS_PROVIDER = $provider
+# Prefer Tailscale; public SSH is the per-sentence latency bottleneck.
+if (-not (($env:READING_TTS_SSH -as [string]).Trim())) {
+  $env:READING_TTS_SSH = "acquireenglish-ts"
+}
+if ($Workers -le 0) {
+  $fromEnv = 0
+  [void][int]::TryParse(($env:READING_TTS_WORKERS -as [string]), [ref]$fromEnv)
+  $Workers = if ($fromEnv -gt 0) { $fromEnv } else { 2 }
+}
+if ($Workers -lt 1) { $Workers = 1 }
+if ($Workers -gt 3) { $Workers = 3 }
 
 $PyCandidates = @()
 $qwenPy = Join-Path $Root "tools\qwen3_tts\.venv\Scripts\python.exe"
@@ -68,24 +82,31 @@ foreach ($p in $existing) { $workerPids[[int]$p.ProcessId] = $true }
 $topLevel = @($existing | Where-Object {
   -not $workerPids.ContainsKey([int]$_.ParentProcessId)
 })
-if ($topLevel) {
+$running = $topLevel.Count
+if ($running -ge $Workers) {
   $pidList = ($topLevel | Select-Object -ExpandProperty ProcessId) -join ","
-  Write-Host "TTS worker already running (PID $pidList); not starting another."
+  Write-Host "TTS workers already running ($running/$Workers; PID $pidList); not starting more."
   exit 0
 }
 
 $logDir = Join-Path $Root "tmp"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
-$outLog = Join-Path $logDir "reading_tts_worker.out.log"
-$errLog = Join-Path $logDir "reading_tts_worker.err.log"
 
-Write-Host "READING_TTS_PROVIDER=$provider"
+Write-Host "READING_TTS_PROVIDER=$provider READING_TTS_SSH=$($env:READING_TTS_SSH) Workers=$Workers (have $running)"
 
 if ($Foreground) {
+  if ($Workers -ne 1) { throw "Foreground mode only supports Workers=1" }
   & $Py $Worker
   exit $LASTEXITCODE
 }
 
-Start-Process -FilePath $Py -ArgumentList "`"$Worker`"" -WorkingDirectory $Root `
-  -WindowStyle Minimized -RedirectStandardOutput $outLog -RedirectStandardError $errLog
-Write-Host "Started reading TTS worker ($Py)"
+$need = $Workers - $running
+for ($i = 0; $i -lt $need; $i++) {
+  $slot = $running + $i
+  $suffix = if ($slot -eq 0) { "" } else { "$($slot + 1)" }
+  $outLog = Join-Path $logDir ("reading_tts_worker{0}.out.log" -f $suffix)
+  $errLog = Join-Path $logDir ("reading_tts_worker{0}.err.log" -f $suffix)
+  Start-Process -FilePath $Py -ArgumentList "`"$Worker`"" -WorkingDirectory $Root `
+    -WindowStyle Minimized -RedirectStandardOutput $outLog -RedirectStandardError $errLog
+  Write-Host "Started reading TTS worker slot=$slot ($Py) -> $outLog"
+}
