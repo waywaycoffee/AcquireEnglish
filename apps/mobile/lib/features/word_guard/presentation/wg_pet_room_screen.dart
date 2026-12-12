@@ -155,6 +155,8 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
     final int stars = state.starOfPet(pet.id);
     final int level = _levelOf(state);
     final int evolveCost = WordGuardCollectiblesNotifier.evolutionCost(tier);
+    final int evolveShardCost =
+        WordGuardCollectiblesNotifier.evolutionShardCost(tier);
     final String tierLabel = switch (tier) {
       1 => 'T1 幼年',
       2 => 'T2 进化',
@@ -278,10 +280,14 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                           },
                         ),
                         WgButton(
-                          label: tier >= 3 ? '已满阶' : '进化 $evolveCost 盒',
+                          label: tier >= 3
+                              ? '已满阶'
+                              : '进化 $evolveShardCost碎片+$evolveCost盒',
                           height: 34,
                           primary: false,
-                          enabled: tier < 3 && state.boxes >= evolveCost,
+                          enabled: tier < 3 &&
+                              state.boxes >= evolveCost &&
+                              state.shards >= evolveShardCost,
                           onPressed: () async {
                             final WordGuardEvolutionOutcome out =
                                 await notifier.evolvePet(pet.id);

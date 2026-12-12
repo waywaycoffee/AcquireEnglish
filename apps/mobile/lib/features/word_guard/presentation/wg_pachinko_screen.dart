@@ -19,8 +19,9 @@ class WgPachinkoScreen extends ConsumerStatefulWidget {
   ConsumerState<WgPachinkoScreen> createState() => _WgPachinkoScreenState();
 }
 
-/// 六个奖槽：权重和设计口径一致（糖 55 / 蛋 15 / 盒 12 / 盾 10 / 返还 6 / 大奖 2）。
-enum _Slot { candy, egg, box, shield, refund, jackpot }
+/// 六个奖槽：形态碎片是主产出，进化道具次之（糖 40 / 碎片 30 / 道具 14 /
+/// 盾 8 / 返还 6 / 大奖 2）。
+enum _Slot { candy, shards, box, shield, refund, jackpot }
 
 class _SlotDef {
   const _SlotDef(this.slot, this.weight, this.label);
@@ -31,10 +32,10 @@ class _SlotDef {
 }
 
 const List<_SlotDef> _kSlots = <_SlotDef>[
-  _SlotDef(_Slot.candy, 55, '糖果'),
-  _SlotDef(_Slot.egg, 15, '宠物蛋'),
-  _SlotDef(_Slot.box, 12, '进化盒'),
-  _SlotDef(_Slot.shield, 10, '护盾'),
+  _SlotDef(_Slot.candy, 40, '糖果'),
+  _SlotDef(_Slot.shards, 30, '形态碎片'),
+  _SlotDef(_Slot.box, 14, '进化道具'),
+  _SlotDef(_Slot.shield, 8, '护盾'),
   _SlotDef(_Slot.refund, 6, '返还'),
   _SlotDef(_Slot.jackpot, 2, '大奖'),
 ];
@@ -185,25 +186,14 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
         await notifier.grantRewards(candy: amount);
         text = '糖果 +$amount';
         _fxName = 'candy-burst';
-      case _Slot.egg:
-        final WordGuardCollectiblesState state = ref.read(wordGuardCollectiblesProvider);
-        final List<WordGuardPetDef> locked = <WordGuardPetDef>[
-          for (final WordGuardPetDef p in kWordGuardPets)
-            if (!state.isPetUnlocked(p.id)) p,
-        ];
-        if (locked.isNotEmpty) {
-          final WordGuardPetDef pet = locked[_rng.nextInt(locked.length)];
-          await notifier.grantRewards(shards: pet.shardCost);
-          text = '${pet.emoji} ${pet.name} 碎片 +${pet.shardCost}';
-          _fxName = 'egg-hatch';
-        } else {
-          await notifier.grantRewards(shards: 6);
-          text = '全员已收集 · 碎片 +6';
-          _fxName = 'egg-hatch';
-        }
+      case _Slot.shards:
+        final int amount = 4 + _rng.nextInt(6);
+        await notifier.grantRewards(shards: amount);
+        text = '形态碎片 +$amount';
+        _fxName = 'egg-hatch';
       case _Slot.box:
-        await notifier.grantRewards(boxes: 2);
-        text = '进化盒 +2';
+        await notifier.grantRewards(boxes: 1);
+        text = '进化道具 +1';
         _fxName = 'egg-appear';
       case _Slot.shield:
         await notifier.grantRewards(shards: 3, candy: 4);
@@ -214,8 +204,8 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
         text = '弹珠返还 +1';
         _fxName = 'marble-hit';
       case _Slot.jackpot:
-        await notifier.grantRewards(candy: 40, boxes: 5, shards: 5);
-        text = '大奖！糖果 +40 · 进化盒 +5 · 碎片 +5';
+        await notifier.grantRewards(candy: 40, boxes: 3, shards: 12);
+        text = '大奖！糖果 +40 · 进化道具 +3 · 形态碎片 +12';
         _fxName = 'result-stars';
     }
     if (!mounted) return;

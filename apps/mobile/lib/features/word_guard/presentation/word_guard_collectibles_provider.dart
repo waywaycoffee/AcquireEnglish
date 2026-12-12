@@ -432,12 +432,23 @@ class WordGuardCollectiblesNotifier
     await _persist(state.copyWith(equippedPetId: id.name));
   }
 
-  /// 进化到下一档的进化盒花费：T1→T2 20，T2→T3 70。
-  static int evolutionCost(int tier) => switch (tier) {
+  /// 进化是双料消耗：形态碎片 + 进化道具（进化盒），两者都从弹珠台抽。
+  ///
+  /// T1→T2：碎片 20 + 进化盒 1；T2→T3：碎片 60 + 进化盒 3。
+  static int evolutionShardCost(int tier) => switch (tier) {
         1 => 20,
-        2 => 70,
+        2 => 60,
         _ => 0,
       };
+
+  static int evolutionBoxCost(int tier) => switch (tier) {
+        1 => 1,
+        2 => 3,
+        _ => 0,
+      };
+
+  /// 兼容旧调用点：返回进化盒数量。
+  static int evolutionCost(int tier) => evolutionBoxCost(tier);
 
   /// 进化：先落盘形态，再由界面播演出（避免动画中途被杀导致形态丢失）。
   Future<WordGuardEvolutionOutcome> evolvePet(WordGuardPetId id) async {
@@ -454,11 +465,18 @@ class WordGuardCollectiblesNotifier
         message: '已经是最终形态',
       );
     }
-    final int cost = evolutionCost(tier);
-    if (state.boxes < cost) {
+    final int boxCost = evolutionBoxCost(tier);
+    final int shardCost = evolutionShardCost(tier);
+    if (state.boxes < boxCost) {
       return WordGuardEvolutionOutcome(
         ok: false,
-        message: '进化盒不足（需要 $cost）',
+        message: '进化道具不足（需要 $boxCost 个，弹珠台可抽）',
+      );
+    }
+    if (state.shards < shardCost) {
+      return WordGuardEvolutionOutcome(
+        ok: false,
+        message: '形态碎片不足（需要 $shardCost，弹珠台可抽）',
       );
     }
     final int atkBefore = state.combatProfile.atk;
@@ -467,7 +485,8 @@ class WordGuardCollectiblesNotifier
     tiers[id.name] = tier + 1;
     await _persist(
       state.copyWith(
-        boxes: state.boxes - cost,
+        boxes: state.boxes - boxCost,
+        shards: state.shards - shardCost,
         petTiers: tiers,
       ),
     );
