@@ -70,7 +70,20 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
               Column(
                 children: <Widget>[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
+                    padding: const EdgeInsets.fromLTRB(10, 6, 10, 2),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Image.asset(
+                        WordGuardAssets.sceneTreehouseHut,
+                        height: 78,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.1),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 2, 10, 4),
                     child: Row(
                       children: <Widget>[
                         Material(
@@ -206,6 +219,13 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                         ),
                       ),
                       const SizedBox(width: 6),
+                      Image.asset(
+                        WordGuardAssets.petElementIcon(pet.id),
+                        width: 16,
+                        height: 16,
+                        filterQuality: FilterQuality.medium,
+                      ),
+                      const SizedBox(width: 4),
                       Text(
                         tierLabel,
                         style: const TextStyle(
@@ -261,6 +281,7 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                           enabled: !equipped,
                           onPressed: () async {
                             await notifier.equipPet(pet.id);
+                            _playFx('pet-enter');
                             await _toast('${pet.name} 已出战');
                           },
                         ),

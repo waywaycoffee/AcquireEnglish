@@ -50,6 +50,17 @@ class WgHallScreen extends ConsumerWidget {
                   onBag: () => unawaited(showWordGuardBagSheet(context)),
                 ),
                 const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.asset(
+                    WordGuardAssets.sceneForestGate,
+                    height: 82,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -0.15),
+                  ),
+                ),
+                const SizedBox(height: 6),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(

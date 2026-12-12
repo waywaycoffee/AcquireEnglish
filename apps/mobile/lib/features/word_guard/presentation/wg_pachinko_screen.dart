@@ -171,7 +171,7 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
       _dropping = true;
       _settling = false;
       _resultText = '';
-      _fxName = '';
+      _fxName = 'marble-drop';
     });
   }
 
@@ -185,7 +185,7 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
         final int amount = 8 + _rng.nextInt(8);
         await notifier.grantRewards(candy: amount);
         text = '糖果 +$amount';
-        _fxName = 'candy-burst';
+        _fxName = 'candy-fly';
       case _Slot.shards:
         final int amount = 4 + _rng.nextInt(6);
         await notifier.grantRewards(shards: amount);

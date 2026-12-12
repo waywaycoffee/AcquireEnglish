@@ -81,7 +81,7 @@ class _WgCandyShopSheet extends ConsumerWidget {
                     ),
                     const SizedBox(height: 10),
                     _ShopRow(
-                      asset: WordGuardAssets.uiIconMarble,
+                      emoji: '🔮',
                       title: '弹珠 ×1',
                       subtitle:
                           '20 糖 · 今日已买 ${state.marblesBoughtToday}/3 · 持有 ${state.marbles}',
@@ -90,7 +90,7 @@ class _WgCandyShopSheet extends ConsumerWidget {
                       onTap: () => buy(notifier.buyMarble),
                     ),
                     _ShopRow(
-                      asset: WordGuardAssets.uiIconBox,
+                      emoji: '🎁',
                       title: '进化盒 ×1',
                       subtitle: '12 糖 · 持有 ${state.boxes} · 进化 T1→T2 需 20',
                       action: '兑换',
@@ -128,7 +128,8 @@ class _WgCandyShopSheet extends ConsumerWidget {
 
 class _ShopRow extends StatelessWidget {
   const _ShopRow({
-    required this.asset,
+    this.asset = '',
+    this.emoji = '',
     required this.title,
     required this.subtitle,
     required this.action,
@@ -137,6 +138,7 @@ class _ShopRow extends StatelessWidget {
   });
 
   final String asset;
+  final String emoji;
   final String title;
   final String subtitle;
   final String action;
@@ -149,12 +151,19 @@ class _ShopRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: <Widget>[
-          Image.asset(
-            asset,
-            width: 36,
-            height: 36,
-            errorBuilder: (_, __, ___) => const Icon(Icons.shopping_bag),
-          ),
+          if (emoji.isNotEmpty)
+            SizedBox(
+              width: 36,
+              height: 36,
+              child: Center(child: Text(emoji, style: const TextStyle(fontSize: 24))),
+            )
+          else
+            Image.asset(
+              asset,
+              width: 36,
+              height: 36,
+              errorBuilder: (_, __, ___) => const Icon(Icons.shopping_bag),
+            ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

@@ -4,6 +4,8 @@ enum WordGuardPetId {
   mushScout,
   frostCat,
   flameWorm,
+  windFox,
+  candyFrog,
 }
 
 enum WordGuardItemId {
@@ -127,6 +129,28 @@ const List<WordGuardPetDef> kWordGuardPets = <WordGuardPetDef>[
     baseAtk: 38,
     baseHp: 105,
     baseArmor: 28,
+  ),
+  WordGuardPetDef(
+    id: WordGuardPetId.windFox,
+    name: '风狐',
+    emoji: '🦊',
+    blurb: '林间跑得最快的伙伴，攻击高、身板薄。',
+    candyCost: 120,
+    shardCost: 35,
+    baseAtk: 42,
+    baseHp: 100,
+    baseArmor: 26,
+  ),
+  WordGuardPetDef(
+    id: WordGuardPetId.candyFrog,
+    name: '糖糖蛙',
+    emoji: '🍬',
+    blurb: '吃糖果长大的蛙，血厚甲高，适合顶在前排。',
+    candyCost: 160,
+    shardCost: 45,
+    baseAtk: 34,
+    baseHp: 125,
+    baseArmor: 30,
   ),
   WordGuardPetDef(
     id: WordGuardPetId.flameWorm,

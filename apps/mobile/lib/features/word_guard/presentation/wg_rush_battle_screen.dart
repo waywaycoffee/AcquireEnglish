@@ -16,6 +16,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
+import '../domain/word_guard_fx_atlas.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
 import 'game/wg_pet_actor.dart';
@@ -85,6 +86,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   final List<WgSkillSlot> _skills = <WgSkillSlot>[];
 
   WordGuardCombatProfile _profile = wordGuardMiniCombatProfile();
+  WordGuardFxAtlas? _fxAtlas;
+  int _ultSeq = 0;
   int _barrier = 100;
   int _barrierMax = 100;
 
@@ -153,6 +156,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Future<void> _bootstrap() async {
+    try {
+      _fxAtlas = await WordGuardFxAtlas.load();
+    } catch (_) {}
     final List<WordGuardCard> deck = _loadDeck();
     await _audio.prepare();
     if (!mounted) return;
@@ -882,6 +888,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     setState(() {
       _flash = max(_flash, 0.55);
       _shake = max(_shake, 0.6);
+      _ultSeq++;
       switch (slot.id) {
         case WgSkillId.frostNova:
           for (final _Mob m in List<_Mob>.from(_mobs)) {
@@ -1101,6 +1108,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                       ],
                                     ),
                                   ),
+                                  if (_fxAtlas != null && _ultSeq > 0)
+                                    Positioned.fill(
+                                      child: IgnorePointer(
+                                        child: Center(
+                                          child: WordGuardFxSprite(
+                                            key: ValueKey<int>(_ultSeq),
+                                            anim: _fxAtlas!['ult-charge']!,
+                                            height: 260,
+                                            repeat: false,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   if (_flash > 0)
                                     Positioned.fill(
                                       child: IgnorePointer(
@@ -1161,10 +1181,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final double y = m.progress * size.height;
     final double side = m.boss ? 108 : 46;
     final String asset = m.boss
-        ? WordGuardAssets.bossTreeForgetPortrait
-        : m.kind == _MobKind.flyer
-        ? WordGuardAssets.enemyBatTypoIcon
-        : 'assets/word_guard/mob_mushroom_puff.webp';
+        ? WordGuardAssets.bossForZone(widget.stage.zoneId)
+        : switch (m.kind) {
+            _MobKind.flyer => WordGuardAssets.enemyBatTypoIcon,
+            _MobKind.shield => WordGuardAssets.enemyShieldBeetle,
+            _MobKind.split => WordGuardAssets.enemySplitSlime,
+            _MobKind.heal => WordGuardAssets.enemyHealMushroom,
+            _MobKind.summon => WordGuardAssets.enemySummonTotem,
+            _ => 'assets/word_guard/mob_mushroom_puff.webp',
+          };
     final bool circle = m.boss && m.kind != _MobKind.flyer;
     final bool low = m.hp / m.maxHp < 0.4;
     final double pop = 1 + m.hitFlash * 0.14;

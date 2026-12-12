@@ -219,14 +219,11 @@ class WgCurrencyChip extends StatelessWidget {
 
   static String iconOf(WgCurrency kind) => switch (kind) {
         WgCurrency.candy => WordGuardAssets.uiIconCandy,
-        WgCurrency.shard => WordGuardAssets.uiIconShard,
-        WgCurrency.box => WordGuardAssets.uiIconBox,
-        WgCurrency.marble => WordGuardAssets.uiIconMarble,
-        WgCurrency.shield => WordGuardAssets.uiIconShield,
+        _ => '',
       };
 
-  /// 素材里的 ui_icon_marble / box / shard 实际是界面长条，不能当图标用，
-  /// 先用 emoji 保证角标一眼能认。
+  /// 素材里的 marble / box / shard 图标其实是界面长条，已从包体移除，
+  /// 全部改用 emoji，保证角标一眼能认。
   static String emojiOf(WgCurrency kind) => switch (kind) {
         WgCurrency.candy => '🍬',
         WgCurrency.shard => '💎',

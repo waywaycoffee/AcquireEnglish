@@ -33,6 +33,20 @@ class WordGuardAssets {
   static const String petWormFlameFull =
       'assets/word_guard/pet_worm_flame_full_1024.webp';
 
+  static const String petFoxWindIcon =
+      'assets/word_guard/pet_fox_wind_icon_512.webp';
+  static const String petFoxWindPortrait =
+      'assets/word_guard/pet_fox_wind_portrait_1024.webp';
+  static const String petFoxWindFull =
+      'assets/word_guard/pet_fox_wind_full_1024.webp';
+
+  static const String petFrogCandyIcon =
+      'assets/word_guard/pet_frog_candy_icon_512.webp';
+  static const String petFrogCandyPortrait =
+      'assets/word_guard/pet_frog_candy_portrait_1024.webp';
+  static const String petFrogCandyFull =
+      'assets/word_guard/pet_frog_candy_full_1024.webp';
+
   static const String enemyBatTypoIcon =
       'assets/word_guard/enemy_bat_typo_icon_512.webp';
   static const String enemyBatTypoFull =
@@ -46,8 +60,62 @@ class WordGuardAssets {
   static const String bossTreeForgetPortrait =
       'assets/word_guard/boss_tree_forget_portrait_1024.webp';
 
+  static const String sceneForestGate =
+      'assets/word_guard/scene_forest_gate.webp';
+  static const String sceneTreehouseHut =
+      'assets/word_guard/scene_treehouse_hut.webp';
+
   static const String iconShieldCharm =
       'assets/word_guard/icon_shield_charm_512.webp';
+  // ---- 魔触缺口补齐：5 区首领 / 4 机制怪 / 5 属性图标 ----
+  static const String bossVineWarden =
+      'assets/word_guard/boss_vine_warden.webp';
+  static const String bossRainWitch = 'assets/word_guard/boss_rain_witch.webp';
+  static const String bossIceWarden = 'assets/word_guard/boss_ice_warden.webp';
+  static const String bossLavaKing = 'assets/word_guard/boss_lava_king.webp';
+  static const String bossShadowTwin =
+      'assets/word_guard/boss_shadow_twin.webp';
+
+  static const String enemyShieldBeetle =
+      'assets/word_guard/enemy_shield_beetle.webp';
+  static const String enemySplitSlime =
+      'assets/word_guard/enemy_split_slime.webp';
+  static const String enemyHealMushroom =
+      'assets/word_guard/enemy_heal_mushroom.webp';
+  static const String enemySummonTotem =
+      'assets/word_guard/enemy_summon_totem.webp';
+
+  static const String iconElementWater =
+      'assets/word_guard/icon_element_water.webp';
+  static const String iconElementFire =
+      'assets/word_guard/icon_element_fire.webp';
+  static const String iconElementGrass =
+      'assets/word_guard/icon_element_grass.webp';
+  static const String iconElementRock =
+      'assets/word_guard/icon_element_rock.webp';
+  static const String iconElementThunder =
+      'assets/word_guard/icon_element_thunder.webp';
+
+  /// 宠物属性（克制环：水 → 火 → 草 → 岩 → 雷 → 水）
+  static String petElementIcon(WordGuardPetId id) => switch (id) {
+        WordGuardPetId.mushScout => iconElementGrass,
+        WordGuardPetId.frogGuard => iconElementWater,
+        WordGuardPetId.frostCat => iconElementWater,
+        WordGuardPetId.flameWorm => iconElementFire,
+        WordGuardPetId.windFox => iconElementThunder,
+        WordGuardPetId.candyFrog => iconElementRock,
+      };
+
+  /// 区 1–5 的专属首领，区 6 沿用苔石城的苔藓巨像。
+  static String bossForZone(int zoneId) => switch (zoneId) {
+        1 => bossVineWarden,
+        2 => bossRainWitch,
+        3 => bossIceWarden,
+        4 => bossLavaKing,
+        5 => bossShadowTwin,
+        _ => bossTreeForgetPortrait,
+      };
+
   static const String iconWordCandy =
       'assets/word_guard/icon_word_candy_512.webp';
 
@@ -65,9 +133,6 @@ class WordGuardAssets {
   static const String uiHudTop = 'assets/word_guard/ui_hud_top.webp';
 
   static const String uiIconCandy = 'assets/word_guard/ui_icon_candy.webp';
-  static const String uiIconMarble = 'assets/word_guard/ui_icon_marble.webp';
-  static const String uiIconBox = 'assets/word_guard/ui_icon_box.webp';
-  static const String uiIconShard = 'assets/word_guard/ui_icon_shard.webp';
   static const String uiIconShield = 'assets/word_guard/ui_icon_shield.webp';
   static const String uiIconEggElement =
       'assets/word_guard/ui_icon_egg_element.webp';
@@ -80,11 +145,6 @@ class WordGuardAssets {
       'assets/word_guard/pachinko_machine.webp';
 
   // ---- 整屏界面参考图（只取配色与布局，文字由代码画）----
-  static const String screenBattle = 'assets/word_guard/screen_ui_battle.webp';
-  static const String screenLoadout =
-      'assets/word_guard/screen_ui_loadout.webp';
-  static const String screenBoss = 'assets/word_guard/screen_ui_boss.webp';
-  static const String screenResult = 'assets/word_guard/screen_ui_result.webp';
 
   // ---- 奖励/成长动画 atlas（60 帧分两页打包）----
   static const String fxAtlasA = 'assets/word_guard/atlas_fx_a.webp';
@@ -110,6 +170,20 @@ class WordGuardAssets {
     enemySlimeBlurIcon,
     enemySlimeBlurFull,
     bossTreeForgetPortrait,
+    bossVineWarden,
+    bossRainWitch,
+    bossIceWarden,
+    bossLavaKing,
+    bossShadowTwin,
+    enemyShieldBeetle,
+    enemySplitSlime,
+    enemyHealMushroom,
+    enemySummonTotem,
+    iconElementWater,
+    iconElementFire,
+    iconElementGrass,
+    iconElementRock,
+    iconElementThunder,
     iconShieldCharm,
     iconWordCandy,
     // 魔触 UI 套件
@@ -124,9 +198,6 @@ class WordGuardAssets {
     uiBarReward,
     uiHudTop,
     uiIconCandy,
-    uiIconMarble,
-    uiIconBox,
-    uiIconShard,
     uiIconShield,
     uiIconEggElement,
     bgHall,
@@ -151,6 +222,8 @@ class WordGuardAssets {
         WordGuardPetId.mushScout => petMushroomScoutIcon,
         WordGuardPetId.frostCat => petCatFrostIcon,
         WordGuardPetId.flameWorm => petWormFlameIcon,
+        WordGuardPetId.windFox => petFoxWindIcon,
+        WordGuardPetId.candyFrog => petFrogCandyIcon,
       };
 
   static String petPortrait(WordGuardPetId id) => switch (id) {
@@ -158,6 +231,8 @@ class WordGuardAssets {
         WordGuardPetId.mushScout => petMushroomScoutPortrait,
         WordGuardPetId.frostCat => petCatFrostPortrait,
         WordGuardPetId.flameWorm => petWormFlamePortrait,
+        WordGuardPetId.windFox => petFoxWindPortrait,
+        WordGuardPetId.candyFrog => petFrogCandyPortrait,
       };
 
   static String petFull(WordGuardPetId id) => switch (id) {
@@ -165,5 +240,7 @@ class WordGuardAssets {
         WordGuardPetId.mushScout => petMushroomScoutFull,
         WordGuardPetId.frostCat => petCatFrostFull,
         WordGuardPetId.flameWorm => petWormFlameFull,
+        WordGuardPetId.windFox => petFoxWindFull,
+        WordGuardPetId.candyFrog => petFrogCandyFull,
       };
 }
