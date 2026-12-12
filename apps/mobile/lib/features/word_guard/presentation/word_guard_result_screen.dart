@@ -11,10 +11,12 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/word_guard_stages.dart';
 import 'fx/settlement_stars.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
-import 'word_guard_play_screen.dart';
+import 'wg_battle_screen.dart';
+import 'wg_stage_map_screen.dart';
 import '../../ai_tutor/presentation/tutor_quiz_sheet.dart';
 
 /// End-of-run summary: stats + 复盘 / 再来 / 返回.
@@ -22,10 +24,14 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
   const WordGuardResultScreen({
     required this.result,
     this.earnHint = '',
+    this.stage,
     super.key,
   });
 
   final WordGuardResult result;
+
+  /// 来自哪一关；有值时“再来一局”直接重打这一关。
+  final WordGuardStage? stage;
 
   /// 局内已经落账的战利品说明（糖果 / 碎片 / 首通），由战斗页传入。
   final String earnHint;
@@ -325,31 +331,18 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       : () => unawaited(_tutorReviewQuiz()),
                 ),
                 const SizedBox(height: 10),
-                _ActionButton(
-                  label: '复盘错题',
-                  icon: Icons.replay_circle_filled_outlined,
-                  primary: false,
-                  onTap: () {
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute<void>(
-                        builder: (_) => WordGuardPlayScreen(
-                          forcedDeck: result.wrongWords,
-                          bookTitle: '错题复盘',
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 10),
               ],
               _ActionButton(
                 label: '再来一局',
                 icon: Icons.play_arrow_rounded,
                 primary: true,
                 onTap: () {
+                  final WordGuardStage? stage = widget.stage;
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                      builder: (_) => const WordGuardPlayScreen(),
+                      builder: (_) => stage == null
+                          ? const WgStageMapScreen()
+                          : WgBattleScreen(stage: stage),
                     ),
                   );
                 },
@@ -360,9 +353,12 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 icon: Icons.shield_outlined,
                 primary: false,
                 onTap: () {
+                  final WordGuardStage? stage = widget.stage;
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                      builder: (_) => const WordGuardPlayScreen(),
+                      builder: (_) => stage == null
+                          ? const WgStageMapScreen()
+                          : WgBattleScreen(stage: stage),
                     ),
                   );
                 },

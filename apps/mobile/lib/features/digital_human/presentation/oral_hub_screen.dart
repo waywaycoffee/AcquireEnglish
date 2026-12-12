@@ -80,12 +80,12 @@ class OralHubScreen extends ConsumerWidget {
             muted: muted,
             icon: Icons.record_voice_over_rounded,
             title: '数字人陪练',
-            subtitle: '自由闲聊：先看准备页，练完给一张报告',
+            subtitle: '先选生活话题，教练问一句，再自然聊下去',
             onTap: () => openOralSession(
               context,
               const OralSessionRequest(
                 title: '自由聊',
-                subtitle: '想说什么就说什么，外教负责把话题接着往下带',
+                subtitle: '先选今天想聊的话题，也可以随便聊聊',
                 scenarioId: 'freechat',
               ),
             ),

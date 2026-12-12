@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:dio/dio.dart';
 import 'package:hive_ce/hive.dart';
@@ -138,72 +139,102 @@ Future<void> _syncReadingBackup(
     return;
   }
 
-  final ReadingLibrarySnapshot? remote = cloud.state == null
+  final ReadingLibrarySnapshot? incoming = cloud.state == null
       ? null
-      : ReadingLibrarySnapshot.fromStateJson(cloud.state!);
+      : await _mergeReadingBackup(local, cloud.state!);
 
-  if (remote != null) {
-    final ReadingLibrarySnapshot merged = _shelfDropSeedSnapshot(
-      mergeReadingLibraries(local, remote),
-    );
-    await (ref.read(readingLibraryProvider.notifier) as ReadingLibraryNotifier)
-        .replaceUserLibraryFromCloud(
-          userDocs: merged.docs,
-          progress: merged.progress,
-        );
-    await (ref.read(readingVocabListsProvider.notifier)
-            as ReadingVocabListsNotifier)
-        .replaceFromCloud(merged.vocabLists);
-    local = merged;
+  if (incoming != null) {
+    await _applyReadingBackup(ref, incoming);
+    local = incoming;
   } else {
     local = _shelfDropSeedSnapshot(local);
   }
 
   await DocumentRevisionStore.write('reading', account, cloud.revision);
 
-  if (!pushLocal && remote != null && cloud.revision == localRev) return;
+  if (!pushLocal && incoming != null && cloud.revision == localRev) return;
 
-  final ReadingLibrarySnapshot upload = shrinkReadingSnapshotForUpload(local);
   try {
-    final uploaded = await api.documentBackup(
+    final ({int revision, Map<String, dynamic>? state}) uploaded =
+        await api.documentBackup(
       Endpoints.readingBackup,
       token: token,
       revision: cloud.revision,
-      state: upload.toStateJson(),
+      state: await _readingUploadState(local),
     );
     await DocumentRevisionStore.write('reading', account, uploaded.revision);
   } on DioException catch (error) {
-    if (error.response?.statusCode == 409) {
-      final again = await api.documentBackup(
-        Endpoints.readingBackup,
-        token: token,
-      );
-      if (again.state != null) {
-        final ReadingLibrarySnapshot merged = _shelfDropSeedSnapshot(
-          mergeReadingLibraries(
-            local,
-            ReadingLibrarySnapshot.fromStateJson(again.state!),
-          ),
-        );
-        await (ref.read(readingLibraryProvider.notifier)
-                as ReadingLibraryNotifier)
-            .replaceUserLibraryFromCloud(
-              userDocs: merged.docs,
-              progress: merged.progress,
-            );
-        await (ref.read(readingVocabListsProvider.notifier)
-                as ReadingVocabListsNotifier)
-            .replaceFromCloud(merged.vocabLists);
-        final uploaded = await api.documentBackup(
-          Endpoints.readingBackup,
-          token: token,
-          revision: again.revision,
-          state: shrinkReadingSnapshotForUpload(merged).toStateJson(),
-        );
-        await DocumentRevisionStore.write('reading', account, uploaded.revision);
-      }
-    }
+    if (error.response?.statusCode != 409) return;
+    final ({int revision, Map<String, dynamic>? state}) again =
+        await api.documentBackup(
+      Endpoints.readingBackup,
+      token: token,
+    );
+    if (again.state == null) return;
+    final ReadingLibrarySnapshot merged =
+        await _mergeReadingBackup(local, again.state!);
+    await _applyReadingBackup(ref, merged);
+    final ({int revision, Map<String, dynamic>? state}) uploaded =
+        await api.documentBackup(
+      Endpoints.readingBackup,
+      token: token,
+      revision: again.revision,
+      state: await _readingUploadState(merged),
+    );
+    await DocumentRevisionStore.write('reading', account, uploaded.revision);
   }
+}
+
+/// 阅读备份是 5MB 级的 blob：解析 + 合并 + 瘦身在主 isolate 上要跑好几秒。
+/// 鸿蒙的看门狗 6 秒判定主线程卡死会直接杀进程（THREAD_BLOCK_6S），
+/// 所以这段纯计算整体下沉到后台 isolate；isolate 不可用时退回主线程。
+Future<ReadingLibrarySnapshot> _mergeReadingBackup(
+  ReadingLibrarySnapshot local,
+  Map<String, dynamic> state,
+) async {
+  try {
+    return await Isolate.run(
+      () => _shelfDropSeedSnapshot(
+        mergeReadingLibraries(
+          local,
+          ReadingLibrarySnapshot.fromStateJson(state),
+        ),
+      ),
+    );
+  } catch (_) {
+    return _shelfDropSeedSnapshot(
+      mergeReadingLibraries(
+        local,
+        ReadingLibrarySnapshot.fromStateJson(state),
+      ),
+    );
+  }
+}
+
+Future<Map<String, dynamic>> _readingUploadState(
+  ReadingLibrarySnapshot snap,
+) async {
+  try {
+    return await Isolate.run(
+      () => shrinkReadingSnapshotForUpload(snap).toStateJson(),
+    );
+  } catch (_) {
+    return shrinkReadingSnapshotForUpload(snap).toStateJson();
+  }
+}
+
+Future<void> _applyReadingBackup(
+  dynamic ref,
+  ReadingLibrarySnapshot snap,
+) async {
+  await (ref.read(readingLibraryProvider.notifier) as ReadingLibraryNotifier)
+      .replaceUserLibraryFromCloud(
+        userDocs: snap.docs,
+        progress: snap.progress,
+      );
+  await (ref.read(readingVocabListsProvider.notifier)
+          as ReadingVocabListsNotifier)
+      .replaceFromCloud(snap.vocabLists);
 }
 
 ReadingLibrarySnapshot _shelfDropSeedSnapshot(ReadingLibrarySnapshot snap) {

@@ -23,15 +23,14 @@ class VocabSyncService {
         await api.deleteVocab(word: entry.word);
         return true;
       }
-      final WordOccurrence? scene = entry.occurrences
-          .where((WordOccurrence o) {
-            final String id = o.episodeId.trim();
-            return id.isNotEmpty && id != 'remote' && o.course.trim() != '云同步';
-          })
-          .firstOrNull;
+      final WordOccurrence? scene = entry.occurrences.where((WordOccurrence o) {
+        final String id = o.episodeId.trim();
+        return id.isNotEmpty && id != 'remote' && o.course.trim() != '云同步';
+      }).firstOrNull;
       await api.upsertVocab(
         word: entry.word,
-        context: scene?.sentence ??
+        context:
+            scene?.sentence ??
             (entry.occurrences.isEmpty
                 ? null
                 : entry.occurrences.first.sentence),
@@ -81,19 +80,25 @@ class VocabSyncService {
         return;
       }
       final WordBookNotifier book = _ref.read(wordBookProvider.notifier);
-      for (final AcquireVocabDto row in remote) {
-        if (_ref.read(authSessionProvider).accessToken != token) break;
-        await book.mergeRemoteSrs(
-          word: row.word,
-          mastery: _parseMastery(row.mastery),
-          ease: row.ease,
-          intervalDays: row.intervalDays,
-          repetitions: row.repetitions,
-          dueAtMs: row.dueAt?.millisecondsSinceEpoch,
-          contextSentence: row.context,
-          courseId: row.courseId,
-          lessonId: row.lessonId,
-        );
+      // 整批合成一次 state 变更：否则 80 条远程词 = 80 次整书复制 + 80 次重建。
+      book.beginRemoteMergeBatch();
+      try {
+        for (final AcquireVocabDto row in remote) {
+          if (_ref.read(authSessionProvider).accessToken != token) break;
+          await book.mergeRemoteSrs(
+            word: row.word,
+            mastery: _parseMastery(row.mastery),
+            ease: row.ease,
+            intervalDays: row.intervalDays,
+            repetitions: row.repetitions,
+            dueAtMs: row.dueAt?.millisecondsSinceEpoch,
+            contextSentence: row.context,
+            courseId: row.courseId,
+            lessonId: row.lessonId,
+          );
+        }
+      } finally {
+        await book.endRemoteMergeBatch();
       }
     } catch (_) {}
   }

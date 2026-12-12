@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/oral_round_summary.dart';
+import '../domain/free_chat_topic.dart';
 import 'study_oral_coach_tab.dart';
 
 /// What one speaking session is about. Built by whoever opens the flow —
@@ -20,6 +21,7 @@ class OralSessionRequest {
     this.duration,
     this.guidedLesson = false,
     this.showPrep = true,
+    this.freeChatTopic,
   });
 
   final String title;
@@ -40,6 +42,14 @@ class OralSessionRequest {
   /// Plan lessons and free chat both open on the prep page; in-player sheets
   /// keep the chat alone.
   final bool showPrep;
+  final FreeChatTopic? freeChatTopic;
+
+  OralSessionRequest withFreeChatTopic(FreeChatTopic topic) => OralSessionRequest(
+    title: title, subtitle: subtitle, scenarioId: scenarioId, material: material,
+    hasTranscript: hasTranscript, courseTitle: courseTitle, episodeTitle: episodeTitle,
+    episodeId: episodeId, duration: duration, guidedLesson: guidedLesson,
+    showPrep: showPrep, freeChatTopic: topic,
+  );
 }
 
 /// 准备页 → 聊天 → 报告页.
@@ -50,13 +60,15 @@ Future<OralRoundSummary?> openOralSession(
   BuildContext context,
   OralSessionRequest request,
 ) async {
-  if (request.showPrep) {
-    final bool? start = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(
+  OralSessionRequest sessionRequest = request;
+  if (request.showPrep || (request.scenarioId == 'freechat' && request.freeChatTopic == null)) {
+    final OralSessionRequest? start = await Navigator.of(context).push<OralSessionRequest>(
+      MaterialPageRoute<OralSessionRequest>(
         builder: (_) => OralSessionPrepPage(request: request),
       ),
     );
-    if (start != true || !context.mounted) return null;
+    if (start == null || !context.mounted) return null;
+    sessionRequest = start;
   }
   if (!context.mounted) return null;
 
@@ -64,7 +76,7 @@ Future<OralRoundSummary?> openOralSession(
   await Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
       builder: (_) => OralSessionChatPage(
-        request: request,
+        request: sessionRequest,
         onFinished: (OralRoundSummary value) => summary = value,
       ),
     ),
@@ -79,10 +91,18 @@ Future<OralRoundSummary?> openOralSession(
   return finished;
 }
 
-class OralSessionPrepPage extends StatelessWidget {
+class OralSessionPrepPage extends StatefulWidget {
   const OralSessionPrepPage({required this.request, super.key});
 
   final OralSessionRequest request;
+
+  @override
+  State<OralSessionPrepPage> createState() => _OralSessionPrepPageState();
+}
+
+class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
+  late FreeChatTopic? _topic = widget.request.freeChatTopic;
+  OralSessionRequest get request => widget.request;
 
   @override
   Widget build(BuildContext context) {
@@ -123,6 +143,31 @@ class OralSessionPrepPage extends StatelessWidget {
                       height: 1.5,
                     ),
                   ),
+                ],
+                if (request.scenarioId == 'freechat') ...<Widget>[
+                  const SizedBox(height: 20),
+                  const Text('今天想聊什么？', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 6),
+                  const Text('选一个话题，教练会先问一个具体的小问题。'),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8, runSpacing: 8,
+                    children: <Widget>[
+                      for (final FreeChatTopic topic in FreeChatTopic.choices)
+                        ChoiceChip(
+                          key: ValueKey<String>('free-chat-topic-${topic.id}'),
+                          label: Text(topic.title),
+                          selected: _topic?.id == topic.id,
+                          onSelected: (_) => setState(() => _topic = topic),
+                        ),
+                    ],
+                  ),
+                  if (_topic case final FreeChatTopic topic) ...<Widget>[
+                    const SizedBox(height: 16),
+                    Text('第一问：${topic.question}', style: const TextStyle(height: 1.5)),
+                    const SizedBox(height: 6),
+                    Text('需要时可以这样起头：${topic.starter}', style: TextStyle(color: AppDesignTokens.textSecondary)),
+                  ],
                 ],
                 const SizedBox(height: 20),
                 _PrepLine(
@@ -170,14 +215,16 @@ class OralSessionPrepPage extends StatelessWidget {
                     foregroundColor: AppDesignTokens.onAccent,
                     minimumSize: const Size.fromHeight(52),
                   ),
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text(
-                    '开始',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  onPressed: request.scenarioId == 'freechat' && _topic == null
+                      ? null
+                      : () => Navigator.of(context).pop(_topic == null ? request : request.withFreeChatTopic(_topic!)),
+                  child: Text(
+                    request.scenarioId == 'freechat' ? '开始聊' : '开始',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                 ),
                 TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
+                  onPressed: () => Navigator.of(context).pop(),
                   child: Text(
                     '先不练',
                     style: TextStyle(color: AppDesignTokens.textSecondary),
@@ -274,7 +321,7 @@ class OralSessionChatPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF14102A),
       appBar: AppBar(
-        title: Text(request.title),
+        title: Text(request.freeChatTopic == null ? request.title : '${request.title} · ${request.freeChatTopic!.title}'),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,
@@ -295,6 +342,7 @@ class OralSessionChatPage extends StatelessWidget {
             hasTranscript: request.hasTranscript,
             episodeId: request.episodeId,
             initialScenarioId: request.scenarioId,
+            initialFreeChatTopic: request.freeChatTopic,
             sessionBudget: request.duration,
             guidedLesson: request.guidedLesson,
             standalone: true,

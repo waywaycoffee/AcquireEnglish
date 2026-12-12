@@ -569,6 +569,7 @@ class _WgBattleScreenState extends ConsumerState<WgBattleScreen>
     await Navigator.of(context).pushReplacement<void, void>(
       MaterialPageRoute<void>(
         builder: (_) => WordGuardResultScreen(
+          stage: widget.stage,
           result: WordGuardResult(
             total: max(_asked, 1),
             correctCount: _correct,

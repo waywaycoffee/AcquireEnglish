@@ -377,9 +377,8 @@ class WordEntry {
           repetitions > 0 ||
           scheduleStatus == VocabScheduleStatus.active);
 
-  bool get hasVideoContext => occurrences.any(
-    (WordOccurrence o) => o.episodeId.trim().isNotEmpty,
-  );
+  bool get hasVideoContext =>
+      occurrences.any((WordOccurrence o) => o.episodeId.trim().isNotEmpty);
 
   String get primaryGloss {
     for (final VocabSense sense in senses) {
@@ -591,7 +590,10 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     };
   }
 
-  Future<void> _hydrateLargeWordBook(String stored, Completer<void> done) async {
+  Future<void> _hydrateLargeWordBook(
+    String stored,
+    Completer<void> done,
+  ) async {
     try {
       final Object? parsed = await compute(decodeWordBookJson, stored);
       final List<Object?> rows = parsed is List<Object?>
@@ -927,10 +929,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     final int index = state.indexWhere((WordEntry item) => item.word == word);
     if (index < 0) return false;
     final List<WordEntry> next = <WordEntry>[...state];
-    next[index] = next[index].copyWith(
-      favorite: true,
-      scheduleStatus: status,
-    );
+    next[index] = next[index].copyWith(favorite: true, scheduleStatus: status);
     state = next;
     unawaited(_persist());
     return true;
@@ -1002,17 +1001,11 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       count: count == 0 ? 1 : count,
     );
     final VocabCardKind kind = cardKind ?? vocabCardKindForLexeme(word);
-    final String sourceTag = course.trim().isEmpty
-        ? ''
-        : course.trim();
+    final String sourceTag = course.trim().isEmpty ? '' : course.trim();
     final List<VocabSense> defaultSenses = validDefinition == null
         ? const <VocabSense>[]
         : <VocabSense>[
-            VocabSense(
-              gloss: validDefinition,
-              isPrimary: true,
-              register: '语境',
-            ),
+            VocabSense(gloss: validDefinition, isPrimary: true, register: '语境'),
           ];
     if (entryIndex < 0) {
       state = <WordEntry>[
@@ -1025,9 +1018,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
           enrichmentStatus: VocabEnrichmentStatus.pending,
           // Collecting from video/阅读 immediately joins the daily review queue.
           scheduleStatus: VocabScheduleStatus.active,
-          tags: sourceTag.isEmpty
-              ? const <String>[]
-              : <String>[sourceTag],
+          tags: sourceTag.isEmpty ? const <String>[] : <String>[sourceTag],
           senses: defaultSenses,
           occurrences: <WordOccurrence>[
             WordOccurrence(
@@ -1099,8 +1090,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
         tags: tags,
         senses: senses,
         definitionCn: entry.definitionCn ?? validDefinition,
-        enrichmentStatus:
-            entry.enrichmentStatus == VocabEnrichmentStatus.ready
+        enrichmentStatus: entry.enrichmentStatus == VocabEnrichmentStatus.ready
             ? VocabEnrichmentStatus.ready
             : VocabEnrichmentStatus.pending,
       );
@@ -1114,10 +1104,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       unawaited(ref.read(vocabSyncServiceProvider).pushEntry(state[favIndex]));
       if (idleJobsEnabled()) {
         unawaited(
-          IdleJobQueue.shared.enqueue(
-            kind: IdleJobKind.vocabEnrich,
-            key: word,
-          ),
+          IdleJobQueue.shared.enqueue(kind: IdleJobKind.vocabEnrich, key: word),
         );
         unawaited(scheduleIdleJobs());
       }
@@ -1464,18 +1451,14 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     unawaited(_persist());
   }
 
-  List<WordEntry> dueQueue({
-    int newWordLimit = 20,
-    int reviewWordLimit = 50,
-  }) {
-    final List<WordEntry> due = state
-        .where((WordEntry e) => e.isDue)
-        .toList(growable: false)
-      ..sort((WordEntry a, WordEntry b) {
-        final int byMastery = a.mastery.index.compareTo(b.mastery.index);
-        if (byMastery != 0) return byMastery;
-        return (a.dueAtMs ?? 0).compareTo(b.dueAtMs ?? 0);
-      });
+  List<WordEntry> dueQueue({int newWordLimit = 20, int reviewWordLimit = 50}) {
+    final List<WordEntry> due =
+        state.where((WordEntry e) => e.isDue).toList(growable: false)
+          ..sort((WordEntry a, WordEntry b) {
+            final int byMastery = a.mastery.index.compareTo(b.mastery.index);
+            if (byMastery != 0) return byMastery;
+            return (a.dueAtMs ?? 0).compareTo(b.dueAtMs ?? 0);
+          });
     final List<WordEntry> fresh = due
         .where((WordEntry e) => e.mastery == WordMastery.fresh)
         .take(newWordLimit.clamp(0, 200))
@@ -1507,7 +1490,9 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   Future<WordEntry?> reviewWithGrade(String word, Sm2Grade grade) async {
     const Sm2Scheduler scheduler = Sm2Scheduler();
     WordEntry? updated;
-    final VocabularyPlacement placement = ref.read(vocabularyPlacementProvider.notifier);
+    final VocabularyPlacement placement = ref.read(
+      vocabularyPlacementProvider.notifier,
+    );
     final String account = placement.accountKey;
     bool newlyKnown = false;
     state = state
@@ -1516,7 +1501,8 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
             return entry;
           }
           final Sm2State next = scheduler.review(entry.sm2, grade);
-          newlyKnown = entry.kind == VocabCardKind.word &&
+          newlyKnown =
+              entry.kind == VocabCardKind.word &&
               entry.mastery.index < WordMastery.known.index &&
               next.mastery.index >= WordMastery.known.index &&
               (grade == Sm2Grade.good || grade == Sm2Grade.easy);
@@ -1560,6 +1546,38 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     );
   }
 
+  /// 云端词表是一批一批来的（实测一次 80+ 条）。以前每 merge 一个词就
+  /// 复制整本词书、发一次通知、写一次盘，一批下来 80 次重建。
+  /// 这里给调用方一对 begin/end，把整批合成一次 state 变更。
+  List<WordEntry>? _batchEntries;
+  bool _batchDirty = false;
+
+  List<WordEntry> get _entries => _batchEntries ?? state;
+
+  void beginRemoteMergeBatch() {
+    _batchEntries ??= List<WordEntry>.of(state);
+    _batchDirty = false;
+  }
+
+  Future<void> endRemoteMergeBatch() async {
+    final List<WordEntry>? buffered = _batchEntries;
+    _batchEntries = null;
+    if (buffered == null || !_batchDirty) return;
+    _batchDirty = false;
+    state = List<WordEntry>.unmodifiable(buffered);
+    await _persist();
+    unawaited(_syncSceneMemoryBook(buffered));
+  }
+
+  void _commitEntries(List<WordEntry> next) {
+    if (_batchEntries != null) {
+      _batchEntries = next;
+      _batchDirty = true;
+      return;
+    }
+    state = next;
+  }
+
   /// Merge cloud SM-2 fields. Local wins when it has more repetitions.
   ///
   /// Lightweight `/api/vocab` rows without lesson/course ids do **not** invent
@@ -1586,17 +1604,17 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       lessonId: lessonId,
       contextSentence: contextSentence,
     );
-    final int index = state.indexWhere(
+    final int index = _entries.indexWhere(
       (WordEntry e) => e.word.toLowerCase() == key,
     );
     if (index >= 0) {
-      final WordEntry existing = state[index];
+      final WordEntry existing = _entries[index];
       // Respect an explicit local unfavorite — do not resurrect from /api/vocab.
       if (!existing.favorite &&
           existing.scheduleStatus == VocabScheduleStatus.archived) {
         return;
       }
-      final List<WordEntry> next = List<WordEntry>.from(state);
+      final List<WordEntry> next = List<WordEntry>.from(_entries);
       final bool keepLocalSrs =
           favoriteOnly || existing.repetitions >= repetitions;
       List<WordOccurrence> occurrences = existing.occurrences;
@@ -1615,13 +1633,15 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
         mastery: keepLocalSrs ? existing.mastery : mastery,
         occurrences: occurrences,
       );
-      state = next;
-      await _persist();
-      unawaited(_syncSceneMemoryBook(next));
+      _commitEntries(next);
+      if (_batchEntries == null) {
+        await _persist();
+        unawaited(_syncSceneMemoryBook(next));
+      }
       return;
     }
-    state = <WordEntry>[
-      ...state,
+    _commitEntries(<WordEntry>[
+      ..._entries,
       WordEntry(
         word: key,
         favorite: true,
@@ -1635,9 +1655,11 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
             ? const <WordOccurrence>[]
             : <WordOccurrence>[cloudScene],
       ),
-    ];
-    await _persist();
-    unawaited(_syncSceneMemoryBook(state));
+    ]);
+    if (_batchEntries == null) {
+      await _persist();
+      unawaited(_syncSceneMemoryBook(state));
+    }
   }
 
   /// Public wrapper so FSRS grading can keep the words-page streak accurate.
@@ -1652,8 +1674,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       return 0;
     }
     try {
-      final Map<String, dynamic> json =
-          jsonDecode(raw) as Map<String, dynamic>;
+      final Map<String, dynamic> json = jsonDecode(raw) as Map<String, dynamic>;
       return json['count'] as int? ?? 0;
     } catch (_) {
       return 0;
@@ -1757,8 +1778,10 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
           .split('\n')
           .skip(2)
           .take(4)
-          .map((String line) =>
-              line.length > 70 ? line.substring(0, 70) : line.trim())
+          .map(
+            (String line) =>
+                line.length > 70 ? line.substring(0, 70) : line.trim(),
+          )
           .join(' | ');
       FrameJankMeter.note('wb.persist $trace');
     }
@@ -1827,9 +1850,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
           (entry.definitionCn ?? entry.offlineDefinitionCn ?? '').trim();
       words.add(SyllabusWord(word: lemma, gloss: gloss));
     }
-    await ref
-        .read(syllabusBooksProvider.notifier)
-        .syncSceneMemoryWords(words);
+    await ref.read(syllabusBooksProvider.notifier).syncSceneMemoryWords(words);
   }
 
   /// After 7 distinct scene encounters, put the lemma on today's due list.

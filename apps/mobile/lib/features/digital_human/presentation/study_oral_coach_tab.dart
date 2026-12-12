@@ -50,6 +50,8 @@ import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
+import '../domain/free_chat_topic.dart';
+import '../domain/silent_idle_reminder.dart';
 import '../domain/oral_round_summary.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/scene_word_label.dart';
@@ -193,6 +195,7 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
     this.hasTranscript = false,
     this.episodeId,
     this.initialScenarioId,
+    this.initialFreeChatTopic,
     this.standalone = false,
     this.guidedLesson = false,
     this.openSceneMenu = false,
@@ -216,6 +219,7 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
 
   /// Prefers a scenario-dialogue task (e.g. restaurant / hotel).
   final String? initialScenarioId;
+  final FreeChatTopic? initialFreeChatTopic;
 
   /// Opened outside the video player (module entry).
   final bool standalone;
@@ -264,8 +268,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   StreamSubscription<Uint8List>? _recordingSubscription;
   Timer? _recordingLimitTimer;
   Timer? _sessionTicker;
-  Timer? _idlePromptTimer;
-  int _idlePromptCount = 0;
+  late final SilentIdleReminder _idleReminder = SilentIdleReminder(
+    isActive: () => mounted && _started && !_podcastPlaying && !_podcastPausedForQuestion,
+    canRemind: () => !_openingPending && !_busy && !_recordingActive && !_coachSpeaking,
+    onReminder: () => setState(() => _status = '慢慢想，准备好后按住麦克风回答；也可以点提示'),
+  );
+  bool _openingPending = false;
   DateTime? _sessionStartedAt;
   Duration _sessionLeft = _sessionBudget;
   OralCoachSession? _session;
@@ -402,7 +410,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       return 'oralCoachHistory:${jsonEncode(<String>[_historyAccount, episodeId])}';
     }
     if (!widget.standalone) return null;
-    return 'oralCoachStandaloneHistory:${jsonEncode(<String>[_historyAccount, _activeScenario?.id ?? 'freechat', widget.courseTitle, widget.topicSummary])}';
+    return 'oralCoachStandaloneHistory:${jsonEncode(<String>[_historyAccount, _activeScenario?.id ?? 'freechat', widget.courseTitle, widget.topicSummary, if (_activeScenario?.isFreeChat == true) widget.initialFreeChatTopic?.id ?? 'today'])}';
   }
 
   bool _historyLoading = true;
@@ -507,6 +515,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       LearningScenario.seeds,
       preferVideo: !widget.standalone && widget.hasTranscript,
     );
+    if (_activeScenario?.isFreeChat == true) {
+      final FreeChatTopic topic = widget.initialFreeChatTopic ?? FreeChatTopic.choices.first;
+      _talkTopics = <String>[topic.question, ...topic.followUps];
+    }
     _historyAccount = ref.read(authSessionProvider).email.trim().toLowerCase();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_bootstrapScenariosAndStart());
@@ -520,6 +532,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }) {
     if (pool.isEmpty) return null;
     final String want = (preferredId ?? '').trim();
+    if (want == 'freechat') {
+      final FreeChatTopic topic = widget.initialFreeChatTopic ?? FreeChatTopic.choices.first;
+      return LearningScenario(id: 'freechat', title: topic.title,
+        goal: '围绕${topic.title}自然聊天，一次只问一个问题',
+        prompt: topic.conversationPrompt);
+    }
     if (want.isNotEmpty) {
       for (final LearningScenario item in pool) {
         if (item.id == want) return item;
@@ -665,7 +683,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _coachGestureTimer?.cancel();
     _coachReactionTimer?.cancel();
     _duplexMeterTimer?.cancel();
-    _idlePromptTimer?.cancel();
+    _idleReminder.cancel();
     _liveSceneTimer?.cancel();
     unawaited(_liveSceneCamera.stop());
     unawaited(_cartoonTts.stop());
@@ -844,6 +862,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   String _openingCoachPrompt(String coachName) {
     final LearningScenario? scenario = _activeScenario;
+    if (scenario?.isFreeChat == true) {
+      final FreeChatTopic topic = widget.initialFreeChatTopic ?? FreeChatTopic.choices.first;
+      return topic.question;
+    }
     final LearnerSkillProfile profile = ref.read(learnerSkillProfileProvider);
     final SkillEstimate speaking = profile.recommendationEstimate(
       LearnerSkill.speaking,
@@ -1010,7 +1032,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       topicSummary: scenario != null && scenario.isTutorQa
           ? 'AI tutor voice Q&A'
           : (scenario != null && scenario.isFreeChat
-                ? 'Free casual English chat'
+                ? 'Free casual English chat: ${scenario.title}'
                 : (scenario != null && !scenario.isVideoGrounded
                       ? scenario.title
                       : _topicLabel)),
@@ -1718,7 +1740,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _duplexLive = false;
       _status = _podcastLines.isEmpty ? '正在生成口播稿…' : '口播播放中…';
     });
-    _idlePromptTimer?.cancel();
+    _idleReminder.cancel();
     await _liveKit.disconnect();
     await _interruptCoachSpeech();
     if (!mounted || generation != _podcastGeneration) return;
@@ -1780,7 +1802,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           digitalHumanId: settings.selectedDigitalHuman.id,
           ttsVoice: _podcastSingleHost
               ? _coachVoice(persona)
-              : (host ? 'en-US-AriaNeural' : 'en-GB-RyanNeural'),
+              : (host ? 'en-US-AriaNeural' : 'en-US-GuyNeural'),
         );
         if (!mounted || generation != _podcastGeneration) return;
         if (result == null) throw StateError('播客音频暂不可用');
@@ -2106,7 +2128,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         _status = '六步外教课 · 开场';
       });
       _armSessionClock();
-      _idlePromptCount = 0;
+      _idleReminder.reset();
       _scrollChatToEnd();
       unawaited(_consumeCoachQuotaIfNeeded());
       if (_usesVoicePipeline(settings)) {
@@ -2129,8 +2151,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           : '正在连接伴学开场…';
     });
     _armSessionClock();
-    _idlePromptCount = 0;
-    _scheduleIdlePrompt();
+    _idleReminder.reset();
+    _idleReminder.cancel();
+    _openingPending = !_podcastPausedForQuestion && !_podcastPlaying;
     _scrollChatToEnd();
     unawaited(_consumeCoachQuotaIfNeeded());
     if (_usesVoicePipeline(settings)) {
@@ -2154,10 +2177,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   /// Prefer ECS tutor/ask (DeepTutor when configured) so freechat is not the
   /// same local template every time; fall back to [_openingCoachPrompt].
   Future<void> _deliverFreechatOpening(LearningSettingsState settings) async {
+    final DateTime? startedAt = _sessionStartedAt;
     final String coachName = settings.selectedDigitalHuman.displayName;
     String opening = _openingCoachPrompt(coachName);
     final bool loggedIn = ref.read(authSessionProvider).isLoggedIn;
-    if (loggedIn) {
+    // A chosen topic already supplies a real opening question: no generic
+    // tutor request, welcome boilerplate, or network wait before speaking.
+    if (loggedIn && _activeScenario?.isFreeChat != true) {
       try {
         final Map<String, dynamic> res = await LearnLoopClient(
           apiBaseUrl: settings.resolvedCloudApiBaseUrl,
@@ -2179,13 +2205,20 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         // Keep local template.
       }
     }
-    if (!mounted || !_started) return;
+    if (!mounted || !_started || startedAt != _sessionStartedAt) return;
     setState(() {
       _bubbles.add(_ChatBubble(role: 'coach', text: opening));
       _status = _holdMicStatus;
     });
     _scrollChatToEnd();
-    await _speakCoach(opening, settings);
+    try {
+      await _speakCoach(opening, settings);
+    } finally {
+      if (mounted && startedAt == _sessionStartedAt) {
+        _openingPending = false;
+        _scheduleIdlePrompt();
+      }
+    }
   }
 
   Map<String, dynamic> _liveKitContextPayload() {
@@ -2399,37 +2432,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   void _scheduleIdlePrompt() {
-    _idlePromptTimer?.cancel();
-    if (!_started ||
-        _podcastPlaying ||
-        _podcastPausedForQuestion ||
-        _idlePromptCount >= 2)
-      return;
-    _idlePromptTimer = Timer(const Duration(seconds: 18), () async {
-      if (!mounted ||
-          !_started ||
-          _busy ||
-          _recordingActive ||
-          _coachSpeaking) {
-        if (mounted && _started) _scheduleIdlePrompt();
-        return;
-      }
-      final String prompt = _idlePromptCount == 0
-          ? '不知道说什么也没关系。你可以用中文告诉我想表达什么，或者先说：I had a busy day.'
-          : '我们从简单的一句开始：How was your day? 你可以说 It was good，或者用中文求助。';
-      _idlePromptCount++;
-      setState(() {
-        _bubbles.add(_ChatBubble(role: 'coach', text: prompt));
-        _status = '可以用中文求助，也可以跟着示例说';
-      });
-      _scrollChatToEnd();
-      await _speakCoach(prompt, ref.read(learningSettingsProvider));
-      if (mounted) _scheduleIdlePrompt();
-    });
+    // Only changes a status label; never creates or speaks a coach bubble.
+    _idleReminder.schedule();
   }
 
   Future<void> _applyScenario(LearningScenario scenario) async {
-    if (_busy || _coachSpeaking) return;
+    if (_busy || _coachSpeaking || _openingPending) return;
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
     if (widget.standalone) _saveHistory();
     setState(() {
@@ -2445,10 +2453,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             ]
           : (scenario.isFreeChat
                 ? <String>[
-                    'How has your day been so far?',
-                    'What are you into lately?',
-                    'Tell me something fun that happened recently.',
-                    'If you could travel anywhere next month, where would you go?',
+                    (widget.initialFreeChatTopic ?? FreeChatTopic.choices.first).question,
+                    ...(widget.initialFreeChatTopic ?? FreeChatTopic.choices.first).followUps,
                   ]
                 : (scenario.isVideoGrounded
                       ? _localHeuristicTalkTopics()
@@ -3868,7 +3874,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         return;
       }
     }
-    _idlePromptTimer?.cancel();
+    _idleReminder.cancel();
     await _startRecording();
     // Finger already up while mic permission / start was pending.
     if (!_holdPressed && _recordingActive) {
@@ -3887,7 +3893,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Future<void> _hangUp() async {
     _podcastPausedForQuestion = false;
     await _pauseArticlePodcast();
-    _idlePromptTimer?.cancel();
+    _idleReminder.cancel();
     if (!_started) return;
     if (_recordingActive) {
       await _stopRecordingAndSend();
