@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../import_course/data/bilibili_episode_prepare.dart';
@@ -17,6 +18,7 @@ import 'subtitle_fill_label.dart';
 export 'subtitle_fill_label.dart';
 
 /// Live snapshot of one episode's import-time subtitle fill job.
+@immutable
 class SubtitleCompletionEpisodeUi {
   const SubtitleCompletionEpisodeUi({
     required this.episodeId,
@@ -41,6 +43,31 @@ class SubtitleCompletionEpisodeUi {
       status == SubtitleCompletionStatus.running;
 
   bool get isFailed => status == SubtitleCompletionStatus.failed;
+
+  /// 2 秒轮询会重复构造同一份 UI 模型。没有值相等，`state = copyWith(...)`
+  /// 每次都算"变了"，整棵订阅树跟着重建（图书馆/播放页 chips）。
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubtitleCompletionEpisodeUi &&
+          other.episodeId == episodeId &&
+          other.status == status &&
+          other.needEnglish == needEnglish &&
+          other.needChinese == needChinese &&
+          other.label == label &&
+          other.lastError == lastError &&
+          other.attempts == attempts;
+
+  @override
+  int get hashCode => Object.hash(
+        episodeId,
+        status,
+        needEnglish,
+        needChinese,
+        label,
+        lastError,
+        attempts,
+      );
 
   String get displayLabel {
     final String? live = label?.trim();
@@ -460,25 +487,62 @@ class SubtitleCompletionStatusNotifier
       SubtitleCompletionStatusHub.instance.unbind(onHub);
       SubtitleCompletionStatusHub.instance.bindProgress(null);
     });
-    // Initial load + light poll so import/enqueue from other code paths shows up.
+    // Initial load + adaptive poll so import/enqueue from other code paths
+    // shows up. 固定 2 秒轮询在没有任何任务时也在打网络（实测 2 分钟 80 次
+    // jobs 查询 + 28 次 /api/imports），每次回写 state 还会重建订阅树，
+    // 是"空闲也掉帧"的来源。现在按活跃度退避，并把 refresh 串行化。
     Future<void>.microtask(refresh);
     _poll?.cancel();
     void startPolling() {
       _poll?.cancel();
       if (!ref.mounted) return;
-      _poll = Timer.periodic(const Duration(seconds: 2), (_) {
-        if (!ref.mounted) {
-          _poll?.cancel();
-          return;
-        }
-        unawaited(refresh());
-      });
+      _scheduleNextPoll();
     }
 
     ref.onCancel(() => _poll?.cancel());
     ref.onResume(startPolling);
     startPolling();
     return const SubtitleCompletionStatusState();
+  }
+
+  bool _refreshing = false;
+
+  Duration _nextPollDelay() {
+    final bool foreground =
+        WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+    if (!foreground) return const Duration(seconds: 30);
+    if (CloudSubtitleJobTracker.instance.activeTracks.isNotEmpty) {
+      return const Duration(seconds: 2);
+    }
+    final bool localActive =
+        state.byEpisodeId.values.any((SubtitleCompletionEpisodeUi ui) => ui.isActive);
+    return localActive
+        ? const Duration(seconds: 3)
+        : const Duration(seconds: 15);
+  }
+
+  void _scheduleNextPoll() {
+    _poll?.cancel();
+    if (!ref.mounted) return;
+    _poll = Timer(_nextPollDelay(), () {
+      if (!ref.mounted) return;
+      unawaited(_pollOnce());
+    });
+  }
+
+  Future<void> _pollOnce() async {
+    if (_refreshing) {
+      _scheduleNextPoll();
+      return;
+    }
+    _refreshing = true;
+    try {
+      await refresh();
+    } finally {
+      _refreshing = false;
+    }
+    _scheduleNextPoll();
   }
 
   Future<void> refresh() async {
@@ -583,9 +647,21 @@ class SubtitleCompletionStatusNotifier
       }
     }
     if (!ref.mounted) return;
+    if (_sameEpisodeMap(state.byEpisodeId, next)) return;
     state = state.copyWith(
       byEpisodeId: Map<String, SubtitleCompletionEpisodeUi>.unmodifiable(next),
     );
+  }
+
+  static bool _sameEpisodeMap(
+    Map<String, SubtitleCompletionEpisodeUi> a,
+    Map<String, SubtitleCompletionEpisodeUi> b,
+  ) {
+    if (a.length != b.length) return false;
+    for (final MapEntry<String, SubtitleCompletionEpisodeUi> entry in b.entries) {
+      if (a[entry.key] != entry.value) return false;
+    }
+    return true;
   }
 
   /// Refresh cloud-only EN jobs that never enter the local Whisper queue.
