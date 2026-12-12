@@ -8,6 +8,8 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
 import '../domain/word_guard_stages.dart';
+import 'fx/pet_alive.dart';
+import 'fx/pet_stage_frame.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
@@ -143,14 +145,22 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                                   height: 132,
                                 ),
                               ),
-                            Image.asset(
-                              WordGuardAssets.petPortrait(pet.id),
-                              width: 104,
-                              height: 104,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => Text(
-                                pet.emoji,
-                                style: const TextStyle(fontSize: 54),
+                            PetStageFrame(
+                              tier: state.tierOf(pet.id),
+                              baseSize: 0.82,
+                              child: PetAlive(
+                                breath: 1.04,
+                                float: 1.6,
+                                child: Image.asset(
+                                  WordGuardAssets.petPortrait(pet.id),
+                                  width: 104,
+                                  height: 104,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (_, __, ___) => Text(
+                                    pet.emoji,
+                                    style: const TextStyle(fontSize: 54),
+                                  ),
+                                ),
                               ),
                             ),
                           ],

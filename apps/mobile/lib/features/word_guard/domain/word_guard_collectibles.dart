@@ -218,7 +218,10 @@ class WordGuardCollectiblesState {
       lifetimeCandy: (json['lifetimeCandy'] as num?)?.toInt() ?? candy,
       lifetimeShards: (json['lifetimeShards'] as num?)?.toInt() ?? shards,
       unlockedPets: pets,
-      equippedPetId: '${json['equippedPetId'] ?? 'mushScout'}',
+      equippedPetId: _migratedEquipped(
+        raw: '${json['equippedPetId'] ?? 'mushScout'}',
+        done: json['petMigratedMush'] == true,
+      ),
       items: readIntMap(json['items']),
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
       earnDayKey: '${json['earnDayKey'] ?? ''}',
@@ -235,6 +238,17 @@ class WordGuardCollectiblesState {
       stageStars: readIntMap(json['stageStars']),
       petStars: readIntMap(json['petStars']),
     );
+  }
+
+  /// 默认宠物从守卫蛙换成小蘑菇时的一次性迁移：
+  /// 老存档里凡是还停在默认出战（frogGuard）的，统一换成 mushScout；
+  /// 迁移过一次后写入标记，之后玩家手动选回守卫蛙不会被覆盖。
+  static String _migratedEquipped({
+    required String raw,
+    required bool done,
+  }) {
+    if (done) return raw;
+    return raw == 'frogGuard' ? 'mushScout' : raw;
   }
 
   final int candy;
@@ -399,6 +413,7 @@ class WordGuardCollectiblesState {
         'lifetimeShards': lifetimeShards,
         'unlockedPets': unlockedPets.toList(growable: false),
         'equippedPetId': equippedPetId,
+        'petMigratedMush': true,
         'items': items,
         'candyEarnedToday': candyEarnedToday,
         'earnDayKey': earnDayKey,
