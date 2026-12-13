@@ -172,6 +172,7 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
       _settling = false;
       _resultText = '';
       _fxName = 'marble-drop';
+      _fxSeq++;
     });
   }
 
@@ -420,7 +421,7 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     return WordGuardFxSprite(
       key: ValueKey<int>(_fxSeq),
       anim: anim,
-      height: 160,
+      height: 112,
       repeat: false,
     );
   }

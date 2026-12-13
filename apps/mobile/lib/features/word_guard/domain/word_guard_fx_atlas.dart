@@ -26,9 +26,8 @@ class WordGuardFxAnim {
   final List<WordGuardFxFrame> frames;
   final ui.Size frameSize;
 
-  Duration get duration => Duration(
-        microseconds: (frames.length / fps * 1000000).round(),
-      );
+  Duration get duration =>
+      Duration(microseconds: (frames.length / fps * 1000000).round());
 }
 
 /// 读 `assets/word_guard/atlas_fx.json` + 两页 atlas 图，一次性解出所有动画帧。
@@ -50,18 +49,21 @@ class WordGuardFxAtlas {
     if (cached != null) return cached;
 
     final String raw = await rootBundle.loadString(manifestAsset);
-    final Map<String, dynamic> json =
-        jsonDecode(raw) as Map<String, dynamic>;
+    final Map<String, dynamic> json = jsonDecode(raw) as Map<String, dynamic>;
 
     final List<Map<String, dynamic>> pagesJson =
         (json['pages'] as List<dynamic>).cast<Map<String, dynamic>>();
     final List<ui.Image> pages = <ui.Image>[];
     for (final Map<String, dynamic> page in pagesJson) {
       final ByteData data = await rootBundle.load(page['image'] as String);
-      final ui.Codec codec =
-          await ui.instantiateImageCodec(data.buffer.asUint8List());
-      final ui.FrameInfo frame = await codec.getNextFrame();
-      pages.add(frame.image);
+      final ui.Codec codec = await ui.instantiateImageCodec(
+        data.buffer.asUint8List(),
+      );
+      try {
+        pages.add((await codec.getNextFrame()).image);
+      } finally {
+        codec.dispose();
+      }
     }
 
     final Map<String, dynamic> framesJson =
@@ -72,8 +74,9 @@ class WordGuardFxAtlas {
     for (final MapEntry<String, dynamic> entry in animsJson.entries) {
       // atlas 里的键带 `anim-` 前缀，调用方用的是短名（candy-burst 等）。
       final String rawKey = entry.key;
-      final String name =
-          rawKey.startsWith('anim-') ? rawKey.substring(5) : rawKey;
+      final String name = rawKey.startsWith('anim-')
+          ? rawKey.substring(5)
+          : rawKey;
       final Map<String, dynamic> meta = entry.value as Map<String, dynamic>;
       final int count = meta['frames'] as int;
       final List<WordGuardFxFrame> frames = <WordGuardFxFrame>[];
@@ -152,6 +155,13 @@ class _WordGuardFxSpriteState extends State<WordGuardFxSprite>
   @override
   void didUpdateWidget(WordGuardFxSprite oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.anim != oldWidget.anim || widget.repeat != oldWidget.repeat) {
+      _controller.stop();
+      _controller.duration = widget.anim.duration;
+      _controller.reset();
+      if (widget.playing) _start();
+      return;
+    }
     if (widget.playing == oldWidget.playing) return;
     if (widget.playing) {
       _start();
@@ -187,9 +197,31 @@ class _WordGuardFxSpriteState extends State<WordGuardFxSprite>
         animation: _controller,
         builder: (BuildContext context, Widget? child) {
           final int total = widget.anim.frames.length;
-          final int index =
-              (_controller.value * total).floor().clamp(0, total - 1);
-          return WordGuardFxFrameView(frame: widget.anim.frames[index]);
+          if (total == 0 || (!widget.repeat && _controller.isCompleted)) {
+            return const SizedBox.shrink();
+          }
+          final double position = _controller.value * total;
+          final int index = position.floor().clamp(0, total - 1);
+          final double mix = Curves.easeInOut.transform(
+            (position - index).clamp(0.0, 1.0),
+          );
+          return Stack(
+            alignment: Alignment.center,
+            fit: StackFit.expand,
+            children: <Widget>[
+              Opacity(
+                opacity: 1 - mix,
+                child: WordGuardFxFrameView(frame: widget.anim.frames[index]),
+              ),
+              if (index + 1 < total || widget.repeat)
+                Opacity(
+                  opacity: mix,
+                  child: WordGuardFxFrameView(
+                    frame: widget.anim.frames[(index + 1) % total],
+                  ),
+                ),
+            ],
+          );
         },
       ),
     );
@@ -198,11 +230,7 @@ class _WordGuardFxSpriteState extends State<WordGuardFxSprite>
 
 /// 直接画某一帧；不给 `pages` 时从 [WordGuardFxAtlas] 缓存里取。
 class WordGuardFxFrameView extends StatelessWidget {
-  const WordGuardFxFrameView({
-    super.key,
-    required this.frame,
-    this.pages,
-  });
+  const WordGuardFxFrameView({super.key, required this.frame, this.pages});
 
   final WordGuardFxFrame frame;
   final List<ui.Image>? pages;
