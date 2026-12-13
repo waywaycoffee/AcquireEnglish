@@ -387,8 +387,10 @@ class _PronunciationAssessmentDialogState
         await _saveTake();
       }
       // A standalone recording stays local until the user requests scoring.
-      // Guided lessons explicitly wait for the score before they can advance.
-      if ((widget.autoCloseOnScore || widget.onResult != null) &&
+      // Episode takes save their assessment; lessons use it for progression.
+      final bool needsScore = widget.episodeId != null ||
+          widget.autoCloseOnScore || widget.onResult != null;
+      if (needsScore &&
           mounted && !_resourcesReleased) {
         await _score();
       }
