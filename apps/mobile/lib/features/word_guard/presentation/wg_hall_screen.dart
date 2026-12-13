@@ -12,6 +12,7 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
+import 'pet_shell_buddy.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
 import 'wg_rotating_game_screen.dart';
@@ -21,214 +22,226 @@ import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 森林大厅：宠物、进度、四个玩法入口。
-class WgHallScreen extends ConsumerWidget {
+class WgHallScreen extends ConsumerStatefulWidget {
   const WgHallScreen({this.asModule = false, super.key});
 
   /// Bottom-bar「玩玩」落地：保留 ShellTabBar，不显示返回键。
   final bool asModule;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
+  ConsumerState<WgHallScreen> createState() => _WgHallScreenState();
+}
+
+class _WgHallScreenState extends ConsumerState<WgHallScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // 大厅自带大宠，壳层小浮宠会压住底部「弹珠台」入口。
+    shellBuddyHidden.value = true;
+  }
+
+  @override
+  void dispose() {
+    shellBuddyHidden.value = false;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     final WordGuardPetDef pet = petDef(state.equippedPet);
     final int nextStage = nextPlayableStageId(state.clearedStageCount);
     final WordGuardStage stage = stageOf(nextStage) ?? kWordGuardStages.first;
 
     void open(Widget page) {
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(builder: (_) => page),
-      );
+      Navigator.of(
+        context,
+      ).push<void>(MaterialPageRoute<void>(builder: (_) => page));
     }
 
     final Widget hall = WgBackdrop(
       asset: WordGuardAssets.bgHall,
       scrim: 0.12,
       child: SafeArea(
-        bottom: !asModule,
+        bottom: !widget.asModule,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               _Header(
-                showBack: !asModule,
+                showBack: !widget.asModule,
                 onBack: () => Navigator.of(context).maybePop(),
                 onBag: () => unawaited(showWordGuardBagSheet(context)),
               ),
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: Image.asset(
-                    WordGuardAssets.sceneForestGate,
-                    height: 82,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    alignment: const Alignment(0, -0.15),
-                  ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  WordGuardAssets.sceneForestGate,
+                  height: 82,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0, -0.15),
                 ),
-                const SizedBox(height: 6),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: <Widget>[
-                      WgCurrencyChip(
-                        kind: WgCurrency.candy,
-                        value: state.candy,
-                      ),
-                      const SizedBox(width: 6),
-                      WgCurrencyChip(
-                        kind: WgCurrency.marble,
-                        value: state.marbles,
-                      ),
-                      const SizedBox(width: 6),
-                      WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
-                      const SizedBox(width: 6),
-                      WgCurrencyChip(
-                        kind: WgCurrency.shard,
-                        value: state.shards,
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      child: WgPanel(
-                        padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            _HallPet(
-                              petId: pet.id,
-                              onOpen: () => open(const WgPetRoomScreen()),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              pet.name,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w900,
-                                color: WgPalette.ink,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'T${state.tierOf(pet.id)} · Lv.'
-                              '${(state.lifetimeCandy ~/ 30).clamp(1, 8)} · '
-                              '${state.starOfPet(pet.id)} 星',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: WgPalette.inkSoft,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: <Widget>[
-                                _Stat(
-                                  label: '已通关',
-                                  value: '${state.clearedStageCount}/30',
-                                ),
-                                _Stat(
-                                  label: '星级',
-                                  value: '${state.totalStars} ★',
-                                ),
-                                _Stat(
-                                  label: '伙伴',
-                                  value:
-                                      '${state.rosterSize}/${kWordGuardPets.length}',
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 7,
-                              ),
-                              decoration: BoxDecoration(
-                                color: WgPalette.cream,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: WgPalette.line),
-                              ),
-                              child: Text(
-                                '下一关 · 第 ${stage.id} 关 '
-                                '${zoneOf(stage.zoneId).name} · '
-                                '${stage.waveCount} 波',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                  color: WgPalette.leafDark,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                _RotatingGameCard(
-                  game: wgRotatingGameForDay(),
-                  onOpen: () => open(
-                    WgRotatingGameScreen(game: wgRotatingGameForDay()),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                WgButton(
-                  label: '开始闯关',
-                  height: 56,
-                  icon: const Icon(Icons.forest_rounded),
-                  onPressed: () => open(const WgStageMapScreen()),
-                ),
-                const SizedBox(height: 10),
-                Row(
+              ),
+              const SizedBox(height: 6),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
                   children: <Widget>[
-                    Expanded(
-                      child: _Tile(
-                        icon: Icons.radio_button_checked_rounded,
-                        label: '弹珠台',
-                        onTap: () => open(const WgPachinkoScreen()),
-                      ),
+                    WgCurrencyChip(kind: WgCurrency.candy, value: state.candy),
+                    const SizedBox(width: 6),
+                    WgCurrencyChip(
+                      kind: WgCurrency.marble,
+                      value: state.marbles,
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _Tile(
-                        icon: Icons.pets_rounded,
-                        label: '宠物房',
-                        onTap: () => open(const WgPetRoomScreen()),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _Tile(
-                        icon: Icons.storefront_rounded,
-                        label: '小铺',
-                        onTap: () => showWgCandyShop(context),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _Tile(
-                        icon: Icons.menu_book_rounded,
-                        label: '去学习',
-                        onTap: () => open(const DailyReviewScreen()),
-                      ),
-                    ),
+                    const SizedBox(width: 6),
+                    WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
+                    const SizedBox(width: 6),
+                    WgCurrencyChip(kind: WgCurrency.shard, value: state.shards),
                   ],
                 ),
-              ],
-            ),
+              ),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: WgPanel(
+                      padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          _HallPet(
+                            petId: pet.id,
+                            onOpen: () => open(const WgPetRoomScreen()),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            pet.name,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: WgPalette.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'T${state.tierOf(pet.id)} · Lv.'
+                            '${(state.lifetimeCandy ~/ 30).clamp(1, 8)} · '
+                            '${state.starOfPet(pet.id)} 星',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: WgPalette.inkSoft,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: <Widget>[
+                              _Stat(
+                                label: '已通关',
+                                value: '${state.clearedStageCount}/30',
+                              ),
+                              _Stat(
+                                label: '星级',
+                                value: '${state.totalStars} ★',
+                              ),
+                              _Stat(
+                                label: '伙伴',
+                                value:
+                                    '${state.rosterSize}/${kWordGuardPets.length}',
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 7,
+                            ),
+                            decoration: BoxDecoration(
+                              color: WgPalette.cream,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: WgPalette.line),
+                            ),
+                            child: Text(
+                              '下一关 · 第 ${stage.id} 关 '
+                              '${zoneOf(stage.zoneId).name} · '
+                              '${stage.waveCount} 波',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                color: WgPalette.leafDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              _RotatingGameCard(
+                game: wgRotatingGameForDay(),
+                onOpen: () =>
+                    open(WgRotatingGameScreen(game: wgRotatingGameForDay())),
+              ),
+              const SizedBox(height: 10),
+              WgButton(
+                label: '开始闯关',
+                height: 56,
+                icon: const Icon(Icons.forest_rounded),
+                onPressed: () => open(const WgStageMapScreen()),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _Tile(
+                      icon: Icons.radio_button_checked_rounded,
+                      label: '弹珠台',
+                      onTap: () => open(const WgPachinkoScreen()),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Tile(
+                      icon: Icons.pets_rounded,
+                      label: '宠物房',
+                      onTap: () => open(const WgPetRoomScreen()),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Tile(
+                      icon: Icons.storefront_rounded,
+                      label: '小铺',
+                      onTap: () => showWgCandyShop(context),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Tile(
+                      icon: Icons.menu_book_rounded,
+                      label: '去学习',
+                      onTap: () => open(const DailyReviewScreen()),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
 
-    if (asModule) {
+    if (widget.asModule) {
       return PadScaffold(
         currentDestination: AppNavDestination.battle,
         showContinueLearning: false,
@@ -236,10 +249,7 @@ class WgHallScreen extends ConsumerWidget {
         body: hall,
       );
     }
-    return Scaffold(
-      backgroundColor: WgPalette.night,
-      body: hall,
-    );
+    return Scaffold(backgroundColor: WgPalette.night, body: hall);
   }
 }
 
