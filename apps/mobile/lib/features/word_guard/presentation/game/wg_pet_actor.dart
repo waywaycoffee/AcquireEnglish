@@ -1,20 +1,22 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../../domain/word_guard_assets.dart';
 import '../../domain/word_guard_collectibles.dart';
+import 'wg_pet_rig.dart';
 import 'wg_skin.dart';
 
-/// 宠物动作：静止时呼吸，另有一整套可触发的动作。
-enum WgPetAction { idle, play, rest, attack, hurt, win }
+export 'wg_pet_rig.dart' show WgPetAction;
 
-/// 会动的宠物形象。
+/// 会动的宠物。
 ///
-/// 现有素材只有静态立绘，这里用受控的位移 / 缩放 / 旋转做动作层：
-/// 呼吸、玩耍（连跳 + 摆头 + 星星）、休息（低头 + Zzz）、
-/// 攻击（前冲后回弹）、受伤（左右抖 + 红闪）、胜利（两段跳 + 彩带）。
+/// 立绘被切成部件（耳、尾、手、脚、眼、头顶火焰……），每个部件绕自己的关节
+/// 做旋转 / 位移 / 形变，再用时间轴 + 缓动曲线串成连续动作；不是把整张图
+/// 平移缩放。眨眼是按随机间隔压下的眼睑。
 class WgPetActor extends StatefulWidget {
   const WgPetActor({
     required this.petId,
@@ -23,6 +25,7 @@ class WgPetActor extends StatefulWidget {
     this.action = WgPetAction.idle,
     this.actionSeq = 0,
     this.autoMood = false,
+    this.showDisc = true,
     super.key,
   });
 
@@ -37,28 +40,40 @@ class WgPetActor extends StatefulWidget {
   /// 大厅 / 宠物房用：自动在呼吸、玩耍、休息之间轮换。
   final bool autoMood;
 
+  /// 是否画底板圆盘（列表小图标可以关掉）。
+  final bool showDisc;
+
   @override
   State<WgPetActor> createState() => _WgPetActorState();
 }
 
-class _WgPetActorState extends State<WgPetActor> with TickerProviderStateMixin {
-  late final AnimationController _breath = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  )..repeat();
-
-  late final AnimationController _act = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  );
+class _WgPetActorState extends State<WgPetActor>
+    with SingleTickerProviderStateMixin {
+  final ValueNotifier<double> _clock = ValueNotifier<double>(0);
+  late final Ticker _ticker;
 
   WgPetAction _mode = WgPetAction.idle;
+  double _actStart = 0;
+  Duration _actDur = const Duration(milliseconds: 900);
   Timer? _moodTimer;
+  Timer? _restHoldTimer;
+
+  double _seconds = 0;
+  double _nextBlinkAt = 2.2;
+  double _blinkStart = -1;
+  bool _blinking = false;
   final math.Random _rng = math.Random();
+
+  WordGuardPetId? _loadedFor;
+  ui.Image? _image;
+
+  WgPetRig get _rig => petRigFor(widget.petId);
 
   @override
   void initState() {
     super.initState();
+    _ticker = createTicker(_onTick)..start();
+    _loadImage();
     if (widget.autoMood) {
       _mode = WgPetAction.idle;
       _scheduleMood();
@@ -71,206 +86,244 @@ class _WgPetActorState extends State<WgPetActor> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(WgPetActor oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.petId != oldWidget.petId) _loadImage();
     if (widget.actionSeq != oldWidget.actionSeq &&
         widget.action != WgPetAction.idle) {
       _play(widget.action);
     }
   }
 
+  Future<void> _loadImage() async {
+    final WordGuardPetId id = widget.petId;
+    _loadedFor = id;
+    final ui.Image? img = await WgPetImageCache.load(
+      WordGuardAssets.petFull(id),
+    );
+    if (!mounted || _loadedFor != id) return;
+    setState(() => _image = img);
+  }
+
+  void _onTick(Duration elapsed) {
+    _seconds = elapsed.inMicroseconds / 1000000.0;
+    if (_mode != WgPetAction.idle) {
+      final double p = _actDur.inMicroseconds == 0
+          ? 1
+          : ((elapsed.inMicroseconds - _actStart * 1000000.0) /
+                    _actDur.inMicroseconds)
+                .clamp(0.0, 1.0);
+      if (p >= 1.0 && _mode != WgPetAction.rest) {
+        _finishAction();
+      }
+    }
+    _updateBlink(_seconds);
+    _clock.value = _seconds;
+  }
+
+  void _updateBlink(double t) {
+    if (_mode == WgPetAction.rest) return;
+    if (t >= _nextBlinkAt && !_blinking) {
+      _blinking = true;
+      _blinkStart = t;
+      _nextBlinkAt = t + 2.4 + _rng.nextDouble() * 3.2;
+    }
+    if (_blinking && t - _blinkStart > 0.17) {
+      _blinking = false;
+    }
+  }
+
+  double get _blinkValue {
+    if (_mode == WgPetAction.rest) return 0.04;
+    if (!_blinking) return 1;
+    final double p = ((_seconds - _blinkStart) / 0.17).clamp(0.0, 1.0);
+    return (1 - math.sin(p * math.pi)).clamp(0.0, 1.0);
+  }
+
   void _scheduleMood() {
     _moodTimer?.cancel();
-    _moodTimer = Timer(Duration(milliseconds: 2200 + _rng.nextInt(2400)), () {
+    _moodTimer = Timer(Duration(milliseconds: 2400 + _rng.nextInt(2600)), () {
       if (!mounted) return;
       final int roll = _rng.nextInt(10);
-      if (roll < 6) {
+      if (roll < 5) {
         _play(WgPetAction.play);
       } else if (roll < 8) {
-        _play(WgPetAction.rest, hold: Duration(seconds: 1 + _rng.nextInt(2)));
+        _play(
+          WgPetAction.rest,
+          hold: Duration(milliseconds: 1200 + _rng.nextInt(1800)),
+        );
       } else {
-        setState(() => _mode = WgPetAction.idle);
-        _scheduleMood();
+        _play(
+          WgPetAction.walk,
+          hold: Duration(milliseconds: 900 + _rng.nextInt(900)),
+        );
       }
     });
   }
 
-  Future<void> _play(WgPetAction action, {Duration? hold}) async {
-    setState(() => _mode = action);
-    await _act.forward(from: 0);
+  Duration _durationOf(WgPetAction a) => switch (a) {
+    WgPetAction.play => const Duration(milliseconds: 1150),
+    WgPetAction.attack => const Duration(milliseconds: 620),
+    WgPetAction.hurt => const Duration(milliseconds: 520),
+    WgPetAction.win => const Duration(milliseconds: 1300),
+    WgPetAction.evolve => const Duration(milliseconds: 1600),
+    WgPetAction.walk => const Duration(milliseconds: 1400),
+    _ => const Duration(milliseconds: 900),
+  };
+
+  void _play(WgPetAction action, {Duration? hold}) {
     if (!mounted) return;
+    _moodTimer?.cancel();
+    _restHoldTimer?.cancel();
+    _actDur = _durationOf(action);
+    _actStart = _seconds;
+    setState(() => _mode = action);
     if (hold != null) {
-      await Future<void>.delayed(hold);
-      if (!mounted) return;
+      _restHoldTimer = Timer(hold, () {
+        if (!mounted) return;
+        if (widget.autoMood) {
+          setState(() => _mode = WgPetAction.idle);
+          _scheduleMood();
+        } else {
+          setState(() => _mode = WgPetAction.idle);
+        }
+      });
     }
+  }
+
+  void _finishAction() {
     if (widget.autoMood) {
-      setState(() => _mode = WgPetAction.idle);
+      _mode = WgPetAction.idle;
       _scheduleMood();
-    } else if (action != WgPetAction.rest) {
-      setState(() => _mode = WgPetAction.idle);
+    } else {
+      _mode = WgPetAction.idle;
     }
   }
 
   @override
   void dispose() {
     _moodTimer?.cancel();
-    _breath.dispose();
-    _act.dispose();
+    _restHoldTimer?.cancel();
+    _ticker.dispose();
+    _clock.dispose();
     super.dispose();
+  }
+
+  WgPetPose _pose() {
+    final double actProgress = _actDur.inMicroseconds == 0
+        ? 0
+        : ((_seconds - _actStart) * 1000000.0 / _actDur.inMicroseconds).clamp(
+            0.0,
+            1.0,
+          );
+    final double phase = switch (_mode) {
+      WgPetAction.idle => (_seconds / 2.4) % 1,
+      WgPetAction.walk => (_seconds * 1.15) % 1,
+      WgPetAction.play => actProgress,
+      WgPetAction.attack => actProgress,
+      WgPetAction.hurt => actProgress,
+      WgPetAction.win => actProgress,
+      WgPetAction.evolve => actProgress,
+      WgPetAction.rest => actProgress,
+    };
+    return solvePetPose(
+      action: _mode,
+      seconds: _seconds,
+      phase: phase,
+      blink: _blinkValue,
+      rig: _rig,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final WordGuardPetDef def = petDef(widget.petId);
-    final Widget body = Container(
-      width: widget.size,
-      height: widget.size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: WgPalette.cream,
-        border: Border.all(
-          color: widget.halo ? WgPalette.gold : WgPalette.border,
-          width: widget.halo ? 2.4 : 1.4,
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.18),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ClipOval(
-        child: Image.asset(
-          WordGuardAssets.petPortrait(widget.petId),
-          fit: BoxFit.cover,
-          alignment: const Alignment(0, -0.12),
-          errorBuilder: (_, __, ___) => Center(
-            child: Text(
-              def.emoji,
-              style: TextStyle(fontSize: widget.size * 0.5),
+    final double s = widget.size;
+
+    Widget core = SizedBox(
+      width: s,
+      height: s,
+      child: ValueListenableBuilder<double>(
+        valueListenable: _clock,
+        builder: (BuildContext context, double _, Widget? __) {
+          final ui.Image? img = _image;
+          if (img == null) {
+            // 立绘还在解码，先用静态图占位
+            return Image.asset(
+              WordGuardAssets.petFull(widget.petId),
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => Center(
+                child: Text(def.emoji, style: TextStyle(fontSize: s * 0.5)),
+              ),
+            );
+          }
+          return RepaintBoundary(
+            child: CustomPaint(
+              size: Size.square(s),
+              painter: WgPetPainter(
+                image: img,
+                rig: _rig,
+                pose: _pose(),
+                zoom: 1.12,
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
 
-    return AnimatedBuilder(
-      animation: Listenable.merge(<Listenable>[_breath, _act]),
-      builder: (BuildContext context, Widget? child) {
-        final double bt = _breath.value * 2 * math.pi;
-        final double at = _act.value;
-        // Idle: visible bob + sway so a still portrait never looks frozen.
-        double dy = math.sin(bt) * 4.8;
-        double dx = math.sin(bt * 0.5) * 1.6;
-        double scale = 1 + math.sin(bt) * 0.045;
-        double angle = math.sin(bt * 0.7) * 0.035;
-        double glow = 0;
-
-        switch (_mode) {
-          case WgPetAction.idle:
-            break;
-          case WgPetAction.play:
-            // 两段小跳 + 左右摆头
-            dy -= math.sin(at * math.pi * 2).abs() * 18;
-            angle = math.sin(at * math.pi * 4) * 0.14;
-            scale += 0.07 * math.sin(at * math.pi * 2).abs();
-            break;
-          case WgPetAction.rest:
-            dy += 4;
-            scale *= 0.97;
-            angle = -0.07;
-            break;
-          case WgPetAction.attack:
-            // 向前冲（-y）再回弹
-            dy -= math.sin(at * math.pi) * 22;
-            scale += 0.09 * math.sin(at * math.pi);
-            glow = math.sin(at * math.pi);
-            break;
-          case WgPetAction.hurt:
-            dx = math.sin(at * 42) * 6 * (1 - at);
-            angle = math.sin(at * 30) * 0.06 * (1 - at);
-            glow = (1 - at) * 0.6;
-            break;
-          case WgPetAction.win:
-            dy -= math.sin(at * math.pi * 2).abs() * 26;
-            scale += 0.06 * math.sin(at * math.pi * 2).abs();
-            break;
-        }
-
-        Widget core = Transform.translate(
-          offset: Offset(dx, dy),
-          child: Transform.rotate(
-            angle: angle,
-            child: Transform.scale(scale: scale, child: child),
-          ),
-        );
-
-        if (glow > 0) {
-          final Color tint = _mode == WgPetAction.hurt
-              ? WgPalette.danger
-              : WgPalette.gold;
-          core = Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              Container(
-                width: widget.size * 1.30,
-                height: widget.size * 1.30,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: tint.withValues(alpha: 0.22 * glow),
-                ),
+    if (widget.showDisc) {
+      core = Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: <Widget>[
+          Container(
+            width: s,
+            height: s,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: WgPalette.cream,
+              border: Border.all(
+                color: widget.halo ? WgPalette.gold : WgPalette.border,
+                width: widget.halo ? 2.4 : 1.4,
               ),
-              core,
-            ],
-          );
-        }
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.16),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+          ),
+          core,
+        ],
+      );
+    }
 
-        final List<Widget> extras = <Widget>[];
-        if (_mode == WgPetAction.rest) {
-          extras.add(
+    return SizedBox(
+      width: s,
+      height: s,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: <Widget>[
+          core,
+          if (_mode == WgPetAction.rest) ...<Widget>[
             Positioned(
-              right: -2,
-              top: -10,
+              right: s * 0.06,
+              top: s * 0.02,
               child: _Bubble(
                 text: 'z',
-                size: 11 + 6 * (0.5 + 0.5 * math.sin(bt)),
+                size: s * 0.20 * (0.72 + 0.28 * math.sin(_seconds * 2.2)),
               ),
             ),
-          );
-          extras.add(
-            Positioned(right: 10, top: -22, child: _Bubble(text: 'z', size: 8)),
-          );
-        }
-        if (_mode == WgPetAction.play || _mode == WgPetAction.win) {
-          extras.add(
             Positioned(
-              left: -4,
-              top: -6,
-              child: _Sparkle(progress: _act.value, color: WgPalette.gold),
+              right: s * 0.20,
+              top: -s * 0.06,
+              child: _Bubble(text: 'z', size: s * 0.14),
             ),
-          );
-          extras.add(
-            Positioned(
-              right: -2,
-              top: 4,
-              child: _Sparkle(
-                progress: (_act.value + 0.35) % 1,
-                color: WgPalette.candy,
-              ),
-            ),
-          );
-        }
-        if (extras.isEmpty) return core;
-        return SizedBox(
-          width: widget.size * 1.3,
-          height: widget.size * 1.3,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: <Widget>[core, ...extras],
-          ),
-        );
-      },
-      child: body,
+          ],
+        ],
+      ),
     );
   }
 }
@@ -292,25 +345,6 @@ class _Bubble extends StatelessWidget {
           fontWeight: FontWeight.w900,
           color: WgPalette.leafDark,
         ),
-      ),
-    );
-  }
-}
-
-class _Sparkle extends StatelessWidget {
-  const _Sparkle({required this.progress, required this.color});
-
-  final double progress;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final double p = progress.clamp(0.0, 1.0);
-    return Opacity(
-      opacity: (1 - p).clamp(0.0, 1.0),
-      child: Transform.translate(
-        offset: Offset(0, -14 * p),
-        child: Icon(Icons.auto_awesome, size: 14, color: color),
       ),
     );
   }
