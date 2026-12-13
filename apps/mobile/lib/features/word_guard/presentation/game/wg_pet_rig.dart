@@ -65,6 +65,7 @@ class WgPetPart {
 class WgPetRig {
   const WgPetRig({
     required this.parts,
+    this.fit = 1.0,
     this.bodyPivot = const Offset(0.5, 0.92),
     this.lidColor = const Color(0xFFEBA05E),
     this.lidLineColor = const Color(0xFF5A3A22),
@@ -72,6 +73,9 @@ class WgPetRig {
   });
 
   final List<WgPetPart> parts;
+
+  /// 相对基准尺寸的缩放：各张立绘留白不一样，用它把体型统一到同一视觉大小。
+  final double fit;
 
   /// 身体缩放 / 旋转的锚点，默认在脚底中心（落地压扁才自然）。
   final Offset bodyPivot;
@@ -200,12 +204,12 @@ WgPetPose solvePetPose({
       _addXf(
         parts,
         WgPetPartId.earL,
-        WgPartXf(rot: 0.085 * math.sin(seconds * 2.6) + 0.02),
+        WgPartXf(rot: 0.062 * math.sin(seconds * 2.6) + 0.02),
       );
       _addXf(
         parts,
         WgPetPartId.earR,
-        WgPartXf(rot: -0.085 * math.sin(seconds * 2.6 + 0.55) - 0.02),
+        WgPartXf(rot: -0.062 * math.sin(seconds * 2.6 + 0.55) - 0.02),
       );
       _addXf(
         parts,
@@ -300,7 +304,7 @@ WgPetPose solvePetPose({
       } else if (p < 0.60) {
         final double k = _seg(p, 0.16, 0.60);
         final double lift = math.sin(k * math.pi);
-        bodyDy = -0.075 * lift;
+        bodyDy = -0.055 * lift;
         bodySy = 1 + 0.10 * lift;
         bodySx = 1 - 0.07 * lift;
         bodyRot = 0.06 * math.sin(k * math.pi * 2);
@@ -347,8 +351,8 @@ WgPetPose solvePetPose({
       bodySx = 1 - 0.010 * sw * 0.6;
       bodyDy = 0.012;
       bodyRot = -0.03;
-      _addXf(parts, WgPetPartId.earL, const WgPartXf(rot: 0.34));
-      _addXf(parts, WgPetPartId.earR, const WgPartXf(rot: -0.30));
+      _addXf(parts, WgPetPartId.earL, const WgPartXf(rot: 0.22));
+      _addXf(parts, WgPetPartId.earR, const WgPartXf(rot: -0.20));
       _addXf(
         parts,
         WgPetPartId.tail,
@@ -442,7 +446,7 @@ WgPetPose solvePetPose({
         math.sin(_seg(p, 0.0, 0.5) * math.pi),
         math.sin(_seg(p, 0.5, 1.0) * math.pi),
       );
-      bodyDy = -0.075 * hop;
+      bodyDy = -0.058 * hop;
       bodySy = 1 + 0.09 * hop;
       bodySx = 1 - 0.06 * hop;
       bodyRot = 0.05 * math.sin(p * math.pi * 4);
@@ -538,7 +542,7 @@ class WgPetPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double s = size.shortestSide * zoom;
+    final double s = size.shortestSide * zoom * rig.fit;
     final double ox = (size.width - s) / 2;
     final double oy = (size.height - s) / 2;
     final Paint paint = Paint()..filterQuality = FilterQuality.medium;
@@ -557,6 +561,14 @@ class WgPetPainter extends CustomPainter {
     canvas.rotate(pose.bodyRot);
     canvas.scale(pose.bodySx, pose.bodySy);
     canvas.translate(-bp.dx, -bp.dy);
+
+    // 主体：整张立绘打底，部件在它之上做局部动作
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Rect.fromLTWH(ox, oy, s, s),
+      paint,
+    );
 
     for (final WgPetPart part in rig.sortedParts) {
       final WgPartXf xf = pose.xf(part.id);
@@ -589,18 +601,18 @@ class WgPetPainter extends CustomPainter {
       }
 
       if (lid > 0.02) {
-        // 眼睑从眼睛上沿压下来，颜色取额头色
+        // 眼睑从眼睛上沿压下来，颜色取额头色；用椭圆裁切，边缘不留方角
         final Rect eye = dst;
         final double h = eye.height * lid;
         canvas.save();
-        canvas.clipRect(eye.inflate(eye.width * 0.08));
+        canvas.clipPath(Path()..addOval(eye.inflate(eye.width * 0.02)));
         final Paint lidPaint = Paint()..color = rig.lidColor;
         canvas.drawRect(
           Rect.fromLTWH(
-            eye.left - eye.width * 0.1,
-            eye.top - eye.height * 0.1,
-            eye.width * 1.2,
-            h + eye.height * 0.1,
+            eye.left,
+            eye.top - eye.height * 0.06,
+            eye.width,
+            h + eye.height * 0.06,
           ),
           lidPaint,
         );
@@ -680,6 +692,7 @@ WgPetRig petRigFor(WordGuardPetId id) {
   switch (id) {
     case WordGuardPetId.hamster:
       return const WgPetRig(
+        fit: 1.06,
         lidColor: Color(0xFFEBA05E),
         lidLineColor: Color(0xFF6B3F1E),
         parts: <WgPetPart>[
@@ -735,6 +748,7 @@ WgPetRig petRigFor(WordGuardPetId id) {
 
     case WordGuardPetId.catSnow:
       return const WgPetRig(
+        fit: 1.02,
         lidColor: Color(0xFFF7F5F4),
         lidLineColor: Color(0xFF4A6C8C),
         parts: <WgPetPart>[
@@ -784,6 +798,7 @@ WgPetRig petRigFor(WordGuardPetId id) {
 
     case WordGuardPetId.gecko:
       return const WgPetRig(
+        fit: 1.08,
         lidColor: Color(0xFF4E7A33),
         lidLineColor: Color(0xFF22400F),
         parts: <WgPetPart>[
@@ -839,6 +854,7 @@ WgPetRig petRigFor(WordGuardPetId id) {
 
     case WordGuardPetId.ember:
       return const WgPetRig(
+        fit: 1.16,
         lidColor: Color(0xFFED7132),
         lidLineColor: Color(0xFF6E2E0C),
         parts: <WgPetPart>[
@@ -906,6 +922,7 @@ WgPetRig petRigFor(WordGuardPetId id) {
 
     case WordGuardPetId.catNight:
       return const WgPetRig(
+        fit: 0.96,
         lidColor: Color(0xFF0C0709),
         lidLineColor: Color(0xFF6E8FA8),
         parts: <WgPetPart>[

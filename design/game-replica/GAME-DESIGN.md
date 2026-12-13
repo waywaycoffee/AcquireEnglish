@@ -277,3 +277,17 @@ T3 才解锁质变技能（吸血、眩晕、范围清杂、减速）。关卡�
 * `forest_guard`（浅色纯战场 WebView）可取的部分：战场表现与克制提示，不含答题。
 
 * 未完成：宠物立绘提示词、6 个首领立绘、20 只数值表、口语题词库标注、四张界面图。
+## 宠物动画（部件骨骼）
+
+宠物不再是"整张贴纸平移缩放"，而是把立绘切成部件，各自绕关节驱动：
+
+- 骨架定义：`apps/mobile/lib/features/word_guard/presentation/game/wg_pet_rig.dart`
+  每只宠物一张 `WgPetRig`，部件含 `earL/earR/tail/pawL/pawR/armL/armR/footL/footR/eyeL/eyeR/crest/bell`，
+  每个部件有源矩形、关节、椭圆裁切、绘制层次、以及体型补偿 `fit`。
+- 姿态解算：`solvePetPose(action, seconds, phase, blink)` 是纯函数，动作全部由时间 + 缓动曲线生成，
+  不是循环帧贴图：`idle` 呼吸 / `walk` 走路 / `play` 跳跃（蓄力→滞空→落地挤压→弹性回位）/
+  `rest` 打盹（闭眼 + Zzz）/ `attack` 后仰→前扑→回弹 / `hurt` 压扁 + 阻尼抖动 /
+  `win` 两连跳举手 / `evolve` 光柱律动。
+- 眨眼：随机 2.4–5.6s 间隔，眼睑按额头色从眼睛上沿压下，并画一条闭眼弧线。
+- 渲染：`WgPetPainter` 先画主体，再按 z 层次叠加各部件，部件的旋转 / 位移在主体的
+  squash-stretch 坐标系内生效。

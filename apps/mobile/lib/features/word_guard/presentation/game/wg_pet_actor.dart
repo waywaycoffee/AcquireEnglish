@@ -262,7 +262,7 @@ class _WgPetActorState extends State<WgPetActor>
                 image: img,
                 rig: _rig,
                 pose: _pose(),
-                zoom: 1.12,
+                zoom: 1.08,
               ),
             ),
           );
