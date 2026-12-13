@@ -17,13 +17,20 @@ class WgRotatingGame {
   final String tag;
 }
 
-/// 当前可轮动的旁线池。酷跑森林先上线；后续可接赛马/配对等 Web 原型。
+/// 当前可轮动的旁线池。酷跑 + 词跃（OpenGame platformer）按日历日取模轮换。
 const List<WgRotatingGame> kWgRotatingGames = <WgRotatingGame>[
   WgRotatingGame(
     id: 'kupao_forest',
     title: '酷跑森林',
     subtitle: '四扇门迎面冲来，滑到正确英文再穿过去',
     assetHtml: 'assets/webview/kupao_forest/index.html',
+    tag: '今日轮动',
+  ),
+  WgRotatingGame(
+    id: 'ciyue_jungle',
+    title: '词跃丛林',
+    subtitle: '踩对词跳上去，OpenGame 平台跳跃闯关',
+    assetHtml: 'assets/webview/ciyue_jungle/index.html',
     tag: '今日轮动',
   ),
 ];
