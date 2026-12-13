@@ -53,7 +53,7 @@ Future<BossQuizOutcome> showBossQuizSegment(
   final BossQuizOutcome? result = await showModalBottomSheet<BossQuizOutcome>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppDesignTokens.appWhite,
+    backgroundColor: AppDesignTokens.softWhite,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -173,7 +173,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
                   vertical: 14,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF3F7F2),
+                  color: AppDesignTokens.softGray,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: AppDesignTokens.borderGray),
                 ),
@@ -242,7 +242,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
     final bool isPicked = option == _picked;
     final bool reveal = answered && (isCorrect || isPicked);
 
-    Color bg = Colors.white;
+    Color bg = AppDesignTokens.appWhite;
     Color border = AppDesignTokens.borderGray;
     Color fg = AppDesignTokens.textPrimary;
     if (reveal) {
@@ -251,7 +251,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
         border = const Color(0xFF3FA85B);
         fg = const Color(0xFF14702E);
       } else {
-        bg = const Color(0xFFFFECEA);
+        bg = AppDesignTokens.dangerSoft;
         border = AppDesignTokens.dangerText;
         fg = AppDesignTokens.dangerText;
       }
@@ -282,7 +282,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
                     shape: BoxShape.circle,
                     color: reveal && isCorrect
                         ? const Color(0xFF3FA85B)
-                        : const Color(0xFFEDF1EA),
+                        : AppDesignTokens.softGray,
                   ),
                   child: Text(
                     String.fromCharCode(65 + index),

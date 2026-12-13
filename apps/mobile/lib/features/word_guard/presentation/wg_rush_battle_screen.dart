@@ -310,7 +310,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 _MobKind.heal => 0.86,
                 _ => 1.0,
               };
-    final double x = boss ? 0.5 : (0.12 + _rng.nextDouble() * 0.76);
+    double x = boss ? 0.5 : (0.12 + _rng.nextDouble() * 0.76);
+    if (!boss) {
+      // 避让：同高度且同列的怪会把单词标签叠在一起，重抽一次位置。
+      for (int attempt = 0; attempt < 8; attempt++) {
+        final bool clash = _mobs.any(
+          (_Mob m) => (m.x - x).abs() < 0.15 && m.progress.abs() < 0.24,
+        );
+        if (!clash) break;
+        x = 0.12 + _rng.nextDouble() * 0.76;
+      }
+    }
     _mobs.add(
       _Mob(
         id: '${boss ? 'boss' : 'm'}_${_wave}_$_spawned',
@@ -598,6 +608,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   void _onAimDown(PointerDownEvent e, Size size) {
     if (_aimPointer != null) return;
+    // 词门在场上时，点门就是选门：上半屏按左右各判一侧，不必等子弹打中。
+    final _WordGate? gate = _gate;
+    if (gate != null && !gate.resolved && size.width > 0 && size.height > 0) {
+      final double nx = e.localPosition.dx / size.width;
+      final double ny = e.localPosition.dy / size.height;
+      if (ny > 0.05 && ny < 0.46) {
+        setState(() => _resolveGate(gate, left: nx < 0.5));
+        return;
+      }
+    }
     _aimPointer = e.pointer;
     setState(() => _updateAim(e.localPosition, size));
   }
@@ -1134,6 +1154,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                         for (final _Beam b in _beams)
                                           _beamView(b, c.biggest),
                                         _petView(c.biggest),
+                                        if (_atkBuffUntil > _clock)
+                                          _buffBadgeView(c.biggest),
                                         if (_gate != null)
                                           _gateView(c.biggest),
                                         if (_aimNorm != null)
@@ -1610,18 +1632,28 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _atkBuffUntil = _clock + 10;
       _atkBuffMul = 1.25;
       _barrier = (_barrier + 6).clamp(0, _barrierMax);
+      _flash = max(_flash, 0.55);
+      _shake = max(_shake, 0.4);
       _pulses.add(
         _Pulse(
           x: left ? 0.25 : 0.75,
           y: 0.24,
           color: BrandPalette.gold,
-          radius: 0.35,
+          radius: 0.62,
+        ),
+      );
+      _pulses.add(
+        _Pulse(
+          x: 0.5,
+          y: 0.24,
+          color: BrandPalette.gold,
+          radius: 0.42,
         ),
       );
       _addFloat(
         x: 0.5,
-        y: 0.22,
-        text: '攻击 +25%  10s',
+        y: 0.24,
+        text: '答对了！攻击 +25%',
         color: BrandPalette.gold,
         big: true,
       );
@@ -1634,6 +1666,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     } else {
       _barrier = (_barrier - 8).clamp(0, _barrierMax);
       _shake = max(_shake, 0.5);
+      _flash = max(_flash, 0.35);
       _addFloat(
         x: 0.5,
         y: 0.22,
@@ -1751,6 +1784,56 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               letterSpacing: 0.2,
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// 词门奖励的可视化：攻击加成还在生效时，宠物上方挂一个倒计时胶囊。
+  Widget _buffBadgeView(Size size) {
+    final double left = (_atkBuffUntil - _clock).clamp(0.0, 10.0);
+    final double mul = (_atkBuffMul - 1) * 100;
+    return Positioned(
+      left: size.width * 0.5 - 78,
+      top: size.height * 0.735,
+      width: 156,
+      child: IgnorePointer(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xF2FFF8E1),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: BrandPalette.gold, width: 1.4),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(color: Color(0x66FFC94A), blurRadius: 10),
+                ],
+              ),
+              child: Text(
+                '攻击 +${mul.round()}% · ${left.ceil()}s',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF6B4A00),
+                ),
+              ),
+            ),
+            const SizedBox(height: 3),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(
+                value: (left / 10).clamp(0.0, 1.0),
+                minHeight: 3,
+                backgroundColor: Colors.black26,
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  BrandPalette.gold,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
