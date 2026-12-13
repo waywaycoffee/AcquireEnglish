@@ -148,7 +148,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       if (!mounted || _visible) return;
       final String path = shellRoutePath.value;
       if (!_isMainTab(path)) return;
-      if (_rng.nextDouble() > 0.5) return;
+      if (_rng.nextDouble() > 0.65) return;
       _tryShow(_lineFor(path));
     });
   }
@@ -247,7 +247,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
               child: const ColoredBox(color: Colors.black),
             ),
             Align(
-              alignment: const Alignment(0, 0.44),
+              alignment: const Alignment(0, 0.34),
               child: Padding(
                 padding: EdgeInsets.only(bottom: bottom),
                 child: FadeTransition(
