@@ -20,7 +20,25 @@ from pathlib import Path
 
 # (看看类别, 搜索时偏向的级别, 搜索词)
 # 级别只是搜索倾向，字幕出来之前不算数。
+# 宽词放前面：按播放排序时，高播放高点赞的片子先出现。
 QUERIES: list[tuple[str, str, str]] = [
+    ("口语", "A2", "英语口语"),
+    ("口语", "A1", "英语跟读"),
+    ("考试", "B1", "雅思"),
+    ("考试", "B2", "托福"),
+    ("演讲", "B2", "TED"),
+    ("演讲", "B1", "英语演讲"),
+    ("日常", "A2", "日常英语"),
+    ("日常", "A1", "生活英语"),
+    ("旅行", "A2", "旅行英语"),
+    ("旅行", "A2", "旅游英语"),
+    ("美剧", "B1", "美剧学英语"),
+    ("美剧", "B1", "老友记 英语"),
+    ("动漫", "A2", "动漫学英语"),
+    ("职场", "B1", "商务英语"),
+    ("科技", "B1", "科技英语"),
+    ("校园", "A2", "校园英语"),
+    ("游戏", "B1", "游戏学英语"),
     # 少儿先搜热门卡通，不要用「少儿英语对话」把名额占满。
     ("少儿", "A1", "小猪佩奇 英语"),
     ("少儿", "A1", "小猪佩奇 英文版"),
@@ -315,8 +333,11 @@ AAA_GAMES: list[tuple[str, re.Pattern[str]]] = [
 MC_CAP = 12
 GENERIC_GAME_CAP = 15
 GENERIC_KIDS_CAP = 8
-AUTHOR_CAP = 3
+AUTHOR_CAP = 8
 SHOW_CAP = 8
+# 播放不到 1 万、点赞不到 1000 的不进片单。
+MIN_PLAY = 10_000
+MIN_LIKE = 1_000
 
 
 def _show_key(title: str, table: list[tuple[str, re.Pattern[str]]]) -> str:
@@ -432,14 +453,28 @@ def _hits_from_payload(payload: dict, *, matched_tag: str):
     for row in _extract_video_rows(payload):
         hit = parse_search_result_item(row, matched_tag=matched_tag)
         if hit is not None:
-            hits.append((_play_count(row), hit))
+            hits.append((_play_count(row), _like_count(row), hit))
     hits.sort(key=lambda item: item[0], reverse=True)
     return hits
+
+
+def _like_count(row: dict) -> int:
+    raw = row.get("like")
+    if raw is None and isinstance(row.get("stat"), dict):
+        raw = row["stat"].get("like")
+    try:
+        return int(raw or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def _engagement(play: int, like: int) -> int:
     """播放量为主，点赞量放大后一起比。点赞通常远小于播放。"""
     return int(play or 0) + int(like or 0) * 40
+
+
+def _hot_enough(play: int, like: int) -> bool:
+    return int(play or 0) >= MIN_PLAY and int(like or 0) >= MIN_LIKE
 
 
 def _stat_pair(data: dict | None, play_hint: int = 0) -> tuple[int, int]:
@@ -506,7 +541,7 @@ async def _search_page(
             found = await search_bilibili_videos(
                 keyword, matched_tag=matched_tag, cookie=cookie, limit=20
             )
-            return [(0, hit) for hit in found]
+            return [(0, 0, hit) for hit in found]
         except Exception as exc:  # noqa: BLE001
             print(f"search fail {keyword}: {exc}", flush=True)
     return []
@@ -520,7 +555,7 @@ async def main() -> int:
     parser.add_argument(
         "--popular",
         action="store_true",
-        help="补全播放量和点赞量，并按播放排序再换入更高的片子",
+        help="只留播放≥1万且点赞≥1000的片子，并按播放和点赞重选",
     )
     parser.add_argument("--pages", type=int, default=0)
     args = parser.parse_args()
@@ -605,8 +640,16 @@ async def main() -> int:
         title = str(row.get("title") or "")
         author = str(row.get("author") or "")
         kind = _kind(category, title, author)
-        if category in got and kind:
-            ranked_rows.append((kind_rank.get(kind, 9), -int(row.get("play") or 0), row, kind))
+        if category not in got or not kind:
+            continue
+        if args.popular and not _hot_enough(int(row.get("play") or 0), int(row.get("like") or 0)):
+            continue
+        ranked_rows.append((
+            -_engagement(row.get("play"), row.get("like")),
+            kind_rank.get(kind, 9),
+            row,
+            kind,
+        ))
     ranked_rows.sort(key=lambda item: (item[0], item[1]))
     kept: list[dict] = []
     for _, _, row, kind in ranked_rows:
@@ -614,6 +657,13 @@ async def main() -> int:
         title = str(row.get("title") or "")
         author = str(row.get("author") or "")
         bvid = str(row.get("bvid") or "")
+        if args.popular:
+            # 作者上限和名额留到搜完，按播放和点赞一起重排。
+            if bvid:
+                seen.add(bvid)
+            row["pick"] = kind
+            kept.append(row)
+            continue
         if got[category] >= need[category] or not _room(category, kind, title, author):
             continue
         if bvid:
@@ -623,13 +673,15 @@ async def main() -> int:
         row["pick"] = kind
         kept.append(row)
     out = kept
+    if args.popular:
+        print(f"kept hot {len(out)}", flush=True)
 
     def _save() -> None:
         args.out.write_text(
             json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-    page_limit = args.pages or (3 if args.popular else 20)
+    page_limit = args.pages or (5 if args.popular else 20)
     pool_extra: list[dict] = []
     extra_n: dict[str, int] = {k: 0 for k in need}
 
@@ -653,7 +705,12 @@ async def main() -> int:
                     print(f"stats {i} play={views} like={likes}", flush=True)
             _save()
 
+        seen_queries: set[tuple[str, str]] = set()
         for category, level, query in QUERIES:
+            query_key = (category, query.strip().lower())
+            if query_key in seen_queries:
+                continue
+            seen_queries.add(query_key)
             if got[category] >= need[category] and not args.popular:
                 continue
             if not args.popular:
@@ -662,21 +719,36 @@ async def main() -> int:
                     continue
                 if category == "游戏" and MINECRAFT.search(query) and counts["mc"] >= MC_CAP:
                     continue
+            cold_pages = 0
             for page in range(1, page_limit + 1):
                 if got[category] >= need[category] and not args.popular:
                     break
                 hits = await _search_page(
                     client, query, page, matched_tag=category, cookie=cookie
                 )
-                await asyncio.sleep(0.45)
+                await asyncio.sleep(0.35)
                 if not hits:
                     print(f"empty {category} p{page} {query}", flush=True)
                     break
+                if args.popular:
+                    # 播放排序不稳定，连续两页都没有过万播放再停。
+                    page_has_play = any(int(play or 0) >= MIN_PLAY for play, _like, _hit in hits)
+                    if page_has_play:
+                        cold_pages = 0
+                    else:
+                        cold_pages += 1
+                        if cold_pages >= 2:
+                            print(f"cold {category} p{page} {query}", flush=True)
+                            break
                 fresh = 0
-                for play, hit in hits:
+                for play, like_hint, hit in hits:
                     if got[category] >= need[category] and not args.popular:
                         break
-                    if args.popular and got[category] >= need[category] and int(play or 0) < 2000:
+                    play_n = int(play or 0)
+                    like_n = int(like_hint or 0)
+                    if args.popular and play_n < MIN_PLAY:
+                        continue
+                    if args.popular and like_n > 0 and like_n < MIN_LIKE:
                         continue
                     bvid = str(hit.bvid or "").strip()
                     title = str(hit.title or "")
@@ -687,9 +759,9 @@ async def main() -> int:
                     if not early_kind:
                         continue
                     replacing = args.popular and got[category] >= need[category]
-                    if not replacing and not _room(category, early_kind, title, hit.author or ""):
+                    if not args.popular and not _room(category, early_kind, title, hit.author or ""):
                         continue
-                    if replacing and int(play or 0) > 0:
+                    if replacing and play_n > 0:
                         worst_play = min(
                             (
                                 int(row.get("play") or 0)
@@ -698,19 +770,32 @@ async def main() -> int:
                             ),
                             default=0,
                         )
-                        if int(play or 0) < 2000 or int(play or 0) <= worst_play:
+                        if play_n < MIN_PLAY or play_n <= worst_play:
                             continue
                     hinted = hit.duration_sec or 0
                     if hinted and (hinted < 45 or hinted > 40 * 60):
                         continue
-                    data = await _view(client, bvid)
-                    await asyncio.sleep(0.2)
                     pages: list = []
                     duration = int(hinted or 0)
                     real_title = title
                     author = hit.author or ""
                     cover = hit.cover_url
-                    views, likes = _stat_pair(data, int(play or 0))
+                    # 播放、点赞、时长在搜索结果里已经有。过线的片子不再逐条打开，避免查看接口拖死。
+                    use_search_stats = (
+                        args.popular
+                        and play_n >= MIN_PLAY
+                        and like_n >= MIN_LIKE
+                        and duration > 0
+                    )
+                    if use_search_stats:
+                        views, likes = play_n, like_n
+                        data = None
+                    else:
+                        data = await _view(client, bvid)
+                        await asyncio.sleep(0.2)
+                        views, likes = _stat_pair(data, play_n)
+                        if data is None and like_n > 0:
+                            likes = like_n
                     if data:
                         pages = data.get("pages") or []
                         duration = int(data.get("duration") or duration or 0)
@@ -719,6 +804,8 @@ async def main() -> int:
                         cover = data.get("pic") or cover
                     kind = _kind(category, real_title, author)
                     if not kind:
+                        continue
+                    if args.popular and not _hot_enough(views, likes):
                         continue
                     # 合集不占名额。热门卡通经常只有一整包，那种保留。
                     if kind != "show" and len(pages) > 3:
@@ -741,6 +828,25 @@ async def main() -> int:
                         "watch_url": f"https://www.bilibili.com/video/{bvid}",
                         "level_status": "unconfirmed",
                     }
+                    if args.popular:
+                        seen.add(bvid)
+                        pool_extra.append(row_out)
+                        same = [row for row in pool_extra if row.get("category") == category]
+                        if len(same) > 120:
+                            same.sort(
+                                key=lambda row: _engagement(row.get("play"), row.get("like")),
+                                reverse=True,
+                            )
+                            drop = {id(row) for row in same[120:]}
+                            pool_extra[:] = [row for row in pool_extra if id(row) not in drop]
+                        extra_n[category] = sum(
+                            1 for row in pool_extra if row.get("category") == category
+                        )
+                        print(
+                            f"hot {category} {extra_n[category]} play={views} like={likes} {real_title[:40]}",
+                            flush=True,
+                        )
+                        continue
                     if replacing:
                         worst = min(
                             (
@@ -782,8 +888,8 @@ async def main() -> int:
                 if fresh == 0 and not args.popular:
                     break
 
-    if args.popular and pool_extra:
-        print(f"reselect extras {len(pool_extra)}", flush=True)
+    if args.popular:
+        print(f"reselect extras {len(pool_extra)} kept {len(out)}", flush=True)
         pool = out + pool_extra
         counts["mc"] = 0
         counts["generic_game"] = 0
@@ -799,6 +905,8 @@ async def main() -> int:
             author = str(row.get("author") or "")
             kind = _kind(category, title, author)
             if category not in got or not kind:
+                continue
+            if not _hot_enough(int(row.get("play") or 0), int(row.get("like") or 0)):
                 continue
             ranked.append(
                 (
