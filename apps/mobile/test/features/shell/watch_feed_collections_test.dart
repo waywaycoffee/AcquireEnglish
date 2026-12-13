@@ -30,6 +30,7 @@ LibraryEpisodeItem _episode(
 LibraryCourseData _course(
   String id, {
   String? title,
+  String sourceLabel = '',
   int? studiedAt,
   List<LibraryEpisodeItem>? episodes,
 }) {
@@ -39,7 +40,7 @@ LibraryCourseData _course(
     id: id,
     title: title ?? id,
     description: '',
-    sourceLabel: '',
+    sourceLabel: sourceLabel,
     coverImage: '',
     level: '',
     category: '',
@@ -150,6 +151,43 @@ void main() {
     );
     expect(watchFinesFor(WatchLaneId.study).map((WatchFine fine) => fine.label),
         contains('考试'));
+  });
+
+  test('popular cartoons and big games land in their chips', () {
+    final List<LibraryCourseData> all = <LibraryCourseData>[
+      _course('peppa', title: '小猪佩奇 Peppa Pig English'),
+      _course('paw', title: '汪汪队立大功 英文版'),
+      _course('wow', title: 'Wow English Season 1'),
+      _course('zelda', title: '塞尔达传说 王国之泪 英语'),
+      _course('volka', title: 'Can You Keep Up', sourceLabel: 'Volka English'),
+    ];
+
+    expect(
+      watchCoursesFor(all: all, lane: WatchLaneId.cartoon, fineId: 'kids')
+          .map((LibraryCourseData course) => course.id),
+      <String>['peppa', 'paw', 'wow'],
+    );
+    expect(
+      watchCoursesFor(
+        all: all,
+        lane: WatchLaneId.recommend,
+        fineId: 'interest_games',
+      ).map((LibraryCourseData course) => course.id),
+      <String>['zelda'],
+    );
+    expect(
+      watchCoursesFor(all: all, lane: WatchLaneId.film, fineId: 'all')
+          .map((LibraryCourseData course) => course.id),
+      isNot(contains('volka')),
+    );
+    expect(
+      watchCoursesFor(
+        all: all,
+        lane: WatchLaneId.recommend,
+        fineId: 'interest_daily',
+      ).map((LibraryCourseData course) => course.id),
+      contains('volka'),
+    );
   });
 
   test('an upward center swipe goes to the next video', () {
