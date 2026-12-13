@@ -1,0 +1,84 @@
+import 'package:common_learn_english/features/word_guard/domain/battle_motion.dart';
+import 'package:common_learn_english/features/word_guard/domain/word_guard_models.dart';
+import 'package:common_learn_english/features/word_guard/domain/word_guard_stages.dart';
+import 'package:common_learn_english/features/word_guard/presentation/wg_rush_battle_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'forest_learning_test.dart' show scope;
+
+void main() {
+  test(
+    'entry, motion and exit coordinates stay aligned for all lane heights',
+    () {
+      for (final double height in <double>[260, 480, 900]) {
+        for (final bool boss in <bool>[false, true]) {
+          final double start = laneY(-.08, height, boss: boss);
+          expect(start, greaterThan(0));
+          expect(laneY(0, height, boss: boss), greaterThan(start));
+          expect(laneY(1, height, boss: boss), closeTo(1, 1e-9));
+        }
+      }
+    },
+  );
+  test('simulation preserves time on different refresh rates', () {
+    for (final int hz in <int>[60, 90, 120, 144]) {
+      final BattleClock clock = BattleClock();
+      double elapsed = 0;
+      for (int i = 0; i < hz * 10; i++) {
+        elapsed += clock.advance(1 / hz);
+        expect(clock.remainder, inInclusiveRange(0, BattleClock.step));
+      }
+      expect(elapsed, closeTo(10, 1e-8));
+      expect(clock.advance(10), lessThanOrEqualTo(2 * BattleClock.step));
+    }
+  });
+  test('impact settles after a short overshoot', () {
+    expect(battleRecoil(0), 0);
+    expect(battleRecoil(.05), greaterThan(.4));
+    expect(battleRecoil(.16), lessThan(0));
+    expect(battleRecoil(.22), 0);
+  });
+  testWidgets(
+    'battle paints cached mobs across high refresh ticks and teardown',
+    (WidgetTester tester) async {
+      final ProviderContainer container = scope();
+      addTearDown(container.dispose);
+      const MethodChannel tts = MethodChannel('flutter_tts');
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        tts,
+        (MethodCall call) async => 1,
+      );
+      tester.view.physicalSize = const Size(390, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            home: WgRushBattleScreen(
+              prepareAssets: (BuildContext context, Set<String> art) async {},
+              stage: kWordGuardStages.first,
+              forcedDeck: <WordGuardCard>[
+                for (int i = 0; i < 8; i++)
+                  WordGuardCard(lemma: 'english$i', gloss: '英语'),
+              ],
+            ),
+          ),
+        ),
+      );
+      for (int i = 0; i < 200; i++) {
+        await tester.pump(const Duration(milliseconds: 25));
+      }
+      expect(find.textContaining('english'), findsWidgets);
+      for (int i = 0; i < 40; i++) {
+        await tester.pump(const Duration(microseconds: 8333));
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 3));
+    },
+  );
+}

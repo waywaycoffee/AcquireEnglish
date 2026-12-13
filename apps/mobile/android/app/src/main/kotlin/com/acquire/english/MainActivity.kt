@@ -43,6 +43,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.ceil
 
 class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
+    private var battleSounds: BattleSounds? = null
     private lateinit var importPickerChannel: MethodChannel
     private lateinit var nativeTtsChannel: MethodChannel
     private lateinit var audioToolsChannel: MethodChannel
@@ -139,6 +140,8 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        battleSounds?.dispose()
+        battleSounds = BattleSounds(flutterEngine.dartExecutor.binaryMessenger)
         importPickerChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "com.shadowing.english/import_picker",
@@ -1437,6 +1440,8 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
     }
 
     override fun onDestroy() {
+        battleSounds?.dispose()
+        battleSounds = null
         pronunciationExtractionRequests.values.forEach { it.set(true) }
         pronunciationExtractionRequests.clear()
         nativeTts?.shutdown()

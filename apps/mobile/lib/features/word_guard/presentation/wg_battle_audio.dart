@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -47,7 +48,12 @@ class WgBattleAudio {
   final Map<WgSfx, int> _cursor = <WgSfx, int>{};
   final Map<WgSfx, DateTime> _lastAt = <WgSfx, DateTime>{};
 
+  static const MethodChannel _sounds = MethodChannel(
+    'com.acquire.english/battle_sounds',
+  );
+  bool _native = false;
   Player? _music;
+  int _musicSession = 0;
   bool _ready = false;
   bool _musicOn = false;
 
@@ -77,6 +83,22 @@ class WgBattleAudio {
         _pool[kind] = <Player>[];
         _cursor[kind] = 0;
       }
+      if (Platform.isAndroid) {
+        try {
+          _native =
+              await _sounds.invokeMethod<bool>('prepare', <String, Object>{
+                'files': <String, String>{
+                  for (final MapEntry<WgSfx, File> entry in _files.entries)
+                    entry.key.name: entry.value.path,
+                },
+              }) ??
+              false;
+        } on PlatformException {
+          _native = false;
+        } on MissingPluginException {
+          _native = false;
+        }
+      }
       _ready = true;
     } catch (_) {
       _ready = false;
@@ -88,7 +110,8 @@ class WgBattleAudio {
     if (!sfxEnabled || !_ready) return;
     final DateTime now = DateTime.now();
     final DateTime? last = _lastAt[kind];
-    if (last != null && now.difference(last) < const Duration(milliseconds: 38)) {
+    if (last != null &&
+        now.difference(last) < const Duration(milliseconds: 38)) {
       return;
     }
     _lastAt[kind] = now;
@@ -108,6 +131,20 @@ class WgBattleAudio {
   }
 
   Future<void> _playOnce(WgSfx kind) async {
+    if (_native) {
+      try {
+        if (await _sounds.invokeMethod<bool>('play', <String, Object>{
+              'key': kind.name,
+              'volume': sfxVolume,
+            }) ==
+            true)
+          return;
+      } on PlatformException {
+        _native = false;
+      } on MissingPluginException {
+        _native = false;
+      }
+    }
     final File? file = _files[kind];
     if (file == null) return;
     final List<Player> players = _pool[kind] ??= <Player>[];
@@ -130,22 +167,26 @@ class WgBattleAudio {
   Future<void> startMusic() async {
     if (!musicEnabled || _musicOn) return;
     _musicOn = true;
+    final int session = ++_musicSession;
     try {
       final Directory dir = await getTemporaryDirectory();
       final File f = File('${dir.path}/wg_bgm_loop.wav');
       if (!await f.exists() || await f.length() < 44) {
-        await f.writeAsBytes(_synthMusic(), flush: true);
+        await f.writeAsBytes(await Isolate.run(_synthMusic), flush: true);
       }
+      if (session != _musicSession) return;
       final Player player = _music ??= Player();
       await player.setVolume(musicVolume * 100);
       await player.setPlaylistMode(PlaylistMode.loop);
+      if (session != _musicSession) return;
       await player.open(Media(f.uri.toString()), play: true);
     } catch (_) {
-      _musicOn = false;
+      if (session == _musicSession) _musicOn = false;
     }
   }
 
   Future<void> stopMusic() async {
+    _musicSession++;
     _musicOn = false;
     try {
       await _music?.stop();
@@ -154,6 +195,13 @@ class WgBattleAudio {
 
   Future<void> dispose() async {
     await stopMusic();
+    _ready = false;
+    if (_native) {
+      _native = false;
+      try {
+        await _sounds.invokeMethod<void>('release');
+      } catch (_) {}
+    }
     for (final List<Player> players in _pool.values) {
       for (final Player p in players) {
         try {
@@ -319,7 +367,10 @@ class WgBattleAudio {
     }
 
     final BytesBuilder bytes = BytesBuilder(copy: false);
-    final Uint8List raw = buf.buffer.asUint8List(buf.offsetInBytes, buf.lengthInBytes);
+    final Uint8List raw = buf.buffer.asUint8List(
+      buf.offsetInBytes,
+      buf.lengthInBytes,
+    );
     bytes.add(raw);
     return _wrapWav(bytes.takeBytes(), sampleRate: _rate);
   }
