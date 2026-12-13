@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../daily_review/presentation/daily_review_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../domain/wg_rotating_games.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
@@ -13,6 +14,7 @@ import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
+import 'wg_rotating_game_screen.dart';
 import 'wg_shop_sheet.dart';
 import 'wg_stage_map_screen.dart';
 import 'word_guard_bag_sheet.dart';
@@ -171,6 +173,13 @@ class WgHallScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
+                _RotatingGameCard(
+                  game: wgRotatingGameForDay(),
+                  onOpen: () => open(
+                    WgRotatingGameScreen(game: wgRotatingGameForDay()),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 WgButton(
                   label: '开始闯关',
                   height: 56,
@@ -230,6 +239,106 @@ class WgHallScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: hall,
+    );
+  }
+}
+
+/// 今日轮动旁线（酷跑森林等），与塔防主线并列。
+class _RotatingGameCard extends StatelessWidget {
+  const _RotatingGameCard({required this.game, required this.onOpen});
+
+  final WgRotatingGame game;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: WgPalette.cream,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onOpen,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: WgPalette.border),
+          ),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: WgPalette.leaf.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.directions_run_rounded,
+                  color: WgPalette.leafDark,
+                  size: 26,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: WgPalette.leaf,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            game.tag,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            game.title,
+                            style: const TextStyle(
+                              color: WgPalette.ink,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      game.subtitle,
+                      style: const TextStyle(
+                        color: WgPalette.inkSoft,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: WgPalette.leafDark,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

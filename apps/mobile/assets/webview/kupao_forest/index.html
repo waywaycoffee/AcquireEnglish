@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>酷跑森林</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e1d18;overflow:hidden;
+    font-family:"PingFang SC","Noto Sans SC",sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none;}
+  canvas{display:block;width:100vw;height:100vh;}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+/* ============ 基础 ============ */
+const CW = 430, CH = 932;
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let S = 1, OX = 0, OY = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  const w = window.innerWidth, h = window.innerHeight;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  const s = Math.min(w / CW, h / CH);
+  S = s; OX = (w - CW * s) / 2 / s; OY = (h - CH * s) / 2 / s;
+}
+window.addEventListener('resize', resize);
+function rr(x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+  ctx.closePath();
+}
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+const SRC = {
+  frog:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YeE1b5QuFosDfpxQBoZcmJFBnKc',
+  cat:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fl9rbmimjoqtoAxhCaWcKGeRn0X',
+  pup:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W6CCbb8waoLI2yxiimqcz1wmn1N',
+  candy: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PbzEbPZ6QoYUC0xuTE1cJAVMnad',
+  gate:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GZnmbgRNaoEQEox1LYzc5BMInme',
+  line:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QbE0bs3TUonuVQxM4StcRgLunLh',
+  tree:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QItrbfFn5oNXRWxO2E6cBVIJndf',
+  mush:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DIXzbskiEoIGBRxvgFHc1a2wnHf',
+  bg:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NhJbbd7y1ocqcHx5znrcKU7nndg',
+  bg2:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KHzybarewoe49HxE5pgcObrtnl8',
+  bg3:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IQoHbhZQGomD2CxjlPAcLs1Fnix',
+  // 怪物 / 障碍版（同样三套场景，路两侧夹着对手）
+  bgM:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FB08b5O4eo9rKxx5TMCcOHQNnve',
+  bg2M:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ROqgbjOqio4oo1xsNrlcn0Lxnrg',
+  bg3M:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Eno8bwJAGoasrgxYSGScaX0Onyd'
+};
+const IMG = {};
+['frog','candy','bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush','cat','pup','gate'].forEach(function(k){ IMG[k] = new Image(); });
+// 就绪判断：不用 complete/onload 单标志（headless 与缓存命中时都不可靠），
+// 一律看 naturalWidth，配合 ready 双保险
+function imgReady(im){ return !!(im && (im.ready === true || im.naturalWidth > 0)); }
+function loadImg(k){
+  const im = new Image();
+  im.decoding = 'async';
+  im.onload = function(){ im.ready = true; };
+  im.onerror = function(){ im.ready = false; };
+  im.src = SRC[k]; IMG[k] = im;
+}
+// 角色与 HUD 先加载；场景图串行，避免同时抢连接导致某张一直不完成
+loadImg('frog'); loadImg('candy');
+// 全部并行加载（每张 ~500px 宽，总量小）；就绪统一走 imgReady(naturalWidth)
+['bg','bg2','bg3','bgM','bg2M','bg3M','line','tree','mush'].forEach(function(k){ loadImg(k); });
+
+let AC = null;
+function tone(f, d, t, v){
+  try{
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const now = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = t || 'sine'; o.frequency.setValueAtTime(f, now);
+    g.gain.setValueAtTime(v || .05, now);
+    g.gain.exponentialRampToValueAtTime(.0001, now + d);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now + d + .02);
+  }catch(e){}
+}
+
+/* ============ 词库 ============ */
+const BANK = [
+  ['forest','森林'],['river','河流'],['stone','石头'],['leaf','叶子'],['light','光'],
+  ['mushroom','蘑菇'],['frog','青蛙'],['shadow','影子'],['brave','勇敢的'],['quiet','安静的'],
+  ['gather','收集'],['protect','保护'],['bridge','桥'],['harvest','收获'],['ancient','古老的'],
+  ['guard','守卫'],['spirit','灵魂'],['thunder','雷'],['crystal','水晶'],['whisper','低语'],
+  ['courage','勇气'],['rescue','营救'],['swift','迅速的'],['fragile','脆弱的'],['moss','苔藓'],
+  ['glimmer','微光'],['restore','恢复'],['shield','盾牌'],['valley','山谷'],['echo','回声'],
+  ['fierce','凶猛的'],['steady','稳定的'],['blossom','开花'],['wander','漫游'],['vanish','消失'],
+  ['guardian','守护者']
+];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ============ 透视映射（伪 3D，可控且稳定） ============ */
+const LANES = [70, 166, 264, 360];        // 近处四车道中心
+const GATE_W = 86, GATE_H = 158;
+const HORIZON = 300;
+
+function gpos(lane, z){
+  if (z < 0){                                   // 已穿过：向上放大掠出画面
+    const k = -z;
+    return { x: LANES[lane], y: 742 - 1090 * k, s: 1 + 3.2 * k, a: clamp(1 - 6.0 * k, 0, 1) };
+  }
+  const t = clamp(z, 0, 1);
+  const s = 1 - .66 * Math.pow(t, .95);            // 1 → 0.34
+  const y = 742 - 436 * Math.pow(t, .86);          // 742 → 306
+  const x = LANES[lane] + (CW / 2 - LANES[lane]) * Math.pow(t, 1.32);
+  return { x, y, s, a: 1 };
+}
+function groundY(z){
+  const t = clamp(z, 0, 1);
+  return 742 - 436 * Math.pow(t, .86);
+}
+
+/* ============ 状态 ============ */
+const MAX_HEARTS = 3, POOL = 3, GAP = .50, JUDGE_Z = .10;
+
+const DIRS = ['mix', 'cn2en', 'en2cn'];
+let DIR = 'mix';                       // 混合 / 中译英 / 英译中
+
+/* 难度 = 跑酷速度；越快得分越高（倍率同时作用于糖果、金币、分数） */
+const DIFFS = [
+  { k: 'easy', nm: '悠闲', spd: .50, cap: 1.06, mult: 1.0 },
+  { k: 'norm', nm: '标准', spd: .62, cap: 1.40, mult: 1.4 },
+  { k: 'hard', nm: '疾风', spd: .84, cap: 1.92, mult: 1.9 }
+];
+const QS_ALL = new URLSearchParams(location.search || '');
+let DIFF = DIFFS.filter(d => d.k === QS_ALL.get('diff'))[0] || DIFFS[1];
+const BEST = {};
+DIFFS.forEach(function(d){ let v = 0; try{ v = +localStorage.getItem('wg_best_' + d.k) || 0; }catch(_){} BEST[d.k] = v; });
+function bestOf(){ return BEST[DIFF.k] || 0; }
+function saveBest(n){
+  if (n > (BEST[DIFF.k] || 0)){
+    BEST[DIFF.k] = n;
+    try{ localStorage.setItem('wg_best_' + DIFF.k, String(n)); }catch(_){}
+  }
+}
+
+function makeSet(avoidLane){
+  const pick = shuffle(BANK.slice()).slice(0, 4);
+  const ans = pick[0];
+  let dir = DIR === 'mix' ? (Math.random() < .5 ? 'cn2en' : 'en2cn') : DIR;
+  const toCn = dir === 'en2cn';        // 题面英文，门上是中文
+  const opts = shuffle(pick.map(w => toCn ? w[1] : w[0]));
+  const right = toCn ? ans[1] : ans[0];
+  let correct = opts.indexOf(right);
+  if (avoidLane != null && correct === avoidLane) correct = (correct + 1) % 4;
+  return { dir, toCn, cn: ans[1], ans: ans[0], big: toCn ? ans[0] : ans[1],
+    opts, correct, hit: null, dead: false };
+}
+
+function newGame(){
+  const gates = [];
+  for (let i = 0; i < POOL; i++){
+    gates.push({ z: .55 + i * GAP, set: makeSet(null), block: null });
+  }
+  return {
+    state: 'ready', layer: 0, hearts: MAX_HEARTS, candy: 12, score: 0,
+    heroLane: 1.5, heroX: (LANES[1] + LANES[2]) / 2,
+    gates, speed: DIFF.spd, combo: 0, best: bestOf(), phase: 0,
+    fx: [], pop: [], msg: null, msgT: 0, flash: 0, flashCol: '#9ef2c2', shake: 0,
+    review: null, reviewT: 0, stall: 0, t: 0, coins: 0, anim: { k: 'idle', t: 0 }, claw: 0, px: 0, missStreak: 0, chase: null, boost: 0
+  };
+}
+let G = null;
+
+/* ============ 输入 ============ */
+function toCanvas(e){
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * CW, y: (e.clientY - r.top) / r.height * CH };
+}
+let drag = false, dragX = 0;
+cv.addEventListener('pointerdown', e => {
+  if (!AC){ try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(_){} }
+  const p = toCanvas(e);
+  if (G.state === 'ready'){
+    const ci = clamp(Math.floor((p.x - 40) / ((CW - 80) / 3)), 0, 2);
+    if (p.y > 464 && p.y < 506){                 // 出题方向
+      DIR = DIRS[ci]; tone(660, .07, 'sine', .05);
+      return;
+    }
+    if (p.y > 534 && p.y < 578){                 // 难度
+      DIFF = DIFFS[ci]; G.best = bestOf();
+      tone(560, .09, 'sine', .05);
+      return;
+    }
+    if (p.y > 596) startRun();
+    return;
+  }
+  if (G.state === 'over'){ if (p.y > 660) newRun(); return; }
+  if (G.state !== 'run') return;
+  drag = true; dragX = p.x;
+  steer(p.x);
+});
+cv.addEventListener('pointermove', e => { if (drag && G.state === 'run') steer(toCanvas(e).x); });
+cv.addEventListener('pointerup', () => { drag = false; upPrev = null; });
+
+// 上滑加速（追猎时）
+let upPrev = null, upAcc = 0;
+cv.addEventListener('pointerdown', e => { upAcc = 0; upPrev = toCanvas(e).y; });
+cv.addEventListener('pointermove', e => {
+  if (!G.chase || upPrev == null) return;
+  const yy = toCanvas(e).y;
+  upAcc += upPrev - yy; upPrev = yy;
+  if (upAcc > 18){ upAcc = 0; boostChase(); }
+});
+window.addEventListener('keydown', e => {
+  if (G.state !== 'run') return;
+  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W'){ boostChase(); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'a') G.heroLane = clamp(G.heroLane - 1, 0, 3);
+  if (e.key === 'ArrowRight' || e.key === 'd') G.heroLane = clamp(G.heroLane + 1, 0, 3);
+});
+function steer(x){
+  // 点哪条车道往哪条车道去（取最近车道），横移靠平滑逼近，不能瞬移
+  let best = 0, bd = 1e9;
+  for (let i = 0; i < 4; i++){ const d = Math.abs(LANES[i] - x); if (d < bd){ bd = d; best = i; } }
+  G.heroLane = best;
+}
+
+function startRun(){
+  G.state = 'run'; G.anim = { k: 'dash', t: 0 }; tone(520, .1, 'triangle', .05); G.msgT = 99;
+}
+function newRun(){ const b = Math.max(G.best, bestOf()); G = newGame(); G.best = b; }
+
+/* ============ 判定 ============ */
+function resolve(idx){
+  const g = G.gates[idx]; if (!g || g.dead) return;
+  const lane = Math.round(clamp(G.heroLane, 0, 3));
+  const ok = lane === g.set.correct;
+  g.set.hit = lane; g.dead = true;
+
+  if (ok){
+    G.combo++; G.anim = { k: 'cheer', t: 0 }; G.missStreak = 0;
+    const mul = Math.min(5, 1 + Math.floor(G.combo / 4));
+    const gain = Math.round(10 * mul * DIFF.mult);
+    G.candy = Math.min(9999, G.candy + gain);
+    G.coins += gain;
+    G.score += Math.round(100 * mul * DIFF.mult);
+    G.layer++;
+    G.speed = Math.min(DIFF.cap, DIFF.spd + G.layer * .028);
+    G.best = Math.max(G.best, G.layer);
+    saveBest(G.layer);
+    G.flash = .55; G.flashCol = '#9ef2c2';
+    G.msg = '穿门 +' + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
+    G.pop.push({ x: LANES[g.set.correct], y: 640, t: 0, txt: '+' + gain });
+    for (let i = 0; i < 12; i++){
+      G.fx.push({ x: LANES[g.set.correct] + (Math.random() - .5) * 70, y: 700 - Math.random() * 150,
+        vx: (Math.random() - .5) * 90, vy: -Math.random() * 130 - 30, t: 0, life: .7, c: '#9ef2c2', r: 2 + Math.random() * 3 });
+    }
+    [660, 880, 1180].forEach((f, i) => setTimeout(() => tone(f, .09, 'triangle', .045), i * 65));
+  } else {
+    G.combo = 0; G.hearts--;
+    G.candy = Math.max(0, Math.round(G.candy * .85));
+    G.flash = .8; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .16;
+    G.anim = { k: 'hurt', t: 0 }; G.claw = 1;
+    G.missStreak = (G.missStreak || 0) + 1;
+    if (G.missStreak >= 2 && !G.chase && G.hearts > 0){ G.missStreak = 0; startChase(); }
+    G.review = { cn: g.set.cn, ans: g.set.ans, lane: g.set.correct }; G.reviewT = 0;
+    tone(150, .3, 'sawtooth', .055);
+    for (let i = 0; i < 16; i++){
+      G.fx.push({ x: LANES[lane] + (Math.random() - .5) * 80, y: 690 - Math.random() * 120,
+        vx: (Math.random() - .5) * 160, vy: -Math.random() * 90, t: 0, life: .6, c: '#ff8f8f', r: 2 + Math.random() * 3 });
+    }
+    if (G.hearts <= 0) setTimeout(() => { if (G.hearts <= 0){ G.state = 'over'; tone(200, .6, 'sine', .06); } }, 620);
+  }
+
+  const trim = G.gates.filter(x => !x.dead).slice(-1)[0];
+  G.gates.push({ z: (trim ? trim.z : .9) + GAP, set: makeSet(lane), block: rollBlock(lane) });
+}
+
+/* ============ 挡道怪 & 追猎 ============ */
+// 挡道：只在第 3 关后出现，占一条绝不是答案的车道（不泄题，只减选项）
+function rollBlock(correctLane){
+  if (G.layer < 3) return null;
+  if (Math.random() > .42) return null;
+  const pool = [0, 1, 2, 3].filter(l => l !== correctLane);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function startChase(){
+  G.chase = { p: .02 };
+  G.boost = 0;
+  G.msg = '怪物追上来了 · 上滑加速'; G.msgT = 0;
+  tone(170, .5, 'sawtooth', .06);
+}
+
+function boostChase(){
+  if (!G.chase) return;
+  G.boost = Math.min(1, G.boost + .52);
+  G.chase.p = Math.max(0, G.chase.p - .13);
+  for (let i = 0; i < 8; i++){
+    G.fx.push({ x: G.heroX + (Math.random() - .5) * 70, y: 820 - Math.random() * 40,
+      vx: (Math.random() - .5) * 60, vy: 60 + Math.random() * 90, t: 0, life: .38,
+      r: 3 + Math.random() * 2, c: 'rgba(210,255,235,0.55)' });
+  }
+  tone(680 + Math.random() * 80, .07, 'triangle', .04);
+}
+
+/* ============ 更新 ============ */
+function update(dt){
+  if (!G) return;
+  G.t += dt; G.msgT += dt; G.reviewT += dt; G.phase = (G.phase + (G.state === 'run' ? G.speed * dt : 0)) % 1;
+  G.flash = Math.max(0, G.flash - dt * 1.6);
+  G.shake = Math.max(0, G.shake - dt * 2.2);
+  G.claw = Math.max(0, G.claw - dt * 1.1);
+  G.boost = Math.max(0, G.boost - dt * .42);
+  if (G.chase){
+    const c = G.chase;
+    let dp = (.055 + .013 * DIFF.mult) * (1 - .55 * G.boost);
+    if (G.boost > .1) dp -= .080 * G.boost;
+    c.p = clamp(c.p + dp * dt, 0, 1.2);
+    if (c.p <= 0){
+      G.chase = null; G.candy = Math.min(9999, G.candy + 20);
+      G.msg = '甩开怪物 · 糖果 +20'; G.msgT = 0; tone(760, .18, 'sine', .05);
+    } else if (c.p >= 1){
+      G.chase = null; G.boost = 0; G.hearts = Math.max(0, G.hearts - 1);
+      G.flash = .9; G.flashCol = '#ff8f8f'; G.shake = 1; G.speed = .18;
+      G.anim = { k: 'hurt', t: 0 }; G.claw = 1;
+      tone(140, .45, 'sawtooth', .07);
+      if (G.hearts <= 0) setTimeout(() => { if (G.hearts <= 0){ G.state = 'over'; tone(200, .6, 'sine', .06); } }, 640);
+    }
+  }
+  if (G.anim){ G.anim.t += dt; const lim = G.anim.k === 'cheer' ? .60 : G.anim.k === 'hurt' ? .75 : G.anim.k === 'dash' ? .85 : 9;
+    if (G.anim.k !== 'idle' && G.anim.k !== 'run' && G.anim.t > lim) G.anim = { k: G.state === 'run' ? 'run' : 'idle', t: 0 }; }
+
+  // 横移平滑
+  G.heroX += (LANES[clamp(Math.round(G.heroLane),0,3)] - G.heroX) * Math.min(1, dt * 9);
+  // 用连续 lane 值做插值更顺
+  const li = clamp(G.heroLane, 0, 3), i0 = Math.floor(li), i1 = Math.min(3, i0 + 1), fr = li - i0;
+  const tx = LANES[i0] * (1 - fr) + LANES[i1] * fr;
+  G.heroX += (tx - G.heroX) * Math.min(1, dt * 10);
+
+  if (G.state !== 'run') return;
+
+  // 门推进：已穿过的门加速掠出
+  for (const g of G.gates) g.z -= (g.dead ? Math.max(1.7, G.speed * 1.7) : G.speed * (1 + .65 * G.boost)) * dt;
+  G.gates = G.gates.filter(g => !(g.dead && g.z < -.30));
+  let live = null;
+  for (const g of G.gates) if (!g.dead && (!live || g.z < live.z)) live = g;
+  if (live && live.z <= JUDGE_Z) resolve(G.gates.indexOf(live));
+
+  for (const f of G.fx){ f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 260 * dt; }
+  G.fx = G.fx.filter(f => f.t < f.life);
+  for (const p of G.pop) p.t += dt;
+  G.pop = G.pop.filter(p => p.t < 1);
+
+  // 速度从撞门减速中恢复
+  const target = Math.min(1.42, .60 + G.layer * .025);
+  if (G.speed < target) G.speed = Math.min(target, G.speed + dt * .5);
+}
+
+/* ============ 绘制 ============ */
+// 调试 / 演示：?scene=0..2 锁场景，?monster=0|1 锁普通或怪物版
+const QS = new URLSearchParams(location.search || '');
+const FORCE_SCENE = QS.has('scene') ? clamp(+QS.get('scene') | 0, 0, 2) : null;
+const FORCE_MON = QS.has('monster') ? (+QS.get('monster') ? 1 : 0) : null;
+
+function sceneIdx(){ return FORCE_SCENE != null ? FORCE_SCENE : Math.floor((G.layer || 0) / 3) % 3; }   // 每 3 关换一套场景
+function isDay(){ return sceneIdx() === 1; }
+// 怪物版：6 关一个循环，后半段换成"路两侧有对手"的那套场景
+function monsterMode(){ return FORCE_MON != null ? FORCE_MON === 1 : Math.floor((G.layer || 0) / 6) % 2 === 1; }
+function bgFor(){
+  const i = sceneIdx();
+  if (monsterMode()){
+    const m = [IMG.bgM, IMG.bg2M, IMG.bg3M][i];
+    if (imgReady(m)) return m;
+  }
+  return [IMG.bg, IMG.bg2, IMG.bg3][i];
+}
+let lastBg = null;
+function bgPick(){                 // 新场景未就绪时沿用上一张，避免闪回矢量图
+  const im = bgFor();
+  if (imgReady(im)){ lastBg = im; return im; }
+  return imgReady(lastBg) ? lastBg : null;
+}
+function bgReady(){ return !!bgPick(); }
+
+function sky(){
+  // 若有整图背景（魔触场景），按 cover 铺满整屏
+  if (bgReady()){
+    const im = bgPick();
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const sc = Math.max(CW / iw, (CH + 60) / ih);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(im, (CW - dw) / 2, -30 + (CH + 60 - dh) / 2, dw, dh);
+    // 顶部压暗，保证题干卡可读
+    const vg = ctx.createLinearGradient(0, 0, 0, 210);
+    vg.addColorStop(0, isDay() ? 'rgba(18,44,60,0.42)' : (sceneIdx() === 2 ? 'rgba(8,18,46,0.72)' : 'rgba(6,20,18,0.72)'));
+    vg.addColorStop(1, 'rgba(6,20,18,0)');
+    ctx.fillStyle = vg; ctx.fillRect(0, -30, CW, 240);
+    return;
+  }
+  const g = ctx.createLinearGradient(0, 0, 0, HORIZON + 40);
+  g.addColorStop(0, '#16303c'); g.addColorStop(.72, '#2b5049'); g.addColorStop(1, '#3a5f52');
+  ctx.fillStyle = g; ctx.fillRect(-40, -40, CW + 80, HORIZON + 80);
+
+  // 地平线暖光
+  const rg = ctx.createRadialGradient(CW / 2, HORIZON, 10, CW / 2, HORIZON, 250);
+  rg.addColorStop(0, 'rgba(255,201,138,0.42)'); rg.addColorStop(1, 'rgba(255,201,138,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, HORIZON - 230, CW, 400);
+
+  // 远景森林剪影
+  if (imgReady(IMG.line)){
+    const lw = CW + 40, lh = lw * 814 / 2896;
+    ctx.save(); ctx.globalAlpha = .85;
+    ctx.drawImage(IMG.line, -20, HORIZON + 6 - lh * .86, lw, lh);
+    ctx.restore();
+  } else {
+    ctx.save(); ctx.fillStyle = 'rgba(9,28,24,0.75)';
+    const base = HORIZON + 2;
+    for (let i = 0; i <= 22; i++){
+      const x = i * 22 - 10, h = 26 + ((i * 37) % 30);
+      ctx.beginPath();
+      ctx.moveTo(x - 16, base); ctx.lineTo(x, base - h); ctx.lineTo(x + 16, base);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 地面
+  const gg = ctx.createLinearGradient(0, HORIZON, 0, CH);
+  gg.addColorStop(0, '#204a38'); gg.addColorStop(.35, '#17352a'); gg.addColorStop(1, '#0f251c');
+  ctx.fillStyle = gg; ctx.fillRect(-40, HORIZON, CW + 80, CH - HORIZON + 40);
+}
+
+function road(){
+  const hasBg = bgReady();
+  // 梯形路面
+  const nearL = 4, nearR = CW - 4, farL = CW / 2 - 40, farR = CW / 2 + 40;
+  if (!hasBg){
+  ctx.save();
+  const rg = ctx.createLinearGradient(0, HORIZON, 0, CH);
+  rg.addColorStop(0, 'rgba(65,84,77,0.55)'); rg.addColorStop(1, 'rgba(58,76,70,0.95)');
+  ctx.beginPath();
+  ctx.moveTo(nearL, CH + 20); ctx.lineTo(nearR, CH + 20);
+  ctx.lineTo(farR, HORIZON + 4); ctx.lineTo(farL, HORIZON + 4);
+  ctx.closePath(); ctx.fillStyle = rg; ctx.fill();
+  ctx.restore();
+
+  // 车道分隔线（3 条，随深度汇聚）
+  ctx.save();
+  for (let i = 1; i <= 3; i++){
+    const xn = (LANES[i - 1] + LANES[i]) / 2, xf = CW / 2 + (xn - CW / 2) * .10;
+    ctx.strokeStyle = 'rgba(255,255,255,0.055)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(xn, CH + 20); ctx.lineTo(xf, HORIZON + 4); ctx.stroke();
+  }
+  ctx.restore();
+  }
+
+  // 流动横纹（速度感）
+  const N = 7;
+  ctx.save();
+  for (let k = 0; k < N; k++){
+    let z = (G.phase + k / N) % 1;
+    if (z > .985) continue;
+    const y = groundY(z), s = 1 - .855 * Math.pow(z, 1.15);
+    const w = (CW * .5 + 150) * s * .5 + 24;
+    ctx.globalAlpha = .03 + .07 * (1 - z);
+    ctx.fillStyle = '#d8fff0';
+    ctx.fillRect(CW / 2 - w, y, w * 2, 1.6 + 5 * s);
+  }
+  ctx.restore();
+
+  // 放射速度线（越跑越明显）
+  if (G.state === 'run'){
+    ctx.save();
+    const sp = clamp((G.speed - .5) / .9, 0, 1);
+    ctx.globalAlpha = .03 + .06 * sp; ctx.strokeStyle = '#d9fff0'; ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++){
+      const a = (i / 14) * Math.PI * 2 + G.phase * .4;
+      const r0 = 150 + 60 * Math.sin(G.t * 2 + i);
+      const x0 = CW / 2 + Math.cos(a) * r0 * 1.5, y0 = 520 + Math.sin(a) * r0;
+      const x1 = CW / 2 + Math.cos(a) * (r0 + 90) * 1.5, y1 = 520 + Math.sin(a) * (r0 + 90);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 路肩光带
+  if (hasBg) return;
+  ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = '#7ef0c0';
+  ctx.beginPath(); ctx.moveTo(2, CH); ctx.lineTo(26, CH); ctx.lineTo(CW / 2 - 44, HORIZON); ctx.lineTo(CW / 2 - 50, HORIZON); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(CW - 2, CH); ctx.lineTo(CW - 26, CH); ctx.lineTo(CW / 2 + 44, HORIZON); ctx.lineTo(CW / 2 + 50, HORIZON); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function PADX(i){ return LANES[0] - 47 + i * 102 - 51; }
+
+function scenery(){
+  if (bgReady()) return;
+  // 两侧糖果/树，按 z 滚动
+  const N = 7;
+  for (let side = -1; side <= 1; side += 2){
+    for (let k = 0; k < N; k++){
+      let z = (G.phase * 1.0 + (k + (side > 0 ? .5 : 0)) / N) % 1;
+      if (z > .96 || z < .02) continue;
+      const t = z, s = 1 - .855 * Math.pow(t, 1.15);
+      const y = groundY(z);
+      const off = (215 - 130 * s) * -side + (side > 0 ? 0 : 0);
+      const x = CW / 2 + (side > 0 ? 1 : -1) * (215 * (1 - t * .92) + 40);
+      const useMush = (k + (side > 0 ? 1 : 0)) % 3 === 2;
+      const img = useMush ? IMG.mush : IMG.tree;
+      const h = (useMush ? 62 : 92) * s + (useMush ? 8 : 20) * s * (k % 3);
+      const w = h * (useMush ? .86 : .92);
+      ctx.save();
+      ctx.globalAlpha = .55 + .45 * (1 - t);
+      if (imgReady(img)){
+        ctx.filter = 'brightness(.60) saturate(.82)';
+        ctx.drawImage(img, x - w / 2, y - h, w, h);
+        ctx.filter = 'none';
+      } else {
+        ctx.fillStyle = k % 3 === 0 ? '#2f6b53' : '#356f4d';
+        ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w / 2, y);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+}
+
+function gatePath(cx, yb, w, h){
+  const x0 = cx - w / 2, x1 = cx + w / 2, r = w / 2;
+  const yt = yb - h, cy = yt + r;
+  ctx.beginPath();
+  ctx.moveTo(x0, yb);
+  ctx.lineTo(x0, cy);
+  ctx.arc(cx, cy, r, Math.PI, 0, false);
+  ctx.lineTo(x1, yb);
+  ctx.closePath();
+}
+
+function drawGateShape(cx, yb, w, h, style){
+  const s = style.s;
+  // 落地影
+  ctx.save(); ctx.globalAlpha = .28; ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(cx, yb + 3, w * .60, Math.max(2, 7 * s), 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // 门体（矢量：20→200px 连续缩放不失真）
+  gatePath(cx, yb, w, h);
+  const g = ctx.createLinearGradient(0, yb - h, 0, yb);
+  g.addColorStop(0, style.fillTop); g.addColorStop(.45, style.fillMid); g.addColorStop(1, style.fillBot);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = Math.max(1.2, 3.2 * s);
+  ctx.strokeStyle = style.frame || 'rgba(150,225,195,0.72)';
+  if (!style.tint){ ctx.shadowColor = 'rgba(140,255,205,0.42)'; ctx.shadowBlur = 15 * s; }
+  ctx.stroke();
+  ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+  // 拱顶糖果辉光，让门从背景里跳出来
+  if (!style.tint){
+    const yt = yb - h, r = w / 2;
+    const rg = ctx.createRadialGradient(cx, yt + r * .95, 2, cx, yt + r * .95, w * .95);
+    rg.addColorStop(0, 'rgba(190,255,228,0.34)'); rg.addColorStop(1, 'rgba(190,255,228,0)');
+    ctx.fillStyle = rg; gatePath(cx, yb, w, h); ctx.fill();
+  }
+  if (style.tint){ gatePath(cx, yb, w, h); ctx.fillStyle = style.tint; ctx.fill(); }
+
+  // 实体拱门：厚门框（深色骨 + 亮糖霜边）
+  if (w > 38){
+    const th = Math.max(1.8, w * .075);
+    ctx.save();
+    gatePath(cx, yb, w, h);
+    ctx.lineWidth = th * 1.9; ctx.strokeStyle = 'rgba(6,40,31,0.55)'; ctx.stroke();
+    gatePath(cx, yb, w, h);
+    ctx.lineWidth = th; ctx.strokeStyle = 'rgba(216,255,238,0.50)'; ctx.stroke();
+    ctx.restore();
+  }
+
+  // 门洞（内拱向内收）—— 半透发光玻璃，能透出背景道路
+  if (w > 34){
+    const iw = w * .80, ih = h * .90;
+    gatePath(cx, yb - h * .05, iw, ih);
+    const ig = ctx.createLinearGradient(0, yb - h, 0, yb);
+    ig.addColorStop(0, 'rgba(196,255,238,0.26)');
+    ig.addColorStop(.55, 'rgba(120,225,199,0.14)');
+    ig.addColorStop(1, 'rgba(24,74,63,0.20)');
+    ctx.fillStyle = ig; ctx.fill();
+    ctx.lineWidth = Math.max(1, 1.6 * s);
+    ctx.strokeStyle = 'rgba(190,255,232,0.42)'; ctx.stroke();
+    // 拱顶内光
+    ctx.save(); ctx.globalAlpha = .6;
+    const lg = ctx.createLinearGradient(0, yb - h, 0, yb - h * .45);
+    lg.addColorStop(0, 'rgba(160,255,220,0.34)'); lg.addColorStop(1, 'rgba(160,255,220,0)');
+    ctx.fillStyle = lg; gatePath(cx, yb - h * .05, iw, ih); ctx.fill(); ctx.restore();
+  }
+}
+
+/* 糖果灯笼 + 糖果球顶：实体拱门的装饰件 */
+function gateOrnament(cx, yb, w, h, style){
+  if (w < 52) return;
+  const yt = yb - h, s = style.s, dead = !!style.tint;
+  // 拱顶糖果球
+  const rC = Math.max(2.4, w * .085), cyC = yt - rC * .5;
+  const halo = ctx.createRadialGradient(cx, cyC, 1, cx, cyC, rC * 3.4);
+  halo.addColorStop(0, dead ? 'rgba(255,200,200,0.30)' : 'rgba(255,214,235,0.42)');
+  halo.addColorStop(1, 'rgba(255,214,235,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cyC, rC * 3.4, 0, 7); ctx.fill();
+  const bg = ctx.createRadialGradient(cx - rC * .35, cyC - rC * .4, rC * .1, cx, cyC, rC);
+  if (dead){ bg.addColorStop(0, '#ffd7d7'); bg.addColorStop(1, '#c06a6a'); }
+  else { bg.addColorStop(0, '#fff3fa'); bg.addColorStop(.55, '#ff9ec8'); bg.addColorStop(1, '#e0559a'); }
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cyC, rC, 0, 7); ctx.fill();
+  ctx.globalAlpha *= .85;
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.beginPath(); ctx.arc(cx - rC * .3, cyC - rC * .32, rC * .28, 0, 7); ctx.fill();
+  ctx.globalAlpha /= .85;
+
+  // 左右糖果灯笼：挂在拱肩内缘（横向不越门，避免与相邻门相撞）
+  const ly = yb - h * .80;
+  for (let k = 0; k < 2; k++){
+    const sgn = k === 0 ? -1 : 1, lx = cx + sgn * w * .235;
+    const lw = Math.max(4, w * .19), lh = lw * 1.15;
+    // 挂绳
+    ctx.strokeStyle = 'rgba(20,60,46,0.55)'; ctx.lineWidth = Math.max(.8, 1.1 * s);
+    ctx.beginPath(); ctx.moveTo(lx, ly - lh * 1.5); ctx.lineTo(lx, ly - lh * .55); ctx.stroke();
+    // 暖光
+    const lg2 = ctx.createRadialGradient(lx, ly, lw * .2, lx, ly, lw * 3.2);
+    lg2.addColorStop(0, dead ? 'rgba(255,190,190,0.42)' : 'rgba(255,226,150,0.55)');
+    lg2.addColorStop(1, 'rgba(255,226,150,0)');
+    ctx.fillStyle = lg2; ctx.beginPath(); ctx.arc(lx, ly, lw * 3.2, 0, 7); ctx.fill();
+    // 灯身
+    const bgr = ctx.createLinearGradient(lx - lw, ly, lx + lw, ly);
+    if (dead){ bgr.addColorStop(0, '#8a4343'); bgr.addColorStop(.5, '#d98b8b'); bgr.addColorStop(1, '#8a4343'); }
+    else { bgr.addColorStop(0, '#e8743c'); bgr.addColorStop(.45, '#ffd07a'); bgr.addColorStop(1, '#e8743c'); }
+    ctx.fillStyle = bgr;
+    ctx.beginPath(); ctx.ellipse(lx, ly, lw * .62, lh * .52, 0, 0, 7); ctx.fill();
+    // 顶盖 / 底座
+    ctx.fillStyle = dead ? 'rgba(90,50,50,0.9)' : 'rgba(58,120,86,0.92)';
+    rr(lx - lw * .34, ly - lh * .62, lw * .68, Math.max(1.1, lh * .16), 1); ctx.fill();
+    rr(lx - lw * .30, ly + lh * .44, lw * .60, Math.max(1, lh * .14), 1); ctx.fill();
+    // 流苏
+    ctx.strokeStyle = dead ? 'rgba(200,140,140,0.7)' : 'rgba(255,214,140,0.85)';
+    ctx.lineWidth = Math.max(.7, .9 * s);
+    ctx.beginPath(); ctx.moveTo(lx, ly + lh * .58); ctx.lineTo(lx, ly + lh * .86); ctx.stroke();
+  }
+}
+
+function gateLabel(text, cx, yb, w, h, style){
+  if (w < 46) return;
+  const plateH = Math.max(14, h * .27);
+  const plateW = w * .84;
+  const py = yb - h * .52 - plateH / 2;
+  ctx.save();
+  rr(cx - plateW / 2, py, plateW, plateH, plateH * .3);
+  ctx.fillStyle = style.plate; ctx.fill();
+  if (w > 64){
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.stroke();
+  }
+  let fs = Math.min(25, Math.max(9, w * .285));
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  while (ctx.measureText(text).width > plateW - 12 && fs > 8){
+    fs -= .8; ctx.font = '800 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  }
+  let tw = ctx.measureText(text).width;
+  if (tw > plateW - 10){    // 极端窄门牌：横向压缩，绝不留空白牌
+    const k = (plateW - 10) / tw, my = py + plateH / 2 + 1;
+    ctx.translate(cx, my); ctx.scale(k, 1); ctx.translate(-cx, -my);
+  }
+  ctx.fillStyle = style.text;
+  ctx.fillText(text, cx, py + plateH / 2 + 1);
+  ctx.restore();
+}
+
+function drawGates(){
+  // 远 → 近
+  const list = G.gates.slice().sort((a, b) => b.z - a.z);
+  for (const g of list){
+    if (g.z > .82 || g.z < -.30) continue;
+    const st = g.set;
+    for (let lane = 0; lane < 4; lane++){
+      if (g.dead && lane !== st.correct && lane !== st.hit) continue;
+      const p = gpos(lane, g.z);
+      const w = GATE_W * p.s, h = GATE_H * p.s;
+      ctx.save(); ctx.globalAlpha = p.a;
+      const isAns = lane === st.correct;
+      let style;
+      if (g.dead && st.hit != null){
+        if (isAns) style = { frame: 'rgba(225,255,240,0.95)', tint: 'rgba(120,255,180,0.32)', fillTop: 'rgba(110,225,165,0.92)', fillMid: 'rgba(70,190,130,0.9)', fillBot: 'rgba(46,158,104,0.9)', plate: 'rgba(255,255,255,0.96)', text: '#06401f', s: p.s };
+        else if (lane === st.hit) style = { frame: 'rgba(255,150,150,0.95)', tint: 'rgba(230,60,60,0.42)', fillTop: 'rgba(170,66,66,0.85)', fillMid: 'rgba(140,48,48,0.82)', fillBot: 'rgba(104,34,34,0.82)', plate: 'rgba(255,226,226,0.94)', text: '#6b1010', s: p.s };
+        else style = { frame: 'rgba(110,140,130,0.2)', tint: null, fillTop: 'rgba(14,36,29,0.6)', fillMid: 'rgba(11,30,24,0.6)', fillBot: 'rgba(8,24,19,0.6)', plate: 'rgba(6,24,18,0.4)', text: 'rgba(220,240,230,0.28)', s: p.s };
+      } else {
+        style = { frame: 'rgba(170,250,214,0.85)', tint: null, fillTop: 'rgba(58,132,106,0.52)', fillMid: 'rgba(24,74,58,0.60)', fillBot: 'rgba(10,38,30,0.70)', plate: 'rgba(240,255,250,0.94)', text: '#07261c', s: p.s };
+      }
+      if (g.dead){ style.fillTop = 'rgba(255,255,255,0.10)'; style.fillMid = 'rgba(255,255,255,0.07)'; style.fillBot = 'rgba(255,255,255,0.05)'; }
+      const blocked = !g.dead && g.block === lane;
+      if (blocked){
+        style = { frame: 'rgba(150,120,120,0.20)', tint: null, fillTop: 'rgba(20,44,36,0.74)', fillMid: 'rgba(13,33,26,0.80)', fillBot: 'rgba(8,24,19,0.84)', plate: 'rgba(8,26,20,0.55)', text: 'rgba(200,230,215,0.18)', s: p.s };
+      }
+      drawGateShape(p.x, p.y, w, h, style);
+      gateOrnament(p.x, p.y, w, h, style);
+      if (blocked) drawBlocker(p.x, p.y, w, h, p.s, p.a);
+      else if (p.s > .30 && !g.dead) gateLabel(st.opts[lane], p.x, p.y, w, h, style);
+      ctx.restore();
+      // 正确门在判定后脉冲
+      if (g.dead && isAns && g.z > 0){
+        ctx.save(); ctx.globalAlpha = .25 + .25 * Math.sin(G.t * 9);
+        gatePath(p.x, p.y, w, h);
+        ctx.strokeStyle = '#eafff1'; ctx.lineWidth = Math.max(2, 7 * p.s); ctx.stroke(); ctx.restore();
+      }
+    }
+  }
+}
+
+// 挡道怪：蹲在门口把那条路堵死
+function drawBlocker(x, y, w, h, s, a){
+  const bob = Math.sin(G.t * 3.1 + x * .05) * 3 * s;
+  const cx = x, by = y + bob;
+  const bw = w * .86, bh = h * .50;
+  ctx.save();
+  ctx.globalAlpha = a;
+  // 暗底
+  const bg = ctx.createRadialGradient(cx, by - bh * .45, 4, cx, by - bh * .45, bw * .72);
+  bg.addColorStop(0, 'rgba(40,18,34,0.92)'); bg.addColorStop(1, 'rgba(14,8,16,0.35)');
+  ctx.fillStyle = bg;
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .42, bw * .56, bh * .58, 0, 0, 7); ctx.fill();
+  // 身体
+  ctx.fillStyle = '#3a2438';
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .40, bw * .42, bh * .48, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,190,140,0.16)';
+  ctx.beginPath(); ctx.ellipse(cx, by - bh * .22, bw * .26, bh * .24, 0, 0, 7); ctx.fill();
+  // 耳朵
+  ctx.fillStyle = '#3a2438';
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .26, by - bh * .74);
+    ctx.lineTo(cx + sd * bw * .36, by - bh * 1.02);
+    ctx.lineTo(cx + sd * bw * .10, by - bh * .86);
+    ctx.closePath(); ctx.fill();
+  }
+  // 眼睛
+  for (const sd of [-1, 1]){
+    const ex = cx + sd * bw * .17, ey = by - bh * .58;
+    const gl = ctx.createRadialGradient(ex, ey, 1, ex, ey, 12 * s);
+    gl.addColorStop(0, 'rgba(255,214,120,0.95)'); gl.addColorStop(1, 'rgba(255,140,60,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(ex, ey, 12 * s, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd98a';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 4.2 * s, 5.2 * s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#241018';
+    ctx.beginPath(); ctx.ellipse(ex, ey + .6 * s, 1.5 * s, 3 * s, 0, 0, 7); ctx.fill();
+  }
+  // 嘴 + 牙
+  ctx.strokeStyle = 'rgba(255,150,160,0.75)'; ctx.lineWidth = Math.max(1.4, 2.2 * s);
+  ctx.beginPath(); ctx.arc(cx, by - bh * .34, bw * .16, .12 * Math.PI, .88 * Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,248,240,0.9)';
+  for (let i = -1; i <= 1; i++){
+    ctx.beginPath();
+    ctx.moveTo(cx + i * bw * .10 - 2 * s, by - bh * .365);
+    ctx.lineTo(cx + i * bw * .10 + 2 * s, by - bh * .365);
+    ctx.lineTo(cx + i * bw * .10, by - bh * .335);
+    ctx.closePath(); ctx.fill();
+  }
+  // 爪子搭在门框上
+  ctx.strokeStyle = '#4a2e42'; ctx.lineWidth = Math.max(2, 5 * s); ctx.lineCap = 'round';
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .30, by - bh * .46);
+    ctx.quadraticCurveTo(cx + sd * bw * .62, by - bh * .30, cx + sd * bw * .60, by - bh * .02);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// 追猎怪：从画面底部压上来
+function drawChase(){
+  if (!G.chase) return;
+  const p = clamp(G.chase.p, 0, 1);
+  if (p < .04) return;
+  const baseY = CH + 150 - p * 320;          // p=1 时逼近角色脚边
+  const sc = .55 + p * .85;
+  const cx = CW / 2 + (G.heroX - CW / 2) * .35;
+  ctx.save();
+  // 底部暗雾
+  const fog = ctx.createLinearGradient(0, baseY - 60 * sc, 0, CH);
+  fog.addColorStop(0, 'rgba(22,6,18,0)');
+  fog.addColorStop(.55, 'rgba(22,6,18,' + (0.30 + .35 * p).toFixed(3) + ')');
+  fog.addColorStop(1, 'rgba(12,3,10,' + (0.62 + .25 * p).toFixed(3) + ')');
+  ctx.fillStyle = fog; ctx.fillRect(0, baseY - 60 * sc, CW, CH - baseY + 60 * sc);
+  // 身体
+  const bw = 150 * sc, bh = 170 * sc;
+  ctx.fillStyle = 'rgba(30,12,26,0.94)';
+  ctx.beginPath(); ctx.ellipse(cx, baseY + bh * .5, bw * .5, bh * .55, 0, 0, 7); ctx.fill();
+  // 耳朵
+  for (const sd of [-1, 1]){
+    ctx.beginPath();
+    ctx.moveTo(cx + sd * bw * .22, baseY + bh * .12);
+    ctx.lineTo(cx + sd * bw * .40, baseY - bh * .34);
+    ctx.lineTo(cx + sd * bw * .06, baseY - bh * .02);
+    ctx.closePath(); ctx.fill();
+  }
+  // 眼睛
+  for (const sd of [-1, 1]){
+    const ex = cx + sd * bw * .17, ey = baseY + bh * .26;
+    const gl = ctx.createRadialGradient(ex, ey, 2, ex, ey, 26 * sc);
+    gl.addColorStop(0, 'rgba(255,90,90,0.95)'); gl.addColorStop(1, 'rgba(255,60,60,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(ex, ey, 26 * sc, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd0d4';
+    ctx.beginPath(); ctx.ellipse(ex, ey, 5.5 * sc, 7 * sc, 0, 0, 7); ctx.fill();
+  }
+  // 牙
+  ctx.fillStyle = 'rgba(255,248,244,0.92)';
+  for (let i = -2; i <= 2; i++){
+    ctx.beginPath();
+    ctx.moveTo(cx + i * bw * .10 - 3.4 * sc, baseY + bh * .44);
+    ctx.lineTo(cx + i * bw * .10 + 3.4 * sc, baseY + bh * .44);
+    ctx.lineTo(cx + i * bw * .10, baseY + bh * .52);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  // 提示：上滑加速
+  ctx.save();
+  const pulse = .6 + .4 * Math.sin(G.t * 7);
+  ctx.globalAlpha = .85 * pulse;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 20px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = '#ffe6a8';
+  const hintY = 332;
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 8;
+  ctx.fillText('↑ 上滑加速甩开它', CW / 2, hintY);
+  ctx.restore();
+}
+
+function drawHero(){
+  const x = G.heroX, y = 802;
+  const running = G.state === 'run';
+  const A = G.anim || (G.anim = { k: 'idle', t: 0 }), at = A.t;
+
+  // —— 步频随速度变化：跑得越快，迈步越密 ——
+  const period = clamp(.42 - (G.speed - .45) * .18, .23, .46);
+  const p = running ? (G.t / period) % 1 : 0;
+  const hop = running ? Math.sin(p * Math.PI) : 0;      // 0→1→0 腾空
+  const land = running ? Math.pow(1 - hop, 5) : 0;      // 触地瞬间≈1
+  const sway = running ? Math.sin(p * Math.PI * 2) * 2.4 : 0;
+
+  let lift = hop * 16;
+  let sy = 1 + .09 * hop - .11 * land;
+  let sx = 1 - .06 * hop + .09 * land;
+  let rot = running ? .018 + hop * .035 : .008;
+  let offX = 0, alpha = 1, hurtFlash = 0, dashLv = 0, cheerLv = 0;
+  if (G.boost > 0) dashLv = Math.max(dashLv, G.boost * .9);
+
+  // —— 待机：呼吸起伏 ——
+  if (!running){
+    const br = Math.sin(G.t * 2.1);
+    sx = 1 - .012 * br; sy = 1 + .018 * br;
+  }
+
+  // —— 动作层：起跑冲刺 / 穿门欢呼 / 撞门踉跄 ——
+  if (A.k === 'dash' && at < .85){
+    const k = 1 - at / .85;
+    dashLv = k;
+    lift += 10 * k; rot += .16 * k; sy += .06 * k; sx -= .04 * k;
+  } else if (A.k === 'cheer' && at < .60){
+    const k = at / .60, up = Math.sin(Math.min(1, k * 1.35) * Math.PI);
+    cheerLv = up;
+    lift += up * 34;
+    rot += Math.sin(k * Math.PI * 2) * .18;
+    sy += .12 * up; sx -= .08 * up;
+  } else if (A.k === 'hurt' && at < .75){
+    const k = 1 - at / .75;
+    offX = Math.sin(at * 46) * 7 * k;
+    lift -= 6 * k;
+    rot -= .30 * k;
+    sx += .10 * k; sy -= .09 * k;
+    alpha = .55 + .45 * Math.abs(Math.sin(at * 30));
+    hurtFlash = k;
+  }
+
+  // —— 每步一次扬尘：数量随速度 ——
+  if (running){
+    const step = Math.floor(G.t / period);
+    if (G._step !== step){
+      G._step = step;
+      const n = G.speed > 1.1 ? 4 : 3;
+      for (let i = 0; i < n; i++){
+        G.fx.push({ x: x + (i - (n - 1) / 2) * 11 + (Math.random() - .5) * 8, y: y + 50,
+          vx: (i - (n - 1) / 2) * 30 + (Math.random() - .5) * 16, vy: -14 - Math.random() * 20,
+          t: 0, life: .40, r: 3 + Math.random() * 2.4, c: 'rgba(220,244,232,0.50)' });
+      }
+    }
+  }
+
+  // —— 影子：随腾空缩小、变淡 ——
+  ctx.save();
+  ctx.globalAlpha = .32 * (1 - Math.max(0, lift) / 44);
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(x, y + 56, 38 * (1 - Math.max(0, lift) / 95), 11 * (1 - Math.max(0, lift) / 72), 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // —— 换道拖影：横移越快越明显 ——
+  const vx = x - (G.px || x);
+  if (running && Math.abs(vx) > 1.6 && imgReady(IMG.frog)){
+    for (let i = 1; i <= 2; i++){
+      ctx.save();
+      ctx.globalAlpha = .16 / i;
+      const gx = x - vx * .05 * i, gy = y - lift;
+      ctx.drawImage(IMG.frog, gx - 53 * sx, gy - 106 * sy + 53, 106 * sx, 106 * sy);
+      ctx.restore();
+    }
+  }
+  G.px = x;
+
+  // —— 冲刺速度线 ——
+  if (dashLv > 0){
+    ctx.save(); ctx.globalAlpha = .32 * dashLv; ctx.strokeStyle = '#dff7ea'; ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++){
+      const lx = x + (i - 1.5) * 26, ly = y + 6 + i * 9;
+      ctx.lineWidth = 2.4 - i * .3;
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + 46 + 24 * dashLv); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // —— 身体：以脚底为支点挤压伸展 ——
+  const footY = y + 53;
+  const steer = (LANES[clamp(Math.round(G.heroLane),0,3)] - x) * .0022;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x + sway + offX, footY - Math.max(0, lift) + Math.min(0, lift)); ctx.rotate(steer + rot); ctx.scale(sx, sy);
+  if (hurtFlash > 0) ctx.filter = 'saturate(0.45) brightness(1.12)';
+  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, -53, -106, 106, 106);
+  ctx.filter = 'none';
+  ctx.restore();
+
+  // —— 欢呼星光 ——
+  if (cheerLv > .35){
+    ctx.save();
+    ctx.globalAlpha = (cheerLv - .35) / .65 * .9;
+    ctx.fillStyle = '#ffe9a8';
+    for (let i = 0; i < 5; i++){
+      const ang = -Math.PI / 2 + (i - 2) * .5, r = 46 + cheerLv * 20 + (i % 2) * 8;
+      star(x + Math.cos(ang) * r, footY - 66 + Math.sin(ang) * r, 3 + (i % 2) * 1.8);
+    }
+    ctx.restore();
+  }
+
+  // —— 车道指示 ——
+  if (running){
+    ctx.save(); ctx.globalAlpha = .26; ctx.strokeStyle = '#9ef2c2'; ctx.lineWidth = 2;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath(); ctx.moveTo(x, y + 56); ctx.lineTo(x, y + 92); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function star(cx, cy, r){
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++){
+    const a = i * Math.PI / 4, rr2 = i % 2 ? r * .38 : r;
+    const px = cx + Math.cos(a) * rr2, py = cy + Math.sin(a) * rr2;
+    i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+// 撞错门：怪物从两侧扑咬 —— 边缘爪痕 + 暗角压边
+function drawClaw(){
+  if (!(G.claw > 0)) return;
+  const a = Math.min(1, G.claw * 1.6);
+  ctx.save();
+  // 暗角
+  const vg = ctx.createRadialGradient(CW / 2, 620, 150, CW / 2, 620, CW * .92);
+  vg.addColorStop(0, 'rgba(110,0,18,0)'); vg.addColorStop(1, 'rgba(110,0,18,' + (0.30 * a).toFixed(3) + ')');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, CW, CH);
+
+  // 左右各三道自边缘向内下划的爪痕
+  ctx.globalAlpha = a * .62; ctx.lineCap = 'round';
+  for (const side of [-1, 1]){
+    const edge = side < 0 ? 0 : CW;
+    for (let i = 0; i < 3; i++){
+      const bx = edge + side * (-8 - i * 10), by = 400 + i * 34;
+      const tx = edge + side * (62 - i * 8), ty = by + 156;
+      ctx.strokeStyle = 'rgba(255,72,94,0.85)'; ctx.lineWidth = 5 - i;
+      ctx.beginPath(); ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(edge + side * 12, by + 74, tx, ty); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawFx(){
+  ctx.save();
+  for (const f of G.fx){
+    const a = 1 - f.t / f.life;
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.fillStyle = f.c;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (0.6 + a * 0.6), 0, 7); ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  for (const p of G.pop){
+    ctx.globalAlpha = Math.max(0, 1 - p.t);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 24px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillStyle = '#ffd166';
+    ctx.fillText(p.txt, p.x, p.y - p.t * 70);
+  }
+  ctx.restore();
+}
+
+function hud(){
+  ctx.save();
+  // 糖果
+  ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(14, 16, 128, 44, 22); ctx.fill();
+  if (imgReady(IMG.candy)) ctx.drawImage(IMG.candy, 20, 23, 28, 28);
+  ctx.fillStyle = '#f2fbf6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 19px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.candy), 54, 39);
+
+  // 层数
+  ctx.fillStyle = 'rgba(6,20,15,0.66)'; rr(CW - 14 - 104, 16, 104, 44, 22); ctx.fill();
+  ctx.textAlign = 'center'; ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('第 ' + (G.layer + 1) + ' 关', CW - 66, 31);
+  ctx.globalAlpha = .62; ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(DIFF.nm + ' ×' + DIFF.mult, CW - 66, 49);
+  ctx.globalAlpha = 1;
+
+  // 心
+  for (let i = 0; i < MAX_HEARTS; i++){
+    const x = CW / 2 - 24 + i * 24, y = 42;
+    ctx.fillStyle = i < G.hearts ? '#ff7b8a' : 'rgba(255,255,255,.16)';
+    ctx.beginPath();
+    ctx.moveTo(x, y + 5);
+    ctx.bezierCurveTo(x - 9, y - 5, x - 14, y + 5, x, y + 15);
+    ctx.bezierCurveTo(x + 14, y + 5, x + 9, y - 5, x, y + 5);
+    ctx.fill();
+  }
+
+  // 连击
+  if (G.combo >= 2){
+    ctx.textAlign = 'right'; ctx.fillStyle = '#ffd166';
+    ctx.font = '900 16px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText('连对 ' + G.combo, CW - 24, 196);
+  }
+  ctx.restore();
+}
+
+function question(){
+  const g = G.gates[0];
+  ctx.save();
+  // 题目卡
+  const w = CW - 68, h = 88, y = 78;
+  const day = isDay();
+  ctx.fillStyle = day ? 'rgba(255,255,255,0.30)' : 'rgba(150,255,215,0.10)';
+  rr(30, y - 5, w + 8, h + 10, 24); ctx.fill();
+  const cg = ctx.createLinearGradient(0, y, 0, y + h);
+  if (day){ cg.addColorStop(0, 'rgba(255,255,255,0.94)'); cg.addColorStop(1, 'rgba(240,252,248,0.94)'); }
+  else { cg.addColorStop(0, 'rgba(14,52,44,0.90)'); cg.addColorStop(1, 'rgba(6,28,23,0.90)'); }
+  ctx.fillStyle = cg; rr(34, y, w, h, 20); ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = day ? 'rgba(255,255,255,0.85)' : 'rgba(160,250,210,0.55)'; ctx.stroke();
+
+  const big = g ? g.set.big : '';
+  const toCn = g ? g.set.toCn : false;
+  let fs = toCn ? 34 : 38;                 // 英文题面字号略小
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = day ? '#1d3a2e' : '#f2fff9';
+  ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  while (ctx.measureText(big).width > w - 42 && fs > 18){
+    fs -= 2; ctx.font = '900 ' + fs + 'px "PingFang SC","Noto Sans SC",sans-serif';
+  }
+  const twBig = ctx.measureText(big).width;
+  if (twBig > w - 36){                      // 超长英文词横向压缩，绝不溢出卡片
+    const k = (w - 36) / twBig, my = y + h / 2 - 9;
+    ctx.save(); ctx.translate(CW / 2, my); ctx.scale(k, 1); ctx.translate(-CW / 2, -my);
+    ctx.fillText(big, CW / 2, my); ctx.restore();
+  } else {
+    ctx.fillText(big, CW / 2, y + h / 2 - 9);
+  }
+  ctx.fillStyle = day ? 'rgba(30,58,46,0.55)' : 'rgba(180,240,215,0.62)';
+  ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(toCn ? '跑进写着对应中文的门' : '跑进写着对应英文的门', CW / 2, y + h - 20);
+  ctx.restore();
+
+  // 门组贴近时，在门上方浮一条同文案小条（减少视线跳跃）
+  if (g && g.z > .04 && g.z < .78){
+    const p = gpos(1.5 | 0, g.z);
+    const a = clamp((.78 - g.z) / .24, 0, 1) * clamp((g.z - .04) / .08, 0, 1);
+    const barY = groundY(g.z) - GATE_H * p.s - 18;
+    ctx.save(); ctx.globalAlpha = a * .95;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 20px "PingFang SC","Noto Sans SC",sans-serif';
+    const tw = ctx.measureText(big).width + 34;
+    ctx.fillStyle = 'rgba(6,22,17,0.86)'; rr(CW / 2 - tw / 2, barY - 17, tw, 34, 17); ctx.fill();
+    ctx.strokeStyle = 'rgba(158,242,194,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#eafff1'; ctx.fillText(big, CW / 2, barY + 1);
+    ctx.restore();
+  }
+}
+
+function message(){
+  if (G.msg && G.msgT < 1.2){
+    ctx.save(); ctx.globalAlpha = Math.min(1, 1.2 - G.msgT);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 21px "PingFang SC","Noto Sans SC",sans-serif';
+    const w = ctx.measureText(G.msg).width + 44;
+    ctx.fillStyle = 'rgba(6,20,15,0.9)'; rr(CW / 2 - w / 2, 248, w, 42, 21); ctx.fill();
+    ctx.fillStyle = '#9ef2c2'; ctx.fillText(G.msg, CW / 2, 270);
+    ctx.restore();
+  }
+  if (G.review && G.reviewT < 1.5 && G.state === 'run'){
+    ctx.save(); ctx.globalAlpha = Math.min(1, 1.5 - G.reviewT);
+    const txt = G.review.cn + ' = ' + G.review.ans;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 17px "PingFang SC","Noto Sans SC",sans-serif';
+    const w = ctx.measureText(txt).width + 40;
+    ctx.fillStyle = 'rgba(255,120,120,0.2)'; rr(CW / 2 - w / 2, 182, w, 38, 19); ctx.fill();
+    ctx.fillStyle = '#ffd7d7'; ctx.fillText(txt, CW / 2, 201);
+    ctx.restore();
+    // 正确车道高亮
+    const lx = LANES[G.review.lane];
+    ctx.save(); ctx.globalAlpha = (1 - G.reviewT / 1.5) * .55;
+    ctx.fillStyle = '#9ef2c2';
+    ctx.beginPath(); ctx.moveTo(lx, 268); ctx.lineTo(lx - 12, 248); ctx.lineTo(lx + 12, 248); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function glassCard(y0, h){
+  const x0 = 26, w = CW - 52;
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + h);
+  g.addColorStop(0, 'rgba(9,34,27,0.88)'); g.addColorStop(1, 'rgba(4,17,14,0.92)');
+  ctx.fillStyle = g; rr(x0, y0, w, h, 30); ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(150,245,205,0.45)'; ctx.stroke();
+}
+
+function chipRow(list, y, h, isOn, label, sub){
+  const cwid = (CW - 80) / 3;
+  list.forEach((c, i) => {
+    const on = isOn(c[0]), x0 = 40 + i * cwid;
+    ctx.fillStyle = on ? '#8cf5b4' : 'rgba(255,255,255,0.10)';
+    rr(x0 + 4, y, cwid - 8, h, h / 2); ctx.fill();
+    if (!on){ ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(160,250,210,0.30)'; ctx.stroke(); }
+    ctx.fillStyle = on ? '#0c2a1c' : 'rgba(220,250,236,0.82)';
+    ctx.font = '800 15px "PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillText(label(c, on), x0 + cwid / 2, y + (sub ? h / 2 - 8 : h / 2));
+    if (sub){
+      ctx.globalAlpha = on ? .75 : .5;
+      ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+      ctx.fillText(sub(c), x0 + cwid / 2, y + h / 2 + 10);
+      ctx.globalAlpha = 1;
+    }
+  });
+}
+
+function panelReady(){
+  ctx.fillStyle = 'rgba(5,14,12,0.55)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  glassCard(120, 692);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 38px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('酷跑森林', CW / 2, 178);
+  ctx.fillStyle = 'rgba(200,255,225,0.62)';
+  ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 216);
+  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, CW / 2 - 52, 240, 104, 104);
+
+  const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%'];
+  ctx.fillStyle = 'rgba(230,255,240,0.74)';
+  ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
+  rules.forEach((r, i) => ctx.fillText(r, CW / 2, 380 + i * 26));
+
+  // 答题方向
+  ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillStyle = 'rgba(180,245,214,0.55)';
+  ctx.fillText('出题方向', CW / 2, 452);
+  chipRow([['mix', '混合'], ['cn2en', '中→英'], ['en2cn', '英→中']], 464, 42,
+    k => DIR === k, c => c[1]);
+
+  // 难度（速度 = 难度，倍率 = 得分）
+  ctx.fillStyle = 'rgba(180,245,214,0.55)';
+  ctx.font = '700 11px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('难度 · 越快得分越高', CW / 2, 522);
+  chipRow(DIFFS.map(d => [d.k, d.nm, d.mult]), 534, 44,
+    k => DIFF.k === k, c => c[1], c => '×' + c[2]);
+
+  ctx.fillStyle = '#8cf5b4'; rr(60, 606, CW - 120, 58, 29); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('开跑', CW / 2, 636);
+
+  ctx.fillStyle = 'rgba(200,255,225,0.45)';
+  ctx.font = '600 12px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('本难度最高 ' + bestOf() + ' 关 · 每 3 关换一个场景', CW / 2, 748);
+}
+
+function panelOver(){
+  ctx.fillStyle = 'rgba(5,14,12,0.62)'; ctx.fillRect(-40, -40, CW + 80, CH + 80);
+  glassCard(228, 420);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ff9a9a';
+  ctx.font = '900 32px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('三心用完', CW / 2, 292);
+  ctx.fillStyle = '#eafff1';
+  ctx.font = '900 64px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(String(G.layer), CW / 2, 372);
+  ctx.fillStyle = 'rgba(200,255,225,0.58)';
+  ctx.font = '600 15px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('关 · 糖果 ' + G.candy + ' · 得分 ' + G.score, CW / 2, 424);
+  ctx.fillStyle = 'rgba(200,255,225,0.42)';
+  ctx.font = '600 13px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText(DIFF.nm + ' ×' + DIFF.mult + ' · 本难度最高 ' + G.best + ' 关', CW / 2, 458);
+  ctx.fillStyle = '#8cf5b4'; rr(60, 536, CW - 120, 62, 31); ctx.fill();
+  ctx.fillStyle = '#0c2a1c';
+  ctx.font = '800 22px "PingFang SC","Noto Sans SC",sans-serif';
+  ctx.fillText('再来一次', CW / 2, 568);
+}
+
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#0e1d18'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
+  ctx.save(); ctx.translate(OX, OY); ctx.scale(S, S);
+  if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
+
+  sky(); road(); scenery();
+  if (G.state !== 'ready'){ drawGates(); drawChase(); drawHero(); drawFx(); }
+  if (G.flash > 0){
+    ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
+    ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
+  }
+  if (G.state !== 'ready') drawClaw();
+  if (G.state !== 'ready'){ hud(); question(); message(); }
+  if (G.state === 'ready') panelReady();
+  if (G.state === 'over') panelOver();
+  ctx.restore();
+}
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); render(); requestAnimationFrame(loop);
+}
+resize(); G = newGame(); requestAnimationFrame(loop);
+Object.defineProperty(window, 'G', { get: () => G });
+window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy: G.candy,
+  z0: +G.gates[0].z.toFixed(3), correct: G.gates[0].set.correct, cn: G.gates[0].set.cn, lane: Math.round(G.heroLane) });
+</script>
+</body>
+</html>
