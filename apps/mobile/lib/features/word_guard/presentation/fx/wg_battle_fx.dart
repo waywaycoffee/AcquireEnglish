@@ -165,7 +165,8 @@ class _BattleFxPainter extends CustomPainter {
       final Offset velocity =
           Offset(b.vx * size.width, b.vy * size.height) * b.speed;
       final Offset tip =
-          Offset(b.x * size.width, b.y * size.height) + velocity * battle._acc;
+          Offset(b.x * size.width, b.y * size.height) +
+          velocity * battle._motion.remainder;
       final Offset dir = velocity / max(1.0, velocity.distance);
       final Color tint = b.manual ? BrandPalette.candy : BrandPalette.gold;
       for (int j = quiet ? 1 : 4; j > 0; j--) {
@@ -191,4 +192,147 @@ class _BattleFxPainter extends CustomPainter {
   @override
   bool shouldRepaint(_BattleFxPainter oldDelegate) =>
       oldDelegate.battle != battle;
+}
+
+class _Impact {
+  const _Impact(
+    this.x,
+    this.y,
+    this.start, {
+    required this.boss,
+    required this.strong,
+  });
+  final double x;
+  final double y;
+  final double start;
+  final bool boss;
+  final bool strong;
+}
+
+double _centerY(double y, bool boss, Size size) =>
+    laneY(y, size.height, boss: boss) * size.height;
+
+/// Each pair is a cached sprite and its independent, upright wordplate.
+class _MobMotion extends FlowDelegate {
+  _MobMotion(this.battle) : super(repaint: battle._fxTime);
+  final _WgRushBattleScreenState battle;
+
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
+      constraints.loosen();
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    final Size size = context.size;
+    final double now = battle._fxTime.value;
+    for (int i = 0; i < context.childCount; i += 2) {
+      final _Mob m = battle._mobs[i ~/ 2];
+      final Size body = context.getChildSize(i)!;
+      final Size label = context.getChildSize(i + 1)!;
+      final double x = m.x * size.width;
+      final double y = _centerY(
+        m.progress + m.velocity * battle._motion.remainder,
+        m.boss,
+        size,
+      );
+      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit);
+      final double sway = battle._quietFx ? 0 : sin(now * 5.2 + m.x * 9) * .048;
+      context.paintChild(
+        i,
+        transform: Matrix4.identity()
+          ..translateByDouble(x, y - kick * (m.boss ? 6 : 14), 0, 1)
+          ..rotateZ(sway + kick * (m.x > .5 ? .12 : -.12))
+          ..scaleByDouble(1 + .19 * kick, 1 - .10 * kick, 1, 1)
+          ..translateByDouble(-body.width / 2, -body.height / 2, 0, 1),
+      );
+      context.paintChild(
+        i + 1,
+        transform: Matrix4.translationValues(
+          (x - label.width / 2).clamp(0.0, max(0.0, size.width - label.width)),
+          y - body.height / 2 - label.height - 2,
+          0,
+        ),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MobMotion oldDelegate) => true;
+}
+
+class _SparkPainter extends CustomPainter {
+  _SparkPainter(this.battle) : super(repaint: battle._fxTime);
+  final _WgRushBattleScreenState battle;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (battle._quietFx || battle._impacts.isEmpty) return;
+    final double now = battle._fxTime.value;
+    final Paint pen = Paint()..strokeCap = StrokeCap.round;
+
+    for (final _Impact hit in battle._impacts) {
+      final double u = ((now - hit.start) / .2).clamp(0.0, 1.0);
+      final double fade = 1 - u;
+      final Offset center = Offset(
+        hit.x * size.width,
+        _centerY(hit.y, hit.boss, size),
+      );
+      final int rays = hit.strong ? 9 : 5;
+      final double reach = hit.boss
+          ? 78
+          : hit.strong
+          ? 52
+          : 36;
+      for (int j = 0; j < rays; j++) {
+        final Offset direction = Offset.fromDirection(
+          hit.start * 11 + j * 2 * pi / rays,
+        );
+        final double r = reach * (1 - fade * fade) * (j.isEven ? 1 : .8);
+        canvas.drawLine(
+          center + direction * (r + 8),
+          center + direction * (r + 8 + fade * 20),
+          pen
+            ..strokeWidth = 1 + fade * 3
+            ..color = (j.isEven ? Colors.white : BrandPalette.gold).withValues(
+              alpha: fade,
+            ),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparkPainter oldDelegate) => oldDelegate.battle != battle;
+}
+
+class _WordMotion extends FlowDelegate {
+  _WordMotion(this.battle) : super(repaint: battle._fxTime);
+  final _WgRushBattleScreenState battle;
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
+      constraints.loosen();
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    final Size size = context.size;
+    for (int i = 0; i < context.childCount; i++) {
+      final _FloatText f = battle._floats[i];
+      final double t = (f.life - battle._motion.remainder * .85).clamp(
+        0.0,
+        1.0,
+      );
+      final double width = context.getChildSize(i)!.width;
+      final double dx = (f.x * size.width - width / 2).clamp(
+        0.0,
+        max(0.0, size.width - width),
+      );
+      final double lift = battle._quietFx ? 0 : 44 * (1 - t * t);
+      context.paintChild(
+        i,
+        transform: Matrix4.translationValues(dx, f.y * size.height - lift, 0),
+        opacity: min(1.0, t * 2),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WordMotion oldDelegate) => true;
 }
