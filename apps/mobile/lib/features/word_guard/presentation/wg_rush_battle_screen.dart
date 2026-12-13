@@ -296,14 +296,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _ => _MobKind.slime,
           };
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
-    final int baseHp = (100 * (1 + 0.1 * step) * hpMul * (1 + 0.09 * _wave))
-        .round();
+    final int baseHp =
+        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.10 * (_wave - 1))).round();
     final int hp = boss
         ? (420 * hpMul * (1 + 0.12 * step)).round()
         : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
     final double speed = boss
         ? 0.030
-        : (0.058 + _wave * 0.0045) *
+        : (0.055 + _wave * 0.004) *
               switch (kind) {
                 _MobKind.flyer => 1.28,
                 _MobKind.shield => 0.8,
@@ -382,12 +382,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (_gate != null) {
         if (_clock > _gate!.expire) {
           _gate = null;
-          _addFloat(
-            x: 0.5,
-            y: 0.22,
-            text: '词门溜走了',
-            color: Colors.white70,
-          );
+          _addFloat(x: 0.5, y: 0.22, text: '词门溜走了', color: Colors.white70);
         }
       } else if (_gateUsed < 4 && alive >= 2 && !_isBossWave) {
         _gateClock += dt;
@@ -422,7 +417,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         if (m.progress >= 1.0) {
           _mobs.remove(m);
           final bool blocked = _shieldUntil > _clock;
-          final int dmg = m.boss ? 26 : 6;
+          final int dmg = m.boss ? 28 : 7;
           if (!blocked) {
             _barrier = (_barrier - dmg).clamp(0, _barrierMax);
             _audio.play(WgSfx.breach);
@@ -441,7 +436,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
       // 宠物自动开火：射速受连珠影响。
       _fireClock -= dt;
-      final double interval = _rapidUntil > _clock ? 0.17 : 0.34;
+      // 按住瞄准时射得更快，手上的操作能直接换成火力。
+      final double interval = _rapidUntil > _clock
+          ? (_aimNorm != null ? 0.15 : 0.22)
+          : (_aimNorm != null ? 0.30 : 0.34);
       if (_fireClock <= 0 && _mobs.isNotEmpty) {
         _fireClock = interval;
         _fire();
@@ -472,7 +470,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           final double nx = (m.x - b.x) / rx;
           final double ny = (m.progress - b.y) / ry;
           if (nx * nx + ny * ny <= 1) {
-            _hit(m, b.power);
+            // 手动瞄准的弹多打两成半，让"指过去"这件事有明确回报。
+            _hit(m, b.manual ? (b.power * 1.25).round() : b.power);
+            if (b.manual) _shake = max(_shake, 0.10);
             _bullets.remove(b);
             break;
           }
@@ -561,7 +561,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (dir == null) return;
     final bool manual = _aimNorm != null;
     final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
-    final int power = max(4, (_profile.atk * 0.45 * mul).round());
+    final int base = max(4, (_profile.atk * 0.45 * mul).round());
+    // 自动弹只有六成威力，瞄准射出的才是满伤害。
+    final int power = manual ? base : max(3, (base * 0.6).round());
     _bullets.add(
       _Bullet(
         x: _petAnchor.dx,
@@ -583,15 +585,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       final Offset v = aim - _petAnchor;
       if (v.distance >= 0.05) return v / v.distance;
     }
-    _Mob? target;
-    for (final _Mob m in _mobs) {
-      if (m.dead) continue;
-      if (target == null || m.progress > target.progress) target = m;
-    }
-    if (target == null) return null;
-    final Offset v = Offset(target.x, target.progress) - _petAnchor;
-    if (v.distance < 0.05) return const Offset(0, -1);
-    return v / v.distance;
+    // 没有手指时只朝正前方吐弹：侧路的怪必须自己指过去，
+    // 不再替玩家挑"最靠屏障的那只"，否则不操作就是最优解。
+    return _mobs.isEmpty ? null : const Offset(0, -1);
   }
 
   void _updateAim(Offset local, Size size) {
@@ -743,7 +739,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final Set<String> seen = <String>{right};
     final List<String> wrongs = <String>[
       for (final WordGuardCard c in _deck)
-        if (c.lemma != card.lemma && c.lemma.trim().isNotEmpty && seen.add(c.lemma))
+        if (c.lemma != card.lemma &&
+            c.lemma.trim().isNotEmpty &&
+            seen.add(c.lemma))
           c.lemma,
     ]..shuffle(_rng);
     final BossQuizOutcome outcome = await showBossQuizSegment(
@@ -856,7 +854,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       final Set<String> seen = <String>{right};
       final List<String> wrongs = <String>[
         for (final WordGuardCard c in _deck)
-          if (c.lemma != card.lemma && c.lemma.trim().isNotEmpty && seen.add(c.lemma))
+          if (c.lemma != card.lemma &&
+              c.lemma.trim().isNotEmpty &&
+              seen.add(c.lemma))
             c.lemma,
       ]..shuffle(_rng);
       questions.add(
@@ -949,7 +949,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(x: 0.5, y: 0.5, color: const Color(0xFF6FC3F7), radius: 0.78),
+            _Pulse(
+              x: 0.5,
+              y: 0.5,
+              color: const Color(0xFF6FC3F7),
+              radius: 0.78,
+            ),
           );
         case WgSkillId.chainBolt:
           final List<_Mob> alive = List<_Mob>.from(_mobs)
@@ -1156,8 +1161,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                         _petView(c.biggest),
                                         if (_atkBuffUntil > _clock)
                                           _buffBadgeView(c.biggest),
-                                        if (_gate != null)
-                                          _gateView(c.biggest),
+                                        if (_gate != null) _gateView(c.biggest),
                                         if (_aimNorm != null)
                                           _aimView(c.biggest),
                                         for (final _FloatText f in _floats)
@@ -1204,11 +1208,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                       child: IgnorePointer(
                                         child: Center(
                                           child: Container(
-                                            padding:
-                                                const EdgeInsets.symmetric(
-                                                  horizontal: 12,
-                                                  vertical: 6,
-                                                ),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 6,
+                                            ),
                                             decoration: BoxDecoration(
                                               color: const Color(0xCC000000),
                                               borderRadius:
@@ -1324,27 +1327,29 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               angle: sin(m.age * 5.2 + m.x * 9) * 0.055,
               child: Transform.scale(
                 scale: pop * (1 + 0.025 * sin(m.age * 4.1 + m.x * 5)),
-              child: SizedBox(
-                width: side,
-                height: side,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: <Widget>[
-                    circle
-                        ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
-                        : Image.asset(asset, fit: BoxFit.contain),
-                    if (m.hitFlash > 0)
-                      Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withValues(
-                            alpha: 0.45 * m.hitFlash,
+                child: SizedBox(
+                  width: side,
+                  height: side,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      circle
+                          ? ClipOval(
+                              child: Image.asset(asset, fit: BoxFit.cover),
+                            )
+                          : Image.asset(asset, fit: BoxFit.contain),
+                      if (m.hitFlash > 0)
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(
+                              alpha: 0.45 * m.hitFlash,
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
               ),
             ),
           ],
@@ -1582,7 +1587,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final String raw = card.gloss;
     final int zh = raw.indexOf(RegExp(r'[\u4e00-\u9fa5]'));
     if (zh >= 0) {
-      final String t = raw.substring(zh).split(RegExp(r'[\n;；,，、]')).first.trim();
+      final String t = raw
+          .substring(zh)
+          .split(RegExp(r'[\n;；,，、]'))
+          .first
+          .trim();
       if (t.isNotEmpty) {
         return t.length > 12 ? '${t.substring(0, 12)}…' : t;
       }
@@ -1643,12 +1652,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         ),
       );
       _pulses.add(
-        _Pulse(
-          x: 0.5,
-          y: 0.24,
-          color: BrandPalette.gold,
-          radius: 0.42,
-        ),
+        _Pulse(x: 0.5, y: 0.24, color: BrandPalette.gold, radius: 0.42),
       );
       _addFloat(
         x: 0.5,
@@ -1659,7 +1663,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       );
       final String word = gate.card.lemma.trim();
       if (word.isNotEmpty && _spokenWords.add(word.toLowerCase())) {
-        _speakQueue.add(WgWordCard(lemma: gate.card.lemma, gloss: gate.card.gloss));
+        _speakQueue.add(
+          WgWordCard(lemma: gate.card.lemma, gloss: gate.card.gloss),
+        );
         _speakTimer?.cancel();
         _speakTimer = Timer(const Duration(milliseconds: 360), _flushSpeak);
       }
@@ -1763,10 +1769,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: edge, width: 2),
           boxShadow: <BoxShadow>[
-            BoxShadow(
-              color: edge.withValues(alpha: 0.28),
-              blurRadius: 14,
-            ),
+            BoxShadow(color: edge.withValues(alpha: 0.28), blurRadius: 14),
           ],
         ),
         alignment: Alignment.center,
