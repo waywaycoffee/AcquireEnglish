@@ -55,6 +55,27 @@ class MyApp extends ConsumerStatefulWidget {
 
 class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   bool _deferredBootStarted = false;
+  VoidCallback? _routeSync;
+
+  /// 只在第一次拿到 router 时挂监听，把当前分支路径写进 [shellRoutePath]。
+  ///
+  /// 壳层浮宠这类挂在 `MaterialApp.builder` 上的组件拿不到 `GoRouterState`，
+  /// 而在 builder 里同步读 `currentConfiguration` 只在构建那一刻有效，
+  /// 所以改成让 router 主动推送。
+  void _bindRouteWatcher(GoRouter router) {
+    if (_routeSync != null) return;
+    void sync() {
+      final List<RouteMatchBase> matches =
+          router.routerDelegate.currentConfiguration.matches;
+      shellRoutePath.value = matches.isEmpty
+          ? ''
+          : matches.last.matchedLocation;
+    }
+
+    _routeSync = sync;
+    router.routerDelegate.addListener(sync);
+    sync();
+  }
 
   @override
   void initState() {
@@ -285,6 +306,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ref.watch(authSessionProvider);
     final ThemeUiModel currentTheme = ref.watch(themeLogicProvider);
     final GoRouter router = ref.watch(goRouterProvider);
+    _bindRouteWatcher(router);
     final bool isDark =
         currentTheme.themeMode == ThemeMode.dark ||
         (currentTheme.themeMode == ThemeMode.system &&
@@ -337,10 +359,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                           children: <Widget>[
                             child ?? const SizedBox.shrink(),
                             const RewardToastHost(),
-                            PetShellBuddy(pathOverride: _shellPath(router)),
                             const CompanionDigitalHumanBall(
                               surface: CompanionBallSurface.appShell,
                             ),
+                            const PetShellBuddy(),
                           ],
                         ),
                       ),
@@ -356,14 +378,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 }
 
-/// 壳层浮宠要知道当前在哪一屏：`uri.path` 在 StatefulShellBranch 里只给到根，
-/// 用最后一个 match 的 matchedLocation 才拿得到 '/battle' 这类分支路径。
-String _shellPath(GoRouter router) {
-  final List<RouteMatchBase> matches =
-      router.routerDelegate.currentConfiguration.matches;
-  if (matches.isEmpty) return '';
-  return matches.last.matchedLocation;
-}
+/// 只在第一次拿到 router 时挂监听，把当前分支路径写进 [shellRoutePath]。
+///
+/// 壳层浮宠这类挂在 `MaterialApp.builder` 上的组件拿不到 `GoRouterState`，
+/// 而在 builder 里同步读 `currentConfiguration` 只在构建那一刻有效，
+/// 所以改成让 router 主动推送。
 
 double _textScaleForWidth(double width) {
   if (width <= 430) {

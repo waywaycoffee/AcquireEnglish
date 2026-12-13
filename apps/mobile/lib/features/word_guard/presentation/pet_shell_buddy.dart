@@ -1,36 +1,75 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'game/wg_pet_actor.dart';
-import 'wg_pet_room_screen.dart';
 import 'word_guard_collectibles_provider.dart';
 
-/// 壳层浮宠的显示开关。默认关闭：它在手机上会压住底部「弹珠台」入口，
-/// 且大厅本身已有大宠。要恢复时置为 false 并确认所在屏底部无按钮冲突。
-final ValueNotifier<bool> shellBuddyHidden = ValueNotifier<bool>(true);
-
-/// App 壳层浮动出战宠：学学 / 读读 / 看看等主路径都能看见，点进宠物房。
+/// 壳层宠物当前所在的路由。
 ///
-/// 与伴读数字人球错开：宠在左下，球在右下。战斗 / 全屏播放时隐藏。
-class PetShellBuddy extends ConsumerWidget {
-  const PetShellBuddy({super.key, this.pathOverride});
+/// 之前把 `routerDelegate.currentConfiguration` 在 `MaterialApp.builder` 里当场求值，
+/// 路由变化不会让 builder 重建，所以永远拿到初值（空串），各屏的隐藏判断随之全部失效。
+/// 改由 router 主动写入，组件监听它。
+final ValueNotifier<String> shellRoutePath = ValueNotifier<String>('');
 
-  /// 壳层浮宠挂在 MaterialApp.builder 上，`GoRouterState.of` 在那个位置拿不到
-  /// 当前路由，导致大厅里也浮着，压住底部「弹珠台」入口。由外层把真实路径传进来。
-  final String? pathOverride;
+/// 宠物的「出场」请求总线。
+///
+/// 业务侧任意位置调用 `PetShellSummon.instance.summon('连对三题！')` 即可让宠物出来说一句。
+/// 是否真的出场由 [PetShellBuddy] 按频次与所在屏幕决定，调用方不需要关心。
+class PetShellSummon extends ChangeNotifier {
+  PetShellSummon._();
 
-  static bool _suppress(String path) {
+  static final PetShellSummon instance = PetShellSummon._();
+
+  final List<String> _queue = <String>[];
+
+  void summon(String line) {
+    if (line.trim().isEmpty) return;
+    if (_queue.length >= 3) return;
+    _queue.add(line);
+    notifyListeners();
+  }
+
+  String? take() {
+    if (_queue.isEmpty) return null;
+    return _queue.removeAt(0);
+  }
+
+  void clear() => _queue.clear();
+}
+
+/// 壳层宠物：不再常驻悬浮，而是偶尔「出场」一次，说完就走。
+///
+/// - 出场是屏幕中下部的短插播（轻暗化 + 宠物 + 一句话），约 2.6 秒自动退场，点击可提前走；
+/// - 频次受控：两次出场间隔不少于 45 秒，同一进程最多 4 次，避免变成噪音；
+/// - 事件优先、空闲兜底：业务事件（答题、结算）优先，长时间没事件时低概率探头一次；
+/// - 战斗 / 播放等沉浸页不出场。
+class PetShellBuddy extends ConsumerStatefulWidget {
+  const PetShellBuddy({super.key});
+
+  @override
+  ConsumerState<PetShellBuddy> createState() => _PetShellBuddyState();
+}
+
+class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
+    with SingleTickerProviderStateMixin {
+  static const Duration _minGap = Duration(seconds: 45);
+  static const Duration _holdFor = Duration(milliseconds: 2600);
+  static const int _maxPerRun = 4;
+
+  static bool _suppressed(String path) {
     if (path.isEmpty) return false;
     if (path.startsWith('/player')) return true;
     if (path.startsWith('/episodes/')) return true;
     if (path.startsWith('/ear-grind/play')) return true;
     if (path.startsWith('/ai-tutor/session')) return true;
     if (path.startsWith('/private-tutor')) return true;
-    // 玩玩大厅 / 关卡 / 弹珠已有大宠，不再叠小浮宠。
+    // 战斗页已有出战友，不再叠一层。
     if (path == AppNavDestination.battle.route ||
         path.startsWith('${AppNavDestination.battle.route}/')) {
       return true;
@@ -38,27 +77,158 @@ class PetShellBuddy extends ConsumerWidget {
     return false;
   }
 
+  static const List<String> _idleLines = <String>[
+    '我在这儿，你随时喊我。',
+    '逛到这儿了，看看今天学什么。',
+    '我就在旁边，不打扰你。',
+  ];
+
+  final math.Random _rng = math.Random();
+
+  bool _visible = false;
+  String _line = '';
+  int _runCount = 0;
+  DateTime _lastShownAt = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _greeted = false;
+
+  Timer? _holdTimer;
+  Timer? _exitTimer;
+  Timer? _idleTimer;
+  Timer? _greetTimer;
+  Timer? _arriveTimer;
+
+  late final AnimationController _ctl;
+  late final CurvedAnimation _fade;
+  late final CurvedAnimation _panel;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: shellBuddyHidden,
-      builder: (BuildContext context, bool hidden, Widget? _) {
-        if (hidden) return const SizedBox.shrink();
-        return _buildBuddy(context, ref);
-      },
+  void initState() {
+    super.initState();
+    _ctl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 340),
     );
+    _fade = CurvedAnimation(parent: _ctl, curve: Curves.easeOut);
+    _panel = CurvedAnimation(
+      parent: _ctl,
+      curve: Curves.easeOutBack,
+      reverseCurve: Curves.easeInCubic,
+    );
+
+    shellRoutePath.addListener(_onPathChanged);
+    PetShellSummon.instance.addListener(_onSummon);
+
+    // 进场先给一次，让用户看到形态变了；之后交给事件与空闲兜底。
+    _greetTimer = Timer(const Duration(milliseconds: 2400), () {
+      _tryShow(_idleLines[0], force: !_greeted);
+    });
+
+    _idleTimer = Timer.periodic(const Duration(seconds: 20), (_) => _idleProbe());
   }
 
-  Widget _buildBuddy(BuildContext context, WidgetRef ref) {
-    String path = pathOverride ?? '';
-    if (path.isEmpty) {
-      try {
-        path = GoRouterState.of(context).uri.path;
-      } catch (_) {
-        path = '';
-      }
-    }
-    if (_suppress(path)) return const SizedBox.shrink();
+  @override
+  void dispose() {
+    shellRoutePath.removeListener(_onPathChanged);
+    PetShellSummon.instance.removeListener(_onSummon);
+    _holdTimer?.cancel();
+    _exitTimer?.cancel();
+    _idleTimer?.cancel();
+    _greetTimer?.cancel();
+    _arriveTimer?.cancel();
+    _fade.dispose();
+    _panel.dispose();
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  void _onPathChanged() {
+    if (_visible) _startLeave();
+    _arriveTimer?.cancel();
+    _arriveTimer = Timer(const Duration(milliseconds: 900), () {
+      if (!mounted || _visible) return;
+      final String path = shellRoutePath.value;
+      if (!_isMainTab(path)) return;
+      if (_rng.nextDouble() > 0.5) return;
+      _tryShow(_lineFor(path));
+    });
+  }
+
+  static bool _isMainTab(String path) {
+    const Set<String> tabs = <String>{
+      '/home',
+      '/vocab',
+      '/library',
+      '/oral',
+      '/reading',
+    };
+    return tabs.contains(path);
+  }
+
+  static String _lineFor(String path) => switch (path) {
+    '/home' => '今天先学十分钟？',
+    '/vocab' => '这些词我陪你过。',
+    '/library' => '找个片子看？',
+    '/oral' => '张嘴就行，我不笑你。',
+    '/reading' => '挑一本，我趴着听。',
+    _ => '我在这儿。',
+  };
+
+  void _onSummon() {
+    final String? line = PetShellSummon.instance.take();
+    if (line == null) return;
+    _tryShow(line);
+  }
+
+  void _idleProbe() {
+    if (!mounted || _visible) return;
+    if (_runCount >= _maxPerRun) return;
+    if (_suppressed(shellRoutePath.value)) return;
+    if (DateTime.now().difference(_lastShownAt) < _minGap) return;
+    if (_rng.nextDouble() > 0.45) return;
+    _tryShow(_idleLines[_rng.nextInt(_idleLines.length)]);
+  }
+
+  bool _canShow({bool force = false}) {
+    if (!mounted || _visible) return false;
+    if (_suppressed(shellRoutePath.value)) return false;
+    if (force && !_greeted) return true;
+    if (_runCount >= _maxPerRun) return false;
+    return DateTime.now().difference(_lastShownAt) >= _minGap;
+  }
+
+  void _tryShow(String line, {bool force = false}) {
+    if (!_canShow(force: force)) return;
+    _greeted = true;
+    _runCount++;
+    _lastShownAt = DateTime.now();
+    _holdTimer?.cancel();
+    setState(() {
+      _visible = true;
+      _line = line;
+    });
+    _ctl.duration = const Duration(milliseconds: 340);
+    _ctl.forward(from: 0);
+    _holdTimer = Timer(_holdFor, _startLeave);
+  }
+
+  void _startLeave() {
+    if (!mounted || !_visible) return;
+    _holdTimer?.cancel();
+    _ctl.duration = const Duration(milliseconds: 220);
+    _ctl.reverse();
+    _exitTimer?.cancel();
+    _exitTimer = Timer(const Duration(milliseconds: 240), () {
+      if (!mounted) return;
+      setState(() {
+        _visible = false;
+        _line = '';
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_visible) return const SizedBox.shrink();
 
     final WordGuardCollectiblesState bag = ref.watch(
       wordGuardCollectiblesProvider,
@@ -66,67 +236,101 @@ class PetShellBuddy extends ConsumerWidget {
     final WordGuardPetDef pet = petDef(bag.equippedPet);
     final double bottom = MediaQuery.paddingOf(context).bottom;
 
-    return Positioned(
-      left: 14,
-      bottom: 88 + bottom,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(28),
-          onTap: () {
-            Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(builder: (_) => const WgPetRoomScreen()),
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(6, 6, 10, 6),
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite.withValues(alpha: 0.94),
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: AppDesignTokens.borderGray),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.12),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+    return Positioned.fill(
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: _startLeave,
+        child: Stack(
+          children: <Widget>[
+            FadeTransition(
+              opacity: _fade.drive(Tween<double>(begin: 0, end: 0.2)),
+              child: const ColoredBox(color: Colors.black),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                WgPetActor(
-                  petId: pet.id,
-                  size: 44,
-                  autoMood: true,
-                  halo: false,
-                ),
-                const SizedBox(width: 4),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      pet.name,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                      ),
+            Align(
+              alignment: const Alignment(0, 0.44),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: bottom),
+                child: FadeTransition(
+                  opacity: _fade,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.84, end: 1).animate(_panel),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        WgPetActor(
+                          petId: pet.id,
+                          size: 84,
+                          autoMood: true,
+                        ),
+                        const SizedBox(width: 6),
+                        _SpeechBubble(text: _line, name: pet.name),
+                      ],
                     ),
-                    Text(
-                      '陪你学',
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SpeechBubble extends StatelessWidget {
+  const _SpeechBubble({required this.text, required this.name});
+
+  final String text;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 198),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.fromLTRB(13, 10, 13, 11),
+        decoration: BoxDecoration(
+          color: AppDesignTokens.appWhite,
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(16),
+            topRight: Radius.circular(16),
+            bottomLeft: Radius.circular(4),
+            bottomRight: Radius.circular(16),
           ),
+          border: Border.all(color: AppDesignTokens.borderGray),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.14),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              name,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                color: AppDesignTokens.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.35,
+                fontWeight: FontWeight.w700,
+                color: AppDesignTokens.textPrimary,
+              ),
+            ),
+          ],
         ),
       ),
     );
