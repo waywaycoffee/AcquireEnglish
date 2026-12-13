@@ -80,8 +80,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       return;
     }
     try {
-      PhonemeHintTelemetry.reporter =
-          ref.read(phonemeHintEventQueueProvider).add;
+      PhonemeHintTelemetry.reporter = ref
+          .read(phonemeHintEventQueueProvider)
+          .add;
     } catch (_) {
       // 队列建不起来就当没有埋点，不能影响界面。
     }
@@ -117,116 +118,113 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 
   void _startSubtitleDeferredBoot() {
-      // Touch status provider so library course UI can show fill progress.
-      ref.read(subtitleCompletionStatusProvider);
-      configureSharedBilibiliSubtitleApi(
-        ref.read(acquireApiClientProvider),
-      );
-      // Shared-cache hit (no Whisper job): adopt local EN/ZH paths into catalog.
-      SubtitleCompletionStatusHub.instance.bindSharedApplied(({
-        required String episodeId,
-        String? enPath,
-        String? zhPath,
-      }) {
-        unawaited(() async {
-          final List<LibraryCourseData> courses = ref.read(
-            libraryCatalogProvider,
-          );
-          for (final LibraryCourseData course in courses) {
-            for (final LibraryEpisodeItem episode in course.episodes) {
-              if (episode.id != episodeId) {
-                continue;
-              }
-              await ref.read(libraryCatalogProvider.notifier).updateEpisodeLocalMedia(
-                    courseId: course.id,
-                    episodeId: episodeId,
-                    enSubtitlePath: enPath,
-                    zhSubtitlePath: zhPath,
-                  );
-              unawaited(
-                ref.read(subtitleCompletionStatusProvider.notifier).refresh(),
-              );
-              return;
+    // Touch status provider so library course UI can show fill progress.
+    ref.read(subtitleCompletionStatusProvider);
+    configureSharedBilibiliSubtitleApi(ref.read(acquireApiClientProvider));
+    // Shared-cache hit (no Whisper job): adopt local EN/ZH paths into catalog.
+    SubtitleCompletionStatusHub.instance.bindSharedApplied(({
+      required String episodeId,
+      String? enPath,
+      String? zhPath,
+    }) {
+      unawaited(() async {
+        final List<LibraryCourseData> courses = ref.read(
+          libraryCatalogProvider,
+        );
+        for (final LibraryCourseData course in courses) {
+          for (final LibraryEpisodeItem episode in course.episodes) {
+            if (episode.id != episodeId) {
+              continue;
             }
+            await ref
+                .read(libraryCatalogProvider.notifier)
+                .updateEpisodeLocalMedia(
+                  courseId: course.id,
+                  episodeId: episodeId,
+                  enSubtitlePath: enPath,
+                  zhSubtitlePath: zhPath,
+                );
+            unawaited(
+              ref.read(subtitleCompletionStatusProvider.notifier).refresh(),
+            );
+            return;
           }
-        }());
-      });
-      unawaited(SubtitleCompletionRuntime.instance.init());
-      SubtitleCompletionScheduler.instance.attach(
-        settingsReader: () => ref.read(learningSettingsProvider),
-        catalogReader: () => ref.read(libraryCatalogProvider),
-        catalogNotifier: () => ref.read(libraryCatalogProvider.notifier),
-        onProgress: (String episodeId, String label) {
-          ref
-              .read(subtitleCompletionStatusProvider.notifier)
-              .reportProgress(episodeId, label);
-        },
-        onQueueChanged: () {
-          unawaited(
-            ref.read(subtitleCompletionStatusProvider.notifier).refresh(),
-          );
-        },
-        onPersisted:
-            ({
-              required String episodeId,
-              required String englishPath,
-              required String chinesePath,
-            }) async {
-              await ref
-                  .read(libraryCatalogProvider.notifier)
-                  .relinkEpisodeSubtitleFiles(episodeId: episodeId);
-              // Also write the exact paths the worker just persisted (covers
-              // the race where files land a tick before existsSync).
-              final List<LibraryCourseData> courses = ref.read(
-                libraryCatalogProvider,
-              );
-              for (final LibraryCourseData course in courses) {
-                for (final LibraryEpisodeItem episode in course.episodes) {
-                  if (episode.id != episodeId) {
-                    continue;
-                  }
-                  await ref
-                      .read(libraryCatalogProvider.notifier)
-                      .updateEpisodeLocalMedia(
-                        courseId: course.id,
-                        episodeId: episodeId,
-                        enSubtitlePath: englishPath,
-                        zhSubtitlePath: chinesePath,
-                      );
-                  unawaited(
-                    ref
-                        .read(subtitleCompletionStatusProvider.notifier)
-                        .refresh(),
-                  );
-                  final AuthSessionState auth = ref.read(authSessionProvider);
-                  final String? sourceKey = bilibiliEpisodeCacheKey(
+        }
+      }());
+    });
+    unawaited(SubtitleCompletionRuntime.instance.init());
+    SubtitleCompletionScheduler.instance.attach(
+      settingsReader: () => ref.read(learningSettingsProvider),
+      catalogReader: () => ref.read(libraryCatalogProvider),
+      catalogNotifier: () => ref.read(libraryCatalogProvider.notifier),
+      onProgress: (String episodeId, String label) {
+        ref
+            .read(subtitleCompletionStatusProvider.notifier)
+            .reportProgress(episodeId, label);
+      },
+      onQueueChanged: () {
+        unawaited(
+          ref.read(subtitleCompletionStatusProvider.notifier).refresh(),
+        );
+      },
+      onPersisted:
+          ({
+            required String episodeId,
+            required String englishPath,
+            required String chinesePath,
+          }) async {
+            await ref
+                .read(libraryCatalogProvider.notifier)
+                .relinkEpisodeSubtitleFiles(episodeId: episodeId);
+            // Also write the exact paths the worker just persisted (covers
+            // the race where files land a tick before existsSync).
+            final List<LibraryCourseData> courses = ref.read(
+              libraryCatalogProvider,
+            );
+            for (final LibraryCourseData course in courses) {
+              for (final LibraryEpisodeItem episode in course.episodes) {
+                if (episode.id != episodeId) {
+                  continue;
+                }
+                await ref
+                    .read(libraryCatalogProvider.notifier)
+                    .updateEpisodeLocalMedia(
+                      courseId: course.id,
+                      episodeId: episodeId,
+                      enSubtitlePath: englishPath,
+                      zhSubtitlePath: chinesePath,
+                    );
+                unawaited(
+                  ref.read(subtitleCompletionStatusProvider.notifier).refresh(),
+                );
+                final AuthSessionState auth = ref.read(authSessionProvider);
+                final String? sourceKey = bilibiliEpisodeCacheKey(
+                  course: course,
+                  episode: episode,
+                  sourceUrl: episode.sourceUrl,
+                  videoAsset: episode.videoAsset,
+                );
+                final AcquireApiClient api = ref.read(acquireApiClientProvider);
+                // Audit → shared (if quality OK) + always upsert personal.
+                unawaited(
+                  syncEpisodeSubtitlesToCloud(
+                    api: api,
+                    isLoggedIn: auth.isLoggedIn,
+                    sourceKey: sourceKey,
+                    sourceUrl: episode.sourceUrl,
+                    englishPath: englishPath,
+                    chinesePath: chinesePath,
                     course: course,
                     episode: episode,
-                    sourceUrl: episode.sourceUrl,
-                    videoAsset: episode.videoAsset,
-                  );
-                  final AcquireApiClient api =
-                      ref.read(acquireApiClientProvider);
-                  // Audit → shared (if quality OK) + always upsert personal.
-                  unawaited(
-                    syncEpisodeSubtitlesToCloud(
-                      api: api,
-                      isLoggedIn: auth.isLoggedIn,
-                      sourceKey: sourceKey,
-                      sourceUrl: episode.sourceUrl,
-                      englishPath: englishPath,
-                      chinesePath: chinesePath,
-                      course: course,
-                      episode: episode,
-                      durationSec: episode.durationMinutes * 60,
-                      sourceOrigin: 'asr',
-                    ),
-                  );
-                  return;
-                }
+                    durationSec: episode.durationMinutes * 60,
+                    sourceOrigin: 'asr',
+                  ),
+                );
+                return;
               }
-            },
-      );
+            }
+          },
+    );
   }
 
   @override
@@ -339,7 +337,13 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                           children: <Widget>[
                             child ?? const SizedBox.shrink(),
                             const RewardToastHost(),
-                            const PetShellBuddy(),
+                            PetShellBuddy(
+                              pathOverride: router
+                                  .routerDelegate
+                                  .currentConfiguration
+                                  .uri
+                                  .path,
+                            ),
                             const CompanionDigitalHumanBall(
                               surface: CompanionBallSurface.appShell,
                             ),
@@ -373,19 +377,20 @@ double _textScaleForWidth(double width) {
 
 ThemeData _buildTheme(Brightness brightness) {
   final bool isDark = brightness == Brightness.dark;
-  final ColorScheme colorScheme = ColorScheme.fromSeed(
-    brightness: brightness,
-    seedColor: const Color(0xFF0875D8),
-    primary: const Color(0xFF0875D8),
-    surface: isDark ? const Color(0xFF17181D) : Colors.white,
-  ).copyWith(
-    primary: const Color(0xFF0875D8),
-    onPrimary: Colors.white,
-    secondary: const Color(0xFFD9D8DE),
-    onSecondary: const Color(0xFF222226),
-    surface: isDark ? const Color(0xFF17181D) : Colors.white,
-    onSurface: isDark ? Colors.white : const Color(0xFF050505),
-  );
+  final ColorScheme colorScheme =
+      ColorScheme.fromSeed(
+        brightness: brightness,
+        seedColor: const Color(0xFF0875D8),
+        primary: const Color(0xFF0875D8),
+        surface: isDark ? const Color(0xFF17181D) : Colors.white,
+      ).copyWith(
+        primary: const Color(0xFF0875D8),
+        onPrimary: Colors.white,
+        secondary: const Color(0xFFD9D8DE),
+        onSecondary: const Color(0xFF222226),
+        surface: isDark ? const Color(0xFF17181D) : Colors.white,
+        onSurface: isDark ? Colors.white : const Color(0xFF050505),
+      );
 
   final TextTheme textTheme = ThemeData(brightness: brightness).textTheme.apply(
     fontFamily: 'Nunito',

@@ -13,7 +13,11 @@ import 'word_guard_collectibles_provider.dart';
 ///
 /// 与伴读数字人球错开：宠在左下，球在右下。战斗 / 全屏播放时隐藏。
 class PetShellBuddy extends ConsumerWidget {
-  const PetShellBuddy({super.key});
+  const PetShellBuddy({super.key, this.pathOverride});
+
+  /// 壳层浮宠挂在 MaterialApp.builder 上，`GoRouterState.of` 在那个位置拿不到
+  /// 当前路由，导致大厅里也浮着，压住底部「弹珠台」入口。由外层把真实路径传进来。
+  final String? pathOverride;
 
   static bool _suppress(String path) {
     if (path.isEmpty) return false;
@@ -32,16 +36,19 @@ class PetShellBuddy extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    String path = '';
-    try {
-      path = GoRouterState.of(context).uri.path;
-    } catch (_) {
-      path = '';
+    String path = pathOverride ?? '';
+    if (path.isEmpty) {
+      try {
+        path = GoRouterState.of(context).uri.path;
+      } catch (_) {
+        path = '';
+      }
     }
     if (_suppress(path)) return const SizedBox.shrink();
 
-    final WordGuardCollectiblesState bag =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState bag = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     final WordGuardPetDef pet = petDef(bag.equippedPet);
     final double bottom = MediaQuery.paddingOf(context).bottom;
 
@@ -54,9 +61,7 @@ class PetShellBuddy extends ConsumerWidget {
           borderRadius: BorderRadius.circular(28),
           onTap: () {
             Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(
-                builder: (_) => const WgPetRoomScreen(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const WgPetRoomScreen()),
             );
           },
           child: Container(
