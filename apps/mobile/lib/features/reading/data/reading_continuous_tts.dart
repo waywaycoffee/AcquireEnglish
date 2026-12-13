@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
 import '../presentation/reading_text_spans.dart';
 
 /// One spoken unit for continuous reading (sentence, paragraph, or page chunk).
@@ -26,6 +30,45 @@ String normalizeReadingSpeechText(String text) {
       .split(RegExp(r'\s+'))
       .where((String s) => s.isNotEmpty)
       .join(' ');
+}
+
+/// Content-addressed TTS key, identical to ECS `speech_hash`:
+/// `sha256("<normalized text>|<voice>|<language>")[:40]`.
+String readingSpeechDigest(
+  String text, {
+  String voice = '',
+  String language = 'en',
+}) {
+  final String payload =
+      '${normalizeReadingSpeechText(text)}|'
+      '${voice.trim().toLowerCase()}|'
+      '${language.trim().toLowerCase().isEmpty ? 'en' : language.trim().toLowerCase()}';
+  return sha256.convert(utf8.encode(payload)).toString().substring(0, 40);
+}
+
+/// Mirror ECS `voice_segment`: lowercase, unsafe chars folded to '-'.
+String readingVoiceSegment(String voice) {
+  final String cleaned = (voice.trim().isEmpty ? 'default' : voice.trim())
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9_\-]+'), '-')
+      .replaceAll(RegExp(r'^-+|-+$'), '');
+  return cleaned.isEmpty ? 'default' : cleaned;
+}
+
+/// Server-relative mp3 path for already generated speech, or null when empty.
+String? readingCachedSpeechPath(
+  String text, {
+  required String voice,
+  String language = 'en',
+}) {
+  final String spoken = normalizeReadingSpeechText(text);
+  if (spoken.isEmpty) return null;
+  final String digest = readingSpeechDigest(
+    spoken,
+    voice: voice,
+    language: language,
+  );
+  return '/media/reading/tts/${readingVoiceSegment(voice)}/$digest.mp3';
 }
 
 /// Split [text] into sentence units with absolute word indices.

@@ -1507,31 +1507,11 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     // has cached audio; otherwise the reader would play the wrong text.
     final bool usePack = readingPackCoversUnits(sentenceUnits, packUrls);
 
-    // Pack ready → play pack sentence URLs (no CosyVoice RTT).
-    // Else one page-level synth (pages ≤1800; API allows 2000) or chunks.
-    final List<ReadingSpeakUnit> units;
-    if (usePack) {
-      units = sentenceUnits;
-    } else {
-      final String pageSpoken = normalizeReadingSpeechText(pageText);
-      final int totalWords = sentenceUnits.fold<int>(
-        0,
-        (int sum, ReadingSpeakUnit u) => sum + u.wordCount,
-      );
-      if (pageSpoken.length <= 1800 && totalWords > 0) {
-        units = <ReadingSpeakUnit>[
-          ReadingSpeakUnit(
-            text: pageSpoken,
-            startChar: sentenceUnits.first.startChar,
-            endChar: sentenceUnits.last.endChar,
-            firstWordIndex: sentenceUnits.first.firstWordIndex,
-            wordCount: totalWords,
-          ),
-        ];
-      } else {
-        units = splitReadingSpeakChunks(pageText, maxChars: 1400);
-      }
-    }
+    // Always speak sentence by sentence: every unit maps to one
+    // content-addressed mp3, so mixed pack / pre-generated cache still works
+    // and the highlight follows the screen exactly. Page-level one-shot synth
+    // is gone — ECS DashScope synthesis is disabled, so it could only fail.
+    final List<ReadingSpeakUnit> units = sentenceUnits;
     if (units.isEmpty) return;
 
     setState(() {

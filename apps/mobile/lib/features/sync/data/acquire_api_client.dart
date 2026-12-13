@@ -19,6 +19,7 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/domain/word_clip.dart';
 import '../../exam/domain/exam_pack.dart';
 import '../../player/data/softsub_paths.dart';
+import '../../reading/data/reading_continuous_tts.dart';
 import '../../serial_manga/domain/serial_manga_chapter.dart';
 import '../../serial_manga/domain/shared_vocab_novel.dart';
 import '../../writing/domain/writing_models.dart';
@@ -4115,12 +4116,53 @@ class AcquireApiClient {
     }
   }
 
+  /// Content-addressed audio URL for [text] + [voice], or null when empty.
+  ///
+  /// Mirrors ECS `reading_speech_cache.speech_hash`: sha256(`text|voice|lang`)
+  /// first 40 hex chars, stored under `/media/reading/tts/<voice>/<hash>.mp3`.
+  String? readingCachedSpeechUrl(String text, String voice) {
+    final String? path = readingCachedSpeechPath(text, voice: voice);
+    if (path == null) return null;
+    return _absoluteMediaUrl(path);
+  }
+
+  /// HEAD-probe the content-addressed cache. Cheap when the sentence was
+  /// pre-generated (long novels are fully cached); null on miss.
+  Future<String?> probeReadingCachedSpeech(
+    String text,
+    String voice, {
+    Duration timeout = const Duration(seconds: 6),
+  }) async {
+    final String? url = readingCachedSpeechUrl(text, voice);
+    if (url == null) return null;
+    try {
+      final Response<dynamic> response = await _dio.head<void>(
+        url,
+        options: Options(
+          validateStatus: (int? status) => status != null && status < 500,
+          receiveTimeout: timeout,
+          sendTimeout: timeout,
+          extra: const <String, Object>{
+            'dio_cache_interceptor_force_refresh': true,
+          },
+        ),
+      );
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
+        return url;
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Synthesize [text] with an Aliyun English voice; returns absolute audio URL
   /// cached on ECS under `/media/reading/tts/…`.
   ///
-  /// Hot path: memory cache → POST (server disk cache / synth).
+  /// Hot path: memory cache → content-addressed cache (HEAD) → POST.
   /// Concurrent identical requests share one in-flight Future (prefetch-friendly).
-  /// Skip client lookup-first: a 404 RTT would slow cold first taps.
   Future<String> readingSpeech(String text, String voice) {
     final String spoken = normalizeReadingSpeechText(text);
     if (spoken.isEmpty) {
@@ -4136,6 +4178,14 @@ class AcquireApiClient {
 
     final Future<String> work = () async {
       try {
+        // Long novels are fully pre-generated, but the server-side synth is
+        // disabled (CosyVoice forbidden). Prefer the content-addressed cache:
+        // same text always maps to the same mp3, whatever the page layout.
+        final String? cached = await probeReadingCachedSpeech(spoken, voice);
+        if (cached != null && cached.isNotEmpty) {
+          _rememberReadingSpeechUrl(key, cached);
+          return cached;
+        }
         final Response<dynamic> response = await _dio.post(
           Endpoints.readingSpeech,
           data: <String, dynamic>{
