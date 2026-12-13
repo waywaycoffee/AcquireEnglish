@@ -437,7 +437,27 @@ def _hits_from_payload(payload: dict, *, matched_tag: str):
     return hits
 
 
-async def _search_page(client, keyword: str, page: int, *, matched_tag: str, cookie: str | None):
+def _engagement(play: int, like: int) -> int:
+    """播放量为主，点赞量放大后一起比。点赞通常远小于播放。"""
+    return int(play or 0) + int(like or 0) * 40
+
+
+def _stat_pair(data: dict | None, play_hint: int = 0) -> tuple[int, int]:
+    stat = data.get("stat") if isinstance(data, dict) and isinstance(data.get("stat"), dict) else {}
+    view = int(stat.get("view") or play_hint or 0)
+    like = int(stat.get("like") or 0)
+    return view, like
+
+
+async def _search_page(
+    client,
+    keyword: str,
+    page: int,
+    *,
+    matched_tag: str,
+    cookie: str | None,
+    order: str = "click",
+):
     """WBI first, then the classic type search, then the app helper on page 1.
 
     WBI sometimes answers code 0 with only a risk voucher and no videos.
@@ -447,13 +467,13 @@ async def _search_page(client, keyword: str, page: int, *, matched_tag: str, coo
         "keyword": keyword.strip(),
         "page": page,
         "page_size": 20,
-        "order": "totalrank",
+        "order": order,
     }
     # all/v2 still paginates when WBI answers with only a risk voucher.
     endpoints = [
         (
             "https://api.bilibili.com/x/web-interface/search/all/v2",
-            {"keyword": keyword.strip(), "page": page},
+            {"keyword": keyword.strip(), "page": page, "order": order},
         ),
         (
             "https://api.bilibili.com/x/web-interface/wbi/search/type",
@@ -497,6 +517,12 @@ async def main() -> int:
     parser.add_argument("--used", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--per-category", type=int, default=0)
+    parser.add_argument(
+        "--popular",
+        action="store_true",
+        help="补全播放量和点赞量，并按播放排序再换入更高的片子",
+    )
+    parser.add_argument("--pages", type=int, default=0)
     args = parser.parse_args()
 
     api = _api_root()
@@ -603,21 +629,41 @@ async def main() -> int:
             json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
+    page_limit = args.pages or (3 if args.popular else 20)
+    pool_extra: list[dict] = []
+    extra_n: dict[str, int] = {k: 0 for k in need}
+
     async with httpx.AsyncClient(
         timeout=httpx.Timeout(25.0, connect=10.0),
         follow_redirects=True,
         headers=_bilibili_headers(cookie),
     ) as client:
+        if args.popular:
+            print(f"backfill stats {len(out)}", flush=True)
+            for i, row in enumerate(out):
+                if row.get("like") is not None and int(row.get("play") or 0) > 0:
+                    continue
+                data = await _view(client, str(row.get("bvid") or ""))
+                await asyncio.sleep(0.12)
+                views, likes = _stat_pair(data, int(row.get("play") or 0))
+                row["play"] = views
+                row["like"] = likes
+                if i % 50 == 0:
+                    _save()
+                    print(f"stats {i} play={views} like={likes}", flush=True)
+            _save()
+
         for category, level, query in QUERIES:
-            if got[category] >= need[category]:
+            if got[category] >= need[category] and not args.popular:
                 continue
-            capped_show = _show_key(query, KIDS_SHOWS) or _show_key(query, AAA_GAMES)
-            if capped_show and counts["show"].get((category, capped_show), 0) >= SHOW_CAP:
-                continue
-            if category == "游戏" and MINECRAFT.search(query) and counts["mc"] >= MC_CAP:
-                continue
-            for page in range(1, 21):
-                if got[category] >= need[category]:
+            if not args.popular:
+                capped_show = _show_key(query, KIDS_SHOWS) or _show_key(query, AAA_GAMES)
+                if capped_show and counts["show"].get((category, capped_show), 0) >= SHOW_CAP:
+                    continue
+                if category == "游戏" and MINECRAFT.search(query) and counts["mc"] >= MC_CAP:
+                    continue
+            for page in range(1, page_limit + 1):
+                if got[category] >= need[category] and not args.popular:
                     break
                 hits = await _search_page(
                     client, query, page, matched_tag=category, cookie=cookie
@@ -628,8 +674,10 @@ async def main() -> int:
                     break
                 fresh = 0
                 for play, hit in hits:
-                    if got[category] >= need[category]:
+                    if got[category] >= need[category] and not args.popular:
                         break
+                    if args.popular and got[category] >= need[category] and int(play or 0) < 2000:
+                        continue
                     bvid = str(hit.bvid or "").strip()
                     title = str(hit.title or "")
                     if not bvid.startswith("BV") or bvid in seen:
@@ -638,8 +686,20 @@ async def main() -> int:
                     early_kind = _kind(category, title, hit.author or "")
                     if not early_kind:
                         continue
-                    if not _room(category, early_kind, title, hit.author or ""):
+                    replacing = args.popular and got[category] >= need[category]
+                    if not replacing and not _room(category, early_kind, title, hit.author or ""):
                         continue
+                    if replacing and int(play or 0) > 0:
+                        worst_play = min(
+                            (
+                                int(row.get("play") or 0)
+                                for row in out
+                                if row.get("category") == category
+                            ),
+                            default=0,
+                        )
+                        if int(play or 0) < 2000 or int(play or 0) <= worst_play:
+                            continue
                     hinted = hit.duration_sec or 0
                     if hinted and (hinted < 45 or hinted > 40 * 60):
                         continue
@@ -650,15 +710,13 @@ async def main() -> int:
                     real_title = title
                     author = hit.author or ""
                     cover = hit.cover_url
-                    views = int(play or 0)
+                    views, likes = _stat_pair(data, int(play or 0))
                     if data:
                         pages = data.get("pages") or []
                         duration = int(data.get("duration") or duration or 0)
                         real_title = str(data.get("title") or title)
                         author = ((data.get("owner") or {}).get("name") or author)
                         cover = data.get("pic") or cover
-                        stat = data.get("stat") if isinstance(data.get("stat"), dict) else {}
-                        views = int(stat.get("view") or views or 0)
                     kind = _kind(category, real_title, author)
                     if not kind:
                         continue
@@ -667,35 +725,107 @@ async def main() -> int:
                         continue
                     if duration and (duration < 45 or duration > 40 * 60):
                         continue
+                    row_out = {
+                        "category": category,
+                        "search_level": level,
+                        "query": query,
+                        "bvid": bvid,
+                        "title": real_title,
+                        "author": author,
+                        "duration_sec": duration,
+                        "pages": len(pages) or 1,
+                        "play": views,
+                        "like": likes,
+                        "pick": kind,
+                        "cover_url": cover,
+                        "watch_url": f"https://www.bilibili.com/video/{bvid}",
+                        "level_status": "unconfirmed",
+                    }
+                    if replacing:
+                        worst = min(
+                            (
+                                _engagement(row.get("play"), row.get("like"))
+                                for row in out
+                                if row.get("category") == category
+                            ),
+                            default=0,
+                        )
+                        if _engagement(views, likes) <= worst:
+                            continue
+                        seen.add(bvid)
+                        pool_extra.append(row_out)
+                        same = [row for row in pool_extra if row.get("category") == category]
+                        if len(same) > 40:
+                            same.sort(
+                                key=lambda row: _engagement(row.get("play"), row.get("like")),
+                                reverse=True,
+                            )
+                            drop = {id(row) for row in same[40:]}
+                            pool_extra[:] = [row for row in pool_extra if id(row) not in drop]
+                        extra_n[category] = sum(1 for row in pool_extra if row.get("category") == category)
+                        print(
+                            f"better {category} play={views} like={likes} {real_title[:40]}",
+                            flush=True,
+                        )
+                        continue
                     if not _room(category, kind, real_title, author):
                         continue
                     seen.add(bvid)
                     got[category] += 1
                     _take(category, kind, real_title, author)
-                    out.append(
-                        {
-                            "category": category,
-                            "search_level": level,
-                            "query": query,
-                            "bvid": bvid,
-                            "title": real_title,
-                            "author": author,
-                            "duration_sec": duration,
-                            "pages": len(pages) or 1,
-                            "play": views,
-                            "pick": kind,
-                            "cover_url": cover,
-                            "watch_url": f"https://www.bilibili.com/video/{bvid}",
-                            "level_status": "unconfirmed",
-                        }
-                    )
+                    out.append(row_out)
                     _save()
                     print(
                         f"{category} {got[category]}/{need[category]} {bvid} {real_title[:48]}",
                         flush=True,
                     )
-                if fresh == 0:
+                if fresh == 0 and not args.popular:
                     break
+
+    if args.popular and pool_extra:
+        print(f"reselect extras {len(pool_extra)}", flush=True)
+        pool = out + pool_extra
+        counts["mc"] = 0
+        counts["generic_game"] = 0
+        counts["generic_kids"] = 0
+        counts["author"] = {}
+        counts["show"] = {}
+        for key in got:
+            got[key] = 0
+        ranked = []
+        for row in pool:
+            category = str(row.get("category") or "")
+            title = str(row.get("title") or "")
+            author = str(row.get("author") or "")
+            kind = _kind(category, title, author)
+            if category not in got or not kind:
+                continue
+            ranked.append(
+                (
+                    -_engagement(row.get("play"), row.get("like")),
+                    kind_rank.get(kind, 9),
+                    row,
+                    kind,
+                )
+            )
+        ranked.sort(key=lambda item: (item[0], item[1]))
+        kept = []
+        seen_keep: set[str] = set()
+        for _, _, row, kind in ranked:
+            category = str(row.get("category") or "")
+            title = str(row.get("title") or "")
+            author = str(row.get("author") or "")
+            bvid = str(row.get("bvid") or "")
+            if bvid in seen_keep:
+                continue
+            if got[category] >= need[category] or not _room(category, kind, title, author):
+                continue
+            seen_keep.add(bvid)
+            got[category] += 1
+            _take(category, kind, title, author)
+            row["pick"] = kind
+            kept.append(row)
+        out = kept
 
     _save()
     print("COUNTS", json.dumps(got, ensure_ascii=False))
