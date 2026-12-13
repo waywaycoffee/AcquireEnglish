@@ -8,6 +8,8 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
+import 'forest_journal.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
 import 'word_guard_collectibles_provider.dart';
 
 /// 宠物房：出战、升星（碎片）、进化（进化盒），演出走 atlas 动画。
@@ -19,6 +21,8 @@ class WgPetRoomScreen extends ConsumerStatefulWidget {
 }
 
 class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
+  ForestMoment _preview = ForestMoment.greet;
+  int _previewSeq = 0;
   WordGuardFxAtlas? _atlas;
   String _fxName = '';
   int _fxSeq = 0;
@@ -54,11 +58,18 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
-    final WordGuardCollectiblesNotifier notifier =
-        ref.read(wordGuardCollectiblesProvider.notifier);
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
+    final WordGuardCollectiblesNotifier notifier = ref.read(
+      wordGuardCollectiblesProvider.notifier,
+    );
 
+    final history = ref.watch(learningActivityProvider);
+    final today = history.today;
+    final tasks = forestTasks(today);
+    final claimed = state.journalDay == today.dayKey;
+    final lead = state.equippedPet;
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: WgBackdrop(
@@ -126,6 +137,118 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                     child: ListView(
                       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
                       children: <Widget>[
+                        Card(
+                          color: WgPalette.cream,
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    WgPetActor(
+                                      petId: lead,
+                                      size: 76,
+                                      action: _preview.action,
+                                      actionSeq: _previewSeq,
+                                      showDisc: false,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${petDef(lead).name} · 默契 ${state.friendship[lead.name] ?? 0}',
+                                            style: const TextStyle(
+                                              fontSize: 17,
+                                              fontWeight: FontWeight.w900,
+                                              color: WgPalette.ink,
+                                            ),
+                                          ),
+                                          Text(
+                                            '今天一起学了 ${history.todayStudyMinutes} 分钟\n跟读 ${today.shadowingCount} 次 · 收藏 ${today.savedWordCount} 词',
+                                            style: const TextStyle(
+                                              color: WgPalette.inkSoft,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  petTalent(lead),
+                                  style: const TextStyle(
+                                    color: WgPalette.leafDark,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  '每日默契 · ${tasks.length}/5  ${tasks.join(" · ")}',
+                                  style: const TextStyle(color: WgPalette.ink),
+                                ),
+                                const SizedBox(height: 6),
+                                LinearProgressIndicator(
+                                  value: tasks.length / 5,
+                                  color: WgPalette.leaf,
+                                ),
+                                const SizedBox(height: 6),
+                                const Text(
+                                  '任选两项 · 阅读、视听、复习各 2 分钟，跟读 3 次或收藏 3 条。每日全队领一次。',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: WgPalette.inkSoft,
+                                  ),
+                                ),
+                                FilledButton(
+                                  onPressed: claimed || tasks.length < 2
+                                      ? null
+                                      : () async {
+                                          final msg = await notifier
+                                              .claimJournal();
+                                          if (!mounted) return;
+                                          setState(() {
+                                            _preview = ForestMoment.highFive;
+                                            _previewSeq++;
+                                          });
+                                          await _toast(msg);
+                                        },
+                                  child: Text(
+                                    claimed
+                                        ? '已领取'
+                                        : '击掌领取默契 · ${tasks.length.clamp(0, 2)}/2',
+                                  ),
+                                ),
+                                const Divider(),
+                                const Text(
+                                  '动作小剧场 · 点一下和我互动',
+                                  style: TextStyle(
+                                    color: WgPalette.ink,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Wrap(
+                                  spacing: 6,
+                                  children: [
+                                    for (final m in ForestMoment.values)
+                                      ChoiceChip(
+                                        label: Text(m.title),
+                                        selected: _preview == m,
+                                        onSelected: (_) => setState(() {
+                                          _preview = m;
+                                          _previewSeq++;
+                                        }),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         for (final WordGuardPetDef pet in kWordGuardPets)
                           _petCard(pet, state, notifier),
                       ],
@@ -135,9 +258,7 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
               ),
               if (_atlas != null && _fxName.isNotEmpty)
                 Positioned.fill(
-                  child: IgnorePointer(
-                    child: Center(child: _fx(_atlas!)),
-                  ),
+                  child: IgnorePointer(child: Center(child: _fx(_atlas!))),
                 ),
             ],
           ),
@@ -267,8 +388,8 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                           height: 34,
                           enabled: state.shards >= pet.shardCost,
                           onPressed: () async {
-                            final WordGuardEarnResult r =
-                                await notifier.unlockPetWithShards(pet.id);
+                            final WordGuardEarnResult r = await notifier
+                                .unlockPetWithShards(pet.id);
                             _playFx('egg-hatch');
                             await _toast(r.message);
                           },
@@ -291,8 +412,8 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                           primary: false,
                           enabled: stars < 2 && state.shards >= 10,
                           onPressed: () async {
-                            final WordGuardEarnResult r =
-                                await notifier.starUpPet(pet.id);
+                            final WordGuardEarnResult r = await notifier
+                                .starUpPet(pet.id);
                             if (r.shardDelta >= 0 && r.message.contains('成功')) {
                               _playFx('star-up');
                             }
@@ -305,12 +426,13 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                               : '进化 $evolveShardCost碎片+$evolveCost盒',
                           height: 34,
                           primary: false,
-                          enabled: tier < 3 &&
+                          enabled:
+                              tier < 3 &&
                               state.boxes >= evolveCost &&
                               state.shards >= evolveShardCost,
                           onPressed: () async {
-                            final WordGuardEvolutionOutcome out =
-                                await notifier.evolvePet(pet.id);
+                            final WordGuardEvolutionOutcome out = await notifier
+                                .evolvePet(pet.id);
                             if (out.ok) {
                               _playFx('evolve');
                               await _toast(

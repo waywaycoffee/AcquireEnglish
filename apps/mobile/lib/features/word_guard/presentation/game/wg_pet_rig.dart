@@ -12,7 +12,23 @@ import 'wg_skin.dart';
 ///
 /// [idle] 呼吸 / [walk] 走路循环 / [play] 起跳 / [rest] 打盹 /
 /// [attack] 扑击 / [hurt] 受击 / [win] 胜利 / [evolve] 进化。
-enum WgPetAction { idle, walk, play, rest, attack, hurt, win, evolve }
+enum WgPetAction {
+  idle,
+  walk,
+  play,
+  rest,
+  attack,
+  hurt,
+  win,
+  evolve,
+  read,
+  listen,
+  collect,
+  highFive,
+  cheer,
+  wave,
+  speak,
+}
 
 /// 宠物的可动部件。
 ///
@@ -195,6 +211,78 @@ WgPetPose solvePetPose({
   final bool hasFlame = rig.part(WgPetPartId.crest) != null;
 
   switch (action) {
+    case WgPetAction.wave:
+    case WgPetAction.read:
+    case WgPetAction.listen:
+    case WgPetAction.collect:
+    case WgPetAction.highFive:
+    case WgPetAction.cheer:
+    case WgPetAction.speak:
+      final double envelope = math.sin(math.pi * phase);
+      final double beat = math.sin(phase * math.pi * 4) * envelope;
+      final bool reading = action == WgPetAction.read;
+      final bool hearing = action == WgPetAction.listen;
+      final bool clap = action == WgPetAction.highFive;
+      final bool wave = action == WgPetAction.wave;
+      final bool speaking = action == WgPetAction.speak;
+      final bool collecting = action == WgPetAction.collect;
+      final double reach = clap ? math.pow(envelope, 4).toDouble() : envelope;
+      bodyRot = hearing
+          ? -.15 * reach
+          : reading
+          ? .045 * beat
+          : .055 * beat;
+      bodyDy = reading
+          ? .02 * reach
+          : clap
+          ? -.055 * reach
+          : -.012 * beat;
+      bodySy = 1 + (hearing ? .035 * reach : .022 * beat);
+      _addXf(
+        parts,
+        WgPetPartId.earL,
+        WgPartXf(rot: hearing ? -.39 * reach : -.10 * beat),
+      );
+      _addXf(
+        parts,
+        WgPetPartId.earR,
+        WgPartXf(rot: hearing ? .12 * beat : .10 * beat),
+      );
+      _addXf(parts, WgPetPartId.tail, WgPartXf(rot: .28 * beat));
+      _addXf(
+        parts,
+        WgPetPartId.mouth,
+        WgPartXf(dy: speaking ? .024 * beat : 0),
+      );
+      for (final id in [WgPetPartId.pawR, WgPetPartId.armR]) {
+        _addXf(
+          parts,
+          id,
+          WgPartXf(
+            rot: wave
+                ? -.58 * reach + .33 * beat
+                : clap
+                ? -.72 * reach
+                : -.16 * beat,
+            dy: clap || wave
+                ? -.09 * reach
+                : collecting
+                ? -.06 * reach
+                : -.02 * beat,
+          ),
+        );
+      }
+      for (final id in [WgPetPartId.pawL, WgPetPartId.armL]) {
+        _addXf(
+          parts,
+          id,
+          WgPartXf(
+            rot: collecting ? .42 * reach : .14 * beat,
+            dy: collecting ? -.06 * reach : .02 * beat,
+          ),
+        );
+      }
+      glow = clap || collecting ? .65 * reach : 0;
     case WgPetAction.idle:
       // 呼吸：横向压、纵向拉，脚底锚点不动
       bodySy = 1 + 0.028 * sw;

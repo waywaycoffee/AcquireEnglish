@@ -158,61 +158,61 @@ WgSkillPower skillPower(WgSkillId id, int level, WordGuardCombatProfile p) {
   final double armor = p.armor.toDouble();
   return switch (id) {
     WgSkillId.frostNova => WgSkillPower(
-        damage: (atk * 0.9 * lv).round().clamp(4, 99999),
-        heal: 0,
-        duration: 2.4 * lv,
-        slow: 0.55,
-        targets: 99,
-      ),
+      damage: (atk * 0.9 * lv).round().clamp(4, 99999),
+      heal: 0,
+      duration: 2.4 * lv,
+      slow: 0.55,
+      targets: 99,
+    ),
     WgSkillId.chainBolt => WgSkillPower(
-        damage: (atk * 1.5 * lv).round().clamp(6, 99999),
-        heal: 0,
-        duration: 0,
-        slow: 0,
-        targets: 3 + level,
-      ),
+      damage: (atk * 1.5 * lv).round().clamp(6, 99999),
+      heal: 0,
+      duration: 0,
+      slow: 0,
+      targets: 3 + level,
+    ),
     WgSkillId.meteor => WgSkillPower(
-        damage: (atk * 2.8 * lv).round().clamp(10, 99999),
-        heal: 0,
-        duration: 0,
-        slow: 0,
-        targets: 99,
-      ),
+      damage: (atk * 2.8 * lv).round().clamp(10, 99999),
+      heal: 0,
+      duration: 0,
+      slow: 0,
+      targets: 99,
+    ),
     WgSkillId.healPulse => WgSkillPower(
-        damage: 0,
-        heal: (hp * 0.18 * lv).round().clamp(2, 60),
-        duration: 0,
-        slow: 0,
-        targets: 1,
-      ),
+      damage: 0,
+      heal: (hp * 0.18 * lv).round().clamp(2, 60),
+      duration: 0,
+      slow: 0,
+      targets: 1,
+    ),
     WgSkillId.guardShield => WgSkillPower(
-        damage: 0,
-        heal: 0,
-        duration: (1.6 + armor / 22).clamp(1.6, 5.0),
-        slow: 0,
-        targets: 1,
-      ),
+      damage: 0,
+      heal: 0,
+      duration: (1.6 + armor / 22).clamp(1.6, 5.0),
+      slow: 0,
+      targets: 1,
+    ),
     WgSkillId.rapidFire => WgSkillPower(
-        damage: (atk * 0.55 * lv).round().clamp(3, 9999),
-        heal: 0,
-        duration: 4.0 + level,
-        slow: 0,
-        targets: 1,
-      ),
+      damage: (atk * 0.55 * lv).round().clamp(3, 9999),
+      heal: 0,
+      duration: 4.0 + level,
+      slow: 0,
+      targets: 1,
+    ),
     WgSkillId.wordBurst => WgSkillPower(
-        damage: (atk * 2.2 * lv).round().clamp(8, 99999),
-        heal: 0,
-        duration: 0,
-        slow: 0,
-        targets: 99,
-      ),
+      damage: (atk * 2.2 * lv).round().clamp(8, 99999),
+      heal: 0,
+      duration: 0,
+      slow: 0,
+      targets: 99,
+    ),
     WgSkillId.thornRing => WgSkillPower(
-        damage: (atk * 0.7 * lv).round().clamp(3, 9999),
-        heal: 0,
-        duration: 3 + level * 0.5,
-        slow: 0,
-        targets: 99,
-      ),
+      damage: (atk * 0.7 * lv).round().clamp(3, 9999),
+      heal: 0,
+      duration: 3 + level * 0.5,
+      slow: 0,
+      targets: 99,
+    ),
   };
 }
 
@@ -247,7 +247,9 @@ List<WgSkillChoice> rollSkillChoices({
   required Random rng,
   int maxSlots = 4,
 }) {
-  final Set<WgSkillId> have = <WgSkillId>{for (final WgSkillSlot s in owned) s.id};
+  final Set<WgSkillId> have = <WgSkillId>{
+    for (final WgSkillSlot s in owned) s.id,
+  };
   final List<WgSkillId> fresh = <WgSkillId>[
     for (final WgSkillDef d in kWgSkills)
       if (!have.contains(d.id)) d.id,
@@ -288,4 +290,26 @@ List<WgSkillChoice> rollSkillChoices({
     );
   }
   return out.take(3).toList(growable: false);
+}
+
+enum ForestCombo {
+  iceBolt(WgSkillId.frostNova, WgSkillId.chainBolt, '冰雷传导', '连锁多传 2 次并减速'),
+  shatter(WgSkillId.frostNova, WgSkillId.meteor, '冰晶爆裂', '陨星对减速目标伤害翻倍'),
+  shower(WgSkillId.meteor, WgSkillId.rapidFire, '流星雨', '陨星触发 3 秒连珠'),
+  thorns(WgSkillId.guardShield, WgSkillId.thornRing, '荆棘壁垒', '护盾同时触发荆棘'),
+  life(WgSkillId.healPulse, WgSkillId.guardShield, '生命守护', '治疗附带 3 秒护盾'),
+  letters(WgSkillId.wordBurst, WgSkillId.chainBolt, '字母风暴', '爆发刷新连锁电'),
+  flood(WgSkillId.wordBurst, WgSkillId.rapidFire, '单词洪流', '连珠中爆发增强 50%');
+
+  const ForestCombo(this.a, this.b, this.title, this.effect);
+  final WgSkillId a, b;
+  final String title, effect;
+  bool paired(Iterable<WgSkillId> ids) => ids.contains(a) && ids.contains(b);
+  bool triggers(WgSkillId id) =>
+      id ==
+      switch (this) {
+        ForestCombo.iceBolt => b,
+        ForestCombo.shatter => b,
+        _ => a,
+      };
 }

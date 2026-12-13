@@ -50,6 +50,11 @@ Future<BossQuizOutcome> showBossQuizSegment(
   required Future<void> Function(String lemma) onPlay,
   String title = '首领考验',
 }) async {
+  BossQuizOutcome partial = const BossQuizOutcome(
+    asked: 0,
+    correct: 0,
+    leaks: [],
+  );
   final BossQuizOutcome? result = await showModalBottomSheet<BossQuizOutcome>(
     context: context,
     isScrollControlled: true,
@@ -58,21 +63,19 @@ Future<BossQuizOutcome> showBossQuizSegment(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (BuildContext context) => _BossQuizBody(
+      onProgress: (v) => partial = v,
       questions: questions,
       onPlay: onPlay,
       title: title,
     ),
   );
-  return result ??
-      BossQuizOutcome(
-        asked: questions.length,
-        correct: 0,
-        leaks: questions.map((BossQuizQuestion q) => q.lemma).toList(),
-      );
+  return result ?? partial;
 }
 
 class _BossQuizBody extends StatefulWidget {
+  final ValueChanged<BossQuizOutcome> onProgress;
   const _BossQuizBody({
+    required this.onProgress,
     required this.questions,
     required this.onPlay,
     required this.title,
@@ -91,6 +94,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
   int _correct = 0;
   String? _picked;
   final List<String> _leaks = <String>[];
+  bool _showHint = false;
 
   Future<void> _pick(String option) async {
     if (_picked != null) return;
@@ -104,6 +108,13 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
         _leaks.add(q.lemma);
       }
     });
+    widget.onProgress(
+      BossQuizOutcome(
+        asked: _index + 1,
+        correct: _correct,
+        leaks: List.of(_leaks),
+      ),
+    );
     await Future<void>.delayed(const Duration(milliseconds: 620));
     if (!mounted) return;
     if (_index + 1 >= widget.questions.length) {
@@ -117,6 +128,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
       return;
     }
     setState(() {
+      _showHint = false;
       _index++;
       _picked = null;
     });
@@ -149,7 +161,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
                 ),
                 const Spacer(),
                 Text(
-                  q.listen ? '听发音选中文' : '看中文选英文',
+                  q.listen && !_showHint ? '听音选英文' : '看中文选英文',
                   style: TextStyle(
                     fontSize: 12,
                     color: AppDesignTokens.textSecondary,
@@ -158,13 +170,21 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
               ],
             ),
             const SizedBox(height: 14),
-            if (q.listen)
-              Center(
-                child: FilledButton.tonalIcon(
-                  onPressed: () => unawaited(widget.onPlay(q.lemma)),
-                  icon: const Icon(Icons.volume_up_rounded),
-                  label: const Text('播放单词发音'),
-                ),
+            if (q.listen && !_showHint)
+              Column(
+                children: [
+                  Center(
+                    child: FilledButton.tonalIcon(
+                      onPressed: () => unawaited(widget.onPlay(q.lemma)),
+                      icon: const Icon(Icons.volume_up_rounded),
+                      label: const Text('播放单词发音'),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => setState(() => _showHint = true),
+                    child: const Text('不方便听？看释义'),
+                  ),
+                ],
               )
             else
               Container(
@@ -193,7 +213,7 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
               Padding(
                 padding: const EdgeInsets.only(top: 8, bottom: 2),
                 child: Text(
-                  okNow ? '答对：全屏清怪 + 屏障 +2，然后翻技能卡' : '答错：屏障 -8',
+                  okNow ? '答对啦！' : '再记一次 · ${q.lemma}  ${q.gloss}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,

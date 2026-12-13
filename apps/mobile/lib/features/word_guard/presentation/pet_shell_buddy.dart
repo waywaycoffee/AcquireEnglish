@@ -7,6 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'fx/reward_events.dart';
+import 'forest_journal.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
+import '../../authentication/presentation/account_storage.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -37,16 +40,16 @@ class PetShellSummon extends ChangeNotifier {
 
   static final PetShellSummon instance = PetShellSummon._();
 
-  final List<String> _queue = <String>[];
+  final List<(String, WgPetAction)> _queue = <(String, WgPetAction)>[];
 
-  void summon(String line) {
+  void summon(String line, {WgPetAction action = WgPetAction.win}) {
     if (line.trim().isEmpty) return;
     if (_queue.length >= 3) return;
-    _queue.add(line);
+    _queue.add((line, action));
     notifyListeners();
   }
 
-  String? take() {
+  (String, WgPetAction)? take() {
     if (_queue.isEmpty) return null;
     return _queue.removeAt(0);
   }
@@ -64,25 +67,49 @@ class PetMomentBus {
   static final PetMomentBus instance = PetMomentBus._();
 
   int _streak = 0;
+  int _misses = 0;
+  bool _recovering = false;
 
   int get streak => _streak;
 
   void noteAnswer({required bool correct}) {
     if (!correct) {
       _streak = 0;
+      if (++_misses == 2) {
+        _recovering = true;
+        PetShellSummon.instance.summon(
+          '先看一眼例句，咱们再试一次。',
+          action: WgPetAction.cheer,
+        );
+      }
       return;
+    }
+    _misses = 0;
+    if (_recovering) {
+      _recovering = false;
+      PetShellSummon.instance.summon(
+        '这次想起来了！击个掌。',
+        action: WgPetAction.highFive,
+      );
     }
     _streak++;
     if (_streak == 3) {
-      PetShellSummon.instance.summon('连对 3 题，没看出来你还挺稳。');
+      PetShellSummon.instance.summon('连对 3 题！节奏刚刚好。');
     } else if (_streak == 8) {
-      PetShellSummon.instance.summon('连对 8 题，我记你一笔。');
+      PetShellSummon.instance.summon(
+        '连对 8 题！来个庆祝跳。',
+        action: WgPetAction.evolve,
+      );
     } else if (_streak == 15) {
-      PetShellSummon.instance.summon('连对 15 题，这一轮你说了算。');
+      PetShellSummon.instance.summon('连续 15 题！我们一起做到了。');
     }
   }
 
-  void reset() => _streak = 0;
+  void reset() {
+    _streak = 0;
+    _misses = 0;
+    _recovering = false;
+  }
 }
 
 /// 壳层宠物：不再常驻悬浮，而是偶尔「出场」一次，说完就走。
@@ -126,6 +153,18 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
 
   bool _visible = false;
   String _line = '';
+  WgPetAction _action = WgPetAction.idle;
+  int _seq = 0;
+  Timer? _pendingTimer;
+  (String, WgPetAction)? _pending;
+  bool _muted = false;
+  void _onQuiet() {
+    if (shellPetQuiet.value > 0) {
+      _pending = null;
+      if (_visible) _startLeave();
+    }
+  }
+
   int _runCount = 0;
   DateTime _lastShownAt = DateTime.fromMillisecondsSinceEpoch(0);
   bool _greeted = false;
@@ -155,8 +194,28 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       reverseCurve: Curves.easeInCubic,
     );
 
+    shellPetQuiet.addListener(_onQuiet);
     shellRoutePath.addListener(_onPathChanged);
     PetShellSummon.instance.addListener(_onSummon);
+    ref.listenManual(studyAccountProvider, (prev, next) {
+      _pending = null;
+      _pendingTimer?.cancel();
+      PetMomentBus.instance.reset();
+      if (_visible) _startLeave();
+    });
+    ref.listenManual(learningActivityProvider.select((s) => s.today), (a, b) {
+      if (a == null) return;
+      final reaction = forestReaction(a, b);
+      if (reaction == null) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (_suppressed(shellRoutePath.value)) {
+          _pending = (reaction.$2, reaction.$1.action);
+        } else {
+          _tryShow(reaction.$2, force: true, action: reaction.$1.action);
+        }
+      });
+    });
     _rewardSub = ref.read(rewardBusProvider).stream.listen(_onReward);
 
     // 进场先给一次，让用户看到形态变了；之后交给事件与空闲兜底。
@@ -164,11 +223,16 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       _tryShow(_idleLines[0], force: !_greeted);
     });
 
-    _idleTimer = Timer.periodic(const Duration(seconds: 20), (_) => _idleProbe());
+    _idleTimer = Timer.periodic(
+      const Duration(seconds: 20),
+      (_) => _idleProbe(),
+    );
   }
 
   @override
   void dispose() {
+    _pendingTimer?.cancel();
+    shellPetQuiet.removeListener(_onQuiet);
     shellRoutePath.removeListener(_onPathChanged);
     PetShellSummon.instance.removeListener(_onSummon);
     _rewardSub?.cancel();
@@ -190,8 +254,23 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       if (!mounted || _visible) return;
       final String path = shellRoutePath.value;
       if (!_isMainTab(path)) return;
+      final pending = _pending;
+      if (pending != null && !_suppressed(path)) {
+        _pending = null;
+        _tryShow(pending.$1, force: true, action: pending.$2);
+        return;
+      }
       if (_rng.nextDouble() > 0.65) return;
-      _tryShow(_lineFor(path));
+      _tryShow(
+        _lineFor(path),
+        action: switch (path) {
+          '/oral' => WgPetAction.speak,
+          '/library' => WgPetAction.listen,
+          '/reading' => WgPetAction.read,
+          '/vocab' => WgPetAction.win,
+          _ => WgPetAction.walk,
+        },
+      );
     });
   }
 
@@ -210,7 +289,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     '/home' => '今天先学十分钟？',
     '/vocab' => '这些词我陪你过。',
     '/library' => '找个片子看？',
-    '/oral' => '张嘴就行，我不笑你。',
+    '/oral' => '先说一句，我来听！',
     '/reading' => '挑一本，我趴着听。',
     _ => '我在这儿。',
   };
@@ -228,18 +307,20 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       _ => null,
     };
     if (event.kind == RewardKind.pet) {
-      _tryShow('${event.label.isEmpty ? '新伙伴' : event.label}来了，我也去看看。',
-          force: true);
+      _tryShow(
+        '${event.label.isEmpty ? '新伙伴' : event.label}来了，我也去看看。',
+        force: true,
+      );
       return;
     }
     // 奖励是明确的正反馈时机，跳过最小间隔与次数上限，只受沉浸页约束。
-    if (line != null) _tryShow(line, force: true);
+    if (line != null) _tryShow(line, force: true, action: WgPetAction.win);
   }
 
   void _onSummon() {
-    final String? line = PetShellSummon.instance.take();
+    final (String, WgPetAction)? line = PetShellSummon.instance.take();
     if (line == null) return;
-    _tryShow(line, force: true);
+    _tryShow(line.$1, force: true, action: line.$2);
   }
 
   void _idleProbe() {
@@ -261,7 +342,16 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     return DateTime.now().difference(_lastShownAt) >= _minGap;
   }
 
-  void _tryShow(String line, {bool force = false}) {
+  void _tryShow(
+    String line, {
+    bool force = false,
+    WgPetAction action = WgPetAction.wave,
+  }) {
+    if (_muted || !mounted || _suppressed(shellRoutePath.value)) return;
+    if (force && _visible && line != _line) {
+      _pending = (line, action);
+      return;
+    }
     if (!_canShow(force: force)) return;
     _greeted = true;
     _runCount++;
@@ -270,6 +360,8 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     setState(() {
       _visible = true;
       _line = line;
+      _action = action;
+      _seq++;
     });
     _ctl.duration = const Duration(milliseconds: 340);
     _ctl.forward(from: 0);
@@ -288,6 +380,15 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
         _visible = false;
         _line = '';
       });
+      final next = _pending;
+      _pending = null;
+      if (next != null) {
+        _pendingTimer?.cancel();
+        _pendingTimer = Timer(
+          const Duration(milliseconds: 350),
+          () => _tryShow(next.$1, force: true, action: next.$2),
+        );
+      }
     });
   }
 
@@ -301,42 +402,72 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     final WordGuardPetDef pet = petDef(bag.equippedPet);
     final double bottom = MediaQuery.paddingOf(context).bottom;
 
-    return Positioned.fill(
-      child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onTap: _startLeave,
-        child: Stack(
-          children: <Widget>[
-            FadeTransition(
-              opacity: _fade.drive(Tween<double>(begin: 0, end: 0.2)),
-              child: const ColoredBox(color: Colors.black),
-            ),
-            Align(
-              alignment: const Alignment(0, 0.34),
-              child: Padding(
-                padding: EdgeInsets.only(bottom: bottom),
-                child: FadeTransition(
-                  opacity: _fade,
-                  child: ScaleTransition(
-                    scale: Tween<double>(begin: 0.84, end: 1).animate(_panel),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: <Widget>[
-                        WgPetActor(
+    final bool reduce = MediaQuery.disableAnimationsOf(context);
+    if (MediaQuery.viewInsetsOf(context).bottom > 0 ||
+        _suppressed(shellRoutePath.value))
+      return const SizedBox.shrink();
+    return Positioned(
+      left: 10,
+      right: 10,
+      bottom: bottom + 80,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Material(
+          type: MaterialType.transparency,
+          child: FadeTransition(
+            opacity: _fade,
+            child: ScaleTransition(
+              alignment: Alignment.bottomLeft,
+              scale: Tween<double>(
+                begin: reduce ? 1 : .92,
+                end: 1,
+              ).animate(_panel),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Semantics(
+                    button: true,
+                    label: '和${pet.name}击掌，长按本次静音',
+                    child: GestureDetector(
+                      onLongPress: () {
+                        _muted = true;
+                        _pending = null;
+                        _startLeave();
+                      },
+                      onTap: () {
+                        _exitTimer?.cancel();
+                        _ctl.forward();
+                        setState(() {
+                          _seq++;
+                          _action = WgPetAction.highFive;
+                          _line = 'High five! 一起加油！';
+                        });
+                        _holdTimer?.cancel();
+                        _holdTimer = Timer(_holdFor, _startLeave);
+                      },
+                      child: TickerMode(
+                        enabled: !reduce,
+                        child: WgPetActor(
                           petId: pet.id,
-                          size: 84,
-                          autoMood: true,
+                          size: 74,
+                          showDisc: false,
+                          action: reduce ? WgPetAction.idle : _action,
+                          actionSeq: _seq,
                         ),
-                        const SizedBox(width: 6),
-                        _SpeechBubble(text: _line, name: pet.name),
-                      ],
+                      ),
                     ),
                   ),
-                ),
+                  Flexible(
+                    child: GestureDetector(
+                      onTap: _startLeave,
+                      child: _SpeechBubble(text: _line, name: pet.name),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

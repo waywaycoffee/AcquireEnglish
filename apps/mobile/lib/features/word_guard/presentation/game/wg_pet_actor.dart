@@ -160,6 +160,13 @@ class _WgPetActorState extends State<WgPetActor>
   }
 
   Duration _durationOf(WgPetAction a) => switch (a) {
+    WgPetAction.read ||
+    WgPetAction.listen ||
+    WgPetAction.wave ||
+    WgPetAction.collect ||
+    WgPetAction.speak ||
+    WgPetAction.highFive ||
+    WgPetAction.cheer => const Duration(milliseconds: 1650),
     WgPetAction.play => const Duration(milliseconds: 1150),
     WgPetAction.attack => const Duration(milliseconds: 620),
     WgPetAction.hurt => const Duration(milliseconds: 520),
@@ -222,7 +229,7 @@ class _WgPetActorState extends State<WgPetActor>
       WgPetAction.hurt => actProgress,
       WgPetAction.win => actProgress,
       WgPetAction.evolve => actProgress,
-      WgPetAction.rest => actProgress,
+      _ => actProgress,
     };
     return solvePetPose(
       action: _mode,
@@ -258,6 +265,11 @@ class _WgPetActorState extends State<WgPetActor>
           return RepaintBoundary(
             child: CustomPaint(
               size: Size.square(s),
+              foregroundPainter: _MomentProps(
+                _mode,
+                ((_seconds - _actStart) * 1000000 / _actDur.inMicroseconds)
+                    .clamp(0.0, 1.0),
+              ),
               painter: WgPetPainter(
                 image: img,
                 rig: _rig,
@@ -348,4 +360,123 @@ class _Bubble extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MomentProps extends CustomPainter {
+  const _MomentProps(this.action, this.phase);
+  final WgPetAction action;
+  final double phase;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (phase <= 0 || phase >= 1) return;
+    final double k = math.sin(math.pi * phase).clamp(0.0, 1.0);
+    final Paint pen = Paint()..strokeCap = StrokeCap.round;
+    void tint(Color c) {
+      pen.color = c.withValues(alpha: k);
+    }
+
+    canvas.save();
+    canvas.scale(size.shortestSide / 100);
+    switch (action) {
+      case WgPetAction.read:
+        canvas.translate(50, 92 - 11 * k);
+        for (final double d in [-1.0, 1.0]) {
+          final Path page = Path()
+            ..moveTo(0, 1)
+            ..lineTo(22 * d, -5)
+            ..lineTo(22 * d, 11)
+            ..lineTo(0, 17)
+            ..close();
+          tint(const Color(0xFFFFF5D9));
+          canvas.drawPath(page, pen..style = PaintingStyle.fill);
+          tint(WgPalette.leafDark);
+          canvas.drawPath(
+            page,
+            pen
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          );
+          for (final double y in [5.0, 9.0]) {
+            canvas.drawLine(
+              Offset(4 * d, y),
+              Offset(17 * d, y - 3),
+              pen..strokeWidth = 1,
+            );
+          }
+        }
+        tint(WgPalette.candy);
+        canvas.drawLine(
+          const Offset(0, 1),
+          Offset(math.cos(math.pi * phase) * 20, -12 * k),
+          pen..strokeWidth = 2,
+        );
+      case WgPetAction.listen:
+      case WgPetAction.speak:
+        for (int j = 0; j < 3; j++) {
+          tint(j == 1 ? Colors.white : WgPalette.gold);
+          final double radius =
+              8 + j * 5 + math.sin(phase * 4 * math.pi + j) * 2;
+          canvas.drawArc(
+            Rect.fromCircle(
+              center: Offset(
+                action == WgPetAction.listen ? 78 : 68,
+                action == WgPetAction.listen ? 23 : 54,
+              ),
+              radius: radius,
+            ),
+            -.72,
+            1.44,
+            false,
+            pen
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.8,
+          );
+        }
+      case WgPetAction.collect:
+        canvas.translate(
+          58 + 14 * (1 - k),
+          8 + 68 * Curves.easeOut.transform((phase * 1.7).clamp(0, 1)),
+        );
+        canvas.rotate(.28 * math.cos(phase * math.pi));
+        final RRect card = RRect.fromRectAndRadius(
+          const Rect.fromLTWH(-11, -13, 22, 26),
+          const Radius.circular(4),
+        );
+        tint(Colors.white);
+        canvas.drawRRect(card, pen);
+        tint(WgPalette.leafDark);
+        canvas.drawRRect(
+          card,
+          pen
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(-6, 0)
+            ..lineTo(-1, 5)
+            ..lineTo(7, -5),
+          pen..strokeWidth = 3,
+        );
+      case WgPetAction.highFive:
+      case WgPetAction.cheer:
+        tint(action == WgPetAction.cheer ? WgPalette.candy : WgPalette.gold);
+        for (int j = 0; j < 6; j++) {
+          final angle = j * math.pi / 3;
+          final center = Offset(80, 35 - 12 * phase);
+          canvas.drawLine(
+            center + Offset.fromDirection(angle, k * 6),
+            center + Offset.fromDirection(angle, k * 14),
+            pen..strokeWidth = 2.8,
+          );
+        }
+      default:
+        break;
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MomentProps old) =>
+      old.phase != phase || old.action != action;
 }
