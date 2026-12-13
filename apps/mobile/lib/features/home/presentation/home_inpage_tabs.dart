@@ -284,7 +284,7 @@ class _StudyTabPreview extends StatelessWidget {
         const SizedBox(height: 14),
         _SectionHeader(
           colors: colors,
-          title: 'Reading covers',
+          title: '今日阅读',
           action: null,
           chevron: true,
         ),

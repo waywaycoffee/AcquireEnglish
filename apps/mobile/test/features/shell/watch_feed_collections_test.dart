@@ -153,6 +153,19 @@ void main() {
         contains('考试'));
   });
 
+  test('film includes shows and talks without unrelated pronunciation lessons', () {
+    final all = [
+      _course('series', title: '绝望主妇'),
+      _course('phonics', title: '发音之旅 48 个音标'),
+      _course('speech', title: 'TED 演讲'),
+    ];
+    expect(
+      watchCoursesFor(all: all, lane: WatchLaneId.film, fineId: 'all')
+          .map((course) => course.id),
+      unorderedEquals(['series', 'speech']),
+    );
+  });
+
   test('popular cartoons and big games land in their chips', () {
     final List<LibraryCourseData> all = <LibraryCourseData>[
       _course('peppa', title: '小猪佩奇 Peppa Pig English'),

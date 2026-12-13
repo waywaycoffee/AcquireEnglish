@@ -170,7 +170,9 @@ bool _inLane(LibraryCourseData course, WatchLaneId lane) {
     case WatchLaneId.cartoon:
       return _isCartoon(course);
     case WatchLaneId.film:
-      return !_isCartoon(course);
+      return !_isCartoon(course) &&
+          (_matchesFine(course, 'interest_drama') ||
+              _matchesCategory(course, 'ted'));
     case WatchLaneId.study:
       return _matchesCategory(course, 'oral') ||
           _matchesCategory(course, 'ted') ||
@@ -215,6 +217,11 @@ bool _matchesFine(LibraryCourseData course, String fineId) {
   }
   if (fineId == 'all') return true;
   if (fineId == 'kids') {
+  if (fineId == 'interest_drama') {
+    // Imported series often have only the show's title and no category.
+    const seriesTitles = ['绝望主妇', '生活大爆炸', '老友记', '摩登家庭', '破产姐妹'];
+    if (seriesTitles.any(course.title.contains)) return true;
+  }
     return _isKnownKidsShow(_blob(course));
   }
   if (fineId == 'anime') {

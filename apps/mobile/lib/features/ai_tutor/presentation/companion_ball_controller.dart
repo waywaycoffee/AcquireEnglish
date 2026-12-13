@@ -140,14 +140,15 @@ class CompanionBallController extends Notifier<CompanionBallState> {
 
   @override
   CompanionBallState build() {
-    Future<void>.microtask(_hydrate);
+    final Ref owner = ref;
+    Future<void>.microtask(() => _hydrate(owner));
     return const CompanionBallState();
   }
 
-  Future<void> _hydrate() async {
+  Future<void> _hydrate(Ref owner) async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      if (_dirty) return;
+      if (!owner.mounted || _dirty) return;
       final CompanionTeachPolicy mode = CompanionTeachPolicyX.parse(
         prefs.getString(kCompanionTeachPolicyPrefsKey),
       );
@@ -161,7 +162,7 @@ class CompanionBallController extends Notifier<CompanionBallState> {
       );
       syncPendingFromStore();
     } catch (_) {
-      state = state.copyWith(hydrated: true);
+      if (owner.mounted) state = state.copyWith(hydrated: true);
     }
   }
 
@@ -190,7 +191,7 @@ class CompanionBallController extends Notifier<CompanionBallState> {
   }
 
   void setFullscreenSuppress(bool value) {
-    if (state.fullscreenSuppress == value) return;
+    if (!ref.mounted || state.fullscreenSuppress == value) return;
     state = state.copyWith(fullscreenSuppress: value);
   }
 

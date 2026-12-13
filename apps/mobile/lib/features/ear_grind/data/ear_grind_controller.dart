@@ -242,9 +242,14 @@ class EarGrindController extends Notifier<EarGrindState> {
     );
   }
 
+  Future<void> closeIfCurrent(EarGrindSession session) async {
+    if (!ref.mounted || !identical(state.session, session)) return;
+    await stopAndClose();
+  }
+
   Future<void> stopAndClose() async {
     await _tearDown(stopFg: true);
-    state = const EarGrindState();
+    if (ref.mounted) state = const EarGrindState();
   }
 
   Future<void> _tearDown({required bool stopFg}) async {

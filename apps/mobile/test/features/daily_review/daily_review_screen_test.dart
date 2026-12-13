@@ -390,6 +390,8 @@ void main() {
     // Finish auto-play of the headword so sentence listen can start.
     gates.first.complete();
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byTooltip('听原句'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('听原句'));
     await tester.pump();
     expect(

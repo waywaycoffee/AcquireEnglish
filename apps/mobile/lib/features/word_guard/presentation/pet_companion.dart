@@ -99,7 +99,7 @@ class PetCompanionHint extends ConsumerWidget {
             child: WgPetActor(
               petId: pet.id,
               size: size,
-              autoMood: true,
+              animateIdle: false,
               action: switch (mood) {
                 PetCompanionMood.cheer => WgPetAction.win,
                 PetCompanionMood.soft => WgPetAction.rest,

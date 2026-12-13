@@ -1,8 +1,18 @@
+import 'package:common_learn_english/features/reading/data/reading_cover_cache.dart';
 import 'package:common_learn_english/features/reading/presentation/reading_book_cover.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('picture books with a shared long path keep distinct jackets', () {
+    const prefix = 'https://example.org/media/reading/tapbooks/raz/level-aa/illustrated/';
+    expect(
+      readingCoverCacheKey('${prefix}lake.jpg'),
+      isNot(readingCoverCacheKey('${prefix}fish.jpg')),
+    );
+    expect(readingCoverCacheKey('/media/reading/covers/abcdef12.jpg'), 'abcdef12');
+  });
+
   testWidgets('standing hardcover shows spine title and imprint', (
     WidgetTester tester,
   ) async {

@@ -121,19 +121,22 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byKey(const Key('vocab-daily-new-limit')), findsOneWidget);
     expect(find.text('每天 20 词'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('vocab-daily-new-limit')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('每日新学数量'), findsOneWidget);
     expect(find.byKey(const Key('vocab-daily-new-preset-30')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('vocab-daily-new-preset-30')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(container.read(wordReviewSettingsProvider).dailyNewLimit, 30);
     expect(container.read(dailyReviewProvider).dailyNewLimit, 30);

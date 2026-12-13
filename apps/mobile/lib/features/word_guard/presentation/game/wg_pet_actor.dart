@@ -25,6 +25,7 @@ class WgPetActor extends StatefulWidget {
     this.action = WgPetAction.idle,
     this.actionSeq = 0,
     this.autoMood = false,
+    this.animateIdle = true,
     this.showDisc = true,
     super.key,
   });
@@ -39,6 +40,9 @@ class WgPetActor extends StatefulWidget {
 
   /// 大厅 / 宠物房用：自动在呼吸、玩耍、休息之间轮换。
   final bool autoMood;
+
+  /// Learning hints only need a short reaction when the answer changes.
+  final bool animateIdle;
 
   /// 是否画底板圆盘（列表小图标可以关掉）。
   final bool showDisc;
@@ -72,7 +76,8 @@ class _WgPetActorState extends State<WgPetActor>
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_onTick)..start();
+    _ticker = createTicker(_onTick);
+    if (widget.animateIdle || widget.autoMood) _ticker.start();
     _loadImage();
     if (widget.autoMood) {
       _mode = WgPetAction.idle;
@@ -87,6 +92,7 @@ class _WgPetActorState extends State<WgPetActor>
   void didUpdateWidget(WgPetActor oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.petId != oldWidget.petId) _loadImage();
+    if (widget.animateIdle && !_ticker.isActive) _ticker.start();
     if (widget.actionSeq != oldWidget.actionSeq &&
         widget.action != WgPetAction.idle) {
       _play(widget.action);
@@ -117,6 +123,12 @@ class _WgPetActorState extends State<WgPetActor>
     }
     _updateBlink(_seconds);
     _clock.value = _seconds;
+    if (!widget.animateIdle && !widget.autoMood &&
+        (_mode == WgPetAction.idle ||
+            (_mode == WgPetAction.rest &&
+                _seconds - _actStart >= _actDur.inMicroseconds / 1000000))) {
+      _ticker.stop();
+    }
   }
 
   void _updateBlink(double t) {
@@ -180,6 +192,10 @@ class _WgPetActorState extends State<WgPetActor>
     if (!mounted) return;
     _moodTimer?.cancel();
     _restHoldTimer?.cancel();
+    if (!_ticker.isActive) {
+      _seconds = 0;
+      _ticker.start();
+    }
     _actDur = _durationOf(action);
     _actStart = _seconds;
     setState(() => _mode = action);

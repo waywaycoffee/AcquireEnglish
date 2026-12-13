@@ -44,8 +44,8 @@ class StudyTopBar extends StatelessWidget {
     return Container(
       color: colors.background,
       padding: EdgeInsets.fromLTRB(4, topInset + 2, 4, 4),
-      child: SizedBox(
-        height: 44,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: <Widget>[
             IconButton(
@@ -59,6 +59,7 @@ class StudyTopBar extends StatelessWidget {
             ),
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Text(

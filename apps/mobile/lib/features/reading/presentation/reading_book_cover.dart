@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../../shared/presentation/media/cover_image.dart';
@@ -214,55 +212,56 @@ class _FlatClothCover extends StatelessWidget {
   }
 }
 
+class _CachedJacket extends StatefulWidget {
+  const _CachedJacket({
+    required super.key,
+    required this.url,
+    required this.fallback,
+  });
+
+  final String url;
+  final Widget fallback;
+
+  @override
+  State<_CachedJacket> createState() => _CachedJacketState();
+}
+
+class _CachedJacketState extends State<_CachedJacket> {
+  late final String? local = cachedReadingCoverPathSync(widget.url);
+  late final Future<String?> download = ensureReadingCoverCached(widget.url);
+
+  @override
+  Widget build(BuildContext context) {
+    if (local != null) return _image(local!);
+    return FutureBuilder<String?>(
+      future: download,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return widget.fallback;
+        }
+        return _image(
+          snapshot.data ?? resolveReadingCoverRemoteUrl(widget.url),
+        );
+      },
+    );
+  }
+
+  Widget _image(String path) => CoverImage(
+    path: path,
+    fit: BoxFit.cover,
+    errorBuilder: (_, __, ___) => widget.fallback,
+  );
+}
+
 /// Flat shelf tile jacket (K12 textbooks): cache then paint real cover art.
-class _RemoteFlatJacket extends StatefulWidget {
+class _RemoteFlatJacket extends StatelessWidget {
   const _RemoteFlatJacket({required this.url, required this.fallback});
 
   final String url;
   final Widget fallback;
 
   @override
-  State<_RemoteFlatJacket> createState() => _RemoteFlatJacketState();
-}
-
-class _RemoteFlatJacketState extends State<_RemoteFlatJacket> {
-  String? _localPath;
-  bool _failed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _localPath = cachedReadingCoverPathSync(widget.url);
-    if (_localPath == null) {
-      unawaited(_cache());
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant _RemoteFlatJacket oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url) {
-      _failed = false;
-      _localPath = cachedReadingCoverPathSync(widget.url);
-      if (_localPath == null) {
-        unawaited(_cache());
-      }
-    }
-  }
-
-  Future<void> _cache() async {
-    final String? path = await ensureReadingCoverCached(widget.url);
-    if (!mounted) return;
-    if (path != null && path.isNotEmpty) {
-      setState(() => _localPath = path);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final String paint = (_localPath != null && _localPath!.isNotEmpty)
-        ? _localPath!
-        : resolveReadingCoverRemoteUrl(widget.url);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(3),
@@ -276,23 +275,7 @@ class _RemoteFlatJacketState extends State<_RemoteFlatJacket> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(3),
-        child: _failed || paint.isEmpty
-            ? widget.fallback
-            : CoverImage(
-                path: paint,
-                fit: BoxFit.cover,
-                errorBuilder:
-                    (BuildContext context, Object error, StackTrace? st) {
-                  if (!_failed) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted) {
-                        setState(() => _failed = true);
-                      }
-                    });
-                  }
-                  return widget.fallback;
-                },
-              ),
+        child: _CachedJacket(key: ValueKey(url), url: url, fallback: fallback),
       ),
     );
   }
@@ -315,17 +298,12 @@ const List<String> _serifFallback = <String>[
   'Source Han Serif SC',
 ];
 
-class _RemoteJacket extends StatefulWidget {
+class _RemoteJacket extends StatelessWidget {
   const _RemoteJacket({required this.url, required this.fallback});
 
   final String url;
   final Widget fallback;
 
-  @override
-  State<_RemoteJacket> createState() => _RemoteJacketState();
-}
-
-class _RemoteJacketState extends State<_RemoteJacket> {
   static const BorderRadius _radius = BorderRadius.only(
     topLeft: Radius.circular(2),
     bottomLeft: Radius.circular(2),
@@ -333,45 +311,8 @@ class _RemoteJacketState extends State<_RemoteJacket> {
     bottomRight: Radius.circular(4),
   );
 
-  String? _localPath;
-  bool _failed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _localPath = cachedReadingCoverPathSync(widget.url);
-    if (_localPath == null) {
-      unawaited(_cache());
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant _RemoteJacket oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url) {
-      _failed = false;
-      _localPath = cachedReadingCoverPathSync(widget.url);
-      if (_localPath == null) {
-        unawaited(_cache());
-      }
-    }
-  }
-
-  Future<void> _cache() async {
-    final String? path = await ensureReadingCoverCached(widget.url);
-    if (!mounted) {
-      return;
-    }
-    if (path != null && path.isNotEmpty) {
-      setState(() => _localPath = path);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final String paint = (_localPath != null && _localPath!.isNotEmpty)
-        ? _localPath!
-        : resolveReadingCoverRemoteUrl(widget.url);
     return DecoratedBox(
       decoration: const BoxDecoration(
         borderRadius: _radius,
@@ -391,23 +332,7 @@ class _RemoteJacketState extends State<_RemoteJacket> {
       ),
       child: ClipRRect(
         borderRadius: _radius,
-        child: _failed || paint.isEmpty
-            ? widget.fallback
-            : CoverImage(
-                path: paint,
-                fit: BoxFit.cover,
-                errorBuilder:
-                    (BuildContext context, Object error, StackTrace? st) {
-                  if (!_failed) {
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (mounted) {
-                        setState(() => _failed = true);
-                      }
-                    });
-                  }
-                  return widget.fallback;
-                },
-              ),
+        child: _CachedJacket(key: ValueKey(url), url: url, fallback: fallback),
       ),
     );
   }

@@ -509,7 +509,11 @@ class VocabTodayTab extends ConsumerWidget {
     switch (method) {
       case VocabStudyMethod.sequential:
         if (book != null && book.id.trim().isNotEmpty) {
-          await context.push(syllabusBookSessionRoute(book.id));
+          if (ref.read(syllabusBooksProvider).activeBookId == book.id) {
+            await context.push(syllabusBookSessionRoute(book.id));
+          } else {
+            await startSyllabusBookSession(ref, context, book, promptForGenre: false);
+          }
         } else {
           await context.push('${SGRoute.reviewSession.route}?due=1&kind=word');
         }
