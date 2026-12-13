@@ -330,7 +330,8 @@ enum AppNavDestination {
   String get shellRoute {
     switch (shellTab) {
       case library:
-        return library.route;
+        // 「看看」始终回到学习首页。视频浏览仍使用独立的 /library。
+        return home.route;
       case reading:
         return reading.route;
       case oralCoach:

@@ -197,20 +197,28 @@ bool _isAuthOrLegalPath(String location) {
       location == SGRoute.userAgreement.route;
 }
 
+String appEntryLocation({
+  required bool splashDone,
+  required bool signedIn,
+  required bool onboardingDone,
+}) {
+  if (!splashDone) return '/onboarding/auth-guide';
+  if (!signedIn) return SGRoute.login.route;
+  if (!onboardingDone) return '/onboarding';
+  return SGRoute.home.route;
+}
+
 @riverpod
 GoRouter goRouter(Ref ref) {
   final bool signedIn = ref.watch(authSessionProvider).isLoggedIn;
-  String coldStart() {
-    if (!readSessionSplashDone()) return '/onboarding/auth-guide';
-    if (!signedIn) return SGRoute.login.route;
-    if (!readOnboardingCompletedSync()) return '/onboarding';
-    return SGRoute.library.route;
-  }
-
   return GoRouter(
   // Cold start: splash → login → onboarding → home.
   // Vocab placement is skippable; home reminds until completed.
-  initialLocation: coldStart(),
+  initialLocation: appEntryLocation(
+    splashDone: readSessionSplashDone(),
+    signedIn: signedIn,
+    onboardingDone: readOnboardingCompletedSync(),
+  ),
   // 路由一变就掐掉视频声音：页面被新页面盖住时不会 dispose，
   // 不处理就会出现“界面已经切走、视频还在后台出声”。
   observers: <NavigatorObserver>[VideoPlaybackRouteObserver()],

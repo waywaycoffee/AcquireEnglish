@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../navigation/presentation/navigation_destination.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
 enum HomeInpageTab { study, recommend, settings }
 
-/// In-page tabs on `/home` (学习 / 推荐 / 配置). Rail stays on 学习.
+/// 学习首页保留待办、推荐和配置，视频入口打开独立的浏览页。
 class HomeInpageTabBar extends StatelessWidget {
   const HomeInpageTabBar({
     required this.value,
@@ -26,9 +28,10 @@ class HomeInpageTabBar extends StatelessWidget {
           for (int i = 0; i < HomeInpageTab.values.length; i++) ...<Widget>[
             if (i > 0) const SizedBox(width: 10),
             Expanded(
+              flex: HomeInpageTab.values[i] == HomeInpageTab.study ? 3 : 2,
               child: _TabButton(
                 label: switch (HomeInpageTab.values[i]) {
-                  HomeInpageTab.study => '学习',
+                  HomeInpageTab.study => '今日待办',
                   HomeInpageTab.recommend => '推荐',
                   HomeInpageTab.settings => '配置',
                 },
@@ -38,6 +41,16 @@ class HomeInpageTabBar extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(width: 10),
+          Expanded(
+            flex: 2,
+            child: _TabButton(
+              label: '视频',
+              selected: false,
+              colors: colors,
+              onTap: () => context.go(AppNavDestination.library.route),
+            ),
+          ),
         ],
       ),
     );
