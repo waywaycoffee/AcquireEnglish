@@ -30,7 +30,7 @@ for line in Path(".env").read_text(encoding="utf-8", errors="ignore").splitlines
         os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 cmd = sys.argv[1]
-inbox = Path("/tmp/mag_inbox_mg")
+inbox = Path("/opt/acquireenglish/tmp/mag_inbox_mg")
 inbox.mkdir(parents=True, exist_ok=True)
 
 if cmd == "pull":

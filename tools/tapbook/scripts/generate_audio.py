@@ -88,6 +88,14 @@ def text_tokens(text: str) -> list[str]:
     return [token.casefold() for token in TOKEN_RE.findall(normalized)]
 
 
+def timing_compare_tokens(text: str) -> list[str]:
+    """Flatten hyphenated tokens so Edge WordBoundary splits still match page text."""
+    flat: list[str] = []
+    for token in text_tokens(text):
+        flat.extend(part for part in token.split("-") if part)
+    return flat
+
+
 def atomic_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".part")
@@ -219,9 +227,9 @@ def prior_entry(cache: dict, job: dict, root: Path) -> dict | None:
                 token
                 for timing in timings
                 if isinstance(timing, dict)
-                for token in text_tokens(str(timing.get("text", "")))
+                for token in timing_compare_tokens(str(timing.get("text", "")))
             ]
-            if cached_tokens != text_tokens(job["text"]):
+            if cached_tokens != timing_compare_tokens(job["text"]):
                 return None
         return entry
 

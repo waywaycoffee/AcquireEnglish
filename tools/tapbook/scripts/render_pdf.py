@@ -20,14 +20,23 @@ class ToolError(RuntimeError):
 
 
 def run_tool(command: list[str], *, timeout: int = 120) -> subprocess.CompletedProcess[str]:
+    # Force UTF-8 decode: Windows locale (GBK) otherwise loses stdout on Latin-1/UTF-8 PDF text.
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
     except FileNotFoundError as exc:
         raise ToolError(f"required tool not found: {command[0]}") from exc
     except subprocess.TimeoutExpired as exc:
         raise ToolError(f"tool timed out after {timeout}s: {command[0]}") from exc
     if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()
+        detail = (result.stderr or result.stdout or "").strip()
         raise ToolError(f"{command[0]} failed (exit {result.returncode}): {detail[:500]}")
     return result
 
@@ -155,17 +164,19 @@ def render(input_pdf: Path, output_dir: Path, dpi: int = 150, ocr_lang: str = "e
         image_width, image_height = jpeg_dimensions(image_path)
 
         extracted = run_tool(["pdftotext", "-f", str(page_number), "-l", str(page_number), "-layout", str(input_pdf), "-"])
+        page_text = extracted.stdout or ""
         text_path = text_dir / f"{page_id}.txt"
-        text_path.write_text(extracted.stdout, encoding="utf-8")
+        text_path.write_text(page_text, encoding="utf-8")
 
         ocr = run_tool(["tesseract", str(image_path), "stdout", "-l", ocr_lang, "tsv"], timeout=180)
         ocr_path = ocr_dir / f"{page_id}.json"
+        ocr_tsv = ocr.stdout or ""
         ocr_data = {
             "sourcePdfPage": page_number,
             "imageWidth": image_width,
             "imageHeight": image_height,
             "language": ocr_lang,
-            "words": read_ocr_tsv(ocr.stdout, image_width, image_height),
+            "words": read_ocr_tsv(ocr_tsv, image_width, image_height),
         }
         ocr_path.write_text(json.dumps(ocr_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         pages.append({
@@ -174,7 +185,7 @@ def render(input_pdf: Path, output_dir: Path, dpi: int = 150, ocr_lang: str = "e
             "width": image_width,
             "height": image_height,
             "sourceText": f"source-text/{text_path.name}",
-            "hasTextLayer": bool(extracted.stdout.strip()),
+            "hasTextLayer": bool(page_text.strip()),
             "ocr": f"ocr/{ocr_path.name}",
             "ocrWords": len(ocr_data["words"]),
         })
