@@ -126,10 +126,11 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
   Widget build(BuildContext context) {
     final BossQuizQuestion q = widget.questions[_index];
     final bool answered = _picked != null;
+    final bool okNow = answered && q.isCorrect(_picked!);
 
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 30),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,52 +157,173 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            if (q.listen) ...<Widget>[
+            const SizedBox(height: 14),
+            if (q.listen)
               Center(
                 child: FilledButton.tonalIcon(
                   onPressed: () => unawaited(widget.onPlay(q.lemma)),
                   icon: const Icon(Icons.volume_up_rounded),
                   label: const Text('播放单词发音'),
                 ),
-              ),
-              const SizedBox(height: 14),
-            ] else ...<Widget>[
-              Text(
-                q.gloss,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                  color: AppDesignTokens.textPrimary,
+              )
+            else
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF3F7F2),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppDesignTokens.borderGray),
+                ),
+                child: Text(
+                  _promptOf(q.gloss),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 24,
+                    height: 1.25,
+                    fontWeight: FontWeight.w900,
+                    color: AppDesignTokens.textPrimary,
+                  ),
                 ),
               ),
-              const SizedBox(height: 14),
-            ],
-            for (final String option in q.options)
+            const SizedBox(height: 6),
+            if (answered)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton(
-                  onPressed: answered ? null : () => unawaited(_pick(option)),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(46),
-                    backgroundColor: answered && option == q.correct
-                        ? AppDesignTokens.successSoft
-                        : null,
-                    side: BorderSide(
-                      color: answered && option == _picked && option != q.correct
-                          ? AppDesignTokens.dangerText
-                          : AppDesignTokens.borderGray,
-                    ),
-                  ),
-                  child: Text(
-                    option,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                padding: const EdgeInsets.only(top: 8, bottom: 2),
+                child: Text(
+                  okNow ? '答对：全屏清怪 + 屏障 +2，然后翻技能卡' : '答错：屏障 -8',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: okNow
+                        ? const Color(0xFF14702E)
+                        : AppDesignTokens.dangerText,
                   ),
                 ),
+              ),
+            const SizedBox(height: 10),
+            for (int i = 0; i < q.options.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _optionTile(i, q.options[i], q, answered),
               ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// 题干只留第一条中文释义，去掉音标、词性和换行。
+  String _promptOf(String gloss) {
+    final String flat = gloss.replaceAll(r'\n', '\n').replaceAll('·', ' ');
+    final int zh = flat.indexOf(RegExp(r'[\u4e00-\u9fa5]'));
+    if (zh < 0) {
+      return flat.replaceAll('\n', ' ').trim();
+    }
+    final String tail = flat.substring(zh);
+    String out = tail.split(RegExp(r'[\n;；,，、]')).first.trim();
+    out = out.replaceAll(RegExp(r'\s+'), '');
+    if (out.length > 16) {
+      out = '${out.substring(0, 16)}…';
+    }
+    return out.isEmpty ? '选出对应的英文' : out;
+  }
+
+  Widget _optionTile(
+    int index,
+    String option,
+    BossQuizQuestion q,
+    bool answered,
+  ) {
+    final bool isCorrect = option == q.correct;
+    final bool isPicked = option == _picked;
+    final bool reveal = answered && (isCorrect || isPicked);
+
+    Color bg = Colors.white;
+    Color border = AppDesignTokens.borderGray;
+    Color fg = AppDesignTokens.textPrimary;
+    if (reveal) {
+      if (isCorrect) {
+        bg = AppDesignTokens.successSoft;
+        border = const Color(0xFF3FA85B);
+        fg = const Color(0xFF14702E);
+      } else {
+        bg = const Color(0xFFFFECEA);
+        border = AppDesignTokens.dangerText;
+        fg = AppDesignTokens.dangerText;
+      }
+    }
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 120),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: border, width: reveal ? 2 : 1.2),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: answered ? null : () => unawaited(_pick(option)),
+          child: SizedBox(
+            height: 58,
+            child: Row(
+              children: <Widget>[
+                const SizedBox(width: 12),
+                Container(
+                  width: 26,
+                  height: 26,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: reveal && isCorrect
+                        ? const Color(0xFF3FA85B)
+                        : const Color(0xFFEDF1EA),
+                  ),
+                  child: Text(
+                    String.fromCharCode(65 + index),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      color: reveal && isCorrect
+                          ? Colors.white
+                          : AppDesignTokens.textSecondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    option,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: fg,
+                    ),
+                  ),
+                ),
+                if (isCorrect && answered)
+                  const Icon(
+                    Icons.check_circle_rounded,
+                    size: 22,
+                    color: Color(0xFF3FA85B),
+                  )
+                else if (isPicked && !isCorrect)
+                  Icon(
+                    Icons.cancel_rounded,
+                    size: 22,
+                    color: AppDesignTokens.dangerText,
+                  ),
+                const SizedBox(width: 12),
+              ],
+            ),
+          ),
         ),
       ),
     );

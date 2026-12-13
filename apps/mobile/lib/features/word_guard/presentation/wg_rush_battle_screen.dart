@@ -16,7 +16,6 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
-import '../domain/word_guard_fx_atlas.dart';
 import 'boss_quiz_sheet.dart';
 import 'fx/ink_red_intro.dart';
 import 'game/wg_pet_actor.dart';
@@ -85,8 +84,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   final List<WgSkillSlot> _skills = <WgSkillSlot>[];
 
   WordGuardCombatProfile _profile = wordGuardMiniCombatProfile();
-  WordGuardFxAtlas? _fxAtlas;
-  int _ultSeq = 0;
   int _barrier = 100;
   int _barrierMax = 100;
 
@@ -162,9 +159,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Future<void> _bootstrap() async {
-    try {
-      _fxAtlas = await WordGuardFxAtlas.load();
-    } catch (_) {}
     final List<WordGuardCard> deck = _loadDeck();
     await _audio.prepare();
     if (!mounted) return;
@@ -928,7 +922,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     setState(() {
       _flash = max(_flash, 0.55);
       _shake = max(_shake, 0.6);
-      _ultSeq++;
       switch (slot.id) {
         case WgSkillId.frostNova:
           for (final _Mob m in List<_Mob>.from(_mobs)) {
@@ -936,7 +929,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(x: 0.5, y: 0.5, color: const Color(0xFF6FC3F7), radius: 0.6),
+            _Pulse(x: 0.5, y: 0.5, color: const Color(0xFF6FC3F7), radius: 0.78),
           );
         case WgSkillId.chainBolt:
           final List<_Mob> alive = List<_Mob>.from(_mobs)
@@ -1009,7 +1002,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(x: 0.5, y: 0.5, color: BrandPalette.candy, radius: 0.75),
+            _Pulse(x: 0.5, y: 0.5, color: BrandPalette.candy, radius: 0.9),
           );
         case WgSkillId.thornRing:
           _thornUntil = _clock + p.duration;
@@ -1150,19 +1143,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                       ],
                                     ),
                                   ),
-                                  if (_fxAtlas != null && _ultSeq > 0)
-                                    Positioned.fill(
-                                      child: IgnorePointer(
-                                        child: Center(
-                                          child: WordGuardFxSprite(
-                                            key: ValueKey<int>(_ultSeq),
-                                            anim: _fxAtlas!['ult-charge']!,
-                                            height: 260,
-                                            repeat: false,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
                                   if (_flash > 0)
                                     Positioned.fill(
                                       child: IgnorePointer(
@@ -1251,7 +1231,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Widget _mobView(_Mob m, Size size) {
     final double x = m.x * size.width;
     final double y = m.progress * size.height;
-    final double side = m.boss ? 108 : 46;
+    final double side = m.boss ? 136 : 62;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : switch (m.kind) {
@@ -1273,21 +1253,28 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
               decoration: BoxDecoration(
                 color: m.marked
-                    ? const Color(0xF2FFF3C4)
-                    : const Color(0xE6FFFFFF),
-                borderRadius: BorderRadius.circular(5),
+                    ? const Color(0xFFFFF3C4)
+                    : const Color(0xFAFFFFFF),
+                borderRadius: BorderRadius.circular(7),
                 border: m.marked
-                    ? Border.all(color: BrandPalette.gold, width: 1.2)
+                    ? Border.all(color: BrandPalette.gold, width: 1.6)
                     : null,
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(color: Color(0x66000000), blurRadius: 5),
+                ],
               ),
               child: Text(
                 m.card.lemma,
+                maxLines: 1,
+                softWrap: false,
                 style: const TextStyle(
-                  fontSize: 9,
+                  fontSize: 13,
+                  height: 1.1,
                   fontWeight: FontWeight.w900,
+                  letterSpacing: 0.2,
                   color: WgPalette.ink,
                 ),
               ),
@@ -1296,7 +1283,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               const SizedBox(height: 1),
               SizedBox(
                 width: side * 0.86,
-                height: 3,
+                height: 4,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(2),
                   child: LinearProgressIndicator(
@@ -1309,8 +1296,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 ),
               ),
             ],
-            Transform.scale(
-              scale: pop,
+            Transform.rotate(
+              angle: sin(m.age * 5.2 + m.x * 9) * 0.055,
+              child: Transform.scale(
+                scale: pop * (1 + 0.025 * sin(m.age * 4.1 + m.x * 5)),
               child: SizedBox(
                 width: side,
                 height: side,
@@ -1331,6 +1320,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                       ),
                   ],
                 ),
+              ),
               ),
             ),
           ],
@@ -1370,22 +1360,62 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Widget _pulseView(_Pulse p, Size size) {
-    final double t = 1 - p.life.clamp(0.0, 1.0);
+    final double life = p.life.clamp(0.0, 1.0);
+    final double t = 1 - life;
     final double r = p.radius * size.width * (0.5 + t * 1.2);
+    final double inner = r * (0.55 + t * 0.3);
     return Positioned(
       left: p.x * size.width - r,
       top: p.y * size.height - r,
       child: IgnorePointer(
-        child: Container(
-          width: r * 2,
-          height: r * 2,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: p.color.withValues(alpha: p.life.clamp(0.0, 1.0)),
-              width: 3,
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            // 冲击波光晕：随扩散淡出，铺在战斗画面上而不是遮住它。
+            Container(
+              width: r * 2,
+              height: r * 2,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: <Color>[
+                    p.color.withValues(alpha: 0.32 * life),
+                    p.color.withValues(alpha: 0.10 * life),
+                    p.color.withValues(alpha: 0.0),
+                  ],
+                  stops: const <double>[0, 0.55, 1],
+                ),
+              ),
             ),
-          ),
+            Container(
+              width: r * 2,
+              height: r * 2,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: p.color.withValues(alpha: life),
+                  width: 3.5,
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: p.color.withValues(alpha: 0.5 * life),
+                    blurRadius: 14,
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: inner * 2,
+              height: inner * 2,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: p.color.withValues(alpha: 0.75 * life),
+                  width: 2,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1797,15 +1827,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   Widget _floatView(_FloatText f, Size size) {
     final double t = f.life.clamp(0.0, 1.0);
-    final double fs = f.big ? 15 : (f.small ? 10 : 12);
+    final double fs = f.big ? 19 : (f.small ? 15 : 17);
     return Positioned(
-      left: f.x * size.width - 40,
+      left: f.x * size.width - 60,
       top: (f.y - (1 - t) * 0.05) * size.height,
       child: IgnorePointer(
         child: Opacity(
           opacity: t,
           child: SizedBox(
-            width: 80,
+            width: 120,
             child: Text(
               f.text,
               textAlign: TextAlign.center,
