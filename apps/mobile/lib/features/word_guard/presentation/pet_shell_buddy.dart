@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'fx/reward_events.dart';
@@ -17,6 +16,17 @@ import 'word_guard_collectibles_provider.dart';
 /// 路由变化不会让 builder 重建，所以永远拿到初值（空串），各屏的隐藏判断随之全部失效。
 /// 改由 router 主动写入，组件监听它。
 final ValueNotifier<String> shellRoutePath = ValueNotifier<String>('');
+
+/// 沉浸页计数：战斗 / 全屏播放等页面进入时 +1、离开时 -1，期间壳层宠物不出场。
+/// 用计数而不是路由判断，是因为战斗页和结算页共用 '/battle' 路径，
+/// 而结算页恰恰是宠物该出现的地方。
+final ValueNotifier<int> shellPetQuiet = ValueNotifier<int>(0);
+
+void pushShellPetQuiet() => shellPetQuiet.value++;
+
+void popShellPetQuiet() {
+  if (shellPetQuiet.value > 0) shellPetQuiet.value--;
+}
 
 /// 宠物的「出场」请求总线。
 ///
@@ -101,11 +111,8 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     if (path.startsWith('/ear-grind/play')) return true;
     if (path.startsWith('/ai-tutor/session')) return true;
     if (path.startsWith('/private-tutor')) return true;
-    // 战斗页已有出战友，不再叠一层。
-    if (path == AppNavDestination.battle.route ||
-        path.startsWith('${AppNavDestination.battle.route}/')) {
-      return true;
-    }
+    // 战斗进行中由战斗页自己的出战友负责，结算页交给壳层宠物。
+    if (shellPetQuiet.value > 0) return true;
     return false;
   }
 
@@ -216,19 +223,23 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       'stageFirstClear' => '这一关过了，我记下进度了。',
       'reviewSession' => '今天的复习清空了，不错。',
       'forest' => '森林跑到头了，喘口气。',
+      'battle' => '这一局打完了，收工。',
+      'pachinko' => '掉出来点东西，收好。',
       _ => null,
     };
     if (event.kind == RewardKind.pet) {
-      _tryShow('${event.label.isEmpty ? '新伙伴' : event.label}来了，我也去看看。');
+      _tryShow('${event.label.isEmpty ? '新伙伴' : event.label}来了，我也去看看。',
+          force: true);
       return;
     }
-    if (line != null) _tryShow(line);
+    // 奖励是明确的正反馈时机，跳过最小间隔与次数上限，只受沉浸页约束。
+    if (line != null) _tryShow(line, force: true);
   }
 
   void _onSummon() {
     final String? line = PetShellSummon.instance.take();
     if (line == null) return;
-    _tryShow(line);
+    _tryShow(line, force: true);
   }
 
   void _idleProbe() {
@@ -243,7 +254,9 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
   bool _canShow({bool force = false}) {
     if (!mounted || _visible) return false;
     if (_suppressed(shellRoutePath.value)) return false;
-    if (force && !_greeted) return true;
+    // force 表示"这是必须让用户看到的一次"：不进场首次问候与奖励事件都走这条，
+    // 只保留"同一时刻不叠加"和"沉浸页不出场"两条硬约束。
+    if (force) return true;
     if (_runCount >= _maxPerRun) return false;
     return DateTime.now().difference(_lastShownAt) >= _minGap;
   }

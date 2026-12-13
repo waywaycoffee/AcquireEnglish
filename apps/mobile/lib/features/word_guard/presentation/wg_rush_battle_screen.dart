@@ -17,6 +17,7 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
+import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
@@ -150,6 +151,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   @override
   void initState() {
     super.initState();
+    pushShellPetQuiet();
     _tts
       ..setSpeechRate(0.42)
       ..setVolume(1.0)
@@ -160,6 +162,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   @override
   void dispose() {
+    popShellPetQuiet();
     _ticker?.dispose();
     _speakTimer?.cancel();
     unawaited(_tts.stop());

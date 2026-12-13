@@ -370,10 +370,11 @@ class WordGuardCollectiblesNotifier
       candyEarnedToday: next.candyEarnedToday + room,
     );
     await _persist(next);
-    if (room > 0) {
+    // 只要这一投真有产出就广播，避免"今日糖果已满"时玩家投空了却毫无反馈。
+    if (room > 0 || shards > 0 || boxes > 0 || marbles > 0) {
       _bus.emit(RewardEvent(
         kind: RewardKind.candy,
-        amount: room,
+        amount: room > 0 ? room : shards + boxes + marbles,
         source: 'pachinko',
       ));
     }
