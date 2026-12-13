@@ -340,6 +340,25 @@ def _cover_relpath_for(book_id: str, preferred: str) -> str:
     return rel
 
 
+def shelf_thumbnail_name(relative: str, metadata: Any) -> str:
+    identity = f"{relative}:{metadata.st_size}:{metadata.st_mtime_ns}"
+    return "shelf-" + hashlib.sha256(identity.encode()).hexdigest()[:20] + ".jpg"
+
+
+def _shelf_cover(book_id: str, relative: str) -> str:
+    """Only advertise prebuilt local thumbnails. The reader keeps the original."""
+    if not settings.media_public_base:
+        return relative
+    directory = _tapbooks_root() / book_id
+    try:
+        name = shelf_thumbnail_name(relative, (directory / relative).stat())
+        if (directory / name).is_file():
+            return name
+    except OSError:
+        pass
+    return relative
+
+
 def _list_etag(payload: dict[str, Any]) -> str:
     """Validator: catalog version + count + newest built_at + jacket mapping.
 
@@ -416,7 +435,7 @@ async def list_tapbooks(request: Request, response: Response) -> Any:
                 book_id,
                 str(item.get("cover_relpath") or item.get("cover") or "cover.jpg"),
             )
-            item["cover_url"] = _public_book_url(book_id, cover_rel)
+            item["cover_url"] = _public_book_url(book_id, _shelf_cover(book_id, cover_rel))
             item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
             books.append(item)
         payload = {

@@ -145,3 +145,25 @@ def test_changed_cover_invalidates_cached_list():
     before = tb._list_etag({"books": rows})
     rows[0]["cover_url"] = "cover.jpg"
     assert tb._list_etag({"books": rows}) != before
+
+
+def test_shelf_thumbnails_are_optional_and_invalidated(tmp_path, monkeypatch):
+    import pymupdf
+    from scripts.build_shelf_thumbnails import prepare
+
+    monkeypatch.setattr(tb, "_tapbooks_root", lambda: tmp_path)
+    monkeypatch.setattr(tb.settings, "media_public_base", "https://example.test")
+    directory = tmp_path / "book"
+    directory.mkdir()
+    image = pymupdf.Pixmap(pymupdf.csRGB, 900, 1200, bytes(range(256)) * 12656 + bytes(64), False)
+    source = directory / "cover.jpg"
+    source.write_bytes(image.tobytes("jpeg", jpg_quality=99))
+    original = source.read_bytes()
+    assert tb._shelf_cover("book", source.name) == source.name
+    assert prepare(directory, source.name) > 0
+    assert prepare(directory, source.name) == 0
+    assert source.read_bytes() == original
+    thumbnail = directory / tb._shelf_cover("book", source.name)
+    assert pymupdf.Pixmap(str(thumbnail)).width <= 420
+    source.write_bytes(original + b" ")
+    assert tb._shelf_cover("book", source.name) == source.name
