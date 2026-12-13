@@ -51,7 +51,6 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
 class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     with SingleTickerProviderStateMixin {
   static const int _skillSlots = 4;
-  static const double _quizAutoEvery = 11;
   static const double _quizManualCd = 12;
   static const int _maxAlive = 16;
 
@@ -98,12 +97,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _waveGap = 1.0;
 
   double _fireClock = 0;
-  double _quizClock = 0;
   double _manualCd = 0;
 
   /// 手动瞄准：按住战场任意位置，子弹朝手指方向打；松手回到自动锁最前面的怪。
   Offset? _aimNorm;
   int? _aimPointer;
+
+  /// 词门事件：跑道中段出现左/右两扇门，门上是两个英文单词，
+  /// 顶部给出中文题干，打中正确的那扇才算过关。
+  _WordGate? _gate;
+  double _gateClock = 0;
+  int _gateUsed = 0;
+  double _atkBuffUntil = 0;
+  double _atkBuffMul = 1;
 
   double _shieldUntil = 0;
   double _rapidUntil = 0;
@@ -262,7 +268,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _wave = 1;
       _mobs.clear();
       _bullets.clear();
+      _gateUsed = 0;
     }
+    // 词门允许跨波保留到自然超时；只在首领波收掉，避免和首领答题撞在一起。
+    if (_isBossWave) _gate = null;
+    _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
     _waveGap = reset ? 0.8 : 1.1;
@@ -350,16 +360,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (_flash > 0) _flash = max(0, _flash - dt * 2.6);
       if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
 
-      // 自动抽考只在空场间隙触发，不打断正在进行的战斗。
-      _quizClock += dt;
-      if (_quizClock >= _quizAutoEvery) {
-        final bool calm = _mobs.where((_Mob m) => !m.boss).isEmpty;
-        if (calm) {
-          _quizClock = 0;
-          unawaited(_openQuiz(auto: true));
-        }
-      }
-
+      // 答题只走手动按钮，不再定时弹出：避免和词门抢时间。
       _waveGap -= dt;
       if (_waveGap <= 0 &&
           _spawned < _waveSize &&
@@ -369,6 +370,26 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _spawnMob();
           _spawned++;
           _spawnClock = _isBossWave ? 1.8 : 0.42;
+        }
+      }
+
+      // 词门：场上怪够多时才弹，每场最多 3 次，不打断首领战。
+      final int alive = _mobs.where((_Mob m) => !m.boss).length;
+      if (_gate != null) {
+        if (_clock > _gate!.expire) {
+          _gate = null;
+          _addFloat(
+            x: 0.5,
+            y: 0.22,
+            text: '词门溜走了',
+            color: Colors.white70,
+          );
+        }
+      } else if (_gateUsed < 4 && alive >= 2 && !_isBossWave) {
+        _gateClock += dt;
+        if (_gateClock >= 4.5) {
+          _gateClock = 0;
+          _openGate();
         }
       }
 
@@ -422,13 +443,23 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _fire();
       }
 
-      const double bulletSpeed = 1.35;
       for (final _Bullet b in List<_Bullet>.from(_bullets)) {
-        b.x += b.vx * bulletSpeed * dt;
-        b.y += b.vy * bulletSpeed * dt;
+        b.x += b.vx * b.speed * dt;
+        b.y += b.vy * b.speed * dt;
         if (b.x < -0.1 || b.x > 1.1 || b.y < -0.1 || b.y > 1.1) {
           _bullets.remove(b);
           continue;
+        }
+        // 词门优先判定：子弹先打门，再打怪。
+        // 只有手动瞄准射出的子弹才能打开词门，避免自动弹道替玩家做选择。
+        final _WordGate? gate = _gate;
+        if (b.manual && gate != null && !gate.resolved) {
+          final bool? side = gate.hitSide(b.x, b.y);
+          if (side != null) {
+            _bullets.remove(b);
+            _resolveGate(gate, left: side);
+            continue;
+          }
         }
         for (final _Mob m in _mobs) {
           if (m.dead) continue;
@@ -524,7 +555,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     // 有手指按住时朝手指方向打，否则自动锁最靠屏障的怪。
     final Offset? dir = _aimDir();
     if (dir == null) return;
-    final int power = max(4, (_profile.atk * 0.45).round());
+    final bool manual = _aimNorm != null;
+    final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
+    final int power = max(4, (_profile.atk * 0.45 * mul).round());
     _bullets.add(
       _Bullet(
         x: _petAnchor.dx,
@@ -532,6 +565,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         vx: dir.dx,
         vy: dir.dy,
         power: power,
+        // 手动瞄准的弹速更快，手感更跟手，但不额外加伤害。
+        speed: manual ? 1.95 : 1.35,
+        manual: manual,
       ),
     );
     _audio.play(WgSfx.shot);
@@ -1105,6 +1141,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                         for (final _Beam b in _beams)
                                           _beamView(b, c.biggest),
                                         _petView(c.biggest),
+                                        if (_gate != null)
+                                          _gateView(c.biggest),
                                         if (_aimNorm != null)
                                           _aimView(c.biggest),
                                         for (final _FloatText f in _floats)
@@ -1156,6 +1194,36 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                           showWordGuardBagSheet(context),
                                     ),
                                   ),
+                                  if (_clock > 0.6 && _clock < 11)
+                                    Positioned(
+                                      left: 0,
+                                      right: 0,
+                                      bottom: 12,
+                                      child: IgnorePointer(
+                                        child: Center(
+                                          child: Container(
+                                            padding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 12,
+                                                  vertical: 6,
+                                                ),
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xCC000000),
+                                              borderRadius:
+                                                  BorderRadius.circular(999),
+                                            ),
+                                            child: const Text(
+                                              '按住屏幕任意处瞄准，松手自动开火',
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                 ],
                               ),
                             );
@@ -1377,7 +1445,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 alignment: Alignment.centerLeft,
                 child: Container(
                   width: len,
-                  height: 3,
+                  height: 4,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(2),
                     gradient: LinearGradient(
@@ -1388,6 +1456,38 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                     ),
                   ),
                 ),
+              ),
+            ),
+            Positioned(
+              left: x2 - 32,
+              top: y2 - 32,
+              child: Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: BrandPalette.gold.withValues(
+                    alpha: 0.05 + 0.05 * (0.5 + 0.5 * sin(_clock * 7)),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: x2 - 20,
+              top: y2 - 1,
+              child: Container(
+                width: 40,
+                height: 2,
+                color: BrandPalette.gold.withValues(alpha: 0.65),
+              ),
+            ),
+            Positioned(
+              left: x2 - 1,
+              top: y2 - 20,
+              child: Container(
+                width: 2,
+                height: 40,
+                color: BrandPalette.gold.withValues(alpha: 0.65),
               ),
             ),
             Positioned(
@@ -1416,6 +1516,209 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  // ------------------------------------------------------------ 词门
+
+  /// 词门题干：从释义里截出第一段中文，去掉音标、词性前缀。
+  String _gatePrompt(WordGuardCard card) {
+    final String raw = card.gloss;
+    final int zh = raw.indexOf(RegExp(r'[\u4e00-\u9fa5]'));
+    if (zh >= 0) {
+      final String t = raw.substring(zh).split(RegExp(r'[\n;；,，、]')).first.trim();
+      if (t.isNotEmpty) {
+        return t.length > 12 ? '${t.substring(0, 12)}…' : t;
+      }
+    }
+    final String fallback = _shortGloss(raw).replaceAll('/', '');
+    return fallback.length > 12 ? '${fallback.substring(0, 12)}…' : fallback;
+  }
+
+  void _openGate() {
+    if (_deck.isEmpty) return;
+    final WordGuardCard card = _deck[_gateUsed % _deck.length];
+    String other = '';
+    for (int i = 1; i <= _deck.length; i++) {
+      final String cand = _deck[(_gateUsed + i) % _deck.length].lemma;
+      if (cand.trim().toLowerCase() != card.lemma.trim().toLowerCase()) {
+        other = cand;
+        break;
+      }
+    }
+    if (other.trim().isEmpty) return;
+    final bool leftIsAnswer = _rng.nextBool();
+    _gate = _WordGate(
+      card: card,
+      leftText: leftIsAnswer ? card.lemma : other,
+      rightText: leftIsAnswer ? other : card.lemma,
+      leftIsAnswer: leftIsAnswer,
+      expire: _clock + 12,
+    );
+    _gateUsed++;
+    _bannerSeq++;
+    _banner = '词门 · 打出对应的英文';
+    _addFloat(
+      x: 0.5,
+      y: 0.08,
+      text: '词门：打中正确的那扇',
+      color: BrandPalette.gold,
+      big: true,
+    );
+  }
+
+  void _resolveGate(_WordGate gate, {required bool left}) {
+    if (gate.resolved) return;
+    gate.resolved = true;
+    final bool ok = left == gate.leftIsAnswer;
+    gate.ok = ok;
+    if (ok) {
+      _atkBuffUntil = _clock + 10;
+      _atkBuffMul = 1.25;
+      _barrier = (_barrier + 6).clamp(0, _barrierMax);
+      _pulses.add(
+        _Pulse(
+          x: left ? 0.25 : 0.75,
+          y: 0.24,
+          color: BrandPalette.gold,
+          radius: 0.35,
+        ),
+      );
+      _addFloat(
+        x: 0.5,
+        y: 0.22,
+        text: '攻击 +25%  10s',
+        color: BrandPalette.gold,
+        big: true,
+      );
+      final String word = gate.card.lemma.trim();
+      if (word.isNotEmpty && _spokenWords.add(word.toLowerCase())) {
+        _speakQueue.add(WgWordCard(lemma: gate.card.lemma, gloss: gate.card.gloss));
+        _speakTimer?.cancel();
+        _speakTimer = Timer(const Duration(milliseconds: 360), _flushSpeak);
+      }
+    } else {
+      _barrier = (_barrier - 8).clamp(0, _barrierMax);
+      _shake = max(_shake, 0.5);
+      _addFloat(
+        x: 0.5,
+        y: 0.22,
+        text: '正确答案 ${gate.card.lemma}',
+        color: WgPalette.danger,
+        big: true,
+      );
+    }
+    gate.expire = _clock + 1.2;
+  }
+
+  Widget _gateView(Size size) {
+    final _WordGate g = _gate!;
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: Stack(
+          children: <Widget>[
+            Positioned(
+              left: 20,
+              right: 20,
+              top: size.height * 0.012,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xF2111A16),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: BrandPalette.gold.withValues(alpha: 0.8),
+                      width: 1.4,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      const Icon(
+                        Icons.login_rounded,
+                        size: 14,
+                        color: BrandPalette.gold,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        _gatePrompt(g.card).isEmpty
+                            ? '打出 “${g.card.lemma}”'
+                            : '选出 “${_gatePrompt(g.card)}” 的英文',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            _gateDoor(g, size, left: true),
+            _gateDoor(g, size, left: false),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _gateDoor(_WordGate g, Size size, {required bool left}) {
+    final bool answer = left == g.leftIsAnswer;
+    Color edge = BrandPalette.gold.withValues(alpha: 0.75);
+    Color fill = const Color(0xB3101A14);
+    if (g.resolved) {
+      if (answer) {
+        edge = WgPalette.leaf;
+        fill = const Color(0x5523A06E);
+      } else if (g.ok == false) {
+        edge = WgPalette.danger.withValues(alpha: 0.85);
+        fill = const Color(0x55A01E2E);
+      } else {
+        edge = Colors.white24;
+      }
+    }
+    final double w = size.width * 0.3;
+    final double h = size.height * 0.2;
+    final double top = size.height * 0.14;
+    return Positioned(
+      left: (left ? 0.09 : 0.61) * size.width,
+      top: top,
+      width: w,
+      height: h,
+      child: Container(
+        decoration: BoxDecoration(
+          color: fill,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: edge, width: 2),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: edge.withValues(alpha: 0.28),
+              blurRadius: 14,
+            ),
+          ],
+        ),
+        alignment: Alignment.center,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Text(
+            left ? g.leftText : g.rightText,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: (left ? g.leftText : g.rightText).length > 9 ? 15 : 21,
+              fontWeight: FontWeight.w900,
+              color: Colors.white,
+              letterSpacing: 0.2,
+            ),
+          ),
         ),
       ),
     );
@@ -1564,6 +1867,8 @@ class _Bullet {
     required this.vx,
     required this.vy,
     required this.power,
+    this.speed = 1.35,
+    this.manual = false,
   });
 
   double x;
@@ -1571,8 +1876,38 @@ class _Bullet {
   final double vx;
   final double vy;
   final int power;
+  final double speed;
+  final bool manual;
 
   double get angle => atan2(vy, vx);
+}
+
+/// 词门：跑道中段左右各一扇门，门上是两个候选英文单词。
+class _WordGate {
+  _WordGate({
+    required this.card,
+    required this.leftText,
+    required this.rightText,
+    required this.leftIsAnswer,
+    required this.expire,
+  });
+
+  final WordGuardCard card;
+  final String leftText;
+  final String rightText;
+  final bool leftIsAnswer;
+  double expire;
+  bool resolved = false;
+  bool? ok;
+
+  /// 命中判定：返回 true 表示打中左门，false 表示打中右门，null 表示未命中。
+  bool? hitSide(double x, double y) {
+    if (resolved) return null;
+    if (y < 0.14 || y > 0.34) return null;
+    if (x > 0.09 && x < 0.39) return true;
+    if (x > 0.61 && x < 0.91) return false;
+    return null;
+  }
 }
 
 class _FloatText {
