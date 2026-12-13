@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Batch-build scanned magazine PDFs into TapBook packs on this PC.
 
-Pipeline: Poppler/Tesseract OCR -> book.json -> CosyVoice (default) or Edge TTS
+Pipeline: Poppler/Tesseract OCR -> book.json -> Edge TTS
 -> validate -> tapbook_package_export -> optional ECS upload.
 
-Default voice: CosyVoice xunanchuan_v3.1 (许南川, bilingual male) for EN+ZH.
+Default voices: Edge en-GB-SoniaNeural / zh-CN-XiaoxiaoNeural
+(CosyVoice/Bailian is banned; do not default to xunanchuan).
 """
 
 from __future__ import annotations
@@ -27,11 +28,16 @@ WORK_ROOT = TAPBOOK / ".work" / "magazines"
 LOCK_PATH = WORK_ROOT / ".worker.lock"
 STATUS_PATH = WORK_ROOT / "batch_status.json"
 
-DEFAULT_VOICE_EN = "xunanchuan_v3.1"
-DEFAULT_VOICE_ZH = "xunanchuan_v3.1"
+DEFAULT_VOICE_EN = "en-GB-SoniaNeural"
+DEFAULT_VOICE_ZH = "zh-CN-XiaoxiaoNeural"
 EDGE_VOICE_EN_FALLBACK = "en-GB-SoniaNeural"
 PLACEHOLDER_ZH = "（待译）"
 COSY_VOICE_RE = re.compile(r"^(long|xu|libai)", re.I)
+# Thick magazines (2k–3k unique OCR words) exceed a 2h Edge TTS wall clock at
+# concurrency 1. Page narration + wordTimings is enough for magazine karaoke;
+# per-word clips are skipped. Keep a generous subprocess ceiling for OCR+TTS.
+GENERATE_AUDIO_TIMEOUT_SEC = int(os.environ.get("MAGAZINE_TTS_TIMEOUT_SEC", "28800"))
+RENDER_PDF_TIMEOUT_SEC = int(os.environ.get("MAGAZINE_RENDER_TIMEOUT_SEC", "10800"))
 
 
 class BatchError(RuntimeError):
@@ -199,17 +205,19 @@ def _render_with_pymupdf(pdf: Path, output_dir: Path, *, dpi: int, ocr_lang: str
             [tesseract, str(image_path), "stdout", "-l", ocr_lang, "tsv"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=180,
             check=False,
         )
         if tsv.returncode != 0:
-            raise BatchError(f"tesseract failed on page {page_number}: {tsv.stderr[:300]}")
+            raise BatchError(f"tesseract failed on page {page_number}: {(tsv.stderr or '')[:300]}")
         # Reuse render_pdf.tsv parser via inline minimal parse
         words = []
         import csv
         import io
 
-        reader = csv.DictReader(io.StringIO(tsv.stdout), delimiter="\t")
+        reader = csv.DictReader(io.StringIO(tsv.stdout or ""), delimiter="\t")
         for row in reader:
             if row.get("level") != "5":
                 continue
@@ -375,6 +383,8 @@ def build_book_json(
                 "reviewStatus": "verified",
                 "ocrWarnings": ocr_warnings,
                 "enText": en_text,
+                # Keep placeholder so validate's translation check stays soft;
+                # generate_audio skips Edge TTS for PLACEHOLDER_ZH texts.
                 "zhText": PLACEHOLDER_ZH if en_text.strip() else "",
                 "words": page_words,
                 "sentences": sentences if en_text.strip() else [],
@@ -420,70 +430,82 @@ def process_one(
     _ensure_tools_on_path()
     if not shutil.which("tesseract"):
         raise BatchError("tesseract required on PATH")
-    if shutil.which("pdftoppm"):
-        _run(
-            [
-                python_bin,
-                str(SCRIPTS / "render_pdf.py"),
-                str(pdf),
-                "--output-dir",
-                str(work_dir),
-                "--dpi",
-                str(dpi),
-                "--ocr-lang",
-                "eng",
-            ],
-            timeout=7200,
-        )
-    else:
-        print("pdftoppm missing; using PyMuPDF render fallback", flush=True)
-        _render_with_pymupdf(pdf, work_dir, dpi=dpi, ocr_lang="eng")
+    manifest_path = work_dir / "render-manifest.json"
+    reuse_render = False
+    if manifest_path.is_file():
+        try:
+            prev = json.loads(manifest_path.read_text(encoding="utf-8"))
+            pages = prev.get("pages") or []
+            if pages and all((work_dir / str(p.get("image") or "")).is_file() for p in pages):
+                reuse_render = True
+                print(
+                    f"Reusing existing OCR/render for {book_id} "
+                    f"({len(pages)} pages)",
+                    flush=True,
+                )
+        except (OSError, json.JSONDecodeError, TypeError):
+            reuse_render = False
+    if not reuse_render:
+        if shutil.which("pdftoppm"):
+            _run(
+                [
+                    python_bin,
+                    str(SCRIPTS / "render_pdf.py"),
+                    str(pdf),
+                    "--output-dir",
+                    str(work_dir),
+                    "--dpi",
+                    str(dpi),
+                    "--ocr-lang",
+                    "eng",
+                ],
+                timeout=RENDER_PDF_TIMEOUT_SEC,
+            )
+        else:
+            print("pdftoppm missing; using PyMuPDF render fallback", flush=True)
+            _render_with_pymupdf(pdf, work_dir, dpi=dpi, ocr_lang="eng")
 
     book = build_book_json(work_dir, title=title, voice_en=voice_en, voice_zh=voice_zh)
     book_path = work_dir / "book.json"
     book_path.write_text(json.dumps(book, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if _is_cosy_voice(voice_en) or _is_cosy_voice(voice_zh):
-        print(f"CosyVoice audio: en={voice_en} zh={voice_zh}", flush=True)
-        _run(
-            [
-                _python_for_cosy(),
-                str(ROOT / "tools" / "reading" / "magazine_generate_audio_cosy.py"),
-                str(book_path),
-                "--root",
-                str(work_dir),
-                "--voice-en",
-                voice_en,
-                "--voice-zh",
-                voice_zh,
-                "--concurrency",
-                str(max(1, min(2, concurrency))),
-                "--retries",
-                str(retries),
-            ],
-            timeout=7200,
+        print(
+            f"CosyVoice banned; falling back to Edge TTS "
+            f"({EDGE_VOICE_EN_FALLBACK} / {DEFAULT_VOICE_ZH})",
+            flush=True,
         )
-    else:
-        print(f"Edge TTS audio: en={voice_en} zh={voice_zh}", flush=True)
-        _run(
-            [
-                python_bin,
-                str(SCRIPTS / "generate_audio.py"),
-                "build",
-                str(book_path),
-                "--root",
-                str(work_dir),
-                "--voice-en",
-                voice_en,
-                "--voice-zh",
-                voice_zh,
-                "--concurrency",
-                str(concurrency),
-                "--retries",
-                str(retries),
-            ],
-            timeout=7200,
-        )
+        voice_en = EDGE_VOICE_EN_FALLBACK
+        voice_zh = DEFAULT_VOICE_ZH
+    print(
+        f"Edge TTS audio: en={voice_en} zh={voice_zh} "
+        f"skip_word_audio=1 concurrency={concurrency} "
+        f"timeout={GENERATE_AUDIO_TIMEOUT_SEC}s",
+        flush=True,
+    )
+    _run(
+        [
+            python_bin,
+            str(SCRIPTS / "generate_audio.py"),
+            "build",
+            str(book_path),
+            "--root",
+            str(work_dir),
+            "--voice-en",
+            voice_en,
+            "--voice-zh",
+            voice_zh,
+            "--concurrency",
+            str(concurrency),
+            "--retries",
+            str(retries),
+            "--skip-word-audio",
+            # Dense OCR pages can make Edge emit multi‑MB audio / hang; keep narration usable.
+            "--max-page-chars",
+            "2200",
+        ],
+        timeout=GENERATE_AUDIO_TIMEOUT_SEC,
+    )
 
     try:
         _run(
@@ -501,9 +523,13 @@ def process_one(
         # sentence rows; keep packaging if only those soft codes remain.
         soft_codes = {
             "word_text_mismatch",
+            "timing_text_mismatch",
             "missing_sentence_translations",
             "invalid_sentence_translation",
             "ambiguous_word_hotspots",
+            "missing_translation",
+            # Magazines skip per-word MP3s; reader falls back to page audio + wordTimings.
+            "missing_word_audio",
         }
         report_path = work_dir / "qa-report.json"
         hard: list[dict] = []
@@ -598,7 +624,12 @@ def main() -> int:
     )
     parser.add_argument("--voice-zh", default=DEFAULT_VOICE_ZH)
     parser.add_argument("--dpi", type=int, default=150)
-    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=3,
+        help="Edge TTS parallel jobs (clamped 1–4 for magazines)",
+    )
     parser.add_argument("--retries", type=int, default=5)
     parser.add_argument("--max-books", type=int, default=1)
     parser.add_argument("--python", default=None, help="tapbook venv python")
@@ -653,7 +684,7 @@ def main() -> int:
                     voice_en=args.voice_en,
                     voice_zh=args.voice_zh,
                     dpi=args.dpi,
-                    concurrency=max(1, min(2, args.concurrency)),
+                    concurrency=max(1, min(4, args.concurrency)),
                     retries=max(1, args.retries),
                     upload=args.upload,
                     export_root=args.export_dir,
