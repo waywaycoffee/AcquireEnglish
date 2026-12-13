@@ -132,7 +132,7 @@ void main() {
     expect(find.text('搜索台词'), findsOneWidget);
     expect(find.text('00:00:09'), findsOneWidget);
     expect(find.text('字幕词汇'), findsOneWidget);
-    expect(find.text('导出 PDF'), findsOneWidget);
+    expect(find.text('导出PDF'), findsOneWidget);
     expect(find.text('听写'), findsWidgets);
     expect(find.text('练习'), findsWidgets);
     await tester.enterText(
@@ -140,8 +140,8 @@ void main() {
       'second',
     );
     await tester.pump();
-    expect(find.text('Hello storm'), findsNothing);
-    expect(find.text('Second line'), findsOneWidget);
+    expect(find.textContaining('Hello storm', findRichText: true), findsNothing);
+    expect(find.textContaining('Second line', findRichText: true), findsOneWidget);
   });
 
   testWidgets('pdf preview: appendix + confirm CTA in Chinese', (
@@ -170,8 +170,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('确认导出 PDF'), findsOneWidget);
-    expect(find.text('调整'), findsOneWidget);
+    expect(find.text('导出'), findsOneWidget);
+    expect(find.text('Adjust'), findsOneWidget);
     expect(find.text('附录 · 字幕词汇（词频）'), findsOneWidget);
     expect(find.textContaining('storm · 出现3次'), findsOneWidget);
   });

@@ -200,6 +200,9 @@ void main() {
   testWidgets('each sidebar sentence has a visible loop button', (
     WidgetTester tester,
   ) async {
+    final Brightness original = AppDesignTokens.brightness;
+    AppDesignTokens.brightness = Brightness.light;
+    addTearDown(() => AppDesignTokens.brightness = original);
     int? requestedLineIndex;
     const List<PlayerSubtitleLine> lines = <PlayerSubtitleLine>[
       PlayerSubtitleLine(
@@ -334,6 +337,9 @@ void main() {
   testWidgets('subtitle actions can regenerate only the selected AI line', (
     WidgetTester tester,
   ) async {
+    final Brightness original = AppDesignTokens.brightness;
+    AppDesignTokens.brightness = Brightness.light;
+    addTearDown(() => AppDesignTokens.brightness = original);
     int? regeneratedIndex;
     const PlayerSubtitleLine line = PlayerSubtitleLine(
       startTime: '00:01',

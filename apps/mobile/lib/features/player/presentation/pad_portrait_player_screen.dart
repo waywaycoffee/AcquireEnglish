@@ -1362,6 +1362,10 @@ class PadPortraitPlayerScreenState
       return;
     }
 
+    if (courseIdForSubs.isNotEmpty && resolvedLines.length >= 8) {
+      unawaited(ref.read(videoDifficultyProvider.notifier)
+          .notePlayback(courseIdForSubs, resolvedLines));
+    }
     setState(() {
       state
         ..loadLines(resolvedLines, initialStartTime: initialStartTime)
@@ -4352,13 +4356,11 @@ class PadPortraitPlayerScreenState
     if (_videoPlayer == null || !state.hasLines) {
       return;
     }
-    unawaited(
-      _videoPlayer!.seek(
-        Duration(
-          milliseconds: state.videoStartMsForLine(state.activeLineIndex),
-        ),
-      ),
-    );
+    // Apply the same stale-position protection as a timeline scrub.
+    final int targetMs = state.videoStartMsForLine(state.activeLineIndex);
+    _armScrub(targetMs);
+    _videoPosition = Duration(milliseconds: targetMs);
+    unawaited(_videoPlayer!.seek(_videoPosition));
   }
 
   void _goToLine(int index) {
@@ -4640,7 +4642,7 @@ class PadPortraitPlayerScreenState
                         : (course?.title ?? episode?.title ?? '爱快英语'),
                     lessonBadge: course == null || episode == null
                         ? null
-                        : '${episode.numberStr}/${course.totalEpisodes}',
+                        : '${episode.numberStr}/${course.totalEpisodes} · ${ref.watch(videoDifficultyProvider.select((VideoDifficultyState value) => audienceLabel(course, value[course.id])))}',
                     onBack: () {
                       if (context.canPop()) {
                         context.pop();

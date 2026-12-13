@@ -301,6 +301,9 @@ void main() {
         Pcm16MonoAudio.parseWav(recording.readAsBytesSync()).durationMs,
         520,
       );
+      await tester.ensureVisible(find.text('波形对照（可选）'));
+      await tester.tap(find.text('波形对照（可选）'));
+      await tester.pumpAndSettle();
       expect(find.text('0.50 秒'), findsOneWidget);
       expect(find.text('0.52 秒'), findsOneWidget);
       expect(tester.takeException(), isNull);

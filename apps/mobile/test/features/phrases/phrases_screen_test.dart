@@ -223,10 +223,10 @@ void main() {
   ) async {
     final GoRouter router = await pumpPhrases(tester, const Size(1366, 1024));
 
-    expect(find.byKey(const Key('pad-sidebar-header')), findsOneWidget);
+    expect(find.byTooltip('复习说明'), findsOneWidget);
     expect(find.text('今日有 2 条待复习'), findsOneWidget);
     expect(find.text('待复习 2'), findsOneWidget);
-    expect(find.text('今天复习'), findsWidgets);
+    expect(find.text('每日复习'), findsOneWidget);
 
     await tester.tap(find.text('每日复习'));
     await tester.pumpAndSettle();
@@ -372,11 +372,11 @@ void main() {
     await pumpPhrases(tester, const Size(390, 844));
 
     expect(find.byKey(const Key('pad-sidebar-header')), findsNothing);
-    expect(find.text('学习'), findsOneWidget);
+    expect(find.byTooltip('复习说明'), findsOneWidget);
     expect(find.text('短语库'), findsWidgets);
-    expect(find.text('添加'), findsOneWidget);
+    expect(find.byTooltip('添加'), findsOneWidget);
 
-    await tester.tap(find.text('添加'));
+    await tester.tap(find.byTooltip('添加'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(

@@ -8,6 +8,7 @@ import '../../../../router/app_router.dart';
 import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
 import '../../../library/presentation/widgets/ensuring_course_poster.dart';
+import '../../../library/presentation/widgets/video_level_label.dart';
 import '../../../player/presentation/learning_resume_provider.dart';
 import '../../../reading/domain/reading_doc.dart';
 import '../../../reading/presentation/reading_book_cover.dart';
@@ -179,6 +180,7 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
           children: <Widget>[
             Expanded(
               child: _VideoCover(
+                course: video?.course,
                 badge: listenMinutes > 0 ? '精听$listenMinutes分' : '精听',
                 onTap: () {
                   if (video == null) {
@@ -204,6 +206,7 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
             const SizedBox(width: 10),
             Expanded(
               child: _VideoCover(
+                course: swapCourse,
                 badge: '换一部',
                 onTap: () => context.push('/library?selectForStudy=1'),
                 child: swapCourse == null
@@ -312,11 +315,13 @@ class _Header extends StatelessWidget {
 
 class _VideoCover extends StatelessWidget {
   const _VideoCover({
+    required this.course,
     required this.badge,
     required this.onTap,
     required this.child,
   });
 
+  final LibraryCourseData? course;
   final String badge;
   final VoidCallback onTap;
   final Widget child;
@@ -335,6 +340,11 @@ class _VideoCover extends StatelessWidget {
             fit: StackFit.expand,
             children: <Widget>[
               child,
+              if (course != null)
+                Positioned(
+                  top: 7, left: 7, right: 7,
+                  child: Align(alignment: Alignment.topLeft, child: VideoLevelLabel(course: course!)),
+                ),
               Positioned(
                 left: 8,
                 bottom: 8,

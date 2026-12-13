@@ -143,9 +143,8 @@ void main() {
     );
     await _pumpFrames(tester);
 
-    final Finder speedChip = find.byKey(
-      const ValueKey<String>('study-chip-speed'),
-    );
+    final Finder speedChip = find.byWidgetPredicate((Widget w) =>
+        w is PopupMenuButton<String> && w.tooltip == '倍速');
     expect(speedChip, findsOneWidget);
     final PopupMenuButton<String> menu = tester.widget<PopupMenuButton<String>>(
       speedChip,

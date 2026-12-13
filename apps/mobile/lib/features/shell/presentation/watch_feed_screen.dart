@@ -10,6 +10,7 @@ import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/library_course_poster.dart';
+import '../../library/presentation/widgets/video_level_label.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'shell_page.dart';
@@ -489,6 +490,10 @@ class _CollectionCard extends StatelessWidget {
                       path: course.coverImage,
                       borderRadius: BorderRadius.circular(8),
                     ),
+                  ),
+                  Positioned(
+                    left: 8, right: 36, top: 8,
+                    child: Align(alignment: Alignment.topLeft, child: VideoLevelLabel(course: course)),
                   ),
                   Positioned(
                     right: 8,

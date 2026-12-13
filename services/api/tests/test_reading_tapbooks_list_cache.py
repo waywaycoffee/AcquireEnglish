@@ -128,3 +128,20 @@ def test_list_tapbooks_gzip_and_etag(tmp_path: Path, monkeypatch):
         tb.list_tapbooks(_req({"accept-encoding": "gzip", "if-none-match": etag}), Response())
     )
     assert again.status_code == 304
+
+
+def test_real_jacket_beats_an_interior_spread(tmp_path, monkeypatch):
+    monkeypatch.setattr(tb, "_tapbooks_root", lambda: tmp_path)
+    for name in ("assets/page-001.jpg", "v1/page-001.jpg", "v2/cover.webp"):
+        path = tmp_path / "book" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    assert tb._cover_relpath_for("book", "assets/page-001.jpg") == "v2/cover.webp"
+    assert tb._cover_relpath_for("book", "cover.jpg") == "v2/cover.webp"
+
+
+def test_changed_cover_invalidates_cached_list():
+    rows = [{"book_id": "book", "cover_url": "assets/page-001.jpg"}]
+    before = tb._list_etag({"books": rows})
+    rows[0]["cover_url"] = "cover.jpg"
+    assert tb._list_etag({"books": rows}) != before

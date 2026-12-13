@@ -6,7 +6,7 @@ import 'package:common_learn_english/features/home/presentation/widgets/pad_home
 import 'package:common_learn_english/features/library/presentation/library_catalog_provider.dart';
 import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
 import 'package:common_learn_english/features/library/presentation/library_screen.dart';
-import 'package:common_learn_english/features/navigation/presentation/floating_bottom_nav.dart';
+import 'package:common_learn_english/features/navigation/presentation/shell_tab_bar.dart';
 import 'package:common_learn_english/features/navigation/presentation/navigation_destination.dart';
 import 'package:common_learn_english/features/player/presentation/learning_resume_provider.dart';
 import 'package:common_learn_english/features/player/presentation/pad_portrait_player_screen.dart';
@@ -62,7 +62,9 @@ void main() {
         'sheldon-02',
       );
       container.read(libraryCatalogProvider.notifier).state =
-          <LibraryCourseData>[_courses.first];
+          <LibraryCourseData>[_course('peppa','小猪佩奇',<LibraryEpisodeItem>[
+            _episode('peppa-01','01', position: '1:00'),
+          ])];
       expect(
         container.read(continueLearningTargetProvider)?.episode.id,
         'peppa-01',
@@ -279,7 +281,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.getRect(find.byKey(_buttonKey)).bottom,
-        lessThan(tester.getRect(find.byType(FloatingBottomNav)).top),
+        lessThan(tester.getRect(find.byType(ShellTabBar)).top),
       );
       container.read(libraryCatalogProvider.notifier).state =
           const <LibraryCourseData>[];

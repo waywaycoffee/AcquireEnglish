@@ -33,7 +33,11 @@ class _VideoPlaybackGateState extends ConsumerState<VideoPlaybackGate> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(_check);
+    if (kFreeAccessMode) {
+      _allowed = true;
+    } else {
+      Future.microtask(_check);
+    }
   }
 
   @override

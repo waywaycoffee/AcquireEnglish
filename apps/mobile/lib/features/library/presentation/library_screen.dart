@@ -253,8 +253,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   void _applyVideoHomeFromNavQuery() {
-    final String? v =
-        GoRouterState.of(context).uri.queryParameters['v'];
+    if (GoRouter.maybeOf(context) == null) return;
+    final String? v = GoRouterState.of(context).uri.queryParameters['v'];
     if (v != _libraryVideoHomeQuery) {
       return;
     }

@@ -125,21 +125,15 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       floatingActionButton: widget.showContinueLearning && !earGrindActive
           ? const ContinueLearningButton()
           : null,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: widget.showNavigation
-            ? Column(
-                children: <Widget>[
-                  Expanded(child: content),
-                  ShellTabBar(
-                    current: widget.currentDestination,
-                    attachTourKeys: tourActive,
-                  ),
-                ],
-              )
-            : content,
-      ),
+      // Let Scaffold measure the bar so the resume button clears it,
+      // including the system gesture inset.
+      bottomNavigationBar: widget.showNavigation
+          ? ShellTabBar(
+              current: widget.currentDestination,
+              attachTourKeys: tourActive,
+            )
+          : null,
+      body: SafeArea(top: false, bottom: false, child: content),
     );
 
     final Widget withCd = Stack(

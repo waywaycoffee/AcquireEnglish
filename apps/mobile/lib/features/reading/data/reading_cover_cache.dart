@@ -83,7 +83,7 @@ String? featuredReadingCoverRelativeForTitle(String title) {
   for (final MapEntry<String, String> e in kFeaturedReadingCoverKeys.entries) {
     if (normalized == e.key ||
         normalized.contains(e.key) ||
-        e.key.contains(normalized)) {
+        (normalized.length >= 8 && e.key.endsWith(' $normalized'))) {
       return '/media/reading/covers/${e.value}.jpg';
     }
   }
@@ -260,8 +260,7 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
     }
     final File out = File('${dir.path}/$key.jpg');
     final File part = File('${out.path}.part');
-    try {
-      final Dio dio = Dio(
+    final Dio dio = Dio(
         BaseOptions(
           connectTimeout: const Duration(seconds: 20),
           receiveTimeout: const Duration(seconds: 60),
@@ -278,9 +277,11 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
               code != null && code >= 200 && code < 400,
         ),
       );
+    try {
       final Response<List<int>> resp = await dio.get<List<int>>(remote);
       final List<int>? bytes = resp.data;
-      if (bytes == null || bytes.length < 1024) {
+      if (bytes == null || bytes.length < 1024 ||
+          resp.headers.value(Headers.contentTypeHeader)?.startsWith('text/') == true) {
         return null;
       }
       await part.writeAsBytes(bytes, flush: true);
@@ -297,6 +298,8 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
         }
       } catch (_) {}
       return null;
+    } finally {
+      dio.close();
     }
   }();
   _inflight[key] = job;

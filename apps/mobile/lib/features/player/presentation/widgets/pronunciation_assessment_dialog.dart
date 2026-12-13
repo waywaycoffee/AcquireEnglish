@@ -386,9 +386,10 @@ class _PronunciationAssessmentDialogState
       if (widget.episodeId != null) {
         await _saveTake();
       }
-      // Always evaluate after a valid take so callers (e.g. guided lesson)
-      // do not close with a silent null score.
-      if (mounted && !_resourcesReleased) {
+      // A standalone recording stays local until the user requests scoring.
+      // Guided lessons explicitly wait for the score before they can advance.
+      if ((widget.autoCloseOnScore || widget.onResult != null) &&
+          mounted && !_resourcesReleased) {
         await _score();
       }
     } catch (_) {
@@ -539,7 +540,8 @@ class _PronunciationAssessmentDialogState
       _recordReadAloud();
       widget.onResult?.call(scored);
       await _saveTake();
-      if (widget.autoCloseOnScore && mounted && !_resourcesReleased) {
+      if ((widget.autoCloseOnScore || widget.onResult != null) &&
+          mounted && !_resourcesReleased) {
         await Future<void>.delayed(const Duration(milliseconds: 900));
         if (mounted && !_resourcesReleased && identical(_result, scored)) {
           Navigator.of(context).pop(scored);

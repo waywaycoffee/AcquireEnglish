@@ -9,7 +9,7 @@ void main() {
     expect(shelf, hasLength(4));
     expect(
       shelf.map((K12TextbookEntry e) => e.volume).toList(),
-      <String>['第一册', '第二册', '第三册', '第四册'],
+      <String>['第1册', '第2册', '第3册', '第4册'],
     );
     expect(
       k12TextbookStageForGradeId('nce'),

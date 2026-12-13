@@ -589,6 +589,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                             _CompactScriptLine(
                               colors: colors,
                               line: lines[i],
+                              timestamp: lines[i].startMs == null ? null : _stamp(lines[i]),
                               onDictate: () => Navigator.of(context)
                                   .pop('dictation:${lines[i].index - 1}'),
                               onPractice: () => Navigator.of(context)
@@ -767,12 +768,14 @@ class _CompactScriptLine extends StatelessWidget {
   const _CompactScriptLine({
     required this.colors,
     required this.line,
+    required this.timestamp,
     required this.onDictate,
     required this.onPractice,
   });
 
   final StudyShellColors colors;
   final _ScriptLine line;
+  final String? timestamp;
   final VoidCallback onDictate;
   final VoidCallback onPractice;
 
@@ -783,6 +786,8 @@ class _CompactScriptLine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (timestamp != null)
+            Text(timestamp!, style: TextStyle(fontSize: 11, color: colors.textMuted)),
           Text.rich(
             TextSpan(
               children: <InlineSpan>[

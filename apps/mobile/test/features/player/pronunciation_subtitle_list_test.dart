@@ -1,9 +1,15 @@
+import 'package:common_learn_english/features/shared/presentation/pad/app_design_tokens.dart';
 import 'package:common_learn_english/features/player/presentation/player_mock_state.dart';
 import 'package:common_learn_english/features/player/presentation/widgets/player_subtitle_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  setUp(() {
+    final Brightness original = AppDesignTokens.brightness;
+    AppDesignTokens.brightness = Brightness.light;
+    addTearDown(() => AppDesignTokens.brightness = original);
+  });
   testWidgets('sentence button reports its exact row without narrow overflow', (
     WidgetTester tester,
   ) async {

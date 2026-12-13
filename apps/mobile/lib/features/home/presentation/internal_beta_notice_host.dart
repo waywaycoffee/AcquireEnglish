@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
-/// Fixed internal-beta notice shown once per cold start after 启动页.
+/// Fixed internal-beta notice shown once per notice revision after 启动页.
 ///
 /// Implemented as an in-tree overlay (not [showDialog]) so it works from
 /// [MaterialApp.builder] without requiring a [Navigator]/[Overlay] ancestor —
@@ -40,7 +40,8 @@ class _InternalBetaNoticeHostState extends State<InternalBetaNoticeHost> {
   }
 
   void _onSplashDone() {
-    if (!mounted || _dismissed || !readSessionSplashDone()) return;
+    if (!mounted || _dismissed || sessionBetaNoticeDismissed.value ||
+        !readSessionSplashDone()) return;
     if (!_visible) setState(() => _visible = true);
   }
 

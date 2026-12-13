@@ -40,7 +40,7 @@ void main() {
 
     expect(find.text('情景记忆'), findsWidgets);
     expect(find.text('成长可视化'), findsOneWidget);
-    expect(find.text('搜索收藏的内容'), findsOneWidget);
+    expect(find.text('搜索词 / 场景 / 词书'), findsOneWidget);
   });
 
   testWidgets('growth screen shows effort visualization and stickiness strip', (

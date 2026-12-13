@@ -144,13 +144,13 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
         page["words"] = words_out
         pages_out.append(page)
 
-    cover_rel = raw.get("cover_relpath") or "cover.jpg"
-    cover_path = book_dir / str(cover_rel)
+    cover_rel = _cover_relpath_for(book_id, str(raw.get("cover_relpath") or "cover.jpg"))
+    cover_path = book_dir / cover_rel
     if not cover_path.is_file() and pages_out:
-        first_image = str((pages_out[0].get("image") or "")).strip()
+        first_image = str(pages_out[0].get("image") or "").strip()
         if first_image:
             cover_rel = first_image
-            cover_path = book_dir / first_image.replace("/", "\\")
+            cover_path = book_dir / first_image
 
     raz_level = str(
         detail.get("raz_level") or raw.get("raz_level") or ""
@@ -313,46 +313,49 @@ def _cover_relpath_for(book_id: str, preferred: str) -> str:
     the shelf open as cheap as before — do not parse book.json here.
     """
     book_dir = _tapbooks_root() / book_id
-    rel = preferred.strip().lstrip("/") or "cover.jpg"
-    if (book_dir / rel).is_file():
+    rel = preferred.strip().replace(chr(92), "/").lstrip("/") or "cover.jpg"
+    if ".." in Path(rel).parts:
+        rel = "cover.jpg"
+    # Use a dedicated jacket before a PDF spread, even across pack versions.
+    if Path(rel).stem.lower() == "cover" and (book_dir / rel).is_file():
         return rel
-    for candidate in (
-        "cover.jpg",
-        "cover.png",
-        "assets/page-001.jpg",
-        "assets/page-000.jpg",
-        "assets/page-1.jpg",
-    ):
-        if (book_dir / candidate).is_file():
-            return candidate
-    # RAZ / annot packs keep cover under v3-annot-*/cover.jpg or page-001.jpg.
     try:
-        for child in sorted(book_dir.iterdir()):
-            if not child.is_dir():
-                continue
-            for name in ("cover.jpg", "cover.png", "page-001.jpg"):
-                hit = child / name
+        dirs = [book_dir] + sorted(
+            (child for child in book_dir.iterdir() if child.is_dir()), reverse=True
+        )
+        for directory in dirs:
+            for name in ("cover.jpg", "cover.png", "cover.webp", "assets/cover.jpg"):
+                hit = directory / name
                 if hit.is_file():
-                    return f"{child.name}/{name}"
+                    return hit.relative_to(book_dir).as_posix()
+        if (book_dir / rel).is_file():
+            return rel
+        for directory in dirs:
+            for name in ("assets/page-001.jpg", "assets/page-000.jpg", "assets/page-1.jpg", "page-001.jpg"):
+                hit = directory / name
+                if hit.is_file():
+                    return hit.relative_to(book_dir).as_posix()
     except OSError:
         pass
     return rel
 
 
 def _list_etag(payload: dict[str, Any]) -> str:
-    """Cheap validator: catalog version + count + newest built_at.
+    """Validator: catalog version + count + newest built_at + jacket mapping.
 
     The shelf re-fetches on every open; with an ETag the phone can take a 304
     and skip ~1MB of JSON while still seeing newly uploaded books.
     """
     newest = ""
+    covers = hashlib.sha256()
     for row in payload.get("books") or []:
         if not isinstance(row, dict):
             continue
+        covers.update(f"{row.get('book_id')}:{row.get('cover_url')}\n".encode())
         built = str(row.get("built_at") or "")
         if built > newest:
             newest = built
-    raw = f"{payload.get('version')}:{payload.get('count')}:{newest}"
+    raw = f"{payload.get('version')}:{payload.get('count')}:{newest}:{covers.hexdigest()}"
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
     return f'"tapbooks-{digest}"'
 

@@ -422,11 +422,9 @@ class _PlayerFullscreenVideoScreenState
               sceneHeaderLeadingInset: 48,
               sceneHeaderTopInset: isMacOS ? -4 : null,
               onControlsVisibilityChanged: (bool visible) {
-                if (_showControls == visible) return;
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (!mounted || _showControls == visible) return;
-                  setState(() => _showControls = visible);
-                });
+                // PlayerVideoPanel already notifies after the frame.
+                if (!mounted || _showControls == visible) return;
+                setState(() => _showControls = visible);
               },
               videoSurface: widget.videoSurface,
               videoAspectRatio: widget.videoAspectRatio,

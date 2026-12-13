@@ -194,6 +194,8 @@ void main() {
     expect(find.text('背词'), findsOneWidget);
     expect(find.text('视频'), findsOneWidget);
     expect(find.text('对战'), findsNothing);
+    await tester.scrollUntilVisible(find.text('应试'), 180,
+      scrollable: find.descendant(of: find.byKey(const Key('bottom-nav-scroll')), matching: find.byType(Scrollable)));
     expect(find.text('应试'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -205,7 +207,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('收藏', skipOffstage: false), findsWidgets);
+    expect(find.text('社区', skipOffstage: false), findsWidgets);
     expect(find.text('成长', skipOffstage: false), findsWidgets);
     await tester.tap(find.byKey(const Key('bottom-nav-more')));
     await tester.pumpAndSettle();

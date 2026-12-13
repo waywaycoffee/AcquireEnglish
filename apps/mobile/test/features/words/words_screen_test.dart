@@ -97,6 +97,8 @@ void main() {
       await tester.tap(find.text('全部单词'));
       await tester.pumpAndSettle();
       expect(wordLabel('apple'), findsOneWidget);
+      await tester.scrollUntilVisible(wordLabel('apricot'), 60,
+          scrollable: find.byType(Scrollable).last);
       expect(wordLabel('apricot'), findsOneWidget);
       expect(find.text('仅收藏'), findsNothing);
       await tester.tap(find.text('已收藏'));

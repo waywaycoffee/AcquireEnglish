@@ -33,10 +33,10 @@ class VideoDifficultyState {
 }
 
 final NotifierProvider<VideoDifficultyNotifier, VideoDifficultyState>
-    videoDifficultyProvider =
+videoDifficultyProvider =
     NotifierProvider<VideoDifficultyNotifier, VideoDifficultyState>(
-  VideoDifficultyNotifier.new,
-);
+      VideoDifficultyNotifier.new,
+    );
 
 class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
   final VideoDifficultyStore _store = const VideoDifficultyStore();
@@ -59,8 +59,14 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
     if (_bootstrapped) return;
     _bootstrapped = true;
     final Map<String, VideoDifficultyEstimate> cached = await _store.load();
+    if (!ref.mounted) return;
     if (cached.isNotEmpty) {
-      state = state.copyWith(byCourseId: cached);
+      state = state.copyWith(
+        byCourseId: <String, VideoDifficultyEstimate>{
+          ...cached,
+          ...state.byCourseId,
+        },
+      );
     }
     await _scanCourses(ref.read(libraryCatalogProvider));
   }
@@ -69,9 +75,10 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
 
   Future<void> _scanCourses(List<LibraryCourseData> courses) async {
     final int generation = ++_scanGeneration;
-    final ReadingFrequencyLexicon lexicon =
-        await ref.read(readingFrequencyLexiconProvider.future);
-    if (generation != _scanGeneration) return;
+    final ReadingFrequencyLexicon lexicon = await ref.read(
+      readingFrequencyLexiconProvider.future,
+    );
+    if (!ref.mounted || generation != _scanGeneration) return;
 
     state = state.copyWith(scanning: true);
     final Map<String, VideoDifficultyEstimate> next =
@@ -79,7 +86,7 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
     bool changed = false;
 
     for (final LibraryCourseData course in courses) {
-      if (generation != _scanGeneration) return;
+      if (!ref.mounted || generation != _scanGeneration) return;
       final List<LibraryEpisodeItem> samples = _pickSubtitleEpisodes(course);
       if (samples.isEmpty) {
         continue;
@@ -102,6 +109,11 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
       for (final LibraryEpisodeItem episode in samples) {
         final String? path = _englishSubtitlePath(episode);
         if (path == null || path.isEmpty) continue;
+        // Browsing must not fetch remote subtitles for unplayed collections.
+        if ((Uri.tryParse(path)?.hasAuthority ?? false) ||
+            path.startsWith('/media/')) {
+          continue;
+        }
         try {
           final List<PlayerSubtitleLine> lines = await loadSubtitleLines(path);
           for (final PlayerSubtitleLine line in lines) {
@@ -126,6 +138,9 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
         topFrequencyWords: lexicon.topWords,
         fingerprint: fingerprint,
       );
+      if (!ref.mounted || generation != _scanGeneration) return;
+      if (estimate.tokenCount == 0) continue;
+      next.addAll(state.byCourseId);
       next[course.id] = estimate;
       changed = true;
       state = state.copyWith(
@@ -133,14 +148,51 @@ class VideoDifficultyNotifier extends Notifier<VideoDifficultyState> {
       );
     }
 
-    if (generation != _scanGeneration) return;
+    if (!ref.mounted || generation != _scanGeneration) return;
     if (changed) {
       await _store.save(next);
+      if (!ref.mounted || generation != _scanGeneration) return;
     }
-    state = state.copyWith(
-      byCourseId: next,
-      scanning: false,
-    );
+    state = state.copyWith(scanning: false);
+  }
+
+  /// Reuse subtitles already opened by the player, including cloud tracks.
+  Future<void> notePlayback(String id, List<PlayerSubtitleLine> lines) async {
+    if (id.isEmpty || lines.length < 8) return;
+    try {
+      final ReadingFrequencyLexicon lexicon = await ref.read(
+        readingFrequencyLexiconProvider.future,
+      );
+      if (!ref.mounted || lexicon.topWords.isEmpty) return;
+      final List<String> sample = lines
+          .take(450)
+          .map((PlayerSubtitleLine line) => line.english.trim())
+          .where((String text) => text.isNotEmpty)
+          .toList();
+      if (sample.length < 8) return;
+      final String fingerprint = 'play:${difficultyFingerprint(sample)}';
+      final VideoDifficultyEstimate? old = state[id];
+      if (old != null &&
+          (old.fingerprint == fingerprint ||
+              (!old.fingerprint.startsWith('play:') && old.tokenCount > 0))) {
+        return;
+      }
+      final VideoDifficultyEstimate estimate = estimateVideoDifficulty(
+        englishText: sample.join(' '),
+        topFrequencyWords: lexicon.topWords,
+        fingerprint: fingerprint,
+      );
+      if (estimate.tokenCount == 0) return;
+      state = state.copyWith(
+        byCourseId: <String, VideoDifficultyEstimate>{
+          ...state.byCourseId,
+          id: estimate,
+        },
+      );
+      await _store.save(state.byCourseId);
+    } catch (_) {
+      // Difficulty is optional and must never interrupt playback.
+    }
   }
 
   List<LibraryEpisodeItem> _pickSubtitleEpisodes(LibraryCourseData course) {
@@ -172,7 +224,18 @@ String? resolvedCourseCefr(
   if (estimate != null && estimate.tokenCount > 0) {
     return estimate.cefr;
   }
-  return parseCefrLevel(course.level);
+  final String? titleLevel =
+      parseCefrLevel(course.title) ??
+      (course.title.contains('零基础') ? 'A0' : null);
+  // Legacy importers set A2 even when the source has no rating.
+  if (course.level.trim().toUpperCase() == 'A2' &&
+      const <String>{
+        'bilibili',
+        'youtube',
+      }.contains(course.sourceLabel.toLowerCase())) {
+    return titleLevel;
+  }
+  return parseCefrLevel(course.level) ?? titleLevel;
 }
 
 String displayCourseLevel(
@@ -182,7 +245,37 @@ String displayCourseLevel(
   if (estimate != null && estimate.tokenCount > 0) {
     return estimate.displayLabel;
   }
-  final String tagged = course.level.trim();
-  if (tagged.isNotEmpty) return tagged;
-  return '未评级';
+  final String? level = resolvedCourseCefr(course, estimate);
+  if (level == null) return '待评估';
+  return parseCefrLevel(course.level) == level ? course.level.trim() : level;
+}
+
+String audienceLabel(
+  LibraryCourseData course,
+  VideoDifficultyEstimate? estimate,
+) {
+  final String? level = resolvedCourseCefr(course, estimate);
+  if (level == null) {
+    return '水平待评估';
+  }
+  final bool measured = estimate != null && estimate.tokenCount > 0;
+  final String band = switch (level) {
+    'A0' => '零基础',
+    'A1' => '入门',
+    'A2' => '基础',
+    'B1' => '中级',
+    'B2' => '中高级',
+    'C1' => '高级',
+    'C2' => '精通',
+    _ => '',
+  };
+  final String range = measured
+      ? level
+      : RegExp(
+              r'[A-C][0-2]\s*[-–—~至]\s*[A-C][0-2]',
+            ).firstMatch(course.level.toUpperCase())?.group(0) ??
+            level;
+  return range == level
+      ? '适合 ${measured ? "约 " : ""}$level · $band'
+      : '适合 $range';
 }

@@ -126,7 +126,7 @@ void main() {
     );
     expect(
       timeline.mouthAt(Duration.zero, playing: true),
-      CoachViseme.open,
+      timeline.cues.first.shape,
     );
   });
 

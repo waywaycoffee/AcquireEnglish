@@ -614,7 +614,7 @@ void main() {
       );
 
       expect(parseSubtitleLines(raw).single.english, 'Hello there');
-      expect(subtitleGenerationWarning(raw), contains('填写 API Key'));
+      expect(subtitleGenerationWarning(raw), contains('本地 Ollama'));
     },
   );
 

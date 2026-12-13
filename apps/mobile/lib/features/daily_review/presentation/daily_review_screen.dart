@@ -67,6 +67,7 @@ import '../data/review_session_draft.dart';
 import '../data/word_encounter_store.dart';
 import '../domain/cloze_sentence.dart';
 import '../domain/daily_review.dart';
+import '../domain/review_gloss.dart';
 import '../domain/weakest_rating.dart';
 import 'daily_review_provider.dart';
 import 'foundation_media_video_sheet.dart';
@@ -1775,9 +1776,9 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     final ReviewSource source = _displaySource(rawSource);
     final WordReviewSettings options = ref.watch(wordReviewSettingsProvider);
     final bool word = source.kind == ReviewKind.word;
-    final String answer = source.answer.trim().isNotEmpty
+    final String answer = reviewGloss(source, source.answer.trim().isNotEmpty
         ? source.answer
-        : (_reviewMeanings[source.question] ?? '');
+        : (_reviewMeanings[source.question] ?? ''));
     final WordPracticeMode mode = _currentMode(source);
     final bool speakStage = word && mode == WordPracticeMode.speak;
     final bool listenStage = word && mode == WordPracticeMode.listen;

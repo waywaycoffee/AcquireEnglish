@@ -133,6 +133,9 @@ void main() {
         ).width,
         320,
       );
+      await tester.ensureVisible(find.text('波形对照（可选）'));
+      await tester.tap(find.text('波形对照（可选）'));
+      await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey<String>('pronunciation-overlaid-waveforms')),
         findsOneWidget,

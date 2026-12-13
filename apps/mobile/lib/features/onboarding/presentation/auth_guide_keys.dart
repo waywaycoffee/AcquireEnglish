@@ -3,10 +3,20 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:hive_ce/hive.dart';
 
-/// Legacy prefs key (older installs may still have it).
+/// The guide is completed when the user explicitly enters the app.
 const String kAuthSourceGuideCompleteKey = 'auth_source_guide_complete_v4';
 
-/// Process-lifetime flag: cold-start splash shows once per app launch.
+// Bump only when the notice content changes.
+const String kBetaNoticeKey = 'internal_beta_notice_ack_v1';
+
+void restoreStartupAcknowledgements() {
+  if (!Hive.isBoxOpen('prefs')) return;
+  if (readAuthSourceGuideCompletedSync()) markSessionSplashDone();
+  if (Hive.box<String>('prefs').get(kBetaNoticeKey) == '1') {
+    sessionBetaNoticeDismissed.value = true;
+  }
+}
+
 bool _sessionSplashDone = false;
 
 /// Notifies when cold-start splash is dismissed (for overlays gated behind it).
@@ -34,6 +44,11 @@ final ValueNotifier<bool> sessionBetaNoticeDismissed = ValueNotifier<bool>(
 void markSessionBetaNoticeDismissed() {
   if (!sessionBetaNoticeDismissed.value) {
     sessionBetaNoticeDismissed.value = true;
+    if (Hive.isBoxOpen('prefs')) {
+      unawaited(Hive.box<String>('prefs').put(kBetaNoticeKey, '1').catchError((Object error) {
+        debugPrint('Could not persist beta acknowledgement: $error');
+      }));
+    }
   }
 }
 
@@ -56,7 +71,6 @@ Future<void> waitUntilSessionBetaNoticeDismissed() {
 }
 
 bool readAuthSourceGuideCompletedSync() {
-  // Splash is per-process now; prefs only matter for very old redirect paths.
   if (_sessionSplashDone) return true;
   if (!Hive.isBoxOpen('prefs')) return false;
   return Hive.box<String>('prefs').get(kAuthSourceGuideCompleteKey) == '1';

@@ -1,3 +1,4 @@
+import 'word_video_relink_test.dart' as fixtures;
 import 'package:common_learn_english/features/phrases/presentation/phrase_book_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -233,8 +234,8 @@ void main() {
 
 class _SavedWords extends WordBookNotifier {
   @override
-  List<WordEntry> build() => const [
-    WordEntry(word: 'fabric', favorite: true, occurrences: []),
+  List<WordEntry> build() => <WordEntry>[
+    WordEntry(word: 'fabric', favorite: true, occurrences: <WordOccurrence>[fixtures.occurrence()]),
   ];
 }
 

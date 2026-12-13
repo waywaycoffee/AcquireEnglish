@@ -361,7 +361,7 @@ class _ReadingHomeCategoriesViewState
       if (!studyPick && readingNow.isNotEmpty) ...<Widget>[
         const _SectionHeader(title: '继续阅读'),
         const SizedBox(height: 10),
-        _BookRow(
+        ReadingBookRow(
           books: readingNow,
           onOpen: widget.onOpenBook,
           onLongPress: widget.onLongPressBook,
@@ -382,7 +382,7 @@ class _ReadingHomeCategoriesViewState
           onCatalog: _openFeaturedMore,
         )
       else
-        _BookRow(
+        ReadingBookRow(
           books: widget.books,
           onOpen: widget.onOpenBook,
           onLongPress: widget.onLongPressBook,
@@ -410,7 +410,7 @@ class _ReadingHomeCategoriesViewState
         _railHeader(ReadingDiscoverRail.iPlus1),
         const SizedBox(height: 10),
         if (iPlus1Docs.isNotEmpty)
-          _BookRow(
+          ReadingBookRow(
             books: iPlus1Docs,
             onOpen: widget.onOpenBook,
             onLongPress: widget.onLongPressBook,
@@ -600,7 +600,7 @@ class _ReadingHomeCategoriesViewState
       _railHeader(ReadingDiscoverRail.audio),
       const SizedBox(height: 10),
       if (audioDocs.isNotEmpty)
-        _BookRow(
+        ReadingBookRow(
           books: audioDocs,
           onOpen: widget.onOpenBook,
           onLongPress: widget.onLongPressBook,
@@ -619,7 +619,7 @@ class _ReadingHomeCategoriesViewState
         const SizedBox(height: 22),
         const _SectionHeader(title: '哈利波特'),
         const SizedBox(height: 10),
-        _BookRow(
+        ReadingBookRow(
           books: harry,
           onOpen: widget.onOpenBook,
           onLongPress: widget.onLongPressBook,
@@ -835,11 +835,12 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-class _BookRow extends StatelessWidget {
-  const _BookRow({
+class ReadingBookRow extends StatelessWidget {
+  const ReadingBookRow({
+    super.key,
     required this.books,
     required this.onOpen,
-    required this.onLongPress,
+    this.onLongPress,
     this.audioBadge = false,
     this.badgeFor,
     this.sliceBadges = const <String, String>{},
@@ -847,7 +848,7 @@ class _BookRow extends StatelessWidget {
 
   final List<ReadingDoc> books;
   final ValueChanged<ReadingDoc> onOpen;
-  final ValueChanged<ReadingDoc> onLongPress;
+  final ValueChanged<ReadingDoc>? onLongPress;
   final bool audioBadge;
   final String Function(ReadingDoc doc)? badgeFor;
 
@@ -879,10 +880,13 @@ class _BookRow extends StatelessWidget {
             cover: ReadingBookCover(
               title: doc.displayTitle,
               level: doc.level,
-              coverUrl: doc.coverUrl,
+              coverUrl: doc.coverUrl.trim().isNotEmpty
+                  ? doc.coverUrl
+                  : featuredReadingCoverRelativeForTitle(doc.title) ??
+                      featuredReadingCoverRelativeForTitle(doc.titleZh) ?? '',
             ),
             onTap: () => onOpen(doc),
-            onLongPress: () => onLongPress(doc),
+            onLongPress: onLongPress == null ? null : () => onLongPress!(doc),
           );
         },
       ),

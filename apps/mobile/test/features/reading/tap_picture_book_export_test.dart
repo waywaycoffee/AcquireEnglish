@@ -120,7 +120,8 @@ void main() {
     expect(find.text('导出绘本'), findsOneWidget);
     expect(find.text('导出知识点'), findsOneWidget);
     expect(find.text('导出题目'), findsOneWidget);
-    expect(find.textContaining('字幕'), findsNothing);
+    expect(find.textContaining('不导出字幕时间轴'), findsOneWidget);
+    expect(find.text('导出字幕'), findsNothing);
     expect(find.textContaining('SRT'), findsNothing);
   });
 }

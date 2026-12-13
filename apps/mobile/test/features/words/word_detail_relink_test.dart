@@ -73,11 +73,14 @@ void main() {
       }
 
       Future<void> revealOriginalSentences() async {
-        await tester.scrollUntilVisible(
-          find.textContaining('单词原句 ·'),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
+        final Finder list = find.descendant(of: find.byType(WordDetailDialog), matching: find.byType(ListView)).first;
+        final ScrollableState state = tester.state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)).first);
+        for (int i = 0; i < 30 && find.textContaining('单词原句 ·').evaluate().isEmpty; i++) {
+          state.position.jumpTo(state.position.pixels + 240);
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(find.textContaining('单词原句 ·').first);
         await tester.pumpAndSettle();
       }
 
@@ -188,11 +191,14 @@ void main() {
         ),
       );
       Future<void> revealJumpControl() async {
-        await tester.scrollUntilVisible(
-          find.text('跳到影片'),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
+        final Finder list = find.descendant(of: find.byType(WordDetailDialog), matching: find.byType(ListView)).first;
+        final ScrollableState state = tester.state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)).first);
+        for (int i = 0; i < 30 && find.textContaining('跳到影片').evaluate().isEmpty; i++) {
+          state.position.jumpTo(state.position.pixels + 240);
+          await tester.pumpAndSettle();
+        }
+        await tester.ensureVisible(find.textContaining('跳到影片').first);
         await tester.pumpAndSettle();
       }
 

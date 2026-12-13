@@ -25,7 +25,7 @@ void main() {
         ],
         pageHint: 2,
       ),
-      isFalse,
+      kFreeAccessMode,
     );
     expect(isFreeTrialBilibiliBvid('BV1phynYEEBx', page: 1), isTrue);
     expect(isFreeTrialBilibiliBvid('BV1phynYEEBx', page: 3), isFalse);
@@ -37,7 +37,7 @@ void main() {
         docId: 'starter-first-morning',
         sourceType: 'import',
       ),
-      isFalse,
+      kFreeAccessMode,
     );
     expect(
       readingResourceIsFree(docId: 'starter-library-corner'),
@@ -45,14 +45,14 @@ void main() {
     );
     expect(
       readingResourceTier(docId: 'catalog-other'),
-      ResourceAccessTier.member,
+      kFreeAccessMode ? ResourceAccessTier.free : ResourceAccessTier.member,
     );
   });
 
   test('foundation courses stay free and random videos do not', () {
     expect(videoResourceIsFree(courseId: 'american_ipa_20'), isTrue);
     expect(videoResourceIsFree(courseId: 'phonics_nessy-03'), isTrue);
-    expect(videoResourceIsFree(courseId: 'netdisk-my-show'), isFalse);
+    expect(videoResourceIsFree(courseId: 'netdisk-my-show'), kFreeAccessMode);
   });
 
   test('gate copy names 高级会员 and not a module year card', () {

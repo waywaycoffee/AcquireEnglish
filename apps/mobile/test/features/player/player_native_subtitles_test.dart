@@ -36,7 +36,7 @@ void main() {
 
     expect(android.networkBufferBytes, greaterThan(ios.networkBufferBytes));
     expect(ios.networkBufferBytes, greaterThan(harmony.networkBufferBytes));
-    expect(android.networkReadaheadSeconds, 5);
+    expect(android.networkReadaheadSeconds, 8);
     expect(ios.backBufferSeconds, 1);
     expect(harmony.hardwareAcceleration, isTrue);
   });

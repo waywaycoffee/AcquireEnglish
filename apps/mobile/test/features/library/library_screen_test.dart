@@ -283,6 +283,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('查看全文'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('查看全文'));
     await tester.pumpAndSettle();
 

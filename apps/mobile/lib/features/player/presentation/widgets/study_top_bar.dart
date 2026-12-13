@@ -76,6 +76,8 @@ class StudyTopBar extends StatelessWidget {
                   if (lessonBadge != null)
                     Text(
                       lessonBadge!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: colors.textMuted,
                         fontSize: 11,

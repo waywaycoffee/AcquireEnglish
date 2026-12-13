@@ -20,6 +20,7 @@ import '../../words/presentation/word_review_settings_provider.dart';
 import '../data/missed_review_book.dart';
 import '../data/new_word_session_draft.dart';
 import '../domain/daily_review.dart';
+import '../domain/review_gloss.dart';
 import 'daily_review_provider.dart';
 import 'review_spelling_screen.dart';
 import '../../words/presentation/widgets/atlas/atlas_illustration_card.dart';
@@ -417,15 +418,18 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   }
 
   String _meaning(ReviewSource source, WordLookupEntry? entry) {
-    if (source.answer.trim().isNotEmpty) return source.answer.trim();
-    return entry?.sourceLabel == '未配置' ? '' : entry?.definitionCn.trim() ?? '';
+    final String fallback = source.answer.trim().isNotEmpty
+        ? source.answer.trim()
+        : entry?.sourceLabel == '未配置' ? '' : entry?.definitionCn.trim() ?? '';
+    return reviewGloss(source, fallback, lookupExample: entry?.exampleSentenceEn,
+        contextual: entry?.contextMeaningCn);
   }
 
   List<String> _choices(String answer) {
     final List<String> foils = firstFoils.putIfAbsent(word.key, () {
       final List<String> pool =
           <String>{
-              for (final ReviewSource item in words) item.answer.trim(),
+              for (final ReviewSource item in words) _meaning(item, null),
               ...spareMeanings,
             }.where((String item) => item.isNotEmpty && item != answer).toList()
             ..shuffle();

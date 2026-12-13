@@ -10,7 +10,7 @@ import 'lilinji_xlsx_parser.dart';
 
 /// Attribution for downloads from https://github.com/lilinji/English (CC BY-NC-SA 4.0).
 const String kLilinjiSourceDisclaimer =
-    '社区开源词表（CC BY-NC-SA 4.0）。仅供个人学习，请勿商用再分发。';
+    'lilinji/English 社区开源词表（CC BY-NC-SA 4.0）。仅供个人学习，请勿商用再分发。';
 
 /// Top-level categories from https://github.com/lilinji/English
 ///
