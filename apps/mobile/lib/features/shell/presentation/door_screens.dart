@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../reading/data/reading_cover_cache.dart';
 import '../../reading/domain/reading_doc.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../reading/presentation/reading_recent_provider.dart';
 import '../../reading/presentation/tap_picture_book_reader_screen.dart';
 import '../../serial_manga/presentation/shared_novel_reader_screen.dart';
+import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
@@ -25,6 +27,7 @@ typedef _RecentReadingLink = ({
   String title,
   String label,
   int openedAtMs,
+  String coverUrl,
   VoidCallback open,
 });
 
@@ -62,6 +65,8 @@ class ReadDoorScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ReadingLibraryState library = ref.watch(readingLibraryProvider);
     final List<ReadingRecentItem> media = ref.watch(readingRecentProvider);
+    final Map<String, String> pictureCovers =
+        ref.watch(recentPictureBookCoversProvider).value ?? const <String, String>{};
     final ReadingRecentItem? legacyPictureBook =
         media.any(
           (ReadingRecentItem item) =>
@@ -76,6 +81,9 @@ class ReadDoorScreen extends ConsumerWidget {
                 case final DateTime opened)
               (
                 title: doc.displayTitle,
+                coverUrl: doc.coverUrl.trim().isNotEmpty
+                    ? doc.coverUrl
+                    : featuredReadingCoverRelativeForTitle(doc.title) ?? '',
                 label: doc.sourceLabel.trim(),
                 openedAtMs: opened.millisecondsSinceEpoch,
                 open: () =>
@@ -87,6 +95,11 @@ class ReadDoorScreen extends ConsumerWidget {
           ])
             (
               title: item.title,
+              coverUrl: item.coverUrl.isNotEmpty
+                  ? item.coverUrl
+                  : item.kind == ReadingRecentKind.pictureBook
+                      ? pictureCovers[item.bookId] ?? ''
+                      : '',
               label: switch (item.kind) {
                 ReadingRecentKind.pictureBook => '绘本',
                 ReadingRecentKind.comic => '漫画 · 第 ${item.chapter} 章',
@@ -128,6 +141,7 @@ class ReadDoorScreen extends ConsumerWidget {
             _LinkRow(
               icon: Icons.history,
               title: item.title,
+              coverUrl: item.coverUrl,
               subtitle: item.label.isEmpty ? '继续阅读' : item.label,
               onTap: item.open,
             ),
@@ -138,6 +152,12 @@ class ReadDoorScreen extends ConsumerWidget {
             _LinkRow(
               icon: category.icon,
               title: category.label,
+              coverUrl: switch (category.label) {
+                '小说' => kWizardOfOzCoverRelative,
+                '绘本' => pictureCovers.values.where((String url) => url.trim().isNotEmpty).firstOrNull ??
+                    '/media/reading/tapbooks/raz-a-a-fish-sees/v2-06b7a6ba2676/cover.jpg',
+                _ => '',
+              },
               subtitle: category.subtitle,
               onTap: () => context.push(category.route),
             ),
@@ -566,10 +586,12 @@ class _LinkRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.coverUrl = '',
   });
 
   final IconData icon;
   final String title;
+  final String coverUrl;
   final String subtitle;
   final VoidCallback onTap;
 
@@ -589,7 +611,22 @@ class _LinkRow extends StatelessWidget {
           ),
           child: Row(
             children: <Widget>[
-              Icon(icon, color: AppDesignTokens.navAccent, size: 20),
+              if (coverUrl.trim().isEmpty)
+                Icon(icon, color: AppDesignTokens.navAccent, size: 20)
+              else
+                SizedBox(
+                  width: 40,
+                  height: 56,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: CoverImage(
+                      path: coverUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          Icon(icon, color: AppDesignTokens.navAccent, size: 20),
+                    ),
+                  ),
+                ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

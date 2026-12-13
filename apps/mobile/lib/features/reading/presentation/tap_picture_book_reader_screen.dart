@@ -250,6 +250,7 @@ class _TapPictureBookReaderScreenState
           bookId: widget.bookId,
           title: book.title.trim().isEmpty ? '绘本' : book.title,
           openedAtMs: DateTime.now().millisecondsSinceEpoch,
+          coverUrl: book.coverUrl.isEmpty ? book.pages.first.imageUrl : book.coverUrl,
         ),
       ),
     );

@@ -15,6 +15,7 @@ class ReadingRecentItem {
     required this.bookId,
     required this.title,
     required this.openedAtMs,
+    this.coverUrl = '',
     this.genre = '',
     this.chapter = 1,
   });
@@ -25,6 +26,7 @@ class ReadingRecentItem {
         bookId: json['bookId'] as String,
         title: json['title'] as String,
         openedAtMs: json['openedAtMs'] as int,
+        coverUrl: json['coverUrl'] as String? ?? '',
         genre: json['genre'] as String? ?? '',
         chapter: json['chapter'] as int? ?? 1,
       );
@@ -33,6 +35,7 @@ class ReadingRecentItem {
   final String bookId;
   final String title;
   final int openedAtMs;
+  final String coverUrl;
   final String genre;
   final int chapter;
 
@@ -41,6 +44,7 @@ class ReadingRecentItem {
     'bookId': bookId,
     'title': title,
     'openedAtMs': openedAtMs,
+    if (coverUrl.isNotEmpty) 'coverUrl': coverUrl,
     'genre': genre,
     'chapter': chapter,
   };
@@ -119,5 +123,17 @@ final FutureProvider<ReadingRecentItem?> legacyRecentPictureBookProvider =
         bookId: bookId,
         title: book?['title']?.toString() ?? '上次读过的绘本',
         openedAtMs: 0,
+        coverUrl: book?['cover_url']?.toString() ?? '',
       );
+    });
+
+final FutureProvider<Map<String, String>> recentPictureBookCoversProvider =
+    FutureProvider<Map<String, String>>((Ref ref) async {
+      final List<Map<String, dynamic>> rows = await TapbookCatalogCache.read();
+      return <String, String>{
+        for (final Map<String, dynamic> row in rows)
+          if (row['book_id'] is String && row['cover_url'] is String &&
+              row['category'] != 'magazine')
+            row['book_id'] as String: row['cover_url'] as String,
+      };
     });
