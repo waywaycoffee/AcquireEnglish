@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'reading_companion_screen.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -696,6 +697,16 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                             onPressed: () => unawaited(_openCompanion(doc)),
                             icon: const Icon(Icons.record_voice_over_rounded),
                             label: const Text('AI 伴读'),
+                          ),
+                          TextButton.icon(
+                            icon: const Icon(Icons.school_outlined),
+                            label: const Text('本页外教课'),
+                            onPressed: _pageText.isEmpty ? null : () async {
+                              final text = _pageText;
+                              final source = '${doc.title} · 第 ${_pageIndex + 1} 页';
+                              await _stopContinuous();
+                              if (context.mounted) await openCompanionPractice(context, doc.id, source, text, level: doc.level);
+                            },
                           ),
                         ],
                       ),

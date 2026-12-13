@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../../../reading/presentation/reading_companion_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -253,6 +254,8 @@ class _AiGrammarAnalysisSheetState
             const SizedBox(height: 16),
           ],
           if (loggedIn && widget.english.trim().isNotEmpty) ...<Widget>[
+            TextButton.icon(icon: const Icon(Icons.school_outlined), label: const Text('本句外教课'),
+              onPressed: () => openCompanionPractice(context, widget.episodeId, '字幕 · 外教课', widget.english, type: 'episode')),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
