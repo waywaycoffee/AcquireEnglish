@@ -12,7 +12,6 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
-import 'pet_shell_buddy.dart';
 import 'wg_pachinko_screen.dart';
 import 'wg_pet_room_screen.dart';
 import 'wg_rotating_game_screen.dart';
@@ -33,19 +32,6 @@ class WgHallScreen extends ConsumerStatefulWidget {
 }
 
 class _WgHallScreenState extends ConsumerState<WgHallScreen> {
-  @override
-  void initState() {
-    super.initState();
-    // 大厅自带大宠，壳层小浮宠会压住底部「弹珠台」入口。
-    shellBuddyHidden.value = true;
-  }
-
-  @override
-  void dispose() {
-    shellBuddyHidden.value = false;
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final WordGuardCollectiblesState state = ref.watch(

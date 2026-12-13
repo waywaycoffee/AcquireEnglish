@@ -9,9 +9,9 @@ import 'game/wg_pet_actor.dart';
 import 'wg_pet_room_screen.dart';
 import 'word_guard_collectibles_provider.dart';
 
-/// 壳层浮宠的隐藏开关：森林大厅（及从大厅 push 出去的关卡/弹珠/宠物房）
-/// 自己有大宠，浮宠还会压住底部「弹珠台」入口，由 WgHallScreen 置位。
-final ValueNotifier<bool> shellBuddyHidden = ValueNotifier<bool>(false);
+/// 壳层浮宠的显示开关。默认关闭：它在手机上会压住底部「弹珠台」入口，
+/// 且大厅本身已有大宠。要恢复时置为 false 并确认所在屏底部无按钮冲突。
+final ValueNotifier<bool> shellBuddyHidden = ValueNotifier<bool>(true);
 
 /// App 壳层浮动出战宠：学学 / 读读 / 看看等主路径都能看见，点进宠物房。
 ///
