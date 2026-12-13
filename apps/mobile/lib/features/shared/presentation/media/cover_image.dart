@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import '../perf/frame_jank_meter.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -28,6 +30,15 @@ class CoverImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch coverSw = Stopwatch()..start();
+    final Widget built = _buildInner(context);
+    if (FrameJankMeter.enabled) {
+      FrameJankMeter.spanAccum('lib.cover', coverSw.elapsedMicroseconds);
+    }
+    return built;
+  }
+
+  Widget _buildInner(BuildContext context) {
     final String normalized = _normalizeRemote(path);
     final bool remote = _isRemote(normalized);
     final ImageProvider<Object>? localProvider =

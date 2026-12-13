@@ -86,6 +86,32 @@ class VideoCatalogIndexStore {
     }
   }
 
+  /// 目录清单最大 3MB，`jsonDecode` 是纯 CPU 的同步活。
+  /// 以前在 provider 首次初始化时直接在 UI 线程解，进「看看」的第一帧
+  /// 会被这 3MB 顶出上百毫秒；这里把解码放到 isolate。
+  static Future<VideoCatalogIndex?> loadAsync() async {
+    if (!Hive.isBoxOpen('prefs')) return null;
+    final String? raw = Hive.box<String>('prefs').get(_key);
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return await compute(_decodeCatalogIndexRaw, raw);
+    } catch (error) {
+      debugPrint('[catalogindex] decode failed: $error');
+      return null;
+    }
+  }
+
+  static VideoCatalogIndex? _decodeCatalogIndexRaw(String raw) {
+    try {
+      return VideoCatalogIndex.fromJson(
+        (jsonDecode(raw) as Map<dynamic, dynamic>).cast<String, dynamic>(),
+      );
+    } catch (error) {
+      debugPrint('[catalogindex] decode failed: $error');
+      return null;
+    }
+  }
+
   static Future<void> save(VideoCatalogIndex index) async {
     if (!Hive.isBoxOpen('prefs')) return;
     final String raw = jsonEncode(index.toJson());
@@ -99,7 +125,7 @@ class VideoCatalogIndexStore {
 /// 失败时退回本地索引，保证列表页永远有内容可渲染，不因为一次网络抖动空白。
 final FutureProvider<VideoCatalogIndex?> videoCatalogIndexProvider =
     FutureProvider<VideoCatalogIndex?>((Ref ref) async {
-  final VideoCatalogIndex? local = VideoCatalogIndexStore.load();
+  final VideoCatalogIndex? local = await VideoCatalogIndexStore.loadAsync();
   try {
     final AcquireApiClient api = ref.watch(acquireApiClientProvider);
     final ({String version, List<AcquireDailyFeedItemDto> items}) remote =

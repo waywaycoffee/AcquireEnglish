@@ -33,6 +33,8 @@ import 'widgets/home_config_product_cards.dart';
 import 'widgets/learning_activity_stats_card.dart';
 import 'widgets/today_study_section.dart';
 import '../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../shared/presentation/perf/perf_layout_probe.dart';
+import '../../shared/presentation/perf/perf_mount_probe.dart';
 
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
@@ -64,9 +66,9 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
   @override
   void initState() {
     super.initState();
-    _deferHeavy =
-        readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
-    _holdFirstFrame = !_deferHeavy &&
+    _deferHeavy = readSessionSplashDone() && !sessionBetaNoticeDismissed.value;
+    _holdFirstFrame =
+        !_deferHeavy &&
         (widget.focusVocab || widget.tab != HomeInpageTab.study);
     if (_deferHeavy) {
       sessionBetaNoticeDismissed.addListener(_revealAfterNotice);
@@ -111,10 +113,7 @@ class _LearningHomeGateState extends State<LearningHomeScreen> {
       };
       return _StartupHomeShell(title: title, destination: destination);
     }
-    return _LearningHomeLoaded(
-      tab: widget.tab,
-      focusVocab: widget.focusVocab,
-    );
+    return _LearningHomeLoaded(tab: widget.tab, focusVocab: widget.focusVocab);
   }
 }
 
@@ -186,10 +185,10 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       widget.focusVocab ? HomeInpageTab.settings : widget.tab;
 
   AppNavDestination get _railDestination => switch (_homeTab) {
-        HomeInpageTab.study => AppNavDestination.home,
-        HomeInpageTab.recommend => AppNavDestination.homeRecommend,
-        HomeInpageTab.settings => AppNavDestination.homeConfig,
-      };
+    HomeInpageTab.study => AppNavDestination.home,
+    HomeInpageTab.recommend => AppNavDestination.homeRecommend,
+    HomeInpageTab.settings => AppNavDestination.homeConfig,
+  };
 
   @override
   void initState() {
@@ -259,8 +258,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   Future<void> _pollFingerprintNotifications() async {
     final AuthSessionState auth = ref.read(authSessionProvider);
     if (!auth.isLoggedIn || !mounted) return;
-    final List<Map<String, dynamic>> items =
-        await ref.read(acquireApiClientProvider).listFingerprintNotifications();
+    final List<Map<String, dynamic>> items = await ref
+        .read(acquireApiClientProvider)
+        .listFingerprintNotifications();
     if (!mounted || items.isEmpty) return;
     final List<String> ids = <String>[
       for (final Map<String, dynamic> item in items)
@@ -280,9 +280,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
-    await ref.read(acquireApiClientProvider).ackFingerprintNotifications(
-          uploadTaskIds: ids,
-        );
+    await ref
+        .read(acquireApiClientProvider)
+        .ackFingerprintNotifications(uploadTaskIds: ids);
   }
 
   @override
@@ -322,6 +322,15 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     return _homeSectionFilter.split(',').contains(id);
   }
 
+  /// PERF：只计量布局耗时，非 PERF_LOG 构建原样返回，不引入额外 render 代理。
+  Widget _probe(String name, Widget child) => FrameJankMeter.enabled
+      ? PerfLayoutProbe(name: name, child: child)
+      : child;
+
+  /// PERF：量一块子树「挂载到首帧布局完成」的一次性成本，非 PERF 构建原样返回。
+  Widget _mount(String name, Widget child) =>
+      FrameJankMeter.enabled ? PerfMountProbe(name: name, child: child) : child;
+
   Widget build(BuildContext context) {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
@@ -335,7 +344,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       int todayMin,
       int totalDays,
       int totalMin,
-    }) activityBits = ref.watch(
+    })
+    activityBits = ref.watch(
       learningActivityProvider.select(
         (LearningActivityState activity) => (
           words: activity.today.savedWordCount,
@@ -348,9 +358,11 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
         ),
       ),
     );
-    final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async =
-        ref.watch(readingIPlus1MatchesProvider);
-    final bool hasStudyLog = activityBits.todayMin > 0 ||
+    final AsyncValue<List<ReadingIPlus1Match>> iPlus1Async = ref.watch(
+      readingIPlus1MatchesProvider,
+    );
+    final bool hasStudyLog =
+        activityBits.todayMin > 0 ||
         activityBits.words > 0 ||
         activityBits.phrases > 0 ||
         activityBits.sentences > 0;
@@ -363,8 +375,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     final String hello = hour < 12
         ? 'Good morning'
         : hour < 18
-            ? 'Good afternoon'
-            : 'Good evening';
+        ? 'Good afternoon'
+        : 'Good evening';
     final List<ReadingDoc> articles = () {
       final List<ReadingDoc> ranked = iPlus1Async.maybeWhen(
         data: (List<ReadingIPlus1Match> matches) => matches
@@ -403,7 +415,12 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     final List<(String, String, IconData, String)> modules =
         <(String, String, IconData, String)>[
           ('国际音标', 'BBC跟读 + 基础练习', Icons.graphic_eq, '/courses/british-ipa'),
-          ('美式音标', '慢速跟读 · 20 音', Icons.record_voice_over_outlined, '/courses/american-ipa'),
+          (
+            '美式音标',
+            '慢速跟读 · 20 音',
+            Icons.record_voice_over_outlined,
+            '/courses/american-ipa',
+          ),
           ('自然拼读', 'Nessy跟读 + 基础练习', Icons.spellcheck, '/courses/phonics'),
           ('应用语块', '整句学，直接用', Icons.chat_bubble_outline, '/learn/chunks'),
           ('场景对话', '在情境里开口', Icons.forum_outlined, '/learn/dialogue'),
@@ -414,7 +431,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
             '/courses/oral-core-9000',
           ),
         ];
-
 
     return WelcomeProClaimHost(
       child: PadScaffold(
@@ -434,7 +450,10 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          const ShellTopChrome(searchHint: '搜索视频', filesLabeled: true),
+                          const ShellTopChrome(
+                            searchHint: '搜索视频',
+                            filesLabeled: true,
+                          ),
                           const SizedBox(height: 2),
                           Row(
                             children: <Widget>[
@@ -499,10 +518,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               IconButton(
                                 tooltip: '我的',
                                 onPressed: () => context.go('/settings'),
-                                icon: Icon(
-                                  Icons.person_outline,
-                                  color: accent,
-                                ),
+                                icon: Icon(Icons.person_outline, color: accent),
                               ),
                             ],
                           ),
@@ -525,72 +541,77 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                       ),
                     ),
                     Expanded(
-                      child: ListView(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-                        children: switch (_homeTab) {
-                          HomeInpageTab.study => <Widget>[
+                      child: _mount(
+                        'home.list',
+                        ListView(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                          children: switch (_homeTab) {
+                            HomeInpageTab.study => <Widget>[
                               if (_showHomeSection('today'))
-                                const TodayStudySection(),
+                                _mount('home.today', const TodayStudySection()),
                               const SizedBox(height: 18),
                               if (_showHomeSection('path'))
                                 KeyedSubtree(
                                   key: _vocabKey,
-                                  child: const TodayPathCard(),
+                                  child: _mount(
+                                    'home.path',
+                                    const TodayPathCard(),
+                                  ),
                                 ),
                               const SizedBox(height: 16),
                               if (_showHomeSection('log'))
-                              InkWell(
-                                onTap: () => showTodayStudyLogSheet(context),
-                                borderRadius: BorderRadius.circular(8),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 6,
-                                  ),
-                                  child: Row(
-                                    children: <Widget>[
-                                      Text(
-                                        '今日学习日志',
-                                        style: TextStyle(
-                                          color: ink,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
+                                InkWell(
+                                  onTap: () => showTodayStudyLogSheet(context),
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                    ),
+                                    child: Row(
+                                      children: <Widget>[
+                                        Text(
+                                          '今日学习日志',
+                                          style: TextStyle(
+                                            color: ink,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Icon(
-                                        Icons.info_outline,
-                                        size: 16,
-                                        color: accent,
-                                      ),
-                                      const Spacer(),
-                                      Icon(
-                                        Icons.calendar_today_outlined,
-                                        size: 14,
-                                        color: accent,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        hasStudyLog
-                                            ? '今日 ${activityBits.todayMin} 分钟'
-                                            : '无学习记录',
-                                        style: TextStyle(
+                                        const SizedBox(width: 4),
+                                        Icon(
+                                          Icons.info_outline,
+                                          size: 16,
                                           color: accent,
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w700,
                                         ),
-                                      ),
-                                      Icon(
-                                        Icons.chevron_right,
-                                        size: 18,
-                                        color: accent,
-                                      ),
-                                    ],
+                                        const Spacer(),
+                                        Icon(
+                                          Icons.calendar_today_outlined,
+                                          size: 14,
+                                          color: accent,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          hasStudyLog
+                                              ? '今日 ${activityBits.todayMin} 分钟'
+                                              : '无学习记录',
+                                          style: TextStyle(
+                                            color: accent,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.chevron_right,
+                                          size: 18,
+                                          color: accent,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
                             ],
-                          HomeInpageTab.recommend => <Widget>[
+                            HomeInpageTab.recommend => <Widget>[
                               text('i+1 视频', 16, bold: true),
                               const SizedBox(height: 8),
                               text('按你的水平推荐', 12, color: muted),
@@ -601,8 +622,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 8),
                               if (articles.isEmpty)
                                 ListTile(
-                                  leading:
-                                      const Icon(Icons.auto_stories_outlined),
+                                  leading: const Icon(
+                                    Icons.auto_stories_outlined,
+                                  ),
                                   title: const Text('打开阅读书库'),
                                   onTap: () => context.push('/reading'),
                                 ),
@@ -613,21 +635,19 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                       Icons.auto_stories_outlined,
                                     ),
                                     title: Text(article.displayTitle),
-                                    subtitle: Text(
-                                      () {
-                                        final ReadingIPlus1Match? match =
-                                            iPlus1Async.asData?.value
-                                                .where(
-                                                  (ReadingIPlus1Match m) =>
-                                                      m.doc.id == article.id,
-                                                )
-                                                .firstOrNull;
-                                        if (match == null) {
-                                          return '${article.level} · ${article.wordCount} 词';
-                                        }
-                                        return '${match.band.labelCn} · ${match.rateLabel} · ${article.wordCount} 词';
-                                      }(),
-                                    ),
+                                    subtitle: Text(() {
+                                      final ReadingIPlus1Match? match =
+                                          iPlus1Async.asData?.value
+                                              .where(
+                                                (ReadingIPlus1Match m) =>
+                                                    m.doc.id == article.id,
+                                              )
+                                              .firstOrNull;
+                                      if (match == null) {
+                                        return '${article.level} · ${article.wordCount} 词';
+                                      }
+                                      return '${match.band.labelCn} · ${match.rateLabel} · ${article.wordCount} 词';
+                                    }()),
                                     trailing: const Icon(Icons.chevron_right),
                                     onTap: () => context.push(
                                       '/reading/${Uri.encodeComponent(article.id)}',
@@ -641,39 +661,47 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               const SizedBox(height: 12),
                               LayoutBuilder(
                                 builder:
-                                    (BuildContext context, BoxConstraints c) =>
-                                        Wrap(
-                                  spacing: 12,
-                                  runSpacing: 12,
-                                  children: <Widget>[
-                                    for (final (
-                                          String,
-                                          String,
-                                          IconData,
-                                          String
-                                        ) m in modules)
-                                      SizedBox(
-                                        width: (c.maxWidth - 12) / 2,
-                                        child: InkWell(
-                                          onTap: () => context.push(m.$4),
-                                          borderRadius:
-                                              BorderRadius.circular(20),
-                                          child: section(
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: <Widget>[
-                                                Icon(m.$3, color: accent),
-                                                const SizedBox(height: 10),
-                                                text(m.$1, 15, bold: true),
-                                                text(m.$2, 11, color: muted),
-                                              ],
+                                    (
+                                      BuildContext context,
+                                      BoxConstraints c,
+                                    ) => Wrap(
+                                      spacing: 12,
+                                      runSpacing: 12,
+                                      children: <Widget>[
+                                        for (final (
+                                              String,
+                                              String,
+                                              IconData,
+                                              String,
+                                            )
+                                            m
+                                            in modules)
+                                          SizedBox(
+                                            width: (c.maxWidth - 12) / 2,
+                                            child: InkWell(
+                                              onTap: () => context.push(m.$4),
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              child: section(
+                                                Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: <Widget>[
+                                                    Icon(m.$3, color: accent),
+                                                    const SizedBox(height: 10),
+                                                    text(m.$1, 15, bold: true),
+                                                    text(
+                                                      m.$2,
+                                                      11,
+                                                      color: muted,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
+                                      ],
+                                    ),
                               ),
                               const SizedBox(height: 14),
                               InkWell(
@@ -707,10 +735,11 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                 ),
                               ),
                             ],
-                          HomeInpageTab.settings => <Widget>[
+                            HomeInpageTab.settings => <Widget>[
                               const HomeConfigProductCards(),
-                            ]
-                        },
+                            ],
+                          },
+                        ),
                       ),
                     ),
                   ],

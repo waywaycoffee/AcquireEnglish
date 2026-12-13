@@ -1550,28 +1550,36 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   /// 复制整本词书、发一次通知、写一次盘，一批下来 80 次重建。
   /// 这里给调用方一对 begin/end，把整批合成一次 state 变更。
   List<WordEntry>? _batchEntries;
+  Map<String, int>? _batchIndex;
   bool _batchDirty = false;
 
   List<WordEntry> get _entries => _batchEntries ?? state;
 
   void beginRemoteMergeBatch() {
     _batchEntries ??= List<WordEntry>.of(state);
+    // 逐条 merge 时用它替代 indexWhere：否则 N 条远端词 × M 条本地词是 O(N*M)。
+    final List<WordEntry> working = _batchEntries!;
+    _batchIndex = <String, int>{
+      for (int i = 0; i < working.length; i++) working[i].word.toLowerCase(): i,
+    };
     _batchDirty = false;
   }
 
   Future<void> endRemoteMergeBatch() async {
     final List<WordEntry>? buffered = _batchEntries;
     _batchEntries = null;
+    _batchIndex = null;
     if (buffered == null || !_batchDirty) return;
     _batchDirty = false;
     state = List<WordEntry>.unmodifiable(buffered);
     await _persist();
-    unawaited(_syncSceneMemoryBook(buffered));
+    _scheduleSceneMemorySync(buffered);
   }
 
   void _commitEntries(List<WordEntry> next) {
     if (_batchEntries != null) {
       _batchEntries = next;
+      _batchIndex = null;
       _batchDirty = true;
       return;
     }
@@ -1604,9 +1612,10 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
       lessonId: lessonId,
       contextSentence: contextSentence,
     );
-    final int index = _entries.indexWhere(
-      (WordEntry e) => e.word.toLowerCase() == key,
-    );
+    final Map<String, int>? batchIndex = _batchIndex;
+    final int index = batchIndex != null
+        ? (batchIndex[key] ?? -1)
+        : _entries.indexWhere((WordEntry e) => e.word.toLowerCase() == key);
     if (index >= 0) {
       final WordEntry existing = _entries[index];
       // Respect an explicit local unfavorite — do not resurrect from /api/vocab.
@@ -1614,7 +1623,6 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
           existing.scheduleStatus == VocabScheduleStatus.archived) {
         return;
       }
-      final List<WordEntry> next = List<WordEntry>.from(_entries);
       final bool keepLocalSrs =
           favoriteOnly || existing.repetitions >= repetitions;
       List<WordOccurrence> occurrences = existing.occurrences;
@@ -1624,7 +1632,7 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
           )) {
         occurrences = <WordOccurrence>[...occurrences, cloudScene];
       }
-      next[index] = existing.copyWith(
+      final WordEntry merged = existing.copyWith(
         favorite: true,
         ease: keepLocalSrs ? existing.ease : ease,
         intervalDays: keepLocalSrs ? existing.intervalDays : intervalDays,
@@ -1633,33 +1641,41 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
         mastery: keepLocalSrs ? existing.mastery : mastery,
         occurrences: occurrences,
       );
-      _commitEntries(next);
-      if (_batchEntries == null) {
-        await _persist();
-        unawaited(_syncSceneMemoryBook(next));
+      if (batchIndex != null) {
+        // 批内直接改工作副本：整本复制一次是 O(M)，逐条复制就是 O(N*M)。
+        _batchEntries![index] = merged;
+        _batchDirty = true;
+        return;
       }
+      final List<WordEntry> next = List<WordEntry>.from(state)
+        ..[index] = merged;
+      _commitEntries(next);
+      await _persist();
+      _scheduleSceneMemorySync(next);
       return;
     }
-    _commitEntries(<WordEntry>[
-      ..._entries,
-      WordEntry(
-        word: key,
-        favorite: true,
-        mastery: favoriteOnly ? WordMastery.fresh : mastery,
-        ease: favoriteOnly ? 2.5 : ease,
-        intervalDays: favoriteOnly ? 0 : intervalDays,
-        repetitions: favoriteOnly ? 0 : repetitions,
-        dueAtMs: favoriteOnly ? null : dueAtMs,
-        // Prefer real lesson/course ids; never create episodeId=remote stubs.
-        occurrences: cloudScene == null
-            ? const <WordOccurrence>[]
-            : <WordOccurrence>[cloudScene],
-      ),
-    ]);
-    if (_batchEntries == null) {
-      await _persist();
-      unawaited(_syncSceneMemoryBook(state));
+    final WordEntry created = WordEntry(
+      word: key,
+      favorite: true,
+      mastery: favoriteOnly ? WordMastery.fresh : mastery,
+      ease: favoriteOnly ? 2.5 : ease,
+      intervalDays: favoriteOnly ? 0 : intervalDays,
+      repetitions: favoriteOnly ? 0 : repetitions,
+      dueAtMs: favoriteOnly ? null : dueAtMs,
+      // Prefer real lesson/course ids; never create episodeId=remote stubs.
+      occurrences: cloudScene == null
+          ? const <WordOccurrence>[]
+          : <WordOccurrence>[cloudScene],
+    );
+    if (batchIndex != null) {
+      _batchEntries!.add(created);
+      batchIndex[key] = _batchEntries!.length - 1;
+      _batchDirty = true;
+      return;
     }
+    _commitEntries(<WordEntry>[...state, created]);
+    await _persist();
+    _scheduleSceneMemorySync(state);
   }
 
   /// Public wrapper so FSRS grading can keep the words-page streak accurate.
@@ -1744,6 +1760,10 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
 
   Map<String, String> _lastPersistedPayload = <String, String>{};
 
+  /// word → (上次落盘用的对象, 该对象去掉 updatedAtMs 后的指纹)。
+  Map<String, (WordEntry, String)> _payloadCache =
+      <String, (WordEntry, String)>{};
+
   /// 持久化是这条链上最贵的一步：每条词都要 `jsonEncode` 一次算指纹，
   /// 再把整本词书编码一次写 Hive。离线词典回填时它会被短时间内连调很多次，
   /// 以前每次都排队执行，UI 线程被反复占住（鸿蒙实测每秒 8–10 次）。
@@ -1771,6 +1791,9 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   }
 
   Future<void> _persistOnce() async {
+    final Stopwatch? sw = FrameJankMeter.enabled
+        ? (Stopwatch()..start())
+        : null;
     if (FrameJankMeter.enabled && _persistProbe < 12) {
       _persistProbe++;
       final String trace = StackTrace.current
@@ -1790,24 +1813,38 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
     bool changed = false;
     final List<WordEntry> next = <WordEntry>[];
     final Map<String, String> nextPayload = <String, String>{};
+    final Map<String, (WordEntry, String)> nextCache =
+        <String, (WordEntry, String)>{};
     for (final WordEntry item in state) {
-      final String payload = _entryPayload(item);
+      // 未变化的词条沿用上次对象，指纹可以按引用复用，省掉逐词 jsonEncode。
+      final (WordEntry, String)? hit = _payloadCache[item.word];
+      final String payload = (hit != null && identical(hit.$1, item))
+          ? hit.$2
+          : _entryPayload(item);
       nextPayload[item.word] = payload;
-      if (prevPayload[item.word] == payload) {
-        next.add(item);
-      } else {
-        next.add(item.copyWith(updatedAtMs: now));
-        changed = true;
-      }
+      final bool same = prevPayload[item.word] == payload;
+      final WordEntry kept = same ? item : item.copyWith(updatedAtMs: now);
+      if (!same) changed = true;
+      next.add(kept);
+      nextCache[item.word] = (kept, payload);
     }
     changed = changed || prevPayload.length != nextPayload.length;
     _lastPersistedPayload = nextPayload;
+    _payloadCache = nextCache;
     if (!changed) return;
     state = List<WordEntry>.unmodifiable(next);
+    if (FrameJankMeter.enabled && sw != null) {
+      FrameJankMeter.spanAccum('wb.encode', sw.elapsedMicroseconds);
+      sw.reset();
+    }
     await Hive.box<String>('prefs').put(
       studyStorageKey(_wordBookStorageKey, _studyAccount),
       jsonEncode(state.map((WordEntry item) => item.toJson()).toList()),
     );
+    if (FrameJankMeter.enabled && sw != null) {
+      FrameJankMeter.spanAccum('wb.write', sw.elapsedMicroseconds);
+      FrameJankMeter.note('wb.persist done n=${state.length}');
+    }
     scheduleDeviceCloudSync(key: 'wordbook');
   }
 
@@ -1836,6 +1873,17 @@ class WordBookNotifier extends Notifier<List<WordEntry>> {
   Future<void> resyncSceneMemory() async {
     await _waitUntilWordBookHydrated();
     await _syncSceneMemoryBook(state);
+  }
+
+  Timer? _sceneMemoryDebounce;
+
+  /// 《情景记忆》重建要遍历整本词书再写进另一个 provider；云端合并会连着触发
+  /// 多次，这里合并成一次延后执行，避免每次合并都在 UI 线程上重算一遍。
+  void _scheduleSceneMemorySync(List<WordEntry> entries) {
+    _sceneMemoryDebounce?.cancel();
+    _sceneMemoryDebounce = Timer(const Duration(milliseconds: 600), () {
+      unawaited(_syncSceneMemoryBook(entries));
+    });
   }
 
   Future<void> _syncSceneMemoryBook(List<WordEntry> entries) async {

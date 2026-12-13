@@ -43,6 +43,25 @@ final FutureProvider<List<ReadingIPlus1Match>> readingIPlus1MatchesProvider =
   );
 });
 
+/// docId → 「生词 N」数字。
+///
+/// 首页「Reading covers」以前在 build 里对每本书线性扫一遍 matches，
+/// 实测单次 ~76ms、一帧两次就是 150ms，直接把整页顶到 6fps。
+/// 这里一次性建表（matches 变化时才重建），卡片侧退化成 O(1) 查表。
+final Provider<Map<String, int?>> readingNewWordsByDocProvider =
+    Provider<Map<String, int?>>((Ref ref) {
+  final List<ReadingIPlus1Match> matches =
+      ref.watch(readingIPlus1MatchesProvider).asData?.value ??
+          const <ReadingIPlus1Match>[];
+  final Map<String, int?> out = <String, int?>{};
+  for (final ReadingIPlus1Match match in matches) {
+    out[match.doc.id] =
+        (match.unknownRate * match.doc.wordCount).round().clamp(0, 999);
+  }
+  debugPrint('[perf] newwordmap n=${out.length} matches=${matches.length}');
+  return out;
+});
+
 List<ReadingIPlus1Match> _rankBookshelf(
   ({
     List<ReadingDoc> docs,

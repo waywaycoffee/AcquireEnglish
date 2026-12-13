@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../router/app_router.dart';
@@ -7,7 +9,6 @@ import '../../../library/presentation/library_catalog_provider.dart';
 import '../../../library/presentation/library_mock_data.dart';
 import '../../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../../player/presentation/learning_resume_provider.dart';
-import '../../../reading/data/reading_iplus1.dart';
 import '../../../reading/domain/reading_doc.dart';
 import '../../../reading/presentation/reading_book_cover.dart';
 import '../../../reading/presentation/reading_iplus1_provider.dart';
@@ -18,17 +19,98 @@ import '../learning_dashboard_provider.dart';
 import 'today_activity_card.dart';
 
 /// Home · 学习 ·「今日学习」: two video covers, vocab counts, reading covers.
-class TodayStudySection extends ConsumerWidget {
+class TodayStudySection extends ConsumerStatefulWidget {
   const TodayStudySection({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ContinueLearningTarget? video = ref.watch(
-      continueLearningTargetProvider,
-    );
-    final List<LibraryCourseData> recent = ref.watch(
-      recentLearningCoursesProvider,
-    );
+  ConsumerState<TodayStudySection> createState() => _TodayStudySectionState();
+}
+
+/// 输入快照：都是 provider 里现成的对象，取一次几乎不花钱（实测 0ms），
+/// 用 identical 比较即可判断"这一帧是不是同一个内容"。
+class _TodayInputs {
+  const _TodayInputs({
+    required this.video,
+    required this.recent,
+    required this.videoMs,
+    required this.words,
+    required this.phrases,
+    required this.sentences,
+    required this.covers,
+    required this.newWords,
+    required this.swapCourse,
+  });
+
+  final ContinueLearningTarget? video;
+  final List<LibraryCourseData> recent;
+  final int videoMs;
+  final int words;
+  final int phrases;
+  final int sentences;
+  final List<ReadingDoc> covers;
+  final Map<String, int?> newWords;
+  final LibraryCourseData? swapCourse;
+
+  /// 这些 provider 每帧都可能吐新实例（内容没变），所以按"看得见的值"比较，
+  /// 不能用 identical：实测 v/r/nw 每帧都是新对象，identity 缓存永远不命中。
+  String signature() {
+    final StringBuffer sb = StringBuffer()
+      ..write(video?.course.id ?? '')
+      ..write('|')
+      ..write(video?.episode.id ?? '')
+      ..write('|')
+      ..write(swapCourse?.id ?? '')
+      ..write('|')
+      ..write(videoMs)
+      ..write('|')
+      ..write('$words/$phrases/$sentences');
+    for (final ReadingDoc doc in covers) {
+      sb
+        ..write('|')
+        ..write(doc.id)
+        ..write(':')
+        ..write(_TodayStudySectionState.newWordsFor(doc, newWords) ?? -1);
+    }
+    return sb.toString();
+  }
+}
+
+/// 「今日学习」以前每帧都重建，实测单帧 build 130~180ms（today.build）。
+/// 现在把"读输入"和"建树"拆开：输入没变就复用上一棵 widget 树，
+/// 父级再标记脏也不会重复付建树的钱。
+class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
+  String? _sig;
+  Widget? _cached;
+  // `_readingCovers` 每次都新建 List，identity 比较会永远不命中；
+  // 书架 state 没换就复用同一份 covers，缓存才真正生效。
+  ReadingLibraryState? _coversSource;
+  List<ReadingDoc>? _coversCache;
+
+  @override
+  Widget build(BuildContext context) {
+    final Stopwatch readSw = Stopwatch()..start();
+    final _TodayInputs inputs = _readInputs();
+    FrameJankMeter.spanAccum('today.read', readSw.elapsedMicroseconds);
+    final String sig = inputs.signature();
+    if (_cached != null && _sig == sig) {
+      return _cached!;
+    }
+    if (_cached != null) {
+      FrameJankMeter.note('today.miss sigChanged');
+    }
+    final Stopwatch sw = Stopwatch()..start();
+    final Widget out = _buildTree(context, inputs);
+    FrameJankMeter.spanAccum('today.build', sw.elapsedMicroseconds);
+    _sig = sig;
+    _cached = out;
+    return out;
+  }
+
+  _TodayInputs _readInputs() {
+    final ContinueLearningTarget? video =
+        ref.watch(continueLearningTargetProvider);
+    final List<LibraryCourseData> recent =
+        ref.watch(recentLearningCoursesProvider);
     final int videoMs = ref.watch(
       learningActivityProvider.select(
         (LearningActivityState activity) =>
@@ -44,24 +126,46 @@ class TodayStudySection extends ConsumerWidget {
         ),
       ),
     );
-    final ReadingLibraryState readingLibrary = ref.watch(readingLibraryProvider);
-    final List<ReadingIPlus1Match> matches = ref
-            .watch(readingIPlus1MatchesProvider)
-            .asData
-            ?.value ??
-        const <ReadingIPlus1Match>[];
-    final List<ReadingDoc> covers = _readingCovers(readingLibrary);
+    final ReadingLibraryState readingLibrary =
+        ref.watch(readingLibraryProvider);
+    final Map<String, int?> newWords = ref.watch(readingNewWordsByDocProvider);
+    final List<ReadingDoc> covers;
+    if (identical(_coversSource, readingLibrary) && _coversCache != null) {
+      covers = _coversCache!;
+    } else {
+      covers = _readingCovers(readingLibrary);
+      _coversSource = readingLibrary;
+      _coversCache = covers;
+    }
     LibraryCourseData? swapCourse;
     for (final LibraryCourseData course in recent) {
       if (course.id == video?.course.id) continue;
       swapCourse = course;
       break;
     }
+    return _TodayInputs(
+      video: video,
+      recent: recent,
+      videoMs: videoMs,
+      words: counts.words,
+      phrases: counts.phrases,
+      sentences: counts.sentences,
+      covers: covers,
+      newWords: newWords,
+      swapCourse: swapCourse,
+    );
+  }
 
+  Widget _buildTree(BuildContext context, _TodayInputs inputs) {
+    final ContinueLearningTarget? video = inputs.video;
+    final LibraryCourseData? swapCourse = inputs.swapCourse;
+    final List<ReadingDoc> covers = inputs.covers;
+    final Map<String, int?> newWordsByDoc = inputs.newWords;
     final Color ink = AppDesignTokens.textPrimary;
     final Color muted = AppDesignTokens.textSecondary;
     final Color accent = AppDesignTokens.navAccent;
-    final int listenMinutes = videoMs <= 0 ? 0 : videoMs ~/ 60000;
+    final int listenMinutes =
+        inputs.videoMs <= 0 ? 0 : inputs.videoMs ~/ 60000;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +218,7 @@ class TodayStudySection extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          '单词 ${counts.words}    短语 ${counts.phrases}    句子 ${counts.sentences}',
+          '单词 ${inputs.words}    短语 ${inputs.phrases}    句子 ${inputs.sentences}',
           style: TextStyle(
             color: muted,
             fontSize: 13,
@@ -143,7 +247,7 @@ class TodayStudySection extends ConsumerWidget {
                 Expanded(
                   child: _ReadingCover(
                     doc: covers[i],
-                    newWords: _newWords(covers[i], matches),
+                    newWords: newWordsFor(covers[i], newWordsByDoc),
                     accent: accent,
                     ink: ink,
                     onTap: () => context.push(
@@ -156,6 +260,13 @@ class TodayStudySection extends ConsumerWidget {
           ),
       ],
     );
+  }
+
+  static int? newWordsFor(ReadingDoc doc, Map<String, int?> byDoc) {
+    final int? hit = byDoc[doc.id];
+    if (hit != null) return hit;
+    if (doc.wordCount <= 0) return null;
+    return doc.wordCount.clamp(0, 99);
   }
 
   static List<ReadingDoc> _readingCovers(ReadingLibraryState library) {
@@ -173,14 +284,6 @@ class TodayStudySection extends ConsumerWidget {
     return covers;
   }
 
-  static int? _newWords(ReadingDoc doc, List<ReadingIPlus1Match> matches) {
-    for (final ReadingIPlus1Match match in matches) {
-      if (match.doc.id != doc.id) continue;
-      return (match.unknownRate * doc.wordCount).round().clamp(0, 999);
-    }
-    if (doc.wordCount <= 0) return null;
-    return doc.wordCount.clamp(0, 99);
-  }
 }
 
 class _Header extends StatelessWidget {

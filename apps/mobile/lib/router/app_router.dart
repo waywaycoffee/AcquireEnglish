@@ -136,6 +136,7 @@ import '../features/onboarding/presentation/onboarding_provider.dart';
 import '../features/navigation/presentation/navigation_destination.dart';
 import '../features/season/presentation/season_screen.dart';
 import '../features/shared/presentation/pad/pad_scaffold.dart';
+import '../features/shared/presentation/perf/frame_jank_meter.dart';
 
 part 'app_router.g.dart';
 
@@ -212,6 +213,14 @@ GoRouter goRouter(Ref ref) {
   // 不处理就会出现“界面已经切走、视频还在后台出声”。
   observers: <NavigatorObserver>[VideoPlaybackRouteObserver()],
   redirect: (BuildContext context, GoRouterState state) {
+    // 埋点：每次换页按目标路径开一个 900ms 窗口，落一行
+    // `tx nav /xxx frames= intervals= slow= ...`，用来量「进这个页面卡不卡」。
+    if (FrameJankMeter.enabled) {
+      FrameJankMeter.beginTx(
+        'nav ${state.matchedLocation}',
+        window: const Duration(milliseconds: 900),
+      );
+    }
     final bool done = readOnboardingCompletedSync();
     final bool splashDone = readSessionSplashDone();
     final String loc = state.matchedLocation;

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../perf/frame_jank_meter.dart';
+
 import '../../../ear_grind/data/ear_grind_controller.dart';
 import '../../../ear_grind/presentation/widgets/ear_grind_floating_cd.dart';
 import '../../../navigation/presentation/navigation_destination.dart';
@@ -94,6 +96,13 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch scaffoldSw = Stopwatch()..start();
+    final Widget built = _buildScaffold(context);
+    FrameJankMeter.spanAccum('scaffold.build', scaffoldSw.elapsedMicroseconds);
+    return built;
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final Color scaffoldColor =
         widget.backgroundColor ?? AppDesignTokens.softWhite;
     final bool tourActive = ref.watch(

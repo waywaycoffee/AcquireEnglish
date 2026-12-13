@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
@@ -39,11 +41,20 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Stopwatch pageSw = Stopwatch()..start();
+    final Widget built = _buildPage(context);
+    FrameJankMeter.spanAccum('watch.build', pageSw.elapsedMicroseconds);
+    return built;
+  }
+
+  Widget _buildPage(BuildContext context) {
+    final Stopwatch coursesSw = Stopwatch()..start();
     final List<LibraryCourseData> courses = watchCoursesFor(
       all: ref.watch(libraryCatalogProvider),
       lane: _lane,
       fineId: _fine,
     );
+    FrameJankMeter.spanAccum('watch.courses', coursesSw.elapsedMicroseconds);
 
     return ShellPage(
       destination: AppNavDestination.library,
@@ -140,7 +151,21 @@ List<LibraryCourseData> watchCoursesFor({
   return pinRecentCollections(withEpisodes);
 }
 
+bool _isVolkaOrBob(LibraryCourseData course) {
+  final String blob =
+      '${course.id} ${course.title} ${course.sourceLabel} ${course.category}'
+          .toLowerCase();
+  return blob.contains('volka') ||
+      blob.contains('bob the canadian') ||
+      blob.contains('bob canadian') ||
+      blob.contains('learn english with bob');
+}
+
 bool _inLane(LibraryCourseData course, WatchLaneId lane) {
+  // Volka / Bob 归追更，在看看里只进「推荐」和「我在看」，不占影视、动画、学习。
+  if (_isVolkaOrBob(course)) {
+    return lane == WatchLaneId.inProgress || lane == WatchLaneId.recommend;
+  }
   switch (lane) {
     case WatchLaneId.cartoon:
       return _isCartoon(course);
@@ -156,11 +181,41 @@ bool _inLane(LibraryCourseData course, WatchLaneId lane) {
   }
 }
 
+bool _isKnownKidsShow(String blob) {
+  const List<String> names = <String>[
+    '少儿',
+    '儿童',
+    '小猪佩奇',
+    '粉红猪小妹',
+    'peppa',
+    '汪汪队',
+    'paw patrol',
+    'wow english',
+    '布鲁伊',
+    'bluey',
+    '海底小纵队',
+    'octonauts',
+    '小羊肖恩',
+    'shaun the sheep',
+    '爱探险的朵拉',
+    'dora the explorer',
+    'super simple songs',
+    'cocomelon',
+    '睡衣小英雄',
+  ];
+  for (final String name in names) {
+    if (blob.contains(name)) return true;
+  }
+  return false;
+}
+
 bool _matchesFine(LibraryCourseData course, String fineId) {
+  if (_isVolkaOrBob(course)) {
+    return fineId == 'all' || fineId == 'interest_daily';
+  }
   if (fineId == 'all') return true;
   if (fineId == 'kids') {
-    final String blob = _blob(course);
-    return blob.contains('少儿') || blob.contains('儿童');
+    return _isKnownKidsShow(_blob(course));
   }
   if (fineId == 'anime') {
     final String blob = _blob(course);
@@ -184,9 +239,11 @@ bool _isCartoon(LibraryCourseData course) {
   return blob.contains('动画') ||
       blob.contains('卡通') ||
       blob.contains('少儿') ||
+      blob.contains('儿童') ||
       blob.contains('动漫') ||
       blob.contains('anime') ||
-      blob.contains('cartoon');
+      blob.contains('cartoon') ||
+      _isKnownKidsShow(blob);
 }
 
 /// Most recently studied collection stays first. Equal times keep catalog order.

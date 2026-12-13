@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -89,6 +91,13 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
 
   @override
   List<LibraryCourseData> build() {
+    final Stopwatch _sw = Stopwatch()..start();
+    final List<LibraryCourseData> _out = _buildInner();
+    FrameJankMeter.span('catalog.build', _sw.elapsedMicroseconds);
+    return _out;
+  }
+
+  List<LibraryCourseData> _buildInner() {
     const List<LibraryCourseData> baseCatalog = libraryCourses;
 
     if (!Hive.isBoxOpen('prefs')) {

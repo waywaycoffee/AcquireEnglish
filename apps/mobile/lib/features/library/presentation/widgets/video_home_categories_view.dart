@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
 import '../../../shared/presentation/media/cover_disk_cache.dart';
+import '../../../shared/presentation/perf/perf_layout_probe.dart';
 import '../../../sync/data/video_catalog_index.dart';
 import '../../data/authorized_cover_paths.dart';
 import '../../../import_course/data/bilibili_cover_refresh.dart';
@@ -555,6 +556,7 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
   @override
   Widget build(BuildContext context) {
     final VideoHomeCategory? cat = _selected;
+    final Stopwatch shelfSw = Stopwatch()..start();
     final List<VideoHomeShelfItem> items = cat == null
         ? const <VideoHomeShelfItem>[]
         : videoHomeShelfItemsFor(
@@ -564,6 +566,9 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
             limit: 24,
             allowCuratedFallback: true,
           );
+    if (FrameJankMeter.enabled) {
+      FrameJankMeter.span('lib.shelf', shelfSw.elapsedMicroseconds);
+    }
     final bool isCourseRail = cat?.kind == VideoColumnKind.course;
     final List<VideoHomeShelfItem> left = <VideoHomeShelfItem>[];
     final List<VideoHomeShelfItem> right = <VideoHomeShelfItem>[];
@@ -687,21 +692,24 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
               ),
             )
           else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(child: _WaterfallColumn(
-                  items: left,
-                  tallFirst: true,
-                  onOpenCourse: widget.onOpenCourse,
-                )),
-                const SizedBox(width: 10),
-                Expanded(child: _WaterfallColumn(
-                  items: right,
-                  tallFirst: false,
-                  onOpenCourse: widget.onOpenCourse,
-                )),
-              ],
+            PerfLayoutProbe(
+              name: 'lib.waterfall',
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(child: _WaterfallColumn(
+                    items: left,
+                    tallFirst: true,
+                    onOpenCourse: widget.onOpenCourse,
+                  )),
+                  const SizedBox(width: 10),
+                  Expanded(child: _WaterfallColumn(
+                    items: right,
+                    tallFirst: false,
+                    onOpenCourse: widget.onOpenCourse,
+                  )),
+                ],
+              ),
             ),
         ],
       ],
@@ -768,7 +776,8 @@ class _WaterfallColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final Stopwatch sw = Stopwatch()..start();
+    final Widget built = Column(
       children: <Widget>[
         for (int i = 0; i < items.length; i++) ...<Widget>[
           _WaterfallCard(
@@ -780,6 +789,10 @@ class _WaterfallColumn extends StatelessWidget {
         ],
       ],
     );
+    if (FrameJankMeter.enabled) {
+      FrameJankMeter.span('lib.waterfall.build', sw.elapsedMicroseconds);
+    }
+    return built;
   }
 }
 
@@ -796,6 +809,7 @@ class _WaterfallCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final Stopwatch cardSw = Stopwatch()..start();
     final AcquireDailyFeedItemDto? feed = item.feed;
     final LibraryCourseData? course = item.course;
     final String title = item.title;
@@ -807,6 +821,10 @@ class _WaterfallCard extends ConsumerWidget {
             if ((feed?.author ?? '').isNotEmpty) feed!.author,
           ].join(' · ');
 
+    if (FrameJankMeter.enabled) {
+      // 卡片自身的 build（含封面 provider 解析）单独计时，瀑布整体 span 看不到它。
+      FrameJankMeter.spanAccum('lib.card', cardSw.elapsedMicroseconds);
+    }
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(12),
