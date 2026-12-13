@@ -1231,7 +1231,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Widget _mobView(_Mob m, Size size) {
     final double x = m.x * size.width;
     final double y = m.progress * size.height;
-    final double side = m.boss ? 136 : 62;
+    final double side = m.boss ? 150 : 78;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : switch (m.kind) {
@@ -1245,15 +1245,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final bool circle = m.boss && m.kind != _MobKind.flyer;
     final bool low = m.hp / m.maxHp < 0.4;
     final double pop = 1 + m.hitFlash * 0.14;
+    // 标签在怪物上方：整体上移，并把顶部钳在状态栏/血条之下，避免被裁。
+    const double labelBand = 30;
     return Positioned(
       left: x - side / 2,
-      top: y - side / 2,
+      top: max(52.0, y - side / 2 - labelBand),
       child: IgnorePointer(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: m.marked
                     ? const Color(0xFFFFF3C4)
@@ -1271,7 +1273,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 maxLines: 1,
                 softWrap: false,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 15,
                   height: 1.1,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0.2,
