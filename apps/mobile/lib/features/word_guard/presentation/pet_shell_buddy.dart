@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/reward_events.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -43,6 +44,37 @@ class PetShellSummon extends ChangeNotifier {
   void clear() => _queue.clear();
 }
 
+/// 把「答对 / 答错」这类学习事件翻译成宠物出场。
+///
+/// 多邻国的做法是连续答对若干题才插一段奖励动画，而不是每题都动。这里沿用：
+/// 连对到 3 题、8 题各出一次；答错把连对清零，但不打断、不提示，避免挫败感。
+class PetMomentBus {
+  PetMomentBus._();
+
+  static final PetMomentBus instance = PetMomentBus._();
+
+  int _streak = 0;
+
+  int get streak => _streak;
+
+  void noteAnswer({required bool correct}) {
+    if (!correct) {
+      _streak = 0;
+      return;
+    }
+    _streak++;
+    if (_streak == 3) {
+      PetShellSummon.instance.summon('连对 3 题，没看出来你还挺稳。');
+    } else if (_streak == 8) {
+      PetShellSummon.instance.summon('连对 8 题，我记你一笔。');
+    } else if (_streak == 15) {
+      PetShellSummon.instance.summon('连对 15 题，这一轮你说了算。');
+    }
+  }
+
+  void reset() => _streak = 0;
+}
+
 /// 壳层宠物：不再常驻悬浮，而是偶尔「出场」一次，说完就走。
 ///
 /// - 出场是屏幕中下部的短插播（轻暗化 + 宠物 + 一句话），约 2.6 秒自动退场，点击可提前走；
@@ -60,7 +92,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     with SingleTickerProviderStateMixin {
   static const Duration _minGap = Duration(seconds: 45);
   static const Duration _holdFor = Duration(milliseconds: 2600);
-  static const int _maxPerRun = 4;
+  static const int _maxPerRun = 8;
 
   static bool _suppressed(String path) {
     if (path.isEmpty) return false;
@@ -96,6 +128,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
   Timer? _idleTimer;
   Timer? _greetTimer;
   Timer? _arriveTimer;
+  StreamSubscription<RewardEvent>? _rewardSub;
 
   late final AnimationController _ctl;
   late final CurvedAnimation _fade;
@@ -117,6 +150,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
 
     shellRoutePath.addListener(_onPathChanged);
     PetShellSummon.instance.addListener(_onSummon);
+    _rewardSub = ref.read(rewardBusProvider).stream.listen(_onReward);
 
     // 进场先给一次，让用户看到形态变了；之后交给事件与空闲兜底。
     _greetTimer = Timer(const Duration(milliseconds: 2400), () {
@@ -130,6 +164,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
   void dispose() {
     shellRoutePath.removeListener(_onPathChanged);
     PetShellSummon.instance.removeListener(_onSummon);
+    _rewardSub?.cancel();
     _holdTimer?.cancel();
     _exitTimer?.cancel();
     _idleTimer?.cancel();
@@ -172,6 +207,23 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     '/reading' => '挑一本，我趴着听。',
     _ => '我在这儿。',
   };
+
+  /// 奖励事件也是出场时机：结算拿到糖 / 碎片、首次通关、解锁新宠物。
+  /// 击杀掉落、答题小奖励不打扰，只在「有代价换来的结果」上出现。
+  void _onReward(RewardEvent event) {
+    if (!mounted) return;
+    final String? line = switch (event.source) {
+      'stageFirstClear' => '这一关过了，我记下进度了。',
+      'reviewSession' => '今天的复习清空了，不错。',
+      'forest' => '森林跑到头了，喘口气。',
+      _ => null,
+    };
+    if (event.kind == RewardKind.pet) {
+      _tryShow('${event.label.isEmpty ? '新伙伴' : event.label}来了，我也去看看。');
+      return;
+    }
+    if (line != null) _tryShow(line);
+  }
 
   void _onSummon() {
     final String? line = PetShellSummon.instance.take();

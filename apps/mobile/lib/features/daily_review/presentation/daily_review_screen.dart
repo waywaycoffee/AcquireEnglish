@@ -77,6 +77,7 @@ import 'review_spelling_screen.dart';
 import 'word_occurrences_sheet.dart';
 import 'widgets/rich_word_card_panel.dart';
 import '../../word_guard/presentation/pet_companion.dart';
+import '../../word_guard/presentation/pet_shell_buddy.dart' show PetMomentBus;
 import '../../words/presentation/word_clip_launch.dart';
 
 class DailyReviewScreen extends ConsumerStatefulWidget {
@@ -3366,6 +3367,9 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
           duration: const Duration(seconds: 25),
         );
     _sessionRatings[source.key] = rating;
+    PetMomentBus.instance.noteAnswer(
+      correct: rating == fsrs.Rating.good || rating == fsrs.Rating.easy,
+    );
     if (rating == fsrs.Rating.again || rating == fsrs.Rating.hard) {
       _missedKeys.add(source.key);
     }
