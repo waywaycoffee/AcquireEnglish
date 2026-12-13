@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../daily_review/presentation/daily_review_screen.dart';
+import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
@@ -18,7 +20,10 @@ import 'word_guard_collectibles_provider.dart';
 
 /// 森林大厅：宠物、进度、四个玩法入口。
 class WgHallScreen extends ConsumerWidget {
-  const WgHallScreen({super.key});
+  const WgHallScreen({this.asModule = false, super.key});
+
+  /// Bottom-bar「玩玩」落地：保留 ShellTabBar，不显示返回键。
+  final bool asModule;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,21 +39,21 @@ class WgHallScreen extends ConsumerWidget {
       );
     }
 
-    return Scaffold(
-      backgroundColor: WgPalette.night,
-      body: WgBackdrop(
-        asset: WordGuardAssets.bgHall,
-        scrim: 0.12,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                _Header(
-                  onBack: () => Navigator.of(context).maybePop(),
-                  onBag: () => unawaited(showWordGuardBagSheet(context)),
-                ),
+    final Widget hall = WgBackdrop(
+      asset: WordGuardAssets.bgHall,
+      scrim: 0.12,
+      child: SafeArea(
+        bottom: !asModule,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              _Header(
+                showBack: !asModule,
+                onBack: () => Navigator.of(context).maybePop(),
+                onBag: () => unawaited(showWordGuardBagSheet(context)),
+              ),
                 const SizedBox(height: 6),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(14),
@@ -212,7 +217,19 @@ class WgHallScreen extends ConsumerWidget {
             ),
           ),
         ),
-      ),
+      );
+
+    if (asModule) {
+      return PadScaffold(
+        currentDestination: AppNavDestination.battle,
+        showContinueLearning: false,
+        backgroundColor: WgPalette.night,
+        body: hall,
+      );
+    }
+    return Scaffold(
+      backgroundColor: WgPalette.night,
+      body: hall,
     );
   }
 }
@@ -330,23 +347,31 @@ class _PetChip extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack, required this.onBag});
+  const _Header({
+    required this.onBack,
+    required this.onBag,
+    this.showBack = true,
+  });
 
   final VoidCallback onBack;
   final VoidCallback onBag;
+  final bool showBack;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Material(
-          color: Colors.black.withValues(alpha: 0.35),
-          shape: const CircleBorder(),
-          child: IconButton(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-          ),
-        ),
+        if (showBack)
+          Material(
+            color: Colors.black.withValues(alpha: 0.35),
+            shape: const CircleBorder(),
+            child: IconButton(
+              onPressed: onBack,
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+            ),
+          )
+        else
+          const SizedBox(width: 48),
         const SizedBox(width: 8),
         const Expanded(
           child: Text(

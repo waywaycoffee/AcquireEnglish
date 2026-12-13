@@ -75,6 +75,7 @@ import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/shell/presentation/door_screens.dart';
 import '../features/shell/presentation/watch_feed_screen.dart';
+import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
 import '../features/player/presentation/player_screen.dart';
 import '../features/tv/presentation/tv_home_screen.dart';
@@ -1323,16 +1324,13 @@ StatefulShellRoute _primaryRailShell() {
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
               final String? tabQ = state.uri.queryParameters['tab'];
-              if (tabQ == null || tabQ.trim().isEmpty) {
-                return _railPage(state, const StudyDoorScreen());
-              }
-              final int tab = switch (tabQ) {
+              final int tab = switch ((tabQ ?? '').trim()) {
                 'graph' || 'map' || 'roots' => 1,
                 'list' || 'scene' || 'chunk' => 2,
-                'today' => 0,
+                'today' || '' => 0,
                 _ => 0,
               };
-              final VocabListFilter? listFilter = switch (tabQ) {
+              final VocabListFilter? listFilter = switch ((tabQ ?? '').trim()) {
                 'scene' => VocabListFilter.scenes,
                 'chunk' => VocabListFilter.chunks,
                 _ => null,
@@ -1411,7 +1409,8 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              return _railPage(state, const PlayDoorScreen());
+              // 游戏首屏 = 森林守卫大厅；关卡地图、弹珠台、宠物房都从这里进。
+              return _railPage(state, const WgHallScreen(asModule: true));
             },
           ),
         ],
