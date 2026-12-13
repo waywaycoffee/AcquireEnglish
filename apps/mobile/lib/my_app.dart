@@ -337,13 +337,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                           children: <Widget>[
                             child ?? const SizedBox.shrink(),
                             const RewardToastHost(),
-                            PetShellBuddy(
-                              pathOverride: router
-                                  .routerDelegate
-                                  .currentConfiguration
-                                  .uri
-                                  .path,
-                            ),
+                            PetShellBuddy(pathOverride: _shellPath(router)),
                             const CompanionDigitalHumanBall(
                               surface: CompanionBallSurface.appShell,
                             ),
@@ -360,6 +354,15 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       ),
     );
   }
+}
+
+/// 壳层浮宠要知道当前在哪一屏：`uri.path` 在 StatefulShellBranch 里只给到根，
+/// 用最后一个 match 的 matchedLocation 才拿得到 '/battle' 这类分支路径。
+String _shellPath(GoRouter router) {
+  final List<RouteMatchBase> matches =
+      router.routerDelegate.currentConfiguration.matches;
+  if (matches.isEmpty) return '';
+  return matches.last.matchedLocation;
 }
 
 double _textScaleForWidth(double width) {
