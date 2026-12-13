@@ -1,0 +1,285 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label confirm-learn-player-merged (dark)",
+      "x": 0,
+      "y": 0,
+      "content": "confirm-learn-player-merged (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-confirm-learn-player-merged-dark",
+      "name": "confirm-learn-player-merged (dark)",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-learn-player-merged.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label confirm-learn-player-merged (light)",
+      "x": 800,
+      "y": 0,
+      "content": "confirm-learn-player-merged (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-confirm-learn-player-merged-light",
+      "name": "confirm-learn-player-merged (light)",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-learn-player-merged-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label confirm-script-book (dark)",
+      "x": 1600,
+      "y": 0,
+      "content": "confirm-script-book (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-confirm-script-book-dark",
+      "name": "confirm-script-book (dark)",
+      "x": 1600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-script-book.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label confirm-script-book (light)",
+      "x": 2400,
+      "y": 0,
+      "content": "confirm-script-book (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-confirm-script-book-light",
+      "name": "confirm-script-book (light)",
+      "x": 2400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-script-book-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label confirm-pdf-export-preview (dark)",
+      "x": 3200,
+      "y": 0,
+      "content": "confirm-pdf-export-preview (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-confirm-pdf-export-preview-dark",
+      "name": "confirm-pdf-export-preview (dark)",
+      "x": 3200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-pdf-export-preview.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label confirm-pdf-export-preview (light)",
+      "x": 4000,
+      "y": 0,
+      "content": "confirm-pdf-export-preview (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-confirm-pdf-export-preview-light",
+      "name": "confirm-pdf-export-preview (light)",
+      "x": 4000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-pdf-export-preview-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label confirm-local-files-import (dark)",
+      "x": 4800,
+      "y": 0,
+      "content": "confirm-local-files-import (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-confirm-local-files-import-dark",
+      "name": "confirm-local-files-import (dark)",
+      "x": 4800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-local-files-import.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label confirm-local-files-import (light)",
+      "x": 5600,
+      "y": 0,
+      "content": "confirm-local-files-import (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-confirm-local-files-import-light",
+      "name": "confirm-local-files-import (light)",
+      "x": 5600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-local-files-import-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label confirm-player-search-course-more",
+      "x": 6400,
+      "y": 0,
+      "content": "confirm-player-search-course-more",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-confirm-player-search-course-more",
+      "name": "confirm-player-search-course-more",
+      "x": 6400,
+      "y": 40,
+      "width": 450,
+      "height": 920,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-player-search-course-more.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label confirm-video-home-v2",
+      "x": 6930,
+      "y": 0,
+      "content": "confirm-video-home-v2",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-confirm-video-home-v2",
+      "name": "confirm-video-home-v2",
+      "x": 6930,
+      "y": 40,
+      "width": 450,
+      "height": 930,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-video-home-v2.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

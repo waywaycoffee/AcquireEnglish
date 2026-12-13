@@ -1,0 +1,201 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label confirm-reading-categories (dark)",
+      "x": 0,
+      "y": 0,
+      "content": "confirm-reading-categories (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-confirm-reading-categories-dark",
+      "name": "confirm-reading-categories (dark)",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-reading-categories.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label confirm-reading-categories (light)",
+      "x": 800,
+      "y": 0,
+      "content": "confirm-reading-categories (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-confirm-reading-categories-light",
+      "name": "confirm-reading-categories (light)",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-reading-categories-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label confirm-picture-book-export",
+      "x": 1600,
+      "y": 0,
+      "content": "confirm-picture-book-export",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-confirm-picture-book-export",
+      "name": "confirm-picture-book-export",
+      "x": 1600,
+      "y": 40,
+      "width": 1920,
+      "height": 1832,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-picture-book-export.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label confirm-wordbook (dark)",
+      "x": 3600,
+      "y": 0,
+      "content": "confirm-wordbook (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-confirm-wordbook-dark",
+      "name": "confirm-wordbook (dark)",
+      "x": 3600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-wordbook.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label confirm-wordbook (light)",
+      "x": 4400,
+      "y": 0,
+      "content": "confirm-wordbook (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-confirm-wordbook-light",
+      "name": "confirm-wordbook (light)",
+      "x": 4400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-wordbook-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label confirm-community (dark)",
+      "x": 5200,
+      "y": 0,
+      "content": "confirm-community (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-confirm-community-dark",
+      "name": "confirm-community (dark)",
+      "x": 5200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-community.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label confirm-community (light)",
+      "x": 6000,
+      "y": 0,
+      "content": "confirm-community (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-confirm-community-light",
+      "name": "confirm-community (light)",
+      "x": 6000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-community-light.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}
