@@ -18,234 +18,227 @@ import re
 import sys
 from pathlib import Path
 
-# (看看类别, 搜索时偏向的级别, 搜索词)
-# 级别只是搜索倾向，字幕出来之前不算数。
-# 宽词放前面：按播放排序时，高播放高点赞的片子先出现。
-QUERIES: list[tuple[str, str, str]] = [
-    ("口语", "A2", "英语口语"),
-    ("口语", "A1", "英语跟读"),
-    ("考试", "B1", "雅思"),
-    ("考试", "B2", "托福"),
-    ("演讲", "B2", "TED"),
-    ("演讲", "B1", "英语演讲"),
-    ("日常", "A2", "日常英语"),
-    ("日常", "A1", "生活英语"),
-    ("旅行", "A2", "旅行英语"),
-    ("旅行", "A2", "旅游英语"),
-    ("美剧", "B1", "美剧学英语"),
-    ("美剧", "B1", "老友记 英语"),
-    ("动漫", "A2", "动漫学英语"),
-    ("职场", "B1", "商务英语"),
-    ("科技", "B1", "科技英语"),
-    ("校园", "A2", "校园英语"),
-    ("游戏", "B1", "游戏学英语"),
-    # 少儿先搜热门卡通，不要用「少儿英语对话」把名额占满。
-    ("少儿", "A1", "小猪佩奇 英语"),
-    ("少儿", "A1", "小猪佩奇 英文版"),
-    ("少儿", "A1", "Peppa Pig English"),
-    ("少儿", "A1", "汪汪队立大功 英语"),
-    ("少儿", "A1", "汪汪队 英文"),
-    ("少儿", "A1", "Paw Patrol English"),
-    ("少儿", "A1", "Wow English"),
-    ("少儿", "A1", "布鲁伊 英语"),
-    ("少儿", "A1", "Bluey English"),
-    ("少儿", "A1", "海底小纵队 英语"),
-    ("少儿", "A1", "小羊肖恩 英语"),
-    ("少儿", "A1", "爱探险的朵拉 英语"),
-    ("少儿", "A1", "Super Simple Songs"),
-    ("少儿", "A0", "Cocomelon 英语"),
-    ("少儿", "A1", "睡衣小英雄 英语"),
-    # 游戏先搜 3A 和排行，我的世界单独限量。
-    ("游戏", "B1", "适合学英语的游戏 排行"),
-    ("游戏", "B1", "游戏学英语 排行榜"),
-    ("游戏", "B1", "塞尔达 英语"),
-    ("游戏", "B1", "塞尔达传说 英配"),
-    ("游戏", "B1", "王国之泪 英语"),
-    ("游戏", "B1", "艾尔登法环 英语"),
-    ("游戏", "B1", "荒野大镖客 英语"),
-    ("游戏", "B1", "生化危机 英语 游戏"),
-    ("游戏", "A2", "星露谷物语 英语"),
-    ("游戏", "A2", "动物森友会 英语"),
-    ("游戏", "A2", "马里奥 英语 游戏"),
-    ("游戏", "B1", "只狼 英语"),
-    ("游戏", "B1", "巫师3 英语"),
-    ("游戏", "B1", "霍格沃茨 英语"),
-    ("游戏", "B1", "宝可梦 英语"),
-    ("游戏", "B1", "怪物猎人 英语"),
-    ("游戏", "A2", "双人成行 英语"),
-    ("游戏", "B1", "最终幻想 英语"),
-    ("游戏", "B1", "GTA 英语 游戏"),
-    ("旅行", "A2", "旅行英语 日常对话"),
-    ("旅行", "A2", "旅游英语口语 机场"),
-    ("旅行", "A1", "机场英语 入门 对话"),
-    ("旅行", "B1", "hotel English conversation"),
-    ("旅行", "A2", "travel English sightseeing dialogue"),
-    ("旅行", "B1", "asking for directions English travel"),
-    ("旅行", "A2", "海关英语 对话"),
-    ("旅行", "C1", "travel vlog English"),
-    ("游戏", "A2", "我的世界 英语课"),
-    ("游戏", "A2", "Minecraft English for beginners"),
-    ("游戏", "B1", "游戏英语 口语"),
-    ("游戏", "A1", "minecraft easy english"),
-    ("游戏", "B2", "gaming English conversation"),
-    ("游戏", "A2", "英文游戏 学英语"),
-    ("校园", "A2", "校园英语 日常"),
-    ("校园", "A2", "留学英语 对话"),
-    ("校园", "A1", "校园英语 入门"),
-    ("校园", "B1", "university English conversation"),
-    ("校园", "B1", "classroom English dialogue"),
-    ("校园", "A2", "宿舍英语 对话"),
-    ("职场", "B1", "商务英语 会议"),
-    ("职场", "B1", "职场英语 对话"),
-    ("职场", "A2", "面试英语 口语"),
-    ("职场", "B2", "business English meeting conversation"),
-    ("职场", "A2", "办公室英语 入门"),
-    ("职场", "B1", "job interview English practice"),
-    ("科技", "B1", "科技英语 科普"),
-    ("科技", "B2", "TED-Ed science English"),
-    ("科技", "A2", "科普英语 入门"),
-    ("科技", "C1", "tech review English"),
-    ("科技", "B1", "AI explained English short"),
-    ("科技", "B2", "science news English listening"),
-    ("日常", "A1", "日常英语 入门 对话"),
-    ("日常", "A2", "生活英语 口语"),
-    ("日常", "A2", "daily English conversation"),
-    ("日常", "A1", "慢速英语 日常对话"),
-    ("日常", "B1", "everyday English dialogue"),
-    ("日常", "A2", "英语日常情景对话"),
-    ("美剧", "B1", "美剧 学英语 片段"),
-    ("美剧", "B1", "Friends English shadowing"),
-    ("美剧", "A2", "movie clip English learning"),
-    ("美剧", "B2", "英剧 英语 听力"),
-    ("美剧", "B1", "sitcom English dialogue practice"),
-    ("美剧", "A2", "影视英语 片段"),
-    ("演讲", "B2", "TED 英语演讲"),
-    ("演讲", "B1", "TED-Ed 英语"),
-    ("演讲", "C1", "TED talk English listening"),
-    ("演讲", "B2", "英语演讲 精听"),
-    ("演讲", "B1", "public speaking English short"),
-    ("口语", "A2", "英语口语 情景对话"),
-    ("口语", "A1", "英语口语 入门 跟读"),
-    ("口语", "B1", "oral English conversation practice"),
-    ("口语", "A2", "影子跟读 英语对话"),
-    ("口语", "B1", "speak English dialogue practice"),
-    ("口语", "A2", "日常口语 对话练习"),
-    ("考试", "B1", "雅思 英语 听力"),
-    ("考试", "B2", "托福 英语 口语"),
-    ("考试", "B1", "四六级 英语 听力"),
-    ("考试", "A2", "考研英语 入门"),
-    ("考试", "B2", "IELTS English listening practice"),
-    ("考试", "B1", "TOEFL English speaking practice"),
-    ("少儿", "A1", "少儿英语 动画"),
-    ("少儿", "A0", "儿童英语 启蒙"),
-    ("少儿", "A1", "kids English cartoon episode"),
-    ("少儿", "A1", "幼儿英语 简单对话"),
-    ("少儿", "A2", "少儿英语 日常对话"),
-    ("动漫", "A2", "动漫 学英语"),
-    ("动漫", "B1", "anime English learning"),
-    ("动漫", "A2", "动漫英语 对话"),
-    ("动漫", "B1", "日本动漫 英语配音 学英语"),
-    ("动漫", "A2", "anime English shadowing"),
-    ("校园", "A2", "校园英语 日常"),
-    ("校园", "B1", "留学日常 英语"),
-    ("校园", "A2", "校园英语 口语"),
-    ("日常", "A2", "生活英语 口语"),
-    ("日常", "A1", "日常口语 英语对话"),
-    ("日常", "A2", "日常生活 英语"),
-    ("日常", "A2", "daily english conversation"),
-    ("科技", "B1", "科技英语 口语"),
-    ("科技", "B1", "数码英语 评测"),
-    ("科技", "B2", "编程 英语 入门"),
-    ("职场", "B1", "商务英语 口语"),
-    ("职场", "A2", "办公英语 对话"),
-    ("旅行", "A2", "旅游英语 口语"),
-    ("旅行", "A2", "旅行英语 对话"),
-    ("美剧", "B1", "美剧 英语 片段"),
-    ("美剧", "B1", "电影 英语 精听"),
-    ("少儿", "A1", "少儿英语 启蒙"),
-    ("少儿", "A1", "儿童英语 动画 英语"),
-    ("少儿", "A0", "儿童英语 儿歌"),
-    ("动漫", "A2", "动漫英语 口语"),
-    ("动漫", "B1", "动漫 英语 跟读"),
-    ("演讲", "B2", "TED演讲 英语"),
-    ("演讲", "B1", "英语演讲 TED"),
-    ("考试", "B1", "雅思英语 听力"),
-    ("考试", "B2", "托福英语 口语"),
-    ("口语", "A2", "英语口语 对话"),
-    ("口语", "A1", "英语跟读 入门"),
-    ("美剧", "B1", "美剧 英语 口语"),
-    ("美剧", "B1", "美剧精讲 英语"),
-    ("美剧", "A2", "老友记 英语 听力"),
-    ("美剧", "B1", "英剧 英语 片段"),
-    ("美剧", "B2", "电影 英语 精听 片段"),
-    ("校园", "A2", "校园生活 英语"),
-    ("校园", "A2", "校园英语 口语 对话"),
-    ("校园", "B1", "大学校园 英语"),
-    ("校园", "A2", "留学日常 英语口语"),
-    ("校园", "B1", "campus life english"),
-    ("科技", "B1", "科技英语"),
-    ("科技", "B1", "数码 英语"),
-    ("科技", "B2", "编程 英语"),
-    ("科技", "B2", "tech review english"),
-    ("科技", "B1", "science news english"),
-    ("日常", "A2", "生活英语 对话"),
-    ("日常", "A1", "日常口语 入门"),
-    ("日常", "A2", "日常生活 英语 对话"),
-    ("日常", "A2", "everyday english conversation"),
-    ("演讲", "B1", "TED 英语"),
-    ("演讲", "B2", "英语演讲 跟读"),
-    ("演讲", "B1", "TED演讲 中英"),
-    ("演讲", "C1", "ted talk english"),
-    ("少儿", "A1", "少儿英语"),
-    ("少儿", "A0", "儿童英语"),
-    ("少儿", "A1", "少儿英语 口语"),
-    ("少儿", "A1", "儿童英语 动画"),
-    ("少儿", "A1", "少儿英语 儿歌"),
-    ("少儿", "A2", "儿童英语 对话"),
-    ("动漫", "A2", "动漫英语"),
-    ("动漫", "B1", "动漫 英语"),
-    ("动漫", "A2", "anime english"),
-    ("动漫", "B1", "动漫 学英语 对话"),
-    ("动漫", "A2", "英语配音 动漫"),
-    ("校园", "A2", "校园英语 听力"),
-    ("校园", "A2", "校园英语 情景"),
-    ("校园", "B1", "学校生活 英语"),
-    ("校园", "B1", "university life english"),
-    ("校园", "A2", "student life english"),
-    ("校园", "B1", "high school life english"),
-    ("校园", "A2", "留学日常 英语"),
-    ("校园", "A2", "校园日常 英语 对话"),
-    ("科技", "B1", "科技 英语 听力"),
-    ("科技", "B1", "数码产品 英语"),
-    ("科技", "B2", "编程英语 入门"),
-    ("科技", "B2", "artificial intelligence english"),
-    ("少儿", "A1", "少儿英语 故事"),
-    ("少儿", "A1", "儿童英语 故事"),
-    ("少儿", "A1", "少儿英语 自然拼读"),
-    ("少儿", "A0", "儿童英语 启蒙"),
-    ("少儿", "A1", "少儿英语 动画片"),
-    ("少儿", "A1", "儿童英语 磨耳朵"),
-    ("动漫", "A2", "英语动漫"),
-    ("动漫", "B1", "动漫 英语配音"),
-    ("动漫", "A2", "anime english dub"),
-    ("动漫", "A2", "看动漫学英语"),
-    ("动漫", "B1", "动漫英语 听力"),
-    ("动漫", "A2", "english anime"),
-    ("动漫", "B1", "动漫片段 英语"),
-    ("动漫", "A2", "动漫学英语"),
-    ("动漫", "A2", "看动漫学英语"),
-    ("动漫", "B1", "动漫 英语 配音"),
-    ("动漫", "A2", "英语动漫 学英语"),
-    ("动漫", "B1", "动漫英语 口语"),
-    ("动漫", "A2", "动漫 中英 英语"),
-    ("动漫", "B1", "anime english learning"),
-    ("动漫", "A2", "动漫 跟读 英语"),
-    ("动漫", "B1", "english anime episode"),
-    ("动漫", "A2", "动漫 听力 英语"),
-    ("动漫", "B1", "动漫英语 字幕"),
-    ("动漫", "A2", "anime english sub"),
-    ("动漫", "B1", "用动漫学英语"),
-]
+# 校园并进日常，职场并进科技，动漫并进少儿。
+# 一条视频集只算一个视频。级别只是搜索时的倾向。
+
+def _build_queries() -> list[tuple[str, str, str]]:
+    rows: list[tuple[str, str, str]] = []
+
+    def add(category: str, level: str, *words: str) -> None:
+        for word in words:
+            rows.append((category, level, word))
+
+    add(
+        "少儿", "A1",
+        "Peppa Pig season 3", "Peppa Pig season 4", "Peppa Pig season 5",
+        "Paw Patrol season 1", "Paw Patrol season 2",
+        "Bluey season 1", "Bluey season 2", "Bluey season 3",
+        "Shaun the Sheep episode", "Dora the Explorer episode",
+        "Octonauts episode", "PJ Masks episode",
+        "Ben and Holly episode", "Masha and the Bear episode",
+        "小猪佩奇 第 英文", "汪汪队立大功 英文版",
+    )
+    add(
+        "旅行", "A2",
+        "At the airport English conversation", "At the hotel English conversation",
+        "At the restaurant English conversation", "Travel English listening",
+        "English for traveling abroad", "Airport check in English",
+        "Hotel check in English", "Lost luggage English",
+    )
+    add(
+        "游戏", "B1",
+        "Hollow Knight English", "Celeste gameplay English",
+        "Skyrim English gameplay", "Cyberpunk English gameplay",
+        "God of War English", "The Last of Us English",
+        "Sonic English gameplay", "Breath of the Wild English",
+        "Minecraft survival English", "Zelda tears of the kingdom English",
+        "Elden Ring English", "Stardew Valley let's play",
+        "Animal Crossing let's play English", "GTA story English",
+    )
+    add(
+        "考试", "B1",
+        "Cambridge IELTS 14 Test", "Cambridge IELTS 13 Test",
+        "IELTS listening section 1", "TOEFL listening conversation",
+        "TOEFL speaking task", "雅思听力 Section",
+    )
+    add(
+        "演讲", "B2",
+        "TED talk English", "TED-Ed English", "TED演讲 中英字幕",
+        "Steve Jobs Stanford speech", "Obama speech English",
+        "Martin Luther King speech", "English speech contest",
+        "graduation speech English", "motivational speech English",
+        "The power of vulnerability TED", "How great leaders inspire TED",
+        "TED Ken Robinson", "TED Simon Sinek", "英语演讲 中英字幕",
+        "commencement speech", "public speaking English",
+    )
+    add(
+        "考试", "B1",
+        "Cambridge IELTS 15 listening", "Cambridge IELTS 16 listening",
+        "Cambridge IELTS 17 listening", "Cambridge IELTS 18 listening",
+        "IELTS listening test 1", "IELTS listening practice test",
+        "TOEFL listening practice test", "TOEFL speaking practice test",
+        "TOEFL iBT listening", "剑桥雅思 听力 Test",
+        "雅思听力 Test 1", "托福听力 listening practice",
+        "IELTS reading passage", "PTE listening English",
+    )
+    add(
+        "口语", "A2",
+        "6 Minute English", "English Pod", "Speak English Around Town",
+        "Rachel's English", "All Ears English", "Lucy English lesson",
+        "daily English conversation practice", "real English conversation",
+        "English listening practice dialogue", "slow English conversation",
+        "BBC Learning English", "VOA Learning English",
+        "speak English fluently", "English conversation for beginners",
+    )
+    add(
+        "旅行", "A2",
+        "English for travel", "at the airport English",
+        "at the hotel English", "at the restaurant English",
+        "checking in English", "asking for directions English",
+        "English on vacation", "travel English course",
+        "airport English dialogue", "hotel English dialogue",
+        "customs and immigration English", "English for tourists",
+        "ordering food in English", "taking a taxi in English",
+    )
+    add(
+        "日常", "A2",
+        "Daily English conversation", "morning routine English",
+        "day in the life English", "English at home",
+        "English at school", "classroom English",
+        "university English", "campus life English",
+        "The Cottage Fairy", "English vlog",
+        "everyday English dialogue", "English with friends",
+        "shopping in English", "cooking in English",
+    )
+    add(
+        "游戏", "B1",
+        "Minecraft let's play English", "Minecraft English gameplay",
+        "Zelda English gameplay", "Stardew Valley English",
+        "Animal Crossing English episode", "Pokemon English gameplay",
+        "English full gameplay", "let's play in English",
+        "Portal English", "Undertale English gameplay",
+        "Hades English gameplay", "Mario English gameplay",
+    )
+    add(
+        "科技", "B1",
+        "Crash Course Computer Science", "TED-Ed science",
+        "business English conversation", "job interview in English",
+        "office English dialogue", "English presentation",
+        "science English", "technology English",
+        "Speak Business English", "English for work",
+    )
+    add(
+        "少儿", "A1",
+        "Peppa Pig English", "Peppa Pig episode", "Peppa Pig season 1",
+        "Peppa Pig season 2", "Paw Patrol English", "Paw Patrol episode",
+        "Bluey English episode", "Bluey full episode",
+        "Octonauts English", "Shaun the Sheep English",
+        "Dora the Explorer English", "Super Simple Songs",
+        "Cocomelon English", "PJ Masks English",
+        "Ben and Holly English", "Numberblocks", "Alphablocks",
+        "Sesame Street English", "Blippi English",
+        "Masha and the Bear English", "Fireman Sam English",
+        "Hey Duggee English", "English cartoon episode",
+        "Disney English episode", "Cartoon Network English",
+        "anime English dub", "anime English episode",
+        "Spy x Family English", "Demon Slayer English dub",
+        "My Hero Academia English dub", "Spirited Away English",
+        "Totoro English", "Pokemon English episode",
+        "小猪佩奇 英文版", "汪汪队 英文版", "布鲁伊 英文版",
+        "小羊肖恩 英文版", "动漫 英文版", "anime 中英字幕",
+    )
+    add(
+        "美剧", "B1",
+        "Friends English episode", "Friends season 1",
+        "The Office US episode", "Modern Family episode",
+        "Sherlock episode English", "Big Bang Theory episode",
+        "How I Met Your Mother episode", "Brooklyn Nine-Nine episode",
+        "Stranger Things episode", "Harry Potter English",
+        "Downton Abbey episode", "The Crown episode",
+        "Grey's Anatomy episode", "Breaking Bad episode",
+        "The Good Place episode", "Parks and Recreation episode",
+        "Doctor Who episode", "Black Mirror episode",
+        "Marvel movie clip English", "Disney movie English clip",
+        "sitcom English episode", "美剧 英文原声", "英剧 中英字幕",
+        "老友记 中英字幕", "老友记 英文", "生活大爆炸 中英字幕",
+        "摩登家庭 中英字幕", "神探夏洛克 中英字幕", "破产姐妹 中英字幕",
+    )
+    add(
+        "游戏", "B1",
+        "Minecraft gameplay English", "Minecraft let's play",
+        "Zelda gameplay English", "Elden Ring gameplay",
+        "Stardew Valley English", "Animal Crossing English",
+        "Mario gameplay English", "Pokemon gameplay English",
+        "GTA gameplay English", "Hogwarts Legacy gameplay",
+        "Resident Evil gameplay English", "Red Dead gameplay",
+        "The Witcher gameplay English", "Final Fantasy gameplay",
+        "It Takes Two gameplay", "Hades gameplay English",
+        "Portal gameplay English", "Undertale English",
+        "Among Us English", "English gaming",
+        "塞尔达 英文", "我的世界 英文", "游戏 英文原声",
+    )
+    add(
+        "旅行", "A2",
+        "airport English conversation", "hotel English conversation",
+        "travel English dialogue", "at the restaurant English",
+        "asking for directions English", "English for travel",
+        "customs English", "taxi English conversation",
+        "shopping English travel", "train station English",
+        "travel vlog English", "airport announcement English",
+        "ordering food English", "旅行 英文对话", "机场 英文",
+    )
+    add(
+        "日常", "A2",
+        "daily English conversation", "everyday English",
+        "morning routine English", "English vlog daily",
+        "at home English conversation", "cooking English",
+        "shopping English dialogue", "English podcast daily",
+        "school English conversation", "classroom English",
+        "university life English", "campus English",
+        "student life English", "dorm room English",
+        "校园 英文", "日常 英文对话", "学校 英文",
+    )
+    add(
+        "科技", "B1",
+        "science English", "tech review English",
+        "AI explained English", "computer science English",
+        "gadget review English", "TED-Ed science",
+        "business English meeting", "office English conversation",
+        "job interview English", "workplace English",
+        "English presentation skills", "email English business",
+        "Kurzgesagt", "科技 英文", "商务英语 英文", "面试 英文",
+    )
+    add(
+        "演讲", "B2",
+        "TED talk", "TED-Ed", "English speech",
+        "public speaking English", "graduation speech English",
+        "motivational speech English", "commencement speech English",
+        "Obama speech English", "English speaking competition",
+        "英语演讲 TED", "英文演讲",
+    )
+    add(
+        "口语", "A2",
+        "English conversation practice", "speak English daily",
+        "English dialogue", "real English conversation",
+        "English listening and speaking", "casual English",
+        "BBC Learning English", "VOA Learning English",
+        "English with Lucy", "shadowing English",
+        "English podcast conversation", "口语 英文对话",
+        "全英文 口语",
+    )
+    add(
+        "考试", "B1",
+        "IELTS listening practice", "IELTS speaking test",
+        "TOEFL listening practice", "TOEFL speaking practice",
+        "Cambridge English test", "Cambridge IELTS listening",
+        "English exam listening", "PTE speaking English",
+        "Duolingo English test", "IELTS reading passage",
+        "雅思 听力 英文", "托福 口语 英文",
+    )
+    return rows
+
+
+QUERIES = _build_queries()
 
 REJECT = re.compile(
     r"(中文解说|纯中文|汉语讲解|国语解说|中文实况|中文配音|普通话解说|"
@@ -254,51 +247,36 @@ REJECT = re.compile(
     r"教会你用AI|不会英语|不用英语|中文python|工具推荐|片单|剧推荐|我花\d|盘点)",
     re.I,
 )
-# Must look like an English-learning video, not just a topic hit.
-ENGLISH = re.compile(
-    r"(english|shadowing|conversation|dialogue|listening|"
-    r"英语|英文|英配|学英语|练英语|口语|听力|跟读|单词|美音|英音)",
-    re.I,
+# 讲解课不是全英文视频。英文版 / 原声 / 成段英文标题才算。
+LECTURE = re.compile(
+    r"(精讲|保姆级|干货|经验分享|逐句讲解|学姐|学长|逆袭|"
+    r"学习方法|口语方法|听力方法|语法讲解|单词怎么|带你学|我教你|"
+    r"如何提高|怎么提高|解析|测评|吐槽|学英语|英语学习|刷剧|影子跟读|精听|"
+    r"网盘|资料|MP3|台词|分镜|提示词|单词|词汇|精读|解说|开源|"
+    r"攻略|通关|全流程|六级|四级)",
 )
-# Same words the 看看 chip actually matches. A title that misses these
-# never shows up under that chip.
+EN_MARK = re.compile(
+    r"(英文版|全英文|纯英|英配|原声|中英字幕)",
+)
+# 校园词并进日常，职场词并进科技，动漫词并进少儿。
 CATEGORY_OK = {
-    "旅行": re.compile(r"(旅行|旅游|出行\s*vlog|travel vlog|travel|airport|hotel|sightseeing|tourism|vacation|backpack)", re.I),
-    "美剧": re.compile(r"(影视|电影|美剧|英剧|剧集|movie clip|film clip|tv series|sitcom|drama series|english movie)", re.I),
-    "游戏": re.compile(r"(游戏|电竞|我的世界|minecraft|麦块|gameplay|gaming|esports|speedrun|walkthrough|let's play|mine craft)", re.I),
-    "校园": re.compile(r"(校园|学校生活|留学日常|campus life|dorm|high school life|university life|student life)", re.I),
-    "职场": re.compile(r"(职场|商务英语|办公英语|workplace|business english|office english|meeting english|interview english)", re.I),
-    "科技": re.compile(r"(科技|数码|编程|tech review|robotics|computer science|artificial intelligence|software|gadget|science news)", re.I),
-    "日常": re.compile(r"(日常生活|日常口语|生活英语|daily english|daily routine|morning routine|vlog english|everyday english)", re.I),
-    "演讲": re.compile(r"(ted-ed|ted talk|\bted\b|演讲|keynote|public speaking|inspirational talk)", re.I),
-    "口语": re.compile(r"(口语|跟读|情景对话|oral english|dialogue practice|conversation practice|shadowing|speak english)", re.I),
-    "考试": re.compile(r"(雅思|托福|四六级|考研英语|考试|ielts|toefl|cet-4|cet-6|cet4|cet6|gre verbal)", re.I),
-    "少儿": re.compile(r"(少儿|儿童|小猪佩奇|粉红猪小妹|peppa|汪汪队|paw patrol|wow\s*english|布鲁伊|bluey|海底小纵队|octonauts|小羊肖恩|shaun the sheep|爱探险的朵拉|dora the explorer|super simple songs|cocomelon|睡衣小英雄)", re.I),
-    "动漫": re.compile(r"(动漫|anime)", re.I),
+    "旅行": re.compile(r"(旅行|旅游|机场|海关|airport|hotel|sightseeing|tourism|vacation|backpack|restaurant|customs|taxi|travel)", re.I),
+    "美剧": re.compile(r"(影视|电影|美剧|英剧|剧集|老友记|摩登家庭|生活大爆炸|神探夏洛克|破产姐妹|怪奇物语|哈利波特|唐顿|黑镜|神秘博士|绝命毒师|sitcom|movie clip|friends|the office|modern family|sherlock|big bang|brooklyn nine|stranger things|harry potter|downton|the crown|grey'?s anatomy|breaking bad|good place|parks and rec|doctor who|black mirror|marvel|disney movie)", re.I),
+    "游戏": re.compile(r"(游戏|电竞|我的世界|minecraft|麦块|gameplay|gaming|let'?s play|zelda|塞尔达|elden|艾尔登|stardew|星露|animal crossing|mario|马里奥|pokemon|宝可梦|gta|hogwarts|霍格沃茨|resident evil|生化|red dead|witcher|巫师|final fantasy|最终幻想|portal|undertale|among us|hades|hollow knight|celeste|skyrim|cyberpunk|god of war|last of us|sonic|breath of the wild)", re.I),
+    "日常": re.compile(r"(日常|生活|校园|学校|宿舍|留学|classroom|campus|dorm|university|student|school|daily|everyday|morning routine|at home|cooking|vlog)", re.I),
+    "科技": re.compile(r"(科技|数码|编程|职场|商务|办公|面试|会议|science|tech|computer|artificial intelligence|\bai\b|gadget|robot|business english|office|interview|meeting|workplace|presentation|email|kurzgesagt)", re.I),
+    "演讲": re.compile(r"(演讲|ted-ed|ted talk|\bted\b|speech|keynote|public speaking|commencement|graduation)", re.I),
+    "口语": re.compile(r"(口语|对话|跟读|conversation|dialogue|speak|shadowing|podcast|bbc learning|voa|listening and speaking)", re.I),
+    "考试": re.compile(r"(雅思|托福|考试|ielts|toefl|cambridge|pte|duolingo|exam|listening practice|speaking test)", re.I),
+    "少儿": re.compile(r"(少儿|儿童|卡通|动画|动漫|小猪佩奇|peppa|汪汪队|paw patrol|bluey|布鲁伊|octonauts|海底小纵队|shaun|小羊肖恩|dora|cocomelon|super simple|pj masks|numberblocks|alphablocks|sesame|blippi|cartoon|anime|disney|pokemon)", re.I),
 }
 
-# How many new videos to keep per 看看 category. Gaps vs 100 as of the review sheet.
-DEFAULT_NEED = {
-    "旅行": 90,
-    "美剧": 96,
-    "游戏": 59,
-    "校园": 94,
-    "职场": 88,
-    "科技": 96,
-    "日常": 81,
-    "演讲": 92,
-    "口语": 70,
-    "考试": 97,
-    "少儿": 99,
-    "动漫": 100,
-}
-
+DEFAULT_NEED = {name: 100 for name in CATEGORY_OK}
 
 FOLLOW = re.compile(
     r"(volka|bob the canadian|learn english with bob|bob canadian)",
     re.I,
 )
-COMPILATION = re.compile(r"(合集|全集|全\s*\d+\s*集|共\s*\d+\s*集|\d+\s*集全|打包|系列合集)")
 MINECRAFT = re.compile(r"(我的世界|minecraft|麦块|mine craft)", re.I)
 KIDS_SHOWS: list[tuple[str, re.Pattern[str]]] = [
     ("peppa", re.compile(r"(小猪佩奇|粉红猪小妹|peppa)", re.I)),
@@ -307,10 +285,12 @@ KIDS_SHOWS: list[tuple[str, re.Pattern[str]]] = [
     ("bluey", re.compile(r"(布鲁伊|bluey)", re.I)),
     ("octonauts", re.compile(r"(海底小纵队|octonauts)", re.I)),
     ("shaun", re.compile(r"(小羊肖恩|shaun the sheep)", re.I)),
-    ("dora", re.compile(r"(爱探险的朵拉|dora the explorer)", re.I)),
+    ("dora", re.compile(r"(爱探险的朵拉|dora the explorer|\bdora\b)", re.I)),
     ("sss", re.compile(r"super simple songs", re.I)),
     ("cocomelon", re.compile(r"(cocomelon|可可瓜)", re.I)),
     ("pjmasks", re.compile(r"(睡衣小英雄|pj masks)", re.I)),
+    ("numberblocks", re.compile(r"numberblocks", re.I)),
+    ("sesame", re.compile(r"sesame street", re.I)),
 ]
 AAA_GAMES: list[tuple[str, re.Pattern[str]]] = [
     ("zelda", re.compile(r"(塞尔达|旷野之息|王国之泪|zelda|tears of the kingdom|breath of the wild)", re.I)),
@@ -329,15 +309,40 @@ AAA_GAMES: list[tuple[str, re.Pattern[str]]] = [
     ("ff", re.compile(r"(最终幻想|final fantasy)", re.I)),
     ("ittakes", re.compile(r"(双人成行|it takes two)", re.I)),
 ]
-# 我的世界和泛泛的「玩游戏学英语」不能再占满整个游戏类。
-MC_CAP = 12
-GENERIC_GAME_CAP = 15
-GENERIC_KIDS_CAP = 8
-AUTHOR_CAP = 8
-SHOW_CAP = 8
-# 播放不到 1 万、点赞不到 1000 的不进片单。
-MIN_PLAY = 10_000
-MIN_LIKE = 1_000
+ANIME = re.compile(r"(动漫|anime|spy x family|demon slayer|my hero academia|spirited away|totoro|宫崎骏)", re.I)
+# 单部作品和单个作者限量，避免一个系列占满 100 条。
+MC_CAP = 20
+GENERIC_GAME_CAP = 80
+GENERIC_KIDS_CAP = 25
+ANIME_CAP = 35
+AUTHOR_CAP = 60
+SHOW_CAP = 40
+# 全英文优先。播放过低的不要；点赞不再卡 1000，否则凑不满 100。
+MIN_PLAY = 200
+MIN_LIKE = 0
+MAX_DURATION = 12 * 60 * 60
+
+
+def _full_english(title: str) -> bool:
+    """片内是英文：英文原声，或标题本身就是英文。讲解、攻略、原声带不要。"""
+    if re.search(r"(中文解说|中文配音|汉语讲解|国语解说|普通话解说)", title):
+        return False
+    if re.search(r"(原声带|soundtrack|\bOST\b|背景音乐|纯音乐)", title, re.I):
+        return False
+    if LECTURE.search(title):
+        return False
+    if re.search(r"(\bTED\b|TED-Ed|TED演讲)", title):
+        return True
+    if re.search(r"(IELTS|TOEFL|剑桥雅思|Cambridge)", title, re.I) and re.search(
+        r"(test|listening|speaking|reading|passage|听力|口语|阅读)", title, re.I
+    ):
+        if re.search(r"(技巧|满分|经验|备考|如何|怎么)", title):
+            return False
+        return True
+    if EN_MARK.search(title):
+        return True
+    words = re.findall(r"[A-Za-z]{3,}", title)
+    return len(words) >= 3
 
 
 def _show_key(title: str, table: list[tuple[str, re.Pattern[str]]]) -> str:
@@ -348,36 +353,25 @@ def _show_key(title: str, table: list[tuple[str, re.Pattern[str]]]) -> str:
 
 
 def _kind(category: str, title: str, author: str = "") -> str:
-    """Why this title belongs in the category, or empty when it should be dropped.
-
-    Named cartoons and 3A games outrank generic lessons. Compilations do not
-    count, except a named kids show that only exists on Bilibili as one pack.
-    Volka / Bob stay out of these quotas.
-    """
+    """全英文，并且标题对得上这个类别。一个视频集只算一条，不拆集。"""
     blob = f"{title} {author}"
-    if FOLLOW.search(blob) or REJECT.search(title):
+    if FOLLOW.search(blob) or REJECT.search(title) or not _full_english(title):
         return ""
-    kids_show = _show_key(title, KIDS_SHOWS) if category == "少儿" else ""
-    if category == "少儿" and kids_show:
-        # 讲佩奇、给佩奇打分、挑战背完，都不是这部卡通本身。
-        if re.search(r"(为什么|不适合|请停止|相当于|吐槽|挑战\s*\d+\s*天|背完|推荐|排行|解析|测评)", title):
+    if category == "少儿":
+        if re.search(r"(为什么|不适合|请停止|相当于|挑战\s*\d+\s*天|背完|推荐|排行)", title):
             return ""
-        if not re.search(r"(英文版|英配|第\s*\d+|episode|season|季|字幕|english)", title, re.I):
-            return ""
-        return "show"
-    if not ENGLISH.search(title):
-        return ""
-    if COMPILATION.search(title):
-        return ""
+        if _show_key(title, KIDS_SHOWS):
+            return "show"
+        if ANIME.search(title):
+            return "anime"
+        pattern = CATEGORY_OK["少儿"]
+        return "generic" if pattern.search(title) else ""
     if category == "游戏":
         if MINECRAFT.search(title):
             return "mc"
         if _show_key(title, AAA_GAMES):
             return "aaa"
         pattern = CATEGORY_OK["游戏"]
-        return "generic" if pattern.search(title) else ""
-    if category == "少儿":
-        pattern = CATEGORY_OK["少儿"]
         return "generic" if pattern.search(title) else ""
     pattern = CATEGORY_OK.get(category)
     if pattern and pattern.search(title):
@@ -588,6 +582,7 @@ async def main() -> int:
         "mc": 0,
         "generic_game": 0,
         "generic_kids": 0,
+        "anime": 0,
         "author": {},
         "show": {},
     }
@@ -598,6 +593,8 @@ async def main() -> int:
         if category == "游戏" and kind == "generic" and counts["generic_game"] >= GENERIC_GAME_CAP:
             return False
         if category == "少儿" and kind == "generic" and counts["generic_kids"] >= GENERIC_KIDS_CAP:
+            return False
+        if category == "少儿" and kind == "anime" and counts["anime"] >= ANIME_CAP:
             return False
         author_key = (category, author.strip().lower())
         if author.strip() and counts["author"].get(author_key, 0) >= AUTHOR_CAP:
@@ -620,6 +617,8 @@ async def main() -> int:
             counts["generic_game"] += 1
         elif category == "少儿" and kind == "generic":
             counts["generic_kids"] += 1
+        elif category == "少儿" and kind == "anime":
+            counts["anime"] += 1
         author_key = (category, author.strip().lower())
         if author.strip():
             counts["author"][author_key] = counts["author"].get(author_key, 0) + 1
@@ -633,7 +632,7 @@ async def main() -> int:
         if show:
             counts["show"][(category, show)] = counts["show"].get((category, show), 0) + 1
 
-    kind_rank = {"show": 0, "aaa": 0, "generic": 1, "mc": 2}
+    kind_rank = {"show": 0, "aaa": 0, "anime": 0, "generic": 1, "mc": 2}
     ranked_rows = []
     for row in out:
         category = str(row.get("category") or "")
@@ -681,7 +680,7 @@ async def main() -> int:
             json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-    page_limit = args.pages or (5 if args.popular else 20)
+    page_limit = args.pages or (8 if args.popular else 20)
     pool_extra: list[dict] = []
     extra_n: dict[str, int] = {k: 0 for k in need}
 
@@ -711,6 +710,15 @@ async def main() -> int:
             if query_key in seen_queries:
                 continue
             seen_queries.add(query_key)
+            if args.popular:
+                have = sum(
+                    1
+                    for row in (*out, *pool_extra)
+                    if row.get("category") == category
+                )
+                if have >= need[category]:
+                    continue
+                print(f"search {category} {have} {query}", flush=True)
             if got[category] >= need[category] and not args.popular:
                 continue
             if not args.popular:
@@ -773,7 +781,7 @@ async def main() -> int:
                         if play_n < MIN_PLAY or play_n <= worst_play:
                             continue
                     hinted = hit.duration_sec or 0
-                    if hinted and (hinted < 45 or hinted > 40 * 60):
+                    if hinted and (hinted < 45 or hinted > MAX_DURATION):
                         continue
                     pages: list = []
                     duration = int(hinted or 0)
@@ -785,7 +793,6 @@ async def main() -> int:
                         args.popular
                         and play_n >= MIN_PLAY
                         and like_n >= MIN_LIKE
-                        and duration > 0
                     )
                     if use_search_stats:
                         views, likes = play_n, like_n
@@ -807,10 +814,8 @@ async def main() -> int:
                         continue
                     if args.popular and not _hot_enough(views, likes):
                         continue
-                    # 合集不占名额。热门卡通经常只有一整包，那种保留。
-                    if kind != "show" and len(pages) > 3:
-                        continue
-                    if duration and (duration < 45 or duration > 40 * 60):
+                    # 一个视频集算一条，多 P 不拆开，也不按分 P 丢掉。
+                    if duration and (duration < 45 or duration > MAX_DURATION):
                         continue
                     row_out = {
                         "category": category,
@@ -832,12 +837,12 @@ async def main() -> int:
                         seen.add(bvid)
                         pool_extra.append(row_out)
                         same = [row for row in pool_extra if row.get("category") == category]
-                        if len(same) > 120:
+                        if len(same) > 180:
                             same.sort(
                                 key=lambda row: _engagement(row.get("play"), row.get("like")),
                                 reverse=True,
                             )
-                            drop = {id(row) for row in same[120:]}
+                            drop = {id(row) for row in same[180:]}
                             pool_extra[:] = [row for row in pool_extra if id(row) not in drop]
                         extra_n[category] = sum(
                             1 for row in pool_extra if row.get("category") == category
@@ -894,6 +899,7 @@ async def main() -> int:
         counts["mc"] = 0
         counts["generic_game"] = 0
         counts["generic_kids"] = 0
+        counts["anime"] = 0
         counts["author"] = {}
         counts["show"] = {}
         for key in got:
