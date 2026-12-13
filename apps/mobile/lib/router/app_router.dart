@@ -85,6 +85,7 @@ import '../features/reading/domain/nce_textbook_catalog.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
 import '../features/reading/presentation/nce_sentence_player_screen.dart';
 import '../features/reading/presentation/nce_textbook_outline_screen.dart';
+import '../features/reading/presentation/reading_novels_shelf_screen.dart';
 import '../features/reading/presentation/tap_picture_book_shelf_screen.dart';
 import '../features/reading/data/reading_catalog.dart';
 import '../features/reading/presentation/reading_catalog_screen.dart';
@@ -862,6 +863,11 @@ GoRouter goRouter(Ref ref) {
         }
         return NceTextbookOutlineScreen(book: book);
       },
+    ).fade(),
+    GoRoute(
+      path: '/reading/novels',
+      builder: (BuildContext context, GoRouterState state) =>
+          const ReadingNovelsShelfScreen(),
     ).fade(),
     GoRoute(
       path: '/reading/tapbooks',

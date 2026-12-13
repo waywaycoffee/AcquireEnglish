@@ -12,6 +12,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../data/tapbook_catalog_cache.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
+import 'reading_book_cover.dart';
 import 'tap_picture_book_reader_screen.dart';
 
 class TapPictureBookShelfScreen extends ConsumerStatefulWidget {
@@ -178,8 +179,8 @@ class _TapPictureBookShelfScreenState
         currentDestination: AppNavDestination.tapReading,
         showContinueLearning: false,
         topBar: PadTopBar(
-          title: '互动点读',
-          description: '按系列选书 · 主题分栏 · 双语点读',
+          title: '绘本',
+          description: '互动点读与跟读 · ${_books.isEmpty ? '加载中' : '${_books.length} 本'}',
           leading: padSidebarRevealLeading(ref),
           actions: <Widget>[
             IconButton(
@@ -201,12 +202,26 @@ class _TapPictureBookShelfScreenState
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         elevation: 0,
-        title: Text(
-          '互动点读绘本',
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontWeight: FontWeight.w700,
-          ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              '绘本',
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontWeight: FontWeight.w800,
+                fontSize: 18,
+              ),
+            ),
+            Text(
+              '互动点读与跟读',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+              ),
+            ),
+          ],
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -1237,22 +1252,22 @@ class _TapPictureBookShelfScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             AspectRatio(
-              aspectRatio: 1.27,
+              aspectRatio: 0.85,
               child: Stack(
                 fit: StackFit.expand,
                 children: <Widget>[
-                  if (cover.isNotEmpty)
-                    Image.network(
-                      cover,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => _coverFallback(),
-                    )
-                  else
-                    _coverFallback(),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+                    child: ReadingBookCover(
+                      title: title,
+                      level: level,
+                      coverUrl: cover,
+                    ),
+                  ),
                   if (level.isNotEmpty)
                     Positioned(
-                      left: 8,
-                      top: 8,
+                      left: 14,
+                      top: 14,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
