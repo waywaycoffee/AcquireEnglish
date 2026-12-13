@@ -3,6 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../reading/domain/reading_doc.dart';
+import '../../reading/presentation/reading_library_provider.dart';
+import '../../reading/presentation/reading_recent_provider.dart';
+import '../../reading/presentation/tap_picture_book_reader_screen.dart';
+import '../../serial_manga/presentation/shared_novel_reader_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
@@ -10,65 +15,134 @@ import '../../words/presentation/syllabus_book_browse_screen.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import 'shell_page.dart';
 
-/// 读读: 小说、绘本、杂志、漫画.
-class ReadDoorScreen extends StatefulWidget {
+typedef _ReadingCategory = ({
+  String label,
+  String subtitle,
+  IconData icon,
+  String route,
+});
+typedef _RecentReadingLink = ({
+  String title,
+  String label,
+  int openedAtMs,
+  VoidCallback open,
+});
+
+class ReadDoorScreen extends ConsumerWidget {
   const ReadDoorScreen({super.key});
 
-  @override
-  State<ReadDoorScreen> createState() => _ReadDoorScreenState();
-}
-
-class _ReadDoorScreenState extends State<ReadDoorScreen> {
-  int _index = 0;
-
-  static const List<
-    ({String label, String title, String subtitle, String route})
-  >
-  _tabs = <({String label, String title, String subtitle, String route})>[
-    (label: '小说', title: '接着读', subtitle: '书架上的下一页', route: '/reading/catalog'),
+  static const List<_ReadingCategory> _categories = <_ReadingCategory>[
+    (
+      label: '小说',
+      subtitle: '经典名著与英文读物',
+      icon: Icons.menu_book_outlined,
+      route: '/reading/catalog?source=standardebooks',
+    ),
     (
       label: '绘本',
-      title: '点一句，听一句',
-      subtitle: '绘本跟读',
+      subtitle: '互动点读与跟读',
+      icon: Icons.auto_stories_outlined,
       route: '/reading/tapbooks',
     ),
     (
       label: '杂志',
-      title: '短文章',
       subtitle: 'VOA 和分级新闻',
+      icon: Icons.article_outlined,
       route: '/reading/catalog?source=voa',
     ),
     (
       label: '漫画',
-      title: '今日漫剧',
-      subtitle: '词书里的词，串成一集',
+      subtitle: '词汇漫剧',
+      icon: Icons.collections_bookmark_outlined,
       route: '/serial-manga',
     ),
   ];
 
   @override
-  Widget build(BuildContext context) {
-    final ({String label, String route, String subtitle, String title}) tab =
-        _tabs[_index];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ReadingLibraryState library = ref.watch(readingLibraryProvider);
+    final List<ReadingRecentItem> media = ref.watch(readingRecentProvider);
+    final ReadingRecentItem? legacyPictureBook =
+        media.any(
+          (ReadingRecentItem item) =>
+              item.kind == ReadingRecentKind.pictureBook,
+        )
+        ? null
+        : ref.watch(legacyRecentPictureBookProvider).value;
+    final List<_RecentReadingLink> recent =
+        <_RecentReadingLink>[
+          for (final ReadingDoc doc in library.all)
+            if (library.progressFor(doc.id)?.lastOpenedAt
+                case final DateTime opened)
+              (
+                title: doc.displayTitle,
+                label: doc.sourceLabel.trim(),
+                openedAtMs: opened.millisecondsSinceEpoch,
+                open: () =>
+                    context.push('/reading/${Uri.encodeComponent(doc.id)}'),
+              ),
+          for (final ReadingRecentItem item in <ReadingRecentItem>[
+            ...media,
+            ?legacyPictureBook,
+          ])
+            (
+              title: item.title,
+              label: switch (item.kind) {
+                ReadingRecentKind.pictureBook => '绘本',
+                ReadingRecentKind.comic => '漫画 · 第 ${item.chapter} 章',
+              },
+              openedAtMs: item.openedAtMs,
+              open: () => Navigator.of(context, rootNavigator: true).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => switch (item.kind) {
+                    ReadingRecentKind.pictureBook => TapPictureBookReaderScreen(
+                      bookId: item.bookId,
+                    ),
+                    ReadingRecentKind.comic => SharedNovelReaderScreen(
+                      bookId: item.bookId,
+                      genre: item.genre,
+                      initialChapter: item.chapter,
+                      storyTitle: item.title,
+                    ),
+                  },
+                ),
+              ),
+            ),
+        ]..sort(
+          (_RecentReadingLink a, _RecentReadingLink b) =>
+              b.openedAtMs.compareTo(a.openedAtMs),
+        );
+
     return ShellPage(
       destination: AppNavDestination.reading,
       title: '读读',
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _Segment(
-            labels: _tabs.map((tab) => tab.label).toList(growable: false),
-            index: _index,
-            onChanged: (int value) => setState(() => _index = value),
-          ),
-          const SizedBox(height: 16),
-          _OpenCard(
-            eyebrow: '接着昨天',
-            title: tab.title,
-            subtitle: tab.subtitle,
-            action: '打开${tab.label}',
-            onPressed: () => context.go(tab.route),
-          ),
+          Text('最近读过 / 看过', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          if (recent.isEmpty && library.ready) const Text('读过的内容会出现在这里'),
+          for (final _RecentReadingLink item in recent.take(
+            readingRecentLimit,
+          )) ...<Widget>[
+            _LinkRow(
+              icon: Icons.history,
+              title: item.title,
+              subtitle: item.label.isEmpty ? '继续阅读' : item.label,
+              onTap: item.open,
+            ),
+            const SizedBox(height: 8),
+          ],
+          const SizedBox(height: 12),
+          for (final _ReadingCategory category in _categories) ...<Widget>[
+            _LinkRow(
+              icon: category.icon,
+              title: category.label,
+              subtitle: category.subtitle,
+              onTap: () => context.push(category.route),
+            ),
+            const SizedBox(height: 8),
+          ],
         ],
       ),
     );

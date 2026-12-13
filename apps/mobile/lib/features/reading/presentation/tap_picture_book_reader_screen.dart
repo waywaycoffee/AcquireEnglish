@@ -20,6 +20,7 @@ import '../../words/presentation/vocab_preview_sheet.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
+import 'reading_recent_provider.dart';
 import 'tap_picture_book_export_sheet.dart';
 
 TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
@@ -242,6 +243,16 @@ class _TapPictureBookReaderScreenState
     if (book.pages.isEmpty) return;
     final int saved = await TapbookProgressStore.pageFor(widget.bookId);
     if (!mounted) return;
+    unawaited(
+      ref.read(readingRecentProvider.notifier).record(
+        ReadingRecentItem(
+          kind: ReadingRecentKind.pictureBook,
+          bookId: widget.bookId,
+          title: book.title.trim().isEmpty ? '绘本' : book.title,
+          openedAtMs: DateTime.now().millisecondsSinceEpoch,
+        ),
+      ),
+    );
     final int page = saved.clamp(0, book.pages.length - 1);
     setState(() => _pageIndex = page);
     WidgetsBinding.instance.addPostFrameCallback((_) {

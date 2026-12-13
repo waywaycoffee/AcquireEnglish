@@ -4,10 +4,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../reading/presentation/reading_recent_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/book_page_flip.dart';
 import '../../shared/presentation/book_paginator.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/novel_reader_prefs.dart';
@@ -212,6 +213,7 @@ class _SharedNovelReaderScreenState
         _loading = false;
         _error = null;
       });
+      _recordRecentChapter(loaded, n);
       unawaited(_loadDetailInBackground());
       return;
     }
@@ -289,7 +291,26 @@ class _SharedNovelReaderScreenState
       _chapterNum = retryN;
       _loading = false;
     });
+    _recordRecentChapter(chapter, retryN);
     if (detail != null) _armProgressPoll(detail);
+  }
+
+  void _recordRecentChapter(SharedNovelChapterContent chapter, int number) {
+    final String title = chapter.storyTitle.isNotEmpty
+        ? chapter.storyTitle
+        : (_detail?.title ?? widget.storyTitle);
+    unawaited(
+      ref.read(readingRecentProvider.notifier).record(
+        ReadingRecentItem(
+          kind: ReadingRecentKind.comic,
+          bookId: widget.bookId,
+          title: title.trim().isEmpty ? '漫画' : title,
+          openedAtMs: DateTime.now().millisecondsSinceEpoch,
+          genre: widget.genre,
+          chapter: number,
+        ),
+      ),
+    );
   }
 
   Future<void> _goChapter(int n) async {
@@ -323,6 +344,7 @@ class _SharedNovelReaderScreenState
               : '章节内容为空，请稍后重试';
         }
       });
+      if (chapter != null) _recordRecentChapter(chapter, next);
     } catch (error) {
       if (!mounted) return;
       setState(() {
