@@ -27,6 +27,8 @@ import 'word_guard_result_screen.dart';
 import 'wg_battle_audio.dart';
 import 'wg_skills.dart';
 
+part 'fx/wg_battle_fx.dart';
+
 /// 单词守卫森林 · 潮涌守卫战。
 ///
 /// 参考《僵尸开跑》那类竖屏割草：单词怪成潮从上方压下来，宠物固定在林道上
@@ -60,6 +62,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Ticker? _ticker;
   Duration _last = Duration.zero;
   double _acc = 0;
+  final ValueNotifier<double> _fxTime = ValueNotifier<double>(0);
+  late final _BattleFxPainter _effects = _BattleFxPainter(this);
+  bool _quietFx = false;
+  bool _started = false;
 
   /// 战斗内部时钟，技能冷却都用它算。
   double _clock = 0;
@@ -156,14 +162,23 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ..setSpeechRate(0.42)
       ..setVolume(1.0)
       ..awaitSpeakCompletion(true);
+    _ticker = createTicker(_onTick);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _quietFx = MediaQuery.disableAnimationsOf(context);
+    if (_started) return;
+    _started = true;
     unawaited(_bootstrap());
-    _ticker = createTicker(_onTick)..start();
   }
 
   @override
   void dispose() {
     popShellPetQuiet();
     _ticker?.dispose();
+    _fxTime.dispose();
     _speakTimer?.cancel();
     unawaited(_tts.stop());
     unawaited(_audio.stopMusic());
@@ -172,7 +187,22 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   Future<void> _bootstrap() async {
     final List<WordGuardCard> deck = _loadDeck();
-    await _audio.prepare();
+    final Set<String> art = <String>{
+      WgLaneArt.ofZone(widget.stage.zoneId),
+      WordGuardAssets.bossForZone(widget.stage.zoneId),
+      for (final String kind in widget.stage.enemyPool) _enemyArt(kind),
+    };
+    await Future.wait<void>(<Future<void>>[
+      _audio.prepare(),
+      for (final String asset in art)
+        precacheImage(
+          AssetImage(asset),
+          context,
+          onError: (Object error, StackTrace? trace) {
+            debugPrint('Battle art unavailable: $asset ($error)');
+          },
+        ),
+    ]);
     if (!mounted) return;
     setState(() {
       _profile = ref.read(wordGuardCollectiblesProvider).combatProfile;
@@ -188,7 +218,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _startWave(reset: true);
       }
     });
-    unawaited(_audio.startMusic());
+    if (_loadError == null) {
+      _ticker?.start();
+      unawaited(_audio.startMusic());
+    }
   }
 
   List<WordGuardCard> _loadDeck() {
@@ -360,7 +393,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       0.05,
     );
     _last = elapsed;
-    if (dt <= 0) return;
+    if (dt <= 0 || _quizBusy) return;
+    // Independent of the 30 Hz simulation. Notify even on the final tick
+    // so the retained layer is cleared when the last effect disappears.
+    _pulses.removeWhere((_Pulse p) => (p.life -= dt * 1.8) <= 0);
+    _beams.removeWhere((_Beam b) => (b.life -= dt * 2.6) <= 0);
+    _fxTime.value += dt;
     _acc += dt;
     if (_acc < 0.033) return;
     final double step = _acc;
@@ -522,14 +560,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       for (final _FloatText f in List<_FloatText>.from(_floats)) {
         f.life -= dt * 0.85;
         if (f.life <= 0) _floats.remove(f);
-      }
-      for (final _Pulse p in List<_Pulse>.from(_pulses)) {
-        p.life -= dt * 1.8;
-        if (p.life <= 0) _pulses.remove(p);
-      }
-      for (final _Beam b in List<_Beam>.from(_beams)) {
-        b.life -= dt * 2.6;
-        if (b.life <= 0) _beams.remove(b);
       }
 
       final _Mob? boss = _boss;
@@ -1016,6 +1046,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           }
           _pulses.add(
             _Pulse(
+              skill: slot.id,
               x: 0.5,
               y: 0.5,
               color: const Color(0xFF6FC3F7),
@@ -1068,6 +1099,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           }
           _pulses.add(
             _Pulse(
+              skill: slot.id,
               x: bestX,
               y: bestY,
               color: const Color(0xFFFF8A5B),
@@ -1078,6 +1110,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _barrier = (_barrier + p.heal).clamp(0, _barrierMax);
           _pulses.add(
             _Pulse(
+              skill: slot.id,
               x: 0.5,
               y: 0.8,
               color: const Color(0xFF7ED99A),
@@ -1093,12 +1126,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _hit(m, p.damage, ability: true);
           }
           _pulses.add(
-            _Pulse(x: 0.5, y: 0.5, color: BrandPalette.candy, radius: 0.9),
+            _Pulse(
+              skill: slot.id,
+              x: 0.5,
+              y: 0.5,
+              color: BrandPalette.candy,
+              radius: 0.9,
+            ),
           );
         case WgSkillId.thornRing:
           _thornUntil = _clock + p.duration;
           _pulses.add(
             _Pulse(
+              skill: slot.id,
               x: 0.5,
               y: 0.78,
               color: const Color(0xFFE86FA6),
@@ -1203,99 +1243,112 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                   _onAimMove(e, c.biggest),
                               onPointerUp: _onAimUp,
                               onPointerCancel: _onAimUp,
-                              child: Stack(
-                                clipBehavior: Clip.none,
-                                children: <Widget>[
-                                  Transform.translate(
-                                    offset: _shake > 0
-                                        ? Offset(
-                                            sin(_clock * 92) * 7 * _shake,
-                                            cos(_clock * 71) * 5 * _shake,
-                                          )
-                                        : Offset.zero,
-                                    child: Stack(
-                                      clipBehavior: Clip.none,
-                                      children: <Widget>[
-                                        for (final _Mob m in _mobs)
-                                          _mobView(m, c.biggest),
-                                        for (final _Bullet b in _bullets)
-                                          _bulletView(b, c.biggest),
-                                        for (final _Pulse p in _pulses)
-                                          _pulseView(p, c.biggest),
-                                        for (final _Beam b in _beams)
-                                          _beamView(b, c.biggest),
-                                        _petView(c.biggest),
-                                        if (_atkBuffUntil > _clock)
-                                          _buffBadgeView(c.biggest),
-                                        if (_gate != null) _gateView(c.biggest),
-                                        if (_aimNorm != null)
-                                          _aimView(c.biggest),
-                                        for (final _FloatText f in _floats)
-                                          _floatView(f, c.biggest),
-                                      ],
-                                    ),
-                                  ),
-                                  if (_flash > 0)
-                                    Positioned.fill(
-                                      child: IgnorePointer(
-                                        child: Container(
-                                          color: BrandPalette.gold.withValues(
-                                            alpha: 0.08 * _flash,
+                              child: ClipRect(
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: <Widget>[
+                                    Transform.translate(
+                                      offset: !_quietFx && _shake > 0
+                                          ? Offset(
+                                              sin(_clock * 92) * 7 * _shake,
+                                              cos(_clock * 71) * 5 * _shake,
+                                            )
+                                          : Offset.zero,
+                                      child: Stack(
+                                        clipBehavior: Clip.none,
+                                        children: <Widget>[
+                                          Positioned.fill(
+                                            child: IgnorePointer(
+                                              child: RepaintBoundary(
+                                                child: CustomPaint(
+                                                  painter: _effects,
+                                                ),
+                                              ),
+                                            ),
                                           ),
-                                        ),
+                                          for (final _Mob m in _mobs)
+                                            _mobView(m, c.biggest),
+                                          _petView(c.biggest),
+                                          if (_atkBuffUntil > _clock)
+                                            _buffBadgeView(c.biggest),
+                                          if (_gate != null)
+                                            _gateView(c.biggest),
+                                          if (_aimNorm != null)
+                                            _aimView(c.biggest),
+                                          for (final _FloatText f in _floats)
+                                            _floatView(f, c.biggest),
+                                        ],
                                       ),
                                     ),
-                                  if (_banner.isNotEmpty)
-                                    Positioned(
-                                      left: 10,
-                                      right: 10,
-                                      top: 4,
-                                      child: IgnorePointer(
-                                        child: _KillBanner(
-                                          key: ValueKey<int>(_bannerSeq),
-                                          text: _banner,
-                                        ),
-                                      ),
-                                    ),
-                                  Positioned(
-                                    left: 8,
-                                    bottom: 8,
-                                    child: _MiniBagChip(
-                                      count: state.wordCards.length,
-                                      onTap: () =>
-                                          showWordGuardBagSheet(context),
-                                    ),
-                                  ),
-                                  if (_clock > 0.6 && _clock < 11)
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 12,
-                                      child: IgnorePointer(
-                                        child: Center(
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 12,
-                                              vertical: 6,
-                                            ),
+                                    if (_flash > 0 && !_quietFx)
+                                      Positioned.fill(
+                                        child: IgnorePointer(
+                                          child: DecoratedBox(
                                             decoration: BoxDecoration(
-                                              color: const Color(0xCC000000),
-                                              borderRadius:
-                                                  BorderRadius.circular(999),
-                                            ),
-                                            child: const Text(
-                                              '炮台自己打，拖一下屏幕把炮口掰到该打的方向',
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w700,
-                                                color: Colors.white,
+                                              border: Border.all(
+                                                width: 2,
+                                                color: BrandPalette.gold
+                                                    .withValues(
+                                                      alpha: .7 * _flash,
+                                                    ),
                                               ),
                                             ),
                                           ),
                                         ),
                                       ),
+                                    if (_banner.isNotEmpty)
+                                      Positioned(
+                                        left: 10,
+                                        right: 10,
+                                        top: 4,
+                                        child: IgnorePointer(
+                                          child: _KillBanner(
+                                            key: ValueKey<int>(_bannerSeq),
+                                            text: _banner,
+                                          ),
+                                        ),
+                                      ),
+                                    Positioned(
+                                      left: 8,
+                                      bottom: 8,
+                                      child: _MiniBagChip(
+                                        count: state.wordCards.length,
+                                        onTap: () =>
+                                            showWordGuardBagSheet(context),
+                                      ),
                                     ),
-                                ],
+                                    if (_clock > 0.6 && _clock < 11)
+                                      Positioned(
+                                        left: 0,
+                                        right: 0,
+                                        bottom: 12,
+                                        child: IgnorePointer(
+                                          child: Center(
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 6,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xCC000000),
+                                                borderRadius:
+                                                    BorderRadius.circular(999),
+                                              ),
+                                              child: const Text(
+                                                '炮台自己打，拖一下屏幕把炮口掰到该打的方向',
+                                                style: TextStyle(
+                                                  fontSize: 11,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ),
                             );
                           },
@@ -1319,20 +1372,22 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
+  String _enemyArt(String kind) => switch (kind) {
+    'flyer' => WordGuardAssets.enemyBatTypoIcon,
+    'shield' => WordGuardAssets.enemyShieldBeetle,
+    'split' => WordGuardAssets.enemySplitSlime,
+    'heal' => WordGuardAssets.enemyHealMushroom,
+    'summon' => WordGuardAssets.enemySummonTotem,
+    _ => 'assets/word_guard/mob_mushroom_puff.webp',
+  };
+
   Widget _mobView(_Mob m, Size size) {
     final double x = m.x * size.width;
     final double y = m.progress * size.height;
     final double side = m.boss ? 150 : 78;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
-        : switch (m.kind) {
-            _MobKind.flyer => WordGuardAssets.enemyBatTypoIcon,
-            _MobKind.shield => WordGuardAssets.enemyShieldBeetle,
-            _MobKind.split => WordGuardAssets.enemySplitSlime,
-            _MobKind.heal => WordGuardAssets.enemyHealMushroom,
-            _MobKind.summon => WordGuardAssets.enemySummonTotem,
-            _ => 'assets/word_guard/mob_mushroom_puff.webp',
-          };
+        : _enemyArt(m.kind.name);
     final bool circle = m.boss && m.kind != _MobKind.flyer;
     final bool low = m.hp / m.maxHp < 0.4;
     final double pop = 1 + m.hitFlash * 0.14;
@@ -1419,130 +1474,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _bulletView(_Bullet b, Size size) {
-    return Positioned(
-      left: b.x * size.width - 8,
-      top: b.y * size.height - 8,
-      child: IgnorePointer(
-        child: Transform.rotate(
-          angle: b.angle + pi / 2,
-          child: Container(
-            width: 8,
-            height: 16,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[Color(0xFFFFF3C8), BrandPalette.gold],
-              ),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: BrandPalette.gold.withValues(alpha: 0.6),
-                  blurRadius: 6,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _pulseView(_Pulse p, Size size) {
-    final double life = p.life.clamp(0.0, 1.0);
-    final double t = 1 - life;
-    final double r = p.radius * size.width * (0.5 + t * 1.2);
-    final double inner = r * (0.55 + t * 0.3);
-    return Positioned(
-      left: p.x * size.width - r,
-      top: p.y * size.height - r,
-      child: IgnorePointer(
-        child: Stack(
-          alignment: Alignment.center,
-          children: <Widget>[
-            // 冲击波光晕：随扩散淡出，铺在战斗画面上而不是遮住它。
-            Container(
-              width: r * 2,
-              height: r * 2,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: <Color>[
-                    p.color.withValues(alpha: 0.32 * life),
-                    p.color.withValues(alpha: 0.10 * life),
-                    p.color.withValues(alpha: 0.0),
-                  ],
-                  stops: const <double>[0, 0.55, 1],
-                ),
-              ),
-            ),
-            Container(
-              width: r * 2,
-              height: r * 2,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: p.color.withValues(alpha: life),
-                  width: 3.5,
-                ),
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: p.color.withValues(alpha: 0.5 * life),
-                    blurRadius: 14,
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: inner * 2,
-              height: inner * 2,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: p.color.withValues(alpha: 0.75 * life),
-                  width: 2,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _beamView(_Beam b, Size size) {
-    final double x1 = b.x1 * size.width;
-    final double y1 = b.y1 * size.height;
-    final double x2 = b.x2 * size.width;
-    final double y2 = b.y2 * size.height;
-    final double dx = x2 - x1;
-    final double dy = y2 - y1;
-    final double len = sqrt(dx * dx + dy * dy);
-    final double angle = atan2(dy, dx);
-    return Positioned(
-      left: x1,
-      top: y1 - 2,
-      child: IgnorePointer(
-        child: Transform.rotate(
-          angle: angle,
-          alignment: Alignment.centerLeft,
-          child: Container(
-            width: len,
-            height: 4,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(2),
-              color: b.color.withValues(alpha: b.life.clamp(0.0, 1.0)),
-              boxShadow: <BoxShadow>[
-                BoxShadow(color: b.color.withValues(alpha: 0.6), blurRadius: 8),
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -1911,8 +1842,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Widget _petView(Size size) {
-    final bool shielded = _shieldUntil > _clock;
-    final bool thorn = _thornUntil > _clock;
     final bool rapid = _rapidUntil > _clock;
     return Positioned(
       left: 0.5 * size.width - 52,
@@ -1924,31 +1853,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           child: Stack(
             alignment: Alignment.center,
             children: <Widget>[
-              if (shielded)
-                Container(
-                  width: 104,
-                  height: 104,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: WgPalette.leaf.withValues(alpha: 0.14),
-                    border: Border.all(
-                      color: WgPalette.leaf.withValues(alpha: 0.75),
-                      width: 2,
-                    ),
-                  ),
-                ),
-              if (thorn)
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: const Color(0xFFE86FA6).withValues(alpha: 0.8),
-                      width: 3,
-                    ),
-                  ),
-                ),
               Container(
                 width: 78,
                 height: 78,
@@ -2064,8 +1968,6 @@ class _Bullet {
   final int power;
   final double speed;
   final bool manual;
-
-  double get angle => atan2(vy, vx);
 }
 
 /// 词门：跑道中段左右各一扇门，门上是两个候选英文单词。
@@ -2121,7 +2023,10 @@ class _Pulse {
     required this.y,
     required this.color,
     required this.radius,
+    this.skill,
   });
+
+  final WgSkillId? skill;
 
   final double x;
   final double y;

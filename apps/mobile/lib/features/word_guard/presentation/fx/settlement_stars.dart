@@ -24,11 +24,11 @@ class _SettlementStarsState extends State<SettlementStars>
   );
 
   @override
-  void initState() {
-    super.initState();
-    if (MediaQuery.of(context).disableAnimations) {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
       _c.value = 1;
-    } else {
+    } else if (_c.isDismissed) {
       _c.forward();
     }
   }
