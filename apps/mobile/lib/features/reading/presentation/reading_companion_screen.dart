@@ -13,8 +13,35 @@ import '../../player/domain/pronunciation_assessment.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../exam/data/exam_error_book_store.dart';
+import '../../exam/presentation/exam_errorbook_screen.dart';
+import '../domain/companion_review.dart';
+import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
 import '../data/reading_tts.dart';
+
+Future<void> openCompanionPractice(
+  BuildContext context,
+  String id,
+  String source,
+  String passage, {
+  String type = 'reading',
+  String level = '',
+}) async {
+  final text = String.fromCharCodes(passage.trim().runes.take(2000));
+  if (text.isEmpty) return;
+  await Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => ReadingCompanionScreen(
+        materialId: companionKey([type, id, text]),
+        source: source,
+        materialType: type,
+        chunkText: text,
+        level: level,
+      ),
+    ),
+  );
+}
 
 /// 受控伴读对话页：提问 → 口述/文字作答 → 双维反馈 → 规范句跟读收口。
 ///
@@ -25,6 +52,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   const ReadingCompanionScreen({
     super.key,
     required this.materialId,
+    this.source = '外教伴读',
     this.materialType = 'reading',
     this.chunkText = '',
     this.referencePoints = const <String>[],
@@ -32,6 +60,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.questionLevel = 'L1',
   });
 
+  final String source;
   final String materialId;
   final String materialType;
   final String chunkText;
@@ -49,6 +78,7 @@ class _ChatMsg {
     required this.role,
     required this.text,
     this.kind = 'feedback',
+    this.mistake,
   });
 
   /// `ai` | `child`
@@ -58,6 +88,7 @@ class _ChatMsg {
 
   /// question / praise / model / hint / note / feedback
   final String kind;
+  final ExamErrorItem? mistake;
 }
 
 class _ReadingCompanionScreenState
@@ -76,9 +107,9 @@ class _ReadingCompanionScreenState
   String? _answerRecordingPath;
 
   ReadingCompanionClient get _client => ReadingCompanionClient(
-        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
+    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+    authToken: ref.read(authSessionProvider).accessToken,
+  );
 
   bool _busy = true;
   String? _sessionId;
@@ -143,7 +174,8 @@ class _ReadingCompanionScreenState
         questionLevel: widget.questionLevel,
       );
       if (!mounted) return;
-      if (result['ok'] == true && (result['question'] as String? ?? '').isNotEmpty) {
+      if (result['ok'] == true &&
+          (result['question'] as String? ?? '').isNotEmpty) {
         final String question = result['question'] as String;
         setState(() {
           _currentQuestion = question;
@@ -182,18 +214,15 @@ class _ReadingCompanionScreenState
     final bool allowed = await _answerRecorder.hasPermission();
     if (!allowed) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要麦克风权限才能语音作答')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('需要麦克风权限才能语音作答')));
       return;
     }
     final Directory dir = await getTemporaryDirectory();
     final String path =
         '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}.m4a';
-    await _answerRecorder.start(
-      const RecordConfig(),
-      path: path,
-    );
+    await _answerRecorder.start(const RecordConfig(), path: path);
     if (!mounted) return;
     setState(() {
       _answeringRecording = true;
@@ -213,22 +242,21 @@ class _ReadingCompanionScreenState
     try {
       if (bytes.length < 256) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('录音太短，多说一会儿再提交')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('录音太短，多说一会儿再提交')));
         return;
       }
       if (_busy) return;
       setState(() => _busy = true);
-      final Map<String, dynamic> asr =
-          await _client.transcribe(bytes: bytes);
+      final Map<String, dynamic> asr = await _client.transcribe(bytes: bytes);
       final String text = '${asr['text'] ?? ''}'.trim();
       if (!mounted) return;
       if (text.isEmpty) {
         setState(() => _busy = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('没听清，请靠近麦克风再说一次')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('没听清，请靠近麦克风再说一次')));
         return;
       }
       setState(() => _busy = false);
@@ -236,9 +264,9 @@ class _ReadingCompanionScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('语音识别暂不可用，可改用打字')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('语音识别暂不可用，可改用打字')));
     } finally {
       try {
         await File(filePath).delete();
@@ -279,8 +307,8 @@ class _ReadingCompanionScreenState
       final String? turnId =
           (result['turn'] as Map<String, dynamic>?)?['turn_id'] as String?;
       final String praise = (result['praise'] as String? ?? '').trim();
-      final String modelSentence =
-          (result['model_sentence'] as String? ?? '').trim();
+      final String modelSentence = (result['model_sentence'] as String? ?? '')
+          .trim();
       final List<String> focusWords =
           (result['focus_words'] as List<dynamic>? ?? const <dynamic>[])
               .map((Object? e) => e?.toString() ?? '')
@@ -291,11 +319,7 @@ class _ReadingCompanionScreenState
       if (result['ok'] != true) {
         setState(() {
           _messages.add(
-            const _ChatMsg(
-              role: 'ai',
-              text: '这一轮先放一放，稍后可以再试。',
-              kind: 'note',
-            ),
+            const _ChatMsg(role: 'ai', text: '这一轮先放一放，稍后可以再试。', kind: 'note'),
           );
         });
         return;
@@ -303,11 +327,43 @@ class _ReadingCompanionScreenState
 
       setState(() {
         _currentTurnId = turnId;
+        final issue = companionCorrection(result);
+        if (issue != null) {
+          final reference = outcome == 'hint_retry' ? '' : modelSentence;
+          final note = [
+            widget.source,
+            issue,
+            if (focusWords.isNotEmpty) focusWords.join(', '),
+          ].join(' · ');
+          final item = ExamErrorItem(
+            id: companionKey([widget.materialId, question, spoken]),
+            familyId: '',
+            skill: 'reading',
+            prompt: question,
+            wrongAnswer: spoken,
+            correctAnswer: reference,
+            note: note,
+            createdAtMs: DateTime.now().millisecondsSinceEpoch,
+          );
+          _messages.add(
+            _ChatMsg(
+              role: 'ai',
+              kind: 'correction',
+              mistake: item,
+              text:
+                  '$issue\n提问：$question\n我的回答：$spoken\n${reference.isEmpty ? "请结合原文再试一次" : "示范：$reference"}',
+            ),
+          );
+        }
         if (praise.isNotEmpty) {
           _messages.add(_ChatMsg(role: 'ai', text: praise, kind: 'praise'));
         }
       });
 
+      if (praise.isNotEmpty && outcome != 'model_readback') {
+        await speakReadingText(ref, praise);
+        if (!mounted) return;
+      }
       if (outcome == 'model_readback' && modelSentence.isNotEmpty) {
         setState(() {
           _modelSentence = modelSentence;
@@ -354,9 +410,9 @@ class _ReadingCompanionScreenState
     final bool allowed = await mic.requestPermission();
     if (!mounted) return;
     if (!allowed) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要麦克风权限才能录制跟读')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('需要麦克风权限才能录制跟读')));
       return;
     }
     try {
@@ -374,9 +430,9 @@ class _ReadingCompanionScreenState
     } catch (_) {
       if (!mounted) return;
       setState(() => _readbackRecording = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('无法启动录音，请检查麦克风权限')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('无法启动录音，请检查麦克风权限')));
     }
   }
 
@@ -403,9 +459,9 @@ class _ReadingCompanionScreenState
     );
     if (pcm.length < 6400) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('录音太短，再多读一会儿这句')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('录音太短，再多读一会儿这句')));
       return;
     }
     final Pcm16MonoAudio audio = Pcm16MonoAudio(
@@ -414,9 +470,9 @@ class _ReadingCompanionScreenState
     ).trimSilence();
     if (audio.bytes.isEmpty) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('没录到清晰的人声，请再读一遍')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('没录到清晰的人声，请再读一遍')));
       return;
     }
 
@@ -431,9 +487,9 @@ class _ReadingCompanionScreenState
       final double? rawScore = result?.suggestedScore ?? result?.accuracy;
       if (rawScore == null || !rawScore.isFinite) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('发音评测暂不可用，请再听一遍后重试')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('发音评测暂不可用，请再听一遍后重试')));
         return;
       }
       final int score = rawScore.round().clamp(0, 100);
@@ -451,8 +507,10 @@ class _ReadingCompanionScreenState
     if (turnId == null) return;
     setState(() => _busy = true);
     try {
-      final Map<String, dynamic> result =
-          await _client.submitReadback(turnId: turnId, score: score);
+      final Map<String, dynamic> result = await _client.submitReadback(
+        turnId: turnId,
+        score: score,
+      );
       if (!mounted) return;
       final bool passed = result['passed'] == true;
       setState(() {
@@ -460,9 +518,7 @@ class _ReadingCompanionScreenState
         _messages.add(
           _ChatMsg(
             role: 'ai',
-            text: passed
-                ? '跟读达标，说得不错。'
-                : '这句还可以再读准一点，再跟一遍。',
+            text: passed ? '跟读达标，说得不错。' : '这句还可以再读准一点，再跟一遍。',
             kind: 'note',
           ),
         );
@@ -480,8 +536,9 @@ class _ReadingCompanionScreenState
     if (sessionId == null || _busy) return;
     setState(() => _busy = true);
     try {
-      final Map<String, dynamic> result =
-          await _client.finishBlock(sessionId: sessionId);
+      final Map<String, dynamic> result = await _client.finishBlock(
+        sessionId: sessionId,
+      );
       if (!mounted) return;
       setState(() {
         _blockState = result['block_state'] as String? ?? _blockState;
@@ -502,19 +559,29 @@ class _ReadingCompanionScreenState
   }
 
   String _blockStateLabel(String state) => switch (state) {
-        'passed' => '已通过',
-        'reteach' => '需要巩固',
-        'skipped' => '已跳过',
-        'active' => '问答中',
-        _ => '待开始',
-      };
+    'passed' => '已通过',
+    'reteach' => '需要巩固',
+    'skipped' => '已跳过',
+    'active' => '问答中',
+    _ => '待开始',
+  };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('伴读练习'),
+        title: Text(widget.source, overflow: TextOverflow.ellipsis),
         actions: <Widget>[
+          IconButton(
+            tooltip: '错题本',
+            icon: const Icon(Icons.menu_book_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) =>
+                    const ExamErrorBookScreen(initialSkill: 'reading'),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: '完成本块',
             onPressed: _busy ? null : _finishBlock,
@@ -536,15 +603,27 @@ class _ReadingCompanionScreenState
             ),
           Expanded(
             child: ListView.builder(
+              reverse: true,
               padding: const EdgeInsets.all(16),
               itemCount: _messages.length,
               itemBuilder: (BuildContext context, int index) =>
-                  _buildBubble(_messages[index]),
+                  _buildBubble(_messages[_messages.length - 1 - index]),
             ),
           ),
-          if (_awaitingReadback && _modelSentence != null)
-            _buildReadbackCard(),
-          _buildInputBar(),
+          if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
+          if (_busy)
+            const LinearProgressIndicator()
+          else if (_currentQuestion == null)
+            TextButton(
+              onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
+              child: const Text('重试'),
+            )
+          else if (!_awaitingReadback &&
+              !_awaitingRetry &&
+              _currentTurnId != null)
+            FilledButton(onPressed: _nextQuestion, child: const Text('下一题'))
+          else if (!_awaitingReadback)
+            _buildInputBar(),
         ],
       ),
     );
@@ -555,8 +634,7 @@ class _ReadingCompanionScreenState
     final Color surface = isAi
         ? AppDesignTokens.appWhite
         : AppDesignTokens.skyLight;
-    final Alignment align =
-        isAi ? Alignment.centerLeft : Alignment.centerRight;
+    final Alignment align = isAi ? Alignment.centerLeft : Alignment.centerRight;
     final EdgeInsets margin = EdgeInsets.only(
       bottom: 12,
       left: isAi ? 0 : 48,
@@ -573,12 +651,35 @@ class _ReadingCompanionScreenState
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: AppDesignTokens.borderGray),
         ),
-        child: Text(
-          msg.text,
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 15,
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              msg.text,
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontSize: 15,
+              ),
+            ),
+            if (isAi &&
+                msg.kind != 'note' &&
+                companionWords(msg.text).isNotEmpty)
+              TextButton.icon(
+                icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+                label: Text(msg.mistake == null ? '收藏讲解 / 单词' : '收藏 / 加入错题本'),
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (_) => CompanionReviewSheet(
+                    text: msg.text,
+                    source: widget.source,
+                    materialId: widget.materialId,
+                    mistake: msg.mistake,
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
@@ -624,8 +725,7 @@ class _ReadingCompanionScreenState
               ),
               const Spacer(),
               ElevatedButton.icon(
-                onPressed:
-                    _busy ? null : _toggleReadbackRecording,
+                onPressed: _busy ? null : _toggleReadbackRecording,
                 style: _readbackRecording
                     ? ElevatedButton.styleFrom(
                         backgroundColor: AppDesignTokens.dangerSoft,
@@ -642,9 +742,8 @@ class _ReadingCompanionScreenState
   }
 
   Widget _buildInputBar() {
-    final bool canSend = !_busy &&
-        _currentQuestion != null &&
-        !_awaitingReadback;
+    final bool canSend =
+        !_busy && _currentQuestion != null && !_awaitingReadback;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         16,

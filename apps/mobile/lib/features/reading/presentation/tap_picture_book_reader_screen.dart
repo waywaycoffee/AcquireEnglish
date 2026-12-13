@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'reading_companion_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
@@ -1195,6 +1196,13 @@ class _TapPictureBookReaderScreenState
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
         actions: <Widget>[
+          IconButton(tooltip: '本页外教课', icon: const Icon(Icons.school_outlined),
+            onPressed: _pageEnText.isEmpty ? null : () async {
+              final text = _pageEnText;
+              final source = '${_book?.title} · 第 ${_currentPage?.index} 页';
+              await _pauseForStudy();
+              if (mounted) await openCompanionPractice(context, widget.bookId, source, text);
+            }),
           TextButton(
             onPressed: _book == null || _book!.pages.isEmpty
                 ? null
