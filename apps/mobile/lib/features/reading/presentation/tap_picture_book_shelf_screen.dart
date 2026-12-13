@@ -407,9 +407,7 @@ class _TapPictureBookShelfScreenState
     BoxConstraints constraints,
     List<_TapSeriesGroup> catalog,
   ) {
-    final double availableWidth = constraints.maxWidth - 32;
     final int columns = constraints.maxWidth < 330 ? 1 : 2;
-    final double tileWidth = (availableWidth - 12 * (columns - 1)) / columns;
     final _TapSeriesGroup active = _activeGroup(catalog);
     return RefreshIndicator(
       color: AppDesignTokens.brandGreen,
@@ -432,7 +430,7 @@ class _TapPictureBookShelfScreenState
             _buildContinueCard(active),
           if (!(active.id == _razSeriesId && _selectedRazLevel == null))
             const SizedBox(height: 18),
-          ..._buildSections(active, catalog, tileWidth),
+          ..._buildSections(active, catalog, columns),
           Text(
             '已入库 ${_books.length} 本 · 下拉刷新',
             textAlign: TextAlign.center,
@@ -451,9 +449,6 @@ class _TapPictureBookShelfScreenState
     List<_TapSeriesGroup> catalog,
   ) {
     final _TapSeriesGroup active = _activeGroup(catalog);
-    final double mainWidth = constraints.maxWidth - 248;
-    final double availableWidth = mainWidth - 32;
-    final double tileWidth = (availableWidth - 12 * 2) / 3;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -490,7 +485,7 @@ class _TapPictureBookShelfScreenState
                 ..._buildSections(
                   active,
                   catalog,
-                  tileWidth,
+                  3,
                   showSeriesHeader: false,
                 ),
                 Text(
@@ -915,7 +910,7 @@ class _TapPictureBookShelfScreenState
   List<Widget> _buildSections(
     _TapSeriesGroup active,
     List<_TapSeriesGroup> catalog,
-    double tileWidth, {
+    int columns, {
     bool showSeriesHeader = true,
   }) {
     if (active.books.isEmpty) {
@@ -924,11 +919,11 @@ class _TapPictureBookShelfScreenState
     if (active.id == _allSeriesId) {
       return <Widget>[
         for (final _TapSeriesGroup group in catalog)
-          if (group.books.isNotEmpty)
+          if (group.id != _allSeriesId && group.books.isNotEmpty)
             ..._buildSection(
               title: group.label,
               books: group.books,
-              tileWidth: tileWidth,
+              columns: columns,
             ),
       ];
     }
@@ -942,7 +937,7 @@ class _TapPictureBookShelfScreenState
         return _buildSection(
           title: _selectedCategory!,
           books: books,
-          tileWidth: tileWidth,
+          columns: columns,
         );
       }
       return <Widget>[
@@ -950,7 +945,7 @@ class _TapPictureBookShelfScreenState
           ..._buildSection(
             title: category.label,
             books: category.books,
-            tileWidth: tileWidth,
+            columns: columns,
             category: category.label,
           ),
       ];
@@ -966,75 +961,83 @@ class _TapPictureBookShelfScreenState
         return _buildSection(
           title: 'Level $_selectedRazLevel',
           books: books,
-          tileWidth: tileWidth,
+          columns: columns,
         );
       }
-      return <Widget>[_buildRazLevelFolderGrid(active, tileWidth)];
+      return _buildRazLevelFolderGrid(active, columns);
     }
     return _buildSection(
       title: showSeriesHeader
           ? active.label
           : (widget.isMagazineShelf ? '全部杂志' : '全部绘本'),
       books: active.books,
-      tileWidth: tileWidth,
+      columns: columns,
     );
   }
 
-  Widget _buildRazLevelFolderGrid(_TapSeriesGroup active, double tileWidth) {
+  List<Widget> _buildRazLevelFolderGrid(_TapSeriesGroup active, int columns) {
     final List<_TapLevelGroup> levels = active.levels;
     if (levels.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 48),
-        child: Text(
-          '暂无 RAZ 级别数据',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 13),
-        ),
-      );
+      return <Widget>[_buildEmptySeries(active)];
     }
-    // Folder cards are taller (cover + label); derive height from width.
-    final double folderWidth = tileWidth;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  '级别文件夹',
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              Text(
-                '${levels.length} 级 · ${active.count} 本',
+    return <Widget>[
+      Padding(
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                '级别文件夹',
                 style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 11,
+                  color: AppDesignTokens.textPrimary,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
+            ),
+            Text(
+              '${levels.length} 级 · ${active.count} 本',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
+      ),
+      ..._tileRows(levels, columns, _buildRazLevelFolder, spacing: 14),
+      const SizedBox(height: 24),
+    ];
+  }
+
+  // Let the outer ListView mount only visible rows and its cache margin.
+  Iterable<Widget> _tileRows<T>(
+    List<T> items,
+    int columns,
+    Widget Function(T) tile, {
+    double spacing = 12,
+  }) sync* {
+    for (int start = 0; start < items.length; start += columns) {
+      final int offset = start;
+      yield Builder(
+        builder: (context) => Padding(
+          padding: EdgeInsets.only(top: offset == 0 ? 0 : spacing),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (int i = 0; i < columns; i++) ...<Widget>[
+                if (i > 0) const SizedBox(width: 12),
+                Expanded(
+                  child: offset + i < items.length
+                      ? tile(items[offset + i])
+                      : const SizedBox.shrink(),
+                ),
+              ],
             ],
           ),
         ),
-        Wrap(
-          spacing: 12,
-          runSpacing: 14,
-          children: <Widget>[
-            for (final _TapLevelGroup level in levels)
-              SizedBox(
-                width: folderWidth,
-                child: _buildRazLevelFolder(level),
-              ),
-          ],
-        ),
-        const SizedBox(height: 24),
-      ],
-    );
+      );
+    }
   }
 
   Widget _buildRazLevelFolder(_TapLevelGroup level) {
@@ -1062,11 +1065,10 @@ class _TapPictureBookShelfScreenState
                 fit: StackFit.expand,
                 children: <Widget>[
                   if (cover.isNotEmpty)
-                    Image.network(
-                      cover,
-                      cacheWidth: 480,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => _coverFallback(),
+                    ReadingBookCover(
+                      title: 'Level ${level.label}',
+                      coverUrl: cover,
+                      standing: false,
                     )
                   else
                     _coverFallback(),
@@ -1180,7 +1182,7 @@ class _TapPictureBookShelfScreenState
   List<Widget> _buildSection({
     required String title,
     required List<Map<String, dynamic>> books,
-    required double tileWidth,
+    required int columns,
     String? category,
     String? razLevel,
   }) {
@@ -1237,14 +1239,7 @@ class _TapPictureBookShelfScreenState
           ],
         ),
       ),
-      Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        children: <Widget>[
-          for (final Map<String, dynamic> book in books)
-            SizedBox(width: tileWidth, child: _buildBook(book)),
-        ],
-      ),
+      ..._tileRows(books, columns, _buildBook),
       const SizedBox(height: 24),
     ];
   }

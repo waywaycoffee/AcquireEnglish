@@ -44,6 +44,7 @@ Future<SyllabusImportOverlap?> startSyllabusBookSession(
   BuildContext context,
   SyllabusBook book, {
   bool openSession = true,
+  bool promptForGenre = true,
 }) async {
   final SyllabusBooksState books = ref.read(syllabusBooksProvider);
   final SyllabusBook? current = books.activeBook;
@@ -80,7 +81,7 @@ Future<SyllabusImportOverlap?> startSyllabusBookSession(
     );
     return null;
   }
-  if (ref.read(authSessionProvider).isLoggedIn && context.mounted) {
+  if (promptForGenre && ref.read(authSessionProvider).isLoggedIn && context.mounted) {
     // Ask which 漫剧题材 to generate; skip if this book already has one.
     await showSharedNovelGenreSheet(
       context,

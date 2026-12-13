@@ -251,7 +251,10 @@ void main() {
     expect(find.byTooltip('播放中...'), findsOneWidget);
     expect(find.byIcon(Icons.graphic_eq_rounded), findsOneWidget);
     expect(
-      tester.widget<IconButton>(find.byType(IconButton).at(2)).onPressed,
+      tester.widget<IconButton>(find.ancestor(
+        of: find.byIcon(Icons.graphic_eq_rounded),
+        matching: find.byType(IconButton),
+      )).onPressed,
       isNull,
     );
 

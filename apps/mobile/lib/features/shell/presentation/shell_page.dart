@@ -11,7 +11,7 @@ class ShellPage extends StatelessWidget {
     required this.title,
     required this.child,
     this.trailing,
-    this.clearStatusBar = false,
+    this.clearStatusBar = true,
     super.key,
   });
 

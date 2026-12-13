@@ -104,11 +104,30 @@ class ReadingDoc {
 
   bool get hasBody => plainText.trim().isNotEmpty;
 
+  // Documents are immutable. Keep counts only as long as the document lives.
+  static final _counts = Expando<int>('readingWordCount');
+  static final _whitespace = RegExp(r'\s', unicode: true);
+
   int get wordCount {
-    final Iterable<String> parts = plainText
-        .split(RegExp(r"\s+"))
-        .where((String w) => w.trim().isNotEmpty);
-    return parts.length;
+    final cached = _counts[this];
+    if (cached != null) return cached;
+    int count = 0;
+    bool inWord = false;
+    for (int i = 0; i < plainText.length; i++) {
+      final unit = plainText.codeUnitAt(i);
+      final space = unit == 32 ||
+          (unit >= 9 && unit <= 13) ||
+          (unit >= 160 && _whitespace.matchAsPrefix(plainText, i) != null);
+      if (space) {
+        inWord = false;
+      } else if (!inWord && unit != 0x85) {
+        // trim() also ignores a standalone NEXT LINE character.
+        count++;
+        inWord = true;
+      }
+    }
+    _counts[this] = count;
+    return count;
   }
 
   ReadingDoc copyWith({

@@ -307,19 +307,38 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
     } else {
       body = const SizedBox.shrink();
     }
+    final Widget details = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        PhonicsSyllableBlocks(
+          word: _entry?.word ?? widget.rawWord,
+          compact: true,
+        ),
+        const SizedBox(height: 8),
+        body,
+        const SizedBox(height: 8),
+        WordRootBreakdownPanel(
+          word: _entry?.word ?? widget.rawWord,
+          compact: true,
+        ),
+      ],
+    );
     final Widget content = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: ColoredVowelHeadword(
+            word: _entry?.word ?? widget.rawWord,
+            textAlign: TextAlign.start,
+            enableSyllableToggle: true,
+          ),
+        ),
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Expanded(
-              child: ColoredVowelHeadword(
-                word: _entry?.word ?? widget.rawWord,
-                textAlign: TextAlign.start,
-                enableSyllableToggle: true,
-              ),
-            ),
             if (loggedIn)
               IconButton(
                 tooltip: '记 tutor 难词',
@@ -453,34 +472,10 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
           ],
         ),
         const SizedBox(height: 8),
-        PhonicsSyllableBlocks(
-          word: _entry?.word ?? widget.rawWord,
-          compact: true,
-        ),
-        const SizedBox(height: 8),
-        if (widget.maxHeight == null) ...<Widget>[
-          body,
-          const SizedBox(height: 8),
-          WordRootBreakdownPanel(
-            word: _entry?.word ?? widget.rawWord,
-            compact: true,
-          ),
-        ] else
-          Flexible(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  body,
-                  const SizedBox(height: 8),
-                  WordRootBreakdownPanel(
-                    word: _entry?.word ?? widget.rawWord,
-                    compact: true,
-                  ),
-                ],
-              ),
-            ),
-          ),
+        if (widget.maxHeight == null)
+          details
+        else
+          Flexible(child: SingleChildScrollView(child: details)),
       ],
     );
 

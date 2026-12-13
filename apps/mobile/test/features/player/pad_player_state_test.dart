@@ -152,6 +152,51 @@ const PlayerSubtitleLine _dictionaryLine = PlayerSubtitleLine(
 );
 
 void main() {
+  testWidgets('dark subtitle list follows a distant seek and opens cue actions', (
+    WidgetTester tester,
+  ) async {
+    final lines = List.generate(120, (index) => PlayerSubtitleLine(
+      startTime: 'cue-$index',
+      english: 'A sentence for this test.',
+      chinese: '测试句子。',
+      startMs: index * 2000,
+      endMs: index * 2000 + 1800,
+    ));
+    Widget view(int active) => MaterialApp(
+      home: Scaffold(
+        body: SizedBox(
+          height: 320,
+          child: PlayerSubtitleList(
+            studyDarkStyle: true,
+            lines: lines,
+            activeIndex: active,
+            subtitleMode: '双语',
+            currentWordIndex: 0,
+            fontScale: 1,
+            highlightWords: false,
+            onTapLine: (_) {},
+            onCollectWord: (_) {},
+            onBookmarkLine: (_) {},
+            onLoopFromLine: (_) {},
+            onDictationLine: (_) {},
+            onPracticeLine: (_) {},
+            onAiExplain: (_) {},
+            onRegenerateAiLine: (_) async {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(view(0));
+    await tester.pumpAndSettle();
+    expect(find.text('cue-85'), findsNothing);
+    await tester.pumpWidget(view(85));
+    await tester.pumpAndSettle();
+    await tester.longPress(find.text('cue-85').hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.text('从这里开始循环'), findsOneWidget);
+    expect(find.text('AI 重新生成当前句'), findsOneWidget);
+  });
+
   testWidgets('each sidebar sentence has a visible loop button', (
     WidgetTester tester,
   ) async {

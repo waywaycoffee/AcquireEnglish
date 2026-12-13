@@ -230,21 +230,30 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     super.dispose();
   }
 
+  // The same immutable book is filtered on every assessment and timer tick.
+  List<SyllabusWord>? _indexedWords;
+  Set<String> _bookLemmas = const <String>{};
+
+  Set<String> _lemmasFor(List<SyllabusWord> words) {
+    if (!identical(words, _indexedWords)) {
+      _indexedWords = words;
+      _bookLemmas = words
+          .map((word) => word.word.trim().toLowerCase())
+          .where((lemma) => lemma.isNotEmpty)
+          .toSet();
+    }
+    return _bookLemmas;
+  }
+
   List<ReviewSource> _filteredSources() {
     Iterable<ReviewSource> sources = ref.watch(reviewSourcesProvider);
     if (widget.syllabusOnly) {
       final String? bookId = widget.syllabusBookId?.trim();
-      final Set<String> bookLemmas = <String>{};
-      if (bookId != null && bookId.isNotEmpty) {
-        final SyllabusBook? book =
-            ref.read(syllabusBooksProvider).bookById(bookId);
-        if (book != null) {
-          for (final SyllabusWord word in book.words) {
-            final String lemma = word.word.trim().toLowerCase();
-            if (lemma.isNotEmpty) bookLemmas.add(lemma);
-          }
-        }
-      }
+      final SyllabusBook? book = bookId == null || bookId.isEmpty
+          ? null
+          : ref.watch(syllabusBooksProvider).bookById(bookId);
+      final Set<String> bookLemmas =
+          book == null ? const <String>{} : _lemmasFor(book.words);
       sources = sources.where((ReviewSource source) {
         // Book-scoped: that book's cards + favorites that also appear in it.
         if (source.key.startsWith('syllabus:')) {

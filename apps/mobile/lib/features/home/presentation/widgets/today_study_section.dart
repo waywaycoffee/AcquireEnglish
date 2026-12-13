@@ -69,7 +69,7 @@ class _TodayInputs {
         ..write('|')
         ..write(doc.id)
         ..write(':')
-        ..write(_TodayStudySectionState.newWordsFor(doc, newWords) ?? -1);
+        ..write(newWords[doc.id] ?? -1);
     }
     return sb.toString();
   }
@@ -227,7 +227,7 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
         ),
         const SizedBox(height: 16),
         _Header(
-          title: 'Reading covers',
+          title: '今日阅读',
           onTap: () => context.push('/reading?selectForStudy=1'),
         ),
         const SizedBox(height: 10),
@@ -247,7 +247,7 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
                 Expanded(
                   child: _ReadingCover(
                     doc: covers[i],
-                    newWords: newWordsFor(covers[i], newWordsByDoc),
+                    newWords: newWordsByDoc[covers[i].id],
                     accent: accent,
                     ink: ink,
                     onTap: () => context.push(
@@ -260,13 +260,6 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
           ),
       ],
     );
-  }
-
-  static int? newWordsFor(ReadingDoc doc, Map<String, int?> byDoc) {
-    final int? hit = byDoc[doc.id];
-    if (hit != null) return hit;
-    if (doc.wordCount <= 0) return null;
-    return doc.wordCount.clamp(0, 99);
   }
 
   static List<ReadingDoc> _readingCovers(ReadingLibraryState library) {
@@ -455,7 +448,7 @@ class _ReadingCover extends StatelessWidget {
                       vertical: 2,
                     ),
                     child: Text(
-                      newWords == null ? '生词' : '生词 $newWords',
+                      newWords == null ? '阅读' : '生词 $newWords',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,

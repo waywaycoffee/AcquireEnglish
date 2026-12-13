@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
@@ -149,6 +151,11 @@ String readingCoverCacheKey(String coverUrlOrDocId) {
   if (k12 != null) {
     return 'k12_${k12.group(1)!.toLowerCase()}';
   }
+  // Many picture books share a long URL prefix, including the series path.
+  final Uri? uri = Uri.tryParse(raw);
+  if (uri != null && (uri.hasAuthority || raw.startsWith('/'))) {
+    return 'url_${sha256.convert(utf8.encode(raw))}';
+  }
   // Doc id / arbitrary string → filesystem-safe key.
   final String cleaned = raw
       .toLowerCase()
@@ -290,12 +297,14 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
         }
       } catch (_) {}
       return null;
-    } finally {
-      _inflight.remove(key);
     }
   }();
   _inflight[key] = job;
-  return job;
+  try {
+    return await job;
+  } finally {
+    _inflight.remove(key);
+  }
 }
 
 /// Warm local jackets for a list of ECS cover URLs (deduped).

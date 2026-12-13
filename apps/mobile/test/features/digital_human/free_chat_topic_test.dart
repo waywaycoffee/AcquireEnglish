@@ -10,7 +10,7 @@ void main() {
       Scaffold(body: TextButton(onPressed: () async {
         selected = await Navigator.of(context).push<OralSessionRequest>(MaterialPageRoute<OralSessionRequest>(
           builder: (_) => const OralSessionPrepPage(request: OralSessionRequest(title: '自由聊'))));
-      }, child: const Text('open')))))));
+      }, child: const Text('open'))))));
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);
@@ -18,7 +18,7 @@ void main() {
     await tester.pumpAndSettle();
     final FreeChatTopic travel = FreeChatTopic.choices.firstWhere((FreeChatTopic t) => t.id == 'travel');
     expect(find.text('第一问：${travel.question}'), findsOneWidget);
-    await tester.ensureVisible(find.text('开始聊'));
+    await tester.scrollUntilVisible(find.text('开始聊'), 160);
     await tester.tap(find.text('开始聊'));
     await tester.pumpAndSettle();
     expect(selected?.freeChatTopic?.id, 'travel');

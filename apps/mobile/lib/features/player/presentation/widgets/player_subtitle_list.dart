@@ -1197,9 +1197,10 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
               horizontal: 2,
               vertical: _showCurrentOnly ? 2 : constraints.maxHeight / 2,
             ),
-            // Keep nearby cues mounted so ensureVisible can find the active row.
+            // Keep one nearby viewport warm. Distant seeks use the ratio jump
+            // and refine against the mounted cue on the following frame.
             // ignore: deprecated_member_use
-            cacheExtent: 1200,
+            cacheExtent: constraints.maxHeight.clamp(300.0, 600.0).toDouble(),
             itemCount: itemCount,
             itemBuilder: (BuildContext context, int itemIndex) {
               final int originalIndex = _showCurrentOnly

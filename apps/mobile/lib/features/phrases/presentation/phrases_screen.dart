@@ -79,17 +79,23 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
               tooltip: '复习说明',
               icon: const Icon(Icons.help_outline_rounded),
             ),
-            const SizedBox(width: 6),
-            TextButton.icon(
-              onPressed: _showPhraseDialog,
-              icon: const Icon(Icons.add_rounded),
-              style: TextButton.styleFrom(
-                foregroundColor: AppDesignTokens.brandGreenDark,
+            if (MediaQuery.sizeOf(context).width < 600)
+              IconButton(
+                tooltip: '添加',
+                onPressed: _showPhraseDialog,
+                icon: const Icon(Icons.add_rounded),
+              )
+            else
+              TextButton.icon(
+                onPressed: _showPhraseDialog,
+                icon: const Icon(Icons.add_rounded),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppDesignTokens.brandGreenDark,
+                ),
+                label: Text(
+                  MediaQuery.sizeOf(context).width < 840 ? '添加' : '新增短语',
+                ),
               ),
-              label: Text(
-                MediaQuery.sizeOf(context).width < 840 ? '添加' : '新增短语',
-              ),
-            ),
           ],
         ),
       ),
