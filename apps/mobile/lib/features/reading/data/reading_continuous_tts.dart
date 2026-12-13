@@ -192,6 +192,26 @@ Map<String, String> readingPackUrlByText(
 bool readingPackHasPlayableAudio(Map<String, String> packUrls) =>
     packUrls.isNotEmpty;
 
+/// Keep only pack rows whose text really appears on [pageText].
+///
+/// Packs are pre-generated with the server's own pagination, so `page-N.json`
+/// may hold a completely different passage than the page the reader shows.
+/// Trusting it would play the wrong audio while highlighting the right words.
+Map<String, String> readingPackUrlsInPage(
+  String pageText,
+  Map<String, String> packUrls,
+) {
+  if (packUrls.isEmpty) return const <String, String>{};
+  final String page = normalizeReadingSpeechText(pageText).toLowerCase();
+  if (page.isEmpty) return const <String, String>{};
+  final Map<String, String> out = <String, String>{};
+  packUrls.forEach((String text, String url) {
+    if (text.isEmpty || url.isEmpty) return;
+    if (page.contains(text.toLowerCase())) out[text] = url;
+  });
+  return out;
+}
+
 /// True when every speak unit has a ready pack URL.
 bool readingPackCoversUnits(
   List<ReadingSpeakUnit> units,

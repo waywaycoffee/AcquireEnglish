@@ -1417,10 +1417,14 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
           page,
           pack,
         );
-        final Map<String, String> packUrls = readingPackUrlByText(
-          pack,
-          absoluteUrl: api.absoluteReadingMediaUrl,
+        final Map<String, String> packUrls = readingPackUrlsInPage(
+          page,
+          readingPackUrlByText(
+            pack,
+            absoluteUrl: api.absoluteReadingMediaUrl,
+          ),
         );
+        // Mismatched packs must not suppress the page-level warm synth.
         final bool packReady =
             packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
         if (!packReady) {
@@ -1491,22 +1495,23 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       unawaited(_warmPageSpeech(doc, pageIndex: nextPage));
     }
 
-    final Map<String, String> packUrls = readingPackUrlByText(
-      pack,
-      absoluteUrl: api.absoluteReadingMediaUrl,
-    );
-    final List<ReadingSpeakUnit> packUnits = speakUnitsFromReadingPack(
+    final Map<String, String> packUrls = readingPackUrlsInPage(
       pageText,
-      pack,
+      readingPackUrlByText(
+        pack,
+        absoluteUrl: api.absoluteReadingMediaUrl,
+      ),
     );
-    final bool usePack =
-        packUnits.isNotEmpty && readingPackHasPlayableAudio(packUrls);
+    // Packs are paginated server-side, so page-N.json can belong to a totally
+    // different passage. Only trust it when every sentence on the current page
+    // has cached audio; otherwise the reader would play the wrong text.
+    final bool usePack = readingPackCoversUnits(sentenceUnits, packUrls);
 
     // Pack ready → play pack sentence URLs (no CosyVoice RTT).
     // Else one page-level synth (pages ≤1800; API allows 2000) or chunks.
     final List<ReadingSpeakUnit> units;
     if (usePack) {
-      units = packUnits;
+      units = sentenceUnits;
     } else {
       final String pageSpoken = normalizeReadingSpeechText(pageText);
       final int totalWords = sentenceUnits.fold<int>(
