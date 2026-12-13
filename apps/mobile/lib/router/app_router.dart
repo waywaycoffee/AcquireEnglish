@@ -871,8 +871,13 @@ GoRouter goRouter(Ref ref) {
     ).fade(),
     GoRoute(
       path: '/reading/tapbooks',
-      builder: (BuildContext context, GoRouterState state) =>
-          const TapPictureBookShelfScreen(),
+      builder: (BuildContext context, GoRouterState state) {
+        final String kind =
+            (state.uri.queryParameters['kind'] ?? 'picture').trim();
+        return TapPictureBookShelfScreen(
+          kind: kind == 'magazine' ? 'magazine' : 'picture',
+        );
+      },
     ).fade(),
     GoRoute(
       path: '/reading/nce-player',

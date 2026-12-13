@@ -16,9 +16,18 @@ import 'reading_book_cover.dart';
 import 'tap_picture_book_reader_screen.dart';
 
 class TapPictureBookShelfScreen extends ConsumerStatefulWidget {
-  const TapPictureBookShelfScreen({this.asModule = false, super.key});
+  const TapPictureBookShelfScreen({
+    this.asModule = false,
+    this.kind = 'picture',
+    super.key,
+  });
 
   final bool asModule;
+
+  /// `picture` = 绘本（排除杂志）；`magazine` = 杂志（仅 mag / category=magazine）。
+  final String kind;
+
+  bool get isMagazineShelf => kind == 'magazine';
 
   @override
   ConsumerState<TapPictureBookShelfScreen> createState() =>
@@ -32,7 +41,7 @@ class _TapPictureBookShelfScreenState
   static const String _razSeriesId = 'raz';
 
   List<Map<String, dynamic>> _books = const <Map<String, dynamic>>[];
-  String _selectedSeriesId = _scienceSeriesId;
+  String _selectedSeriesId = _razSeriesId;
   String? _selectedCategory;
   String? _selectedRazLevel;
   String? _lastBookId;
@@ -46,6 +55,9 @@ class _TapPictureBookShelfScreenState
   @override
   void initState() {
     super.initState();
+    if (widget.isMagazineShelf) {
+      _selectedSeriesId = _allSeriesId;
+    }
     unawaited(_bootstrap());
   }
 
@@ -94,17 +106,37 @@ class _TapPictureBookShelfScreenState
     TapbookProgress? progress,
     bool clearError = false,
   }) {
-    final bool hasScience = rows.any(
+    final List<Map<String, dynamic>> filtered = rows
+        .where(
+          (Map<String, dynamic> row) => widget.isMagazineShelf
+              ? _isMagazine(row)
+              : !_isMagazine(row),
+        )
+        .toList(growable: false);
+    final bool hasRaz = filtered.any(
+      (Map<String, dynamic> row) => _seriesIdFor(row) == _razSeriesId,
+    );
+    final bool hasScience = filtered.any(
       (Map<String, dynamic> row) => _seriesIdFor(row) == _scienceSeriesId,
     );
     setState(() {
-      _books = rows;
+      _books = filtered;
       if (progress != null) {
         _lastBookId = progress.bookId;
         _lastPage = progress.pageIndex;
       }
-      if (!hasScience && _selectedSeriesId == _scienceSeriesId) {
-        _selectedSeriesId = _allSeriesId;
+      if (widget.isMagazineShelf) {
+        if (_selectedSeriesId != _allSeriesId &&
+            !filtered.any(
+              (Map<String, dynamic> row) =>
+                  _seriesIdFor(row) == _selectedSeriesId,
+            )) {
+          _selectedSeriesId = _allSeriesId;
+        }
+      } else if (_selectedSeriesId == _razSeriesId && !hasRaz) {
+        _selectedSeriesId = hasScience ? _scienceSeriesId : _allSeriesId;
+      } else if (_selectedSeriesId == _scienceSeriesId && !hasScience) {
+        _selectedSeriesId = hasRaz ? _razSeriesId : _allSeriesId;
       }
       _loading = false;
       _refreshing = false;
@@ -148,7 +180,9 @@ class _TapPictureBookShelfScreenState
         _refreshing = false;
         // Keep cached shelf visible; only hard-fail when nothing to show.
         if (_books.isEmpty) {
-          _error = '绘本目录加载较慢或暂不可用，请稍后重试';
+          _error = widget.isMagazineShelf
+              ? '杂志目录加载较慢或暂不可用，请稍后重试'
+              : '绘本目录加载较慢或暂不可用，请稍后重试';
         } else {
           _error = null;
         }
@@ -179,8 +213,10 @@ class _TapPictureBookShelfScreenState
         currentDestination: AppNavDestination.tapReading,
         showContinueLearning: false,
         topBar: PadTopBar(
-          title: '绘本',
-          description: '互动点读与跟读 · ${_books.isEmpty ? '加载中' : '${_books.length} 本'}',
+          title: widget.isMagazineShelf ? '杂志' : '绘本',
+          description: widget.isMagazineShelf
+              ? '国家地理等英文杂志 · ${_books.isEmpty ? '加载中' : '${_books.length} 本'}'
+              : '互动点读与跟读 · ${_books.isEmpty ? '加载中' : '${_books.length} 本'}',
           leading: padSidebarRevealLeading(ref),
           actions: <Widget>[
             IconButton(
@@ -206,7 +242,7 @@ class _TapPictureBookShelfScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              '绘本',
+              widget.isMagazineShelf ? '杂志' : '绘本',
               style: TextStyle(
                 color: AppDesignTokens.textPrimary,
                 fontWeight: FontWeight.w800,
@@ -214,7 +250,7 @@ class _TapPictureBookShelfScreenState
               ),
             ),
             Text(
-              '互动点读与跟读',
+              widget.isMagazineShelf ? '国家地理等英文杂志' : '互动点读与跟读',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontWeight: FontWeight.w600,
@@ -249,7 +285,7 @@ class _TapPictureBookShelfScreenState
             const CircularProgressIndicator(color: AppDesignTokens.brandGreen),
             const SizedBox(height: 16),
             Text(
-              '正在加载绘本书架…',
+              widget.isMagazineShelf ? '正在加载杂志书架…' : '正在加载绘本书架…',
               style: TextStyle(color: AppDesignTokens.textSecondary),
             ),
           ],
@@ -308,7 +344,9 @@ class _TapPictureBookShelfScreenState
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            '暂无点读绘本。请在本机用 tools/reading/tapbook_* 脚本入库后刷新。',
+            widget.isMagazineShelf
+                ? '暂无杂志。请确认 OSS / API 已入库 National Geographic 等杂志后刷新。'
+                : '暂无点读绘本。请在本机用 tools/reading/tapbook_* 脚本入库后刷新。',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppDesignTokens.textSecondary),
           ),
@@ -919,7 +957,9 @@ class _TapPictureBookShelfScreenState
       return <Widget>[_buildRazLevelFolderGrid(active, tileWidth)];
     }
     return _buildSection(
-      title: showSeriesHeader ? active.label : '全部绘本',
+      title: showSeriesHeader
+          ? active.label
+          : (widget.isMagazineShelf ? '全部杂志' : '全部绘本'),
       books: active.books,
       tileWidth: tileWidth,
     );
@@ -1204,7 +1244,9 @@ class _TapPictureBookShelfScreenState
           ),
           const SizedBox(height: 12),
           Text(
-            '「${active.label}」还没有绘本',
+            widget.isMagazineShelf
+                ? '「${active.label}」还没有杂志'
+                : '「${active.label}」还没有绘本',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: AppDesignTokens.textPrimary,
@@ -1616,11 +1658,17 @@ class _TapPictureBookShelfScreenState
 
   List<_TapSeriesGroup> _catalogGroups() {
     final List<_TapSeriesGroup> actual = _rawGroups();
+    if (widget.isMagazineShelf) {
+      actual.sort(
+        (_TapSeriesGroup a, _TapSeriesGroup b) => b.count.compareTo(a.count),
+      );
+      return actual;
+    }
     final List<_TapSeriesGroup> ordered = <_TapSeriesGroup>[];
     for (final String id in const <String>[
+      _razSeriesId,
       _scienceSeriesId,
       'book-dash',
-      _razSeriesId,
       'oxford',
       'liao',
       'heinemann',
@@ -1740,10 +1788,26 @@ class _TapPictureBookShelfScreenState
   static int _pageCount(Map<String, dynamic> row) =>
       (row['page_count'] as num?)?.toInt() ?? 0;
 
+  static bool _isMagazine(Map<String, dynamic> row) {
+    final String id = _bookId(row);
+    final String category = '${row['category'] ?? ''}'.trim().toLowerCase();
+    if (id.startsWith('mag-')) return true;
+    if (category == 'magazine' ||
+        category.contains('杂志') ||
+        category.contains('magazine')) {
+      return true;
+    }
+    return false;
+  }
+
   static String _seriesIdFor(Map<String, dynamic> row) {
     final String id = _bookId(row);
     final String series = '${row['series'] ?? ''}'.trim();
     final String lower = series.toLowerCase();
+    if (_isMagazine(row)) {
+      if (series.isEmpty) return 'magazine';
+      return 'raw:$series';
+    }
     if (id.startsWith('tap-science-') || series.startsWith('100天科普')) {
       return _scienceSeriesId;
     }
@@ -1788,6 +1852,8 @@ class _TapPictureBookShelfScreenState
         return '廖彩杏书单';
       case 'heinemann':
         return '海尼曼';
+      case 'magazine':
+        return '英文杂志';
       case 'other':
         return '其他绘本';
       case _allSeriesId:
