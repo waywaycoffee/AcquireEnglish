@@ -96,9 +96,18 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _fireClock = 0;
   double _manualCd = 0;
 
-  /// 手动瞄准：按住战场任意位置，子弹朝手指方向打；松手回到自动锁最前面的怪。
+  /// 炮塔持续开火，手指只负责把炮口掰过去：
+  /// 按下并拖动 → 炮口实时跟随手指，满伤害；松手 → 炮口停在那一刻继续打，
+  /// 随后缓慢回正到最近的威胁，伤害也随之衰减回自动档。
   Offset? _aimNorm;
   int? _aimPointer;
+
+  /// 手动瞄准的有效期。松手后仍延续 [_aimGrace] 秒，之后炮口开始回正。
+  double _aimHoldUntil = 0;
+  static const double _aimGrace = 1.5;
+
+  /// 炮口当前绝对角度（屏幕坐标系，朝上为 -pi/2）。
+  double _turretAngle = -pi / 2;
 
   /// 词门事件：跑道中段出现左/右两扇门，门上是两个英文单词，
   /// 顶部给出中文题干，打中正确的那扇才算过关。
@@ -297,13 +306,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           };
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
     final int baseHp =
-        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.10 * (_wave - 1))).round();
+        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.12 * (_wave - 1))).round();
     final int hp = boss
         ? (420 * hpMul * (1 + 0.12 * step)).round()
         : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
     final double speed = boss
         ? 0.030
-        : (0.055 + _wave * 0.004) *
+        : (0.055 + _wave * 0.005) *
               switch (kind) {
                 _MobKind.flyer => 1.28,
                 _MobKind.shield => 0.8,
@@ -434,12 +443,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         }
       }
 
-      // 宠物自动开火：射速受连珠影响。
+      // 炮口转向由手指决定；没有手指时慢慢扫向最近的威胁。
+      _updateTurret(dt);
+      // 手动瞄准过期后清掉准星，方向已经交给自动回正了。
+      if (_aimPointer == null &&
+          _aimNorm != null &&
+          _clock > _aimHoldUntil + 0.2) {
+        _aimNorm = null;
+      }
+
+      // 宠物自动开火：射速受连珠影响；手指掰着炮口时射得更快。
       _fireClock -= dt;
-      // 按住瞄准时射得更快，手上的操作能直接换成火力。
+      final double hold = _aimHold();
       final double interval = _rapidUntil > _clock
-          ? (_aimNorm != null ? 0.15 : 0.22)
-          : (_aimNorm != null ? 0.30 : 0.34);
+          ? (0.23 - 0.07 * hold)
+          : (0.35 - 0.04 * hold);
       if (_fireClock <= 0 && _mobs.isNotEmpty) {
         _fireClock = interval;
         _fire();
@@ -471,7 +489,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           final double ny = (m.progress - b.y) / ry;
           if (nx * nx + ny * ny <= 1) {
             // 手动瞄准的弹多打两成半，让"指过去"这件事有明确回报。
-            _hit(m, b.manual ? (b.power * 1.25).round() : b.power);
+            _hit(m, b.manual ? (b.power * 1.2).round() : b.power);
             if (b.manual) _shake = max(_shake, 0.10);
             _bullets.remove(b);
             break;
@@ -555,15 +573,65 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   /// 宠物固定站位（归一化坐标），子弹从这里射出。
   static const Offset _petAnchor = Offset(0.5, 0.82);
 
+  /// 手动瞄准的强度：按着是 1，松手后按剩余时间线性衰减到 0。
+  double _aimHold() {
+    if (_aimPointer != null) return 1;
+    final double left = _aimHoldUntil - _clock;
+    if (left <= 0) return 0;
+    return (left / _aimGrace).clamp(0.0, 1.0);
+  }
+
+  /// 手动瞄准时手指指向的方向（归一化）。
+  Offset? _fingerDir() {
+    final Offset? aim = _aimNorm;
+    if (aim == null) return null;
+    final Offset v = aim - _petAnchor;
+    if (v.distance < 0.05) return null;
+    return v / v.distance;
+  }
+
+  /// 自动瞄准：最靠近屏障的那只怪。没有怪时朝正前方。
+  Offset? _autoDir() {
+    if (_mobs.isEmpty) return null;
+    _Mob? best;
+    for (final _Mob m in _mobs) {
+      if (m.dead) continue;
+      if (best == null || m.progress > best.progress) best = m;
+    }
+    if (best == null) return null;
+    final Offset v = Offset(best.x, best.progress) - _petAnchor;
+    if (v.distance < 0.02) return null;
+    return v / v.distance;
+  }
+
+  /// 炮口转向：手指拨得很快，自动跟随很慢——这就是「要经常拨」的地方。
+  void _updateTurret(double dt) {
+    final double hold = _aimHold();
+    Offset? target = hold > 0.02 ? _fingerDir() : null;
+    target ??= _autoDir();
+    if (target == null) return;
+    final double want = atan2(target.dy, target.dx);
+    final double rate = hold > 0.02 ? 14.0 : 1.2;
+    double delta = want - _turretAngle;
+    while (delta > pi) {
+      delta -= 2 * pi;
+    }
+    while (delta < -pi) {
+      delta += 2 * pi;
+    }
+    final double step = rate * dt;
+    _turretAngle += delta.clamp(-step, step);
+  }
+
   void _fire() {
-    // 有手指按住时朝手指方向打，否则自动锁最靠屏障的怪。
-    final Offset? dir = _aimDir();
-    if (dir == null) return;
-    final bool manual = _aimNorm != null;
+    if (_mobs.isEmpty) return;
+    final double hold = _aimHold();
+    final Offset dir = Offset(cos(_turretAngle), sin(_turretAngle));
+    // 手掰得越到位，这一发越有分量：60% → 100%。
+    final bool manual = hold > 0.5;
     final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
     final int base = max(4, (_profile.atk * 0.45 * mul).round());
-    // 自动弹只有六成威力，瞄准射出的才是满伤害。
-    final int power = manual ? base : max(3, (base * 0.6).round());
+    final int power = max(3, (base * (0.5 + 0.5 * hold)).round());
     _bullets.add(
       _Bullet(
         x: _petAnchor.dx,
@@ -571,23 +639,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         vx: dir.dx,
         vy: dir.dy,
         power: power,
-        // 手动瞄准的弹速更快，手感更跟手，但不额外加伤害。
-        speed: manual ? 1.95 : 1.35,
+        // 掰着炮口时弹速更快，更跟手。
+        speed: 1.35 + 0.65 * hold,
         manual: manual,
       ),
     );
     _audio.play(WgSfx.shot);
-  }
-
-  Offset? _aimDir() {
-    final Offset? aim = _aimNorm;
-    if (aim != null) {
-      final Offset v = aim - _petAnchor;
-      if (v.distance >= 0.05) return v / v.distance;
-    }
-    // 没有手指时只朝正前方吐弹：侧路的怪必须自己指过去，
-    // 不再替玩家挑"最靠屏障的那只"，否则不操作就是最优解。
-    return _mobs.isEmpty ? null : const Offset(0, -1);
   }
 
   void _updateAim(Offset local, Size size) {
@@ -598,8 +655,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       (local.dx / size.width).clamp(0.0, 1.0),
       (local.dy / size.height).clamp(0.0, 1.0),
     );
-    if (_aimNorm != null && (_aimNorm! - next).distance < 0.003) return;
+    if (_aimNorm != null && (_aimNorm! - next).distance < 0.003) {
+      // 手指只是轻微挪动，也要把瞄准续上。
+      _aimHoldUntil = _clock + _aimGrace;
+      return;
+    }
     _aimNorm = next;
+    _aimHoldUntil = _clock + _aimGrace;
   }
 
   void _onAimDown(PointerDownEvent e, Size size) {
@@ -626,12 +688,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   void _onAimUp(PointerEvent e) {
     if (e.pointer != _aimPointer) return;
     _aimPointer = null;
-    _clearAim();
-  }
-
-  void _clearAim() {
-    if (_aimNorm == null) return;
-    _aimNorm = null;
+    // 松手不清方向：炮口停在这儿继续打，[_aimGrace] 秒后慢慢回正。
+    _aimHoldUntil = _clock + _aimGrace;
   }
 
   void _hit(_Mob m, int damage, {bool ability = false}) {
@@ -1218,7 +1276,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                                   BorderRadius.circular(999),
                                             ),
                                             child: const Text(
-                                              '按住屏幕任意处瞄准，松手自动开火',
+                                              '炮台自己打，拖一下屏幕把炮口掰到该打的方向',
                                               style: TextStyle(
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w700,
@@ -1492,6 +1550,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final double dy = y2 - y1;
     final double len = sqrt(dx * dx + dy * dy);
     final double angle = atan2(dy, dx);
+    // 松手后瞄准在衰减：整组准星跟着变淡，提示该再拨一下了。
+    final double k = 0.3 + 0.7 * _aimHold();
     return Positioned.fill(
       child: IgnorePointer(
         child: Stack(
@@ -1509,8 +1569,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                     borderRadius: BorderRadius.circular(2),
                     gradient: LinearGradient(
                       colors: <Color>[
-                        BrandPalette.gold.withValues(alpha: 0.05),
-                        BrandPalette.gold.withValues(alpha: 0.32),
+                        BrandPalette.gold.withValues(alpha: 0.05 * k),
+                        BrandPalette.gold.withValues(alpha: 0.32 * k),
                       ],
                     ),
                   ),
@@ -1526,7 +1586,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: BrandPalette.gold.withValues(
-                    alpha: 0.05 + 0.05 * (0.5 + 0.5 * sin(_clock * 7)),
+                    alpha: (0.05 + 0.05 * (0.5 + 0.5 * sin(_clock * 7))) * k,
                   ),
                 ),
               ),
@@ -1537,7 +1597,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               child: Container(
                 width: 40,
                 height: 2,
-                color: BrandPalette.gold.withValues(alpha: 0.65),
+                color: BrandPalette.gold.withValues(alpha: 0.65 * k),
               ),
             ),
             Positioned(
@@ -1546,7 +1606,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               child: Container(
                 width: 2,
                 height: 40,
-                color: BrandPalette.gold.withValues(alpha: 0.65),
+                color: BrandPalette.gold.withValues(alpha: 0.65 * k),
               ),
             ),
             Positioned(
@@ -1558,7 +1618,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: BrandPalette.gold.withValues(alpha: 0.85),
+                    color: BrandPalette.gold.withValues(alpha: 0.85 * k),
                     width: 2,
                   ),
                 ),
