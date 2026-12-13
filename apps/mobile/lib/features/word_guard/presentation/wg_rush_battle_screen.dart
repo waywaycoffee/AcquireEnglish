@@ -555,6 +555,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             color: BrandPalette.gold,
             big: true,
           );
+          // 波间强制抽考：技能槽没满就先答一道，答对才有大招可用。
+          // 放在开波前，答完再接下一波，不会打断正在打的仗。
+          if (_skills.length < _skillSlots) {
+            unawaited(_openQuiz(auto: true));
+          }
         }
       }
       if (_barrier <= 0 && !_finishing) {
