@@ -77,3 +77,9 @@
 - 阵容：栗栗鼠（初始，岩 34/125/30）、雪铃猫（50 糖，水 38/105/28）、苔苔蜥（90 糖，草 42/100/26）、焰尾兽（150 糖，火 48/110/32）。黑猫（暗雷）尚未出图，后续可补第五只。
 - 下架：半写实三只 `pet-cat-frost` / `pet-fox-wind` / `pet-frog-candy` 的 12 张三尺寸资产与常量已删除，`enum` 只剩四只；老存档 id 一并回落到栗栗鼠。
 - 动画沿用 `anim-evolve`（仓鼠 / 绿蛙进化）、`anim-pet-enter`（仓鼠登场）、`anim-star-up`、`anim-egg-hatch`。
+
+## 修复：看中文选英文的选项误用中文（2026-12-13）
+
+- 现象：首领考验与「主动抽考」面板标题写「看中文选英文」，但四个选项也是中文释义，等于白送。
+- 原因：`wg_rush_battle_screen.dart` 里两处出题（`_openQuiz`、`_runBossSegment`）把 `_shortGloss(card.gloss)` 同时用作题干与选项。
+- 修复：题干保留中文 `gloss`，选项改为英文 `lemma`（正确项 = 本题 lemma，干扰项从同一套词卡里取其他 lemma 并按 lemma 去重）。

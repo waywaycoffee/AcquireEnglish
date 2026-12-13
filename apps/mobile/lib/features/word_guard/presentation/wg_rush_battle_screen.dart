@@ -688,11 +688,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _quizBusy = true;
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
     _deckIndex++;
-    final String right = _shortGloss(card.gloss);
+    // 看中文选英文：题干给中文释义，选项必须是英文单词本身。
+    final String right = card.lemma;
+    final Set<String> seen = <String>{right};
     final List<String> wrongs = <String>[
       for (final WordGuardCard c in _deck)
-        if (c.lemma != card.lemma && c.gloss.trim().isNotEmpty)
-          _shortGloss(c.gloss),
+        if (c.lemma != card.lemma && c.lemma.trim().isNotEmpty && seen.add(c.lemma))
+          c.lemma,
     ]..shuffle(_rng);
     final BossQuizOutcome outcome = await showBossQuizSegment(
       context,
@@ -799,11 +801,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     for (int i = 0; i < 2; i++) {
       final WordGuardCard card =
           _deck[(_deckIndex + phase * 2 + i) % _deck.length];
-      final String right = _shortGloss(card.gloss);
+      // 同上：中文题干 → 英文选项。
+      final String right = card.lemma;
+      final Set<String> seen = <String>{right};
       final List<String> wrongs = <String>[
         for (final WordGuardCard c in _deck)
-          if (c.lemma != card.lemma && c.gloss.trim().isNotEmpty)
-            _shortGloss(c.gloss),
+          if (c.lemma != card.lemma && c.lemma.trim().isNotEmpty && seen.add(c.lemma))
+            c.lemma,
       ]..shuffle(_rng);
       questions.add(
         BossQuizQuestion(
