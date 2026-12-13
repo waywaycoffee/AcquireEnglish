@@ -33,19 +33,21 @@ class ReadingBookshelfHome extends ConsumerWidget {
       label: '绘本',
       subtitle: '互动点读与跟读',
       route: '/reading/tapbooks',
-      coverHint: '',
+      coverHint:
+          '/media/reading/tapbooks/raz-a-a-fish-sees/v2-06b7a6ba2676/cover.jpg',
     ),
     (
       label: '杂志',
-      subtitle: 'VOA 和分级新闻',
-      route: '/reading/catalog?source=voa',
-      coverHint: '',
+      subtitle: '国家地理等英文杂志',
+      route: '/reading/tapbooks',
+      coverHint:
+          '/media/reading/tapbooks/mag-national-geographic-kids-nationalgeographic-kids-201804/assets/page-001.jpg',
     ),
     (
-      label: '漫画',
-      subtitle: '词汇漫剧',
-      route: '/serial-manga',
-      coverHint: '',
+      label: '课本',
+      subtitle: '人教版等教材',
+      route: '/reading/textbooks',
+      coverHint: '/media/reading/k12/pep-y3-wuxin-g3-a/cover.jpg',
     ),
   ];
 
