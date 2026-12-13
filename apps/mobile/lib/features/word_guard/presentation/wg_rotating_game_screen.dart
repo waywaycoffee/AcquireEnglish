@@ -1,23 +1,35 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../domain/wg_rotating_games.dart';
+import '../domain/word_guard_assets.dart';
+import '../domain/word_guard_collectibles.dart';
 import 'game/wg_skin.dart';
+import 'word_guard_collectibles_provider.dart';
 
 /// Full-screen WebView host for a rotating mini-game (酷跑森林等).
-class WgRotatingGameScreen extends StatefulWidget {
+///
+/// Injects the equipped pet portrait and settles candy (daily cap) on game over.
+class WgRotatingGameScreen extends ConsumerStatefulWidget {
   const WgRotatingGameScreen({required this.game, super.key});
 
   final WgRotatingGame game;
 
   @override
-  State<WgRotatingGameScreen> createState() => _WgRotatingGameScreenState();
+  ConsumerState<WgRotatingGameScreen> createState() =>
+      _WgRotatingGameScreenState();
 }
 
-class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
+class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
   late final WebViewController _controller;
   bool _loading = true;
   String? _error;
+  bool _settling = false;
 
   @override
   void initState() {
@@ -25,6 +37,10 @@ class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(WgPalette.night)
+      ..addJavaScriptChannel(
+        'AcquireKupaoChannel',
+        onMessageReceived: _onKupaoMessage,
+      )
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageFinished: (_) {
@@ -33,6 +49,7 @@ class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
               _loading = false;
               _error = null;
             });
+            unawaited(_injectEquippedPet());
           },
           onWebResourceError: (WebResourceError error) {
             if (!mounted) return;
@@ -45,7 +62,7 @@ class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
           },
         ),
       );
-    _load();
+    unawaited(_load());
   }
 
   Future<void> _load() async {
@@ -55,12 +72,54 @@ class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
     });
     try {
       await _controller.loadFlutterAsset(widget.game.assetHtml);
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _loading = false;
         _error = '无法打开「${widget.game.title}」';
       });
+    }
+  }
+
+  Future<void> _injectEquippedPet() async {
+    try {
+      final WordGuardPetId petId =
+          ref.read(wordGuardCollectiblesProvider).equippedPet;
+      final ByteData data =
+          await rootBundle.load(WordGuardAssets.petFull(petId));
+      final String b64 = base64Encode(data.buffer.asUint8List());
+      await _controller.runJavaScript(
+        "window.AcquireKupao && AcquireKupao.setHeroDataUrl("
+        "'data:image/webp;base64,$b64');",
+      );
+    } catch (_) {
+      // Keep default frog art if inject fails.
+    }
+  }
+
+  void _onKupaoMessage(JavaScriptMessage message) {
+    unawaited(_settleFromMessage(message.message));
+  }
+
+  Future<void> _settleFromMessage(String raw) async {
+    if (_settling || !mounted) return;
+    Map<String, dynamic> json;
+    try {
+      final Object? decoded = jsonDecode(raw);
+      if (decoded is! Map) return;
+      json = Map<String, dynamic>.from(decoded);
+    } catch (_) {
+      return;
+    }
+    if ('${json['type'] ?? ''}' != 'over') return;
+    final int layers = (json['layer'] as num?)?.toInt() ?? 0;
+    _settling = true;
+    try {
+      await ref
+          .read(wordGuardCollectiblesProvider.notifier)
+          .onRotatingGameClear(layers: layers, gameId: widget.game.id);
+    } finally {
+      _settling = false;
     }
   }
 
@@ -94,7 +153,7 @@ class _WgRotatingGameScreenState extends State<WgRotatingGameScreen> {
                       ),
                       const SizedBox(height: 16),
                       FilledButton(
-                        onPressed: _load,
+                        onPressed: () => unawaited(_load()),
                         style: FilledButton.styleFrom(
                           backgroundColor: WgPalette.leaf,
                           foregroundColor: Colors.white,

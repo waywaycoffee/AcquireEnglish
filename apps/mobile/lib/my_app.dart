@@ -31,6 +31,7 @@ import 'features/shared/presentation/app_orientation.dart';
 import 'features/shared/presentation/pad/app_design_tokens.dart';
 import 'features/subtitle_completion/overlay_permission_host.dart';
 import 'features/word_guard/presentation/fx/reward_toast_host.dart';
+import 'features/word_guard/presentation/pet_shell_buddy.dart';
 import 'features/subtitle_completion/shared_bilibili_subtitle_sync.dart';
 import 'features/subtitle_completion/subtitle_completion_runtime.dart';
 import 'features/subtitle_completion/subtitle_completion_scheduler.dart';
@@ -338,6 +339,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                           children: <Widget>[
                             child ?? const SizedBox.shrink(),
                             const RewardToastHost(),
+                            const PetShellBuddy(),
                             const CompanionDigitalHumanBall(
                               surface: CompanionBallSurface.appShell,
                             ),

@@ -194,6 +194,42 @@ class WordGuardCollectiblesNotifier
     );
   }
 
+  /// 今日轮动小游戏（酷跑森林等）结算：过关数换糖，受每日上限约束。
+  Future<WordGuardEarnResult> onRotatingGameClear({
+    required int layers,
+    String gameId = '',
+  }) async {
+    WordGuardCollectiblesState next = _rollDay(state);
+    final int want = (2 + (layers.clamp(0, 40) ~/ 2)).clamp(0, 12);
+    final int room = (WordGuardCollectiblesState.dailyCandyCap -
+            next.candyEarnedToday)
+        .clamp(0, want);
+    final int shards = layers >= 3 ? 1 : 0;
+    if (room <= 0 && shards <= 0) {
+      return const WordGuardEarnResult(message: '今日糖果已达上限');
+    }
+    next = next.copyWith(
+      candy: next.candy + room,
+      shards: next.shards + shards,
+      lifetimeCandy: next.lifetimeCandy + room,
+      lifetimeShards: next.lifetimeShards + shards,
+      candyEarnedToday: next.candyEarnedToday + room,
+    );
+    await _persist(next);
+    final String label = gameId.trim().isEmpty ? '轮动' : gameId;
+    _emitReward(candy: room, shards: shards, source: 'rotating:$label');
+    final StringBuffer msg = StringBuffer('今日轮动');
+    if (layers > 0) msg.write(' · $layers 关');
+    if (room > 0) msg.write(' +$room 糖果');
+    if (shards > 0) msg.write(' +$shards 碎片');
+    if (room <= 0) msg.write(' · 糖果已达今日上限');
+    return WordGuardEarnResult(
+      candyDelta: room,
+      shardDelta: shards,
+      message: msg.toString(),
+    );
+  }
+
   /// 局内战利品落账（击杀累计的糖果 / 碎片），受每日糖果上限约束。
   Future<WordGuardEarnResult> grantBattleLoot({
     int candy = 0,

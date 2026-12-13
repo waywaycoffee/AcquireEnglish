@@ -1227,12 +1227,46 @@ function render(){
 let last = performance.now();
 function loop(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  update(dt); render(); requestAnimationFrame(loop);
+  update(dt); render();
+  if (window.AcquireKupao) window.AcquireKupao.tick();
+  requestAnimationFrame(loop);
 }
 resize(); G = newGame(); requestAnimationFrame(loop);
 Object.defineProperty(window, 'G', { get: () => G });
 window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy: G.candy,
   z0: +G.gates[0].z.toFixed(3), correct: G.gates[0].set.correct, cn: G.gates[0].set.cn, lane: Math.round(G.heroLane) });
+
+/* Flutter 桥：出战宠立绘 + 结算回糖 */
+window.AcquireKupao = {
+  _reported: false,
+  setHeroDataUrl: function (url) {
+    if (!url) return;
+    var im = new Image();
+    im.onload = function () { IMG.frog = im; };
+    im.onerror = function () {};
+    im.src = url;
+  },
+  tick: function () {
+    if (!G) return;
+    if (G.state !== 'over') {
+      this._reported = false;
+      return;
+    }
+    if (this._reported) return;
+    this._reported = true;
+    var payload = JSON.stringify({
+      type: 'over',
+      layer: G.layer | 0,
+      candy: G.candy | 0,
+      score: G.score | 0
+    });
+    try {
+      if (window.AcquireKupaoChannel && AcquireKupaoChannel.postMessage) {
+        AcquireKupaoChannel.postMessage(payload);
+      }
+    } catch (e) {}
+  }
+};
 </script>
 </body>
 </html>

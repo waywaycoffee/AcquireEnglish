@@ -115,19 +115,19 @@ function groundY(z){
 }
 
 /* ============ 状态 ============ */
-const MAX_HEARTS = 3, POOL = 3, GAP = .50, JUDGE_Z = .10;
+const MAX_HEARTS = 3, POOL = 3, GAP = .60, JUDGE_Z = .10;
 
 const DIRS = ['mix', 'cn2en', 'en2cn'];
 let DIR = 'mix';                       // 混合 / 中译英 / 英译中
 
 /* 难度 = 跑酷速度；越快得分越高（倍率同时作用于糖果、金币、分数） */
 const DIFFS = [
-  { k: 'easy', nm: '悠闲', spd: .50, cap: 1.06, mult: 1.0 },
-  { k: 'norm', nm: '标准', spd: .62, cap: 1.40, mult: 1.4 },
-  { k: 'hard', nm: '疾风', spd: .84, cap: 1.92, mult: 1.9 }
+  { k: 'easy', nm: '悠闲', spd: .38, cap: .82, mult: 1.0 },
+  { k: 'norm', nm: '标准', spd: .48, cap: 1.05, mult: 1.4 },
+  { k: 'hard', nm: '疾风', spd: .64, cap: 1.35, mult: 1.9 }
 ];
 const QS_ALL = new URLSearchParams(location.search || '');
-let DIFF = DIFFS.filter(d => d.k === QS_ALL.get('diff'))[0] || DIFFS[1];
+let DIFF = DIFFS.filter(d => d.k === QS_ALL.get('diff'))[0] || DIFFS[0];
 const BEST = {};
 DIFFS.forEach(function(d){ let v = 0; try{ v = +localStorage.getItem('wg_best_' + d.k) || 0; }catch(_){} BEST[d.k] = v; });
 function bestOf(){ return BEST[DIFF.k] || 0; }
@@ -239,7 +239,7 @@ function resolve(idx){
     G.coins += gain;
     G.score += Math.round(100 * mul * DIFF.mult);
     G.layer++;
-    G.speed = Math.min(DIFF.cap, DIFF.spd + G.layer * .028);
+    G.speed = Math.min(DIFF.cap, DIFF.spd + G.layer * .016);
     G.best = Math.max(G.best, G.layer);
     saveBest(G.layer);
     G.flash = .55; G.flashCol = '#9ef2c2';
@@ -273,8 +273,8 @@ function resolve(idx){
 /* ============ 挡道怪 & 追猎 ============ */
 // 挡道：只在第 3 关后出现，占一条绝不是答案的车道（不泄题，只减选项）
 function rollBlock(correctLane){
-  if (G.layer < 3) return null;
-  if (Math.random() > .42) return null;
+  if (G.layer < 5) return null;
+  if (Math.random() > .32) return null;
   const pool = [0, 1, 2, 3].filter(l => l !== correctLane);
   return pool[Math.floor(Math.random() * pool.length)];
 }
@@ -308,7 +308,7 @@ function update(dt){
   G.boost = Math.max(0, G.boost - dt * .42);
   if (G.chase){
     const c = G.chase;
-    let dp = (.055 + .013 * DIFF.mult) * (1 - .55 * G.boost);
+    let dp = (.040 + .010 * DIFF.mult) * (1 - .55 * G.boost);
     if (G.boost > .1) dp -= .080 * G.boost;
     c.p = clamp(c.p + dp * dt, 0, 1.2);
     if (c.p <= 0){
@@ -347,8 +347,8 @@ function update(dt){
   G.pop = G.pop.filter(p => p.t < 1);
 
   // 速度从撞门减速中恢复
-  const target = Math.min(1.42, .60 + G.layer * .025);
-  if (G.speed < target) G.speed = Math.min(target, G.speed + dt * .5);
+  const target = Math.min(DIFF.cap, DIFF.spd + .08 + G.layer * .015);
+  if (G.speed < target) G.speed = Math.min(target, G.speed + dt * .4);
 }
 
 /* ============ 绘制 ============ */
@@ -1227,12 +1227,46 @@ function render(){
 let last = performance.now();
 function loop(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  update(dt); render(); requestAnimationFrame(loop);
+  update(dt); render();
+  if (window.AcquireKupao) window.AcquireKupao.tick();
+  requestAnimationFrame(loop);
 }
 resize(); G = newGame(); requestAnimationFrame(loop);
 Object.defineProperty(window, 'G', { get: () => G });
 window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy: G.candy,
   z0: +G.gates[0].z.toFixed(3), correct: G.gates[0].set.correct, cn: G.gates[0].set.cn, lane: Math.round(G.heroLane) });
+
+/* Flutter 桥：出战宠立绘 + 结算回糖 */
+window.AcquireKupao = {
+  _reported: false,
+  setHeroDataUrl: function (url) {
+    if (!url) return;
+    var im = new Image();
+    im.onload = function () { IMG.frog = im; };
+    im.onerror = function () {};
+    im.src = url;
+  },
+  tick: function () {
+    if (!G) return;
+    if (G.state !== 'over') {
+      this._reported = false;
+      return;
+    }
+    if (this._reported) return;
+    this._reported = true;
+    var payload = JSON.stringify({
+      type: 'over',
+      layer: G.layer | 0,
+      candy: G.candy | 0,
+      score: G.score | 0
+    });
+    try {
+      if (window.AcquireKupaoChannel && AcquireKupaoChannel.postMessage) {
+        AcquireKupaoChannel.postMessage(payload);
+      }
+    } catch (e) {}
+  }
+};
 </script>
 </body>
 </html>

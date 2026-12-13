@@ -18,6 +18,7 @@ import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_cover.dart';
 import '../../words/presentation/word_book_library_theme.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
+import '../../word_guard/presentation/pet_companion.dart';
 import '../data/vocab_goal_store.dart';
 import '../domain/vocab_goal.dart';
 import 'vocab_theme.dart';
@@ -256,7 +257,14 @@ class VocabTodayTab extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
+        PetCompanionHint(
+          mood: pending > 0
+              ? PetCompanionMood.waiting
+              : PetCompanionMood.cheer,
+          word: bookLabel,
+        ),
+        const SizedBox(height: 10),
         const _FlashcardEntryCard(),
         const SizedBox(height: 18),
         Container(
