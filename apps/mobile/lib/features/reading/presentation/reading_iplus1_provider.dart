@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../words/presentation/learned_vocabulary_provider.dart';
@@ -13,6 +15,12 @@ import 'reading_library_provider.dart';
 int readingFreqThresholdFromPrefs() => readingFreqThresholdResolved();
 
 /// Top i+1 matches from the current bookshelf (builtin + user).
+int _matchesRuns = 0;
+Object? _lastLibrary;
+Object? _lastLearned;
+Object? _lastLists;
+int? _lastThreshold;
+
 final FutureProvider<List<ReadingIPlus1Match>> readingIPlus1MatchesProvider =
     FutureProvider<List<ReadingIPlus1Match>>((Ref ref) async {
   final ReadingLibraryState library = ref.watch(readingLibraryProvider);
@@ -25,6 +33,20 @@ final FutureProvider<List<ReadingIPlus1Match>> readingIPlus1MatchesProvider =
     learned: ref.watch(learnedVocabularyProvider),
   );
   final int threshold = ref.watch(adaptiveReadingFreqThresholdProvider);
+  if (FrameJankMeter.enabled) {
+    _matchesRuns += 1;
+    final bool libChanged = !identical(_lastLibrary, library);
+    final bool learnedChanged = !identical(_lastLearned, known);
+    final bool listsChanged = !identical(_lastLists, lists);
+    final bool thrChanged = _lastThreshold != threshold;
+    _lastLibrary = library;
+    _lastLearned = known;
+    _lastLists = lists;
+    _lastThreshold = threshold;
+    debugPrint('[perf] matches.run n=$_matchesRuns lib=$libChanged '
+        'known=$learnedChanged lists=$listsChanged thr=$thrChanged '
+        'docs=${library.all.length} known_n=${known.length}');
+  }
   syncAdaptiveFreqThresholdToPrefs(threshold);
   final Map<String, double> progress = <String, double>{
     for (final String id in library.progress.keys)

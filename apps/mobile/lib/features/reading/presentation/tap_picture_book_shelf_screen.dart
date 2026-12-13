@@ -81,17 +81,29 @@ class _TapPictureBookShelfScreenState
     });
   }
 
+  /// 目录整包约 1MB（1600 本）。缓存还新鲜时不再请求，避免每次进书架都
+  /// 走一遍完整下载 + 解析；超过该窗口、下拉刷新或自动重试仍会拉取。
+  static const Duration _catalogFreshFor = Duration(minutes: 10);
+
   Future<void> _bootstrap() async {
     final List<Object?> warmed = await Future.wait<Object?>(<Future<Object?>>[
       TapbookCatalogCache.read(),
       TapbookProgressStore.read(),
+      TapbookCatalogCache.savedAt(),
     ]);
     if (!mounted) return;
     final List<Map<String, dynamic>> cached =
         warmed[0]! as List<Map<String, dynamic>>;
     final TapbookProgress progress = warmed[1]! as TapbookProgress;
+    final DateTime? savedAt = warmed[2] as DateTime?;
     if (cached.isNotEmpty) {
       _applyBooks(cached, progress: progress, clearError: true);
+      final bool fresh =
+          savedAt != null &&
+          DateTime.now().difference(savedAt) < _catalogFreshFor;
+      if (fresh) {
+        return;
+      }
     } else {
       setState(() {
         _lastBookId = progress.bookId;
@@ -816,6 +828,9 @@ class _TapPictureBookShelfScreenState
                         cover,
                         width: 52,
                         height: 74,
+                        // 缩略图按显示尺寸解码：整页图 ~1111x1717，直接解一张
+                        // 就是 7MB+ 位图，几十张卡片足以把书架拖到卡顿。
+                        cacheWidth: 160,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => _coverFallback(52, 74),
                       )
@@ -1049,6 +1064,7 @@ class _TapPictureBookShelfScreenState
                   if (cover.isNotEmpty)
                     Image.network(
                       cover,
+                      cacheWidth: 480,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => _coverFallback(),
                     )
@@ -1081,6 +1097,7 @@ class _TapPictureBookShelfScreenState
                                   stack[i],
                                   width: 28,
                                   height: 36,
+                                  cacheWidth: 96,
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) =>
                                       const SizedBox.shrink(),
@@ -1565,6 +1582,7 @@ class _TapPictureBookShelfScreenState
                               covers[i],
                               width: 44,
                               height: 56,
+                              cacheWidth: 144,
                               fit: BoxFit.cover,
                               errorBuilder: (_, __, ___) =>
                                   _seriesSpine(series, i),

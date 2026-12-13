@@ -153,3 +153,19 @@ def test_head_oss_metadata_404_when_missing(monkeypatch: pytest.MonkeyPatch) -> 
     with pytest.raises(HTTPException) as exc:
         content_media_router._head_oss_metadata("reading/see_talk/001/video.mp4")
     assert exc.value.status_code == 404
+
+
+def test_oss_account_error_is_503_not_500(monkeypatch: pytest.MonkeyPatch) -> None:
+    """403 UserDisable（账号被临时限制）不能伪装成 500，也不能被缓存成"不存在"。"""
+    rel = "subtitles/bilibili/BV1EX4Y1T7VT/zh.srt"
+    content_media_router._EXISTS_CACHE.clear()
+
+    def _boom(_rel: str) -> bool:
+        raise oss_storage.OssTemporarilyUnavailable("403 UserDisable")
+
+    monkeypatch.setattr(oss_storage, "oss_configured", lambda: True)
+    monkeypatch.setattr(oss_storage, "object_exists", _boom)
+    client = TestClient(app)
+    res = client.get(f"/api/content/media/oss-redirect?rel={rel}", follow_redirects=False)
+    assert res.status_code == 503
+    assert rel not in content_media_router._EXISTS_CACHE

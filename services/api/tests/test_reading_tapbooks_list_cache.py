@@ -6,7 +6,17 @@ import asyncio
 import json
 from pathlib import Path
 
+import gzip
+
+from fastapi import Response
+from starlette.requests import Request
+
 from app.routers import reading_tapbooks as tb
+
+
+def _req(headers: dict[str, str] | None = None) -> Request:
+    raw = [(k.lower().encode(), v.encode()) for k, v in (headers or {}).items()]
+    return Request({"type": "http", "method": "GET", "headers": raw, "path": "/"})
 
 
 def test_scan_skips_known_catalog_ids(tmp_path: Path, monkeypatch):
@@ -70,8 +80,9 @@ def test_list_tapbooks_uses_short_ttl_cache(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(tb, "_tapbooks_root", lambda: root)
     tb._list_cache_at = 0.0
     tb._list_cache_payload = None
+    tb._list_gzip_cache = None
 
-    first = asyncio.run(tb.list_tapbooks())
+    first = asyncio.run(tb.list_tapbooks(_req(), Response()))
     assert first["count"] == 1
     assert first["books"][0]["book_id"] == "alpha"
 
@@ -80,6 +91,40 @@ def test_list_tapbooks_uses_short_ttl_cache(tmp_path: Path, monkeypatch):
         json.dumps({"version": 1, "books": []}),
         encoding="utf-8",
     )
-    second = asyncio.run(tb.list_tapbooks())
+    second = asyncio.run(tb.list_tapbooks(_req(), Response()))
     assert second["count"] == 1
     assert second is first
+
+
+def test_list_tapbooks_gzip_and_etag(tmp_path: Path, monkeypatch):
+    root = tmp_path / "reading" / "tapbooks"
+    root.mkdir(parents=True)
+    (root / "catalog.json").write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "books": [
+                    {"book_id": "alpha", "title": "Alpha", "page_count": 1}
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(tb, "_tapbooks_root", lambda: root)
+    tb._list_cache_at = 0.0
+    tb._list_cache_payload = None
+    tb._list_gzip_cache = None
+
+    gz = asyncio.run(
+        tb.list_tapbooks(_req({"accept-encoding": "gzip"}), Response())
+    )
+    assert isinstance(gz, Response)
+    assert gz.headers["content-encoding"] == "gzip"
+    body = json.loads(gzip.decompress(gz.body))
+    assert body["count"] == 1
+
+    etag = gz.headers["etag"]
+    again = asyncio.run(
+        tb.list_tapbooks(_req({"accept-encoding": "gzip", "if-none-match": etag}), Response())
+    )
+    assert again.status_code == 304

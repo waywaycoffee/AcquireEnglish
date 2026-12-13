@@ -6,12 +6,14 @@ caption highlight. OCR word boxes remain in book.json for optional hotspot mode.
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request, Response
 
 from app.config import settings
 from app.services import content_media as cm
@@ -23,6 +25,8 @@ _ROOT_NAME = "tapbooks"
 _LIST_CACHE_TTL_SEC = 30.0
 _list_cache_at = 0.0
 _list_cache_payload: dict[str, Any] | None = None
+# 整包 ~1MB；移动端每次进书架都要它，按 ETag 缓存一份 gzip 结果，避免每请求重压。
+_list_gzip_cache: tuple[str, bytes] | None = None
 
 
 def _tapbooks_root() -> Path:
@@ -335,56 +339,110 @@ def _cover_relpath_for(book_id: str, preferred: str) -> str:
     return rel
 
 
+def _list_etag(payload: dict[str, Any]) -> str:
+    """Cheap validator: catalog version + count + newest built_at.
+
+    The shelf re-fetches on every open; with an ETag the phone can take a 304
+    and skip ~1MB of JSON while still seeing newly uploaded books.
+    """
+    newest = ""
+    for row in payload.get("books") or []:
+        if not isinstance(row, dict):
+            continue
+        built = str(row.get("built_at") or "")
+        if built > newest:
+            newest = built
+    raw = f"{payload.get('version')}:{payload.get('count')}:{newest}"
+    digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+    return f'"tapbooks-{digest}"'
+
+
+def _gzip_payload(payload: dict[str, Any], etag: str) -> bytes:
+    global _list_gzip_cache
+    hit = _list_gzip_cache
+    if hit is not None and hit[0] == etag:
+        return hit[1]
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode(
+        "utf-8"
+    )
+    body = gzip.compress(raw, compresslevel=5)
+    _list_gzip_cache = (etag, body)
+    return body
+
+
 @router.get("")
-async def list_tapbooks() -> dict[str, Any]:
+async def list_tapbooks(request: Request, response: Response) -> Any:
     global _list_cache_at, _list_cache_payload
     now = time.monotonic()
     if (
         _list_cache_payload is not None
         and (now - _list_cache_at) < _LIST_CACHE_TTL_SEC
     ):
-        return _list_cache_payload
+        payload = _list_cache_payload
+    else:
+        payload = None
 
-    catalog = _load_catalog()
-    by_id: dict[str, dict[str, Any]] = {}
-    for row in catalog.get("books") or []:
-        if not isinstance(row, dict):
-            continue
-        book_id = str(row.get("book_id") or "").strip()
-        if not book_id:
-            continue
-        by_id[book_id] = dict(row)
-    for row in _scan_packaged_books(known_ids=set(by_id.keys())):
-        book_id = str(row.get("book_id") or "").strip()
-        if not book_id:
-            continue
-        # Catalog wins for metadata; scan fills gaps / new uploads.
-        by_id.setdefault(book_id, row)
-    books = []
-    for book_id in sorted(by_id.keys()):
-        item = by_id[book_id]
-        if not str(item.get("raz_level") or "").strip():
-            inferred = _raz_level_from_book_id(book_id)
-            if inferred:
-                item["raz_level"] = inferred
-        if not str(item.get("series") or "").strip() and book_id.lower().startswith(
-            "raz-"
-        ):
-            item["series"] = "RAZ"
-        cover_rel = _cover_relpath_for(
-            book_id,
-            str(item.get("cover_relpath") or item.get("cover") or "cover.jpg"),
+    if payload is None:
+        catalog = _load_catalog()
+        by_id: dict[str, dict[str, Any]] = {}
+        for row in catalog.get("books") or []:
+            if not isinstance(row, dict):
+                continue
+            book_id = str(row.get("book_id") or "").strip()
+            if not book_id:
+                continue
+            by_id[book_id] = dict(row)
+        for row in _scan_packaged_books(known_ids=set(by_id.keys())):
+            book_id = str(row.get("book_id") or "").strip()
+            if not book_id:
+                continue
+            # Catalog wins for metadata; scan fills gaps / new uploads.
+            by_id.setdefault(book_id, row)
+        books = []
+        for book_id in sorted(by_id.keys()):
+            item = by_id[book_id]
+            if not str(item.get("raz_level") or "").strip():
+                inferred = _raz_level_from_book_id(book_id)
+                if inferred:
+                    item["raz_level"] = inferred
+            if not str(item.get("series") or "").strip() and book_id.lower().startswith(
+                "raz-"
+            ):
+                item["series"] = "RAZ"
+            cover_rel = _cover_relpath_for(
+                book_id,
+                str(item.get("cover_relpath") or item.get("cover") or "cover.jpg"),
+            )
+            item["cover_url"] = _public_book_url(book_id, cover_rel)
+            item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
+            books.append(item)
+        payload = {
+            "version": catalog.get("version", 1),
+            "count": len(books),
+            "books": books,
+        }
+        _list_cache_at = now
+        _list_cache_payload = payload
+
+    etag = _list_etag(payload)
+    cache_headers = {"ETag": etag, "Cache-Control": "private, max-age=60"}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=cache_headers)
+    if "gzip" in (request.headers.get("accept-encoding") or "").lower():
+        # 只在这个大包上做压缩：全局 gzip 中间件会把视频流也压掉，
+        # 破坏 Range/Content-Length（已踩过）。
+        body = _gzip_payload(payload, etag)
+        return Response(
+            content=body,
+            media_type="application/json",
+            headers={
+                **cache_headers,
+                "Content-Encoding": "gzip",
+                "Vary": "Accept-Encoding",
+            },
         )
-        item["cover_url"] = _public_book_url(book_id, cover_rel)
-        item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
-        books.append(item)
-    payload = {
-        "version": catalog.get("version", 1),
-        "count": len(books),
-        "books": books,
-    }
-    _list_cache_at = now
-    _list_cache_payload = payload
+    for key, value in cache_headers.items():
+        response.headers[key] = value
     return payload
 
 

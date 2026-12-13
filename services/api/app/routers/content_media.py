@@ -90,7 +90,17 @@ def _cached_exists(rel: str) -> bool:
     hit = _EXISTS_CACHE.get(rel)
     if hit and now - hit[0] < _EXISTS_TTL_SECONDS:
         return hit[1]
-    exists = bool(oss_storage.object_exists(rel))
+    try:
+        exists = bool(oss_storage.object_exists(rel))
+    except oss_storage.OssTemporarilyUnavailable as exc:
+        # Account/credential level failure (e.g. 403 UserDisable): never cache it
+        # as "missing" and never let it surface as 500 — players show a clear
+        # retryable error instead.
+        raise HTTPException(
+            status_code=503,
+            detail="对象存储暂不可用，请稍后重试",
+            headers={"Retry-After": "30"},
+        ) from exc
     _EXISTS_CACHE[rel] = (now, exists)
     if len(_EXISTS_CACHE) > 4096:
         for key in list(_EXISTS_CACHE)[:1024]:

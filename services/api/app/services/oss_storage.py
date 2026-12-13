@@ -286,11 +286,33 @@ def put_file(relative: str, local_path: Path, *, content_type: str | None = None
     return key
 
 
+class OssTemporarilyUnavailable(RuntimeError):
+    """OSS answered with an account/credential error (not a missing object).
+
+    Seen in production: ``403 UserDisable`` while the Aliyun account was briefly
+    restricted. Treating that as "object absent" poisoned the existence cache and
+    turned every play request into a 500, so callers get a distinct signal.
+    """
+
+
 def object_exists(relative: str) -> bool:
+    """True/False, or raise [OssTemporarilyUnavailable] on OSS-side errors."""
     if not oss_configured():
         return False
     key = object_key_for_relative(relative)
-    return bool(_bucket().object_exists(key))
+    try:
+        return bool(_bucket().object_exists(key))
+    except Exception as exc:  # noqa: BLE001
+        status = getattr(exc, "status", None)
+        if status == 404:
+            return False
+        code = ""
+        try:
+            code = str((getattr(exc, "details", None) or {}).get("Code") or "")
+        except Exception:  # noqa: BLE001
+            code = ""
+        logger.warning("OSS exists() failed for %s: %s %s", key, status, code)
+        raise OssTemporarilyUnavailable(f"{status} {code}".strip()) from exc
 
 
 def object_content_length(relative: str) -> int | None:
@@ -359,13 +381,28 @@ def persist_bytes(
 
     oss_key = ""
     if oss_configured():
-        oss_key = put_bytes(relative, data, content_type=content_type)
+        try:
+            oss_key = put_bytes(relative, data, content_type=content_type)
+        except Exception as exc:  # noqa: BLE001
+            # Account/key outages (e.g. Aliyun UserDisable) must not discard
+            # already-synthesized audio when a local cache path is available.
+            logger.warning("OSS put failed for %s (%s); keeping local only", relative, exc)
+            if local_path is not None and not wrote_local:
+                local_path.parent.mkdir(parents=True, exist_ok=True)
+                local_path.write_bytes(data)
+                wrote_local = True
+            if not wrote_local:
+                raise
     elif local_path is not None and not wrote_local:
         local_path.parent.mkdir(parents=True, exist_ok=True)
         local_path.write_bytes(data)
         wrote_local = True
 
-    url = public_url_for_relative(relative) or ""
+    url = ""
+    try:
+        url = public_url_for_relative(relative) or ""
+    except Exception:  # noqa: BLE001
+        logger.exception("OSS public URL failed for %s", relative)
     return {
         "relative": relative.replace("\\", "/"),
         "oss_key": oss_key,

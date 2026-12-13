@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../data/tap_page_image_cache.dart';
+import 'widgets/tap_page_image.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
@@ -270,10 +272,14 @@ class _TapPictureBookReaderScreenState
     if (book.pages.isEmpty) return;
     final TapPicturePage first = book.pages.first;
     if (first.imageUrl.isNotEmpty) {
-      unawaited(precacheImage(NetworkImage(first.imageUrl), context));
+      // 落盘而不是只进内存缓存：同一本书再打开时首屏直接读盘。
+      TapPageImageCache.warm(first.imageUrl);
     }
     if (book.pages.length > 1 && book.pages[1].imageUrl.isNotEmpty) {
-      unawaited(precacheImage(NetworkImage(book.pages[1].imageUrl), context));
+      TapPageImageCache.warm(book.pages[1].imageUrl);
+    }
+    if (book.pages.length > 2 && book.pages[2].imageUrl.isNotEmpty) {
+      TapPageImageCache.warm(book.pages[2].imageUrl);
     }
     final String en = first.englishAudioUrl.trim();
     if (en.isNotEmpty) {
@@ -288,8 +294,8 @@ class _TapPictureBookReaderScreenState
   }
 
   void _prefetchPage(TapPicturePage page) {
-    if (page.imageUrl.isNotEmpty && mounted) {
-      unawaited(precacheImage(NetworkImage(page.imageUrl), context));
+    if (page.imageUrl.isNotEmpty) {
+      TapPageImageCache.warm(page.imageUrl);
     }
   }
 
@@ -1657,11 +1663,10 @@ class _PageCanvasState extends State<_PageCanvas> {
                             ),
                           ),
                           child: widget.page.imageUrl.isNotEmpty
-                              ? Image.network(
-                                  widget.page.imageUrl,
+                              ? TapPageImage(
+                                  url: widget.page.imageUrl,
                                   // Canvas matches image aspect → fill maps OCR 1:1.
                                   fit: BoxFit.fill,
-                                  gaplessPlayback: true,
                                 )
                               : Center(
                                   child: Text(
