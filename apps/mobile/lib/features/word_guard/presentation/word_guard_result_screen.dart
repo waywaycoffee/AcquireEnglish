@@ -48,9 +48,9 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
   bool _tutorQuizBusy = false;
 
   LearnLoopClient _loop() => LearnLoopClient(
-        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
+    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+    authToken: ref.read(authSessionProvider).accessToken,
+  );
 
   Future<void> _tutorReviewQuiz() async {
     final List<String> words = widget.result.wrongWords
@@ -67,15 +67,16 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
         count: 3,
       );
       if (!mounted) return;
-      final List<Map<String, dynamic>> items = (res['items'] as List<dynamic>?)
+      final List<Map<String, dynamic>> items =
+          (res['items'] as List<dynamic>?)
               ?.whereType<Map<dynamic, dynamic>>()
               .map((Map<dynamic, dynamic> m) => Map<String, dynamic>.from(m))
               .toList(growable: false) ??
           const <Map<String, dynamic>>[];
       if (items.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('伴学出题暂不可用')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('伴学出题暂不可用')));
         return;
       }
       await showTutorQuizSheet(
@@ -86,9 +87,9 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要登录并连接伴学服务才能出题')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('需要登录并连接伴学服务才能出题')));
     } finally {
       if (mounted) setState(() => _tutorQuizBusy = false);
     }
@@ -105,12 +106,12 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
     _granted = true;
     final WordGuardResult result = widget.result;
     final String stageId =
+        widget.stage?.key ??
         'td:${result.bookTitle.trim().isEmpty ? 'today' : result.bookTitle.trim()}';
     unawaited(
-      ref.read(seasonReporterProvider).towerDefenseFirstClear(
-            stageId,
-            threeStars: result.wrongWords.isEmpty && result.cleared,
-          ),
+      ref
+          .read(seasonReporterProvider)
+          .towerDefenseFirstClear(stageId, threeStars: result.stars == 3),
     );
     if (!mounted) return;
     // 糖果 / 碎片已在战斗页按击杀与首通结算，这里只做展示，避免重复发奖。
@@ -123,20 +124,24 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
   Widget build(BuildContext context) {
     final WordGuardResult result = widget.result;
     final bool cleared = result.cleared;
-    final WordGuardCollectiblesState bag =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState bag = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
+          child: ListView(
             children: <Widget>[
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Icon(Icons.park_rounded,
-                      color: AppDesignTokens.brandGreen, size: 22),
+                  Icon(
+                    Icons.park_rounded,
+                    color: AppDesignTokens.brandGreen,
+                    size: 22,
+                  ),
                   const SizedBox(width: 8),
                   Text(
                     '单词守卫森林',
@@ -160,7 +165,9 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                           WgPetActor(
                             petId: ally.id,
                             size: 72,
-                            action: cleared ? WgPetAction.win : WgPetAction.idle,
+                            action: cleared
+                                ? WgPetAction.win
+                                : WgPetAction.idle,
                             actionSeq: 1,
                           ),
                           const SizedBox(width: 12),
@@ -210,22 +217,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      SettlementStars(
-                        stars: widget.result.cleared
-                            ? (widget.result.total == 0
-                                ? 1
-                                : (widget.result.correctCount /
-                                            widget.result.total >=
-                                        0.9
-                                    ? 3
-                                    : widget.result.correctCount /
-                                                widget.result.total >=
-                                            0.7
-                                        ? 2
-                                        : 1))
-                            : 0,
-                        size: 30,
-                      ),
+                      SettlementStars(stars: result.stars, size: 30),
                       const SizedBox(height: 6),
                       Text(
                         ally.name,
@@ -280,22 +272,24 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       icon: Icons.check_circle_outline,
                       iconColor: AppDesignTokens.brandGreen,
                       label: '答对',
-                      value: '${result.correctCount}/${result.total}',
+                      value: result.total == 0
+                          ? '暂无作答'
+                          : '${result.correctCount}/${result.total}',
                     ),
                     const SizedBox(height: 12),
                     _StatRow(
                       icon: Icons.menu_book_outlined,
                       iconColor: AppDesignTokens.primaryBlue,
-                      label: '新掌握',
-                      value: '${result.newlyMastered} 词',
+                      label: '未作答或未评分',
+                      value: '${result.skipped} 题',
                     ),
                     const SizedBox(height: 12),
                     _StatRow(
                       icon: Icons.refresh_rounded,
                       iconColor: AppDesignTokens.orange,
-                      label: '错题进复习',
-                      value: '${result.wrongWords.length} 词',
-                      showChevron: result.wrongWords.isNotEmpty,
+                      label: '已加入复习',
+                      value: '${result.queued}/${result.wrongWords.length} 词',
+                      showChevron: false,
                     ),
                     const SizedBox(height: 8),
                     _StatRow(
@@ -307,7 +301,33 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                   ],
                 ),
               ),
-              const Spacer(),
+              if (result.wrongWords.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Card(
+                  child: ExpansionTile(
+                    leading: const Icon(Icons.auto_stories_outlined),
+                    title: const Text('和宠物再练一遍'),
+                    subtitle: Text(
+                      result.queued == result.wrongWords.length
+                          ? '点开回看原句和释义'
+                          : '部分词未加入，请在这里回顾',
+                    ),
+                    children: [
+                      for (final c in result.wrongWords)
+                        ListTile(
+                          title: Text('${c.lemma} · ${c.gloss}'),
+                          subtitle: Text(
+                            [
+                              c.source,
+                              c.example,
+                            ].where((e) => e.isNotEmpty).join('\n'),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
               _ActionButton(
                 label: '森林背包',
                 icon: Icons.inventory_2_outlined,
@@ -404,8 +424,11 @@ class _StatRow extends StatelessWidget {
         ),
         if (showChevron) ...<Widget>[
           const SizedBox(width: 4),
-          Icon(Icons.chevron_right,
-              size: 18, color: AppDesignTokens.textSecondary),
+          Icon(
+            Icons.chevron_right,
+            size: 18,
+            color: AppDesignTokens.textSecondary,
+          ),
         ],
       ],
     );
@@ -427,10 +450,12 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color bg =
-        primary ? AppDesignTokens.brandGreen : AppDesignTokens.appWhite;
-    final Color fg =
-        primary ? AppDesignTokens.onAccent : AppDesignTokens.textPrimary;
+    final Color bg = primary
+        ? AppDesignTokens.brandGreen
+        : AppDesignTokens.appWhite;
+    final Color fg = primary
+        ? AppDesignTokens.onAccent
+        : AppDesignTokens.textPrimary;
     return Material(
       color: bg,
       borderRadius: BorderRadius.circular(16),

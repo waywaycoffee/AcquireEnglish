@@ -1,16 +1,8 @@
 /// Catalog + inventory for Word Guard Forest (local, no third-party IP).
 /// 宠物阵容只保留魔触已成套产出的三只（立绘 + 进化 / 登场 / 升级动画）。
-enum WordGuardPetId {
-  hamster,
-  catSnow,
-  gecko,
-  ember,
-  catNight,
-}
+enum WordGuardPetId { hamster, catSnow, gecko, ember, catNight }
 
-enum WordGuardItemId {
-  shieldCharm,
-}
+enum WordGuardItemId { shieldCharm }
 
 class WordGuardPetDef {
   const WordGuardPetDef({
@@ -61,16 +53,16 @@ class WordGuardCombatProfile {
   final List<WordGuardPetDef> supportPets;
 
   String get stageLabel => switch (stage) {
-        WordGuardPetStage.hatchling => '幼年',
-        WordGuardPetStage.evolved => '进化',
-        WordGuardPetStage.ultimate => '终极',
-      };
+    WordGuardPetStage.hatchling => '幼年',
+    WordGuardPetStage.evolved => '进化',
+    WordGuardPetStage.ultimate => '终极',
+  };
 
   double get scale => switch (stage) {
-        WordGuardPetStage.hatchling => 1.0,
-        WordGuardPetStage.evolved => 1.15,
-        WordGuardPetStage.ultimate => 1.3,
-      };
+    WordGuardPetStage.hatchling => 1.0,
+    WordGuardPetStage.evolved => 1.15,
+    WordGuardPetStage.ultimate => 1.3,
+  };
 
   /// Breach damage after armor (game-first: strong pets shrug chip damage).
   int absorbBreach(int raw) {
@@ -193,6 +185,8 @@ class WordGuardCollectiblesState {
     this.unlockedPets = const <String>{'hamster'},
     this.equippedPetId = 'hamster',
     this.items = const <String, int>{},
+    this.journalDay = '',
+    this.friendship = const <String, int>{},
     this.candyEarnedToday = 0,
     this.earnDayKey = '',
     this.reviewGoodStreak = 0,
@@ -241,6 +235,11 @@ class WordGuardCollectiblesState {
         raw: '${json['equippedPetId'] ?? 'hamster'}',
       ),
       items: readIntMap(json['items']),
+      journalDay: json['journalDay'] as String? ?? '',
+      friendship: {
+        for (final e in (json['friendship'] as Map? ?? {}).entries)
+          if (e.value is num) e.key.toString(): (e.value as num).toInt(),
+      },
       candyEarnedToday: (json['candyEarnedToday'] as num?)?.toInt() ?? 0,
       earnDayKey: '${json['earnDayKey'] ?? ''}',
       reviewGoodStreak: (json['reviewGoodStreak'] as num?)?.toInt() ?? 0,
@@ -278,13 +277,17 @@ class WordGuardCollectiblesState {
 
   final int candy;
   final int shards;
+
   /// Cumulative candy from daily learning (never decreases on spend).
   final int lifetimeCandy;
+
   /// Cumulative shards from daily learning (never decreases on spend).
   final int lifetimeShards;
   final Set<String> unlockedPets;
   final String equippedPetId;
   final Map<String, int> items;
+  final String journalDay;
+  final Map<String, int> friendship;
   final int candyEarnedToday;
   final String earnDayKey;
   final int reviewGoodStreak;
@@ -310,16 +313,6 @@ class WordGuardCollectiblesState {
 
   /// 词卡袋：在关卡里击杀标记怪收进来的单词卡。
   final List<WgWordCard> wordCards;
-
-
-
-
-
-
-
-
-
-
 
   WordGuardPetId get equippedPet {
     for (final WordGuardPetId id in WordGuardPetId.values) {
@@ -366,14 +359,18 @@ class WordGuardCollectiblesState {
     final int growth =
         (lifetimeCandy ~/ 8) + (lifetimeShards * 3) + (rosterSize * 10);
     final int star = starOfPet(lead.id);
-    final int atkRaw = lead.baseAtk + growth + switch (stage) {
+    final int atkRaw =
+        lead.baseAtk +
+        growth +
+        switch (stage) {
           WordGuardPetStage.hatchling => 0,
           WordGuardPetStage.evolved => 12,
           WordGuardPetStage.ultimate => 28,
         };
     final int atk = (atkRaw * (1 + 0.12 * star)).round();
     final int hp = lead.baseHp + (lifetimeCandy ~/ 4) + rosterSize * 18;
-    final int armor = lead.baseArmor +
+    final int armor =
+        lead.baseArmor +
         (lifetimeShards * 2) +
         itemCount(WordGuardItemId.shieldCharm) * 4;
     final int barrierMax = (80 + hp ~/ 2 + armor).clamp(80, 220);
@@ -392,7 +389,6 @@ class WordGuardCollectiblesState {
     );
   }
 
-
   WordGuardCollectiblesState copyWith({
     int? candy,
     int? shards,
@@ -401,6 +397,8 @@ class WordGuardCollectiblesState {
     Set<String>? unlockedPets,
     String? equippedPetId,
     Map<String, int>? items,
+    String? journalDay,
+    Map<String, int>? friendship,
     int? candyEarnedToday,
     String? earnDayKey,
     int? reviewGoodStreak,
@@ -421,6 +419,8 @@ class WordGuardCollectiblesState {
       unlockedPets: unlockedPets ?? this.unlockedPets,
       equippedPetId: equippedPetId ?? this.equippedPetId,
       items: items ?? this.items,
+      journalDay: journalDay ?? this.journalDay,
+      friendship: friendship ?? this.friendship,
       candyEarnedToday: candyEarnedToday ?? this.candyEarnedToday,
       earnDayKey: earnDayKey ?? this.earnDayKey,
       reviewGoodStreak: reviewGoodStreak ?? this.reviewGoodStreak,
@@ -435,39 +435,37 @@ class WordGuardCollectiblesState {
     );
   }
 
-
   Map<String, Object?> toJson() => <String, Object?>{
-        'candy': candy,
-        'shards': shards,
-        'lifetimeCandy': lifetimeCandy,
-        'lifetimeShards': lifetimeShards,
-        'unlockedPets': unlockedPets.toList(growable: false),
-        'equippedPetId': equippedPetId,
-        'petMigratedMush': true,
-        'items': items,
-        'candyEarnedToday': candyEarnedToday,
-        'earnDayKey': earnDayKey,
-        'reviewGoodStreak': reviewGoodStreak,
-        'petTiers': petTiers,
-        'clearedStageIds': clearedStageIds.toList(growable: false),
-        'marbles': marbles,
-        'boxes': boxes,
-        'marblesBoughtToday': marblesBoughtToday,
-        'stageStars': stageStars,
-        'petStars': petStars,
+    'candy': candy,
+    'shards': shards,
+    'lifetimeCandy': lifetimeCandy,
+    'lifetimeShards': lifetimeShards,
+    'unlockedPets': unlockedPets.toList(growable: false),
+    'equippedPetId': equippedPetId,
+    'petMigratedMush': true,
+    'items': items,
+    'journalDay': journalDay,
+    'friendship': friendship,
+    'candyEarnedToday': candyEarnedToday,
+    'earnDayKey': earnDayKey,
+    'reviewGoodStreak': reviewGoodStreak,
+    'petTiers': petTiers,
+    'clearedStageIds': clearedStageIds.toList(growable: false),
+    'marbles': marbles,
+    'boxes': boxes,
+    'marblesBoughtToday': marblesBoughtToday,
+    'stageStars': stageStars,
+    'petStars': petStars,
     'wordCards': <Map<String, Object?>>[
       for (final WgWordCard c in wordCards)
         <String, Object?>{'lemma': c.lemma, 'gloss': c.gloss, 'count': c.count},
     ],
-      };
-
-
+  };
 
   static const int dailyCandyCap = 40;
 
   /// 弹珠单价（糖果）。
   static const int marblePrice = 20;
-
 }
 
 /// Result of an earn/spend for UI snackbars.
@@ -487,13 +485,17 @@ class WordGuardEarnResult {
 
 /// 词卡袋里的一张词卡：击杀标记怪时收进来，同一词只记一次、可累积次数。
 class WgWordCard {
-  const WgWordCard({
-    required this.lemma,
-    required this.gloss,
-    this.count = 1,
-  });
+  const WgWordCard({required this.lemma, required this.gloss, this.count = 1});
 
   final String lemma;
   final String gloss;
   final int count;
 }
+
+String petTalent(WordGuardPetId id) => switch (id) {
+  WordGuardPetId.hamster => '栗栗鼠 · 每局首次选错免扣屏障',
+  WordGuardPetId.catSnow => '雪铃猫 · 每波开场减速 3 秒',
+  WordGuardPetId.gecko => '苔苔蜥 · 每次换波恢复 6 点屏障',
+  WordGuardPetId.ember => '焰尾兽 · 每次答对触发额外冲击',
+  WordGuardPetId.catNight => '夜铃猫 · 选对词门获得 4 秒连珠',
+};

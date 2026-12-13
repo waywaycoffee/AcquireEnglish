@@ -40,6 +40,15 @@ const List<_SlotDef> _kSlots = <_SlotDef>[
   _SlotDef(_Slot.jackpot, 2, '大奖'),
 ];
 
+int marbleSlotFor(int roll) {
+  if (roll < 0 || roll >= 100) throw RangeError.range(roll, 0, 99);
+  for (int i = 0; i < _kSlots.length; i++) {
+    roll -= _kSlots[i].weight;
+    if (roll < 0) return i;
+  }
+  throw StateError('弹珠奖槽权重之和应为 100');
+}
+
 class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     with SingleTickerProviderStateMixin {
   final Random _rng = Random();
@@ -50,6 +59,8 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
   Offset _vel = Offset.zero;
   int _targetSlot = 0;
   bool _dropping = false;
+  bool _booking = false;
+  String _pendingText = '';
   bool _settling = false;
   WordGuardFxAtlas? _atlas;
   String _fxName = '';
@@ -85,7 +96,8 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     for (int row = 0; row < 6; row++) {
       final int count = row.isEven ? 5 : 4;
       for (int i = 0; i < count; i++) {
-        final double x = size.width * (0.14 + i * (0.72 / (count - 1 == 0 ? 1 : count - 1)));
+        final double x =
+            size.width * (0.14 + i * (0.72 / (count - 1 == 0 ? 1 : count - 1)));
         final double y = size.height * (0.22 + row * 0.10);
         _pegs.add(Offset(x, y));
       }
@@ -93,8 +105,10 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
   }
 
   void _tick(Duration elapsed) {
-    final double dt =
-        ((elapsed - _last).inMicroseconds / 1000000).clamp(0.0, 0.04);
+    final double dt = ((elapsed - _last).inMicroseconds / 1000000).clamp(
+      0.0,
+      0.04,
+    );
     _last = elapsed;
     if (!_dropping || _ball == null || _settling) return;
     final Offset? ball = _ball;
@@ -107,7 +121,10 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     setState(() {
       final double targetX = area.width * (0.09 + _targetSlot * 0.164);
       final double pull = ((targetX - ball.dx) * 5.0).clamp(-320.0, 320.0);
-      _vel = Offset(_vel.dx * 0.985 + pull * dt, (_vel.dy + 900 * dt).clamp(0.0, 1400.0));
+      _vel = Offset(
+        _vel.dx * 0.985 + pull * dt,
+        (_vel.dy + 900 * dt).clamp(0.0, 1400.0),
+      );
       Offset next = ball + _vel * dt;
 
       for (final Offset peg in _pegs) {
@@ -132,34 +149,68 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
       _ball = next;
       if (next.dy >= area.height - 10) {
         _settling = true;
-        _ball = Offset(area.width * (0.09 + _targetSlot * 0.164), area.height - 10);
+        _ball = Offset(
+          area.width * (0.09 + _targetSlot * 0.164),
+          area.height - 10,
+        );
         unawaited(_resolve());
       }
     });
   }
 
   Future<void> _drop() async {
-    if (_dropping) return;
-    final WordGuardCollectiblesNotifier notifier =
-        ref.read(wordGuardCollectiblesProvider.notifier);
-    final bool ok = await notifier.spendMarble();
-    if (!mounted) return;
-    if (!ok) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('没有弹珠了，先去换一颗（20 糖 / 颗）')),
-      );
+    if (_dropping || _booking) return;
+    if (ref.read(wordGuardCollectiblesProvider).marbles <= 0) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('先兑换一颗弹珠（20 糖 / 颗）')));
       return;
     }
-    final int total = _kSlots.fold(0, (int s, _SlotDef d) => s + d.weight);
-    int roll = _rng.nextInt(total);
-    int index = 0;
-    for (int i = 0; i < _kSlots.length; i++) {
-      roll -= _kSlots[i].weight;
-      if (roll < 0) {
-        index = i;
-      }
+    final index = marbleSlotFor(_rng.nextInt(100));
+    final slot = _kSlots[index].slot;
+    _booking = true;
+    try {
+      final reward = await ref
+          .read(wordGuardCollectiblesProvider.notifier)
+          .grantRewards(
+            useMarble: true,
+            candy: switch (slot) {
+              _Slot.candy => 8 + _rng.nextInt(8),
+              _Slot.shield => 4,
+              _Slot.jackpot => 40,
+              _ => 0,
+            },
+            shards: switch (slot) {
+              _Slot.shards => 4 + _rng.nextInt(6),
+              _Slot.shield => 3,
+              _Slot.jackpot => 12,
+              _ => 0,
+            },
+            boxes: slot == _Slot.box
+                ? 1
+                : slot == _Slot.jackpot
+                ? 3
+                : 0,
+            marbles: slot == _Slot.refund ? 1 : 0,
+          );
+      _pendingText = [
+        if (slot == _Slot.jackpot) '大奖！',
+        if (reward.candyDelta > 0) '糖果 +${reward.candyDelta}',
+        if (reward.shardDelta > 0) '碎片 +${reward.shardDelta}',
+        if (slot == _Slot.box || slot == _Slot.jackpot)
+          '进化盒 +${slot == _Slot.box ? 1 : 3}',
+        if (slot == _Slot.refund) '弹珠返还 +1',
+      ].join(' · ');
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('结算异常，请检查背包')));
+      return;
+    } finally {
+      _booking = false;
     }
+    if (!mounted) return;
     final Size size = _arenaSize == Size.zero
         ? const Size(360, 640)
         : _arenaSize;
@@ -178,37 +229,15 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
 
   Future<void> _resolve() async {
     final _SlotDef def = _kSlots[_targetSlot];
-    final WordGuardCollectiblesNotifier notifier =
-        ref.read(wordGuardCollectiblesProvider.notifier);
-    String text = '';
-    switch (def.slot) {
-      case _Slot.candy:
-        final int amount = 8 + _rng.nextInt(8);
-        await notifier.grantRewards(candy: amount);
-        text = '糖果 +$amount';
-        _fxName = 'candy-fly';
-      case _Slot.shards:
-        final int amount = 4 + _rng.nextInt(6);
-        await notifier.grantRewards(shards: amount);
-        text = '形态碎片 +$amount';
-        _fxName = 'egg-hatch';
-      case _Slot.box:
-        await notifier.grantRewards(boxes: 1);
-        text = '进化道具 +1';
-        _fxName = 'egg-appear';
-      case _Slot.shield:
-        await notifier.grantRewards(shards: 3, candy: 4);
-        text = '护盾材料 · 碎片 +3 · 糖 +4';
-        _fxName = 'shield-on';
-      case _Slot.refund:
-        await notifier.grantRewards(marbles: 1);
-        text = '弹珠返还 +1';
-        _fxName = 'marble-hit';
-      case _Slot.jackpot:
-        await notifier.grantRewards(candy: 40, boxes: 3, shards: 12);
-        text = '大奖！糖果 +40 · 进化道具 +3 · 形态碎片 +12';
-        _fxName = 'result-stars';
-    }
+    final String text = _pendingText;
+    _fxName = switch (def.slot) {
+      _Slot.candy => 'candy-fly',
+      _Slot.shards => 'egg-hatch',
+      _Slot.box => 'egg-appear',
+      _Slot.shield => 'shield-on',
+      _Slot.refund => 'marble-hit',
+      _Slot.jackpot => 'result-stars',
+    };
     if (!mounted) return;
     setState(() {
       _dropping = false;
@@ -220,8 +249,9 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
 
   @override
   Widget build(BuildContext context) {
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: WgBackdrop(
@@ -238,21 +268,52 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                       shape: const CircleBorder(),
                       child: IconButton(
                         onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        icon: const Icon(
+                          Icons.arrow_back_rounded,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
-                      '糖果弹珠台',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w900,
-                        shadows: <Shadow>[Shadow(color: Colors.black54, blurRadius: 3)],
+                    Flexible(
+                      child: TextButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('每颗弹珠的奖励概率'),
+                            content: Text(
+                              [
+                                for (final slot in _kSlots)
+                                  '${slot.label}   ${slot.weight}%',
+                                '糖果按当日余额发放。糖果已满时，纯糖果奖励改为 1 碎片。投放时结算，动画只作展示。',
+                              ].join('\n'),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('知道了'),
+                              ),
+                            ],
+                          ),
+                        ),
+                        child: const Text(
+                          '奖励概率 ⓘ',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w900,
+                            shadows: <Shadow>[
+                              Shadow(color: Colors.black54, blurRadius: 3),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                     const Spacer(),
-                    WgCurrencyChip(kind: WgCurrency.marble, value: state.marbles),
+                    WgCurrencyChip(
+                      kind: WgCurrency.marble,
+                      value: state.marbles,
+                    ),
                     const SizedBox(width: 6),
                     WgCurrencyChip(kind: WgCurrency.candy, value: state.candy),
                   ],
@@ -305,13 +366,19 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                               for (final _SlotDef d in _kSlots)
                                 Expanded(
                                   child: Container(
-                                    margin: const EdgeInsets.symmetric(horizontal: 2),
-                                    padding: const EdgeInsets.symmetric(vertical: 6),
+                                    margin: const EdgeInsets.symmetric(
+                                      horizontal: 2,
+                                    ),
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xE6FFF8E7),
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
-                                        color: _targetSlot == _kSlots.indexOf(d) && _resultText.isNotEmpty
+                                        color:
+                                            _targetSlot == _kSlots.indexOf(d) &&
+                                                _resultText.isNotEmpty
                                             ? WgPalette.leaf
                                             : const Color(0x33A98C5A),
                                         width: 2,
@@ -344,9 +411,7 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                         if (_atlas != null && _fxName.isNotEmpty)
                           Positioned.fill(
                             child: IgnorePointer(
-                              child: Center(
-                                child: _fx(_atlas!),
-                              ),
+                              child: Center(child: _fx(_atlas!)),
                             ),
                           ),
                         Positioned(
@@ -366,7 +431,12 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                                       color: Colors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w900,
-                                      shadows: <Shadow>[Shadow(color: Colors.black87, blurRadius: 4)],
+                                      shadows: <Shadow>[
+                                        Shadow(
+                                          color: Colors.black87,
+                                          blurRadius: 4,
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ),
@@ -374,16 +444,22 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                                 children: <Widget>[
                                   Expanded(
                                     child: WgButton(
-                                      label: '买弹珠 20糖（${3 - state.marblesBoughtToday}/3）',
+                                      label:
+                                          '买弹珠 20糖（${3 - state.marblesBoughtToday}/3）',
                                       primary: false,
                                       height: 44,
                                       enabled: state.canBuyMarbleNow,
                                       onPressed: () async {
                                         final WordGuardEarnResult r = await ref
-                                            .read(wordGuardCollectiblesProvider.notifier)
+                                            .read(
+                                              wordGuardCollectiblesProvider
+                                                  .notifier,
+                                            )
                                             .buyMarble();
                                         if (!context.mounted) return;
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           SnackBar(content: Text(r.message)),
                                         );
                                       },

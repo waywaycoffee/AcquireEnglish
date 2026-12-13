@@ -15,8 +15,14 @@ import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/forest_learning.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/domain/memory_item.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
+import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
@@ -37,12 +43,14 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
   const WgRushBattleScreen({
     required this.stage,
     this.forcedDeck,
+    this.support,
     this.bookTitle = '',
     super.key,
   });
 
   final WordGuardStage stage;
   final List<WordGuardCard>? forcedDeck;
+  final WordGuardPetId? support;
   final String bookTitle;
 
   @override
@@ -73,6 +81,61 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _deckIndex = 0;
   int _correct = 0;
   int _asked = 0;
+  int _skipped = 0;
+  bool _secondChance = true;
+  double _chillUntil = 0;
+  int _assistSeq = 0;
+  late final String _account;
+  bool _hasPet(WordGuardPetId id) =>
+      _profile.pet.id == id ||
+      (widget.support == id && _profile.supportPets.any((p) => p.id == id));
+  bool _paired(ForestCombo c) => c.paired(_skills.map((s) => s.id));
+  bool _spare() {
+    if (!_secondChance || !_hasPet(WordGuardPetId.hamster)) return false;
+    _secondChance = false;
+    _assistSeq++;
+    _bannerSeq++;
+    _banner = '栗栗鼠帮忙 · 这次不扣屏障';
+    return true;
+  }
+
+  Future<int> _queueMisses(List<WordGuardCard> cards) async {
+    int saved = 0;
+    for (final c in cards) {
+      if (!mounted || ref.read(studyAccountProvider) != _account) break;
+      try {
+        final review = ref.read(dailyReviewProvider.notifier);
+        final key = c.reviewKey.isEmpty
+            ? 'forest:${c.lemma.toLowerCase()}'
+            : c.reviewKey;
+        if (c.reviewKey.isNotEmpty) {
+          await review.reviewToday(key);
+        } else {
+          await review.ingestMemoryItem(
+            MemoryItem(
+              key: key,
+              kind: ReviewKind.word,
+              question: c.lemma,
+              answer: c.gloss,
+              english: c.example,
+              chinese: c.gloss,
+              sourceLabel: c.source,
+              origin: 'forest',
+            ),
+            dueAfter: Duration.zero,
+          );
+        }
+        if (!mounted) break;
+        final state = ref.read(dailyReviewProvider);
+        if (state.storageError == null && state.records.containsKey(key))
+          saved++;
+      } catch (e) {
+        debugPrint('Forest review unavailable: $e');
+      }
+    }
+    return saved;
+  }
+
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
 
   final FlutterTts _tts = FlutterTts();
@@ -156,6 +219,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   @override
   void initState() {
     super.initState();
+    _account = ref.read(studyAccountProvider);
+    pushShellPetQuiet();
     _tts
       ..setSpeechRate(0.42)
       ..setVolume(1.0)
@@ -174,6 +239,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   @override
   void dispose() {
+    popShellPetQuiet();
     _ticker?.dispose();
     _fxTime.dispose();
     _speakTimer?.cancel();
@@ -308,6 +374,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     }
     // 词门允许跨波保留到自然超时；只在首领波收掉，避免和首领答题撞在一起。
     if (_isBossWave) _gate = null;
+    if (_hasPet(WordGuardPetId.catSnow)) _chillUntil = _clock + 3;
+    if (!reset && _hasPet(WordGuardPetId.gecko))
+      _barrier = min(_barrierMax, _barrier + 6);
+    _assistSeq++;
     _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
@@ -442,7 +512,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       for (final _Mob m in List<_Mob>.from(_mobs)) {
         if (m.hitFlash > 0) m.hitFlash = max(0, m.hitFlash - dt * 5);
         m.age += dt;
-        double factor = m.slowUntil > _clock ? 0.45 : 1.0;
+        double factor = m.slowUntil > _clock || _chillUntil > _clock
+            ? 0.45
+            : 1.0;
         if (_shieldUntil > _clock) factor *= 0.55;
         m.progress += m.speed * dt * factor;
         if (m.kind == _MobKind.summon &&
@@ -845,13 +917,28 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           gloss: card.gloss,
           options: <String>[right, ...wrongs.take(3)]..shuffle(_rng),
           correct: right,
-          listen: false,
+          listen: auto && _wave.isEven,
         ),
       ],
-      onPlay: (String lemma) async {},
+      onPlay: (String lemma) async {
+        try {
+          await _tts.stop();
+          await _tts.speak(lemma);
+        } catch (_) {
+          if (mounted)
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text("暂时无法播放，请切换到释义")));
+        }
+      },
       title: auto ? '路上遇到考官' : '主动抽考',
     );
     if (!mounted) {
+      _quizBusy = false;
+      return;
+    }
+    if (outcome.asked == 0) {
+      _skipped++;
       _quizBusy = false;
       return;
     }
@@ -866,9 +953,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       setState(() {
         _flash = 0.8;
         _barrier = (_barrier + 2).clamp(0, _barrierMax);
+        final bool fire = _hasPet(WordGuardPetId.ember);
         final int dmg = max(8, (_profile.atk * 1.4).round());
+        if (fire) {
+          _assistSeq++;
+          _pulses.add(
+            _Pulse(x: .5, y: .57, color: const Color(0xFFFF863D), radius: .28),
+          );
+        }
         for (final _Mob m in List<_Mob>.from(_mobs)) {
-          _hit(m, dmg, ability: true);
+          _hit(m, fire ? (dmg * 1.35).round() : dmg, ability: true);
         }
       });
       // 答对 → 三选一技能卡。
@@ -886,16 +980,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         setState(() => _applyChoice(picked));
       }
     } else {
+      final spared = _spare();
       _audio.play(WgSfx.wrong);
       setState(() {
         _wrong.add(card);
-        _barrier = (_barrier - 8).clamp(0, _barrierMax);
+        if (!spared) _barrier = (_barrier - 8).clamp(0, _barrierMax);
         _shake = 0.7;
       });
       _addFloat(
         x: 0.5,
         y: 0.5,
-        text: '答错　屏障 -8',
+        text: spared ? '再试一次' : '答错　屏障 -8',
         color: WgPalette.danger,
         big: true,
       );
@@ -969,9 +1064,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final BossQuizOutcome outcome = await showBossQuizSegment(
       context,
       questions: questions,
-      onPlay: (String lemma) async {},
+      onPlay: (String lemma) async {
+        try {
+          await _tts.stop();
+          await _tts.speak(lemma);
+        } catch (_) {
+          if (mounted)
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text("暂时无法播放，请切换到释义")));
+        }
+      },
       title: phase == 1 ? '首领考验' : '首领再考',
     );
+    _skipped += questions.length - outcome.asked;
+    _wrong.addAll(_deck.where((c) => outcome.leaks.contains(c.lemma)));
     asked += outcome.asked;
     earned += outcome.correct;
     if (!mounted) {
@@ -992,27 +1099,38 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             : '${speakCard.lemma[0]}${'·' * (speakCard.lemma.length - 1).clamp(0, 8)}',
       ),
     );
-    asked += 1;
     final BossGrade? grade = speak?.grade;
-    if (grade != null && grade.isClean) {
-      earned += 1;
-    } else if (grade != null && grade.needsReadback) {
-      earned += 0.7;
-    } else if (grade != null && grade.meaningOk) {
-      earned += 0.4;
+    if (grade == null || speak!.skipped || grade.kind == BossAnswerKind.empty) {
+      _skipped++;
     } else {
-      _wrong.add(speakCard);
+      asked++;
+      if (grade.isClean) {
+        earned += 1;
+      } else if (grade.needsReadback) {
+        earned += 0.7;
+      } else if (grade.meaningOk) {
+        earned += 0.4;
+      } else {
+        _wrong.add(speakCard);
+      }
     }
     if (!mounted) {
       _quizBusy = false;
       return;
     }
     _asked += asked;
-    _correct += earned.round();
+    _correct +=
+        outcome.correct +
+        (grade != null &&
+                grade.isClean &&
+                grade.kind != BossAnswerKind.empty &&
+                !speak!.skipped
+            ? 1
+            : 0);
 
     final _Mob? boss = _boss;
     if (boss != null) {
-      final double ratio = asked == 0 ? 0 : (earned / asked).clamp(0.0, 1.0);
+      final double ratio = (earned / 3).clamp(0.0, 1.0);
       final double damage = 0.5 * (0.55 + 0.45 * ratio);
       setState(() {
         _flash = 1;
@@ -1035,6 +1153,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     setState(() {
       _flash = max(_flash, 0.55);
       _shake = max(_shake, 0.6);
+      final active = ForestCombo.values
+          .where((c) => _paired(c) && c.triggers(slot.id))
+          .toList();
+      if (active.isNotEmpty) {
+        _bannerSeq++;
+        _banner = active.map((c) => c.title).join(' · ');
+        _assistSeq++;
+      }
       switch (slot.id) {
         case WgSkillId.frostNova:
           for (final _Mob m in List<_Mob>.from(_mobs)) {
@@ -1057,7 +1183,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           double fx = 0.5;
           double fy = 0.8;
           for (final _Mob m in alive) {
-            if (jumped >= p.targets) break;
+            if (jumped >= p.targets + (_paired(ForestCombo.iceBolt) ? 2 : 0))
+              break;
+            if (_paired(ForestCombo.iceBolt))
+              m.slowUntil = max(m.slowUntil, _clock + 2);
             _beams.add(
               _Beam(
                 x1: fx,
@@ -1073,6 +1202,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             jumped++;
           }
         case WgSkillId.meteor:
+          if (_paired(ForestCombo.shower))
+            _rapidUntil = max(_rapidUntil, _clock + 3);
           // 找怪物最多的一格落下，不砸空地。
           double bestX = 0.5;
           int best = -1;
@@ -1092,7 +1223,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             bestY = _mobs.map((_Mob m) => m.progress).reduce(max);
           }
           for (final _Mob m in List<_Mob>.from(_mobs)) {
-            if ((m.x - bestX).abs() < 0.22) _hit(m, p.damage, ability: true);
+            if ((m.x - bestX).abs() < 0.22)
+              _hit(
+                m,
+                p.damage *
+                    (_paired(ForestCombo.shatter) &&
+                            max(m.slowUntil, _chillUntil) > _clock
+                        ? 2
+                        : 1),
+                ability: true,
+              );
           }
           _pulses.add(
             _Pulse(
@@ -1104,6 +1244,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             ),
           );
         case WgSkillId.healPulse:
+          if (_paired(ForestCombo.life))
+            _shieldUntil = max(_shieldUntil, _clock + 3);
           _barrier = (_barrier + p.heal).clamp(0, _barrierMax);
           _pulses.add(
             _Pulse(
@@ -1115,12 +1257,23 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             ),
           );
         case WgSkillId.guardShield:
+          if (_paired(ForestCombo.thorns))
+            _thornUntil = max(_thornUntil, _clock + p.duration);
           _shieldUntil = _clock + p.duration;
         case WgSkillId.rapidFire:
           _rapidUntil = _clock + p.duration;
         case WgSkillId.wordBurst:
+          if (_paired(ForestCombo.letters)) {
+            _skills.firstWhere((s) => s.id == WgSkillId.chainBolt).readyAt =
+                _clock;
+          }
+          final enhanced = _paired(ForestCombo.flood) && _rapidUntil > _clock;
           for (final _Mob m in List<_Mob>.from(_mobs)) {
-            _hit(m, p.damage, ability: true);
+            _hit(
+              m,
+              enhanced ? (p.damage * 1.5).round() : p.damage,
+              ability: true,
+            );
           }
           _pulses.add(
             _Pulse(
@@ -1151,6 +1304,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _finishing = true;
     _ticker?.stop();
     await _audio.stopMusic();
+    final misses = forestMisses(_wrong);
+    final saved = await _queueMisses(misses);
+    if (!mounted) return;
+    if (_account != ref.read(studyAccountProvider)) {
+      Navigator.of(context).maybePop();
+      return;
+    }
     final int stars = !cleared
         ? 0
         : _barrier >= _barrierMax * 0.8
@@ -1181,9 +1341,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         builder: (_) => WordGuardResultScreen(
           stage: widget.stage,
           result: WordGuardResult(
-            total: max(_asked, 1),
+            total: _asked,
+            queued: saved,
+            stars: stars,
+            skipped: _skipped,
             correctCount: _correct,
-            wrongWords: _wrong,
+            wrongWords: misses,
             barrierHp: _barrier,
             barrierMax: _barrierMax,
             cleared: cleared,
@@ -1266,6 +1429,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                           for (final _Mob m in _mobs)
                                             _mobView(m, c.biggest),
                                           _petView(c.biggest),
+                                          if (widget.support != null &&
+                                              _hasPet(widget.support!))
+                                            Positioned(
+                                              left: c.maxWidth * .5 - 93,
+                                              top: c.maxHeight * .82 - 8,
+                                              child: IgnorePointer(
+                                                child: WgPetActor(
+                                                  petId: widget.support!,
+                                                  size: 48,
+                                                  showDisc: false,
+                                                  action: WgPetAction.play,
+                                                  actionSeq: _assistSeq,
+                                                ),
+                                              ),
+                                            ),
                                           if (_atkBuffUntil > _clock)
                                             _buffBadgeView(c.biggest),
                                           if (_gate != null)
@@ -1633,6 +1811,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     gate.resolved = true;
     final bool ok = left == gate.leftIsAnswer;
     gate.ok = ok;
+    _asked++;
+    if (ok) {
+      _correct++;
+      if (_hasPet(WordGuardPetId.catNight)) {
+        _rapidUntil = max(_rapidUntil, _clock + 4);
+        _assistSeq++;
+      }
+    } else {
+      _wrong.add(gate.card);
+    }
     if (ok) {
       _atkBuffUntil = _clock + 10;
       _atkBuffMul = 1.25;
@@ -1666,7 +1854,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _speakTimer = Timer(const Duration(milliseconds: 360), _flushSpeak);
       }
     } else {
-      _barrier = (_barrier - 8).clamp(0, _barrierMax);
+      if (!_spare()) _barrier = (_barrier - 8).clamp(0, _barrierMax);
       _shake = max(_shake, 0.5);
       _flash = max(_flash, 0.35);
       _addFloat(
@@ -2110,6 +2298,13 @@ class _SkillPickerSheet extends StatelessWidget {
             for (final WgSkillChoice c in choices)
               _SkillCard(
                 choice: c,
+                combos: ForestCombo.values
+                    .where(
+                      (pair) =>
+                          pair.paired([...owned.map((s) => s.id), c.id]) &&
+                          (pair.a == c.id || pair.b == c.id),
+                    )
+                    .toList(),
                 power: skillPower(c.id, c.level, profile),
                 onTap: () => Navigator.of(context).pop(c),
               ),
@@ -2121,7 +2316,9 @@ class _SkillPickerSheet extends StatelessWidget {
 }
 
 class _SkillCard extends StatelessWidget {
+  final List<ForestCombo> combos;
   const _SkillCard({
+    required this.combos,
     required this.choice,
     required this.power,
     required this.onTap,
@@ -2212,7 +2409,11 @@ class _SkillCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      choice.subtitle,
+                      combos.isEmpty
+                          ? choice.subtitle
+                          : combos
+                                .map((c) => '${c.title} · ${c.effect}')
+                                .join(' / '),
                       style: const TextStyle(
                         fontSize: 11,
                         color: Color(0xFF5C6B5B),

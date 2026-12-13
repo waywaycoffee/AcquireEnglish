@@ -3,6 +3,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:fsrs/fsrs.dart' as fsrs;
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../exam/data/exam_error_book_store.dart';
+import '../domain/forest_learning.dart';
+import '../domain/word_guard_collectibles.dart';
+import 'word_guard_collectibles_provider.dart';
+import 'game/wg_pet_actor.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -15,11 +23,7 @@ import 'wg_rush_battle_screen.dart';
 ///
 /// 这一局挂铭牌的词怪、首领六题都只从选中的词里出，词卡袋收到的也是这些词。
 class WgLoadoutScreen extends ConsumerStatefulWidget {
-  const WgLoadoutScreen({
-    required this.stage,
-    this.bookTitle = '',
-    super.key,
-  });
+  const WgLoadoutScreen({required this.stage, this.bookTitle = '', super.key});
 
   final WordGuardStage stage;
   final String bookTitle;
@@ -48,57 +52,108 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
     _loading = false;
   }
 
+  WordGuardPetId? _support;
+
   List<WordGuardCard> _buildPool() {
-    final List<WordGuardCard> out = <WordGuardCard>[];
-    final Set<String> seen = <String>{};
-
-    void add(String lemma, String gloss) {
-      final String w = lemma.trim();
-      final String g = gloss.trim();
-      if (w.isEmpty || g.isEmpty) return;
-      final String key = w.toLowerCase();
-      if (!seen.add(key)) return;
-      out.add(WordGuardCard(lemma: w, gloss: g));
+    final now = DateTime.now();
+    final records = ref.read(dailyReviewProvider).records;
+    final due = <WordGuardCard>[];
+    final missed = <WordGuardCard>[];
+    final recent = <WordGuardCard>[];
+    final book = <WordGuardCard>[];
+    final favorites = {
+      for (final e in ref.read(wordBookProvider))
+        if (e.favorite) e.word.toLowerCase(): e,
+    };
+    final errors = ref.read(examErrorBookProvider).take(40);
+    final weak = <String>{};
+    for (final error in errors) {
+      final wrong = error.wrongAnswer
+          .toLowerCase()
+          .split(RegExp(r'[^a-z]+'))
+          .toSet();
+      weak.addAll(
+        error.correctAnswer
+            .toLowerCase()
+            .split(RegExp(r'[^a-z]+'))
+            .where((w) => w.length >= 3 && !wrong.contains(w)),
+      );
     }
-
-    try {
-      final SyllabusBooksState syllabus = ref.read(syllabusBooksProvider);
-      final SyllabusBook? book = syllabus.activeBook;
-      if (book != null) {
-        for (final SyllabusWord w in book.words) {
-          add(w.word, w.gloss);
-        }
+    for (final src in ref.read(reviewSourcesProvider)) {
+      if (src.kind != ReviewKind.word || src.answer.trim().isEmpty) continue;
+      final lemma = src.question.trim();
+      final entry = favorites[lemma.toLowerCase()];
+      final r = records[src.key];
+      final wrong =
+          weak.contains(lemma.toLowerCase()) ||
+          r?.lastRating == fsrs.Rating.again.index;
+      final ready = r != null && !r.isNew && !r.card.due.isAfter(now);
+      final origin = entry?.occurrences.lastOrNull?.course ?? src.sourceLabel;
+      final label = wrong
+          ? '再练'
+          : ready
+          ? '到期'
+          : entry != null
+          ? '收藏'
+          : '词书';
+      final card = WordGuardCard(
+        lemma: lemma,
+        gloss: src.answer,
+        reviewKey: src.key,
+        source: origin.isEmpty ? label : '$label · $origin',
+        example: src.english,
+        audioUrl: src.audioUrl,
+      );
+      if (wrong) {
+        missed.add(card);
+      } else if (ready) {
+        due.add(card);
+      } else if (entry != null) {
+        recent.add(card);
+      } else {
+        book.add(card);
       }
-    } catch (_) {}
-
-    if (out.length < maxWords) {
-      try {
-        for (final WordEntry e in ref.read(wordBookProvider)) {
-          add(
-            e.word,
-            (e.definitionCn ?? e.offlineDefinitionCn ?? e.definitionEn ?? ''),
+    }
+    recent.sort(
+      (a, b) => (favorites[b.lemma.toLowerCase()]?.collectedAtMs ?? 0)
+          .compareTo(favorites[a.lemma.toLowerCase()]?.collectedAtMs ?? 0),
+    );
+    due.sort(
+      (a, b) => records[a.reviewKey]!.card.due.compareTo(
+        records[b.reviewKey]!.card.due,
+      ),
+    );
+    final SyllabusBook? active = ref.read(syllabusBooksProvider).activeBook;
+    if (active != null && !active.isPatternBook) {
+      final seen = {
+        for (final c in [...book, ...recent, ...due, ...missed])
+          c.lemma.toLowerCase(),
+      };
+      for (final w in active.words) {
+        if (seen.add(w.word.toLowerCase()))
+          book.add(
+            WordGuardCard(
+              lemma: w.word,
+              gloss: w.gloss,
+              source: active.title,
+              example: w.example,
+            ),
           );
-        }
-      } catch (_) {}
+      }
     }
-
-    if (out.length < minWords) {
-      add('forest', '森林');
-      add('guard', '守卫');
-      add('candy', '糖果');
-      add('shield', '护盾');
-      add('brave', '勇敢的');
-      add('whisper', '低语');
-    }
-    final List<WordGuardCard> list = out.take(240).toList();
-    list.shuffle(Random(DateTime.now().millisecondsSinceEpoch % 100000));
-    return list;
+    return forestDeck(
+      due: due,
+      missed: missed,
+      recent: recent,
+      book: book,
+      rng: Random(),
+    );
   }
 
   List<WordGuardCard> get _selectedCards => <WordGuardCard>[
-        for (final WordGuardCard c in _pool)
-          if (_picked.contains(c.lemma)) c,
-      ];
+    for (final WordGuardCard c in _pool)
+      if (_picked.contains(c.lemma)) c,
+  ];
 
   void _toggle(WordGuardCard card) {
     setState(() {
@@ -107,9 +162,9 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
       } else if (_picked.length < maxWords) {
         _picked.add(card.lemma);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('最多带 20 个词，先取消一个再选')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('最多带 20 个词，先取消一个再选')));
       }
     });
   }
@@ -133,6 +188,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
         builder: (_) => WgRushBattleScreen(
           stage: widget.stage,
           forcedDeck: deck,
+          support: _support,
           bookTitle: widget.bookTitle,
         ),
       ),
@@ -141,6 +197,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final profile = ref.watch(wordGuardCollectiblesProvider).combatProfile;
     final int count = _picked.length;
     final bool canStart = count >= minWords && count <= maxWords;
     return Scaffold(
@@ -152,6 +209,56 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
           child: Column(
             children: <Widget>[
               _header(count),
+              SizedBox(
+                height: 58,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  children: [
+                    WgPetActor(
+                      petId: profile.pet.id,
+                      size: 48,
+                      action: WgPetAction.play,
+                    ),
+                    Center(
+                      child: Text(
+                        ' 主战 · ${profile.pet.name}  ',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    if (profile.supportPets.isEmpty)
+                      const Center(
+                        child: Text(
+                          '解锁第二只宠物可助战',
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                      ),
+                    for (final pet in profile.supportPets)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ChoiceChip(
+                          selected: _support == pet.id,
+                          label: Text('助战 · ${pet.name}'),
+                          onSelected: (v) =>
+                              setState(() => _support = v ? pet.id : null),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Text(
+                petTalent(profile.pet.id),
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+              if (_support != null)
+                Text(
+                  petTalent(_support!),
+                  style: const TextStyle(color: WgPalette.gold, fontSize: 12),
+                ),
+
               Expanded(
                 child: _loading
                     ? const Center(child: CircularProgressIndicator())
@@ -190,7 +297,10 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                 shape: const CircleBorder(),
                 child: IconButton(
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                  icon: const Icon(
+                    Icons.arrow_back_rounded,
+                    color: Colors.white,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -222,8 +332,11 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
               ),
               TextButton.icon(
                 onPressed: _randomPick,
-                icon: const Icon(Icons.casino_rounded,
-                    size: 16, color: Colors.white),
+                icon: const Icon(
+                  Icons.casino_rounded,
+                  size: 16,
+                  color: Colors.white,
+                ),
                 label: const Text(
                   '随机',
                   style: TextStyle(
@@ -242,7 +355,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Text(
-              '挑 6–20 个词带上战场。挂铭牌的单词怪、首领六题、收到的词卡都只出这些词。',
+              '推荐 3 个到期词、2 个薄弱词、1 个收藏词，不足自动补齐。可选 6–20 个，长按看例句。',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 11,
@@ -314,6 +427,28 @@ class _WordRow extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
+        onLongPress: () => showDialog<void>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(card.lemma),
+            content: SingleChildScrollView(
+              child: Text(
+                [
+                  card.gloss,
+                  card.example,
+                  card.source,
+                ].where((v) => v.isNotEmpty).join('\n\n'),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('知道了'),
+              ),
+            ],
+          ),
+        ),
+
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
@@ -348,7 +483,7 @@ class _WordRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      card.gloss,
+                      '${card.gloss}  ·  ${card.source}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
