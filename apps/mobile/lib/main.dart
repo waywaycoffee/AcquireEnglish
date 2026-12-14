@@ -69,14 +69,15 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   // 单词音素表（CMUdict 离线生成）；失败时 phonemesForWord 自动回落拼写规则。
   await PhonemeLexicon.instance.load();
   phonemeLexiconLookup = PhonemeLexicon.instance.lookup;
-  // Keep cold-start short so the 8-page 启动页 can paint instead of a black window.
-  // WorkManager setup used to run here and delayed the first frame.
-  await setPreferredOrientations();
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-    try {
-      await FlutterDisplayMode.setHighRefreshRate();
-    } catch (_) {}
+    // The cached engine may start in a background service before MainActivity
+    // attaches the platform channels. Never gate runApp on those calls.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_configureAndroidDisplay());
+    });
+  } else {
+    await setPreferredOrientations();
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   }
 
   if (kReleaseMode) {
@@ -127,6 +128,18 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     unawaited(_bootPlatformAfterBetaNotice());
   });
+}
+
+Future<void> _configureAndroidDisplay() async {
+  // MainActivity applies the initial portrait lock natively.
+  try {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge)
+        .timeout(const Duration(seconds: 2));
+    await FlutterDisplayMode.setHighRefreshRate()
+        .timeout(const Duration(seconds: 2));
+  } catch (error) {
+    debugPrint('Display preferences unavailable: $error');
+  }
 }
 
 Future<void> _bootPlatformAfterBetaNotice() async {

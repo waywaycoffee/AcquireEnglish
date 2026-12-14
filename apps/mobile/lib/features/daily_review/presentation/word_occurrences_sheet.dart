@@ -29,6 +29,7 @@ Future<void> showWordOccurrences(
     caseSensitive: false,
   );
 
+  bool closed = false;
   Stream<List<_Occurrence>> scan() async* {
     final hits = <_Occurrence>[];
     Future<List<PersonalImportAsset>>? personal;
@@ -43,6 +44,7 @@ Future<void> showWordOccurrences(
     }
 
     for (final doc in reading.all) {
+      if (closed) return;
       if (reading.progressFor(doc.id) == null) continue;
       final seen = <int>{};
       for (final match in pattern.allMatches(doc.plainText)) {
@@ -61,6 +63,7 @@ Future<void> showWordOccurrences(
     if (hits.isNotEmpty) yield List.unmodifiable(hits);
     for (final course in courses) {
       for (final episode in course.episodes) {
+        if (closed) return;
         if (!episode.completed &&
             episode.progressPercent <= 0 &&
             (episode.progressTimeStr?.isEmpty ?? true) &&
@@ -192,5 +195,6 @@ Future<void> showWordOccurrences(
       ),
     ),
   );
+  closed = true;
   if (target != null && context.mounted) context.push(target.toString());
 }
