@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,7 +51,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
       return;
     }
 
-    final PrivateTutorDailyTheme theme = PrivateTutorDailyTheme.forDay();
+    final PrivateTutorDailyTheme theme = personalLesson(ref.read(learnerSkillProfileProvider.notifier).probes(), DateTime.now());
     final String day = PrivateTutorDailyTheme.dayKey();
     final String materialId = 'daily_oral_${day}_${theme.slug}';
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
@@ -130,7 +131,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String personaName =
         tutorPersonaDisplayName(persona.id, persona.displayName);
-    final PrivateTutorDailyTheme theme = PrivateTutorDailyTheme.forDay();
+    final PrivateTutorDailyTheme theme = personalLesson(ref.watch(learnerSkillProfileProvider.notifier).probes(), DateTime.now());
 
     return PadScaffold(
       currentDestination: AppNavDestination.privateTutor,

@@ -1,3 +1,5 @@
+import '../../learner_model/domain/learner_skill_profile.dart';
+import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../../ear_grind/data/ear_grind_controller.dart';
 import 'study_playback_coordinator.dart';
 import '../../ear_grind/data/ear_grind_foreground.dart';
@@ -764,6 +766,7 @@ class PadPortraitPlayerScreenState
 
     if (widget.onlinePreview) {
       // 小鹦式开播：视频先流式起来，softsub 并行挂上，不堵首帧。
+      state.positionMs = PlayerMockState.parseTimestampToMsPublic(initialStartTime) ?? 0;
       state.isPlaying = widget.autoPlay;
       setState(() => _isBootstrapping = false);
       final Future<void> videoInitFuture = _initVideo();
@@ -772,34 +775,38 @@ class PadPortraitPlayerScreenState
       return;
     }
 
-    // Cloud progress last-write-wins by updated_at (fallback: farther position).
-    // Hard-cap so a slow/unreachable API cannot freeze「正在打开课程…」.
-    try {
-      final ProgressSyncService sync = ref.read(progressSyncServiceProvider);
-      final Map<String, AcquireProgressDto> remote = await sync
-          .pullIndexed()
-          .timeout(const Duration(seconds: 2));
-      final AcquireProgressDto? row = remote[widget.episodeId];
-      final int localMs =
-          PlayerMockState.parseTimestampToMsPublic(initialStartTime) ?? 0;
-      final AcquireProgressDto? winner = await sync.pickWinner(
-        lessonId: widget.episodeId,
-        localPositionSec: localMs / 1000.0,
-        remote: row,
-      );
-      if (winner != null) {
-        initialStartTime = StudyBottomControls.formatClock(
-          Duration(milliseconds: (winner.positionSec * 1000).round()),
-        );
-        await sync.rememberLocal(
+    // Explicit sentence links must win over remote resume.
+    if (widget.initialStartTime == null) {
+      // Cloud progress last-write-wins by updated_at (fallback: farther position).
+      // Hard-cap so a slow/unreachable API cannot freeze「正在打开课程…」.
+      try {
+        final ProgressSyncService sync = ref.read(progressSyncServiceProvider);
+        final Map<String, AcquireProgressDto> remote = await sync
+            .pullIndexed()
+            .timeout(const Duration(seconds: 2));
+        final AcquireProgressDto? row = remote[widget.episodeId];
+        final int localMs =
+            PlayerMockState.parseTimestampToMsPublic(initialStartTime) ?? 0;
+        final AcquireProgressDto? winner = await sync.pickWinner(
           lessonId: widget.episodeId,
-          positionSec: winner.positionSec,
-          updatedAt: winner.updatedAt.toUtc(),
-          completed: winner.completed,
+          localPositionSec: localMs / 1000.0,
+          remote: row,
         );
-      }
-    } catch (_) {}
+        if (winner != null) {
+          initialStartTime = StudyBottomControls.formatClock(
+            Duration(milliseconds: (winner.positionSec * 1000).round()),
+          );
+          await sync.rememberLocal(
+            lessonId: widget.episodeId,
+            positionSec: winner.positionSec,
+            updatedAt: winner.updatedAt.toUtc(),
+            completed: winner.completed,
+          );
+        }
+      } catch (_) {}
 
+    }
+    if (!mounted) return;
     // Bilibili: pull official subs + force local MP4 before the player opens.
     String? enSub = resource.englishSubtitleAsset;
     String? zhSub = resource.chineseSubtitleAsset;
@@ -977,8 +984,9 @@ class PadPortraitPlayerScreenState
       _courseWatchedMs = progress.watchedMs;
       final int start = widget.courseStartMs ?? 0;
       final int end = widget.courseEndMs ?? 0;
-      if (progress.positionMs >= start && progress.positionMs < end) {
+      if (widget.initialStartTime == null && progress.positionMs >= start && progress.positionMs < end) {
         resumeMs = progress.positionMs;
+        initialStartTime = formatSrtTimestamp(resumeMs);
       }
     }
     if (resumeMs > 0) {
@@ -1715,7 +1723,7 @@ class PadPortraitPlayerScreenState
       }
       setState(() {
         state
-          ..loadLines(resolved, initialStartTime: widget.initialStartTime)
+          ..replaceLines(resolved)
           ..setSubtitleMode(
             SubtitleDisplayMode.normalize(
               ref.read(learningSettingsProvider).subtitleMode,
@@ -6368,6 +6376,14 @@ class PadPortraitPlayerScreenState
           courses: ref.read(libraryCatalogProvider),
           episodeId: widget.episodeId,
         );
+        final id = ctx.course?.id ?? widget.courseId;
+        final band = id == null ? null : ref.read(videoDifficultyProvider)[id]?.cefr;
+        if (band != null && kLearnerBands.contains(band)) {
+          unawaited(ref.read(learnerSkillProfileProvider.notifier).recordProbe(
+            skill: LearnerSkill.speaking, itemId: 'shadow:${widget.episodeId}:${line.startMs}',
+            correct: scorePercent >= 75, band: band,
+          ));
+        }
         if (scorePercent >= 75) {
           unawaited(_markEpisodeOutputPassed());
           return;
@@ -6540,6 +6556,16 @@ class PadPortraitPlayerScreenState
     PlayerCourseLookupResult courseContext,
     PlayerSubtitleLine line,
   ) {
+    final id = courseContext.course?.id ?? widget.courseId;
+    final level = id == null ? null : ref.read(videoDifficultyProvider)[id]?.cefr;
+    if (level != null && kLearnerBands.contains(level) && line.english.trim().isNotEmpty) {
+      unawaited(ref.read(learnerSkillProfileProvider.notifier).recordProbe(
+        skill: LearnerSkill.listening,
+        itemId: 'dictation:${widget.episodeId}:${line.startMs}',
+        correct: result.exact,
+        band: level,
+      ));
+    }
     if (result.exact) {
       unawaited(_markEpisodeOutputPassed());
       return;

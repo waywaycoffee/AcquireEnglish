@@ -54,6 +54,23 @@ import '../../../words/presentation/word_review_settings_provider.dart';
 import '../learning_dashboard_provider.dart';
 
 /// Opens the same reorder sheet used by [TodayActivityCard] (首页「调整顺序」).
+List<TodayLearningStep> _personalOrder(WidgetRef ref, TodayJourneyStore store) {
+  if (store.hasCustomOrder) return store.learningOrder;
+  final profile = ref.read(learnerSkillProfileProvider);
+  final stable = LearnerSkill.values.where((skill) => !profile.estimate(skill).calibrating);
+  if (stable.length < 2) return store.learningOrder;
+  int rank(LearnerSkill skill) => learnerBandIndex(profile.estimate(skill).band);
+  final weakest = stable.reduce((a,b) => rank(a) <= rank(b) ? a : b);
+  if (stable.where((s) => rank(s) == rank(weakest)).length != 1) return store.learningOrder;
+  final priority = switch (weakest) {
+    LearnerSkill.listening => TodayLearningStep.video,
+    LearnerSkill.reading => TodayLearningStep.reading,
+    LearnerSkill.speaking => TodayLearningStep.guidedOrTutor,
+    LearnerSkill.vocab => TodayLearningStep.reviewWords,
+  };
+  return [priority, ...store.learningOrder.where((s) => s != priority)];
+}
+
 Future<void> showTodayLearningOrderEditor(
   BuildContext context,
   WidgetRef ref,
@@ -61,7 +78,7 @@ Future<void> showTodayLearningOrderEditor(
   final String account = ref.read(studyAccountProvider);
   final TodayJourneyStore store = TodayJourneyStore(account, DateTime.now());
   final List<TodayLearningStep> order =
-      List<TodayLearningStep>.of(store.learningOrder);
+      List<TodayLearningStep>.of(_personalOrder(ref, store));
   final bool? saved = await showModalBottomSheet<bool>(
     context: context,
     showDragHandle: true,
@@ -505,7 +522,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     final SyllabusBook? book = books.activeBook;
     final DailyReviewState review = ref.read(dailyReviewProvider);
     final int learned = _newWordsToday();
-    return store.learningOrder.where((TodayLearningStep step) => switch (step) {
+    return _personalOrder(ref, store).where((TodayLearningStep step) => switch (step) {
       TodayLearningStep.newWords =>
         !plan.vocabTrackDone && learned < plan.vocabCount &&
             learned < review.dailyNewLimit &&
@@ -1096,7 +1113,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
                 const JingjiangBatchHomeBanner(),
                 const SizedBox(height: 14),
                 Text(
-                  store.learningOrder.map((TodayLearningStep step) => step.label).join(' → '),
+                  _personalOrder(ref, store).map((TodayLearningStep step) => step.label).join(' → '),
                 ),
                 TextButton(
                   onPressed: _busy ? null : () => _editLearningOrder(store),

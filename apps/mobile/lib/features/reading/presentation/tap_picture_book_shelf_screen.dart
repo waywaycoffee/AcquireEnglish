@@ -10,6 +10,7 @@ import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/tapbook_catalog_cache.dart';
+import '../data/reading_cover_cache.dart';
 import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 import 'reading_book_cover.dart';
@@ -1795,8 +1796,13 @@ class _TapPictureBookShelfScreenState
     return '${row['title'] ?? id}'.trim();
   }
 
-  static String _coverUrl(Map<String, dynamic> row) =>
-      '${row['cover_url'] ?? ''}'.trim();
+  static String _coverUrl(Map<String, dynamic> row) {
+    for (final key in ['cover_url', 'coverUrl', 'jacket_url', 'thumbnail_url']) {
+      final value = row[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    return featuredReadingCoverRelativeForTitle(row['title']?.toString() ?? '') ?? '';
+  }
 
   static int _pageCount(Map<String, dynamic> row) =>
       (row['page_count'] as num?)?.toInt() ?? 0;

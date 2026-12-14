@@ -153,7 +153,7 @@ List<ProbeAttempt> firstAttemptsOnly(Iterable<ProbeAttempt> attempts) {
   final List<ProbeAttempt> ordered = attempts.toList()
     ..sort((ProbeAttempt a, ProbeAttempt b) => a.day.compareTo(b.day));
   for (final ProbeAttempt attempt in ordered) {
-    final String key = '${attempt.skill.name}|${attempt.itemId}';
+    final String key = '${attempt.skill.name}|${attempt.itemId}|${attempt.dayOnly}';
     first.putIfAbsent(key, () => attempt);
   }
   return first.values.toList();

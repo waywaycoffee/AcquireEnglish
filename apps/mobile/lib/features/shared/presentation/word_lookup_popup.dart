@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../daily_review/presentation/word_occurrences_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
@@ -311,6 +313,22 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        if (word.isNotEmpty && !widget.rawWord.trim().contains(' '))
+          Wrap(children: [
+            if (isFavorite)
+              TextButton.icon(
+                icon: const Icon(Icons.school_outlined, size: 18),
+                label: const Text('复习这个词'),
+                onPressed: () => context.push(Uri(path: '/review/session', queryParameters: {
+                  'kind':'word', 'practice':'1', 'focus':word,
+                }).toString()),
+              ),
+            TextButton.icon(
+              icon: const Icon(Icons.hub_outlined, size: 18),
+              label: const Text('已学原句'),
+              onPressed: () => showWordOccurrences(context, ref, word),
+            ),
+          ]),
         PhonicsSyllableBlocks(
           word: _entry?.word ?? widget.rawWord,
           compact: true,
@@ -366,8 +384,12 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
                     ref.read(wordBookProvider.notifier).toggleFavorite(word);
                     _showMessage('已从单词本取消收藏');
                   } else {
-                    final String fromEntry = (_entry?.definitionCn ?? '')
-                        .trim();
+                    final entry = _entry;
+                    final contextual = entry?.contextMeaningCn?.trim() ?? '';
+                    final String fromEntry = contextual.isNotEmpty &&
+                        widget.contextSentence.trim().isNotEmpty &&
+                        entry?.exampleSentenceEn.trim() == widget.contextSentence.trim()
+                        ? contextual : (entry?.definitionCn ?? '').trim();
                     final String fromFallback =
                         (widget.fallbackDefinitionCn ?? '').trim();
                     widget.onFavorite!(
@@ -830,7 +852,7 @@ class _WordLookupPopupBody extends StatelessWidget {
 
   String? _contextMeaning(WordLookupEntry entry) {
     final String? value = entry.contextMeaningCn?.trim();
-    if (value == null || value.isEmpty) {
+    if (value == null || value.isEmpty || contextSentence.trim().isEmpty || entry.exampleSentenceEn.trim() != contextSentence.trim()) {
       return null;
     }
     return value;
