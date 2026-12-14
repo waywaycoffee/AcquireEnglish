@@ -123,7 +123,23 @@ class _BattleFxPainter extends CustomPainter {
       }
       if (quiet) continue;
       if (p.skill != null) {
-        paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
+        final ui.Image? sheet = battle._sheets[p.skill!.name];
+        if (sheet == null) {
+          paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
+        } else {
+          final double reach = min(
+            size.shortestSide * .46,
+            max(54.0, p.radius * size.shortestSide * 1.35),
+          );
+          canvas.drawImageRect(
+            sheet,
+            forestFrame(sheet, t),
+            Rect.fromCircle(center: center, radius: reach),
+            Paint()
+              ..filterQuality = FilterQuality.low
+              ..color = Colors.white.withValues(alpha: min(.92, p.life * 5)),
+          );
+        }
       }
       final int count = large ? 12 : 6;
       for (int j = 0; j < count; j++) {

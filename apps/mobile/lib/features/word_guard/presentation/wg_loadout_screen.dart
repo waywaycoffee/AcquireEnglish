@@ -10,6 +10,8 @@ import '../../exam/data/exam_error_book_store.dart';
 import '../domain/forest_learning.dart';
 import '../domain/word_guard_collectibles.dart';
 import 'word_guard_collectibles_provider.dart';
+import 'forest_cinema.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_pet_actor.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
@@ -264,10 +266,11 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                     ? const Center(child: CircularProgressIndicator())
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(12, 2, 12, 12),
-                        itemCount: _pool.length,
+                        itemCount: _pool.length + 1,
                         separatorBuilder: (_, __) => const SizedBox(height: 6),
                         itemBuilder: (BuildContext context, int i) {
-                          final WordGuardCard c = _pool[i];
+                          if (i == 0) return _filmLine(profile.pet.id);
+                          final WordGuardCard c = _pool[i - 1];
                           return _WordRow(
                             card: c,
                             selected: _picked.contains(c.lemma),
@@ -279,6 +282,65 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
               _startBar(count, canStart),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _filmLine(WordGuardPetId pet) {
+    return Material(
+      color: Colors.black38,
+      borderRadius: BorderRadius.circular(14),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: <Widget>[
+            for (final String id in <String>[
+              pet.name,
+              ...widget.stage.enemyPool,
+              'boss${widget.stage.zoneId}',
+            ])
+              Expanded(
+                child: InkWell(
+                  onTap: () => openForestCinema(context, initial: id),
+                  child: Column(
+                    children: <Widget>[
+                      ForestPortrait(
+                        id: id,
+                        size: 46,
+                        fallback: SizedBox.square(
+                          dimension: 46,
+                          child: ForestFilm.byId(id).poster(46),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          const Icon(
+                            Icons.play_arrow_rounded,
+                            size: 13,
+                            color: WgPalette.gold,
+                          ),
+                          Flexible(
+                            child: Text(
+                              ForestFilm.byId(id).title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -26,6 +27,7 @@ import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
+import 'fx/mochu_media.dart';
 import 'fx/skill_motion.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
@@ -85,6 +87,25 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   late final _BattleFxPainter _effects = _BattleFxPainter(this);
   late final _SparkPainter _sparks = _SparkPainter(this);
   bool _quietFx = false;
+  final Map<String, ui.Image> _sheets = <String, ui.Image>{};
+  final ValueNotifier<int> _filmFrame = ValueNotifier<int>(0);
+  final Set<String> _loadingSheets = <String>{};
+
+  Future<void> _prepareSheet(String id) async {
+    if (_quietFx || _sheets.containsKey(id) || !_loadingSheets.add(id)) return;
+    final ui.Image? image = await ForestMedia.shared.sheet(id);
+    _loadingSheets.remove(id);
+    if (image == null) return;
+    if (!mounted || _finishing) {
+      image.dispose();
+      return;
+    }
+    _sheets[id] = image;
+    for (final _Mob mob in _mobs) {
+      if (_filmId(mob) == id) mob.sprite = null;
+    }
+  }
+
   int _petActionSeq = 0;
   double _nextPetAttack = 0;
   WgPetAction _petAction = WgPetAction.idle;
@@ -254,7 +275,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _quietFx = MediaQuery.disableAnimationsOf(context);
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    if (_quietFx != quiet) {
+      for (final _Mob mob in _mobs) {
+        mob.sprite = null;
+      }
+      _quietFx = quiet;
+    }
     if (_started) return;
     _started = true;
     unawaited(_bootstrap());
@@ -265,6 +292,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     popShellPetQuiet();
     _ticker?.dispose();
     _fxTime.dispose();
+    _filmFrame.dispose();
+    for (final ui.Image image in _sheets.values) {
+      image.dispose();
+    }
     _speakTimer?.cancel();
     unawaited(_tts.stop());
     unawaited(_audio.stopMusic());
@@ -407,6 +438,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!reset && _hasPet(WordGuardPetId.gecko))
       _barrier = min(_barrierMax, _barrier + 6);
     _assistSeq++;
+    if (reset || _isBossWave) {
+      for (final String id in widget.stage.enemyPool) {
+        unawaited(_prepareSheet(id));
+      }
+      if (_isBossWave) unawaited(_prepareSheet('boss${widget.stage.zoneId}'));
+    }
     _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
@@ -495,6 +532,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _pulses.removeWhere((_Pulse p) => (p.life -= dt * 1.8) <= 0);
     _beams.removeWhere((_Beam b) => (b.life -= dt * 2.6) <= 0);
     _fxTime.value += dt;
+    if (!_quietFx) _filmFrame.value = (_fxTime.value * 10).floor() % 25;
     _impacts.removeWhere((_Impact hit) => _fxTime.value - hit.start >= .2);
     final double step = _motion.advance(dt);
     if (step > 0) _simulate(step);
@@ -1059,6 +1097,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   void _applyChoice(WgSkillChoice choice) {
+    unawaited(_prepareSheet(choice.id.name));
     for (final WgSkillSlot s in _skills) {
       if (s.id == choice.id) {
         s.level = min(3, max(s.level + 1, choice.level));
@@ -1220,6 +1259,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _react(
       slot.id == WgSkillId.healPulse ? WgPetAction.cheer : WgPetAction.attack,
     );
+    unawaited(_prepareSheet(slot.id.name));
     final WgSkillPower p = skillPower(slot.id, slot.level, _profile);
     slot.readyAt = _clock + slot.def.cooldown;
     _audio.play(WgSfx.skill);
@@ -1687,24 +1727,35 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  String _enemyArt(String kind) => switch (kind) {
-    'flyer' => WordGuardAssets.enemyBatTypoIcon,
-    'shield' => WordGuardAssets.enemyShieldBeetle,
-    'split' => WordGuardAssets.enemySplitSlime,
-    'heal' => WordGuardAssets.enemyHealMushroom,
-    'summon' => WordGuardAssets.enemySummonTotem,
-    _ => 'assets/word_guard/mob_mushroom_puff.webp',
-  };
+  String _enemyArt(String kind) =>
+      (forestEnemies[kind] ?? forestEnemies['slime']!).$2;
+
+  String _filmId(_Mob m) => m.boss ? 'boss${widget.stage.zoneId}' : m.kind.name;
 
   Widget _sprite(_Mob m) {
     final double side = m.boss ? 150 : 78;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
+    // Marked word targets and special enemies share one sheet per species.
+    final ui.Image? sheet = _quietFx || (!m.marked && m.kind == _MobKind.slime)
+        ? null
+        : _sheets[_filmId(m)];
     return SizedBox.square(
       key: ObjectKey(m),
       dimension: side,
-      child: m.boss
+      child: sheet != null
+          ? RepaintBoundary(
+              child: CustomPaint(
+                painter: ForestFramePainter(
+                  sheet,
+                  _filmFrame,
+                  id: _filmId(m),
+                  offset: (m.x * 25).floor(),
+                ),
+              ),
+            )
+          : m.boss
           ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
           : Image.asset(asset, fit: BoxFit.contain),
     );

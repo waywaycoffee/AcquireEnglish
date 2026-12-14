@@ -1,0 +1,298 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../../../../constants/endpoints.dart';
+import '../../domain/word_guard_assets.dart';
+import '../../domain/word_guard_collectibles.dart';
+import '../../domain/word_guard_stages.dart';
+import '../wg_skills.dart';
+
+const Map<String, (String, String)> forestEnemies = <String, (String, String)>{
+  'slime': ('蘑菇蹦跳', 'assets/word_guard/mob_mushroom_puff.webp'),
+  'flyer': ('蝙蝠俯冲', WordGuardAssets.enemyBatTypoIcon),
+  'shield': ('盾甲防御', WordGuardAssets.enemyShieldBeetle),
+  'split': ('软泥分裂', WordGuardAssets.enemySplitSlime),
+  'heal': ('蘑菇吐孢', WordGuardAssets.enemyHealMushroom),
+  'summon': ('图腾召唤', WordGuardAssets.enemySummonTotem),
+};
+
+enum ForestFilmGroup {
+  pets('伙伴'),
+  mobs('小怪'),
+  bosses('首领'),
+  skills('技能');
+
+  const ForestFilmGroup(this.title);
+  final String title;
+}
+
+class ForestFilm {
+  const ForestFilm(this.id, this.title, this.group, {this.art, this.icon});
+  final String id;
+  final String title;
+  final ForestFilmGroup group;
+  final String? art;
+  final IconData? icon;
+
+  static final List<ForestFilm> all = <ForestFilm>[
+    for (final WordGuardPetDef pet in kWordGuardPets)
+      ForestFilm(
+        pet.id.name,
+        pet.name,
+        ForestFilmGroup.pets,
+        art: WordGuardAssets.petFull(pet.id),
+      ),
+    for (final MapEntry<String, (String, String)> e in forestEnemies.entries)
+      ForestFilm(e.key, e.value.$1, ForestFilmGroup.mobs, art: e.value.$2),
+    for (final WordGuardStage stage in kWordGuardStages)
+      if (stage.isZoneFinal)
+        ForestFilm(
+          'boss${stage.zoneId}',
+          stage.bossName,
+          ForestFilmGroup.bosses,
+          art: WordGuardAssets.bossForZone(stage.zoneId),
+        ),
+    for (final WgSkillDef skill in kWgSkills)
+      ForestFilm(
+        skill.id.name,
+        skill.name,
+        ForestFilmGroup.skills,
+        icon: skill.icon,
+      ),
+  ];
+
+  static ForestFilm byId(String id) =>
+      all.firstWhere((ForestFilm f) => f.id == id);
+
+  Widget poster(double size) => art == null
+      ? Icon(icon, size: size * .68, color: Colors.amber)
+      : Image.asset(art!, width: size, height: size, fit: BoxFit.contain);
+}
+
+/// A version contains exactly 25 short films and 25 sheets. Write atomically
+/// so a partial download can never be mistaken for an offline cache hit.
+class ForestMedia {
+  ForestMedia({this.directory, this.fetch});
+  static final ForestMedia shared = ForestMedia();
+  static const String version = 'mochu-v1';
+  final Directory? directory;
+  final Future<List<int>> Function(Uri)? fetch;
+  final Map<String, Future<File>> _pending = <String, Future<File>>{};
+  final Dio _dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 12),
+    ),
+  );
+
+  static Uri uri(String file) =>
+      Uri.parse(Endpoints.normalizeBaseUrl(Endpoints.baseUrl))
+          .resolve('api/content/media/oss-redirect')
+          .replace(
+            queryParameters: <String, String>{
+              'rel': 'misc/forest/$version/$file',
+            },
+          );
+
+  Future<File> load(String id, {bool movie = false}) {
+    final String file = '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
+    return _pending.putIfAbsent(
+      file,
+      () => _download(file).whenComplete(() {
+        _pending.remove(file);
+      }),
+    );
+  }
+
+  Future<File> _download(String file) async {
+    final Directory root = directory ?? await getTemporaryDirectory();
+    final Directory folder = Directory('${root.path}/forest/$version');
+    final File local = File('${folder.path}/$file');
+    if (await local.exists() && await local.length() > 0) return local;
+    final Uri url = uri(file);
+    final List<int> bytes = fetch != null
+        ? await fetch!(url)
+        : (await _dio.getUri<List<int>>(
+            url,
+            options: Options(responseType: ResponseType.bytes),
+          )).data!;
+    if (bytes.length < 12 ||
+        (file.endsWith('.webp')
+            ? String.fromCharCodes(bytes, 8, 12) != 'WEBP'
+            : String.fromCharCodes(bytes, 4, 8) != 'ftyp')) {
+      throw const FormatException('Invalid forest media');
+    }
+    await folder.create(recursive: true);
+    final File tmp = File('${local.path}.part');
+    await tmp.writeAsBytes(bytes, flush: true);
+    return tmp.rename(local.path);
+  }
+
+  Future<ui.Image?> sheet(String id) async {
+    try {
+      final File file = await load(id);
+      try {
+        final ui.Codec codec = await ui.instantiateImageCodec(
+          await file.readAsBytes(),
+        );
+        try {
+          return (await codec.getNextFrame()).image;
+        } finally {
+          codec.dispose();
+        }
+      } catch (_) {
+        if (await file.exists()) await file.delete();
+        return null;
+      }
+    } catch (_) {
+      // The local character or procedural effect remains visible offline.
+      return null;
+    }
+  }
+}
+
+Rect forestFrame(ui.Image image, double t) {
+  final int index = (t * 25).floor().clamp(0, 24);
+  final double side = image.width / 5;
+  return Rect.fromLTWH(index % 5 * side, index ~/ 5 * side, side, side);
+}
+
+class ForestPortrait extends StatefulWidget {
+  const ForestPortrait({
+    required this.id,
+    required this.size,
+    required this.fallback,
+    super.key,
+  });
+  final String id;
+  final double size;
+  final Widget fallback;
+  @override
+  State<ForestPortrait> createState() => _ForestPortraitState();
+}
+
+class _ForestPortraitState extends State<ForestPortrait>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2500),
+  );
+  final ValueNotifier<int> _frame = ValueNotifier<int>(0);
+  ui.Image? _image;
+  String? _requested;
+
+  @override
+  void initState() {
+    super.initState();
+    _clock.addListener(() {
+      _frame.value = (_clock.value * 25).floor().clamp(0, 24);
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(ForestPortrait oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.id != widget.id) {
+      _image?.dispose();
+      _image = null;
+      _requested = null;
+      _sync();
+    }
+  }
+
+  void _sync() {
+    if (MediaQuery.disableAnimationsOf(context) || !TickerMode.of(context)) {
+      _clock.stop();
+      return;
+    }
+    if (_image != null) {
+      if (!_clock.isAnimating) _clock.repeat();
+      return;
+    }
+    final String id = widget.id;
+    if (_requested == id) return;
+    _requested = id;
+    ForestMedia.shared.sheet(id).then((ui.Image? image) {
+      if (image == null) return;
+      if (!mounted || widget.id != id || _image != null) {
+        image.dispose();
+        return;
+      }
+      setState(() => _image = image);
+      _sync();
+    });
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    _frame.dispose();
+    _image?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_image == null || MediaQuery.disableAnimationsOf(context))
+      return widget.fallback;
+    return RepaintBoundary(
+      child: CustomPaint(
+        size: Size.square(widget.size),
+        painter: ForestFramePainter(_image!, _frame, id: widget.id),
+      ),
+    );
+  }
+}
+
+class ForestFramePainter extends CustomPainter {
+  ForestFramePainter(
+    this.image,
+    this.clock, {
+    required this.id,
+    this.offset = 0,
+  }) : super(repaint: clock);
+  final String id;
+  // Keep full silhouettes for keyed artwork. Only scenic shots need a mask.
+  static const Set<String> scenic = <String>{
+    'ember',
+    'catNight',
+    'slime',
+    'shield',
+    'summon',
+    'boss4',
+  };
+  final int offset;
+  final ui.Image image;
+  final ValueListenable<int> clock;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect dst = Offset.zero & size;
+    canvas.save();
+    if (scenic.contains(id)) canvas.clipPath(Path()..addOval(dst));
+    canvas.drawImageRect(
+      image,
+      forestFrame(image, ((clock.value + offset) % 25) / 25),
+      dst,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(ForestFramePainter oldDelegate) =>
+      oldDelegate.image != image ||
+      oldDelegate.id != id ||
+      oldDelegate.offset != offset ||
+      oldDelegate.clock != clock;
+}

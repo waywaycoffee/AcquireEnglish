@@ -1,0 +1,116 @@
+import 'dart:io';
+
+import 'package:common_learn_english/features/word_guard/domain/word_guard_stages.dart';
+import 'package:common_learn_english/features/word_guard/presentation/forest_cinema.dart';
+import 'package:common_learn_english/features/word_guard/presentation/fx/mochu_media.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('all forest film IDs match published media and stage pools', () {
+    expect(
+      ForestFilm.all.map((ForestFilm f) => f.id),
+      unorderedEquals(
+        'boss1 boss2 boss3 boss4 boss5 boss6 catNight catSnow chainBolt ember flyer frostNova gecko guardShield hamster heal healPulse meteor rapidFire shield slime split summon thornRing wordBurst'
+            .split(' '),
+      ),
+    );
+    expect(
+      ForestFilmGroup.values.map(
+        (ForestFilmGroup g) =>
+            ForestFilm.all.where((ForestFilm f) => f.group == g).length,
+      ),
+      <int>[5, 6, 6, 8],
+    );
+    for (final WordGuardStage stage in kWordGuardStages) {
+      expect(forestEnemies.keys, containsAll(stage.enemyPool));
+    }
+  });
+  test(
+    'requests coalesce, movies and sheets cache separately, offline reuse',
+    () async {
+      final Directory dir = await Directory.systemTemp.createTemp();
+      addTearDown(() => dir.delete(recursive: true));
+      int calls = 0;
+      final ForestMedia media = ForestMedia(
+        directory: dir,
+        fetch: (Uri uri) async {
+          calls++;
+          expect(uri.path, endsWith('/api/content/media/oss-redirect'));
+          final String rel = uri.queryParameters['rel']!;
+          expect(rel, startsWith('misc/forest/mochu-v1/hamster.'));
+          return (rel.endsWith('.webp') ? 'RIFF0000WEBP' : '0000ftypisom')
+              .codeUnits;
+        },
+      );
+      await Future.wait(<Future<File>>[
+        media.load('hamster'),
+        media.load('hamster'),
+        media.load('hamster', movie: true),
+      ]);
+      expect(calls, 2);
+      final ForestMedia offline = ForestMedia(
+        directory: dir,
+        fetch: (_) async => throw const SocketException('offline'),
+      );
+      expect(
+        await (await offline.load('hamster')).readAsString(),
+        'RIFF0000WEBP',
+      );
+      expect(
+        await (await offline.load('hamster', movie: true)).readAsString(),
+        '0000ftypisom',
+      );
+      expect(await offline.sheet('shield'), isNull);
+    },
+  );
+  test('bad responses never poison retries', () async {
+    final Directory dir = await Directory.systemTemp.createTemp();
+    addTearDown(() => dir.delete(recursive: true));
+    int calls = 0;
+    final ForestMedia media = ForestMedia(
+      directory: dir,
+      fetch: (_) async => (++calls == 1 ? 'error' : '0000ftypisom').codeUnits,
+    );
+    await expectLater(media.load('boss1', movie: true), throwsFormatException);
+    expect(await (await media.load('boss1', movie: true)).exists(), isTrue);
+  });
+  testWidgets('compact gallery switches rapidly and offers offline retry', (
+    WidgetTester tester,
+  ) async {
+    final List<String> requested = <String>[];
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ForestCinema(
+          initial: 'boss1',
+          loadMovie: (String id) async {
+            requested.add(id);
+            throw const SocketException('offline');
+          },
+        ),
+      ),
+    );
+    expect(find.text(ForestFilm.byId('boss1').title), findsWidgets);
+    for (final String title in <String>['伙伴', '小怪', '技能']) {
+      await tester.tap(find.text(title));
+      await tester.pump();
+    }
+    final Finder last = find.text(ForestFilm.all.last.title);
+    await tester.ensureVisible(last);
+    await tester.pump();
+    await tester.tap(last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(ForestFilm.all.last.title), findsNWidgets(2));
+    expect(find.text('加载失败，重试'), findsOneWidget);
+    expect(requested, <String>[ForestFilm.all.last.id]);
+    await tester.tap(find.text('加载失败，重试'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(requested.length, 2);
+    expect(tester.takeException(), isNull);
+  });
+}
