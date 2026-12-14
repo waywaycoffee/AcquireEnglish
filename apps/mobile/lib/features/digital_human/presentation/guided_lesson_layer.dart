@@ -33,6 +33,8 @@ import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
 import 'widgets/word_phoneme_hint.dart';
 import 'widgets/companion_dh_face.dart';
+import 'widgets/mia_face.dart';
+import '../domain/mia_speech.dart';
 import 'widgets/photo_express_sheet.dart';
 
 /// Full-screen invoke layer for material-anchored digital-human lessons (PRD).
@@ -121,6 +123,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   final Set<String> _favoritedWords = <String>{};
   final Set<String> _favoritedSentences = <String>{};
 
+  final _mia = MiaSpeech();
   final ValueNotifier<CoachViseme> _coachMouth = ValueNotifier<CoachViseme>(CoachViseme.closed);
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClockStart;
@@ -166,6 +169,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   @override
   void initState() {
     super.initState();
+    unawaited(MiaDictionary.warm());
     unawaited(_boot());
   }
 
@@ -246,6 +250,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         estimated ??
         Duration(milliseconds: (speak.length * 55).clamp(800, 12000));
     _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
+    _mia.prepare(speak);
     _mouthSpeechText = speak;
     _mouthRebased = false;
     _mouthAwaitingAudio = true;
@@ -287,6 +292,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   }
 
   void _onTtsWordProgress(String text, int start, int end, String word) {
+    _mia.word(start);
     if (_mouthAwaitingAudio) {
       _armDigitalMouthClock();
     }
@@ -311,11 +317,13 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (text == null || audioDuration <= Duration.zero || _mouthRebased) {
       return;
     }
+    _mia.duration(audioDuration);
     _mouthRebased = true;
     _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
   }
 
   void _onAudioPosition(Duration pos) {
+    _mia.position(pos);
     if (_mouthAwaitingAudio && pos > Duration.zero) {
       _armDigitalMouthClock();
     }
@@ -332,6 +340,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   }
 
   void _endDigitalMouth() {
+    _mia.stop();
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _mouthStartFallback?.cancel();
@@ -2178,7 +2187,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final bool compactStage = interactive && !_speaking && reaction == null;
     final double stageDiameter = compactStage ? 44 : 72;
     final bool animate = !MediaQuery.disableAnimationsOf(context);
-    final Widget face = ValueListenableBuilder<CoachViseme>(
+    final Widget fallbackFace = ValueListenableBuilder<CoachViseme>(
       valueListenable: _coachMouth,
       builder: (_, mouth, child) => CompanionDhFace(
         persona: persona,
@@ -2198,6 +2207,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         motionScale: 0.4,
       ),
     );
+    final Widget face = animate && persona.id == 'mia'
+        ? MiaFace(speech: _mia, motion: stageMotion, fallback: fallbackFace)
+        : fallbackFace;
     final Widget stage = CompanionCircularStage(
       diameter: stageDiameter,
       caption: compactStage ? null : stageCaption,
