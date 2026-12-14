@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../home/presentation/learning_dashboard_provider.dart';
-import '../../domain/word_guard_assets.dart';
 import '../forest_journal.dart';
 import 'reward_events.dart';
 
@@ -313,7 +312,7 @@ class _RewardCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               if (kind == RewardKind.candy)
-                Image.asset(WordGuardAssets.uiIconCandy, width: 24, height: 24)
+                const CustomPaint(size: Size.square(24), painter: _CandyIcon())
               else
                 Icon(icon, color: color, size: 24),
               const SizedBox(width: 4),
@@ -362,4 +361,41 @@ class _Sparkles extends CustomPainter {
 
   @override
   bool shouldRepaint(_Sparkles oldDelegate) => progress != oldDelegate.progress;
+}
+
+class _CandyIcon extends CustomPainter {
+  const _CandyIcon();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.rotate(-.55);
+    final Paint paint = Paint()..color = const Color(0xFFFF83AE);
+    for (final double side in <double>[-1, 1]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(side * 4, 0)
+          ..lineTo(side * 11, -5)
+          ..lineTo(side * 10, 0)
+          ..lineTo(side * 11, 5)
+          ..close(),
+        paint,
+      );
+    }
+    canvas.drawCircle(Offset.zero, 7, paint..color = const Color(0xFFFFDAE7));
+    canvas.clipPath(
+      Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 6)),
+    );
+    paint
+      ..color = const Color(0xFFFF528E)
+      ..strokeWidth = 3;
+    for (final double x in <double>[-6, 0, 6]) {
+      canvas.drawLine(Offset(x - 3, 7), Offset(x + 3, -7), paint);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_CandyIcon oldDelegate) => false;
 }
