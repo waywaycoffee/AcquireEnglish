@@ -361,3 +361,38 @@ int estimatedMsPerWord(double rate) {
   final double r = rate.clamp(0.5, 1.8);
   return (420 * (0.75 / r)).round().clamp(180, 900);
 }
+
+/// Match the complete spoken words, never a prefix or a server page number.
+/// A single recording can contain several consecutive lines of dialogue.
+List<ReadingSpeakUnit> alignPublishedNarration(
+  String page,
+  List<ReadingSpeakUnit> units,
+  Map<String, dynamic> index,
+  String voice,
+  String Function(String) absoluteUrl,
+  Map<String, String> urls,
+) {
+  if (index.isEmpty) return units;
+  final List<ReadingSpeakUnit> result = [];
+  final RegExp words = RegExp('[a-z0-9]+');
+  final RegExp valid = RegExp(r'^[a-f0-9]{40}$');
+  for (int i = 0; i < units.length; i++) {
+    final ReadingSpeakUnit first = units[i];
+    ReadingSpeakUnit chosen = first;
+    for (int j = i; j < units.length && j < i + 10; j++) {
+      final ReadingSpeakUnit last = units[j];
+      final String text = page.substring(first.startChar, last.endChar).trim();
+      final String canonical = words.allMatches(text.toLowerCase()).map((Match m) => m[0]!).join(' ');
+      final String key = sha256.convert(utf8.encode(canonical)).toString().substring(0,24);
+      final Object? hash = index[key];
+      if (hash is! String || !valid.hasMatch(hash)) continue;
+      urls[normalizeReadingSpeechText(text)] = absoluteUrl('/media/reading/tts/${readingVoiceSegment(voice)}/$hash.mp3');
+      chosen = ReadingSpeakUnit(text: text, startChar:first.startChar, endChar:last.endChar,
+        firstWordIndex:first.firstWordIndex, wordCount:last.firstWordIndex+last.wordCount-first.firstWordIndex);
+      i = j;
+      break;
+    }
+    result.add(chosen);
+  }
+  return result;
+}
