@@ -240,7 +240,10 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                   onSpeakText: widget.onSpeakText,
                   onSelectRelatedSource: widget.onSelectRelatedSource,
                 ),
-                _RootsAssocTab(word: lemma),
+                if (_isName(gloss))
+                  const Center(child: Text('人名请结合人物和原句记忆。'))
+                else
+                  _RootsAssocTab(word: lemma),
                 _PhonicsTab(
                   word: lemma,
                   gloss: gloss,
@@ -1213,25 +1216,13 @@ class _RootsAssocTab extends ConsumerWidget {
         related.add((ex, ''));
         if (related.length >= 6) break;
       }
-      // Design 03 showcase fallback for mot family.
-      if (related.isEmpty &&
-          RegExp(r'mot|mov|mob', caseSensitive: false).hasMatch(word)) {
-        related.addAll(const <(String, String)>[
-          ('motion', '移动；运动'),
-          ('motor', '发动机；马达'),
-          ('promote', '促进；提升'),
-          ('motivation', '动机；积极性'),
-          ('motivated', '有动力的'),
-          ('self-motivated', '自我驱动的'),
-        ]);
-      }
     }
 
     final String mnemonic = detail?.parseFormula.isNotEmpty == true
         ? '${detail!.parseFormula}\n串记：抓住词根语义，派生词一起记。'
         : (morphology?.etymologyHintCn.trim().isNotEmpty == true
             ? morphology!.etymologyHintCn
-            : '把词根意思嵌进场景：动 → 动机 → $word。');
+            : '回到原句，结合上下文记住 $word 的含义。');
 
     final String suffixLabel = suffixPart != null
         ? '${suffixPart.matchedForm.isNotEmpty ? suffixPart.matchedForm : suffixPart.rootText} · ${suffixPart.displayMeaning}'
@@ -1495,6 +1486,8 @@ const List<Color> _kSyllableChipColors = <Color>[
   Color(0xFF0D9488), // teal
 ];
 
+bool _isName(String gloss) => RegExp(r'人名|女子名|男子名|女名|男名').hasMatch(gloss);
+
 class _PhonicsTab extends StatelessWidget {
   const _PhonicsTab({
     required this.word,
@@ -1542,8 +1535,8 @@ class _PhonicsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> syllables = splitEnglishSyllables(word);
-    final List<NaturalPhonicsRule> rules = buildNaturalPhonicsRules(word);
-    final String? note = naturalPhonicsRuleNote(word);
+    final List<NaturalPhonicsRule> rules = _isName(gloss) ? const [] : buildNaturalPhonicsRules(word);
+    final String? note = _isName(gloss) ? '人名的读音请以整词示范为准。' : naturalPhonicsRuleNote(word);
     final String ipaLine = _ipaDisplay(ipa);
     final (String, String?)? score = _parseScore(lastScoreLabel);
 

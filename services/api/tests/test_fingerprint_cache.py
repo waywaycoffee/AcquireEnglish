@@ -26,7 +26,6 @@ from app.services.fingerprint import embedding as emb
 from app.services.fingerprint import service as fp_svc
 from app.services.fingerprint import simhash as sh
 from app.services.fingerprint.canonical import fingerprint_input
-from app.services import content_media as cm
 from sqlalchemy import select
 
 
@@ -170,7 +169,8 @@ async def db_session(tmp_path, monkeypatch):
     engine = create_async_engine(url, echo=False)
     session_factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 
-    monkeypatch.setattr(cm, "media_cache_root", lambda: tmp_path / "media")
+    # Both embedding and asset_store import the root function by value.
+    monkeypatch.setattr(settings, "media_cache_dir", str(tmp_path / "media"))
     monkeypatch.setattr(settings, "media_public_base", "https://example.test")
     monkeypatch.setattr(settings, "fingerprint_cache_enabled", True)
     # Local hashing embed is deterministic; lower vec threshold slightly for short samples.
@@ -262,7 +262,8 @@ async def test_http_search_flow(tmp_path, monkeypatch):
     engine = create_async_engine(url, echo=False)
     session_factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 
-    monkeypatch.setattr(cm, "media_cache_root", lambda: tmp_path / "media")
+    # Both embedding and asset_store import the root function by value.
+    monkeypatch.setattr(settings, "media_cache_dir", str(tmp_path / "media"))
     monkeypatch.setattr(settings, "media_public_base", "https://example.test")
     monkeypatch.setattr(settings, "fingerprint_cache_enabled", True)
     monkeypatch.setattr(settings, "fingerprint_vec_score_min", 0.85)

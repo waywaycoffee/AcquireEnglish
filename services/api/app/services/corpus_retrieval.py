@@ -181,9 +181,11 @@ def _video_related(
     scene_tokens = _scene_tokens(scene)
     out: list[dict[str, Any]] = []
     for row in rows:
-        if row.item_tag in main_names:
+        if main_names.intersection((row.item_tag, *row.aliases)):
             continue
-        shared_tags = set(row.tags) & profile_tags
+        # Provenance alone is not a scene. Otherwise all atlas words tie
+        # with specific beginner pairs and alphabetical order wins.
+        shared_tags = (set(row.tags) & profile_tags) - {'word_atlas'}
         same_topic = bool(row.topic) and row.topic in profile_topics
         if not shared_tags and not same_topic:
             continue
@@ -192,9 +194,11 @@ def _video_related(
         d['scene_score'] += len((set(row.tags) | {row.topic}) & scene_tokens)
         out.append(d)
     out.sort(key=lambda d: (-d['scene_score'], d['item_tag']))
+    unique: dict[str, dict[str, Any]] = {}
     for d in out:
         d.pop('scene_score', None)
-    return out[:limit]
+        unique.setdefault(d['item_tag'], d)
+    return list(unique.values())[:limit]
 
 
 def retrieve(context: dict[str, Any]) -> dict[str, Any]:

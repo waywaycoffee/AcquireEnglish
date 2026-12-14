@@ -175,6 +175,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   bool _prepareScheduled = false;
   double? _unknownRate;
   String _focusedSentence = '';
+  int? _resizeAnchor;
   int _pageIndex = 0;
   String? _pagedDocId;
   List<TextRange> _pageRanges = const <TextRange>[];
@@ -245,6 +246,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
     final ReadingSeriesSlice slice =
         slices[_sliceIndex!.clamp(0, slices.length - 1)];
+    if (_slice?.charStart != slice.charStart) _resizeAnchor = null;
     _slice = slice;
     return raw.copyWith(plainText: slice.plainText);
   }
@@ -826,6 +828,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (!automatic && _continuousPlaying) unawaited(_stopContinuous());
     _saveDebounce?.cancel();
     setState(() {
+      _resizeAnchor = null;
       _pageIndex = index;
       _interactiveReady = false;
       _interactivePage = -1;
@@ -927,7 +930,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
 
   /// 字号或屏幕变化后重新切页，并把阅读位置锚回原来那段文字。
   void _repaginate(ReadingDoc doc) {
-    final int anchor = _pageBaseOffset;
+    final int anchor = _resizeAnchor ??= _pageBaseOffset;
     _pagedDocId = null;
     unawaited(_paginate(doc, anchor: anchor));
   }
@@ -1003,6 +1006,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     if (!mounted || gen != _paginateGeneration) return;
     if (anchor != null) {
       if (_scroll.hasClients) _scroll.jumpTo(0);
+      _scrollToArticleOffset(anchor - _pageBaseOffset);
       _schedulePrepareInteractive(doc);
       return;
     }
@@ -1013,6 +1017,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
               ? null
               : widget.initialOffset! - sliceStart);
     if (initialOffset != null && initialOffset >= 0 && _pages.isNotEmpty) {
+      _resizeAnchor = initialOffset.clamp(0, body.length);
       setState(() => _pageIndex = _pageIndexForCharOffset(doc, initialOffset));
       final int pageStart = _pageIndex < _pageRanges.length
           ? _pageRanges[_pageIndex].start

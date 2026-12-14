@@ -142,8 +142,11 @@ def test_requires_three_to_five_words(client):
     assert resp.status_code == 422
 
 
-def test_free_access_mode_allows_extra_card(client):
+def test_free_access_mode_allows_extra_card(client, monkeypatch):
     """阶段性全免费：闪卡额度不再拦截，超出免费次数仍可创建。"""
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "free_access_mode", True)
     for round_ in range(3):
         ids = _collect(client, [f"word{round_}a", f"word{round_}b", f"word{round_}c"])
         resp = client.post("/api/flashcards", json={"pool_ids": ids})

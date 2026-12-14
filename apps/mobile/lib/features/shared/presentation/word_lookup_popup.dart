@@ -19,6 +19,16 @@ import '../data/word_pronunciation_service.dart';
 import '../domain/word_lookup_entry.dart';
 import 'pad/app_design_tokens.dart';
 
+String? localPhraseGloss(String word, String sentence) {
+  if (word.trim().toLowerCase() != 'even') return null;
+  final text = sentence.toLowerCase().replaceAll('’', "'");
+  if (RegExp(r'\beven\b').allMatches(text).length != 1) return null;
+  if (RegExp(r"\b(?:not|[a-z]+n't)\s+even\s+(?:an?|the|one)\b").hasMatch(text)) {
+    return 'adv. 甚至，连……都不';
+  }
+  return null;
+}
+
 class WordLookupPopupCard extends ConsumerStatefulWidget {
   const WordLookupPopupCard({
     required this.rawWord,
@@ -231,6 +241,8 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
     final contextual = entry?.contextMeaningCn?.trim() ?? '';
     if (context.isNotEmpty && contextual.isNotEmpty &&
         entry?.exampleSentenceEn.trim() == context) return contextual;
+    final phrase = localPhraseGloss(widget.rawWord, context);
+    if (phrase != null) return phrase;
     final fallback = widget.fallbackDefinitionCn?.trim() ?? '';
     if (entry == null || entry.sourceLabel == '未配置') return fallback;
     final definition = entry.definitionCn.trim();
@@ -327,14 +339,24 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
               TextButton.icon(
                 icon: const Icon(Icons.school_outlined, size: 18),
                 label: const Text('复习这个词'),
-                onPressed: () => context.push(Uri(path: '/review/session', queryParameters: {
-                  'kind':'word', 'practice':'1', 'focus':word,
-                }).toString()),
+                onPressed: () {
+                  final GoRouter router = GoRouter.of(context);
+                  widget.onClose();
+                  router.push(Uri(path: '/review/session', queryParameters: {
+                    'kind': 'word', 'practice': '1', 'focus': word,
+                  }).toString());
+                },
               ),
             TextButton.icon(
               icon: const Icon(Icons.hub_outlined, size: 18),
               label: const Text('已学原句'),
-              onPressed: () => showWordOccurrences(context, ref, word),
+              onPressed: () {
+                // The dictionary overlay disappears before the reader route opens.
+                // Keep a stable navigator context for the sheet's async result.
+                final BuildContext host = Navigator.of(context).context;
+                widget.onClose();
+                unawaited(showWordOccurrences(host, ref, word));
+              },
             ),
           ]),
         PhonicsSyllableBlocks(
@@ -555,6 +577,9 @@ class _WordLookupPopupBody extends StatelessWidget {
     final String exampleSentence = _exampleSentence(entry);
     final String trimmedContext = contextSentence.trim();
     final String? contextMeaning = _contextMeaning(entry);
+    final chinese = contextMeaning != null && contextMeaning != entry.definitionCn
+        ? [contextMeaning, entry.definitionCn].join('\n')
+        : entry.definitionCn;
     final bool hasEnglishExplanation = englishDefinition.isNotEmpty;
 
     return Column(
@@ -596,10 +621,10 @@ class _WordLookupPopupBody extends StatelessWidget {
               backgroundColor: const Color(0xFFF2FBEA),
               labelColor: AppDesignTokens.brandGreenDark,
               onPronounce: () {
-                onPronounce(entry.definitionCn, language: 'zh-CN');
+                onPronounce(chinese, language: 'zh-CN');
               },
               child: Text(
-                entry.definitionCn,
+                chinese,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -850,7 +875,7 @@ class _WordLookupPopupBody extends StatelessWidget {
   String? _contextMeaning(WordLookupEntry entry) {
     final String? value = entry.contextMeaningCn?.trim();
     if (value == null || value.isEmpty || contextSentence.trim().isEmpty || entry.exampleSentenceEn.trim() != contextSentence.trim()) {
-      return null;
+      return localPhraseGloss(entry.word, contextSentence);
     }
     return value;
   }

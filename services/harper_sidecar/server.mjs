@@ -11,7 +11,8 @@
  */
 import http from 'node:http';
 import { LocalLinter } from 'harper.js';
-import { binary } from 'harper.js/binary';
+// Avoid decoding local WASM paths incorrectly in non-ASCII workspaces.
+import { binaryInlined as binary } from 'harper.js/binaryInlined';
 
 const PORT = Number(process.env.PORT || 8787);
 const MAX_CHARS = Number(process.env.MAX_CHARS || 5000);

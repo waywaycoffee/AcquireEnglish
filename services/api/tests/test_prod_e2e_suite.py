@@ -89,6 +89,18 @@ def unique_suffix() -> str:
     return uuid.uuid4().hex[:10]
 
 
+def _email_code(api: httpx.Client, email: str) -> str:
+    health = api.get("/api/health")
+    health.raise_for_status()
+    if str(health.json().get("auth_email_mock")).lower() != "true":
+        pytest.skip("Registration fixtures require mock email. Do not send real mail.")
+    send = api.post("/api/auth/email/send", json={"email": email})
+    assert send.status_code == 200, f"email challenge returned {send.status_code}"
+    data = send.json()
+    assert data.get("mock") and data.get("debug_code"), "Mock challenge required"
+    return data["debug_code"]
+
+
 @pytest.fixture(scope="session")
 def registered_user(api: httpx.Client, unique_suffix: str) -> dict[str, Any]:
     # email-validator rejects reserved TLDs like .test
@@ -96,7 +108,7 @@ def registered_user(api: httpx.Client, unique_suffix: str) -> dict[str, Any]:
     password = f"E2ePass_{unique_suffix}!"
     r = api.post(
         "/api/auth/register",
-        json={"email": email, "password": password, "display_name": f"E2E {unique_suffix}"},
+        json={"email": email, "password": password, "code": _email_code(api, email), "display_name": f"E2E {unique_suffix}"},
     )
     assert r.status_code == 200, f"register failed: {r.status_code} {r.text[:300]}"
     body = r.json()
@@ -683,7 +695,7 @@ class TestPostgresPersistence:
         password = f"PgPass_{unique_suffix}!"
         reg = api.post(
             "/api/auth/register",
-            json={"email": email, "password": password, "display_name": f"PG {unique_suffix}"},
+            json={"email": email, "password": password, "code": _email_code(api, email), "display_name": f"PG {unique_suffix}"},
         )
         assert reg.status_code == 200, reg.text[:300]
         token = reg.json()["access_token"]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -174,6 +175,14 @@ async def import_media_link(
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code in {412, 429}:
+            raise HTTPException(
+                status_code=503, detail="视频平台暂时限制访问，请稍后再试。已保存的课程仍可从课程库打开。"
+            ) from exc
+        raise HTTPException(status_code=502, detail="暂时无法获取视频信息") from exc
+    except httpx.TransportError as exc:
+        raise HTTPException(status_code=503, detail="视频平台暂时无法连接，请稍后重试") from exc
     except Exception as exc:  # network / upstream
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,

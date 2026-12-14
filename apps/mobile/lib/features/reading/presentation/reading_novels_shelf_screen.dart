@@ -151,6 +151,7 @@ class _ReadingNovelsShelfScreenState
                     children: <Widget>[
                       SizedBox(
                         width: 52,
+                        height: 76,
                         child: ReadingBookCover(
                           title: continueDoc.displayTitle,
                           coverUrl: continueDoc.coverUrl.trim().isNotEmpty

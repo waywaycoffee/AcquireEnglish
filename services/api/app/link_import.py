@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from urllib.parse import parse_qs, urlsplit
 
 import httpx
 
@@ -124,7 +125,11 @@ async def import_link(url: str, *, bilibili_cookie: str | None = None) -> LinkIm
         return await _import_youtube(url)
     if source == "bilibili":
         resolved = await _resolve_bilibili_short_url(url)
-        return await _import_bilibili(resolved, cookie=bilibili_cookie)
+        query = parse_qs(urlsplit(resolved).query)
+        page = query.get("p", ["1"])[0]
+        if not re.fullmatch(r"[1-9][0-9]{0,4}", page):
+            raise ValueError("B站分集编号无效")
+        return await _import_bilibili(resolved, cookie=bilibili_cookie, page=int(page))
     raise ValueError("仅支持 YouTube 或 Bilibili 链接")
 
 
@@ -287,11 +292,32 @@ async def _import_bilibili(
     want_page = max(1, int(page or 1))
     headers = _bilibili_headers(cookie)
     async with httpx.AsyncClient(headers=headers, timeout=25.0, follow_redirects=True) as client:
-        view = await client.get(
-            "https://api.bilibili.com/x/web-interface/view",
-            params=params,
-        )
-        view.raise_for_status()
+        try:
+            view = await client.get(
+                "https://api.bilibili.com/x/web-interface/view",
+                params=params, timeout=8.0,
+            )
+            view.raise_for_status()
+        except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code not in {412, 429}:
+                raise
+            # A curated entry can be saved without claiming the stream or
+            # subtitles are available. Never substitute another episode.
+            from app.services.recommended_bilibili import load_catalog
+
+            wanted = params.get("bvid")
+            if wanted and want_page == 1:
+                for channel in load_catalog():
+                    for entry in channel.get("videos") or []:
+                        if entry.get("bvid") == wanted and entry.get("title"):
+                            return LinkImportPayload(
+                                source="bilibili", external_id=wanted,
+                                title=entry["title"], author=channel.get("display_name"),
+                                watch_url=f"https://www.bilibili.com/video/{wanted}",
+                                duration_sec=int(entry.get("duration_sec") or 0),
+                                subtitle_en_srt=None, subtitle_zh_srt=None,
+                            )
+            raise
         root = view.json()
         if root.get("code") != 0:
             raise ValueError(root.get("message") or "无法获取 Bilibili 视频")
@@ -308,6 +334,8 @@ async def _import_bilibili(
                 break
         if page_row is None and pages and want_page == 1 and isinstance(pages[0], dict):
             page_row = pages[0]
+        if page_row is None and want_page > 1:
+            raise ValueError("未找到指定的B站分集")
         cid = (page_row or {}).get("cid") if isinstance(page_row, dict) else data.get("cid")
         duration = int(
             (page_row or {}).get("duration")

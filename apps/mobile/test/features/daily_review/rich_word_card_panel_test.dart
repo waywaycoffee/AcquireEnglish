@@ -39,6 +39,58 @@ List<Override> _baseOverrides() => <Override>[
 ];
 
 void main() {
+  testWidgets('Alice avoids false root associations and silent-e rules', (
+    WidgetTester tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 1600);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const ReviewSource source = ReviewSource(
+      key: 'entry:Alice:recognize',
+      kind: ReviewKind.word,
+      question: 'Alice',
+      answer: '爱丽丝（人名）',
+      english: 'Alice arrived.',
+      chinese: '爱丽丝到了。',
+      sourceLabel: '文章 · 阅读 · The Tale',
+      episodeId: 'reading:tale-1',
+    );
+
+    await tester.pumpWidget(
+      _wrap(
+        RichWordCardPanel(
+          source: source,
+          revealed: true,
+          answer: source.answer,
+          speaking: false,
+          onReveal: () {},
+          onSpeakWord: () async {},
+          onSpeakSentence: () async {},
+          onSpeakText: (_) async {},
+          onLaunchClip: () {},
+          letterCase: 'sentence',
+          cefr: 'B2',
+          nextReviewLabel: '下次复习约 2 天后',
+          shadowingStatLabel: '跟读场景 · 爱快英语',
+        ),
+        overrides: _baseOverrides(),
+      ),
+    );
+    await tester.pump();
+
+    for (final index in [2, 3]) {
+      final label = RichWordCardPanel.tabLabels[index];
+      await tester.tap(find.byKey(Key('rich-word-tab-$label')));
+      await tester.pumpAndSettle();
+      expect(find.text(index == 2 ? '人名请结合人物和原句记忆。' : '人名的读音请以整词示范为准。'), findsOneWidget);
+      expect(find.textContaining('alien'), findsNothing);
+      expect(find.textContaining('Magic'), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('rich word card shows four tabs and reveal unlocks', (
     WidgetTester tester,
   ) async {
