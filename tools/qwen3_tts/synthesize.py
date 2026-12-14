@@ -27,6 +27,24 @@ def _pick_attn() -> str:
     return "sdpa"
 
 
+def release_model() -> None:
+    """Drop the loaded weights so the process can return VRAM to the OS."""
+    global _MODEL
+    model = _MODEL
+    _MODEL = None
+    del model
+    import gc
+
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def get_model():
     global _MODEL
     if _MODEL is not None:

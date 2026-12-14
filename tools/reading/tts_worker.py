@@ -11,6 +11,8 @@ Env:
   READING_TTS_HB_EVERY    heartbeat every N sentences (default 5)
   READING_TTS_HB_SECONDS  or every N seconds, whichever first (default 60)
   QWEN3_TTS_BATCH         sentences per GPU generate call (default 8; 12 can OOM)
+  READING_TTS_IDLE_EXITS  consecutive empty claims before exit and GPU release
+                          (default 3; 0 keeps polling forever)
 """
 from __future__ import annotations
 
@@ -31,7 +33,15 @@ HB_EVERY = max(1, int(os.environ.get("READING_TTS_HB_EVERY", "5")))
 HB_SECONDS = max(15.0, float(os.environ.get("READING_TTS_HB_SECONDS", "60")))
 LEASE_SECONDS = float(os.environ.get("READING_TTS_LEASE_SECONDS", "1800"))
 SYNTH_BATCH = max(1, int(os.environ.get("QWEN3_TTS_BATCH", "8")))
+# Exit after this many empty claims so a finished queue drops the model.
+# 0 keeps the old resident loop.
+IDLE_EXITS = max(0, int(os.environ.get("READING_TTS_IDLE_EXITS", "3")))
 TTS_PROVIDER = (os.environ.get("READING_TTS_PROVIDER") or "qwen3_local").strip().lower()
+if TTS_PROVIDER in {"dashscope", "cosyvoice", "cosy"}:
+    raise SystemExit(
+        "cosyvoice_forbidden: READING_TTS_PROVIDER=dashscope/CosyVoice is disabled. "
+        "Use qwen3_local on RTX 5060 Ti."
+    )
 
 
 _SSH_TRANSIENT = (
@@ -277,19 +287,45 @@ def fill_job(job: dict) -> None:
             pass
 
 
+def release_gpu() -> None:
+    qwen_root = _qwen_root()
+    if qwen_root is not None and str(qwen_root) not in sys.path:
+        sys.path.insert(0, str(qwen_root))
+    try:
+        from synthesize import release_model  # type: ignore
+
+        release_model()
+    except Exception as exc:  # noqa: BLE001
+        print(f"release model: {exc}", file=sys.stderr, flush=True)
+    import gc
+
+    gc.collect()
+
+
 def loop_forever() -> None:
     print(
         f"reading TTS worker started provider={TTS_PROVIDER} ssh={SSH_HOST} "
         f"batch={SYNTH_BATCH} hb_every={HB_EVERY}/{HB_SECONDS:.0f}s "
-        f"lease={LEASE_SECONDS:.0f}s (5060 Ti → ECS packs)",
+        f"lease={LEASE_SECONDS:.0f}s idle_exits={IDLE_EXITS} "
+        f"(5060 Ti → ECS packs)",
         flush=True,
     )
+    idle = 0
     while True:
         try:
             job = rpc({"action": "claim", "lease_seconds": LEASE_SECONDS})
             if job is None:
+                idle += 1
+                if IDLE_EXITS and idle >= IDLE_EXITS:
+                    print(
+                        f"queue idle x{idle}, releasing GPU and exiting",
+                        flush=True,
+                    )
+                    release_gpu()
+                    return
                 time.sleep(POLL)
                 continue
+            idle = 0
             fill_job(job)
         except Exception as exc:  # noqa: BLE001
             print(f"worker loop error: {exc}", file=sys.stderr, flush=True)
