@@ -23,7 +23,8 @@ import '../domain/companion_dialogue.dart';
 import '../domain/companion_review.dart';
 import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
-import '../data/reading_tts.dart';
+import '../../digital_human/domain/mia_speech.dart';
+import '../../digital_human/presentation/widgets/mia_face.dart';
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -140,6 +141,7 @@ class _ReadingCompanionScreenState
   @override
   void initState() {
     super.initState();
+    unawaited(MiaDictionary.warm());
     if (widget.conversation) {
       unawaited(_talk(''));
     } else {
@@ -207,7 +209,7 @@ class _ReadingCompanionScreenState
           _awaitingRetry = false;
           _messages.add(_ChatMsg(role: 'ai', text: question, kind: 'question'));
         });
-        await speakReadingText(ref, question);
+        await _playLine(question);
       } else {
         setState(() {
           _messages.add(
@@ -303,6 +305,7 @@ class _ReadingCompanionScreenState
     await _submitAnswerText(spoken);
   }
 
+  final _mia = MiaSpeech();
   final ValueNotifier<CoachViseme?> _mouth = ValueNotifier<CoachViseme?>(null);
   String _dialogueId = '';
   void Function()? _stopVoice;
@@ -313,13 +316,16 @@ class _ReadingCompanionScreenState
     _stopVoice?.call();
     void stop() {
       _stopVoice = null;
+      _mia.stop();
       _mouth.value = null;
       unawaited(player.stop());
     }
 
+    _mia.prepare(text);
     CoachAnimationTimeline? timeline;
     void position(Duration pos) {
       if (!mounted || _stopVoice != stop || pos <= Duration.zero) return;
+      _mia.position(pos);
       _mouth.value = timeline?.mouthAt(pos, playing: true);
     }
 
@@ -328,6 +334,8 @@ class _ReadingCompanionScreenState
       await player.speak(
         text,
         onAudioDuration: (duration) {
+          if (!mounted || _stopVoice != stop) return;
+          _mia.duration(duration);
           timeline = CoachAnimationTimeline.estimate(text, duration);
         },
         onAudioPosition: position,
@@ -338,6 +346,7 @@ class _ReadingCompanionScreenState
             Duration(milliseconds: text.length * 65),
           );
           position(Duration(milliseconds: (start + end) * 32));
+          _mia.word(start);
         },
         language: RegExp(r'[一-龥]').hasMatch(text) ? 'zh-CN' : 'en-US',
       );
@@ -346,6 +355,7 @@ class _ReadingCompanionScreenState
     } finally {
       if (_stopVoice == stop) {
         _stopVoice = null;
+        _mia.stop();
         _mouth.value = null;
       }
     }
@@ -501,7 +511,7 @@ class _ReadingCompanionScreenState
       });
 
       if (praise.isNotEmpty && outcome != 'model_readback') {
-        await speakReadingText(ref, praise);
+        await _playLine(praise);
         if (!mounted) return;
       }
       if (outcome == 'model_readback' && modelSentence.isNotEmpty) {
@@ -513,7 +523,7 @@ class _ReadingCompanionScreenState
             _ChatMsg(role: 'ai', text: modelSentence, kind: 'model'),
           );
         });
-        await speakReadingText(ref, modelSentence);
+        await _playLine(modelSentence);
       } else if (outcome == 'hint_retry') {
         setState(() {
           _awaitingRetry = true;
@@ -713,15 +723,15 @@ class _ReadingCompanionScreenState
       appBar: AppBar(
         title: Row(
           children: [
-            if (widget.conversation) ...[
+            ...[
               SizedBox.square(
-                dimension: 40,
+                dimension: 50,
                 child: ClipOval(
                   child: ValueListenableBuilder<CoachViseme?>(
                     valueListenable: _mouth,
                     builder: (context, mouth, child) {
                       final animate = !MediaQuery.disableAnimationsOf(context);
-                      return CompanionDhFace(
+                      final fallback = CompanionDhFace(
                         persona: settings.selectedDigitalHuman,
                         motion: _answeringRecording
                             ? CoachMotion.listening
@@ -738,6 +748,15 @@ class _ReadingCompanionScreenState
                         blinkEnabled: animate,
                         motionScale: 0.3,
                         useMidFrames: false,
+                      );
+                      if (!animate || settings.selectedDigitalHuman.id != 'mia')
+                        return fallback;
+                      return MiaFace(
+                        speech: _mia,
+                        motion: _answeringRecording || _readbackRecording
+                            ? CoachMotion.listening
+                            : fallback.motion,
+                        fallback: fallback,
                       );
                     },
                   ),
@@ -937,9 +956,7 @@ class _ReadingCompanionScreenState
           Row(
             children: <Widget>[
               TextButton.icon(
-                onPressed: _busy
-                    ? null
-                    : () => speakReadingText(ref, _modelSentence ?? ''),
+                onPressed: _busy ? null : () => _playLine(_modelSentence ?? ''),
                 icon: const Icon(Icons.volume_up),
                 label: const Text('播放'),
               ),

@@ -1,0 +1,200 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+String _inflate(Uint8List bytes) => utf8.decode(gzip.decode(bytes));
+
+// Keep the dictionary as one string, indexed by two-letter prefix.
+class MiaDictionary {
+  MiaDictionary(this.text) {
+    int start = 0;
+    while (start < text.length) {
+      final end = text.indexOf('\n', start);
+      if (end < 0) break;
+      if (end - start >= 2)
+        offsets.putIfAbsent(text.substring(start, start + 2), () => start);
+      start = end + 1;
+    }
+  }
+  final String text;
+  final offsets = <String, int>{};
+  static MiaDictionary? shared;
+  static Future<void>? _pending;
+  static Future<void> warm() => _pending ??= _read();
+  static Future<void> _read() async {
+    try {
+      final data = await rootBundle.load('assets/data/phoneme/cmudict.dict.gz');
+      shared = await compute(_decode, Uint8List.sublistView(data));
+    } catch (_) {
+      _pending = null;
+    }
+  }
+
+  static MiaDictionary _decode(Uint8List bytes) =>
+      MiaDictionary(_inflate(bytes));
+
+  Iterable<String> phones(String word) {
+    final key = '$word ';
+    int? at = offsets[key.substring(0, 2)];
+    if (at != null) {
+      for (int i = at; i >= 0 && text.startsWith(key.substring(0, 2), i);) {
+        final end = text.indexOf('\n', i);
+        if (text.startsWith(key, i)) {
+          return text
+              .substring(i + key.length, end < 0 ? null : end)
+              .split('#')
+              .first
+              .trim()
+              .split(' ');
+        }
+        if (end < 0) break;
+        i = end + 1;
+      }
+    }
+    return spelling(word);
+  }
+
+  static Iterable<String> spelling(String word) =>
+      RegExp('th|ch|sh|ph|oo|ee|ow|[a-z]')
+          .allMatches(word)
+          .map(
+            (m) => switch (m[0]) {
+              'ph' => 'F',
+              'oo' => 'UW',
+              'ee' => 'IY',
+              'a' => 'AE',
+              'o' => 'OW',
+              'i' => 'IH',
+              'e' => 'EH',
+              'u' => 'UH',
+              _ => m[0]!.toUpperCase(),
+            },
+          );
+}
+
+String miaShape(String phone) =>
+    switch (phone.replaceAll(RegExp('[012]'), '').toLowerCase()) {
+      'p' || 'b' || 'm' || 'pause' => 'closed',
+      'th' ||
+      'dh' ||
+      'f' ||
+      'v' ||
+      'l' ||
+      'r' ||
+      'w' ||
+      'ae' => phone.replaceAll(RegExp('[012]'), '').toLowerCase(),
+      'ch' || 'jh' => 'ch',
+      'sh' || 'zh' => 'sh',
+      'iy' || 'ih' || 'ey' => 'i',
+      'uw' || 'uh' || 'ow' || 'oy' || 'ao' => 'u',
+      'aa' || 'ay' || 'aw' => 'wide',
+      _ => 'half',
+    };
+
+typedef MiaPose = ({String a, String b, double mix});
+
+class MiaSpeech {
+  static const rest = (a: 'closed', b: 'closed', mix: 0.0);
+  final _clock = Stopwatch();
+  final _beats = <({int start, int offset, String shape})>[];
+  int _total = 0, _duration = 0, _anchor = 0;
+  bool question = false, praise = false;
+  bool get active =>
+      _clock.isRunning && _anchor + _clock.elapsedMilliseconds < _duration;
+  void stop() {
+    _clock.stop();
+    _beats.clear();
+    _total = 0;
+    _anchor = 0;
+  }
+
+  void prepare(String text, {MiaDictionary? dictionary}) {
+    stop();
+    question = RegExp(r'[?？]$').hasMatch(text.trim());
+    praise = RegExp(
+      r'\b(nice|great|excellent|well done|good job|perfect)\b|真棒|答对',
+      caseSensitive: false,
+    ).hasMatch(text);
+    final dict = dictionary ?? MiaDictionary.shared;
+    void add(String shape, int weight, int offset) {
+      _beats.add((start: _total, offset: offset, shape: shape));
+      _total += weight;
+    }
+
+    for (final m in RegExp(
+      r"[a-z]+(?:'[a-z]+)*|[一-龥]|[.,!?，。？！;:]",
+    ).allMatches(text.toLowerCase().replaceAll('’', "'"))) {
+      final word = m[0]!;
+      if (word.codeUnitAt(0) >= 0x4e00 && word.codeUnitAt(0) <= 0x9fa5) {
+        add('half', 115, m.start);
+        add('closed', 45, m.start);
+      } else if (RegExp('[a-z]').hasMatch(word)) {
+        for (final p in dict?.phones(word) ?? MiaDictionary.spelling(word)) {
+          final shape = miaShape(p);
+          add(
+            shape,
+            p.endsWith('1')
+                ? 144
+                : RegExp('[02]').hasMatch(p)
+                ? 100
+                : shape == 'closed'
+                ? 80
+                : 70,
+            m.start,
+          );
+        }
+      } else {
+        add('closed', word == ',' ? 120 : 205, m.start);
+      }
+    }
+    add('closed', 80, text.length);
+    _duration = _total;
+  }
+
+  void duration(Duration d) {
+    if (d.inMilliseconds > 0) _duration = d.inMilliseconds;
+  }
+
+  void position(Duration d) {
+    if (d.inMilliseconds <= 0 || _beats.isEmpty) return;
+    _anchor = d.inMilliseconds;
+    _clock
+      ..reset()
+      ..start();
+  }
+
+  void word(int start) {
+    if (_beats.isEmpty) return;
+    final beat = _beats.lastWhere(
+      (b) => b.offset <= start,
+      orElse: () => _beats.first,
+    );
+    final first = _beats.firstWhere((b) => b.offset == beat.offset);
+    position(Duration(milliseconds: 1 + first.start * _duration ~/ _total));
+  }
+
+  MiaPose get current => active
+      ? sample((_anchor + _clock.elapsedMilliseconds) / _duration)
+      : rest;
+  MiaPose sample(double fraction) {
+    if (_beats.isEmpty || fraction < 0 || fraction >= 1) return rest;
+    final time = fraction * _total;
+    int lo = 0, hi = _beats.length;
+    while (lo + 1 < hi) {
+      final mid = (lo + hi) ~/ 2;
+      if (_beats[mid].start <= time) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    final b = _beats[lo];
+    final v = ((time - b.start) / 48).clamp(0.0, 1.0);
+    return (
+      a: lo == 0 ? 'closed' : _beats[lo - 1].shape,
+      b: b.shape,
+      mix: v * v * (3 - 2 * v),
+    );
+  }
+}
