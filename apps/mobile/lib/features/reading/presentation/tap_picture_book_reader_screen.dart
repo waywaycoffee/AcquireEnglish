@@ -895,13 +895,28 @@ class _TapPictureBookReaderScreenState
     final String clipped = excerpt.length > 1200
         ? '${excerpt.substring(0, 1200)}…'
         : excerpt;
+    if (excerpt.isNotEmpty) {
+      final chat = await showModalBottomSheet<bool>(
+        context: context,
+        showDragHandle: true,
+        builder: (sheet) => SafeArea(child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(leading: const Icon(Icons.forum_outlined), title: const Text('和外教一起读'), subtitle: const Text('随时提问、说想法，老师接着聊，不打分'), onTap: () => Navigator.pop(sheet, true)),
+          ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('数字人精讲'), subtitle: const Text('听讲解、跟读、做练习'), onTap: () => Navigator.pop(sheet, false)),
+        ])),
+      );
+      if (!mounted || chat == null) return;
+      if (chat) {
+        await openCompanionPractice(context, widget.bookId, '${book.title} · 第 ${page.index} 页', excerpt, type: 'tapbook', conversation: true);
+        return;
+      }
+    }
     await showGuidedLessonLayer(
       context,
       materialType: 'tapbook',
       materialId: widget.bookId,
       extraContext:
           '绘本精讲《${book.title}》第 ${page.index} 页。\n'
-          '请根据下面原文生成讲解→跟读→轻提问→小结，不要用与本页无关的通用套话。\n'
+          '从本页一个有趣的细节切入，每次说一两句。示范一句原文让孩子跟读，再问一个能从原文找到线索的问题，最后用生活例子收尾。不虚构画面，不念流程。\n'
           '$clipped',
       words: TapKaraokeClock.captionTokens(page)
           .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
