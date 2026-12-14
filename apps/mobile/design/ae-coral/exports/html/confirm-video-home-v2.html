@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>视频主页 v2 · 精选 + 随便逛</title>
+<style>
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "AE UI";
+    src: url("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc") format("collection");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #0e0c0b;
+    --lift: #1c1714;
+    --coral: #F26D5B;
+    --coral-deep: #E25545;
+    --coral-soft: rgba(242, 109, 91, 0.18);
+    --text: #F7F1EC;
+    --muted: #A89B94;
+    --faint: #6E635C;
+    --line: rgba(247, 241, 236, 0.08);
+    --rail: #120f0e;
+    --green: #22C55E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #2a2420;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    font-family: "AE UI", "AE Sans", sans-serif;
+    color: var(--text);
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background:
+      radial-gradient(120% 70% at 88% -8%, rgba(242,109,91,0.22) 0%, transparent 55%),
+      linear-gradient(180deg, #14110f 0%, var(--bg) 38%, #0b0908 100%);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    display: flex;
+  }
+
+  .rail {
+    width: 52px;
+    background: linear-gradient(180deg, #1a1412 0%, var(--rail) 100%);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 54px 0 20px;
+    gap: 18px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .rail .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 13px;
+  }
+  .rail .dot.active {
+    background: var(--coral-soft);
+    color: var(--coral);
+    box-shadow: 0 0 0 1px rgba(242,109,91,0.35);
+  }
+  .rail .dot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px 24px 12px;
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px 4px;
+    font-family: "AE Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .status .right { opacity: 0.9; font-size: 11px; }
+
+  .chrome {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 2px 0;
+  }
+  .chrome h1 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .chrome .sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .chrome-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    margin-left: auto;
+    padding-top: 4px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+  }
+  .files {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text);
+    padding: 4px 4px 0;
+  }
+  .files span {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .browse-head {
+    margin: 14px 2px 8px;
+  }
+  .browse-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .browse-head p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .browse-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .browse-tile {
+    background: var(--coral-soft);
+    border: 1px solid rgba(242,109,91,0.28);
+    border-radius: 14px;
+    padding: 14px 0 12px;
+    text-align: center;
+  }
+  .browse-tile .ic {
+    color: var(--coral);
+    font-size: 18px;
+    line-height: 1;
+  }
+  .browse-tile .lb {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 2px 10px;
+  }
+  .cat-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .cat-head .more {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .card {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #2a2420;
+  }
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8) 100%);
+  }
+  .badge {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    background: var(--green);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .badge.en { background: #6B7280; }
+  .card .title {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+</style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <aside class="rail" aria-label="sidebar">
+      <div class="dot" title="首页">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </div>
+      <div class="dot" title="课程"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
+      <div class="dot active" title="视频"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></div>
+      <div class="dot" title="口语"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="dot" title="阅读"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div>
+      <div class="dot" title="社区"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c1.5-3 4-4.5 6-4.5S14 16 15.5 19M14 15.5c1.2 0 2.7.7 4 2.5"/></svg></div>
+      <div class="dot" title="收藏"><svg viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.8 7.2 19l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+      <div class="dot" title="历史"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div>
+    </aside>
+
+    <div class="main">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">●●● ▮▮▮ 100%</div>
+      </div>
+
+      <div class="chrome">
+        <div>
+          <h1>视频</h1>
+          <div class="sub">精选</div>
+        </div>
+        <div class="chrome-actions">
+          <div class="icon-btn" title="搜索">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+          </div>
+          <div class="files" title="本地文件">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6l2 2h10v10H3z"/></svg>
+            <span>本地文件</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="browse-head">
+        <h2>随便逛</h2>
+        <p>不影响精选片库，打开即可浏览</p>
+      </div>
+      <div class="browse-row">
+        <div class="browse-tile"><div class="ic">▶</div><div class="lb">B站</div></div>
+        <div class="browse-tile"><div class="ic">▷</div><div class="lb">YouTube</div></div>
+        <div class="browse-tile"><div class="ic">▭</div><div class="lb">美剧</div></div>
+      </div>
+
+      <div class="cat-head"><h2>每日精选</h2><span class="more">更多</span></div>
+      <div class="grid">
+        <div class="card">
+          <img src="home-study-v2-assets/study1.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge">双语</div>
+          <div class="title">Daily English Conversation</div>
+        </div>
+        <div class="card">
+          <img src="home-study-v2-assets/mic.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge">双语</div>
+          <div class="title">Podcast: Business English</div>
+        </div>
+      </div>
+
+      <div class="cat-head"><h2>TED / 演讲</h2><span class="more">更多</span></div>
+      <div class="grid">
+        <div class="card">
+          <img src="home-study-v2-assets/city.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge">双语</div>
+          <div class="title">TED Talk: The Power of Language</div>
+        </div>
+        <div class="card">
+          <img src="home-study-v2-assets/study2.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge">双语</div>
+          <div class="title">TEDx: Learning Styles</div>
+        </div>
+      </div>
+
+      <div class="cat-head"><h2>口语实战</h2><span class="more">更多</span></div>
+      <div class="grid">
+        <div class="card">
+          <img src="home-study-v2-assets/study3.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge">双语</div>
+          <div class="title">Dialogue: At the Airport</div>
+        </div>
+        <div class="card">
+          <img src="home-study-v2-assets/read.jpg" alt="" />
+          <div class="veil"></div>
+          <div class="badge en">仅英</div>
+          <div class="title">Role Play: Ordering Coffee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

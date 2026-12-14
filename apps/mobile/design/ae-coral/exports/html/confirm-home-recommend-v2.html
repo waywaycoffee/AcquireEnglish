@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home · 推荐 v2 · larger thumbs + actions row</title>
+<style>
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "AE UI";
+    src: url("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc") format("collection");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #0e0c0b;
+    --lift: #1c1714;
+    --card: #1a1614;
+    --coral: #F26D5B;
+    --coral-deep: #E25545;
+    --coral-soft: rgba(242, 109, 91, 0.18);
+    --text: #F7F1EC;
+    --muted: #A89B94;
+    --faint: #6E635C;
+    --line: rgba(247, 241, 236, 0.08);
+    --rail: #120f0e;
+    --green: #5ECF8E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #2a2420;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    font-family: "AE UI", "AE Sans", sans-serif;
+    color: var(--text);
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background:
+      radial-gradient(120% 70% at 88% -8%, rgba(242,109,91,0.22) 0%, transparent 55%),
+      linear-gradient(180deg, #14110f 0%, var(--bg) 38%, #0b0908 100%);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    display: flex;
+  }
+
+  .rail {
+    width: 52px;
+    background: linear-gradient(180deg, #1a1412 0%, var(--rail) 100%);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 54px 0 20px;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail .dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 11px;
+    flex-direction: column;
+  }
+  .rail .dot span { font-size: 9px; margin-top: 1px; }
+  .rail .dot.active {
+    background: var(--coral-soft);
+    color: var(--coral);
+    box-shadow: 0 0 0 1px rgba(242,109,91,0.35);
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px 24px 10px;
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 2px 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 10px;
+  }
+  .search {
+    flex: 1;
+    height: 36px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .hello h1 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hello p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .sec {
+    margin-top: 18px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sec-head h2 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .sec-head .meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .media-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .thumb {
+    width: 128px;
+    height: 72px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #3a2a28 0%, #1e1816 100%);
+    display: grid;
+    place-items: center;
+    color: var(--coral);
+    font-size: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(242,109,91,0.35), transparent 55%),
+      linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.45));
+  }
+  .thumb .play {
+    position: relative;
+    z-index: 1;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    color: #1a1210;
+    display: grid; place-items: center;
+    font-size: 12px;
+    padding-left: 2px;
+  }
+
+  .text-col { min-width: 0; flex: 1; }
+  .text-col .title {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .text-col .meta {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .actions-row {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+  }
+  .reserve {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 8px;
+  }
+  .dl {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .books {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .book {
+    width: 100px;
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .book .cover {
+    height: 56px;
+    border-radius: 8px;
+    background: linear-gradient(160deg, #4a3530, #221816);
+    margin-bottom: 8px;
+  }
+  .book .t { font-size: 12px; font-weight: 700; }
+  .book .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="phone" id="frame">
+    <aside class="rail">
+      <div class="dot">⌂</div>
+      <div class="dot active">★<span>推荐</span></div>
+      <div class="dot">▶</div>
+      <div class="dot">口</div>
+      <div class="dot">书</div>
+      <div class="dot">社</div>
+      <div class="dot">♥</div>
+      <div class="dot">时</div>
+    </aside>
+    <div class="main">
+      <div class="status">
+        <span>9:41</span>
+        <span>●●● ▮</span>
+      </div>
+      <div class="topbar">
+        <div class="search">⌕ 搜索视频</div>
+        <div class="icon-btn">📁</div>
+        <div class="icon-btn">🔔</div>
+      </div>
+      <div class="hello">
+        <h1>推荐</h1>
+        <p>按你的水平推荐 i+1 视频、书籍与课程。</p>
+      </div>
+
+      <section class="sec">
+        <div class="sec-head">
+          <h2>i+1 视频</h2>
+          <span class="meta">按水平</span>
+        </div>
+
+        <article class="video-card">
+          <div class="media-row">
+            <div class="thumb"><div class="play">▶</div></div>
+            <div class="text-col">
+              <div class="title">花了 6 个月，我终于搞懂了英语听力的底层逻辑</div>
+              <div class="meta">逃离平庸 · 19:56 · slow · 原声待确认 · 点此试看本集</div>
+            </div>
+          </div>
+          <div class="actions-row">
+            <span class="reserve">预约字幕</span>
+            <span class="dl">⬇</span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="media-row">
+            <div class="thumb"><div class="play">▶</div></div>
+            <div class="text-col">
+              <div class="title">一个游戏带你感受英语母语者的思维节奏</div>
+              <div class="meta">语感实验室 · 12:08 · mid · 双语可学 · 点此试看本集</div>
+            </div>
+          </div>
+          <div class="actions-row">
+            <span class="reserve">预约字幕</span>
+            <span class="dl">⬇</span>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="media-row">
+            <div class="thumb"><div class="play">▶</div></div>
+            <div class="text-col">
+              <div class="title">TED-Ed: How languages evolve — short explainers for learners</div>
+              <div class="meta">TED-Ed · 05:42 · B站 · 点此试看本集</div>
+            </div>
+          </div>
+          <div class="actions-row">
+            <span class="reserve">预约字幕</span>
+            <span class="dl">⬇</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head">
+          <h2>i+1 书籍</h2>
+          <span class="meta">按水平</span>
+        </div>
+        <div class="books">
+          <div class="book"><div class="cover"></div><div class="t">Magic Tree House</div><div class="s">A2 · 生词 18</div></div>
+          <div class="book"><div class="cover"></div><div class="t">Charlotte's Web</div><div class="s">B1 · 生词 24</div></div>
+          <div class="book"><div class="cover"></div><div class="t">时文精选</div><div class="s">B1 · 生词 16</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

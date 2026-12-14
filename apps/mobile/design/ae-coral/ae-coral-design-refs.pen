@@ -1,0 +1,397 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label home-study-review.png",
+      "x": 0,
+      "y": 0,
+      "content": "home-study-review.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-home-study-review-png",
+      "name": "home-study-review.png",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/home-study-review.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label learning-goals.png",
+      "x": 800,
+      "y": 0,
+      "content": "learning-goals.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-learning-goals-png",
+      "name": "learning-goals.png",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/learning-goals.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label recommend-cramped.jpg",
+      "x": 1600,
+      "y": 0,
+      "content": "recommend-cramped.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-recommend-cramped-jpg",
+      "name": "recommend-cramped.jpg",
+      "x": 1600,
+      "y": 40,
+      "width": 1200,
+      "height": 2670,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/recommend-cramped.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label subtitle-export/picture-book-reading-preview.png",
+      "x": 2880,
+      "y": 0,
+      "content": "subtitle-export/picture-book-reading-preview.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-subtitle-export-picture-book-reading-preview-png",
+      "name": "subtitle-export/picture-book-reading-preview.png",
+      "x": 2880,
+      "y": 40,
+      "width": 1600,
+      "height": 1681,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/picture-book-reading-preview.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label subtitle-export/tv-study-landscape-player.png",
+      "x": 4560,
+      "y": 0,
+      "content": "subtitle-export/tv-study-landscape-player.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-subtitle-export-tv-study-landscape-player-png",
+      "name": "subtitle-export/tv-study-landscape-player.png",
+      "x": 4560,
+      "y": 40,
+      "width": 2240,
+      "height": 1168,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/tv-study-landscape-player.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label subtitle-export/video-shadowing-01_player_clean.png",
+      "x": 6880,
+      "y": 0,
+      "content": "subtitle-export/video-shadowing-01_player_clean.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-subtitle-export-video-shadowing-01-player-clean-",
+      "name": "subtitle-export/video-shadowing-01_player_clean.png",
+      "x": 6880,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/video-shadowing-01_player_clean.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label subtitle-export/video-shadowing-02_record_entry.png",
+      "x": 7350,
+      "y": 0,
+      "content": "subtitle-export/video-shadowing-02_record_entry.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-subtitle-export-video-shadowing-02-record-entry-",
+      "name": "subtitle-export/video-shadowing-02_record_entry.png",
+      "x": 7350,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/video-shadowing-02_record_entry.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label subtitle-export/video-shadowing-03_shadowing_ready.png",
+      "x": 7820,
+      "y": 0,
+      "content": "subtitle-export/video-shadowing-03_shadowing_ready.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-subtitle-export-video-shadowing-03-shadowing-rea",
+      "name": "subtitle-export/video-shadowing-03_shadowing_ready.png",
+      "x": 7820,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/video-shadowing-03_shadowing_ready.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label subtitle-export/video-shadowing-04_shadowing_scored.png",
+      "x": 8290,
+      "y": 0,
+      "content": "subtitle-export/video-shadowing-04_shadowing_scored.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-subtitle-export-video-shadowing-04-shadowing-sco",
+      "name": "subtitle-export/video-shadowing-04_shadowing_scored.png",
+      "x": 8290,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/video-shadowing-04_shadowing_scored.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label subtitle-export/video-shadowing-05_dubbing_mode.png",
+      "x": 8760,
+      "y": 0,
+      "content": "subtitle-export/video-shadowing-05_dubbing_mode.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-subtitle-export-video-shadowing-05-dubbing-mode-",
+      "name": "subtitle-export/video-shadowing-05_dubbing_mode.png",
+      "x": 8760,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/subtitle-export/video-shadowing-05_dubbing_mode.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-11",
+      "name": "label today-review-full.png",
+      "x": 9230,
+      "y": 0,
+      "content": "today-review-full.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-11-today-review-full-png",
+      "name": "today-review-full.png",
+      "x": 9230,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/today-review-full.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-12",
+      "name": "label tutor-hub.png",
+      "x": 10030,
+      "y": 0,
+      "content": "tutor-hub.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-12-tutor-hub-png",
+      "name": "tutor-hub.png",
+      "x": 10030,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/tutor-hub.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-13",
+      "name": "label tutor-session-cluttered.png",
+      "x": 10830,
+      "y": 0,
+      "content": "tutor-session-cluttered.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-13-tutor-session-cluttered-png",
+      "name": "tutor-session-cluttered.png",
+      "x": 10830,
+      "y": 40,
+      "width": 1200,
+      "height": 2670,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/tutor-session-cluttered.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-14",
+      "name": "label tutor-session.png",
+      "x": 12110,
+      "y": 0,
+      "content": "tutor-session.png",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-14-tutor-session-png",
+      "name": "tutor-session.png",
+      "x": 12110,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/design-refs/tutor-session.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

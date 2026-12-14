@@ -1,0 +1,285 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label 01-video-home-dark",
+      "x": 0,
+      "y": 0,
+      "content": "01-video-home-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-01-video-home-dark",
+      "name": "01-video-home-dark",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/01-video-home-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label 01-video-home",
+      "x": 800,
+      "y": 0,
+      "content": "01-video-home",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-01-video-home",
+      "name": "01-video-home",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/01-video-home.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label 02-files-dark",
+      "x": 1600,
+      "y": 0,
+      "content": "02-files-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-02-files-dark",
+      "name": "02-files-dark",
+      "x": 1600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/02-files-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label 02-files",
+      "x": 2400,
+      "y": 0,
+      "content": "02-files",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-02-files",
+      "name": "02-files",
+      "x": 2400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/02-files.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label 03-player-entries-dark",
+      "x": 3200,
+      "y": 0,
+      "content": "03-player-entries-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-03-player-entries-dark",
+      "name": "03-player-entries-dark",
+      "x": 3200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/03-player-entries-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label 03-player-entries",
+      "x": 4000,
+      "y": 0,
+      "content": "03-player-entries",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-03-player-entries",
+      "name": "03-player-entries",
+      "x": 4000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/03-player-entries.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label 04-script-book-dark",
+      "x": 4800,
+      "y": 0,
+      "content": "04-script-book-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-04-script-book-dark",
+      "name": "04-script-book-dark",
+      "x": 4800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/04-script-book-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label 04-script-book",
+      "x": 5600,
+      "y": 0,
+      "content": "04-script-book",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-04-script-book",
+      "name": "04-script-book",
+      "x": 5600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/04-script-book.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label 05-vocab-freq",
+      "x": 6400,
+      "y": 0,
+      "content": "05-vocab-freq",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-05-vocab-freq",
+      "name": "05-vocab-freq",
+      "x": 6400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/05-vocab-freq.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label 06-export-pdf",
+      "x": 7200,
+      "y": 0,
+      "content": "06-export-pdf",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-06-export-pdf",
+      "name": "06-export-pdf",
+      "x": 7200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/numbered/06-export-pdf.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}
