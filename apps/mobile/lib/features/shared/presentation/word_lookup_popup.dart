@@ -225,12 +225,20 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
       .words
       .any((PoolWord item) => item.lemma == normalizeLexeme(widget.rawWord));
 
+  String get _selectedGloss {
+    final entry = _entry;
+    final context = widget.contextSentence.trim();
+    final contextual = entry?.contextMeaningCn?.trim() ?? '';
+    if (context.isNotEmpty && contextual.isNotEmpty &&
+        entry?.exampleSentenceEn.trim() == context) return contextual;
+    final fallback = widget.fallbackDefinitionCn?.trim() ?? '';
+    if (entry == null || entry.sourceLabel == '未配置') return fallback;
+    final definition = entry.definitionCn.trim();
+    return definition.isEmpty ? fallback : definition;
+  }
+
   Future<void> _collectToFlashcard() async {
-    final String fromEntry = (_entry?.definitionCn ?? '').trim();
-    final String fromFallback = (widget.fallbackDefinitionCn ?? '').trim();
-    final String gloss = fromEntry.isNotEmpty
-        ? fromEntry
-        : (fromFallback.isEmpty ? '' : fromFallback);
+    final String gloss = _selectedGloss;
     final bool ok = await ref
         .read(flashcardPoolProvider.notifier)
         .collect(
@@ -384,19 +392,8 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
                     ref.read(wordBookProvider.notifier).toggleFavorite(word);
                     _showMessage('已从单词本取消收藏');
                   } else {
-                    final entry = _entry;
-                    final contextual = entry?.contextMeaningCn?.trim() ?? '';
-                    final String fromEntry = contextual.isNotEmpty &&
-                        widget.contextSentence.trim().isNotEmpty &&
-                        entry?.exampleSentenceEn.trim() == widget.contextSentence.trim()
-                        ? contextual : (entry?.definitionCn ?? '').trim();
-                    final String fromFallback =
-                        (widget.fallbackDefinitionCn ?? '').trim();
-                    widget.onFavorite!(
-                      fromEntry.isNotEmpty
-                          ? fromEntry
-                          : (fromFallback.isEmpty ? null : fromFallback),
-                    );
+                    final gloss = _selectedGloss;
+                    widget.onFavorite!(gloss.isEmpty ? null : gloss);
                   }
                 },
                 isSelected: isFavorite,

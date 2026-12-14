@@ -492,7 +492,8 @@ class _PronunciationAssessmentDialogState
       try {
         final Map<String, dynamic> response = await ref
             .read(acquireApiClientProvider)
-            .evaluateRecording(widget.target.text, audio.bytes);
+            .evaluateRecording(widget.target.text, audio.bytes)
+            .timeout(const Duration(seconds: 20));
         result = PronunciationAssessmentResult.tryParse(response);
         if (result == null) {
           cloudError = StateError('评测服务返回无法解析的结果');

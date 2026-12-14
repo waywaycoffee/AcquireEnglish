@@ -24,7 +24,6 @@ List<Override> _homeTestOverrides({
 void main() {
   testWidgets(
     'recent course cards open their own episodes when switching courses',
-    skip: true, // Flaky: PlayerScreen keeps animating; covered by manual smoke.
     (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1366, 1024);
       tester.view.devicePixelRatio = 1;
@@ -74,6 +73,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
         await tester.tap(card);
+        await tester.pump(); // Push is scheduled after the frame.
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
         expect(
@@ -89,6 +89,8 @@ void main() {
           findsOneWidget,
         );
         router.pop();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 420));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
       }
@@ -144,12 +146,15 @@ void main() {
       );
       await tester.tap(sheldonCard);
       await tester.pump();
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(
         tester.widget<PlayerScreen>(find.byType(PlayerScreen)).episodeId,
         'sheldon-ep1',
       );
       router.pop();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 420));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
@@ -175,6 +180,8 @@ void main() {
       expect(router.routeInformationProvider.value.uri.path, '/');
       expect(find.text('该课程暂无可播放的剧集'), findsOneWidget);
       expect(find.byType(PlayerScreen), findsNothing);
+      // Drain the delayed catalogue write and snackbar before teardown.
+      await tester.pump(const Duration(seconds: 5));
     },
   );
 
@@ -216,10 +223,7 @@ void main() {
     expect(find.text('B站'), findsOneWidget);
     expect(find.text('本地'), findsOneWidget);
     expect(find.text('去导入课程'), findsNothing);
-    expect(
-      router.routeInformationProvider.value.uri.path,
-      SGRoute.home.route,
-    );
+    expect(router.routeInformationProvider.value.uri.path, SGRoute.home.route);
   });
 }
 
