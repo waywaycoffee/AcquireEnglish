@@ -1470,15 +1470,28 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     setState(() => _continuousPlaying = true);
     try {
       Future<Map<String, dynamic>?>? ahead;
+      final String bookKey = readingSharedPackSegment(doc.id);
+      Map<String, dynamic> index = const {};
+      if (bookKey == 'catalog_00e44c299d02edf8' ||
+          bookKey == 'se-l-frank-baum-the-wonderful-wizard-of-oz' ||
+          bookKey == 'ebook-harry-potter-01') {
+        final published = await api.fetchPublishedReadingSpeechPack(
+          relativePath: '/media/reading/packs/$bookKey/${readingVoiceSegment(voiceId)}/sentence-index-v1.json',
+          voice: voiceId,
+        ).timeout(const Duration(seconds: 2), onTimeout: () => null).catchError((Object _) => null);
+        if (published?['index'] is Map<String, dynamic>) {
+          index = published!['index'] as Map<String, dynamic>;
+        }
+      }
       bool spoke = false;
       while (active()) {
         final pageIndex = _pageIndex;
         final pageText = _pageText;
-        final units = splitReadingSpeakUnits(pageText);
-        if (units.isEmpty) ahead = null;
-        if (units.isNotEmpty) {
+        final initial = splitReadingSpeakUnits(pageText);
+        if (initial.isEmpty) ahead = null;
+        if (initial.isNotEmpty) {
           spoke = true;
-          final pack = narration.local
+          final pack = narration.local || index.isNotEmpty
               ? null
               : await (ahead ?? _warmPageSpeech(doc, pageIndex: pageIndex))
                     .timeout(
@@ -1487,20 +1500,22 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                     );
           if (!active()) return;
           ahead = null;
-          final urls = readingPackUrlsInPage(
+          final urls = <String, String>{...readingPackUrlsInPage(
             pageText,
             readingPackUrlByText(
               pack,
               absoluteUrl: api.absoluteReadingMediaUrl,
             ),
-          );
+          )};
+          final units = alignPublishedNarration(pageText, initial, index, voiceId,
+            api.absoluteReadingMediaUrl, urls);
           await narration.page(
             units: units,
             active: active,
             resolve: (unit) =>
                 _resolveSpeakUrl(unit: unit, voiceId: voiceId, packUrls: urls),
             onUnit: (i) {
-              if (!narration.local &&
+              if (index.isEmpty && !narration.local &&
                   i == units.length - 1 &&
                   pageIndex + 1 < _pages.length) {
                 ahead = _warmPageSpeech(doc, pageIndex: pageIndex + 1);

@@ -4004,6 +4004,14 @@ class AcquireApiClient {
   String absoluteReadingMediaUrl(String rawUrl) {
     final String trimmed = rawUrl.trim();
     if (trimmed.isEmpty) return trimmed;
+    final Uri? source = Uri.tryParse(trimmed);
+    if (source != null &&
+        source.host == 'acquireenglish.oss-cn-guangzhou.aliyuncs.com' &&
+        source.queryParameters.containsKey('x-oss-signature') &&
+        RegExp(r'^/media/reading/tts/[a-z0-9_-]+/[0-9a-f]{40}\.mp3$').hasMatch(source.path)) {
+      return Uri.parse(Endpoints.normalizeBaseUrl(_dio.options.baseUrl))
+          .resolve(source.path).toString();
+    }
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       return trimmed;
     }
