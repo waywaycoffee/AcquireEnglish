@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
 import '../../authentication/presentation/auth_session.dart';
+import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../../serial_manga/presentation/shared_novel_genre_sheet.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
@@ -26,16 +27,30 @@ Future<SyllabusImportOverlap?> activateBookWithOverlap(
   WidgetRef ref,
   SyllabusBook book,
 ) async {
+  final BuildContext owner = ref.context;
+  bool stillSelected() =>
+      owner.mounted && ref.read(syllabusBooksProvider).activeBookId == book.id;
   final bool activated = await ref
       .read(syllabusBooksProvider.notifier)
       .setActiveBook(book.id);
-  if (!activated) return null;
+  if (!activated || !stillSelected()) return null;
+  // The skill profile depends on the active syllabus via adaptive CEFR.
+  // Coordinate here to avoid a circular dependency in the book notifier.
+  await ref.read(learnerSkillProfileProvider.notifier).alignVocabBandFromSyllabus(
+    examTag: book.examTag,
+    title: book.title,
+  );
+  if (!stillSelected()) return null;
   final int quota =
       ref.read(wordReviewSettingsProvider).dailyNewLimit.clamp(0, 150);
   await ref
       .read(dailyReviewProvider.notifier)
       .syncNewLimitFromWordSettings(quota);
-  return ref.read(dailyReviewProvider.notifier).applySyllabusImportOverlap(book);
+  if (!stillSelected()) return null;
+  final SyllabusImportOverlap overlap = await ref
+      .read(dailyReviewProvider.notifier)
+      .applySyllabusImportOverlap(book);
+  return stillSelected() ? overlap : null;
 }
 
 /// Activate [book], then open a book-scoped review session.

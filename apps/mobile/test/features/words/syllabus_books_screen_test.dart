@@ -1,13 +1,16 @@
 import 'dart:io';
 
+
+import 'package:common_learn_english/features/daily_review/presentation/syllabus_overlap_dialog.dart';
 import 'package:common_learn_english/features/exam/domain/exam_profile.dart';
 import 'package:common_learn_english/features/exam/presentation/exam_profile_provider.dart';
+import 'package:common_learn_english/features/learner_model/presentation/learner_skill_profile_provider.dart';
+import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
 import 'package:common_learn_english/features/words/domain/server_syllabus_catalog.dart';
 import 'package:common_learn_english/features/words/domain/syllabus_book.dart';
 import 'package:common_learn_english/features/words/presentation/syllabus_books_provider.dart';
 import 'package:common_learn_english/features/words/presentation/syllabus_books_screen.dart';
 import 'package:common_learn_english/features/words/presentation/widgets/goal_shelves_widgets.dart';
-import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,6 +66,14 @@ class _FakeBooks extends SyllabusBooksNotifier {
   );
 }
 
+class _SupersededBooks extends _FakeBooks {
+  @override
+  Future<bool> setActiveBook(String bookId) async {
+    state = state.copyWith(activeBookId: 'cet6');
+    return true;
+  }
+}
+
 class _FakeExam extends ExamProfileNotifier {
   @override
   ExamProfile build() => const ExamProfile();
@@ -98,6 +109,46 @@ Future<void> _pump(
 Finder card(String id) => find.byKey(ValueKey<String>('vocab-card-$id'));
 
 void main() {
+  testWidgets('superseded book selection does not seed a stale session', (
+    WidgetTester tester,
+  ) async {
+    late WidgetRef owner;
+    await tester.pumpWidget(
+      ProviderScope(
+        // ignore: always_specify_types
+        overrides: [syllabusBooksProvider.overrideWith(_SupersededBooks.new)],
+        child: Consumer(builder: (BuildContext context, WidgetRef ref, Widget? child) {
+          owner = ref;
+          return const SizedBox();
+        }),
+      ),
+    );
+    final SyllabusBook book = owner.read(syllabusBooksProvider).bookById('cet4')!;
+    expect(await activateBookWithOverlap(owner, book), isNull);
+    expect(owner.read(syllabusBooksProvider).activeBookId, 'cet6');
+  });
+
+  testWidgets('active book can seed reviews with the adaptive learner profile loaded', (
+    WidgetTester tester,
+  ) async {
+    late WidgetRef owner;
+    await tester.pumpWidget(
+      ProviderScope(
+        // ignore: always_specify_types
+        overrides: [syllabusBooksProvider.overrideWith(_FakeBooks.new)],
+        child: Consumer(builder: (BuildContext context, WidgetRef ref, Widget? child) {
+          owner = ref;
+          ref.watch(learnerSkillProfileProvider);
+          return const SizedBox();
+        }),
+      ),
+    );
+    final SyllabusBook book = owner.read(syllabusBooksProvider).bookById('cet4')!;
+    expect(await activateBookWithOverlap(owner, book), isNotNull);
+    await tester.pumpAndSettle();
+    expect(owner.read(syllabusBooksProvider).activeBookId, 'cet4');
+  });
+
   test('regression: picker sources have no left category rail', () {
     for (final String f in <String>[
       'lib/features/words/presentation/syllabus_books_screen.dart',
