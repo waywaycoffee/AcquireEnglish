@@ -15,6 +15,7 @@ import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/forest_boss_challenge.dart';
 import '../domain/forest_learning.dart';
 import '../domain/battle_motion.dart';
 import '../../daily_review/domain/daily_review.dart';
@@ -209,8 +210,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _lootCandy = 0;
   int _lootShards = 0;
   bool _quizBusy = false;
-  bool _bossPhase1Done = false;
-  bool _bossPhase2Done = false;
+  final ForestBossChallenge _challenge = ForestBossChallenge();
   bool _finishing = false;
   bool _loading = true;
   String? _loadError;
@@ -645,14 +645,18 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
       final _Mob? boss = _boss;
       if (boss != null) {
-        if (!_bossPhase1Done) {
-          _bossPhase1Done = true;
-          _audio.play(WgSfx.boss);
-          _shake = 1;
-          unawaited(_runBossSegment(phase: 1));
-        } else if (!_bossPhase2Done && boss.hp <= boss.maxHp * 0.5) {
-          _bossPhase2Done = true;
-          unawaited(_runBossSegment(phase: 2));
+        final List<WordGuardCard>? round = _challenge.beginRound(
+          hp: boss.hp,
+          maxHp: boss.maxHp,
+          deck: _deck,
+          nextWord: _deckIndex,
+        );
+        if (round != null) {
+          if (_challenge.phase == 1) {
+            _audio.play(WgSfx.boss);
+            _shake = 1;
+          }
+          unawaited(_runBossSegment(round, phase: _challenge.phase));
         }
       }
 
@@ -1071,14 +1075,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  /// 一段首领题 = 两道选择 + 一道口语跟读；两段平均分决定大招伤害。
-  Future<void> _runBossSegment({required int phase}) async {
+  /// 一段首领题 = 两道选择 + 一道口语跟读；每段独立结算伤害。
+  Future<void> _runBossSegment(
+    List<WordGuardCard> round, {
+    required int phase,
+  }) async {
     if (_quizBusy || !mounted) return;
     _quizBusy = true;
     final List<BossQuizQuestion> questions = <BossQuizQuestion>[];
     for (int i = 0; i < 2; i++) {
-      final WordGuardCard card =
-          _deck[(_deckIndex + phase * 2 + i) % _deck.length];
+      final WordGuardCard card = round[i];
       // 同上：中文题干 → 英文选项。
       final String right = card.lemma;
       final Set<String> seen = <String>{right};
@@ -1099,8 +1105,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         ),
       );
     }
-    final WordGuardCard speakCard =
-        _deck[(_deckIndex + phase * 2 + 2) % _deck.length];
+    final WordGuardCard speakCard = round.last;
     double earned = 0;
     int asked = 0;
     final BossQuizOutcome outcome = await showBossQuizSegment(
@@ -1117,7 +1122,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             ).showSnackBar(const SnackBar(content: Text("暂时无法播放，请切换到释义")));
         }
       },
-      title: phase == 1 ? '首领考验' : '首领再考',
+      title: '${widget.stage.bossName} · 第 $phase 轮',
     );
     _skipped += questions.length - outcome.asked;
     _wrong.addAll(_deck.where((c) => outcome.leaks.contains(c.lemma)));
@@ -1436,7 +1441,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                         candy: state.candy + _lootCandy,
                         onQuit: () => Navigator.of(context).maybePop(),
                       ),
-                      if (boss != null) _BossBar(boss: boss),
+                      if (boss != null)
+                        _BossBar(boss: boss, name: widget.stage.bossName),
                       Expanded(
                         child: LayoutBuilder(
                           builder: (BuildContext context, BoxConstraints c) {
@@ -1641,11 +1647,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
-    final bool circle = m.boss && m.kind != _MobKind.flyer;
     return SizedBox.square(
       key: ObjectKey(m),
       dimension: side,
-      child: circle
+      child: m.boss
           ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
           : Image.asset(asset, fit: BoxFit.contain),
     );
@@ -2159,7 +2164,6 @@ class _Mob {
     required this.x,
     this.kind = _MobKind.slime,
     this.progress = 0,
-    this.boss = false,
     this.marked = false,
   });
 
@@ -2168,7 +2172,7 @@ class _Mob {
   final _MobKind kind;
   final double x;
   final double speed;
-  final bool boss;
+  bool get boss => kind == _MobKind.boss;
   final bool marked;
   final int maxHp;
   int hp;
@@ -2577,7 +2581,8 @@ class _TopBar extends StatelessWidget {
 }
 
 class _BossBar extends StatelessWidget {
-  const _BossBar({required this.boss});
+  const _BossBar({required this.boss, required this.name});
+  final String name;
 
   final _Mob boss;
 
@@ -2596,7 +2601,7 @@ class _BossBar extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                '${boss.card.lemma}  首领',
+                '$name · ${(boss.hp * 100 / boss.maxHp).ceil()}%',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 12,

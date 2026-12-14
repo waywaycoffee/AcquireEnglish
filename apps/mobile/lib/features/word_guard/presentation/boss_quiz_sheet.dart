@@ -151,15 +151,17 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
               children: <Widget>[
                 const Text('👑', style: TextStyle(fontSize: 18)),
                 const SizedBox(width: 6),
-                Text(
-                  '${widget.title} · ${_index + 1}/${widget.questions.length}',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w900,
-                    color: AppDesignTokens.textPrimary,
+                Expanded(
+                  child: Text(
+                    '${widget.title} · ${_index + 1}/${widget.questions.length}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
+                      color: AppDesignTokens.textPrimary,
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 6),
                 Text(
                   q.listen && !_showHint ? '听音选英文' : '看中文选英文',
                   style: TextStyle(
