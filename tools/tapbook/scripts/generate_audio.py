@@ -19,6 +19,39 @@ from pathlib import Path
 TICKS_PER_SECOND = 10_000_000
 WORD_EDGE_PUNCTUATION = string.punctuation + "“”‘’—–…"
 TOKEN_RE = re.compile(r"[^\W_]+(?:[’'][^\W_]+)*(?:-[^\W_]+)*", re.UNICODE)
+# Magazine / stub ZH placeholders — do not spend Edge TTS quota on these.
+PLACEHOLDER_ZH_TEXTS = frozenset({"（待译）", "(待译)", "待译", "[待译]"})
+MANIFEST_FLUSH_EVERY = 8
+# Edge TTS often stalls or rejects very long utterances; chunk page narration.
+MAX_TTS_CHARS = 1600
+CHUNK_TIMEOUT_SEC = 180
+
+
+def chunk_spoken_text(text: str, max_chars: int = MAX_TTS_CHARS) -> list[str]:
+    text = normalize_text(text)
+    if not text:
+        return []
+    if len(text) <= max_chars:
+        return [text]
+    chunks: list[str] = []
+    buf = ""
+    for sentence in re.split(r"(?<=[.!?。！？])\s+", text):
+        if not sentence:
+            continue
+        if len(buf) + len(sentence) + 1 <= max_chars:
+            buf = f"{buf} {sentence}".strip()
+            continue
+        if buf:
+            chunks.append(buf)
+        if len(sentence) <= max_chars:
+            buf = sentence
+        else:
+            for i in range(0, len(sentence), max_chars):
+                chunks.append(sentence[i : i + max_chars])
+            buf = ""
+    if buf:
+        chunks.append(buf)
+    return chunks
 
 
 def normalize_text(text: str) -> str:
@@ -53,6 +86,14 @@ def text_hash(text: str) -> str:
 def text_tokens(text: str) -> list[str]:
     normalized = unicodedata.normalize("NFKC", text).replace("’", "'")
     return [token.casefold() for token in TOKEN_RE.findall(normalized)]
+
+
+def timing_compare_tokens(text: str) -> list[str]:
+    """Flatten hyphenated tokens so Edge WordBoundary splits still match page text."""
+    flat: list[str] = []
+    for token in text_tokens(text):
+        flat.extend(part for part in token.split("-") if part)
+    return flat
 
 
 def atomic_json(path: Path, value: dict) -> None:
@@ -97,7 +138,13 @@ def load_book(book_path: Path, root: Path) -> dict:
     return book
 
 
-def make_jobs(book: dict, settings: dict) -> tuple[list[dict], dict[int, dict]]:
+def make_jobs(
+    book: dict,
+    settings: dict,
+    *,
+    skip_word_audio: bool = False,
+    max_page_chars: int = 0,
+) -> tuple[list[dict], dict[int, dict]]:
     jobs_by_key: dict[str, dict] = {}
     page_jobs: dict[int, dict] = {}
 
@@ -123,52 +170,115 @@ def make_jobs(book: dict, settings: dict) -> tuple[list[dict], dict[int, dict]]:
     for page in book["pages"]:
         index = int(page["index"])
         page_jobs[index] = {}
-        for word in page.get("words", []):
-            spoken = clean_word(str(word.get("text", "")))
-            if not spoken:
-                continue
-            canonical = spoken.casefold()
-            key = cache_key(canonical, settings["voiceEn"], settings["rate"], settings["volume"], settings["pitch"])
-            rel_path = f"audio/words/en/{key[:24]}.mp3"
-            job = add_job("word", canonical, settings["voiceEn"], rel_path)
-            word["audio"] = job["path"]
+        if skip_word_audio:
+            for word in page.get("words", []):
+                if isinstance(word, dict):
+                    word["audio"] = ""
+        else:
+            for word in page.get("words", []):
+                spoken = clean_word(str(word.get("text", "")))
+                if not spoken:
+                    continue
+                canonical = spoken.casefold()
+                key = cache_key(canonical, settings["voiceEn"], settings["rate"], settings["volume"], settings["pitch"])
+                rel_path = f"audio/words/en/{key[:24]}.mp3"
+                job = add_job("word", canonical, settings["voiceEn"], rel_path)
+                word["audio"] = job["path"]
 
         english_text = normalize_text(str(page.get("enText", "")))
         if english_text:
+            spoken_en = english_text
+            if max_page_chars > 0 and len(spoken_en) > max_page_chars:
+                # Keep display enText intact; only truncate what Edge speaks.
+                spoken_en = spoken_en[:max_page_chars].rsplit(" ", 1)[0] or spoken_en[:max_page_chars]
             rel_path = f"audio/pages/en-{index:03d}.mp3"
-            job = add_job("english-page", english_text, settings["voiceEn"], rel_path, index)
+            job = add_job("english-page", spoken_en, settings["voiceEn"], rel_path, index)
             page["englishAudio"] = job["path"]
             page_jobs[index]["english"] = job
         else:
             page["englishAudio"] = None
 
         chinese_text = normalize_text(str(page.get("zhText", "")))
-        if chinese_text:
+        if chinese_text and chinese_text not in PLACEHOLDER_ZH_TEXTS:
             rel_path = f"audio/pages/zh-{index:03d}.mp3"
             job = add_job("chinese-page", chinese_text, settings["voiceZh"], rel_path, index)
             page["chineseAudio"] = job["path"]
             page_jobs[index]["chinese"] = job
         else:
             page["chineseAudio"] = None
+            if chinese_text in PLACEHOLDER_ZH_TEXTS:
+                page["zhText"] = ""
     return list(jobs_by_key.values()), page_jobs
 
 
 def prior_entry(cache: dict, job: dict, root: Path) -> dict | None:
     entry = cache.get("files", {}).get(job["path"])
-    if not isinstance(entry, dict) or entry.get("cacheKey") != job["cacheKey"]:
-        return None
     try:
         path = relative_asset_path(root, job["path"])
     except ValueError:
         return None
     if not path.is_file() or path.stat().st_size == 0:
         return None
+
+    if isinstance(entry, dict) and entry.get("cacheKey") == job["cacheKey"]:
+        if job["kind"] == "english-page":
+            timings = entry.get("wordTimings", [])
+            cached_tokens = [
+                token
+                for timing in timings
+                if isinstance(timing, dict)
+                for token in timing_compare_tokens(str(timing.get("text", "")))
+            ]
+            if cached_tokens != timing_compare_tokens(job["text"]):
+                return None
+        return entry
+
+    # Resume after hard kill / subprocess timeout: MP3 on disk but manifest never flushed.
+    # english-page still needs wordTimings — force re-synth when cache entry is missing.
     if job["kind"] == "english-page":
-        timings = entry.get("wordTimings", [])
-        cached_tokens = [token for timing in timings if isinstance(timing, dict) for token in text_tokens(str(timing.get("text", "")))]
-        if cached_tokens != text_tokens(job["text"]):
-            return None
-    return entry
+        return None
+    return {
+        "cacheKey": job["cacheKey"],
+        "textHash": job["textHash"],
+        "kind": job["kind"],
+        "voice": job["voice"],
+        "bytes": path.stat().st_size,
+        "wordTimings": [],
+        "resumedFromDisk": True,
+    }
+
+
+async def _synthesize_one_chunk(
+    edge_tts,
+    text: str,
+    voice: str,
+    settings: dict,
+) -> tuple[bytes, list[dict]]:
+    audio_chunks: list[bytes] = []
+    timings: list[dict] = []
+
+    async def _stream() -> None:
+        communicate = edge_tts.Communicate(
+            text,
+            voice,
+            rate=settings["rate"],
+            volume=settings["volume"],
+            pitch=settings["pitch"],
+            boundary="WordBoundary",
+        )
+        async for message in communicate.stream():
+            if message.get("type") == "audio":
+                audio_chunks.append(message.get("data", b""))
+            elif message.get("type") == "WordBoundary":
+                boundary = boundary_seconds(message)
+                if boundary:
+                    timings.append(boundary)
+
+    await asyncio.wait_for(_stream(), timeout=CHUNK_TIMEOUT_SEC)
+    audio_bytes = b"".join(audio_chunks)
+    if not audio_bytes:
+        raise RuntimeError("Edge TTS returned empty audio")
+    return audio_bytes, timings
 
 
 async def synthesize(edge_tts, job: dict, root: Path, settings: dict, retries: int) -> dict:
@@ -176,29 +286,35 @@ async def synthesize(edge_tts, job: dict, root: Path, settings: dict, retries: i
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".part")
     last_error = None
+    parts = chunk_spoken_text(job["text"])
+    if not parts:
+        raise RuntimeError("empty TTS text")
     for attempt in range(retries):
         try:
-            audio_chunks = []
-            timings = []
-            communicate = edge_tts.Communicate(
-                job["text"],
-                job["voice"],
-                rate=settings["rate"],
-                volume=settings["volume"],
-                pitch=settings["pitch"],
-                boundary="WordBoundary",
-            )
-            async for message in communicate.stream():
-                if message.get("type") == "audio":
-                    audio_chunks.append(message.get("data", b""))
-                elif message.get("type") == "WordBoundary":
-                    boundary = boundary_seconds(message)
-                    if boundary:
-                        timings.append(boundary)
-            audio_bytes = b"".join(audio_chunks)
-            if not audio_bytes:
-                raise RuntimeError("Edge TTS returned empty audio")
-            temporary.write_bytes(audio_bytes)
+            audio_parts: list[bytes] = []
+            timings: list[dict] = []
+            time_offset = 0.0
+            for part in parts:
+                audio_bytes, part_timings = await _synthesize_one_chunk(
+                    edge_tts, part, job["voice"], settings
+                )
+                audio_parts.append(audio_bytes)
+                for timing in part_timings:
+                    timings.append(
+                        {
+                            "text": timing["text"],
+                            "start": round(timing["start"] + time_offset, 6),
+                            "duration": timing["duration"],
+                        }
+                    )
+                # Estimate chunk duration from last boundary, else ~bytes/bitrate.
+                if part_timings:
+                    last = part_timings[-1]
+                    time_offset += float(last["start"]) + float(last["duration"])
+                else:
+                    time_offset += max(0.4, len(audio_bytes) * 8 / 128000)
+            blob = b"".join(audio_parts)
+            temporary.write_bytes(blob)
             if temporary.stat().st_size == 0:
                 raise RuntimeError("Edge TTS returned empty audio")
             os.replace(temporary, output)
@@ -227,22 +343,64 @@ async def synthesize(edge_tts, job: dict, root: Path, settings: dict, retries: i
     raise RuntimeError(str(last_error or "Edge TTS synthesis failed"))
 
 
-async def synthesize_jobs(edge_tts, jobs: list[dict], root: Path, settings: dict, old_cache: dict, concurrency: int, retries: int):
+async def synthesize_jobs(
+    edge_tts,
+    jobs: list[dict],
+    root: Path,
+    settings: dict,
+    old_cache: dict,
+    concurrency: int,
+    retries: int,
+    *,
+    voices: dict | None = None,
+    flush_path: Path | None = None,
+):
     semaphore = asyncio.Semaphore(concurrency)
     results: dict[str, dict] = {}
     errors: list[dict] = []
+    completed = 0
+    lock = asyncio.Lock()
+
+    def flush_manifest() -> None:
+        if flush_path is None:
+            return
+        manifest = {
+            "schemaVersion": 1,
+            "provider": "edge-tts",
+            "voices": voices or {},
+            "settings": {"rate": settings["rate"], "volume": settings["volume"], "pitch": settings["pitch"]},
+            "files": results,
+            "errors": errors,
+            "partial": True,
+        }
+        atomic_json(flush_path, manifest)
 
     async def process(job: dict) -> None:
+        nonlocal completed
         cached = prior_entry(old_cache, job, root)
         if cached:
-            results[job["path"]] = cached
+            async with lock:
+                results[job["path"]] = cached
+                completed += 1
             return
         async with semaphore:
             try:
                 result = await synthesize(edge_tts, job, root, settings, retries)
-                results[job["path"]] = result
+                async with lock:
+                    results[job["path"]] = result
+                    completed += 1
+                    if completed % MANIFEST_FLUSH_EVERY == 0:
+                        flush_manifest()
             except Exception as exc:
-                errors.append({"code": "tts_failed", "task": job["kind"], "path": job["path"], "message": str(exc)[:300]})
+                async with lock:
+                    errors.append(
+                        {
+                            "code": "tts_failed",
+                            "task": job["kind"],
+                            "path": job["path"],
+                            "message": str(exc)[:300],
+                        }
+                    )
 
     await asyncio.gather(*(process(job) for job in jobs))
     return results, errors
@@ -283,8 +441,41 @@ async def build_audio(book: dict, book_path: Path, root: Path, args, edge_tts) -
     except json.JSONDecodeError:
         old_cache = {}
 
-    jobs, page_jobs = make_jobs(book, settings)
-    results, errors = await synthesize_jobs(edge_tts, jobs, root, settings, old_cache, args.concurrency, args.retries)
+    skip_word_audio = bool(getattr(args, "skip_word_audio", False))
+    max_page_chars = int(getattr(args, "max_page_chars", 0) or 0)
+    jobs, page_jobs = make_jobs(
+        book,
+        settings,
+        skip_word_audio=skip_word_audio,
+        max_page_chars=max_page_chars,
+    )
+    pending = sum(1 for job in jobs if prior_entry(old_cache, job, root) is None)
+    print(
+        json.dumps(
+            {
+                "phase": "tts_jobs",
+                "totalJobs": len(jobs),
+                "pendingJobs": pending,
+                "skipWordAudio": skip_word_audio,
+                "maxPageChars": max_page_chars,
+                "concurrency": args.concurrency,
+            },
+            ensure_ascii=False,
+        ),
+        flush=True,
+    )
+    voices = {"en": args.voice_en, "zh": args.voice_zh}
+    results, errors = await synthesize_jobs(
+        edge_tts,
+        jobs,
+        root,
+        settings,
+        old_cache,
+        args.concurrency,
+        args.retries,
+        voices=voices,
+        flush_path=cache_path,
+    )
 
     for page in book["pages"]:
         index = int(page["index"])
@@ -294,16 +485,18 @@ async def build_audio(book: dict, book_path: Path, root: Path, args, edge_tts) -
             page["wordTimings"] = entry.get("wordTimings", [])
         else:
             page["wordTimings"] = []
-    book["voices"] = {"en": args.voice_en, "zh": args.voice_zh}
+    book["voices"] = voices
     atomic_json(book_path, book)
 
     manifest = {
         "schemaVersion": 1,
         "provider": "edge-tts",
-        "voices": {"en": args.voice_en, "zh": args.voice_zh},
+        "voices": voices,
         "settings": {"rate": args.rate, "volume": args.volume, "pitch": args.pitch},
         "files": results,
         "errors": errors,
+        "partial": False,
+        "skipWordAudio": skip_word_audio,
     }
     atomic_json(cache_path, manifest)
     return manifest
@@ -325,6 +518,17 @@ def main() -> int:
     build.add_argument("--pitch", default="+0Hz")
     build.add_argument("--concurrency", type=int, default=2)
     build.add_argument("--retries", type=int, default=3)
+    build.add_argument(
+        "--skip-word-audio",
+        action="store_true",
+        help="Skip per-word MP3 clips (page narration + wordTimings only). Use for thick scanned magazines.",
+    )
+    build.add_argument(
+        "--max-page-chars",
+        type=int,
+        default=0,
+        help="If >0, truncate English/Chinese page TTS text to this many characters (display text unchanged).",
+    )
     args = parser.parse_args()
     if args.command is None:
         parser.error("choose 'voices' or 'build'")
