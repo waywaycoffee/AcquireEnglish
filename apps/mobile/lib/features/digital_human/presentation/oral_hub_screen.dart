@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shell/presentation/door_highlight.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
 import 'oral_session_flow.dart';
@@ -18,15 +18,11 @@ class OralHubScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _OralEntryCard(
-            card: AppDesignTokens.appWhite,
-            border: AppDesignTokens.borderGray,
-            accent: AppDesignTokens.navAccent,
-            ink: AppDesignTokens.textPrimary,
-            muted: AppDesignTokens.textSecondary,
-            icon: Icons.mic_none_rounded,
+          DoorHighlight(
+            theme: DoorTheme.speaking,
+            action: '开始对话',
             title: '开口聊一聊',
-            subtitle: '选个话题，和 AI 练一段英语对话',
+            subtitle: '选个话题，和 AI 练英语',
             onTap: () => openOralSession(
               context,
               const OralSessionRequest(title: '自由对话', subtitle: '选一个你想聊的话题'),
@@ -99,88 +95,6 @@ class OralHubScreen extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _OralEntryCard extends StatelessWidget {
-  const _OralEntryCard({
-    required this.card,
-    required this.border,
-    required this.accent,
-    required this.ink,
-    required this.muted,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final Color card;
-  final Color border;
-  final Color accent;
-  final Color ink;
-  final Color muted;
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: card,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: border),
-          ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: ink,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 13,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: muted),
-            ],
-          ),
-        ),
       ),
     );
   }

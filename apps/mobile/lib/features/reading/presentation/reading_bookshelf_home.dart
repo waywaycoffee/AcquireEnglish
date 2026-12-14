@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shell/presentation/door_highlight.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
 import '../data/reading_cover_cache.dart';
@@ -114,8 +115,12 @@ class ReadingBookshelfHome extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           if (continueDoc == null)
-            _EmptyContinueCard(
-              onBrowse: () => context.push('/reading/novels'),
+            DoorHighlight(
+              theme: DoorTheme.reading,
+              title: '找一本喜欢的书',
+              subtitle: '读过的书会出现在这里',
+              action: '去选小说',
+              onTap: () => context.push('/reading/novels'),
             )
           else
             _ContinueCard(
@@ -199,66 +204,6 @@ class ReadingBookshelfHome extends ConsumerWidget {
             ],
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _EmptyContinueCard extends StatelessWidget {
-  const _EmptyContinueCard({required this.onBrowse});
-
-  final VoidCallback onBrowse;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              '还没有在读的书',
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '从小说或绘本挑一本，读过的会出现在这里',
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 13,
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              height: 46,
-              child: FilledButton(
-                onPressed: onBrowse,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: const Text(
-                  '去选书 →',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

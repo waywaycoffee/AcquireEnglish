@@ -27,6 +27,19 @@ class ShortcutGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color ink = AppDesignTokens.textPrimary;
+    final List<Color> tones = AppDesignTokens.isDark
+        ? const <Color>[
+            Color(0xFFFF9584),
+            Color(0xFF82C6FF),
+            Color(0xFF7CDBC0),
+            Color(0xFFC0ACFF),
+          ]
+        : const <Color>[
+            Color(0xFFB64632),
+            Color(0xFF2669AD),
+            Color(0xFF007C73),
+            Color(0xFF7351B7),
+          ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -61,7 +74,7 @@ class ShortcutGroup extends StatelessWidget {
                   : 4;
               return Wrap(
                 children: <Widget>[
-                  for (final DoorShortcut item in items)
+                  for (final (int index, DoorShortcut item) in items.indexed)
                     SizedBox(
                       width: box.maxWidth / columns,
                       child: Semantics(
@@ -70,15 +83,24 @@ class ShortcutGroup extends StatelessWidget {
                           onTap: item.onTap ?? () => context.push(item.route!),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              vertical: 12,
+                              vertical: 8,
                               horizontal: 2,
                             ),
                             child: Column(
                               children: <Widget>[
-                                Icon(
-                                  item.icon,
-                                  size: 23,
-                                  color: AppDesignTokens.navAccent,
+                                Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
+                                    color: tones[index % tones.length]
+                                        .withValues(alpha: 0.11),
+                                    borderRadius: BorderRadius.circular(13),
+                                  ),
+                                  child: Icon(
+                                    item.icon,
+                                    size: 22,
+                                    color: tones[index % tones.length],
+                                  ),
                                 ),
                                 const SizedBox(height: 6),
                                 Text(

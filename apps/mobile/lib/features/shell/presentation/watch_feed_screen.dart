@@ -359,32 +359,80 @@ class _Feed extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: <Widget>[
-        ShortcutGroup(
+        Row(
+          children: <Widget>[
+            Expanded(
+              flex: 2,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  backgroundColor: AppDesignTokens.appWhite,
+                  foregroundColor: AppDesignTokens.textSecondary,
+                  minimumSize: const Size(0, 48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: onSearch,
+                icon: const Icon(Icons.search_rounded),
+                label: const Text('搜索视频'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.navAccent,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: onImport,
+                child: const Text('导入视频'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          spacing: 10,
+          children: <Widget>[
+            for (final (IconData icon, String label, String route)
+                in const <(IconData, String, String)>[
+                  (Icons.folder_open_outlined, '本地文件', '/library/local-files'),
+                  (Icons.video_library_outlined, '视频库', '/library?view=list'),
+                ])
+              Expanded(
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    backgroundColor: AppDesignTokens.appWhite,
+                    foregroundColor: AppDesignTokens.textPrimary,
+                    minimumSize: const Size(0, 48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  onPressed: () => context.push(route),
+                  icon: Icon(icon, color: AppDesignTokens.navAccent),
+                  label: Text(label),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        const ShortcutGroup(
           items: <DoorShortcut>[
-            DoorShortcut.action(Icons.search_rounded, '搜索视频', onSearch),
-            DoorShortcut.action(Icons.file_upload_outlined, '导入视频', onImport),
-            const DoorShortcut(
-              Icons.folder_open_outlined,
-              '本地文件',
-              '/library/local-files',
-            ),
-            const DoorShortcut(
-              Icons.video_library_outlined,
-              '视频库',
-              '/library?view=list',
-            ),
-            const DoorShortcut(Icons.headphones_outlined, '磨耳朵', '/ear-grind'),
-            const DoorShortcut(
-              Icons.mic_none_rounded,
-              '配音',
-              '/library?tab=dubbing',
-            ),
-            const DoorShortcut(
+            DoorShortcut(Icons.headphones_outlined, '磨耳朵', '/ear-grind'),
+            DoorShortcut(Icons.mic_none_rounded, '配音', '/library?tab=dubbing'),
+            DoorShortcut(
               Icons.movie_filter_outlined,
               '剧场',
               '/library?tab=drama',
             ),
-            const DoorShortcut(
+            DoorShortcut(
               Icons.ondemand_video_outlined,
               'YouTube',
               '/library?tab=youtube',

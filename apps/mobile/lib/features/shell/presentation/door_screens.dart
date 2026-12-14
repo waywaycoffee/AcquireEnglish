@@ -9,6 +9,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pachinko_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
+import 'door_highlight.dart';
 import 'shell_page.dart';
 import 'shortcut_group.dart';
 
@@ -86,10 +87,11 @@ class StudyDoorScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _LinkRow(
-            icon: Icons.today_rounded,
+          DoorHighlight(
+            theme: DoorTheme.study,
+            action: '查看任务',
             title: '今日学习',
-            subtitle: '今日任务、推荐内容和学习日志',
+            subtitle: '任务、推荐和学习日志',
             onTap: () => context.push('/home'),
           ),
           const SizedBox(height: 12),
@@ -181,16 +183,25 @@ class PlayDoorScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _OpenCard(
-            eyebrow: '游戏系统',
+          DoorHighlight(
+            theme: DoorTheme.play,
             title: '森林守卫',
-            subtitle: '学习攒糖果，听音辨词，守住这一关',
+            subtitle: '听音辨词，和伙伴守护森林',
             action: '进入游戏大厅',
-            onPressed: () {
+            onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
               );
             },
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '伙伴与挑战',
+            style: TextStyle(
+              color: AppDesignTokens.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 12),
           for (final (IconData, String, String, Widget) entry
@@ -232,8 +243,9 @@ class MineDoorScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _LinkRow(
-            icon: Icons.insights_outlined,
+          DoorHighlight(
+            theme: DoorTheme.growth,
+            action: '查看成长',
             title: '学习成长',
             subtitle: '六维能力和学习投入',
             onTap: () => context.push('/growth?tab=viz'),
@@ -286,85 +298,6 @@ class MineDoorScreen extends StatelessWidget {
             onTap: () => context.push('/settings/preferences'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _OpenCard extends StatelessWidget {
-  const _OpenCard({
-    required this.eyebrow,
-    required this.title,
-    required this.subtitle,
-    required this.action,
-    required this.onPressed,
-  });
-
-  final String eyebrow;
-  final String title;
-  final String subtitle;
-  final String action;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              eyebrow,
-              style: TextStyle(
-                color: AppDesignTokens.navAccent,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              title,
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              subtitle,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 13,
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              height: 44,
-              child: FilledButton(
-                onPressed: onPressed,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: Text(
-                  action,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
