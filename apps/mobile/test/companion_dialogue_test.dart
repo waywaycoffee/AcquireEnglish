@@ -71,6 +71,11 @@ void main() {
 
       await pumpReply();
       expect(find.text('Who is thirsty?'), findsOneWidget);
+      await tester.tap(find.byTooltip('放大老师头像'));
+      await tester.pump();
+      expect(find.byTooltip('缩小老师头像'), findsOneWidget);
+      await tester.tap(find.byTooltip('缩小老师头像'));
+      await tester.pump();
       await tester.enterText(find.byType(TextField), 'What does thirsty mean?');
       await tester.tap(find.byIcon(Icons.send));
       await pumpReply();

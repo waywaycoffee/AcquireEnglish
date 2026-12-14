@@ -33,6 +33,28 @@ void main() {
     for (int i = 0; i < 10; i++) {
       shader.setFloat(i, 0);
     }
+    shader.setFloat(0, 48);
+    shader.setFloat(1, 48);
+    final src = ui.PictureRecorder();
+    ui.Canvas(src).drawColor(const ui.Color(0xFF336699), ui.BlendMode.src);
+    final picture = src.endRecording();
+    final image = await picture.toImage(8, 8);
+    for (int i = 0; i < 5; i++) {
+      shader.setImageSampler(i, image);
+    }
+    final rec = ui.PictureRecorder();
+    ui.Canvas(rec).drawRect(
+      const ui.Rect.fromLTWH(0, 0, 48, 48),
+      ui.Paint()..shader = shader,
+    );
+    final output = rec.endRecording();
+    final rendered = await output.toImage(48, 48);
+    final bytes = await rendered.toByteData();
+    expect(bytes!.getUint8((24 * 48 + 24) * 4 + 3), 255);
+    rendered.dispose();
+    output.dispose();
+    image.dispose();
+    picture.dispose();
     shader.dispose();
   });
 }
