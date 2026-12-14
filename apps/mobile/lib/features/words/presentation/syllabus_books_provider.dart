@@ -10,7 +10,6 @@ import 'package:hive_ce/hive.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../sync/data/acquire_api_client.dart';
-import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../domain/syllabus_book.dart';
 import 'word_book_provider.dart';
 
@@ -345,11 +344,6 @@ class SyllabusBooksNotifier extends Notifier<SyllabusBooksState> {
     ref.read(currentLearningKindProvider.notifier).record('book');
     if (Hive.isBoxOpen('prefs'))
       await Hive.box<String>('prefs').put('current_learning_kind', 'book');
-    // Active syllabus book CEFR strongly sets vocab skill band.
-    await ref.read(learnerSkillProfileProvider.notifier).alignVocabBandFromSyllabus(
-          examTag: book.examTag,
-          title: book.title,
-        );
   if (ref.read(authSessionProvider).isLoggedIn) {
     unawaited(
       ref.read(acquireApiClientProvider).fetchOrGenerateSerialChapter(
