@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import os
 import re
 import string
@@ -221,14 +222,24 @@ def prior_entry(cache: dict, job: dict, root: Path) -> dict | None:
         return None
 
     if isinstance(entry, dict) and entry.get("cacheKey") == job["cacheKey"]:
+        if "bytes" in entry and entry["bytes"] != path.stat().st_size:
+            return None
         if job["kind"] == "english-page":
             timings = entry.get("wordTimings", [])
-            cached_tokens = [
-                token
-                for timing in timings
-                if isinstance(timing, dict)
-                for token in timing_compare_tokens(str(timing.get("text", "")))
-            ]
+            if not isinstance(timings, list) or not timings:
+                return None
+            cached_tokens = []
+            previous_start = 0.0
+            for timing in timings:
+                if not isinstance(timing, dict) or not isinstance(timing.get("text"), str):
+                    return None
+                start, duration = timing.get("start"), timing.get("duration")
+                if any(type(t) not in (int, float) or not math.isfinite(t) for t in (start, duration)):
+                    return None
+                if start < previous_start or duration <= 0:
+                    return None
+                previous_start = start
+                cached_tokens.extend(timing_compare_tokens(timing["text"]))
             if cached_tokens != timing_compare_tokens(job["text"]):
                 return None
         return entry
