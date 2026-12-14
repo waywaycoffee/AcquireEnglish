@@ -93,7 +93,8 @@ class _WgPetActorState extends State<WgPetActor>
     super.didUpdateWidget(oldWidget);
     if (widget.petId != oldWidget.petId) _loadImage();
     if (widget.animateIdle && !_ticker.isActive) _ticker.start();
-    if (widget.actionSeq != oldWidget.actionSeq &&
+    if ((widget.actionSeq != oldWidget.actionSeq ||
+            widget.action != oldWidget.action) &&
         widget.action != WgPetAction.idle) {
       _play(widget.action);
     }
@@ -123,7 +124,8 @@ class _WgPetActorState extends State<WgPetActor>
     }
     _updateBlink(_seconds);
     _clock.value = _seconds;
-    if (!widget.animateIdle && !widget.autoMood &&
+    if (!widget.animateIdle &&
+        !widget.autoMood &&
         (_mode == WgPetAction.idle ||
             (_mode == WgPetAction.rest &&
                 _seconds - _actStart >= _actDur.inMicroseconds / 1000000))) {
@@ -172,6 +174,9 @@ class _WgPetActorState extends State<WgPetActor>
   }
 
   Duration _durationOf(WgPetAction a) => switch (a) {
+    WgPetAction.write ||
+    WgPetAction.think ||
+    WgPetAction.trophy ||
     WgPetAction.read ||
     WgPetAction.listen ||
     WgPetAction.wave ||
@@ -394,6 +399,75 @@ class _MomentProps extends CustomPainter {
     canvas.save();
     canvas.scale(size.shortestSide / 100);
     switch (action) {
+      case WgPetAction.write:
+        tint(const Color(0xFFFFF7DE));
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            const Rect.fromLTWH(28, 72, 44, 23),
+            const Radius.circular(3),
+          ),
+          pen,
+        );
+        tint(WgPalette.leafDark);
+        pen.strokeWidth = 2;
+        for (int i = 0; i < 3; i++) {
+          final double y = 77 + i * 6;
+          canvas.drawLine(
+            Offset(33, y),
+            Offset(33 + 31 * (phase * 3 - i).clamp(0, 1), y),
+            pen,
+          );
+        }
+        final Offset nib = Offset(
+          33 + 31 * ((phase * 3) % 1),
+          77 + 6 * (phase * 3).floorToDouble(),
+        );
+        tint(WgPalette.candy);
+        canvas.drawLine(nib, nib.translate(13, -20), pen..strokeWidth = 5);
+      case WgPetAction.think:
+        tint(WgPalette.gold);
+        for (int i = 0; i < 3; i++) {
+          canvas.drawCircle(
+            Offset(73 + i * 8.0, 20 - i * 5.0),
+            2 + 2 * math.sin(math.pi * (phase * 3 - i).clamp(0, 1)),
+            pen,
+          );
+        }
+        if (phase > .5) {
+          canvas.drawCircle(const Offset(89, 10), 7 * k, pen);
+          canvas.drawLine(
+            const Offset(87, 19),
+            const Offset(91, 19),
+            pen..strokeWidth = 2,
+          );
+        }
+      case WgPetAction.trophy:
+      case WgPetAction.win:
+      case WgPetAction.evolve:
+        canvas.translate(50, 58 - 46 * k);
+        canvas.rotate(.16 * math.sin(phase * math.pi * 4));
+        final Path star = Path();
+        for (int i = 0; i < 10; i++) {
+          final Offset v = Offset.fromDirection(
+            -math.pi / 2 + i * math.pi / 5,
+            (i.isEven ? 15 : 7) * k,
+          );
+          if (i == 0) {
+            star.moveTo(v.dx, v.dy);
+          } else {
+            star.lineTo(v.dx, v.dy);
+          }
+        }
+        star.close();
+        tint(WgPalette.gold);
+        canvas.drawPath(star, pen);
+        tint(Colors.white);
+        canvas.drawPath(
+          star,
+          pen
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.8,
+        );
       case WgPetAction.read:
         canvas.translate(50, 92 - 11 * k);
         for (final double d in [-1.0, 1.0]) {

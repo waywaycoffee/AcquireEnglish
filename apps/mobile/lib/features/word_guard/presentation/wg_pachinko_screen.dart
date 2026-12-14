@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
+import 'fx/reward_events.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -61,6 +63,8 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
   bool _dropping = false;
   bool _booking = false;
   String _pendingText = '';
+  final List<RewardEvent> _pendingRewards = <RewardEvent>[];
+  String _dropAccount = '';
   bool _settling = false;
   WordGuardFxAtlas? _atlas;
   String _fxName = '';
@@ -169,11 +173,14 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     final index = marbleSlotFor(_rng.nextInt(100));
     final slot = _kSlots[index].slot;
     _booking = true;
+    _dropAccount = ref.read(studyAccountProvider);
+    _pendingRewards.clear();
     try {
       final reward = await ref
           .read(wordGuardCollectiblesProvider.notifier)
           .grantRewards(
             useMarble: true,
+            present: _pendingRewards.addAll,
             candy: switch (slot) {
               _Slot.candy => 8 + _rng.nextInt(8),
               _Slot.shield => 4,
@@ -229,7 +236,10 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
 
   Future<void> _resolve() async {
     final _SlotDef def = _kSlots[_targetSlot];
-    final String text = _pendingText;
+    final bool sameAccount = _dropAccount == ref.read(studyAccountProvider);
+    final String text = sameAccount ? _pendingText : '';
+    if (sameAccount) ref.read(rewardBusProvider).emitAll(_pendingRewards);
+    _pendingRewards.clear();
     _fxName = switch (def.slot) {
       _Slot.candy => 'candy-fly',
       _Slot.shards => 'egg-hatch',
@@ -242,7 +252,11 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
     setState(() {
       _dropping = false;
       _settling = false;
-      _resultText = text.isEmpty ? '落槽：${def.label}' : text;
+      _resultText = !sameAccount
+          ? ''
+          : text.isEmpty
+          ? '落槽：${def.label}'
+          : text;
       _fxSeq++;
     });
   }

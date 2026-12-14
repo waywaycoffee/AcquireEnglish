@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../data/exam_error_book_store.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_profile.dart';
@@ -290,6 +291,7 @@ class _ExamReadingMockSessionState
             FilledButton(
               onPressed: () {
                 if (_qIndex + 1 >= paper.questions.length) {
+                  ref.read(rewardBusProvider).completeTask('阅读交卷');
                   setState(() => _finished = true);
                   return;
                 }

@@ -26,6 +26,7 @@ import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
+import 'fx/skill_motion.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
@@ -84,6 +85,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   late final _BattleFxPainter _effects = _BattleFxPainter(this);
   late final _SparkPainter _sparks = _SparkPainter(this);
   bool _quietFx = false;
+  int _petActionSeq = 0;
+  double _nextPetAttack = 0;
+  WgPetAction _petAction = WgPetAction.idle;
+
+  void _react(WgPetAction action) {
+    if (_quietFx) return;
+    _nextPetAttack = _clock + (action == WgPetAction.cheer ? 1.65 : .75);
+    _petAction = action;
+    _petActionSeq++;
+  }
+
   bool _started = false;
 
   /// 战斗内部时钟，技能冷却都用它算。
@@ -555,6 +567,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           if (!blocked) {
             _barrier = (_barrier - dmg).clamp(0, _barrierMax);
             _audio.play(WgSfx.breach);
+            _react(WgPetAction.hurt);
             _shake = max(_shake, 0.8);
             _flash = max(_flash, 0.5);
           }
@@ -755,6 +768,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
     final int base = max(4, (_profile.atk * 0.45 * mul).round());
     final int power = max(3, (base * (0.5 + 0.5 * hold)).round());
+    if (_clock >= _nextPetAttack) _react(WgPetAction.attack);
     _bullets.add(
       _Bullet(
         x: _petAnchor.dx,
@@ -1183,6 +1197,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _flash = 1;
         _shake = 1;
         _audio.play(WgSfx.skill);
+        _react(WgPetAction.attack);
+        _pulses.add(
+          _Pulse(
+            skill: WgSkillId.wordBurst,
+            x: boss.x,
+            y: _targetY(boss),
+            color: BrandPalette.gold,
+            radius: .36,
+          ),
+        );
         _hit(boss, max(1, (boss.maxHp * damage).round()), ability: true);
       });
     }
@@ -1192,7 +1216,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   // ------------------------------------------------------------ 技能释放
 
   void _cast(WgSkillSlot slot) {
-    if (!slot.ready(_clock) || _finishing) return;
+    if (!slot.ready(_clock) || _finishing || _quizBusy) return;
+    _react(
+      slot.id == WgSkillId.healPulse ? WgPetAction.cheer : WgPetAction.attack,
+    );
     final WgSkillPower p = skillPower(slot.id, slot.level, _profile);
     slot.readyAt = _clock + slot.def.cooldown;
     _audio.play(WgSfx.skill);
@@ -1207,6 +1234,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _bannerSeq++;
         _banner = active.map((c) => c.title).join(' · ');
         _assistSeq++;
+      }
+      if (slot.id == WgSkillId.rapidFire ||
+          slot.id == WgSkillId.guardShield ||
+          slot.id == WgSkillId.chainBolt) {
+        _pulses.add(
+          _Pulse(
+            skill: slot.id,
+            x: .5,
+            y: .82,
+            color: slot.def.color,
+            radius: .19,
+          ),
+        );
       }
       switch (slot.id) {
         case WgSkillId.frostNova:
@@ -1234,6 +1274,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               break;
             if (_paired(ForestCombo.iceBolt))
               m.slowUntil = max(m.slowUntil, _clock + 2);
+            _pulses.add(
+              _Pulse(
+                skill: slot.id,
+                x: m.x,
+                y: _targetY(m),
+                color: const Color(0xFFB49BFF),
+                radius: .15,
+              ),
+            );
             _beams.add(
               _Beam(
                 x1: fx,
@@ -1373,7 +1422,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
     String hint = '';
     if (cleared) {
-      await notifier.grantRewards(candy: _lootCandy, shards: _lootShards);
+      final WordGuardEarnResult loot = await notifier.grantRewards(
+        candy: _lootCandy,
+        shards: _lootShards,
+      );
       final WordGuardEarnResult first = await notifier.markStageCleared(
         stageId: widget.stage.key,
         candy: widget.stage.firstClearCandy,
@@ -1381,9 +1433,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         boxes: widget.stage.firstClearBoxes,
         stars: stars,
       );
-      hint = first.message.isEmpty
-          ? '本局战利品 +$_lootCandy 糖果 · +$_lootShards 碎片'
-          : first.message;
+      hint = <String>[
+        if (loot.candyDelta > 0) '糖果 +${loot.candyDelta}',
+        if (loot.shardDelta > 0) '碎片 +${loot.shardDelta}',
+        if (first.message.isNotEmpty) first.message,
+      ].join(' · ');
     }
     if (!mounted) return;
     await Navigator.of(context).pushReplacement<void, void>(
@@ -2120,9 +2174,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 child: WgPetActor(
                   petId: _profile.pet.id,
                   size: 72,
-                  autoMood: !rapid,
-                  action: rapid ? WgPetAction.attack : WgPetAction.idle,
-                  actionSeq: rapid ? (_clock * 3).floor() : 0,
+                  animateIdle: !_quietFx,
+                  action: _quietFx ? WgPetAction.idle : _petAction,
+                  actionSeq: _petActionSeq,
                 ),
               ),
             ],

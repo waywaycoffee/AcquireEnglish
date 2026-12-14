@@ -67,6 +67,33 @@ class _BattleFxPainter extends CustomPainter {
         );
       }
     }
+    for (final _Mob m in battle._mobs) {
+      final bool frozen = m.slowUntil > battle._clock;
+      final bool armored = m.kind == _MobKind.shield && m.hp * 2 > m.maxHp;
+      final bool summoning = m.kind == _MobKind.summon && m.age > 2;
+      if (!frozen && !armored && !summoning) continue;
+      final Offset center = Offset(
+        m.x * size.width,
+        battle._targetY(m) * size.height,
+      );
+      final double r = (m.boss ? 68.0 : 36.0) + sin(phase * 6) * 2;
+      pen
+        ..strokeWidth = 2.5
+        ..color = frozen
+            ? const Color(0xE891E9FF)
+            : armored
+            ? const Color(0xE8FFC461)
+            : const Color(0xE89EFF97);
+      for (int i = 0; i < 6; i++) {
+        canvas.drawArc(
+          Rect.fromCircle(center: center, radius: r),
+          i * pi / 3 + phase,
+          .82,
+          false,
+          pen,
+        );
+      }
+    }
     final List<_Pulse> rings = battle._pulses;
     for (
       int i = max(0, rings.length - (quiet ? 3 : 12));
@@ -95,6 +122,9 @@ class _BattleFxPainter extends CustomPainter {
         );
       }
       if (quiet) continue;
+      if (p.skill != null) {
+        paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
+      }
       final int count = large ? 12 : 6;
       for (int j = 0; j < count; j++) {
         final double angle = j * 2 * pi / count + p.x * 13;
@@ -236,20 +266,36 @@ class _MobMotion extends FlowDelegate {
         size,
       );
       final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit);
-      final double sway = battle._quietFx ? 0 : sin(now * 5.2 + m.x * 9) * .048;
+      final double beat = battle._quietFx
+          ? 0
+          : sin(now * (m.boss ? 3.4 : 6.2) + m.x * 9);
+      final (double lift, double squash, double sway) = switch (m.kind) {
+        _MobKind.flyer => (beat * 9, beat * .04, beat * .13),
+        _MobKind.shield => (beat.abs() * 2, 0.0, beat * .035),
+        _MobKind.split => (beat.abs() * 7, beat * .13, beat * .05),
+        _MobKind.heal => (beat * 3, beat * .07, beat * .08),
+        _MobKind.summon => (beat * 6, 0.0, beat * .025),
+        _MobKind.slime => (beat.abs() * 5, beat * .085, beat * .05),
+        _MobKind.boss => (beat * 4, beat * .025, beat * .025),
+      };
       context.paintChild(
         i,
         transform: Matrix4.identity()
-          ..translateByDouble(x, y - kick * (m.boss ? 6 : 14), 0, 1)
+          ..translateByDouble(x, y - lift - kick * (m.boss ? 6 : 14), 0, 1)
           ..rotateZ(sway + kick * (m.x > .5 ? .12 : -.12))
-          ..scaleByDouble(1 + .19 * kick, 1 - .10 * kick, 1, 1)
+          ..scaleByDouble(
+            1 + .19 * kick + squash,
+            1 - .10 * kick - squash,
+            1,
+            1,
+          )
           ..translateByDouble(-body.width / 2, -body.height / 2, 0, 1),
       );
       context.paintChild(
         i + 1,
         transform: Matrix4.translationValues(
           (x - label.width / 2).clamp(0.0, max(0.0, size.width - label.width)),
-          y - body.height / 2 - label.height - 2,
+          y - lift - body.height / 2 - label.height - 2,
           0,
         ),
       );
