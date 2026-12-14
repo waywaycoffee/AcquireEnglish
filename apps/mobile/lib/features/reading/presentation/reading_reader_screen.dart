@@ -46,6 +46,7 @@ import '../../words/presentation/learner_level_provider.dart';
 import '../../words/presentation/vocab_preview_sheet.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/reading_continuous_tts.dart';
+import '../data/reading_narration.dart';
 import '../data/reading_gloss.dart';
 import '../data/reading_slice_store.dart';
 import '../data/reading_tts.dart';
@@ -149,6 +150,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   ReadingTtsGender _ttsGender = ReadingTtsGender.female;
   int? _highlightWordIndex;
   int _continuousGeneration = 0;
+  WordPronunciationService? _localReader;
   Player? _readingAudio;
   Completer<void>? _readingDone;
   Duration _audioPos = Duration.zero;
@@ -820,7 +822,8 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     context.go('/reading');
   }
 
-  void _openPage(ReadingDoc doc, int index) {
+  void _openPage(ReadingDoc doc, int index, {bool automatic = false}) {
+    if (!automatic && _continuousPlaying) unawaited(_stopContinuous());
     _saveDebounce?.cancel();
     setState(() {
       _pageIndex = index;
@@ -1105,6 +1108,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     _continuousGeneration += 1;
     if (_readingDone?.isCompleted == false) _readingDone!.complete();
     unawaited(_readingAudio?.stop());
+    unawaited(_localReader?.stop());
     _saveDebounce?.cancel();
     _readingTick?.cancel();
     _scroll.dispose();
@@ -1162,13 +1166,23 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
 
   Future<void> _speakReading(String text, {double? rate}) async {
     if (!await _allowReadingAudio()) return;
+    final generation = _continuousGeneration;
     try {
-      await speakReadingText(
-        ref,
+      final reader = ref.read(wordPronunciationServiceProvider);
+      final url = await ref
+          .read(acquireApiClientProvider)
+          .readingSpeech(text, _ttsGender.aliyunVoiceId)
+          .timeout(const Duration(seconds: 4))
+          .catchError((Object _) => '');
+      if (!mounted || generation != _continuousGeneration) return;
+      _localReader = reader;
+      await reader.speak(
         text,
         rate: rate ?? _effectiveRate,
-        gender: _ttsGender,
+        recordedUrl: url.isEmpty ? null : url,
+        preferCloud: false,
       );
+      if (generation == _continuousGeneration) _localReader = null;
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1242,6 +1256,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }
 
   Future<void> _stopContinuous() async {
+    _localReader = null;
     _continuousGeneration += 1;
     if (_readingDone?.isCompleted == false) _readingDone!.complete();
     unawaited(_readingAudio?.stop());
@@ -1421,51 +1436,6 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
   }
 
-  /// Ask ECS / 5060 Ti to pre-generate this page (+ next) into shared packs.
-  /// If pack is not ready yet, also warm a page-level CosyVoice URL for instant play.
-  Future<void> _enqueuePageSpeechPregen(ReadingDoc doc) async {
-    _ensurePages(doc);
-    try {
-      final AcquireApiClient api = ref.read(acquireApiClientProvider);
-      final String voiceId = _ttsGender.aliyunVoiceId;
-      final Map<String, dynamic>? pack = await _warmPageSpeech(
-        doc,
-        pageIndex: _pageIndex,
-      );
-      final String page = _pageText.trim();
-      if (page.isNotEmpty) {
-        final List<ReadingSpeakUnit> packUnits = speakUnitsFromReadingPack(
-          page,
-          pack,
-        );
-        final Map<String, String> packUrls = readingPackUrlsInPage(
-          page,
-          readingPackUrlByText(
-            pack,
-            absoluteUrl: api.absoluteReadingMediaUrl,
-          ),
-        );
-        // Mismatched packs must not suppress the page-level warm synth.
-        final bool packReady =
-            packUnits.isNotEmpty && readingPackCoversUnits(packUnits, packUrls);
-        if (!packReady) {
-          unawaited(
-            api
-                .readingSpeech(page, voiceId)
-                .timeout(const Duration(seconds: 90), onTimeout: () => '')
-                .catchError((Object _) => ''),
-          );
-        }
-      }
-      final int next = _pageIndex + 1;
-      if (next < _pages.length) {
-        unawaited(_warmPageSpeech(doc, pageIndex: next, fetchIfMissing: true));
-      }
-    } catch (_) {
-      // Prefetch is best-effort; playback can still synth on demand.
-    }
-  }
-
   Future<String> _resolveSpeakUrl({
     required ReadingSpeakUnit unit,
     required String voiceId,
@@ -1488,229 +1458,213 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       return;
     }
     if (!await _allowReadingAudio()) return;
+    if (!mounted || _continuousPlaying) return;
     final int generation = ++_continuousGeneration;
-    // Never tokenize / synth the whole novel — page-scoped only (crash fix).
+    bool active() => mounted && generation == _continuousGeneration;
     _ensurePages(doc);
-    final String pageText = _pageText;
-    final List<ReadingSpeakUnit> sentenceUnits = splitReadingSpeakUnits(
-      pageText,
-    );
-    if (sentenceUnits.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('本节没有可朗读的英文句子')));
-      }
-      return;
-    }
-
-    final AcquireApiClient api = ref.read(acquireApiClientProvider);
-    final String voiceId = _ttsGender.aliyunVoiceId;
-    final Map<String, dynamic>? pack = await _warmPageSpeech(
-      doc,
-      pageIndex: _pageIndex,
-    );
-    // Warm next page while we speak this one.
-    final int nextPage = _pageIndex + 1;
-    if (nextPage < _pages.length) {
-      unawaited(_warmPageSpeech(doc, pageIndex: nextPage));
-    }
-
-    final Map<String, String> packUrls = readingPackUrlsInPage(
-      pageText,
-      readingPackUrlByText(
-        pack,
-        absoluteUrl: api.absoluteReadingMediaUrl,
-      ),
-    );
-    // Packs are paginated server-side, so page-N.json can belong to a totally
-    // different passage. Only trust it when every sentence on the current page
-    // has cached audio; otherwise the reader would play the wrong text.
-    final bool usePack = readingPackCoversUnits(sentenceUnits, packUrls);
-
-    // Always speak sentence by sentence: every unit maps to one
-    // content-addressed mp3, so mixed pack / pre-generated cache still works
-    // and the highlight follows the screen exactly. Page-level one-shot synth
-    // is gone — ECS DashScope synthesis is disabled, so it could only fail.
-    final List<ReadingSpeakUnit> units = sentenceUnits;
-    if (units.isEmpty) return;
-
-    setState(() {
-      _continuousPlaying = true;
-      _speakUnitIndex = 0;
-      _speakUnitCount = units.length;
-      _audioPos = Duration.zero;
-      _audioDur = Duration.zero;
-      _audioSeeking = false;
-    });
-    if (mounted) {
-      final String modeLabel = usePack
-          ? '缓存配音'
-          : (units.length == 1 ? '整节配音' : '分段配音');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _pages.length > 1
-                ? '连续朗读本节（${_pageIndex + 1}/${_pages.length}）· $modeLabel · ${units.length} 段'
-                : '连续朗读 · $modeLabel · ${units.length} 段',
-          ),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
-
-    // Live path: prefetch next page as one CosyVoice call while this page plays.
-    if (!usePack && nextPage < _pages.length) {
-      final String nextText = _pages[nextPage].trim();
-      if (nextText.isNotEmpty) {
-        unawaited(
-          api
-              .readingSpeech(nextText, voiceId)
-              .timeout(const Duration(seconds: 90), onTimeout: () => '')
-              .catchError((Object _) => ''),
-        );
-      }
-    }
-
-    final Player player = Player();
+    final api = ref.read(acquireApiClientProvider);
+    final voiceId = _ttsGender.aliyunVoiceId;
+    final narration = ReadingNarration();
+    final player = Player();
     _readingAudio = player;
-    Future<String>? prefetchNext;
-    Future<String>? prefetchAhead;
+    setState(() => _continuousPlaying = true);
     try {
-      for (int i = 0; i < units.length; i++) {
-        if (!mounted || generation != _continuousGeneration) return;
-        final ReadingSpeakUnit unit = units[i];
-        if (mounted) {
-          setState(() {
-            _speakUnitIndex = i;
-            _audioPos = Duration.zero;
-            _audioDur = Duration.zero;
-          });
-        }
-        final Future<String> urlFuture =
-            prefetchNext ??
-            _resolveSpeakUrl(unit: unit, voiceId: voiceId, packUrls: packUrls);
-        // Prefetch 2–3 units ahead (pack = CDN open; live = CosyVoice).
-        prefetchNext = i + 1 < units.length
-            ? (prefetchAhead ??
-                  _resolveSpeakUrl(
-                    unit: units[i + 1],
-                    voiceId: voiceId,
-                    packUrls: packUrls,
-                  ))
-            : null;
-        prefetchAhead = i + 2 < units.length
-            ? _resolveSpeakUrl(
-                unit: units[i + 2],
-                voiceId: voiceId,
-                packUrls: packUrls,
-              )
-            : null;
-        if (i + 3 < units.length) {
-          unawaited(
-            _resolveSpeakUrl(
-              unit: units[i + 3],
-              voiceId: voiceId,
-              packUrls: packUrls,
+      Future<Map<String, dynamic>?>? ahead;
+      bool spoke = false;
+      while (active()) {
+        final pageIndex = _pageIndex;
+        final pageText = _pageText;
+        final units = splitReadingSpeakUnits(pageText);
+        if (units.isEmpty) ahead = null;
+        if (units.isNotEmpty) {
+          spoke = true;
+          final pack = narration.local
+              ? null
+              : await (ahead ?? _warmPageSpeech(doc, pageIndex: pageIndex))
+                    .timeout(
+                      const Duration(milliseconds: 1500),
+                      onTimeout: () => null,
+                    );
+          if (!active()) return;
+          ahead = null;
+          final urls = readingPackUrlsInPage(
+            pageText,
+            readingPackUrlByText(
+              pack,
+              absoluteUrl: api.absoluteReadingMediaUrl,
             ),
           );
-        }
-        final String url = await urlFuture;
-        if (url.isEmpty) {
-          throw StateError('朗读暂不可用，请稍后重试');
-        }
-        if (!mounted || generation != _continuousGeneration) return;
-        final Completer<void> done = Completer<void>();
-        _readingDone = done;
-        bool started = false;
-        bool sawProgress = false;
-        bool finishing = false;
-        final Duration endGrace = pronunciationEndGraceFor(unit.text);
-        // media_kit often keeps completed=true across open(); ignore EOS until
-        // this unit has actually started and advanced.
-        void scheduleFinish() {
-          if (done.isCompleted || finishing) return;
-          if (!started || !sawProgress) return;
-          finishing = true;
-          unawaited(() async {
-            await Future<void>.delayed(endGrace);
-            if (!done.isCompleted) done.complete();
-          }());
-        }
-
-        final StreamSubscription<bool> playing = player.stream.playing.listen((
-          bool value,
-        ) {
-          if (value) {
-            started = true;
-            return;
-          }
-          if (started && sawProgress) scheduleFinish();
-        });
-        final StreamSubscription<bool> completed = player.stream.completed
-            .listen((bool value) {
-              if (value && started && sawProgress) scheduleFinish();
-            });
-        final StreamSubscription<String> errors = player.stream.error.listen((
-          String error,
-        ) {
-          if (!done.isCompleted) done.completeError(StateError(error));
-        });
-        final int pageWordBase = unit.firstWordIndex;
-        final StreamSubscription<Duration> position = player.stream.position
-            .listen((Duration position) {
-              if (!mounted || generation != _continuousGeneration) {
-                if (!done.isCompleted) done.complete();
-                return;
-              }
-              if (position.inMilliseconds >= 80) {
-                sawProgress = true;
-              }
-              final Duration total = player.state.duration;
-              final int durationMs = total.inMilliseconds;
-              if (durationMs <= 0) return;
-              // Near the end, treat as finished even if completed is sticky.
-              if (started &&
-                  sawProgress &&
-                  position.inMilliseconds >= (durationMs * 0.96).round()) {
-                scheduleFinish();
-              }
-              final int local =
-                  (position.inMilliseconds / durationMs * unit.wordCount)
-                      .floor()
-                      .clamp(0, unit.wordCount - 1);
-              if (_audioSeeking) {
-                setState(() => _highlightWordIndex = pageWordBase + local);
-                return;
+          await narration.page(
+            units: units,
+            active: active,
+            resolve: (unit) =>
+                _resolveSpeakUrl(unit: unit, voiceId: voiceId, packUrls: urls),
+            onUnit: (i) {
+              if (!narration.local &&
+                  i == units.length - 1 &&
+                  pageIndex + 1 < _pages.length) {
+                ahead = _warmPageSpeech(doc, pageIndex: pageIndex + 1);
               }
               setState(() {
-                _audioPos = position;
-                _audioDur = total;
-                _highlightWordIndex = pageWordBase + local;
+                _speakUnitIndex = i;
+                _speakUnitCount = units.length;
+                _highlightWordIndex = units[i].firstWordIndex;
+                _audioPos = _audioDur = Duration.zero;
               });
-            });
-        try {
-          try {
-            await player.stop();
-          } catch (_) {}
-          await player.open(Media(url), play: true);
-          final double cloudRate = _cloudPlaybackRate;
-          if ((cloudRate - 1.0).abs() > 0.02) {
-            await player.setRate(cloudRate);
-          }
-          await done.future.timeout(const Duration(minutes: 5) + endGrace);
-        } finally {
-          if (identical(_readingDone, done)) _readingDone = null;
-          await playing.cancel();
-          await completed.cancel();
-          await errors.cancel();
-          await position.cancel();
+            },
+            onFallback: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('云端配音暂不可用，本次改用设备英文朗读')),
+              );
+            },
+            device: (unit) async {
+              final reader = ref.read(wordPronunciationServiceProvider);
+              _localReader = reader;
+              try {
+                await reader.speak(
+                  unit.text,
+                  rate: _effectiveRate,
+                  preferCloud: false,
+                );
+              } finally {
+                if (active()) _localReader = null;
+              }
+            },
+            play: (url, unit) async {
+              try {
+                await player.stop();
+                if (!active()) return;
+                final Completer<void> done = Completer<void>();
+                _readingDone = done;
+                // Errors can arrive before open() returns.
+                done.future.ignore();
+                Timer? stalled;
+                void resetWatchdog() {
+                  stalled?.cancel();
+                  stalled = Timer(const Duration(seconds: 8), () {
+                    if (!done.isCompleted)
+                      done.completeError(TimeoutException('audio stalled'));
+                  });
+                }
+
+                resetWatchdog();
+                Duration lastPosition = Duration.zero;
+                bool started = false;
+                bool sawProgress = false;
+                bool finishing = false;
+                const endGrace = Duration(milliseconds: 60);
+                // media_kit often keeps completed=true across open(); ignore EOS until
+                // this unit has actually started and advanced.
+                void scheduleFinish() {
+                  if (done.isCompleted || finishing) return;
+                  if (!started || !sawProgress) return;
+                  finishing = true;
+                  unawaited(() async {
+                    await Future<void>.delayed(endGrace);
+                    if (!done.isCompleted) done.complete();
+                  }());
+                }
+
+                final StreamSubscription<bool> playing = player.stream.playing
+                    .listen((bool value) {
+                      if (value) {
+                        started = true;
+                        return;
+                      }
+                      if (started && sawProgress && player.state.completed)
+                        scheduleFinish();
+                    });
+                final StreamSubscription<bool> completed = player
+                    .stream
+                    .completed
+                    .listen((bool value) {
+                      if (value && started && sawProgress) scheduleFinish();
+                    });
+                final StreamSubscription<String> errors = player.stream.error
+                    .listen((String error) {
+                      if (!done.isCompleted)
+                        done.completeError(StateError(error));
+                    });
+                final int pageWordBase = unit.firstWordIndex;
+                final StreamSubscription<Duration>
+                position = player.stream.position.listen((Duration position) {
+                  if (!mounted || generation != _continuousGeneration) {
+                    if (!done.isCompleted) done.complete();
+                    return;
+                  }
+                  if (position > lastPosition) {
+                    lastPosition = position;
+                    sawProgress = true;
+                    resetWatchdog();
+                  }
+                  final Duration total = player.state.duration;
+                  final int durationMs = total.inMilliseconds;
+                  if (durationMs <= 0) return;
+                  // Near the end, treat as finished even if completed is sticky.
+                  if (started &&
+                      sawProgress &&
+                      position.inMilliseconds >= durationMs - 40) {
+                    scheduleFinish();
+                  }
+                  final int local =
+                      (position.inMilliseconds / durationMs * unit.wordCount)
+                          .floor()
+                          .clamp(0, unit.wordCount - 1);
+                  if (_audioSeeking) {
+                    setState(() => _highlightWordIndex = pageWordBase + local);
+                    return;
+                  }
+                  setState(() {
+                    _audioPos = position;
+                    _audioDur = total;
+                    _highlightWordIndex = pageWordBase + local;
+                  });
+                });
+                try {
+                  await player
+                      .open(Media(url), play: true)
+                      .timeout(const Duration(seconds: 8));
+                  final double cloudRate = _cloudPlaybackRate;
+                  if ((cloudRate - 1.0).abs() > 0.02) {
+                    await player.setRate(cloudRate);
+                  }
+                  await done.future.timeout(
+                    const Duration(minutes: 5) + endGrace,
+                  );
+                } finally {
+                  stalled?.cancel();
+                  if (identical(_readingDone, done)) _readingDone = null;
+                  await playing.cancel();
+                  await completed.cancel();
+                  await errors.cancel();
+                  await position.cancel();
+                }
+              } catch (_) {
+                await player.stop();
+                rethrow;
+              }
+            },
+          );
         }
+        if (!active() || pageIndex + 1 >= _pages.length) break;
+        _openPage(doc, pageIndex + 1, automatic: true);
+        await Future<void>.delayed(Duration.zero);
+      }
+      if (!spoke && active()) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('没有可朗读的英文句子')));
       }
     } catch (error) {
       if (mounted && generation == _continuousGeneration) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(readingSpeechFailureMessage(error))),
+          SnackBar(
+            content: Text(
+              narration.local
+                  ? '设备英文朗读不可用，请检查系统英文语音包'
+                  : readingSpeechFailureMessage(error),
+            ),
+          ),
         );
       }
     } finally {
@@ -1933,7 +1887,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     final int page = _pageIndex;
     if (_interactiveReady && _interactivePage == page) return;
     _ensurePages(doc);
-    unawaited(_enqueuePageSpeechPregen(doc));
+    if (!_continuousPlaying) unawaited(_warmPageSpeech(doc, pageIndex: page));
     // Yield so the plain-text frame can paint before heavy span build.
     await Future<void>.delayed(Duration.zero);
     if (!mounted || gen != _prepareGeneration || _pageIndex != page) return;
