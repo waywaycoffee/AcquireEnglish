@@ -126,25 +126,20 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
     );
     final Widget scaffold = Scaffold(
       backgroundColor: scaffoldColor,
-      floatingActionButton: widget.showContinueLearning && !earGrindActive
+      floatingActionButton:
+          widget.showContinueLearning &&
+              !earGrindActive &&
+              MediaQuery.viewInsetsOf(context).bottom == 0
           ? const ContinueLearningButton()
           : null,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: widget.showNavigation
-            ? Column(
-                children: <Widget>[
-                  Expanded(child: content),
-                  ShellTabBar(
-                    arcade: widget.arcade,
-                    current: widget.currentDestination,
-                    attachTourKeys: tourActive,
-                  ),
-                ],
-              )
-            : content,
-      ),
+      body: SafeArea(top: false, bottom: false, child: content),
+      bottomNavigationBar: widget.showNavigation
+          ? ShellTabBar(
+              arcade: widget.arcade,
+              current: widget.currentDestination,
+              attachTourKeys: tourActive,
+            )
+          : null,
     );
 
     final Widget withCd = Stack(

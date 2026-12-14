@@ -234,7 +234,31 @@ void main() {
 class _SavedWords extends WordBookNotifier {
   @override
   List<WordEntry> build() => const [
-    WordEntry(word: 'fabric', favorite: true, occurrences: []),
+    WordEntry(
+      word: 'fabric',
+      favorite: true,
+      occurrences: [
+        WordOccurrence(
+          episodeId: 'episode-a',
+          course: '英语短片',
+          episode: '第 01 集',
+          time: '00:12',
+          sentence: 'I like the fabric.',
+          chinese: '我喜欢这面料。',
+          count: 1,
+          lineKeys: ['12000'],
+          contexts: [
+            WordContext(
+              lineKey: '12000',
+              time: '00:12',
+              sentence: 'I like the fabric.',
+              chinese: '我喜欢这面料。',
+              count: 1,
+            ),
+          ],
+        ),
+      ],
+    ),
   ];
 }
 

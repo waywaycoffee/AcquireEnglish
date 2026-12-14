@@ -219,6 +219,7 @@ class ArcadeHero extends StatelessWidget {
     required this.value,
     this.caption = '进度',
     this.note = '',
+    this.noteAction,
     this.extra = '',
     this.color = mint,
     this.leading,
@@ -232,6 +233,7 @@ class ArcadeHero extends StatelessWidget {
   final String caption;
   final String status;
   final String note;
+  final Widget? noteAction;
   final String extra;
   final Widget? leading;
   final VoidCallback onTap;
@@ -381,6 +383,7 @@ class ArcadeHero extends StatelessWidget {
                 const Icon(Icons.auto_awesome, size: 14, color: gold),
                 const SizedBox(width: 6),
                 Expanded(child: Text(note, style: arcadeText(11, gold))),
+                if(noteAction!=null)noteAction!,
               ],
             ),
           ],

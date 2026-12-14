@@ -9,8 +9,10 @@ import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_import_service.dart';
 import '../../../import_course/domain/bilibili_import.dart';
 import '../../../settings/presentation/settings_provider.dart';
+import '../../data/authorized_cover_paths.dart';
 import '../library_catalog_provider.dart';
 import '../library_mock_data.dart';
+import 'cover_recovery.dart';
 import 'library_course_poster.dart';
 
 /// Course poster that backfills missing Bilibili / curated-drama covers.
@@ -69,10 +71,8 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
     return catalog;
   }
 
-  String get _catalogCover => _resolvedCover(
-        course: widget.course,
-        episode: _episode,
-      );
+  String get _catalogCover =>
+      _resolvedCover(course: widget.course, episode: _episode);
 
   @override
   void initState() {
@@ -87,6 +87,8 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
         oldWidget.episode?.id != widget.episode?.id ||
         oldWidget.course.coverImage != widget.course.coverImage ||
         oldWidget.episode?.coverImage != widget.episode?.coverImage) {
+      _fetchedCover = null;
+      _fetchKey = null;
       unawaited(_ensureCover());
     }
   }
@@ -104,10 +106,9 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
           final DramaCatalogEntry? dramaHit = catalogEntryForCourse(course);
           if (dramaHit != null) {
             try {
-              await ref.read(libraryCatalogProvider.notifier).updateCourseCover(
-                    courseId: course.id,
-                    coverImage: existing,
-                  );
+              await ref
+                  .read(libraryCatalogProvider.notifier)
+                  .updateCourseCover(courseId: course.id, coverImage: existing);
             } catch (_) {}
           }
         }
@@ -127,7 +128,7 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
       _fetchKey = key;
       try {
         final String? path = await ensureDramaCoverCached(drama);
-        if (!mounted || path == null || path.isEmpty) {
+        if (!mounted || key != _fetchKey || path == null || path.isEmpty) {
           return;
         }
         if (!isDisplayableCover(path)) {
@@ -135,10 +136,9 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
         }
         setState(() => _fetchedCover = path);
         try {
-          await ref.read(libraryCatalogProvider.notifier).updateCourseCover(
-                courseId: course.id,
-                coverImage: path,
-              );
+          await ref
+              .read(libraryCatalogProvider.notifier)
+              .updateCourseCover(courseId: course.id, coverImage: path);
         } catch (_) {}
       } catch (_) {}
       return;
@@ -161,11 +161,13 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
     }
     _fetchKey = key;
     try {
-      final String cookie =
-          ref.read(learningSettingsProvider).resolvedBilibiliCookieHeader;
-      final String? cover = await BilibiliImportService.withCookie(cookie)
-          .resolveCoverImage(source);
-      if (!mounted || cover == null || cover.isEmpty) {
+      final String cookie = ref
+          .read(learningSettingsProvider)
+          .resolvedBilibiliCookieHeader;
+      final String? cover = await BilibiliImportService.withCookie(
+        cookie,
+      ).resolveCoverImage(source);
+      if (!mounted || key != _fetchKey || cover == null || cover.isEmpty) {
         return;
       }
       if (!isDisplayableCover(cover)) {
@@ -173,10 +175,9 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
       }
       setState(() => _fetchedCover = cover);
       try {
-        await ref.read(libraryCatalogProvider.notifier).updateCourseCover(
-              courseId: course.id,
-              coverImage: cover,
-            );
+        await ref
+            .read(libraryCatalogProvider.notifier)
+            .updateCourseCover(courseId: course.id, coverImage: cover);
       } catch (_) {}
     } catch (_) {}
   }
@@ -184,7 +185,8 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
   @override
   Widget build(BuildContext context) {
     // Prefer live catalog cover once backfill lands.
-    final LibraryCourseData live = ref
+    final LibraryCourseData live =
+        ref
             .watch(libraryCatalogProvider)
             .where((LibraryCourseData c) => c.id == widget.course.id)
             .firstOrNull ??
@@ -192,15 +194,39 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
     final LibraryEpisodeItem? liveEpisode = _episode == null
         ? null
         : live.episodes
-            .where((LibraryEpisodeItem e) => e.id == _episode!.id)
-            .firstOrNull;
-    final String path = _resolvedCover(
-      course: live,
-      episode: liveEpisode,
+              .where((LibraryEpisodeItem e) => e.id == _episode!.id)
+              .firstOrNull;
+    final String path = _resolvedCover(course: live, episode: liveEpisode);
+    final String source = liveEpisode?.sourceUrl ?? '';
+    final String bv = BilibiliImport.canonicalBvid(
+      RegExp(
+            r'BV[A-Za-z0-9]{10}',
+            caseSensitive: false,
+          ).firstMatch('$source ${liveEpisode?.id} ${live.id}')?.group(0) ??
+          '',
     );
     return LibraryCoursePoster(
-      title: live.title,
-      path: path,
+      title: libraryCourseDisplayTitle(live),
+      path: authorizedFeedCover(id: live.id, coverUrl: path),
+      alternatives: <String>[
+        if (liveEpisode != null)
+          authorizedFeedCover(
+            id: liveEpisode.id,
+            coverUrl: liveEpisode.coverImage,
+          ),
+        live.coverImage,
+        seriesPoster(live.id),
+        if (bv == 'BV1Aw4m1k7qU')
+          'https://i0.hdslb.com/bfs/archive/ffbbb1e47adbc6f95922efd6d20ecdd9ae0dd183.jpg',
+        ...live.episodes
+            .map((LibraryEpisodeItem e) => e.coverImage)
+            .where(isDisplayableCover)
+            .take(3),
+        authorizedFeedCover(id: live.id, coverUrl: ''),
+      ],
+      bvid: bv,
+      localVideo:
+          liveEpisode?.videoAsset ?? live.episodes.firstOrNull?.videoAsset,
       borderRadius: widget.borderRadius,
       fit: widget.fit,
     );
@@ -213,10 +239,7 @@ bool _isBilibiliCourse(LibraryCourseData course) {
       course.id.startsWith('bilibili-');
 }
 
-String? _bilibiliSource(
-  LibraryCourseData course,
-  LibraryEpisodeItem? episode,
-) {
+String? _bilibiliSource(LibraryCourseData course, LibraryEpisodeItem? episode) {
   String? pick(String? raw) {
     final String value = (raw ?? '').trim();
     if (value.isEmpty) {

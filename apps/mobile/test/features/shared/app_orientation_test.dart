@@ -43,14 +43,17 @@ void main() {
     expect(isFullscreenLandscapeActive, isFalse);
   });
 
-  test('ensureDefaultPortrait skips while fullscreen owns orientation', () async {
-    await unlockFullscreenLandscapeOrientation();
-    expect(isFullscreenLandscapeActive, isTrue);
-    await ensureDefaultPortraitOrientation();
-    expect(isFullscreenLandscapeActive, isTrue);
-    await lockPortraitOrientation();
-    expect(isFullscreenLandscapeActive, isFalse);
-  });
+  test(
+    'ensureDefaultPortrait skips while fullscreen owns orientation',
+    () async {
+      await unlockFullscreenLandscapeOrientation();
+      expect(isFullscreenLandscapeActive, isTrue);
+      await ensureDefaultPortraitOrientation();
+      expect(isFullscreenLandscapeActive, isTrue);
+      await lockPortraitOrientation();
+      expect(isFullscreenLandscapeActive, isFalse);
+    },
+  );
 
   testWidgets('PlayerScreen always builds the portrait study shell', (
     WidgetTester tester,
@@ -64,6 +67,7 @@ void main() {
         child: MaterialApp(home: PlayerScreen(episodeId: 'intern-ep3')),
       ),
     );
+    await tester.pump();
     expect(find.byType(PadPortraitPlayerScreen), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());

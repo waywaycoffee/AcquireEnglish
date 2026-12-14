@@ -54,8 +54,9 @@ void main() {
       );
       addTearDown(container.dispose);
       Future<void> pumpDialog() async {
-        final String letterCase =
-            container.read(learningSettingsProvider).subtitleLetterCase;
+        final String letterCase = container
+            .read(learningSettingsProvider)
+            .subtitleLetterCase;
         await tester.pumpWidget(
           UncontrolledProviderScope(
             container: container,
@@ -73,11 +74,7 @@ void main() {
       }
 
       Future<void> revealOriginalSentences() async {
-        await tester.scrollUntilVisible(
-          find.textContaining('单词原句 ·'),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
+        await _revealDetail(tester, find.textContaining('单词原句 ·'));
         await tester.pumpAndSettle();
       }
 
@@ -89,28 +86,19 @@ void main() {
           .setSubtitleLetterCase('句首字母大写');
       await pumpDialog();
       await revealOriginalSentences();
-      expect(
-        find.textContaining("Oh, here's some antacid"),
-        findsWidgets,
-      );
+      expect(find.textContaining("Oh, here's some antacid"), findsWidgets);
       container
           .read(learningSettingsProvider.notifier)
           .setSubtitleLetterCase('全部小写');
       await pumpDialog();
       await revealOriginalSentences();
-      expect(
-        find.textContaining("oh, here's some antacid"),
-        findsWidgets,
-      );
+      expect(find.textContaining("oh, here's some antacid"), findsWidgets);
       container
           .read(learningSettingsProvider.notifier)
           .setSubtitleLetterCase('保留原样');
       await pumpDialog();
       await revealOriginalSentences();
-      expect(
-        find.textContaining("OH, HERE'S SOME ANTACID"),
-        findsWidgets,
-      );
+      expect(find.textContaining("OH, HERE'S SOME ANTACID"), findsWidgets);
       expect(
         container
             .read(wordBookProvider)
@@ -188,11 +176,7 @@ void main() {
         ),
       );
       Future<void> revealJumpControl() async {
-        await tester.scrollUntilVisible(
-          find.text('跳到影片'),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
+        await _revealDetail(tester, find.text('跳到影片'));
         await tester.pumpAndSettle();
       }
 
@@ -240,4 +224,23 @@ void main() {
       );
     });
   }
+}
+
+Future<void> _revealDetail(WidgetTester tester, Finder target) async {
+  // Dragging the centre of the dialog can scroll the inner word-card tab.
+  final ScrollPosition scroll = tester
+      .state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(WordDetailDialog),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      )
+      .position;
+  for (int i = 0; i < 20 && target.evaluate().isEmpty; i++) {
+    scroll.jumpTo((scroll.pixels + 240).clamp(0.0, scroll.maxScrollExtent));
+    await tester.pump();
+  }
+  await tester.ensureVisible(target);
 }

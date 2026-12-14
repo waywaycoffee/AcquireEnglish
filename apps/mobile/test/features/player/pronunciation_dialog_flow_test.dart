@@ -158,10 +158,7 @@ class ReviewService extends TencentPronunciationService {
 }
 
 VoidCallback? _gradientButtonTap(WidgetTester tester, Finder keyed) {
-  final Finder ink = find.descendant(
-    of: keyed,
-    matching: find.byType(InkWell),
-  );
+  final Finder ink = find.descendant(of: keyed, matching: find.byType(InkWell));
   return tester.widget<InkWell>(ink).onTap;
 }
 
@@ -301,6 +298,9 @@ void main() {
         Pcm16MonoAudio.parseWav(recording.readAsBytesSync()).durationMs,
         520,
       );
+      await tester.ensureVisible(find.text('波形对照（可选）'));
+      await tester.tap(find.text('波形对照（可选）'));
+      await tester.pump(const Duration(milliseconds: 350));
       expect(find.text('0.50 秒'), findsOneWidget);
       expect(find.text('0.52 秒'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -348,8 +348,10 @@ void main() {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)),
           );
-          final bool filesGone =
-              temp.listSync(recursive: true).whereType<File>().isEmpty;
+          final bool filesGone = temp
+              .listSync(recursive: true)
+              .whereType<File>()
+              .isEmpty;
           if (mic.disposes >= 1 && filesGone) {
             break;
           }

@@ -309,7 +309,7 @@ class _PdfExportPreviewScreenState extends State<PdfExportPreviewScreen> {
         foregroundColor: colors.accentOn,
         elevation: 2,
         label: const Text(
-          'Adjust',
+          '调整',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
         icon: const Icon(Icons.tune_rounded, size: 18),

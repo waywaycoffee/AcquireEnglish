@@ -22,6 +22,8 @@ class FadeTransitionPage extends CustomTransitionPage {
 extension GoRouteExtension on GoRoute {
   /// Add fade transition to the route page
   GoRoute fade() {
+    // A custom page already owns its transition and may have no widget builder.
+    if (pageBuilder != null || builder == null) return this;
     return GoRoute(
       path: path,
       name: name,

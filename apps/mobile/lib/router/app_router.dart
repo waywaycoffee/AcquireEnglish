@@ -203,7 +203,7 @@ GoRouter goRouter(Ref ref) {
     if (!readSessionSplashDone()) return '/onboarding/auth-guide';
     if (!signedIn) return SGRoute.login.route;
     if (!readOnboardingCompletedSync()) return '/onboarding';
-    return SGRoute.library.route;
+    return '/vocab?hub=study';
   }
 
   return GoRouter(
@@ -1006,15 +1006,10 @@ GoRouter goRouter(Ref ref) {
     // 伴读 hub + session stay deep-linkable; no longer a left-rail shell branch.
     GoRoute(
       path: AppNavDestination.aiTutor.route,
-      pageBuilder: (BuildContext context, GoRouterState state) {
-        return _railPage(
-          state,
-          AiTutorScreen(
-            materialId: state.uri.queryParameters['material']?.trim() ?? '',
-            materialType: state.uri.queryParameters['type']?.trim() ?? '',
-          ),
-        );
-      },
+      builder: (BuildContext context, GoRouterState state) => AiTutorScreen(
+        materialId: state.uri.queryParameters['material']?.trim() ?? '',
+        materialType: state.uri.queryParameters['type']?.trim() ?? '',
+      ),
     ).fade(),
     GoRoute(
       path: '/ai-tutor/session',
@@ -1269,6 +1264,7 @@ StatefulShellRoute _primaryRailShell() {
               return _railPage(
                 state,
                 LibraryScreen(
+                  autofocusSearch: state.uri.queryParameters['search'] == '1',
                   initialView: _parseLibraryView(initialView),
                   selectForStudy:
                       state.uri.queryParameters['selectForStudy'] == '1',

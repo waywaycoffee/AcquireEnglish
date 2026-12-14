@@ -487,6 +487,8 @@ class _GrammarAnalysisBody extends StatelessWidget {
               )
               .join('\n'),
         ),
+      if (analysis.learningTipCn.trim().isNotEmpty)
+        _NumberedSection(index: 6, title: '学习提示', body: analysis.learningTipCn),
     ];
 
     // Renumber in case some fields are missing.

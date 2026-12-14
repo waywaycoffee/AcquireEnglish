@@ -7,6 +7,7 @@ import '../../growth/presentation/growth_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../word_guard/domain/word_guard_collectibles.dart';
+import '../../word_guard/presentation/word_guard_bag_sheet.dart';
 import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import 'arcade.dart';
 
@@ -72,8 +73,8 @@ class ShellPage extends ConsumerWidget {
                         child: ArcadeTag('${g.currentXP} XP'),
                       ),
                       TextButton(
-                        onPressed: () => context.go('/battle'),
-                        child: ArcadeTag('◇  $shards', color: lilac),
+                        onPressed: () => showWordGuardBagSheet(context),
+                        child: ArcadeTag('碎片 $shards', color: lilac),
                       ),
                     ],
                   ),

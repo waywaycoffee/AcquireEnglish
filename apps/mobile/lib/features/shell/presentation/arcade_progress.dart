@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/app_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -12,10 +13,34 @@ import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../word_guard/domain/word_guard_stages.dart';
 import '../../word_guard/presentation/forest_journal.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
+import '../../library/presentation/library_catalog_provider.dart';
+import '../../library/presentation/library_mock_data.dart';
+import '../../reading/presentation/reading_library_provider.dart';
 import '../../word_guard/domain/word_guard_collectibles.dart';
 import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../writing/data/writing_draft_store.dart';
 import 'arcade.dart';
+import 'watch_feed_screen.dart'
+    show resumeEpisode, watchCoursesFor, WatchLaneId;
+
+void openPracticePlayer(BuildContext context, WidgetRef ref) {
+  final LibraryCourseData? course = watchCoursesFor(
+    all: ref.read(libraryCatalogProvider),
+    lane: WatchLaneId.inProgress,
+    fineId: 'all',
+  ).firstOrNull;
+  if (course == null) {
+    context.push('/library?view=list');
+    return;
+  }
+  final LibraryEpisodeItem episode =
+      resumeEpisode(course) ?? course.episodes.first;
+  context.pushNamed(
+    SGRoute.player.name,
+    pathParameters: <String, String>{'episodeId': episode.id},
+    queryParameters: <String, String>{'courseId': course.id, 'autoplay': '1'},
+  );
+}
 
 class StudyProgress extends ConsumerWidget {
   const StudyProgress({super.key});
@@ -49,7 +74,10 @@ class StudyProgress extends ConsumerWidget {
           action: '继续主线',
           image: 'word_guard/wg-pet-leafCat.png',
           onTap: () => context.push('/home'),
-          caption: '打卡进度',
+          extra: ref.watch(learningActivityProvider).today.checkedIn
+              ? '已打卡'
+              : '待打卡',
+          caption: '今日目标',
           status: '$percent%',
           value: percent / 100,
           color: lilac,
@@ -285,7 +313,31 @@ class ForestProgress extends ConsumerWidget {
                           ),
                           minimumSize: const Size(54, 72),
                         ),
-                        onPressed: () => context.push(path),
+                        onPressed: () {
+                          if (name == '跟读') {
+                            openPracticePlayer(context, ref);
+                            return;
+                          }
+                          if (name == '收藏' || name == '阅读') {
+                            final String? id = ref
+                                .read(readingLibraryProvider)
+                                .continueDoc
+                                ?.id;
+                            if (name == '收藏')
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('点正文中的单词并收藏，累计收藏 3 个词、短语或句子'),
+                                ),
+                              );
+                            context.push(
+                              id == null
+                                  ? '/reading/novels'
+                                  : '/reading/${Uri.encodeComponent(id)}',
+                            );
+                            return;
+                          }
+                          context.push(path);
+                        },
                         child: Column(
                           children: <Widget>[
                             CircleAvatar(
@@ -302,7 +354,16 @@ class ForestProgress extends ConsumerWidget {
                             const SizedBox(height: 6),
                             Text(name, style: arcadeText(12)),
                             Text(
-                              completed.contains(name) ? '已完成' : '去练习',
+                              completed.contains(name)
+                                  ? '已完成'
+                                  : switch (name) {
+                                      '跟读' => '${today.shadowingCount}/3 次',
+                                      '收藏' => '${today.favoriteSaveCount}/3 个',
+                                      '复习' =>
+                                        '${today.vocabStudyMilliseconds ~/ 60000}/2 分',
+                                      '视听' => '看一段',
+                                      _ => '读一篇',
+                                    },
                               style: arcadeText(
                                 10,
                                 completed.contains(name) ? mint : mist,

@@ -9,7 +9,7 @@ import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
-import '../../library/presentation/widgets/library_course_poster.dart';
+import '../../library/presentation/widgets/ensuring_course_poster.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'arcade.dart';
@@ -78,7 +78,7 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         }),
         onFine: (String id) => setState(() => _fine = id),
         onOpen: (LibraryCourseData course) => _open(courses, course),
-        onSearch: () => context.push('/library?tab=english'),
+        onSearch: () => context.push('/library?tab=english&search=1'),
         onImport: () => context.push(SGRoute.importCourse.route),
       ),
     );
@@ -599,9 +599,8 @@ class _CollectionCard extends StatelessWidget {
                 children: <Widget>[
                   ColoredBox(
                     color: tile,
-                    child: LibraryCoursePoster(
-                      title: libraryCourseDisplayTitle(course),
-                      path: course.coverImage,
+                    child: EnsuringCoursePoster(
+                      course:course,
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),

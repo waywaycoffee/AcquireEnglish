@@ -97,7 +97,8 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
       ),
       _ScriptLine(
         index: 4,
-        english: 'I think the most important thing is to keep learning every day.',
+        english:
+            'I think the most important thing is to keep learning every day.',
         chinese: '我认为最重要的是每天坚持学习。',
       ),
       _ScriptLine(
@@ -155,7 +156,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
         .toList(growable: false);
   }
 
-  String _stamp(_ScriptLine line) {
+  static String _stamp(_ScriptLine line) {
     final int ms = line.startMs ?? (line.index - 1) * 4000;
     final int s = ms ~/ 1000;
     String two(int v) => v.toString().padLeft(2, '0');
@@ -395,7 +396,10 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                     IconButton(
                       tooltip: '手工改字幕',
                       onPressed: () => Navigator.of(context).pop('edit'),
-                      icon: Icon(Icons.edit_note_rounded, color: colors.textPrimary),
+                      icon: Icon(
+                        Icons.edit_note_rounded,
+                        color: colors.textPrimary,
+                      ),
                     ),
                   Padding(
                     padding: const EdgeInsets.only(top: 4, right: 4),
@@ -430,11 +434,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                       ),
                       child: Row(
                         children: <Widget>[
-                          Icon(
-                            Icons.search_rounded,
-                            color: coral,
-                            size: 20,
-                          ),
+                          Icon(Icons.search_rounded, color: coral, size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: TextField(
@@ -589,18 +589,17 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 8,
                                 ),
-                                child: Divider(
-                                  height: 1,
-                                  color: colors.border,
-                                ),
+                                child: Divider(height: 1, color: colors.border),
                               ),
                             _CompactScriptLine(
                               colors: colors,
                               line: lines[i],
-                              onDictate: () => Navigator.of(context)
-                                  .pop('dictation:${lines[i].index - 1}'),
-                              onPractice: () => Navigator.of(context)
-                                  .pop('practice:${lines[i].index - 1}'),
+                              onDictate: () => Navigator.of(
+                                context,
+                              ).pop('dictation:${lines[i].index - 1}'),
+                              onPractice: () => Navigator.of(
+                                context,
+                              ).pop('practice:${lines[i].index - 1}'),
                             ),
                           ],
                       ],
@@ -638,7 +637,7 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                               key: const ValueKey<String>('script-pdf-cta'),
                               icon: Icons.picture_as_pdf_rounded,
                               iconColor: pdfRed,
-                              title: '导出PDF',
+                              title: '导出 PDF',
                               titleColor: pdfRed,
                               subtitle: 'Export PDF',
                               onTap: () => unawaited(_openPdf(lines)),
@@ -791,6 +790,11 @@ class _CompactScriptLine extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (line.startMs != null)
+            Text(
+              _ScriptBookScreenState._stamp(line),
+              style: TextStyle(color: colors.textMuted, fontSize: 12),
+            ),
           Text.rich(
             TextSpan(
               children: <InlineSpan>[

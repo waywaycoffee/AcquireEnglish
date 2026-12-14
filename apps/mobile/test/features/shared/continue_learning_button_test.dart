@@ -6,10 +6,9 @@ import 'package:common_learn_english/features/home/presentation/widgets/pad_home
 import 'package:common_learn_english/features/library/presentation/library_catalog_provider.dart';
 import 'package:common_learn_english/features/library/presentation/library_mock_data.dart';
 import 'package:common_learn_english/features/library/presentation/library_screen.dart';
-import 'package:common_learn_english/features/navigation/presentation/floating_bottom_nav.dart';
+import 'package:common_learn_english/features/navigation/presentation/shell_tab_bar.dart';
 import 'package:common_learn_english/features/navigation/presentation/navigation_destination.dart';
 import 'package:common_learn_english/features/player/presentation/learning_resume_provider.dart';
-import 'package:common_learn_english/features/player/presentation/pad_portrait_player_screen.dart';
 import 'package:common_learn_english/features/player/presentation/player_screen.dart';
 import 'package:common_learn_english/features/shared/presentation/pad/pad_scaffold.dart';
 import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
@@ -63,10 +62,7 @@ void main() {
       );
       container.read(libraryCatalogProvider.notifier).state =
           <LibraryCourseData>[_courses.first];
-      expect(
-        container.read(continueLearningTargetProvider)?.episode.id,
-        'peppa-01',
-      );
+      expect(container.read(continueLearningTargetProvider), isNull);
       container.read(libraryCatalogProvider.notifier).state =
           const <LibraryCourseData>[];
       expect(container.read(continueLearningTargetProvider), isNull);
@@ -236,6 +232,7 @@ void main() {
       addTearDown(tester.view.reset);
       final ProviderContainer container = _container();
       addTearDown(container.dispose);
+      container.read(lastLearningEpisodeProvider.notifier).record('sheldon-02');
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -265,6 +262,7 @@ void main() {
       addTearDown(tester.view.reset);
       final ProviderContainer container = _container();
       addTearDown(container.dispose);
+      container.read(lastLearningEpisodeProvider.notifier).record('sheldon-02');
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -279,7 +277,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.getRect(find.byKey(_buttonKey)).bottom,
-        lessThan(tester.getRect(find.byType(FloatingBottomNav)).top),
+        lessThan(tester.getRect(find.byType(ShellTabBar)).top),
       );
       container.read(libraryCatalogProvider.notifier).state =
           const <LibraryCourseData>[];

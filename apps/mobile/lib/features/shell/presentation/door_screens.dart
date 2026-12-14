@@ -69,91 +69,134 @@ kStudyCourses =
       ),
     ];
 
-class StudyDoorScreen extends StatelessWidget {
+class StudyDoorScreen extends StatefulWidget {
   const StudyDoorScreen({super.key});
+  @override
+  State<StudyDoorScreen> createState() => _StudyDoorScreenState();
+}
+
+class _StudyDoorScreenState extends State<StudyDoorScreen> {
+  final Map<String, GlobalKey> sections = <String, GlobalKey>{
+    for (final String name in <String>['技能树', '专项训练', '测验与巩固', '课程'])
+      name: GlobalKey(),
+  };
+  void _jump(String name) {
+    final BuildContext? target = sections[name]?.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOut,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return ShellPage(
       destination: AppNavDestination.words,
       title: '学学',
-      trailing: IconButton(
-        tooltip: '学习配置',
-        icon: const Icon(Icons.tune_rounded, color: mist),
-        onPressed: () => context.push('/home/config'),
-      ),
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const StudyProgress(),
-          ShortcutGroup(
-            title: '专项训练',
-            items: <DoorShortcut>[
-              const DoorShortcut(
-                Icons.menu_book_rounded,
-                '选词书',
-                '/words/syllabus',
-              ),
-              const DoorShortcut(
-                Icons.style_outlined,
-                '单词闪卡',
-                '/words/flashcards',
-              ),
-              DoorShortcut.action(
-                Icons.hub_outlined,
-                '语法图谱',
-                () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const GrammarHubScreen(initialTab: 1),
-                  ),
-                ),
-              ),
-              const DoorShortcut(Icons.assignment_outlined, '考试备考', '/exam'),
+          PopupMenuButton<String>(
+            tooltip: '快速定位',
+            icon: const Icon(Icons.format_list_bulleted_rounded, color: mist),
+            onSelected: _jump,
+            itemBuilder: (_) => <PopupMenuEntry<String>>[
+              for (final String name in sections.keys)
+                PopupMenuItem<String>(value: name, child: Text(name)),
             ],
           ),
-          const ShortcutGroup(
-            title: '测验与巩固',
-            items: <DoorShortcut>[
-              DoorShortcut(
-                Icons.headphones_rounded,
-                '听力小测',
-                '/skill-probe?skill=listening',
-              ),
-              DoorShortcut(
-                Icons.chrome_reader_mode_outlined,
-                '阅读小测',
-                '/skill-probe?skill=reading',
-              ),
-              DoorShortcut(Icons.fact_check_outlined, '错题本', '/exam/errorbook'),
-              DoorShortcut(Icons.timer_outlined, '整卷模考', '/exam/mock'),
-            ],
-          ),
-          ShortcutGroup(
-            title: '课程',
-            items: <DoorShortcut>[
-              for (final ({
-                    String title,
-                    String subtitle,
-                    String route,
-                    IconData icon,
-                  })
-                  course
-                  in kStudyCourses)
-                DoorShortcut(
-                  course.icon,
-                  course.route == '/courses/oral-core-9000'
-                      ? '核心口语'
-                      : course.title,
-                  course.route,
-                ),
-              const DoorShortcut(
-                Icons.folder_open_outlined,
-                '素材课程',
-                '/material-courses',
-              ),
-            ],
+          IconButton(
+            tooltip: '学习配置',
+            icon: const Icon(Icons.tune_rounded, color: mist),
+            onPressed: () => context.push('/home/config'),
           ),
         ],
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            StudyProgress(key: sections['技能树']),
+            ShortcutGroup(
+              key: sections['专项训练'],
+              title: '专项训练',
+              items: <DoorShortcut>[
+                const DoorShortcut(
+                  Icons.menu_book_rounded,
+                  '选词书',
+                  '/words/syllabus',
+                ),
+                const DoorShortcut(
+                  Icons.style_outlined,
+                  '单词闪卡',
+                  '/words/flashcards',
+                ),
+                DoorShortcut.action(
+                  Icons.hub_outlined,
+                  '语法图谱',
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const GrammarHubScreen(initialTab: 1),
+                    ),
+                  ),
+                ),
+                const DoorShortcut(Icons.assignment_outlined, '考试备考', '/exam'),
+              ],
+            ),
+            ShortcutGroup(
+              key: sections['测验与巩固'],
+              title: '测验与巩固',
+              items: <DoorShortcut>[
+                DoorShortcut(
+                  Icons.headphones_rounded,
+                  '听力小测',
+                  '/skill-probe?skill=listening',
+                ),
+                DoorShortcut(
+                  Icons.chrome_reader_mode_outlined,
+                  '阅读小测',
+                  '/skill-probe?skill=reading',
+                ),
+                DoorShortcut(
+                  Icons.fact_check_outlined,
+                  '错题本',
+                  '/exam/errorbook',
+                ),
+                DoorShortcut(Icons.timer_outlined, '整卷模考', '/exam/mock'),
+              ],
+            ),
+            ShortcutGroup(
+              key: sections['课程'],
+              title: '课程',
+              items: <DoorShortcut>[
+                for (final ({
+                      String title,
+                      String subtitle,
+                      String route,
+                      IconData icon,
+                    })
+                    course
+                    in kStudyCourses)
+                  DoorShortcut(
+                    course.icon,
+                    course.route == '/courses/oral-core-9000'
+                        ? '核心口语'
+                        : course.title,
+                    course.route,
+                  ),
+                const DoorShortcut(
+                  Icons.folder_open_outlined,
+                  '素材课程',
+                  '/material-courses',
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

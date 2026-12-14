@@ -17,8 +17,7 @@ class _EmptyCatalogClient extends ReadingCatalogClient {
   Future<List<ReadingCatalogEntry>> listPath({
     required ReadingCatalogKind kind,
     required String path,
-  }) async =>
-      const <ReadingCatalogEntry>[];
+  }) async => const <ReadingCatalogEntry>[];
 
   @override
   Future<List<ReadingCatalogEntry>> listStarterEntries() async =>
@@ -73,12 +72,12 @@ void main() {
     // Discover rails share the same cover-wall scroll (no shelf tab).
     for (final String title in const <String>[
       '今日片',
-      '名著精读',
-      '故事 / 童话',
-      '新闻 / 时文',
-      '考试阅读',
-      '有声读物',
-      'K12 教材精选',
+      '名著精选',
+      '儿童绘本',
+      '分级新闻',
+      'News in Levels',
+      'Lit2Go 听读',
+      '新概念英语全四册',
     ]) {
       await tester.scrollUntilVisible(
         find.text(title),

@@ -292,7 +292,7 @@ class _AiTutorCurriculumScreenState
                           ),
                         ),
                         Text(
-                          '状态 $_state · 未评分活动不进主 FSRS',
+                          _state == 'level_test' ? '先完成定级，再开始适合你的课程。' : '完成评分后，练习会加入复习计划。',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 12,

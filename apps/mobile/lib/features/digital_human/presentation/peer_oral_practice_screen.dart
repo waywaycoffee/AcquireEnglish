@@ -20,6 +20,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/livekit_peer_client.dart';
+import '../data/oral_match_session.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../domain/oral_expression_diagnosis.dart';
 import '../domain/phoneme_hint_for_word.dart';
@@ -84,14 +85,13 @@ class _PeerOralPracticeScreenState
   OralExpressionDiagnosis? _pending;
   String _peerName = '口语搭子';
   String? _roomId;
-  String? _inviteId;
   OralMatchContent _roomContent = const OralMatchContent();
   String? _lastMessageId;
   String? _learningSessionId;
   Timer? _matchPoll;
   Timer? _messagePoll;
   Timer? _heartbeat;
-  bool _leftSent = false;
+  OralMatchSession? _match;
 
   @override
   void initState() {
@@ -109,7 +109,7 @@ class _PeerOralPracticeScreenState
       setState(() => _peerVoicePresent = peerConnected);
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_refreshOpenInvites());
+      if (mounted) unawaited(_refreshOpenInvites());
     });
   }
 
@@ -129,12 +129,11 @@ class _PeerOralPracticeScreenState
   }
 
   Future<void> _leaveQuietly() async {
-    if (_leftSent || !ref.read(authSessionProvider).isLoggedIn) return;
-    _leftSent = true;
-    try {
-      await ref.read(acquireApiClientProvider).leaveOralMatch();
-    } catch (_) {}
+    await _match?.leave();
   }
+
+  OralMatchSession _newMatch() =>
+      _match = OralMatchSession(ref.read(acquireApiClientProvider));
 
   OralMatchContent get _prefsContent {
     final OralMatchContent base = _selectedContent;
@@ -163,24 +162,24 @@ class _PeerOralPracticeScreenState
       _error = null;
       _bubbles.clear();
       _roomId = null;
-      _inviteId = null;
       _roomContent = _prefsContent;
       _session = null;
       _voiceConnected = false;
       _peerVoicePresent = false;
       _peerOnline = true;
-      _leftSent = false;
     });
     try {
-      final AcquireApiClient api = ref.read(acquireApiClientProvider);
-      final OralMatchStatus status = await api.enqueueOralMatch(
-        mode: _languageExchange ? 'language_exchange' : 'peer_oral',
-        nativeLang: _languageExchange ? _nativeLang : '',
-        targetLang: _languageExchange ? _targetLang : '',
-        topic: _prefsContent.topic,
-        content: _prefsContent,
+      final OralMatchSession match = _newMatch();
+      final OralMatchStatus status = await match.join(
+        (api) => api.enqueueOralMatch(
+          mode: _languageExchange ? 'language_exchange' : 'peer_oral',
+          nativeLang: _languageExchange ? _nativeLang : '',
+          targetLang: _languageExchange ? _targetLang : '',
+          topic: _prefsContent.topic,
+          content: _prefsContent,
+        ),
       );
-      if (!mounted) return;
+      if (!mounted || match.closed) return;
       if (status.isMatched) {
         await _onMatched(status);
         return;
@@ -191,9 +190,7 @@ class _PeerOralPracticeScreenState
       });
       setState(() {
         _status = status.queuePosition == null
-            ? (_languageExchange
-                ? '语言交换排队中，等待互补母语搭子…'
-                : '排队中，优先匹配同话题/同素材…')
+            ? (_languageExchange ? '语言交换排队中，等待互补母语搭子…' : '排队中，优先匹配同话题/同素材…')
             : '排队中（第 ${status.queuePosition} 位）…';
       });
     } catch (error) {
@@ -220,21 +217,20 @@ class _PeerOralPracticeScreenState
       _error = null;
       _bubbles.clear();
       _roomId = null;
-      _inviteId = null;
       _roomContent = _prefsContent;
       _session = null;
-      _leftSent = false;
     });
     try {
-      final OralMatchStatus status = await ref
-          .read(acquireApiClientProvider)
-          .createOralMatchInvite(content: _prefsContent);
-      if (!mounted) return;
+      final OralMatchSession match = _newMatch();
+      final OralMatchStatus status = await match.join(
+        (api) => api.createOralMatchInvite(content: _prefsContent),
+        createsInvite: true,
+      );
+      if (!mounted || match.closed) return;
       if (status.isMatched) {
         await _onMatched(status);
         return;
       }
-      _inviteId = status.inviteId;
       _matchPoll?.cancel();
       _matchPoll = Timer.periodic(const Duration(seconds: 2), (_) {
         unawaited(_pollMatch());
@@ -257,8 +253,9 @@ class _PeerOralPracticeScreenState
   Future<void> _refreshOpenInvites() async {
     if (!ref.read(authSessionProvider).isLoggedIn) return;
     try {
-      final List<OralMatchStatus> invites =
-          await ref.read(acquireApiClientProvider).listOralMatchInvites();
+      final List<OralMatchStatus> invites = await ref
+          .read(acquireApiClientProvider)
+          .listOralMatchInvites();
       if (!mounted) return;
       setState(() => _openInvites = invites);
     } catch (_) {}
@@ -273,10 +270,11 @@ class _PeerOralPracticeScreenState
       _status = '正在加入房间…';
     });
     try {
-      final OralMatchStatus status = await ref
-          .read(acquireApiClientProvider)
-          .acceptOralMatchInvite(inviteId);
-      if (!mounted) return;
+      final OralMatchSession match = _newMatch();
+      final OralMatchStatus status = await match.join(
+        (api) => api.acceptOralMatchInvite(inviteId),
+      );
+      if (!mounted || match.closed) return;
       await _onMatched(status);
     } catch (error) {
       if (!mounted) return;
@@ -289,14 +287,16 @@ class _PeerOralPracticeScreenState
   }
 
   Future<void> _pollMatch() async {
-    if (!mounted) return;
+    final OralMatchSession? match = _match;
+    if (!mounted || match == null || match.closed) return;
     if (_phase != _PeerPhase.matching && _phase != _PeerPhase.waitingInvite) {
       return;
     }
     try {
-      final OralMatchStatus status =
-          await ref.read(acquireApiClientProvider).oralMatchStatus();
-      if (!mounted) return;
+      final OralMatchStatus status = await ref
+          .read(acquireApiClientProvider)
+          .oralMatchStatus();
+      if (!mounted || match.closed || _phase == _PeerPhase.chat) return;
       if (status.isMatched) {
         _matchPoll?.cancel();
         await _onMatched(status);
@@ -305,7 +305,6 @@ class _PeerOralPracticeScreenState
       if (status.isWaitingInvite) {
         setState(() {
           _phase = _PeerPhase.waitingInvite;
-          _inviteId = status.inviteId;
           _roomContent = status.content.hasTopic || status.content.hasMaterial
               ? status.content
               : _roomContent;
@@ -323,20 +322,22 @@ class _PeerOralPracticeScreenState
         return;
       }
       if (_phase == _PeerPhase.matching) {
-        await ref.read(acquireApiClientProvider).enqueueOralMatch(
-              mode: _languageExchange ? 'language_exchange' : 'peer_oral',
-              nativeLang: _languageExchange ? _nativeLang : '',
-              targetLang: _languageExchange ? _targetLang : '',
-              topic: _prefsContent.topic,
-              content: _prefsContent,
-            );
+        await match.join(
+          (api) => api.enqueueOralMatch(
+            mode: _languageExchange ? 'language_exchange' : 'peer_oral',
+            nativeLang: _languageExchange ? _nativeLang : '',
+            targetLang: _languageExchange ? _targetLang : '',
+            topic: _prefsContent.topic,
+            content: _prefsContent,
+          ),
+        );
       }
     } catch (_) {}
   }
 
   Future<void> _onMatched(OralMatchStatus status) async {
+    _match?.matched();
     _roomId = status.roomId;
-    _inviteId = null;
     _peerName = (status.peerDisplayName ?? '').isEmpty
         ? '口语搭子'
         : status.peerDisplayName!;
@@ -346,10 +347,11 @@ class _PeerOralPracticeScreenState
     _session = null;
     final String material = _roomContent.hasMaterial
         ? (_roomContent.kind == 'article' ? '文章' : '视频') +
-            '「${_roomContent.title}」'
+              '「${_roomContent.title}」'
         : '';
-    final String topicBit =
-        _roomContent.topic.isNotEmpty ? '话题：${_roomContent.topic}' : '';
+    final String topicBit = _roomContent.topic.isNotEmpty
+        ? '话题：${_roomContent.topic}'
+        : '';
     setState(() {
       _phase = _PeerPhase.chat;
       _busy = false;
@@ -376,12 +378,13 @@ class _PeerOralPracticeScreenState
   Future<void> _ensureLearningSession() async {
     if (_learningSessionId != null) return;
     try {
-      final String sid =
-          await ref.read(acquireApiClientProvider).startLearningSession(
-                taskId: 'peer_oral',
-                courseTitle: '真人口语对练',
-                currentEnglish: 'Peer oral practice with $_peerName',
-              );
+      final String sid = await ref
+          .read(acquireApiClientProvider)
+          .startLearningSession(
+            taskId: 'peer_oral',
+            courseTitle: '真人口语对练',
+            currentEnglish: 'Peer oral practice with $_peerName',
+          );
       _learningSessionId = sid;
     } catch (_) {
       // Learning write is best-effort; voice/chat must still work.
@@ -392,23 +395,22 @@ class _PeerOralPracticeScreenState
     if (token == null) {
       if (!mounted) return;
       setState(() {
-        _status =
-            '已匹配 $_peerName · 语音通道未配置，仍可用文字改写对练';
+        _status = '已匹配 $_peerName · 语音通道未配置，仍可用文字改写对练';
         _error = '服务器未配置 LiveKit，实时语音暂不可用';
       });
       return;
     }
     try {
-      final String preferred =
-          ref.read(learningSettingsProvider).liveKitUrl.trim();
+      final String preferred = ref
+          .read(learningSettingsProvider)
+          .liveKitUrl
+          .trim();
       await _voice.connectWithToken(creds: token, preferredUrl: preferred);
       if (!mounted) return;
       setState(() {
         _voiceConnected = true;
         _micMuted = false;
-        _status = _peerVoicePresent
-            ? '实时语音已接通 · 也可按住做 AI 改写'
-            : '语音已就绪，等待对方进入…';
+        _status = _peerVoicePresent ? '实时语音已接通 · 也可按住做 AI 改写' : '语音已就绪，等待对方进入…';
       });
     } catch (error) {
       if (!mounted) return;
@@ -435,8 +437,9 @@ class _PeerOralPracticeScreenState
       return;
     }
     try {
-      final OralMatchStatus status =
-          await ref.read(acquireApiClientProvider).oralMatchHeartbeat();
+      final OralMatchStatus status = await ref
+          .read(acquireApiClientProvider)
+          .oralMatchHeartbeat();
       if (!mounted) return;
       if (status.peerLeft) {
         await _handlePeerLeft();
@@ -465,11 +468,9 @@ class _PeerOralPracticeScreenState
       return;
     }
     try {
-      final OralMatchInbox inbox =
-          await ref.read(acquireApiClientProvider).fetchOralMatchInbox(
-                roomId: roomId,
-                afterId: _lastMessageId,
-              );
+      final OralMatchInbox inbox = await ref
+          .read(acquireApiClientProvider)
+          .fetchOralMatchInbox(roomId: roomId, afterId: _lastMessageId);
       if (!mounted) return;
       if (inbox.roomClosed) {
         await _handlePeerLeft();
@@ -503,11 +504,8 @@ class _PeerOralPracticeScreenState
       _peerOnline = false;
       _voiceConnected = false;
       _roomId = null;
-      _inviteId = null;
       _status = '对方已离开，可重新匹配或发邀请';
-      _bubbles.add(
-        const _PeerBubble(role: 'system', text: '对方已结束本次对练。'),
-      );
+      _bubbles.add(const _PeerBubble(role: 'system', text: '对方已结束本次对练。'));
     });
     unawaited(_refreshOpenInvites());
   }
@@ -551,14 +549,13 @@ class _PeerOralPracticeScreenState
     reason.dispose();
     if (ok != true || text.isEmpty || !mounted) return;
     try {
-      await ref.read(acquireApiClientProvider).reportOralMatchPeer(
-            roomId: roomId,
-            reason: text,
-          );
+      await ref
+          .read(acquireApiClientProvider)
+          .reportOralMatchPeer(roomId: roomId, reason: text);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('已提交举报')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('已提交举报')));
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = '举报失败：$error');
@@ -573,10 +570,10 @@ class _PeerOralPracticeScreenState
       throw StateError('请先在设置中填写口语陪练管线地址。');
     }
     final OralMatchContent content = _roomContent;
-    final String topic =
-        content.topic.isNotEmpty ? content.topic : '日常口语';
-    final String materialTitle =
-        content.title.isNotEmpty ? content.title : 'peer practice';
+    final String topic = content.topic.isNotEmpty ? content.topic : '日常口语';
+    final String materialTitle = content.title.isNotEmpty
+        ? content.title
+        : 'peer practice';
     final String kindLabel = content.kind == 'article'
         ? 'article'
         : (content.kind == 'video' ? 'video' : 'conversation');
@@ -655,9 +652,7 @@ class _PeerOralPracticeScreenState
         if (_phase == _PeerPhase.diagnose) {
           _phase = _PeerPhase.resay;
         }
-        _status = _phase == _PeerPhase.resay
-            ? '正在跟读地道英文…'
-            : '正在听你说（临时关闭实时麦）…';
+        _status = _phase == _PeerPhase.resay ? '正在跟读地道英文…' : '正在听你说（临时关闭实时麦）…';
         _error = null;
       });
     } catch (_) {
@@ -766,7 +761,9 @@ class _PeerOralPracticeScreenState
       diagnosis = OralExpressionDiagnosis.fallback(source: confirmed);
     }
 
-    unawaited(_recordLearningDiagnosis(source: confirmed, diagnosis: diagnosis));
+    unawaited(
+      _recordLearningDiagnosis(source: confirmed, diagnosis: diagnosis),
+    );
     setState(() {
       _pending = diagnosis;
       _saved = false;
@@ -840,11 +837,9 @@ class _PeerOralPracticeScreenState
 
     if (_roomId != null) {
       try {
-        final OralMatchMessage sent =
-            await ref.read(acquireApiClientProvider).postOralMatchMessage(
-                  roomId: _roomId!,
-                  text: confirmed,
-                );
+        final OralMatchMessage sent = await ref
+            .read(acquireApiClientProvider)
+            .postOralMatchMessage(roomId: _roomId!, text: confirmed);
         _lastMessageId = sent.id;
       } catch (error) {
         if (mounted) {
@@ -856,7 +851,9 @@ class _PeerOralPracticeScreenState
     final String? sid = _learningSessionId;
     if (sid != null) {
       try {
-        await ref.read(acquireApiClientProvider).appendLearningTurn(
+        await ref
+            .read(acquireApiClientProvider)
+            .appendLearningTurn(
               sessionId: sid,
               role: 'user',
               text: confirmed,
@@ -877,22 +874,21 @@ class _PeerOralPracticeScreenState
     });
   }
 
-  void _saveToBank(
-    OralExpressionDiagnosis diagnosis, {
-    bool notify = false,
-  }) {
+  void _saveToBank(OralExpressionDiagnosis diagnosis, {bool notify = false}) {
     final String english = diagnosis.idiomaticEn.isNotEmpty
         ? diagnosis.idiomaticEn
         : diagnosis.literalEn;
     if (english.trim().isEmpty) {
       if (notify && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('暂无可收藏的地道表达')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('暂无可收藏的地道表达')));
       }
       return;
     }
-    final bool added = ref.read(phraseBookProvider.notifier).addPhraseIfMissing(
+    final bool added = ref
+        .read(phraseBookProvider.notifier)
+        .addPhraseIfMissing(
           english: english,
           chinese: diagnosis.source,
           course: '口语诊断',
@@ -900,12 +896,18 @@ class _PeerOralPracticeScreenState
           time: 'oral_idiomatic',
           needsReview: true,
           today: true,
-          note: diagnosis.tip.isNotEmpty ? diagnosis.tip : 'peer_oral_diagnosis',
+          note: diagnosis.tip.isNotEmpty
+              ? diagnosis.tip
+              : 'peer_oral_diagnosis',
         );
     _saved = true;
     if (!notify || !mounted) return;
     final bool asSentence =
-        english.trim().split(RegExp(r'\s+')).where((String w) => w.isNotEmpty).length >=
+        english
+            .trim()
+            .split(RegExp(r'\s+'))
+            .where((String w) => w.isNotEmpty)
+            .length >=
         5;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -921,17 +923,10 @@ class _PeerOralPracticeScreenState
 
   Future<void> _cancelWaiting() async {
     _matchPoll?.cancel();
-    final String? inviteId = _inviteId;
     await _leaveQuietly();
-    if (inviteId != null && inviteId.isNotEmpty) {
-      try {
-        await ref.read(acquireApiClientProvider).cancelOralMatchInvite(inviteId);
-      } catch (_) {}
-    }
     if (!mounted) return;
     setState(() {
       _phase = _PeerPhase.lobby;
-      _inviteId = null;
       _roomId = null;
       _status = '已取消，可重新选择话题或素材';
     });
@@ -954,18 +949,20 @@ class _PeerOralPracticeScreenState
         if (bubble.diagnosis?.idiomaticEn.trim().isNotEmpty == true)
           bubble.diagnosis!.idiomaticEn.trim(),
     ];
-    final int myTurns =
-        _bubbles.where((_PeerBubble b) => b.role == 'me').length;
+    final int myTurns = _bubbles
+        .where((_PeerBubble b) => b.role == 'me')
+        .length;
     int due = 0;
     try {
-      final summary = await ref.read(acquireApiClientProvider).learningSummary();
+      final summary = await ref
+          .read(acquireApiClientProvider)
+          .learningSummary();
       due = summary.dueReviewCount;
     } catch (_) {}
     if (!mounted) return;
     setState(() {
       _phase = _PeerPhase.lobby;
       _roomId = null;
-      _inviteId = null;
       _voiceConnected = false;
       _status = '已结束，可重新匹配或发邀请';
     });
@@ -1015,9 +1012,13 @@ class _PeerOralPracticeScreenState
 
   Future<void> _pickContent() async {
     final List<LibraryCourseData> courses = ref.read(libraryCatalogProvider);
-    final List<ReadingDoc> articles =
-        ref.read(readingLibraryProvider).builtin.take(20).toList();
-    final OralMatchContent? picked = await showModalBottomSheet<OralMatchContent>(
+    final List<ReadingDoc> articles = ref
+        .read(readingLibraryProvider)
+        .builtin
+        .take(20)
+        .toList();
+    final OralMatchContent?
+    picked = await showModalBottomSheet<OralMatchContent>(
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
@@ -1047,8 +1048,9 @@ class _PeerOralPracticeScreenState
                                 OralMatchContent(topic: _selectedTopic),
                               ),
                             ),
-                            for (final LibraryCourseData course
-                                in courses.take(30))
+                            for (final LibraryCourseData course in courses.take(
+                              30,
+                            ))
                               ListTile(
                                 leading: const Icon(Icons.movie_outlined),
                                 title: Text(course.title),
@@ -1234,7 +1236,9 @@ class _PeerOralPracticeScreenState
                 ].join(' · '),
               ),
               trailing: FilledButton(
-                onPressed: _busy ? null : () => unawaited(_acceptInvite(invite)),
+                onPressed: _busy
+                    ? null
+                    : () => unawaited(_acceptInvite(invite)),
                 child: const Text('接受'),
               ),
             ),
@@ -1251,7 +1255,8 @@ class _PeerOralPracticeScreenState
         _phase == _PeerPhase.chat ||
         _phase == _PeerPhase.diagnose ||
         _phase == _PeerPhase.resay;
-    final bool inRoom = _phase == _PeerPhase.chat ||
+    final bool inRoom =
+        _phase == _PeerPhase.chat ||
         _phase == _PeerPhase.diagnose ||
         _phase == _PeerPhase.resay;
     return Scaffold(
@@ -1260,9 +1265,7 @@ class _PeerOralPracticeScreenState
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(
-              _phase == _PeerPhase.lobby ? '真人口语' : _peerName,
-            ),
+            Text(_phase == _PeerPhase.lobby ? '真人口语' : _peerName),
             Text(
               _phase == _PeerPhase.matching
                   ? '匹配中'
@@ -1274,9 +1277,7 @@ class _PeerOralPracticeScreenState
                                     ? (_peerVoicePresent
                                           ? '实时语音已接通'
                                           : '语音就绪 · 等待对方')
-                                    : (_peerOnline
-                                          ? '在线 · 文字对练'
-                                          : '对方可能离线')))),
+                                    : (_peerOnline ? '在线 · 文字对练' : '对方可能离线')))),
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ],
@@ -1324,8 +1325,7 @@ class _PeerOralPracticeScreenState
                   ),
                 ],
               ),
-            if (inRoom &&
-                (_roomContent.hasTopic || _roomContent.hasMaterial))
+            if (inRoom && (_roomContent.hasTopic || _roomContent.hasMaterial))
               Material(
                 color: AppDesignTokens.purpleLight,
                 child: ListTile(
@@ -1362,7 +1362,7 @@ class _PeerOralPracticeScreenState
               child: _phase == _PeerPhase.lobby
                   ? _buildLobby(context)
                   : (_phase == _PeerPhase.matching ||
-                          _phase == _PeerPhase.waitingInvite)
+                        _phase == _PeerPhase.waitingInvite)
                   ? Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -1454,8 +1454,7 @@ class _PeerOralPracticeScreenState
                               vertical: 10,
                             ),
                             constraints: BoxConstraints(
-                              maxWidth:
-                                  MediaQuery.sizeOf(context).width * 0.78,
+                              maxWidth: MediaQuery.sizeOf(context).width * 0.78,
                             ),
                             decoration: BoxDecoration(
                               color: mine
@@ -1518,8 +1517,7 @@ class _PeerOralPracticeScreenState
                     borderRadius: BorderRadius.circular(18),
                     onTapDown: _busy ? null : (_) => unawaited(_holdStart()),
                     onTapUp: _busy ? null : (_) => unawaited(_holdEnd()),
-                    onTapCancel:
-                        _busy ? null : () => unawaited(_holdEnd()),
+                    onTapCancel: _busy ? null : () => unawaited(_holdEnd()),
                     child: SizedBox(
                       height: 54,
                       child: Center(

@@ -115,24 +115,26 @@ void main() {
       expect(analysis.errorMessage, contains('设置'));
     });
 
-    test('repairs loose local-model JSON and coerces structureCn arrays', () async {
-      final WordLookupService service = WordLookupService(
-        httpRequestOverride:
-            ({
-              required BaseOptions options,
-              required String method,
-              required String path,
-              Map<String, dynamic>? queryParameters,
-              Object? data,
-            }) async {
-              return Response<dynamic>(
-                requestOptions: RequestOptions(path: path),
-                data: <String, dynamic>{
-                  'choices': <Map<String, dynamic>>[
-                    <String, dynamic>{
-                      'message': <String, dynamic>{
-                        // qwen2.5:7b often emits unquoted keys + array structureCn.
-                        'content': '''
+    test(
+      'repairs loose local-model JSON and coerces structureCn arrays',
+      () async {
+        final WordLookupService service = WordLookupService(
+          httpRequestOverride:
+              ({
+                required BaseOptions options,
+                required String method,
+                required String path,
+                Map<String, dynamic>? queryParameters,
+                Object? data,
+              }) async {
+                return Response<dynamic>(
+                  requestOptions: RequestOptions(path: path),
+                  data: <String, dynamic>{
+                    'choices': <Map<String, dynamic>>[
+                      <String, dynamic>{
+                        'message': <String, dynamic>{
+                          // qwen2.5:7b often emits unquoted keys + array structureCn.
+                          'content': '''
 {
   "sentence": "The house is quiet.",
   "translationCn": "房子很安静。",
@@ -150,26 +152,27 @@ void main() {
   "learningTipCn": "用 be 动词描述状态。"
 }
 ''',
+                        },
                       },
-                    },
-                  ],
-                },
-              );
-            },
-      );
+                    ],
+                  },
+                );
+              },
+        );
 
-      final SentenceGrammarAnalysis analysis = await service
-          .analyzeSentenceGrammar(
-            sentence: 'The house is quiet.',
-            settings: LearningSettingsState.defaults(),
-          );
+        final SentenceGrammarAnalysis analysis = await service
+            .analyzeSentenceGrammar(
+              sentence: 'The house is quiet.',
+              settings: LearningSettingsState.defaults(),
+            );
 
-      expect(analysis.isAvailable, isTrue);
-      expect(analysis.translationCn, '房子很安静。');
-      expect(analysis.structureCn, contains('主谓结构'));
-      expect(analysis.grammarPoints, hasLength(1));
-      expect(analysis.keyPhrases.first.phrase, 'is quiet');
-    });
+        expect(analysis.isAvailable, isTrue);
+        expect(analysis.translationCn, '房子很安静。');
+        expect(analysis.structureCn, contains('主谓结构'));
+        expect(analysis.grammarPoints, hasLength(1));
+        expect(analysis.keyPhrases.first.phrase, 'is quiet');
+      },
+    );
   });
 
   test('fromJson coerces structureCn list into readable Chinese text', () {
@@ -196,43 +199,7 @@ void main() {
   testWidgets('grammar sheet shows loading then analysis sections', (
     WidgetTester tester,
   ) async {
-    final WordLookupService service = WordLookupService(
-      httpRequestOverride:
-          ({
-            required BaseOptions options,
-            required String method,
-            required String path,
-            Map<String, dynamic>? queryParameters,
-            Object? data,
-          }) async {
-            await Future<void>.delayed(const Duration(milliseconds: 20));
-            return Response<dynamic>(
-              requestOptions: RequestOptions(path: path),
-              data: <String, dynamic>{
-                'choices': <Map<String, dynamic>>[
-                  <String, dynamic>{
-                    'message': <String, dynamic>{
-                      'content': jsonEncode(<String, dynamic>{
-                        'sentence': 'She may have left already.',
-                        'translationCn': '她可能已经离开了。',
-                        'structureCn': '情态动词 + 完成式',
-                        'grammarPoints': <Map<String, String>>[
-                          <String, String>{
-                            'title': 'may have + 过去分词',
-                            'explanation': '表示对过去情况的推测。',
-                          },
-                        ],
-                        'keyPhrases': <Map<String, String>>[],
-                        'paraphraseEn': 'Maybe she already left.',
-                        'learningTipCn': 'may have 不等于 must have。',
-                      }),
-                    },
-                  },
-                ],
-              },
-            );
-          },
-    );
+    final WordLookupService service = _GrammarCacheFixture();
 
     await tester.pumpWidget(
       ProviderScope(
@@ -252,14 +219,14 @@ void main() {
       ),
     );
 
-    expect(find.text('正在分析句子结构与语法点…'), findsOneWidget);
+    expect(find.textContaining('云端解析中'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('句子结构'), findsOneWidget);
-    expect(find.text('语法要点'), findsOneWidget);
+    expect(find.textContaining('句子结构'), findsOneWidget);
+    expect(find.textContaining('语法要点'), findsOneWidget);
     expect(find.textContaining('情态动词'), findsWidgets);
     await tester.drag(find.byType(ListView).last, const Offset(0, -400));
     await tester.pumpAndSettle();
-    expect(find.text('学习提示'), findsOneWidget);
+    expect(find.textContaining('学习提示'), findsOneWidget);
     expect(find.textContaining('may have'), findsWidgets);
   });
 }
@@ -272,6 +239,31 @@ class _GrammarSettingsNotifier extends LearningSettingsNotifier {
       translationApiKey: 'test-key',
       translationBaseUrl: 'https://api.openai.com/v1',
       translationModel: 'gpt-4o-mini',
+    );
+  }
+}
+
+class _GrammarCacheFixture extends WordLookupService {
+  @override
+  Future<SentenceGrammarAnalysis?> peekGrammarCache(String sentence) async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    return SentenceGrammarAnalysis.fromJson(
+      <String, dynamic>{
+        'sentence': 'She may have left already.',
+        'translationCn': '她可能已经离开了。',
+        'structureCn': '情态动词 + 完成式',
+        'grammarPoints': <Map<String, String>>[
+          <String, String>{
+            'title': 'may have + 过去分词',
+            'explanation': '表示对过去情况的推测。',
+          },
+        ],
+        'keyPhrases': <Map<String, String>>[],
+        'paraphraseEn': 'Maybe she already left.',
+        'learningTipCn': 'may have 不等于 must have。',
+      },
+      fallbackSentence: sentence,
+      sourceLabel: '缓存',
     );
   }
 }

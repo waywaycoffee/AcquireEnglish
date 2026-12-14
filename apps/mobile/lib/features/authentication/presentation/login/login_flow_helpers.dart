@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce/hive.dart';
 
-import '../../../../router/app_router.dart';
 import '../../../sync/presentation/cloud_catalog_sync.dart';
 import '../../domain/login_response.dart';
 import '../account_hub_sheet.dart';
@@ -61,5 +60,5 @@ Future<void> completeLoginAndGoHome(
   if (!context.mounted) {
     return;
   }
-  context.go(SGRoute.home.route);
+  context.go('/vocab?hub=study');
 }

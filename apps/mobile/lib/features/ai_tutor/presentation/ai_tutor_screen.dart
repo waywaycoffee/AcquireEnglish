@@ -26,8 +26,6 @@ import '../../reading/presentation/reading_library_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
-import '../../shared/presentation/shell_top_chrome.dart';
-import '../../shared/presentation/tab_switch_placeholder.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/tutor_focus_material.dart';
 import 'level_probe_screen.dart';
@@ -54,8 +52,13 @@ class AiTutorScreen extends ConsumerStatefulWidget {
   ConsumerState<AiTutorScreen> createState() => _AiTutorScreenState();
 }
 
+final _todayCompanionMaterial =
+    FutureProvider.autoDispose<({List<String> words, String context})>(
+      (Ref ref) async => _AiTutorScreenState._collectToday(ref),
+    );
+
 class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
-  bool _paintReady = false;
+  bool _syncFailed = false;
   bool _booting = true;
   bool _preferGuided = true;
   bool _basicBusy = false;
@@ -64,13 +67,18 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   late TutorFocusMaterial _focus;
 
   LearnLoopClient _loop() => LearnLoopClient(
-        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
-        authToken: ref.read(authSessionProvider).accessToken,
-      );
+    apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+    authToken: ref.read(authSessionProvider).accessToken,
+  );
 
-  bool get _usesToday => widget.materialId.trim().isEmpty;
+  bool get _usesToday => _focus.materialType == 'today_journey';
 
   ({List<String> words, String context}) _todayMaterial() {
+    return ref.watch(_todayCompanionMaterial).value ??
+        (words: const <String>[], context: '');
+  }
+
+  static ({List<String> words, String context}) _collectToday(Ref ref) {
     final DateTime now = DateTime.now();
     final String day = reviewDayKey(now);
     final LearningDailyRecord activity = ref.watch(
@@ -157,7 +165,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   @override
   void initState() {
     super.initState();
-    _focus = _usesToday
+    _focus = widget.materialId.trim().isEmpty
         ? const TutorFocusMaterial(
             materialId: '',
             materialType: 'today_journey',
@@ -169,14 +177,17 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
           );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      setState(() => _paintReady = true);
+
       // Non-home destinations auto-collapse the rail (PadScaffold).
       unawaited(_boot());
     });
   }
 
   Future<void> _boot() async {
-    setState(() => _booting = true);
+    setState(() {
+      _booting = true;
+      _syncFailed = false;
+    });
     try {
       await _refreshToday();
     } finally {
@@ -186,16 +197,25 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
 
   Future<void> _refreshToday() async {
     try {
-      final Map<String, dynamic> today = await _loop().today();
+      final Map<String, dynamic> today = await _loop().today().timeout(
+        const Duration(seconds: 10),
+      );
       if (!mounted) return;
-      setState(() => _today = today);
-    } catch (_) {}
+      setState(() {
+        _today = today;
+        _syncFailed = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _syncFailed = true);
+    }
   }
 
   Future<void> _openMasteryPath() async {
     if (_masteryPathBusy) return;
     setState(() => _masteryPathBusy = true);
-    final ({List<String> words, String context}) material = _todayMaterial();
+    final ({List<String> words, String context}) material =
+        ref.read(_todayCompanionMaterial).value ??
+        (words: const <String>[], context: '');
     const String defaultBook = 'gaokao_core';
     try {
       final Map<String, dynamic> res = await _loop().fetchTutorMasteryPath(
@@ -214,11 +234,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('掌握路径需要云端伴学服务，当前暂不可用。'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('掌握路径需要云端伴学服务，当前暂不可用。')));
     } finally {
       if (mounted) setState(() => _masteryPathBusy = false);
     }
@@ -241,16 +259,17 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
   }
 
   Future<void> _openListenOverview() async {
-    final ({List<String> words, String context})? material =
-        _usesToday ? _todayMaterial() : null;
+    final ({List<String> words, String context})? material = _usesToday
+        ? ref.read(_todayCompanionMaterial).value
+        : null;
     final String passage = (material?.context ?? _focus.subtitle).trim();
     if (passage.length < 24) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('先完成一项学习或选素材，再生成听概要')),
-        );
-        return;
-      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('先完成一项学习或选素材，再生成听概要')));
+      return;
+    }
     await showTutorAudioOverviewSheet(
       context: context,
       ref: ref,
@@ -289,22 +308,23 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     try {
       final LearnLoopClient client = _loop();
       final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
-      Future<Map<String, dynamic>> generate({bool retry = false}) =>
-          client.createBasicLesson(
-            materialType: _focus.materialType,
-            materialId: materialId,
-            words: material?.words ?? <String>[_focus.materialId],
-            extraContext: material == null
-                ? _focus.label
-                : (style.speaksChinese
-                    ? '请围绕以下学习记录讲解。只有标题时，不要编造原文或台词。\n'
+      Future<Map<String, dynamic>> generate({
+        bool retry = false,
+      }) => client.createBasicLesson(
+        materialType: _focus.materialType,
+        materialId: materialId,
+        words: material?.words ?? <String>[_focus.materialId],
+        extraContext: material == null
+            ? _focus.label
+            : (style.speaksChinese
+                  ? '请围绕以下学习记录讲解。只有标题时，不要编造原文或台词。\n'
                         '${material.context}'
-                    : 'Teach from this study record. If only a title is given, '
+                  : 'Teach from this study record. If only a title is given, '
                         'do not invent source text or dialogue.\n'
                         '${material.context}'),
-            forceRegenerate: retry,
-            explainStyle: style.storageValue,
-          );
+        forceRegenerate: retry,
+        explainStyle: style.storageValue,
+      );
       Map<String, dynamic> lesson = await generate();
       if (!mounted || ref.read(studyAccountProvider) != account) return;
       if (material != null &&
@@ -334,7 +354,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
         '/ai-tutor/papermorph',
         extra: TutorPapermorphArgs(
           lessonId: scriptId,
-          lesson: Map<String, dynamic>.from(pm as Map),
+          lesson: Map<String, dynamic>.from(pm),
         ),
       );
       if (!mounted) return;
@@ -375,20 +395,13 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
     final bool tutor = t['tutor_done'] == true;
     if (guided && tutor) return 1;
     if (guided || tutor) return 0.6;
-    final int nodes = (t['dh_nodes'] as num?)?.toInt() ?? 0;
+    final int nodes = int.tryParse('${t['dh_nodes']}') ?? 0;
     if (nodes > 0) return 0.35;
     return 0;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_paintReady) {
-      return const TabSwitchPlaceholder(
-        destination: AppNavDestination.aiTutor,
-        title: '伴读',
-      );
-    }
-
     final ({List<String> words, String context})? material = _usesToday
         ? _todayMaterial()
         : null;
@@ -423,10 +436,39 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
                   children: <Widget>[
-                    const ShellTopChrome(
-                      searchHint: '搜索视频',
-                      filesLabeled: true,
+                    Row(
+                      children: <Widget>[
+                        BackButton(
+                          onPressed: () => context.canPop()
+                              ? context.pop()
+                              : context.go('/oral'),
+                        ),
+                        const Spacer(),
+                        TextButton.icon(
+                          onPressed: _openMaterials,
+                          icon: const Icon(Icons.library_books_outlined),
+                          label: const Text('选择素材'),
+                        ),
+                      ],
                     ),
+                    if (_usesToday &&
+                        ref.watch(_todayCompanionMaterial).hasError)
+                      ListTile(
+                        title: const Text('今日记录暂不可用，可先选择素材'),
+                        trailing: TextButton(
+                          onPressed: () =>
+                              ref.invalidate(_todayCompanionMaterial),
+                          child: const Text('重试'),
+                        ),
+                      ),
+                    if (_syncFailed)
+                      ListTile(
+                        title: const Text('暂时无法同步学习进度'),
+                        trailing: TextButton(
+                          onPressed: _boot,
+                          child: const Text('重试'),
+                        ),
+                      ),
                     Text(
                       '伴读',
                       style: TextStyle(
@@ -461,7 +503,7 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                       onToggleMode: (bool guided) {
                         setState(() => _preferGuided = guided);
                       },
-                      onChangeFocus: _usesToday ? null : _openMaterials,
+                      onChangeFocus: _openMaterials,
                       onStartAsk: _usesToday
                           ? null
                           : () => _openSession(guidedFirst: false),
@@ -470,6 +512,16 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                           : () => _openSession(guidedFirst: true),
                     ),
                     const SizedBox(height: 14),
+                    if (_usesToday &&
+                        material != null &&
+                        material.context.isNotEmpty)
+                      FilledButton.icon(
+                        onPressed: _basicBusy
+                            ? null
+                            : () => _startTodayBasicLesson(material),
+                        icon: const Icon(Icons.school_outlined),
+                        label: Text(_basicBusy ? '正在准备课程…' : '用今日素材开始伴读'),
+                      ),
                     _TodayLoopStrip(today: _today, onRefresh: _refreshToday),
                     const SizedBox(height: 14),
                     Row(
@@ -512,7 +564,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppDesignTokens.textPrimary,
                               backgroundColor: AppDesignTokens.appWhite,
-                              side: BorderSide(color: AppDesignTokens.borderGray),
+                              side: BorderSide(
+                                color: AppDesignTokens.borderGray,
+                              ),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                           ),
@@ -530,7 +584,9 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppDesignTokens.textPrimary,
                               backgroundColor: AppDesignTokens.appWhite,
-                              side: BorderSide(color: AppDesignTokens.borderGray),
+                              side: BorderSide(
+                                color: AppDesignTokens.borderGray,
+                              ),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                           ),
@@ -546,10 +602,14 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                             context,
                             onMasteryPath: _openMasteryPath,
                             masteryBusy: _masteryPathBusy,
-                            onOralPractice: () => _openSession(guidedFirst: false),
+                            onOralPractice: () =>
+                                _openSession(guidedFirst: false),
                           ),
                         ),
-                        icon: Icon(Icons.more_horiz_rounded, color: AppDesignTokens.textSecondary),
+                        icon: Icon(
+                          Icons.more_horiz_rounded,
+                          color: AppDesignTokens.textSecondary,
+                        ),
                         label: Text(
                           '更多',
                           style: TextStyle(
@@ -910,8 +970,8 @@ class _TodayLoopStrip extends StatelessWidget {
     final Map<String, dynamic> t = today ?? const <String, dynamic>{};
     final bool guided = t['guided_done'] == true;
     final bool tutor = t['tutor_done'] == true;
-    final int nodes = (t['dh_nodes'] as num?)?.toInt() ?? 0;
-    final int sessions = (t['dh_sessions'] as num?)?.toInt() ?? 0;
+    final int nodes = int.tryParse('${t['dh_nodes']}') ?? 0;
+    final int sessions = int.tryParse('${t['dh_sessions']}') ?? 0;
 
     return Container(
       width: double.infinity,

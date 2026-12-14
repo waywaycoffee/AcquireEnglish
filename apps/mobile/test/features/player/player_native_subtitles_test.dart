@@ -36,16 +36,17 @@ void main() {
 
     expect(android.networkBufferBytes, greaterThan(ios.networkBufferBytes));
     expect(ios.networkBufferBytes, greaterThan(harmony.networkBufferBytes));
-    expect(android.networkReadaheadSeconds, 5);
+    expect(android.networkReadaheadSeconds, 8);
     expect(ios.backBufferSeconds, 1);
     expect(harmony.hardwareAcceleration, isTrue);
   });
 
   test('android copies decoded frames into the Flutter texture', () {
-    final VideoControllerConfiguration android = studyVideoControllerConfiguration(
-      targetPlatform: TargetPlatform.android,
-      operatingSystem: 'android',
-    );
+    final VideoControllerConfiguration android =
+        studyVideoControllerConfiguration(
+          targetPlatform: TargetPlatform.android,
+          operatingSystem: 'android',
+        );
     final VideoControllerConfiguration ios = studyVideoControllerConfiguration(
       targetPlatform: TargetPlatform.iOS,
       operatingSystem: 'ios',

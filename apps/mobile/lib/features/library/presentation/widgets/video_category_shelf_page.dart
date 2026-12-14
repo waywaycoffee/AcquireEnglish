@@ -4,19 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/data/english_browse_actions.dart';
-import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../import_course/data/bilibili_open_or_import.dart';
-import '../../../shared/presentation/media/cover_image.dart';
+import 'library_course_poster.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../sync/data/acquire_api_client.dart';
+import '../../data/authorized_cover_paths.dart';
 import '../../data/video_home_taxonomy.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
 import 'video_home_categories_view.dart'
-    show
-        VideoHomeShelfItem,
-        videoCourseSubtitleBadge,
-        videoHomeShelfItemsFor;
+    show VideoHomeShelfItem, videoCourseSubtitleBadge, videoHomeShelfItemsFor;
 
 /// Full filtered shelf for one [VideoHomeCategory] (home 「更多」).
 class VideoCategoryShelfPage extends ConsumerWidget {
@@ -152,9 +149,8 @@ class _FeedShelfRow extends ConsumerWidget {
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
-        onTap: () => unawaited(
-          openEnglishBrowsePreview(context, ref, item: item),
-        ),
+        onTap: () =>
+            unawaited(openEnglishBrowsePreview(context, ref, item: item)),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
           child: Row(
@@ -165,27 +161,15 @@ class _FeedShelfRow extends ConsumerWidget {
                 child: SizedBox(
                   width: 64,
                   height: 64,
-                  child: isDisplayableCover(cover)
-                      ? CoverImage(
-                          path: cover,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => ColoredBox(
-                            color: AppDesignTokens.borderGray
-                                .withValues(alpha: 0.45),
-                            child: Icon(
-                              Icons.movie_outlined,
-                              color: AppDesignTokens.textSecondary,
-                            ),
-                          ),
-                        )
-                      : ColoredBox(
-                          color: AppDesignTokens.borderGray
-                              .withValues(alpha: 0.45),
-                          child: Icon(
-                            Icons.movie_outlined,
-                            color: AppDesignTokens.textSecondary,
-                          ),
-                        ),
+                  child: LibraryCoursePoster(
+                    bvid: item.bvid,
+                    title: item.title,
+                    path: authorizedFeedCover(id: item.id, coverUrl: cover),
+                    alternatives: <String>[
+                      authorizedFeedCover(id: item.id, coverUrl: ''),
+                    ],
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -248,10 +232,7 @@ class _FeedShelfRow extends ConsumerWidget {
 }
 
 class _CourseShelfRow extends ConsumerWidget {
-  const _CourseShelfRow({
-    required this.course,
-    required this.onOpen,
-  });
+  const _CourseShelfRow({required this.course, required this.onOpen});
 
   final LibraryCourseData course;
   final VoidCallback onOpen;
@@ -327,7 +308,10 @@ class _CourseShelfRow extends ConsumerWidget {
                   tooltip: '下载合集全部视频',
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                  constraints: const BoxConstraints(
+                    minWidth: 36,
+                    minHeight: 36,
+                  ),
                   icon: Icon(
                     Icons.download_rounded,
                     color: AppDesignTokens.textPrimary,

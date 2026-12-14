@@ -247,8 +247,8 @@ class _PlayerVideoPanelState extends State<PlayerVideoPanel> {
   @override
   void didUpdateWidget(covariant PlayerVideoPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isPlaying != oldWidget.isPlaying ||
-        widget.activeIndex != oldWidget.activeIndex) {
+    // Subtitle changes are automatic and must not restart the hide timer.
+    if (widget.isPlaying != oldWidget.isPlaying) {
       _scheduleAutoHide();
     }
     if (widget.line.english != oldWidget.line.english) {

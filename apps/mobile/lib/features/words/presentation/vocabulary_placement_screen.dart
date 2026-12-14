@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../router/app_router.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -70,13 +69,13 @@ class _VocabularyPlacementScreenState
 
   void _leave({bool skipped = false}) {
     if (widget.firstOpen || skipped) {
-      context.go(SGRoute.home.route);
+      context.go('/vocab?hub=study');
       return;
     }
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go(SGRoute.home.route);
+      context.go('/vocab?hub=study');
     }
   }
 

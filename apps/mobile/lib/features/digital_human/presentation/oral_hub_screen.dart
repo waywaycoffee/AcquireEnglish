@@ -6,6 +6,7 @@ import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../shell/presentation/arcade.dart';
+import '../../shell/presentation/arcade_progress.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
 import 'oral_session_flow.dart';
@@ -25,11 +26,15 @@ class OralHubScreen extends ConsumerWidget {
           ArcadeHero(
             tag: '每日连麦',
             color: coral,
-            caption: '今日跟读',
+            caption: '跟读任务',
             status: '$turns / 3 次',
             value: turns / 3,
             image: 'growth-level-2.webp',
             note: turns >= 3 ? '今日跟读任务已完成' : '再跟读 ${3 - turns} 次完成森林任务',
+            noteAction: TextButton(
+              onPressed: () => openPracticePlayer(context, ref),
+              child: Text('去跟读', style: arcadeText(13, gold)),
+            ),
             action: '开始对话',
             title: '开口聊一聊',
             subtitle: '选个话题，和 AI 练英语',

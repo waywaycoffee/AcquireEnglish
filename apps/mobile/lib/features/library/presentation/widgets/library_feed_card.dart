@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../player/presentation/widgets/study_shell_tokens.dart';
 import '../library_mock_data.dart';
-import 'library_course_poster.dart';
+import 'ensuring_course_poster.dart';
 import 'video_source_badge.dart';
 
 /// Shadow Talk–style dark weekly feed card.
@@ -91,9 +91,7 @@ class LibraryFeedCard extends StatelessWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: <Widget>[
-                      LibraryCoursePoster(
-                        title: libraryCourseDisplayTitle(course),
-                        path: course.coverImage,
+                      EnsuringCoursePoster(course:course,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       const DecoratedBox(

@@ -23,7 +23,11 @@ void main() {
         defaults.oralCoachPipelineUrl,
         'https://acquireenglish.curlhairai.com/coach',
       );
-      expect(defaults.usesOralCoachPipeline, isTrue);
+      expect(defaults.usesOralCoachPipeline, isFalse);
+      expect(
+        defaults.copyWith(oralCoachBackend: '视频陪练管线').usesOralCoachPipeline,
+        isTrue,
+      );
     });
 
     test('拼写错误的管线域名会被纠正为 curlhairai', () {

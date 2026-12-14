@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:common_learn_english/features/library/presentation/library_catalog_provider.dart';
@@ -283,6 +284,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('查看全文'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('查看全文'));
     await tester.pumpAndSettle();
 
@@ -418,8 +421,12 @@ void main() {
     final Directory tempDir = Directory.systemTemp.createTempSync(
       'library-cover-upload-',
     );
-    final File cover = File('${tempDir.path}/cover.jpg')
-      ..writeAsBytesSync(<int>[1, 2, 3]);
+    final File cover = File('${tempDir.path}/cover.png')
+      ..writeAsBytesSync(
+        base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+        ),
+      );
     addTearDown(
       () => tester.runAsync(() async {
         for (int attempt = 0; ; attempt++) {
@@ -464,6 +471,17 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, '保存'));
     await tester.pumpAndSettle();
 
+    // File I/O and image decoding run outside the test clock.
+    for (
+      int i = 0;
+      i < 50 && find.byType(LibraryCoursePosterTitle).evaluate().isNotEmpty;
+      i++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
     expect(find.byType(LibraryCoursePosterTitle), findsNothing);
   });
 }

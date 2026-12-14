@@ -16,6 +16,7 @@ class CoverImage extends StatelessWidget {
     required this.path,
     required this.fit,
     this.errorBuilder,
+    this.placeholder,
     this.cacheExtent,
     super.key,
   });
@@ -23,6 +24,12 @@ class CoverImage extends StatelessWidget {
   final String path;
   final BoxFit fit;
   final ImageErrorWidgetBuilder? errorBuilder;
+  final Widget? placeholder;
+
+  ImageFrameBuilder? get _frameBuilder => placeholder == null
+      ? null
+      : (BuildContext context, Widget child, int? frame, bool synchronous) =>
+            frame == null && !synchronous ? placeholder! : child;
 
   /// Longest-edge decode cap in logical px. Null = layout-driven (local) or
   /// full remote decode. Prefer setting this on small home / list tiles.
@@ -41,8 +48,9 @@ class CoverImage extends StatelessWidget {
   Widget _buildInner(BuildContext context) {
     final String normalized = _normalizeRemote(path);
     final bool remote = _isRemote(normalized);
-    final ImageProvider<Object>? localProvider =
-        remote ? null : coverImageProviderForPath(normalized);
+    final ImageProvider<Object>? localProvider = remote
+        ? null
+        : coverImageProviderForPath(normalized);
     if (!remote && localProvider == null) {
       return _buildFallback(
         context,
@@ -52,7 +60,8 @@ class CoverImage extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double logicalSize = cacheExtent ??
+        final double logicalSize =
+            cacheExtent ??
             math.max(
               constraints.hasBoundedWidth ? constraints.maxWidth : 0,
               constraints.hasBoundedHeight ? constraints.maxHeight : 0,
@@ -74,7 +83,8 @@ class CoverImage extends StatelessWidget {
               image: CoverDiskCache.provider(cached, decodeSize),
               fit: fit,
               errorBuilder: errorBuilder,
-              gaplessPlayback: true,
+              frameBuilder: _frameBuilder,
+              gaplessPlayback: placeholder == null,
               filterQuality: FilterQuality.low,
             );
           }
@@ -85,7 +95,8 @@ class CoverImage extends StatelessWidget {
             headers: headers,
             fit: fit,
             errorBuilder: errorBuilder,
-            gaplessPlayback: true,
+            frameBuilder: _frameBuilder,
+            gaplessPlayback: placeholder == null,
             filterQuality: FilterQuality.low,
             cacheWidth: decodeSize,
           );
@@ -99,7 +110,8 @@ class CoverImage extends StatelessWidget {
           ),
           fit: fit,
           errorBuilder: errorBuilder,
-          gaplessPlayback: true,
+          frameBuilder: _frameBuilder,
+          gaplessPlayback: placeholder == null,
           filterQuality: FilterQuality.low,
         );
       },
@@ -145,8 +157,9 @@ class CoverImage extends StatelessWidget {
     // Relative ECS media / OSS-redirect paths → absolute API host URL.
     if (trimmed.startsWith('/media/') ||
         trimmed.startsWith('/api/content/media/')) {
-      final String base = Endpoints.normalizeBaseUrl(Endpoints.baseUrl)
-          .replaceAll(RegExp(r'/$'), '');
+      final String base = Endpoints.normalizeBaseUrl(
+        Endpoints.baseUrl,
+      ).replaceAll(RegExp(r'/$'), '');
       return '$base$trimmed';
     }
     return trimmed;
