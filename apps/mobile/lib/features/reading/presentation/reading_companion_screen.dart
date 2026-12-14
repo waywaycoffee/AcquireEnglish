@@ -305,6 +305,7 @@ class _ReadingCompanionScreenState
     await _submitAnswerText(spoken);
   }
 
+  bool _largeFace = false;
   final _mia = MiaSpeech();
   final ValueNotifier<CoachViseme?> _mouth = ValueNotifier<CoachViseme?>(null);
   String _dialogueId = '';
@@ -721,49 +722,58 @@ class _ReadingCompanionScreenState
     final settings = ref.watch(learningSettingsProvider);
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: _largeFace ? 124 : 60,
+        titleSpacing: 0,
         title: Row(
           children: [
-            ...[
-              SizedBox.square(
-                dimension: 50,
-                child: ClipOval(
-                  child: ValueListenableBuilder<CoachViseme?>(
-                    valueListenable: _mouth,
-                    builder: (context, mouth, child) {
-                      final animate = !MediaQuery.disableAnimationsOf(context);
-                      final fallback = CompanionDhFace(
-                        persona: settings.selectedDigitalHuman,
-                        motion: _answeringRecording
-                            ? CoachMotion.listening
-                            : _busy
-                            ? CoachMotion.thinking
-                            : mouth != null
-                            ? CoachMotion.speaking
-                            : CoachMotion.idle,
-                        viseme: animate
-                            ? mouth ?? CoachViseme.closed
-                            : CoachViseme.closed,
-                        cartoonEnabled: settings.cartoonDigitalHuman,
-                        motionEnabled: animate,
-                        blinkEnabled: animate,
-                        motionScale: 0.3,
-                        useMidFrames: false,
-                      );
-                      if (!animate || settings.selectedDigitalHuman.id != 'mia')
-                        return fallback;
-                      return MiaFace(
-                        speech: _mia,
-                        motion: _answeringRecording || _readbackRecording
-                            ? CoachMotion.listening
-                            : fallback.motion,
-                        fallback: fallback,
-                      );
-                    },
+            Tooltip(
+              message: _largeFace ? '缩小老师头像' : '放大老师头像',
+              child: GestureDetector(
+                onTap: () => setState(() => _largeFace = !_largeFace),
+                child: SizedBox.square(
+                  dimension: _largeFace ? 112 : 50,
+                  child: ClipOval(
+                    child: ValueListenableBuilder<CoachViseme?>(
+                      valueListenable: _mouth,
+                      builder: (context, mouth, child) {
+                        final animate = !MediaQuery.disableAnimationsOf(
+                          context,
+                        );
+                        final fallback = CompanionDhFace(
+                          persona: settings.selectedDigitalHuman,
+                          motion: _answeringRecording
+                              ? CoachMotion.listening
+                              : _busy
+                              ? CoachMotion.thinking
+                              : mouth != null
+                              ? CoachMotion.speaking
+                              : CoachMotion.idle,
+                          viseme: animate
+                              ? mouth ?? CoachViseme.closed
+                              : CoachViseme.closed,
+                          cartoonEnabled: settings.cartoonDigitalHuman,
+                          motionEnabled: animate,
+                          blinkEnabled: animate,
+                          motionScale: 0.3,
+                          useMidFrames: false,
+                        );
+                        if (!animate ||
+                            settings.selectedDigitalHuman.id != 'mia')
+                          return fallback;
+                        return MiaFace(
+                          speech: _mia,
+                          motion: _answeringRecording || _readbackRecording
+                              ? CoachMotion.listening
+                              : fallback.motion,
+                          fallback: fallback,
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-            ],
+            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(widget.source, overflow: TextOverflow.ellipsis),
             ),
