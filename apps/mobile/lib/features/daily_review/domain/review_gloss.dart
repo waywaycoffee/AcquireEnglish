@@ -26,5 +26,26 @@ String reviewGloss(
       example.isNotEmpty) {
     return contextual.trim();
   }
+  // Only narrow a dictionary list when the aligned translation singles
+  // out one complete sense. Never borrow a gloss from another sentence.
+  final zh = source.exampleZh.trim();
+  if (zh.isNotEmpty && sentence.isNotEmpty && sentence != word) {
+    final senses = fallback
+        .split(RegExp('[，,;；、\\n]'))
+        .map((s) => s.trim().replaceFirst(RegExp(r'^[a-zA-Z]+\.\s*'), ''))
+        .where(
+          (s) => s.length >= 2 && RegExp(r'^[\u4e00-\u9fff]+$').hasMatch(s),
+        )
+        .toSet();
+    final matches = senses.where(zh.contains).toList();
+    if (senses.length > 1 &&
+        matches.length == 1 &&
+        RegExp(
+          r'\b' + RegExp.escape(word) + r'\b',
+          caseSensitive: false,
+        ).hasMatch(sentence)) {
+      return matches.single;
+    }
+  }
   return fallback;
 }

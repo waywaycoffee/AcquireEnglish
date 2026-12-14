@@ -181,6 +181,12 @@ String resolveReadingCoverRemoteUrl(String? coverUrl) {
   if (value.startsWith('/')) {
     return '$base$value';
   }
+  if (value.startsWith('media/')) return '$base/$value';
+  if (value.startsWith('reading/')) return '$base/media/$value';
+  if (value.startsWith('covers/')) return '$base/media/reading/$value';
+  if (RegExp(r'\.(jpe?g|png|webp)$', caseSensitive: false).hasMatch(value)) {
+    return '$base/media/reading/covers/$value';
+  }
   return '$base/media/reading/covers/$value.jpg';
 }
 

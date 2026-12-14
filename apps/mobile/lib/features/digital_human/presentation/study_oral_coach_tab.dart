@@ -1591,21 +1591,23 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final Player player = Player();
     _speechPlayer = player;
     bool started = false;
+    final ready = Completer<void>();
+    StreamSubscription<bool>? playingSub;
     // 兜底清理：catch/finally 分支不保证走到 await posSub.cancel()。
     final List<StreamSubscription<Duration>> posSubs =
         <StreamSubscription<Duration>>[];
     final Duration endGrace = pronunciationEndGraceFor(sourceText);
     try {
       // Fail fast on dead coach cache URLs (historically 404 → ~45s silence).
-      final StreamSubscription<bool> playingSub = player.stream.playing.listen((
+      playingSub = player.stream.playing.listen((
         bool value,
       ) {
-        if (value) started = true;
+        if (value) { started = true; if (!ready.isCompleted) ready.complete(); }
       });
       final Future<bool> completed = player.stream.completed
           .firstWhere((bool value) => value)
           .timeout(const Duration(minutes: 2), onTimeout: () => false);
-      await player.open(Media(url), play: startAt == Duration.zero);
+      await player.open(Media(url), play: startAt == Duration.zero).timeout(const Duration(seconds: 8));
       if (startAt != Duration.zero) {
         if (!mounted || gen != _speakGen) {
           await playingSub.cancel();
@@ -1615,14 +1617,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         await player.play();
       }
       // If nothing starts within a few seconds, treat as broken URL.
-      for (int i = 0; i < 12 && !started; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 250));
-        if (!mounted || gen != _speakGen) {
-          await playingSub.cancel();
-          return false;
-        }
+      if (!started) {
+        await ready.future.timeout(const Duration(seconds: 3), onTimeout: () {});
       }
-      if (!started || gen != _speakGen) {
+      if (!mounted || !started || gen != _speakGen) {
         await playingSub.cancel();
         return false;
       }
@@ -1663,6 +1661,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       // fallback voice after a decoder/network completion error.
       return started && gen == _speakGen;
     } finally {
+      await playingSub?.cancel();
       for (final StreamSubscription<Duration> sub in posSubs) {
         await sub.cancel();
       }

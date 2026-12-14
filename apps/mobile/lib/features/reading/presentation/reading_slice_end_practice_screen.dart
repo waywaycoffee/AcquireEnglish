@@ -1,3 +1,5 @@
+import '../../learner_model/domain/learner_skill_profile.dart';
+import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -233,6 +235,13 @@ class _ReadingSliceEndPracticeScreenState
             questions: skipped || _quiz.isEmpty ? null : _quiz.length,
           );
       if (!mounted) return;
+      final band = tryParseLearnerBand(doc.level);
+      if (!skipped && !_fromFallback && _quiz.isNotEmpty && band != null) {
+        unawaited(ref.read(learnerSkillProfileProvider.notifier).recordProbe(
+          skill: LearnerSkill.reading, itemId: 'reading:${widget.docId}:${widget.sliceIndex}',
+          correct: correct * 3 >= _quiz.length * 2, band: band,
+        ));
+      }
       if (skipped || _quiz.isEmpty) {
         // Skipped practice still credits the quota; nothing to review.
         setState(() {

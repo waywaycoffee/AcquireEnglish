@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,7 +118,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
     super.initState();
     _restoreProgress();
     // Prefetch first few lookups so 认 is not jammed on first paint.
-    for (int i = 0; i < words.length && i < 3; i++) {
+    for (int i = index; i < words.length && i < index + 3; i++) {
       unawaited(_lookup(words[i].question));
     }
     _reresolveIllustrations(ref.read(atlasImageIndexProvider));
@@ -166,12 +167,14 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
       stage = _firstEnabledStage();
       return;
     }
-    for (int i = 0; i < keys.length; i++) {
-      if (keys[i] != draft.wordKeys[i]) {
-        stage = _firstEnabledStage();
-        return;
-      }
+    // A background catalogue refresh may change order without changing the batch.
+    final byKey = {for (final source in words) source.key: source};
+    if (byKey.length != words.length || draft.wordKeys.toSet().length != words.length ||
+        !draft.wordKeys.every(byKey.containsKey)) {
+      stage = _firstEnabledStage();
+      return;
     }
+    words.setAll(0, draft.wordKeys.map((key) => byKey[key]!));
     stage = draft.stage;
     index = draft.index.clamp(0, words.length - 1);
     round = draft.round.clamp(0, 1);
@@ -239,6 +242,10 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   /// 认: FSRS self-grade → remember → auto next word (no vertical swipe).
   void _rateRecognize(fsrs.Rating rating) {
     final ReviewSource source = word;
+    unawaited(ref.read(learnerSkillProfileProvider.notifier).recordVocabProbe(
+      lemma: source.question,
+      correct: rating == fsrs.Rating.good || rating == fsrs.Rating.easy,
+    ));
     _setProgress(() {
       recognizeRatings[source.key] = rating;
       if (rating == fsrs.Rating.again) {

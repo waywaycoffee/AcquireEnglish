@@ -821,6 +821,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   }
 
   void _openPage(ReadingDoc doc, int index) {
+    _saveDebounce?.cancel();
     setState(() {
       _pageIndex = index;
       _interactiveReady = false;
@@ -1018,10 +1019,19 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
       return;
     }
     setState(() => _restorePageFromProgress(doc));
+    if (!_sliceMode && _pages.isNotEmpty) {
+      final saved = ref.read(readingLibraryProvider).progressFor(doc.id)?.offsetChars;
+      if (saved != null && saved > _pageBaseOffset && saved < _pageBaseOffset + _pageText.length) {
+        _scrollToArticleOffset(saved - _pageBaseOffset);
+      }
+    }
     _schedulePrepareInteractive(doc);
   }
 
   int get _pageBaseOffset {
+    if (_pageRanges.length == _pages.length && _pageRanges.isNotEmpty) {
+      return _pageRanges[_pageIndex.clamp(0, _pageRanges.length - 1)].start;
+    }
     int offset = 0;
     final int end = _pageIndex.clamp(0, _pages.length);
     for (int i = 0; i < end; i++) {
@@ -1953,24 +1963,27 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
   }
 
-  void _scheduleProgressSave(ReadingDoc doc) {
+  void _scheduleProgressSave(ReadingDoc doc, {bool flush = false}) {
     _saveDebounce?.cancel();
     if (_sliceMode) return;
-    _saveDebounce = Timer(const Duration(milliseconds: 400), () {
-      if (!_scroll.hasClients || !mounted) return;
-      final double max = _scroll.position.maxScrollExtent;
-      final double offset = _scroll.offset;
-      final double percent = max <= 0 ? 1.0 : (offset / max).clamp(0.0, 1.0);
-      unawaited(
-        ref
-            .read(readingLibraryProvider.notifier)
-            .updateProgress(
-              docId: doc.id,
-              offsetChars: (percent * doc.plainText.length).round(),
-              percent: percent,
-            ),
-      );
-    });
+    if (!_scroll.hasClients || !mounted || _pages.isEmpty || doc.plainText.isEmpty) return;
+    final max = _scroll.position.maxScrollExtent;
+    if (max <= 0) return;
+    final fraction = (_scroll.offset / max).clamp(0.0, 1.0);
+    // The scroll view covers one page, not the whole book.
+    final offset = (_pageBaseOffset + (fraction * (_pageText.length - 1).clamp(0, _pageText.length)).round())
+        .clamp(0, doc.plainText.length);
+    void save() {
+      if (!mounted) return;
+      unawaited(ref.read(readingLibraryProvider.notifier).updateProgress(
+        docId: doc.id, offsetChars: offset, percent: offset / doc.plainText.length,
+      ));
+    }
+    if (flush) {
+      save();
+    } else {
+      _saveDebounce = Timer(const Duration(milliseconds: 400), save);
+    }
   }
 
   Future<void> _recordLearnedContext(String rawWord, String sentence) async {
@@ -2976,7 +2989,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                         onNotification: (ScrollNotification n) {
                           if (n is ScrollUpdateNotification ||
                               n is ScrollEndNotification) {
-                            _scheduleProgressSave(doc);
+                            if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
+                              _scheduleProgressSave(doc, flush: n is ScrollEndNotification);
+                            }
                           }
                           return false;
                         },

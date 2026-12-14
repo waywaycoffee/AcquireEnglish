@@ -128,13 +128,20 @@ class LearnerSkillProfileStore {
     required ProbeAttempt attempt,
     String priorBand = 'B1',
   }) async {
-    final List<ProbeAttempt> probes = <ProbeAttempt>[
-      ...loadProbes(),
-      attempt,
-    ];
+    final cutoff = attempt.dayOnly.subtract(const Duration(days: 29));
+    final recent = loadProbes().where((p) => !p.day.isBefore(cutoff)).toList();
+    if (recent.any(
+      (p) =>
+          p.skill == attempt.skill &&
+          p.itemId == attempt.itemId &&
+          p.dayOnly == attempt.dayOnly,
+    ))
+      return load(priorBand: priorBand);
+    final List<ProbeAttempt> probes = <ProbeAttempt>[...recent, attempt];
     await saveProbes(probes);
     final LearnerSkillProfile current = load(priorBand: priorBand);
     final SkillEstimate skill = current.estimate(attempt.skill);
+    if (attempt.band != skill.band) return current;
     final BandUpdate update = updateBandFromProbes(
       current: skill,
       probes: firstAttemptsOnly(

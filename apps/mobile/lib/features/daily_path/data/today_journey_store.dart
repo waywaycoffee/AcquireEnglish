@@ -302,6 +302,8 @@ class TodayJourneyStore {
     );
   }
 
+  bool get hasCustomOrder => _read()['learningOrder'] is List;
+
   List<TodayLearningStep> get learningOrder {
     final Object? saved = _read()['learningOrder'];
     if (saved is! List<Object?>) return TodayLearningStep.values;

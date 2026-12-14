@@ -1,3 +1,5 @@
+import '../../learner_model/domain/learner_skill_profile.dart';
+
 /// Rotating oral themes for AI 私教「今日课」— never hardcode the borrow sample.
 class PrivateTutorDailyTheme {
   const PrivateTutorDailyTheme({
@@ -27,8 +29,7 @@ class PrivateTutorDailyTheme {
     return themes[index];
   }
 
-  static const List<PrivateTutorDailyTheme> themes =
-      <PrivateTutorDailyTheme>[
+  static const List<PrivateTutorDailyTheme> themes = <PrivateTutorDailyTheme>[
     PrivateTutorDailyTheme(
       slug: 'cafe_order',
       labelZh: '咖啡店点单',
@@ -72,4 +73,62 @@ class PrivateTutorDailyTheme {
       promptHint: '服装店：试穿、换尺码、退换规则。',
     ),
   ];
+}
+
+/// Use recent unresolved errors. Never interpolate arbitrary material text.
+PrivateTutorDailyTheme personalLesson(
+  Iterable<ProbeAttempt> history,
+  DateTime now,
+) {
+  final base = PrivateTutorDailyTheme.forDay(now);
+  final cutoff = DateTime(now.year, now.month, now.day - 13);
+  final latest = <String, ProbeAttempt>{};
+  for (final p in history) {
+    if (p.day.isBefore(cutoff) || p.day.isAfter(now)) continue;
+    final key = p.skill.name + ':' + p.itemId;
+    if (latest[key] == null || latest[key]!.day.isBefore(p.day))
+      latest[key] = p;
+  }
+  final missed = latest.values.where((p) => !p.correct).toList()
+    ..sort((a, b) => b.day.compareTo(a.day));
+  final words = missed
+      .where(
+        (p) =>
+            p.skill == LearnerSkill.vocab &&
+            RegExp(r"^[a-zA-Z][a-zA-Z'-]{0,29}$").hasMatch(p.itemId),
+      )
+      .map((p) => p.itemId)
+      .take(3)
+      .toList();
+  final counts = <LearnerSkill, int>{};
+  for (final p in missed) {
+    counts.update(p.skill, (n) => n + 1, ifAbsent: () => 1);
+  }
+  if (counts.isEmpty) return base;
+  final focus = counts.keys.reduce((a, b) => counts[a]! >= counts[b]! ? a : b);
+  final (label, hint) = switch (focus) {
+    LearnerSkill.vocab => (
+      '易忘词复习',
+      'Ask for recall before giving a clue, then reuse the words in a new dialogue.',
+    ),
+    LearnerSkill.listening => (
+      '听辨训练',
+      'Read a short sentence twice and ask the learner to repeat the missing words.',
+    ),
+    LearnerSkill.reading => (
+      '阅读理解',
+      'Give a short passage and ask for a retelling with supporting details.',
+    ),
+    LearnerSkill.speaking => (
+      '跟读纠音',
+      'Model short phrases, pause for shadowing, then ask for a second attempt.',
+    ),
+  };
+  final targets = words.isEmpty ? base.words : words;
+  return PrivateTutorDailyTheme(
+    slug: [base.slug, focus.name, ...targets].join('_'),
+    labelZh: label,
+    words: targets,
+    promptHint: base.promptHint + '. ' + hint,
+  );
 }

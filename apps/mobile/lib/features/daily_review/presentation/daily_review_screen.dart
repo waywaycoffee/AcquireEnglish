@@ -3341,6 +3341,11 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     }
     final bool passing =
         rating == fsrs.Rating.good || rating == fsrs.Rating.easy;
+    if (source.kind == ReviewKind.word) {
+      unawaited(ref.read(learnerSkillProfileProvider.notifier).recordVocabProbe(
+        lemma: source.question, correct: passing,
+      ));
+    }
     if (passes != null && !passing) {
       _setWordPasses(source.key, 0);
       _stageRatings.remove(source.key);
@@ -3353,25 +3358,10 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
       _nextCard(source.key, complete: false);
       return;
     }
-    final bool wasNew = record.isNew;
     await ref
         .read(dailyReviewProvider.notifier)
         .grade(source.key, rating, expectedReviews: record.reviews);
     if (!mounted) return;
-    if (wasNew &&
-        source.kind == ReviewKind.word &&
-        !widget.practice) {
-      final String lemma = source.english.trim().toLowerCase();
-      if (lemma.isNotEmpty) {
-        unawaited(
-          ref.read(learnerSkillProfileProvider.notifier).recordVocabProbe(
-                lemma: lemma,
-                correct:
-                    rating == fsrs.Rating.good || rating == fsrs.Rating.easy,
-              ),
-        );
-      }
-    }
     unawaited(ref.read(studyActivityServiceProvider).touchReview());
     ref.read(learningActivityProvider.notifier).recordVocabDuration(
           duration: const Duration(seconds: 25),
