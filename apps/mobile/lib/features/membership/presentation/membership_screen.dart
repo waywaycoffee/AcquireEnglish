@@ -316,7 +316,7 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
           Text('学习积分', style: Theme.of(context).textTheme.titleLarge),
           Text('余额 $balance · 本月已得 $monthEarned / $monthCap'),
           const SizedBox(height: 8),
-          const Text('积分可兑换消耗型服务（不可兑换永久解锁）。赛季段位对战暂未上线。'),
+          const Text('积分可兑换消耗型服务，不能兑换永久解锁权益。'),
           if (earn.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text('获取规则', style: Theme.of(context).textTheme.titleSmall),

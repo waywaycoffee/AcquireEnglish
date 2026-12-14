@@ -84,7 +84,7 @@ Future<void> showCommunityNetdiskShareSheet(
                   ? '我已转存 · 选择 EPUB 目录' : '我已转存 · 打开我的网盘'),
             ),
             const SizedBox(height: 8),
-            const Text('转存由网盘完成。百度网盘 EPUB 可在 App 内选择目录并导入阅读书架；音频导入仍在开发中。',
+            const Text('请先在网盘完成转存。百度网盘的 EPUB 可导入阅读书架，音频请在网盘中播放。',
                 style: TextStyle(fontSize: 12)),
           ],
         ),

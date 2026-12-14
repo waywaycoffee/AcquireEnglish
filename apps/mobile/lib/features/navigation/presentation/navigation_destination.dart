@@ -216,7 +216,7 @@ enum AppNavDestination {
   final bool showInNav;
   final bool showInBottomNav;
 
-  /// Primary left-rail: 学习、视频、口语、阅读、背词、语法、私教、漫剧、绘本、应试、游戏、社区、成长.
+  /// Primary left-rail: 学习、视频、口语、阅读、背词、语法、私教、漫剧、绘本、教材、应试、游戏、社区、成长.
   /// 伴读 is a system floating DH ball (not a rail module); `/ai-tutor*` stays deep-link.
   /// 「成长」内页签：情景记忆 · 成长可视化（原「历史」并入成长）。
   /// 学习/推荐/配置 are in-page tabs on `/home` (not separate rail items).
@@ -245,7 +245,7 @@ enum AppNavDestination {
 
   static const int bottomBarVisibleCount = 5;
 
-  /// Phone shell: 看看、读读、拍拍、学学、玩玩、我的.
+  /// Phone shell: 看看、读读、说说、学学、玩玩、我的.
   static const List<AppNavDestination> shellDestinations = <AppNavDestination>[
     library,
     reading,
@@ -259,13 +259,11 @@ enum AppNavDestination {
   AppNavDestination get shellTab {
     switch (this) {
       case library:
-      case home:
-      case homeRecommend:
-      case homeConfig:
       case importCourse:
       case guide:
         return library;
       case reading:
+      case textbooks:
       case tapReading:
       case serialManga:
         return reading;
@@ -274,15 +272,17 @@ enum AppNavDestination {
       case aiTutor:
         return oralCoach;
       case words:
+      case home:
+      case homeRecommend:
+      case homeConfig:
       case grammar:
-      case textbooks:
       case exam:
       case review:
         return words;
       case battle:
+        return battle;
       case growth:
       case phrases:
-        return battle;
       case settings:
       case discover:
         return settings;
@@ -296,7 +296,7 @@ enum AppNavDestination {
       case reading:
         return '读读';
       case oralCoach:
-        return '拍拍';
+        return '说说';
       case words:
         return '学学';
       case battle:
@@ -315,7 +315,7 @@ enum AppNavDestination {
       case reading:
         return LucideIcons.bookOpen;
       case oralCoach:
-        return LucideIcons.camera;
+        return Icons.record_voice_over_rounded;
       case words:
         return LucideIcons.layers;
       case battle:
@@ -336,7 +336,7 @@ enum AppNavDestination {
       case oralCoach:
         return oralCoach.route;
       case words:
-        return words.route;
+        return '/vocab?hub=study';
       case battle:
         return battle.route;
       case settings:

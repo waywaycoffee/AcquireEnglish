@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../grammar/presentation/grammar_hub_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/presentation/reading_bookshelf_home.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
+import '../../word_guard/presentation/wg_pachinko_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
-import '../../words/presentation/syllabus_book_browse_screen.dart';
-import '../../words/presentation/syllabus_books_provider.dart';
 import 'shell_page.dart';
+import 'shortcut_group.dart';
 
 /// Bottom-bar「读读」— B「我的书架」概览（统计 / 继续阅读 / 四分类）.
-class ReadDoorScreen extends ConsumerWidget {
+class ReadDoorScreen extends StatelessWidget {
   const ReadDoorScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return const ReadingBookshelfHome();
   }
 }
@@ -70,152 +70,106 @@ kStudyCourses =
       ),
     ];
 
-/// 学学: 单词、语法、课本、测验、课程.
-class StudyDoorScreen extends ConsumerStatefulWidget {
+class StudyDoorScreen extends StatelessWidget {
   const StudyDoorScreen({super.key});
-
-  @override
-  ConsumerState<StudyDoorScreen> createState() => _StudyDoorScreenState();
-}
-
-class _StudyDoorScreenState extends ConsumerState<StudyDoorScreen> {
-  int _index = 0;
-
-  static const List<String> _labels = <String>['单词', '语法', '课本', '测验', '课程'];
 
   @override
   Widget build(BuildContext context) {
     return ShellPage(
       destination: AppNavDestination.words,
       title: '学学',
+      trailing: IconButton(
+        tooltip: '学习配置',
+        icon: const Icon(Icons.tune_rounded),
+        onPressed: () => context.push('/home/config'),
+      ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _Segment(
-            labels: _labels,
-            index: _index,
-            onChanged: (int value) => setState(() => _index = value),
+          _LinkRow(
+            icon: Icons.today_rounded,
+            title: '今日学习',
+            subtitle: '今日任务、推荐内容和学习日志',
+            onTap: () => context.push('/home'),
           ),
-          const SizedBox(height: 16),
-          switch (_index) {
-            0 => _WordSection(
-              bookTitle: ref.watch(syllabusBooksProvider).activeBook?.title,
-              onReview: () => context.go('/review/session?due=1'),
-              onPickBook: () => context.push('/words/syllabus'),
-              onFlashcards: () => context.push('/words/flashcards'),
-              onWordList: () {
-                final String id = ref.read(syllabusBooksProvider).activeBookId;
-                if (id.isEmpty) {
-                  context.push('/words/syllabus');
-                  return;
-                }
-                context.push(syllabusBookBrowseRoute(id));
-              },
-            ),
-            1 => _OpenCard(
-              eyebrow: '语法',
-              title: '知识点和图谱',
-              subtitle: '初高中语法，按路径往下走',
-              action: '打开语法',
-              onPressed: () => context.go('/grammar'),
-            ),
-            2 => _OpenCard(
-              eyebrow: '课本',
-              title: '教材',
-              subtitle: '人教、译林和新概念',
-              action: '打开课本',
-              onPressed: () => context.go('/reading/textbooks'),
-            ),
-            3 => _OpenCard(
-              eyebrow: '测验',
-              title: '专项、模考、错题本',
-              subtitle: '考试收在这里',
-              action: '去测验',
-              onPressed: () => context.go('/exam'),
-            ),
-            _ => const _CourseSection(),
-          },
+          const SizedBox(height: 12),
+          ShortcutGroup(
+            items: <DoorShortcut>[
+              const DoorShortcut(Icons.layers_outlined, '单词', '/vocab'),
+              const DoorShortcut(Icons.history_rounded, '复习', '/review'),
+              const DoorShortcut(Icons.route_outlined, '语法闯关', '/grammar'),
+              const DoorShortcut(Icons.assignment_outlined, '考试备考', '/exam'),
+              const DoorShortcut(
+                Icons.menu_book_rounded,
+                '选词书',
+                '/words/syllabus',
+              ),
+              const DoorShortcut(
+                Icons.style_outlined,
+                '单词闪卡',
+                '/words/flashcards',
+              ),
+              DoorShortcut.action(
+                Icons.hub_outlined,
+                '语法图谱',
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GrammarHubScreen(initialTab: 1),
+                  ),
+                ),
+              ),
+              const DoorShortcut(Icons.edit_note_rounded, '写作训练', '/writing'),
+            ],
+          ),
+          const ShortcutGroup(
+            title: '测验与巩固',
+            items: <DoorShortcut>[
+              DoorShortcut(
+                Icons.headphones_rounded,
+                '听力小测',
+                '/skill-probe?skill=listening',
+              ),
+              DoorShortcut(
+                Icons.chrome_reader_mode_outlined,
+                '阅读小测',
+                '/skill-probe?skill=reading',
+              ),
+              DoorShortcut(Icons.fact_check_outlined, '错题本', '/exam/errorbook'),
+              DoorShortcut(Icons.timer_outlined, '整卷模考', '/exam/mock'),
+            ],
+          ),
+          ShortcutGroup(
+            title: '课程',
+            items: <DoorShortcut>[
+              for (final ({
+                    String title,
+                    String subtitle,
+                    String route,
+                    IconData icon,
+                  })
+                  course
+                  in kStudyCourses)
+                DoorShortcut(
+                  course.icon,
+                  course.route == '/courses/oral-core-9000'
+                      ? '核心口语'
+                      : course.title,
+                  course.route,
+                ),
+              const DoorShortcut(
+                Icons.folder_open_outlined,
+                '素材课程',
+                '/material-courses',
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
 
-class _WordSection extends StatelessWidget {
-  const _WordSection({
-    required this.bookTitle,
-    required this.onReview,
-    required this.onPickBook,
-    required this.onFlashcards,
-    required this.onWordList,
-  });
-
-  final String? bookTitle;
-  final VoidCallback onReview;
-  final VoidCallback onPickBook;
-  final VoidCallback onFlashcards;
-  final VoidCallback onWordList;
-
-  @override
-  Widget build(BuildContext context) {
-    final String title = (bookTitle ?? '').trim();
-    return Column(
-      children: <Widget>[
-        _OpenCard(
-          eyebrow: '富词卡',
-          title: '今天到期的词',
-          subtitle: '精讲、例句、词根、拼读，一张卡背完',
-          action: '开始背',
-          onPressed: onReview,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.menu_book_outlined,
-          title: '选词书',
-          subtitle: title.isEmpty ? '先挑一本正在背的' : '正在背「$title」',
-          onTap: onPickBook,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.style_outlined,
-          title: '单词闪卡',
-          subtitle: '视频、阅读里收藏的词',
-          onTap: onFlashcards,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.list_alt_rounded,
-          title: '词表',
-          subtitle: title.isEmpty ? '选好词书后看已学和未学' : '「$title」的已学和未学',
-          onTap: onWordList,
-        ),
-      ],
-    );
-  }
-}
-
-class _CourseSection extends StatelessWidget {
-  const _CourseSection();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        for (int i = 0; i < kStudyCourses.length; i++) ...<Widget>[
-          _LinkRow(
-            icon: kStudyCourses[i].icon,
-            title: kStudyCourses[i].title,
-            subtitle: kStudyCourses[i].subtitle,
-            onTap: () => context.push(kStudyCourses[i].route),
-          ),
-          if (i != kStudyCourses.length - 1) const SizedBox(height: 12),
-        ],
-      ],
-    );
-  }
-}
-
-/// 玩玩: 游戏系统、宠物系统、成长系统.
+/// 玩玩：闯关、弹珠、宠物和赛季。
 class PlayDoorScreen extends StatelessWidget {
   const PlayDoorScreen({super.key});
 
@@ -231,7 +185,7 @@ class PlayDoorScreen extends StatelessWidget {
             eyebrow: '游戏系统',
             title: '森林守卫',
             subtitle: '学习攒糖果，听音辨词，守住这一关',
-            action: '继续这一关',
+            action: '进入游戏大厅',
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
@@ -239,26 +193,26 @@ class PlayDoorScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: 12),
-          _OpenCard(
-            eyebrow: '宠物系统',
-            title: '宠物房',
-            subtitle: '弹珠养成的那只，在这里',
-            action: '去看宠物',
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const WgPetRoomScreen(),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          _OpenCard(
-            eyebrow: '成长系统',
-            title: '这周的收获',
-            subtitle: '情景记忆、投入和六维',
-            action: '打开成长',
-            onPressed: () => context.go('/growth'),
+          for (final (IconData, String, String, Widget) entry
+              in const <(IconData, String, String, Widget)>[
+                (Icons.casino_outlined, '弹珠台', '用糖果收集伙伴', WgPachinkoScreen()),
+                (Icons.pets_outlined, '宠物房', '查看伙伴，和它互动', WgPetRoomScreen()),
+              ]) ...<Widget>[
+            _LinkRow(
+              icon: entry.$1,
+              title: entry.$2,
+              subtitle: entry.$3,
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => entry.$4)),
+            ),
+            const SizedBox(height: 12),
+          ],
+          _LinkRow(
+            icon: Icons.leaderboard_outlined,
+            title: '赛季排行',
+            subtitle: '查看本周和本赛季的名次',
+            onTap: () => context.push('/season'),
           ),
         ],
       ),
@@ -266,7 +220,7 @@ class PlayDoorScreen extends StatelessWidget {
   }
 }
 
-/// 我的: 资源（原社区）和设置.
+/// 我的：成长、报告、会员、社区和设置。
 class MineDoorScreen extends StatelessWidget {
   const MineDoorScreen({super.key});
 
@@ -279,76 +233,59 @@ class MineDoorScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
           _LinkRow(
+            icon: Icons.insights_outlined,
+            title: '学习成长',
+            subtitle: '六维能力和学习投入',
+            onTap: () => context.push('/growth?tab=viz'),
+          ),
+          const SizedBox(height: 12),
+          const ShortcutGroup(
+            items: <DoorShortcut>[
+              DoorShortcut(
+                Icons.bookmarks_outlined,
+                '情景记忆',
+                '/growth?tab=scene',
+              ),
+              DoorShortcut(Icons.assessment_outlined, '学习报告', '/exam/report'),
+              DoorShortcut(
+                Icons.emoji_events_outlined,
+                '徽章墙',
+                '/growth/badges',
+              ),
+              DoorShortcut(
+                Icons.timeline_rounded,
+                '学习历程',
+                '/growth/milestones',
+              ),
+              DoorShortcut(Icons.flag_outlined, '学习目标', '/learning-goal'),
+              DoorShortcut(
+                Icons.speed_outlined,
+                '水平测试',
+                '/vocabularyPlacement',
+              ),
+              DoorShortcut(Icons.tune_rounded, '学习配置', '/home/config'),
+              DoorShortcut(
+                Icons.workspace_premium_outlined,
+                '会员中心',
+                '/membership',
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _LinkRow(
             icon: Icons.groups_outlined,
-            title: '资源',
+            title: '资源社区',
             subtitle: '真题、素材和互评',
-            onTap: () => context.go('/discover'),
+            onTap: () => context.push('/discover'),
           ),
           const SizedBox(height: 12),
           _LinkRow(
             icon: Icons.settings_outlined,
             title: '设置',
-            subtitle: '目标、水平、播放与界面',
-            onTap: () => context.go('/settings/preferences'),
+            subtitle: '学习偏好、播放与同步',
+            onTap: () => context.push('/settings/preferences'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Segment extends StatelessWidget {
-  const _Segment({
-    required this.labels,
-    required this.index,
-    required this.onChanged,
-  });
-
-  final List<String> labels;
-  final int index;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Row(
-          children: <Widget>[
-            for (int i = 0; i < labels.length; i++)
-              Expanded(
-                child: Material(
-                  color: i == index
-                      ? AppDesignTokens.navAccentSoft
-                      : AppDesignTokens.appWhite,
-                  borderRadius: BorderRadius.circular(10),
-                  child: InkWell(
-                    onTap: () => onChanged(i),
-                    borderRadius: BorderRadius.circular(10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        labels[i],
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: labels.length > 4 ? 12 : 13,
-                          fontWeight: FontWeight.w700,
-                          color: i == index
-                              ? AppDesignTokens.navAccent
-                              : AppDesignTokens.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }
@@ -475,8 +412,11 @@ class _LinkRow extends StatelessWidget {
                     child: CoverImage(
                       path: coverUrl,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) =>
-                          Icon(icon, color: AppDesignTokens.navAccent, size: 20),
+                      errorBuilder: (_, _, _) => Icon(
+                        icon,
+                        color: AppDesignTokens.navAccent,
+                        size: 20,
+                      ),
                     ),
                   ),
                 ),

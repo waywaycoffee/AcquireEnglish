@@ -75,7 +75,6 @@ import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/shell/presentation/door_screens.dart';
 import '../features/shell/presentation/watch_feed_screen.dart';
-import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
 import '../features/player/presentation/player_screen.dart';
 import '../features/tv/presentation/tv_home_screen.dart';
@@ -1310,8 +1309,8 @@ StatefulShellRoute _primaryRailShell() {
                   state.uri.queryParameters['selectForStudy'] == '1';
               return _railPage(
                 state,
-                selectForStudy
-                    ? const ReadingHubScreen(selectForStudy: true)
+                selectForStudy || state.uri.queryParameters['view'] == 'library'
+                    ? ReadingHubScreen(selectForStudy: selectForStudy)
                     : const ReadDoorScreen(),
               );
             },
@@ -1323,6 +1322,9 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
+              if (state.uri.queryParameters['hub'] == 'study') {
+                return _railPage(state, const StudyDoorScreen());
+              }
               final String? tabQ = state.uri.queryParameters['tab'];
               final int tab = switch ((tabQ ?? '').trim()) {
                 'graph' || 'map' || 'roots' => 1,
@@ -1409,8 +1411,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              // 游戏首屏 = 森林守卫大厅；关卡地图、弹珠台、宠物房都从这里进。
-              return _railPage(state, const WgHallScreen(asModule: true));
+              return _railPage(state, const PlayDoorScreen());
             },
           ),
         ],

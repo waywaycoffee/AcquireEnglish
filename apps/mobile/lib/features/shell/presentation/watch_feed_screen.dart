@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../discovery/presentation/followed_creators_screen.dart';
 import '../../home/presentation/widgets/today_study_section.dart';
 import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -12,7 +12,9 @@ import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/perf/frame_jank_meter.dart';
 import 'shell_page.dart';
+import 'shortcut_group.dart';
 import 'watch_swipe.dart';
 
 enum WatchLaneId { inProgress, recommend, film, cartoon, study }
@@ -59,7 +61,25 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
     return ShellPage(
       destination: AppNavDestination.library,
       title: '看看',
-      clearStatusBar: true,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const FollowedCreatorsScreen(),
+              ),
+            ),
+            icon: const Icon(Icons.person_add_alt_1_outlined),
+            label: const Text('我的关注'),
+          ),
+          IconButton(
+            tooltip: '三遍学习法',
+            onPressed: () => context.push('/guide'),
+            icon: const Icon(Icons.help_outline_rounded),
+          ),
+        ],
+      ),
       child: _Feed(
         lane: _lane,
         fineId: _fine,
@@ -71,7 +91,7 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         }),
         onFine: (String id) => setState(() => _fine = id),
         onOpen: (LibraryCourseData course) => _open(courses, course),
-        onSearch: () => context.go('/library?view=list'),
+        onSearch: () => context.push('/library?tab=english'),
         onImport: () => context.push(SGRoute.importCourse.route),
       ),
     );
@@ -216,12 +236,18 @@ bool _matchesFine(LibraryCourseData course, String fineId) {
     return fineId == 'all' || fineId == 'interest_daily';
   }
   if (fineId == 'all') return true;
-  if (fineId == 'kids') {
   if (fineId == 'interest_drama') {
     // Imported series often have only the show's title and no category.
-    const seriesTitles = ['绝望主妇', '生活大爆炸', '老友记', '摩登家庭', '破产姐妹'];
+    const List<String> seriesTitles = <String>[
+      '绝望主妇',
+      '生活大爆炸',
+      '老友记',
+      '摩登家庭',
+      '破产姐妹',
+    ];
     if (seriesTitles.any(course.title.contains)) return true;
   }
+  if (fineId == 'kids') {
     return _isKnownKidsShow(_blob(course));
   }
   if (fineId == 'anime') {
@@ -238,7 +264,8 @@ bool _matchesCategory(LibraryCourseData course, String id) {
 }
 
 String _blob(LibraryCourseData course) {
-  return '${course.category} ${course.title} ${course.description}'.toLowerCase();
+  return '${course.category} ${course.title} ${course.description}'
+      .toLowerCase();
 }
 
 bool _isCartoon(LibraryCourseData course) {
@@ -332,7 +359,38 @@ class _Feed extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: <Widget>[
-        _FeedActions(onSearch: onSearch, onImport: onImport),
+        ShortcutGroup(
+          items: <DoorShortcut>[
+            DoorShortcut.action(Icons.search_rounded, '搜索视频', onSearch),
+            DoorShortcut.action(Icons.file_upload_outlined, '导入视频', onImport),
+            const DoorShortcut(
+              Icons.folder_open_outlined,
+              '本地文件',
+              '/library/local-files',
+            ),
+            const DoorShortcut(
+              Icons.video_library_outlined,
+              '视频库',
+              '/library?view=list',
+            ),
+            const DoorShortcut(Icons.headphones_outlined, '磨耳朵', '/ear-grind'),
+            const DoorShortcut(
+              Icons.mic_none_rounded,
+              '配音',
+              '/library?tab=dubbing',
+            ),
+            const DoorShortcut(
+              Icons.movie_filter_outlined,
+              '剧场',
+              '/library?tab=drama',
+            ),
+            const DoorShortcut(
+              Icons.ondemand_video_outlined,
+              'YouTube',
+              '/library?tab=youtube',
+            ),
+          ],
+        ),
         const SizedBox(height: 14),
         SizedBox(
           height: 36,
@@ -557,76 +615,6 @@ class _CollectionCard extends StatelessWidget {
   }
 }
 
-class _FeedActions extends StatelessWidget {
-  const _FeedActions({required this.onSearch, required this.onImport});
-
-  final VoidCallback onSearch;
-  final VoidCallback onImport;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _ActionButton(
-            icon: Icons.search,
-            label: '搜索视频',
-            onTap: onSearch,
-          ),
-        ),
-        const SizedBox(width: 8),
-        _ActionButton(
-            icon: Icons.file_upload_outlined,
-          label: '导入视频',
-          onTap: onImport,
-        ),
-      ],
-    );
-  }
-}
-
-class _ActionButton extends StatelessWidget {
-  const _ActionButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(icon, size: 18, color: AppDesignTokens.textSecondary),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _Pill extends StatelessWidget {
   const _Pill({required this.label});
 
@@ -691,7 +679,9 @@ class _TopTab extends StatelessWidget {
               width: 16,
               height: 3,
               decoration: BoxDecoration(
-                color: selected ? AppDesignTokens.navAccent : Colors.transparent,
+                color: selected
+                    ? AppDesignTokens.navAccent
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(99),
               ),
             ),

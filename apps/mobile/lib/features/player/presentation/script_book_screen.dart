@@ -25,12 +25,14 @@ class ScriptBookScreen extends StatefulWidget {
     this.courseTitleZh = '王冠',
     this.episodeTitleZh = '第1集',
     this.coverPath,
+    this.canEdit = false,
     this.lines = const <PlayerSubtitleLine>[],
   });
 
   static const String route = '/script-book';
   static const String heroAsset = 'assets/img/player/script_book_hero.png';
 
+  final bool canEdit;
   final String courseTitle;
   final String episodeTitle;
   final String courseTitleZh;
@@ -389,6 +391,12 @@ class _ScriptBookScreenState extends State<ScriptBookScreen> {
                       ),
                     ),
                   ),
+                  if (widget.canEdit && widget.lines.isNotEmpty)
+                    IconButton(
+                      tooltip: '手工改字幕',
+                      onPressed: () => Navigator.of(context).pop('edit'),
+                      icon: Icon(Icons.edit_note_rounded, color: colors.textPrimary),
+                    ),
                   Padding(
                     padding: const EdgeInsets.only(top: 4, right: 4),
                     child: Image.asset(
@@ -950,6 +958,7 @@ Future<String?> openScriptBookScreen(
         courseTitleZh: courseTitleZh,
         episodeTitleZh: episodeTitleZh,
         coverPath: coverPath,
+        canEdit: true,
         lines: lines,
       ),
     ),

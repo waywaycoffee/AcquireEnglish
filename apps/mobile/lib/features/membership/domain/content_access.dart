@@ -66,7 +66,21 @@ bool videoResourceIsFree({
   Iterable<String> urls = const <String>[],
   int? pageHint,
 }) {
-  if (kFreeAccessMode) return true;
+  return kFreeAccessMode || videoOnFreeList(
+    courseId: courseId,
+    episodeId: episodeId,
+    urls: urls,
+    pageHint: pageHint,
+  );
+}
+
+/// Permanent catalog eligibility independent of temporary free access.
+bool videoOnFreeList({
+  String courseId = '',
+  String episodeId = '',
+  Iterable<String> urls = const <String>[],
+  int? pageHint,
+}) {
   if (isFoundationCourseId(courseId) || isFoundationCourseId(episodeId)) {
     return true;
   }
@@ -153,7 +167,19 @@ bool readingResourceIsFree({
   String sourceType = '',
   String sourceLabel = '',
 }) {
-  if (kFreeAccessMode) return true;
+  return kFreeAccessMode || readingOnFreeList(
+    docId: docId,
+    sourceType: sourceType,
+    sourceLabel: sourceLabel,
+  );
+}
+
+/// Permanent catalog eligibility independent of temporary free access.
+bool readingOnFreeList({
+  required String docId,
+  String sourceType = '',
+  String sourceLabel = '',
+}) {
   final String kind = sourceType.trim().toLowerCase();
   if (kind == 'import' || kind == 'video') return false;
   final String label = sourceLabel.trim();

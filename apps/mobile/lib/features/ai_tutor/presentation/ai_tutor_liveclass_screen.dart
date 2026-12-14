@@ -167,6 +167,14 @@ class _AiTutorLiveclassScreenState
     if (!mounted || gen != _speakGen) return;
     setState(() => _speaking = false);
     if (!autoAdvance || !_playing || _done) return;
+    if (scene.quizOptions.isNotEmpty) {
+      setState(() {
+        _playing = false;
+        _controlsVisible = true;
+        _tabIndex = 0;
+      });
+      return;
+    }
     await Future<void>.delayed(
       Duration(milliseconds: (350 / _speed).round()),
     );
@@ -221,6 +229,32 @@ class _AiTutorLiveclassScreenState
 
   Color get _secondaryText => AppDesignTokens.textSecondary;
 
+  Widget _lessonActions({bool compact = false}) {
+    VoidCallback? jumpTo(String kind) {
+      final int index = _lesson.scenes.indexWhere((LiveclassScene s) => s.kind == kind && (kind != 'quiz' || s.quizOptions.isNotEmpty));
+      if (index < 0) return null;
+      return () {
+        unawaited(_stopTeacher());
+        setState(() {
+          _sceneIndex = index;
+          _tabIndex = 0;
+          _selectedWord = null;
+          _playing = false;
+          _controlsVisible = true;
+        });
+        _bumpControls();
+      };
+    }
+    return _ActionStrip(
+      compact: compact,
+      accent: _accent,
+      onShadow: jumpTo('shadow'),
+      onQuiz: jumpTo('quiz'),
+      onVocab: () => setState(() => _tabIndex = 1),
+      onNotes: () => setState(() => _tabIndex = 2),
+    );
+  }
+
   void _togglePlay() {
     final bool next = !_playing;
     setState(() {
@@ -228,7 +262,9 @@ class _AiTutorLiveclassScreenState
       if (!next) _controlsVisible = true;
     });
     _bumpControls();
-    if (next && !_done) {
+    if (next && (_scene?.quizOptions.isNotEmpty ?? false)) {
+      _nextScene();
+    } else if (next && !_done) {
       unawaited(_speakCurrentScene(autoAdvance: true));
     } else {
       unawaited(_stopTeacher());
@@ -242,7 +278,10 @@ class _AiTutorLiveclassScreenState
       _selectedWord = null;
     });
     _bumpControls();
-    if (_playing) {
+    if (_done) {
+      setState(() => _playing = false);
+      unawaited(_stopTeacher());
+    } else if (_playing) {
       unawaited(_speakCurrentScene(autoAdvance: true));
     }
   }
@@ -417,24 +456,7 @@ class _AiTutorLiveclassScreenState
                   },
                 ),
                 const SizedBox(height: 10),
-                _ActionStrip(
-                  accent: _accent,
-                  onMic: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('跟读评测请在讲解后的跟读环节使用')),
-                    );
-                  },
-                  onVocab: () => setState(() => _tabIndex = 1),
-                  onNotes: () => setState(() => _tabIndex = 2),
-                  onQuiz: () {
-                    final int quiz = _lesson.scenes.indexWhere(
-                      (LiveclassScene s) => s.kind == 'quiz',
-                    );
-                    if (quiz >= 0) {
-                      setState(() => _sceneIndex = quiz);
-                    }
-                  },
-                ),
+                _lessonActions(),
                 const SizedBox(height: 12),
               ],
               _TabBar(
@@ -526,14 +548,7 @@ class _AiTutorLiveclassScreenState
             flex: 45,
             child: Column(
               children: <Widget>[
-                _ActionStrip(
-                  accent: _accent,
-                  onMic: () {},
-                  onVocab: () => setState(() => _tabIndex = 1),
-                  onNotes: () => setState(() => _tabIndex = 2),
-                  onQuiz: () {},
-                  compact: true,
-                ),
+                _lessonActions(compact: true),
                 const SizedBox(height: 8),
                 _TabBar(
                   index: _tabIndex,
@@ -1016,7 +1031,7 @@ class _MediaControls extends StatelessWidget {
 class _ActionStrip extends StatelessWidget {
   const _ActionStrip({
     required this.accent,
-    required this.onMic,
+    required this.onShadow,
     required this.onVocab,
     required this.onNotes,
     required this.onQuiz,
@@ -1024,20 +1039,20 @@ class _ActionStrip extends StatelessWidget {
   });
 
   final Color accent;
-  final VoidCallback onMic;
+  final VoidCallback? onShadow;
   final VoidCallback onVocab;
   final VoidCallback onNotes;
-  final VoidCallback onQuiz;
+  final VoidCallback? onQuiz;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final List<({IconData icon, String label, VoidCallback onTap})> items =
         <({IconData icon, String label, VoidCallback onTap})>[
-          (icon: Icons.mic_rounded, label: '麦克风', onTap: onMic),
-          (icon: Icons.pan_tool_alt_rounded, label: '举手', onTap: () {}),
-          (icon: Icons.fact_check_outlined, label: '答题卡', onTap: onQuiz),
-          (icon: Icons.chat_bubble_outline_rounded, label: '聊天', onTap: () {}),
+          if (onShadow != null)
+            (icon: Icons.record_voice_over_outlined, label: '跟读示范', onTap: onShadow!),
+          if (onQuiz != null)
+            (icon: Icons.fact_check_outlined, label: '答题卡', onTap: onQuiz!),
           (icon: Icons.menu_book_rounded, label: '生词本', onTap: onVocab),
           (icon: Icons.sticky_note_2_outlined, label: '笔记', onTap: onNotes),
         ];
@@ -1143,6 +1158,37 @@ class _TabBar extends StatelessWidget {
   }
 }
 
+class LiveclassQuizCard extends StatefulWidget {
+  const LiveclassQuizCard({required this.scene, super.key});
+  final LiveclassScene scene;
+  @override
+  State<LiveclassQuizCard> createState() => _LiveclassQuizCardState();
+}
+
+class _LiveclassQuizCardState extends State<LiveclassQuizCard> {
+  LiveclassQuizOption? _answer;
+
+  @override
+  Widget build(BuildContext context) {
+    final LiveclassScene scene = widget.scene;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(scene.quizPrompt.isEmpty ? scene.title : scene.quizPrompt,
+          style: Theme.of(context).textTheme.titleMedium),
+        for (final LiveclassQuizOption option in scene.quizOptions)
+          OutlinedButton(
+            onPressed: () => setState(() => _answer = option),
+            child: Text('${option.letter}. ${option.word}'),
+          ),
+        if (_answer case final LiveclassQuizOption answer)
+          Text('${answer.correct ? "回答正确" : "再试一次"}  ${answer.word}  ${answer.gloss}'),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+}
+
 class _CoursewareTab extends StatelessWidget {
   const _CoursewareTab({
     required this.lesson,
@@ -1187,6 +1233,8 @@ class _CoursewareTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (scene != null && scene!.quizOptions.isNotEmpty)
+            LiveclassQuizCard(key: ObjectKey(scene), scene: scene!),
           Row(
             children: <Widget>[
               const Text('★', style: TextStyle(color: Color(0xFFFFC107))),

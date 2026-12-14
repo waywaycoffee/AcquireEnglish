@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shell/presentation/shell_page.dart';
+import '../../shell/presentation/shortcut_group.dart';
 import '../data/reading_cover_cache.dart';
 import '../data/reading_iplus1.dart';
 import '../data/reading_stats.dart';
@@ -66,38 +67,21 @@ class ReadingBookshelfHome extends ConsumerWidget {
     return ShellPage(
       destination: AppNavDestination.reading,
       title: '我的书架',
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          IconButton(
-            tooltip: '在线书库',
-            onPressed: () => context.push('/reading/catalog'),
-            icon: Icon(
-              Icons.cloud_download_outlined,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-          IconButton(
-            tooltip: '词表与导入',
-            onPressed: () => showReadingVocabListsSheet(context, ref),
-            icon: Icon(
-              Icons.upload_file_outlined,
-              color: AppDesignTokens.textSecondary,
-            ),
-          ),
-        ],
+      trailing: TextButton.icon(
+        onPressed: () => context.push('/reading?view=library'),
+        icon: const Icon(Icons.upload_file_outlined),
+        label: const Text('书库与导入'),
       ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: <Widget>[
-          Text(
-            '把喜欢的故事，慢慢读进生活',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          ShortcutGroup(items: <DoorShortcut>[
+            const DoorShortcut(Icons.cloud_download_outlined, '在线书库', '/reading/catalog'),
+            const DoorShortcut(Icons.auto_stories_outlined, 'AI 漫剧', '/serial-manga'),
+            const DoorShortcut(Icons.folder_open_outlined, '素材课程', '/material-courses'),
+            DoorShortcut.action(Icons.list_alt_rounded, '词表导入',
+              () => showReadingVocabListsSheet(context, ref)),
+          ]),
           const SizedBox(height: 14),
           DecoratedBox(
             decoration: BoxDecoration(
