@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../config/theme/theme_logic.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../grammar/presentation/grammar_hub_screen.dart';
@@ -101,7 +103,10 @@ class _StudyDoorScreenState extends State<StudyDoorScreen> {
         children: <Widget>[
           PopupMenuButton<String>(
             tooltip: '快速定位',
-            icon: const Icon(Icons.format_list_bulleted_rounded, color: mist),
+            icon: Icon(
+              Icons.format_list_bulleted_rounded,
+              color: context.arcade.mist,
+            ),
             onSelected: _jump,
             itemBuilder: (_) => <PopupMenuEntry<String>>[
               for (final String name in sections.keys)
@@ -110,7 +115,7 @@ class _StudyDoorScreenState extends State<StudyDoorScreen> {
           ),
           IconButton(
             tooltip: '学习配置',
-            icon: const Icon(Icons.tune_rounded, color: mist),
+            icon: Icon(Icons.tune_rounded, color: context.arcade.mist),
             onPressed: () => context.push('/home/config'),
           ),
         ],
@@ -250,14 +255,38 @@ class PlayDoorScreen extends StatelessWidget {
 }
 
 /// 我的：成长、报告、会员、社区和设置。
-class MineDoorScreen extends StatelessWidget {
+class MineDoorScreen extends ConsumerWidget {
   const MineDoorScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ThemeMode mode = ref.watch(themeLogicProvider).themeMode;
     return ShellPage(
       destination: AppNavDestination.settings,
       title: '我的',
+      trailing: PopupMenuButton<ThemeMode>(
+        key: const ValueKey<String>('hub-appearance'),
+        tooltip: '界面外观',
+        icon: Icon(switch (mode) {
+          ThemeMode.dark => Icons.dark_mode_outlined,
+          ThemeMode.light => Icons.light_mode_outlined,
+          ThemeMode.system => Icons.brightness_auto_outlined,
+        }, color: context.arcade.mist),
+        initialValue: mode,
+        onSelected: ref.read(themeLogicProvider.notifier).setThemeMode,
+        itemBuilder: (_) => <PopupMenuEntry<ThemeMode>>[
+          for (final ThemeMode value in ThemeMode.values)
+            CheckedPopupMenuItem<ThemeMode>(
+              value: value,
+              checked: mode == value,
+              child: Text(switch (value) {
+                ThemeMode.system => '跟随系统',
+                ThemeMode.light => '浅色',
+                ThemeMode.dark => '深色',
+              }),
+            ),
+        ],
+      ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[

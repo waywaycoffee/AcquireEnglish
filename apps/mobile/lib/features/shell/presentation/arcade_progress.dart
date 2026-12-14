@@ -80,7 +80,7 @@ class StudyProgress extends ConsumerWidget {
           caption: '今日目标',
           status: '$percent%',
           value: percent / 100,
-          color: lilac,
+          color: context.arcade.lilac,
         ),
         ArcadeTitle('技能树', hint: '${g.currentXP} / ${g.nextLevelXP} XP'),
         ArcadePanel(
@@ -119,7 +119,7 @@ class StudyProgress extends ConsumerWidget {
                       Icons.route_outlined,
                       '/grammar',
                       points.isEmpty
-                          ? '查看语法关卡'
+                          ? (path.hasError ? '暂时无法加载，点此重试' : '查看语法关卡')
                           : '已掌握 $done / ${points.length} 个知识点',
                       points.isEmpty ? null : done / points.length,
                     ),
@@ -132,7 +132,16 @@ class StudyProgress extends ConsumerWidget {
                     ),
                   ].indexed)
                 TextButton(
-                  onPressed: () => context.push(route),
+                  key: ValueKey<String>('skill-$route'),
+                  onPressed: () {
+                    if (route == '/grammar' &&
+                        path.hasError &&
+                        points.isEmpty) {
+                      ref.invalidate(grammarPathProvider);
+                      return;
+                    }
+                    context.push(route);
+                  },
                   style: TextButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 4,
@@ -145,14 +154,18 @@ class StudyProgress extends ConsumerWidget {
                         width: 34,
                         height: 34,
                         decoration: BoxDecoration(
-                          color: tile,
+                          color: context.arcade.tile,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: spectrum[index],
+                            color: context.arcade.spectrum[index],
                             width: 1.6,
                           ),
                         ),
-                        child: Icon(icon, size: 18, color: spectrum[index]),
+                        child: Icon(
+                          icon,
+                          size: 18,
+                          color: context.arcade.spectrum[index],
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -162,18 +175,24 @@ class StudyProgress extends ConsumerWidget {
                             Row(
                               children: <Widget>[
                                 Expanded(
-                                  child: Text(label, style: arcadeText(14)),
+                                  child: Text(
+                                    label,
+                                    style: context.arcade.text(14),
+                                  ),
                                 ),
                                 if (value != null)
                                   Text(
                                     '${(value.clamp(0, 1) * 100).round()}%',
-                                    style: arcadeText(11, spectrum[index]),
+                                    style: context.arcade.text(
+                                      11,
+                                      context.arcade.spectrum[index],
+                                    ),
                                   )
                                 else
-                                  const Icon(
+                                  Icon(
                                     Icons.chevron_right,
                                     size: 16,
-                                    color: mist,
+                                    color: context.arcade.mist,
                                   ),
                               ],
                             ),
@@ -181,14 +200,18 @@ class StudyProgress extends ConsumerWidget {
                               const SizedBox(height: 5),
                               ArcadeMeter(
                                 value,
-                                color: spectrum[index],
+                                color: context.arcade.spectrum[index],
                                 height: 6,
                               ),
                             ],
                             const SizedBox(height: 4),
                             Text(
                               detail,
-                              style: arcadeText(11, mist, FontWeight.w500),
+                              style: context.arcade.text(
+                                11,
+                                context.arcade.mist,
+                                FontWeight.w500,
+                              ),
                             ),
                           ],
                         ),
@@ -215,27 +238,33 @@ class ForestProgress extends ConsumerWidget {
     final LearningDailyRecord today = activity.today;
     final List<String> completed = forestTasks(today);
     final bool claimed = state.journalDay == today.dayKey;
+    const int limit = WordGuardCollectiblesState.dailyCandyCap;
+    final int left =
+        (limit -
+                (state.earnDayKey == today.dayKey ? state.candyEarnedToday : 0))
+            .clamp(0, limit);
+    final int bonus = left.clamp(0, 3);
     final int stage = nextPlayableStageId(state.clearedStageCount);
     final int count = kWordGuardStages.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         ArcadePanel(
-          color: tile,
+          color: context.arcade.tile,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.local_fire_department_outlined,
-                    color: coral,
+                    color: context.arcade.coral,
                     size: 18,
                   ),
                   Expanded(
                     child: Text(
                       ' 连续 ${activity.streakDays} 天',
-                      style: arcadeText(15),
+                      style: context.arcade.text(15),
                     ),
                   ),
                   ArcadeTag('糖果 ${state.candy}'),
@@ -252,7 +281,7 @@ class ForestProgress extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(
                 '今日学习 ${activity.todayStudyMinutes} 分钟 · ${today.checkedIn ? "已打卡" : "继续学习，完成打卡"}',
-                style: arcadeText(11, mist),
+                style: context.arcade.text(11, context.arcade.mist),
               ),
             ],
           ),
@@ -277,106 +306,115 @@ class ForestProgress extends ConsumerWidget {
           padding: 6,
           child: Column(
             children: <Widget>[
-              Wrap(
-                alignment: WrapAlignment.center,
-                children: <Widget>[
-                  for (final (
-                        String name,
-                        IconData icon,
-                        String path,
-                        String hint,
-                      )
-                      in const <(String, IconData, String, String)>[
-                        ('阅读', Icons.menu_book, '/reading', '读一篇或阅读 2 分钟'),
-                        ('视听', Icons.movie_outlined, '/library', '看一段或观看 2 分钟'),
-                        (
-                          '跟读',
-                          Icons.mic_none,
-                          '/library?tab=dubbing',
-                          '完成 3 次跟读',
-                        ),
-                        ('复习', Icons.history, '/review', '学习词汇 2 分钟'),
-                        (
-                          '收藏',
-                          Icons.bookmark_outline,
-                          '/reading',
-                          '收藏 3 个词、短语或句子',
-                        ),
-                      ])
-                    Tooltip(
-                      message: hint,
-                      child: TextButton(
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 6,
+              for (final (String name, IconData icon, String path, String hint)
+                  in const <(String, IconData, String, String)>[
+                    ('阅读', Icons.menu_book, '/reading', '读一篇或阅读 2 分钟'),
+                    (
+                      '视听',
+                      Icons.movie_outlined,
+                      '/library?view=list',
+                      '看完一段或观看 2 分钟',
+                    ),
+                    ('跟读', Icons.mic_none, '/library?tab=dubbing', '完成 3 次跟读'),
+                    ('复习', Icons.history, '/review', '学习词汇 2 分钟'),
+                    ('收藏', Icons.bookmark_outline, '/reading', '收藏 3 个词、短语或句子'),
+                  ])
+                TextButton(
+                  key: ValueKey<String>('daily-task-$name'),
+                  onPressed: () {
+                    if (name == '跟读' || name == '视听') {
+                      openPracticePlayer(context, ref);
+                      return;
+                    }
+                    if (name == '收藏' || name == '阅读') {
+                      final String? id = ref
+                          .read(readingLibraryProvider)
+                          .continueDoc
+                          ?.id;
+                      if (name == '收藏') {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('点正文中的单词并收藏，累计收藏 3 个词、短语或句子'),
                           ),
-                          minimumSize: const Size(54, 72),
+                        );
+                      }
+                      context.push(
+                        id == null
+                            ? '/reading/novels'
+                            : '/reading/${Uri.encodeComponent(id)}',
+                      );
+                      return;
+                    }
+                    context.push(path);
+                  },
+                  child: Row(
+                    children: <Widget>[
+                      CircleAvatar(
+                        radius: 17,
+                        backgroundColor: completed.contains(name)
+                            ? context.arcade.mint
+                            : context.arcade.tile,
+                        child: Icon(
+                          completed.contains(name) ? Icons.check : icon,
+                          color: completed.contains(name)
+                              ? context.arcade.panel
+                              : context.arcade.lilac,
+                          size: 18,
                         ),
-                        onPressed: () {
-                          if (name == '跟读') {
-                            openPracticePlayer(context, ref);
-                            return;
-                          }
-                          if (name == '收藏' || name == '阅读') {
-                            final String? id = ref
-                                .read(readingLibraryProvider)
-                                .continueDoc
-                                ?.id;
-                            if (name == '收藏')
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('点正文中的单词并收藏，累计收藏 3 个词、短语或句子'),
-                                ),
-                              );
-                            context.push(
-                              id == null
-                                  ? '/reading/novels'
-                                  : '/reading/${Uri.encodeComponent(id)}',
-                            );
-                            return;
-                          }
-                          context.push(path);
-                        },
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            CircleAvatar(
-                              radius: 18,
-                              backgroundColor: completed.contains(name)
-                                  ? mint
-                                  : tile,
-                              child: Icon(
-                                completed.contains(name) ? Icons.check : icon,
-                                color: completed.contains(name) ? panel : lilac,
-                                size: 19,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(name, style: arcadeText(12)),
+                            Text(name, style: context.arcade.text(14)),
                             Text(
-                              completed.contains(name)
-                                  ? '已完成'
-                                  : switch (name) {
-                                      '跟读' => '${today.shadowingCount}/3 次',
-                                      '收藏' => '${today.favoriteSaveCount}/3 个',
-                                      '复习' =>
-                                        '${today.vocabStudyMilliseconds ~/ 60000}/2 分',
-                                      '视听' => '看一段',
-                                      _ => '读一篇',
-                                    },
-                              style: arcadeText(
-                                10,
-                                completed.contains(name) ? mint : mist,
+                              hint,
+                              style: context.arcade.text(
+                                11,
+                                context.arcade.mist,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ),
-                ],
+                      const SizedBox(width: 5),
+                      Text(
+                        completed.contains(name)
+                            ? '已完成'
+                            : switch (name) {
+                                '跟读' => '${today.shadowingCount}/3 次',
+                                '收藏' => '${today.favoriteSaveCount}/3 个',
+                                '复习' =>
+                                  '${today.vocabStudyMilliseconds ~/ 1000}/120 秒',
+                                '视听' =>
+                                  '${today.videoStudyMilliseconds ~/ 1000}/120 秒',
+                                _ =>
+                                  '${today.readingStudyMilliseconds ~/ 1000}/120 秒',
+                              },
+                        style: context.arcade.text(
+                          12,
+                          completed.contains(name)
+                              ? context.arcade.mint
+                              : context.arcade.gold,
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: context.arcade.mist,
+                      ),
+                    ],
+                  ),
+                ),
+              Divider(height: 1, color: context.arcade.edge),
+              const SizedBox(height: 10),
+              Text(
+                '今日糖果还可获得 $left / $limit 颗',
+                style: context.arcade.text(12, context.arcade.mist),
               ),
-              const Divider(height: 1, color: edge),
               TextButton.icon(
+                key: const ValueKey<String>('daily-claim'),
                 onPressed: claimed || completed.length < 2
                     ? null
                     : () async {
@@ -389,14 +427,21 @@ class ForestProgress extends ConsumerWidget {
                           ).showSnackBar(SnackBar(content: Text(result)));
                         }
                       },
-                icon: const Icon(Icons.card_giftcard, color: gold, size: 18),
+                icon: Icon(
+                  Icons.card_giftcard,
+                  color: context.arcade.gold,
+                  size: 18,
+                ),
                 label: Text(
                   claimed
                       ? '今日默契已领取'
                       : completed.length >= 2
-                      ? '领取默契与糖果'
-                      : '任选两项领取默契与糖果',
-                  style: arcadeText(12, claimed ? mint : gold),
+                      ? '领取默契 +1 · 糖果 +$bonus'
+                      : '再完成 ${2 - completed.length} 项 · 默契 +1 · 糖果 +$bonus',
+                  style: context.arcade.text(
+                    12,
+                    claimed ? context.arcade.mint : context.arcade.gold,
+                  ),
                 ),
               ),
             ],
@@ -434,7 +479,7 @@ class ProfileProgress extends ConsumerWidget {
           caption: '学习成长',
           status: '${g.currentXP} XP',
           value: g.currentXP / g.nextLevelXP,
-          color: gold,
+          color: context.arcade.gold,
           note:
               '森林守卫已通 $levels 关 · 解锁 ${g.badges.where((GrowthBadge b) => b.unlocked).length} 枚徽章',
         ),
@@ -452,9 +497,11 @@ class ProfileProgress extends ConsumerWidget {
                         FittedBox(
                           child: Text(
                             '${day.minutes}',
-                            style: arcadeText(
+                            style: context.arcade.text(
                               11,
-                              day.minutes == peak ? coral : mist,
+                              day.minutes == peak
+                                  ? context.arcade.coral
+                                  : context.arcade.mist,
                             ),
                           ),
                         ),
@@ -464,19 +511,19 @@ class ProfileProgress extends ConsumerWidget {
                           margin: const EdgeInsets.symmetric(horizontal: 4),
                           decoration: BoxDecoration(
                             color: day.minutes == 0
-                                ? edge
+                                ? context.arcade.edge
                                 : day.minutes == peak
-                                ? coral
+                                ? context.arcade.coral
                                 : i < 5
                                 ? const Color(0xff548e7a)
-                                : lilac,
+                                : context.arcade.lilac,
                             borderRadius: BorderRadius.circular(6),
                           ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           '周${"一二三四五六日"[DateTime.parse(day.dayKey).weekday - 1]}',
-                          style: arcadeText(10, mist),
+                          style: context.arcade.text(10, context.arcade.mist),
                         ),
                       ],
                     ),

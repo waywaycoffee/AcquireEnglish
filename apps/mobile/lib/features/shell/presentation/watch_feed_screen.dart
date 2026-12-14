@@ -63,7 +63,7 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
       title: '看看',
       trailing: IconButton(
         tooltip: '三遍学习法',
-        color: mist,
+        color: context.arcade.mist,
         icon: const Icon(Icons.help_outline_rounded),
         onPressed: () => context.push('/guide'),
       ),
@@ -339,10 +339,8 @@ class _Feed extends ConsumerWidget {
     final LibraryEpisodeItem? episode = current == null
         ? null
         : resumeEpisode(current) ?? current.episodes.first;
-    final int shadows = ref
-        .watch(learningActivityProvider)
-        .today
-        .shadowingCount;
+    final LearningDailyRecord today = ref.watch(learningActivityProvider).today;
+    final int seconds = today.videoStudyMilliseconds ~/ 1000;
 
     final List<LibraryCourseData> left = <LibraryCourseData>[];
     final List<LibraryCourseData> right = <LibraryCourseData>[];
@@ -374,14 +372,16 @@ class _Feed extends ConsumerWidget {
           caption: '播放进度',
           status: '${episode?.progressPercent ?? 0}%',
           value: (episode?.progressPercent ?? 0) / 100,
-          note: '今日跟读 $shadows 次 · 每日跟读任务 ${shadows.clamp(0, 3)}/3',
+          note: today.watchedVideoKeys.isNotEmpty || seconds >= 120
+              ? '视听已完成 · 今天看了 ${today.watchedVideoKeys.length} 段，共 ${seconds ~/ 60} 分 ${seconds % 60} 秒'
+              : '已观看 $seconds 秒 · 看完一段或再看 ${120 - seconds} 秒',
         ),
         ArcadeTitle(
           '放映单',
           trailing: TextButton.icon(
             style: TextButton.styleFrom(
-              foregroundColor: mist,
-              backgroundColor: tile,
+              foregroundColor: context.arcade.mist,
+              backgroundColor: context.arcade.tile,
               visualDensity: VisualDensity.compact,
             ),
             onPressed: onSearch,
@@ -408,10 +408,13 @@ class _Feed extends ConsumerWidget {
                   detail:
                       '${course.completedEpisodes} / ${course.episodes.length} 集',
                   onTap: () => onOpen(course),
-                  color: i == 0 ? mint : coral,
+                  color: i == 0 ? context.arcade.mint : context.arcade.coral,
                   end: Text(
                     '${course.progressPercent}%',
-                    style: arcadeText(11, i == 0 ? mint : coral),
+                    style: context.arcade.text(
+                      11,
+                      i == 0 ? context.arcade.mint : context.arcade.coral,
+                    ),
                   ),
                 ),
             ],
@@ -500,9 +503,12 @@ class _Feed extends ConsumerWidget {
         ] else
           const SizedBox(height: 4),
         if (courses.isEmpty)
-          const Padding(
+          Padding(
             padding: const EdgeInsets.only(top: 48),
-            child: const Text('这个分类还没有视频', style: const TextStyle(color: mist)),
+            child: Text(
+              '这个分类还没有视频',
+              style: TextStyle(color: context.arcade.mist),
+            ),
           )
         else
           Row(
@@ -598,26 +604,26 @@ class _CollectionCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: <Widget>[
                   ColoredBox(
-                    color: tile,
+                    color: context.arcade.tile,
                     child: EnsuringCoursePoster(
-                      course:course,
+                      course: course,
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  const Positioned(
+                  Positioned(
                     right: 8,
                     top: 8,
-                    child: const DecoratedBox(
-                      decoration: const BoxDecoration(
-                        color: panel,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: context.arcade.panel,
                         shape: BoxShape.circle,
                       ),
-                      child: const Padding(
+                      child: Padding(
                         padding: const EdgeInsets.all(4),
-                        child: const Icon(
+                        child: Icon(
                           Icons.play_arrow_rounded,
                           size: 14,
-                          color: snow,
+                          color: context.arcade.snow,
                         ),
                       ),
                     ),
@@ -645,20 +651,20 @@ class _CollectionCard extends StatelessWidget {
             libraryCourseDisplayTitle(course),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: snow,
+            style: TextStyle(
+              color: context.arcade.snow,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
           ),
           if (courseNeedsYoutubeLadder(course)) ...<Widget>[
             const SizedBox(height: 4),
-            const Text(
+            Text(
               kYoutubeLadderLabel,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: mist,
+              style: TextStyle(
+                color: context.arcade.mist,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 height: 1.3,
@@ -680,15 +686,15 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: panel,
+        color: context.arcade.panel,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Text(
           label,
-          style: const TextStyle(
-            color: snow,
+          style: TextStyle(
+            color: context.arcade.snow,
             fontSize: 11,
             fontWeight: FontWeight.w700,
           ),
@@ -711,7 +717,7 @@ class _TopTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = selected ? snow : mist;
+    final Color color = selected ? context.arcade.snow : context.arcade.mist;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -733,7 +739,7 @@ class _TopTab extends StatelessWidget {
               width: 16,
               height: 3,
               decoration: BoxDecoration(
-                color: selected ? coral : Colors.transparent,
+                color: selected ? context.arcade.coral : Colors.transparent,
                 borderRadius: BorderRadius.circular(99),
               ),
             ),
@@ -758,7 +764,7 @@ class _LaneChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? tile : panel,
+      color: selected ? context.arcade.tile : context.arcade.panel,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
@@ -770,7 +776,7 @@ class _LaneChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: selected ? coral : mist,
+              color: selected ? context.arcade.coral : context.arcade.mist,
             ),
           ),
         ),

@@ -52,40 +52,51 @@ class ShortcutGroup extends StatelessWidget {
                     SizedBox(
                       width: (box.maxWidth - 8 * (cols - 1)) / cols,
                       child: Material(
-                        color: tile,
+                        color: context.arcade.tile,
                         borderRadius: BorderRadius.circular(12),
                         clipBehavior: Clip.antiAlias,
-                        child: InkWell(
+                        child: Semantics(
+                          key: ValueKey<String>(
+                            'shortcut-${item.route ?? item.label}',
+                          ),
+                          label: item.label,
+                          hint: _hints[item.label],
+                          button: true,
+                          excludeSemantics: true,
                           onTap: item.onTap ?? () => context.push(item.route!),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 6,
-                              horizontal: 2,
-                            ),
-                            child: Column(
-                              children: <Widget>[
-                                Icon(
-                                  item.icon,
-                                  size: 19,
-                                  color: spectrum[i % 4],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  item.label,
-                                  style: arcadeText(12),
-                                  textAlign: TextAlign.center,
-                                ),
-                                if (_hints[item.label] != null)
+                          child: InkWell(
+                            onTap:
+                                item.onTap ?? () => context.push(item.route!),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 6,
+                                horizontal: 2,
+                              ),
+                              child: Column(
+                                children: <Widget>[
+                                  Icon(
+                                    item.icon,
+                                    size: 19,
+                                    color: context.arcade.spectrum[i % 4],
+                                  ),
+                                  const SizedBox(height: 4),
                                   Text(
-                                    _hints[item.label]!,
-                                    style: arcadeText(
-                                      10,
-                                      mist,
-                                      FontWeight.w500,
-                                    ),
+                                    item.label,
+                                    style: context.arcade.text(12),
                                     textAlign: TextAlign.center,
                                   ),
-                              ],
+                                  if (_hints[item.label] != null)
+                                    Text(
+                                      _hints[item.label]!,
+                                      style: context.arcade.text(
+                                        10,
+                                        context.arcade.mist,
+                                        FontWeight.w500,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

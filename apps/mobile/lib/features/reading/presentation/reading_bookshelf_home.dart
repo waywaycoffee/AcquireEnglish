@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shell/presentation/arcade.dart';
 import '../../shell/presentation/shell_page.dart';
@@ -22,6 +23,8 @@ class ReadingBookshelfHome extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final LearningDailyRecord today = ref.watch(learningActivityProvider).today;
+    final int seconds = today.readingStudyMilliseconds ~/ 1000;
     final ReadingLibraryState library = ref.watch(readingLibraryProvider);
     final ReadingHubStats hub = computeReadingHubStats(library);
     final ReadingVocabLists lists = ref.watch(readingVocabListsProvider);
@@ -55,7 +58,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
       title: '读读',
       trailing: IconButton(
         tooltip: '书库与导入',
-        color: mist,
+        color: context.arcade.mist,
         icon: const Icon(Icons.upload_file_outlined),
         onPressed: () => context.push('/reading?view=library'),
       ),
@@ -64,7 +67,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
         children: <Widget>[
           ArcadeHero(
             tag: continueDoc == null ? '开始阅读' : '在读',
-            color: lilac,
+            color: context.arcade.lilac,
             title: continueDoc?.displayTitle ?? '挑一本喜欢的书',
             subtitle: continueDoc == null ? '从小说、绘本或课本开始阅读' : '已为你保留阅读位置',
             action: continueDoc == null ? '在线选书' : '继续阅读',
@@ -75,12 +78,14 @@ class ReadingBookshelfHome extends ConsumerWidget {
             caption: '阅读进度',
             status: '${(percent * 100).round()}%',
             value: percent,
-            note:
-                '已读完 ${hub.completedCount} 本 · 约读 ${hub.wordsReadEstimate} 词 · 重点词 ${lists.focusCount} 个',
+            note: today.readArticleKeys.isNotEmpty || seconds >= 120
+                ? '阅读已完成 · 今日阅读 ${seconds ~/ 60} 分 ${seconds % 60} 秒 · 重点词 ${lists.focusCount} 个'
+                : '已读 $seconds 秒 · 读完一篇或再读 ${120 - seconds} 秒',
           ),
           ArcadeTitle(
             '我的书架',
-            hint: '${hub.docCount} 本 · ${hub.openedCount} 本已打开',
+            hint:
+                '${hub.docCount} 本 · 已读完 ${hub.completedCount} 本 · 约 ${hub.wordsReadEstimate} 词',
           ),
           ArcadePanel(
             padding: 6,
@@ -105,7 +110,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
                       child: ArcadeMeter(
                         library.progressFor(doc.id)?.percent ?? 0,
                         height: 6,
-                        color: lilac,
+                        color: context.arcade.lilac,
                       ),
                     ),
                   ),
@@ -157,11 +162,11 @@ class ReadingBookshelfHome extends ConsumerWidget {
             const SizedBox(height: 22),
             Row(
               children: <Widget>[
-                const Expanded(
-                  child: const Text(
+                Expanded(
+                  child: Text(
                     '适合你',
-                    style: const TextStyle(
-                      color: snow,
+                    style: TextStyle(
+                      color: context.arcade.snow,
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
                     ),
@@ -169,10 +174,10 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 ),
                 TextButton(
                   onPressed: () => context.push('/reading/novels'),
-                  child: const Text(
+                  child: Text(
                     '查看全部 >',
-                    style: const TextStyle(
-                      color: coral,
+                    style: TextStyle(
+                      color: context.arcade.coral,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                     ),
@@ -180,9 +185,9 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 ),
               ],
             ),
-            const Text(
+            Text(
               '难度刚刚好，每次多读懂一点',
-              style: const TextStyle(color: mist, fontSize: 12),
+              style: TextStyle(color: context.arcade.mist, fontSize: 12),
             ),
             const SizedBox(height: 10),
             for (final ReadingIPlus1Match match in suited) ...<Widget>[
@@ -222,7 +227,7 @@ class _SuitedRow extends StatelessWidget {
       '生词率 ${(newRate * 100).toStringAsFixed(1)}%',
     ].join(' · ');
     return Material(
-      color: panel,
+      color: context.arcade.panel,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -231,7 +236,7 @@ class _SuitedRow extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: edge),
+            border: Border.all(color: context.arcade.edge),
           ),
           child: Row(
             children: <Widget>[
@@ -254,8 +259,8 @@ class _SuitedRow extends StatelessWidget {
                       doc.displayTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: snow,
+                      style: TextStyle(
+                        color: context.arcade.snow,
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
                       ),
@@ -267,14 +272,17 @@ class _SuitedRow extends StatelessWidget {
                         doc.titleZh,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: mist, fontSize: 12),
+                        style: TextStyle(
+                          color: context.arcade.mist,
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                     const SizedBox(height: 4),
                     Text(
                       meta,
-                      style: const TextStyle(
-                        color: mist,
+                      style: TextStyle(
+                        color: context.arcade.mist,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -282,7 +290,7 @@ class _SuitedRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: mist),
+              Icon(Icons.chevron_right_rounded, color: context.arcade.mist),
             ],
           ),
         ),

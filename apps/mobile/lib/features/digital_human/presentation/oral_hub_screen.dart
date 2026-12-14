@@ -16,7 +16,9 @@ class OralHubScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final int turns = ref.watch(learningActivityProvider).today.shadowingCount;
+    final LearningDailyRecord today = ref.watch(learningActivityProvider).today;
+    final int turns = today.oralTurns;
+    final int repeats = today.shadowingCount;
     return ShellPage(
       destination: AppNavDestination.oralCoach,
       title: '说说',
@@ -25,15 +27,20 @@ class OralHubScreen extends ConsumerWidget {
         children: <Widget>[
           ArcadeHero(
             tag: '每日连麦',
-            color: coral,
-            caption: '跟读任务',
-            status: '$turns / 3 次',
-            value: turns / 3,
+            color: context.arcade.coral,
+            caption: '今日对话',
+            status: '$turns / 10 句',
+            value: turns / 10,
             image: 'growth-level-2.webp',
-            note: turns >= 3 ? '今日跟读任务已完成' : '再跟读 ${3 - turns} 次完成森林任务',
+            note: repeats >= 3
+                ? '跟读已完成 · 今日 $repeats 次'
+                : '跟读 $repeats / 3 次 · 还差 ${3 - repeats} 次',
             noteAction: TextButton(
               onPressed: () => openPracticePlayer(context, ref),
-              child: Text('去跟读', style: arcadeText(13, gold)),
+              child: Text(
+                '去跟读',
+                style: context.arcade.text(13, context.arcade.gold),
+              ),
             ),
             action: '开始对话',
             title: '开口聊一聊',

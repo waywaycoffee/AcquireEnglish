@@ -301,6 +301,13 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 
   @override
+  void didChangePlatformBrightness() {
+    if (mounted && ref.read(themeLogicProvider).themeMode == ThemeMode.system) {
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Restore JWT into Dio as early as possible.
     ref.watch(authSessionProvider);

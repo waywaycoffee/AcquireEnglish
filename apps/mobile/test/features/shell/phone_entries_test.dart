@@ -100,7 +100,15 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.byType(StudyDoorScreen), findsOneWidget);
         }
-        if (entry.key == '玩玩') expect(find.text('赛季排行'), findsOneWidget);
+        if (entry.key == '玩玩') {
+          await tester.scrollUntilVisible(
+            find.text('赛季排行'),
+            240,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('赛季排行').hitTestable(), findsOneWidget);
+        }
         if (entry.key == '我的') expect(find.text('学习成长'), findsOneWidget);
       }
       expect(AppNavDestination.home.shellLabel, '学学');

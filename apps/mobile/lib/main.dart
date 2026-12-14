@@ -55,6 +55,7 @@ Future<void> bootstrap({List<String> args = const <String>[]}) async {
   // 切到后台/被系统隐藏时把视频声音收掉，避免锁屏后继续出声。
   VideoPlaybackLifecycleGuard.instance.register();
   await initHive();
+  await restoreLaunchNotices();
   // 图片缓存上限：唯一一处设置，页面里不要再各自调高。
   // 默认 100MB/1000 张对低内存机过大，封面解码后每张约 0.3–1MB，
   // 64MB 足够覆盖首屏 + 两屏惯性滚动，再大只是在和系统 swap 抢内存。

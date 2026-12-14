@@ -21,16 +21,19 @@ class ShellTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppNavDestination selected = current.shellTab;
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
     final double bottom = MediaQuery.paddingOf(context).bottom;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + bottom),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: arcade ? const Color(0xff1c1729) : AppDesignTokens.appWhite,
+          color: arcade
+              ? (dark ? const Color(0xff1c1729) : Colors.white)
+              : AppDesignTokens.appWhite,
           borderRadius: BorderRadius.circular(32),
           border: Border.all(
             color: arcade
-                ? const Color(0xff403456)
+                ? (dark ? const Color(0xff403456) : const Color(0xffd8cfea))
                 : AppDesignTokens.borderGray,
           ),
         ),
@@ -85,11 +88,12 @@ class _ShellTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
     final Color accent = arcade
-        ? const Color(0xffffb5a2)
+        ? (dark ? const Color(0xffffb5a2) : const Color(0xffb3372c))
         : AppDesignTokens.navAccent;
     final Color muted = arcade
-        ? const Color(0xffbcb9cf)
+        ? (dark ? const Color(0xffbcb9cf) : const Color(0xff625a77))
         : AppDesignTokens.textSecondary;
     return Material(
       color: arcade

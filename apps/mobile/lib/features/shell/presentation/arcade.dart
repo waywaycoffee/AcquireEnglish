@@ -1,42 +1,63 @@
 import 'package:flutter/material.dart';
 
-const Color night = Color(0xff19151f);
-const Color panel = Color(0xff0c0912);
-const Color tile = Color(0xff211b32);
-const Color edge = Color(0xff403456);
-const Color snow = Color(0xfff7f4ff);
-const Color mist = Color(0xffbcb3d1);
-const Color coral = Color(0xfff5715f);
-const Color mint = Color(0xff7adba7);
-const Color lilac = Color(0xffb69aff);
-const Color gold = Color(0xffffc75d);
-const List<Color> spectrum = <Color>[coral, mint, lilac, gold];
+extension ArcadeTheme on BuildContext {
+  ArcadePalette get arcade =>
+      ArcadePalette(Theme.of(this).brightness == Brightness.dark);
+}
 
-TextStyle arcadeText(
-  double size, [
-  Color color = snow,
-  FontWeight weight = FontWeight.w700,
-]) => TextStyle(fontSize: size, color: color, fontWeight: weight, height: 1.28);
+class ArcadePalette {
+  const ArcadePalette(this.dark);
+  final bool dark;
+  Color get night => dark ? const Color(0xff19151f) : const Color(0xfff5f3ff);
+  Color get panel => dark ? const Color(0xff0c0912) : const Color(0xffffffff);
+  Color get tile => dark ? const Color(0xff211b32) : const Color(0xfff1edfc);
+  Color get edge => dark ? const Color(0xff403456) : const Color(0xffd8cfea);
+  Color get snow => dark ? const Color(0xfff7f4ff) : const Color(0xff241e38);
+  Color get mist => dark ? const Color(0xffbcb3d1) : const Color(0xff625a77);
+  Color get coral => dark ? const Color(0xfff5715f) : const Color(0xffc33e31);
+  Color get mint => dark ? const Color(0xff7adba7) : const Color(0xff16744e);
+  Color get lilac => dark ? const Color(0xffb69aff) : const Color(0xff7047b7);
+  Color get gold => dark ? const Color(0xffffc75d) : const Color(0xff925700);
+  List<Color> get spectrum => <Color>[coral, mint, lilac, gold];
+  TextStyle text(
+    double size, [
+    Color? color,
+    FontWeight weight = FontWeight.w700,
+  ]) => TextStyle(
+    fontSize: size,
+    color: color ?? snow,
+    fontWeight: weight,
+    height: 1.28,
+  );
+}
 
 class ArcadeSky extends CustomPainter {
-  const ArcadeSky();
+  const ArcadeSky(this.dark);
+  final bool dark;
   @override
   void paint(Canvas canvas, Size size) {
     final Rect bounds = Offset.zero & size;
     canvas.drawRect(
       bounds,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: <Color>[
-            Color(0xff131019),
-            Color(0xff211e29),
-            Color(0xff301c24),
-          ],
+          colors: dark
+              ? const <Color>[
+                  Color(0xff131019),
+                  Color(0xff211e29),
+                  Color(0xff301c24),
+                ]
+              : const <Color>[
+                  Color(0xfff4f0ff),
+                  Color(0xfff9f7ff),
+                  Color(0xffffede5),
+                ],
         ).createShader(bounds),
     );
-    final Paint dot = Paint()..color = const Color(0x0effebdb);
+    final Paint dot = Paint()
+      ..color = dark ? const Color(0x0effebdb) : const Color(0x187047b7);
     for (double y = 10; y < size.height; y += 20) {
       for (double x = 10; x < size.width; x += 20) {
         canvas.drawCircle(Offset(x, y), 1.2, dot);
@@ -45,27 +66,32 @@ class ArcadeSky extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(ArcadeSky oldDelegate) => false;
+  bool shouldRepaint(ArcadeSky oldDelegate) => dark != oldDelegate.dark;
 }
 
 class ArcadePanel extends StatelessWidget {
   const ArcadePanel({
     required this.child,
     this.padding = 12,
-    this.color = panel,
+    this.color,
     super.key,
   });
   final Widget child;
   final double padding;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: color,
+      color: color ?? context.arcade.panel,
       borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: edge, width: 1.5),
-      boxShadow: const <BoxShadow>[
-        BoxShadow(color: Color(0xaa050308), offset: Offset(4, 5)),
+      border: Border.all(color: context.arcade.edge, width: 1.5),
+      boxShadow: <BoxShadow>[
+        BoxShadow(
+          color: context.arcade.dark
+              ? const Color(0xaa050308)
+              : const Color(0x257047b7),
+          offset: const Offset(3, 4),
+        ),
       ],
     ),
     padding: EdgeInsets.all(padding),
@@ -83,32 +109,48 @@ class ArcadeTitle extends StatelessWidget {
     padding: const EdgeInsets.only(top: 18, bottom: 10),
     child: Row(
       children: <Widget>[
-        Expanded(child: Text(title, style: arcadeText(17))),
-        trailing ?? Text(hint, style: arcadeText(11, mist)),
+        Expanded(flex: 2, child: Text(title, style: context.arcade.text(17))),
+        const SizedBox(width: 6),
+        if (trailing != null)
+          trailing!
+        else
+          Expanded(
+            flex: 3,
+            child: Text(
+              hint,
+              textAlign: TextAlign.end,
+              style: context.arcade.text(11, context.arcade.mist),
+            ),
+          ),
       ],
     ),
   );
 }
 
 class ArcadeTag extends StatelessWidget {
-  const ArcadeTag(
-    this.label, {
-    this.color = gold,
-    this.solid = false,
-    super.key,
-  });
+  const ArcadeTag(this.label, {this.color, this.solid = false, super.key});
   final String label;
-  final Color color;
+  final Color? color;
   final bool solid;
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: solid ? color : const Color(0xff2c243e),
+      color: solid
+          ? (color ?? context.arcade.gold)
+          : (context.arcade.dark
+                ? const Color(0xff2c243e)
+                : context.arcade.tile),
       borderRadius: BorderRadius.circular(9),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-      child: Text(label, style: arcadeText(11, solid ? panel : color)),
+      child: Text(
+        label,
+        style: context.arcade.text(
+          11,
+          solid ? context.arcade.panel : (color ?? context.arcade.gold),
+        ),
+      ),
     ),
   );
 }
@@ -116,14 +158,14 @@ class ArcadeTag extends StatelessWidget {
 class ArcadeMeter extends StatelessWidget {
   const ArcadeMeter(
     this.value, {
-    this.color = gold,
+    this.color,
     this.count = 10,
     this.height = 8,
     super.key,
   });
   final double value;
   final double height;
-  final Color color;
+  final Color? color;
   final int count;
   @override
   Widget build(BuildContext context) => Semantics(
@@ -136,12 +178,17 @@ class ArcadeMeter extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
               child: ColoredBox(
-                color: const Color(0xff332b47),
+                color: context.arcade.dark
+                    ? const Color(0xff332b47)
+                    : context.arcade.edge,
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: FractionallySizedBox(
                     widthFactor: (value * count - i).clamp(0, 1),
-                    child: Container(height: height, color: color),
+                    child: Container(
+                      height: height,
+                      color: color ?? context.arcade.gold,
+                    ),
                   ),
                 ),
               ),
@@ -158,14 +205,14 @@ class ArcadeRow extends StatelessWidget {
     required this.label,
     required this.detail,
     required this.onTap,
-    this.color = mint,
+    this.color,
     this.end,
     super.key,
   });
   final IconData icon;
   final String label;
   final String detail;
-  final Color color;
+  final Color? color;
   final VoidCallback onTap;
   final Widget? end;
   @override
@@ -181,10 +228,10 @@ class ArcadeRow extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: color.withValues(alpha: .15),
+            color: (color ?? context.arcade.mint).withValues(alpha: .15),
             borderRadius: BorderRadius.circular(11),
           ),
-          child: Icon(icon, color: color, size: 18),
+          child: Icon(icon, color: color ?? context.arcade.mint, size: 18),
         ),
         const SizedBox(width: 9),
         Expanded(
@@ -195,9 +242,16 @@ class ArcadeRow extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: arcadeText(14),
+                style: context.arcade.text(14),
               ),
-              Text(detail, style: arcadeText(11, mist, FontWeight.w500)),
+              Text(
+                detail,
+                style: context.arcade.text(
+                  11,
+                  context.arcade.mist,
+                  FontWeight.w500,
+                ),
+              ),
             ],
           ),
         ),
@@ -221,7 +275,7 @@ class ArcadeHero extends StatelessWidget {
     this.note = '',
     this.noteAction,
     this.extra = '',
-    this.color = mint,
+    this.color,
     this.leading,
     super.key,
   });
@@ -238,9 +292,10 @@ class ArcadeHero extends StatelessWidget {
   final Widget? leading;
   final VoidCallback onTap;
   final double value;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) {
+    final Color color = this.color ?? context.arcade.mint;
     final bool compact = note.isEmpty;
     return ArcadePanel(
       padding: 14,
@@ -294,7 +349,7 @@ class ArcadeHero extends StatelessWidget {
                             children: <Widget>[
                               ArcadeTag(tag, color: color, solid: true),
                               if (extra.isNotEmpty)
-                                ArcadeTag(extra, color: mist),
+                                ArcadeTag(extra, color: context.arcade.mist),
                             ],
                           ),
                         SizedBox(height: compact ? 10 : 16),
@@ -302,26 +357,38 @@ class ArcadeHero extends StatelessWidget {
                           title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: arcadeText(22),
+                          style: context.arcade.text(22),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           subtitle,
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: arcadeText(12, mist, FontWeight.w500),
+                          style: context.arcade.text(
+                            12,
+                            context.arcade.mist,
+                            FontWeight.w500,
+                          ),
                         ),
                         SizedBox(height: compact ? 12 : 24),
                         Wrap(
                           alignment: WrapAlignment.spaceBetween,
                           spacing: 10,
                           children: <Widget>[
-                            Text(caption, style: arcadeText(11, mist)),
+                            Text(
+                              caption,
+                              style: context.arcade.text(
+                                11,
+                                context.arcade.mist,
+                              ),
+                            ),
                             Text(
                               status,
-                              style: arcadeText(
+                              style: context.arcade.text(
                                 11,
-                                color == mint ? gold : color,
+                                color == context.arcade.mint
+                                    ? context.arcade.gold
+                                    : color,
                               ),
                             ),
                           ],
@@ -329,7 +396,9 @@ class ArcadeHero extends StatelessWidget {
                         const SizedBox(height: 6),
                         ArcadeMeter(
                           value,
-                          color: color == mint ? gold : color,
+                          color: color == context.arcade.mint
+                              ? context.arcade.gold
+                              : color,
                           count: 8,
                           height: 10,
                         ),
@@ -347,7 +416,7 @@ class ArcadeHero extends StatelessWidget {
                           child: FilledButton.icon(
                             style: FilledButton.styleFrom(
                               minimumSize: const Size(148, 46),
-                              backgroundColor: coral,
+                              backgroundColor: context.arcade.coral,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 10,
@@ -359,7 +428,7 @@ class ArcadeHero extends StatelessWidget {
                             onPressed: onTap,
                             label: Text(
                               action,
-                              style: arcadeText(15, Colors.white),
+                              style: context.arcade.text(15, Colors.white),
                             ),
                             icon: const Icon(
                               Icons.arrow_forward_rounded,
@@ -377,13 +446,18 @@ class ArcadeHero extends StatelessWidget {
             },
           ),
           if (!compact) ...<Widget>[
-            const Divider(color: edge, height: 22),
+            Divider(color: context.arcade.edge, height: 22),
             Row(
               children: <Widget>[
-                const Icon(Icons.auto_awesome, size: 14, color: gold),
+                Icon(Icons.auto_awesome, size: 14, color: context.arcade.gold),
                 const SizedBox(width: 6),
-                Expanded(child: Text(note, style: arcadeText(11, gold))),
-                if(noteAction!=null)noteAction!,
+                Expanded(
+                  child: Text(
+                    note,
+                    style: context.arcade.text(11, context.arcade.gold),
+                  ),
+                ),
+                if (noteAction != null) noteAction!,
               ],
             ),
           ],
