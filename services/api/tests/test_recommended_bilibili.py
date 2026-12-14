@@ -16,7 +16,8 @@ def test_recommended_catalog_contains_curated_ups_and_videos():
     assert "ipa-48-mouth" in ids
     assert "youtube-english-house" in ids
     assert "sounds-american-ipa" in ids
-    assert "friends-shadowing" in ids
+    assert "minecraft-easy-english" in ids
+    assert "friends-shadowing" not in ids  # 教学画中画已下架
     assert "creator-476820741" in ids
     bvids = curated_bvids()
     assert "BV127411n7nj" in bvids
@@ -24,7 +25,7 @@ def test_recommended_catalog_contains_curated_ups_and_videos():
     assert "BV1gm411r7yz" in bvids
     assert "BV1J5Wj63Esq" in bvids
     assert "BV12L4y1B7D2" in bvids
-    assert "BV1phynYEEBx" in bvids
+    assert "BV1phynYEEBx" not in bvids
     assert "BV15N411d7UT" in bvids
     # Empty-video creators should not appear after W1 fill.
     for item in items:

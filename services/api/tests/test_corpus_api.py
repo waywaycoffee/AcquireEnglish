@@ -172,3 +172,21 @@ def test_retrieve_unknown_object_has_no_phrases_or_grammar():
     data = corpus_retrieve(body)
     assert data['phrases'] == []
     assert data['grammar_points'] == []
+
+
+def test_related_clips_require_scene_and_unique_non_anchor_words(monkeypatch):
+    from types import SimpleNamespace
+
+    def clip(word, topic, aliases=()):
+        return SimpleNamespace(
+            item_tag=word, aliases=aliases, topic=topic, tags=('word_atlas',),
+            to_dict=lambda: {'item_tag': word},
+        )
+
+    rows = [
+        clip('cat', 'pets'), clip('kitten', 'pets', ('cat',)),
+        clip('abroad', 'travel'), clip('dog', 'pets'), clip('dog', 'pets'),
+        clip('kitty', 'pets', ('kitten',)),
+    ]
+    monkeypatch.setattr(corpus_retrieval.photo_learning_corpus, 'get_corpus', lambda: rows)
+    assert corpus_retrieval._video_related('cat', scene='', limit=5) == [{'item_tag': 'dog'}]

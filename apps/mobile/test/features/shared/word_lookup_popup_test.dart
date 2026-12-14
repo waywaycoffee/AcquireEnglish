@@ -16,6 +16,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('prioritizes negative even phrases without overriding even numbers', () {
+    expect(localPhraseGloss('even', 'This is not even a date.'), contains('甚至'));
+    expect(localPhraseGloss('Even', 'It isn’t even the first.'), contains('甚至'));
+    expect(localPhraseGloss('even', 'It is not an even number.'), isNull);
+    expect(localPhraseGloss('even', 'Not even one even number.'), isNull);
+  });
+
+  testWidgets('opening learned contexts dismisses the floating dictionary', (
+    WidgetTester tester,
+  ) async {
+    final ProviderContainer container = _container();
+    addTearDown(container.dispose);
+    int closes = 0;
+    await tester.pumpWidget(_popup(container, onClose: () => closes++));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('已学原句'));
+    await tester.pumpAndSettle();
+    expect(closes, 1);
+    expect(find.textContaining('· 已学语境'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('popup background follows dark and light text colors', (
     tester,
   ) async {
@@ -379,6 +401,7 @@ Widget _popup(
   bool canFavorite = true,
   double width = 300,
   String rawWord = 'Sanctuary',
+  VoidCallback? onClose,
 }) => UncontrolledProviderScope(
   container: container,
   child: MaterialApp(
@@ -393,7 +416,7 @@ Widget _popup(
             episodeId: 'episode-1',
             contextTime: '00:10',
             maxHeight: 320,
-            onClose: () {},
+            onClose: onClose ?? () {},
             onCollect: () => container
                 .read(phraseBookProvider.notifier)
                 .addPhraseIfMissing(

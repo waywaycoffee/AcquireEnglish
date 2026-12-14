@@ -34,7 +34,13 @@ const post = (text) =>
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ text }),
-  }).then((r) => r.json());
+  }).then(async (r) => {
+    const data = await r.json();
+    if (!r.ok || !Array.isArray(data.lints)) {
+      throw new Error(`Harper /check ${r.status}: ${data.error || 'missing lints'}`);
+    }
+    return data;
+  });
 
 let failed = 0;
 function check(name, cond, detail) {

@@ -1,3 +1,5 @@
+from urllib.parse import urlsplit
+
 from app.schemas import DailyFeedItemOut
 from app.services.classified_video_catalog import (
     _has_teaching_pip_chrome,
@@ -43,7 +45,7 @@ def test_oss_row_prefers_video_rel_over_youtube_watch_url() -> None:
     )
     assert item is not None
     assert item.source == "authorized"
-    assert item.watchUrl.startswith("/api/content/media/oss-redirect?rel=")
+    assert urlsplit(item.watchUrl).path == "/api/content/media/oss-redirect"
     assert "videos%2Fyoutube_songs%2Fdemo.mp4" in item.watchUrl
     assert item.subtitleEnUrl and "demo.en.srt" in item.subtitleEnUrl
     assert item.subtitleZhUrl and "demo.zh.srt" in item.subtitleZhUrl
@@ -80,6 +82,8 @@ def test_loose_catalog_has_interest_topics():
 def test_merge_loose_after_authorized():
     auth = DailyFeedItemOut(
         id="auth-1",
+        subtitleEnUrl="https://example.org/auth.en.srt",
+        subtitleZhUrl="https://example.org/auth.zh.srt",
         bvid="yt1",
         title="Authorized",
         watchUrl="https://www.youtube.com/watch?v=yt1",
@@ -90,6 +94,8 @@ def test_merge_loose_after_authorized():
     )
     live = DailyFeedItemOut(
         id="bili-BV1xx",
+        subtitleEnUrl="https://example.org/live.en.srt",
+        subtitleZhUrl="https://example.org/live.zh.srt",
         bvid="BV1xx",
         title="Live hit",
         watchUrl="https://www.bilibili.com/video/BV1xx",

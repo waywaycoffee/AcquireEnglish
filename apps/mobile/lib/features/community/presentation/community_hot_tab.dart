@@ -154,7 +154,7 @@ class _CommunityHotTabState extends ConsumerState<CommunityHotTab> {
                   accent: AppDesignTokens.brandGreen,
                   onPlay: loggedIn
                       ? () => unawaited(_createPack(context))
-                      : () {},
+                      : () => context.push(SGRoute.login.route),
                 )
               else
                 for (final Map<String, dynamic> pack in _packs) ...<Widget>[
@@ -218,14 +218,7 @@ class _CommunityHotTabState extends ConsumerState<CommunityHotTab> {
                 const Text('还没有关注动态；可在帖子操作里关注作者')
               else
                 for (final CommunityPostDto post in _followingPosts) ...<Widget>[
-                  QuestFeedCard(
-                    title: '${post.authorName} · ${post.title.isEmpty ? post.kind : post.title}',
-                    meta: post.body.replaceAll('\n', ' '),
-                    badge: '关注',
-                    accent: AppDesignTokens.brandGreen,
-                    authorAvatar: post.authorAvatar,
-                    onPlay: () {},
-                  ),
+                  CommunityPostCard(post: post),
                   const SizedBox(height: 10),
                 ],
               const SizedBox(height: 16),
