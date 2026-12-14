@@ -1,25 +1,35 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
-import '../../shell/presentation/door_highlight.dart';
+import '../../shell/presentation/arcade.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
 import 'oral_session_flow.dart';
 
-class OralHubScreen extends StatelessWidget {
+class OralHubScreen extends ConsumerWidget {
   const OralHubScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final int turns = ref.watch(learningActivityProvider).today.shadowingCount;
     return ShellPage(
       destination: AppNavDestination.oralCoach,
       title: '说说',
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          DoorHighlight(
-            theme: DoorTheme.speaking,
+          ArcadeHero(
+            tag: '每日连麦',
+            color: coral,
+            caption: '今日跟读',
+            status: '$turns / 3 次',
+            value: turns / 3,
+            image: 'growth-level-2.webp',
+            note: turns >= 3 ? '今日跟读任务已完成' : '再跟读 ${3 - turns} 次完成森林任务',
             action: '开始对话',
             title: '开口聊一聊',
             subtitle: '选个话题，和 AI 练英语',

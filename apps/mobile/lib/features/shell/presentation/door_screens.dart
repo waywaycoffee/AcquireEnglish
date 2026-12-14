@@ -4,12 +4,10 @@ import 'package:go_router/go_router.dart';
 import '../../grammar/presentation/grammar_hub_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/presentation/reading_bookshelf_home.dart';
-import '../../shared/presentation/media/cover_image.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pachinko_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
-import 'door_highlight.dart';
+import 'arcade.dart';
+import 'arcade_progress.dart';
 import 'shell_page.dart';
 import 'shortcut_group.dart';
 
@@ -81,26 +79,16 @@ class StudyDoorScreen extends StatelessWidget {
       title: '学学',
       trailing: IconButton(
         tooltip: '学习配置',
-        icon: const Icon(Icons.tune_rounded),
+        icon: const Icon(Icons.tune_rounded, color: mist),
         onPressed: () => context.push('/home/config'),
       ),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          DoorHighlight(
-            theme: DoorTheme.study,
-            action: '查看任务',
-            title: '今日学习',
-            subtitle: '任务、推荐和学习日志',
-            onTap: () => context.push('/home'),
-          ),
-          const SizedBox(height: 12),
+          const StudyProgress(),
           ShortcutGroup(
+            title: '专项训练',
             items: <DoorShortcut>[
-              const DoorShortcut(Icons.layers_outlined, '单词', '/vocab'),
-              const DoorShortcut(Icons.history_rounded, '复习', '/review'),
-              const DoorShortcut(Icons.route_outlined, '语法闯关', '/grammar'),
-              const DoorShortcut(Icons.assignment_outlined, '考试备考', '/exam'),
               const DoorShortcut(
                 Icons.menu_book_rounded,
                 '选词书',
@@ -120,7 +108,7 @@ class StudyDoorScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const DoorShortcut(Icons.edit_note_rounded, '写作训练', '/writing'),
+              const DoorShortcut(Icons.assignment_outlined, '考试备考', '/exam'),
             ],
           ),
           const ShortcutGroup(
@@ -181,49 +169,36 @@ class PlayDoorScreen extends StatelessWidget {
       destination: AppNavDestination.battle,
       title: '玩玩',
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          DoorHighlight(
-            theme: DoorTheme.play,
-            title: '森林守卫',
-            subtitle: '听音辨词，和伙伴守护森林',
-            action: '进入游戏大厅',
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '伙伴与挑战',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 12),
-          for (final (IconData, String, String, Widget) entry
-              in const <(IconData, String, String, Widget)>[
-                (Icons.casino_outlined, '弹珠台', '用糖果收集伙伴', WgPachinkoScreen()),
-                (Icons.pets_outlined, '宠物房', '查看伙伴，和它互动', WgPetRoomScreen()),
-              ]) ...<Widget>[
-            _LinkRow(
-              icon: entry.$1,
-              title: entry.$2,
-              subtitle: entry.$3,
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => entry.$4)),
-            ),
-            const SizedBox(height: 12),
-          ],
-          _LinkRow(
-            icon: Icons.leaderboard_outlined,
-            title: '赛季排行',
-            subtitle: '查看本周和本赛季的名次',
-            onTap: () => context.push('/season'),
+          const ForestProgress(),
+          const SizedBox(height: 16),
+          ShortcutGroup(
+            items: <DoorShortcut>[
+              DoorShortcut.action(
+                Icons.casino_outlined,
+                '弹珠台',
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WgPachinkoScreen(),
+                  ),
+                ),
+              ),
+              DoorShortcut.action(
+                Icons.pets_outlined,
+                '宠物房',
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WgPetRoomScreen(),
+                  ),
+                ),
+              ),
+              const DoorShortcut(
+                Icons.emoji_events_outlined,
+                '赛季排行',
+                '/season',
+              ),
+            ],
           ),
         ],
       ),
@@ -241,17 +216,11 @@ class MineDoorScreen extends StatelessWidget {
       destination: AppNavDestination.settings,
       title: '我的',
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          DoorHighlight(
-            theme: DoorTheme.growth,
-            action: '查看成长',
-            title: '学习成长',
-            subtitle: '六维能力和学习投入',
-            onTap: () => context.push('/growth?tab=viz'),
-          ),
-          const SizedBox(height: 12),
+          const ProfileProgress(),
           const ShortcutGroup(
+            title: '全部功能',
             items: <DoorShortcut>[
               DoorShortcut(
                 Icons.bookmarks_outlined,
@@ -281,104 +250,15 @@ class MineDoorScreen extends StatelessWidget {
                 '会员中心',
                 '/membership',
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          _LinkRow(
-            icon: Icons.groups_outlined,
-            title: '资源社区',
-            subtitle: '真题、素材和互评',
-            onTap: () => context.push('/discover'),
-          ),
-          const SizedBox(height: 12),
-          _LinkRow(
-            icon: Icons.settings_outlined,
-            title: '设置',
-            subtitle: '学习偏好、播放与同步',
-            onTap: () => context.push('/settings/preferences'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.coverUrl = '',
-  });
-
-  final IconData icon;
-  final String title;
-  final String coverUrl;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Row(
-            children: <Widget>[
-              if (coverUrl.trim().isEmpty)
-                Icon(icon, color: AppDesignTokens.navAccent, size: 20)
-              else
-                SizedBox(
-                  width: 40,
-                  height: 56,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: CoverImage(
-                      path: coverUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Icon(
-                        icon,
-                        color: AppDesignTokens.navAccent,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
+              DoorShortcut(Icons.groups_outlined, '资源社区', '/discover'),
+              DoorShortcut(
+                Icons.settings_outlined,
+                '设置',
+                '/settings/preferences',
               ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }

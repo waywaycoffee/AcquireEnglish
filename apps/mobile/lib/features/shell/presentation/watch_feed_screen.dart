@@ -5,14 +5,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
 import '../../discovery/presentation/followed_creators_screen.dart';
-import '../../home/presentation/widgets/today_study_section.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/perf/frame_jank_meter.dart';
+import 'arcade.dart';
 import 'shell_page.dart';
 import 'shortcut_group.dart';
 import 'watch_swipe.dart';
@@ -61,24 +61,11 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
     return ShellPage(
       destination: AppNavDestination.library,
       title: '看看',
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          TextButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const FollowedCreatorsScreen(),
-              ),
-            ),
-            icon: const Icon(Icons.person_add_alt_1_outlined),
-            label: const Text('我的关注'),
-          ),
-          IconButton(
-            tooltip: '三遍学习法',
-            onPressed: () => context.push('/guide'),
-            icon: const Icon(Icons.help_outline_rounded),
-          ),
-        ],
+      trailing: IconButton(
+        tooltip: '三遍学习法',
+        color: mist,
+        icon: const Icon(Icons.help_outline_rounded),
+        onPressed: () => context.push('/guide'),
       ),
       child: _Feed(
         lane: _lane,
@@ -323,7 +310,7 @@ String episodeChipLabel(LibraryEpisodeItem episode, int index) {
   return '${index + 1}';
 }
 
-class _Feed extends StatelessWidget {
+class _Feed extends ConsumerWidget {
   const _Feed({
     required this.lane,
     required this.fineId,
@@ -347,7 +334,16 @@ class _Feed extends StatelessWidget {
   final VoidCallback onImport;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final LibraryCourseData? current = courses.firstOrNull;
+    final LibraryEpisodeItem? episode = current == null
+        ? null
+        : resumeEpisode(current) ?? current.episodes.first;
+    final int shadows = ref
+        .watch(learningActivityProvider)
+        .today
+        .shadowingCount;
+
     final List<LibraryCourseData> left = <LibraryCourseData>[];
     final List<LibraryCourseData> right = <LibraryCourseData>[];
     for (int i = 0; i < courses.length; i++) {
@@ -359,87 +355,106 @@ class _Feed extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              flex: 2,
-              child: TextButton.icon(
-                style: TextButton.styleFrom(
-                  alignment: Alignment.centerLeft,
-                  backgroundColor: AppDesignTokens.appWhite,
-                  foregroundColor: AppDesignTokens.textSecondary,
-                  minimumSize: const Size(0, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                onPressed: onSearch,
-                icon: const Icon(Icons.search_rounded),
-                label: const Text('搜索视频'),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
-                  minimumSize: const Size(0, 48),
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                onPressed: onImport,
-                child: const Text('导入视频'),
-              ),
-            ),
-          ],
+        ArcadeHero(
+          tag: '今日放映',
+          extra: current == null
+              ? ''
+              : '第 ${current.episodes.indexOf(episode!) + 1} 集',
+          title: current == null
+              ? '选择一段视频'
+              : libraryCourseDisplayTitle(current),
+          subtitle: episode?.title ?? '从视频库选课，或导入本地视频',
+          action: episode == null
+              ? '浏览视频'
+              : episode.progressPercent > 0
+              ? '继续观看'
+              : '开始观看',
+          image: 'growth-level-7.webp',
+          onTap: () => current == null ? onSearch() : onOpen(current),
+          caption: '播放进度',
+          status: '${episode?.progressPercent ?? 0}%',
+          value: (episode?.progressPercent ?? 0) / 100,
+          note: '今日跟读 $shadows 次 · 每日跟读任务 ${shadows.clamp(0, 3)}/3',
         ),
-        const SizedBox(height: 10),
-        Row(
-          spacing: 10,
-          children: <Widget>[
-            for (final (IconData icon, String label, String route)
-                in const <(IconData, String, String)>[
-                  (Icons.folder_open_outlined, '本地文件', '/library/local-files'),
-                  (Icons.video_library_outlined, '视频库', '/library?view=list'),
-                ])
-              Expanded(
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppDesignTokens.appWhite,
-                    foregroundColor: AppDesignTokens.textPrimary,
-                    minimumSize: const Size(0, 48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  onPressed: () => context.push(route),
-                  icon: Icon(icon, color: AppDesignTokens.navAccent),
-                  label: Text(label),
-                ),
-              ),
-          ],
+        ArcadeTitle(
+          '放映单',
+          trailing: TextButton.icon(
+            style: TextButton.styleFrom(
+              foregroundColor: mist,
+              backgroundColor: tile,
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: onSearch,
+            icon: const Icon(Icons.search, size: 16),
+            label: const Text('搜索视频'),
+          ),
         ),
-        const SizedBox(height: 10),
-        const ShortcutGroup(
+        ArcadePanel(
+          padding: 6,
+          child: Column(
+            children: <Widget>[
+              if (courses.isEmpty)
+                ArcadeRow(
+                  icon: Icons.file_upload_outlined,
+                  label: '导入第一段视频',
+                  detail: '选择本地文件或链接',
+                  onTap: onImport,
+                ),
+              for (final (int i, LibraryCourseData course)
+                  in courses.take(2).indexed)
+                ArcadeRow(
+                  icon: Icons.play_arrow_rounded,
+                  label: libraryCourseDisplayTitle(course),
+                  detail:
+                      '${course.completedEpisodes} / ${course.episodes.length} 集',
+                  onTap: () => onOpen(course),
+                  color: i == 0 ? mint : coral,
+                  end: Text(
+                    '${course.progressPercent}%',
+                    style: arcadeText(11, i == 0 ? mint : coral),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        ShortcutGroup(
+          title: '全部入口',
           items: <DoorShortcut>[
-            DoorShortcut(Icons.headphones_outlined, '磨耳朵', '/ear-grind'),
-            DoorShortcut(Icons.mic_none_rounded, '配音', '/library?tab=dubbing'),
-            DoorShortcut(
-              Icons.movie_filter_outlined,
+            const DoorShortcut(
+              Icons.play_arrow_outlined,
+              '视频库',
+              '/library?view=list',
+            ),
+            const DoorShortcut(
+              Icons.folder_open,
+              '本地文件',
+              '/library/local-files',
+            ),
+            const DoorShortcut(Icons.headphones, '磨耳朵', '/ear-grind'),
+            const DoorShortcut(Icons.mic_none, '配音', '/library?tab=dubbing'),
+            const DoorShortcut(
+              Icons.movie_outlined,
               '剧场',
               '/library?tab=drama',
             ),
-            DoorShortcut(
-              Icons.ondemand_video_outlined,
+            const DoorShortcut(
+              Icons.ondemand_video,
               'YouTube',
               '/library?tab=youtube',
             ),
+            DoorShortcut.action(
+              Icons.favorite_outline,
+              '我的关注',
+              () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const FollowedCreatorsScreen(),
+                ),
+              ),
+            ),
+            DoorShortcut.action(Icons.file_upload_outlined, '导入视频', onImport),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 18),
         SizedBox(
           height: 36,
           child: ListView.separated(
@@ -484,16 +499,10 @@ class _Feed extends StatelessWidget {
           const SizedBox(height: 12),
         ] else
           const SizedBox(height: 4),
-        if (lane == WatchLaneId.inProgress)
-          // 原首页「今日学习」卡片原样保留，只是从首页搬进看看的第一个页签。
-          const TodayStudySection()
-        else if (courses.isEmpty)
-          Padding(
+        if (courses.isEmpty)
+          const Padding(
             padding: const EdgeInsets.only(top: 48),
-            child: Text(
-              '这个分类还没有视频',
-              style: TextStyle(color: AppDesignTokens.textSecondary),
-            ),
+            child: const Text('这个分类还没有视频', style: const TextStyle(color: mist)),
           )
         else
           Row(
@@ -589,27 +598,27 @@ class _CollectionCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: <Widget>[
                   ColoredBox(
-                    color: AppDesignTokens.softGray,
+                    color: tile,
                     child: LibraryCoursePoster(
                       title: libraryCourseDisplayTitle(course),
                       path: course.coverImage,
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  Positioned(
+                  const Positioned(
                     right: 8,
                     top: 8,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.appWhite,
+                    child: const DecoratedBox(
+                      decoration: const BoxDecoration(
+                        color: panel,
                         shape: BoxShape.circle,
                       ),
-                      child: Padding(
+                      child: const Padding(
                         padding: const EdgeInsets.all(4),
-                        child: Icon(
+                        child: const Icon(
                           Icons.play_arrow_rounded,
                           size: 14,
-                          color: AppDesignTokens.textPrimary,
+                          color: snow,
                         ),
                       ),
                     ),
@@ -637,20 +646,20 @@ class _CollectionCard extends StatelessWidget {
             libraryCourseDisplayTitle(course),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
+            style: const TextStyle(
+              color: snow,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
           ),
           if (courseNeedsYoutubeLadder(course)) ...<Widget>[
             const SizedBox(height: 4),
-            Text(
+            const Text(
               kYoutubeLadderLabel,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
+              style: const TextStyle(
+                color: mist,
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 height: 1.3,
@@ -672,15 +681,15 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
+        color: panel,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Text(
           label,
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
+          style: const TextStyle(
+            color: snow,
             fontSize: 11,
             fontWeight: FontWeight.w700,
           ),
@@ -703,9 +712,7 @@ class _TopTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = selected
-        ? AppDesignTokens.textPrimary
-        : AppDesignTokens.textSecondary;
+    final Color color = selected ? snow : mist;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -727,9 +734,7 @@ class _TopTab extends StatelessWidget {
               width: 16,
               height: 3,
               decoration: BoxDecoration(
-                color: selected
-                    ? AppDesignTokens.navAccent
-                    : Colors.transparent,
+                color: selected ? coral : Colors.transparent,
                 borderRadius: BorderRadius.circular(99),
               ),
             ),
@@ -754,9 +759,7 @@ class _LaneChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected
-          ? AppDesignTokens.navAccentSoft
-          : AppDesignTokens.appWhite,
+      color: selected ? tile : panel,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
@@ -768,9 +771,7 @@ class _LaneChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: selected
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.textSecondary,
+              color: selected ? coral : mist,
             ),
           ),
         ),

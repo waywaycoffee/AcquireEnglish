@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../../shell/presentation/door_highlight.dart';
+import '../../shell/presentation/arcade.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
 import '../data/reading_cover_cache.dart';
@@ -15,43 +14,11 @@ import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
 import 'reading_iplus1_provider.dart';
 import 'reading_library_provider.dart';
-import 'reading_stats_row.dart';
 import 'reading_vocab_lists_sheet.dart';
 
 /// Bottom-bar「读读」landing — B「我的书架」overview (stats + continue + categories).
 class ReadingBookshelfHome extends ConsumerWidget {
   const ReadingBookshelfHome({super.key});
-
-  static const List<({String label, String subtitle, String route, String coverHint})>
-      _categories =
-      <({String label, String subtitle, String route, String coverHint})>[
-    (
-      label: '小说',
-      subtitle: '经典名著与英文读物',
-      route: '/reading/novels',
-      coverHint: kWizardOfOzCoverRelative,
-    ),
-    (
-      label: '绘本',
-      subtitle: '互动点读与跟读',
-      route: '/reading/tapbooks?kind=picture',
-      coverHint:
-          '/media/reading/tapbooks/raz-a-a-fish-sees/v2-06b7a6ba2676/cover.jpg',
-    ),
-    (
-      label: '杂志',
-      subtitle: '国家地理等英文杂志',
-      route: '/reading/tapbooks?kind=magazine',
-      coverHint:
-          '/media/reading/tapbooks/mag-national-geographic-kids-nationalgeographic-kids-201804/assets/page-001.jpg',
-    ),
-    (
-      label: '课本',
-      subtitle: '人教版等教材',
-      route: '/reading/textbooks',
-      coverHint: '/media/reading/k12/pep-y3-wuxin-g3-a/cover.jpg',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,113 +26,142 @@ class ReadingBookshelfHome extends ConsumerWidget {
     final ReadingHubStats hub = computeReadingHubStats(library);
     final ReadingVocabLists lists = ref.watch(readingVocabListsProvider);
     final ReadingDoc? continueDoc = library.continueDoc;
-    final AsyncValue<List<ReadingIPlus1Match>> iPlus1 =
-        ref.watch(readingIPlus1MatchesProvider);
+    final AsyncValue<List<ReadingIPlus1Match>> iPlus1 = ref.watch(
+      readingIPlus1MatchesProvider,
+    );
     final List<ReadingIPlus1Match> suited =
         iPlus1.asData?.value.take(3).toList(growable: false) ??
-            const <ReadingIPlus1Match>[];
+        const <ReadingIPlus1Match>[];
 
+    final List<ReadingDoc> recent =
+        library.all
+            .where(
+              (ReadingDoc d) => library.progressFor(d.id)?.lastOpenedAt != null,
+            )
+            .toList()
+          ..sort(
+            (ReadingDoc a, ReadingDoc b) => library
+                .progressFor(b.id)!
+                .lastOpenedAt!
+                .compareTo(library.progressFor(a.id)!.lastOpenedAt!),
+          );
+    final double percent = continueDoc == null
+        ? 0
+        : library.progressFor(continueDoc.id)?.percent ?? 0;
+    void open(ReadingDoc doc) =>
+        context.push('/reading/${Uri.encodeComponent(doc.id)}');
     return ShellPage(
       destination: AppNavDestination.reading,
-      title: '我的书架',
-      trailing: TextButton.icon(
-        onPressed: () => context.push('/reading?view=library'),
+      title: '读读',
+      trailing: IconButton(
+        tooltip: '书库与导入',
+        color: mist,
         icon: const Icon(Icons.upload_file_outlined),
-        label: const Text('书库与导入'),
+        onPressed: () => context.push('/reading?view=library'),
       ),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          ShortcutGroup(items: <DoorShortcut>[
-            const DoorShortcut(Icons.cloud_download_outlined, '在线书库', '/reading/catalog'),
-            const DoorShortcut(Icons.auto_stories_outlined, 'AI 漫剧', '/serial-manga'),
-            const DoorShortcut(Icons.folder_open_outlined, '素材课程', '/material-courses'),
-            DoorShortcut.action(Icons.list_alt_rounded, '词表导入',
-              () => showReadingVocabListsSheet(context, ref)),
-          ]),
-          const SizedBox(height: 14),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppDesignTokens.borderGray),
+          ArcadeHero(
+            tag: continueDoc == null ? '开始阅读' : '在读',
+            color: lilac,
+            title: continueDoc?.displayTitle ?? '挑一本喜欢的书',
+            subtitle: continueDoc == null ? '从小说、绘本或课本开始阅读' : '已为你保留阅读位置',
+            action: continueDoc == null ? '在线选书' : '继续阅读',
+            image: 'growth-level-4.webp',
+            onTap: () => continueDoc == null
+                ? context.push('/reading/catalog')
+                : open(continueDoc),
+            caption: '阅读进度',
+            status: '${(percent * 100).round()}%',
+            value: percent,
+            note:
+                '已读完 ${hub.completedCount} 本 · 约读 ${hub.wordsReadEstimate} 词 · 重点词 ${lists.focusCount} 个',
+          ),
+          ArcadeTitle(
+            '我的书架',
+            hint: '${hub.docCount} 本 · ${hub.openedCount} 本已打开',
+          ),
+          ArcadePanel(
+            padding: 6,
+            child: Column(
+              children: <Widget>[
+                if (recent.isEmpty)
+                  ArcadeRow(
+                    icon: Icons.library_books_outlined,
+                    label: '书库与导入',
+                    detail: '从本地文件添加读物',
+                    onTap: () => context.push('/reading?view=library'),
+                  ),
+                for (final ReadingDoc doc in recent.take(2))
+                  ArcadeRow(
+                    icon: Icons.menu_book,
+                    label: doc.displayTitle,
+                    detail:
+                        '已读 ${((library.progressFor(doc.id)?.percent ?? 0) * 100).round()}%',
+                    onTap: () => open(doc),
+                    end: SizedBox(
+                      width: 90,
+                      child: ArcadeMeter(
+                        library.progressFor(doc.id)?.percent ?? 0,
+                        height: 6,
+                        color: lilac,
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
-              child: ReadingStatsRow(
-                values: <String, int>{
-                  '藏书': hub.docCount,
-                  '已打开': hub.openedCount,
-                  '读完': hub.completedCount,
-                  '约读词': hub.wordsReadEstimate,
-                  '已会词': lists.knownCount,
-                  '重点词': lists.focusCount,
-                },
+          ),
+          ShortcutGroup(
+            title: '全部分区',
+            items: <DoorShortcut>[
+              const DoorShortcut(
+                Icons.cloud_download_outlined,
+                '在线书库',
+                '/reading/catalog',
               ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            '继续阅读',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 10),
-          if (continueDoc == null)
-            DoorHighlight(
-              theme: DoorTheme.reading,
-              title: '找一本喜欢的书',
-              subtitle: '读过的书会出现在这里',
-              action: '去选小说',
-              onTap: () => context.push('/reading/novels'),
-            )
-          else
-            _ContinueCard(
-              doc: continueDoc,
-              onContinue: () => context.push(
-                '/reading/${Uri.encodeComponent(continueDoc.id)}',
+              const DoorShortcut(
+                Icons.movie_outlined,
+                'AI 漫剧',
+                '/serial-manga',
               ),
-            ),
-          const SizedBox(height: 22),
-          Text(
-            '分类',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 17,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 10),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.78,
-            children: <Widget>[
-              for (int i = 0; i < _categories.length; i++)
-                _CategoryTile(
-                  label: _categories[i].label,
-                  subtitle: _categories[i].subtitle,
-                  coverUrl: _categories[i].coverHint,
-                  paletteIndex: i,
-                  onTap: () => context.push(_categories[i].route),
-                ),
+              const DoorShortcut(
+                Icons.folder_open_outlined,
+                '素材课程',
+                '/material-courses',
+              ),
+              DoorShortcut.action(
+                Icons.list_alt_rounded,
+                '词表导入',
+                () => showReadingVocabListsSheet(context, ref),
+              ),
+              const DoorShortcut(
+                Icons.auto_stories_outlined,
+                '小说',
+                '/reading/novels',
+              ),
+              const DoorShortcut(
+                Icons.image_outlined,
+                '绘本',
+                '/reading/tapbooks?kind=picture',
+              ),
+              const DoorShortcut(
+                Icons.newspaper,
+                '杂志',
+                '/reading/tapbooks?kind=magazine',
+              ),
+              const DoorShortcut(Icons.menu_book, '课本', '/reading/textbooks'),
             ],
           ),
           if (suited.isNotEmpty) ...<Widget>[
             const SizedBox(height: 22),
             Row(
               children: <Widget>[
-                Expanded(
-                  child: Text(
+                const Expanded(
+                  child: const Text(
                     '适合你',
-                    style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
+                    style: const TextStyle(
+                      color: snow,
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
                     ),
@@ -173,10 +169,10 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 ),
                 TextButton(
                   onPressed: () => context.push('/reading/novels'),
-                  child: Text(
+                  child: const Text(
                     '查看全部 >',
-                    style: TextStyle(
-                      color: AppDesignTokens.navAccent,
+                    style: const TextStyle(
+                      color: coral,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                     ),
@@ -184,12 +180,9 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 ),
               ],
             ),
-            Text(
+            const Text(
               '难度刚刚好，每次多读懂一点',
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: mist, fontSize: 12),
             ),
             const SizedBox(height: 10),
             for (final ReadingIPlus1Match match in suited) ...<Widget>[
@@ -204,181 +197,6 @@ class ReadingBookshelfHome extends ConsumerWidget {
             ],
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({
-    required this.doc,
-    required this.onContinue,
-  });
-
-  final ReadingDoc doc;
-  final VoidCallback onContinue;
-
-  @override
-  Widget build(BuildContext context) {
-    final String level = doc.level.trim();
-    final int words = doc.wordCount;
-    final String meta = <String>[
-      if (level.isNotEmpty) level,
-      if (words > 0) '约 $words 词',
-    ].join(' · ');
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SizedBox(
-              width: 72,
-              child: ReadingBookCover(
-                title: doc.displayTitle,
-                level: level,
-                coverUrl: doc.coverUrl.trim().isNotEmpty
-                    ? doc.coverUrl
-                    : featuredReadingCoverRelativeForTitle(doc.title) ??
-                        featuredReadingCoverRelativeForTitle(doc.titleZh) ??
-                        '',
-                paletteIndex: 0,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    doc.displayTitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  if (meta.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 4),
-                    Text(
-                      meta,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 6),
-                  Text(
-                    '已为你保留阅读位置',
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 44,
-                    child: FilledButton(
-                      onPressed: onContinue,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppDesignTokens.navAccent,
-                        foregroundColor: AppDesignTokens.onAccent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      child: const Text(
-                        '继续阅读 →',
-                        style: TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    required this.label,
-    required this.subtitle,
-    required this.coverUrl,
-    required this.paletteIndex,
-    required this.onTap,
-  });
-
-  final String label;
-  final String subtitle;
-  final String coverUrl;
-  final int paletteIndex;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 88),
-                    child: ReadingBookCover(
-                      title: label,
-                      subtitle: subtitle,
-                      coverUrl: coverUrl,
-                      paletteIndex: paletteIndex,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                ),
-              ),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
-                  fontSize: 11,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -404,7 +222,7 @@ class _SuitedRow extends StatelessWidget {
       '生词率 ${(newRate * 100).toStringAsFixed(1)}%',
     ].join(' · ');
     return Material(
-      color: AppDesignTokens.appWhite,
+      color: panel,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -413,7 +231,7 @@ class _SuitedRow extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
+            border: Border.all(color: edge),
           ),
           child: Row(
             children: <Widget>[
@@ -436,8 +254,8 @@ class _SuitedRow extends StatelessWidget {
                       doc.displayTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
+                      style: const TextStyle(
+                        color: snow,
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
                       ),
@@ -449,17 +267,14 @@ class _SuitedRow extends StatelessWidget {
                         doc.titleZh,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
-                          fontSize: 12,
-                        ),
+                        style: const TextStyle(color: mist, fontSize: 12),
                       ),
                     ],
                     const SizedBox(height: 4),
                     Text(
                       meta,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
+                      style: const TextStyle(
+                        color: mist,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -467,10 +282,7 @@ class _SuitedRow extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: AppDesignTokens.textSecondary,
-              ),
+              const Icon(Icons.chevron_right_rounded, color: mist),
             ],
           ),
         ),

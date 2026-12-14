@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../growth/presentation/growth_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
+import '../../word_guard/domain/word_guard_collectibles.dart';
+import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
+import 'arcade.dart';
 
 /// One of the six doors. Title matches the bottom-bar name.
-class ShellPage extends StatelessWidget {
+class ShellPage extends ConsumerWidget {
   const ShellPage({
     required this.destination,
     required this.title,
@@ -24,30 +30,58 @@ class ShellPage extends StatelessWidget {
   final bool clearStatusBar;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final double top = clearStatusBar
         ? MediaQuery.paddingOf(context).top + 12
         : 8;
-    return PadScaffold(
-      currentDestination: destination,
-      showContinueLearning: false,
-      body: child,
-      topBar: Padding(
-        padding: EdgeInsets.fromLTRB(20, top, 20, 0),
-        child: Row(
-          children: <Widget>[
-            Text(
-              title,
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 28,
-                fontWeight: FontWeight.w800,
-                height: 1.1,
+    final UserGrowth g = ref.watch(userGrowthProvider);
+    final int shards = ref.watch(
+      wordGuardCollectiblesProvider.select(
+        (WordGuardCollectiblesState s) => s.shards,
+      ),
+    );
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: PadScaffold(
+        currentDestination: destination,
+        backgroundColor: night,
+        arcade: true,
+        showContinueLearning: false,
+        body: CustomPaint(painter: const ArcadeSky(), child: child),
+        topBar: Padding(
+          padding: EdgeInsets.fromLTRB(16, top, 16, 0),
+          child: Row(
+            children: <Widget>[
+              Text(title, style: arcadeText(26)),
+              const SizedBox(width: 9),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: ArcadeTag('Lv.${g.level}'),
+                ),
               ),
-            ),
-            const Spacer(),
-            if (trailing != null) trailing!,
-          ],
+              Flexible(
+                flex: 3,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    children: <Widget>[
+                      TextButton(
+                        onPressed: () => context.push('/growth?tab=viz'),
+                        child: ArcadeTag('${g.currentXP} XP'),
+                      ),
+                      TextButton(
+                        onPressed: () => context.go('/battle'),
+                        child: ArcadeTag('◇  $shards', color: lilac),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (trailing != null) trailing!,
+            ],
+          ),
         ),
       ),
     );

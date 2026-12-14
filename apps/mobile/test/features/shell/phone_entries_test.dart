@@ -78,11 +78,21 @@ void main() {
           expect(find.text('拍照识词').hitTestable(), findsOneWidget);
         }
         if (entry.key == '学学') {
+          await tester.scrollUntilVisible(
+            find.text('自然拼读'),
+            240,
+            scrollable: find.byType(Scrollable).first,
+          );
           expect(find.text('听力小测').hitTestable(), findsOneWidget);
           expect(find.text('错题本').hitTestable(), findsOneWidget);
           expect(find.text('自然拼读').hitTestable(), findsOneWidget);
           expect(find.text('语法闯关'), findsOneWidget);
           expect(find.text('考试备考'), findsOneWidget);
+          await tester.scrollUntilVisible(
+            find.text('单词'),
+            -240,
+            scrollable: find.byType(Scrollable).first,
+          );
           await tester.tap(find.text('单词'));
           await tester.pumpAndSettle();
           expect(find.byType(StudyDoorScreen), findsNothing);
