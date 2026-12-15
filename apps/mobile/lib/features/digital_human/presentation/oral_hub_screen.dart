@@ -26,6 +26,7 @@ class OralHubScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
           ArcadeHero(
+            petMotion: DoorPetMotion.speak,
             tag: '每日连麦',
             color: context.arcade.coral,
             caption: '今日对话',

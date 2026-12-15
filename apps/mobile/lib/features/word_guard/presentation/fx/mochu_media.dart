@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -232,7 +233,10 @@ class _ForestPortraitState extends State<ForestPortrait>
   );
   final ValueNotifier<int> _frame = ValueNotifier<int>(0);
   ui.Image? _image;
+  String? _showing;
   String? _requested;
+  Timer? _retry;
+  int _attempts = 0;
 
   @override
   void initState() {
@@ -252,9 +256,15 @@ class _ForestPortraitState extends State<ForestPortrait>
   void didUpdateWidget(ForestPortrait oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.id != widget.id) {
-      _image?.dispose();
-      _image = null;
+      _retry?.cancel();
+      _attempts = 0;
       _requested = null;
+      if (oldWidget.id.split('_').first != widget.id.split('_').first) {
+        _clock.stop();
+        _image?.dispose();
+        _image = null;
+        _showing = null;
+      }
       _sync();
     }
   }
@@ -262,28 +272,47 @@ class _ForestPortraitState extends State<ForestPortrait>
   void _sync() {
     if (MediaQuery.disableAnimationsOf(context) || !TickerMode.of(context)) {
       _clock.stop();
+      _retry?.cancel();
       return;
     }
-    if (_image != null) {
-      if (!_clock.isAnimating) _clock.repeat();
-      return;
-    }
+    if (_image != null && !_clock.isAnimating) _clock.repeat();
     final String id = widget.id;
-    if (_requested == id) return;
+    if (_showing == id || _requested == id || (_retry?.isActive ?? false))
+      return;
     _requested = id;
     ForestMedia.shared.sheet(id).then((ui.Image? image) {
-      if (image == null) return;
-      if (!mounted || widget.id != id || _image != null) {
-        image.dispose();
+      if (!mounted || widget.id != id || _showing == id) {
+        image?.dispose();
         return;
       }
-      setState(() => _image = image);
+      _requested = null;
+      if (image == null) {
+        if (_image != null) {
+          _clock.stop();
+          _image?.dispose();
+          setState(() {
+            _showing = null;
+            _image = null;
+          });
+        }
+        if (++_attempts <= 2) {
+          _retry = Timer(Duration(seconds: 3 * _attempts), _sync);
+        }
+        return;
+      }
+      _clock.reset();
+      _image?.dispose();
+      setState(() {
+        _image = image;
+        _showing = id;
+      });
       _sync();
     });
   }
 
   @override
   void dispose() {
+    _retry?.cancel();
     _clock.dispose();
     _frame.dispose();
     _image?.dispose();
@@ -297,7 +326,7 @@ class _ForestPortraitState extends State<ForestPortrait>
     return RepaintBoundary(
       child: CustomPaint(
         size: Size.square(widget.size),
-        painter: ForestFramePainter(_image!, _frame, id: widget.id),
+        painter: ForestFramePainter(_image!, _frame, id: _showing!),
       ),
     );
   }

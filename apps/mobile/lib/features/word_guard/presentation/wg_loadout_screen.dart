@@ -217,10 +217,16 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   children: [
-                    WgPetActor(
-                      petId: profile.pet.id,
-                      size: 48,
-                      action: WgPetAction.play,
+                    Center(
+                      child: ForestPortrait(
+                        id: '${profile.pet.id.name}_attack',
+                        size: 48,
+                        fallback: WgPetActor(
+                          petId: profile.pet.id,
+                          size: 48,
+                          action: WgPetAction.play,
+                        ),
+                      ),
                     ),
                     Center(
                       child: Text(

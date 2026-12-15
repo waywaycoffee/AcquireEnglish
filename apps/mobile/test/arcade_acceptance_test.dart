@@ -8,6 +8,7 @@ import 'package:common_learn_english/features/shell/presentation/arcade.dart';
 import 'package:common_learn_english/features/shell/presentation/door_screens.dart';
 import 'package:common_learn_english/features/shell/presentation/watch_feed_screen.dart';
 import 'package:common_learn_english/features/word_guard/presentation/forest_journal.dart';
+import 'package:common_learn_english/features/word_guard/presentation/fx/mochu_media.dart';
 import 'package:common_learn_english/features/word_guard/presentation/word_guard_collectibles_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -154,6 +155,19 @@ void main() {
           find.byType(ArcadeHero).first,
         );
         expect(context.arcade.dark, mode == Brightness.dark);
+        final Finder pet = find.descendant(
+          of: find.byType(ArcadeHero),
+          matching: find.byType(ForestPortrait),
+        );
+        expect(pet, findsOneWidget);
+        final String initial = tester.widget<ForestPortrait>(pet).id;
+        await tester.tap(pet);
+        await tester.pump();
+        expect(tester.widget<ForestPortrait>(pet).id, isNot(initial));
+        expect(
+          tester.widget<ForestPortrait>(pet).id.split('_').first,
+          initial.split('_').first,
+        );
         expect(
           find.byKey(const ValueKey<String>('hub-growth')),
           findsOneWidget,

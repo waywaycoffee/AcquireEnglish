@@ -11,6 +11,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import 'forest_cinema.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
@@ -66,12 +67,60 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
               const SizedBox(height: 6),
               ClipRRect(
                 borderRadius: BorderRadius.circular(14),
-                child: Image.asset(
-                  WordGuardAssets.sceneForestGate,
-                  height: 82,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  alignment: const Alignment(0, -0.15),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: <Widget>[
+                    Image.asset(
+                      WordGuardAssets.sceneForestGate,
+                      height: 82,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0, -.15),
+                    ),
+                    Positioned(
+                      right: 10,
+                      child: GestureDetector(
+                        onTap: () => openForestCinema(
+                          context,
+                          initial: 'boss${stage.zoneId}',
+                        ),
+                        child: Semantics(
+                          button: true,
+                          label: '查看${stage.bossName}的动作',
+                          child: ForestPortrait(
+                            id: 'boss${stage.zoneId}',
+                            size: 72,
+                            fallback: ForestFilm.byId(
+                              'boss${stage.zoneId}',
+                            ).poster(72),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 10,
+                      bottom: 6,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          for (final String id in stage.enemyPool.take(3))
+                            GestureDetector(
+                              onTap: () =>
+                                  openForestCinema(context, initial: id),
+                              child: Semantics(
+                                button: true,
+                                label: ForestFilm.byId(id).title,
+                                child: ForestPortrait(
+                                  id: id,
+                                  size: 48,
+                                  fallback: ForestFilm.byId(id).poster(48),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 6),
@@ -340,7 +389,7 @@ class _RotatingGameCard extends StatelessWidget {
   }
 }
 
-/// 大厅主宠：自动轮换动作，也可以手动逗它玩 / 让它休息。
+/// 大厅主宠：循环展示当前动作，重复点击回到招呼动作。
 class _HallPet extends StatefulWidget {
   const _HallPet({required this.petId, required this.onOpen});
 
@@ -352,53 +401,52 @@ class _HallPet extends StatefulWidget {
 }
 
 class _HallPetState extends State<_HallPet> {
-  WgPetAction _action = WgPetAction.idle;
-  int _seq = 0;
-
-  void _trigger(WgPetAction action) {
-    setState(() {
-      _action = action;
-      _seq++;
-    });
-  }
+  String _clip = '';
 
   @override
   Widget build(BuildContext context) {
+    final String id = widget.petId.name;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         GestureDetector(
           onTap: widget.onOpen,
-          child: SizedBox(
-            width: 150,
-            height: 150,
-            child: Center(
-              child: WgPetActor(
-                petId: widget.petId,
-                size: 132,
-                halo: true,
-                autoMood: _action == WgPetAction.idle,
-                action: _action,
-                actionSeq: _seq,
+          child: Semantics(
+            button: true,
+            label: '打开宠物房',
+            child: SizedBox.square(
+              dimension: 150,
+              child: ForestPortrait(
+                id: _clip.isEmpty ? id : '${id}_$_clip',
+                size: 150,
+                fallback: WgPetActor(
+                  petId: widget.petId,
+                  size: 150,
+                  halo: true,
+                  animateIdle: false,
+                ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 2),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        const SizedBox(height: 6),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          runSpacing: 5,
           children: <Widget>[
-            _PetChip(
-              icon: Icons.celebration_rounded,
-              label: '逗它玩',
-              onTap: () => _trigger(WgPetAction.play),
-            ),
-            const SizedBox(width: 8),
-            _PetChip(
-              icon: Icons.nightlight_round,
-              label: '让它休息',
-              onTap: () => _trigger(WgPetAction.rest),
-            ),
+            for (final (String clip, IconData icon, String label)
+                in const <(String, IconData, String)>[
+                  ('love', Icons.favorite_rounded, '逗它玩'),
+                  ('eat', Icons.restaurant_rounded, '进食'),
+                  ('sleep', Icons.nightlight_round, '让它休息'),
+                  ('attack', Icons.flash_on_rounded, '攻击'),
+                ])
+              _PetChip(
+                icon: icon,
+                label: label,
+                onTap: () => setState(() => _clip = _clip == clip ? '' : clip),
+              ),
           ],
         ),
       ],

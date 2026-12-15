@@ -175,7 +175,11 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                               ),
                             )
                           else
-                            WgPetActor(petId: ally.id, size: 72),
+                            ForestPortrait(
+                              id: '${ally.id.name}_sleep',
+                              size: 72,
+                              fallback: WgPetActor(petId: ally.id, size: 72),
+                            ),
                           const SizedBox(width: 12),
                           Container(
                             width: 108,

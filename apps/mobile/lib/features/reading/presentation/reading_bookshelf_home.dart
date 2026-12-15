@@ -71,6 +71,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
           ArcadeHero(
+            petMotion: DoorPetMotion.read,
             tag: continueDoc == null ? '开始阅读' : '在读',
             color: context.arcade.lilac,
             title: continueDoc?.displayTitle ?? '挑一本喜欢的书',

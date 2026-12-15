@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/mochu_media.dart';
 import 'fx/pet_stage_frame.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -96,17 +97,25 @@ class PetCompanionHint extends ConsumerWidget {
           PetStageFrame(
             tier: state.tierOf(pet.id),
             showHalo: false,
-            child: WgPetActor(
-              petId: pet.id,
-              size: size,
-              animateIdle: false,
-              action: switch (mood) {
-                PetCompanionMood.cheer => WgPetAction.win,
-                PetCompanionMood.soft => WgPetAction.rest,
-                PetCompanionMood.reveal => WgPetAction.play,
-                PetCompanionMood.waiting => WgPetAction.idle,
+            child: ForestPortrait(
+              id: switch (mood) {
+                PetCompanionMood.soft => '${pet.id.name}_sleep',
+                PetCompanionMood.cheer => '${pet.id.name}_love',
+                _ => pet.id.name,
               },
-              actionSeq: mood.index,
+              size: size,
+              fallback: WgPetActor(
+                petId: pet.id,
+                size: size,
+                animateIdle: false,
+                action: switch (mood) {
+                  PetCompanionMood.cheer => WgPetAction.win,
+                  PetCompanionMood.soft => WgPetAction.rest,
+                  PetCompanionMood.reveal => WgPetAction.play,
+                  PetCompanionMood.waiting => WgPetAction.idle,
+                },
+                actionSeq: mood.index,
+              ),
             ),
           ),
           const SizedBox(width: 8),

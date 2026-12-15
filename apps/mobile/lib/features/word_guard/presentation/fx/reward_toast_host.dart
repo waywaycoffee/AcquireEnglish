@@ -7,6 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../home/presentation/learning_dashboard_provider.dart';
 import '../forest_journal.dart';
+import '../pet_companion.dart';
+import '../word_guard_collectibles_provider.dart';
+import 'mochu_media.dart';
 import 'reward_events.dart';
 
 /// 任务星只表示当天达成的学习目标，独立于关卡最佳星数。
@@ -172,7 +175,7 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
   }
 }
 
-class _RewardCard extends StatelessWidget {
+class _RewardCard extends ConsumerWidget {
   const _RewardCard({
     required this.events,
     required this.small,
@@ -183,7 +186,7 @@ class _RewardCard extends StatelessWidget {
   final bool quiet;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final Map<(RewardKind, String), int> counts = <(RewardKind, String), int>{};
     final Set<String> tasks = <String>{};
     final Set<String> sources = <String>{};
@@ -199,6 +202,17 @@ class _RewardCard extends StatelessWidget {
         );
       }
     }
+    final bool showPet =
+        !small && !quiet && ref.watch(petCompanionEnabledProvider);
+    final String? pet = showPet
+        ? ref.watch(
+            wordGuardCollectiblesProvider.select((s) => s.equippedPet.name),
+          )
+        : null;
+    final String reaction =
+        events.any((RewardEvent e) => e.kind == RewardKind.candy)
+        ? 'eat'
+        : 'love';
     final String title = tasks.isNotEmpty
         ? '${tasks.join(' · ')}完成'
         : sources.contains('stageFirstClear')
@@ -243,14 +257,33 @@ class _RewardCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               if (!small) ...<Widget>[
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFFFFE9A9),
-                    fontSize: 17,
-                    fontWeight: FontWeight.w900,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    if (pet != null) ...<Widget>[
+                      ForestPortrait(
+                        id: '${pet}_$reaction',
+                        size: 46,
+                        fallback: const Icon(
+                          Icons.auto_awesome,
+                          color: Colors.amber,
+                          size: 32,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    Flexible(
+                      child: Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(0xFFFFE9A9),
+                          fontSize: 17,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 8),
               ],

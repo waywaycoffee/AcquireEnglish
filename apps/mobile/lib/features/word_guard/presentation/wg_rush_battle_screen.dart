@@ -444,6 +444,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       }
       if (_isBossWave) {
         unawaited(_prepareSheet(_bossId));
+        unawaited(_prepareSheet(WgSkillId.wordBurst.name));
         for (final String clip in ForestFilm.bossActions.keys) {
           unawaited(_prepareSheet('${_bossId}_$clip'));
         }
@@ -1674,7 +1675,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                                   petId: widget.support!,
                                                   size: 48,
                                                   showDisc: false,
-                                                  action: WgPetAction.play,
+                                                  action: WgPetAction.attack,
                                                   actionSeq: _assistSeq,
                                                 ),
                                               ),
@@ -1812,10 +1813,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
-    // Marked word targets and special enemies share one sheet per species.
-    final ui.Image? sheet = _quietFx || (!m.marked && m.kind == _MobKind.slime)
-        ? null
-        : _sheets[_filmId(m)];
+    // All monsters of a species share one decoded sheet and the battle clock.
+    final ui.Image? sheet = _quietFx ? null : _sheets[_filmId(m)];
     return SizedBox.square(
       key: ObjectKey(m),
       dimension: side,
@@ -2551,6 +2550,48 @@ class _SkillPickerSheet extends StatelessWidget {
   }
 }
 
+class _SkillPreview extends StatelessWidget {
+  const _SkillPreview(this.skill, this.size, {this.ready = true});
+  final WgSkillDef skill;
+  final double size;
+  final bool ready;
+  @override
+  Widget build(BuildContext context) {
+    final Widget icon = skill.art == null
+        ? Icon(
+            skill.icon,
+            size: size * .52,
+            color: ready ? skill.color : Colors.white54,
+          )
+        : Padding(
+            padding: const EdgeInsets.all(6),
+            child: Image.asset(skill.art!, fit: BoxFit.contain),
+          );
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: Color(0xff152437),
+      ),
+      child: TickerMode(
+        enabled: ready,
+        child: Stack(
+          alignment: Alignment.center,
+          fit: StackFit.expand,
+          children: <Widget>[
+            Opacity(opacity: ready ? .55 : .8, child: icon),
+            if (ready)
+              ForestPortrait(
+                id: skill.id.name,
+                size: size,
+                fallback: const SizedBox.shrink(),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SkillCard extends StatelessWidget {
   final List<ForestCombo> combos;
   const _SkillCard({
@@ -2598,12 +2639,7 @@ class _SkillCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: d.color.withValues(alpha: 0.18),
                 ),
-                child: d.art == null
-                    ? Icon(d.icon, size: 22, color: d.color)
-                    : Padding(
-                        padding: const EdgeInsets.all(6),
-                        child: Image.asset(d.art!, fit: BoxFit.contain),
-                      ),
+                child: _SkillPreview(d, 42),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -2931,19 +2967,7 @@ class _SkillButton extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: ready ? d.color : const Color(0xFF3A3F44),
                   ),
-                  child: d.art == null
-                      ? Icon(
-                          d.icon,
-                          size: 19,
-                          color: ready ? Colors.white : Colors.white54,
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: Opacity(
-                            opacity: ready ? 1 : 0.5,
-                            child: Image.asset(d.art!, fit: BoxFit.contain),
-                          ),
-                        ),
+                  child: _SkillPreview(d, 38, ready: ready),
                 ),
                 Positioned(
                   right: 0,

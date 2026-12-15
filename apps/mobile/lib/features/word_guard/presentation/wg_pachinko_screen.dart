@@ -9,6 +9,7 @@ import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
+import 'fx/mochu_media.dart';
 import 'fx/reward_events.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -420,6 +421,23 @@ class _WgPachinkoScreenState extends ConsumerState<WgPachinkoScreen>
                                   ),
                                 ),
                             ],
+                          ),
+                        ),
+                        Positioned(
+                          left: 8,
+                          top: 6,
+                          child: IgnorePointer(
+                            child: ForestPortrait(
+                              id: _dropping
+                                  ? '${state.equippedPet.name}_attack'
+                                  : _resultText.isEmpty
+                                  ? state.equippedPet.name
+                                  : '${state.equippedPet.name}_${_fxName == "candy-fly" ? "eat" : "love"}',
+                              size: 54,
+                              fallback: ForestFilm.byId(
+                                state.equippedPet.name,
+                              ).poster(54),
+                            ),
                           ),
                         ),
                         if (_atlas != null && _fxName.isNotEmpty)

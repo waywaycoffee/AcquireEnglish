@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_skin.dart';
 import 'wg_loadout_screen.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -310,12 +311,16 @@ class WgStageBriefing extends StatelessWidget {
             padding: const EdgeInsets.all(10),
             child: Row(
               children: <Widget>[
-                ClipOval(
-                  child: Image.asset(
-                    WordGuardAssets.bossForZone(stage.zoneId),
-                    width: 54,
-                    height: 54,
-                    fit: BoxFit.cover,
+                ForestPortrait(
+                  id: 'boss${stage.zoneId}_enter',
+                  size: 54,
+                  fallback: ClipOval(
+                    child: Image.asset(
+                      WordGuardAssets.bossForZone(stage.zoneId),
+                      width: 54,
+                      height: 54,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),

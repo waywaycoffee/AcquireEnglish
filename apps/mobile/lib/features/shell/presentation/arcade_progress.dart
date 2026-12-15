@@ -68,6 +68,7 @@ class StudyProgress extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         ArcadeHero(
+          petMotion: DoorPetMotion.study,
           tag: '每日主线',
           title: '今日学习',
           subtitle: '已学 ${g.today.studyMinutes} 分钟 · ${g.streakDays} 天连续学习',
@@ -288,6 +289,7 @@ class ForestProgress extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         ArcadeHero(
+          petMotion: DoorPetMotion.play,
           tag: '第 $stage 关',
           extra: '★ ${state.totalStars}',
           title: '森林守卫',
@@ -469,6 +471,7 @@ class ProfileProgress extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         ArcadeHero(
+          petMotion: DoorPetMotion.profile,
           tag: g.title,
           title: name.isEmpty ? '英语学习者' : name,
           subtitle: '累计 ${g.totalStudyMinutes} 分钟 · 掌握 ${g.activeVocabCount} 词',

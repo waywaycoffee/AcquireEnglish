@@ -354,6 +354,7 @@ class _Feed extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: <Widget>[
         ArcadeHero(
+          petMotion: DoorPetMotion.watch,
           tag: '今日放映',
           extra: current == null
               ? ''
@@ -726,12 +727,17 @@ class _TopTab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text(
-              label,
-              style: TextStyle(
-                color: color,
-                fontSize: selected ? 16 : 15,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: selected ? 16 : 15,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 3),

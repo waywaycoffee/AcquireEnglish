@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/mochu_media.dart';
 import 'fx/pet_evolution_dialog.dart';
 import 'fx/pet_motion.dart';
 import 'pet_companion.dart';
@@ -405,18 +406,22 @@ class _PetTile extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                PetMotion(
+                ForestPortrait(
+                  id: pet.id.name,
                   size: 56,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      WordGuardAssets.petIcon(pet.id),
-                      width: 56,
-                      height: 56,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Text(
-                        pet.emoji,
-                        style: const TextStyle(fontSize: 28),
+                  fallback: PetMotion(
+                    size: 56,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        WordGuardAssets.petIcon(pet.id),
+                        width: 56,
+                        height: 56,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Text(
+                          pet.emoji,
+                          style: const TextStyle(fontSize: 28),
+                        ),
                       ),
                     ),
                   ),

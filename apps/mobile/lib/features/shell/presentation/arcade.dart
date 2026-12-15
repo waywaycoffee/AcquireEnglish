@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../word_guard/domain/word_guard_collectibles.dart';
+import '../../word_guard/presentation/fx/mochu_media.dart';
+import '../../word_guard/presentation/pet_companion.dart';
+import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 
 extension ArcadeTheme on BuildContext {
   ArcadePalette get arcade =>
@@ -261,6 +267,106 @@ class ArcadeRow extends StatelessWidget {
   );
 }
 
+/// The illustration belongs to the card, not the occasional shell greeting.
+enum DoorPetMotion {
+  watch(['', 'love', 'eat']),
+  read(['', 'sleep', 'love']),
+  speak(['love', '', 'eat']),
+  study(['', 'eat', 'love']),
+  play(['attack', '', 'love', 'eat', 'sleep']),
+  profile(['love', 'eat', '']);
+
+  const DoorPetMotion(this.clips);
+  final List<String> clips;
+}
+
+class _DoorPet extends ConsumerStatefulWidget {
+  const _DoorPet(this.motion, this.original, {this.small = false});
+  final DoorPetMotion motion;
+  final Widget original;
+  final bool small;
+  @override
+  ConsumerState<_DoorPet> createState() => _DoorPetState();
+}
+
+class _DoorPetState extends ConsumerState<_DoorPet> {
+  int index = 0;
+  @override
+  Widget build(BuildContext context) {
+    if (widget.motion != DoorPetMotion.play &&
+        !ref.watch(petCompanionEnabledProvider)) {
+      return widget.small ? const SizedBox.shrink() : widget.original;
+    }
+    final WordGuardPetId pet = ref.watch(
+      wordGuardCollectiblesProvider.select((s) => s.equippedPet),
+    );
+    final List<String> clips = widget.motion.clips;
+    final String clip = clips[index % clips.length];
+    final String id = clip.isEmpty ? pet.name : '${pet.name}_$clip';
+    final String name = petDef(pet).name;
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final String caption = ForestFilm.petActions[clip] ?? '换动作';
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double size = widget.small
+            ? 46
+            : box.maxWidth
+                  .clamp(0.0, 168.0)
+                  .clamp(0.0, (box.maxHeight - 34).clamp(0.0, double.infinity));
+        return Semantics(
+          label: '$name · $caption',
+          hint: quiet ? null : '点一下换动作',
+          button: !quiet,
+          child: GestureDetector(
+            key: ValueKey<String>('door-pet-${widget.motion.name}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: quiet
+                ? null
+                : () => setState(() => index = (index + 1) % clips.length),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                SizedBox.square(
+                  dimension: size,
+                  child: ForestPortrait(
+                    id: id,
+                    size: size,
+                    fallback: ForestFilm.byId(pet.name).poster(size),
+                  ),
+                ),
+                if (!widget.small && !quiet) ...<Widget>[
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: 22,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Icon(
+                            Icons.touch_app_rounded,
+                            size: 15,
+                            color: context.arcade.mist,
+                          ),
+                          Text(
+                            ' $name · $caption',
+                            style: context.arcade.text(12, context.arcade.mist),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 class ArcadeHero extends StatelessWidget {
   const ArcadeHero({
     required this.tag,
@@ -268,6 +374,7 @@ class ArcadeHero extends StatelessWidget {
     required this.subtitle,
     required this.action,
     required this.image,
+    this.petMotion,
     required this.onTap,
     required this.status,
     required this.value,
@@ -283,6 +390,7 @@ class ArcadeHero extends StatelessWidget {
   final String title;
   final String subtitle;
   final String action;
+  final DoorPetMotion? petMotion;
   final String image;
   final String caption;
   final String status;
@@ -304,6 +412,12 @@ class ArcadeHero extends StatelessWidget {
         children: <Widget>[
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints box) {
+              final Widget original = Image.asset(
+                'assets/img/$image',
+                fit: BoxFit.contain,
+                cacheWidth: 390,
+                excludeFromSemantics: true,
+              );
               final bool art =
                   box.maxWidth >= 270 &&
                   MediaQuery.textScalerOf(context).scale(14) < 20;
@@ -325,12 +439,9 @@ class ArcadeHero extends StatelessWidget {
                             ],
                           ),
                         ),
-                        child: Image.asset(
-                          'assets/img/$image',
-                          fit: BoxFit.contain,
-                          cacheWidth: 390,
-                          excludeFromSemantics: true,
-                        ),
+                        child: petMotion == null
+                            ? original
+                            : _DoorPet(petMotion!, original),
                       ),
                     ),
                   Padding(
@@ -340,6 +451,11 @@ class ArcadeHero extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
+                        if (!art && petMotion != null)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: _DoorPet(petMotion!, original, small: true),
+                          ),
                         if (leading != null)
                           leading!
                         else
