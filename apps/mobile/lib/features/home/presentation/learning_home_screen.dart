@@ -563,6 +563,13 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
                           children: switch (_homeTab) {
                             HomeInpageTab.study => <Widget>[
+                              ListTile(
+                                key: const Key('home-study-grammar'),
+                                leading: const Icon(Icons.account_tree_outlined),
+                                title: const Text('语法闯关'),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () => context.push('/grammar'),
+                              ),
                               if (_showHomeSection('today'))
                                 _mount('home.today', const TodayStudySection()),
                               const SizedBox(height: 18),

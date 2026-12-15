@@ -132,6 +132,14 @@ class ReadingBookshelfHome extends ConsumerWidget {
               },
             ),
           const SizedBox(height: 18),
+          ListTile(
+            key: const Key('reading-ai-drama'),
+            leading: const Icon(Icons.movie_outlined),
+            title: const Text('AI 漫剧'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/drama'),
+          ),
+          const SizedBox(height: 12),
           Text(
             '分类',
             style: TextStyle(

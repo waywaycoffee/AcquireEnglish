@@ -32,6 +32,7 @@ class _ReadingNovelsShelfScreenState
   static const List<({String id, String label})> _genres =
       <({String id, String label})>[
     (id: 'all', label: '全部'),
+    (id: 'harry-potter', label: '哈利波特'),
     (id: 'fantasy', label: '奇幻'),
     (id: 'adventure', label: '冒险'),
     (id: 'mystery', label: '悬疑'),
@@ -42,15 +43,20 @@ class _ReadingNovelsShelfScreenState
   String? _busyId;
 
   List<ReadingCatalogEntry> get _entries {
+    if (_genre == 'harry-potter') return kContemporaryNovelEntries;
     if (_genre == 'all') {
       return <ReadingCatalogEntry>[
+        ...kContemporaryNovelEntries,
         for (final ({String path, String title, String titleZh, String author})
             book
             in allFeaturedStandardEbooks())
           featuredEntryFromSpec(book),
       ];
     }
-    return featuredEntriesForGenre(_genre);
+    return <ReadingCatalogEntry>[
+      if (_genre == 'fantasy') ...kContemporaryNovelEntries,
+      ...featuredEntriesForGenre(_genre),
+    ];
   }
 
   Future<void> _openEntry(ReadingCatalogEntry entry) async {
@@ -75,7 +81,9 @@ class _ReadingNovelsShelfScreenState
     try {
       final ReadingDoc doc = await downloadReadingCatalogEntry(
         ref,
-        kind: ReadingCatalogKind.standardebooks,
+        kind: entry.id.startsWith('ebook-')
+            ? ReadingCatalogKind.contemporary
+            : ReadingCatalogKind.standardebooks,
         entry: entry,
       );
       await ref.read(readingLibraryProvider.notifier).addDoc(
