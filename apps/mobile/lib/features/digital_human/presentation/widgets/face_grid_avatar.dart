@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../data/face_grid_manifest.dart';
 import '../../domain/coach_animation_timeline.dart';
 import '../../domain/face_grid_expression.dart';
+import '../../domain/mia_gestures.dart';
 
 /// 网格法数字人：按 `(表情, 口型档)` 切换整脸静帧，并叠加三层动态：
 ///
@@ -139,6 +140,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
   Duration _switchDuration = _instant;
 
   late final AnimationController _breathe;
+  final _miaGestures = MiaGestures();
   late final AnimationController _sway;
   late final AnimationController _nod;
 
@@ -678,6 +680,23 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
             animation: Listenable.merge(<Listenable>[_breathe, _sway, _nod]),
             builder: (BuildContext context, Widget? child) {
               final double ms = widget.motionScale.clamp(0.0, 1.2);
+              if (widget.char == 'mia') {
+                final elapsed = _sway.lastElapsedDuration ?? Duration.zero;
+                final gesture = _miaGestures.sample(
+                  elapsed.inMicroseconds / 1e6,
+                  widget.expressionOverride ?? faceExpressionFor(widget.motion),
+                );
+                return Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.identity()
+                    ..translateByDouble(span * .037 * gesture.turn * ms,
+                        span * .048 * gesture.nod * ms, 0, 1)
+                    ..rotateZ(gesture.tilt * ms)
+                    ..scaleByDouble(1 + (.11 + .053 * gesture.lean) * ms,
+                        1 + (.11 + .053 * gesture.lean) * ms, 1, 1),
+                  child: child,
+                );
+              }
               final double breath = Curves.easeInOut.transform(_breathe.value);
               final double sway = sin(_sway.value * 2 * pi);
               // 点头：0→1 的一次正弦包络，前倾 3.2°，落回原位。

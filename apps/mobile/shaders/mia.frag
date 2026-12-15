@@ -9,6 +9,9 @@ uniform float blink;
 uniform float jaw;
 uniform float blend;
 uniform float nod;
+uniform float tilt;
+uniform float turn;
+uniform float lean;
 uniform sampler2D face;
 uniform sampler2D fromLip;
 uniform sampler2D toLip;
@@ -22,17 +25,22 @@ void main(){
   float head=1.-smoothstep(467.,610.,p.y);
   float breath=sin(1.65*t);
   float sway=.72*sin(t*1.48)+.28*sin(t*.73);
-  float roll=.015*breath+.056*listen-.021*nod;
-  float yaw=.038*sway+.035*listen;
-  float pitch=.014*breath-.082*nod+.023*brow;
+  float roll=.012*breath+tilt-.015*nod;
+  float yaw=.019*sway+.078*turn;
+  float pitch=.014*breath-.105*nod+.023*brow;
   vec2 nose=p-vec2(358.,346.);
   float depth=170.*sqrt(max(.035,1.-dot((h+vec2(0.,111.))/vec2(222.,308.),(h+vec2(0.,111.))/vec2(222.,308.))))+39.*hill(nose,vec2(34.,55.));
+  // Fade displacement near the source boundary, keeping the crop filled.
+  vec2 original=p;
+  p-=h*(.057*lean)+vec2(12.*turn,12.*nod);
   p-=head*(vec2(yaw,-pitch)*depth+roll*vec2(-h.y,h.x)+h*.007*listen);
   // The shoulders trail the head and lift slightly on each breath.
   float shoulders=1.-head;
   p-=vec2(3.5*sway+2.*shoulders*sin(t*1.48-.55),
           -breath*(1.6+4.2*shoulders));
   p.y+=shoulders*h.x*.007*sway;
+  vec2 margin=min(original,720.-original);
+  p=mix(original,p,smoothstep(vec2(14.),vec2(88.),margin));
   vec2 q=p-vec2(356.,422.);
   p.y-=4.*jaw*hill(q-vec2(0.,53.),vec2(95.,36.));
   vec2 eye=p-(p.x<352.?vec2(291.,278.):vec2(412.,270.));
@@ -42,7 +50,7 @@ void main(){
   p.x-=sign(q.x)*smile*(1.5*corner+1.25*cheek);
   float iris=(1.-smoothstep(14.,31.,abs(eye.x)))*(1.-smoothstep(6.,12.,abs(eye.y)))*(1.-blink);
   float gaze=smoothstep(.3,.41,mod(t,4.7))-smoothstep(.89,1.01,mod(t,4.7));
-  p-=iris*vec2(1.9*gaze-20.*yaw,.87*gaze+15.*pitch);
+  p-=iris*vec2(3.5*gaze-32.*yaw,1.4*gaze+23.*pitch);
   vec2 uv=p/720.;
   vec2 l=(p-vec2(356.,422.))/vec2(110.,65.);
   vec2 e=(p-vec2(355.,264.))/vec2(162.,82.);

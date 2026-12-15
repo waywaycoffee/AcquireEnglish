@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../domain/mia_speech.dart';
+import '../../domain/mia_gestures.dart';
+import '../../domain/face_grid_expression.dart';
 import '../../domain/coach_animation_timeline.dart';
 
 class MiaFace extends StatefulWidget {
@@ -25,6 +27,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
     vsync: this,
     duration: const Duration(seconds: 3600),
   );
+  final gestures = MiaGestures();
   final images = <String, ui.Image>{};
   ui.FragmentShader? shader;
   @override
@@ -110,6 +113,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           ticker,
           widget.speech,
           widget.motion,
+          gestures,
         ),
         child: const SizedBox.expand(),
       ),
@@ -118,11 +122,18 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
 }
 
 class _MiaPainter extends CustomPainter {
-  _MiaPainter(this.shader, this.images, this.ticker, this.speech, this.motion)
-    : super(repaint: ticker);
+  _MiaPainter(
+    this.shader,
+    this.images,
+    this.ticker,
+    this.speech,
+    this.motion,
+    this.gestures,
+  ) : super(repaint: ticker);
   final ui.FragmentShader shader;
   final Map<String, ui.Image> images;
   final AnimationController ticker;
+  final MiaGestures gestures;
   final MiaSpeech speech;
   final CoachMotion motion;
   @override
@@ -138,7 +149,17 @@ class _MiaPainter extends CustomPainter {
         (active && speech.praise);
     final phase = t % 8.3;
     final blink = math.min((phase - 2.51).abs(), (phase - 6.87).abs());
-    final nod = math.exp(-math.pow((t % 3.6 - 1.43) / .28, 2));
+    final intent =
+        active &&
+            motion != CoachMotion.encouraging &&
+            motion != CoachMotion.celebrating
+        ? speech.praise
+              ? FaceExpression.praise
+              : speech.question
+              ? FaceExpression.expect
+              : FaceExpression.demo
+        : faceExpressionFor(motion);
+    final gesture = gestures.sample(t, intent);
     double opening(String k) => switch (k) {
       'closed' || 'smile' => 0,
       'wide' || 'ae' => 1,
@@ -165,14 +186,10 @@ class _MiaPainter extends CustomPainter {
       (1.4 - blink * 14).clamp(0.0, 1.0),
       opening(pose.a) * (1 - pose.mix) + opening(pose.b) * pose.mix,
       pose.mix,
-      nod *
-          (praise
-              ? 1
-              : listening
-              ? 0.68
-              : active
-              ? 0.52
-              : .18),
+      gesture.nod,
+      gesture.tilt,
+      gesture.turn,
+      gesture.lean,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);
