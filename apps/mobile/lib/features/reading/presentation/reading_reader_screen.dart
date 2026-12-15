@@ -155,6 +155,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
   Duration _audioDur = Duration.zero;
   int _speakUnitIndex = 0;
   int _speakUnitCount = 0;
+  bool _deviceFallbackNoticed = false;
   double? _playbackRate;
   bool _audioSeeking = false;
   String? _glossDocId;
@@ -1469,7 +1470,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     return ref
         .read(acquireApiClientProvider)
         .readingSpeech(unit.text, voiceId)
-        .timeout(const Duration(seconds: 90));
+        .timeout(const Duration(seconds: 90))
+        // 这一句还没生成云端音频时不要中断整页朗读：返回空串交给设备语音。
+        .catchError((Object _) => '');
   }
 
   Future<void> _playContinuous(ReadingDoc doc) async {
@@ -1479,6 +1482,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
     }
     if (!await _allowReadingAudio()) return;
     final int generation = ++_continuousGeneration;
+    _deviceFallbackNoticed = false;
     // Never tokenize / synth the whole novel — page-scoped only (crash fix).
     _ensurePages(doc);
     final String pageText = _pageText;
@@ -1607,7 +1611,35 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
         }
         final String url = await urlFuture;
         if (url.isEmpty) {
-          throw StateError('朗读暂不可用，请稍后重试');
+          // 云端这一句还没有音频（整本没预生成 / 刚补了一半），
+          // 用设备英文语音把这一段读完，保持连续朗读不中断。
+          if (mounted) {
+            setState(() {
+              _speakUnitIndex = i;
+              _audioPos = Duration.zero;
+              _audioDur = Duration.zero;
+            });
+          }
+          if (!_deviceFallbackNoticed) {
+            _deviceFallbackNoticed = true;
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('这一段云端配音还没生成，先用设备英文语音接着读'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            }
+          }
+          await ref
+              .read(wordPronunciationServiceProvider)
+              .speak(
+                unit.text,
+                preferCloud: false,
+                allowSynthesisFallback: true,
+              );
+          if (!mounted || generation != _continuousGeneration) return;
+          continue;
         }
         if (!mounted || generation != _continuousGeneration) return;
         final Completer<void> done = Completer<void>();

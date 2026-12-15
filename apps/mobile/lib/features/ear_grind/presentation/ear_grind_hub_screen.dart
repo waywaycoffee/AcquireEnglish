@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../router/app_router.dart';
 import '../../daily_path/domain/oral_core_series.dart';
 import '../../daily_path/presentation/oral_core_series_provider.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
@@ -84,9 +85,25 @@ class _EarGrindHubScreenState extends ConsumerState<EarGrindHubScreen> {
         return;
       }
       if (resolved == null || resolved.isEmpty) {
+        // 云端还没有这段素材的秒播副本时，别停在「暂未就绪」：
+        // 直接进常规播放器按原片源（B站 / 网盘）播放。
+        final LibraryCourseData? course = item.course;
+        final LibraryEpisodeItem? episode = item.episode;
+        if (course != null && episode != null) {
+          if (!context.mounted) return;
+          unawaited(context.pushNamed(
+            SGRoute.player.name,
+            pathParameters: <String, String>{'episodeId': episode.id},
+            queryParameters: <String, String>{
+              'courseId': course.id,
+              'autoplay': '1',
+            },
+          ));
+          return;
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('云端素材暂未就绪，请稍后重试'),
+            content: Text('这段素材还没有可播放的副本，换一段试试'),
           ),
         );
         return;
