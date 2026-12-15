@@ -33,7 +33,7 @@ final FutureProvider<SubtitleChunkHighlighter> subtitleChunkHighlighterProvider 
           ),
         ),
       ];
-      return SubtitleChunkHighlighter(_dedupe(entries));
+      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true);
     });
 
 Future<List<SubtitleChunkEntry>> _loadBuiltinEntries() async {

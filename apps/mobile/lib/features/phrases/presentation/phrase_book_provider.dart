@@ -1,3 +1,4 @@
+import '../domain/chunk_course.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -298,6 +299,47 @@ class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
     return true;
   }
 
+  Future<void> studySense(
+    ChunkSense sense, {
+    PhraseReviewResult? result,
+    String source = '',
+  }) async {
+    final String account = _studyAccount;
+    await _waitUntilPhraseBookHydrated();
+    if (!ref.mounted || account != _studyAccount) return;
+    final String key = sense.cardId;
+    final PhraseEntry? existing = state
+        .where((PhraseEntry e) => e.id == key)
+        .firstOrNull;
+    if (existing != null && !existing.archived && result == null) return;
+    final PhraseEntry card =
+        existing?.copyWith(archived: false) ??
+        PhraseEntry(
+          id: key,
+          english: sense.phrase,
+          chinese: sense.meaning,
+          course: '语块情景课',
+          episode: sense.scene,
+          time: '00:00',
+          rating: 1,
+          needsReview: true,
+          today: true,
+          collectedAt: DateTime.now().toIso8601String(),
+          note: source.trim().isEmpty ? sense.example : source.trim(),
+        );
+    // Publish a single snapshot so a late create cannot overwrite a review.
+    final PhraseEntry updated = result == null
+        ? card
+        : _reviewed(card, result, DateTime.now());
+    if (existing != null) {
+      updatePhrase(key, (PhraseEntry _) => updated);
+    } else {
+      state = <PhraseEntry>[updated, ...state];
+      unawaited(_persist());
+      unawaited(ref.read(phraseSyncServiceProvider).pushEntry(updated));
+    }
+  }
+
   void addPhrase({
     required String english,
     required String chinese,
@@ -491,40 +533,46 @@ class PhraseBookNotifier extends Notifier<List<PhraseEntry>> {
 
   void recordReview(String id, PhraseReviewResult result, {DateTime? now}) {
     final DateTime reviewedAt = now ?? DateTime.now();
-    updatePhrase(id, (PhraseEntry item) {
-      final int reviewCount = item.reviewCount + 1;
-      switch (result) {
-        case PhraseReviewResult.needPractice:
-          return item.copyWith(
-            rating: item.rating > 1 ? item.rating - 1 : 1,
-            needsReview: true,
-            lastReviewedAt: reviewedAt.toIso8601String(),
-            nextReviewAt: reviewedAt.toIso8601String(),
-            reviewCount: reviewCount,
-            lapseCount: item.lapseCount + 1,
-          );
-        case PhraseReviewResult.almost:
-          return item.copyWith(
-            needsReview: false,
-            lastReviewedAt: reviewedAt.toIso8601String(),
-            nextReviewAt: reviewedAt
-                .add(const Duration(days: 1))
-                .toIso8601String(),
-            reviewCount: reviewCount,
-          );
-        case PhraseReviewResult.canUse:
-          final int nextStage = item.rating < 5 ? item.rating + 1 : 5;
-          return item.copyWith(
-            rating: nextStage,
-            needsReview: false,
-            lastReviewedAt: reviewedAt.toIso8601String(),
-            nextReviewAt: reviewedAt
-                .add(Duration(days: _reviewIntervalDays[nextStage]!))
-                .toIso8601String(),
-            reviewCount: reviewCount,
-          );
-      }
-    });
+    updatePhrase(id, (PhraseEntry item) => _reviewed(item, result, reviewedAt));
+  }
+
+  PhraseEntry _reviewed(
+    PhraseEntry item,
+    PhraseReviewResult result,
+    DateTime reviewedAt,
+  ) {
+    final int reviewCount = item.reviewCount + 1;
+    switch (result) {
+      case PhraseReviewResult.needPractice:
+        return item.copyWith(
+          rating: item.rating > 1 ? item.rating - 1 : 1,
+          needsReview: true,
+          lastReviewedAt: reviewedAt.toIso8601String(),
+          nextReviewAt: reviewedAt.toIso8601String(),
+          reviewCount: reviewCount,
+          lapseCount: item.lapseCount + 1,
+        );
+      case PhraseReviewResult.almost:
+        return item.copyWith(
+          needsReview: false,
+          lastReviewedAt: reviewedAt.toIso8601String(),
+          nextReviewAt: reviewedAt
+              .add(const Duration(days: 1))
+              .toIso8601String(),
+          reviewCount: reviewCount,
+        );
+      case PhraseReviewResult.canUse:
+        final int nextStage = item.rating < 5 ? item.rating + 1 : 5;
+        return item.copyWith(
+          rating: nextStage,
+          needsReview: false,
+          lastReviewedAt: reviewedAt.toIso8601String(),
+          nextReviewAt: reviewedAt
+              .add(Duration(days: _reviewIntervalDays[nextStage]!))
+              .toIso8601String(),
+          reviewCount: reviewCount,
+        );
+    }
   }
 
   Future<void> mergeRemotePhrases(List<AcquirePhraseDto> remoteRows) async {

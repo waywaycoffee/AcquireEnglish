@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -359,6 +360,7 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
               },
             ),
           ]),
+        ChunkContextLink(sentence: widget.contextSentence, focus: widget.rawWord),
         PhonicsSyllableBlocks(
           word: _entry?.word ?? widget.rawWord,
           compact: true,
