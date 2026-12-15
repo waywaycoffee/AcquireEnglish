@@ -1,3 +1,4 @@
+import '../../../phrases/domain/chunk_course.dart';
 import 'package:flutter/material.dart';
 
 import '../../../words/presentation/word_book_provider.dart' show normalizeWord;
@@ -7,9 +8,10 @@ export '../subtitle_mark.dart';
 
 /// Longest-first, non-overlapping matcher for known chunks in a tokenized line.
 class SubtitleChunkHighlighter {
-  SubtitleChunkHighlighter(List<SubtitleChunkEntry> entries)
+  SubtitleChunkHighlighter(List<SubtitleChunkEntry> entries, {this.includeCourse = false})
     : _byLength = _index(entries);
 
+  final bool includeCourse;
   final Map<int, List<SubtitleChunkEntry>> _byLength;
 
   static Map<int, List<SubtitleChunkEntry>> _index(
@@ -49,7 +51,7 @@ class SubtitleChunkHighlighter {
   /// Returns per-token kind (null = not in a chunk).
   Map<int, SubtitleChunkSpan> matchLine(String line) {
     final List<String> rawTokens = tokenize(line);
-    if (rawTokens.isEmpty || _byLength.isEmpty) {
+    if (rawTokens.isEmpty || (!includeCourse && _byLength.isEmpty)) {
       return const <int, SubtitleChunkSpan>{};
     }
     final List<String> norms = rawTokens
@@ -60,6 +62,18 @@ class SubtitleChunkHighlighter {
     final List<bool> used = List<bool>.filled(norms.length, false);
     final Map<int, SubtitleChunkSpan> hits = <int, SubtitleChunkSpan>{};
 
+    if (includeCourse) {
+      for (final hit in findChunks(line)) {
+        final span = SubtitleChunkSpan(start: hit.start, endExclusive: hit.end,
+          kind: SubtitleChunkKind.phrase, phrase: hit.senses.first.phrase,
+          source: 'chunk_course');
+        for (int i = hit.start; i < hit.end; i++) {
+          if (hit.split && i != hit.start && i != hit.end - 1) continue;
+          used[i] = true;
+          hits[i] = span;
+        }
+      }
+    }
     for (final int len in lengths) {
       final List<SubtitleChunkEntry> bucket =
           _byLength[len] ?? const <SubtitleChunkEntry>[];
@@ -109,6 +123,13 @@ class SubtitleChunkHighlighter {
     for (final SubtitleChunkSpan span in hits.values) {
       final String key = '${span.kind.name}:${span.start}:${span.endExclusive}';
       if (!seen.add(key)) continue;
+      if (span.source == 'chunk_course' && span.phrase == 'pick up' && span.endExclusive - span.start > 2) {
+        for (final index in [span.start, span.endExclusive - 1]) {
+          out.add(SubtitleLineMark(kind: span.kind, phrase: span.phrase,
+            startToken: index, endTokenExclusive: index + 1, source: span.source));
+        }
+        continue;
+      }
       out.add(
         SubtitleLineMark(
           kind: span.kind,

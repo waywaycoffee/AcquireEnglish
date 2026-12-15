@@ -1,3 +1,4 @@
+import 'chunk_studio.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -107,6 +108,14 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
               MediaQuery.sizeOf(context).width < 600 ? 16 : 24,
             ),
             children: <Widget>[
+              Card(child: ListTile(
+                leading: const Icon(Icons.auto_stories_rounded),
+                title: const Text('语块情景课'),
+                subtitle: const Text('校园 · 家庭 · 出行  /  听例句、练搭配、讲故事'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => openChunkStudio(context),
+              )),
+              const SizedBox(height: 12),
               _TodayReviewBanner(
                 reviewCount: due.length,
                 onPressed: phrases.isEmpty

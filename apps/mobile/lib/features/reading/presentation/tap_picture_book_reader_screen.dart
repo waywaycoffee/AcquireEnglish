@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
@@ -1349,6 +1350,14 @@ class _TapPictureBookReaderScreenState
           style: TextStyle(color: AppDesignTokens.textPrimary),
         ),
         actions: <Widget>[
+          IconButton(tooltip: '本页语块', icon: const Icon(Icons.extension_outlined),
+            onPressed: _currentPage == null ? null : () async {
+              final page = _currentPage!;
+              await _pauseForStudy();
+              final text = await _lessonText(page);
+              if (!mounted || !identical(page, _currentPage)) return;
+              await openChunkStudio(context, sentence: text, fromPage: true);
+            }),
           IconButton(tooltip: '本页外教课', icon: const Icon(Icons.school_outlined),
             onPressed: _currentPage==null?null:() async {
               final page=_currentPage!;

@@ -16,7 +16,7 @@ final FutureProvider<SubtitleChunkHighlighter> readingChunkHighlighterProvider =
         ...await _loadReadingBuiltinEntries(),
         ..._entriesFromPhraseBook(ref.watch(phraseBookProvider)),
       ];
-      return SubtitleChunkHighlighter(_dedupe(entries));
+      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true);
     });
 
 Future<List<SubtitleChunkEntry>> _loadReadingBuiltinEntries() async {
