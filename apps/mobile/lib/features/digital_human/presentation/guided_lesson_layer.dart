@@ -125,7 +125,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClockStart;
   Timer? _mouthTicker;
-  Timer? _mouthStartFallback;
   String? _mouthSpeechText;
   bool _mouthRebased = false;
   bool _mouthAwaitingAudio = false;
@@ -219,7 +218,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   @override
   void dispose() {
     _mouthTicker?.cancel();
-    _mouthStartFallback?.cancel();
     _speakWatchdog?.cancel();
     _scoreReactionTimer?.cancel();
     _reactionFaceTimer?.cancel();
@@ -233,7 +231,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
   ///
   /// Clock arms only when audio actually starts — cloud URL resolve can take
   /// seconds; running the estimate during silence finishes the mouth early.
-  void _beginDigitalMouth(String text, {required bool deviceTts, Duration? estimated}) {
+  void _beginDigitalMouth(String text, {Duration? estimated}) {
     final String speak = text.trim();
     if (speak.isEmpty) return;
     final Duration dur =
@@ -246,18 +244,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     _mouthAwaitingAudio = true;
     _mouthClockStart = null;
     _mouthTicker?.cancel();
-    _mouthStartFallback?.cancel();
     final FaceExpression? hint =
         _reactionFace == null ? speakingFaceHint(speak) : null;
     setState(() {
       _coachMouth.value = CoachViseme.closed;
       _speechFaceHint = hint;
-    });
-    if (!deviceTts) return;
-    // Device TTS may never emit duration — start estimated beats shortly.
-    _mouthStartFallback = Timer(const Duration(milliseconds: 280), () {
-      if (!mounted || !_mouthAwaitingAudio) return;
-      _armDigitalMouthClock();
     });
   }
 
@@ -265,8 +256,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (!mounted || _mouthTimeline == null) return;
     _dhLog('mouth', '时钟启动 awaitingAudio=$_mouthAwaitingAudio rebased=$_mouthRebased');
     _mouthAwaitingAudio = false;
-    _mouthStartFallback?.cancel();
-    _mouthStartFallback = null;
     _mouthClockStart = DateTime.now();
     _mouthTicker?.cancel();
     _mouthTicker = Timer.periodic(const Duration(milliseconds: 50), (_) {
@@ -279,27 +268,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       );
       _coachMouth.value = next;
     });
-  }
-
-  void _onTtsWordProgress(String text, int start, int end, String word) {
-    _mia.word(start);
-    if (_mouthAwaitingAudio) {
-      _armDigitalMouthClock();
-    }
-    final CoachAnimationTimeline? tl = _mouthTimeline;
-    final DateTime? clock = _mouthClockStart;
-    if (tl == null || clock == null) {
-      return;
-    }
-    final int? ms = tl.msForTextOffset(start);
-    if (ms == null) {
-      return;
-    }
-    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
-    if (elapsed < 150) {
-      return;
-    }
-    tl.resync(actualMs: ms, elapsedMs: elapsed);
   }
 
   void _rebaseDigitalMouthToDuration(Duration audioDuration) {
@@ -333,8 +301,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     _mia.stop();
     _mouthTicker?.cancel();
     _mouthTicker = null;
-    _mouthStartFallback?.cancel();
-    _mouthStartFallback = null;
     _mouthTimeline = null;
     _mouthClockStart = null;
     _mouthSpeechText = null;
@@ -658,14 +624,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     } catch (_) {}
   }
 
-  String _ttsLanguageFor(String text) {
-    if (_englishOnlyTeacher) {
-      // Pure foreign path: keep device TTS on English even if a gloss leaks in.
-      return 'en-US';
-    }
-    return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
-  }
-
   DigitalHumanPersona get _selectedPersona =>
       ref.read(learningSettingsProvider).selectedDigitalHuman;
 
@@ -733,23 +691,15 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       );
       if (!mounted || gen != _speakGen) return;
       if (_selectedPersona.id != personaId) return;
-      _beginDigitalMouth(spoken, deviceTts: false, estimated: estimate);
-      await ref.read(wordPronunciationServiceProvider).speak(
+      _beginDigitalMouth(spoken, estimated: estimate);
+      await ref.read(wordPronunciationServiceProvider).playRecordingOnly(
             spoken,
-            language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
-            rate: 1.0,
-            allowSynthesisFallback: false,
-            preferCloud: false,
-            onSpeechWav: (bytes) {
-              if (mounted && gen == _speakGen) _mia.waveform(bytes);
-            },
             onAudioDuration: (Duration d) {
               _dhLog('speak $_speakSeq', '收到音频时长 ${d.inMilliseconds}ms');
               if (gen == _speakGen) _rebaseDigitalMouthToDuration(d);
             },
             onAudioPosition: (pos) { if (gen == _speakGen) _onAudioPosition(pos); },
-            onTtsProgress: (t, a, b, w) { if (gen == _speakGen) _onTtsWordProgress(t, a, b, w); },
           );
       _dhLog(
         'speak $_speakSeq',

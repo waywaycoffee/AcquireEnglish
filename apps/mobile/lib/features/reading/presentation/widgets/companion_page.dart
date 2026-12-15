@@ -24,6 +24,24 @@ class CompanionPage {
   }
 }
 
+/// The reader owns the book position. The expanded view only reports browsing.
+@immutable
+class CompanionBook {
+  const CompanionBook({
+    required this.index,
+    required this.length,
+    required this.pageAt,
+    required this.textAt,
+    required this.onPageChanged,
+  });
+
+  final int index;
+  final int length;
+  final CompanionPage Function(int) pageAt;
+  final Future<String> Function(int) textAt;
+  final ValueChanged<int> onPageChanged;
+}
+
 class CompanionPagePreview extends StatelessWidget {
   const CompanionPagePreview({
     super.key,
@@ -144,86 +162,284 @@ Future<void> showCompanionPage(
   required String source,
   required String text,
   CompanionPage? page,
+  CompanionBook? book,
+  ValueChanged<int>? onIndexChanged,
 }) {
-  final bool picture = page?.hasPicture == true;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
+    enableDrag: false,
     backgroundColor: AppDesignTokens.appWhite,
-    builder: (sheet) {
-      final double height = MediaQuery.sizeOf(sheet).height;
-      return SafeArea(
-        top: false,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: height * (picture ? .92 : .8)),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+    builder: (BuildContext context) => _PageSheet(
+      source: source,
+      text: text,
+      page: page,
+      book: book != null && book.length > 0 ? book : null,
+      onIndexChanged: onIndexChanged,
+    ),
+  );
+}
+
+class _PageSheet extends StatefulWidget {
+  const _PageSheet({
+    required this.source,
+    required this.text,
+    required this.page,
+    required this.book,
+    required this.onIndexChanged,
+  });
+
+  final String source;
+  final String text;
+  final CompanionPage? page;
+  final CompanionBook? book;
+  final ValueChanged<int>? onIndexChanged;
+
+  @override
+  State<_PageSheet> createState() => _PageSheetState();
+}
+
+class _PageSheetState extends State<_PageSheet> {
+  late final int _initial =
+      widget.book?.index.clamp(0, widget.book!.length - 1) ?? 0;
+  late int _index = _initial;
+  late final PageController _pages = PageController(initialPage: _initial);
+  final Map<int, Future<String>> _texts = <int, Future<String>>{};
+  bool _zoomed = false;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _turn(int target) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(target);
+    } else {
+      _pages.animateToPage(
+        target,
+        duration: const Duration(milliseconds: 210),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  void _changed(int index) {
+    if (index == _index) return;
+    setState(() {
+      _index = index;
+      _zoomed = false;
+    });
+    widget.onIndexChanged?.call(index);
+  }
+
+  Widget _bodyText(int index) {
+    Widget paragraph(String value) => SelectableText(
+      value,
+      style: TextStyle(
+        fontSize: 19,
+        height: 1.55,
+        color: AppDesignTokens.textPrimary,
+      ),
+    );
+    if (index == _initial) return paragraph(widget.text);
+    return FutureBuilder<String>(
+      future: _texts.putIfAbsent(
+        index,
+        () => Future<String>.sync(() => widget.book!.textAt(index)),
+      ),
+      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+        if (snapshot.hasError) {
+          return TextButton.icon(
+            onPressed: () => setState(() {
+              _texts.remove(index);
+            }),
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('重新加载原文'),
+          );
+        }
+        if (!snapshot.hasData) return const LinearProgressIndicator();
+        return paragraph(snapshot.requireData);
+      },
+    );
+  }
+
+  Widget _content(int index, double height) {
+    final CompanionPage? page = widget.book?.pageAt(index) ?? widget.page;
+    return SingleChildScrollView(
+      key: ValueKey<int>(index),
+      primary: false,
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (page != null && page.hasPicture) ...<Widget>[
+            SizedBox(
+              height: height,
+              child: _PagePicture(
+                url: page.imageUrl,
+                onZoom: (bool zoomed) {
+                  if (index == _index && _zoomed != zoomed) {
+                    setState(() => _zoomed = zoomed);
+                  }
+                },
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+          _bodyText(index),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final CompanionBook? book = widget.book;
+    final CompanionPage? page = book?.pageAt(_index) ?? widget.page;
+    final bool paged = book != null && book.length > 1;
+    final double height = MediaQuery.sizeOf(context).height;
+    final String title = paged && page!.title.isNotEmpty
+        ? page.title
+        : widget.source;
+    final ButtonStyle navigation = IconButton.styleFrom(
+      minimumSize: const Size(56, 48),
+      foregroundColor: AppDesignTokens.brandTeal,
+      backgroundColor: AppDesignTokens.selectedSurface,
+    );
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: height * (paged || (page?.hasPicture ?? false) ? .92 : .8),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(left: 22, right: 6),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: paged ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: '关闭原文',
+                    onPressed: () => Navigator.pop(context),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: AppDesignTokens.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (!paged)
+              Flexible(child: _content(_initial, height * .68))
+            else ...<Widget>[
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) =>
+                      PageView.builder(
+                        controller: _pages,
+                        itemCount: book.length,
+                        onPageChanged: _changed,
+                        physics: _zoomed
+                            ? const NeverScrollableScrollPhysics()
+                            : null,
+                        itemBuilder: (BuildContext context, int index) =>
+                            _content(index, constraints.maxHeight * .81),
+                      ),
+                ),
+              ),
+              Divider(height: 1, color: AppDesignTokens.borderGray),
               Padding(
-                padding: const EdgeInsets.only(left: 22, right: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        source,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppDesignTokens.textPrimary,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    IconButton.filledTonal(
+                      style: navigation,
+                      tooltip: '上一页',
+                      onPressed: _index > 0 ? () => _turn(_index - 1) : null,
+                      icon: const Icon(Icons.chevron_left_rounded),
+                    ),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${page!.number} / ${page.total > 0 ? page.total : book.length} 页',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: AppDesignTokens.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
-                    IconButton(
-                      tooltip: '关闭原文',
-                      onPressed: () => Navigator.pop(sheet),
-                      icon: Icon(
-                        Icons.close_rounded,
-                        color: AppDesignTokens.textPrimary,
-                      ),
+                    IconButton.filledTonal(
+                      style: navigation,
+                      tooltip: '下一页',
+                      onPressed: _index < book.length - 1
+                          ? () => _turn(_index + 1)
+                          : null,
+                      icon: const Icon(Icons.chevron_right_rounded),
                     ),
                   ],
                 ),
               ),
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(22, 4, 22, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (picture) ...[
-                        SizedBox(
-                          height: height * .68,
-                          child: InteractiveViewer(
-                            maxScale: 4,
-                            child: TapPageImage(
-                              url: page!.imageUrl,
-                              fit: BoxFit.contain,
-                              backgroundColor: AppDesignTokens.appWhite,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                      SelectableText(
-                        text,
-                        style: TextStyle(
-                          fontSize: 19,
-                          height: 1.55,
-                          color: AppDesignTokens.textPrimary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             ],
-          ),
+          ],
         ),
-      );
-    },
+      ),
+    );
+  }
+}
+
+class _PagePicture extends StatefulWidget {
+  const _PagePicture({required this.url, required this.onZoom});
+
+  final String url;
+  final ValueChanged<bool> onZoom;
+
+  @override
+  State<_PagePicture> createState() => _PagePictureState();
+}
+
+class _PagePictureState extends State<_PagePicture> {
+  final TransformationController _transform = TransformationController();
+
+  @override
+  void dispose() {
+    _transform.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => InteractiveViewer(
+    transformationController: _transform,
+    maxScale: 4,
+    onInteractionUpdate: (ScaleUpdateDetails details) =>
+        widget.onZoom(_transform.value.getMaxScaleOnAxis() > 1.01),
+    child: TapPageImage(
+      url: widget.url,
+      fit: BoxFit.contain,
+      backgroundColor: AppDesignTokens.appWhite,
+    ),
   );
 }

@@ -8,8 +8,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/live_scene_camera.dart';
-import '../../digital_human/domain/coach_explain_style.dart';
-import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
@@ -121,12 +119,6 @@ class _AiTutorLiveclassScreenState
     super.dispose();
   }
 
-  String _ttsLanguageFor(String text) {
-    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
-    if (!style.speaksChinese) return 'en-US';
-    return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
-  }
-
   String _teacherLineFor(LiveclassScene scene) {
     final String narration = scene.narration.trim();
     if (narration.isNotEmpty) return narration;
@@ -152,19 +144,19 @@ class _AiTutorLiveclassScreenState
     final int gen = ++_speakGen;
     if (mounted) setState(() => _speaking = true);
     try {
-      final audio = await companionVoice.resolve(
-        ref.read(learningSettingsProvider), spoken,
-      );
+      final settings = ref.read(learningSettingsProvider);
+      final audio = await companionVoice.resolve(settings, spoken);
       if (!mounted || gen != _speakGen) return;
+      if (ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
+          settings.selectedDigitalHuman.id) {
+        setState(() { _playing = false; _speaking = false; });
+        return;
+      }
       await ref
           .read(wordPronunciationServiceProvider)
-          .speak(
+          .playRecordingOnly(
             spoken,
-            language: _ttsLanguageFor(spoken),
             recordedUrl: audio,
-            allowSynthesisFallback: false,
-            rate: 1.0,
-            preferCloud: false,
           );
     } catch (_) {
       if (mounted && gen == _speakGen) {

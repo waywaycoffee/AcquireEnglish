@@ -60,7 +60,7 @@ class _TapPictureBookReaderScreenState
     final en = await _lessonText(page);
     if (!mounted || page != _currentPage) throw StateError('Page changed');
     return CompanionPassage(book.title, [en, page.zhText].join('\n'),
-      type: 'tapbook', id: widget.bookId, book: book, bookIndex: _pageIndex, level: book.level,
+      type: 'tapbook', id: widget.bookId, book: _companionBook(book), level: book.level,
       page: CompanionPage(title: book.title, number: page.index,
           total: book.pages.length, imageUrl: page.imageUrl));
   }
@@ -867,46 +867,92 @@ class _TapPictureBookReaderScreenState
     );
   }
 
-  final _captions=<String,String>{};
-  bool _recognizing=false;
+  final _captions = <String, String>{};
+  final _recognizing = <String, Future<String>>{};
 
-  Future<String> _lessonText(TapPicturePage page)async{
-    final old=_pageEnText;
-    if(usablePageText(old))return old;
-    if(_recognizing)return '';
-    _recognizing=true;
-    final messenger=ScaffoldMessenger.of(context);
-    messenger.showSnackBar(const SnackBar(content:Text('正在识别本页英文…'),duration:Duration(seconds:2)));
-    try{
-      final file=await TapPageImageCache.fileFor(page.imageUrl);
-      if(file!=null){
-        final reader=TextRecognizer(script:TextRecognitionScript.latin);
-        try{
-          final result=await reader.processImage(InputImage.fromFilePath(file.path));
-          final text=bookCaption(result.blocks.expand((block)=>block.lines.map((l)=>l.text)));
-          if(mounted&&identical(page,_currentPage)&&text.isNotEmpty){
-            setState(()=>_captions[page.imageUrl]=text);
-            return text;
-          }
-        }finally{await reader.close();}
-      }
-    }catch(_){
-      // Leave unrelated pages untouched if the image is unavailable.
-    }finally{
-      _recognizing=false;
-      if(mounted)messenger.hideCurrentSnackBar();
-    }
-    if(mounted&&identical(page,_currentPage))messenger.showSnackBar(const SnackBar(content:Text('没能读出本页英文，请换一页或重试。')));
-    return '';
-  }
-
-  String get _pageEnText {
-    final TapPicturePage? page = _currentPage;
-    if (page == null) return '';
+  String _pageText(TapPicturePage page) {
     final String en = _captions[page.imageUrl] ?? page.enText.trim();
     if (en.isNotEmpty) return en;
     return TapKaraokeClock.captionTokens(page).join(' ').trim();
   }
+
+  String get _pageEnText {
+    final page = _currentPage;
+    return page == null ? '' : _pageText(page);
+  }
+
+  Future<String> _recognizePage(String url) async {
+    try {
+      final file = await TapPageImageCache.fileFor(url);
+      if (!mounted || file == null) return '';
+      final reader = TextRecognizer(script: TextRecognitionScript.latin);
+      try {
+        final result = await reader.processImage(InputImage.fromFilePath(file.path));
+        final caption = bookCaption(
+          result.blocks.expand((block) => block.lines.map((line) => line.text)),
+        );
+        if (mounted && caption.isNotEmpty) {
+          setState(() => _captions[url] = caption);
+        }
+        return caption;
+      } finally {
+        await reader.close();
+      }
+    } catch (_) {
+      return '';
+    } finally {
+      _recognizing.remove(url);
+    }
+  }
+
+  Future<String> _lessonText(TapPicturePage page, {bool quiet = false}) async {
+    final text = _pageText(page);
+    if (usablePageText(text)) return text;
+    final messenger = quiet ? null : ScaffoldMessenger.maybeOf(context);
+    final notice = messenger?.showSnackBar(const SnackBar(
+      content: Text('正在识别本页英文…'),
+      duration: Duration(seconds: 2),
+    ));
+    final url = page.imageUrl;
+    final result = url.isEmpty
+        ? ''
+        : await _recognizing.putIfAbsent(url, () => _recognizePage(url));
+    if (mounted && messenger != null) {
+      notice?.close();
+      if (result.isEmpty && identical(page, _currentPage)) {
+        messenger.showSnackBar(
+          const SnackBar(content: Text('没能读出本页英文，请换一页或重试。')),
+        );
+      }
+    }
+    return result;
+  }
+
+  CompanionBook _companionBook(TapPictureBookMedia book) => CompanionBook(
+    index: _pageIndex,
+    length: book.pages.length,
+    pageAt: (index) {
+      final page = book.pages[index];
+      return CompanionPage(
+        title: book.title,
+        number: page.index,
+        total: book.pages.length,
+        imageUrl: page.imageUrl,
+      );
+    },
+    textAt: (index) async {
+      final page = book.pages[index];
+      final english = await _lessonText(page, quiet: true);
+      if (english.isEmpty) return '';
+      return [english, if (page.zhText.trim().isNotEmpty) page.zhText.trim()]
+          .join('\n');
+    },
+    onPageChanged: (index) {
+      if (!mounted || !identical(book, _book) || _pageIndex == index) return;
+      // Reuse the reader's page handler to sync progress, audio and captions.
+      if (_pageController.hasClients) _pageController.jumpToPage(index);
+    },
+  );
 
   void _syncCompanionFocus(TapPicturePage page) {
     if (!ref.read(companionBallEnabledProvider)) return;
@@ -1004,6 +1050,7 @@ class _TapPictureBookReaderScreenState
     type: 'tapbook',
     conversation: conversation,
     level: book.level,
+    book: _companionBook(book),
     page: CompanionPage(
       title: book.title,
       number: page.index,

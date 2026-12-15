@@ -528,12 +528,9 @@ class _ReadingCoachAskSheetState extends ConsumerState<ReadingCoachAskSheet> {
       if (!mounted || !_coachVoiceEnabled || _recordingActive ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) return;
       if (url.isNotEmpty) {
-        await ref.read(wordPronunciationServiceProvider).speak(
+        await ref.read(wordPronunciationServiceProvider).playRecordingOnly(
               spoken,
               recordedUrl: url,
-              preferCloud: false,
-              rate: 1.0,
-              allowSynthesisFallback: false,
             );
         return;
       }

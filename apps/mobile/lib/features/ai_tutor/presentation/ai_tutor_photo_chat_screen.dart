@@ -64,7 +64,6 @@ class _AiTutorPhotoChatScreenState
   CoachAnimationTimeline? _mouthTimeline;
   DateTime? _mouthClock;
   Timer? _mouthTicker;
-  Timer? _mouthStartFallback;
   String? _mouthText;
   bool _mouthAwaitingAudio = false;
   bool _mouthRebased = false;
@@ -90,7 +89,6 @@ class _AiTutorPhotoChatScreenState
   @override
   void dispose() {
     _mouthTicker?.cancel();
-    _mouthStartFallback?.cancel();
     _speakGen++;
     _speech.stop();
     super.dispose();
@@ -359,12 +357,6 @@ class _AiTutorPhotoChatScreenState
     });
   }
 
-  String _ttsLanguageFor(String text) {
-    final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
-    if (!style.speaksChinese) return 'en-US';
-    return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
-  }
-
   /// 老师开口：音频播多久，嘴型就动多久。
   Future<void> _sayTeacherLine(String text) async {
     final String spoken = text.trim();
@@ -372,32 +364,24 @@ class _AiTutorPhotoChatScreenState
     final int gen = ++_speakGen;
     setState(() {
       _speaking = true;
-      _mouth = CoachViseme.open;
+      _mouth = CoachViseme.closed;
     });
     _speech.prepare(spoken);
     _beginMouth(spoken);
     try {
       final settings = ref.read(learningSettingsProvider);
       final audio = await companionVoice.resolve(settings, spoken);
-      if (!mounted || gen != _speakGen) return;
-      await ref.read(wordPronunciationServiceProvider).speak(
+      if (!mounted || gen != _speakGen ||
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
+              settings.selectedDigitalHuman.id) return;
+      await ref.read(wordPronunciationServiceProvider).playRecordingOnly(
         spoken,
         recordedUrl: audio,
-        allowSynthesisFallback: false,
-        rate: 1.0,
-        language: _ttsLanguageFor(spoken),
-        preferCloud: false,
-        onSpeechWav: (bytes) {
-          if (mounted && gen == _speakGen) _speech.waveform(bytes);
-        },
         onAudioDuration: (duration) {
           if (mounted && gen == _speakGen) _rebaseMouthToDuration(duration);
         },
         onAudioPosition: (position) {
           if (mounted && gen == _speakGen) _onAudioPosition(position);
-        },
-        onTtsProgress: (t, a, b, w) {
-          if (mounted && gen == _speakGen) _onTtsWordProgress(t, a, b, w);
         },
       );
     } catch (_) {
@@ -426,19 +410,11 @@ class _AiTutorPhotoChatScreenState
     _mouthClock = null;
     _mouthRebased = false;
     _mouthTicker?.cancel();
-    _mouthStartFallback?.cancel();
-    // 本机 TTS 可能不给时长回调，280ms 后按估算推进。
-    _mouthStartFallback = Timer(const Duration(milliseconds: 280), () {
-      if (!mounted || !_mouthAwaitingAudio) return;
-      _armMouthClock();
-    });
   }
 
   void _armMouthClock() {
     if (!mounted || _mouthTimeline == null) return;
     _mouthAwaitingAudio = false;
-    _mouthStartFallback?.cancel();
-    _mouthStartFallback = null;
     _mouthClock = DateTime.now();
     _mouthTicker?.cancel();
     _mouthTicker = Timer.periodic(const Duration(milliseconds: 120), (_) {
@@ -453,19 +429,6 @@ class _AiTutorPhotoChatScreenState
         setState(() => _mouth = next);
       }
     });
-  }
-
-  void _onTtsWordProgress(String text, int start, int end, String word) {
-    _speech.word(start);
-    if (_mouthAwaitingAudio) _armMouthClock();
-    final CoachAnimationTimeline? tl = _mouthTimeline;
-    final DateTime? clock = _mouthClock;
-    if (tl == null || clock == null) return;
-    final int? ms = tl.msForTextOffset(start);
-    if (ms == null) return;
-    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
-    if (elapsed < 150) return;
-    tl.resync(actualMs: ms, elapsedMs: elapsed);
   }
 
   void _rebaseMouthToDuration(Duration audioDuration) {
@@ -492,8 +455,6 @@ class _AiTutorPhotoChatScreenState
     _speech.stop();
     _mouthTicker?.cancel();
     _mouthTicker = null;
-    _mouthStartFallback?.cancel();
-    _mouthStartFallback = null;
     _mouthTimeline = null;
     _mouthClock = null;
     _mouthText = null;

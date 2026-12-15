@@ -637,7 +637,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   /// Default English. Flip only when the learner asks for Chinese.
   bool _preferChineseReply = false;
-  String? _englishVoiceId;
+  // A retained tab may see a new coach before preferences finish loading.
+  final Map<String, String?> _voiceOverrides = <String, String?>{};
+  int _voiceRevision = 0;
 
   /// After content diagnosis: learner must hold-mic and re-say idiomatic EN.
   OralExpressionDiagnosis? _pendingResay;
@@ -701,7 +703,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _microphone = factory == RecordPronunciationMicrophone.new
         ? RecordPronunciationMicrophone(recorder: _OralRecorder())
         : factory();
-    // 本机 TTS 在 Android 26+ / iOS 会按词回调字符区间；用它把估计时间轴钉回真实语速。
     _talkTopics = _localHeuristicTalkTopics();
     _activeScenario = _resolveScenario(
       widget.initialScenarioId,
@@ -1362,8 +1363,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   bool _usesVoicePipeline(LearningSettingsState settings) =>
-      settings.oralCoachBackend != '本地 TTS' &&
-      settings.oralCoachPipelineUrl.trim().isNotEmpty;
+      settings.usesOralCoachPipeline;
 
   Future<void> _ensurePipelineSession(LearningSettingsState settings) async {
     if (_session != null) return;
@@ -1501,9 +1501,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   String _coachVoice(DigitalHumanPersona persona) =>
-      coachPreviewVoice(persona, _englishVoiceId);
+      coachPreviewVoice(persona, _voiceOverrides[persona.id]);
 
   Future<void> _loadVoiceFor(DigitalHumanPersona persona) async {
+    final int revision = ++_voiceRevision;
     String? selected;
     try {
       selected = await readCoachVoicePreference(
@@ -1516,7 +1517,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (mounted &&
         ref.read(learningSettingsProvider).selectedDigitalHuman.id ==
             persona.id) {
-      setState(() => _englishVoiceId = selected);
+      if (revision != _voiceRevision) return;
+      setState(() => _voiceOverrides[persona.id] = selected);
     }
   }
 
@@ -1550,7 +1552,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
     setState(() {
       _busy = true;
-      _englishVoiceId = null;
+      _voicePlaybackLabel = null;
     });
     try {
       ref.read(learningSettingsProvider.notifier).setDigitalHumanId(chosen.id);
@@ -1570,6 +1572,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _chooseEnglishVoice() async {
+    if (_busy || _recordingActive || _holdPressed) return;
+    if (_coachSpeaking) await _interruptCoachSpeech();
+    if (!mounted) return;
     final DigitalHumanPersona persona = ref
         .read(learningSettingsProvider)
         .selectedDigitalHuman;
@@ -1589,16 +1594,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                     ListTile(
                       leading: const Icon(Icons.restore_rounded),
                       title: const Text('使用教练推荐音色'),
-                      selected: _englishVoiceId == null,
+                      subtitle: Text(persona.voiceLabel),
+                      selected: _voiceOverrides[persona.id] == null,
                       onTap: () => Navigator.pop(sheetContext, ''),
                     ),
                     for (final CoachEnglishVoice voice in coachVoicesForPersona(
                       persona,
                     ))
                       ListTile(
-                        selected:
-                            voice.id ==
-                            (_englishVoiceId ?? persona.recommendedVoiceId),
+                        selected: voice.id == _voiceOverrides[persona.id],
                         title: Text(voice.name),
                         subtitle: Text(voice.description),
                         onTap: () => Navigator.pop(sheetContext, voice.id),
@@ -1617,8 +1621,18 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         ),
       ),
     );
-    if (!mounted || chosen == null) return;
-    setState(() => _englishVoiceId = chosen.isEmpty ? null : chosen);
+    if (!mounted) return;
+    // The preview may still be waiting on its URL after closing the sheet.
+    if (_coachSpeaking) await _interruptCoachSpeech();
+    if (!mounted || chosen == null ||
+        ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) {
+      return;
+    }
+    setState(() {
+      _voiceRevision++;
+      _voiceOverrides[persona.id] = chosen.isEmpty ? null : chosen;
+      _voicePlaybackLabel = null;
+    });
     try {
       await SharedPreferencesAsync().setString(
         coachVoicePreferenceKey(persona),
@@ -1649,12 +1663,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         digitalHumanId: settings.selectedDigitalHuman.id,
         ttsVoice: voice.id,
       );
+      if (!mounted || gen != _speakGen) return;
       if (url == null ||
           !await _playRemoteTts(url, gen: gen, sourceText: previewText)) {
         throw StateError('无试听音频');
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && gen == _speakGen) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text('暂时无法试听，请稍后重试。')));
@@ -1970,16 +1985,22 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final current = ref.read(learningSettingsProvider);
     final persona = current.selectedDigitalHuman;
     final speaker = _coachVoice(persona);
+    final String voiceName = coachVoices
+        .where((CoachEnglishVoice voice) => voice.id == speaker)
+        .firstOrNull?.name ?? persona.voiceLabel;
     final gen = ++_speakGen;
     setState(() {
       _coachSpeaking = true;
       _voicePlaybackLabel = '正在准备老师语音…';
     });
     try {
-      final url = await companionVoice.resolve(current, speak, selected: speaker);
+      final url = await ref.read(companionVoiceProvider).resolve(
+        current, speak, selected: speaker,
+      );
       if (!mounted || !_started || gen != _speakGen ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) return;
-      setState(() => _voicePlaybackLabel = '已选音色');
+      if (_coachVoice(persona) != speaker) return;
+      setState(() => _voicePlaybackLabel = voiceName);
       if (!await _playRemoteTts(url, gen: gen, sourceText: speak)) {
         throw StateError('Voice playback failed');
       }
@@ -2657,7 +2678,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       if (!_usesVoicePipeline(settings)) {
         _awaitingTranscript = false;
         if (_confirmAll || quality == VoiceQuality.crowded || quality == VoiceQuality.weak) {
-          _clearBusy('本机模式无法核对转写，请靠近麦克风重说');
+          _clearBusy('当前无法核对转写，请靠近麦克风重说');
           return;
         }
         await _runLocalFreeTalk(settings: settings);
@@ -4222,6 +4243,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       CoachSurface(child: _buildCoachScreen(context));
 
   Widget _buildCoachScreen(BuildContext context) {
+    ref.listen<String>(
+      learningSettingsProvider.select((s) => s.selectedDigitalHuman.id),
+      (String? previous, String next) {
+        if (previous == next || _busy) return;
+        _voicePlaybackLabel = null;
+        if (_coachSpeaking) unawaited(_interruptCoachSpeech());
+        unawaited(_loadVoiceFor(digitalHumanById(next)));
+      },
+    );
     ref.listen<CoachExplainStyle>(coachExplainStyleProvider, (
       CoachExplainStyle? prev,
       CoachExplainStyle next,

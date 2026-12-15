@@ -10,12 +10,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_ce/hive.dart';
 import '../authentication/presentation/account_storage.dart';
-import '../digital_human/data/oral_coach_pipeline_client.dart';
+import '../digital_human/data/companion_voice.dart';
 import '../membership/domain/module_access.dart';
 import '../onboarding/presentation/onboarding_provider.dart';
 import '../settings/presentation/settings_provider.dart';
 import '../phrases/presentation/phrase_book_provider.dart';
-import '../reading/data/reading_tts.dart';
 import '../shared/data/word_pronunciation_service.dart';
 import '../shared/presentation/pad/app_design_tokens.dart';
 import '../shared/presentation/pad/pad_top_bar.dart';
@@ -179,71 +178,38 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
   final scroll = ScrollController();
   double speed = 0.75;
 
-  /// Demo audio via [WordPronunciationService] so end-of-playback waits until
-  /// audio actually started (media_kit can emit `completed` during open).
+  WordPronunciationService? _activePlayback;
+
+  // These lessons contain text only. Resolve each demonstration with the same
+  // teacher and saved voice as the speaking coach, including custom phrases.
   Future<void> remoteSpeech(String text) async {
     final int generation = sequence;
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
 
-    final WordPronunciationService pronunciation =
-        ref.read(wordPronunciationServiceProvider);
-    // Cloud CosyVoice: keep near-native rate (slowing MP3 caused early cutoffs).
-    final double cloudRate = (speed / 0.75).clamp(0.85, 1.25);
-    Object? lastError;
-
-    Future<void> playUrl(String url) async {
-      if (!mounted || generation != sequence) return;
-      await pronunciation.speak(
+    final LearningSettingsState settings = ref.read(learningSettingsProvider);
+    final String url = await ref
+        .read(companionVoiceProvider)
+        .resolve(settings, spoken);
+    if (!mounted || generation != sequence) return;
+    if (ref.read(learningSettingsProvider).digitalHumanId !=
+        settings.digitalHumanId) {
+      stop();
+      return;
+    }
+    final WordPronunciationService player = ref.read(
+      wordPronunciationServiceProvider,
+    );
+    _activePlayback = player;
+    try {
+      await player.playRecordingOnly(
         spoken,
         recordedUrl: url,
-        rate: cloudRate,
-        allowSynthesisFallback: false,
+        rate: (speed / 0.75).clamp(0.85, 1.25),
       );
+    } finally {
+      if (generation == sequence) _activePlayback = null;
     }
-
-    try {
-      final String voice = loadReadingTtsGender().aliyunVoiceId;
-      final String url = await ref
-          .read(acquireApiClientProvider)
-          .readingSpeech(spoken, voice);
-      await playUrl(url);
-      return;
-    } catch (e) {
-      lastError = e;
-    }
-
-    try {
-      final LearningSettingsState settings =
-          ref.read(learningSettingsProvider);
-      final String? url = await OralCoachPipelineClient().synthesizeSpeech(
-        rawBaseUrl: settings.oralCoachPipelineUrl,
-        text: spoken,
-        digitalHumanId: settings.selectedDigitalHuman.id,
-        ttsVoice: widget.kind == 'ipa' || widget.kind == 'phonics'
-            ? 'en-GB-SoniaNeural'
-            : null,
-      );
-      if (url != null && url.isNotEmpty) {
-        await playUrl(url);
-        return;
-      }
-    } catch (e) {
-      lastError = e;
-    }
-
-    if (!mounted || generation != sequence) return;
-    try {
-      await pronunciation.speak(
-        spoken,
-        rate: speed.clamp(0.5, 1.0),
-        allowSynthesisFallback: true,
-      );
-      return;
-    } catch (e) {
-      lastError = e;
-    }
-    throw StateError('语音暂不可用: $lastError');
   }
 
   List<ModuleLesson> get lessons => moduleLessons[widget.kind] ?? const [];
@@ -401,7 +367,8 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
   void stop() {
     sequence++;
     sleep?.cancel();
-    unawaited(ref.read(wordPronunciationServiceProvider).stop());
+    unawaited(_activePlayback?.stop());
+    _activePlayback = null;
     if (mounted) setState(() => playing = false);
   }
 
@@ -416,14 +383,14 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
   void dispose() {
     sequence++;
     sleep?.cancel();
-    // Avoid ref.read in dispose — Riverpod forbids it after unmount.
+    unawaited(_activePlayback?.stop());
     expression.dispose();
     scroll.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
-  Future<void> play({bool all = false}) async {
+  Future<void> play({bool all = false, String? customText}) async {
     if (playing) {
       stop();
       return;
@@ -436,6 +403,10 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
       error = null;
     });
     try {
+      if (customText != null) {
+        await remoteSpeech(customText);
+        return;
+      }
       do {
         for (
           int i = all ? 0 : line;
@@ -448,7 +419,9 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
         }
       } while (all && repeat && mounted && generation == sequence);
     } catch (_) {
-      if (mounted) setState(() => error = '播放失败，请检查网络和语音服务后重试。');
+      if (mounted && generation == sequence) {
+        setState(() => error = '所选老师的语音暂时无法播放，请稍后重试。');
+      }
     } finally {
       if (mounted && generation == sequence) setState(() => playing = false);
     }
@@ -834,15 +807,12 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
               decoration: const InputDecoration(labelText: '写下你自己的完整表达'),
             ),
             OutlinedButton(
-              onPressed: () async {
-                if (expression.text.trim().isEmpty || playing) return;
-
-                try {
-                  await remoteSpeech(expression.text.trim());
-                } catch (_) {
-                  if (mounted) setState(() => error = '示范播放失败，请重试。');
-                }
-              },
+              onPressed: playing
+                  ? null
+                  : () {
+                      final String text = expression.text.trim();
+                      if (text.isNotEmpty) unawaited(play(customText: text));
+                    },
               child: const Text('听听我的表达'),
             ),
             const SizedBox(height: 8),

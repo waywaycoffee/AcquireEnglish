@@ -3,7 +3,6 @@ import 'package:flutter/rendering.dart';
 
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../reading/domain/companion_review.dart';
-import '../../reading/domain/tap_picture_book.dart';
 import '../../reading/presentation/reading_companion_screen.dart';
 
 /// Media and card screens supply the current unit, including non-text content.
@@ -19,7 +18,6 @@ class CompanionPassage {
     this.id = '',
     this.page,
     this.book,
-    this.bookIndex = 0,
     this.level = '',
   });
   final String title;
@@ -27,8 +25,7 @@ class CompanionPassage {
   final String type;
   final String id;
   final CompanionPage? page;
-  final TapPictureBookMedia? book;
-  final int bookIndex;
+  final CompanionBook? book;
   final String level;
 }
 
@@ -143,6 +140,7 @@ Future<void> showPageCompanion(BuildContext page) async {
       text,
       type: material.type,
       page: material.page,
+      book: material.book,
       level: material.level,
       conversation: true,
     );
@@ -163,6 +161,7 @@ Future<void> showPageCompanion(BuildContext page) async {
       text,
       type: material.type,
       page: material.page,
+      book: material.book,
       level: material.level,
       conversation: mode == _Lesson.talk,
     );

@@ -107,6 +107,39 @@ class WordPronunciationService {
   Completer<bool>? _recordedCompletion;
   int _speechGeneration = 0;
 
+  /// Play an existing recording without invoking any voice synthesizer.
+  /// A missing teacher clip must never be replaced by a generic speaker.
+  Future<void> playRecordingOnly(
+    String text, {
+    required String recordedUrl,
+    double rate = 1.0,
+    void Function(Duration duration)? onAudioDuration,
+    void Function(Duration position)? onAudioPosition,
+  }) async {
+    final String url = recordedUrl.trim();
+    if (url.isEmpty) {
+      throw const WordPronunciationException('音频暂不可用，请重试。');
+    }
+    if (speakOverride != null) {
+      await speakOverride!(text);
+      return;
+    }
+    final Future<void> stopping = stop();
+    final int generation = _speechGeneration;
+    await stopping;
+    if (generation != _speechGeneration) return;
+    final bool played = await _playRecording(
+      url,
+      rate: rate.clamp(0.5, 1.8),
+      sourceText: text.trim(),
+      onAudioDuration: onAudioDuration,
+      onAudioPosition: onAudioPosition,
+    );
+    if (!played && generation == _speechGeneration) {
+      throw const WordPronunciationException('音频播放失败，请重试。');
+    }
+  }
+
   Future<void> speak(
     String text, {
     String language = 'en-US',

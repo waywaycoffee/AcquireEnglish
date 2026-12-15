@@ -113,7 +113,7 @@ const List<String> localWhisperModelOptions = <String>[
 ];
 const List<String> oralCoachBackendOptions = <String>[
   '视频陪练管线',
-  '本地 TTS',
+  '数字人陪练',
 ];
 
 /// Public Ollama OpenAI-compatible API (ECS nginx → GPU Tailscale :11434).
@@ -244,7 +244,7 @@ class LearningSettingsState {
     this.preferAliyunTts = true,
     this.cloudTtsVoice = '',
     this.cloudApiBaseUrl = '',
-    this.oralCoachBackend = '本地 TTS',
+    this.oralCoachBackend = '数字人陪练',
     this.oralCoachPipelineUrl = 'https://acquireenglish.curlhairai.com/coach',
     this.voicePracticeServerUrl = '',
     // Oral coach defaults to half-duplex hold-to-talk; LiveKit is optional.
@@ -368,7 +368,7 @@ class LearningSettingsState {
 
   bool get wantsDigitalHumanAvatar =>
       usesOralCoachPipeline ||
-      oralCoachBackend == '本地 TTS';
+      oralCoachBackend == '数字人陪练';
 
   bool get isBilibiliLoggedIn => hasBilibiliCookie;
 
@@ -701,7 +701,7 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
         coerced = coerced.copyWith(cartoonDigitalHuman: true);
       }
       if (!oralCoachBackendOptions.contains(coerced.oralCoachBackend)) {
-        coerced = coerced.copyWith(oralCoachBackend: '本地 TTS');
+        coerced = coerced.copyWith(oralCoachBackend: '数字人陪练');
       }
       if (coerced.liveKitUrl.trim().isNotEmpty) {
         coerced = coerced.copyWith(liveKitUrl: '');

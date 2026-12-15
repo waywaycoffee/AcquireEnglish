@@ -107,6 +107,27 @@ void main() {
     expect(calls.single.method, 'stop');
   });
 
+  test('teacher playback cannot synthesize a replacement on failure', () async {
+    final _FakeWordPronunciationTtsClient device =
+        _FakeWordPronunciationTtsClient();
+    int alternateCloudRequests = 0;
+    final WordPronunciationService playback = WordPronunciationService(
+      ttsClient: device,
+      cloudAudioResolver: (String _) async {
+        alternateCloudRequests++;
+        return null;
+      },
+    );
+    for (final String clip in <String>[' ', 'broken.mp3']) {
+      await expectLater(
+        playback.playRecordingOnly('Hello', recordedUrl: clip),
+        throwsA(isA<WordPronunciationException>()),
+      );
+    }
+    expect(device.spokenTexts, isEmpty);
+    expect(alternateCloudRequests, 0);
+  });
+
   test('uses requested language before speaking', () async {
     final _FakeWordPronunciationTtsClient client =
         _FakeWordPronunciationTtsClient();

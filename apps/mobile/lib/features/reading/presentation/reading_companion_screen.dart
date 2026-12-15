@@ -32,7 +32,7 @@ import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
 import '../../digital_human/domain/mia_speech.dart';
 import 'widgets/companion_page.dart';
-export 'widgets/companion_page.dart' show CompanionPage;
+export 'widgets/companion_page.dart' show CompanionBook, CompanionPage;
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -47,16 +47,26 @@ Future<void> openCompanionPractice(
   String source,
   String passage, {
   CompanionPage? page,
+  CompanionBook? book,
   bool conversation = false,
   String type = 'reading',
   String level = '',
 }) async {
   final text = String.fromCharCodes(passage.trim().runes.take(2000));
   if (text.isEmpty) return;
-  await Navigator.of(context).push<void>(
-    MaterialPageRoute(
-      settings: const RouteSettings(name: '/companion/practice'),
-      builder: (_) => ReadingCompanionScreen(
+  final route = MaterialPageRoute<void>(
+    settings: const RouteSettings(name: '/companion/practice'),
+    builder: (_) {
+      if (book != null && book.length > 1) {
+        return _BookPractice(
+          book: book,
+          id: id,
+          initialText: text,
+          level: level,
+          conversation: conversation,
+        );
+      }
+      return ReadingCompanionScreen(
         page: page,
         conversation: conversation,
         materialId: companionKey([type, id, text]),
@@ -64,9 +74,87 @@ Future<void> openCompanionPractice(
         materialType: type,
         chunkText: text,
         level: level,
-      ),
-    ),
+      );
+    },
   );
+  await Navigator.of(context).push<void>(route);
+}
+
+/// Each page owns its own microphone, dialogue and feedback. Keep the book
+/// position and voice review preference across page changes.
+class _BookPractice extends StatefulWidget {
+  const _BookPractice({
+    required this.book,
+    required this.id,
+    required this.initialText,
+    required this.level,
+    required this.conversation,
+  });
+
+  final CompanionBook book;
+  final String id;
+  final String initialText;
+  final String level;
+  final bool conversation;
+
+  @override
+  State<_BookPractice> createState() => _BookPracticeState();
+}
+
+class _BookPracticeState extends State<_BookPractice> {
+  late int _index = widget.book.index;
+  late String? _text = widget.initialText;
+  int _request = 0;
+  bool _confirmAll = false;
+
+  Future<String> _textAt(int index) => index == widget.book.index
+      ? Future.value(widget.initialText)
+      : widget.book.textAt(index);
+
+  Future<void> _goTo(int index) async {
+    if (index < 0 || index >= widget.book.length) return;
+    final int request = ++_request;
+    final bool changed = index != _index;
+    setState(() {
+      _index = index;
+      _text = null;
+    });
+    if (changed) widget.book.onPageChanged(index);
+    String text;
+    try {
+      text = String.fromCharCodes((await _textAt(index)).trim().runes.take(2000));
+    } catch (_) {
+      text = '';
+    }
+    if (!mounted || request != _request) return;
+    setState(() => _text = text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final CompanionPage page = widget.book.pageAt(_index);
+    final String text = _text ?? '';
+    return ReadingCompanionScreen(
+      key: ValueKey((_index, _request, _text != null)),
+      page: page,
+      book: CompanionBook(
+        index: _index,
+        length: widget.book.length,
+        pageAt: widget.book.pageAt,
+        textAt: _textAt,
+        onPageChanged: _goTo,
+      ),
+      loadingPage: _text == null,
+      initialConfirmAll: _confirmAll,
+      onConfirmAllChanged: (value) => _confirmAll = value,
+      conversation: widget.conversation,
+      materialId: companionKey(['tapbook', widget.id, '$_index', text]),
+      source: '${page.title} · 第 ${page.number} 页',
+      materialType: 'tapbook',
+      chunkText: text,
+      level: widget.level,
+    );
+  }
 }
 
 /// 受控伴读对话页：提问 → 口述/文字作答 → 双维反馈 → 规范句跟读收口。
@@ -79,6 +167,10 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     super.key,
     required this.materialId,
     this.page,
+    this.book,
+    this.loadingPage = false,
+    this.initialConfirmAll = false,
+    this.onConfirmAllChanged,
     this.conversation = false,
     this.source = '外教伴读',
     this.materialType = 'reading',
@@ -89,6 +181,10 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   });
 
   final CompanionPage? page;
+  final CompanionBook? book;
+  final bool loadingPage;
+  final bool initialConfirmAll;
+  final ValueChanged<bool>? onConfirmAllChanged;
   final bool conversation;
   final String source;
   final String materialId;
@@ -135,7 +231,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   bool _answeringRecording = false;
   bool _switchingMic = false;
-  bool _confirmAll = false;
+  late bool _confirmAll = widget.initialConfirmAll;
   String? _reviewReason;
   StreamSubscription<Amplitude>? _meter;
   StreamSubscription<RecordState>? _interruptions;
@@ -187,6 +283,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     unawaited(MiaDictionary.warm());
+    if (_noPageText) return;
     if (_chat) {
       unawaited(_beginChat());
     } else {
@@ -562,35 +659,19 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _stopVoice = stop;
     try {
       final settings = ref.read(learningSettingsProvider);
-      final audio = await companionVoice.resolve(settings, text);
+      final audio = await ref.read(companionVoiceProvider).resolve(settings, text);
       if (!mounted || _stopVoice != stop ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
               settings.selectedDigitalHuman.id) return;
-      await player.speak(
+      await player.playRecordingOnly(
         text,
         recordedUrl: audio,
-        allowSynthesisFallback: false,
-        rate: 1.0,
-        preferCloud: false,
-        onSpeechWav: (bytes) {
-          if (mounted && _stopVoice == stop) _mia.waveform(bytes);
-        },
         onAudioDuration: (duration) {
           if (!mounted || _stopVoice != stop) return;
           _mia.duration(duration);
           timeline = CoachAnimationTimeline.estimate(text, duration);
         },
         onAudioPosition: position,
-        onTtsProgress: (_, start, end, word) {
-          if (!mounted || _stopVoice != stop) return;
-          timeline ??= CoachAnimationTimeline.estimate(
-            text,
-            Duration(milliseconds: text.length * 65),
-          );
-          position(Duration(milliseconds: (start + end) * 32));
-          _mia.word(start);
-        },
-        language: RegExp(r'[一-龥]').hasMatch(text) ? 'zh-CN' : 'en-US',
       );
     } catch (_) {
       if (mounted && _stopVoice == stop) setState(() => _error = '伴读音频暂不可用，请点消息喇叭重试。');
@@ -996,12 +1077,90 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Color get _wash => _colors.canvas;
   bool get _recording => _answeringRecording || _readbackRecording;
 
-  Future<void> _showPage() => showCompanionPage(
-    context,
-    source: widget.source,
-    text: widget.chunkText,
-    page: widget.page,
-  );
+  bool get _noPageText => widget.book != null && widget.chunkText.isEmpty;
+  bool get _micActive => _recording || _transcribing || _switchingMic;
+
+  Future<void> _showPage() async {
+    final book = widget.book;
+    int? selected;
+    await showCompanionPage(
+      context,
+      source: widget.source,
+      text: widget.chunkText,
+      page: widget.page,
+      book: book,
+      onIndexChanged: (index) {
+        selected = index;
+        if (mounted) unawaited(_stopVoice?.call());
+      },
+    );
+    if (mounted && book != null && selected != null && selected != book.index) {
+      book.onPageChanged(selected!);
+    }
+  }
+
+  Widget _preview(double width, double height) {
+    final book = widget.book;
+    final preview = CompanionPagePreview(
+      page: widget.page,
+      text: widget.chunkText,
+      onOpen: _showPage,
+    );
+    if (book == null) {
+      return SizedBox(width: width, height: height * .82, child: preview);
+    }
+    final int index = book.index;
+    final bool canBack = !_micActive && index > 0;
+    final bool canNext = !_micActive && index + 1 < book.length;
+    double distance = 0;
+    return SizedBox(
+      width: width,
+      height: height - 6,
+      child: Column(
+        children: [
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onHorizontalDragStart: (_) => distance = 0,
+              onHorizontalDragUpdate: (details) => distance += details.delta.dx,
+              onHorizontalDragEnd: (details) {
+                final dx = distance + (details.primaryVelocity ?? 0) * .045;
+                if (dx < -24 && canNext) book.onPageChanged(index + 1);
+                if (dx > 24 && canBack) book.onPageChanged(index - 1);
+              },
+              child: preview,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Container(
+            height: 36,
+            decoration: BoxDecoration(
+              color: _paper,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              children: [
+                for (final delta in [-1, 1])
+                  Expanded(
+                    child: IconButton(
+                      tooltip: delta < 0 ? '上一页' : '下一页',
+                      padding: EdgeInsets.zero,
+                      color: _accent,
+                      onPressed: (delta < 0 ? canBack : canNext)
+                          ? () => book.onPageChanged(index + delta)
+                          : null,
+                      icon: Icon(delta < 0
+                          ? Icons.chevron_left_rounded
+                          : Icons.chevron_right_rounded),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) =>
@@ -1142,7 +1301,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               ),
             ),
           ),
-          if (!_chat)
+          if (!_chat && !_noPageText)
             IconButton(
               tooltip: '完成本块',
               onPressed: _busy || _recording ? null : _finishBlock,
@@ -1191,7 +1350,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                         alignment: Alignment.topCenter,
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 760),
-                          child: Column(
+                          child: _noPageText
+                              ? Center(
+                                  child: widget.loadingPage
+                                      ? const CircularProgressIndicator()
+                                      : TextButton.icon(
+                                          onPressed: () => widget.book!
+                                              .onPageChanged(widget.book!.index),
+                                          icon: const Icon(Icons.refresh_rounded),
+                                          label: const Text('本页未识别到文字，点此重试或继续翻页'),
+                                        ),
+                                )
+                              : Column(
                             children: [
                               Expanded(child: _dialogue(teacher.displayName)),
                               ConstrainedBox(
@@ -1314,15 +1484,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                   ],
                 ),
               ),
-              SizedBox(
-                width: bookWidth,
-                height: height * .82,
-                child: CompanionPagePreview(
-                  page: widget.page,
-                  text: widget.chunkText,
-                  onOpen: _showPage,
-                ),
-              ),
+              _preview(bookWidth, height),
             ],
           ),
         ),
@@ -1689,6 +1851,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         selectedIcon: const Icon(Icons.fact_check_outlined, size: 21),
         onPressed: () => setState(() {
           _confirmAll = !_confirmAll;
+          widget.onConfirmAllChanged?.call(_confirmAll);
           _voiceNotice = null;
         }),
       ),

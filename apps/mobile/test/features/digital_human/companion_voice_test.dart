@@ -1,3 +1,5 @@
+import 'package:common_learn_english/features/digital_human/data/coach_english_voices.dart';
+import 'package:common_learn_english/features/digital_human/data/digital_human_catalog.dart';
 import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/digital_human/data/oral_coach_pipeline_client.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
@@ -13,8 +15,10 @@ void main() {
   String? saved;
   final calls = <Map<String, dynamic>>[];
   late String provider;
+  final metadata = <String, String>{};
   setUp(() {
     calls.clear();
+    metadata.clear();
     saved = null;
     provider = 'qwen-audio';
     dio = Dio();
@@ -38,6 +42,7 @@ void main() {
               data: {
                 'tts_url': '/clip-${calls.length}.mp3',
                 'provider': provider,
+                ...metadata,
               },
             ),
           );
@@ -86,4 +91,63 @@ void main() {
       expect(calls.first['tts_voice'], calls.last['tts_voice']);
     });
   }
+
+  test(
+    'all teachers use their auditioned voice and reject substitute providers',
+    () async {
+      expect(digitalHumanCatalog, hasLength(16));
+      for (final teacher in digitalHumanCatalog) {
+        final current = settings.copyWith(digitalHumanId: teacher.id);
+        final expected = coachPreviewVoice(teacher, null);
+        expect(
+          coachVoices.any((v) => v.id == expected),
+          isTrue,
+          reason: teacher.id,
+        );
+        for (final bad in ['offline', 'edge', 'device', 'mock', '']) {
+          provider = bad;
+          await expectLater(
+            voice.resolve(current, 'Hello'),
+            throwsA(anything),
+            reason: teacher.id,
+          );
+          expect(calls.last['digital_human_id'], teacher.id);
+          expect(calls.last['tts_voice'], expected);
+        }
+        provider = 'qwen-audio';
+        final url = await voice.resolve(current, 'Hello');
+        expect(calls.last['tts_voice'], expected);
+        expect(await voice.resolve(current, 'Hello'), url);
+      }
+    },
+  );
+
+  test(
+    'Finley never consumes stale teacher or voice replies on retry',
+    () async {
+      final current = settings.copyWith(digitalHumanId: 'finley');
+      provider = 'cache';
+      metadata['digital_human_id'] = 'mia';
+      await expectLater(voice.resolve(current, 'Hi'), throwsA(anything));
+      metadata['digital_human_id'] = 'finley';
+      metadata['tts_voice'] = 'longshu_v3.1';
+      await expectLater(voice.resolve(current, 'Hi'), throwsA(anything));
+      metadata['tts_voice'] = 'longjielidou_v3.6';
+      expect(await voice.resolve(current, 'Hi'), endsWith('/clip-3.mp3'));
+      expect(calls.last['language'], 'zh');
+      expect(calls.last['tts_voice'], 'longjielidou_v3.6');
+    },
+  );
+
+  test(
+    'unconfigured requests also use Finley’s explicit child speaker',
+    () async {
+      await OralCoachPipelineClient(dio: dio).synthesizeSpeech(
+        rawBaseUrl: 'https://example.org',
+        text: 'Hello',
+        digitalHumanId: 'finley',
+      );
+      expect(calls.single['tts_voice'], 'longjielidou_v3.6');
+    },
+  );
 }

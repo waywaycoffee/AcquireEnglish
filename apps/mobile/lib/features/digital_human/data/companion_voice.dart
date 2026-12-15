@@ -1,5 +1,6 @@
 import 'dart:collection';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../settings/presentation/settings_provider.dart';
@@ -7,7 +8,9 @@ import 'coach_english_voices.dart';
 import 'digital_human_catalog.dart';
 import 'oral_coach_pipeline_client.dart';
 
-final companionVoice = CompanionVoice();
+final CompanionVoice companionVoice = CompanionVoice();
+final Provider<CompanionVoice> companionVoiceProvider =
+    Provider<CompanionVoice>((ref) => companionVoice);
 
 /// Only a recording made with the chosen speaker may drive a teacher.
 class CompanionVoice {

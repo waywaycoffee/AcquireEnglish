@@ -147,10 +147,9 @@ Future<void> speakReadingText(
       .readingSpeech(spoken, voice.aliyunVoiceId);
   await ref
       .read(wordPronunciationServiceProvider)
-      .speak(
+      .playRecordingOnly(
         spoken,
         recordedUrl: url,
-        rate: rate,
-        allowSynthesisFallback: false,
+        rate: rate ?? 1.0,
       );
 }

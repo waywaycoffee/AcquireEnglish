@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 
 import '../domain/oral_expression_diagnosis.dart';
+import 'digital_human_catalog.dart';
 
 /// Client for `tools/oral_coach` video-topic conversation sidecar.
 class OralCoachPipelineClient {
@@ -215,6 +216,16 @@ class OralCoachPipelineClient {
       return null;
     }
     final String base = normalizeBaseUrl(rawBaseUrl);
+    // Always use the selected-speaker cache namespace. Legacy implicit
+    // persona-only entries can contain recordings of a substitute speaker.
+    final String teacher = digitalHumanId.trim().toLowerCase();
+    final DigitalHumanPersona persona = digitalHumanById(teacher);
+    final String requested = (ttsVoice ?? '').trim();
+    final String speaker = requested.isNotEmpty
+        ? requested
+        : persona.id == teacher
+            ? persona.recommendedVoiceId ?? ''
+            : '';
     final token = CancelToken();
     final Response<dynamic> response = await _dio.post<dynamic>(
       '$base/api/tts/speak',
@@ -223,9 +234,8 @@ class OralCoachPipelineClient {
         'text': spoken,
         // Never invent Mia here — empty id means "caller forgot selection".
         // Server maps known persona ids; keep the selected avatar authoritative.
-        if (digitalHumanId.trim().isNotEmpty)
-          'digital_human_id': digitalHumanId.trim(),
-        if ((ttsVoice ?? '').trim().isNotEmpty) 'tts_voice': ttsVoice!.trim(),
+        if (teacher.isNotEmpty) 'digital_human_id': teacher,
+        if (speaker.isNotEmpty) 'tts_voice': speaker,
         'language': language.trim().isEmpty ? 'en' : language.trim(),
       },
       options: Options(
@@ -238,10 +248,17 @@ class OralCoachPipelineClient {
       throw TimeoutException('Voice latency budget exceeded', latencyBudget);
     });
     final Map<String, dynamic> body = _asMap(response.data);
+    final String actualTeacher =
+        '${body['digital_human_id'] ?? ''}'.trim().toLowerCase();
+    final String actualSpeaker = '${body['tts_voice'] ?? ''}'.trim();
+    if ((teacher.isNotEmpty && actualTeacher.isNotEmpty && actualTeacher != teacher) ||
+        (speaker.isNotEmpty && actualSpeaker.isNotEmpty && actualSpeaker != speaker)) {
+      return null;
+    }
     // Only dual-host podcasts explicitly request an Edge Neural speaker.
-    if (!(ttsVoice ?? '').toLowerCase().endsWith('neural') &&
-        body['provider'] != 'qwen-audio' &&
-        body['provider'] != 'cache') {
+    final String expectedProvider =
+        speaker.toLowerCase().endsWith('neural') ? 'edge' : 'qwen-audio';
+    if (body['provider'] != expectedProvider && body['provider'] != 'cache') {
       return null;
     }
     final String relative = '${body['tts_url'] ?? ''}'.trim();

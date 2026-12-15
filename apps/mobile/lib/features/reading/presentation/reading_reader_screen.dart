@@ -1224,12 +1224,10 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
       if (url.isEmpty) url = await _generateSelectedNarration(text, voiceId);
       if (!mounted || generation != _continuousGeneration || voiceId != _ttsGender.aliyunVoiceId) return;
       _localReader = reader;
-      await reader.speak(
+      await reader.playRecordingOnly(
         text,
         rate: rate ?? _effectiveRate,
         recordedUrl: url,
-        allowSynthesisFallback: false,
-        preferCloud: false,
       );
       if (generation == _continuousGeneration) _localReader = null;
     } catch (error) {

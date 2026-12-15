@@ -9,7 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('hold-to-talk stays the default', () {
     expect(digitalHumanFullDuplexEnabled, isFalse);
-    for (final backend in ['本地 TTS', '视频陪练管线']) {
+    expect(oralCoachBackendOptions, isNot(contains('本地 TTS')));
+    expect(LearningSettingsState.defaults().oralCoachBackend, '数字人陪练');
+    for (final backend in oralCoachBackendOptions) {
       final settings = LearningSettingsState.defaults().copyWith(
         oralCoachBackend: backend,
       );

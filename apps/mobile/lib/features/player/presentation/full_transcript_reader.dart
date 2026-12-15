@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show SelectedContent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -315,6 +316,7 @@ class _FullTranscriptReaderScreenState
     final int startLineIndex = _isFullTranscriptPaused
         ? _progress.lineIndex.clamp(0, widget.snapshot.lines.length - 1)
         : 0;
+    bool failed = false;
     setState(() {
       _isListeningFullTranscript = true;
       _isFullTranscriptPaused = false;
@@ -330,10 +332,10 @@ class _FullTranscriptReaderScreenState
           // The player may have closed while the transcript window stays open.
         }
       }
+      if (!_isNarrationActive(narrationRun)) return;
       final WordPronunciationService pronunciation = ref.read(
         wordPronunciationServiceProvider,
       );
-      final double speechRate = ref.read(learningSettingsProvider).ttsRate;
       _activePronunciationService = pronunciation;
       final List<PlayerSubtitleLine> lines = widget.snapshot.lines;
       for (
@@ -347,16 +349,33 @@ class _FullTranscriptReaderScreenState
         final List<String> tokens = transcriptReaderTokens(line);
         if (text.isEmpty || tokens.isEmpty) continue;
 
+        // Keep pause and retry on this line while waiting for the teacher.
+        _highlightNarrationWord(lineIndex, 0);
+        final LearningSettingsState settings = ref.read(
+          learningSettingsProvider,
+        );
+        final String url = await ref
+            .read(companionVoiceProvider)
+            .resolve(settings, text);
+        if (!_isNarrationActive(narrationRun)) return;
+        if (ref.read(learningSettingsProvider).digitalHumanId !=
+            settings.digitalHumanId) {
+          throw StateError('Teacher changed during narration');
+        }
         await Future.wait<void>(<Future<void>>[
-          pronunciation.speak(text),
+          pronunciation.playRecordingOnly(
+            text,
+            recordedUrl: url,
+            rate: settings.ttsRate,
+          ),
           _trackNarratedWords(
             narrationRun: narrationRun,
             line: line,
             lineIndex: lineIndex,
             wordCount: tokens.length,
-            speechRate: speechRate,
+            speechRate: settings.ttsRate,
           ),
-        ]);
+        ], eagerError: true);
         if (!_isNarrationActive(narrationRun) ||
             lineIndex == lines.length - 1) {
           continue;
@@ -364,16 +383,28 @@ class _FullTranscriptReaderScreenState
         await _waitForNarrationDelay(transcriptReaderFollowAlongPause(line));
       }
     } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('朗读失败，请检查设备 TTS。')));
+      if (!mounted || !_isNarrationActive(narrationRun)) return;
+      failed = true;
+      _cancelNarrationDelay();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('所选老师的语音暂时无法播放'),
+          action: SnackBarAction(
+            label: '重试',
+            onPressed: () {
+              if (mounted && narrationRun == _narrationRun) {
+                unawaited(_listenFullTranscript());
+              }
+            },
+          ),
+        ),
+      );
     } finally {
       if (mounted && narrationRun == _narrationRun) {
         _activePronunciationService = null;
         setState(() {
           _isListeningFullTranscript = false;
-          _isFullTranscriptPaused = false;
+          _isFullTranscriptPaused = failed;
         });
       }
     }
@@ -404,7 +435,7 @@ class _FullTranscriptReaderScreenState
       try {
         await pronunciation.stop();
       } catch (_) {
-        // Closing or pausing should still finish even if the TTS engine exited.
+        // Closing or pausing should still finish if the player has exited.
       }
     }
   }
@@ -415,7 +446,9 @@ class _FullTranscriptReaderScreenState
   }
 
   bool _isNarrationActive(int narrationRun) {
-    return mounted && narrationRun == _narrationRun;
+    return mounted &&
+        _isListeningFullTranscript &&
+        narrationRun == _narrationRun;
   }
 
   Future<void> _waitForNarrationDelay(Duration duration) {
@@ -441,6 +474,20 @@ class _FullTranscriptReaderScreenState
     }
   }
 
+  void _highlightNarrationWord(int lineIndex, int wordIndex) {
+    setState(
+      () => _progress = TranscriptReaderProgress(
+        lineIndex: lineIndex,
+        wordIndex: wordIndex,
+        loopingLineIndex: _progress.loopingLineIndex,
+        subtitleLetterCase: _progress.subtitleLetterCase,
+      ),
+    );
+    if (!_hasTextSelection) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _revealActiveWord());
+    }
+  }
+
   Future<void> _trackNarratedWords({
     required int narrationRun,
     required PlayerSubtitleLine line,
@@ -454,19 +501,7 @@ class _FullTranscriptReaderScreenState
     );
     for (int wordIndex = 0; wordIndex < wordCount; wordIndex++) {
       if (!_isNarrationActive(narrationRun)) return;
-      setState(
-        () => _progress = TranscriptReaderProgress(
-          lineIndex: lineIndex,
-          wordIndex: wordIndex,
-          loopingLineIndex: _progress.loopingLineIndex,
-          subtitleLetterCase: _progress.subtitleLetterCase,
-        ),
-      );
-      if (!_hasTextSelection) {
-        WidgetsBinding.instance.addPostFrameCallback(
-          (_) => _revealActiveWord(),
-        );
-      }
+      if (wordIndex != 0) _highlightNarrationWord(lineIndex, wordIndex);
       await _waitForNarrationDelay(interval);
     }
   }

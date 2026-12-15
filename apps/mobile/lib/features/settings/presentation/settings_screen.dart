@@ -493,8 +493,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _SwitchRow(
                 title: '优先阿里云真人音色',
                 description:
-                    '单词/句级朗读优先走云端阿里云（DashScope）音色，音频缓存在 ECS；'
-                    '未登录或服务不可用时回退到本地 TTS。',
+                    '普通单词和句子优先使用云端朗读，服务不可用时可使用设备发音。此设置不影响数字人老师。',
                 value: settings.preferAliyunTts,
                 onChanged: (bool value) {
                   ref
@@ -521,12 +520,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               _SelectRow(
                 title: '陪练引擎',
                 description:
-                    '本地 TTS=头像+语音（推荐，不占 5060 Ti 动态人像）；'
-                    '视频陪练管线=主题对话 + 本地卡通口型。'
-                    '按住说话，松开发送。',
+                    '两种模式均使用所选老师的云端音色。语音暂不可用时，可查看文字并重试。',
                 value: oralCoachBackendOptions.contains(settings.oralCoachBackend)
                     ? settings.oralCoachBackend
-                    : '本地 TTS',
+                    : '数字人陪练',
                 options: oralCoachBackendOptions,
                 onChanged: (String? value) {
                   if (value == null) {

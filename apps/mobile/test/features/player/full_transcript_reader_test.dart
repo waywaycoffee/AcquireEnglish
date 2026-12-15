@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/player/presentation/full_transcript_reader.dart';
 import 'package:common_learn_english/features/player/presentation/player_mock_state.dart';
 import 'package:common_learn_english/features/player/presentation/transcript_reader_session.dart';
@@ -373,7 +374,7 @@ void main() {
   });
 
   testWidgets(
-    'full transcript TTS pauses between lines and highlights narrated words',
+    'selected teacher pauses between lines and highlights narrated words',
     (WidgetTester tester) async {
       final ValueNotifier<TranscriptReaderProgress> progress =
           ValueNotifier<TranscriptReaderProgress>(
@@ -385,6 +386,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: <Override>[
+            companionVoiceProvider.overrideWithValue(_ReaderVoice()),
             wordPronunciationServiceProvider.overrideWith(
               (Ref ref) => WordPronunciationService(
                 speakOverride: (String text) async => spokenLines.add(text),
@@ -450,7 +452,7 @@ void main() {
     },
   );
 
-  testWidgets('full transcript TTS can pause, continue, and stop on close', (
+  testWidgets('full transcript can pause, continue, and stop on close', (
     WidgetTester tester,
   ) async {
     final ValueNotifier<TranscriptReaderProgress> progress =
@@ -466,6 +468,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[
+          companionVoiceProvider.overrideWithValue(_ReaderVoice()),
           wordPronunciationServiceProvider.overrideWith(
             (Ref ref) => WordPronunciationService(
               speakOverride: (String text) async {
@@ -525,6 +528,105 @@ void main() {
     await tester.pumpAndSettle();
     expect(stopCount, 2);
     expect(closed, isTrue);
+  });
+
+  testWidgets('failed original uses Finley, retries only the failed line', (
+    WidgetTester tester,
+  ) async {
+    const TranscriptReaderProgress initial = TranscriptReaderProgress(
+      lineIndex: 0,
+      wordIndex: 0,
+    );
+    final ValueNotifier<TranscriptReaderProgress> progress =
+        ValueNotifier<TranscriptReaderProgress>(initial);
+    addTearDown(progress.dispose);
+    final List<String> events = <String>[];
+    final Completer<String> pending = Completer<String>();
+    int attempts = 0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[
+          learningSettingsProvider.overrideWith(_FinleySettings.new),
+          companionVoiceProvider.overrideWithValue(
+            _ReaderVoice((String id, String text) async {
+              events.add('$id/$text');
+              if (text == 'Next' && ++attempts == 1) {
+                throw StateError('Offline');
+              }
+              if (attempts == 2) return pending.future;
+              return 'https://example.invalid/$id.mp3';
+            }),
+          ),
+          wordPronunciationServiceProvider.overrideWithValue(
+            WordPronunciationService(
+              speakOverride: (String text) async => events.add('played/$text'),
+              stopOverride: () async {},
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          home: FullTranscriptReaderScreen(
+            snapshot: const TranscriptReaderSnapshot(
+              courseTitle: 'Course',
+              episodeTitle: 'Episode',
+              lines: <PlayerSubtitleLine>[
+                PlayerSubtitleLine(
+                  startTime: '00:00',
+                  english: 'Hi',
+                  chinese: '',
+                  startMs: 0,
+                  endMs: 500,
+                ),
+                PlayerSubtitleLine(
+                  startTime: '00:01',
+                  english: 'Next',
+                  chinese: '',
+                  startMs: 1000,
+                  endMs: 1500,
+                ),
+              ],
+              meanings: <String, String>{},
+              progress: initial,
+            ),
+            progressListenable: progress,
+            onPlayFullTranscript: () {
+              events.add('original');
+              throw StateError('No original audio');
+            },
+            onClose: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final Finder button = find.byKey(
+      const ValueKey<String>('reader-play-full-transcript'),
+    );
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(events, <String>[
+      'original',
+      'finley/Hi',
+      'played/Hi',
+      'finley/Next',
+    ]);
+    expect(find.text('继续'), findsOneWidget);
+    await tester.tap(find.text('重试'));
+    await tester.pump();
+    expect(events.last, 'finley/Next');
+    expect(events.where((String e) => e == 'finley/Hi'), hasLength(1));
+    expect(attempts, 2);
+    await tester.tap(button);
+    pending.complete('https://example.invalid/finley.mp3');
+    await tester.pumpAndSettle();
+    expect(events, isNot(contains('played/Next')));
+    await tester.tap(button);
+    await tester.pump();
+    expect(events.last, 'played/Next');
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('tapping a reader word opens the anchored lookup popup', (
@@ -773,6 +875,27 @@ void main() {
       expect(size.width, greaterThan(80));
     }
   });
+}
+
+class _FinleySettings extends LearningSettingsNotifier {
+  @override
+  LearningSettingsState build() =>
+      LearningSettingsState.defaults().copyWith(digitalHumanId: 'finley');
+}
+
+class _ReaderVoice implements CompanionVoice {
+  _ReaderVoice([this.load]);
+
+  final Future<String> Function(String id, String text)? load;
+
+  @override
+  Future<String> resolve(
+    LearningSettingsState settings,
+    String text, {
+    String? selected,
+  }) async =>
+      load?.call(settings.digitalHumanId, text) ??
+      'https://example.invalid/coach.mp3';
 }
 
 class _TestDictionary extends OfflineWordDictionary {

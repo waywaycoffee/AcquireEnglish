@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/reading/presentation/reading_companion_screen.dart';
 import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
@@ -9,12 +11,119 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:common_learn_english/features/reading/domain/companion_dialogue.dart';
 import 'package:common_learn_english/features/digital_human/presentation/guided_lesson_layer.dart';
 
+class _RecordedTeacher extends CompanionVoice {
+  @override
+  Future<String> resolve(
+    LearningSettingsState settings,
+    String text, {
+    String? selected,
+  }) async => 'https://example.org/recording.mp3';
+}
+
 class _Settings extends LearningSettingsNotifier {
   @override
   LearningSettingsState build() => LearningSettingsState.defaults();
 }
 
 void main() {
+  testWidgets(
+    'book sheet and preview change teacher context and reader position',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final heard = <String>[];
+      final visited = <int>[];
+      const lines = [
+        'This dog is light.',
+        'The cat is hungry.',
+        'The apple is red.',
+      ];
+      final lateCaption = Completer<String>();
+      var delaySecond = true;
+      final book = CompanionBook(
+        index: 0,
+        length: lines.length,
+        pageAt: (i) =>
+            CompanionPage(title: 'My book', number: i + 1, total: lines.length),
+        textAt: (i) async =>
+            i == 1 && delaySecond ? lateCaption.future : lines[i],
+        onPageChanged: visited.add,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            learningSettingsProvider.overrideWith(_Settings.new),
+            companionVoiceProvider.overrideWithValue(_RecordedTeacher()),
+            wordPronunciationServiceProvider.overrideWithValue(
+              WordPronunciationService(
+                speakOverride: (line) async {
+                  heard.add(line);
+                },
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => openCompanionPractice(
+                    context,
+                    'book',
+                    'My book',
+                    lines.first,
+                    type: 'tapbook',
+                    conversation: true,
+                    page: book.pageAt(0),
+                    book: book,
+                  ),
+                  child: const Text('Read'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      Future<void> settle() async {
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+        await tester.pump();
+      }
+
+      await tester.tap(find.text('Read'));
+      await settle();
+      expect(heard.single, contains('dog'));
+      await tester.tap(find.byTooltip('嘈杂环境，逐句确认'));
+      await settle();
+      await tester.tap(find.byTooltip('下一页'));
+      await settle();
+      expect(find.textContaining('2 / 3 页'), findsOneWidget);
+      await tester.tap(find.byTooltip('下一页'));
+      await settle();
+      lateCaption.complete(lines[1]);
+      delaySecond = false;
+      await settle();
+      expect(find.textContaining('3 / 3 页'), findsOneWidget);
+      expect(heard, hasLength(2));
+      expect(heard.last, contains('apple'));
+      expect(find.byTooltip('逐句确认已开，点此恢复自动判断'), findsOneWidget);
+      await tester.tap(find.byTooltip('看原文'));
+      await settle();
+      await tester.tap(find.byTooltip('上一页').last);
+      await settle();
+      expect(heard, hasLength(2));
+      await tester.tap(find.byTooltip('关闭原文'));
+      await settle();
+      await settle();
+      expect(visited, [1, 2, 1]);
+      expect(heard.last, contains('cat'));
+      expect(find.textContaining('apple'), findsNothing);
+      expect(find.textContaining('2 / 3 页'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'a narrow page still exposes the story, word audio and answer controls',
     (tester) async {
@@ -25,6 +134,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            companionVoiceProvider.overrideWithValue(_RecordedTeacher()),
             learningSettingsProvider.overrideWith(_Settings.new),
             wordPronunciationServiceProvider.overrideWithValue(
               WordPronunciationService(
@@ -114,6 +224,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            companionVoiceProvider.overrideWithValue(_RecordedTeacher()),
             learningSettingsProvider.overrideWith(_Settings.new),
             readingTutorProvider.overrideWithValue(LearnLoopClient(dio: dio)),
             wordPronunciationServiceProvider.overrideWithValue(
