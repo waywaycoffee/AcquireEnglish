@@ -258,7 +258,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     return _bookLemmas;
   }
 
-  List<ReviewSource> _filteredSources() {
+  List<ReviewSource> _filteredSources(DailyReviewState state) {
     Iterable<ReviewSource> sources = ref.watch(reviewSourcesProvider);
     if (widget.syllabusOnly) {
       final String? bookId = widget.syllabusBookId?.trim();
@@ -283,7 +283,9 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     } else {
       sources = sources.where(
         (ReviewSource source) =>
-            source.key.startsWith('recommended:') == widget.recommended,
+            widget.recommended
+                ? source.key.startsWith('recommended:')
+                : isGeneralReviewSource(source, state),
       );
     }
     if (widget.expressions) {
@@ -380,7 +382,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     // Prefetch without watching: a watch here can markNeedsBuild when an
     // overlay flips TickerMode and resumes paused Riverpod subscriptions.
     ref.read(foundationMediaManifestProvider);
-    final List<ReviewSource> sources = _filteredSources();
+    final List<ReviewSource> sources = _filteredSources(state);
     final DateTime now = ref.read(reviewClockProvider)();
     if (widget.session) _restoreWordPasses(now);
     final ReviewPlan plan = reviewPlanForLearnerLevel(
