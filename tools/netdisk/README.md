@@ -22,3 +22,5 @@ python3 tools/netdisk/english_materials.py \
 ```
 
 仓库已有的 [试卷拆解工具](../exam_bank/decompose_exam.py) 也能生成该格式。扫描卷 OCR、开放式写作评分和实时 AI 交流仍需接入现有服务。
+
+将 IELTS Academic Reading 官方样题合集放在源目录的 `IELTS/` 下。脚本会自动拆出该合集的单选、判断和句尾配对题，只有整组题号和官方答案一一对应时才写入题库。其他版式和扫描件保留待复核记录。`papers.jsonl` 是本地试卷库索引，记录每份原卷的路径、题数、处理状态及待处理问题。状态 `partial` 表示答题页只覆盖已成功拆出的题组。
