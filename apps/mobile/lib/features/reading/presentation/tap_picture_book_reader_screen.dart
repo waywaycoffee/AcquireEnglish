@@ -1695,60 +1695,15 @@ class _PageCanvas extends StatefulWidget {
 class _PageCanvasState extends State<_PageCanvas> {
   /// width / height of the decoded page image; null until resolved.
   double? _imageAspect;
-  ImageStream? _stream;
-  ImageStreamListener? _listener;
-
-  @override
-  void initState() {
-    super.initState();
-    _resolveImageAspect(widget.page.imageUrl);
-  }
 
   @override
   void didUpdateWidget(covariant _PageCanvas oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.page.imageUrl != widget.page.imageUrl) {
-      _resolveImageAspect(widget.page.imageUrl);
-    }
+    if (oldWidget.page.imageUrl != widget.page.imageUrl) _imageAspect = null;
   }
 
-  @override
-  void dispose() {
-    _detachImageListener();
-    super.dispose();
-  }
-
-  void _detachImageListener() {
-    final ImageStream? stream = _stream;
-    final ImageStreamListener? listener = _listener;
-    if (stream != null && listener != null) {
-      stream.removeListener(listener);
-    }
-    _stream = null;
-    _listener = null;
-  }
-
-  void _resolveImageAspect(String url) {
-    _detachImageListener();
-    _imageAspect = null;
-    if (url.trim().isEmpty) return;
-    final ImageStream stream = NetworkImage(
-      url,
-    ).resolve(ImageConfiguration.empty);
-    late final ImageStreamListener listener;
-    listener = ImageStreamListener((ImageInfo info, bool _) {
-      final double w = info.image.width.toDouble();
-      final double h = info.image.height.toDouble();
-      if (!mounted || w <= 0 || h <= 0) return;
-      final double aspect = w / h;
-      if (_imageAspect != null && (_imageAspect! - aspect).abs() < 0.001) {
-        return;
-      }
-      setState(() => _imageAspect = aspect);
-    }, onError: (Object _, StackTrace? __) {});
-    _stream = stream;
-    _listener = listener;
-    stream.addListener(listener);
+  void _updateImageAspect(double aspect) {
+    if (_imageAspect != aspect) setState(() => _imageAspect = aspect);
   }
 
   /// 缩放按钮组：PDF 阅读器式的 − / 百分比 / ＋，不抢点词手势。
@@ -1879,6 +1834,7 @@ class _PageCanvasState extends State<_PageCanvas> {
                           child: widget.page.imageUrl.isNotEmpty
                               ? TapPageImage(
                                   url: widget.page.imageUrl,
+                                  onAspect: _updateImageAspect,
                                   // Canvas matches image aspect → fill maps OCR 1:1.
                                   fit: BoxFit.fill,
                                 )
