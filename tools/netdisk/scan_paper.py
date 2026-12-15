@@ -19,6 +19,7 @@ NOISE = re.compile(r"根据|选择|任务|思维导图|给下列|填一填|读�
 DURATION = re.compile(r"(?:考试)?时间[：:]\s*\d+\s*分钟")
 PAPER_TITLE = re.compile(r"(Unit|单元|期中|期末|专项|阶段|真题|模拟)", re.I)
 HEADING = re.compile(r"专项突破提优卷")
+PAIR = re.compile(r"[（(]\s*([A-Za-z][A-Za-z'’ -]{1,18})\s*/\s*([A-Za-z][A-Za-z'’ -]{1,18})\s*[）)]")
 SECTION_LABEL = re.compile(r"^(核心素养巩固|关键能力提优|同步单元\s*分层提优|素养巩固)$")
 
 
@@ -133,7 +134,7 @@ def build(item, section):
         return None
     marks = list(OPTION.finditer(text))
     if len(marks) < 2 or [mark.group(1) for mark in marks] != [chr(65 + i) for i in range(len(marks))]:
-        return None
+        return build_pair(item, text, section)
     stem = text[: marks[0].start()].strip(" ，,。;；")
     options = []
     for index, mark in enumerate(marks):
@@ -158,4 +159,37 @@ def build(item, section):
         "paper": item.get("paper", ""),
         "source_page": item["page"],
         "q_type": "choice",
+    }
+
+
+def build_pair(item, text, section):
+    """括号里给两个词让选的填空题（如“（sweep/cook）”）转成两选项题。"""
+    if OPTION.search(text):
+        return None
+    pairs = list(PAIR.finditer(text))
+    if len(pairs) != 1:
+        return None
+    left, right = (value.strip() for value in pairs[0].groups())
+    if not left or not right or left.lower() == right.lower():
+        return None
+    stem = f"{text[:pairs[0].start()]} ____ {text[pairs[0].end():]}".strip()
+    stem = re.sub(r"\s+", " ", stem).strip(" ，,。;；")
+    if not 8 <= len(stem) <= 120:
+        return None
+    if "/" in stem or stem.count("（") != stem.count("）") or stem.count("(") != stem.count(")"):
+        return None
+    if re.search(r"[.。！？]\s*____", stem):
+        return None
+    if "分）" in stem or "听力" in stem or "听录音" in stem:
+        return None
+    return {
+        "q_no": item["q_no"],
+        "stem": stem,
+        "options": [{"key": "A", "text": left}, {"key": "B", "text": right}],
+        "answer": "",
+        "needs_review": True,
+        "section": section,
+        "paper": item.get("paper", ""),
+        "source_page": item["page"],
+        "q_type": "choice_pair",
     }
