@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import answer_book
 import english_materials
 import scan_paper
 from ielts_reading import split_booklet
@@ -182,6 +183,7 @@ def ingest_one(path, relative, job, binary, report):
                 encoding="utf-8",
             )
         rows, issues = scan_paper.extract(pages)
+        entry["answer_papers"] = answer_book.attach(rows, pages)
     seen, unique = set(), []
     for row in rows:
         key = (row.get("section", ""), row.get("q_no"), row["stem"],
