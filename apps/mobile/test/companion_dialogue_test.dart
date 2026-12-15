@@ -98,6 +98,12 @@ void main() {
     },
   );
 
+  test('lift survives OCR across a line break and an affirmative answer', () {
+    final page = bookCaption(['This dog is light.', 'I can litt', 'it.']);
+    final question = openingLine(page)!;
+    expect(question, 'This dog is light. I can lift it. Can I lift it?');
+    expect(quickReadingTurn(page, 'Yes', question), contains("That's right"));
+  });
   test('page OCR and grounded opening', () {
     expect(
       usablePageText('~ O oo = C __ as DD ore yo ct 2 aO C FI Light'),

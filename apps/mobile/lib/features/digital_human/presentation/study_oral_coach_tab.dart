@@ -1453,7 +1453,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     setState(() => _englishVoiceId = chosen.isEmpty ? null : chosen);
     try {
       await SharedPreferencesAsync().setString(
-        '$coachEnglishVoicePreference:${persona.id}',
+        coachVoicePreferenceKey(persona),
         chosen,
       );
     } catch (_) {
@@ -1862,7 +1862,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             // Normal Q&A responsiveness is the priority. If cloud TTS cannot
             // produce first audio quickly, fall back to on-device speech;
             // lip-sync/high-fidelity voice must never hold the turn hostage.
-            latencyBudget: const Duration(milliseconds: 1200),
+            latencyBudget: _coachVoice(persona) == 'longanfengyue'
+                ? const Duration(seconds: 10)
+                : const Duration(milliseconds: 1200),
           );
           if (gen != _speakGen) return;
           remote = result?.url;

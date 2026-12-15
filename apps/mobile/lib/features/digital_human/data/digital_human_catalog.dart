@@ -90,7 +90,7 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     assetPath: 'assets/img/digital_human/mia.webp',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
-    voiceLabel: '龙安风悦 · 中英双语',
+    voiceLabel: '龙安风悦 3.0 Flash · 中英双语',
     voiceGender: 'female',
     recommendedVoiceId: 'longanfengyue',
     isAsianAppearance: true,

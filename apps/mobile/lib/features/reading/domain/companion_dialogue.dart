@@ -1,3 +1,5 @@
+import 'tap_picture_book.dart' show correctTapOcr;
+
 bool asksForReadingHelp(String text) {
   final line = text.trim().toLowerCase().replaceAll('’', "'");
   return RegExp(
@@ -45,7 +47,9 @@ String bookCaption(Iterable<String> lines) {
             ).hasMatch(s),
       )
       .toList();
-  return cleaned.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+  return correctTapOcr(
+    cleaned.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim(),
+  );
 }
 
 List<String> readingLines(String text) => text

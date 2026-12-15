@@ -14,7 +14,7 @@ void main() {
         persona: emma,
         text: '看着眼前这些东西（couch），用自己的话跟我说一说。',
       ),
-      'longanfengyue',
+      'longanfengyue_v3.1',
     );
     expect(
       lessonSpeechVoice(
@@ -22,7 +22,7 @@ void main() {
         text: 'Look at the couch.',
         sameSpeakerAsChinese: true,
       ),
-      'longanfengyue',
+      'longanfengyue_v3.1',
     );
   });
 
@@ -38,5 +38,10 @@ void main() {
       lessonSpeechVoice(persona: _persona('mia'), text: '看着沙发，跟我说一说。'),
       'longanfengyue',
     );
+    expect(
+      lessonSpeechVoice(persona: _persona('mia'), text: 'Hello!'),
+      'longanfengyue',
+    );
+    expect(normalizeCoachVoiceId('longanfengyue'), 'longanfengyue');
   });
 }
