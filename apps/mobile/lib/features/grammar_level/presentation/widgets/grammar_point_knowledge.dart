@@ -25,7 +25,7 @@ Future<void> showGrammarPointKnowledge(
         children: <Widget>[
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: GrammarTheme.textPrimary,
               fontSize: 21,
               fontWeight: FontWeight.w800,
@@ -65,7 +65,7 @@ class GrammarPointKnowledge extends ConsumerWidget {
             if (catalog.byId(id) case final GrammarKnowledgeItem item) item,
         ];
         if (items.isEmpty) {
-          return const Text(
+          return Text(
             '从本节点的「知识讲解」关开始学习。',
             style: TextStyle(color: GrammarTheme.textSecondary),
           );
@@ -73,7 +73,7 @@ class GrammarPointKnowledge extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
+            Text(
               '知识讲解',
               style: TextStyle(
                 color: GrammarTheme.textPrimary,
@@ -85,15 +85,15 @@ class GrammarPointKnowledge extends ConsumerWidget {
               const SizedBox(height: 12),
               Text(
                 item.name,
-                style: const TextStyle(
-                  color: GrammarTheme.lime,
+                style: TextStyle(
+                  color: GrammarTheme.limeMuted,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 item.brief,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textSecondary,
                   height: 1.5,
                 ),
@@ -103,7 +103,7 @@ class GrammarPointKnowledge extends ConsumerWidget {
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     '先修知识：${item.dependsOn.map((String id) => catalog.byId(id)?.name ?? id).join('、')}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GrammarTheme.textMuted,
                       fontSize: 12,
                     ),
@@ -134,7 +134,7 @@ class _ChapterNotesState extends ConsumerState<_ChapterNotes> {
         : null;
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
-      title: const Text(
+      title: Text(
         '展开知识小节',
         style: TextStyle(color: GrammarTheme.textSecondary, fontSize: 13),
       ),
@@ -161,7 +161,7 @@ class _ChapterNotesState extends ConsumerState<_ChapterNotes> {
                       children: <Widget>[
                         Text(
                           section.titleZh,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GrammarTheme.textPrimary,
                             fontWeight: FontWeight.w700,
                           ),
@@ -171,7 +171,7 @@ class _ChapterNotesState extends ConsumerState<_ChapterNotes> {
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
                               section.definitionZh,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GrammarTheme.textSecondary,
                                 height: 1.5,
                               ),
@@ -182,7 +182,7 @@ class _ChapterNotesState extends ConsumerState<_ChapterNotes> {
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
                               '${example.sentenceEn}\n${example.sentenceZh}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GrammarTheme.textSecondary,
                                 height: 1.5,
                               ),

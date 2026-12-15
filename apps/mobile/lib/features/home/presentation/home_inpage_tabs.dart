@@ -134,7 +134,7 @@ class HomeTabConfirmPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppDesignTokens.brightness = Brightness.dark;
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
@@ -237,7 +237,7 @@ class _ConfirmRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     const List<IconData> icons = <IconData>[
       Icons.home_rounded,
       Icons.auto_awesome_outlined,
@@ -273,7 +273,7 @@ class _StudyTabPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     return ListView(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
       children: <Widget>[
@@ -342,7 +342,7 @@ class _RecommendTabPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: <Widget>[
@@ -405,7 +405,7 @@ class _SettingsTabPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: <Widget>[

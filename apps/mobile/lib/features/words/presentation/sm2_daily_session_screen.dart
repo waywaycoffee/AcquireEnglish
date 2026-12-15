@@ -14,11 +14,11 @@ class Sm2DailySessionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F1419),
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        backgroundColor: const Color(0xFF0F1419),
-        foregroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         title: const Text('今日背词'),
       ),
       body: Padding(
@@ -26,21 +26,21 @@ class Sm2DailySessionScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Text(
+            Text(
               '背单词计划已统一为「每日复习」（FSRS）',
               style: TextStyle(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 20,
                 fontWeight: FontWeight.w900,
                 height: 1.35,
               ),
             ),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               '收藏单词与短语会按遗忘曲线统一调度。旧版 SM-2 会话入口已停用，'
               '本地进度字段仍保留，不影响云端同步。',
               style: TextStyle(
-                color: Color(0xFF94A3B8),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 height: 1.45,
               ),
             ),
@@ -51,7 +51,7 @@ class Sm2DailySessionScreen extends StatelessWidget {
                 backgroundColor: const Color(0xFF22C55E),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: const Text(
+              child: Text(
                 '前往每日复习',
                 style: TextStyle(fontWeight: FontWeight.w800),
               ),

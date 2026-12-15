@@ -972,7 +972,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                               : '今天的复习，完成了')
                         : '${widget.practice ? '自由练习' : '计划复习'} · ${index < 0 ? completed + 1 : index + 1}/${keys.length}',
                     key: const Key('daily-review-session-progress'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: ReviewRecallTheme.textPrimary,
                     ),
@@ -980,7 +980,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   if (!finished)
                     Text(
                       '还剩 ${keys.length - completed}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: ReviewRecallTheme.textSecondary,
                       ),
                     ),
@@ -1146,7 +1146,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                       : widget.practice
                                       ? '这轮自由复习完成了'
                                       : '今天的复习，完成了',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 26,
                                     fontWeight: FontWeight.w900,
                                     color: ReviewRecallTheme.textPrimary,
@@ -1164,7 +1164,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                       ? '去词书架选择要学习的词书。'
                                       : '把一点点进步累积起来。剩下的交给时间。',
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     height: 1.7,
                                     color: ReviewRecallTheme.textSecondary,
                                   ),
@@ -1194,7 +1194,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                         Text(
                                           '${_sessionRatings.length} 条 · ${(_activeMilliseconds / 60000).ceil().clamp(1, 999)} 分钟',
                                           key: const Key('review-saved-summary'),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 22,
                                             fontWeight: FontWeight.w900,
                                             color: ReviewRecallTheme.textPrimary,
@@ -1204,7 +1204,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                                         Text(
                                           '记得 / 很轻松 ${_sessionRatings.values.where((fsrs.Rating v) => v == fsrs.Rating.good || v == fsrs.Rating.easy).length} 条\n'
                                           '吃力 ${_sessionRatings.values.where((fsrs.Rating v) => v == fsrs.Rating.hard).length} 条 · 忘记 ${_sessionRatings.values.where((fsrs.Rating v) => v == fsrs.Rating.again).length} 条',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             height: 1.55,
                                             color:
                                                 ReviewRecallTheme.textSecondary,
@@ -2308,7 +2308,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                 Text(
                   '没想起来也没关系，诚实反馈更有帮助。',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     height: 1.5,
                     color: ReviewRecallTheme.textMuted,
@@ -2445,7 +2445,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   !widget.practice &&
                   !stickyRatings) ...<Widget>[
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   '按真实回忆情况选择',
                   style: TextStyle(
                     fontSize: 13,
@@ -2463,7 +2463,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
                   designRich: richWordCard,
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   '点一下即保存并进入下一条。',
                   style: TextStyle(
                     fontSize: 11,
@@ -2517,7 +2517,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
             const Divider(height: 16),
             Text(
               speakStage ? '按真实跟读情况选择' : '按真实回忆情况选择',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
                 fontWeight: FontWeight.w700,
@@ -2534,7 +2534,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
               designRich: richWordCard && !speakStage,
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               '点一下即保存并进入下一条。',
               style: TextStyle(
                 fontSize: 11,

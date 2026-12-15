@@ -250,7 +250,7 @@ class _EarGrindHubScreenState extends ConsumerState<EarGrindHubScreen> {
                       color: EarPolishTheme.lime.withValues(alpha: 0.35),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: <Widget>[
                       Icon(
                         Icons.hearing_rounded,

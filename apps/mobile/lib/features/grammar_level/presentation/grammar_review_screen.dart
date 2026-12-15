@@ -39,7 +39,7 @@ class GrammarReviewScreen extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const Text(
+              Text(
                 '暂时无法加载复习，请检查网络后重试',
                 style: TextStyle(color: GrammarTheme.textSecondary),
               ),
@@ -70,7 +70,7 @@ class GrammarReviewScreen extends ConsumerWidget {
               children: <Widget>[
                 Text(
                   groups.isEmpty ? '今天没有到期错题' : '今天复习 ${items.length} 道错题',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GrammarTheme.textPrimary,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -81,7 +81,7 @@ class GrammarReviewScreen extends ConsumerWidget {
                   groups.isEmpty
                       ? '做错的题会按复习计划出现在这里。也可以回到路径重练已学关卡。'
                       : '回到原关卡巩固，答对的错题会移出复习池。每次最多展示 30 题。',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GrammarTheme.textSecondary,
                     height: 1.5,
                   ),
@@ -99,7 +99,7 @@ class GrammarReviewScreen extends ConsumerWidget {
                           Text(
                             (entry.value.first['point_title'] as String?) ??
                                 '语法巩固',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GrammarTheme.textPrimary,
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
@@ -108,7 +108,7 @@ class GrammarReviewScreen extends ConsumerWidget {
                           const SizedBox(height: 6),
                           Text(
                             '${entry.value.length} 道待复习错题',
-                            style: const TextStyle(color: GrammarTheme.lime),
+                            style: TextStyle(color: GrammarTheme.limeMuted),
                           ),
                           for (final Map<String, dynamic> row in entry.value) ...<Widget>[
                             const SizedBox(height: 10),
@@ -116,7 +116,7 @@ class GrammarReviewScreen extends ConsumerWidget {
                               (row['item'] as Map<String, dynamic>?)?['stem']
                                       as String? ??
                                   '回到关卡巩固这一题',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GrammarTheme.textSecondary,
                                 height: 1.4,
                               ),

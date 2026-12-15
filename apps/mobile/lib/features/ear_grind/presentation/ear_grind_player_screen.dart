@@ -72,7 +72,7 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
           foregroundColor: EarPolishTheme.textPrimary,
           title: const Text('磨耳朵'),
         ),
-        body: const Center(
+        body: Center(
           child: Text(
             '尚未选择媒体',
             style: TextStyle(color: EarPolishTheme.textSecondary),
@@ -93,7 +93,7 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
                 children: <Widget>[
                   IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_back_rounded,
                       color: EarPolishTheme.textPrimary,
                     ),
@@ -105,7 +105,7 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
                         Text(
                           '磨耳朵 · 后台播放',
                           style: TextStyle(
-                            color: EarPolishTheme.lime,
+                            color: EarPolishTheme.limeMuted,
                             fontWeight: FontWeight.w800,
                             fontSize: 13,
                           ),
@@ -114,7 +114,7 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
                           session.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: EarPolishTheme.textPrimary,
                             fontWeight: FontWeight.w700,
                             fontSize: 15,

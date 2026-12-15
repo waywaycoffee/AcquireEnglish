@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/presentation/oral_teacher_selector.dart';
 import '../domain/chunk_course.dart';
 import '../data/chunk_library.dart';
 import '../domain/chunk_practice.dart';
@@ -137,9 +138,14 @@ class _StudioState extends ConsumerState<_Studio> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('语块情景课'),
+        title: const Text('语块情景课', style: TextStyle(fontSize: 18)),
         actions: [
           Text('${library.lessons.length} 个义项'),
+          IconButton(
+            tooltip: '选择数字人',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => openOralTeacherPicker(context, ref),
+          ),
           IconButton(
             tooltip: '更新语块库',
             onPressed: loading ? null : sync,

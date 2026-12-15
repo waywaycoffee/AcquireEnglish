@@ -289,7 +289,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
     final _Actor speaker = leftSpeaking ? left : right;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0B120E),
+      backgroundColor: GrammarTheme.bg,
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -349,7 +349,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
 
   Widget _buildIntro() {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B120E),
+      backgroundColor: GrammarTheme.bg,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
@@ -360,16 +360,16 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                 children: <Widget>[
                   IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.close_rounded,
-                      color: Colors.white70,
+                      color: GrammarTheme.textSecondary,
                     ),
                   ),
                   const Spacer(),
-                  const Text(
+                  Text(
                     '剧场闯关',
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: GrammarTheme.textSecondary,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2,
                     ),
@@ -379,8 +379,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
               const Spacer(),
               Text(
                 '第 ${widget.chapterNumber} 章',
-                style: const TextStyle(
-                  color: GrammarTheme.lime,
+                style: TextStyle(
+                  color: GrammarTheme.limeMuted,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 2,
                 ),
@@ -388,8 +388,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
               const SizedBox(height: 10),
               Text(
                 widget.chapterTitle,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: GrammarTheme.textPrimary,
                   fontSize: 34,
                   height: 1.2,
                   fontWeight: FontWeight.w900,
@@ -398,8 +398,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
               const SizedBox(height: 14),
               Text(
                 '${_acts.length} 幕 · 台词里留空 · 一心三命 · 最后一幕是首领战',
-                style: const TextStyle(
-                  color: Colors.white54,
+                style: TextStyle(
+                  color: GrammarTheme.textMuted,
                   fontSize: 15,
                   height: 1.5,
                 ),
@@ -412,7 +412,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                       padding: const EdgeInsets.only(right: 12),
                       child: CircleAvatar(
                         radius: 30,
-                        backgroundColor: Colors.white10,
+                        backgroundColor: GrammarTheme.cardElevated,
                         backgroundImage: AssetImage(a.asset),
                       ),
                     ),
@@ -439,16 +439,16 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
   Widget _buildResult() {
     final int stars = _stars;
     return Scaffold(
-      backgroundColor: const Color(0xFF0B120E),
+      backgroundColor: GrammarTheme.bg,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
           children: <Widget>[
             const SizedBox(height: 8),
-            const Text(
+            Text(
               '本章闯关完成',
               style: TextStyle(
-                color: Colors.white,
+                color: GrammarTheme.textPrimary,
                 fontSize: 28,
                 fontWeight: FontWeight.w900,
               ),
@@ -456,7 +456,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
             const SizedBox(height: 6),
             Text(
               '${widget.chapterTitle} · 第 ${widget.chapterNumber} 章',
-              style: const TextStyle(color: Colors.white54, fontSize: 14),
+              style: TextStyle(color: GrammarTheme.textMuted, fontSize: 14),
             ),
             const SizedBox(height: 18),
             Row(
@@ -466,7 +466,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                     padding: const EdgeInsets.only(right: 6),
                     child: Icon(
                       i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
-                      color: i < stars ? GrammarTheme.lime : Colors.white24,
+                      color: i < stars ? GrammarTheme.lime : GrammarTheme.border,
                       size: 40,
                     ),
                   ),
@@ -478,10 +478,10 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
             _ResultRow(label: '糖果', value: '+$_candy'),
             if (_missed.isNotEmpty) ...<Widget>[
               const SizedBox(height: 22),
-              const Text(
+              Text(
                 '错句回顾',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: GrammarTheme.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
@@ -492,7 +492,7 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.06),
+                    color: GrammarTheme.textPrimary.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
@@ -500,8 +500,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                     children: <Widget>[
                       Text(
                         m.hint,
-                        style: const TextStyle(
-                          color: GrammarTheme.lime,
+                        style: TextStyle(
+                          color: GrammarTheme.limeMuted,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                         ),
@@ -509,8 +509,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                       const SizedBox(height: 4),
                       Text(
                         m.english,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: GrammarTheme.textPrimary,
                           fontSize: 16,
                           height: 1.45,
                           fontWeight: FontWeight.w600,
@@ -519,8 +519,8 @@ class _GrammarStageScreenState extends State<GrammarStageScreen> implements Comp
                       if (m.chinese.isNotEmpty)
                         Text(
                           m.chinese,
-                          style: const TextStyle(
-                            color: Colors.white54,
+                          style: TextStyle(
+                            color: GrammarTheme.textMuted,
                             fontSize: 14,
                             height: 1.4,
                           ),
@@ -642,8 +642,8 @@ class _StageTopBar extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: <Color>[
             isBossAct
-                ? const Color(0xFF2A1414)
-                : const Color(0xFF101C14),
+                ? Theme.of(context).colorScheme.errorContainer
+                : GrammarTheme.limeSoft,
             Colors.transparent,
           ],
         ),
@@ -655,7 +655,7 @@ class _StageTopBar extends StatelessWidget {
             children: <Widget>[
               IconButton(
                 onPressed: onClose,
-                icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                icon: Icon(Icons.close_rounded, color: GrammarTheme.textSecondary),
               ),
               Expanded(
                 child: Text(
@@ -665,7 +665,7 @@ class _StageTopBar extends StatelessWidget {
                   style: TextStyle(
                     color: isBossAct
                         ? const Color(0xFFFF8A80)
-                        : Colors.white,
+                        : GrammarTheme.textPrimary,
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
                   ),
@@ -675,8 +675,8 @@ class _StageTopBar extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 '$candy',
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: GrammarTheme.textPrimary,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -693,8 +693,8 @@ class _StageTopBar extends StatelessWidget {
                   ),
                   child: Text(
                     'x$combo',
-                    style: const TextStyle(
-                      color: GrammarTheme.lime,
+                    style: TextStyle(
+                      color: GrammarTheme.limeMuted,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -710,7 +710,7 @@ class _StageTopBar extends StatelessWidget {
                     i < hearts ? Icons.favorite_rounded : Icons.favorite_border,
                     color: i < hearts
                         ? const Color(0xFFFF6E6E)
-                        : Colors.white24,
+                        : GrammarTheme.border,
                     size: 18,
                   ),
                 ),
@@ -720,7 +720,7 @@ class _StageTopBar extends StatelessWidget {
                   '$actLabel · $actTitle',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                  style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
                 ),
               ),
             ],
@@ -731,7 +731,7 @@ class _StageTopBar extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress.clamp(0.0, 1.0),
               minHeight: 4,
-              backgroundColor: Colors.white12,
+              backgroundColor: GrammarTheme.border,
               valueColor: AlwaysStoppedAnimation<Color>(
                 isBossAct ? const Color(0xFFFF8A80) : GrammarTheme.lime,
               ),
@@ -749,11 +749,11 @@ class _NightBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: RadialGradient(
           center: Alignment(0.4, -0.8),
           radius: 1.2,
-          colors: <Color>[Color(0xFF1B3B2A), Color(0xFF0B120E)],
+          colors: <Color>[GrammarTheme.limeSoft, GrammarTheme.bg],
         ),
       ),
       child: Align(
@@ -810,7 +810,7 @@ class _ActorView extends StatelessWidget {
               child: Text(
                 actor.name,
                 style: TextStyle(
-                  color: active ? GrammarTheme.lime : Colors.white54,
+                  color: active ? GrammarTheme.limeMuted : GrammarTheme.textMuted,
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                 ),
@@ -900,10 +900,10 @@ class _DialogueBox extends StatelessWidget {
               ),
             ),
           ),
-          child: const Text(
+          child: Text(
             '？',
             style: TextStyle(
-              color: GrammarTheme.lime,
+              color: GrammarTheme.limeMuted,
               fontSize: 19,
               fontWeight: FontWeight.w900,
             ),
@@ -963,7 +963,7 @@ class _DialogueBox extends StatelessWidget {
             Text(
               beat.chinese,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.92),
+                color: GrammarTheme.textPrimary.withValues(alpha: 0.92),
                 fontSize: beat.narration ? 19 : 17,
                 height: 1.6,
                 fontWeight: beat.narration ? FontWeight.w700 : FontWeight.w500,
@@ -1011,10 +1011,10 @@ class _DialogueBox extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: onNext,
-                child: const Text(
+                child: Text(
                   '继续 →',
                   style: TextStyle(
-                    color: GrammarTheme.lime,
+                    color: GrammarTheme.limeMuted,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -1042,9 +1042,9 @@ class _OptionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color bg = Colors.white.withValues(alpha: 0.06);
-    Color border = Colors.white24;
-    Color fg = Colors.white;
+    Color bg = GrammarTheme.textPrimary.withValues(alpha: 0.06);
+    Color border = GrammarTheme.border;
+    Color fg = GrammarTheme.textPrimary;
     if (state == _OptionState.wrong) {
       bg = const Color(0x33FF6E6E);
       border = const Color(0xFFFF6E6E);
@@ -1092,13 +1092,13 @@ class _ResultRow extends StatelessWidget {
         children: <Widget>[
           Text(
             label,
-            style: const TextStyle(color: Colors.white54, fontSize: 15),
+            style: TextStyle(color: GrammarTheme.textMuted, fontSize: 15),
           ),
           const Spacer(),
           Text(
             value,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
+              color: GrammarTheme.textPrimary,
               fontSize: 17,
               fontWeight: FontWeight.w800,
             ),

@@ -1,5 +1,6 @@
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
+import '../../shared/presentation/card_motion.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -181,7 +182,7 @@ class _CardBodyState extends ConsumerState<_CardBody>
 
   late final AnimationController _flip = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 460),
+    duration: const Duration(milliseconds: 360),
   );
   bool _showBack = false;
   final TextEditingController _answer = TextEditingController();
@@ -196,7 +197,9 @@ class _CardBodyState extends ConsumerState<_CardBody>
   }
 
   void _toggle() {
-    if (_showBack) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _flip.value = _showBack ? 0 : 1;
+    } else if (_showBack) {
       _flip.reverse();
     } else {
       _flip.forward();
@@ -237,13 +240,19 @@ class _CardBodyState extends ConsumerState<_CardBody>
     final FlashcardCard card = widget.card;
     final FlashcardGrade? lastGrade = _grade ?? widget.attempts.firstOrNull;
 
+    final Widget front = RepaintBoundary(child: _CardFront(
+      card: card,
+      retrying: widget.retrying,
+      onRetry: widget.onRetryIllustration,
+    ));
+    final Widget back = RepaintBoundary(child: _CardBack(card: card));
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: <Widget>[
         AnimatedBuilder(
           animation: _flip,
           builder: (BuildContext context, Widget? _) {
-            final double angle = _flip.value * math.pi;
+            final double angle = Curves.easeInOutCubic.transform(_flip.value) * math.pi;
             final bool backVisible = angle > math.pi / 2;
             return Transform(
               alignment: Alignment.center,
@@ -254,13 +263,9 @@ class _CardBodyState extends ConsumerState<_CardBody>
                   ? Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.identity()..rotateY(math.pi),
-                      child: _CardBack(card: card),
+                      child: back,
                     )
-                  : _CardFront(
-                      card: card,
-                      retrying: widget.retrying,
-                      onRetry: widget.onRetryIllustration,
-                    ),
+                  : front,
             );
           },
         ),
@@ -293,7 +298,7 @@ class _CardBodyState extends ConsumerState<_CardBody>
           ),
           if (lastGrade != null) ...<Widget>[
             const SizedBox(height: 14),
-            _GradeCard(grade: lastGrade, words: card.words),
+            CardMotion(identity: lastGrade, child: _GradeCard(grade: lastGrade, words: card.words)),
           ],
         ] else ...<Widget>[
           _StoryHint(card: card),
