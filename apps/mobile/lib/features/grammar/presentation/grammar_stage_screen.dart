@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'package:flutter/material.dart';
 
 import '../domain/grammar_graph.dart';
@@ -29,7 +30,16 @@ class GrammarStageScreen extends StatefulWidget {
   State<GrammarStageScreen> createState() => _GrammarStageScreenState();
 }
 
-class _GrammarStageScreenState extends State<GrammarStageScreen> {
+class _GrammarStageScreenState extends State<GrammarStageScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    if (_acts.isEmpty || _finished || _showIntro) {
+      return CompanionPassage('语法闯关', widget.chapterTitle);
+    }
+    return CompanionPassage(widget.chapterTitle,
+        [_beat.english, _beat.chinese, ..._beat.options].join('\n'));
+  }
+
   late final List<_Act> _acts = _buildActs();
 
   int _actIndex = 0;

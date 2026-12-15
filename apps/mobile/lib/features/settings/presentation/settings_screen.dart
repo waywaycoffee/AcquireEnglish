@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../ai_tutor/presentation/companion_ball_controller.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -426,6 +427,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 onChanged: (double value) => ref
                     .read(learningSettingsProvider.notifier)
                     .setSubtitleWordHighlightBorderWidth(value),
+              ),
+              _SwitchRow(
+                title: '数字人伴读悬浮球',
+                description: '点击学习当前内容，长按切换伴读模式。',
+                value: ref.watch(companionBallEnabledProvider),
+                onChanged: (bool value) =>
+                    ref.read(companionBallProvider.notifier).setEnabled(value),
               ),
               _SwitchRow(
                 title: '每日打卡提醒',

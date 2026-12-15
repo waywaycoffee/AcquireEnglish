@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import '../../learner_model/domain/learner_skill_profile.dart';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 import '../../ear_grind/data/ear_grind_controller.dart';
@@ -269,7 +270,19 @@ class PadPortraitPlayerScreen extends ConsumerStatefulWidget {
 }
 
 class PadPortraitPlayerScreenState
-    extends ConsumerState<PadPortraitPlayerScreen> {
+    extends ConsumerState<PadPortraitPlayerScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    await _pauseVideoForTeach();
+    if (!mounted || !state.hasLines) return const CompanionPassage('视频字幕', '');
+    final line = state.lines[state.activeLineIndex.clamp(0, state.lines.length - 1)];
+    final launch = banxueLaunchFromSubtitle(
+      line: line, episodeId: widget.episodeId, allLines: state.lines,
+    );
+    return CompanionPassage('当前字幕', launch.contextPassage,
+        type: 'episode', id: launch.materialId);
+  }
+
   late final PlayerMockState state;
   final TranscriptReaderSession _transcriptReaderSession =
       TranscriptReaderSession();
@@ -402,7 +415,6 @@ class PadPortraitPlayerScreenState
   bool _spannedVideoReady = false;
 
   CompanionMediaHostRegistry? _mediaHost;
-  CompanionBallController? _fullscreenBall;
   EarGrindController? _earController;
   EarGrindSession? _earSession;
 
@@ -667,17 +679,11 @@ class PadPortraitPlayerScreenState
     if (host != null && host.pauseVideo == _pauseVideoForTeach) {
       host.clearVideo();
     }
-    final ball = _fullscreenBall;
     final ear = _earController;
     final session = _earSession;
-    if (ball != null || ear != null) {
+    if (ear != null && session != null) {
       scheduleMicrotask(() {
-        if (ball != null && host?.pauseVideo == null) {
-          ball.setFullscreenSuppress(false);
-        }
-        if (ear != null && session != null) {
-          unawaited(ear.closeIfCurrent(session));
-        }
+        unawaited(ear.closeIfCurrent(session));
       });
     }
     final Player? live = _videoPlayer;
@@ -8291,11 +8297,10 @@ class PadPortraitPlayerScreenState
     setState(() {
       _isFullscreenOpen = true;
     });
-    _fullscreenBall = ref.read(companionBallProvider.notifier);
-    _fullscreenBall!.setFullscreenSuppress(true);
     try {
       nextEpisodeId = await Navigator.of(context).push<String>(
         MaterialPageRoute<String>(
+          settings: RouteSettings(name: '/video/fullscreen', arguments: this),
           builder: (BuildContext context) => ValueListenableBuilder<int>(
             valueListenable: _fullscreenVideoRevision,
             builder: (BuildContext context, int _, Widget? child) {
@@ -8393,8 +8398,6 @@ class PadPortraitPlayerScreenState
         setState(() {
           _isFullscreenOpen = false;
         });
-        ref.read(companionBallProvider.notifier).setFullscreenSuppress(false);
-        _fullscreenBall = null;
       }
     }
     if (!mounted ||

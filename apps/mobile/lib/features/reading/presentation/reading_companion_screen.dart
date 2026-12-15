@@ -53,6 +53,7 @@ Future<void> openCompanionPractice(
   if (text.isEmpty) return;
   await Navigator.of(context).push<void>(
     MaterialPageRoute(
+      settings: const RouteSettings(name: '/companion/practice'),
       builder: (_) => ReadingCompanionScreen(
         page: page,
         conversation: conversation,

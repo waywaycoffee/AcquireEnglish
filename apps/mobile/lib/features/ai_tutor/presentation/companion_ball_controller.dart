@@ -89,7 +89,9 @@ const String kCompanionBallOffsetYPrefsKey = 'companion_ball_offset_y_v1';
 /// Default routes where the system orb must not cover the surface.
 const List<String> kCompanionBallDefaultSuppressRoutes = <String>[
   '/ai-tutor/session',
-  '/ear-grind/play',
+  '/login',
+  '/register',
+  '/onboarding',
 ];
 
 @immutable
@@ -102,6 +104,7 @@ class CompanionBallState {
     this.focus = const CompanionFocusContext(),
     this.fullscreenSuppress = false,
     this.hydrated = false,
+    this.visible = true,
   });
 
   final CompanionTeachPolicy mode;
@@ -112,7 +115,8 @@ class CompanionBallState {
   final bool fullscreenSuppress;
   final bool hydrated;
 
-  bool get enabled => mode.isEnabled;
+  final bool visible;
+  bool get enabled => visible;
 
   CompanionBallState copyWith({
     CompanionTeachPolicy? mode,
@@ -122,6 +126,7 @@ class CompanionBallState {
     CompanionFocusContext? focus,
     bool? fullscreenSuppress,
     bool? hydrated,
+    bool? visible,
   }) {
     return CompanionBallState(
       mode: mode ?? this.mode,
@@ -131,6 +136,7 @@ class CompanionBallState {
       focus: focus ?? this.focus,
       fullscreenSuppress: fullscreenSuppress ?? this.fullscreenSuppress,
       hydrated: hydrated ?? this.hydrated,
+      visible: visible ?? this.visible,
     );
   }
 }
@@ -157,6 +163,7 @@ class CompanionBallController extends Notifier<CompanionBallState> {
       CompanionTeachPolicyStore.mirror(mode);
       state = state.copyWith(
         mode: mode,
+        visible: prefs.getBool('companion_visible_v2') ?? true,
         offset: Offset(dx ?? state.offset.dx, dy ?? state.offset.dy),
         hydrated: true,
       );
@@ -177,8 +184,11 @@ class CompanionBallController extends Notifier<CompanionBallState> {
     } catch (_) {}
   }
 
-  Future<void> setEnabled(bool enabled) =>
-      setMode(enabled ? CompanionTeachPolicy.banxue : CompanionTeachPolicy.off);
+  Future<void> setEnabled(bool enabled) async {
+    state = state.copyWith(visible: enabled);
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('companion_visible_v2', enabled);
+  }
 
   Future<void> setOffset(Offset offset) async {
     _dirty = true;

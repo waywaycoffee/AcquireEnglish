@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -38,7 +39,13 @@ class WritingEditorScreen extends ConsumerStatefulWidget {
       _WritingEditorScreenState();
 }
 
-class _WritingEditorScreenState extends ConsumerState<WritingEditorScreen> {
+class _WritingEditorScreenState extends ConsumerState<WritingEditorScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    return CompanionPassage(_title.text, [_prompt.text, _body.text].join('\n'),
+        id: widget.essayId);
+  }
+
   late final TextEditingController _title;
   late final TextEditingController _prompt;
   late final TextEditingController _body;

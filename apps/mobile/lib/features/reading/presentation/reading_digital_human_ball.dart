@@ -80,7 +80,7 @@ class _ReadingDigitalHumanBallHostState
     super.didUpdateWidget(oldWidget);
     if (oldWidget.doc.id != widget.doc.id ||
         oldWidget.focusedSentence != widget.focusedSentence) {
-      _syncGlobalFocus();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncGlobalFocus());
     }
   }
 

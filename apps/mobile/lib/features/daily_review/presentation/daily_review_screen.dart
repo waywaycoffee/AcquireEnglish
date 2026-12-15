@@ -3,6 +3,7 @@ import '../../daily_path/presentation/today_path_provider.dart';
 import 'dart:async';
 import 'dart:convert';
 
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -134,7 +135,18 @@ class DailyReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final ReviewSource? item = _companionItem;
+    if (item == null || item.key != _currentKey) {
+      return const CompanionPassage('复习', '');
+    }
+    return CompanionPassage(item.kind == ReviewKind.word ? '单词复习' : '句子复习',
+        {item.question, item.english}.join('\n'), id: item.key);
+  }
+
+  ReviewSource? _companionItem;
   Timer? _timer;
   Timer? _activeTimer;
   int _activeMilliseconds = 0;
@@ -918,6 +930,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
         : const Duration(milliseconds: 220);
 
     final ReviewSource? visible = finished ? null : byKey[_currentKey];
+    _companionItem = visible;
     if (visible != null && visible.key != _playedWord) {
       _playedWord = visible.key;
       final List<ReviewSource> upcoming = <ReviewSource>[

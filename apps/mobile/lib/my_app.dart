@@ -365,7 +365,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                               probe: appRouteStackProbe,
                             ),
                             const RewardToastHost(),
-                            const CompanionDigitalHumanBall(
+                            CompanionDigitalHumanBall(
+                              router: router,
                               surface: CompanionBallSurface.appShell,
                             ),
                             const PetShellBuddy(),

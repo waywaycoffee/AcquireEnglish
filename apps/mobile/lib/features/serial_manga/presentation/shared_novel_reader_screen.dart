@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../ai_tutor/presentation/page_companion.dart';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +44,14 @@ class SharedNovelReaderScreen extends ConsumerStatefulWidget {
 }
 
 class _SharedNovelReaderScreenState
-    extends ConsumerState<SharedNovelReaderScreen> {
+    extends ConsumerState<SharedNovelReaderScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final text = _pageIndex < _pages.length ? _pages[_pageIndex] : '';
+    return CompanionPassage('小说 · 第 $_chapterNum 章 · 第 ${_pageIndex + 1} 页',
+        text, type: 'reading');
+  }
+
   SharedNovelDetail? _detail;
   SharedNovelChapterContent? _chapter;
   int _chapterNum = 1;

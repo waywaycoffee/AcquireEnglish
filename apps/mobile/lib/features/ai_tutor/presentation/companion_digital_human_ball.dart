@@ -11,6 +11,8 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/companion_teach_queue_store.dart';
 import '../domain/companion_teach_policy.dart';
+import '../../shared/presentation/global_back_bubble.dart';
+import 'page_companion.dart';
 import 'companion_ball_controller.dart';
 import 'companion_jingjiang_batch.dart';
 import 'companion_proactive_teach.dart';
@@ -26,12 +28,14 @@ enum CompanionBallSurface {
 }
 
 /// System companion floating ball (伴读表情): drag + long-press/tap menu.
-class CompanionDigitalHumanBall extends ConsumerWidget {
+class CompanionDigitalHumanBall extends ConsumerStatefulWidget {
   const CompanionDigitalHumanBall({
+    required this.router,
     this.surface = CompanionBallSurface.appShell,
     super.key,
   });
 
+  final GoRouter router;
   final CompanionBallSurface surface;
 
   /// Routes that historically lacked [PadScaffold] (kept for call-site compat).
@@ -44,21 +48,52 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CompanionDigitalHumanBall> createState() => _BallState();
+}
+
+class _BallState extends ConsumerState<CompanionDigitalHumanBall> {
+  @override
+  void initState() {
+    super.initState();
+    widget.router.routerDelegate.addListener(_routeChanged);
+    appRouteStackProbe.ticks.addListener(_routeChanged);
+    _routeChanged();
+  }
+
+  @override
+  void didUpdateWidget(CompanionDigitalHumanBall oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.router != widget.router) {
+      oldWidget.router.routerDelegate.removeListener(_routeChanged);
+      widget.router.routerDelegate.addListener(_routeChanged);
+    }
+  }
+
+  void _routeChanged() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    widget.router.routerDelegate.removeListener(_routeChanged);
+    appRouteStackProbe.ticks.removeListener(_routeChanged);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final CompanionBallState ball = ref.watch(companionBallProvider);
-    if (!ball.enabled) {
+    if (!ball.hydrated || !ball.enabled) {
       return const SizedBox.shrink();
     }
 
-    String path = '';
-    try {
-      path = GoRouterState.of(context).uri.path;
-    } catch (_) {
-      path = '';
-    }
-
-    // One host only: PadScaffold instances no longer mount a second ball.
-    if (surface != CompanionBallSurface.appShell) {
+    final PageRoute<dynamic>? route = appRouteStackProbe.currentPage;
+    final String path = widget.router.routerDelegate.currentConfiguration.uri.path;
+    if (widget.surface != CompanionBallSurface.appShell || route == null ||
+        route.settings.name == '/companion/practice' ||
+        MediaQuery.viewInsetsOf(context).bottom > 0) {
       return const SizedBox.shrink();
     }
 
@@ -108,17 +143,13 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
           );
           unawaitedOffset(ref, next);
         },
-        onOpenMenu: () => _openMenu(context, ref),
+        onOpenMenu: () {
+          final BuildContext? page = route.subtreeContext;
+          if (page != null) unawaited(_openMenu(page, ref));
+        },
         onTap: () {
-          if (jingjiangReady) {
-            unawaited(offerJingjiangBatchIfReady(context, ref));
-            return;
-          }
-          if (ball.mode.shouldProactiveTeach) {
-            unawaited(_openBanxueTeach(context, ref));
-            return;
-          }
-          unawaited(_openMenu(context, ref));
+          final BuildContext? page = route.subtreeContext;
+          if (page != null) unawaited(showPageCompanion(page));
         },
       ),
     );
@@ -172,7 +203,7 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-            child: Column(
+            child: SingleChildScrollView(child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -186,13 +217,19 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '系统悬浮球 · 语音意图 → 伴读表情反馈',
+                  '轻点头像学习当前内容，长按管理伴读模式',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppDesignTokens.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 12),
+                if (current.shouldProactiveTeach)
+                  ListTile(title: const Text('讲解当前素材'),
+                    onTap: () => Navigator.pop(ctx, 'teach')),
+                if (current.isJingjiang)
+                  ListTile(title: const Text('查看今日精讲'),
+                    onTap: () => Navigator.pop(ctx, 'batch')),
                 _ModeTile(
                   icon: Icons.school_rounded,
                   title: '伴学模式',
@@ -218,11 +255,11 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
                   icon: Icons.visibility_off_outlined,
                   title: '关闭',
                   subtitle: '隐藏伴读悬浮球',
-                  selected: current == CompanionTeachPolicy.off,
+                  selected: false,
                   onTap: () => Navigator.pop(ctx, 'off'),
                 ),
               ],
-            ),
+            )),
           ),
         );
       },
@@ -235,8 +272,13 @@ class CompanionDigitalHumanBall extends ConsumerWidget {
         await ctrl.setMode(CompanionTeachPolicy.banxue);
       case 'jingjiang':
         await ctrl.setMode(CompanionTeachPolicy.jingjiang);
+      case 'teach':
+        await _openBanxueTeach(context, ref);
+      case 'batch':
+        await offerJingjiangBatchIfReady(context, ref);
       case 'off':
         await ctrl.setMode(CompanionTeachPolicy.off);
+        await ctrl.setEnabled(false);
       case 'ask':
         final CompanionFocusContext focus = ref.read(companionBallProvider).focus;
         if (focus.hasMaterial) {
@@ -284,7 +326,7 @@ class _CompanionOrb extends StatelessWidget {
             CompanionTeachPolicy.banxue => '伴学',
             CompanionTeachPolicy.jingjiang =>
               pendingCount > 0 ? '$pendingCount' : '精讲',
-            CompanionTeachPolicy.off => '',
+            CompanionTeachPolicy.off => '伴读',
           };
 
     return GestureDetector(

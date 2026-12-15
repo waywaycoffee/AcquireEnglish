@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -168,7 +169,16 @@ class _CardBody extends ConsumerStatefulWidget {
 }
 
 class _CardBodyState extends ConsumerState<_CardBody>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final card = widget.card;
+    return CompanionPassage('当前闪卡', [
+      card.words.map((word) => word.lemma).join(', '),
+      if (_showBack) card.storyZh,
+    ].join('\n'), id: card.id);
+  }
+
   late final AnimationController _flip = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 460),

@@ -29,7 +29,7 @@ void main() {
     );
     expect(
       kCompanionBallDefaultSuppressRoutes.contains('/ear-grind/play'),
-      isTrue,
+      isFalse,
     );
     // Keep analyzer happy — controller exists for API surface.
     expect(ctrl, isA<CompanionBallController>());

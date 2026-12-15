@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -96,7 +97,20 @@ class ReadingReaderScreen extends ConsumerStatefulWidget {
       _ReadingReaderScreenState();
 }
 
-class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
+class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final doc = _liveDoc();
+    final title = doc?.title ?? '阅读';
+    final page = _pageText.trim();
+    final material = CompanionPassage(title,
+        page.isEmpty ? _focusedSentence : page, type: 'reading', id: widget.docId,
+        level: doc?.level ?? '',
+        page: CompanionPage(title: title, number: _pageIndex + 1, total: _pages.length));
+    await _stopContinuous();
+    return material;
+  }
+
   final ScrollController _scroll = ScrollController();
   final GlobalKey _articleTextKey = GlobalKey();
 

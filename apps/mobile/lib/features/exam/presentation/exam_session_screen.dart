@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,20 @@ class _SessionQ {
   final String grammarTag;
 }
 
-class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
+class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    if (!_ready || _finished || _index >= _qs.length) {
+      return CompanionPassage(_title, '');
+    }
+    final _SessionQ question = _qs[_index];
+    return CompanionPassage(_title, [
+      question.contextText,
+      question.prompt,
+      ...question.options,
+    ].join('\n'), id: question.id);
+  }
+
   List<_SessionQ> _qs = const <_SessionQ>[];
   int _index = 0;
   int _correct = 0;

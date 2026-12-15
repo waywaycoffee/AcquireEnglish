@@ -128,6 +128,9 @@ class RouteStackProbe extends NavigatorObserver {
 
   final List<Route<dynamic>> _routes = <Route<dynamic>>[];
 
+  PageRoute<dynamic>? get currentPage =>
+      topIsFullPage ? _routes.last as PageRoute<dynamic> : null;
+
   bool get canPopPage =>
       _routes.length > 1 && _routes.last is PageRoute<dynamic>;
 

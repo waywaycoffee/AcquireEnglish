@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -133,7 +134,19 @@ class PadLandscapePlayerScreen extends ConsumerStatefulWidget {
 }
 
 class PadLandscapePlayerScreenState
-    extends ConsumerState<PadLandscapePlayerScreen> {
+    extends ConsumerState<PadLandscapePlayerScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    await _pauseVideoForTeach();
+    if (!mounted || !state.hasLines) return const CompanionPassage('视频字幕', '');
+    final line = state.lines[state.activeLineIndex.clamp(0, state.lines.length - 1)];
+    final launch = banxueLaunchFromSubtitle(
+      line: line, episodeId: widget.episodeId, allLines: state.lines,
+    );
+    return CompanionPassage('当前字幕', launch.contextPassage,
+        type: 'episode', id: launch.materialId);
+  }
+
   late final PlayerMockState state;
   final TranscriptReaderSession _transcriptReaderSession =
       TranscriptReaderSession();

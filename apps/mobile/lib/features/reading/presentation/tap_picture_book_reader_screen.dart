@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -47,7 +48,22 @@ class TapPictureBookReaderScreen extends ConsumerStatefulWidget {
 }
 
 class _TapPictureBookReaderScreenState
-    extends ConsumerState<TapPictureBookReaderScreen> {
+    extends ConsumerState<TapPictureBookReaderScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final book = _book;
+    final page = _currentPage;
+    if (book == null || page == null) return const CompanionPassage('绘本', '');
+    await _pauseForStudy();
+    if (!mounted || page != _currentPage) throw StateError('Page changed');
+    final en = await _lessonText(page);
+    if (!mounted || page != _currentPage) throw StateError('Page changed');
+    return CompanionPassage(book.title, [en, page.zhText].join('\n'),
+      type: 'tapbook', id: widget.bookId,
+      page: CompanionPage(title: book.title, number: page.index,
+          total: book.pages.length, imageUrl: page.imageUrl));
+  }
+
   TapPictureBookMedia? _book;
   String? _error;
   bool _loading = true;

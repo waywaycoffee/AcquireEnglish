@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -37,7 +38,26 @@ class NceSentencePlayerScreen extends ConsumerStatefulWidget {
 }
 
 class _NceSentencePlayerScreenState
-    extends ConsumerState<NceSentencePlayerScreen> {
+    extends ConsumerState<NceSentencePlayerScreen> implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    if (!_ready) return CompanionPassage(_title, '');
+    final Object result = await _controller.runJavaScriptReturningResult(
+      'window.AcquireNcePlayer.pause(); window.AcquireNcePlayer.getState().index;',
+    );
+    final int index = int.tryParse('$result') ?? 0;
+    final String text = index >= 0 && index < _sentences.length ? _sentences[index] : '';
+    return CompanionPassage(_title, text, type: 'reading', id: widget.docId ?? '');
+  }
+
+  List<String> _sentences = const <String>[];
+
+  void _rememberSentences(Object? rows) {
+    if (rows is List) {
+      _sentences = [for (final row in rows) row is Map ? "${row['en'] ?? row['text'] ?? ''}" : ''];
+    }
+  }
+
   late final WebViewController _controller;
   bool _ready = false;
   String? _error;
@@ -126,6 +146,7 @@ class _NceSentencePlayerScreenState
         _title = title.isEmpty ? _title : title;
         _error = null;
       });
+      _rememberSentences(manifest['sentences']);
       _maybeWarnEmptyAudio(manifest);
     } catch (error) {
       if (!mounted) return;

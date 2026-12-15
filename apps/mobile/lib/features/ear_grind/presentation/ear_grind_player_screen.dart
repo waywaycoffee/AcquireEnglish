@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -18,7 +19,14 @@ class EarGrindPlayerScreen extends ConsumerStatefulWidget {
 }
 
 class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver implements CompanionSource {
+  @override
+  Future<CompanionPassage> prepareCompanion() async {
+    final EarGrindState state = ref.read(earGrindProvider);
+    if (state.playing) await ref.read(earGrindProvider.notifier).togglePlay();
+    return CompanionPassage('磨耳朵', state.session?.title ?? '');
+  }
+
   @override
   void initState() {
     super.initState();
