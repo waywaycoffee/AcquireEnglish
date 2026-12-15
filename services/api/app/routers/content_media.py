@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import secrets
 import json
 import mimetypes
 import shutil
@@ -12,9 +13,11 @@ import threading
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.responses import RedirectResponse, Response, StreamingResponse
 
+from app.deps import can_replace_media, get_current_user, require_media_publisher
+from app.models import User
 from app.services import content_media as cm
 from app.services import drama_covers as drama_covers_svc
 from app.services import oss_storage
@@ -483,12 +486,34 @@ def _normalize_upload_video(data: bytes, filename: str) -> tuple[bytes, str]:
 
 @router.post("/upload")
 async def media_upload(
+    user: User = Depends(get_current_user),
     file: UploadFile = File(...),
     book_id: str = Form(...),
     key: str = Form(...),
     namespace: str = Form("reading"),
 ) -> dict:
-    data = await file.read()
+    create_only = False
+    # Never honor client-supplied paths for learner contributions.
+    ext = Path(file.filename or "").suffix.lower()
+    if namespace == "oral" and book_id.startswith("user_") and key.startswith("shadow_"):
+        if ext not in {".m4a", ".wav"}:
+            raise HTTPException(415, "不支持的跟读格式")
+        book_id, key = f"user_{user.id}", "shadow_" + secrets.token_hex(16)
+        limit = 32 * 1024 * 1024
+    elif namespace == "misc" and book_id.startswith("user_") and key.startswith("feedback_"):
+        if ext not in {".png", ".jpg", ".jpeg", ".webp"}:
+            raise HTTPException(415, "不支持的图片格式")
+        book_id, key = f"user_{user.id}", "feedback_" + secrets.token_hex(16)
+        limit = 10 * 1024 * 1024
+    else:
+        require_media_publisher(user)
+        create_only = not can_replace_media(user)
+        limit = 256 * 1024 * 1024
+    if file.size is not None and file.size > limit:
+        raise HTTPException(413, "文件过大")
+    data = await file.read(limit + 1)
+    if len(data) > limit:
+        raise HTTPException(413, "文件过大")
     data, filename = _normalize_upload_video(data, file.filename or "clip.bin")
     try:
         return cm.save_upload(
@@ -496,7 +521,10 @@ async def media_upload(
             book_id=book_id,
             key=key,
             filename=filename,
+            create_only=create_only,
             data=data,
         )
+    except FileExistsError as exc:
+        raise HTTPException(409, "教材已存在，请更换文件标识或联系发布者") from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

@@ -17,7 +17,9 @@ class MiaGestures {
       _intent = intent;
     }
     final elapsed = seconds - _start;
-    final beat = elapsed % 4.7;
+    // A reaction happens once. A long listening pause should not replay
+    // the same double nod, shrug or head shake every few seconds.
+    final beat = elapsed;
     double pulse(double center, double width) {
       final x = (beat - center) / width;
       return exp(-x * x);
@@ -26,7 +28,8 @@ class MiaGestures {
     final first = pulse(.46, .20);
     final second = pulse(.94, .19);
     final accent = pulse(2.8, .30);
-    final sway = sin(elapsed * 1.7);
+    final double energy = .2 + .8 * exp(-max(0.0, elapsed - 1.8) / 1.65);
+    final double sway = sin(elapsed * 1.7) * energy;
     // Tilt is in radians. Turn, nod and forward lean are normalized.
     final (
       double tilt,
@@ -72,7 +75,7 @@ class MiaGestures {
       ),
       FaceExpression.demo => (
         .062 * sway,
-        .82 * sin(1.9 * elapsed),
+        .82 * sin(1.9 * elapsed) * energy,
         .75 * first + .44 * second + .91 * accent,
         .45 + .3 * sway,
       ),

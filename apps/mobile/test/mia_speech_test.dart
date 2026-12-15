@@ -108,6 +108,75 @@ void main() {
     expect(speech.sample(.67).b, 'closed');
     expect(speech.sample(.99).mix, lessThan(.1));
   });
+  test('a silent lead-in or breath cannot anticipate the next gesture', () {
+    final speech = MiaSpeech()
+      ..prepare(
+        'Walk. Drink.',
+        dictionary: MiaDictionary('walk W AO1 K\ndrink D R IH1 NG K\n'),
+      )
+      ..waveform(
+        _wav(
+          List.generate(
+            100,
+            (i) => (i >= 10 && i < 35) || (i >= 65 && i < 90) ? 8000 : 0,
+          ),
+        ),
+      );
+    expect(speech.actionAt(.03), isNull);
+    expect(speech.actionAt(.2), isNotNull);
+    expect(speech.actionAt(.5), isNull);
+    expect(speech.actionAt(.73), isNotNull);
+    expect(speech.actionAt(.98), isNull);
+    speech.word(6);
+    expect(speech.articulating, isTrue);
+    expect(speech.current.b, 'half');
+    expect(speech.currentAction, speech.actionAt(.73));
+  });
+
+  test('vowel glides preserve the onset of the next word', () {
+    final speech = MiaSpeech()
+      ..prepare(
+        'boat now',
+        dictionary: MiaDictionary('boat B OW1 T\nnow N AW1\n'),
+      );
+    expect(speech.sample(.21).b, 'half');
+    expect(speech.sample(.33).b, 'u');
+    expect(speech.sample(.51).b, 'half');
+    expect(speech.sample(.68).b, 'wide');
+    expect(speech.sample(.83).b, 'u');
+  });
+
+  test('RMS envelope tracks the same pauses, gestures and lips as PCM', () {
+    final levels = List<int>.generate(
+      90,
+      (i) => i < 5 || i >= 80 || (i >= 27 && i < 54) ? 0 : 64,
+    );
+    final pcm = MiaSpeech()
+      ..prepare('Walk. Drink.')
+      ..waveform(_wav(levels.map((v) => v * 128).toList()));
+    final cloud = MiaSpeech()
+      ..prepare('Walk. Drink.')
+      ..envelope(Uint8List(0))
+      ..envelope(Uint8List(3001))
+      ..envelope(Uint8List.fromList(levels))
+      ..envelope(Uint8List(90))
+      ..waveform(_wav(List.filled(90, 0)));
+    for (int i = 0; i < 180; i++) {
+      expect(cloud.sample(i / 180), pcm.sample(i / 180));
+      expect(cloud.actionAt(i / 180), pcm.actionAt(i / 180));
+    }
+    expect(cloud.sample(.4), MiaSpeech.rest);
+    expect(cloud.sample(.7), isNot(MiaSpeech.rest));
+    cloud.prepare('Walk.');
+    cloud.envelope(Uint8List(3000));
+    expect(cloud.sample(.7), MiaSpeech.rest);
+    expect(cloud.actionAt(.7), isNull);
+    cloud.prepare('Drink.');
+    cloud.waveform(_wav(List.filled(80, 0)));
+    cloud.envelope(Uint8List.fromList(levels));
+    expect(cloud.sample(.7), MiaSpeech.rest);
+  });
+
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
     final shader = program.fragmentShader();

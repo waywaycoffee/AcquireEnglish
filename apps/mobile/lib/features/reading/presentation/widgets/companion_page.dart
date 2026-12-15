@@ -10,11 +10,13 @@ class CompanionPage {
     required this.number,
     required this.total,
     this.imageUrl = '',
+    this.unit = '页',
   });
   final String title;
   final int number;
   final int total;
   final String imageUrl;
+  final String unit;
 
   bool get hasPicture {
     final url = Uri.tryParse(imageUrl);

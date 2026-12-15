@@ -68,6 +68,22 @@ void main() {
       6,
     );
     expect(forestMisses([card('Crow'), card('crow')]).length, 1);
+    expect(
+      assembleTodayBattle(
+        due: [card('due')],
+        toLearn: [card('new'), card('also-new')],
+        collectedToday: [card('saved'), card('new')],
+      ).map((c) => c.lemma),
+      ['new', 'also-new', 'saved', 'due'],
+    );
+    expect(
+      assembleTodayBattle(
+        due: [card('only-due')],
+        toLearn: const [],
+        collectedToday: const [],
+      ).single.lemma,
+      'only-due',
+    );
   });
   test('all five rigs and fourteen moments produce finite poses', () {
     expect(ForestMoment.values.map((e) => e.action).toSet().length, 14);

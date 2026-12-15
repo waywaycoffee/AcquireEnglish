@@ -410,3 +410,22 @@ def persist_bytes(
         "size": len(data),
         "url": url,
     }
+
+
+def create_media(relative: str, data: bytes, dest: Path) -> None:
+    """Create without replacing an existing textbook or falling back on conflict."""
+    if dest.exists():
+        raise FileExistsError(relative)
+    if oss_configured():
+        headers = object_headers(relative, None)
+        headers["x-oss-forbid-overwrite"] = "true"
+        try:
+            _bucket().put_object(object_key_for_relative(relative), data, headers=headers)
+        except Exception as exc:
+            if getattr(exc, "status", None) == 409:
+                raise FileExistsError(relative) from exc
+            raise
+        if not settings.oss_keep_local_cache:
+            return
+    with dest.open("xb") as stream:
+        stream.write(data)

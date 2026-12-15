@@ -883,7 +883,7 @@ class _FinleySettings extends LearningSettingsNotifier {
       LearningSettingsState.defaults().copyWith(digitalHumanId: 'finley');
 }
 
-class _ReaderVoice implements CompanionVoice {
+class _ReaderVoice extends CompanionVoice {
   _ReaderVoice([this.load]);
 
   final Future<String> Function(String id, String text)? load;

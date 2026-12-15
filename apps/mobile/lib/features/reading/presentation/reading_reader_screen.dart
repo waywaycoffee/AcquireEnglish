@@ -389,20 +389,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
   Future<void> _openCompanion(ReadingDoc doc) async {
     await _stopContinuous();
     if (!mounted) return;
-    final String text = doc.plainText.trim();
-    final String excerpt = text.length > 240 ? text.substring(0, 240) : text;
-    final String passage = text.length > 800 ? text.substring(0, 800) : text;
-    await openImmersiveTutorOrGrammar(
-      context,
-      ref,
-      launch: ImmersiveTutorLaunchContext.fromReading(
-        docId: doc.id,
-        focusedSentence: excerpt,
-        pageOrDocPassage: passage.isEmpty ? excerpt : passage,
-      ),
-      episodeId: 'reading:${doc.id}',
-      asSheet: true,
-    );
+    await openCompanionPassage(context, await prepareCompanion());
   }
 
   Widget _buildSliceEndCta() {
@@ -2518,20 +2505,22 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
               OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
+                  final String gloss = (zh ?? '').trim();
                   unawaited(
-                    openImmersiveTutorOrGrammar(
+                    openCompanionPassage(
                       context,
-                      ref,
-                      launch: ImmersiveTutorLaunchContext.fromReading(
-                        docId: doc.id,
-                        focusedSentence: sentence,
-                        pageOrDocPassage: (zh ?? '').trim().isEmpty
-                            ? sentence
-                            : '$sentence\n${(zh ?? '').trim()}',
-                        chinese: (zh ?? '').trim(),
+                      CompanionPassage(
+                        doc.displayTitle,
+                        gloss.isEmpty ? sentence : '$sentence\n$gloss',
+                        type: 'reading',
+                        id: doc.id,
+                        level: doc.level,
+                        page: CompanionPage(
+                          title: doc.displayTitle,
+                          number: _pageIndex + 1,
+                          total: _pages.length,
+                        ),
                       ),
-                      episodeId: 'reading:${doc.id}',
-                      asSheet: true,
                     ),
                   );
                 },

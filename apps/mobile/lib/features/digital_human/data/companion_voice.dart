@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,6 +27,18 @@ class CompanionVoice {
   final Future<String?> Function(DigitalHumanPersona) _preference;
   final _clips =
       LinkedHashMap<(String, String, String, String), Future<String>>();
+
+  // Bounded separately from the future cache. Replays use the same recording
+  // and timing without storing audio or transcripts in persistent storage.
+  final LinkedHashMap<String, Uint8List> _levels =
+      LinkedHashMap<String, Uint8List>();
+
+  Uint8List? envelopeFor(String url) => _levels[url];
+
+  void _rememberEnvelope(String url, Uint8List rms) {
+    _levels[url] = rms;
+    if (_levels.length > 64) _levels.remove(_levels.keys.first);
+  }
 
   Future<String> resolve(
     LearningSettingsState settings,
@@ -66,6 +79,7 @@ class CompanionVoice {
       ttsVoice: speaker,
       language: isBilingualCoachVoice(speaker) ? 'zh' : 'en',
       latencyBudget: const Duration(seconds: 12),
+      onEnvelope: id == 'mia' ? _rememberEnvelope : null,
     );
     if (hit == null || hit.url.isEmpty)
       throw StateError('Teacher audio unavailable');

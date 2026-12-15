@@ -100,7 +100,9 @@ class _EnsuringCoursePosterState extends ConsumerState<EnsuringCoursePoster> {
       }
       if (!existing.startsWith('http')) {
         // Persist drama local path onto the course so next cold start is instant.
-        if (!isDisplayableCover(course.coverImage)) {
+        // 只有目录里还没有这张封面时才回写，否则每次挂载都会抖一次目录。
+        if (!isDisplayableCover(course.coverImage) ||
+            course.coverImage.trim() != existing.trim()) {
           final DramaCatalogEntry? dramaHit = catalogEntryForCourse(course);
           if (dramaHit != null) {
             try {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data' show BytesBuilder;
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
@@ -42,8 +43,7 @@ class TapPageImageCache {
     return dir;
   }
 
-  static String _keyFor(String url) =>
-      sha1.convert(url.codeUnits).toString();
+  static String _keyFor(String url) => sha1.convert(url.codeUnits).toString();
 
   /// 本地文件（已缓存）或 null。
   static Future<File?> cached(String url) async {
@@ -60,7 +60,7 @@ class TapPageImageCache {
 
   /// 返回本地文件；没有则下载一次后落盘。失败返回 null（调用方回退网络图）。
   static Future<File?> fileFor(String url) {
-    if (!_isRemote(url)) return Future<File?>.value(null);
+    if (!_isRemote(url)) return Future<File?>.value();
     return _inflight[url] ??= _resolve(url).whenComplete(() {
       _inflight.remove(url);
     });
@@ -75,34 +75,79 @@ class TapPageImageCache {
   static Future<File?> _resolve(String url) async {
     final File? hit = await cached(url);
     if (hit != null) return hit;
+    HttpClient? client;
+    File? pending;
     try {
       final Directory dir = await _directory();
-      final HttpClient client = HttpClient()
-        ..connectionTimeout = const Duration(seconds: 10);
-      final HttpClientRequest request = await client.getUrl(Uri.parse(url));
-      final HttpClientResponse response = await request.close();
-      if (response.statusCode != HttpStatus.ok) {
-        client.close(force: true);
-        return null;
-      }
-      final int declared = response.contentLength;
-      if (declared > _kMaxBytes) {
-        client.close(force: true);
-        return null;
-      }
-      final List<int> bytes = await consolidateHttpClientResponseBytes(
-        response,
-      );
-      client.close(force: true);
-      if (bytes.isEmpty || bytes.length > _kMaxBytes) return null;
+      client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
+      // A single deadline covers DNS, headers and slow or stalled bodies.
+      final List<int>? bytes = await _download(
+        client,
+        url,
+      ).timeout(const Duration(seconds: 12));
+      if (bytes == null) return null;
       final File file = File('${dir.path}/${_keyFor(url)}.img');
-      await file.writeAsBytes(bytes, flush: false);
+      pending = File(
+        '${file.path}.${DateTime.now().microsecondsSinceEpoch}.part',
+      );
+      await pending.writeAsBytes(bytes);
+      await pending.rename(file.path);
+      pending = null;
       unawaited(_evictIfNeeded(dir));
       return file;
     } catch (error) {
-      debugPrint('[tapimg] download failed: $error');
+      debugPrint('[tapimg] download failed: ${error.runtimeType}');
+      return null;
+    } finally {
+      client?.close(force: true);
+      if (pending != null) {
+        try {
+          await pending.delete();
+        } on FileSystemException {
+          // The temporary file may never have been created.
+        }
+      }
+    }
+  }
+
+  static Future<List<int>?> _download(HttpClient client, String url) async {
+    final HttpClientRequest request = await client.getUrl(Uri.parse(url));
+    final HttpClientResponse response = await request.close();
+    if (response.statusCode != HttpStatus.ok ||
+        response.contentLength > _kMaxBytes) {
       return null;
     }
+    final BytesBuilder buffer = BytesBuilder(copy: false);
+    await for (final List<int> chunk in response) {
+      if (buffer.length + chunk.length > _kMaxBytes) return null;
+      buffer.add(chunk);
+    }
+    final List<int> bytes = buffer.takeBytes();
+    // Proxies sometimes return an HTML or JSON error with HTTP 200.
+    // Accept binary page images even when served as application/octet-stream.
+    return switch (bytes) {
+      [0xff, 0xd8, 0xff, ...] || // JPEG
+      [0x89, 0x50, 0x4e, 0x47, ...] || // PNG
+      [0x47, 0x49, 0x46, 0x38, ...] || // GIF
+      [0x42, 0x4d, ...] || // BMP
+      [
+        0x52,
+        0x49,
+        0x46,
+        0x46,
+        _,
+        _,
+        _,
+        _,
+        0x57,
+        0x45,
+        0x42,
+        0x50,
+        ...,
+      ] || // WebP
+      [_, _, _, _, 0x66, 0x74, 0x79, 0x70, ...] => bytes, // AVIF / HEIF
+      _ => null,
+    };
   }
 
   static Future<void> _evictIfNeeded(Directory dir) async {
@@ -110,6 +155,7 @@ class TapPageImageCache {
       final List<File> files = dir
           .listSync()
           .whereType<File>()
+          .where((File file) => file.path.endsWith('.img'))
           .toList(growable: false);
       if (files.length <= _kMaxFiles) return;
       final List<File> sorted = files

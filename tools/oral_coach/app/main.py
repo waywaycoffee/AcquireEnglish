@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from .config import Settings
 from .pipeline import CoachSession, OralCoachPipeline, TurnResult
 from .providers.base import VideoContext
+from .speech_envelope import speech_envelope
 
 settings = Settings.from_env()
 pipeline = OralCoachPipeline(settings)
@@ -97,6 +98,7 @@ class SpeakBody(BaseModel):
     digital_human_id: str = 'mia'
     tts_voice: str = ''
     language: str = 'en'
+    include_envelope: bool = False
 
 
 def _require_session(sid: str) -> CoachSession:
@@ -351,12 +353,17 @@ async def speak_tts(body: SpeakBody) -> dict[str, Any]:
         raise HTTPException(422, str(exc)) from None
     if not relative:
         raise HTTPException(422, 'Empty speech text.')
-    return {
+    payload = {
         'tts_url': relative,
         'provider': provider,
         'digital_human_id': (body.digital_human_id or 'mia').strip().lower(),
         'language': (body.language or 'en').strip().lower(),
     }
+    if body.include_envelope:
+        levels = await speech_envelope(settings.data_dir, relative)
+        if levels:
+            payload['rms_20ms'] = levels
+    return payload
 
 
 @app.post('/api/sessions/{sid}/confirm')

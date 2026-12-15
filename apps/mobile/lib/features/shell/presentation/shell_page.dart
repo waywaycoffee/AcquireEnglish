@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../shared/presentation/perf/perf_layout_probe.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 
@@ -31,7 +33,10 @@ class ShellPage extends StatelessWidget {
     return PadScaffold(
       currentDestination: destination,
       showContinueLearning: false,
-      body: child,
+      // PERF：按门给整页布局计时，用于回答"这一帧的 140ms 到底花在哪个页"。
+      body: FrameJankMeter.enabled
+          ? PerfLayoutProbe(name: 'page.${destination.name}', child: child)
+          : child,
       topBar: Padding(
         padding: EdgeInsets.fromLTRB(20, top, 20, 0),
         child: Row(

@@ -1,0 +1,110 @@
+@家庭|The alarm rings before sunrise.
+I [wake up] at six.醒来
+Time to [get up]!起床
+Please [turn on] the light.打开电器
+I [get dressed] alone.穿好衣服
+[Put on] your socks.穿上
+I [brush my teeth] twice a day.刷牙
+I [wash my face] first.洗脸
+I [comb my hair] next.梳头
+Don't [sleep in] today.睡懒觉
+We must [hurry up].赶快
+@家庭|The kitchen smells wonderful.
+Let's [have breakfast].吃早餐
+I can [boil an egg].煮鸡蛋
+Please [pour the milk] slowly.倒牛奶
+I'll [make toast].烤面包片
+Try some [peanut butter].花生酱
+Just [a bit of] honey, please.一点儿
+One [slice of bread] is enough.一片面包
+We have [run out of] jam.用完
+The tea needs to [cool down].凉下来
+[Help yourself] to cereal.请随便取用
+@家庭|Our house needs a spring clean.
+Let's [tidy up] together.收拾整齐
+[Put away] the toys.收好
+I'll [sweep the floor].扫地
+Please [take out the trash].倒垃圾
+Let's [do the laundry].洗衣物
+I'll [hang up] the shirts.挂起
+Can you [fold the clothes]?叠衣服
+Please [wipe down] the counter.擦干净
+We can [throw away] these boxes.扔掉
+Don't [mix up] the socks.弄混
+@家庭|The little dog needs attention.
+Let's [feed the dog].喂狗
+I [walk the dog] at noon.遛狗
+He can [roll over] now.翻身
+Watch him [shake hands] with me.握手
+Don't [run away] again.跑开
+He likes to [chase after] birds.追逐
+Please [keep an eye on] him.照看一下
+He will [grow up] fast.长大
+He can [calm down] now.平静下来
+Let's [give him a bath].给他洗澡
+@家庭|Dad hands me an apron.
+Let's [make dinner] together.做晚饭
+Please [cut up] the carrots.切碎
+I'll [peel the potatoes].削土豆皮
+Add [a pinch of] salt.一小撮
+[Stir in] the flour.拌入
+Now [turn down] the heat.调低
+[Cover the pot] for now.盖上锅盖
+Let's [set the table].摆餐具
+I can [serve the soup].盛汤
+Please [pass the salt].递盐
+@家庭|A cousin comes to visit.
+Please [come in].进来
+[Take off] your coat.脱下
+[Make yourself at home].别拘束
+Please [have a seat].请坐
+I'll [show you around].带你参观
+You can [stay over] tonight.留宿
+Let's [catch up] over tea.叙旧
+You can [drop by] anytime.顺路来访
+Please [say hello to] Sam.代我问好
+Let's [keep in touch].保持联系
+@家庭|A storm cuts the power.
+The lights [go out] suddenly.熄灭
+Please [stay together].待在一起
+I'll [look around] downstairs.四处查看
+Can you [find out] what happened?查明
+My phone is [out of power].没电
+Let's [wait for] Dad.等待
+It will [be over] soon.结束
+The lights [come back on].重新亮起
+I feel [safe and sound].安然无恙
+[What a relief]!真让人松了口气
+@家庭|Two sisters share one room.
+Let's [take turns] choosing songs.轮流
+We can [share a room].共用房间
+I [get along with] June.与……相处融洽
+We sometimes [argue about] toys.争论
+We always [make up] afterward.和好
+Please [leave me alone] for now.让我独处
+We need to [work it out].解决分歧
+Let's [agree on] a rule.就……达成一致
+I can [give in] this time.让步
+That's [fair enough].有道理
+@家庭|A friend calls during lunch.
+Please [answer the phone].接电话
+Can you [hold on] a second?稍等
+I'll [call back] later.回电话
+Please [leave a message].留言
+Did you [hang up]?挂电话
+I can't [hear you clearly].听清你说话
+You're [breaking up] again.通话断断续续
+I'll [send a message].发消息
+I got the [wrong number].错误的号码
+Let's [talk later].晚点聊
+@家庭|The family plans a surprise.
+We will [throw a party].办派对
+Can you [keep a secret]?保密
+I'll [blow up] the balloons.给……充气
+Let's [wrap up] the gift.包好
+Can you [light the candles]?点蜡烛
+Go ahead and [make a wish].许愿
+[Blow out] the candles!吹灭
+Let's [cut the cake].切蛋糕
+I'll [take a picture] of you.拍一张照片
+We had [a great time].愉快的时光

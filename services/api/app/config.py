@@ -124,6 +124,7 @@ class Settings(BaseSettings):
     # Shared secret for GPU LiveKit agent → /api/learning writes.
     # Agent sends Authorization: Bearer <token> + X-Acquire-User-Email.
     learning_service_token: str = ""
+    media_publisher_user_ids: str = "*"  # * permits creation, numeric IDs may overwrite
 
     # OpenList (AList fork) — personal Baidu / Quark mounts. Empty = netdisk import disabled.
     openlist_base_url: str = ""

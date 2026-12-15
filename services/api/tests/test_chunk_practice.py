@@ -30,3 +30,15 @@ def test_exercise_throttles_and_refuses_incomplete_results(monkeypatch):
         with pytest.raises(module.HTTPException) as error:
             asyncio.run(module.practice(body, SimpleNamespace(id=7)))
         assert error.value.status_code == expected
+
+
+def test_daily_story_accepts_conjugated_be_but_requires_full_phrases():
+    targets = ["be afraid of", "be good at", "by train"]
+    lines = ["We went by train.", "I was afraid of thunder.", "My sister is good at singing.",
+             "She sang a song.", "I smiled."]
+    data = dict(title="The trip", sentences=lines, question="Who sang?")
+    assert module.exercise(data, targets)["story"] == " ".join(lines)
+    for invalid in ["I wasn't afraid.", "I was afraid for him.", "She misis afraid of rain."]:
+        lines[1] = invalid
+        with pytest.raises(ValueError):
+            module.exercise(data, targets)

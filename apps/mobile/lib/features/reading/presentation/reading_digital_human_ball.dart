@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
+import '../../ai_tutor/presentation/page_companion.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/oral_coach_pipeline_client.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
@@ -229,12 +230,24 @@ class _ReadingDigitalHumanBallHostState
       final Future<void> Function()? pause = widget.onPauseForTeach;
       if (pause != null) await pause();
       if (!mounted) return;
-      await openImmersiveTutorOrGrammar(
+      final ImmersiveTutorLaunchContext launch = _readingLaunch();
+      final String text = <String>[
+        launch.contextExcerpt,
+        launch.contextPassage,
+      ].where((String line) => line.trim().isNotEmpty).join('\n');
+      await openCompanionPassage(
         context,
-        ref,
-        launch: _readingLaunch(),
-        episodeId: 'reading:${widget.doc.id}',
-        asSheet: true,
+        CompanionPassage(
+          widget.doc.displayTitle,
+          text,
+          type: 'reading',
+          id: widget.doc.id,
+          page: CompanionPage(
+            title: widget.doc.displayTitle,
+            number: 1,
+            total: 1,
+          ),
+        ),
       );
       return;
     }

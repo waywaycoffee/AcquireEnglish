@@ -66,11 +66,7 @@ class WgStageMapScreen extends ConsumerWidget {
               WgStageBriefing(
                 stage: next,
                 replay: state.isStageCleared(next.key),
-                onPlay: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute<void>(
-                    builder: (_) => WgLoadoutScreen(stage: next),
-                  ),
-                ),
+                onPlay: () => openTodayBattle(context, ref, next),
               ),
               Expanded(
                 child: ListView.builder(
@@ -86,13 +82,8 @@ class WgStageMapScreen extends ConsumerWidget {
                       stages: stages,
                       state: state,
                       nextId: nextId,
-                      onPlay: (WordGuardStage stage) {
-                        Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) => WgLoadoutScreen(stage: stage),
-                          ),
-                        );
-                      },
+                      onPlay: (WordGuardStage stage) =>
+                          openTodayBattle(context, ref, stage),
                     );
                   },
                 ),

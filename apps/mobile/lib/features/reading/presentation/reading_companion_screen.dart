@@ -229,6 +229,8 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
       _ReadingCompanionScreenState();
 }
 
+enum _TeacherAudio { idle, preparing, playing }
+
 class _ChatMsg {
   const _ChatMsg({
     required this.role,
@@ -683,6 +685,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _level.dispose();
     unawaited(_stopVoice?.call());
     _mouth.dispose();
+    _audioState.dispose();
     _answerLimit?.cancel();
     unawaited(_answerRecorder.dispose());
     unawaited(_readbackSub?.cancel());
@@ -1011,11 +1014,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         return null;
       }
       return text;
-    } on FormatException {
+    } on FormatException catch (error) {
       if (!mounted) return null;
       setState(() {
         _busy = false;
-        _voiceNotice = '没听到完整的回答，请再录一次。';
+        _voiceNotice = error is ReadingNoSpeech
+            ? '没听清人声，录音未发送。请靠近麦克风再说一次。'
+            : '没听到完整的回答，请再录一次。';
       });
     } catch (_) {
       if (!mounted) return null;
@@ -1039,6 +1044,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   bool _largeFace = false;
   final _mia = MiaSpeech();
+  final ValueNotifier<_TeacherAudio> _audioState =
+      ValueNotifier<_TeacherAudio>(_TeacherAudio.idle);
   final ValueNotifier<CoachViseme?> _mouth = ValueNotifier<CoachViseme?>(null);
   String _dialogueId = '';
   Future<void> Function()? _stopVoice;
@@ -1051,17 +1058,24 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (_answeringRecording || _readbackRecording) return false;
     final player = ref.read(wordPronunciationServiceProvider);
     unawaited(_stopVoice?.call());
-    Future<void> stop() async {
+    void reset() {
       _stopVoice = null;
       _mia.stop();
       _mouth.value = null;
+      _audioState.value = _TeacherAudio.idle;
+    }
+
+    Future<void> stop() async {
+      reset();
       await player.stop();
     }
 
+    _audioState.value = _TeacherAudio.preparing;
     _mia.prepare(text);
     CoachAnimationTimeline? timeline;
     void position(Duration pos) {
       if (!mounted || _stopVoice != stop || pos <= Duration.zero) return;
+      _audioState.value = _TeacherAudio.playing;
       _mia.position(pos);
       _mouth.value = timeline?.mouthAt(pos, playing: true);
     }
@@ -1069,10 +1083,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _stopVoice = stop;
     try {
       final settings = ref.read(learningSettingsProvider);
-      final audio = await ref.read(companionVoiceProvider).resolve(settings, text);
+      final CompanionVoice teacher = ref.read(companionVoiceProvider);
+      final String audio = await teacher.resolve(settings, text);
       if (!mounted || _stopVoice != stop ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
               settings.selectedDigitalHuman.id) return false;
+      if (settings.selectedDigitalHuman.id == 'mia') {
+        final Uint8List? rms = teacher.envelopeFor(audio);
+        if (rms != null) _mia.envelope(rms);
+      }
       await player.playRecordingOnly(
         text,
         recordedUrl: audio,
@@ -1088,11 +1107,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       if (mounted && _stopVoice == stop) setState(() => _error = '伴读音频暂不可用，请点消息喇叭重试。');
       return false;
     } finally {
-      if (_stopVoice == stop) {
-        _stopVoice = null;
-        _mia.stop();
-        _mouth.value = null;
-      }
+      if (_stopVoice == stop) reset();
     }
   }
 
@@ -1689,6 +1704,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (book == null) {
       return SizedBox(width: width, height: height * .82, child: preview);
     }
+    // Stop only deliberate preview turns. A lesson can also advance the
+    // book programmatically while starting the following page's narration.
+    void turnPage(int target) {
+      _hintTimer?.cancel();
+      unawaited(_stopVoice?.call());
+      book.onPageChanged(target);
+    }
+
     final int index = book.index;
     final bool canBack = !_micActive && index > 0;
     final bool canNext = !_micActive && index + 1 < book.length;
@@ -1705,8 +1728,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               onHorizontalDragUpdate: (details) => distance += details.delta.dx,
               onHorizontalDragEnd: (details) {
                 final dx = distance + (details.primaryVelocity ?? 0) * .045;
-                if (dx < -24 && canNext) book.onPageChanged(index + 1);
-                if (dx > 24 && canBack) book.onPageChanged(index - 1);
+                if (dx < -24 && canNext) turnPage(index + 1);
+                if (dx > 24 && canBack) turnPage(index - 1);
               },
               child: preview,
             ),
@@ -1727,7 +1750,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                       padding: EdgeInsets.zero,
                       color: _accent,
                       onPressed: (delta < 0 ? canBack : canNext)
-                          ? () => book.onPageChanged(index + delta)
+                          ? () => turnPage(index + delta)
                           : null,
                       icon: Icon(delta < 0
                           ? Icons.chevron_left_rounded
@@ -1761,11 +1784,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final subject = switch (widget.materialType) {
       'episode' => '视频伴读',
       'tapbook' => '绘本伴读',
+      'review' => '单词伴读',
       _ => '英文伴读',
     };
     final subtitle = [
       subject,
-      if (page != null && page.total > 0) '${page.number} / ${page.total} 页',
+      if (page != null && page.total > 0)
+        '${page.number} / ${page.total} ${page.unit}',
       if (widget.level.isNotEmpty) widget.level,
     ].join('  ·  ');
     final compact =
@@ -2034,14 +2059,16 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                           ),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: ValueListenableBuilder<CoachViseme?>(
-                              valueListenable: _mouth,
-                              builder: (_, mouth, child) {
+                            child: ValueListenableBuilder<_TeacherAudio>(
+                              valueListenable: _audioState,
+                              builder: (_, _TeacherAudio audio, child) {
                                 final (icon, label) = _recording
                                     ? (Icons.mic_rounded, '在听')
                                     : _transcribing
                                     ? (Icons.graphic_eq_rounded, '转写中')
-                                    : mouth != null
+                                    : audio == _TeacherAudio.preparing
+                                    ? (Icons.hourglass_top_rounded, '准备朗读')
+                                    : audio == _TeacherAudio.playing
                                     ? (Icons.graphic_eq_rounded, '朗读中')
                                     : _busy
                                     ? (Icons.more_horiz_rounded, '思考中')

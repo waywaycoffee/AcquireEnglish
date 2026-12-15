@@ -11,6 +11,24 @@ import '../domain/bilibili_import.dart';
 import 'bilibili_import_service.dart';
 import 'bilibili_multipage.dart';
 
+/// 文件存在性缓存：`existsSync` 是同步系统调用，而封面判断在 build 里
+/// 每个封面/每集都会跑一次，真机上一帧能累积上百次 stat（实测长帧里
+/// Dart 侧计时全为 0，时间都花在这类隐藏 syscall 上）。
+/// 只缓存"存在"（文件在会话内几乎不会消失），不存在的结果不缓存。
+const int _kExistsCacheMax = 1024;
+final Map<String, bool> _kExistsCache = <String, bool>{};
+
+bool _fileExistsCached(String path) {
+  final bool? hit = _kExistsCache[path];
+  if (hit != null) return hit;
+  final bool exists = File(path).existsSync();
+  if (exists) {
+    if (_kExistsCache.length >= _kExistsCacheMax) _kExistsCache.clear();
+    _kExistsCache[path] = true;
+  }
+  return exists;
+}
+
 /// App icon / bundled assets are not real course posters.
 bool isPlaceholderCover(String cover) {
   final String value = cover.trim();
@@ -27,7 +45,7 @@ bool isPlaceholderCover(String cover) {
   if (value.startsWith('http://') || value.startsWith('https://')) {
     return false;
   }
-  return !File(value).existsSync();
+  return !_fileExistsCached(value);
 }
 
 bool isDisplayableCover(String cover) {
@@ -43,7 +61,7 @@ bool isDisplayableCover(String cover) {
       value.startsWith('/api/content/media/')) {
     return true;
   }
-  return File(value).existsSync();
+  return _fileExistsCached(value);
 }
 
 /// Prefer given episode, then any episode with a real poster, then course.
@@ -92,8 +110,9 @@ bool _isLocalVideoPath(String? path) {
   if (value.startsWith('http://') || value.startsWith('https://')) {
     return false;
   }
+  if (!_fileExistsCached(value)) return false;
   final File file = File(value);
-  return file.existsSync() && file.lengthSync() > 64 * 1024;
+  return file.lengthSync() > 64 * 1024;
 }
 
 bool _isBilibiliCourse(LibraryCourseData course) {

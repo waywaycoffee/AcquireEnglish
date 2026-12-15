@@ -25,6 +25,28 @@ void main() {
     hiveDir.deleteSync(recursive: true);
   });
 
+  test('local credentials never enter or get replaced by settings backup', () async {
+    await Hive.box<String>('prefs').put('learning_settings_v1', jsonEncode({
+      'bilibiliSessdata': 'local-session',
+      'bilibiliUserId': '42',
+    }));
+    final ProviderContainer container = ProviderContainer();
+    addTearDown(container.dispose);
+    final notifier = container.read(learningSettingsProvider.notifier);
+    final json = notifier.toSyncJson();
+    for (final key in ['bilibiliSessdata', 'bilibiliUserId', 'translationBaseUrl',
+        'oralCoachPipelineUrl', 'asrBaseUrl', 'liveKitUrl', 'asrApiKey']) {
+      expect(json.containsKey(key), isFalse);
+    }
+    await notifier.applyFromCloud({
+      'bilibiliSessdata': 'other-session',
+      'digitalHumanId': 'leo',
+    });
+    final settings = container.read(learningSettingsProvider);
+    expect(settings.bilibiliSessdata, 'local-session');
+    expect(settings.digitalHumanId, 'leo');
+  });
+
   test('expanded subtitle sizes persist and keep legacy scales', () async {
     final ProviderContainer container = ProviderContainer();
     addTearDown(container.dispose);

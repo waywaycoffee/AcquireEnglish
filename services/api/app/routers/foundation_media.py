@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 
-from app.deps import get_current_user
+from app.deps import can_replace_media, require_media_publisher
 from app.models import User
 from app.services import foundation_media as fm
 
@@ -42,9 +42,8 @@ async def upload(
     book_id: str = Form(...),
     key: str = Form(...),
     file: UploadFile = File(...),
-    user: User = Depends(get_current_user),
+    user: User = Depends(require_media_publisher),
 ) -> dict:
-    del user  # any logged-in user may contribute teaching media for now
     raw = await file.read(_MAX_UPLOAD_BYTES + 1)
     if len(raw) > _MAX_UPLOAD_BYTES:
         raise HTTPException(413, "文件过大（上限 80MB）")
@@ -53,8 +52,11 @@ async def upload(
             book_id=book_id,
             key=key,
             filename=file.filename or "audio.mp3",
+            create_only=not can_replace_media(user),
             data=raw,
         )
+    except FileExistsError as exc:
+        raise HTTPException(409, "教材已存在，请更换文件标识或联系发布者") from exc
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     return saved

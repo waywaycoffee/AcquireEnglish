@@ -97,11 +97,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
   }
 
   Future<void> _openFolder(LilinjiCatalogEntry folder) async {
-    _stack.add((
-      path: folder.path,
-      title: folder.name,
-      tag: _examTag,
-    ));
+    _stack.add((path: folder.path, title: folder.name, tag: _examTag));
     await _loadCurrent();
   }
 
@@ -206,9 +202,9 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('下载失败：$e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('下载失败：$e')));
     } finally {
       if (mounted) setState(() => _downloadingPath = null);
     }
@@ -310,7 +306,7 @@ class _LilinjiCatalogScreenState extends ConsumerState<LilinjiCatalogScreen> {
                       ),
                     ),
                   )
-                  : _EntryShelf(
+                : _EntryShelf(
                     theme: theme,
                     entries: _entries ?? const <LilinjiCatalogEntry>[],
                     downloadedIds: downloadedIds,
@@ -348,131 +344,140 @@ class _RootCatalog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-      children: <Widget>[
-        Text(
-          '精选 · K12 / 剑桥 / 新概念',
-          style: TextStyle(
-            fontFamily: 'serif',
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: theme.title,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Container(
-          decoration: BoxDecoration(
-            color: theme.wood,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          padding: const EdgeInsets.fromLTRB(12, 16, 12, 16),
-          child: Wrap(
-            spacing: 14,
-            runSpacing: 18,
+    return CustomScrollView(
+      slivers: <Widget>[
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          sliver: SliverList.list(
             children: <Widget>[
-              for (final LilinjiCatalogEntry entry in kLilinjiFeaturedBooks)
-                if (entry.kind == LilinjiEntryKind.folder)
-                  _FolderTile(
-                    theme: theme,
-                    title: entry.displayTitle,
-                    onTap: () => onFeaturedFolder(entry),
-                  )
-                else
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: <Widget>[
-                      WordBookCover(
-                        title: entry.displayTitle,
-                        coverUrl: coverUrls[entry.stableBookId] ?? '',
-                        badge: downloadedIds.contains(entry.stableBookId)
-                            ? '已下载'
-                            : inferLilinjiExamTag(
-                                path: entry.path,
-                                name: entry.name,
-                              ),
-                        progressLabel:
-                            downloadingPath == entry.path ? '下载中…' : '',
-                        onTap: downloadingPath == entry.path
-                            ? null
-                            : () => onFeaturedBook(entry),
-                      ),
-                      if (downloadingPath == entry.path)
-                        const Positioned.fill(
-                          child: Center(
-                            child: SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
+              Text(
+                '精选 · K12 / 剑桥 / 新概念',
+                style: TextStyle(
+                  fontFamily: 'serif',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: theme.title,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Container(
+                decoration: BoxDecoration(
+                  color: theme.wood,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                padding: const EdgeInsets.fromLTRB(12, 16, 12, 16),
+                child: Wrap(
+                  spacing: 14,
+                  runSpacing: 18,
+                  children: <Widget>[
+                    for (final LilinjiCatalogEntry entry
+                        in kLilinjiFeaturedBooks)
+                      if (entry.kind == LilinjiEntryKind.folder)
+                        _FolderTile(
+                          theme: theme,
+                          title: entry.displayTitle,
+                          onTap: () => onFeaturedFolder(entry),
+                        )
+                      else
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: <Widget>[
+                            WordBookCover(
+                              title: entry.displayTitle,
+                              coverUrl: coverUrls[entry.stableBookId] ?? '',
+                              badge: downloadedIds.contains(entry.stableBookId)
+                                  ? '已下载'
+                                  : inferLilinjiExamTag(
+                                      path: entry.path,
+                                      name: entry.name,
+                                    ),
+                              progressLabel: downloadingPath == entry.path
+                                  ? '下载中…'
+                                  : '',
+                              onTap: downloadingPath == entry.path
+                                  ? null
+                                  : () => onFeaturedBook(entry),
                             ),
-                          ),
+                            if (downloadingPath == entry.path)
+                              const Positioned.fill(
+                                child: Center(
+                                  child: SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
-                    ],
-                  ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 22),
+              Text(
+                '全部分类',
+                style: TextStyle(
+                  fontFamily: 'serif',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: theme.title,
+                ),
+              ),
+              const SizedBox(height: 10),
             ],
           ),
         ),
-        const SizedBox(height: 22),
-        Text(
-          '全部分类',
-          style: TextStyle(
-            fontFamily: 'serif',
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: theme.title,
-          ),
-        ),
-        const SizedBox(height: 10),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.7,
-          ),
-          itemCount: kLilinjiCategories.length,
-          itemBuilder: (BuildContext context, int index) {
-            final LilinjiCategory category = kLilinjiCategories[index];
-            return Material(
-              color: theme.card,
-              borderRadius: BorderRadius.circular(14),
-              child: InkWell(
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+          sliver: SliverGrid.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.7,
+            ),
+            itemCount: kLilinjiCategories.length,
+            itemBuilder: (BuildContext context, int index) {
+              final LilinjiCategory category = kLilinjiCategories[index];
+              return Material(
+                color: theme.card,
                 borderRadius: BorderRadius.circular(14),
-                onTap: () => onOpenCategory(category),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 12, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        category.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'serif',
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          color: theme.title,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => onOpenCategory(category),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 12, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          category.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'serif',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: theme.title,
+                          ),
                         ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        category.isCurated
-                            ? '${category.tag} · 精选直达'
-                            : '${category.tag} · 打开书架',
-                        style: TextStyle(fontSize: 12, color: theme.subtitle),
-                      ),
-                    ],
+                        const Spacer(),
+                        Text(
+                          category.isCurated
+                              ? '${category.tag} · 精选直达'
+                              : '${category.tag} · 打开书架',
+                          style: TextStyle(fontSize: 12, color: theme.subtitle),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ],
     );
@@ -535,8 +540,9 @@ class _EntryShelf extends StatelessWidget {
                         badge: downloadedIds.contains(entry.stableBookId)
                             ? '已下载'
                             : '开源',
-                        progressLabel:
-                            downloadingPath == entry.path ? '下载中…' : '',
+                        progressLabel: downloadingPath == entry.path
+                            ? '下载中…'
+                            : '',
                         onTap: downloadingPath == entry.path
                             ? null
                             : () => onBook(entry),
@@ -591,7 +597,10 @@ class _FolderTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Icon(Icons.folder_rounded, color: theme.title.withValues(alpha: 0.75)),
+                Icon(
+                  Icons.folder_rounded,
+                  color: theme.title.withValues(alpha: 0.75),
+                ),
                 const Spacer(),
                 Text(
                   title,

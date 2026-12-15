@@ -575,3 +575,83 @@ class _WordRow extends StatelessWidget {
     );
   }
 }
+
+/// Words that enter a run: today's new cards, words saved today, and due cards.
+List<WordGuardCard> todayBattleDeck(WidgetRef ref) {
+  final DateTime now = ref.read(reviewClockProvider)();
+  final DailyReviewState state = ref.read(dailyReviewProvider);
+  final List<ReviewSource> sources = ref.read(reviewSourcesProvider);
+  final Map<String, ReviewSource> byKey = <String, ReviewSource>{
+    for (final ReviewSource source in sources) source.key: source,
+  };
+  final ReviewPlan plan = state.plan(sources, now);
+  WordGuardCard? word(ReviewSource? source, String label) {
+    if (source == null || source.kind != ReviewKind.word) return null;
+    final String lemma = source.question.trim();
+    final String gloss = source.answer.trim();
+    if (lemma.isEmpty || gloss.isEmpty) return null;
+    return WordGuardCard(
+      lemma: lemma,
+      gloss: gloss,
+      reviewKey: source.key,
+      source: label,
+      example: source.english,
+      audioUrl: source.audioUrl,
+    );
+  }
+
+  final DateTime start = DateTime(now.year, now.month, now.day);
+  final DateTime end = start.add(const Duration(days: 1));
+  final List<WordGuardCard> collected = <WordGuardCard>[];
+  for (final WordEntry entry in ref.read(wordBookProvider)) {
+    final int? ms = entry.collectedAtMs;
+    if (!entry.favorite || ms == null) continue;
+    final DateTime at = DateTime.fromMillisecondsSinceEpoch(ms);
+    if (at.isBefore(start) || !at.isBefore(end)) continue;
+    final String gloss =
+        (entry.definitionCn ??
+                entry.offlineDefinitionCn ??
+                entry.definitionEn ??
+                '')
+            .trim();
+    if (entry.word.trim().isEmpty || gloss.isEmpty) continue;
+    collected.add(
+      WordGuardCard(lemma: entry.word.trim(), gloss: gloss, source: '今天收藏'),
+    );
+  }
+  return assembleTodayBattle(
+    due: <WordGuardCard>[
+      for (final ReviewRecord record in plan.due)
+        if (word(byKey[record.key], '到期') case final WordGuardCard card) card,
+    ],
+    toLearn: <WordGuardCard>[
+      for (final ReviewRecord record in plan.waiting.take(plan.newAvailable))
+        if (word(byKey[record.key], '今天要背') case final WordGuardCard card)
+          card,
+    ],
+    collectedToday: collected,
+  );
+}
+
+void openTodayBattle(
+  BuildContext context,
+  WidgetRef ref,
+  WordGuardStage stage, {
+  bool replace = false,
+}) {
+  final List<WordGuardCard> deck = todayBattleDeck(ref);
+  if (deck.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('今天还没有要背、刚收藏或到期的词')),
+    );
+    return;
+  }
+  final Route<void> route = MaterialPageRoute<void>(
+    builder: (_) => WgRushBattleScreen(stage: stage, forcedDeck: deck),
+  );
+  if (replace) {
+    Navigator.of(context).pushReplacement<void, void>(route);
+  } else {
+    Navigator.of(context).push<void>(route);
+  }
+}
