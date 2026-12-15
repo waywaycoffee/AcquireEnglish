@@ -81,17 +81,35 @@ VERSION="$(bash "$REPO/scripts/dev/next_version_code.sh" "${SEMVER}")"
 CODE="${VERSION##*+}"
 log "本次构建号 ${VERSION}"
 
-log "构建中"
+# 每个版本单独保存崩溃还原资料，不随安装包或仓库分发。
+SYMBOLS="$HOME/.acquireenglish-symbols/android/$VERSION"
+(umask 077; mkdir -p "$(dirname "$SYMBOLS")"; mkdir "$SYMBOLS")
+log "构建中（Dart 混淆 + Android R8）"
 # EXTRA_ARGS 可传入额外 --dart-define 等参数，例如
 # EXTRA_ARGS="--dart-define=APP_UPDATE_OFF=true --dart-define=PERF_LOG=true"
 # shellcheck disable=SC2086
 ( cd "$MOBILE" && "$FLUTTER" build apk --release --flavor prod --no-pub \
-    --target-platform android-arm64 ${EXTRA_ARGS:-} )
+    --target-platform android-arm64 ${EXTRA_ARGS:-} \
+    --obfuscate --extra-gen-snapshot-options=--strip --split-debug-info="$SYMBOLS" )
+
+MAPPING="$MOBILE/build/app/outputs/mapping/prodRelease/mapping.txt"
+if [[ ! -s "$SYMBOLS/app.android-arm64.symbols" || ! -s "$MAPPING" ]]; then
+  log "缺少 Dart 或 R8 符号，停止分发"
+  exit 1
+fi
+cp "$MAPPING" "$SYMBOLS/mapping.txt"
 
 APK="$MOBILE/build/app/outputs/flutter-apk/app-prod-release.apk"
 mkdir -p "$OUT_DIR"
 SNAP="$OUT_DIR/acquireenglish-${VERSION}.apk"
+if ! unzip -Z1 "$APK" > "$SYMBOLS/entries.txt" ||
+   grep -Eq '(^|/)(mapping[.]txt|[^/]*[.]symbols|[^/]*[.]dart)$' "$SYMBOLS/entries.txt"; then
+  log "APK 检查失败，无法读取包或包含源码、符号文件"
+  exit 1
+fi
 cp "$APK" "$SNAP"
+shasum -a 256 "$SNAP" > "$SYMBOLS/apk.sha256"
+log "崩溃还原资料：$SYMBOLS"
 BUILT_CODE="$("$AAPT" dump badging "$SNAP" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)"
 log "产物 ${SNAP} versionCode=${BUILT_CODE}"
 if [[ "$BUILT_CODE" != "$CODE" ]]; then
