@@ -13,6 +13,7 @@ import 'package:media_kit/media_kit.dart';
 import '../data/tap_page_image_cache.dart';
 import 'widgets/tap_page_image.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
+import '../../authentication/presentation/auth_session.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
@@ -29,6 +30,7 @@ import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 import 'reading_recent_provider.dart';
 import 'tap_picture_book_export_sheet.dart';
+import 'tapbook_companion_screen.dart';
 
 TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
     TapPictureBookMedia.fromJson(raw);
@@ -920,15 +922,27 @@ class _TapPictureBookReaderScreenState
 
   Future<void> _openCompanionAsk() async {
     final TapPicturePage? page = _currentPage;
-    if (page == null) return;
+    final TapPictureBookMedia? book = _book;
+    if (page == null || book == null) return;
     await _player.pause();
     if (!mounted) return;
-    await openImmersiveTutorOrGrammar(
-      context,
-      ref,
-      launch: _companionLaunchForPage(page),
-      episodeId: 'tapbook:${widget.bookId}',
-      asSheet: true,
+    if (!ref.read(authSessionProvider).isLoggedIn) {
+      await openImmersiveTutorOrGrammar(
+        context,
+        ref,
+        launch: _companionLaunchForPage(page),
+        episodeId: 'tapbook:${widget.bookId}',
+        asSheet: true,
+      );
+      return;
+    }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TapbookCompanionScreen(
+          book: book,
+          initialPageIndex: _pageIndex,
+        ),
+      ),
     );
   }
 
