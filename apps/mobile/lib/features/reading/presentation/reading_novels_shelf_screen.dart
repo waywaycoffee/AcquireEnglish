@@ -41,10 +41,17 @@ class _ReadingNovelsShelfScreenState
   String _genre = 'all';
   String? _busyId;
 
-  List<ReadingCatalogEntry> get _entries {
+  bool get _showHarry => _genre == 'all' || _genre == 'fantasy';
+
+  List<ReadingCatalogEntry> get _classics {
     if (_genre == 'all') {
       return <ReadingCatalogEntry>[
-        for (final ({String path, String title, String titleZh, String author})
+        for (final ({
+              String path,
+              String title,
+              String titleZh,
+              String author,
+            })
             book
             in allFeaturedStandardEbooks())
           featuredEntryFromSpec(book),
@@ -98,7 +105,10 @@ class _ReadingNovelsShelfScreenState
   Widget build(BuildContext context) {
     final ReadingLibraryState library = ref.watch(readingLibraryProvider);
     final ReadingDoc? continueDoc = library.continueDoc;
-    final List<ReadingCatalogEntry> entries = _entries;
+    final List<ReadingCatalogEntry> classics = _classics;
+    final List<ReadingCatalogEntry> harry = _showHarry
+        ? kContemporaryNovelEntries
+        : const <ReadingCatalogEntry>[];
 
     return PadScaffold(
       currentDestination: AppNavDestination.reading,
@@ -216,6 +226,35 @@ class _ReadingNovelsShelfScreenState
             ),
           ),
           const SizedBox(height: 16),
+          if (harry.isNotEmpty) ...<Widget>[
+            Text(
+              '哈利波特',
+              style: TextStyle(
+                color: AppDesignTokens.textPrimary,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '1–7 · 已有配音',
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (int i = 0; i < harry.length; i++) ...<Widget>[
+              _NovelRow(
+                entry: harry[i],
+                paletteIndex: i,
+                busy: _busyId == harry[i].id,
+                onTap: () => unawaited(_openEntry(harry[i])),
+              ),
+              const SizedBox(height: 10),
+            ],
+            const SizedBox(height: 8),
+          ],
           Text(
             '适合你',
             style: TextStyle(
@@ -233,7 +272,7 @@ class _ReadingNovelsShelfScreenState
             ),
           ),
           const SizedBox(height: 12),
-          if (entries.isEmpty)
+          if (classics.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: Text(
@@ -243,12 +282,12 @@ class _ReadingNovelsShelfScreenState
               ),
             )
           else
-            for (int i = 0; i < entries.length; i++) ...<Widget>[
+            for (int i = 0; i < classics.length; i++) ...<Widget>[
               _NovelRow(
-                entry: entries[i],
-                paletteIndex: i,
-                busy: _busyId == entries[i].id,
-                onTap: () => unawaited(_openEntry(entries[i])),
+                entry: classics[i],
+                paletteIndex: harry.length + i,
+                busy: _busyId == classics[i].id,
+                onTap: () => unawaited(_openEntry(classics[i])),
               ),
               const SizedBox(height: 10),
             ],
@@ -343,14 +382,24 @@ class _NovelRow extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (meta.isNotEmpty) ...<Widget>[
+                    if (meta.isNotEmpty ||
+                        readingDocHasAudiobook(entry.id) ||
+                        readingDocHasAudiobook(entry.stableDocId)) ...<Widget>[
                       const SizedBox(height: 4),
                       Text(
-                        meta,
+                        <String>[
+                          if (readingDocHasAudiobook(entry.id) ||
+                              readingDocHasAudiobook(entry.stableDocId))
+                            kReadingAudiobookBadge,
+                          if (meta.isNotEmpty) meta,
+                        ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
+                          color: (readingDocHasAudiobook(entry.id) ||
+                                  readingDocHasAudiobook(entry.stableDocId))
+                              ? AppDesignTokens.brandGreenDark
+                              : AppDesignTokens.textSecondary,
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                         ),

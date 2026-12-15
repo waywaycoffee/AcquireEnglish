@@ -158,27 +158,12 @@ class _ReadingHomeCategoriesViewState
     } catch (_) {}
   }
 
-  List<ReadingDoc> get _harryPotterBooks {
-    final List<ReadingDoc> books = <ReadingDoc>[
-      for (final ReadingDoc doc in widget.books)
-        if (doc.id.startsWith('ebook-harry-potter-') ||
-            (doc.courseId ?? '') == 'harry-potter' ||
-            doc.titleZh.contains('哈利') ||
-            doc.title.toLowerCase().contains('harry potter'))
-          doc,
-    ]..sort((ReadingDoc a, ReadingDoc b) {
-      final int ai = int.tryParse(a.episodeId ?? '') ?? 0;
-      final int bi = int.tryParse(b.episodeId ?? '') ?? 0;
-      if (ai != bi) return ai.compareTo(bi);
-      return a.displayTitle.compareTo(b.displayTitle);
-    });
-    return books;
-  }
-
   List<ReadingDoc> get _audiobookDocs {
     final List<ReadingDoc> books = <ReadingDoc>[
       for (final ReadingDoc doc in widget.books)
-        if (readingDocHasAudiobook(doc.id)) doc,
+        if (readingDocHasAudiobook(doc.id) &&
+            !doc.id.startsWith('ebook-harry-potter-'))
+          doc,
     ]..sort((ReadingDoc a, ReadingDoc b) =>
         a.displayTitle.compareTo(b.displayTitle));
     return books;
@@ -394,7 +379,6 @@ class _ReadingHomeCategoriesViewState
 
   List<Widget> _discoverChildren({
     required List<ReadingDoc> audioDocs,
-    required List<ReadingDoc> harry,
     required Map<String, String> sliceBadges,
     required ReadingActiveSlice? serial,
     required List<ReadingDoc> iPlus1Docs,
@@ -468,6 +452,13 @@ class _ReadingHomeCategoriesViewState
       // 4 · 名著精读 (slice-aware: long books open as today's slice).
       _railHeader(ReadingDiscoverRail.classics),
       _catalogSection(
+        title: '哈利波特',
+        entries: kContemporaryNovelEntries,
+        kind: ReadingCatalogKind.contemporary,
+        badge: kReadingAudiobookBadge,
+        onMore: () => context.push('/reading/novels'),
+      ),
+      _catalogSection(
         title: '名著精选',
         entries: classics,
         kind: ReadingCatalogKind.standardebooks,
@@ -524,18 +515,6 @@ class _ReadingHomeCategoriesViewState
           ReadingCatalogKind.freekids,
           'fkb:root',
           'Free Kids Books',
-        ),
-      ),
-      _catalogSection(
-        title: '当代小说',
-        entries: kContemporaryNovelEntries,
-        kind: ReadingCatalogKind.contemporary,
-        badge: '当代',
-        onMore: () => _openFolder(
-          ReadingCatalogKind.contemporary,
-          'contemp:novels',
-          '当代小说',
-          path: 'novels',
         ),
       ),
       // 6 · 新闻 / 时文
@@ -615,18 +594,6 @@ class _ReadingHomeCategoriesViewState
           downloadingId: widget.downloadingId,
           onOpen: widget.onOpenCatalog,
         ),
-      if (harry.isNotEmpty) ...<Widget>[
-        const SizedBox(height: 22),
-        const _SectionHeader(title: '哈利波特'),
-        const SizedBox(height: 10),
-        _BookRow(
-          books: harry,
-          onOpen: widget.onOpenBook,
-          onLongPress: widget.onLongPressBook,
-          audioBadge: true,
-          sliceBadges: sliceBadges,
-        ),
-      ],
       _catalogSection(
         title: 'Lit2Go 听读',
         entries: _lit2go,
@@ -717,7 +684,6 @@ class _ReadingHomeCategoriesViewState
   Widget build(BuildContext context) {
     final List<ReadingDoc> readingNow = _continueBooks;
     final List<ReadingDoc> audioDocs = _audiobookDocs;
-    final List<ReadingDoc> harry = _harryPotterBooks;
     final bool studyPick = widget.selectForStudy;
     final Map<String, String> sliceBadges = ref.watch(
       readingSliceBadgesProvider,
@@ -783,7 +749,6 @@ class _ReadingHomeCategoriesViewState
           const SizedBox(height: 8),
           ..._discoverChildren(
             audioDocs: audioDocs,
-            harry: harry,
             sliceBadges: sliceBadges,
             serial: serial,
             iPlus1Docs: iPlus1Docs,
@@ -870,7 +835,9 @@ class _BookRow extends StatelessWidget {
             title: doc.displayTitle,
             badge: sliceBadges[doc.id] ??
                 badgeFor?.call(doc) ??
-                (audio ? '有声' : (doc.level.isEmpty ? '书' : doc.level)),
+                (audio
+                    ? kReadingAudiobookBadge
+                    : (doc.level.isEmpty ? '书' : doc.level)),
             accessTier: readingResourceTier(
               docId: doc.id,
               sourceType: doc.sourceType.name,
@@ -879,7 +846,11 @@ class _BookRow extends StatelessWidget {
             cover: ReadingBookCover(
               title: doc.displayTitle,
               level: doc.level,
-              coverUrl: doc.coverUrl,
+              coverUrl: doc.coverUrl.trim().isNotEmpty
+                  ? doc.coverUrl
+                  : featuredReadingCoverRelativeForTitle(doc.title) ??
+                      featuredReadingCoverRelativeForTitle(doc.titleZh) ??
+                      '',
             ),
             onTap: () => onOpen(doc),
             onLongPress: () => onLongPress(doc),
@@ -928,7 +899,7 @@ class _CatalogRow extends StatelessWidget {
           return _PosterCard(
             title: entry.displayTitle,
             badge: audio
-                ? '有声'
+                ? kReadingAudiobookBadge
                 : (entry.level.isEmpty ? badge : entry.level),
             accessTier: readingResourceTier(
               docId: entry.stableDocId.isNotEmpty ? entry.stableDocId : entry.id,
@@ -998,7 +969,7 @@ class _PosterCard extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: badge == '有声'
+                            color: badge == kReadingAudiobookBadge
                                 ? AppDesignTokens.primaryBlueDark
                                 : AppDesignTokens.brandGreenDark,
                             borderRadius: BorderRadius.circular(6),

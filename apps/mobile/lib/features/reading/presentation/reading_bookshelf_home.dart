@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,12 +9,15 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../shell/presentation/arcade.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../shell/presentation/shortcut_group.dart';
+import '../data/reading_catalog.dart';
 import '../data/reading_cover_cache.dart';
+import '../data/reading_home_taxonomy.dart';
 import '../data/reading_iplus1.dart';
 import '../data/reading_stats.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
+import 'reading_catalog_download.dart';
 import 'reading_iplus1_provider.dart';
 import 'reading_library_provider.dart';
 import 'reading_vocab_lists_sheet.dart';
@@ -82,6 +87,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 ? '阅读已完成 · 今日阅读 ${seconds ~/ 60} 分 ${seconds % 60} 秒 · 重点词 ${lists.focusCount} 个'
                 : '已读 $seconds 秒 · 读完一篇或再读 ${120 - seconds} 秒',
           ),
+          const _HarryPotterShelf(),
           ArcadeTitle(
             '我的书架',
             hint:
@@ -121,6 +127,11 @@ class ReadingBookshelfHome extends ConsumerWidget {
             title: '全部分区',
             items: <DoorShortcut>[
               const DoorShortcut(
+                Icons.auto_stories_outlined,
+                '小说',
+                '/reading/novels',
+              ),
+              const DoorShortcut(
                 Icons.cloud_download_outlined,
                 '在线书库',
                 '/reading/catalog',
@@ -139,11 +150,6 @@ class ReadingBookshelfHome extends ConsumerWidget {
                 Icons.list_alt_rounded,
                 '词表导入',
                 () => showReadingVocabListsSheet(context, ref),
-              ),
-              const DoorShortcut(
-                Icons.auto_stories_outlined,
-                '小说',
-                '/reading/novels',
               ),
               const DoorShortcut(
                 Icons.image_outlined,
@@ -203,6 +209,91 @@ class ReadingBookshelfHome extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// 读读首页直接列出哈利波特，不用再进「小说」分类找。
+class _HarryPotterShelf extends ConsumerStatefulWidget {
+  const _HarryPotterShelf();
+
+  @override
+  ConsumerState<_HarryPotterShelf> createState() => _HarryPotterShelfState();
+}
+
+class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
+  String? _busyId;
+
+  Future<void> _open(ReadingCatalogEntry entry) async {
+    if (_busyId != null) return;
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    ReadingDoc? existing = library.docById(entry.id);
+    existing ??= library.docById(entry.stableDocId);
+    if (existing != null && existing.hasBody) {
+      if (!mounted) return;
+      await context.push('/reading/${Uri.encodeComponent(existing.id)}');
+      return;
+    }
+    setState(() => _busyId = entry.id);
+    try {
+      final ReadingDoc doc = await downloadReadingCatalogEntry(
+        ref,
+        kind: ReadingCatalogKind.standardebooks,
+        entry: entry,
+      );
+      await ref.read(readingLibraryProvider.notifier).addDoc(
+            doc,
+            checkQuota: false,
+          );
+      if (!mounted) return;
+      await context.push('/reading/${Uri.encodeComponent(doc.id)}');
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('打开失败：$error')),
+      );
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        const ArcadeTitle('哈利波特', hint: '点一本就开始读'),
+        ArcadePanel(
+          padding: 6,
+          child: Column(
+            children: <Widget>[
+              for (final ReadingCatalogEntry book in kContemporaryNovelEntries)
+                ArcadeRow(
+                  icon: Icons.menu_book,
+                  color: context.arcade.lilac,
+                  label: book.titleZh.trim().isEmpty
+                      ? book.displayTitle
+                      : book.titleZh,
+                  detail: <String>[
+                    kReadingAudiobookBadge,
+                    if (book.level.isNotEmpty) book.level,
+                  ].join(' · '),
+                  onTap: () => unawaited(_open(book)),
+                  end: _busyId == book.id
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Icon(
+                          Icons.chevron_right_rounded,
+                          color: context.arcade.mist,
+                        ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

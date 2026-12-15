@@ -42,8 +42,16 @@ class TapPageImageCache {
     return dir;
   }
 
-  static String _keyFor(String url) =>
-      sha1.convert(url.codeUnits).toString();
+  /// Stable across OSS signed query strings so a refreshed URL still hits disk.
+  static String cacheKey(String url) {
+    final String trimmed = url.trim();
+    final int query = trimmed.indexOf('?');
+    final String withoutQuery =
+        query >= 0 ? trimmed.substring(0, query) : trimmed;
+    return sha1.convert(withoutQuery.codeUnits).toString();
+  }
+
+  static String _keyFor(String url) => cacheKey(url);
 
   /// 本地文件（已缓存）或 null。
   static Future<File?> cached(String url) async {

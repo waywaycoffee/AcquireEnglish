@@ -92,7 +92,16 @@ APK="$MOBILE/build/app/outputs/flutter-apk/app-prod-release.apk"
 mkdir -p "$OUT_DIR"
 SNAP="$OUT_DIR/acquireenglish-${VERSION}.apk"
 cp "$APK" "$SNAP"
-BUILT_CODE="$("$AAPT" dump badging "$SNAP" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)"
+# Windows aapt/adb do not understand a Git Bash /c/... path when path conversion is off.
+native_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -w "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+SNAP_NATIVE="$(native_path "$SNAP")"
+BUILT_CODE="$("$AAPT" dump badging "$SNAP_NATIVE" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)"
 log "产物 ${SNAP} versionCode=${BUILT_CODE}"
 if [[ "$BUILT_CODE" != "$CODE" ]]; then
   log "产物版本号与预期不一致，终止"
@@ -113,7 +122,7 @@ if [[ -n "$INSTALLED" ]] && (( INSTALLED > CODE )); then
 fi
 
 log "安装"
-"$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} install -r "$SNAP" | tail -1
+"$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} install -r "$SNAP_NATIVE" | tail -1
 AFTER="$("$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell dumpsys package "$PKG" | tr -d "\r" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
 if [[ "$AFTER" == "$CODE" ]]; then
   log "装机完成，设备版本 ${AFTER}"

@@ -1,13 +1,24 @@
 import 'reading_catalog.dart';
 import 'reading_china_copyright.dart';
 
-/// Doc ids that already have substantial ECS TTS packs (有声书).
+/// Doc ids that already have a finished ECS TTS pack (one voice is enough).
 const Set<String> kReadingAudioReadyDocIds = <String>{
   'catalog_00e44c299d02edf8',
   'catalog_400aaea940af82d2',
   'se-l-frank-baum-the-wonderful-wizard-of-oz',
+  'ebook-se-classics-01',
+  'ebook-se-classics-06',
   'ebook-harry-potter-01',
+  'ebook-harry-potter-02',
+  'ebook-harry-potter-03',
+  'ebook-harry-potter-04',
+  'ebook-harry-potter-05',
+  'ebook-harry-potter-06',
+  'ebook-harry-potter-07',
 };
+
+/// Shelf label for a book whose narration pack is already on ECS.
+const String kReadingAudiobookBadge = '已有配音';
 
 bool readingDocHasAudiobook(String docId) {
   final String id = docId.trim().toLowerCase();
@@ -15,7 +26,23 @@ bool readingDocHasAudiobook(String docId) {
       kReadingAudioReadyDocIds.contains(id)) {
     return true;
   }
-  return id.contains('wizard-of-oz') || id == 'ebook-harry-potter-01';
+  if (RegExp(r'^ebook-harry-potter-0[1-7]$').hasMatch(id)) return true;
+  return id.contains('wizard-of-oz') || id.contains('huckleberry-finn');
+}
+
+/// Shelf doc id → doc id that owns the finished ECS speech packs.
+///
+/// 绿野仙踪 is stored on device as `catalog_00e44c299d02edf8`, while the
+/// ready packs were written under the Standard Ebooks id.
+const Map<String, String> kReadingAudiobookPackDocIds = <String, String>{
+  'catalog_00e44c299d02edf8': 'se:l-frank-baum/the-wonderful-wizard-of-oz',
+};
+
+String readingAudiobookPackDocId(String docId) {
+  final String id = docId.trim();
+  return kReadingAudiobookPackDocIds[id] ??
+      kReadingAudiobookPackDocIds[id.toLowerCase()] ??
+      id;
 }
 
 ReadingCatalogEntry featuredEntryFromSpec(
@@ -93,15 +120,16 @@ final List<ReadingCatalogEntry> kAudiobookCatalogEntries =
         path: kDefaultWizardOfOzEntry.path,
         externalUrl: kDefaultWizardOfOzEntry.externalUrl,
       ),
-      const ReadingCatalogEntry(
-        id: 'ebook-harry-potter-01',
-        title: "Harry Potter and the Sorcerer's Stone",
-        titleZh: '哈利·波特与魔法石',
-        kind: ReadingCatalogEntryKind.ebook,
-        subtitle: 'J. K. Rowling · 有声第 1 册',
-        level: '有声',
-        path: 'harry-potter/01',
-      ),
+      for (final ReadingCatalogEntry book in kContemporaryNovelEntries)
+        ReadingCatalogEntry(
+          id: book.id,
+          title: book.title,
+          titleZh: book.titleZh,
+          kind: ReadingCatalogEntryKind.ebook,
+          subtitle: 'J. K. Rowling · 已有配音',
+          level: '有声',
+          path: book.path,
+        ),
     ];
 
 /// Discover rails in PRD order (`docs/product/reading-home-categories.md`).

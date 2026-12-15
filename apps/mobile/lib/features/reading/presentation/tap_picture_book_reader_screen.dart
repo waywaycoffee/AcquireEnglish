@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
 import '../data/tap_page_image_cache.dart';
+import '../data/tapbook_document_cache.dart';
 import 'widgets/tap_page_image.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
@@ -62,6 +63,9 @@ class _TapPictureBookReaderScreenState
   bool _pageSwipeEnabled = true;
   /// True while we animate/jump to the next page during play-all.
   bool _playAllAdvancing = false;
+  bool _progressReady = false;
+  bool _pageImageShown = false;
+  bool _armedOpenPlayback = false;
   _TapAudioKind _audioKind = _TapAudioKind.idle;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
@@ -202,44 +206,99 @@ class _TapPictureBookReaderScreenState
       _error = null;
     });
     try {
-      final Map<String, dynamic>? raw = await ref
-          .read(acquireApiClientProvider)
-          .getReadingTapbook(widget.bookId);
-      if (!mounted) return;
-      if (raw == null) {
-        setState(() {
-          _loading = false;
-          _error = '服务器上还没有这本互动绘本';
-        });
+      final Map<String, dynamic>? cached =
+          await TapbookDocumentCache.readFresh(widget.bookId);
+      if (cached != null) {
+        final TapPictureBookMedia book = await compute(
+          _parseTapbookIsolate,
+          cached,
+        );
+        if (!mounted) return;
+        _showBook(book);
+        unawaited(_refreshBook(showError: false));
         return;
       }
-      // OCR packs can be multi‑MB — parse off the UI isolate.
-      final TapPictureBookMedia book = await compute(
-        _parseTapbookIsolate,
-        raw,
-      );
-      if (!mounted) return;
-      setState(() {
-        _book = book;
-        _loading = false;
-      });
-      unawaited(_restoreProgress(book));
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        _prefetchOpenAssets(book);
-        if (book.pages.isNotEmpty) {
-          _syncCompanionFocus(
-            book.pages[_pageIndex.clamp(0, book.pages.length - 1)],
-          );
-        }
-      });
+      await _refreshBook(showError: true);
     } catch (_) {
       if (!mounted) return;
+      if (_book != null) return;
       setState(() {
         _loading = false;
         _error = '绘本打开超时或失败，请稍后重试';
       });
     }
+  }
+
+  Future<void> _refreshBook({required bool showError}) async {
+    try {
+      final Map<String, dynamic>? raw = await ref
+          .read(acquireApiClientProvider)
+          .getReadingTapbook(widget.bookId);
+      if (!mounted) return;
+      if (raw == null) {
+        if (_book == null) {
+          setState(() {
+            _loading = false;
+            _error = '服务器上还没有这本互动绘本';
+          });
+        }
+        return;
+      }
+      await TapbookDocumentCache.write(widget.bookId, raw);
+      if (_book != null) return;
+      final TapPictureBookMedia book = await compute(
+        _parseTapbookIsolate,
+        raw,
+      );
+      if (!mounted || _book != null) return;
+      _showBook(book);
+    } catch (_) {
+      if (!mounted || _book != null || !showError) return;
+      setState(() {
+        _loading = false;
+        _error = '绘本打开超时或失败，请稍后重试';
+      });
+    }
+  }
+
+  void _showBook(TapPictureBookMedia book) {
+    setState(() {
+      _book = book;
+      _loading = false;
+    });
+    unawaited(_restoreProgress(book));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (book.pages.isNotEmpty) {
+        _syncCompanionFocus(
+          book.pages[_pageIndex.clamp(0, book.pages.length - 1)],
+        );
+      }
+    });
+  }
+
+  void _onPageImageDisplayed() {
+    _pageImageShown = true;
+    _armOpenPlayback();
+  }
+
+  /// English audio and the next pages wait until the visible page has a frame
+  /// and the saved page index is restored.
+  void _armOpenPlayback() {
+    if (!_pageImageShown || !_progressReady || _armedOpenPlayback) return;
+    _armedOpenPlayback = true;
+    final TapPictureBookMedia? book = _book;
+    if (book == null || book.pages.isEmpty) return;
+    final TapPicturePage page =
+        book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    _prefetchNeighborPages(book);
+    final String en = page.englishAudioUrl.trim();
+    if (en.isEmpty) return;
+    unawaited(() async {
+      try {
+        await _player.open(Media(en), play: false);
+      } catch (_) {}
+    }());
   }
 
   Future<void> _restoreProgress(TapPictureBookMedia book) async {
@@ -258,7 +317,12 @@ class _TapPictureBookReaderScreenState
       ),
     );
     final int page = saved.clamp(0, book.pages.length - 1);
-    setState(() => _pageIndex = page);
+    setState(() {
+      if (page != _pageIndex) _pageImageShown = false;
+      _pageIndex = page;
+      _progressReady = true;
+    });
+    _armOpenPlayback();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_pageController.hasClients) return;
       _pageController.jumpToPage(page);
@@ -268,29 +332,15 @@ class _TapPictureBookReaderScreenState
     );
   }
 
-  /// Easy-win open speed: precache first page image (+ next) and warm EN audio.
-  void _prefetchOpenAssets(TapPictureBookMedia book) {
+  /// Warm the pages after the one on screen. The visible page paints itself.
+  void _prefetchNeighborPages(TapPictureBookMedia book) {
     if (book.pages.isEmpty) return;
-    final TapPicturePage first = book.pages.first;
-    if (first.imageUrl.isNotEmpty) {
-      // 落盘而不是只进内存缓存：同一本书再打开时首屏直接读盘。
-      TapPageImageCache.warm(first.imageUrl);
-    }
-    if (book.pages.length > 1 && book.pages[1].imageUrl.isNotEmpty) {
-      TapPageImageCache.warm(book.pages[1].imageUrl);
-    }
-    if (book.pages.length > 2 && book.pages[2].imageUrl.isNotEmpty) {
-      TapPageImageCache.warm(book.pages[2].imageUrl);
-    }
-    final String en = first.englishAudioUrl.trim();
-    if (en.isNotEmpty) {
-      // Warm decoder without autoplay; first user/page play reuses buffer.
-      // A failed warm-up must not surface as an unhandled async error.
-      unawaited(() async {
-        try {
-          await _player.open(Media(en), play: false);
-        } catch (_) {}
-      }());
+    final int index = _pageIndex.clamp(0, book.pages.length - 1);
+    for (int step = 1; step <= 2; step++) {
+      final int next = index + step;
+      if (next >= book.pages.length) break;
+      final String url = book.pages[next].imageUrl;
+      if (url.isNotEmpty) TapPageImageCache.warm(url);
     }
   }
 
@@ -1373,6 +1423,8 @@ class _TapPictureBookReaderScreenState
                   onZoomScale: _applyZoomScale,
                   onTapAt: (Offset local, Size size) =>
                       _onPageTap(page, local, size),
+                  onImageDisplayed:
+                      index == _pageIndex ? _onPageImageDisplayed : null,
                 ),
               );
             },
@@ -1472,6 +1524,7 @@ class _PageCanvas extends StatefulWidget {
     required this.onZoomInteraction,
     required this.onZoomScale,
     required this.onTapAt,
+    this.onImageDisplayed,
   });
 
   final TapPicturePage page;
@@ -1481,6 +1534,7 @@ class _PageCanvas extends StatefulWidget {
   final GestureScaleUpdateCallback onZoomInteraction;
   final ValueChanged<double> onZoomScale;
   final void Function(Offset local, Size frameSize) onTapAt;
+  final VoidCallback? onImageDisplayed;
 
   @override
   State<_PageCanvas> createState() => _PageCanvasState();
@@ -1675,6 +1729,7 @@ class _PageCanvasState extends State<_PageCanvas> {
                                   url: widget.page.imageUrl,
                                   // Canvas matches image aspect → fill maps OCR 1:1.
                                   fit: BoxFit.fill,
+                                  onDisplayed: widget.onImageDisplayed,
                                 )
                               : Center(
                                   child: Text(

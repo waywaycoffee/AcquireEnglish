@@ -11,11 +11,27 @@ bool isWizardOfOzReadingDoc(ReadingDoc doc) {
   return title.contains('绿野仙踪') || title.contains('wizard of oz');
 }
 
+/// Test-ingest series and other ultra-short demos. Real novels stay.
+const int kGeneratedTestNovelMaxWords = 8000;
+
+const Set<String> kGeneratedTestEbookPrefixes = <String>{
+  'ebook-freekids-',
+  'ebook-newsinlevels-',
+  'ebook-onestop-',
+};
+
 /// Free-trial / demo seeds that should not clutter「我的书架」.
 bool isGeneratedTestReadingDoc(ReadingDoc doc) {
   final String id = doc.id.trim();
   if (id.startsWith('starter-')) return true;
   if (id.startsWith('course-seed-')) return true;
+  if (id.startsWith('builtin_')) return true;
+  if (kGeneratedTestEbookPrefixes.any(id.startsWith)) return true;
+  if (id.startsWith('ebook-lit2go-') &&
+      doc.wordCount > 0 &&
+      doc.wordCount < kGeneratedTestNovelMaxWords) {
+    return true;
+  }
   if (id.startsWith('import_') && doc.title.toLowerCase().contains('sample')) {
     return true;
   }
