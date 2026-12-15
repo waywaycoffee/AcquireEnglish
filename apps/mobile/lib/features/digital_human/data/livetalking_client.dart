@@ -106,8 +106,8 @@ class LiveTalkingClient {
         return url;
       }
     }
-    // Fall back to public HTTPS so the caller still gets a concrete error.
-    return defaultLiveTalkingUrlPublic;
+    // Do not start an expensive WebRTC offer against a failed gateway.
+    throw StateError('数字人视频暂时不可用，继续语音对话');
   }
   RTCPeerConnection? _pc;
   RTCVideoRenderer? _renderer;

@@ -28,7 +28,7 @@ class Settings:
     llm_provider: str = 'mock'
     tts_provider: str = 'mock'
     dashscope_api_key: str = ''
-    avatar_provider: str = 'livetalking'
+    avatar_provider: str = 'none'
     deepgram_api_key: str = ''
     whisperx_model: str = 'base.en'
     openai_api_key: str = ''
@@ -109,7 +109,7 @@ class Settings:
             llm_provider=llm_provider,
             tts_provider=os.getenv('TTS_PROVIDER', 'mock').strip().lower(),
             dashscope_api_key=os.getenv('DASHSCOPE_API_KEY', '').strip(),
-            avatar_provider=os.getenv('AVATAR_PROVIDER', 'livetalking').strip().lower(),
+            avatar_provider=os.getenv('AVATAR_PROVIDER', 'none').strip().lower(),
             deepgram_api_key=deepgram_key,
             whisperx_model=os.getenv('WHISPERX_MODEL', 'base.en').strip(),
             openai_api_key=api_key,

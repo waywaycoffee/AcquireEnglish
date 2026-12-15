@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -214,8 +215,10 @@ class OralCoachPipelineClient {
       return null;
     }
     final String base = normalizeBaseUrl(rawBaseUrl);
+    final token = CancelToken();
     final Response<dynamic> response = await _dio.post<dynamic>(
       '$base/api/tts/speak',
+      cancelToken: token,
       data: <String, dynamic>{
         'text': spoken,
         // Never invent Mia here — empty id means "caller forgot selection".
@@ -227,10 +230,13 @@ class OralCoachPipelineClient {
       },
       options: Options(
         contentType: Headers.jsonContentType,
-        sendTimeout: const Duration(seconds: 30),
+        sendTimeout: latencyBudget,
         receiveTimeout: latencyBudget,
       ),
-    );
+    ).timeout(latencyBudget, onTimeout: () {
+      token.cancel('Voice latency budget exceeded');
+      throw TimeoutException('Voice latency budget exceeded', latencyBudget);
+    });
     final Map<String, dynamic> body = _asMap(response.data);
     final String relative = '${body['tts_url'] ?? ''}'.trim();
     if (relative.isEmpty) {

@@ -421,6 +421,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   bool _recordingActive = false;
 
   /// True while the finger is down on hold-to-talk (survives async mic start).
+  bool _startingMic = false;
   bool _holdPressed = false;
   bool _started = false;
   String _status = '你可以开始说';
@@ -1224,6 +1225,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       final String baseUrl = await LiveTalkingClient.pickReachableBaseUrl(
         preferred: settings.resolvedOralCoachServerUrl,
       );
+      if (!mounted || !_started || startedAt != _sessionStartedAt) return;
       final RTCVideoRenderer renderer = await _liveTalking.connect(
         baseUrl,
         avatar: settings.selectedDigitalHuman.liveTalkingAvatarId,
@@ -1605,7 +1607,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         if (value) { started = true; if (!ready.isCompleted) ready.complete(); }
       });
       final Future<bool> completed = player.stream.completed
-          .firstWhere((bool value) => value)
+          .firstWhere((bool value) => value, orElse: () => false)
           .timeout(const Duration(minutes: 2), onTimeout: () => false);
       await player.open(Media(url), play: startAt == Duration.zero).timeout(const Duration(seconds: 8));
       if (startAt != Duration.zero) {
@@ -1869,9 +1871,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     try {
       await _cartoonTts.stop();
     } catch (_) {}
-    try {
-      await _liveTalking.interruptTalk();
-    } catch (_) {}
+    // Remote lip-sync is optional. Never stall the microphone on signaling.
+    unawaited(_liveTalking.interruptTalk());
     if (mounted && _coachSpeaking) {
       setState(() => _coachSpeaking = false);
     }
@@ -1897,8 +1898,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     String? language,
   }) async {
     final String speak = text.trim();
-    if (!mounted || !_started || speak.isEmpty) return;
+    if (!mounted || !_started || speak.isEmpty || _holdPressed || _recordingActive) {
+      return;
+    }
     if (language == null &&
+        (ttsUrl ?? '').trim().isEmpty &&
         speak.contains(RegExp(r'[\u4e00-\u9fff]')) &&
         speak.contains(RegExp(r'[A-Za-z]{3,}'))) {
       final List<String> chunks = speak
@@ -1909,12 +1913,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       if (chunks.length > 1) {
         for (final String chunk in chunks) {
           if (!mounted || !_started) return;
+          final int expected = _speakGen + 1;
           await _speakCoach(
             chunk,
             settings,
             ttsUrl: ttsUrl,
             language: _mostlyEnglish(chunk) ? 'en' : 'zh',
           );
+          if (_speakGen != expected || _holdPressed || _recordingActive) return;
         }
         return;
       }
@@ -2531,6 +2537,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       if (!mounted) return;
       _duplexLive = false;
     }
+    if (!mounted || !_holdPressed) return;
     if (!_started) {
       _startTopicConversation();
       if (!_started) {
@@ -3845,15 +3852,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _onHoldStart() async {
+    if (_busy || _recordingActive || _holdPressed) return;
     _holdPressed = true;
-    if (_busy || _recordingActive) {
-      return;
-    }
-    // Simplex only: tear down any leftover duplex room before hold-to-talk.
-    if (_duplexLive || _liveKit.room != null) {
-      await _stopDuplexMeter(flush: true);
-      await _liveKit.disconnect();
-      if (mounted) {
+    _idleReminder.cancel();
+    if (_startingMic) return;
+    _startingMic = true;
+    try {
+      if (_duplexLive || _liveKit.room != null) {
+        await _stopDuplexMeter(flush: true);
+        if (!mounted) return;
         setState(() {
           _duplexLive = false;
           _duplexLearnerSpeaking = false;
@@ -3861,23 +3868,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           _duplexThinking = false;
         });
       }
-    }
-    if (_podcastPlaying) await _pauseArticlePodcast(forQuestion: true);
-    if (_coachSpeaking) {
-      await _interruptCoachSpeech();
-    }
-    if (!_started) {
-      _startTopicConversation();
-      if (!mounted || !_started) {
-        _holdPressed = false;
-        return;
+      if (mounted && _holdPressed) await _startRecording();
+    } finally {
+      _startingMic = false;
+      if (mounted && !_recordingActive && _status == '正在听你说…') {
+        setState(() => _status = '按住说话');
       }
-    }
-    _idleReminder.cancel();
-    await _startRecording();
-    // Finger already up while mic permission / start was pending.
-    if (!_holdPressed && _recordingActive) {
-      await _stopRecordingAndSend();
     }
   }
 

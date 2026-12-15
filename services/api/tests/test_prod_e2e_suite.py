@@ -80,7 +80,7 @@ def coach() -> httpx.Client:
 
 @pytest.fixture(scope="session")
 def livetalking() -> httpx.Client:
-    with httpx.Client(base_url=LIVETALKING_BASE, timeout=httpx.Timeout(15.0), follow_redirects=False) as client:
+    with httpx.Client(base_url=LIVETALKING_BASE, trust_env=False, timeout=httpx.Timeout(15.0), follow_redirects=False) as client:
         yield client
 
 

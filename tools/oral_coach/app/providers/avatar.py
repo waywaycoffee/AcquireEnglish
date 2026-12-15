@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 import logging
+import time
 
 import httpx
 
@@ -24,18 +26,32 @@ class LiveTalkingAvatar:
         self.probe_url = probe_url.rstrip("/")
         self.client_url = (client_url or probe_url).rstrip("/")
 
+        self._reachable = False
+        self._expires = 0.0
+        self._probe: asyncio.Task[None] | None = None
+
+    async def _check(self) -> bool:
+        # The ECS-to-GPU hop uses the private network, never a system proxy.
+        async with httpx.AsyncClient(timeout=1.5, trust_env=False) as client:
+            response = await client.get(f"{self.probe_url}/")
+            return response.status_code in (200, 301, 302, 307, 308)
+
+    async def _refresh(self) -> None:
+        try:
+            self._reachable = await asyncio.wait_for(self._check(), timeout=2.0)
+        except Exception as exc:
+            self._reachable = False
+            logger.debug("livetalking probe unavailable: %s", exc)
+        finally:
+            self._expires = time.monotonic() + (30 if self._reachable else 10)
+            self._probe = None
+
     async def cue(self, text: str) -> AvatarCue:
-        # Do NOT POST /human without a WebRTC sessionid — LiveTalking returns
-        # code:-1 ("session not found"). The App owns the /offer session and
-        # should call /human after connect. We only probe readiness here.
-        reachable = False
-        if self.probe_url:
-            try:
-                async with httpx.AsyncClient(timeout=4.0) as client:
-                    health = await client.get(f"{self.probe_url}/")
-                    reachable = health.status_code < 500
-            except Exception as exc:  # noqa: BLE001 — soft-fail for offline avatar
-                logger.debug("livetalking probe skipped: %s", exc)
+        # The audio is already ready. Never delay it for an optional video.
+        now = time.monotonic()
+        if self.probe_url and self._probe is None and now >= self._expires:
+            self._probe = asyncio.create_task(self._refresh())
+        reachable = self._reachable and now < self._expires
         return AvatarCue(
             provider=self.name,
             # App connects via WebRTC then speaks coach text with sessionid.
