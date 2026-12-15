@@ -3,7 +3,7 @@
 
 处理顺序：有文字层的雅思官方样题直接按答案页拆；扫描卷先本地 OCR（macOS
 Vision，中文模型），再按选项结构整理成题库行。所有扫描卷题目都标记
-needs_review：可以作答，但不自动判分，因为没有官方答案。
+needs_review，明确的整组答案通过校验后可开启判分。
 
 每轮结束后重建 papers.jsonl / questions.jsonl / practice.html，并检查是否有新
 下载的试卷。用法：
@@ -31,6 +31,7 @@ import answer_book
 import english_materials
 import scan_paper
 from ielts_reading import split_booklet
+from verified_answers import preserve, write_rows
 
 EXAM = english_materials.EXAM
 ROOT = Path(__file__).resolve().parents[2]
@@ -186,7 +187,7 @@ def ingest_one(path, relative, job, binary, report):
         entry["answer_papers"] = answer_book.attach(rows, pages)
     seen, unique = set(), []
     for row in rows:
-        key = (row.get("section", ""), row.get("q_no"), row["stem"],
+        key = (row.get("paper"), row.get("source_page"), row.get("section", ""), row.get("q_no"), row["stem"],
                tuple(option["text"] for option in row.get("options") or []))
         if key in seen:
             continue
@@ -196,9 +197,12 @@ def ingest_one(path, relative, job, binary, report):
     entry["issues"].extend(issues)
     if unique:
         sidecar = path.with_suffix(".questions.jsonl")
-        with sidecar.open("w", encoding="utf-8") as handle:
-            for row in unique:
-                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        existing = english_materials.load_questions(sidecar) if sidecar.is_file() else []
+        entry["verified_saved"] = preserve(path, existing, unique)
+        entry["batch_approved"] = answer_book.verify_groups(unique)
+        if entry["batch_approved"]:
+            entry["verified_saved"] = preserve(path, [], unique)
+        write_rows(sidecar, unique)
     report.append(entry)
     return entry
 
