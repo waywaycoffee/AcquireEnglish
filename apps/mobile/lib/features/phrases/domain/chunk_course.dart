@@ -315,6 +315,11 @@ const chunkCourse = <ChunkSense>[
 ];
 
 final _forms = <String, List<String>>{
+  'wait': ['waits', 'waiting', 'waited'],
+  'walk': ['walks', 'walked', 'walking'],
+  'figure': ['figures', 'figured', 'figuring'],
+  'feel': ['feels', 'felt', 'feeling'],
+  'get': ['gets', 'got', 'getting', 'gotten'],
   'pick': ['picks', 'picked', 'picking'],
   'look': ['looks', 'looked', 'looking'],
   'give': ['gives', 'gave', 'given', 'giving'],
@@ -335,25 +340,36 @@ class ChunkHit {
   final bool split;
 }
 
-final _starts = () {
+class ChunkLibrary {
+  ChunkLibrary(List<ChunkSense> rows) : lessons = List.unmodifiable(rows);
+  final List<ChunkSense> lessons;
+  late final _starts = _buildIndex(lessons);
+}
+
+final defaultLibrary = ChunkLibrary(chunkCourse);
+
+Map<String, List<ChunkSense>> _buildIndex(List<ChunkSense> lessons) {
   final index = <String, List<ChunkSense>>{};
-  for (final c in chunkCourse) {
+  for (final c in lessons) {
     final head = c.phrase.split(' ').first.toLowerCase();
     for (final v in [head, ...?_forms[head]]) {
       (index[v] ??= []).add(c);
     }
   }
+  for (final group in index.values) {
+    group.sort((a, b) => b.phrase.length.compareTo(a.phrase.length));
+  }
   return index;
-}();
+}
 
 /// Token offsets match the subtitle renderer. Never cross a sentence boundary.
-Iterable<ChunkHit> findChunks(String text) sync* {
+Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
   final raw = text.trim().split(RegExp(r'\s+'));
   final tokens = raw
       .map((s) => _words.firstMatch(s)?.group(0)?.toLowerCase() ?? '')
       .toList();
   for (int i = 0; i < tokens.length; i++) {
-    final group = _starts[tokens[i]];
+    final group = (library ?? defaultLibrary)._starts[tokens[i]];
     if (group == null) continue;
     for (final c in group) {
       final parts = c.phrase.toLowerCase().split(' ');
@@ -409,9 +425,10 @@ Iterable<ChunkHit> findChunks(String text) sync* {
       }
       if (raw.sublist(i, last).any((s) => s.contains(RegExp(r'[.!?,;:]'))))
         continue;
-      List<ChunkSense> choices = [c];
+      List<ChunkSense> choices = group
+          .where((x) => x.phrase.toLowerCase() == c.phrase.toLowerCase())
+          .toList();
       if (pick) {
-        choices = group.where((x) => x.phrase == c.phrase).toList();
         final context = <String>{};
         for (int j = i + 1; j < tokens.length && j <= last + 4; j++) {
           context.add(tokens[j]);
@@ -429,5 +446,6 @@ Iterable<ChunkHit> findChunks(String text) sync* {
   }
 }
 
-List<ChunkSense> contextualLessons(String text) =>
-    [for (final h in findChunks(text)) ...h.senses].toSet().toList();
+List<ChunkSense> contextualLessons(String text, {ChunkLibrary? library}) => [
+  for (final h in findChunks(text, library: library)) ...h.senses,
+].toSet().toList();

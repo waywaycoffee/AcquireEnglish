@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../phrases/data/chunk_library.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,11 +13,12 @@ import '../../words/presentation/word_book_provider.dart' show normalizeWord;
 /// Reading-focused chunk lexicon: short formulaic units, not long chat lines.
 final FutureProvider<SubtitleChunkHighlighter> readingChunkHighlighterProvider =
     FutureProvider<SubtitleChunkHighlighter>((Ref ref) async {
+      final library=ref.watch(chunkLibraryProvider);
       final List<SubtitleChunkEntry> entries = <SubtitleChunkEntry>[
         ...await _loadReadingBuiltinEntries(),
         ..._entriesFromPhraseBook(ref.watch(phraseBookProvider)),
       ];
-      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true);
+      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true, courseLibrary:library);
     });
 
 Future<List<SubtitleChunkEntry>> _loadReadingBuiltinEntries() async {

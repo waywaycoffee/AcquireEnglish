@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../domain/chunk_course.dart';
+import '../data/chunk_library.dart';
 import '../domain/chunk_practice.dart';
 import 'chunk_stage.dart';
 import 'phrase_book_provider.dart';
@@ -14,19 +15,12 @@ Future<void> openChunkStudio(
   bool fromPage = false,
   String focus = '',
 }) {
-  final matches = contextualLessons(sentence);
-  if (focus.isNotEmpty) {
-    final priority = contextualLessons(focus).toSet();
-    matches.sort(
-      (a, b) => (priority.contains(b) ? 1 : 0) - (priority.contains(a) ? 1 : 0),
-    );
-  }
   return Navigator.of(context, rootNavigator: true).push<void>(
-    MaterialPageRoute(builder: (_) => _Studio(matches, sentence, fromPage)),
+    MaterialPageRoute(builder: (_) => _Studio(focus, sentence, fromPage)),
   );
 }
 
-class ChunkContextLink extends StatelessWidget {
+class ChunkContextLink extends ConsumerWidget {
   const ChunkContextLink({
     super.key,
     required this.sentence,
@@ -34,9 +28,12 @@ class ChunkContextLink extends StatelessWidget {
   });
   final String sentence, focus;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = sentence.trim().isEmpty ? focus : sentence;
-    final hits = contextualLessons(text);
+    final hits = contextualLessons(
+      text,
+      library: ref.watch(chunkLibraryProvider),
+    );
     if (hits.isEmpty) return const SizedBox.shrink();
     return TextButton.icon(
       onPressed: () => openChunkStudio(context, sentence: text, focus: focus),
@@ -47,8 +44,8 @@ class ChunkContextLink extends StatelessWidget {
 }
 
 class _Studio extends ConsumerStatefulWidget {
-  const _Studio(this.matches, this.sentence, this.fromPage);
-  final List<ChunkSense> matches;
+  const _Studio(this.focus, this.sentence, this.fromPage);
+  final String focus;
   final String sentence;
   final bool fromPage;
   @override
@@ -56,15 +53,47 @@ class _Studio extends ConsumerStatefulWidget {
 }
 
 class _StudioState extends ConsumerState<_Studio> {
-  late String filter = widget.matches.isEmpty ? '全部' : '原文';
+  bool loading = false;
+  String filter = '原文';
+  Future<void> sync() async {
+    setState(() => loading = true);
+    try {
+      final count = await ref.read(chunkLibraryProvider.notifier).refresh();
+      if (mounted)
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('语块库已更新，共 $count 个义项')));
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('暂时无法更新，继续使用本地语块库')));
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
+  }
+
   String query = '';
   @override
   Widget build(BuildContext context) {
+    final library = ref.watch(chunkLibraryProvider);
+    final matches = contextualLessons(widget.sentence, library: library);
+    if (widget.focus.isNotEmpty) {
+      final priority = contextualLessons(
+        widget.focus,
+        library: library,
+      ).toSet();
+      matches.sort(
+        (a, b) =>
+            (priority.contains(b) ? 1 : 0) - (priority.contains(a) ? 1 : 0),
+      );
+    }
+    final selected = filter == '原文' && matches.isEmpty ? '全部' : filter;
     final entries = {
       for (final row in ref.watch(phraseBookProvider))
         if (!row.archived) row.id: row,
     };
-    final saved = chunkCourse
+    final saved = library.lessons
         .where((c) => entries.containsKey(c.cardId))
         .toList();
     int score(ChunkSense c) {
@@ -77,14 +106,15 @@ class _StudioState extends ConsumerState<_Studio> {
     final story = dailyScenes(
       saved,
       now.year * 10000 + now.month * 100 + now.day,
+      lessons: library.lessons,
     );
     final items =
-        (switch (filter) {
-              '原文' => widget.matches,
+        (switch (selected) {
+              '原文' => matches,
               '已收藏' => saved,
               '待复习' => saved.where((c) => entries[c.cardId]!.isDue()),
-              '全部' => chunkCourse,
-              _ => chunkCourse.where((c) => c.scene == filter),
+              '全部' => library.lessons,
+              _ => library.lessons.where((c) => c.scene == filter),
             })
             .where(
               (c) => '${c.phrase} ${c.meaning} ${c.example}'
@@ -98,14 +128,26 @@ class _StudioState extends ConsumerState<_Studio> {
           builder: (_) => _Lesson(
             group,
             index,
-            filter == '原文' && !widget.fromPage ? widget.sentence : '',
+            selected == '原文' && !widget.fromPage ? widget.sentence : '',
           ),
         ),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('语块情景课')),
+      appBar: AppBar(
+        title: const Text('语块情景课'),
+        actions: [
+          Text('${library.lessons.length} 个义项'),
+          IconButton(
+            tooltip: '更新语块库',
+            onPressed: loading ? null : sync,
+            icon: Icon(
+              loading ? Icons.hourglass_top : Icons.cloud_download_outlined,
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -159,7 +201,7 @@ class _StudioState extends ConsumerState<_Studio> {
                   spacing: 6,
                   children: [
                     for (final f in [
-                      if (widget.matches.isNotEmpty) '原文',
+                      if (matches.isNotEmpty) '原文',
                       '全部',
                       school,
                       home,
@@ -169,14 +211,14 @@ class _StudioState extends ConsumerState<_Studio> {
                     ])
                       ChoiceChip(
                         label: Text(f),
-                        selected: filter == f,
+                        selected: selected == f,
                         onSelected: (_) => setState(() => filter = f),
                       ),
                   ],
                 ),
-                if (widget.fromPage && widget.matches.isEmpty)
+                if (widget.fromPage && matches.isEmpty)
                   const Text('本页暂未匹配到课程语块，可以先浏览全部课程。'),
-                if (filter == '原文')
+                if (selected == '原文')
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(

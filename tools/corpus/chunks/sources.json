@@ -1,0 +1,4 @@
+[
+  {"file":"shared/data/seeds/corpus_sentences.imported.jsonl","format":"corpus","allow":["word_atlas"],"registry":"shared/data/seeds/text_sources.seed.jsonl","use":"仅提取短语和频次，不分发原句"},
+  {"file":"services/api/data/syllabus/daily_patterns.json","format":"pattern","allow":["daily_patterns"],"use":"项目自建日常口语句型"}
+]

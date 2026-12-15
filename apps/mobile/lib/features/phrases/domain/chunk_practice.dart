@@ -20,8 +20,17 @@ typedef Challenge = ({
 });
 
 Challenge challengeFor(ChunkSense c, ChunkTask task, int seed) {
-  final others = chunkCourse.where((s) => s.phrase != c.phrase).toList()
-    ..shuffle(Random(seed));
+  final others =
+      chunkCourse
+          .where(
+            (s) =>
+                s.phrase != c.phrase &&
+                s.meaning != c.meaning &&
+                s.answer != c.answer &&
+                s.setup != c.setup,
+          )
+          .toList()
+        ..shuffle(Random(seed));
   final other = others.first;
   final answerIsTrue = seed.isEven;
   final meaning = answerIsTrue ? c.meaning : other.meaning;
@@ -72,8 +81,12 @@ Challenge challengeFor(ChunkSense c, ChunkTask task, int seed) {
   }
 }
 
-List<ChunkSense> dailyScenes(List<ChunkSense> priority, int day) {
-  final pool = chunkCourse.toList()..shuffle(Random(day));
+List<ChunkSense> dailyScenes(
+  List<ChunkSense> priority,
+  int day, {
+  List<ChunkSense> lessons = chunkCourse,
+}) {
+  final pool = lessons.toList()..shuffle(Random(day));
   return [
     for (final scene in [home, school, travel])
       [...priority, ...pool].firstWhere((c) => c.scene == scene),

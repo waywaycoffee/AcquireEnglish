@@ -3662,6 +3662,14 @@ class AcquireApiClient {
     return ServerSyllabusCatalog.empty;
   }
 
+  Future<Map<String, dynamic>> downloadChunkStudio() async {
+    final Response<Map<String, dynamic>> response = await _dio.get<Map<String, dynamic>>(
+      Endpoints.syllabusBook('chunk_studio_v1'),
+      options: Options(receiveTimeout: const Duration(seconds: 15)),
+    );
+    return response.data ?? (throw const FormatException('语块库响应为空'));
+  }
+
   Future<SyllabusBook> downloadSyllabusBook(
     String bookId, {
     Duration? receiveTimeout,
