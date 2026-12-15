@@ -46,6 +46,8 @@ for(const [w,h] of [[320,600],[390,844],[412,980]]){
       assert.equal(run('sceneIdx()'),(2+Math.floor((i+1)/3))%3);
       if(i===0){
         const x=run('LANES[G.heroLane]');
+        // Time the jump as the star approaches, independently of the pace.
+        run('while(G.gems[0].z > .065 + G.speed * .35) update(.025)');
         point(x,790);point(x,710,'pointermove');
         assert.ok(g.jump>0);
         const score=g.score;
@@ -61,5 +63,32 @@ for(const [w,h] of [[320,600],[390,844],[412,980]]){
     assert.equal(g.state,'over');
     assert.equal(posts.length,1);assert.equal(posts[0].layer,36);
     point(215,568);assert.equal(window.G.state,'run');assert.equal(window.G.hearts,3);
+  });
+}
+
+for (const [x, start, step] of [[95, 5, .3], [215, 3.6, .2], [330, 2.7, .2]]) {
+  test('correct answers slow the gates and mistakes speed them up: ' + start + 's', () => {
+    const {point, run, window} = game(390, 844);
+    point(x, 551);
+    point(215, 636);
+    function answer(correct, expectedSeconds) {
+      const g = window.G;
+      const before = g.t;
+      const lane = g.gates.find(gate => !gate.dead).set.correct;
+      g.heroLane = correct ? lane : (lane + 1) % 4;
+      run('for(let n=0; n<420 && G.layer===' + g.layer + ' && G.hearts===' + g.hearts + '; n++) update(1/60)');
+      assert.ok(Math.abs(g.t - before - expectedSeconds) < .04);
+    }
+    for (let i = 0; i < 32; i++) answer(true, start + Math.min(i, 5) * step);
+    answer(false, start + 5 * step);
+    assert.equal(window.G.combo, 0);
+    answer(true, start + 3 * step);
+    answer(true, start + 4 * step);
+    run('startRun()');
+    answer(false, start);
+    answer(false, start - 2 * step);
+    run('jump()');
+    answer(true, start - 4 * step);
+    answer(true, start - 3 * step);
   });
 }
