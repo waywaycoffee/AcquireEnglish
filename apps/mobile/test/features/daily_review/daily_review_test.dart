@@ -28,6 +28,31 @@ DailyReviewState roundTrip(DailyReviewState state) => DailyReviewState.fromJson(
 );
 
 void main() {
+  test('general review includes learned recommendations but no new ones', () {
+    final List<ReviewSource> sources = <ReviewSource>[
+      source(
+        'recommended:learned',
+        last: now.subtract(const Duration(days: 1)),
+        due: now,
+      ),
+      source('recommended:new'),
+      source('phrase:saved'),
+    ];
+    final DailyReviewState state = const DailyReviewState().synchronize(
+      sources,
+      now,
+    );
+    final List<ReviewSource> general = sources
+        .where((ReviewSource item) => isGeneralReviewSource(item, state))
+        .toList();
+
+    final ReviewPlan plan = state.plan(general, now);
+    expect(plan.due.map((ReviewRecord item) => item.key), [
+      'recommended:learned',
+    ]);
+    expect(plan.waiting.map((ReviewRecord item) => item.key), ['phrase:saved']);
+  });
+
   test(
     'uses the upstream FSRS scheduler and preserves immutable prior state',
     () {

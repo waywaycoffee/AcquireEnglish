@@ -34,7 +34,7 @@ import '../../../words/presentation/word_review_settings_provider.dart';
 class ReviewTodaySection extends ConsumerWidget {
   const ReviewTodaySection({super.key});
 
-  static String _defaultDraftScope() => jsonEncode(<Object?>[
+  static String _dueDraftScope() => jsonEncode(<Object?>[
         false,
         null,
         false,
@@ -46,13 +46,19 @@ class ReviewTodaySection extends ConsumerWidget {
         null,
         false,
         null,
+        false,
+        true,
       ]);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DailyReviewState review = ref.watch(dailyReviewProvider);
-    final List<ReviewSource> sources = ref.watch(reviewSourcesProvider);
-    final DateTime now = DateTime.now();
+    if (review.storageError case final String message) return Text(message);
+    final List<ReviewSource> sources = ref
+        .watch(reviewSourcesProvider)
+        .where((ReviewSource source) => isGeneralReviewSource(source, review))
+        .toList(growable: false);
+    final DateTime now = ref.watch(reviewClockProvider)();
     final int newQuota = ref.watch(
       wordReviewSettingsProvider.select(
         (WordReviewSettings s) => s.dailyNewLimit,
@@ -115,48 +121,65 @@ class ReviewTodaySection extends ConsumerWidget {
     final ReadingDoc? continueDoc =
         ref.watch(readingLibraryProvider).continueDoc;
 
-    final bool empty = sources.isEmpty;
-    final bool done = !empty && plan.next == null;
+    final List<ReviewRecord> learned = <ReviewRecord>[
+      for (final ReviewSource source in sources)
+        if (review.records[source.key] case final ReviewRecord record
+            when !record.isNew)
+          record,
+    ]..sort((ReviewRecord a, ReviewRecord b) =>
+        (b.card.lastReview ?? b.firstLearnedAt ?? b.addedAt)
+            .compareTo(a.card.lastReview ?? a.firstLearnedAt ?? a.addedAt));
     final bool hasDraft = ReviewSessionDraftStore(
           account: ref.watch(studyAccountProvider),
-          scope: _defaultDraftScope(),
+          scope: _dueDraftScope(),
         ).load(now) !=
         null;
     final int dueTotal = plan.due.length;
     final int minutes =
         dueTotal == 0 ? 0 : ((dueTotal * 20) / 60).ceil().clamp(1, 99);
-    final List<String> preview = _previewTitles(plan, sources);
+    final bool canLearn = plan.newAvailable > 0;
+    final bool canPractice = learned.isNotEmpty;
+    final List<String> preview = _previewTitles(
+      dueTotal > 0
+          ? plan.due
+          : canPractice
+              ? learned
+              : plan.waiting.take(plan.newAvailable),
+      sources,
+    );
 
-    final String headline = empty
-        ? '先背词，再来复习'
-        : done
-            ? '今天暂时没有待复习内容'
-            : '把学过的，真正记住';
-    final String subtitle = empty
-        ? '去词书架选一本词书，开始学新词。'
-        : done
-            ? (plan.nextDue == null
-                ? '可以自由练习已学内容，或去词书架继续背新词。'
-                : '下次待复习：${_formatNextDue(plan.nextDue!, now)}。')
-            : '今天优先巩固到期内容';
-    final String ctaLabel = empty
-        ? '去词书架背新词'
-        : done
+    final String headline = dueTotal > 0
+        ? '把学过的，真正记住'
+        : '今天暂时没有待复习内容';
+    final String subtitle = dueTotal > 0
+        ? '今天优先巩固到期内容'
+        : plan.nextDue != null
+            ? '下次待复习：${_formatNextDue(plan.nextDue!, now)}。'
+            : canPractice
+                ? '已学内容可以随时再练。'
+                : canLearn
+                    ? '先练习已加入计划的内容，系统会安排复习。'
+                    : '去词书架选词，或收藏想复习的单词和表达。';
+    final String ctaLabel = dueTotal > 0
+        ? hasDraft
+            ? '继续复习 →'
+            : '开始今日复习 →'
+        : canPractice
             ? '自由练习已学内容'
-            : plan.due.isEmpty
-                ? '去词书架背新词'
-                : hasDraft
-                    ? '继续复习 →'
-                    : plan.today.reviews > 0
-                        ? '再次复习 →'
-                        : '开始今日复习 →';
-    VoidCallback? onCta;
-    if (empty || (plan.due.isEmpty && !done)) {
-      onCta = () => context.push('/words/syllabus');
-    } else if (done) {
-      onCta = () => context.push('${SGRoute.reviewSession.route}?practice=1');
-    } else {
-      onCta = () => context.push('${SGRoute.reviewSession.route}?due=1');
+            : canLearn
+                ? '开始练习新卡片'
+                : '去词书架背新词';
+    final String sessionRoute = SGRoute.reviewSession.route;
+    void onCta() {
+      context.push(
+        dueTotal > 0
+            ? '$sessionRoute?due=1'
+            : canPractice
+                ? '$sessionRoute?practice=1'
+                : canLearn
+                    ? '$sessionRoute?learn=1'
+                    : '/words/syllabus',
+      );
     }
 
     int? trialDays;
@@ -339,7 +362,7 @@ class ReviewTodaySection extends ConsumerWidget {
         if (preview.isNotEmpty) ...<Widget>[
           const SizedBox(height: 22),
           Text(
-            '这些表达，今天再见',
+            dueTotal > 0 ? '即将复习' : canPractice ? '最近学过' : '待学习',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
@@ -408,18 +431,14 @@ class ReviewTodaySection extends ConsumerWidget {
   }
 
   static List<String> _previewTitles(
-    ReviewPlan plan,
+    Iterable<ReviewRecord> records,
     List<ReviewSource> sources,
   ) {
     final Map<String, ReviewSource> byKey = <String, ReviewSource>{
       for (final ReviewSource source in sources) source.key: source,
     };
-    final List<ReviewRecord> queue = <ReviewRecord>[
-      ...plan.due,
-      ...plan.waiting.take(plan.newAvailable),
-    ];
     final List<String> out = <String>[];
-    for (final ReviewRecord record in queue) {
+    for (final ReviewRecord record in records) {
       final ReviewSource? source = byKey[record.key];
       if (source == null) continue;
       final String title = source.question.trim();

@@ -315,6 +315,14 @@ const chunkCourse = <ChunkSense>[
 ];
 
 final _forms = <String, List<String>>{
+  'turn': ['turns', 'turned', 'turning'],
+  'put': ['puts', 'putting'],
+  'bring': ['brings', 'brought', 'bringing'],
+  'run': ['runs', 'ran', 'running'],
+  'come': ['comes', 'came', 'coming'],
+  'go': ['goes', 'went', 'gone', 'going'],
+  'ask': ['asks', 'asked', 'asking'],
+  'call': ['calls', 'called', 'calling'],
   'wait': ['waits', 'waiting', 'waited'],
   'walk': ['walks', 'walked', 'walking'],
   'figure': ['figures', 'figured', 'figuring'],
@@ -382,47 +390,19 @@ Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
       final parts = c.phrase.toLowerCase().split(' ');
       int last = i + parts.length - 1;
       if (last >= tokens.length) continue;
-      final pick = c.phrase == 'pick up';
-      if (pick && tokens[last] != 'up') {
-        const objects = {
-          'me',
-          'you',
-          'him',
-          'her',
-          'them',
-          'us',
-          'it',
-          'toys',
-          'keys',
-          'books',
-        };
-        if (!objects.contains(tokens[last])) {
-          if (!{
-            'the',
-            'my',
-            'your',
-            'a',
-            'his',
-            'her',
-            'our',
-          }.contains(tokens[last]))
-            continue;
+      final separable = parts.length == 2 && _separable.contains(c.phrase);
+      final split = separable && tokens[last] != parts.last;
+      if (split) {
+        final object = tokens[last];
+        if (_determiners.contains(object) &&
+            last + 2 < tokens.length &&
+            _objects.contains(tokens[last + 1])) {
           last++;
-          if (last >= tokens.length ||
-              !{
-                'pencil',
-                'pen',
-                'book',
-                'books',
-                'keys',
-                'toy',
-                'toys',
-                'bag',
-              }.contains(tokens[last]))
-            continue;
+        } else if (!_pronouns.contains(object) && !_objects.contains(object)) {
+          continue;
         }
         last++;
-        if (last >= tokens.length || tokens[last] != 'up') continue;
+        if (last >= tokens.length || tokens[last] != parts.last) continue;
       } else if (!parts
           .asMap()
           .entries
@@ -435,18 +415,25 @@ Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
       List<ChunkSense> choices = group
           .where((x) => x.phrase.toLowerCase() == c.phrase.toLowerCase())
           .toList();
-      if (pick) {
+      if (choices.length > 1) {
         final context = <String>{};
-        for (int j = i + 1; j < tokens.length && j <= last + 4; j++) {
+        for (int j = i - 1; j >= 0 && j >= i - 5; j--) {
+          if (_boundary.hasMatch(raw[j])) break;
           context.add(tokens[j]);
-          if (raw[j].contains(RegExp(r'[.!?,;:]'))) break;
         }
-        final likely = choices
-            .where((s) => s.cues.any(context.contains))
-            .toList();
-        if (likely.isNotEmpty) choices = likely;
+        for (int j = i + 1; j < tokens.length && j <= last + 5; j++) {
+          if (j > last && _boundary.hasMatch(raw[j - 1])) break;
+          context.add(tokens[j]);
+        }
+        final scores = {
+          for (final sense in choices)
+            sense: sense.cues.toSet().intersection(context).length,
+        };
+        final best = scores.values.reduce((a, b) => a > b ? a : b);
+        if (best > 0)
+          choices = choices.where((s) => scores[s] == best).toList();
       }
-      yield ChunkHit(i, last + 1, choices, pick && last > i + 1);
+      yield ChunkHit(i, last + 1, choices, split);
       i = last;
       break;
     }
@@ -456,3 +443,77 @@ Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
 List<ChunkSense> contextualLessons(String text, {ChunkLibrary? library}) => [
   for (final h in findChunks(text, library: library)) ...h.senses,
 ].toSet().toList();
+
+final _boundary = RegExp(r'[.!?,;:]');
+const _separable = {
+  'pick up',
+  'put on',
+  'take off',
+  'take out',
+  'turn on',
+  'turn off',
+  'put down',
+  'look up',
+  'give back',
+  'put away',
+  'bring back',
+  'call off',
+  'try on',
+  'turn down',
+  'give up',
+  'throw away',
+  'wake up',
+};
+const _pronouns = {'me', 'you', 'him', 'her', 'them', 'us', 'it'};
+const _determiners = {
+  'the',
+  'my',
+  'your',
+  'a',
+  'his',
+  'her',
+  'our',
+  'their',
+  'an',
+};
+const _objects = {
+  'pencil',
+  'pen',
+  'book',
+  'books',
+  'keys',
+  'toy',
+  'toys',
+  'bag',
+  'phone',
+  'light',
+  'lights',
+  'coat',
+  'shoes',
+  'hat',
+  'jacket',
+  'word',
+  'name',
+  'radio',
+  'tv',
+  'music',
+  'box',
+  'ticket',
+  'shirt',
+  'socks',
+  'dress',
+  'trash',
+  'dictionary',
+};
+
+String sourceForSense(String passage, ChunkSense sense, ChunkLibrary library) {
+  for (final line in passage.split(RegExp(r'(?<=[.!?])\s+|[\r\n]+'))) {
+    if (findChunks(
+      line,
+      library: library,
+    ).any((h) => h.senses.any((c) => c.id == sense.id))) {
+      return line.trim().length <= 240 ? line.trim() : sense.example;
+    }
+  }
+  return '';
+}

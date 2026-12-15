@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'semantic_motion.dart';
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
@@ -240,7 +241,44 @@ class MiaSpeech {
   /// The first media position or word callback has arrived for this turn.
   bool get started => _clock.isRunning;
   bool get active => _clock.isRunning && _playhead < _duration;
+  int turn = 0;
+  List<MotionCue> _actions = const [];
+  StageAction? get currentAction =>
+      active ? actionAt(_playhead / _duration) : null;
+  StageAction? actionAt(double fraction) {
+    if (_actions.isEmpty || fraction < 0 || fraction >= 1 || _beats.isEmpty)
+      return null;
+    if (_voiced.isNotEmpty && _voiced.last > 0) {
+      fraction =
+          _voiced[(fraction * (_voiced.length - 1)).floor()] / _voiced.last;
+    }
+    final time = fraction * _total;
+    int lo = 0, hi = _beats.length;
+    while (lo + 1 < hi) {
+      final mid = (lo + hi) ~/ 2;
+      if (_beats[mid].start <= time) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    final offset = _beats[lo].offset;
+    int a = 0, b = _actions.length;
+    while (a < b) {
+      final mid = (a + b) ~/ 2;
+      if (_actions[mid].offset <= offset) {
+        a = mid + 1;
+      } else {
+        b = mid;
+      }
+    }
+    if (a == 0 || offset - _actions[a - 1].offset > 22) return null;
+    return _actions[a - 1].action;
+  }
+
   void stop() {
+    turn++;
+    _actions = const [];
     _clock.stop();
     _strength = const [];
     _drift = 0;
@@ -253,6 +291,7 @@ class MiaSpeech {
 
   void prepare(String text, {MiaDictionary? dictionary}) {
     stop();
+    _actions = motionCues(text);
     question = RegExp(r'[?？]$').hasMatch(text.trim());
     praise = RegExp(
       r'\b(nice|great|excellent|well done|good job|perfect)\b|真棒|答对',

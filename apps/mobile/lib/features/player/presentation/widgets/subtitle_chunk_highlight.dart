@@ -124,7 +124,7 @@ class SubtitleChunkHighlighter {
     for (final SubtitleChunkSpan span in hits.values) {
       final String key = '${span.kind.name}:${span.start}:${span.endExclusive}';
       if (!seen.add(key)) continue;
-      if (span.source == 'chunk_course' && span.phrase == 'pick up' && span.endExclusive - span.start > 2) {
+      if (span.source == 'chunk_course' && span.endExclusive - span.start > span.phrase.split(' ').length) {
         for (final index in [span.start, span.endExclusive - 1]) {
           out.add(SubtitleLineMark(kind: span.kind, phrase: span.phrase,
             startToken: index, endTokenExclusive: index + 1, source: span.source));

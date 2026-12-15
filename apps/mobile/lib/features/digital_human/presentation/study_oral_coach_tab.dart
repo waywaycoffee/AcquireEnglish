@@ -1769,11 +1769,16 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         <StreamSubscription<Duration>>[];
     final Completer<bool> ended = Completer<bool>();
     StreamSubscription<bool>? completedSub;
+    StreamSubscription<String>? errorSub;
     void finish(bool completed) {
       if (!ended.isCompleted) ended.complete(completed);
     }
     try {
       // Fail fast on dead coach cache URLs (historically 404 → ~45s silence).
+      errorSub = player.stream.error.listen((String _) {
+        if (!ready.isCompleted) ready.complete();
+        finish(false);
+      });
       playingSub = player.stream.playing.listen((
         bool value,
       ) {
@@ -1843,6 +1848,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       return false;
     } finally {
       await completedSub?.cancel();
+      await errorSub?.cancel();
       await playingSub?.cancel();
       for (final StreamSubscription<Duration> sub in posSubs) {
         await sub.cancel();
@@ -2569,7 +2575,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           ? null
           : () => setState(() {
               _confirmAll = !_confirmAll;
-              _status = _confirmAll ? '逐句确认已开，转写后由你发送' : '仅在没听清时确认';
+              _status = _confirmAll ? '逐句确认已开，转写后由你发送' : '松开麦克风后自动发送';
             }),
     );
   }
@@ -2857,7 +2863,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       alwaysConfirm: _confirmAll,
       repeating: pending != null || _tutorStep == TutorLessonStep.shadow,
     );
-    final confirmed = reason == null ? raw : await _reviewTranscript(raw, reason);
+    if (!_confirmAll && reason?.contains('回声') == true) {
+      _clearBusy('听到了老师的回声，请再说一次');
+      return;
+    }
+    final confirmed = _confirmAll && reason != null
+        ? await _reviewTranscript(raw, reason)
+        : raw;
     if (!current()) return;
     if (confirmed == null || confirmed.isEmpty) {
       _clearBusy(confirmed == null ? '已取消，未发送' : '按住麦克风重说');

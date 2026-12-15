@@ -119,6 +119,20 @@ void main() {
       expect(units[1].firstWordIndex, 2);
     });
 
+    test('keeps titles, decimals and dialogue attribution together', () {
+      const text = '“Really?” asked Mr. Potter. He paid 3.50.\n\nNext chapter';
+      final units = splitReadingSpeakUnits(text);
+
+      expect(units.map((unit) => unit.text), [
+        '“Really?” asked Mr. Potter.',
+        'He paid 3.50.',
+        'Next chapter',
+      ]);
+      for (final unit in units) {
+        expect(text.substring(unit.startChar, unit.endChar), unit.text);
+      }
+    });
+
     test('keeps word indices aligned across a long book', () {
       final text = List.filled(3000, 'Dorothy walked home.').join(' ');
       final units = splitReadingSpeakUnits(text);

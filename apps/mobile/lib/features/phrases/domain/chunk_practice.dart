@@ -58,12 +58,13 @@ Challenge challengeFor(
         prompt: '这句话里的词组是什么意思？',
         options: [
           c.meaning,
-          if (c.phrase == 'pick up')
-            ...lessons
-                .where((s) => s.phrase == c.phrase && s != c)
-                .map((s) => s.meaning)
-          else
-            ...others.take(2).map((s) => s.meaning),
+          ...<String>{
+            for (final candidate in lessons)
+              if (candidate.phrase == c.phrase &&
+                  candidate.meaning != c.meaning)
+                candidate.meaning,
+            ...others.map((s) => s.meaning),
+          }.take(2),
         ]..shuffle(Random(seed + 1)),
         answer: c.meaning,
         reason: reason,
@@ -115,4 +116,28 @@ String storyFor(List<ChunkSense> scenes) {
       'A classmate left the next one. “${b.setup} ${b.example}”\n\n'
       'The last one is a postcard. “${c.setup} ${c.example}”\n\n'
       'Mia finds a blank card. What would you write back?';
+}
+
+bool coversLessons(
+  String story,
+  List<ChunkSense> lessons,
+  ChunkLibrary library,
+) {
+  final hits = findChunks(
+    story.replaceAll('**', ''),
+    library: library,
+  ).toList();
+  return lessons.every(
+    (c) => hits.any((h) => h.senses.any((s) => s.id == c.id)),
+  );
+}
+
+String tutorPlan(List<ChunkSense> lessons, {required bool support}) {
+  final targets = lessons
+      .map((c) => '${c.phrase} (${c.meaning}) — ${c.example}')
+      .join('\n');
+  final instruction = support
+      ? 'Start with a short A2 model answer and two choices. Let the learner retry after a hint.'
+      : 'Invite an original answer in a different setting. Ask a follow-up based on the actual reply.';
+  return 'Practice these meanings in order, one turn per expression.\n$targets\n$instruction Ask one question at a time. Start with: ${lessons.first.question}';
 }

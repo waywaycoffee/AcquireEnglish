@@ -5041,6 +5041,20 @@ class AcquireApiClient {
     }
   }
 
+  Future<({String title, String story, String question})> chunkPractice({
+    required List<String> chunks,
+    required List<String> sentences,
+    required String cefr,
+  }) async {
+    final Response<dynamic> response = await _dio.post(
+      'api/learning/chunk-practice',
+      data: <String, dynamic>{'chunks': chunks, 'sentences': sentences, 'cefr': cefr},
+      options: Options(extra: _noCache.extra, receiveTimeout: const Duration(seconds: 30)),
+    );
+    final data = response.data as Map;
+    return (title: data['title'] as String, story: data['story'] as String, question: data['question'] as String);
+  }
+
   /// Short authentic story from today's lemmas (DeepSeek on ECS).
   Future<({String title, String story, List<String> sentences})?>
   generateStoryFromWords({

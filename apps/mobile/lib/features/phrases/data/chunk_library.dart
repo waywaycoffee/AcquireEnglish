@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,6 +48,7 @@ ChunkLibrary parseChunkBook(
       field('setup'),
       field('line'),
       field('question'),
+      cues: _readCues(row['cues']),
     );
     if (!RegExp(r'^ext\.[a-z][a-z0-9.-]{1,55}$').hasMatch(c.id) ||
         !ids.add(c.id) ||
@@ -88,13 +90,26 @@ class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
 
   Future<int> refresh() async {
     final data = await ref.read(acquireApiClientProvider).downloadChunkStudio();
-    final updated = parseChunkBook(data);
+    final (updated, raw) = await Isolate.run(() => _prepareSnapshot(data));
+    if (!ref.mounted) return updated.lessons.length;
     final keys = {for (final c in updated.lessons) c.id: c.phrase};
     if (state.lessons.any((c) => keys[c.id] != c.phrase))
       throw const FormatException('Incomplete update');
     if (Hive.isBoxOpen('prefs'))
-      await Hive.box<dynamic>('prefs').put(_cacheKey, jsonEncode(data));
+      await Hive.box<dynamic>('prefs').put(_cacheKey, raw);
     if (ref.mounted) state = updated;
     return updated.lessons.length;
   }
+}
+
+(ChunkLibrary, String) _prepareSnapshot(Map<String, dynamic> data) =>
+    (parseChunkBook(data), jsonEncode(data));
+
+List<String> _readCues(Object? raw) {
+  if (raw == null) return const [];
+  if (raw is! List ||
+      raw.length > 32 ||
+      raw.any((v) => v is! String || !RegExp(r"^[a-z']{1,32}$").hasMatch(v)))
+    throw const FormatException('Invalid sense cues');
+  return List<String>.from(raw);
 }
