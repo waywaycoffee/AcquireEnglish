@@ -4870,7 +4870,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                 icon: const Icon(Icons.timer_outlined, size: 15),
                 onPressed: _showSceneSheet,
                 label: Text(
-                  _started ? _sessionClockLabel : '已结束',
+                  _started ? _sessionClockLabel : '换场景',
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -4942,10 +4942,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                           ? '随时问伴读：按住麦克风轮流提问。可问词义、语法、用法或怎么说；伴读简短解答、轻纠错后再轮到你。'
                           : (_activeScenario != null &&
                                     _activeScenario!.isFreeChat
-                                ? '自由闲聊模式：随便用英语聊日常。点上方时钟可换情景；点相机可共享眼前场景。'
+                                ? '选一个话题，或者按住麦克风，用英语聊聊今天的事。'
                                 : (_activeScenario != null &&
                                           !_activeScenario!.isVideoGrounded
-                                      ? '数字人将主动教你「${_activeScenario!.title}」情景对话。点上方时钟可换场景。'
+                                      ? '我们一起练习「${_activeScenario!.title}」。听完老师的问题，再按住麦克风回答。'
                                       : (_talkTopics.isEmpty
                                             ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
                                             : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。'))),
