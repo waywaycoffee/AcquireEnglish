@@ -15,11 +15,15 @@ class FreeChatTopic {
   final List<String> followUps;
 
   String get conversationPrompt =>
-      'Chosen free-chat topic: $title. Opening question: $question '
-      'Stay with this topic initially, follow the learner\'s answer naturally, '
-      'ask one short follow-up at a time, and allow the learner to change topic. '
-      'Do not repeat welcomes or unsolicited reassurance. '
-      'Only give a sentence starter when the learner asks for help: $starter';
+      'Topic: $title. Already asked: $question '
+      'Listen to the last answer, including short replies. Respond to a specific '
+      'detail, then ask ONE short new question about it. Follow topic changes. '
+      'Answer learner questions first. Prepared questions are optional. '
+      'Accept fragments in conversation. If there is a real error, gently '
+      'recast one point without changing the meaning or requiring repetition. '
+      'Avoid generic praise. Use about 20 spoken words. If stuck, offer a '
+      'choice or a starter for the current question, not a full answer. '
+      'Starter for the opening question only: $starter';
 
   static const List<FreeChatTopic> choices = <FreeChatTopic>[
     FreeChatTopic(
