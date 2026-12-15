@@ -34,9 +34,11 @@ class TapbookCompanionScreen extends ConsumerStatefulWidget {
   const TapbookCompanionScreen({
     required this.book,
     required this.initialPageIndex,
+    this.materialType = 'tapbook',
     super.key,
   });
 
+  final String materialType;
   final TapPictureBookMedia book;
   final int initialPageIndex;
 
@@ -98,6 +100,9 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
     final String line = (page?.enText ?? '').trim();
     if (line.isEmpty) return '这一页没有英文。看图就行，想问什么直接说。';
     final String clip = line.length > 80 ? '${line.substring(0, 80)}…' : line;
+    if (widget.materialType != 'tapbook') {
+      return '想了解哪个词，或者哪句话？也可以说说你的理解。';
+    }
     return '看这一页就行。这句话是：$clip\n想问插画、句子或者哪个词，直接说。';
   }
 
@@ -159,7 +164,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
         message: text,
         sessionId: _sessionId ?? '',
         materialId: widget.book.bookId,
-        materialType: 'tapbook',
+        materialType: widget.materialType,
         history: history.length > 1
             ? history.sublist(0, history.length - 1)
             : const <Map<String, String>>[],
@@ -167,7 +172,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
         contextPassage: passage.length > 1600
             ? passage.substring(0, 1600)
             : passage,
-        timeSeconds: _pageIndex.toDouble(),
+        timeSeconds: widget.materialType == 'tapbook' ? _pageIndex.toDouble() : null,
         tutorVoiceStyle: _voiceStyle,
       );
       final String sid = '${res['session_id'] ?? ''}'.trim();
@@ -304,8 +309,10 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
     final DigitalHumanPersona persona =
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String name = tutorPersonaDisplayName(persona.id, persona.displayName);
-    final double dockH =
-        (MediaQuery.sizeOf(context).height * 0.38).clamp(220.0, 340.0);
+    final media = MediaQuery.of(context);
+    final available = media.size.height - media.viewInsets.bottom - media.padding.vertical;
+    final double dockH = (available * .38).clamp(150.0, 340.0)
+        .clamp(0.0, available.clamp(0.0, double.infinity));
 
     return Scaffold(
       backgroundColor: canvas,
@@ -328,11 +335,12 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                     8,
                     maxLeft,
                   );
-                  final double top = _clampHi(_windowTop ?? 12, 8, maxTop);
+                  final double top = _clampHi(_windowTop ??
+                      (page?.imageUrl.isEmpty == true ? maxTop : 12), 8, maxTop);
                   return Stack(
                     children: <Widget>[
                       Positioned.fill(child: _PageArt(page: page)),
-                      Positioned(
+                      if (page?.imageUrl.isNotEmpty == true) Positioned(
                         left: 12,
                         right: 12,
                         bottom: 10,
@@ -343,7 +351,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                           muted: Colors.white.withValues(alpha: 0.82),
                         ),
                       ),
-                      Positioned(
+                      if (stage.height >= _window) Positioned(
                         left: left,
                         top: top,
                         child: GestureDetector(
@@ -363,7 +371,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                         left: 4,
                         top: 4,
                         child: IconButton(
-                          tooltip: '返回绘本',
+                          tooltip: '返回学习内容',
                           onPressed: () => Navigator.of(context).maybePop(),
                           icon: const Icon(Icons.arrow_back_ios_new_rounded),
                           color: Colors.white,
@@ -388,7 +396,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                 ),
                 child: Column(
                   children: <Widget>[
-                    _PageBar(
+                    if (widget.book.pages.length > 1) _PageBar(
                       index: _pageIndex,
                       total: widget.book.pages.length,
                       muted: muted,
@@ -431,12 +439,15 @@ class _PageArt extends StatelessWidget {
   Widget build(BuildContext context) {
     final String url = page?.imageUrl ?? '';
     if (url.isEmpty) {
-      return ColoredBox(
-        color: AppDesignTokens.appWhite,
-        child: Center(
-          child: Text(
-            '这一页没有图',
-            style: TextStyle(color: AppDesignTokens.textSecondary),
+      final String passage = [page?.enText, page?.zhText]
+          .whereType<String>().where((line) => line.trim().isNotEmpty).join('\n');
+      return SingleChildScrollView(
+        key: ValueKey(page?.index),
+        padding: const EdgeInsets.fromLTRB(24, 64, 24, 44),
+        child: SelectableText(
+          passage.isEmpty ? '本页暂无文字' : passage,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontSize: 20, height: 1.65,
           ),
         ),
       );

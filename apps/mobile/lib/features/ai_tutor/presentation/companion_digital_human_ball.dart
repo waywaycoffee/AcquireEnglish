@@ -69,6 +69,19 @@ class _BallState extends ConsumerState<CompanionDigitalHumanBall> {
     }
   }
 
+  bool _opening = false;
+
+  Future<void> _openPractice(PageRoute<dynamic> route) async {
+    final BuildContext? page = route.subtreeContext;
+    if (_opening || page == null || !route.isCurrent) return;
+    _opening = true;
+    try {
+      await showPageCompanion(page);
+    } finally {
+      _opening = false;
+    }
+  }
+
   void _routeChanged() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) setState(() {});
@@ -147,10 +160,7 @@ class _BallState extends ConsumerState<CompanionDigitalHumanBall> {
           final BuildContext? page = route.subtreeContext;
           if (page != null) unawaited(_openMenu(page, ref));
         },
-        onTap: () {
-          final BuildContext? page = route.subtreeContext;
-          if (page != null) unawaited(showPageCompanion(page));
-        },
+        onTap: () => unawaited(_openPractice(route)),
       ),
     );
   }

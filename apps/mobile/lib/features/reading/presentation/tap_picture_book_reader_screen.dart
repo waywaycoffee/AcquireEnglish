@@ -61,7 +61,7 @@ class _TapPictureBookReaderScreenState
     final en = await _lessonText(page);
     if (!mounted || page != _currentPage) throw StateError('Page changed');
     return CompanionPassage(book.title, [en, page.zhText].join('\n'),
-      type: 'tapbook', id: widget.bookId,
+      type: 'tapbook', id: widget.bookId, book: book, bookIndex: _pageIndex, level: book.level,
       page: CompanionPage(title: book.title, number: page.index,
           total: book.pages.length, imageUrl: page.imageUrl));
   }
@@ -938,6 +938,7 @@ class _TapPictureBookReaderScreenState
     }
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/companion/practice'),
         builder: (_) => TapbookCompanionScreen(
           book: book,
           initialPageIndex: _pageIndex,

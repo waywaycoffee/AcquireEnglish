@@ -3,6 +3,8 @@ import 'package:flutter/rendering.dart';
 
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../reading/domain/companion_review.dart';
+import '../../reading/domain/tap_picture_book.dart';
+import '../../reading/presentation/tapbook_companion_screen.dart';
 import '../../reading/presentation/reading_companion_screen.dart';
 
 /// Media and card screens supply the current unit, including non-text content.
@@ -17,6 +19,8 @@ class CompanionPassage {
     this.type = 'chunk',
     this.id = '',
     this.page,
+    this.book,
+    this.bookIndex = 0,
     this.level = '',
   });
   final String title;
@@ -24,6 +28,8 @@ class CompanionPassage {
   final String type;
   final String id;
   final CompanionPage? page;
+  final TapPictureBookMedia? book;
+  final int bookIndex;
   final String level;
 }
 
@@ -36,22 +42,24 @@ Future<CompanionPassage> currentCompanionPassage(BuildContext page) async {
   final Map<String, Offset> lines = <String, Offset>{};
   final Rect screen = Offset.zero & MediaQuery.sizeOf(page);
   final RegExp english = RegExp(r'[a-zA-Z]{2,}');
-  final RegExp privateText = RegExp(r'@|https?://|www\.|\d{7,}');
+  final RegExp privateText = RegExp(
+    r'@|https?://|www\.|\d{7,}|用户\d+|^Good (morning|afternoon|evening),',
+    caseSensitive: false,
+  );
   void visit(Element element) {
     if (source != null) return;
     final Widget widget = element.widget;
     if (widget is EditableText ||
         widget is TextField ||
+        widget is NavigationBar ||
+        widget is BottomNavigationBar ||
         widget is Offstage && widget.offstage ||
         widget is Opacity && widget.opacity == 0 ||
         widget is TickerMode && !widget.enabled ||
         widget is ModalBarrier) {
       return;
     }
-    if (widget is IndexedStack) {
-      final int? index = widget.index;
-      if (index == null || index >= widget.children.length) return;
-    }
+    if (widget is Visibility && !widget.visible) return;
     if (element is StatefulElement && element.state is CompanionSource) {
       source = element.state as CompanionSource;
       return;
@@ -69,7 +77,12 @@ Future<CompanionPassage> currentCompanionPassage(BuildContext page) async {
             includePlaceholders: false,
           )
           .trim();
-      if (!english.hasMatch(text) || privateText.hasMatch(text)) return;
+      if (!english.hasMatch(text) ||
+          privateText.hasMatch(text) ||
+          text == 'AE' ||
+          text == 'AcquireEnglish' ||
+          text == "Let's keep building your English edge.")
+        return;
       // A single scrolling paragraph may contain an entire chapter.
       final int start = bounds.top < 0
           ? render.getPositionForOffset(Offset(0, -bounds.top)).offset
@@ -98,7 +111,7 @@ Future<CompanionPassage> currentCompanionPassage(BuildContext page) async {
   return CompanionPassage('当前页面', entries.map((e) => e.key).join('\n'));
 }
 
-enum _Lesson { talk, guide, practice }
+enum _Lesson { ask, talk, guide, practice }
 
 Future<void> showPageCompanion(BuildContext page) async {
   final CompanionPassage material;
@@ -123,7 +136,34 @@ Future<void> showPageCompanion(BuildContext page) async {
   if (choice == null || !page.mounted) return;
   final (mode, text) = choice;
   final String id = companionKey([material.type, material.id, text]);
-  if (mode == _Lesson.guide) {
+  if (mode == _Lesson.ask) {
+    final original = material.book;
+    final current = TapPicturePage(
+      index: material.page?.number ?? 1,
+      imageUrl: material.page?.imageUrl ?? '',
+      enText: text,
+      zhText: '',
+      words: const [],
+    );
+    final pages = original == null ? [current] : [...original.pages];
+    pages[material.bookIndex] = current;
+    await Navigator.of(page).push<void>(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/companion/practice'),
+        builder: (_) => TapbookCompanionScreen(
+          materialType: material.type,
+          initialPageIndex: material.bookIndex,
+          book: TapPictureBookMedia(
+            bookId: original?.bookId ?? id,
+            title: material.title,
+            level: material.level,
+            coverUrl: original?.coverUrl ?? '',
+            pages: pages,
+          ),
+        ),
+      ),
+    );
+  } else if (mode == _Lesson.guide) {
     await showGuidedLessonLayer(
       page,
       materialType: material.type,
@@ -194,6 +234,12 @@ class _LessonPickerState extends State<_LessonPicker> {
                   hintText: '输入想学的单词、句子或文章',
                 ),
                 onChanged: (value) => setState(() => text = value),
+              ),
+              action(
+                _Lesson.ask,
+                Icons.question_answer_outlined,
+                '随时问伴读',
+                '边看原文边提问，拖动老师窗口调整位置',
               ),
               action(
                 _Lesson.talk,
