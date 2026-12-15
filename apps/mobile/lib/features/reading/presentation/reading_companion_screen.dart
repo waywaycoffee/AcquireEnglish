@@ -5,6 +5,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../data/book_lesson_memory.dart';
+import '../data/book_lesson_review.dart';
+import '../domain/book_lesson.dart';
+import '../domain/book_lesson_plan.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -34,6 +39,8 @@ import '../data/reading_companion_client.dart';
 import '../../digital_human/domain/mia_speech.dart';
 import 'widgets/companion_page.dart';
 export 'widgets/companion_page.dart' show CompanionBook, CompanionPage;
+
+part 'book_lesson_room.dart';
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -169,6 +176,10 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     required this.materialId,
     this.page,
     this.book,
+    this.lesson,
+    this.onLessonTurn,
+    this.onNewLesson,
+    this.lessonWarning,
     this.loadingPage = false,
     this.initialConfirmAll = false,
     this.onConfirmAllChanged,
@@ -183,6 +194,10 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
 
   final CompanionPage? page;
   final CompanionBook? book;
+  final BookLesson? lesson;
+  final VoidCallback? onLessonTurn;
+  final VoidCallback? onNewLesson;
+  final String? lessonWarning;
   final bool loadingPage;
   final bool initialConfirmAll;
   final ValueChanged<bool>? onConfirmAllChanged;
@@ -272,10 +287,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   String _blockState = 'pending';
   String? _error;
   bool _ungraded = false;
-  bool get _chat => widget.conversation || _ungraded;
+  bool get _chat => widget.lesson != null || widget.conversation || _ungraded;
 
   Future<void> _beginChat() async {
-    final line = _guide.opening;
+    final line = widget.lesson?.opening ?? _guide.opening;
     if (line == null) {
       await _talk('');
       return;
@@ -291,7 +306,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       _messages.add(_ChatMsg(role: 'ai', text: line));
       _busy = false;
     });
-    final opening = _chat && _firstQuestion && _guide.nudge != null;
+    final opening = _chat && _firstQuestion && (widget.lesson != null || _guide.nudge != null);
     final played = await _playLine(line);
     if (opening && played && mounted && _firstQuestion && !_micActive) {
       _hintTimer = Timer(const Duration(seconds: 12), _offerClue);
@@ -304,8 +319,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _answerFocus.hasFocus || _answerController.text.trim().isNotEmpty ||
         WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
         ModalRoute.of(context)?.isCurrent != true) return;
-    final clue = _guide.giveNudge();
-    if (clue != null) unawaited(_deliver(clue));
+    final clue = widget.lesson?.reminder ?? _guide.giveNudge();
+    if (clue != null && clue.isNotEmpty) unawaited(_deliver(clue));
   }
 
   @override
@@ -787,8 +802,20 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       unawaited(_nextQuestion());
       return;
     }
+    if (widget.lesson != null) {
+      unawaited(_talk('换个问题', preserveDraft: true));
+      return;
+    }
     unawaited(_deliver(_guide.changeQuestion() ??
         'Which word on this page would you like to explore?'));
+  }
+
+  Future<void> _advanceLesson(
+    BookLesson lesson, String spoken, {String? feedback, String? translation}
+  ) async {
+    final reply = lesson.answer(spoken, feedback: feedback, translation: translation);
+    widget.onLessonTurn?.call();
+    await _deliver(reply);
   }
 
   Future<void> _talk(String spoken, {bool retry = false, bool preserveDraft = false}) async {
@@ -797,6 +824,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _tutorRequest = null;
     unawaited(_stopVoice?.call());
     final generation = ++_turnGeneration;
+    final lesson = widget.lesson;
     final history = _messages
         .where((m) => m.kind != 'note' && m.mistake == null)
         .toList();
@@ -812,7 +840,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     });
     try {
       final previous = history.where((m) => m.role == 'ai').lastOrNull?.text ?? '';
-      final local = _chat
+      final prompt = lesson?.tutorPrompt(spoken);
+      if (lesson != null && prompt == null) {
+        await _advanceLesson(lesson, spoken);
+        return;
+      }
+      final local = lesson != null ? null : _chat
           ? _guide.respond(spoken, previous)
           : wantsRepeat(spoken) ? _currentQuestion : null;
       if (local != null) {
@@ -829,8 +862,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             sessionId: _dialogueId,
             materialId: widget.materialId,
             materialType: widget.materialType,
-            contextExcerpt: widget.chunkText,
-            message: companionTurnPrompt(
+            contextExcerpt: lesson?.excerpt ?? widget.chunkText,
+            message: prompt ?? companionTurnPrompt(
               spoken,
               previous: previous,
               practiceQuestion: _chat ? '' : _currentQuestion ?? '',
@@ -849,7 +882,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             tutorVoiceStyle: 'native_teacher',
             withTts: false,
           )
-          .timeout(const Duration(seconds: 18), onTimeout: () {
+          .timeout(Duration(seconds: lesson == null ? 18 : 9), onTimeout: () {
             token.cancel();
             throw TimeoutException('Reading turn timed out');
           });
@@ -859,10 +892,31 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       final reply = (result['reply'] as String? ?? '').trim();
       if (reply.isEmpty || result['source'] == 'fallback')
         throw StateError('offline');
+      if (lesson != null) {
+        await _advanceLesson(lesson, spoken, feedback: reply);
+        return;
+      }
       await _deliver(reply);
     } catch (_) {
       if (!mounted || generation != _turnGeneration) return;
       _waitingForTutor = false;
+      if (lesson != null) {
+        final word = lesson.vocabularyRequest(spoken);
+        String? translation;
+        if (word != null) {
+          try {
+            final entry = await ref.read(offlineWordDictionaryProvider).lookup(word);
+            if (entry != null && entry.translation.isNotEmpty) {
+              translation = entry.translation.split('\n').first;
+            }
+          } catch (_) {
+            // Unavailable dictionary. The active question stays in place.
+          }
+        }
+        if (!mounted || generation != _turnGeneration) return;
+        await _advanceLesson(lesson, spoken, translation: translation);
+        return;
+      }
       final word = requestedWord(spoken);
       if (word != null) {
         final entry = await ref
@@ -1187,7 +1241,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Color get _wash => _colors.canvas;
   bool get _recording => _answeringRecording || _readbackRecording;
 
-  bool get _noPageText => widget.book != null && widget.chunkText.isEmpty;
+  bool get _noPageText => widget.lesson == null && widget.book != null && widget.chunkText.isEmpty;
   bool get _micActive => _recording || _transcribing || _switchingMic;
 
   Future<void> _showPage() async {
@@ -1205,7 +1259,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         if (!mounted) return;
         unawaited(_stopVoice?.call());
         _previewTimer?.cancel();
-        if (!_chat || book == null || index == book.index) return;
+        if (widget.lesson != null || !_chat || book == null || index == book.index) return;
         // Warm only the opening for the page the child pauses on.
         _previewTimer = Timer(const Duration(milliseconds: 850), () async {
           final timer = _previewTimer;
@@ -1493,6 +1547,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                                 )
                               : Column(
                             children: [
+                              if (widget.lesson case final lesson?)
+                                _LessonProgress(lesson, _accent, _ink),
                               Expanded(child: _dialogue(teacher.displayName)),
                               ConstrainedBox(
                                 constraints: BoxConstraints(
@@ -1863,6 +1919,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 ),
             ],
           ),
+        if (widget.lessonWarning case final warning?)
+          Text(warning, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         if (_voiceNotice != null && !_answeringRecording && !_busy)
           Text(_voiceNotice!, style: TextStyle(color: _accent)),
         if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
@@ -1903,6 +1961,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               ],
             ),
           )
+        else if (widget.lesson?.finished == true)
+          _LessonRecap(widget.lesson!, widget.onNewLesson, () {
+            unawaited(_stopVoice?.call());
+            context.push(Uri(
+              path: '/review/session',
+              queryParameters: bookLessonReviewQuery(widget.materialId),
+            ).toString());
+          })
         else if (!_chat && _currentQuestion == null)
           TextButton(
             onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
@@ -1960,8 +2026,17 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 ),
               ],
             )
-          else
+          else ...[
+            if (widget.lesson?.check != null)
+              Wrap(spacing: 6, runSpacing: 2, alignment: WrapAlignment.center, children: [
+                for (final i in widget.lesson!.visibleOptions)
+                  FilledButton.tonal(
+                    onPressed: () => _talk(String.fromCharCode(65 + i), preserveDraft: true),
+                    child: Text(widget.lesson!.option(i)),
+                  ),
+              ]),
             _quickActions(),
+          ],
           const SizedBox(height: 6),
           _buildInputBar(),
         ],
@@ -1992,10 +2067,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              for (final (line, icon, tint) in const [
+              for (final (line, icon, tint) in [
                 ('没听懂', Icons.question_mark_rounded, Color(0xff528ed2)),
                 ('给我提示', Icons.lightbulb_outline_rounded, Color(0xffdb8c22)),
-                ('示范一下', Icons.record_voice_over_outlined, Color(0xff079383)),
+                ('示范一下', Icons.record_voice_over_outlined, const Color(0xff079383)),
+                if (widget.lesson != null)
+                  ('换个问题', Icons.skip_next_rounded, const Color(0xff8862e3)),
               ])
                 Padding(
                   padding: const EdgeInsets.only(right: 7),

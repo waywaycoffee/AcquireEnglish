@@ -1,0 +1,343 @@
+part of 'reading_companion_screen.dart';
+
+/// The lesson persists across page changes. Only a new round recreates the
+/// speaking screen, so flipping through the source never resets a question.
+class BookLessonRoom extends ConsumerStatefulWidget {
+  const BookLessonRoom({
+    super.key,
+    required this.id,
+    required this.title,
+    required this.level,
+    required this.pages,
+    required this.book,
+  });
+  final String id;
+  final String title;
+  final String level;
+  final List<String> pages;
+  final CompanionBook book;
+  @override
+  ConsumerState<BookLessonRoom> createState() => _BookLessonRoomState();
+}
+
+class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
+  late final String _scope;
+  late final BookLessonMemory _memory;
+  late final List<String> _pages;
+  BookLesson? _lesson;
+  int _index = 0;
+  bool _empty = false;
+  String? _warning;
+
+  @override
+  void initState() {
+    super.initState();
+    _scope = bookLessonScope(ref);
+    _pages = List<String>.of(widget.pages);
+    unawaited(_prepare());
+  }
+
+  bool get _active => mounted && _scope == bookLessonScope(ref);
+
+  Future<void> _prepare() async {
+    // Bound on-device OCR to a few representative pages of image-only books.
+    final int n = _pages.length;
+    if (n > 0 && _pages.where(usablePageText).length < 2) {
+      final Set<int> candidates = <int>{
+        if (n <= 4) 0,
+        for (int i = 1; i <= 5; i++) ((n - 1) * i / 6).round(),
+        if (n <= 6) n - 1,
+      };
+      for (final int i in candidates) {
+        if (!_active) return;
+        if (usablePageText(_pages[i])) continue;
+        try {
+          final String page = await widget.book
+              .textAt(i)
+              .timeout(const Duration(seconds: 3));
+          _pages[i] = companionBookText(
+            page
+                .split('\n')
+                .where((String s) => !RegExp('[一-龥]').hasMatch(s))
+                .join(' '),
+            title: widget.title,
+          );
+        } catch (_) {
+          // Unavailable pages cannot supply a question or its evidence.
+        }
+      }
+    }
+    if (!_active) return;
+    _memory = BookLessonMemory(
+      scope: _scope,
+      bookId: widget.id,
+      fingerprint: bookLessonFingerprint(_pages, widget.level),
+    );
+    final Map<String, dynamic>? previous = await _memory.read();
+    if (_active) _open(previous);
+  }
+
+  void _open(Map<String, dynamic>? previous) {
+    final bool resume = previous != null && previous['done'] != true;
+    final int round =
+        (previous?['round'] as int? ?? 0) +
+        (previous != null && !resume ? 1 : 0);
+    final BookLessonPlan plan = BookLessonPlan.build(
+      title: widget.title,
+      level: widget.level,
+      pages: _pages,
+      variation: round,
+      reviewWords: resume
+          ? <String>[
+              if (previous['example'] case final String word
+                  when word.isNotEmpty)
+                word,
+            ]
+          : (previous?['weak'] as List<Object?>?)
+                    ?.whereType<String>()
+                    .toList() ??
+                const <String>[],
+    );
+    if (plan.scenes.isEmpty) {
+      setState(() => _empty = true);
+      return;
+    }
+    final BookLesson lesson = BookLesson(
+      plan: plan,
+      title: widget.title,
+      level: widget.level,
+      round: round,
+      previous: previous,
+      resume: resume,
+    );
+    setState(() {
+      _lesson = lesson;
+      _index = lesson.pageIndex;
+    });
+    widget.book.onPageChanged(_index);
+    unawaited(_save(lesson));
+  }
+
+  void _goTo(int index) {
+    if (!_active || index < 0 || index >= _pages.length || index == _index) {
+      return;
+    }
+    setState(() => _index = index);
+    widget.book.onPageChanged(index);
+  }
+
+  Future<void> _save(BookLesson lesson) async {
+    if (!_active || lesson != _lesson) return;
+    final LessonMistake? mistake = lesson.mistake;
+    final Future<void> checkpoint = _memory.save(lesson.snapshot());
+    if (mistake != null) {
+      final BookCheck c = mistake.check;
+      unawaited(
+        saveBookLessonMistake(
+          ref,
+          bookId: widget.id,
+          title: widget.title,
+          question: c.question,
+          answer: mistake.answer,
+          correct: c.options[c.correctIndex],
+          evidence: c.evidence,
+          word: c.word,
+        ).catchError((Object e) {
+          if (_active) setState(() => _warning = '本次错题未能完整保存到复习记录');
+        }),
+      );
+    }
+    try {
+      await checkpoint;
+    } catch (_) {
+      if (_active) setState(() => _warning = '这次进度暂时没能保存');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.watch(authSessionProvider);
+    final BookLesson? lesson = _lesson;
+    if (!_active || _empty || lesson == null) {
+      final bool loading = _active && !_empty;
+      return Scaffold(
+        appBar: AppBar(title: const Text('整本伴读')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (loading) ...<Widget>[
+                const CircularProgressIndicator(),
+                const SizedBox(height: 18),
+                const Text('正在找故事里的关键句…'),
+              ] else ...<Widget>[
+                Text(_empty ? '暂时没找到可用的英文原文' : '账号已切换，请重新打开绘本'),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('回到绘本'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+    return ReadingCompanionScreen(
+      key: ObjectKey(lesson),
+      lesson: lesson,
+      onLessonTurn: () {
+        if (_active) {
+          _goTo(lesson.pageIndex);
+          unawaited(_save(lesson));
+        }
+      },
+      onNewLesson: () {
+        if (_active) _open(lesson.snapshot());
+      },
+      lessonWarning: _warning,
+      conversation: true,
+      materialId: widget.id,
+      materialType: 'tapbook',
+      level: widget.level,
+      source: widget.title,
+      page: widget.book.pageAt(_index),
+      book: CompanionBook(
+        index: _index,
+        length: _pages.length,
+        pageAt: widget.book.pageAt,
+        textAt: (int i) => _pages[i].isEmpty
+            ? widget.book.textAt(i)
+            : Future<String>.value(_pages[i]),
+        onPageChanged: _goTo,
+      ),
+      chunkText: _pages[_index],
+    );
+  }
+}
+
+class _LessonProgress extends StatelessWidget {
+  const _LessonProgress(this.lesson, this.color, this.ink);
+  final BookLesson lesson;
+  final Color color;
+  final Color ink;
+  @override
+  Widget build(BuildContext context) {
+    final List<String> phases = <String>[
+      '读故事',
+      '说想法',
+      if (lesson.words.isNotEmpty) '练词句',
+      if (lesson.plan.checks.isNotEmpty) '小测',
+      '说收获',
+    ];
+    final int current = lesson.finished
+        ? phases.length
+        : phases.indexWhere((String s) => lesson.label.startsWith(s));
+    return Semantics(
+      label: phases.join('，'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 11, 18, 6),
+        child: Row(
+          children: <Widget>[
+            Icon(
+              lesson.finished
+                  ? Icons.check_circle_rounded
+                  : Icons.auto_stories_rounded,
+              size: 17,
+              color: color,
+            ),
+            const SizedBox(width: 7),
+            Flexible(
+              flex: 3,
+              child: Text(
+                lesson.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: ink,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 3,
+              child: Row(
+                children: <Widget>[
+                  for (int i = 0; i < phases.length; i++)
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 4),
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: i < current
+                              ? color
+                              : i == current
+                              ? const Color(0xffe6a444)
+                              : color.withValues(alpha: .17),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              lesson.round == 0 ? '整本伴读' : '第 ${lesson.round + 1} 遍',
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LessonRecap extends StatelessWidget {
+  const _LessonRecap(this.lesson, this.restart, this.review);
+  final BookLesson lesson;
+  final VoidCallback? restart;
+  final VoidCallback? review;
+  @override
+  Widget build(BuildContext context) {
+    final List<String> words = lesson.words
+        .map((BookPrompt p) => p.word)
+        .toList();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          lesson.attempts > 0
+              ? '小测首答正确  ${lesson.correct} / ${lesson.attempts}'
+              : '完成本轮伴读',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (lesson.skipped > 0) Text('跳过或听示范 ${lesson.skipped} 题，未计分'),
+        if (lesson.weak.isNotEmpty)
+          Text('再练一练  ${lesson.weak.join(' · ')}')
+        else if (words.isNotEmpty)
+          Text('本课词汇  ${words.join(' · ')}'),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: <Widget>[
+            if (lesson.correct < lesson.attempts && review != null)
+              FilledButton.tonal(onPressed: review, child: const Text('复习这本书')),
+            if (restart != null)
+              OutlinedButton(onPressed: restart, child: const Text('再读一遍')),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('回到绘本'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
