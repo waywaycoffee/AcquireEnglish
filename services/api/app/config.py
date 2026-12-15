@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     # Qwen-VL model for photo scene word refine (compatible-mode).
     # Note: older `qwen-vl-plus` is gone on DashScope; use qwen3-vl-plus.
     scene_vl_model: str = "qwen3-vl-plus"
+    # Shanghai day. Only previously unseen page analyses count. Zero = cache only.
+    tapbook_vision_daily_per_user: int = 30
+    tapbook_vision_daily_total: int = 1000
     # Cached seekable study audio/video for imported links (Web real <audio>/<video>).
     media_cache_dir: str = "./media"
     # Optional comma-separated JSONL paths for word-clip corpora

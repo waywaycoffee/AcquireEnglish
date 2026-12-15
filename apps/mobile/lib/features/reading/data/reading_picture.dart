@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../domain/companion_dialogue.dart';
 
 /// Only book ID and page index go over the wire. The path keys local revisions.
 typedef ReadingPageKey = ({String bookId, int index, String imagePath});
@@ -103,6 +104,23 @@ bool asksAboutPicture(String text) => RegExp(
   r'图上|画面|图中|图里|图片里|插图|这张图|看图|左右两边|左边|右边|左侧|右侧|穿着|拿着什么|在做什么|什么颜色|(?:这|那)幅画|\b(?:picture|illustration|photo|drawing|on the (?:right|left)|what colou?r|what can you see|what do you see|what (?:is|are) .{0,32}(?:doing|wearing|holding)|look at (?:the|that|this))\b',
   caseSensitive: false,
 ).hasMatch(text);
+
+bool explicitlyNeedsPicture(String text) => RegExp(
+  r'图上|画面|图中|图里|图片里|插图|这张图|看图|左边|右边|左侧|右侧|(?:这|那)幅画|\b(?:in (?:the|this|that) (?:picture|illustration|photo|drawing)|on the (?:left|right)|what (?:can|do) you see|look at (?:the|that|this) (?:picture|drawing|illustration|photo))\b',
+  caseSensitive: false,
+).hasMatch(text);
+
+/// Mentions of drawing, a family photo or a vocabulary question do not
+/// require the paid vision model to inspect an unrelated book illustration.
+bool needsPictureAnalysis(String text) {
+  if (!asksAboutPicture(text) || requestedWord(text) != null) return false;
+  if (explicitlyNeedsPicture(text)) return true;
+  if (readingIntent(text) == ReadingIntent.personal) return false;
+  return RegExp(
+    r'穿着|拿着什么|在做什么|什么颜色|\b(?:what colou?r|what (?:is|are) .{0,32}(?:doing|wearing|holding)|look at (?:the|that|this)|(?:describe|see|show me) (?:the|this|that) (?:picture|drawing|illustration|photo))\b',
+    caseSensitive: false,
+  ).hasMatch(text);
+}
 
 final Provider<ReadingPictureClient> readingPictureProvider =
     Provider<ReadingPictureClient>((Ref ref) {

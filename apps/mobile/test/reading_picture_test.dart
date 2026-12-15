@@ -114,6 +114,27 @@ void main() {
     },
   );
 
+  test('only questions about the illustration trigger new analysis', () {
+    for (final String text in <String>[
+      'I love drawing.',
+      'We have a family photo.',
+      'What does picture mean?',
+      'I saw a picture of a bear.',
+      '我喜欢画画',
+    ]) {
+      expect(needsPictureAnalysis(text), isFalse, reason: text);
+    }
+    for (final String text in <String>[
+      'What is the girl holding?',
+      'What do you see?',
+      'Can you describe this picture?',
+      '图里有几只猫？',
+      '她穿着什么？',
+    ]) {
+      expect(needsPictureAnalysis(text), isTrue, reason: text);
+    }
+  });
+
   testWidgets(
     'picture chat and child-led turns keep the quiz intact and restore it on request',
     (WidgetTester tester) async {
@@ -123,12 +144,14 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final Dio dio = Dio();
+      int analyses = 0;
       final List<String> heard = <String>[];
       final List<Map<String, dynamic>> requests = <Map<String, dynamic>>[];
       dio.interceptors.add(
         InterceptorsWrapper(
           onRequest: (RequestOptions opts, RequestInterceptorHandler h) {
             if (opts.path.endsWith('/vision')) {
+              analyses++;
               Future<void>.delayed(const Duration(seconds: 6), () {
                 h.resolve(Response(requestOptions: opts, data: sample));
               });
@@ -213,6 +236,8 @@ void main() {
       }
 
       await step();
+      await tester.pump(const Duration(seconds: 3));
+      expect(analyses, 0, reason: 'Opening a lesson never pre-pays for vision');
       await tester.tap(find.text('看图聊'));
       await step();
       await tester.pump(const Duration(seconds: 4));
@@ -228,6 +253,11 @@ void main() {
       await step();
       expect(requests.single['context_excerpt'], contains('yellow pencil'));
       expect(heard.last, contains('draw with yours'));
+      await tester.tap(find.text('看图聊'));
+      await step();
+      expect(heard.last, contains('What is she holding?'));
+      expect(analyses, 1, reason: 'Both panels share a single analysis');
+      expect(requests.length, 1);
       expect(lesson.snapshot(), before);
       await tester.tap(find.text('回课堂'));
       await step();
