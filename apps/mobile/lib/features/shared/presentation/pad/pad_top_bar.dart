@@ -212,15 +212,9 @@ void _showLearningStatus(
   );
 }
 
-/// Leading control for module roots: only while the left rail is hidden.
-Widget? padSidebarRevealLeading(WidgetRef ref) {
-  if (!ref.watch(sidebarCollapsedProvider)) return null;
-  return PadBackButton(
-    tooltip: '打开导航',
-    revealSidebarOnlyWhenCollapsed: true,
-    onPressed: () {},
-  );
-}
+/// Leading slot kept for call sites. The left rail is gone, so this no longer
+/// paints the reveal square.
+Widget? padSidebarRevealLeading(WidgetRef ref) => null;
 
 /// Shell back control: always reveals the left rail, then runs [onPressed].
 ///

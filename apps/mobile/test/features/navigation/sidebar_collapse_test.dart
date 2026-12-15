@@ -24,37 +24,24 @@ Widget _app() => const ProviderScope(
 );
 
 void main() {
-  testWidgets('long-press collapses; edge handle restores and persists', (
+  testWidgets('long-press collapses and persists; no edge toggle square', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
+    expect(find.byTooltip('展开侧边栏'), findsNothing);
+    expect(find.byTooltip('收起侧边栏'), findsNothing);
 
     await tester.longPress(find.text('sidebar'));
     await tester.pumpAndSettle();
     expect(find.text('sidebar'), findsNothing);
-    expect(find.byKey(CollapsibleSidebarLayout.handleKey), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNothing);
+    expect(find.byTooltip('打开导航'), findsNothing);
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(kSidebarCollapsedPrefsKey), isTrue);
-
-    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
-    await tester.pumpAndSettle();
-    expect(find.text('sidebar'), findsOneWidget);
-    expect(prefs.getBool(kSidebarCollapsedPrefsKey), isFalse);
-
-    // Collapse again via the same elevated edge handle (not only long-press).
-    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
-    await tester.pumpAndSettle();
-    expect(find.text('sidebar'), findsNothing);
-    expect(prefs.getBool(kSidebarCollapsedPrefsKey), isTrue);
-
-    // Missed taps near the chip must not matter; center of handle still works.
-    await tester.tap(find.byKey(CollapsibleSidebarLayout.handleKey));
-    await tester.pumpAndSettle();
-    expect(find.text('sidebar'), findsOneWidget);
   });
 
   testWidgets('restores collapsed preference on launch', (
