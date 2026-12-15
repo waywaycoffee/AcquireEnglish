@@ -245,3 +245,27 @@ String? recastDescription(String line, String context) {
   };
   return 'Try adding “is”. $model $question';
 }
+
+/// In English practice, let the learner review unexpected Chinese dictation.
+/// Common answers, questions and requests for help still flow directly.
+bool reviewReadingTranscript(String text) {
+  final line = text.trim().replaceFirst(RegExp(r'[。！.!]+$'), '');
+  if (RegExp(r'^(?:uh|um|hmm|嗯|呃|啊)+$', caseSensitive: false).hasMatch(line)) {
+    return true;
+  }
+  if (!RegExp('[一-龥]').hasMatch(line) ||
+      asksForReadingHelp(line) ||
+      requestedWord(line) != null ||
+      line.endsWith('?') ||
+      line.endsWith('？')) {
+    return false;
+  }
+  if (RegExp(
+    r'^(能|不能|是|不是|可以|不可以|不行|重|轻|更轻|更重|对|不对|知道|不知道|再读一遍|再说一遍|我不会)$',
+  ).hasMatch(line)) {
+    return false;
+  }
+  return RegExp(r'^一[个台只]').hasMatch(line) ||
+      !RegExp(r'[A-Za-z]{2,}').hasMatch(line) ||
+      RegExp(r'(就是|然后|那个|这个|一个|嗯|呃)$').hasMatch(line);
+}

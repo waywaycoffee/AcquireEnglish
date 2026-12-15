@@ -360,6 +360,39 @@ class _ReadingCompanionScreenState
         return;
       }
       setState(() => _busy = false);
+      if (reviewReadingTranscript(text)) {
+        if (_answerController.text.trim().isEmpty) {
+          _answerController.value = TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          );
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('我听对了吗？可以修改后发送，或点麦克风重说。')),
+          );
+        } else {
+          // Keep an existing written draft intact unless the learner chooses
+          // to replace it with this transcript.
+          final replace = await showDialog<bool>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: const Text('我听对了吗？'),
+              content: Text(text),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('保留原文'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('放入输入框'),
+                ),
+              ],
+            ),
+          );
+          if (mounted && replace == true) _answerController.text = text;
+        }
+        return;
+      }
       // Release the recorder while Mia speaks so the next tap can interrupt.
       unawaited(_submitAnswerText(text));
     } catch (_) {

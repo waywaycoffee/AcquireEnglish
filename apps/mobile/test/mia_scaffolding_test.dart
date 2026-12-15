@@ -2,6 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import '../lib/features/reading/domain/companion_dialogue.dart';
 
 void main() {
+  test(
+    'review filler and stray speech without blocking help or short answers',
+    () {
+      for (final line in ['嗯。', '一台iPhone。', '然后那个。', '隔壁今天在修门。']) {
+        expect(reviewReadingTranscript(line), isTrue, reason: line);
+      }
+      for (final line in [
+        '不知道。',
+        '不能。',
+        'My puppy hides.',
+        '我不知道 heavy 是什么意思。',
+        '用中文再说一次？',
+      ]) {
+        expect(reviewReadingTranscript(line), isFalse, reason: line);
+      }
+    },
+  );
   const page = 'This dog is heavy. I cannot lift it.';
   late String last;
   String turn(String answer) => last = quickReadingTurn(page, answer, last)!;
