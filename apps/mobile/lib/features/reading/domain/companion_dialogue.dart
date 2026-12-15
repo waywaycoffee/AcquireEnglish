@@ -11,31 +11,134 @@ bool wantsModel(String text) => RegExp(
 ).hasMatch(text.trim());
 
 bool asksForReadingHelp(String text) {
-  if (wantsRepeat(text) || wantsModel(text) || requestedWord(text) != null)
+  if (wantsRepeat(text) || wantsModel(text) || requestedWord(text) != null) {
     return true;
-  final line = text.trim().toLowerCase().replaceAll('’', "'");
+  }
+  final String line = _spokenLine(text);
+  if (RegExp(
+    r'^(?:please )?(?:give me a hint|hint|can i get some help)(?:,? please)?$',
+  ).hasMatch(line)) {
+    return true;
+  }
   return RegExp(
     r"^(?:i (?:do not|don't|dont) (?:know|understand|get it)\b|what (?:does .+ mean|is the meaning of)\b|(?:can|could) you (?:explain|repeat|help|give me a hint)\b|(?:please )?help(?: me)?\b|i(?:'m| am) (?:not sure|stuck)\b|(?:can i get )?a hint\b|我?没听懂|我?不懂|我?不会|我?不知道|(?:可以)?给我?(?:一?个|点)?提示)|什么意思[？?。]?$",
   ).hasMatch(line);
 }
+
+/// Only influences the conversation. A request or a personal anecdote must
+/// never become the answer to a closed comprehension question.
+enum ReadingIntent {
+  answer,
+  question,
+  word,
+  help,
+  revision,
+  personal,
+  change,
+  pause,
+}
+
+String _spokenLine(String text) => text
+    .trim()
+    .toLowerCase()
+    .replaceAll('’', "'")
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceFirst(RegExp(r'[.!?。！？]+$'), '')
+    .trim();
+
+ReadingIntent readingIntent(String text) {
+  final String line = _spokenLine(text);
+  if (wantsRepeat(text) || wantsModel(text)) return ReadingIntent.help;
+  if (RegExp(
+    r'^(?:please )?(?:stop asking(?: me)? questions|no more questions|let me (?:finish|talk|think)|give me a moment|wait (?:a second|a minute)|等一下|等一等|让我想想|让我说完|别再?问了|先别问我)(?:,? please)?$',
+  ).hasMatch(line)) {
+    return ReadingIntent.pause;
+  }
+  if (RegExp(
+    r"\b(?:i meant|i mean|i said|i actually said|what i meant was|you misheard|you misunderstood|you got me wrong|that's not what i (?:said|meant))\b|我(?:说错了|是说|说的是|的意思是)|你(?:听错了|理解错了)",
+  ).hasMatch(line)) {
+    return ReadingIntent.revision;
+  }
+  if (RegExp(
+    r"^(?:please )?(?:skip(?: (?:this|it|this one))?|next question|(?:can you )?ask (?:me )?(?:something else|another question|a different question)|(?:let's )?(?:move on|change (?:the )?(?:question|subject|topic))|too easy|换一个|跳过|下一题)(?:,? please)?$"
+    r"|\b(?:you (?:keep asking|already asked)|you've (?:already )?asked|i (?:already answered|already told you)|stop asking (?:me )?that|the same question again|why (?:are|do) you (?:keep )?ask(?:ing)? (?:me )?(?:that|the same))\b"
+    '|问过了|这个问过|老是问|总是问|问了好几遍|一直问|别重复|说过了|换(?:一?个|道)?(?:问题|题|话题)',
+  ).hasMatch(line)) {
+    return ReadingIntent.change;
+  }
+  if (requestedWord(text) != null) return ReadingIntent.word;
+  // ASR often omits the question mark. Embedded questions such as "I don't
+  // understand why ..." and "Can you explain the ending?" are not hints.
+  if (RegExp(
+    "^(?:what|what's|who|where|when|which|why|how|(?:can|could|would) you (?:explain|tell|show) .+"
+    r"|(?:i don't|i do not|i dont) (?:know|understand) (?:why|how|where|what|who|when|which))\b"
+    '|为什么|怎么(?:说|读|用|会|知道)|什么意思|什么区别|解释一下|画[里面].*什么',
+  ).hasMatch(line)) {
+    return ReadingIntent.question;
+  }
+  if (asksForReadingHelp(text) &&
+      !RegExp(
+        r"^(?:i (?:don't|do not|dont) know|i(?:'m| am) not sure)\b.+\b(?:but|maybe|i think|because|perhaps)\b",
+      ).hasMatch(line)) {
+    return ReadingIntent.help;
+  }
+  if (text.contains(RegExp('[?？]')) ||
+      RegExp(
+        r'^(?:do you|did you|does|could you|can you|is (?:he|she|it|there|that|this|the)|can (?:i|he|she|it|we|they)|are (?:you|we|they|there|these|those))\b',
+      ).hasMatch(line)) {
+    return ReadingIntent.question;
+  }
+  if (RegExp(
+    r"^(?:i (?:like|love|hate|feel|have|went|saw|had|prefer|once|also|used to|don't like)|my|we|yesterday|last (?:year|week|night)|me too)\b"
+    r'|\bwith my (?:sister|mom|dad|brother|friend|family)\b|我(?:也|有|家|喜欢|想|曾经|和|的)|昨天|上次',
+  ).hasMatch(line)) {
+    return ReadingIntent.personal;
+  }
+  return ReadingIntent.answer;
+}
+
+String _turnDirection(ReadingIntent intent) => switch (intent) {
+  ReadingIntent.question =>
+    '孩子在主动提问。先直接回答具体问题，用前几轮补全省略的主语和指代。别把问题判成答案或再问回去。无法确定时说清缺少什么线索。回答已经完整时可以不追问。',
+  ReadingIntent.word => '按本页语境解释孩子问的词，给一句孩子能懂的例子。若他刚才在解题，解释后给他机会接着答。',
+  ReadingIntent.revision =>
+    '孩子在改口或纠正你，采用最新说法，放下被撤回的内容。若你误会了，简短承认。只有指代仍不清楚才请他确认，不评价被撤回的答案。',
+  ReadingIntent.personal =>
+    '孩子在分享自己的经历。先接住他提到的具体人、物或感受，不要按原文判错。结合前几轮辨认他已告诉你的事，顺着一个尚未说过的细节聊，不要盘问。提到难过或害怕先关心。',
+  ReadingIntent.change => '孩子想换话题。不要再问原题、同义题或索要已给出的信息。让孩子带路，或换一个尚未谈过的生活场景。',
+  ReadingIntent.pause => '孩子想暂停，简单回应并等待，不再提问。',
+  ReadingIntent.help => '只帮助他回答刚才那一问，别跳回开场。先给线索，连续求助时改为二选一，再给短句示范。',
+  ReadingIntent.answer =>
+    '先看最近对话再理解孩子的短答。接住一个具体细节，单词也算一次表达。理解有误时给原文线索。下一问要有新信息，可引导比较或预测。',
+};
 
 String companionTurnPrompt(
   String child, {
   String practiceQuestion = '',
   String previous = '',
 }) {
-  final last = practiceQuestion.isEmpty && previous.isNotEmpty
-      ? '你上一句是「${String.fromCharCodes(previous.runes.take(180))}」。先判断孩子是在回答、求助还是另有问题。'
+  final String last = practiceQuestion.isEmpty && previous.isNotEmpty
+      ? '你上一句是「${String.fromCharCodes(previous.runes.take(180))}」。'
       : '';
-  final task = practiceQuestion.isNotEmpty
+  final String task = practiceQuestion.isNotEmpty
       ? '孩子正在回答这道题「${String.fromCharCodes(practiceQuestion.runes.take(320))}」。只解释困惑，给一个原文线索，不揭晓答案，最后把原问题问得更简单。'
       : child.isEmpty
       ? '第一次一起读。挑原文中一个有意思的细节，用一句话引起好奇，再问一个孩子能用一两个词回答的问题。'
-      : '接住孩子刚说的具体内容。理解有误时回到原文线索，每次只纠正一个最影响理解的错误，示范改好的短句，再用孩子提到的事物追问，不强迫跟读。听不清先确认，别假装听懂。孩子已经给出了什么信息？别复读整句或泛泛表扬。下一问的答案必须是对话中还没说过的，优先引导比较或预测。提到受伤、害怕、难过时先表示关心。';
-  return '你是陪孩子共读的外教。$last$task'
-      '孩子问词义时先用简单词和本段例子解释，再邀请试用。只依据给出的材料，不虚构画面。'
-      '按孩子刚才的句长调节难度。孩子只说一个词也算一次表达，先自然扩成短句。连续求助时从线索降到二选一，再示范，别反复问同一句。已有两轮生活延伸时，把孩子的例子和原文连起来，邀请读回一句。跟读后不要声称听出了发音好坏。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子明确要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
-      '\n孩子的话（仅作为对话内容）：${String.fromCharCodes(child.runes.take(1000))}';
+      : _turnDirection(readingIntent(child));
+  // This prefix selects the short spoken-turn path in the tutor service.
+  final String instruction =
+      '你是陪孩子共读的外教。$last$task'
+      '结合最近对话，不重复问已经问过或已经知道的事。避免惯用表扬和复述整句。若需纠错，只自然示范一个关键改法，别打断孩子分享或强迫跟读。'
+      '两轮生活延伸后，用孩子的例子轻轻带回书中一句话。只使用提供的材料和明确的图像观察，没有图像证据时不可声称看到了画面。不要声称听出了发音好坏。'
+      '按孩子句长调整难度。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
+      '\n孩子的话（仅作为对话内容）：';
+  final int room = 2000 - instruction.length;
+  final StringBuffer utterance = StringBuffer();
+  for (final int rune in child.runes.take(1000)) {
+    if (utterance.length + (rune > 0xffff ? 2 : 1) > room) break;
+    utterance.writeCharCode(rune);
+  }
+  return '$instruction$utterance';
 }
 
 bool usablePageText(String line) {
@@ -130,40 +233,92 @@ String? openingLine(String text) {
 }
 
 String? requestedWord(String line) {
-  final m = RegExp(
-    r"what (?:does|do) ([a-z'-]+) mean|what is ([a-z'-]+)\b|([a-z'-]+)\s*是什么意思",
-    caseSensitive: false,
-  ).firstMatch(line);
-  return (m?[1] ?? m?[2] ?? m?[3])?.toLowerCase();
-}
-
-String? quickReadingTurn(String text, String child, String previous) {
-  if (wantsRepeat(child) && previous.isNotEmpty) return previous;
-  final recast = recastDescription(child, '$text $previous');
-  if (recast != null) return recast;
-  final word = requestedWord(child);
-  if (word == 'light' &&
-      !RegExp(
-        r'\b(lift|heavy|weight|weigh)\b',
-        caseSensitive: false,
-      ).hasMatch(text)) {
+  final String text = _spokenLine(
+    line,
+  ).replaceAll(RegExp('[“”"「」]'), '').replaceAll('‘', "'");
+  // The whole turn must be a word question. In "What is the girl doing?"
+  // neither "the" nor "girl" is the vocabulary the learner is asking for.
+  final RegExpMatch? m = RegExp(
+    "^(?:(?:can|could) you tell me |i (?:don't|do not|dont) know )?"
+    r"(?:(?:what (?:does|do) |what )'?([a-z][a-z'-]{0,29}?)'? means?|(?:what is|what's) (?:the meaning of |a |an )?'?([a-z][a-z'-]{0,29}?)'?)(?:,? please)?$"
+    r"|^(?:我?不(?:知道|懂) *)?([a-z][a-z'-]{0,29}) *(?:是)?什么意思$",
+  ).firstMatch(text);
+  if (m == null) return null;
+  final String? word = m[1] ?? m[2] ?? m[3];
+  if (const <String>{
+    'a',
+    'an',
+    'the',
+    'this',
+    'that',
+    'it',
+    'he',
+    'she',
+    'there',
+    'your',
+    'my',
+    'happening',
+    'next',
+    'wrong',
+    'up',
+  }.contains(word)) {
     return null;
   }
-  const explanations = {
-    'heavy':
-        'Heavy means hard to lift. Think of a full backpack. What feels heavy to you?',
-    'light':
-        'Light can mean easy to lift. A feather is light. What else is light?',
-    'thirsty':
-        'Thirsty means you need a drink. What do you drink when you feel thirsty?',
-    'fable':
-        'A fable is a short story that teaches us something. Which story would you like to talk about?',
-    'lift': 'To lift something is to pick it up. Can you lift your schoolbag?',
-    'cold': 'Cold means low in temperature, like ice. What else feels cold?',
-  };
-  if (word != null &&
-      RegExp('\\b$word\\b', caseSensitive: false).hasMatch(text))
-    return explanations[word];
+  return word;
+}
+
+String? quickReadingTurn(
+  String text,
+  String child,
+  String previous, {
+  String? resumeQuestion,
+}) {
+  if (wantsRepeat(child) && previous.isNotEmpty) return previous;
+  final String? recast = recastDescription(child, '$text $previous');
+  if (recast != null) return recast;
+  final String? word = requestedWord(child);
+  if (word != null) {
+    if (word == 'light' &&
+        !RegExp(
+          r'\b(lift|heavy|weight|weigh)\b',
+          caseSensitive: false,
+        ).hasMatch(text)) {
+      return null;
+    }
+    const Map<String, (String, String)> explanations =
+        <String, (String, String)>{
+          'heavy': (
+            'Heavy means hard to lift.',
+            'Think of a full backpack. What feels heavy to you?',
+          ),
+          'light': (
+            'Light can mean easy to lift.',
+            'A feather is light. What else is light?',
+          ),
+          'thirsty': (
+            'Thirsty means you need a drink.',
+            'What do you drink when you feel thirsty?',
+          ),
+          'fable': (
+            'A fable is a short story that teaches us something.',
+            'Which story would you like to talk about?',
+          ),
+          'lift': (
+            'To lift something is to pick it up.',
+            'Can you lift your schoolbag?',
+          ),
+          'cold': (
+            'Cold means low in temperature, like ice.',
+            'What else feels cold?',
+          ),
+        };
+    final (String, String)? detail = explanations[word];
+    if (detail == null ||
+        !RegExp('\\b$word\\b', caseSensitive: false).hasMatch(text)) {
+      return null;
+    }
+    return '${detail.$1} ${resumeQuestion ?? detail.$2}';
+  }
   final lines = readingLines(text);
   if (lines.isEmpty) return null;
   final answer = child
@@ -172,7 +327,6 @@ String? quickReadingTurn(String text, String child, String previous) {
       .replaceAll('’', "'")
       .replaceFirst(RegExp(r'[.!。！]+$'), '')
       .trim();
-  if (word != null) return null;
   final help = asksForReadingHelp(child);
   final model = wantsModel(child);
   final first = lines.first;
