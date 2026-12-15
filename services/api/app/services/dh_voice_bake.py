@@ -24,7 +24,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 DEFAULT_BASE = "https://acquireenglish.curlhairai.com/coach"
-DEFAULT_VOICE = "longanfengyue_v3.1"
+DEFAULT_VOICE = "longanfengyue"
 DEFAULT_PERSONA = "mia"
 MIN_LINE = 4
 _REL_ROOT = "dh_scripts_tts"
@@ -111,10 +111,10 @@ def bake_script_payload(
             )
         has_baked = any(str(seg.get(f) or "").strip() for f, _t, _l, _g in jobs)
         for field, text, lang, tag in jobs:
-            if not force and str(seg.get(field) or "").strip():
+            rel = f"{_REL_ROOT}/{script_id}/{node}-{tag}-{voice}.mp3"
+            if not force and seg.get(field) == rel:
                 skipped += 1
                 continue
-            rel = f"{_REL_ROOT}/{script_id}/{node}-{tag}.mp3"
             try:
                 synth_and_upload(
                     text, rel=rel, voice=voice, persona=persona, language=lang

@@ -59,7 +59,7 @@ const List<CoachEnglishVoice> coachBilingualVoices = <CoachEnglishVoice>[
   (id: 'longanlingxin_v3.1', name: '龙安灵心 3.1', description: '温柔细腻 · 女声 · 中英双语'),
   (id: 'longanhuan_v3.1', name: '龙安欢 3.1', description: '元气亲切 · 女声 · 中英双语'),
   (id: 'xunanchuan_v3.1', name: '许南川 3.1', description: '沉稳磁性 · 男声 · 中英双语（推荐）'),
-  (id: 'longanfengyue', name: '龙安风悦', description: '自然亲切 · 女声 · 中英双语'),
+  (id: 'longanfengyue', name: '龙安风悦 3.0 Flash', description: '自然亲切 · 女声 · 中英双语'),
   (id: 'longanxiaoxin', name: '龙安小昕', description: '亲切活泼 · 女声 · 中英双语'),
   (id: 'longanlingxi', name: '龙安灵希', description: '甜美轻快 · 女声 · 中英双语'),
   (id: 'longshu_v3.1', name: '龙书', description: '沉稳磁性 · 男声 · 中英双语'),
@@ -82,10 +82,7 @@ const List<CoachEnglishVoice> coachVoices = <CoachEnglishVoice>[
 ];
 
 /// Legacy ids → the one id the server and reading packs use now.
-/// Saved prefs and old scripts still carry the 3.0 flash id; without this the
-/// same person turned into two different timbres after the upgrade.
 const Map<String, String> coachVoiceAliases = <String, String>{
-  'longanfengyue': 'longanfengyue_v3.1',
   'longanlingxi': 'longanlingxin_v3.1',
 };
 
@@ -132,12 +129,18 @@ String lessonSpeechVoice({
 List<CoachEnglishVoice> coachVoicesForPersona(DigitalHumanPersona persona) =>
     persona.isAsianAppearance ? coachBilingualVoices : coachVoices;
 
+// Reset Mia's previous voice once, while respecting future picker changes.
+String coachVoicePreferenceKey(DigitalHumanPersona persona) =>
+    persona.id == 'mia'
+        ? '$coachEnglishVoicePreference:mia:flash30'
+        : '$coachEnglishVoicePreference:${persona.id}';
+
 Future<String?> readCoachVoicePreference(
   SharedPreferencesAsync prefs,
   DigitalHumanPersona persona,
 ) async {
   final String? saved =
-      await prefs.getString('$coachEnglishVoicePreference:${persona.id}') ??
+      await prefs.getString(coachVoicePreferenceKey(persona)) ??
       (persona.recommendedVoiceId == null
           ? await prefs.getString(coachEnglishVoicePreference)
           : null);

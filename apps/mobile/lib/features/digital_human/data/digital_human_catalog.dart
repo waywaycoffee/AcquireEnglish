@@ -92,7 +92,7 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安风悦 3.1 · 中英双语',
     voiceGender: 'female',
-    recommendedVoiceId: 'longanfengyue_v3.1',
+    recommendedVoiceId: 'longanfengyue',
     isAsianAppearance: true,
     localPitch: 1.05,
     localSpeechRate: 0.46,

@@ -719,8 +719,18 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     if (bakedFor.isNotEmpty && bakedFor != _selectedPersona.id) return '';
     final String narration = seg.narration.trim();
     final String demo = seg.demoText.trim();
-    final String narrationUrl = seg.narrationAudioUrl.trim();
-    final String demoUrl = seg.demoAudioUrl.trim();
+    String matchingClip(String url) {
+      final String clip = url.trim();
+      if (_selectedPersona.id != 'mia') return clip;
+      // Legacy clips carry only the persona and may contain the 3.1 voice.
+      final String? path = Uri.tryParse(clip)?.path;
+      return path?.endsWith('-${_speechVoiceFor(spoken)}.mp3') == true
+          ? clip
+          : '';
+    }
+
+    final String narrationUrl = matchingClip(seg.narrationAudioUrl);
+    final String demoUrl = matchingClip(seg.demoAudioUrl);
     if (spoken == narration && narrationUrl.isNotEmpty) return narrationUrl;
     if (spoken == demo && demoUrl.isNotEmpty) return demoUrl;
     if (spoken == narration && demo == narration && demoUrl.isNotEmpty) {
@@ -806,14 +816,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final String? cached = _speechUrlCache[spoken];
     if (cached != null && cached.isNotEmpty) return cached;
 
-    final Completer<String> winner = Completer<String>();
+    final Completer<String?> winner = Completer<String?>();
+    int remaining = 2;
     void offer(String? url) {
       final String value = (url ?? '').trim();
-      if (value.isEmpty || winner.isCompleted) return;
-      winner.complete(value);
+      if (winner.isCompleted) return;
+      remaining--;
+      if (value.isNotEmpty) {
+        winner.complete(value);
+      } else if (remaining == 0) {
+        winner.complete(null);
+      }
     }
 
-    final Duration budget = background
+    final Duration budget = background || _selectedPersona.id == 'mia'
         ? const Duration(milliseconds: 12000)
         : const Duration(milliseconds: 3200);
     final Future<String?> gpu = _tryGpuPersonaSpeech(spoken, budget: budget);
@@ -824,23 +840,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     unawaited(gpu.then(offer));
     unawaited(ecs.then(offer));
 
-    try {
-      final String hit = await winner.future.timeout(budget);
-      _rememberSpeechUrl(spoken, hit);
-      return hit;
-    } on TimeoutException {
-      final List<String?> both = await Future.wait<String?>(<Future<String?>>[
-        gpu,
-        ecs,
-      ]);
-      for (final String? u in both) {
-        if (u != null && u.isNotEmpty) {
-          _rememberSpeechUrl(spoken, u);
-          return u;
-        }
-      }
-      return null;
-    }
+    final String? hit = await winner.future.timeout(budget, onTimeout: () => null);
+    if (hit != null) _rememberSpeechUrl(spoken, hit);
+    return hit;
   }
 
   /// Warm one line into memory without blocking the UI.
@@ -910,7 +912,8 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     // 保护：没有时长回调和完成回调的平台 TTS 可能永不返回，_speaking 卡住会
     // 让后面所有段落的讲解全部跳过。超出预估两倍仍没结束时强制释放。
     _speakWatchdog?.cancel();
-    final int rawWatchdogMs = estimate.inMilliseconds * 2 + 5000;
+    final int rawWatchdogMs = estimate.inMilliseconds * 2 + 5000 +
+        (_selectedPersona.id == 'mia' ? 12000 : 0);
     final int watchdogMs =
         rawWatchdogMs > 45000 ? 45000 : (rawWatchdogMs < 6000 ? 6000 : rawWatchdogMs);
     _speakWatchdog = Timer(Duration(milliseconds: watchdogMs), () {

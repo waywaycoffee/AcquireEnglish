@@ -138,7 +138,7 @@ class _MiaPainter extends CustomPainter {
         (active && speech.praise);
     final phase = t % 8.3;
     final blink = math.min((phase - 2.51).abs(), (phase - 6.87).abs());
-    final nod = math.exp(-math.pow((t % 3.6 - 1.43) / .21, 2));
+    final nod = math.exp(-math.pow((t % 3.6 - 1.43) / .28, 2));
     double opening(String k) => switch (k) {
       'closed' || 'smile' => 0,
       'wide' || 'ae' => 1,
@@ -169,8 +169,10 @@ class _MiaPainter extends CustomPainter {
           (praise
               ? 1
               : listening
-              ? 0.46
-              : .12),
+              ? 0.68
+              : active
+              ? 0.52
+              : .18),
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);

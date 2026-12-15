@@ -21,14 +21,18 @@ void main(){
   vec2 h=p-vec2(358.,393.);
   float head=1.-smoothstep(467.,610.,p.y);
   float breath=sin(1.65*t);
-  float sway=sin(t*1.48);
-  float roll=.006*breath+.049*listen-.014*nod;
-  float yaw=.014*sway+.026*listen;
-  float pitch=.008*breath-.073*nod+.018*brow;
+  float sway=.72*sin(t*1.48)+.28*sin(t*.73);
+  float roll=.015*breath+.056*listen-.021*nod;
+  float yaw=.038*sway+.035*listen;
+  float pitch=.014*breath-.082*nod+.023*brow;
   vec2 nose=p-vec2(358.,346.);
   float depth=170.*sqrt(max(.035,1.-dot((h+vec2(0.,111.))/vec2(222.,308.),(h+vec2(0.,111.))/vec2(222.,308.))))+39.*hill(nose,vec2(34.,55.));
   p-=head*(vec2(yaw,-pitch)*depth+roll*vec2(-h.y,h.x)+h*.007*listen);
-  p-=vec2(1.5*sway,-breath*(1.1+2.3*(1.-head)));
+  // The shoulders trail the head and lift slightly on each breath.
+  float shoulders=1.-head;
+  p-=vec2(3.5*sway+2.*shoulders*sin(t*1.48-.55),
+          -breath*(1.6+4.2*shoulders));
+  p.y+=shoulders*h.x*.007*sway;
   vec2 q=p-vec2(356.,422.);
   p.y-=4.*jaw*hill(q-vec2(0.,53.),vec2(95.,36.));
   vec2 eye=p-(p.x<352.?vec2(291.,278.):vec2(412.,270.));
