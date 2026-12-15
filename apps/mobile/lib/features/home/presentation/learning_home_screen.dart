@@ -332,6 +332,15 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       FrameJankMeter.enabled ? PerfMountProbe(name: name, child: child) : child;
 
   Widget build(BuildContext context) {
+    final Stopwatch buildSw = Stopwatch()..start();
+    try {
+      return _buildStudy(context);
+    } finally {
+      FrameJankMeter.spanAccum('home.build', buildSw.elapsedMicroseconds);
+    }
+  }
+
+  Widget _buildStudy(BuildContext context) {
     // Kick sync without rebuilding the whole home when futures settle.
     ref.listen(cloudCatalogSyncProvider, (_, __) {});
     ref.listen(bilibiliCoverRefreshProvider, (_, __) {});
@@ -612,6 +621,63 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                 ),
                             ],
                             HomeInpageTab.recommend => <Widget>[
+                              // 语法闯关：学学里只剩一个「打开语法」的跳转，
+                              // 放在推荐页顶部，想练语法时一眼就能点到。
+                              InkWell(
+                                onTap: () => context.push('/grammar'),
+                                borderRadius: BorderRadius.circular(20),
+                                child: section(
+                                  Row(
+                                    children: <Widget>[
+                                      Container(
+                                        width: 44,
+                                        height: 44,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: accent.withValues(alpha: 0.12),
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          Icons.account_tree_outlined,
+                                          color: accent,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: <Widget>[
+                                            Text(
+                                              '语法闯关',
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700,
+                                                color: ink,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              '按路径一关一关过，答完立刻判分',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: muted,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Icon(
+                                        Icons.chevron_right,
+                                        color: accent,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 18),
                               text('i+1 视频', 16, bold: true),
                               const SizedBox(height: 8),
                               text('按你的水平推荐', 12, color: muted),

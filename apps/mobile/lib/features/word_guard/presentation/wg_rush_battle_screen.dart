@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/brand_palette.dart';
 import '../../boss_speak/domain/boss_speak_loop.dart';
 import '../../boss_speak/presentation/boss_speak_sheet.dart';
+import '../../shared/presentation/global_back_bubble.dart';
 import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
@@ -237,6 +238,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ..setVolume(1.0)
       ..awaitSpeakCompletion(true);
     _ticker = createTicker(_onTick);
+    // 整屏都是瞄准手势，左缘的全局返回把手会误触，进场期间先收起来。
+    globalBackBubbleSuppressed.value = true;
   }
 
   @override
@@ -250,6 +253,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   @override
   void dispose() {
+    globalBackBubbleSuppressed.value = false;
     popShellPetQuiet();
     _ticker?.dispose();
     _fxTime.dispose();
