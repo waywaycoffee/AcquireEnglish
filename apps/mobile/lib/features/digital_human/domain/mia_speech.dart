@@ -138,33 +138,54 @@ class MiaSpeech {
           }
           power.add(2 * sum / stride);
         }
-        if (power.isEmpty) return;
-        final sorted = [...power]..sort();
-        final peak = math.max(sorted[sorted.length * 95 ~/ 100], .000008);
-        final threshold = (peak * .002).clamp(.000008, .00025);
-        final voiced = <int>[0];
-        for (int i = 0; i < power.length; i++) {
-          final isVoice =
-              power[i] > threshold ||
-              (i > 0 && power[i - 1] > threshold) ||
-              (i + 1 < power.length && power[i + 1] > threshold);
-          voiced.add(voiced.last + (isVoice ? 1 : 0));
-        }
-        // Average three windows before mapping RMS to aperture. Keep soft
-        // vowels readable and preserve closed consonants irrespective of level.
-        _strength = List.generate(power.length, (i) {
-          final before = power[math.max(0, i - 1)];
-          final after = power[math.min(power.length - 1, i + 1)];
-          final rms = math.sqrt((before + 2 * power[i] + after) / (4 * peak));
-          return .60 + .40 * math.min(1.0, rms * 2);
-        }, growable: false);
-        _voiced = voiced;
-        _duration = power.length * 20;
-        if (voiced.last > 0) _alignPhrases();
+        _applyPower(power);
         return;
       }
       p += len + (len % 2);
     }
+  }
+
+  /// Server-provided linear RMS in 20 ms windows, quantized to one byte.
+  /// Accept a single timing source per utterance, whichever arrives first.
+  void envelope(Uint8List rms) {
+    if (_strength.isNotEmpty ||
+        _beats.isEmpty ||
+        rms.isEmpty ||
+        rms.length > 3000) {
+      return;
+    }
+    _applyPower(
+      List<double>.generate(rms.length, (int i) {
+        final double level = rms[i] / 255;
+        return level * level;
+      }, growable: false),
+    );
+  }
+
+  void _applyPower(List<double> power) {
+    if (power.isEmpty) return;
+    final sorted = [...power]..sort();
+    final peak = math.max(sorted[sorted.length * 95 ~/ 100], .000008);
+    final threshold = (peak * .002).clamp(.000008, .00025);
+    final voiced = <int>[0];
+    for (int i = 0; i < power.length; i++) {
+      final isVoice =
+          power[i] > threshold ||
+          (i > 0 && power[i - 1] > threshold) ||
+          (i + 1 < power.length && power[i + 1] > threshold);
+      voiced.add(voiced.last + (isVoice ? 1 : 0));
+    }
+    // Average three windows before mapping RMS to aperture. Keep soft
+    // vowels readable and preserve closed consonants irrespective of level.
+    _strength = List.generate(power.length, (i) {
+      final before = power[math.max(0, i - 1)];
+      final after = power[math.min(power.length - 1, i + 1)];
+      final rms = math.sqrt((before + 2 * power[i] + after) / (4 * peak));
+      return .60 + .40 * math.min(1.0, rms * 2);
+    }, growable: false);
+    _voiced = voiced;
+    _duration = power.length * 20;
+    if (voiced.last > 0) _alignPhrases();
   }
 
   // Pauses already occupy time in the WAV. Keep only articulation on the
@@ -245,12 +266,28 @@ class MiaSpeech {
   List<MotionCue> _actions = const [];
   StageAction? get currentAction =>
       active ? actionAt(_playhead / _duration) : null;
+
+  bool get articulating {
+    if (!active) return false;
+    return _voiced.isEmpty || _audibleAt(_playhead / _duration);
+  }
+
+  bool _audibleAt(double fraction) {
+    if (fraction < 0 || fraction >= 1) return false;
+    final int frame = (fraction * (_voiced.length - 1)).floor();
+    return _voiced[frame + 1] > _voiced[frame];
+  }
+
   StageAction? actionAt(double fraction) {
     if (_actions.isEmpty || fraction < 0 || fraction >= 1 || _beats.isEmpty)
       return null;
-    if (_voiced.isNotEmpty && _voiced.last > 0) {
+    if (_voiced.isNotEmpty) {
+      // The compressed speech clock parks at the *next* word during silence.
+      // Do not announce its gesture until playback actually reaches that word.
+      if (!_audibleAt(fraction)) return null;
+      final double frame = fraction * (_voiced.length - 1);
       fraction =
-          _voiced[(fraction * (_voiced.length - 1)).floor()] / _voiced.last;
+          (_voiced[frame.floor()] + frame - frame.floor()) / _voiced.last;
     }
     final time = fraction * _total;
     int lo = 0, hi = _beats.length;
@@ -313,17 +350,30 @@ class MiaSpeech {
       } else if (RegExp('[a-z]').hasMatch(word)) {
         for (final p in dict?.phones(word) ?? MiaDictionary.spelling(word)) {
           final shape = miaShape(p);
-          add(
-            shape,
-            p.endsWith('1')
-                ? 144
-                : RegExp('[02]').hasMatch(p)
-                ? 100
-                : shape == 'closed'
-                ? 80
-                : 70,
-            m.start,
-          );
+          final int weight = p.endsWith('1')
+              ? 144
+              : RegExp('[02]').hasMatch(p)
+              ? 100
+              : shape == 'closed'
+              ? 80
+              : 70;
+          // Preserve word anchors. A stressed diphthong moves through two
+          // mouth targets within its original time slot (e.g. boat, yellow).
+          final (String, String)? glide = switch (p) {
+            'OW1' || 'OW2' || 'OW0' => ('half', 'u'),
+            'AY1' || 'AY2' || 'AY0' => ('wide', 'i'),
+            'AW1' || 'AW2' || 'AW0' => ('wide', 'u'),
+            'OY1' || 'OY2' || 'OY0' => ('u', 'i'),
+            'EY1' || 'EY2' || 'EY0' => ('half', 'i'),
+            _ => null,
+          };
+          if (glide == null) {
+            add(shape, weight, m.start);
+          } else {
+            final int onset = (weight * .56).round();
+            add(glide.$1, onset, m.start);
+            add(glide.$2, weight - onset, m.start);
+          }
         }
       } else {
         _punctuation.add(_beats.length);
@@ -355,7 +405,18 @@ class MiaSpeech {
       orElse: () => _beats.first,
     );
     final first = _beats.firstWhere((b) => b.offset == beat.offset);
-    position(Duration(milliseconds: 1 + first.start * _duration ~/ _total));
+    // Convert the compressed voiced offset back to wall time. A word event
+    // after a long breath must not rewind the actor into that breath.
+    int millis = first.start * _duration ~/ _total;
+    if (_voiced.isNotEmpty && _voiced.last > 0) {
+      final double target = first.start * _voiced.last / _total;
+      final int end = _voiced.indexWhere((v) => v > target);
+      if (end > 0) {
+        final double frame = end - 1 + target - _voiced[end - 1];
+        millis = (frame * _duration / (_voiced.length - 1)).round();
+      }
+    }
+    position(Duration(milliseconds: 1 + millis));
     // A word callback is a discrete pronunciation boundary.
     _drift = 0;
   }

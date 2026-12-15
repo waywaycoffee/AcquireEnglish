@@ -40,7 +40,11 @@ def test_plus_websocket_request_and_no_model_fallback(monkeypatch, tmp_path, fai
                 yield b"test-mp3"
                 yield json.dumps({"header": {"event": "task-finished"}})
 
-    monkeypatch.setitem(sys.modules, "websockets.asyncio.client", SimpleNamespace(connect=lambda *a, **kw: Socket()))
+    def connect(*args, **kwargs):
+        assert 0 < kwargs['close_timeout'] <= .15
+        return Socket()
+
+    monkeypatch.setitem(sys.modules, "websockets.asyncio.client", SimpleNamespace(connect=connect))
     output = tmp_path / "speech.mp3"
     call = tts.QwenAudioTts("test-key").synthesize("Hello.", str(output), voice="xunanchuan_v3.1")
     if failed:

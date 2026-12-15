@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
@@ -259,6 +261,7 @@ class OralCoachPipelineClient {
     String? ttsVoice,
     String language = 'en',
     Duration latencyBudget = const Duration(seconds: 45),
+    void Function(String url, Uint8List rms)? onEnvelope,
   }) async {
     final String spoken = text.trim();
     if (spoken.isEmpty) {
@@ -281,6 +284,7 @@ class OralCoachPipelineClient {
       cancelToken: token,
       data: <String, dynamic>{
         'text': spoken,
+        if (onEnvelope != null) 'include_envelope': true,
         // Never invent Mia here — empty id means "caller forgot selection".
         // Server maps known persona ids; keep the selected avatar authoritative.
         if (teacher.isNotEmpty) 'digital_human_id': teacher,
@@ -321,6 +325,20 @@ class OralCoachPipelineClient {
       url = 'https:$relative';
     } else {
       url = relative.startsWith('/') ? '$base$relative' : '$base/$relative';
+    }
+    // Lip timing is optional, including when speaking to an older service.
+    // Never attach metadata from an unverified speaker or a different URL.
+    final Object? encoded = body['rms_20ms'];
+    if (onEnvelope != null &&
+        encoded is String &&
+        encoded.isNotEmpty &&
+        encoded.length <= 4000) {
+      try {
+        final Uint8List rms = base64Decode(encoded);
+        if (rms.isNotEmpty && rms.length <= 3000) onEnvelope(url, rms);
+      } on FormatException {
+        // Fall back to the phoneme timeline without delaying playback.
+      }
     }
     return (url: url, provider: '${body['provider'] ?? ''}');
   }

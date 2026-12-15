@@ -144,14 +144,37 @@ _Pose _mix(_Pose a, _Pose b, double t) => (
   tilt: a.tilt + (b.tilt - a.tilt) * t,
   dip: a.dip + (b.dip - a.dip) * t,
 );
-_Pose _sample(StageAction action, double t, _Pose start) {
+// Pass smoothly through intermediate keys without overshooting the authored
+// wrist positions. Reverse direction at an extremum with zero velocity.
+double _curve(double a, double b, double c, double d, double t) {
+  double tangent(double x, double y) => x * y <= 0 ? 0 : 2 * x * y / (x + y);
+  final double u = 1 - t;
+  return b +
+      (c - b) * t * t * (3 - 2 * t) +
+      u * t * (u * tangent(b - a, c - b) - t * tangent(c - b, d - c));
+}
+
+_Pose _sample(StageAction action, double t, _Pose start, bool resting) {
+  if (resting) return _mix(start, _rest, t * t * (3 - 2 * t));
   final frames = _scores[action]!;
-  final f = t * 5;
-  final i = f.floor().clamp(0, 4);
-  return _mix(
-    i == 0 ? start : frames[i - 1],
-    i == 4 ? _rest : frames[i],
-    Curves.easeInOut.transform(f - i),
+  final double f = t * 5;
+  final int i = f.floor().clamp(0, 4);
+  _Pose key(int j) => j < 0
+      ? start
+      : j >= frames.length
+      ? _rest
+      : frames[j];
+  final _Pose a = key(i - 2), b = key(i - 1), c = key(i), d = key(i + 1);
+  final double x = f - i;
+  Offset wrist(Offset a, Offset b, Offset c, Offset d) => Offset(
+    _curve(a.dx, b.dx, c.dx, d.dx, x),
+    _curve(a.dy, b.dy, c.dy, d.dy, x),
+  );
+  return (
+    left: wrist(a.left, b.left, c.left, d.left),
+    right: wrist(a.right, b.right, c.right, d.right),
+    tilt: _curve(a.tilt, b.tilt, c.tilt, d.tilt, x),
+    dip: _curve(a.dip, b.dip, c.dip, d.dip, x),
   );
 }
 
@@ -162,11 +185,13 @@ class GestureActor extends StatefulWidget {
     required this.face,
     required this.cueId,
     required this.reduced,
+    this.resting = false,
   });
   final StageAction action;
   final String cueId;
   final Widget face;
   final bool reduced;
+  final bool resting;
   @override
   State<GestureActor> createState() => _ActorState();
 }
@@ -185,9 +210,10 @@ class _ActorState extends State<GestureActor>
   }
 
   void play() {
-    if (widget.reduced) {
+    if (widget.reduced || (widget.resting && start == _rest)) {
       clock.value = 1;
     } else {
+      clock.duration = Duration(milliseconds: widget.resting ? 360 : 2100);
       clock.forward(from: 0);
     }
   }
@@ -197,8 +223,9 @@ class _ActorState extends State<GestureActor>
     super.didUpdateWidget(old);
     if (old.action != widget.action ||
         old.cueId != widget.cueId ||
+        old.resting != widget.resting ||
         old.reduced != widget.reduced) {
-      start = _sample(old.action, clock.value, start);
+      start = _sample(old.action, clock.value, start, old.resting);
       play();
     }
   }
@@ -218,17 +245,17 @@ class _ActorState extends State<GestureActor>
         animation: clock,
         child: widget.face,
         builder: (_, face) {
-          final p = _sample(widget.action, clock.value, start);
+          final p = _sample(widget.action, clock.value, start, widget.resting);
           return CustomPaint(
-            painter: _Body(p, widget.action, clock.value),
+            painter: _Body(p, widget.action, widget.resting ? 1 : clock.value),
             child: Stack(
               children: [
                 Positioned(
-                  left: 35 + p.tilt * 30,
-                  top: 7 + p.dip,
+                  left: 35 + p.tilt * 22,
+                  top: 7 + p.dip * .72,
                   width: 66,
                   height: 66,
-                  child: Transform.rotate(angle: p.tilt, child: face),
+                  child: Transform.rotate(angle: p.tilt * .64, child: face),
                 ),
               ],
             ),
@@ -291,7 +318,7 @@ class _Body extends CustomPainter {
       final elbow =
           mid +
           Offset(-delta.dy, delta.dx) *
-              (side * bend / math.max(delta.distance, 1));
+              (side * bend / math.sqrt(delta.distanceSquared + 64));
       line(shoulder, elbow, 14, shirt);
       line(elbow, wrist, 12, shirt);
       line(Offset.lerp(elbow, wrist, .76)!, wrist, 12, gold);
@@ -418,24 +445,40 @@ class _SpeechActorState extends State<SpeechActor>
   late final ticker = createTicker(_tick);
   int turn = -1;
   Duration? last;
+  Duration? pauseStart;
   StageAction? action;
   int serial = 0;
+  bool speaking = false;
   void _tick(Duration elapsed) {
     final speech = widget.speech;
-    final fresh = turn != speech.turn;
+    final bool fresh = turn != speech.turn;
     if (fresh) {
       turn = speech.turn;
       last = null;
     }
     final next = speech.currentAction;
-    if (!fresh && action == next) return;
+    final bool voiced = speech.articulating;
+    // Let the lips close on a brief consonant without restarting both arms.
+    // A real interruption or a new turn always takes effect immediately.
+    if (!fresh && speaking && speech.active && !voiced) {
+      pauseStart ??= elapsed;
+      if (elapsed - pauseStart! < const Duration(milliseconds: 110)) return;
+    } else {
+      pauseStart = null;
+    }
+    if (!fresh && action == next && speaking == voiced) return;
     if (!fresh &&
-        speech.active &&
+        voiced &&
         last != null &&
         elapsed - last! < const Duration(milliseconds: 850))
       return;
-    if (next != null) last = elapsed;
+    if (next != null) {
+      last = elapsed;
+    } else if (!voiced) {
+      last = null;
+    }
     setState(() {
+      speaking = voiced;
       action = next;
       serial++;
     });
@@ -468,9 +511,12 @@ class _SpeechActorState extends State<SpeechActor>
         action: selected,
         face: ClipOval(child: widget.face),
         cueId: '$serial-${widget.motion.name}',
-        reduced:
-            MediaQuery.disableAnimationsOf(context) ||
-            (widget.motion == CoachMotion.idle && action == null),
+        resting:
+            !speaking &&
+            (widget.motion == CoachMotion.idle ||
+                (widget.motion == CoachMotion.speaking &&
+                    widget.speech.started)),
+        reduced: MediaQuery.disableAnimationsOf(context),
       ),
     );
   }

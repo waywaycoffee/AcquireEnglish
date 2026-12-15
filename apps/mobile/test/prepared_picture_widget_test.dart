@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
 import 'package:common_learn_english/features/reading/data/reading_picture.dart';
@@ -13,12 +15,17 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 class _Voice extends CompanionVoice {
+  _Voice([this.waitForVoice]);
+  final Completer<String>? waitForVoice;
+
   @override
   Future<String> resolve(
     LearningSettingsState settings,
     String text, {
     String? selected,
-  }) async => 'https://example.org/teacher.mp3';
+  }) async => waitForVoice == null
+      ? 'https://example.org/teacher.mp3'
+      : await waitForVoice!.future;
 }
 
 class _Settings extends LearningSettingsNotifier {
@@ -85,7 +92,11 @@ class _Room {
     ),
   );
 
-  Future<void> open({bool guided = true, bool slow = false}) async {
+  Future<void> open({
+    bool guided = true,
+    bool slow = false,
+    Completer<String>? voiceDelay,
+  }) async {
     tester.view.physicalSize = const Size(360, 720);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -134,7 +145,7 @@ class _Room {
         overrides: <Override>[
           readingPictureProvider.overrideWithValue(pictures),
           readingTutorProvider.overrideWithValue(LearnLoopClient(dio: dio)),
-          companionVoiceProvider.overrideWithValue(_Voice()),
+          companionVoiceProvider.overrideWithValue(_Voice(voiceDelay)),
           learningSettingsProvider.overrideWith(_Settings.new),
           wordPronunciationServiceProvider.overrideWithValue(
             WordPronunciationService(
@@ -175,6 +186,25 @@ class _Room {
 }
 
 void main() {
+  testWidgets('turning a preview page discards a pending teacher clip', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    final Completer<String> audio = Completer<String>();
+    await room.open(voiceDelay: audio);
+    expect(find.text('准备朗读'), findsOneWidget);
+    expect(find.text('等你说'), findsNothing);
+    await tester.tap(find.byTooltip('上一页'));
+    await tester.pump();
+    audio.complete('https://example.org/old-page.mp3');
+    await room.step();
+    expect(room.heard, isEmpty);
+    expect(find.text('准备朗读'), findsNothing);
+    await tester.pump(const Duration(seconds: 14));
+    expect(room.heard, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets(
     'prepared warm-up gives a hint, builds a sentence and returns to the same story task',
     (WidgetTester tester) async {
