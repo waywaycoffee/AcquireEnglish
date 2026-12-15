@@ -47,3 +47,13 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("second", r["attempts"][0])
         calls = iter([CARD, borderline, borderline] * 3)
         self.assertEqual(produce(SEED, lambda *_: next(calls))["status"], "exception")
+
+    def test_sampling_keeps_failures_blocked_and_escapes_html(self):
+        from .auto_chunks import exception_sample, review_page
+        failed = produce(SEED, lambda *_: dict(CARD, sense="<script>"))
+        failed["seed"] = dict(SEED, phrase="<script>")
+        sample = exception_sample([failed, failed])
+        self.assertEqual(len(sample), 1)
+        self.assertIn("同类 2 条", sample[0]["reason"])
+        self.assertNotIn("<script>", review_page(sample))
+        self.assertEqual(failed["status"], "exception")

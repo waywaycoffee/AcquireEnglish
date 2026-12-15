@@ -123,6 +123,7 @@ systemctl restart acquireenglish-api
 
 ```bash
 curl -X POST "$API/api/content/media/upload" \
+  -H "Authorization: Bearer $ACQUIRE_API_TOKEN" \
   -F namespace=reading \
   -F book_id=magic \
   -F key=story-01 \
@@ -154,3 +155,9 @@ curl -X POST "$API/api/content/media/upload" \
 长篇小说 `book-pregen` **固定排队两套有感情音色**：女声 `longanfengyue`、男声 `longze_v3.1`，各自落到 `packs/{doc}/{voice}/`。`GET /api/reading/voices` 返回 `default_female` / `default_male` / `book_pair`。
 
 下次打开同一页可直接播缓存 URL，避免手机端整本切句 + 现合成导致闪退。
+
+## 教材发布权限
+
+部署服务端前，将已核实的教材发布账号数字 ID 填入 ECS 服务环境变量 `MEDIA_PUBLISHER_USER_IDS`（多个 ID 用英文逗号分隔）。默认禁止教材写入。教材上传工具继续使用发布账号的 Bearer 令牌。未配置时，普通学习者的跟读和反馈上传仍可用，目录归属取自登录账号，文件名由服务器分配。公开教材清单排除 user_ 目录。清单过滤不能撤销已分享的文件地址。
+
+通用设置备份不接收设备密钥、B 站会话和自定义服务地址。历史记录在读取时过滤，不批量删除数据库历史数据。独立的 B 站授权服务保持原逻辑。

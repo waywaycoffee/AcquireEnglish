@@ -1218,11 +1218,9 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
     'reminder': state.reminder,
     'translationProvider': state.translationProvider,
     // Vendor secrets stay on ECS — never sync DeepSeek/DashScope/Tencent keys.
-    'translationBaseUrl': state.translationBaseUrl,
     'translationModel': state.translationModel,
     'useCustomTranslationEndpoint': state.useCustomTranslationEndpoint,
     'asrProvider': state.asrProvider,
-    'asrBaseUrl': state.asrBaseUrl,
     'asrModel': state.asrModel,
     'useCustomAsrEndpoint': state.useCustomAsrEndpoint,
     'generateBilingualAsrSubtitles': state.generateBilingualAsrSubtitles,
@@ -1233,10 +1231,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
     'preferAliyunTts': state.preferAliyunTts,
     'cloudTtsVoice': state.cloudTtsVoice,
     'oralCoachBackend': state.oralCoachBackend,
-    'oralCoachPipelineUrl': state.oralCoachPipelineUrl,
-    'liveKitUrl': state.liveKitUrl,
-    'bilibiliSessdata': state.bilibiliSessdata,
-    'bilibiliUserId': state.bilibiliUserId,
     'digitalHumanId': state.digitalHumanId,
     'cartoonDigitalHuman': state.cartoonDigitalHuman,
     // Non-secret companion teach policy (伴学 / 精讲 / off).
@@ -1247,10 +1241,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
   /// Apply cloud learning settings while keeping this device's API / LAN URLs.
   Future<void> applyFromCloud(Map<String, dynamic> json) async {
     final LearningSettingsState defaults = LearningSettingsState.defaults();
-    // Cloud document backups often omit SESSDATA (or store ""). Starting from
-    // defaults would wipe a good local Cookie.
-    final String? cloudBiliCookie = _stringOrNull(json['bilibiliSessdata']);
-    final String? cloudBiliUserId = _stringOrNull(json['bilibiliUserId']);
     final LearningSettingsState loaded = defaults.copyWith(
       subtitleMode: _normalizeSubtitleModeOrNull(json['subtitleMode']),
       subtitleLetterCase:
@@ -1276,14 +1266,14 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       // Keep any local BYOK keys; ignore cloud vendor secrets.
       translationApiKey: state.translationApiKey,
       translationApiSecret: state.translationApiSecret,
-      translationBaseUrl: _stringOrNull(json['translationBaseUrl']),
+      translationBaseUrl: state.translationBaseUrl,
       translationModel: _stringOrNull(json['translationModel']),
       useCustomTranslationEndpoint: _boolOrNull(
         json['useCustomTranslationEndpoint'],
       ),
       asrProvider: _asrProviderOrNull(json['asrProvider']),
       asrApiKey: state.asrApiKey,
-      asrBaseUrl: _stringOrNull(json['asrBaseUrl']),
+      asrBaseUrl: state.asrBaseUrl,
       asrModel: _stringOrNull(json['asrModel']),
       useCustomAsrEndpoint: _boolOrNull(json['useCustomAsrEndpoint']),
       generateBilingualAsrSubtitles: _boolOrNull(
@@ -1300,16 +1290,10 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       oralCoachBackend: oralCoachBackendOptions.contains(json['oralCoachBackend'])
           ? json['oralCoachBackend'] as String
           : null,
-      oralCoachPipelineUrl: _stringOrNull(json['oralCoachPipelineUrl']),
-      liveKitUrl: _stringOrNull(json['liveKitUrl']),
-      bilibiliSessdata: cloudBiliCookie ??
-          (state.bilibiliSessdata.trim().isNotEmpty
-              ? state.bilibiliSessdata
-              : null),
-      bilibiliUserId: cloudBiliUserId ??
-          (state.bilibiliUserId.trim().isNotEmpty
-              ? state.bilibiliUserId
-              : null),
+      oralCoachPipelineUrl: state.oralCoachPipelineUrl,
+      liveKitUrl: state.liveKitUrl,
+      bilibiliSessdata: state.bilibiliSessdata,
+      bilibiliUserId: state.bilibiliUserId,
       // Keep scheme-2 cartoon atlas on even if cloud still has the old false.
       cartoonDigitalHuman: true,
       // Missing/empty cloud persona must not reset the device selection to Mia.
@@ -1338,6 +1322,12 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
         _learningSettingsStorageKey,
         jsonEncode(<String, Object?>{
           ...toSyncJson(),
+          'bilibiliSessdata': state.bilibiliSessdata,
+          'bilibiliUserId': state.bilibiliUserId,
+          'translationBaseUrl': state.translationBaseUrl,
+          'asrBaseUrl': state.asrBaseUrl,
+          'oralCoachPipelineUrl': state.oralCoachPipelineUrl,
+          'liveKitUrl': state.liveKitUrl,
           // Device-local only (developer BYOK); never uploaded via toSyncJson.
           'translationApiKey': state.translationApiKey,
           'translationApiSecret': state.translationApiSecret,

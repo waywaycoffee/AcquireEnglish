@@ -1,6 +1,6 @@
 """Versioned backup of learning settings and word-review prefs."""
 from fastapi import APIRouter, Depends, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -11,6 +11,27 @@ from app.models import AppSettingsBackup, User
 router = APIRouter(prefix="/app-settings-backup", tags=["app-settings-backup"])
 
 
+_LOCAL_FIELDS = {"bilibilisessdata", "bilibiliuserid", "translationbaseurl", "asrbaseurl",
+                 "oralcoachpipelineurl", "livekiturl", "cloudapibaseurl", "voicepracticeserverurl"}
+
+
+def _scrub(value):
+    if isinstance(value, list):
+        return [_scrub(item) for item in value]
+    if isinstance(value, dict):
+        clean = {}
+        for key, item in value.items():
+            field = key.lower().replace("_", "").replace("-", "")
+            if field in _LOCAL_FIELDS or field.endswith((
+                "apikey", "secret", "secretid", "secretkey", "accesskey", "accesskeyid",
+                "token", "cookie", "sessdata", "password", "authorization", "privatekey",
+            )):
+                continue
+            clean[key] = _scrub(item)
+        return clean
+    return value
+
+
 class AppSettingsState(BaseModel):
     version: int = Field(ge=1, le=1)
     learningSettings: dict = Field(default_factory=dict)
@@ -18,6 +39,12 @@ class AppSettingsState(BaseModel):
     examProfile: dict | None = None
     examErrorBook: list[dict] | None = Field(default=None, max_length=500)
     writingDrafts: list[dict] | None = Field(default=None, max_length=80)
+
+    @model_validator(mode="before")
+    @classmethod
+    def strip_local_credentials(cls, data):
+        # Also sanitize old documents on read, without touching their revision.
+        return _scrub(data)
 
 
 class AppSettingsUpload(BaseModel):

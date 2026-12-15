@@ -13,6 +13,8 @@ import time
 from urllib.parse import urlsplit
 import zipfile
 
+from apk_policy import inspect_apk
+
 ROOT = Path(__file__).resolve().parents[2]
 ANDROID = ROOT / "apps/mobile/android"
 TOOLS = Path(os.environ.get("AAPT", Path.home() / "Library/Android/sdk/build-tools/36.0.0/aapt")).parent
@@ -36,7 +38,11 @@ def digest(path, algo="sha256"):
 
 
 def tool(name, *args, passwords=None):
-    return subprocess.run([TOOLS / name, *args], input=passwords, text=True,
+    env = os.environ.copy()
+    jdk = Path.home() / ".homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+    if jdk.is_dir():
+        env.setdefault("JAVA_HOME", str(jdk))
+    return subprocess.run([TOOLS / name, *args], env=env, input=passwords, text=True,
                           stdout=subprocess.PIPE, check=True).stdout
 
 
@@ -55,14 +61,21 @@ def identity(path):
     return match[3], int(match[2])
 
 
-def validate(original, protected):
+def validate(original, protected, provider="mpaas"):
     require(identity(original) == identity(protected), "加固包版本错误")
     require(tool("aapt", "dump", "permissions", original) ==
             tool("aapt", "dump", "permissions", protected), "加固后权限发生变化")
     with zipfile.ZipFile(original) as src, zipfile.ZipFile(protected) as dst:
         names = set(dst.namelist())
-        require(len(names) == len(dst.infolist()) and MARKERS <= names
-                and not MARKERS.intersection(src.namelist()), "缺少 mPaaS 标记或重复加固")
+        require(len(names) == len(dst.infolist()) and not MARKERS.intersection(src.namelist()),
+                "重复文件或重复加固")
+        if provider == "mpaas":
+            require(MARKERS <= names, "缺少 mPaaS 标记")
+        elif provider == "bangcle":
+            require(not MARKERS.intersection(names) and src.read("classes.dex") != dst.read("classes.dex"),
+                    "没有检测到新的 DEX 或厂商不匹配")
+        else:
+            raise ReleaseError("不支持的加固来源")
         require(dst.testzip() is None, "加固包损坏")
         for name in src.namelist():
             if name.startswith(("assets/flutter_assets/", "lib/")):
@@ -145,39 +158,57 @@ def cloud(src, dst, md5):
     require(digest(dst, "md5") == done.after_md_5.lower(), "云端加固包校验失败")
 
 
-def package(src, unsigned, out):
+def package(src, unsigned, out, provider="mpaas", expected_sha256=None):
     require(src.stat().st_size <= 1024**3, "APK 超过 1GB")
+    inspect_apk(src)
     md5 = verify(src)
     version, code = identity(src)
     version_id = f"{version}+{code}"
     archive = Path.home() / ".acquireenglish-symbols/android" / version_id / "apk.sha256"
     require(digest(src) == archive.read_text().split()[0], "原包与构建记录不符")
+    for name in ("mapping.txt", "app.android-arm64.symbols"):
+        symbols = archive.parent / name
+        require(symbols.is_file() and symbols.stat().st_size, "缺少 R8 或 Dart 还原文件")
+    require(provider in {"local", "bangcle", "mpaas"}, "发布方式不支持")
+    if provider == "local":
+        require(not unsigned, "本地模式不接受第三方包")
+    elif provider == "bangcle":
+        require(unsigned and expected_sha256 and re.fullmatch("[0-9a-f]{64}", expected_sha256),
+                "必须提供梆梆官方返回文件和已核对的 SHA-256")
     out.mkdir(parents=True, exist_ok=True)
     dest = out / version_id
     require(not dest.exists(), "该版本已有发布目录，禁止覆盖")
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         tmp = Path(tmp)
-        raw = tmp / "unsigned.apk"
-        if unsigned:
-            shutil.copyfile(unsigned, raw)
-        else:
-            cloud(src, raw, md5)
-        validate(src, raw)
-        aligned = tmp / "aligned.apk"
-        tool("zipalign", "-P", "16", "4", raw, aligned)
         stage = tmp / "verified"
         stage.mkdir()
         apk = stage / f"AcquireEnglish-android-{version_id}.apk"
-        keys = dict(line.split("=", 1) for line in (ANDROID / "key.properties").read_text().splitlines()
-                    if "=" in line and not line.startswith("#"))
-        tool("apksigner", "sign", "--ks", ANDROID / "keystore/acquireenglish-upload.jks",
-             "--ks-key-alias", keys["keyAlias"], "--ks-pass", "stdin", "--key-pass", "stdin",
-             "--out", apk, "--v4-signing-enabled", "false", aligned,
-             passwords=keys["storePassword"] + "\n" + keys["keyPassword"] + "\n")
+        if provider == "local":
+            shutil.copyfile(src, apk)
+            require(digest(apk) == digest(src), "复制校验失败")
+        else:
+            raw = tmp / "unsigned.apk"
+            if unsigned:
+                shutil.copyfile(unsigned, raw)
+            else:
+                cloud(src, raw, md5)
+            if provider == "bangcle":
+                require(digest(raw) == expected_sha256, "下载文件摘要不一致")
+            inspect_apk(raw)
+            validate(src, raw, provider)
+            aligned = tmp / "aligned.apk"
+            tool("zipalign", "-P", "16", "4", raw, aligned)
+            keys = dict(line.split("=", 1) for line in (ANDROID / "key.properties").read_text().splitlines()
+                        if "=" in line and not line.startswith("#"))
+            tool("apksigner", "sign", "--ks", ANDROID / "keystore/acquireenglish-upload.jks",
+                 "--ks-key-alias", keys["keyAlias"], "--ks-pass", "stdin", "--key-pass", "stdin",
+                 "--out", apk, "--v4-signing-enabled", "false", aligned,
+                 passwords=keys["storePassword"] + "\n" + keys["keyPassword"] + "\n")
         verify(apk)
         tool("zipalign", "-c", "-P", "16", "4", apk)
-        validate(src, apk)
-        manifest = dict(version=version, version_code=code, apk_name=apk.name,
+        if provider != "local":
+            validate(src, apk, provider)
+        manifest = dict(protection=provider, version=version, version_code=code, apk_name=apk.name,
                         apk_url="https://acquireenglish.curlhairai.com/downloads/" + apk.name,
                         sha256=digest(apk), force=False)
         (stage / "android-latest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -188,7 +219,9 @@ def package(src, unsigned, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("source", nargs="?", type=Path)
-    parser.add_argument("--unsigned", type=Path, help="从本应用 mPaaS 专业版直接下载的 APK")
+    parser.add_argument("--provider", choices=("local", "mpaas", "bangcle"), default="local")
+    parser.add_argument("--sha256")
+    parser.add_argument("--unsigned", type=Path, help="从本应用官方加固控制台直接下载的 APK")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     try:
@@ -196,7 +229,7 @@ if __name__ == "__main__":
             client()
             import requests
         elif args.source:
-            print(package(args.source, args.unsigned, Path.home() / "acquireenglish-builds/mpaas"))
+            print(package(args.source, args.unsigned, Path.home() / "acquireenglish-builds" / args.provider, args.provider, args.sha256))
         else:
             parser.error("需要原始 APK")
     except Exception as exc:

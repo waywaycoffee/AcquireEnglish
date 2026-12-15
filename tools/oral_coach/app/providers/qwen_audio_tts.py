@@ -123,7 +123,13 @@ class QwenAudioTts:
 
         audio = bytearray()
         async with asyncio.timeout(30):
-            async with connect(ENDPOINT, additional_headers={'Authorization': f'Bearer {self.api_key}'}) as socket:
+            # The provider may wait ~2s for the closing handshake after the
+            # final audio frame. Bound only teardown, never the utterance.
+            async with connect(
+                ENDPOINT,
+                additional_headers={'Authorization': f'Bearer {self.api_key}'},
+                close_timeout=0.08,
+            ) as socket:
                 await socket.send(event(
                     'run-task',
                     input={},

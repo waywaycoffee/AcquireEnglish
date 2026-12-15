@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show FrameTiming, FramePhase;
@@ -77,9 +78,19 @@ Future<void> runRouteSweep(GoRouter router) async {
   final binding = WidgetsBinding.instance;
   Future<void> wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
   await wait(5000);
+  const samples = {
+    '/grammar/topic/:id': '/grammar/topic/grammar-basic-sentence-complement',
+    '/grammar/node/:id': '/grammar/node/grammar-basic-sentence-complement',
+    '/grammar/level/:levelId': '/grammar/level/L-MD-1',
+    '/writing/track/:trackId': '/writing/track/zhongkao',
+    '/learn/:kind': '/learn/dialogue',
+    '/reading/textbooks/nce/:book': '/reading/textbooks/nce/1',
+    '/explore/cafe/:stage': '/explore/cafe/1',
+  };
   for (final path in paths) {
+    final location = samples[path] ?? path;
     if (excludedRoutes.contains(path) ||
-        path.contains(':') ||
+        location.contains(':') ||
         requested.isNotEmpty && !requested.contains(path))
       continue;
     if (binding.lifecycleState != AppLifecycleState.resumed) break;
@@ -90,7 +101,14 @@ Future<void> runRouteSweep(GoRouter router) async {
     void collect(List<FrameTiming> batch) => frames.addAll(batch);
     binding.addTimingsCallback(collect);
     try {
-      router.go(path);
+      final startFrame = Completer<int>();
+      binding.scheduleFrameCallback((_) {
+        startFrame.complete(binding.currentSystemFrameTimeStamp.inMicroseconds);
+      });
+      router.go(location);
+      final startUs = await startFrame.future.timeout(
+        const Duration(seconds: 3),
+      );
       await wait(650);
       ScrollPosition? position;
       bool error = false;
@@ -110,7 +128,7 @@ Future<void> runRouteSweep(GoRouter router) async {
 
       final page = appRouteStackProbe.currentPage;
       final matched =
-          router.routerDelegate.currentConfiguration.uri.path == path;
+          router.routerDelegate.currentConfiguration.uri.path == location;
       page?.subtreeContext?.visitChildElements(inspect);
       record['status'] = !matched
           ? 'redirect'
@@ -136,7 +154,11 @@ Future<void> runRouteSweep(GoRouter router) async {
           );
         record['scroll'] = true;
       }
-      await wait(220);
+      // Release engines may deliver frame timings in batches up to a second later.
+      await wait(1150);
+      frames.removeWhere(
+        (f) => f.timestampInMicroseconds(FramePhase.vsyncStart) < startUs,
+      );
     } catch (_) {
       record['status'] = 'failed';
     } finally {
