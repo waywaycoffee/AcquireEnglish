@@ -26,7 +26,8 @@ enum ForestFilmGroup {
   pets('伙伴'),
   mobs('小怪'),
   bosses('首领'),
-  skills('技能');
+  skills('技能'),
+  effects('特效');
 
   const ForestFilmGroup(this.title);
   final String title;
@@ -39,6 +40,27 @@ class ForestFilm {
   final ForestFilmGroup group;
   final String? art;
   final IconData? icon;
+
+  static const effects = <ForestFilm>[
+    ForestFilm(
+      'comet',
+      '星焰飞弹',
+      ForestFilmGroup.effects,
+      icon: Icons.rocket_launch_rounded,
+    ),
+    ForestFilm(
+      'strike',
+      '破甲闪击',
+      ForestFilmGroup.effects,
+      icon: Icons.flash_on_rounded,
+    ),
+    ForestFilm(
+      'aurora',
+      '极光爆发',
+      ForestFilmGroup.effects,
+      icon: Icons.auto_awesome_rounded,
+    ),
+  ];
 
   static final List<ForestFilm> all = <ForestFilm>[
     for (final WordGuardPetDef pet in kWordGuardPets)
@@ -65,6 +87,7 @@ class ForestFilm {
         ForestFilmGroup.skills,
         icon: skill.icon,
       ),
+    ...effects,
   ];
 
   static const Map<String, String> petActions = <String, String>{
@@ -121,7 +144,6 @@ class ForestMedia {
     ),
   );
 
-  static const effects = {'comet', 'strike', 'aurora'};
   static const _cutouts = {
     'ember',
     'catNight',
@@ -133,7 +155,7 @@ class ForestMedia {
   };
   static String folderFor(String file) {
     final id = file.split('.').first;
-    if (effects.contains(id) ||
+    if (ForestFilm.catalog[id]?.group == ForestFilmGroup.effects ||
         (file.endsWith('.webp') && (id.contains('_') || _cutouts.contains(id))))
       return 'cut-v3';
     return file.contains('_') ? 'actions-v2' : version;
@@ -149,8 +171,7 @@ class ForestMedia {
           );
 
   Future<File> load(String id, {bool movie = false}) {
-    final String file =
-        '${effects.contains(id) ? id : ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
+    final String file = '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
     return _pending.putIfAbsent(
       file,
       () => _download(file).whenComplete(() {
@@ -196,6 +217,23 @@ class ForestMedia {
     final File tmp = File('${local.path}.part');
     await tmp.writeAsBytes(bytes, flush: true);
     return tmp.rename(local.path);
+  }
+
+  /// Keep memory bounded and allow cancellation between batches.
+  Stream<int> cacheSheets() async* {
+    final ids = ForestFilm.catalog.keys.toList();
+    int ready = 0;
+    for (int i = 0; i < ids.length; i += 3) {
+      final results = await Future.wait(
+        ids.skip(i).take(3).map((String id) async {
+          final ui.Image? image = await sheet(id);
+          image?.dispose();
+          return image != null;
+        }),
+      );
+      ready += results.where((bool ok) => ok).length;
+      yield ready;
+    }
   }
 
   Future<ui.Image?> sheet(String id) async {

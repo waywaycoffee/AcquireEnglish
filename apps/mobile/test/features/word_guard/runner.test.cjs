@@ -32,7 +32,7 @@ for(const [w,h] of [[320,600],[390,844],[412,980]]){
     assert.equal(run('sceneIdx()'),2);
     assert.equal(run('DIFF.k'),'hard');
     assert.ok(g.gates.every(g=>g.set.toCn));
-    point(215,880);run('update(.04)');assert.equal(g.t,0);
+    point(215,880);run('update(.04)');assert.equal(g.t,0);assert.equal(g.restTime,.04);
     point(212,488);assert.equal(g.state,'run');
     for(let i=0;i<36;i++){
       const gate=g.gates.find(g=>!g.dead);
@@ -52,7 +52,7 @@ for(const [w,h] of [[320,600],[390,844],[412,980]]){
         assert.ok(g.jump>0);
         const score=g.score;
         run('for(let k=0;k<22;k++)update(.025)');
-        assert.equal(g.score,score+50);
+        assert.equal(g.score,score+50);assert.equal(g.anim.k,'eat');
       }
     }
     for(let i=3;i>0;i--){

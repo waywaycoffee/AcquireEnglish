@@ -156,7 +156,7 @@ function toCanvas(e){
 let drag = false;
 function pauseRun(){
   if(G?.state !== 'run' || G.hearts===0) return;
-  drag=false; upPrev=null; G.state='paused';
+  drag=false; upPrev=null; G.restTime=0; G.state='paused';
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden) pauseRun();});
 cv.addEventListener('pointercancel',()=>{drag=false;upPrev=null;});
@@ -318,7 +318,8 @@ function boostChase(){
 
 /* ============ 更新 ============ */
 function update(dt){
-  if (!G || G.state==='paused' || G.state==='over') return;
+  if (!G || G.state==='over') return;
+  if (G.state==='paused') { G.restTime+=dt; return; }
   G.t += dt; G.msgT += dt; G.reviewT += dt; G.phase = (G.phase + (G.state === 'run' ? G.speed * dt : 0)) % 1;
   G.flash = Math.max(0, G.flash - dt * 1.6);
   G.shake = Math.max(0, G.shake - dt * 2.2);
@@ -345,7 +346,7 @@ function update(dt){
       if (G.hearts <= 0) { G.chase=null; drag=false; return; }
     }
   }
-  if (G.anim){ G.anim.t += dt; const lim = G.anim.k === 'cheer' ? .60 : G.anim.k === 'hurt' ? .75 : G.anim.k === 'dash' ? .85 : 9;
+  if (G.anim){ G.anim.t += dt; const lim = G.anim.k === 'eat' ? .85 : G.anim.k === 'cheer' ? .60 : G.anim.k === 'hurt' ? .75 : G.anim.k === 'dash' ? .85 : 9;
     if (G.anim.k !== 'idle' && G.anim.k !== 'run' && G.anim.t > lim) G.anim = { k: G.state === 'run' ? 'run' : 'idle', t: 0 }; }
 
   // 横移平滑
@@ -362,7 +363,7 @@ function update(dt){
   for(const gem of G.gems){
     gem.z-=dt*G.speed;
     if(gem.z<=.065 && gem.z>=-.01 && G.jump>.08 && G.jump<.57 && Math.abs(G.heroX-LANES[gem.lane])<44){
-      gem.z=-1; G.candy+=5; G.score+=50; tone(1080,.1,'sine',.045);
+      gem.z=-1; G.anim={k:'eat',t:0}; G.candy+=5; G.score+=50; tone(1080,.1,'sine',.045);
       G.pop.push({x:G.heroX,y:645,t:0,txt:'★ +5'});
     }
   }
@@ -973,8 +974,9 @@ function drawHero(){
   ctx.globalAlpha = alpha;
   ctx.translate(x + sway + offX, footY - Math.max(0, lift) + Math.min(0, lift)); ctx.rotate(steer + rot); ctx.scale(sx, sy);
   if (hurtFlash > 0) ctx.filter = 'saturate(0.45) brightness(1.12)';
-  const motion = { dash: 'attack', hurt: 'hurt', cheer: 'love' }[A.k];
-  const phase = motion ? at / (A.k === 'dash' ? .85 : A.k === 'hurt' ? .75 : .60) : (G.t % 2.5) / 2.5;
+  const motion = G.state === 'paused' ? 'sleep' : { dash:'attack', hurt:'hurt', cheer:'love', eat:'eat' }[A.k];
+  const phase = motion === 'sleep' ? (G.restTime % 3) / 3 :
+    motion ? at / (A.k === 'cheer' ? .60 : A.k === 'hurt' ? .75 : .85) : (G.t % 2.5) / 2.5;
   if (!window.AcquireKupao?.drawPet?.(ctx, motion || 'idle', phase, -53, -106, 106) && imgReady(IMG.frog))
     ctx.drawImage(IMG.frog, -53, -106, 106, 106);
   ctx.filter = 'none';

@@ -443,20 +443,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _assistSeq++;
     if (reset) {
       _volley = 0;
-      for (final id in ForestMedia.effects) {
-        unawaited(_prepareSheet(id));
+      for (final ForestFilm effect in ForestFilm.effects) {
+        unawaited(_prepareSheet(effect.id));
       }
     }
     if (reset || _isBossWave) {
       for (final String id in widget.stage.enemyPool) {
         unawaited(_prepareSheet(id));
       }
-      if (_isBossWave) {
-        unawaited(_prepareSheet(_bossId));
-        unawaited(_prepareSheet(WgSkillId.wordBurst.name));
-        for (final String clip in ForestFilm.bossActions.keys) {
-          unawaited(_prepareSheet('${_bossId}_$clip'));
-        }
+    }
+    // Warm up one wave early. Retry missing clips when the boss wave begins.
+    if (_wave >= _maxWaves - 1) {
+      unawaited(_prepareSheet(_bossId));
+      unawaited(_prepareSheet(WgSkillId.wordBurst.name));
+      for (final String clip in ForestFilm.bossActions.keys) {
+        unawaited(_prepareSheet('${_bossId}_$clip'));
       }
     }
     _gateClock = 0;
