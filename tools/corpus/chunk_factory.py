@@ -367,7 +367,14 @@ def validate(row, candidates):
         raise ValueError("invalid boundaries")
     if canonical(example) == canonical(candidates[phrase]["evidence"]):
         raise ValueError("write an original example")
+    cues = row.get("cues", [])
+    if not isinstance(cues, list) or len(cues) > 32 or any(
+        not isinstance(cue, str) or not re.fullmatch("[a-z']{1,32}", cue)
+        for cue in cues
+    ):
+        raise ValueError("invalid sense cues: " + phrase)
     return {
+        **({"cues": list(dict.fromkeys(cues))} if cues else {}),
         "word": phrase,
         "gloss": row["gloss"],
         "senseId": "ext." + row["id"],
