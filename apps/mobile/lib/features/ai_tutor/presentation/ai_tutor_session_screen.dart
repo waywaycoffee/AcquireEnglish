@@ -21,6 +21,7 @@ import '../../membership/domain/module_access.dart';
 import '../../membership/presentation/premium_gate.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../words/presentation/word_clip_launch.dart';
@@ -1272,7 +1273,10 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     final DigitalHumanPersona persona =
         ref.watch(learningSettingsProvider).selectedDigitalHuman;
     final String personaName =

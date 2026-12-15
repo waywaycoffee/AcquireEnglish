@@ -27,6 +27,7 @@ import '../../membership/presentation/pro_member_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/word_lookup_popup.dart';
 import '../../sync/presentation/user_assets_provider.dart';
@@ -806,7 +807,10 @@ class _AiTutorPhotoChatScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     final LearningSettingsState settings = ref.watch(learningSettingsProvider);
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final CoachExplainStyle style = ref.watch(coachExplainStyleProvider);

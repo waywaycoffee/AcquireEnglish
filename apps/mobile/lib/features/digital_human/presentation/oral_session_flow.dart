@@ -6,6 +6,7 @@ import 'widgets/coach_landscape.dart';
 import '../domain/oral_round_summary.dart';
 import '../domain/free_chat_topic.dart';
 import 'study_oral_coach_tab.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// What one speaking session is about. Built by whoever opens the flow —
@@ -118,7 +119,10 @@ class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
   OralSessionRequest get request => widget.request;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     final int minutes = (request.duration ?? const Duration(minutes: 3))
         .inMinutes
         .clamp(1, 60);
@@ -555,7 +559,10 @@ class OralSessionReportPage extends StatelessWidget {
   final OralRoundSummary summary;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     final c = OralSessionColors.of(context);
     final int? pron = summary.pronPercent;
     return Scaffold(

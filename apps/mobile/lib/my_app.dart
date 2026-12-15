@@ -28,6 +28,7 @@ import 'features/membership/presentation/free_trial_seed_bootstrap.dart';
 import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/settings/presentation/settings_provider.dart';
 import 'features/shared/presentation/app_orientation.dart';
+import 'features/shared/presentation/coach_overlay_gate.dart';
 import 'features/shared/presentation/global_back_bubble.dart';
 import 'features/shared/presentation/pad/app_design_tokens.dart';
 import 'features/subtitle_completion/overlay_permission_host.dart';
@@ -365,11 +366,18 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                               probe: appRouteStackProbe,
                             ),
                             const RewardToastHost(),
-                            CompanionDigitalHumanBall(
-                              router: router,
-                              surface: CompanionBallSurface.appShell,
+                            CoachOverlayGate(
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: <Widget>[
+                                  CompanionDigitalHumanBall(
+                                    router: router,
+                                    surface: CompanionBallSurface.appShell,
+                                  ),
+                                  const PetShellBuddy(),
+                                ],
+                              ),
                             ),
-                            const PetShellBuddy(),
                           ],
                         ),
                       ),

@@ -35,6 +35,7 @@ import '../../reading/domain/reading_voice.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/grammar_split_button.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -4438,7 +4439,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     ref.listen<CoachExplainStyle>(coachExplainStyleProvider, (
       CoachExplainStyle? prev,
       CoachExplainStyle next,

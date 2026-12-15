@@ -22,6 +22,7 @@ import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/companion_dialogue.dart';
 import '../domain/reading_voice.dart';
@@ -994,7 +995,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
     final teacher = settings.selectedDigitalHuman;
     final animate = !MediaQuery.disableAnimationsOf(context);
