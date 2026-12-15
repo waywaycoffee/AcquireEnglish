@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Any
 
@@ -489,7 +490,15 @@ async def tutor_ask(
         session_id = str(started.get("session_id") or "")
 
     tutor_endpoint = deeptutor.endpoint()
-    llm = {} if tutor_endpoint else resolve_deepseek()
+    # Older mobile clients identify this short, locally voiced turn by its prompt.
+    short_turn = (
+        material_type in {"reading", "tapbook", "episode"}
+        and not body.with_tts
+        and bool((body.context_excerpt or body.context_passage or "").strip())
+        and message.startswith("你是陪孩子共读的外教。")
+    )
+    llm = resolve_deepseek() if short_turn or not tutor_endpoint else {}
+    can_retry = short_turn and bool(llm.get("key"))
     reply = ""
     source = "fallback"
     model = ""
@@ -569,7 +578,7 @@ async def tutor_ask(
             timings["memory_ms"] = int((time.perf_counter() - t_mem) * 1000)
             try:
                 t_llm = time.perf_counter()
-                turn = await deeptutor.ask(
+                request = deeptutor.ask(
                     tutor_endpoint,
                     messages,
                     upstream_session_id=upstream or None,
@@ -579,6 +588,12 @@ async def tutor_ask(
                     reading_viewport=viewport,
                     memory_excerpt=memory_excerpt or None,
                 )
+                turn = await asyncio.wait_for(request, 4.0) if can_retry else await request
+            except (deeptutor.DeepTutorUnavailable, asyncio.TimeoutError) as exc:
+                if not can_retry:
+                    raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
+                timings["primary_ms"] = int((time.perf_counter() - t_llm) * 1000)
+            else:
                 reply = turn.text
                 timings["llm_ms"] = int((time.perf_counter() - t_llm) * 1000)
                 if turn.upstream_session_id and session_id:
@@ -588,20 +603,18 @@ async def tutor_ask(
                         session_id=session_id,
                         upstream_session_id=turn.upstream_session_id,
                     )
-            except deeptutor.DeepTutorUnavailable as exc:
-                raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
-            await _tutor_memory_note(
-                int(user.id),
-                f"ask/{material_type or 'misc'}:"
-                f" {(body.material_id or '-')[:40]} · {message[:100]}",
-                kind="ask",
-            )
-            source = "deeptutor"
-            model = f"deeptutor/{capability}"
-        else:
+                await _tutor_memory_note(
+                    int(user.id),
+                    f"ask/{material_type or 'misc'}:"
+                    f" {(body.material_id or '-')[:40]} · {message[:100]}",
+                    kind="ask",
+                )
+                source = "deeptutor"
+                model = f"deeptutor/{capability}"
+        if not tutor_endpoint or (can_retry and not reply):
             try:
                 t_llm = time.perf_counter()
-                async with httpx.AsyncClient(timeout=45.0) as client:
+                async with httpx.AsyncClient(timeout=25.0 if short_turn else 45.0) as client:
                     response = await client.post(
                         f"{llm['base']}/chat/completions",
                         headers={
