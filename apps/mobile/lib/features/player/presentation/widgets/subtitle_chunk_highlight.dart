@@ -8,10 +8,11 @@ export '../subtitle_mark.dart';
 
 /// Longest-first, non-overlapping matcher for known chunks in a tokenized line.
 class SubtitleChunkHighlighter {
-  SubtitleChunkHighlighter(List<SubtitleChunkEntry> entries, {this.includeCourse = false})
+  SubtitleChunkHighlighter(List<SubtitleChunkEntry> entries, {this.includeCourse = false, this.courseLibrary})
     : _byLength = _index(entries);
 
   final bool includeCourse;
+  final ChunkLibrary? courseLibrary;
   final Map<int, List<SubtitleChunkEntry>> _byLength;
 
   static Map<int, List<SubtitleChunkEntry>> _index(
@@ -63,7 +64,7 @@ class SubtitleChunkHighlighter {
     final Map<int, SubtitleChunkSpan> hits = <int, SubtitleChunkSpan>{};
 
     if (includeCourse) {
-      for (final hit in findChunks(line)) {
+      for (final hit in findChunks(line, library: courseLibrary)) {
         final span = SubtitleChunkSpan(start: hit.start, endExclusive: hit.end,
           kind: SubtitleChunkKind.phrase, phrase: hit.senses.first.phrase,
           source: 'chunk_course');

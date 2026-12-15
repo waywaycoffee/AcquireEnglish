@@ -706,6 +706,13 @@ def main() -> None:
     print('grammar_points', len(points))
     print('photo', len(photos))
 
+    # Rebuild the local review queue only. A fresh import never publishes.
+    import subprocess
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name('chunk_factory.py')), 'build'],
+        check=True,
+    )
+
 
 if __name__ == '__main__':
     main()

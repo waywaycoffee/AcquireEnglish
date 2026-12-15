@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../phrases/data/chunk_library.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +24,7 @@ const String kCommonChunkHighlightAsset =
 /// - word-book favorites as single-token 生词 entries
 final FutureProvider<SubtitleChunkHighlighter> subtitleChunkHighlighterProvider =
     FutureProvider<SubtitleChunkHighlighter>((Ref ref) async {
+      final library=ref.watch(chunkLibraryProvider);
       final List<SubtitleChunkEntry> entries = <SubtitleChunkEntry>[
         ...await _loadBuiltinEntries(),
         ..._entriesFromSyllabus(ref.watch(syllabusBooksProvider)),
@@ -33,7 +35,7 @@ final FutureProvider<SubtitleChunkHighlighter> subtitleChunkHighlighterProvider 
           ),
         ),
       ];
-      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true);
+      return SubtitleChunkHighlighter(_dedupe(entries), includeCourse: true, courseLibrary:library);
     });
 
 Future<List<SubtitleChunkEntry>> _loadBuiltinEntries() async {
