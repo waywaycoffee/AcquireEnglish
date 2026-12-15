@@ -985,8 +985,8 @@ class _TapPictureBookReaderScreenState
       );
       return;
     }
-    final String en = await _lessonText(page);
-    if (!mounted || !identical(page, _currentPage) || en.isEmpty) return;
+    final String en = await _lessonText(page, quiet: page.imageUrl.isNotEmpty);
+    if (!mounted || !identical(page, _currentPage) || (en.isEmpty && page.imageUrl.isEmpty)) return;
     final String zh = page.zhText.trim();
     final String excerpt = <String>[
       en,
@@ -1049,8 +1049,9 @@ class _TapPictureBookReaderScreenState
       ));
       return;
     }
-    final String en = await _lessonText(page);
-    if(!mounted||!identical(page,_currentPage)||en.isEmpty)return;
+    final bool pictureChat = choice == 'chat' && page.imageUrl.isNotEmpty;
+    final String en = await _lessonText(page, quiet: pictureChat);
+    if (!mounted || !identical(page, _currentPage) || (en.isEmpty && !pictureChat)) return;
     final String zh = page.zhText.trim();
     final String excerpt = <String>[
       if (en.isNotEmpty) en,

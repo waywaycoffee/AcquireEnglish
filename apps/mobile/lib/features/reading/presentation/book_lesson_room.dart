@@ -23,6 +23,8 @@ class BookLessonRoom extends ConsumerStatefulWidget {
 class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
   late final String _scope;
   late final BookLessonMemory _memory;
+  late final String _fingerprint;
+  ReadingProfile _profile = const ReadingProfile.empty();
   late final List<String> _pages;
   BookLesson? _lesson;
   int _index = 0;
@@ -68,12 +70,15 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
       }
     }
     if (!_active) return;
+    _fingerprint = bookLessonFingerprint(_pages, widget.level);
     _memory = BookLessonMemory(
       scope: _scope,
       bookId: widget.id,
-      fingerprint: bookLessonFingerprint(_pages, widget.level),
+      fingerprint: _fingerprint,
     );
     final Map<String, dynamic>? previous = await _memory.read();
+    if (!_active) return;
+    _profile = await ReadingLearningMemory(scope: _scope).load();
     if (_active) _open(previous);
   }
 
@@ -82,6 +87,15 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
     final int round =
         (previous?['round'] as int? ?? 0) +
         (previous != null && !resume ? 1 : 0);
+    if (!resume && previous != null && previous['weak'] is List<Object?>) {
+      previous = <String, dynamic>{
+        ...previous,
+        'weak': (previous['weak'] as List<Object?>)
+            .whereType<String>()
+            .where((String word) => !_profile.hasSchedule(word))
+            .toList(),
+      };
+    }
     final BookLessonPlan plan = BookLessonPlan.build(
       title: widget.title,
       level: widget.level,
@@ -89,14 +103,14 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
       variation: round,
       reviewWords: resume
           ? <String>[
-              if (previous['example'] case final String word
+              if (previous?['example'] case final String word
                   when word.isNotEmpty)
                 word,
             ]
-          : (previous?['weak'] as List<Object?>?)
-                    ?.whereType<String>()
-                    .toList() ??
-                const <String>[],
+          : <String>{
+              ..._profile.reviewWords(_pages),
+              ...?(previous?['weak'] as List<Object?>?)?.whereType<String>(),
+            }.toList(),
     );
     if (plan.scenes.isEmpty) {
       setState(() => _empty = true);
@@ -185,6 +199,16 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
     return ReadingCompanionScreen(
       key: ObjectKey(lesson),
       lesson: lesson,
+      pictureBookId: widget.id,
+      learningSession: companionKey(<String>[
+        widget.id,
+        _fingerprint,
+        lesson.round.toString(),
+      ]),
+      initialProfile: _profile,
+      onProfileChanged: (ReadingProfile profile) {
+        if (_active && lesson == _lesson) _profile = profile;
+      },
       onLessonTurn: () {
         if (_active) {
           _goTo(lesson.pageIndex);
@@ -216,7 +240,15 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
 }
 
 class _LessonProgress extends StatelessWidget {
-  const _LessonProgress(this.lesson, this.color, this.ink);
+  const _LessonProgress(
+    this.lesson,
+    this.color,
+    this.ink, {
+    this.free = false,
+    this.toggle,
+  });
+  final bool free;
+  final VoidCallback? toggle;
   final BookLesson lesson;
   final Color color;
   final Color ink;
@@ -249,7 +281,7 @@ class _LessonProgress extends StatelessWidget {
             Flexible(
               flex: 3,
               child: Text(
-                lesson.label,
+                free ? '课堂已暂停' : lesson.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -283,14 +315,41 @@ class _LessonProgress extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            Text(
-              lesson.round == 0 ? '整本伴读' : '第 ${lesson.round + 1} 遍',
-              style: TextStyle(
-                color: color,
-                fontWeight: FontWeight.w600,
-                fontSize: 12,
+            if (!lesson.finished)
+              TextButton.icon(
+                onPressed: toggle,
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  foregroundColor: color,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  backgroundColor: color.withValues(alpha: .09),
+                ),
+                icon: Icon(
+                  free ? Icons.reply_rounded : Icons.forum_outlined,
+                  size: 15,
+                ),
+                label: Text(
+                  free ? '回课堂' : '自由聊',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-            ),
+            if (lesson.round > 0 &&
+                MediaQuery.sizeOf(context).width >= 345) ...<Widget>[
+              const SizedBox(width: 5),
+              Text(
+                '第 ${lesson.round + 1} 遍',
+                style: TextStyle(
+                  color: color,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 12,
+                ),
+              ),
+            ],
           ],
         ),
       ),

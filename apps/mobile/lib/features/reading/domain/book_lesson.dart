@@ -36,6 +36,9 @@ bool _aside(String s) {
   final String line = _plain(s);
   return _wordRequest(s) != null ||
       RegExp(
+        r'什么颜色|穿着什么|拿着什么|在做什么|(?:图中|图上|图里|画面|图片里|左边|右边|左侧|右侧|这幅画|插图).*(?:什么|谁|哪里|吗|呢|哪儿|几)|^(?:what|why|how|is|are|can|does|do|where)\b.*\b(?:in the picture|on the left|on the right|in this photo|holding|wearing|doing)\b',
+      ).hasMatch(line) ||
+      RegExp(
             r'^(?:what|who|where|which|why|when|how (?:do|can|does|is|did|come)|could you explain|can you explain|tell me about)\b|为什么|啥意思|怎么说|刚才讲|刚才读|上次讲|解释一下|怎么读',
           ).hasMatch(line) &&
           line.split(' ').length > 1 ||
@@ -158,6 +161,7 @@ class BookLesson {
   final List<String> asked = <String>[];
   final List<String> weak = <String>[];
   LessonMistake? mistake;
+  BookCheck? demonstrated;
   BookPrompt get current => plan.scenes[scene];
   List<BookPrompt> get words {
     final Set<String> seen = <String>{};
@@ -251,6 +255,9 @@ class BookLesson {
     final String name = title.trim().isEmpty || title.length > 64
         ? 'this book'
         : title;
+    if (round == 0 && reviewWord.isNotEmpty) {
+      return 'Let’s explore $name. Listen for “$reviewWord” again. $question';
+    }
     if (round > 0) {
       return reviewWord.isEmpty
           ? "Let's try a different angle on $name. $question"
@@ -344,6 +351,7 @@ class BookLesson {
 
   String answer(String input, {String? feedback, String? translation}) {
     mistake = null;
+    demonstrated = null;
     if (finished) return summary;
     final String text = input.trim();
     if (_matchesReading(text)) {
@@ -483,6 +491,7 @@ class BookLesson {
   };
   String skip() {
     mistake = null;
+    demonstrated = null;
     if (finished) return summary;
     if (check != null && misses == 0) skipped++;
     if (stage == LessonStage.opinion) stage = LessonStage.reason;
@@ -493,6 +502,7 @@ class BookLesson {
     final BookCheck c = check!;
     if (support) {
       if (wantsModel(text) || ++help >= 2) {
+        demonstrated = c;
         if (misses == 0) skipped++;
         return _next(
           'Here’s the answer. ${c.options[c.correctIndex]}. ${c.evidence}',

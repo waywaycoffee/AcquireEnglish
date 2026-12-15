@@ -6,6 +6,7 @@ caption highlight. OCR word boxes remain in book.json for optional hotspot mode.
 
 from __future__ import annotations
 
+import asyncio
 import gzip
 import hashlib
 import json
@@ -13,9 +14,15 @@ import time
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
+from app.database import get_db
+from app.deps import get_current_user
+from app.models import User
+from app.services import tapbook_vision
 from app.services import content_media as cm
 
 router = APIRouter(prefix="/reading/tapbooks", tags=["reading-tapbooks"])
@@ -480,3 +487,33 @@ async def get_tapbook(book_id: str) -> dict[str, Any]:
         {"book_id": book_id},
     )
     return _enrich_book(raw)
+
+
+class PageVisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    page_index: int = Field(strict=True, ge=0)
+
+
+@router.post("/{book_id}/vision")
+async def tapbook_page_vision(
+    book_id: str,
+    body: PageVisionRequest,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """Inspect one existing book page. Never accept a URL or a client image."""
+    user_id = int(user.id)
+    await db.commit()  # Release the auth transaction before waiting on vision.
+    if not tapbook_vision.admit(user_id):
+        raise HTTPException(429, "请稍后再看图", headers={"Retry-After": "60"})
+    directory = _book_dir(book_id)
+    if (directory / "book.json").is_symlink():
+        raise HTTPException(404, "绘本数据缺失")
+    book = await asyncio.to_thread(_load_book_json, book_id)
+    pages = [page for page in book.get("pages") or [] if isinstance(page, dict)]
+    if body.page_index >= len(pages):
+        raise HTTPException(404, "绘本页不存在")
+    observations = await tapbook_vision.observe(
+        directory, pages[body.page_index].get("image"), user_id=user_id
+    )
+    return {"page_index": body.page_index, "observations": observations}

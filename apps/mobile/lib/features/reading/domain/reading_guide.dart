@@ -1,6 +1,6 @@
 import 'companion_dialogue.dart';
 
-enum _Step { explore, clue, choice, echo, extend, inside, detail }
+enum _Step { explore, clue, choice, echo, extend, inside, detail, free }
 
 /// One session per page. Answers are matched to the current question, never
 /// to an arbitrary word in the story or in the learner's last utterance.
@@ -54,37 +54,122 @@ class ReadingGuide {
   String _say(_Step next, String text) {
     _step = next;
     _last = text;
+    _remember(text);
     return text;
   }
 
+  // Short local answers stay attached to the question that elicited them.
+  // Keep teacher prompts only, scoped to this page. A cloud response may
+  // have changed the topic, even if the local state machine hasn't moved.
+  final List<String> _recent = <String>[];
+
+  void _remember(String line) {
+    if (line.isEmpty || _recent.lastOrNull == line) return;
+    _recent.add(line);
+    if (_recent.length > 8) _recent.removeAt(0);
+  }
+
+  bool _asked(String prompt) =>
+      _recent.any((String line) => line.endsWith(prompt));
+
   String? respond(String child, String previous) {
-    if (RegExp(
-      r"^(?:i(?:'m| am) not sure|i (?:don't|do not) know)\b.+\b(?:but|maybe|i think|because|perhaps)\b",
-    ).hasMatch(_plain(child))) {
-      return null;
+    _remember(previous);
+    if (wantsRepeat(child)) return previous.isEmpty ? null : previous;
+    // Reading a question aloud can itself sound like an interruption.
+    final bool active = previous == (_last ?? opening);
+    final String? first = _lines.firstOrNull;
+    if (active &&
+        first != null &&
+        _isQuestion(first) &&
+        (_step == _Step.echo || previous.endsWith('Can you say it with me?')) &&
+        _spokenQuestion(child) == _spokenQuestion(first)) {
+      return _say(
+        _Step.extend,
+        'You read the question. How would you answer it?',
+      );
     }
+    final ReadingIntent intent = readingIntent(child);
+    switch (intent) {
+      case ReadingIntent.pause:
+        return _say(_Step.free, 'Of course. Take your time.');
+      case ReadingIntent.change:
+        return _newTopic();
+      case ReadingIntent.question:
+        return null;
+      case ReadingIntent.revision:
+        // A clear correction to a closed choice can be handled immediately.
+        // Send everything else, including corrections to the teacher, intact.
+        if (!active || _focus == null || !_checking || _isQuestion(child)) {
+          return null;
+        }
+        final String? finalChoice = RegExp(
+          r'(?:(?:\bi mean|\bi meant)[, ]+|(?:我是说|我说的是)[,， ]*)([a-z]+|[一-龥])$',
+        ).firstMatch(_plain(child))?[1];
+        if (finalChoice == null ||
+            _focus.check(finalChoice, choiceOnly: _step == _Step.choice) ==
+                _Match.unknown) {
+          return null;
+        }
+        return _guided(finalChoice, previous);
+      case ReadingIntent.word:
+        // Leave the learner on the same question, including a narrowed choice.
+        final String? resume = active && _checking && _focus != null
+            ? (_step == _Step.choice ? _focus.choice : _focus.question)
+            : null;
+        final String? detail = quickReadingTurn(
+          passage,
+          child,
+          previous,
+          resumeQuestion: resume,
+        );
+        if (detail == null || _recent.contains(detail)) return null;
+        return resume != null ? _say(_step, detail) : detail;
+      case ReadingIntent.answer:
+        // "I'm not sure, but I think ..." still carries a substantive answer.
+        if (asksForReadingHelp(child)) return null;
+      case ReadingIntent.personal:
+      case ReadingIntent.help:
+        break;
+    }
+    if (_step == _Step.free) return null;
     final String? next = _guided(child, previous);
     if (next != null) return next;
-    final bool checkingFact =
-        _focus != null &&
-        previous == (_last ?? opening) &&
-        (_step == _Step.explore ||
-            _step == _Step.clue ||
-            _step == _Step.choice);
-    if (checkingFact && requestedWord(child) == null) return null;
-    if (_story &&
-        _focus == null &&
-        asksForReadingHelp(child) &&
-        requestedWord(child) == null) {
+    if (_focus != null && active && _checking) return null;
+    if (_story && _focus == null && intent == ReadingIntent.help) {
       return null;
     }
-    return quickReadingTurn(passage, child, previous);
+    final String? quick = quickReadingTurn(passage, child, previous);
+    if (quick != null &&
+        _recent.contains(quick) &&
+        intent != ReadingIntent.help) {
+      return null;
+    }
+    return quick;
+  }
+
+  bool get _checking =>
+      _step == _Step.explore || _step == _Step.clue || _step == _Step.choice;
+
+  String? _newTopic() {
+    _gaveStarter = false;
+    if (_focus != null && !_asked(_focus.followUp)) {
+      return _say(_Step.extend, 'Let’s talk about you. ${_focus.followUp}');
+    }
+    if (_lines.length > 1) {
+      final String line = _lines[1];
+      final String prompt = '“$line” What does that make you think of?';
+      if (!_asked(prompt)) return _say(_Step.free, prompt);
+    }
+    const String invite = 'If you were the teacher, what would you ask me?';
+    if (!_asked(invite)) return _say(_Step.free, invite);
+    // The tutor has the last few exchanges and can switch topics without
+    // cycling through the same local questions again.
+    return null;
   }
 
   String? _guided(String child, String previous) {
     final String answer = _plain(child);
     if (answer.isEmpty) return null;
-    if (wantsRepeat(child)) return previous.isEmpty ? null : previous;
     final bool help = asksForReadingHelp(child);
     final bool model = wantsModel(child);
     final String? first = _lines.firstOrNull;
@@ -220,7 +305,9 @@ class ReadingGuide {
   String? changeQuestion() {
     if (_lines.isEmpty) return null;
     final String line = _lines.first;
-    return _say(_Step.echo, 'Let’s try a shorter part. ${_starter(line)}');
+    final String cue = _starter(line);
+    if (_asked(cue)) return _newTopic();
+    return _say(_Step.echo, 'Let’s try a shorter part. $cue');
   }
 }
 
@@ -238,6 +325,8 @@ String _plain(String raw) => raw
     .replaceFirst(RegExp(r'[.!。！]+$'), '')
     .trim();
 
+String _spokenQuestion(String raw) =>
+    _plain(raw).replaceFirst(RegExp(r'[?？]+$'), '').trim();
 bool _isQuestion(String raw) => raw.contains(RegExp(r'[?？]'));
 String _cap(String text) => text[0].toUpperCase() + text.substring(1);
 
@@ -507,6 +596,17 @@ class _PageFocus {
 
   String? personal(String value) {
     if (activities.isNotEmpty) {
+      final RegExpMatch? shared = RegExp(
+        r'^i (?:can |like to |love to )?([a-z]+) with (my (?:brother|sister|friend|mom|dad|mother|father|family|cousin|grandma|grandpa))$',
+      ).firstMatch(value);
+      if (shared != null &&
+          _activities.containsKey(shared[1]) &&
+          shared[1] != 'dress' &&
+          shared[1] != 'think') {
+        final String person = shared[2]!.replaceFirst('my ', 'your ');
+        final String activity = _activities[shared[1]]!;
+        return 'With $person! ${activity.replaceFirst('?', ' together?')}';
+      }
       final RegExpMatch? match = RegExp(
         r'^(?:i (?:can )?)?(to )?([a-z]+)(?: (?:all )?by myself)?$',
       ).firstMatch(value);
