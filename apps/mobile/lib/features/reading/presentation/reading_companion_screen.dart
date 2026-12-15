@@ -284,7 +284,6 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   int _focusIndex = 0;
   ReadingPicture _picture = const ReadingPicture.empty();
   PictureObservation? _focus;
-  Timer? _lookTimer;
   late final String _scope;
   late final ReadingLearningMemory _longTerm = ReadingLearningMemory(scope: _scope);
   late ReadingProfile _profile = widget.initialProfile ?? const ReadingProfile.empty();
@@ -302,7 +301,6 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       imagePath: Uri.tryParse(page.imageUrl)?.path ?? '');
   }
   Timer? _hintTimer;
-  Timer? _previewTimer;
   CancelToken? _tutorRequest;
   CancelToken? _transcription;
 
@@ -381,26 +379,17 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   void _preparePicture() {
-    _lookTimer?.cancel();
     _picture = const ReadingPicture.empty();
     _focus = null;
     _focusIndex = 0;
     final key = _pictureKey;
     if (key == null || widget.lesson?.finished == true) return;
+    // Reading or previewing a text page must never start a paid analysis.
     final client = ref.read(readingPictureProvider);
     _picture = client.cached(key) ?? const ReadingPicture.empty();
-    if (_picture.items.isNotEmpty) return;
-    // A fast swipe should not start a paid inference for every passing page.
-    _lookTimer = Timer(const Duration(milliseconds: 700), () async {
-      if (!_sameLearner || _pictureKey != key ||
-          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
-          ModalRoute.of(context)?.isCurrent != true) return;
-      final picture = await client.load(key);
-      _acceptPicture(key, picture);
-    });
   }
 
-  static const _unclearPicture = '暂时没看清这页，可以先说说你看到的细节。';
+  static const _unclearPicture = '这页暂时没有看图提示，可以说说你看到的细节。';
 
   void _acceptPicture(ReadingPageKey key, ReadingPicture picture) {
     if (!_sameLearner || _pictureKey != key || picture.items.isEmpty || identical(_picture, picture)) return;
@@ -410,16 +399,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     });
   }
 
-  Future<void> _waitForPicture({bool requested = false}) async {
+  Future<void> _waitForPicture() async {
     final key = _pictureKey;
     if (key == null || _picture.items.isNotEmpty) return;
-    _lookTimer?.cancel();
     final result = ref.read(readingPictureProvider).load(key);
     // Even if the first inference is slow, retain it for the next turn.
     unawaited(result.then((picture) => _acceptPicture(key, picture)));
-    // A cold illustration may take several seconds. Keep an ordinary reply
-    // moving, but give an explicit picture request time to get real details.
-    await result.timeout(Duration(seconds: requested ? 8 : 4),
+    await result.timeout(const Duration(seconds: 8),
         onTimeout: () => const ReadingPicture.empty());
   }
 
@@ -429,7 +415,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     unawaited(_stopVoice?.call());
     final generation = ++_turnGeneration;
     setState(() => _looking = true);
-    await _waitForPicture(requested: true);
+    await _waitForPicture();
     if (!_sameLearner || generation != _turnGeneration || _micActive ||
         WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
         ModalRoute.of(context)?.isCurrent != true) {
@@ -483,7 +469,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (!_hasBook) return lesson?.excerpt ?? widget.chunkText;
     final guidance = _profile.tutorContext([widget.chunkText]);
     final lines = <String>[
-      if (_pictureKey != null) _picture.evidence,
+      if (_picture.items.isNotEmpty) _picture.evidence,
       if (_focus != null) '当前在讨论画面 ${_focus!.side}，提问是 ${_focus!.question}。孩子也可能在说自己的生活，不把个人经历按画面判错。',
       if (_free) '主课暂停，接住孩子主动的话题，不催答原题，不打分。',
       if (guidance.isNotEmpty && widget.lesson?.check == null) guidance,
@@ -498,7 +484,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (widget.lesson == null && _pictureKey != null &&
         !usablePageText(widget.chunkText)) {
       final generation = ++_turnGeneration;
-      await _waitForPicture(requested: true);
+      await _waitForPicture();
       if (!_sameLearner || generation != _turnGeneration) return;
       if (_picture.items.isEmpty) {
         await _deliver('Tell me one thing you notice in this picture.');
@@ -566,9 +552,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) {
-      _lookTimer?.cancel();
       _hintTimer?.cancel();
-      _previewTimer?.cancel();
     }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
@@ -599,8 +583,6 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _hintTimer?.cancel();
-    _previewTimer?.cancel();
-    _lookTimer?.cancel();
     _answerFocus.dispose();
     _turnGeneration++;
     _tutorRequest?.cancel();
@@ -1096,7 +1078,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       await _pictureTalk();
       return;
     }
-    final visual = _pictureKey != null && asksAboutPicture(spoken);
+    final visual = _pictureKey != null && needsPictureAnalysis(spoken);
     final lesson = _guided;
     final history = _messages
         .where((m) => m.kind != 'note' && m.mistake == null)
@@ -1123,6 +1105,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         if (!mounted || generation != _turnGeneration || (_hasBook && !_sameLearner)) return;
       }
       _looking = false;
+      if (visual && _picture.items.isEmpty && explicitlyNeedsPicture(spoken)) {
+        // A second, text-only model cannot fill in an unseen picture.
+        _voiceNotice = _unclearPicture;
+        await _deliver('Can you point out one detail in the picture for me?');
+        return;
+      }
       if (visual && lesson == null && (_focus == null ||
           RegExp(r'左边|右边|左侧|右侧|on the (?:left|right)', caseSensitive: false).hasMatch(spoken))) {
         _focus = _picture.focus(spoken);
@@ -1156,7 +1144,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               practiceQuestion: _chat ? '' : _currentQuestion ?? '',
             ),
             history: history.reversed
-                .take(10)
+                .take(_hasBook ? 8 : 10)
                 .toList()
                 .reversed
                 .map(
@@ -1550,26 +1538,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         selected = index;
         if (!mounted) return;
         unawaited(_stopVoice?.call());
-        _previewTimer?.cancel();
-        if (widget.lesson != null || !_chat || book == null || index == book.index) return;
-        // Warm only the opening for the page the child pauses on.
-        _previewTimer = Timer(const Duration(milliseconds: 850), () async {
-          final timer = _previewTimer;
-          try {
-            final text = await book.textAt(index);
-            if (!mounted || selected != index || _previewTimer != timer ||
-                WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) return;
-            final line = ReadingGuide(String.fromCharCodes(text.trim().runes.take(2000))).opening;
-            if (line == null) return;
-            await ref.read(companionVoiceProvider).resolve(ref.read(learningSettingsProvider), line);
-          } catch (_) {
-            // The normal page path reports any real audio failure and offers retry.
-          }
-        });
       },
     );
-    _previewTimer?.cancel();
-    _previewTimer = null;
     if (mounted && book != null && selected != null && selected != book.index) {
       book.onPageChanged(selected!);
     }

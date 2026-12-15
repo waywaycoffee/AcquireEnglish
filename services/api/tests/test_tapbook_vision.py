@@ -12,12 +12,16 @@ from filelock import FileLock
 import httpx
 import pymupdf
 import pytest
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.config import settings
 from app.database import get_db
 from app.deps import get_current_user
 from app.routers import reading_tapbooks
 from app.services import tapbook_vision as vision
+from app.services import tapbook_budget as budget
+from app.models import ApiUsageEvent
 
 _URL = "/api/reading/tapbooks/raz-b-test/vision"
 _LEFT = {
@@ -40,6 +44,19 @@ def _jpeg(shade=100):
     pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 1280, 640), 0)
     pixmap.clear_with(shade)
     return pixmap.tobytes("jpeg", jpg_quality=80)
+
+
+@pytest.fixture(autouse=True)
+async def ledger(tmp_path, monkeypatch):
+    engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path}/usage.db")
+    async with engine.begin() as connection:
+        await connection.run_sync(ApiUsageEvent.__table__.create)
+    sessions = async_sessionmaker(engine, expire_on_commit=False)
+    monkeypatch.setattr(budget, "SessionLocal", sessions)
+    monkeypatch.setattr(settings, "tapbook_vision_daily_total", 1000)
+    monkeypatch.setattr(settings, "tapbook_vision_daily_per_user", 30)
+    yield sessions
+    await engine.dispose()
 
 
 @pytest.fixture()
@@ -89,7 +106,7 @@ async def test_auth_and_strict_page_selection(session, monkeypatch):
     fake.assert_not_called()
 
 
-async def test_visible_content_only_and_hash_cache(session, book, monkeypatch):
+async def test_visible_content_only_and_hash_cache(session, book, monkeypatch, ledger):
     client, app = session
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=1)
     calls = []
@@ -107,6 +124,7 @@ async def test_visible_content_only_and_hash_cache(session, book, monkeypatch):
         assert max(pic.width, pic.height) <= 896
         calls.append(image)
         return httpx.Response(200, request=httpx.Request("POST", url), json={
+            "usage": {"prompt_tokens": 529, "completion_tokens": 144},
             "choices": [{"message": {"content": [
                 {"type": "text", "text": _model_output()}
             ]}}]
@@ -119,6 +137,11 @@ async def test_visible_content_only_and_hash_cache(session, book, monkeypatch):
         result = await client.request("POST", _URL, json={"page_index": 1})
         assert result.json() == {"page_index": 1, "observations": [_LEFT, _RIGHT]}
     assert len(calls) == 1
+    async with ledger() as db:
+        row = (await db.execute(select(ApiUsageEvent))).scalar_one()
+        assert (row.module, row.user_id, row.note) == ("reading_vision", 1, "observed")
+        assert (row.prompt_tokens, row.completion_tokens) == (529, 144)
+        assert "book" not in row.meta_json and row.cost_usd > 0
     stored = list((book.parents[2] / ".tapbook-vision").glob("*.json"))
     assert len(stored) == 1 and json.loads(stored[0].read_text()) == [_LEFT, _RIGHT]
     (book / "v3-annot/p.jpg").write_bytes(_jpeg(240))
@@ -204,6 +227,12 @@ async def test_empty_fallback_if_disabled_or_busy_and_retry_after_timeout(book, 
     fake.assert_not_called()
     for _ in range(3):
         assert not await vision.observe(book, path, user_id=1)
+    assert fake.await_count == 1
+    # A retry only becomes billable after the shared backoff expires.
+    cooldown, = root.glob("*.json")
+    cooldown.write_text('{"retry_at": 1}')
+    for _ in range(2):
+        assert not await vision.observe(book, path, user_id=1)
     assert fake.await_count == 2
 
 
@@ -226,3 +255,54 @@ def test_keeps_both_panels_with_a_longer_visible_detail():
     assert [o["side"] for o in vision._observations([left, right])] == ["left", "right"]
     right["detail"] = "A girl reads a red book " + "near " * 34 + "a bed."
     assert len(vision._observations([left, right])) == 1
+
+
+async def test_only_new_images_consume_the_daily_limit(book, monkeypatch, ledger):
+    fake = AsyncMock(return_value=[dict(_LEFT, confidence=0.96)])
+    monkeypatch.setattr(vision, "_describe", fake)
+    monkeypatch.setattr(settings, "tapbook_vision_daily_per_user", 1)
+    monkeypatch.setattr(settings, "tapbook_vision_daily_total", 2)
+    for n in (1, 2, 3):
+        (book / f"{n}.jpg").write_bytes(_jpeg(n * 32))
+    assert await vision.observe(book, "1.jpg", user_id=1) == [_LEFT]
+    assert await vision.observe(book, "2.jpg", user_id=1) == []
+    assert await vision.observe(book, "2.jpg", user_id=2) == [_LEFT]
+    assert await vision.observe(book, "3.jpg", user_id=3) == []
+    monkeypatch.setattr(settings, "tapbook_vision_daily_total", 0)
+    assert await vision.observe(book, "2.jpg", user_id=1) == [_LEFT]
+    assert await vision.observe(book, "3.jpg", user_id=3) == []
+    assert fake.await_count == 2
+    async with ledger() as db:
+        rows = (await db.scalars(select(ApiUsageEvent))).all()
+        assert len(rows) == 2 and all(r.note.endswith("usage_unknown") for r in rows)
+
+
+async def test_concurrent_last_slot_and_shanghai_midnight(ledger, monkeypatch):
+    from datetime import datetime, timezone
+    monkeypatch.setattr(settings, "tapbook_vision_daily_total", 1)
+
+    class Clock:
+        now_utc = datetime(2026, 9, 3, 15, 59, 59, tzinfo=timezone.utc)
+
+        @classmethod
+        def now(cls, tz):
+            return cls.now_utc.astimezone(tz)
+
+    monkeypatch.setattr(budget, "datetime", Clock)
+    attempts = await asyncio.gather(*(budget.reserve(i, "vl") for i in range(1, 7)))
+    assert sum(a is not None for a in attempts) == 1
+    Clock.now_utc = datetime(2026, 9, 3, 16, 0, 0, tzinfo=timezone.utc)
+    assert await budget.reserve(1, "vl") is not None
+    assert await budget.reserve(2, "vl") is None
+
+
+async def test_bad_observations_cool_down_and_ledger_outage_never_spends(book, monkeypatch):
+    fake = AsyncMock(return_value=[dict(_LEFT, confidence=0.25)])
+    monkeypatch.setattr(vision, "_describe", fake)
+    for user in (1, 2, 3):
+        assert not await vision.observe(book, "v3-annot/p.jpg", user_id=user)
+    fake.assert_awaited_once()
+    (book / "new.jpg").write_bytes(_jpeg(19))
+    monkeypatch.setattr(budget, "_reserve", AsyncMock(side_effect=OSError()))
+    assert not await vision.observe(book, "new.jpg", user_id=1)
+    fake.assert_awaited_once()

@@ -20,6 +20,7 @@ from filelock import FileLock, Timeout
 import httpx
 
 from app.config import settings
+from app.services import tapbook_budget
 
 log = logging.getLogger(__name__)
 
@@ -174,7 +175,7 @@ def _observations(payload: Any, *, cached: bool = False) -> list[dict[str, str]]
     return results
 
 
-async def _describe(jpeg: bytes, model: str) -> list[Any]:
+async def _describe(jpeg: bytes, model: str, attempt: tapbook_budget.Attempt) -> list[Any]:
     data_url = "data:image/jpeg;base64," + base64.b64encode(jpeg).decode("ascii")
     async with httpx.AsyncClient(timeout=httpx.Timeout(_TIMEOUT, connect=3)) as client:
         response = await client.post(
@@ -195,7 +196,9 @@ async def _describe(jpeg: bytes, model: str) -> list[Any]:
             },
         )
         response.raise_for_status()
-        text = response.json()["choices"][0]["message"]["content"]
+        payload = response.json()
+        attempt.measure(payload)
+        text = payload["choices"][0]["message"]["content"]
     if isinstance(text, list):
         text = "".join(part.get("text", "") for part in text if isinstance(part, dict))
     if not isinstance(text, str) or len(text) > 6000:
@@ -230,9 +233,19 @@ def _read_cache(path: Path) -> list[dict[str, str]] | None:
             rows = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(rows, list):
                 return _observations(rows, cached=True)
+            if isinstance(rows, dict):
+                retry = rows.get("retry_at")
+                if type(retry) in (int, float) and time.time() < retry <= time.time() + 901:
+                    return []
     except (OSError, ValueError):
         pass
     return None
+
+
+def _publish(path: Path, value: Any) -> None:
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value), encoding="utf-8")
+    tmp.replace(path)
 
 
 async def _generate(
@@ -248,13 +261,27 @@ async def _generate(
                 if not available:
                     return []
                 jpeg = await asyncio.to_thread(_thumbnail, raw)
-                rows = await asyncio.wait_for(_describe(jpeg, model), timeout=_TIMEOUT)
-            observations = _observations(rows)
-            if observations or not rows:
-                tmp = path.with_suffix(".tmp")
-                tmp.write_text(json.dumps(observations), encoding="utf-8")
-                tmp.replace(path)
-            return observations
+                attempt = await tapbook_budget.reserve(user_id, model)
+                if attempt is None:
+                    # A personal limit must never poison a shared cache.
+                    return []
+                outcome = "error"
+                try:
+                    rows = await asyncio.wait_for(_describe(jpeg, model, attempt), _TIMEOUT)
+                    observations = _observations(rows)
+                    outcome = "observed" if observations else "no_evidence"
+                    # Low confidence or unusable fields should not cause a charge per tap.
+                    if observations or not rows:
+                        _publish(path, observations)
+                    else:
+                        _publish(path, {"retry_at": time.time() + 900})
+                    return observations
+                except Exception:
+                    # The provider may already have processed this request.
+                    _publish(path, {"retry_at": time.time() + 60})
+                    raise
+                finally:
+                    await tapbook_budget.settle(attempt, outcome)
     except Timeout:
         # Another API worker owns the render. Its result becomes visible atomically.
         for _ in range(_TIMEOUT * 4):
@@ -283,18 +310,19 @@ async def observe(directory: Path, image: Any, *, user_id: int) -> list[dict[str
         root = Path(settings.media_cache_dir).expanduser() / ".tapbook-vision"
         root.mkdir(parents=True, exist_ok=True)
         path = root / f"{digest}.json"
-        cached = _read_cache(path)
-        if cached is not None:
-            return cached
     except (OSError, ValueError, RuntimeError):
         return []
 
+    # Wait for completion of both the shared result and its ledger entry.
     task = _pending.get(str(path))
     if task is None:
+        cached = _read_cache(path)
+        if cached is not None:
+            return cached
         if (not (settings.dashscope_api_key or "").strip()
                 or len(_pending) >= _SLOTS or user_id in _active):
             return []
-        _active.add(user_id)
         task = asyncio.create_task(_generate(path, raw, model, user_id))
+        _active.add(user_id)
         _pending[str(path)] = task
     return await asyncio.shield(task)

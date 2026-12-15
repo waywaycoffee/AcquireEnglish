@@ -46,6 +46,8 @@ _MODULE_LABELS_ZH = {
     "grammar": "语法解析",
     "writing_grade": "写作批改",
     "reading_tts": "阅读配音 TTS",
+    "reading_vision": "绘本伴读·首次看图",
+    "reading_tutor": "绘本伴读·对话",
     "fingerprint": "素材指纹 Embedding",
     "scene_vl": "场景识词 VL",
     "vocab_enrich": "词卡 enrichment",

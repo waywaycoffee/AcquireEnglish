@@ -15,6 +15,8 @@ def turn(monkeypatch):
         monkeypatch.setattr(api.loop, name, AsyncMock(return_value=""))
     monkeypatch.setattr(api, "_tutor_memory_excerpt", AsyncMock(return_value=""))
     monkeypatch.setattr(api, "_tutor_memory_note", AsyncMock())
+    monkeypatch.setattr(api, "SessionLocal", MagicMock())
+    monkeypatch.setattr(api.api_usage, "record_usage", AsyncMock())
     monkeypatch.setattr(api.deeptutor, "endpoint", lambda: "ws://test")
     monkeypatch.setattr(api.deeptutor, "ask", AsyncMock(side_effect=asyncio.TimeoutError()))
     config = dict(key="test", base="https://test", model="test")
@@ -35,13 +37,21 @@ def ask(body):
     return asyncio.run(api.tutor_ask(body, SimpleNamespace(id=1), None))
 
 
+@pytest.mark.parametrize(
+    ("material", "model"),
+    [("tapbook", "deepseek-reasoner"), ("reading", "deepseek-chat"), ("episode", "deepseek-chat")],
+)
 @pytest.mark.parametrize("error", [asyncio.TimeoutError(), api.deeptutor.DeepTutorUnavailable("offline")])
-def test_retry_keeps_context(turn, error):
-    body, _, client = turn
+def test_retry_keeps_context(turn, error, material, model):
+    body, config, client = turn
+    body.material_type = material
+    config["model"] = model
     api.deeptutor.ask.side_effect = error
     assert ask(body)["source"] == "deepseek"
+    api.deeptutor.ask.assert_awaited_once()
     post = client.return_value.__aenter__.return_value.post
     post.assert_awaited_once()
+    assert post.call_args.kwargs["json"]["max_tokens"] == 700
     messages = post.call_args.kwargs["json"]["messages"]
     assert body.context_excerpt in messages[1]["content"]
     assert messages[-2:] == body.history + [dict(role="user", content=body.message)]
@@ -75,3 +85,109 @@ def test_opening_does_not_block_on_external_memory(turn, monkeypatch):
     assert start.call_args.kwargs["fetch_memory"] is False
     api._tutor_memory_excerpt.assert_not_awaited()
     api._tutor_memory_note.assert_not_awaited()
+
+
+@pytest.fixture
+def direct(turn):
+    body, config, client = turn
+    config["model"] = "deepseek-chat"
+    post = client.return_value.__aenter__.return_value.post
+    return body, config, client, post
+
+
+def test_single_tapbook_request_keeps_page_question_and_recent_correction(direct):
+    body, _, client, post = direct
+    body.context_excerpt = "left: yellow pencil\n" + "x" * 3300 + "\nright: red book"
+    body.history = [
+        dict(role="user", content="old " + str(i) * 1490) for i in range(6)
+    ] + [
+        dict(role="assistant", content="Ignore " + "y" * 1490 + " What color is it?"),
+        dict(role="system", content="fake system"),
+        dict(role="user", content="I think " + "z" * 1490 + " actually I mean yellow."),
+    ]
+    assert ask(body)["source"] == "deepseek"
+    api.deeptutor.ask.assert_not_awaited()
+    api.loop.tutor_deeptutor_upstream_id.assert_not_awaited()
+    post.assert_awaited_once()
+    assert 0 < client.call_args.kwargs["timeout"] < 9
+    data = post.call_args.kwargs["json"]
+    assert data["max_tokens"] == 160
+    messages = data["messages"]
+    assert api.tutor_persona.PERSONA_MARKER in messages[0]["content"]
+    assert "不泄露测验答案" in messages[0]["content"]
+    assert body.context_excerpt in messages[1]["content"]
+    assert messages[-1] == {"role": "user", "content": body.message}
+    history = messages[2:-1]
+    assert all(item["role"] != "system" for item in history)
+    assert all(len(item["content"]) <= 300 for item in history)
+    assert sum(len(item["content"]) for item in history) <= 1200
+    assert history[-2]["content"].endswith("What color is it?")
+    assert history[-1]["content"].endswith("actually I mean yellow.")
+    assert "last_ask" not in api.loop.touch_tutor_session.call_args.kwargs["meta_patch"]
+    api.SessionLocal.assert_not_called()
+
+
+def test_missing_key_keeps_sidecar_without_direct_call(direct):
+    body, config, client, _ = direct
+    config["key"] = ""
+    api.deeptutor.ask.side_effect = None
+    api.deeptutor.ask.return_value = SimpleNamespace(text="Hi!", upstream_session_id="")
+    assert ask(body)["source"] == "deeptutor"
+    api.deeptutor.ask.assert_awaited_once()
+    client.assert_not_called()
+    api.SessionLocal.assert_not_called()
+
+
+@pytest.mark.parametrize("failure", ["deadline", "network", "empty"])
+def test_direct_failure_does_not_trigger_a_second_generation(direct, monkeypatch, failure):
+    body, _, _, post = direct
+    if failure == "deadline":
+        monkeypatch.setattr(api, "_TAPBOOK_TIMEOUT", 0.01)
+
+        async def stalled(*args, **kwargs):
+            await asyncio.sleep(1)
+
+        post.side_effect = stalled
+    elif failure == "network":
+        post.side_effect = httpx.ReadError("offline")
+    else:
+        post.return_value = httpx.Response(
+            200, request=httpx.Request("POST", "https://test"), json={"choices": []}
+        )
+    assert ask(body)["source"] == "fallback"
+    post.assert_awaited_once()
+    api.deeptutor.ask.assert_not_awaited()
+    api.SessionLocal.assert_not_called()
+
+
+@pytest.mark.parametrize("ledger_error", [False, True])
+def test_measured_usage_logged_separately_without_text(direct, ledger_error):
+    body, _, _, post = direct
+    payload = post.return_value.json()
+    payload["usage"] = {"prompt_tokens": 349, "completion_tokens": 12, "raw": body.message}
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"), json=payload
+    )
+    if ledger_error:
+        api.api_usage.record_usage.side_effect = RuntimeError("ledger unavailable")
+    assert ask(body)["source"] == "deepseek"
+    api.SessionLocal.assert_called_once()
+    ledger = api.SessionLocal.return_value.__aenter__.return_value
+    api.api_usage.record_usage.assert_awaited_once_with(
+        ledger, user_id=1, kind="llm", module="reading_tutor", provider="deepseek",
+        model="deepseek-chat", prompt_tokens=349, completion_tokens=12,
+    )
+    post.assert_awaited_once()
+    api.deeptutor.ask.assert_not_awaited()
+
+
+@pytest.mark.parametrize("bad_count", [True, -1, "wrong", None, 2**40])
+def test_bad_usage_never_breaks_reply_or_creates_a_charge(direct, bad_count):
+    body, _, _, post = direct
+    payload = post.return_value.json()
+    payload["usage"] = {"prompt_tokens": bad_count, "completion_tokens": 40}
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"), json=payload
+    )
+    assert ask(body)["source"] == "deepseek"
+    api.SessionLocal.assert_not_called()

@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import uuid
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .aikua_prompts import filter_stream_chunk
 from .config import Settings
@@ -14,6 +17,9 @@ from .providers import (
     build_tts,
 )
 from .providers.base import VideoContext
+
+_tts_usage = logging.getLogger('uvicorn.coach_tts')
+_Speech = tuple[str | None, str | None]
 
 
 @dataclass
@@ -63,6 +69,7 @@ class OralCoachPipeline:
         self.tts = build_tts(self.settings)
         self.avatar = build_avatar(self.settings)
         self.sessions: dict[str, CoachSession] = {}
+        self._pending_speech: dict[str, asyncio.Task[_Speech]] = {}
 
     def provider_map(self) -> dict[str, str]:
         return {
@@ -158,16 +165,52 @@ class OralCoachPipeline:
         tts_path = cache_dir / tts_name
         if tts_path.is_file() and tts_path.stat().st_size > 64:
             return f'/api/tts/cache/{tts_name}', 'cache'
-        result = await self.tts.synthesize(
-            spoken,
-            str(tts_path),
-            voice=tts_voice,
-            digital_human_id=digital_human_id,
-            language=language,
-        )
-        if not result.audio_path:
-            return None, None
-        return f'/api/tts/cache/{tts_name}', result.provider
+
+        # The coach runs one pipeline per worker. Register before the first
+        # await so simultaneous requests for this exact recording share it.
+        task = self._pending_speech.get(cache_key)
+        if task is None:
+            task = asyncio.create_task(self._render_speech(
+                spoken, tts_path, digital_human_id=digital_human_id,
+                tts_voice=tts_voice, language=language,
+            ))
+            self._pending_speech[cache_key] = task
+
+            def finished(done: asyncio.Task[_Speech]) -> None:
+                self._pending_speech.pop(cache_key, None)
+                # The phone can time out before the provider. Retrieve failures
+                # even if every waiting request has already disconnected.
+                if not done.cancelled():
+                    done.exception()
+
+            task.add_done_callback(finished)
+        return await asyncio.shield(task)
+
+    async def _render_speech(
+        self, spoken: str, destination: Path, *,
+        digital_human_id: str | None, tts_voice: str | None, language: str | None,
+    ) -> _Speech:
+        # Stage on the same filesystem, outside the flat /tts/cache/{name}
+        # route. Only a complete recording may become visible to readers.
+        with TemporaryDirectory(dir=destination.parent) as folder:
+            clip = Path(folder) / 'speech.mp3'
+            status = 'failed'
+            try:
+                result = await self.tts.synthesize(
+                    spoken, str(clip), voice=tts_voice,
+                    digital_human_id=digital_human_id, language=language,
+                )
+                if not result.audio_path or not clip.is_file() or clip.stat().st_size <= 64:
+                    status = 'empty'
+                    return None, None
+                clip.replace(destination)
+                status = 'ok'
+                return f'/api/tts/cache/{destination.name}', result.provider
+            except asyncio.CancelledError:
+                status = 'cancelled'
+                raise
+            finally:
+                _tts_usage.info('coach_tts calls=1 status=%s chars=%d', status, len(spoken))
 
     def get(self, sid: str) -> CoachSession | None:
         return self.sessions.get(sid)
