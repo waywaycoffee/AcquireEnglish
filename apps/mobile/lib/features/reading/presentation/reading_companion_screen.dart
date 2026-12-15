@@ -496,17 +496,22 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       return;
     }
     final Directory dir = await getTemporaryDirectory();
-    final String path =
-        '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}.m4a';
+    final base = '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}';
     if (!mounted || _busy || generation != _recordGeneration) return;
-    const voiceConfig = RecordConfig(
-      sampleRate: 24000,
+    // Standard 16 kHz mono PCM needs no external decoder on the server.
+    // Retain the existing compressed capture on other platforms and on
+    // devices without a supported WAV recording profile.
+    final wav = Platform.isAndroid;
+    var path = wav ? '$base.wav' : '$base.m4a';
+    final voiceConfig = RecordConfig(
+      encoder: wav ? AudioEncoder.wav : AudioEncoder.aacLc,
+      sampleRate: wav ? 16000 : 24000,
       numChannels: 1,
-      bitRate: 64000,
+      bitRate: wav ? 256000 : 64000,
       noiseSuppress: true,
       echoCancel: true,
       autoGain: false,
-      androidConfig: AndroidRecordConfig(
+      androidConfig: const AndroidRecordConfig(
         audioSource: AndroidAudioSource.voiceRecognition,
       ),
     );
@@ -514,7 +519,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       await _answerRecorder.start(voiceConfig, path: path);
     } catch (_) {
       if (!mounted || generation != _recordGeneration) return;
-      // Older audio drivers may not support the speech capture profile.
+      if (wav) {
+        final partial = File(path);
+        if (partial.existsSync()) partial.deleteSync();
+      }
+      path = '$base.m4a';
       await _answerRecorder.start(
         const RecordConfig(numChannels: 1),
         path: path,
@@ -575,7 +584,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     });
     if (filePath.isEmpty || !File(filePath).existsSync()) return;
     try {
-      final List<int> bytes = await File(filePath).readAsBytes();
+      final bytes = await File(filePath).readAsBytes();
       if (!mounted || generation != _recordGeneration) return;
       if (quality == VoiceQuality.quiet) {
         setState(() => _voiceNotice = '声音太轻，未发送。请靠近麦克风再试一次。');
@@ -605,7 +614,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
       final Map<String, dynamic> asr;
       try {
-        asr = await _client.transcribe(bytes: bytes, cancelToken: token);
+        final upload = readingUpload(bytes, quality);
+        asr = await _client.transcribe(
+          bytes: upload.bytes,
+          filename: upload.filename,
+          cancelToken: token,
+        );
         if (token.isCancelled) {
           finishCancellation();
           return;
@@ -676,6 +690,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
       // Release the recorder while Mia speaks so the next tap can interrupt.
       unawaited(_submitAnswerText(text));
+    } on FormatException {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _voiceNotice = '没听到完整的回答，请再录一次。';
+      });
     } catch (_) {
       if (!mounted) return;
       setState(() {

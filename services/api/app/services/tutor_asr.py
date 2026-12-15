@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import struct
 import tempfile
 from pathlib import Path
 
@@ -69,23 +70,63 @@ async def transcribe_tutor_audio(
         except OSError:
             pass
 
-async def transcribe_reading_answer(raw: bytes) -> str:
-    """Short bilingual read-along turns only. Use an anonymous, short-lived file for seekable M4A input."""
-    import asyncio
-    import base64
-    import httpx
-    from app.config import settings
-    from app.services.compute_routing import online_asr_provider
 
-    if online_asr_provider() == "off":
-        raise ValueError("语音识别已关闭")
-    key = (settings.dashscope_api_key or "").strip()
-    if not key:
-        raise RuntimeError("ASR unavailable")
+# PCM, mono, 16 kHz, 32 kB/s, two-byte frames, 16 bits per sample.
+_READING_FMT = struct.pack("<HHIIHH", 1, 1, 16000, 32000, 2, 16)
+_MAX_PCM_BYTES = 60 * 32000
+
+
+def _reading_wav_pcm(raw: bytes) -> bytes:
+    """Check the complete RIFF container, including padding and any trailing chunks."""
+    invalid = "WAV 录音格式错误或不完整"
+    if (len(raw) < 44 or raw[:4] != b"RIFF" or raw[8:12] != b"WAVE"
+            or struct.unpack_from("<I", raw, 4)[0] != len(raw) - 8):
+        raise ValueError(invalid)
+    pos = 12
+    chunks = 0
+    seen_fmt = False
+    pcm = None
+    while pos < len(raw):
+        chunks += 1
+        if chunks > 64 or len(raw) - pos < 8:
+            raise ValueError(invalid)
+        tag, size = struct.unpack_from("<4sI", raw, pos)
+        start = pos + 8
+        end = start + size
+        pos = end + (size & 1)
+        if pos > len(raw):
+            raise ValueError(invalid)
+        if tag == b"fmt ":
+            if seen_fmt or size not in (16, 18) or raw[start:end] not in (
+                _READING_FMT, _READING_FMT + b"\x00\x00"
+            ):
+                raise ValueError("请使用 16 kHz 单声道 16 位 PCM WAV 录音")
+            seen_fmt = True
+        elif tag == b"data":
+            if not seen_fmt or pcm is not None or size % 2:
+                raise ValueError(invalid)
+            if size > _MAX_PCM_BYTES:
+                raise ValueError("请把回答控制在一分钟内")
+            pcm = raw[start:end]
+    if pcm is None:
+        raise ValueError(invalid)
+    return pcm
+
+
+def _reading_wav(pcm: bytes) -> bytes:
+    # Only send the validated samples. Ancillary chunks can contain private metadata.
+    return struct.pack(
+        "<4sI4s4sI16s4sI", b"RIFF", 36 + len(pcm), b"WAVE", b"fmt ", 16,
+        _READING_FMT, b"data", len(pcm),
+    ) + pcm
+
+
+async def _reading_m4a_pcm(raw: bytes) -> bytes:
+    """Decode legacy M4A through a short-lived, seekable input."""
+    import asyncio
+
     if len(raw) < 256 or raw[4:8] != b"ftyp":
-        raise ValueError("请使用 M4A 录音")
-    # Silence sometimes produces a plausible filler phrase. Check the signal
-    # before sending it, and restrict the decoder to a short audio-only input.
+        raise ValueError("请使用 M4A 或 WAV 录音")
     with tempfile.TemporaryFile() as audio:
         audio.write(raw)
         audio.seek(0)
@@ -101,20 +142,41 @@ async def transcribe_reading_answer(raw: bytes) -> str:
             if proc.returncode is None:
                 proc.kill()
                 await proc.wait()
-    if proc.returncode or len(pcm) < 6400:
+    if proc.returncode:
         raise ValueError("录音太短或无法读取")
-    if len(pcm) > 60 * 32000:
+    return pcm
+
+
+async def transcribe_reading_answer(raw: bytes) -> str:
+    """Short bilingual read-along turns, with a decoder-free PCM WAV path."""
+    import base64
+    import httpx
+    from app.config import settings
+    from app.services.compute_routing import online_asr_provider
+
+    if online_asr_provider() == "off":
+        raise ValueError("语音识别已关闭")
+    key = (settings.dashscope_api_key or "").strip()
+    if not key:
+        raise RuntimeError("ASR unavailable")
+    is_wav = raw.startswith(b"RIFF")
+    pcm = _reading_wav_pcm(raw) if is_wav else await _reading_m4a_pcm(raw)
+    if len(pcm) < 6400:
+        raise ValueError("录音太短或无法读取")
+    if len(pcm) > _MAX_PCM_BYTES:
         raise ValueError("请把回答控制在一分钟内")
+    # Silence sometimes produces a plausible filler phrase. Check locally first.
     if not _has_speech_level(pcm):
         return ""
-    data = base64.b64encode(raw).decode("ascii")
+    mime = "audio/wav" if is_wav else "audio/m4a"
+    data = base64.b64encode(_reading_wav(pcm) if is_wav else raw).decode("ascii")
     async with httpx.AsyncClient(timeout=12) as client:
         response = await client.post(
             "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
             headers={"Authorization": f"Bearer {key}"},
             json={"model": "qwen3-asr-flash", "messages": [{
                 "role": "user", "content": [{"type": "input_audio", "input_audio": {
-                    "data": "data:audio/m4a;base64," + data,
+                    "data": f"data:{mime};base64," + data,
                 }}],
             }]},
         )
