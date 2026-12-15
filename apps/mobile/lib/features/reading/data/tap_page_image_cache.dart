@@ -27,6 +27,13 @@ class TapPageImageCache {
   static Future<Directory>? _dirFuture;
   static final Map<String, Future<File?>> _inflight = <String, Future<File?>>{};
 
+  /// 测试注入用：指定缓存目录，避免依赖 path_provider 插件。
+  @visibleForTesting
+  static void debugOverrideDirectory(Directory? dir) {
+    _dir = dir;
+    _dirFuture = dir == null ? null : Future<Directory>.value(dir);
+  }
+
   static Future<Directory> _directory() {
     final Directory? ready = _dir;
     if (ready != null) return Future<Directory>.value(ready);
