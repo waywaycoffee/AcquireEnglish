@@ -5,6 +5,7 @@ import 'dart:ui' show FrameTiming, FramePhase;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import '../global_back_bubble.dart';
 import 'sweep_pages.dart';
 
@@ -58,6 +59,20 @@ Future<void> runRouteSweep(GoRouter router) async {
   final requested = (await marker.readAsLines()).toSet();
   await marker.delete();
   final output = File('${dir.path}/sweep.jsonl');
+  final alreadyAwake = await WakelockPlus.enabled;
+  try {
+    if (!alreadyAwake) await WakelockPlus.enable();
+    await _sampleRoutes(router, requested, output);
+  } finally {
+    if (!alreadyAwake) await WakelockPlus.disable();
+  }
+}
+
+Future<void> _sampleRoutes(
+  GoRouter router,
+  Set<String> requested,
+  File output,
+) async {
   final paths = {
     ...routeInventory(router.configuration.routes),
     ...sweepPages.keys,
@@ -101,7 +116,7 @@ Future<void> runRouteSweep(GoRouter router) async {
     for (int pass = 1; pass <= 3; pass++) {
       if (pass > 1 && builder == null) {
         if (binding.lifecycleState != AppLifecycleState.resumed) break;
-        router.go('/settings/about');
+        router.go(path == '/settings/about' ? '/settings' : '/settings/about');
         await wait(450);
       }
       if (binding.lifecycleState != AppLifecycleState.resumed) break;
@@ -196,7 +211,6 @@ Future<void> runRouteSweep(GoRouter router) async {
       frames.addAll(sample);
       record['passes'] = pass;
       if (record['status'] != 'opened' ||
-          path == '/settings/about' ||
           frames.length >= 30 &&
               path != '/settings/preferences' &&
               path != '/ai-tutor/curriculum')
@@ -214,6 +228,12 @@ Future<void> runRouteSweep(GoRouter router) async {
         budget,
       ),
     );
+    record['buildSlow'] = frames
+        .where((f) => f.buildDuration.inMicroseconds > budget)
+        .length;
+    record['rasterSlow'] = frames
+        .where((f) => f.rasterDuration.inMicroseconds > budget)
+        .length;
     record['longGaps'] = gaps.where((n) => n > 100000).length;
     await output.writeAsString(
       '${jsonEncode(record)}\n',

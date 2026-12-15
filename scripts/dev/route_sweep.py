@@ -29,7 +29,7 @@ def verify(code):
 def report(raw, dest):
     header, *entries = map(json.loads, raw.splitlines())
     results = {r["path"]: r for r in entries if "path" in r}
-    fields = "path status passes scroll budgetUs frames activeFps p95Us interval95Us slow longGaps".split()
+    fields = "path status passes scroll budgetUs frames activeFps p95Us interval95Us slow longGaps buildSlow rasterSlow".split()
     with dest.with_suffix(".csv").open("w", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()

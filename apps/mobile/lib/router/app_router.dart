@@ -392,12 +392,12 @@ GoRouter goRouter(Ref ref) {
           child: ExamClozeSession(tipsMode: tips, passageId: passageId),
         );
       },
-    ),
+    ).fade(),
     GoRoute(
       path: '/exam/cloze/import',
       builder: (BuildContext context, GoRouterState state) =>
           const ExamClozeImportScreen(),
-    ),
+    ).fade(),
     GoRoute(
       path: '/exam/report',
       builder: (BuildContext context, GoRouterState state) =>
@@ -459,7 +459,7 @@ GoRouter goRouter(Ref ref) {
         );
         return ExamReadingTypeDrillScreen(type: type);
       },
-    ),
+    ).fade(),
     GoRoute(
       path: '/exam/session',
       builder: (BuildContext context, GoRouterState state) {
