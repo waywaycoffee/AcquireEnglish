@@ -148,6 +148,21 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
     }
     return books;
   }();
+  final Set<String> scheduledOrArchivedLemmas = <String>{
+    for (final WordEntry word in allEntries)
+      if (word.isSchedulable ||
+          word.scheduleStatus == VocabScheduleStatus.archived)
+        normalizeWord(word.word),
+  };
+  bool includeBookCard(SyllabusBook book, SyllabusWord entry) {
+    final String lemma = normalizeWord(entry.word);
+    if (scheduledOrArchivedLemmas.contains(lemma)) return false;
+    // Known-only word-book entries have no schedule of their own. Keep the
+    // studied syllabus card reachable for the current book.
+    if (syllabus.learnedByBook[book.id]?.contains(lemma) ?? false) return true;
+    return !coveredLemmas.contains(lemma);
+  }
+
   final Map<String, String> bookLabelByLemma = <String, String>{};
   final _AtlasVariantMap<SyllabusWord> atlasByLemma =
       _AtlasVariantMap<SyllabusWord>();
@@ -215,7 +230,7 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
   final List<ReviewSource> syllabusSources = <ReviewSource>[
     for (final SyllabusBook book in syllabusBooksForReview)
       for (final SyllabusWord entry in book.words)
-        if (!coveredLemmas.contains(normalizeWord(entry.word)))
+        if (includeBookCard(book, entry))
           ReviewSource(
             key: syllabusReviewKey(book.id, entry.word),
             kind: book.isPatternBook ? ReviewKind.sentence : ReviewKind.word,
