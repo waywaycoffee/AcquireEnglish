@@ -162,7 +162,7 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
     final LibraryCourseData? swapCourse = inputs.swapCourse;
     final List<ReadingDoc> covers = inputs.covers;
     final Map<String, int?> newWordsByDoc = inputs.newWords;
-    final Color ink = AppDesignTokens.textPrimary;
+    const Color ink = Colors.white;
     final Color muted = AppDesignTokens.textSecondary;
     final Color accent = AppDesignTokens.navAccent;
     final int listenMinutes =
@@ -438,7 +438,7 @@ class _ReadingCover extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: <Color>[
                       const Color(0x00000000),
-                      cloth.withValues(alpha: 0.15),
+                      const Color(0x99000000),
                       const Color(0xCC000000),
                     ],
                   ),

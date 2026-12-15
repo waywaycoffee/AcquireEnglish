@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:hive_ce/hive.dart';
 import 'package:common_learn_english/features/phrases/domain/chunk_course.dart';
 import 'package:common_learn_english/features/phrases/presentation/chunk_stage.dart';
 import 'package:common_learn_english/features/digital_human/domain/coach_animation_timeline.dart';
@@ -19,6 +21,39 @@ class _Book extends PhraseBookNotifier {
 }
 
 void main() {
+  testWidgets('open all scenes directly and return', (tester) async {
+    await tester.runAsync(() async {
+      final dir = await Directory.systemTemp.createTemp('chunk-prefs');
+      Hive.init(dir.path);
+      addTearDown(() async {
+        await Hive.close();
+        await dir.delete(recursive: true);
+      });
+      await Hive.openBox<String>('prefs');
+    });
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => openChunkStudio(context),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text('语块情景课'), findsOneWidget);
+    expect(find.text('全部'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
+  });
+
   testWidgets('stage survives rapid navigation and reduced motion', (
     tester,
   ) async {
