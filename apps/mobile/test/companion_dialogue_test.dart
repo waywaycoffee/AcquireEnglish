@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:common_learn_english/features/reading/data/reading_companion_client.dart';
 import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/reading/presentation/reading_companion_screen.dart';
 import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
@@ -26,6 +27,163 @@ class _Settings extends LearningSettingsNotifier {
 }
 
 void main() {
+  test('the ASR upload can be cancelled when switching to typing', () async {
+    final dio = Dio();
+    final token = CancelToken();
+    final request = Completer<RequestOptions>();
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          request.complete(options);
+          handler.reject(
+            DioException.requestCancelled(
+              requestOptions: options,
+              reason: 'Use text',
+            ),
+          );
+        },
+      ),
+    );
+    final waiting = ReadingCompanionClient(
+      dio: dio,
+    ).transcribe(bytes: [1, 2, 3], cancelToken: token);
+    final outcome = expectLater(
+      waiting,
+      throwsA(
+        isA<DioException>().having(CancelToken.isCancel, 'cancelled', true),
+      ),
+    );
+    final options = await request.future;
+    expect(options.cancelToken, same(token));
+    expect(options.receiveTimeout, const Duration(seconds: 25));
+    token.cancel();
+    await outcome;
+    dio.close();
+  });
+
+  Future<void> showGuide(
+    WidgetTester tester,
+    List<String> heard, {
+    Dio? dio,
+    Future<void>? waitForAudio,
+  }) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          companionVoiceProvider.overrideWithValue(_RecordedTeacher()),
+          learningSettingsProvider.overrideWith(_Settings.new),
+          if (dio != null)
+            readingTutorProvider.overrideWithValue(LearnLoopClient(dio: dio)),
+          wordPronunciationServiceProvider.overrideWithValue(
+            WordPronunciationService(
+              speakOverride: (text) async {
+                heard.add(text);
+                if (waitForAudio != null) await waitForAudio;
+              },
+            ),
+          ),
+        ],
+        child: const MaterialApp(
+          home: ReadingCompanionScreen(
+            materialId: 'timed',
+            materialType: 'tapbook',
+            conversation: true,
+            chunkText: 'I read all by myself. I think all by myself.',
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('a single cue follows actual playback, not text arrival', (
+    tester,
+  ) async {
+    final audio = <String>[];
+    final finish = Completer<void>();
+    await showGuide(tester, audio, waitForAudio: finish.future);
+    await tester.pump(const Duration(seconds: 15));
+    expect(audio, hasLength(1));
+    finish.complete();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 11));
+    expect(audio, hasLength(1));
+    await tester.pump(const Duration(seconds: 2));
+    expect(audio, hasLength(2));
+    expect(audio.last, contains('action'));
+    await tester.pump(const Duration(seconds: 30));
+    expect(audio, hasLength(2));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'silence never interrupts a draft and a help tap keeps the draft',
+    (tester) async {
+      final audio = <String>[];
+      await showGuide(tester, audio);
+      await tester.enterText(find.byType(TextField), 'I rea');
+      await tester.pump(const Duration(seconds: 13));
+      expect(audio, hasLength(1));
+      await tester.tap(find.text('给我提示'));
+      await tester.pump();
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'I rea',
+      );
+      expect(audio.last, contains('action'));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'switching cancels the network call and no stale speech follows',
+    (tester) async {
+      final audio = <String>[];
+      final dio = Dio();
+      late RequestOptions request;
+      late RequestInterceptorHandler pending;
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            request = options;
+            pending = handler;
+          },
+        ),
+      );
+      await showGuide(tester, audio, dio: dio);
+      await tester.enterText(
+        find.byType(TextField),
+        'Do you ever read with a friend?',
+      );
+      await tester.pump();
+      await tester.tap(find.byTooltip('发送作答'));
+      await tester.pump();
+      await tester.pump();
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(request.data['tutor_voice_style'], 'native_teacher');
+      expect(request.data['with_tts'], isFalse);
+      expect(request.data['message'], contains('What can I do without help?'));
+      await tester.tap(find.text('换个问题'));
+      await tester.pump();
+      expect(request.cancelToken!.isCancelled, isTrue);
+      pending.resolve(
+        Response(
+          requestOptions: request,
+          data: {'reply': 'Outdated question?'},
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 20));
+      expect(audio, hasLength(2));
+      expect(audio.last, contains('What comes next?'));
+      expect(find.text('Outdated question?'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'book sheet and preview change teacher context and reader position',
     (WidgetTester tester) async {
@@ -166,7 +324,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.textContaining('4 / 11 页'), findsOneWidget);
       expect(
-        find.text('This dog is light. I can lift it. Can I lift it?'),
+        find.text('Which word describes the dog, heavy or light?'),
         findsOneWidget,
       );
       await tester.ensureVisible(find.text('lift'));
@@ -181,7 +339,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       tester.view.viewInsets = const FakeViewPadding(bottom: 260);
-      await tester.enterText(find.byType(TextField), 'Yes');
+      await tester.enterText(find.byType(TextField), 'Light');
       await tester.pump();
       expect(tester.takeException(), isNull);
       expect(find.byTooltip('发送作答').hitTestable(), findsOneWidget);

@@ -48,6 +48,10 @@ const MethodChannel _nativeTtsChannel = MethodChannel(
   'com.shadowing.english/native_tts',
 );
 
+/// MediaKit confirms the end of a recorded teacher utterance. Leave a small
+/// drain interval for Android output, independent of the number of letters.
+const Duration teacherPlaybackGrace = Duration(milliseconds: 180);
+
 /// Hold playback after end-of-stream so OEM TTS / CosyVoice tails are audible.
 /// Short words ≈1s; longer spellings scale up (capped).
 Duration pronunciationEndGraceFor(String text) {
@@ -132,6 +136,7 @@ class WordPronunciationService {
       url,
       rate: rate.clamp(0.5, 1.8),
       sourceText: text.trim(),
+      completionGrace: teacherPlaybackGrace,
       onAudioDuration: onAudioDuration,
       onAudioPosition: onAudioPosition,
     );
@@ -147,8 +152,7 @@ class WordPronunciationService {
     bool allowSynthesisFallback = true,
     double? rate,
     bool forceCloud = false,
-    /// When false, skip Aliyun CosyVoice and go straight to on-device TTS
-    /// (interactive guided lessons — cloud cold synth was 3–10s per line).
+    /// Skip generic cloud synthesis for dedicated playback paths.
     bool preferCloud = true,
     void Function(Duration duration)? onAudioDuration,
     void Function(Duration position)? onAudioPosition,
@@ -274,6 +278,7 @@ class WordPronunciationService {
     String url, {
     double rate = 1.0,
     String sourceText = '',
+    Duration? completionGrace,
     void Function(Duration duration)? onAudioDuration,
     void Function(Duration position)? onAudioPosition,
   }) async {
@@ -291,7 +296,7 @@ class WordPronunciationService {
       bool started = false;
       bool finishing = false;
       bool durationNotified = false;
-      final Duration endGrace = pronunciationEndGraceFor(sourceText);
+      final Duration endGrace = completionGrace ?? pronunciationEndGraceFor(sourceText);
       // Keep the player alive after EOS so CosyVoice / long words are not cut.
       void scheduleFinish(bool ok) {
         if (result.isCompleted || finishing) return;

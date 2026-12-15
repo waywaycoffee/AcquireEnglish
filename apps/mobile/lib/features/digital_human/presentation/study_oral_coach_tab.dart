@@ -8,12 +8,10 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../data/companion_voice.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -43,6 +41,7 @@ import '../../sync/data/user_assets_service.dart';
 import '../../words/presentation/learned_vocabulary_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../data/coach_english_voices.dart';
+import '../data/companion_voice.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/live_scene_camera.dart';
 import '../data/livekit_oral_client.dart';
@@ -53,6 +52,7 @@ import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
 import '../domain/mia_speech.dart';
+import '../domain/free_chat_guidance.dart';
 import '../domain/free_chat_topic.dart';
 import '../domain/silent_idle_reminder.dart';
 import '../domain/oral_round_summary.dart';
@@ -66,6 +66,9 @@ import 'widgets/coach_avatar_stage.dart';
 import 'widgets/oral_diagnosis_card.dart';
 import 'widgets/oral_session_colors.dart';
 import 'widgets/scene_photo_sheet.dart';
+
+final Provider<OralCoachPipelineClient> oralConversationClientProvider =
+    Provider<OralCoachPipelineClient>((Ref ref) => OralCoachPipelineClient());
 
 final RegExp _hanChars = RegExp(r'[\u4e00-\u9fff]');
 
@@ -444,7 +447,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Duration get _budget => widget.sessionBudget ?? _sessionBudget;
   static const int _questTargetUtterances = 10;
 
-  final OralCoachPipelineClient _pipelineClient = OralCoachPipelineClient();
+  late final OralCoachPipelineClient _pipelineClient =
+      ref.read(oralConversationClientProvider);
   final LiveKitOralClient _liveKit = LiveKitOralClient();
   final List<_ChatBubble> _bubbles = <_ChatBubble>[];
   final Set<int> _showZhIndexes = <int>{};
@@ -457,14 +461,23 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Timer? _sessionTicker;
   late final SilentIdleReminder _idleReminder = SilentIdleReminder(
     isActive: () => mounted && _started && !_podcastPlaying && !_podcastPausedForQuestion,
-    canRemind: () => !_openingPending && !_busy && !_recordingActive && !_coachSpeaking,
-    onReminder: () => setState(() => _status = '慢慢想，准备好后按住麦克风回答；也可以点提示'),
+    canRemind: () => !_openingPending && !_busy && !_recordingActive &&
+        !_coachSpeaking && !_holdPressed && !_startingMic &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
+        ModalRoute.of(context)?.isCurrent != false,
+    onReminder: () {
+      if (_freeChat && (!widget.hintEnable || _hintGiven)) return;
+      setState(() {
+        _status = _freeChat ? _guidance.starter : '慢慢想，准备好后按住麦克风回答；也可以点提示';
+      });
+    },
   );
   bool _openingPending = false;
   DateTime? _sessionStartedAt;
   Duration _sessionLeft = _sessionBudget;
   OralCoachSession? _session;
   Future<void>? _sessionPreparation;
+  Future<bool>? _recordingConnection;
   bool _quotaConsumed = false;
   int? _coachMinutesLeft;
   late final String _historyAccount;
@@ -754,7 +767,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     return _pickScenarioForLevel(nonVideo);
   }
 
-  Future<void> _bootstrapScenariosAndStart() async {
+  Future<void> _refreshScenarios() async {
     try {
       final List<LearningScenario> remote = await ref
           .read(acquireApiClientProvider)
@@ -762,6 +775,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       if (mounted && remote.isNotEmpty) {
         setState(() {
           _scenarios = remote;
+          if (_started || _activeScenario?.isFreeChat == true) return;
           _activeScenario = _resolveScenario(
             _activeScenario?.id ?? widget.initialScenarioId,
             remote,
@@ -770,6 +784,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         });
       }
     } catch (_) {}
+  }
+
+  Future<void> _bootstrapScenariosAndStart() async {
+    // A chosen topic is local. The scenario picker can fill in later.
+    if (_activeScenario?.isFreeChat == true) {
+      unawaited(_refreshScenarios());
+    } else {
+      await _refreshScenarios();
+    }
     if (!mounted) return;
     final DigitalHumanPersona persona = ref
         .read(learningSettingsProvider)
@@ -1233,15 +1256,54 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       scenarioTaskId: scenario?.id ?? '',
       scenarioTitle: scenario?.title ?? '',
       scenarioGoal: scenario?.goal ?? '',
-      scenarioPrompt: scenario?.prompt ?? '',
+      scenarioPrompt: scenario?.isFreeChat == true
+          ? _freeChatTopic.conversationPrompt
+          : scenario?.prompt ?? '',
       sceneDescription: _sceneDescription,
       hintEnable: widget.hintEnable,
     );
   }
 
+  bool get _freeChat => _activeScenario?.isFreeChat == true &&
+      !_isGuidedTutorLesson && !_podcastPausedForQuestion && !_podcastPlaying;
+  FreeChatTopic get _freeChatTopic =>
+      widget.initialFreeChatTopic ?? FreeChatTopic.choices.first;
+  FreeChatGuidance get _guidance {
+    final _ChatBubble? previous = _bubbles.skip(_roundStartBubble).where(
+      (_ChatBubble entry) => entry.role == 'coach' && !entry.hint,
+    ).lastOrNull;
+    return FreeChatGuidance(
+      topic: _freeChatTopic,
+      previous: previous?.text ?? _freeChatTopic.question,
+      chinese: _preferChineseReply,
+    );
+  }
+
+  bool _hintGiven = false;
+
+  void _giveFreeChatHint(LearningSettingsState settings) {
+    final String hint = _guidance.hint(more: _hintGiven);
+    _idleReminder.cancel();
+    setState(() {
+      _hintGiven = true;
+      _busy = false;
+      _status = '可以先说一个词';
+      if (_bubbles.lastOrNull?.text != hint) {
+        _bubbles.add(_ChatBubble(role: 'coach', text: hint, hint: true));
+      }
+    });
+    _scrollChatToEnd();
+    unawaited(_speakCoach(hint, settings));
+  }
+
   Future<void> _requestStuckHint() async {
     if (!widget.hintEnable || _busy || _recordingActive) return;
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
+    if (_freeChat) {
+      if (!_started || _coachSpeaking || _openingPending || _holdPressed) return;
+      _giveFreeChatHint(settings);
+      return;
+    }
     setState(() {
       _busy = true;
       _status = '正在准备参考提示…';
@@ -1362,11 +1424,18 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         .replaceFirst(RegExp(r'^Exception:\s*'), '');
   }
 
+  // Both digital-human modes need an actual transcript. Avatar selection
+  // controls presentation and must never replace a recording with a placeholder.
   bool _usesVoicePipeline(LearningSettingsState settings) =>
-      settings.usesOralCoachPipeline;
+      settings.wantsDigitalHumanAvatar &&
+      settings.oralCoachPipelineUrl.trim().isNotEmpty;
 
   Future<void> _ensurePipelineSession(LearningSettingsState settings) async {
-    if (_session != null) return;
+    final String base = OralCoachPipelineClient.normalizeBaseUrl(
+      settings.oralCoachPipelineUrl,
+    );
+    if (_session?.baseUrl == base) return;
+    _session = null;
     final Future<void> preparation = _sessionPreparation ??=
         _createPipelineSession(settings, _sessionStartedAt);
     try {
@@ -1494,6 +1563,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final OralCoachSession session = await _pipelineClient.createSession(
       rawBaseUrl: settings.oralCoachPipelineUrl,
       context: _videoContext(settings: settings),
+      latencyBudget: const Duration(seconds: 8),
     );
     if (!mounted || !_started || startedAt != _sessionStartedAt) return;
     _session = session;
@@ -1696,7 +1766,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     // 兜底清理：catch/finally 分支不保证走到 await posSub.cancel()。
     final List<StreamSubscription<Duration>> posSubs =
         <StreamSubscription<Duration>>[];
-    final Duration endGrace = pronunciationEndGraceFor(sourceText);
+    final Completer<bool> ended = Completer<bool>();
+    StreamSubscription<bool>? completedSub;
+    void finish(bool completed) {
+      if (!ended.isCompleted) ended.complete(completed);
+    }
     try {
       // Fail fast on dead coach cache URLs (historically 404 → ~45s silence).
       playingSub = player.stream.playing.listen((
@@ -1704,9 +1778,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       ) {
         if (value) { started = true; if (!ready.isCompleted) ready.complete(); }
       });
-      final Future<bool> completed = player.stream.completed
-          .firstWhere((bool value) => value, orElse: () => false)
-          .timeout(const Duration(minutes: 2), onTimeout: () => false);
+      completedSub = player.stream.completed.listen(
+        (bool value) {
+          if (value && started) finish(true);
+        },
+        onDone: () => finish(false),
+        onError: (Object _) => finish(false),
+      );
       await player.open(Media(url), play: startAt == Duration.zero).timeout(const Duration(seconds: 8));
       if (startAt != Duration.zero) {
         if (!mounted || gen != _speakGen) {
@@ -1737,6 +1815,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       ) {
         if (!mounted || gen != _speakGen) return;
         _mia.position(pos);
+        // A pause or buffering event is not EOS. Some Android decoders only
+        // report reaching the full duration, without a completed event.
+        final Duration duration = player.state.duration;
+        if (duration > Duration.zero && pos >= duration) finish(true);
         final CoachAnimationTimeline? tl = _mouthTimeline;
         final DateTime? clock = _mouthClockStart;
         if (tl == null || clock == null || pos <= Duration.zero) {
@@ -1749,30 +1831,21 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         tl.resync(actualMs: pos.inMilliseconds, elapsedMs: elapsed);
       });
       posSubs.add(posSub);
-      final bool ok = await completed;
-      await playingSub.cancel();
-      await posSub.cancel();
-      posSubs.remove(posSub);
-      // Hold past EOS so CosyVoice / Edge tails are not cut when we dispose.
-      if (gen == _speakGen) {
-        await Future<void>.delayed(endGrace);
-      }
-      // A remote voice that has audibly started owns this utterance. Some
-      // Android players do not emit `completed` reliably for cached/streamed
-      // MP3, and long coach replies legitimately exceed the old 20 s timeout.
-      // Returning false here would start device TTS over the same sentence,
-      // which can sound like a male coach changes to a female coach midway.
-      return (ok || started) && gen == _speakGen;
+      final bool ok = await ended.future.timeout(
+        const Duration(minutes: 2),
+        onTimeout: () => false,
+      );
+      if (!ok || !mounted || gen != _speakGen) return false;
+      await Future<void>.delayed(teacherPlaybackGrace);
+      return mounted && gen == _speakGen;
     } catch (_) {
-      // Once audio was audible, never replay the utterance with a different
-      // fallback voice after a decoder/network completion error.
-      return started && gen == _speakGen;
+      return false;
     } finally {
+      await completedSub?.cancel();
       await playingSub?.cancel();
       for (final StreamSubscription<Duration> sub in posSubs) {
         await sub.cancel();
       }
-      posSubs.clear();
       if (identical(_speechPlayer, player)) {
         if (gen == _speakGen && _mouthTimeline != null) _endDigitalMouth();
         _speechPlayer = null;
@@ -2025,7 +2098,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       }
       if (mounted && gen == _speakGen) {
         setState(() => _coachSpeaking = false);
-        _encourageLearner();
+        if (_freeChat) {
+          if (!_hintGiven && !_openingPending) _scheduleIdlePrompt();
+        } else {
+          _encourageLearner();
+        }
       }
     }
   }
@@ -2042,6 +2119,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final String question = _talkTopics[index];
     setState(() {
       _topicCursor = index;
+      _hintGiven = false;
       _busy = true;
       _bubbles.add(_ChatBubble(role: 'coach', text: question));
       _status = '请围绕这个话题回答';
@@ -2110,7 +2188,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     });
     _armSessionClock();
     _idleReminder.reset();
-    _idleReminder.cancel();
+    _hintGiven = false;
     _openingPending = !_podcastPausedForQuestion && !_podcastPlaying;
     _scrollChatToEnd();
     unawaited(_consumeCoachQuotaIfNeeded());
@@ -2393,10 +2471,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   Future<void> _applyScenario(LearningScenario scenario) async {
     if (_busy || _coachSpeaking || _openingPending || _recordingActive || _holdPressed) return;
-    final LearningSettingsState settings = ref.read(learningSettingsProvider);
     if (widget.standalone) _saveHistory();
+    _idleReminder.cancel();
     setState(() {
       _activeScenario = scenario;
+      // Never reuse the previous scene's turn history or wait for a PATCH
+      // before showing the new opening. Start the new session in parallel.
+      _session = null;
+      _sessionPreparation = null;
       _difficulty = scenario.difficulty;
       _learningSessionId = null;
       _talkTopics = scenario.isTutorQa
@@ -2433,17 +2515,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _status = '已切换场景：${scenario.title}';
     });
     if (!widget.standalone) _saveHistory();
-    if (_session != null && _usesVoicePipeline(settings)) {
-      try {
-        await _pipelineClient.updateContext(
-          session: _session!,
-          context: _videoContext(settings: settings),
-        );
-      } catch (_) {
-        _session = null;
-        _sessionPreparation = null;
-      }
-    }
     if (!mounted) return;
     if (widget.standalone) {
       await _restoreHistoryAndStart();
@@ -2581,6 +2652,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _error = null;
       _status = '正在听你说…';
     });
+    final settings = ref.read(learningSettingsProvider);
+    // Reuse this exact attempt on release, including a failure. The next
+    // recording can reconnect, without waiting for two timeouts per turn.
+    _recordingConnection = _usesVoicePipeline(settings)
+        ? _ensurePipelineSession(settings).then<bool>(
+            (_) => true,
+            onError: (Object _) => false,
+          )
+        : null;
     try {
       final int generation = ++_oralGeneration;
       _recordingBuffer.fillRange(0, _recordingBytesWritten, 0);
@@ -2649,14 +2729,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     bool current() =>
         mounted && generation == _oralGeneration && startedAt == _sessionStartedAt;
     _recordingLimitTimer?.cancel();
-    _scheduleIdlePrompt();
+    if (!_freeChat) _scheduleIdlePrompt();
     setState(() {
       _recordingActive = false;
       _busy = true;
       _awaitingTranscript = true;
       _status = '正在转写…';
     });
-    String? path;
     try {
       await _microphone?.stop();
       if (!current()) return;
@@ -2668,7 +2747,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         sampleRate: Pcm16MonoAudio.expectedSampleRate,
       );
       _recordingBytesWritten = 0;
-      final audio = raw.trimLeadingSilence();
+      final audio = raw.trimLeadingSilence().trimTrailingSilence();
       if (!audio.hasSpeechEnergy) {
         _clearBusy('没听清，请再说一次');
         return;
@@ -2676,23 +2755,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       final quality = oralRecordingQuality(raw);
       final settings = ref.read(learningSettingsProvider);
       if (!_usesVoicePipeline(settings)) {
-        _awaitingTranscript = false;
-        if (_confirmAll || quality == VoiceQuality.crowded || quality == VoiceQuality.weak) {
-          _clearBusy('当前无法核对转写，请靠近麦克风重说');
-          return;
-        }
-        await _runLocalFreeTalk(settings: settings);
+        _clearBusy('语音服务未连接，录音未发送');
         return;
       }
-      final Directory directory = await getTemporaryDirectory();
-      if (!current()) return;
-      path =
-          '${directory.path}/oral-topic-${DateTime.now().microsecondsSinceEpoch}.wav';
-      await File(path).writeAsBytes(audio.toWav(), flush: true);
-      if (!current()) return;
       await _runPipelineFreeTalk(
         settings: settings,
-        audioPath: path,
+        wav: audio.toWav(),
         quality: quality,
         generation: generation,
       );
@@ -2703,41 +2771,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         return;
       }
       // Never retry /turn after a draft failure: it auto-confirms the audio.
+      // An expired session or late confirm must not affect the next turn.
+      _session = null;
+      _sessionPreparation = null;
       _clearBusy(_awaitingTranscript
           ? '暂时无法转写，未发送。请重说'
           : '暂时没能收到回复，请重试');
     } finally {
       if (current()) _awaitingTranscript = false;
-      if (path != null) {
-        try {
-          final File file = File(path);
-          if (file.existsSync()) {
-            await file.delete();
-          }
-        } catch (_) {}
-      }
     }
-  }
-
-  Future<void> _runLocalFreeTalk({
-    required LearningSettingsState settings,
-  }) async {
-    final String reply = _guidedCoachFallback(
-      topic: _topicLabel,
-      excerpt: widget.articleExcerpt,
-      learner: '(voice note)',
-    );
-    if (mounted) {
-      setState(() {
-        _bubbles.add(const _ChatBubble(role: 'user', text: '语音消息（暂无转写）'));
-        _bubbles.add(_ChatBubble(role: 'coach', text: reply));
-        _busy = false;
-        _status = '你可以开始说';
-      });
-      _scrollChatToEnd();
-    }
-    await _speakCoach(reply, settings);
-    _resumeArticlePodcast();
   }
 
   void _updateReplyLanguageFromLearner(String transcript) {
@@ -2770,14 +2812,22 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   Future<void> _runPipelineFreeTalk({
     required LearningSettingsState settings,
-    required String audioPath,
+    required Uint8List wav,
     required VoiceQuality quality,
     required int generation,
   }) async {
-    await _ensurePipelineSession(settings);
+    final bool connected = await _recordingConnection ?? false;
     if (!mounted || !_started || generation != _oralGeneration) return;
+    if (!connected) {
+      _clearBusy('暂时无法转写，录音未发送。请重说');
+      return;
+    }
     final session = _session;
-    if (session == null) {
+    final LearningSettingsState configured = ref.read(learningSettingsProvider);
+    if (session == null || !_usesVoicePipeline(configured) ||
+        session.baseUrl != OralCoachPipelineClient.normalizeBaseUrl(
+          configured.oralCoachPipelineUrl,
+        )) {
       _clearBusy('连接失败，请重说');
       return;
     }
@@ -2786,9 +2836,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final pending = _pendingResay;
     // A one-shot /turn writes teacher and learner history before we can
     // inspect the transcript. Use its two underlying operations separately.
-    final draft = await _pipelineClient.createDraft(
+    final draft = await _pipelineClient.createAudioDraft(
       session: session,
-      audioPath: audioPath,
+      wav: wav,
     );
     if (!current()) return;
     final raw = draft.transcript.trim();
@@ -2822,7 +2872,18 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       );
       return;
     }
-    setState(() => _status = '外教思考中…');
+    _updateReplyLanguageFromLearner(confirmed);
+    setState(() {
+      _status = '外教思考中…';
+      _bubbles.add(_ChatBubble(role: 'user', text: confirmed));
+    });
+    _scrollChatToEnd();
+    // A standalone hint command is a UI action, just like tapping the hint
+    // button. Never treat a real content question as a command or a mistake.
+    if (_freeChat && widget.hintEnable && asksForFreeChatHint(confirmed)) {
+      _giveFreeChatHint(settings);
+      return;
+    }
     final persona = settings.selectedDigitalHuman;
     final turn = await _pipelineClient.confirmDraft(
       session: session,
@@ -2832,24 +2893,20 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       ttsVoice: _coachVoice(persona),
       replyLanguage: _preferChineseReply ? 'zh' : 'en',
       textOnly: true,
+      latencyBudget: const Duration(seconds: 25),
     );
     if (!current()) return;
-    _updateReplyLanguageFromLearner(confirmed);
-    setState(() {
-      _busy = true;
-      _status = '外教思考中…';
-      _bubbles.add(_ChatBubble(role: 'user', text: confirmed));
-    });
-    _scrollChatToEnd();
-    if (!mounted || !identical(_session, session)) return;
     widget.onConfirmedLearnerTurn?.call(confirmed);
     _difficulty = turn.difficulty;
+    final bool freeChat = _freeChat;
+    final FreeChatGuidance? guidance = freeChat ? _guidance : null;
     final OralExpressionDiagnosis? diagnosis =
         turn.diagnosis ??
         (transcriptLooksChineseHeavy(confirmed)
             ? OralExpressionDiagnosis.fallback(source: confirmed)
             : null);
-    if (!_podcastPausedForQuestion && diagnosis != null && diagnosis.isUseful) {
+    if (!freeChat && !_podcastPausedForQuestion &&
+        diagnosis != null && diagnosis.isUseful) {
       if (!mounted) return;
       setState(() {
         _pendingResay = diagnosis;
@@ -2898,13 +2955,21 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final String rawSpeak = turn.avatarText.trim().isNotEmpty
         ? turn.avatarText.trim()
         : turn.coachText.trim();
-    String speakText = preferEnglishCoachReply(
-      rawSpeak,
-      allowChinese: _preferChineseReply,
-      topic: _topicLabel,
-    );
-    if (speakText.trim().isEmpty ||
-        (_learnerSeemsStuck(confirmed) && speakText.length < 24)) {
+    final OralExpressionDiagnosis? freeChatFix =
+        guidance?.correction(confirmed, diagnosis);
+    String speakText = guidance != null
+        ? guidance.reply(
+            learner: confirmed,
+            model: rawSpeak,
+            diagnosis: freeChatFix,
+          )
+        : preferEnglishCoachReply(
+            rawSpeak,
+            allowChinese: _preferChineseReply,
+            topic: _topicLabel,
+          );
+    if (!freeChat && (speakText.trim().isEmpty ||
+        (_learnerSeemsStuck(confirmed) && speakText.length < 24))) {
       speakText = _guidedCoachFallback(
         topic: _topicLabel,
         excerpt: widget.articleExcerpt,
@@ -2914,21 +2979,44 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final List<String> corrections = turn.corrections
         .map((String item) => item.trim())
         .where((String item) => item.isNotEmpty)
-        .take(3)
+        .where((String item) => guidance?.acceptsNote(confirmed, item) ?? true)
+        .take(freeChat ? 1 : 3)
         .toList(growable: false);
 
-    _applyTurnReaction(
-      corrections: corrections,
-      pronunciation: turn.pronunciationOverall,
-      learnerText: confirmed,
-    );
+    if (!freeChat) {
+      _applyTurnReaction(
+        corrections: corrections,
+        pronunciation: turn.pronunciationOverall,
+        learnerText: confirmed,
+      );
+    } else {
+      // In free chat, "simple" scores compare a transcript with itself.
+      // An unscored turn or a request for help is not evidence of mastery.
+      _hintGiven = false;
+      _idleReminder.reset();
+      if (freeChatFix != null || corrections.isNotEmpty) {
+        _flashCoachReaction(FaceExpression.empathy, const Duration(milliseconds: 900));
+      } else if (_lastSuggestedEn.isNotEmpty &&
+          _usesSuggestedPhrase(confirmed, _lastSuggestedEn)) {
+        _flashCoachReaction(FaceExpression.aha, const Duration(milliseconds: 800));
+      }
+      _lastSuggestedEn = freeChatFix?.literalEn ?? '';
+    }
 
     if (!mounted) return;
     setState(() {
+      if (freeChatFix != null) {
+        _pendingDiagnosisSaved = false;
+        _bubbles.add(_ChatBubble(
+          role: 'diagnosis',
+          text: freeChatFix.literalEn,
+          diagnosis: freeChatFix,
+        ));
+      }
       if (speakText.isNotEmpty) {
         _bubbles.add(_ChatBubble(role: 'coach', text: speakText));
       }
-      if (corrections.isNotEmpty) {
+      if (freeChatFix == null && corrections.isNotEmpty) {
         _bubbles.add(
           _ChatBubble(
             role: 'coach',
@@ -2943,7 +3031,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     });
     _scrollChatToEnd();
 
-    unawaited(_persistLearningTurn(turn));
+    unawaited(_persistLearningTurn(
+      turn,
+      freeReply: freeChat ? speakText : null,
+      freeCorrections: freeChat ? corrections : null,
+    ));
     // Unlock mic before TTS so the learner can barge in / continue quickly.
     if (mounted && _started) {
       setState(() {
@@ -3092,7 +3184,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     );
   }
 
-  Future<void> _persistLearningTurn(OralCoachTurnResult turn) async {
+  Future<void> _persistLearningTurn(
+    OralCoachTurnResult turn, {
+    String? freeReply,
+    List<String>? freeCorrections,
+  }) async {
     if (!ref.read(authSessionProvider).isLoggedIn) {
       return;
     }
@@ -3117,18 +3213,21 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         text: turn.transcript,
         machineTranscript: turn.transcript,
         scores: <String, dynamic>{
-          'overall': turn.pronunciationOverall,
-          'notes': turn.pronunciationNotes,
+          if (freeReply == null) ...{
+            'overall': turn.pronunciationOverall,
+            'notes': turn.pronunciationNotes,
+          },
         },
       );
-      if (turn.coachText.trim().isNotEmpty) {
+      final String reply = freeReply ?? turn.coachText;
+      if (reply.trim().isNotEmpty) {
         await api.appendLearningTurn(
           sessionId: sid,
           role: 'assistant',
-          text: turn.coachText,
+          text: reply,
         );
       }
-      final List<String> corrections = turn.corrections
+      final List<String> corrections = freeCorrections ?? turn.corrections
           .map((String item) => item.trim())
           .where((String item) => item.isNotEmpty)
           .take(5)
@@ -3159,7 +3258,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() {
           _questUtterances += 1;
           final double? overall = turn.pronunciationOverall;
-          if (overall != null) _roundPronScores.add(overall);
+          if (freeReply == null && overall != null) _roundPronScores.add(overall);
         });
       }
       if (_isTutorQaMode) {
@@ -4263,7 +4362,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         _pipelineClient.updateContext(
           session: session,
           context: _videoContext(),
-        ),
+        ).catchError((Object _) {}),
       );
     });
     _preferChineseReply = ref.read(coachExplainStyleProvider).speaksChinese;
@@ -4915,7 +5014,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!compact)
+            if (!compact || (_freeChat && !recording && hint != _holdMicStatus &&
+                hint != _readyStatus && hint != '你可以开始说'))
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
@@ -5027,7 +5127,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                     _DockRoundButton(
                       label: '提示',
                       icon: Icons.lightbulb_outline_rounded,
-                      onTap: _busy
+                      onTap: _busy || _recordingActive || _holdPressed ||
+                              (_freeChat && (!_started || _coachSpeaking || _openingPending))
                           ? null
                           : () => unawaited(_requestStuckHint()),
                     ),

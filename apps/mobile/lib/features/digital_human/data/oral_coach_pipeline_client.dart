@@ -38,21 +38,51 @@ class OralCoachPipelineClient {
     return _asMap(response.data);
   }
 
+  // A development ASR returns a fixed sample regardless of the recording.
+  // Refuse it at session creation (before upload) and again at draft time.
+  void _requireSpeechProvider(Map<String, dynamic> body) {
+    final Object? providers = body['providers'];
+    if (providers is Map &&
+        providers['asr']?.toString().trim().toLowerCase() == 'mock') {
+      throw StateError('语音识别服务尚未启用');
+    }
+  }
+
+  Future<Map<String, dynamic>> _postTurn(
+    String path,
+    Object data,
+    Duration budget,
+  ) async {
+    final CancelToken token = CancelToken();
+    final Response<dynamic> response = await _dio.post<dynamic>(
+      path,
+      data: data,
+      cancelToken: token,
+      options: Options(
+        contentType: data is FormData ? null : Headers.jsonContentType,
+        sendTimeout: budget,
+        receiveTimeout: budget,
+      ),
+    ).timeout(budget, onTimeout: () {
+      token.cancel('Oral coach request timed out');
+      throw TimeoutException('Oral coach request timed out', budget);
+    });
+    final Map<String, dynamic> body = _asMap(response.data);
+    _requireSpeechProvider(body);
+    return body;
+  }
+
   Future<OralCoachSession> createSession({
     required String rawBaseUrl,
     required OralCoachVideoContext context,
+    Duration latencyBudget = const Duration(seconds: 20),
   }) async {
     final String base = normalizeBaseUrl(rawBaseUrl);
-    final Response<dynamic> response = await _dio.post<dynamic>(
+    final Map<String, dynamic> body = await _postTurn(
       '$base/api/sessions',
-      data: context.toJson(),
-      options: Options(
-        contentType: Headers.jsonContentType,
-        sendTimeout: const Duration(seconds: 15),
-        receiveTimeout: const Duration(seconds: 20),
-      ),
+      context.toJson(),
+      latencyBudget,
     );
-    final Map<String, dynamic> body = _asMap(response.data);
     final String id = '${body['id'] ?? ''}'.trim();
     if (id.isEmpty) {
       throw StateError('陪练会话创建失败。');
@@ -126,20 +156,42 @@ class OralCoachPipelineClient {
     final String name = file.uri.pathSegments.isEmpty
         ? 'turn.wav'
         : file.uri.pathSegments.last;
+    return _sendDraft(
+      session: session,
+      referenceText: referenceText,
+      audio: await MultipartFile.fromFile(audioPath, filename: name),
+      latencyBudget: const Duration(minutes: 3),
+    );
+  }
+
+  /// Short microphone turns are already PCM in memory. No temporary file,
+  /// fsync, reopen or cleanup is necessary to send the same WAV multipart.
+  Future<OralCoachDraftResult> createAudioDraft({
+    required OralCoachSession session,
+    required List<int> wav,
+    Duration latencyBudget = const Duration(seconds: 15),
+  }) => _sendDraft(
+    session: session,
+    audio: MultipartFile.fromBytes(wav, filename: 'turn.wav'),
+    latencyBudget: latencyBudget,
+  );
+
+  Future<OralCoachDraftResult> _sendDraft({
+    required OralCoachSession session,
+    required MultipartFile audio,
+    required Duration latencyBudget,
+    String? referenceText,
+  }) async {
     final FormData form = FormData.fromMap(<String, dynamic>{
       if ((referenceText ?? '').trim().isNotEmpty)
         'reference_text': referenceText!.trim(),
-      'file': await MultipartFile.fromFile(audioPath, filename: name),
+      'file': audio,
     });
-    final Response<dynamic> response = await _dio.post<dynamic>(
+    final Map<String, dynamic> body = await _postTurn(
       '${session.baseUrl}/api/sessions/${session.id}/draft',
-      data: form,
-      options: Options(
-        sendTimeout: const Duration(minutes: 2),
-        receiveTimeout: const Duration(minutes: 3),
-      ),
+      form,
+      latencyBudget,
     );
-    final Map<String, dynamic> body = _asMap(response.data);
     final String draftId = '${body['draft_id'] ?? ''}'.trim();
     if (draftId.isEmpty) {
       throw StateError('转写草稿创建失败。');
@@ -165,10 +217,11 @@ class OralCoachPipelineClient {
     String? ttsVoice,
     String? replyLanguage,
     bool textOnly = false,
+    Duration latencyBudget = const Duration(minutes: 3),
   }) async {
-    final Response<dynamic> response = await _dio.post<dynamic>(
+    final Map<String, dynamic> body = await _postTurn(
       '${session.baseUrl}/api/sessions/${session.id}/confirm',
-      data: <String, dynamic>{
+      <String, dynamic>{
         'draft_id': draftId,
         if (textOnly) 'text_only': true,
         if ((confirmedText ?? '').trim().isNotEmpty)
@@ -179,13 +232,9 @@ class OralCoachPipelineClient {
         if ((replyLanguage ?? '').trim().isNotEmpty)
           'reply_language': replyLanguage!.trim(),
       },
-      options: Options(
-        contentType: Headers.jsonContentType,
-        sendTimeout: const Duration(minutes: 2),
-        receiveTimeout: const Duration(minutes: 3),
-      ),
+      latencyBudget,
     );
-    return OralCoachTurnResult.fromJson(_asMap(response.data), session.baseUrl);
+    return OralCoachTurnResult.fromJson(body, session.baseUrl);
   }
 
   /// One-shot persona TTS (greeting / local fallback). Returns absolute URL.

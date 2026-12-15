@@ -1,4 +1,10 @@
 import 'dart:async';
+import 'dart:typed_data' show Int16List;
+
+import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
+import 'package:common_learn_english/features/digital_human/data/oral_coach_pipeline_client.dart';
+import 'package:common_learn_english/features/digital_human/domain/free_chat_topic.dart';
+import 'package:common_learn_english/features/digital_human/presentation/study_oral_coach_tab.dart';
 
 import 'package:common_learn_english/features/digital_human/domain/coach_explain_style.dart';
 import 'package:common_learn_english/features/digital_human/domain/learning_scenario.dart';
@@ -13,8 +19,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Hold startup on the first request. Layout should not need the server, a
-// physical microphone, entitlement checks or a running conversation.
+// Keep the optional lesson list pending. A chosen free-chat topic must open
+// directly, without the menu fetch or a physical microphone.
 class _PendingLessons extends Fake implements AcquireApiClient {
   @override
   Future<List<LearningScenario>> fetchLearningTasks() =>
@@ -22,16 +28,95 @@ class _PendingLessons extends Fake implements AcquireApiClient {
 }
 
 class _OfflineMic extends Fake implements PronunciationMicrophone {
+  final StreamController<Uint8List> input = StreamController<Uint8List>();
   @override
-  Future<void> stop() async {}
+  Future<bool> requestPermission() async => true;
+  @override
+  Future<Stream<Uint8List>> start() async {
+    final samples = Int16List(11200);
+    for (int i = 0; i < 8000; i++) {
+      samples[i] = i.isEven ? 4200 : -4200;
+    }
+    input.add(samples.buffer.asUint8List());
+    return input.stream;
+  }
+
+  @override
+  Future<void> stop() async {
+    if (input.hasListener) unawaited(input.close());
+  }
+
   @override
   Future<void> dispose() async {}
+}
+
+class _Coach extends Fake implements OralCoachPipelineClient {
+  final List<String> events = [];
+  final Completer<OralCoachTurnResult> answer =
+      Completer<OralCoachTurnResult>();
+  String? openingVoice;
+  bool failSession = false;
+
+  @override
+  Future<OralCoachSession> createSession({
+    required String rawBaseUrl,
+    required OralCoachVideoContext context,
+    Duration latencyBudget = const Duration(seconds: 20),
+  }) async {
+    events.add(context.scenarioTaskId);
+    openingVoice = context.ttsVoice;
+    if (failSession) throw StateError('not connected');
+    return OralCoachSession(id: 'oral', baseUrl: rawBaseUrl);
+  }
+
+  @override
+  Future<OralCoachDraftResult> createAudioDraft({
+    required OralCoachSession session,
+    required List<int> wav,
+    Duration latencyBudget = const Duration(seconds: 15),
+  }) async {
+    events.add(String.fromCharCodes(wav.take(4)));
+    return const OralCoachDraftResult(
+      draftId: 'draft',
+      transcript: 'I like pieces.',
+      pronunciationOverall: 1,
+      pronunciationNotes: '',
+    );
+  }
+
+  @override
+  Future<OralCoachTurnResult> confirmDraft({
+    required OralCoachSession session,
+    required String draftId,
+    String? confirmedText,
+    String? digitalHumanId,
+    String? ttsVoice,
+    String? replyLanguage,
+    bool textOnly = false,
+    Duration latencyBudget = const Duration(minutes: 3),
+  }) async {
+    events.add('$confirmedText/$replyLanguage/$textOnly');
+    expect(ttsVoice, openingVoice);
+    return answer.future;
+  }
+}
+
+class _Voice extends Fake implements CompanionVoice {
+  final List<String> spoken = [];
+  @override
+  Future<String> resolve(
+    LearningSettingsState settings,
+    String text, {
+    String? selected,
+  }) async {
+    spoken.add(text);
+    return Completer<String>().future;
+  }
 }
 
 class _Settings extends LearningSettingsNotifier {
   @override
   LearningSettingsState build() => LearningSettingsState.defaults().copyWith(
-    oralCoachBackend: '视频陪练管线',
     oralCoachPipelineUrl: 'https://example.org',
   );
 }
@@ -42,6 +127,92 @@ class _Explain extends CoachExplainStyleNotifier {
 }
 
 void main() {
+  for (final bool offline in [false, true]) {
+    testWidgets(
+      'default free chat opens immediately and confirms real microphone data, offline=$offline',
+      (tester) async {
+        final coach = _Coach()..failSession = offline;
+        final voice = _Voice();
+        final food = FreeChatTopic.choices.firstWhere(
+          (topic) => topic.id == 'food',
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              learningSettingsProvider.overrideWith(_Settings.new),
+              acquireApiClientProvider.overrideWithValue(_PendingLessons()),
+              pronunciationMicrophoneFactoryProvider.overrideWithValue(
+                _OfflineMic.new,
+              ),
+              coachExplainStyleProvider.overrideWith(_Explain.new),
+              oralConversationClientProvider.overrideWithValue(coach),
+              companionVoiceProvider.overrideWithValue(voice),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: StudyOralCoachTab(
+                  topicSummary: 'Food',
+                  articleExcerpt: '',
+                  standalone: true,
+                  initialScenarioId: 'freechat',
+                  initialFreeChatTopic: food,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump();
+        expect(voice.spoken, [food.question]);
+        expect(coach.events, ['freechat']);
+        await tester.tap(find.byKey(const ValueKey('oral-confirm-all')));
+        await tester.pump();
+        final gesture = await tester.startGesture(
+          tester.getCenter(find.text('按住说话')),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        await gesture.up();
+        await tester.pump();
+        // StreamSubscription.cancel() can return a root-zone future.
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        if (offline) {
+          expect(coach.events, ['freechat', 'freechat']);
+          expect(voice.spoken, [food.question]);
+          expect(find.text('语音消息（暂无转写）'), findsNothing);
+          expect(find.textContaining('暂时无法转写'), findsOneWidget);
+        } else {
+          expect(coach.events, ['freechat', 'RIFF']);
+          expect(find.byType(OralTranscriptDialog), findsOneWidget);
+          await tester.enterText(find.byType(TextField), 'I like pizza.');
+          await tester.pump();
+          await tester.tap(find.text('发送'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+          expect(coach.events.last, 'I like pizza./en/true');
+          expect(
+            find.textContaining('I like pizza.', findRichText: true),
+            findsOneWidget,
+          );
+          coach.answer.complete(
+            OralCoachTurnResult.fromJson({
+              'transcript': 'I like pizza.',
+              'coach_text': 'Which pizza toppings do you like? Who makes it?',
+            }, 'https://example.org'),
+          );
+          await tester.pump();
+          await tester.pump();
+          expect(voice.spoken.last, 'Which pizza toppings do you like?');
+          expect(find.text('按住说话'), findsOneWidget);
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   for (final guided in [false, true]) {
     testWidgets(
       'oral coach keeps teacher, transcript control and mic accessible, guided=$guided',
@@ -63,6 +234,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
+              oralConversationClientProvider.overrideWithValue(_Coach()),
+              companionVoiceProvider.overrideWithValue(_Voice()),
               learningSettingsProvider.overrideWith(_Settings.new),
               acquireApiClientProvider.overrideWithValue(_PendingLessons()),
               pronunciationMicrophoneFactoryProvider.overrideWithValue(

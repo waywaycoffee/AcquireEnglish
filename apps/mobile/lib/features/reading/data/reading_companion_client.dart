@@ -68,6 +68,7 @@ class ReadingCompanionClient {
   Future<Map<String, dynamic>> transcribe({
     required List<int> bytes,
     String filename = 'answer.m4a',
+    CancelToken? cancelToken,
   }) async {
     final FormData form = FormData.fromMap(<String, dynamic>{
       'audio': MultipartFile.fromBytes(
@@ -77,11 +78,12 @@ class ReadingCompanionClient {
     });
     final Response<dynamic> response = await _dio.post<dynamic>(
       _resolve('api/learn-loop/tutor/reading-asr'),
+      cancelToken: cancelToken,
       data: form,
       options: Options(
         headers: _headers,
-        receiveTimeout: const Duration(seconds: 120),
-        sendTimeout: const Duration(seconds: 60),
+        receiveTimeout: const Duration(seconds: 25),
+        sendTimeout: const Duration(seconds: 15),
       ),
     );
     return _asMap(response.data);
