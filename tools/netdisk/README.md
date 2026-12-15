@@ -49,3 +49,17 @@ services/api/.venv/bin/python tools/netdisk/night_ingest.py \
 守护进程放在 `~/.acquireenglish/night-ingest/runner.sh`，用 `nohup bash ~/.acquireenglish/night-ingest/runner.sh &` 启动；崩溃会自动重启，到 08:00 自行收尾。
 
 不要改用 LaunchAgent：launchd 拉起的进程没有外置卷访问权限，访问 `/Volumes/HIKVISION` 会直接报 `Operation not permitted`（`launchctl submit` 实测复现），plist 版本已停用。
+
+### 批量复核
+
+已有试题文件可用以下命令批量复核，并重建试卷库：
+
+```sh
+services/api/.venv/bin/python tools/netdisk/review_batch.py <源目录> <处理结果目录>
+```
+
+已核准题目独立保存在原卷旁的 `.verified-answers.jsonl`，绑定原卷 SHA-256。
+重新拆卷时，只恢复分卷、大题、题号、题干、选项和阅读材料完全一致的唯一题目。
+原卷文件或已核准答案发生冲突时，停止该卷处理。扫描卷仅对明确编号且题数、选项、
+答案完整一致的笔试单选组开启自动判分。其余题保留待复核原因。
+雅思文字层样卷继续由各题型解析器匹配官方答案。

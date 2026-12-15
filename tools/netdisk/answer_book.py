@@ -143,3 +143,55 @@ def attach(rows, page_texts):
             if (row.get("paper") or "") == name:
                 row["paper_reference"] = ref
     return hit
+
+def verify_groups(rows):
+    """Auto-grade complete, explicitly numbered written single-choice groups."""
+    groups = {}
+    for row in rows:
+        group = (row.get("paper"), row.get("section"))
+        groups.setdefault(group, []).append(row)
+    approved = 0
+    for (_, section), items in groups.items():
+        heading = re.fullmatch(r"([一二三四五六七八九十]+)[、.\s]*单项选择。?[（(](\d+)分[）)]", section or "")
+        pending = [row for row in items if row.get("needs_review")]
+        if not pending:
+            continue
+        for row in pending:
+            row["review_reason"] = ("题型或大题编号无法可靠识别" if not heading else
+                                    "整组题号、题干、选项或参考答案未通过校验")
+        if not heading:
+            continue
+        references = {row.get("paper_reference") for row in items}
+        if len(references) != 1 or None in references:
+            continue
+        reference = references.pop()
+        _, marker, written = reference.partition("【笔试答案】")
+        if not marker:
+            continue
+        number = heading[1]
+        pattern = rf"(?m)^{number}[、.\s]*(\d+\s*[.．]\s*[A-D](?:\s*\d+\s*[.．]\s*[A-D])*)"
+        matches = re.findall(pattern, written)
+        keys = re.findall(r"(\d+)\s*[.．]\s*([A-D])", matches[0]) if len(matches) == 1 else []
+        expected = list(range(1, int(heading[2]) + 1))
+        if [int(key) for key, _ in keys] != expected:
+            continue
+        if sorted(row["q_no"] for row in items) != expected:
+            continue
+        answers = {int(key): value for key, value in keys}
+        # A missing OCR blank, incomplete options or a corrected key blocks the group.
+        if any(
+            row.get("q_type") != "choice"
+            or "____" not in row["stem"]
+            or not re.fullmatch(r"ABC[D]?", "".join(option["key"] for option in row["options"]))
+            or not all(option["text"].strip() for option in row["options"])
+            or answers[row["q_no"]] not in {option["key"] for option in row["options"]}
+            or (not row.get("needs_review") and row.get("answer") != answers[row["q_no"]])
+            for row in items
+        ):
+            continue
+        for row in pending:
+            row.pop("review_reason", None)
+            row.update(answer=answers[row["q_no"]], needs_review=False,
+                       answer_evidence=f"笔试答案第{number}大题")
+        approved += len(pending)
+    return approved
