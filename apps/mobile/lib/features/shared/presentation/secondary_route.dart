@@ -39,6 +39,10 @@ bool isSecondaryPagePath(String path) {
 }
 
 String? currentRoutePath(BuildContext context) {
+  // A plain Navigator.push has no Page in the shell branch registry.
+  // Looking it up via GoRouterState.of can walk back to the same nested
+  // Navigator indefinitely. Let the AppBar pop the local route instead.
+  if (ModalRoute.of(context)?.settings is! Page<Object?>) return null;
   try {
     return GoRouterState.of(context).uri.path;
   } catch (_) {
