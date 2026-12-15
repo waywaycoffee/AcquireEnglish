@@ -25,6 +25,7 @@ import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../membership/presentation/pro_member_badge.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/coach_overlay_gate.dart';
@@ -376,10 +377,15 @@ class _AiTutorPhotoChatScreenState
     _speech.prepare(spoken);
     _beginMouth(spoken);
     try {
+      final settings = ref.read(learningSettingsProvider);
+      final audio = await companionVoice.resolve(settings, spoken);
+      if (!mounted || gen != _speakGen) return;
       await ref.read(wordPronunciationServiceProvider).speak(
         spoken,
+        recordedUrl: audio,
+        allowSynthesisFallback: false,
+        rate: 1.0,
         language: _ttsLanguageFor(spoken),
-        // 交互场景不等云端冷启动，直接走本机 TTS。
         preferCloud: false,
         onSpeechWav: (bytes) {
           if (mounted && gen == _speakGen) _speech.waveform(bytes);
@@ -395,7 +401,11 @@ class _AiTutorPhotoChatScreenState
         },
       );
     } catch (_) {
-      // 设备 TTS 不可用时保持文字提示，不阻塞拍照流程。
+      if (mounted && gen == _speakGen) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text('老师语音暂不可用，请稍后重试')),
+        );
+      }
     } finally {
       if (gen == _speakGen) {
         _endMouth();

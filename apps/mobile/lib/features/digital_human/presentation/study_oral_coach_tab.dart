@@ -8,7 +8,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_tts/flutter_tts.dart';
+import '../data/companion_voice.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -469,7 +469,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   int? _coachMinutesLeft;
   late final String _historyAccount;
   String? _voicePlaybackLabel;
-  String? _configuredLocalVoiceSignature;
   int _roundStartBubble = 0;
   int _lastRoundTurns = 0;
   List<String> _lastRoundExpressions = const <String>[];
@@ -623,7 +622,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   /// Bumped to cancel in-flight coach TTS when the learner barges in.
   int _speakGen = 0;
-  final FlutterTts _cartoonTts = FlutterTts();
 
   /// Local cartoon atlas mouth cues (scheme 2).
   CoachViseme _coachMouth = CoachViseme.closed;
@@ -704,7 +702,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         ? RecordPronunciationMicrophone(recorder: _OralRecorder())
         : factory();
     // 本机 TTS 在 Android 26+ / iOS 会按词回调字符区间；用它把估计时间轴钉回真实语速。
-    _cartoonTts.setProgressHandler(_onTtsWordProgress);
     _talkTopics = _localHeuristicTalkTopics();
     _activeScenario = _resolveScenario(
       widget.initialScenarioId,
@@ -887,7 +884,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _idleReminder.cancel();
     _liveSceneTimer?.cancel();
     unawaited(_liveSceneCamera.stop());
-    unawaited(_cartoonTts.stop());
     unawaited(_speechPlayer?.stop());
     _liveKit.onSpeakingChanged = null;
     unawaited(_liveKit.disconnect());
@@ -948,26 +944,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() => _coachMouth = next);
       }
     });
-  }
-
-  /// 本机 TTS 的词边界回调：把"读到第几个字"换算成时间轴上的位置。
-  void _onTtsWordProgress(String text, int start, int end, String word) {
-    final CoachAnimationTimeline? tl = _mouthTimeline;
-    final DateTime? clock = _mouthClockStart;
-    if (tl == null || clock == null) {
-      return;
-    }
-    if (!mounted || text.trim() != _mouthSpeechText || _speechPlayer != null) return;
-    _mia.word(start);
-    final int? ms = tl.msForTextOffset(start);
-    if (ms == null) {
-      return;
-    }
-    final int elapsed = DateTime.now().difference(clock).inMilliseconds;
-    if (elapsed < 150) {
-      return;
-    }
-    tl.resync(actualMs: ms, elapsedMs: elapsed);
   }
 
   /// 远端 TTS 拿到真实音频时长后重排一次时间轴。
@@ -1524,30 +1500,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _difficulty = session.difficulty;
   }
 
-  bool _usesCloudVoice(DigitalHumanPersona persona) =>
-      !_preferChineseReply ||
-      isBilingualCoachVoice(_englishVoiceId ?? persona.recommendedVoiceId);
-
-  String _coachVoice(DigitalHumanPersona persona) {
-    if (persona.id == 'mia') return coachPreviewVoice(persona, _englishVoiceId);
-    // Always bind to *this* persona — never a stale global / Mia hardcode.
-    // Chinese reply without a bilingual cloud voice → that persona's Edge zh.
-    if (_preferChineseReply && !_usesCloudVoice(persona)) {
-      return persona.edgeVoice(chinese: true);
-    }
-    final String? preferred = _englishVoiceId ?? persona.recommendedVoiceId;
-    if (preferred != null && preferred.trim().isNotEmpty) {
-      return preferred.trim();
-    }
-    // Never send Edge Neural ids into the qwen-audio pipeline — that forces
-    // Edge TTS and the wrong "外教" timbre, then 404 cache playback stalls.
-    if (persona.isAsianAppearance) {
-      return bilingualVoiceIdForPersona(persona);
-    }
-    return persona.isFemaleVoice
-        ? 'qwen-audio-3.0-tts-flash-loongnorahu'
-        : 'qwen-audio-3.0-tts-flash-loongadriangao';
-  }
+  String _coachVoice(DigitalHumanPersona persona) =>
+      coachPreviewVoice(persona, _englishVoiceId);
 
   Future<void> _loadVoiceFor(DigitalHumanPersona persona) async {
     String? selected;
@@ -2005,139 +1959,45 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     try {
       await player?.dispose();
     } catch (_) {}
-    try {
-      await _cartoonTts.stop();
-    } catch (_) {}
     if (mounted && _coachSpeaking) {
       setState(() => _coachSpeaking = false);
     }
   }
 
-  bool _mostlyEnglish(String line) {
-    int latin = 0;
-    int cjk = 0;
-    for (final int code in line.codeUnits) {
-      if ((code >= 0x41 && code <= 0x5a) || (code >= 0x61 && code <= 0x7a)) {
-        latin++;
-      } else if (code >= 0x4e00 && code <= 0x9fff) {
-        cjk++;
-      }
-    }
-    return latin >= 6 && latin >= cjk;
-  }
-
-  Future<void> _speakCoach(
-    String text,
-    LearningSettingsState settings, {
-    String? ttsUrl,
-    String? language,
-  }) async {
-    final String speak = text.trim();
-    if (!mounted || !_started || speak.isEmpty || _holdPressed || _recordingActive) {
-      return;
-    }
-    final persona = ref.read(learningSettingsProvider).selectedDigitalHuman;
-    final bool matchPreview = persona.id == 'mia';
-    if (!matchPreview &&
-        language == null &&
-        (ttsUrl ?? '').trim().isEmpty &&
-        speak.contains(RegExp(r'[\u4e00-\u9fff]')) &&
-        speak.contains(RegExp(r'[A-Za-z]{3,}'))) {
-      final List<String> chunks = speak
-          .split(RegExp(r'(?<=[。！？.!?])\s*'))
-          .map((String s) => s.trim())
-          .where((String s) => s.isNotEmpty)
-          .toList(growable: false);
-      if (chunks.length > 1) {
-        for (final String chunk in chunks) {
-          if (!mounted || !_started) return;
-          final int expected = _speakGen + 1;
-          await _speakCoach(
-            chunk,
-            settings,
-            ttsUrl: ttsUrl,
-            language: _mostlyEnglish(chunk) ? 'en' : 'zh',
-          );
-          if (_speakGen != expected || _holdPressed || _recordingActive) return;
-        }
-        return;
-      }
-    }
-    final int gen = ++_speakGen;
-    if (mounted) setState(() => _coachSpeaking = true);
+  Future<void> _speakCoach(String text, LearningSettingsState settings) async {
+    final speak = text.trim();
+    if (!mounted || !_started || speak.isEmpty || _holdPressed || _recordingActive) return;
+    final current = ref.read(learningSettingsProvider);
+    final persona = current.selectedDigitalHuman;
+    final speaker = _coachVoice(persona);
+    final gen = ++_speakGen;
+    setState(() {
+      _coachSpeaking = true;
+      _voicePlaybackLabel = '正在准备老师语音…';
+    });
     try {
-      final bool usesCloudVoice = _usesCloudVoice(persona);
-      // A pre-rendered turn has no speaker metadata. Use the preview path.
-      String? remote = matchPreview ? null : ttsUrl;
-      String provider = '';
-      if (remote == null || remote.isEmpty) {
-        try {
-          final ({String url, String provider})? result =
-              await _pipelineClient.synthesizeSpeechWithProvider(
-            rawBaseUrl: settings.oralCoachPipelineUrl,
-            text: speak,
-            digitalHumanId: persona.id,
-            ttsVoice: _coachVoice(persona),
-            language: matchPreview && isBilingualCoachVoice(_coachVoice(persona))
-                ? 'zh'
-                : language ?? (_preferChineseReply ? 'zh' : 'en'),
-            latencyBudget: matchPreview
-                ? const Duration(seconds: 12)
-                : const Duration(milliseconds: 1200),
-          );
-          if (gen != _speakGen) return;
-          remote = result?.url;
-          provider = result?.provider ?? '';
-        } catch (_) {
-          // Use device TTS if the voice service is unavailable.
-        }
-      }
-      if (!mounted || !_started || gen != _speakGen) return;
-      if (remote != null && remote.isNotEmpty) {
-        setState(
-          () => _voicePlaybackLabel = switch (provider) {
-            'qwen-audio' => '阿里云陪练音色',
-            'edge' => usesCloudVoice ? '备用音色 · Edge' : '中文音色 · Edge',
-            _ => '在线音色',
-          },
-        );
-        if (await _playRemoteTts(remote, gen: gen, sourceText: speak)) {
-          return;
-        }
-      }
-      if (!mounted || !_started || gen != _speakGen) return;
-      if (matchPreview) {
-        setState(() => _voicePlaybackLabel = 'Mia 音色暂不可用，点消息喇叭重试');
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(
-            content: const Text('Mia 的语音暂时无法播放'),
-            action: SnackBarAction(
-              label: '重试',
-              onPressed: () {
-                if (!mounted || gen != _speakGen || !_started || _busy) return;
-                final current = ref.read(learningSettingsProvider);
-                if (current.selectedDigitalHuman.id == persona.id) {
-                  unawaited(_speakCoach(speak, current));
-                }
-              },
-            ),
-          ),
-        );
-        return;
-      }
-      setState(() => _voicePlaybackLabel = '流畅模式 · 本机音色');
-      final bool chineseVoice =
-          (language ?? (_preferChineseReply ? 'zh' : 'en')) == 'zh';
-      await _configureLocalPersonaVoice(persona, chinese: chineseVoice);
-      await _cartoonTts.awaitSpeakCompletion(true);
-      if (!mounted || !_started || gen != _speakGen) return;
-      _beginDigitalMouth(speak);
-      await _cartoonTts.speak(speak).timeout(const Duration(seconds: 90));
-      // OEM onDone often fires before the last syllable finishes.
-      if (mounted && gen == _speakGen) {
-        await Future<void>.delayed(pronunciationEndGraceFor(speak));
+      final url = await companionVoice.resolve(current, speak, selected: speaker);
+      if (!mounted || !_started || gen != _speakGen ||
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) return;
+      setState(() => _voicePlaybackLabel = '已选音色');
+      if (!await _playRemoteTts(url, gen: gen, sourceText: speak)) {
+        throw StateError('Voice playback failed');
       }
     } catch (_) {
+      if (!mounted || !_started || gen != _speakGen) return;
+      setState(() => _voicePlaybackLabel = '所选音色暂不可用，点消息喇叭重试');
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: const Text('老师语音暂时无法播放'),
+          action: SnackBarAction(label: '重试', onPressed: () {
+            if (!mounted || gen != _speakGen || !_started || _busy) return;
+            final latest = ref.read(learningSettingsProvider);
+            if (latest.selectedDigitalHuman.id == persona.id) {
+              unawaited(_speakCoach(speak, latest));
+            }
+          }),
+        ),
+      );
     } finally {
       if (gen == _speakGen && _mouthTimeline != null) {
         _endDigitalMouth();
@@ -2146,85 +2006,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         setState(() => _coachSpeaking = false);
         _encourageLearner();
       }
-    }
-  }
-
-  /// Device TTS fallback: pick a gendered local voice + persona pitch/rate.
-  Future<void> _configureLocalPersonaVoice(
-    DigitalHumanPersona persona, {
-    bool? chinese,
-  }) async {
-    final bool chineseVoice = chinese ?? _preferChineseReply;
-    final String locale = persona.locale(chinese: chineseVoice);
-    final String signature =
-        '${persona.id}|$locale|${persona.localPitch}|${persona.localSpeechRate}';
-    if (_configuredLocalVoiceSignature == signature) return;
-    await _cartoonTts.setLanguage(locale);
-    await _cartoonTts.setPitch(persona.localPitch);
-    await _cartoonTts.setSpeechRate(persona.localSpeechRate);
-    try {
-      final dynamic raw = await _cartoonTts.getVoices;
-      if (raw is! List) {
-        return;
-      }
-      final String localeKey = locale.toLowerCase().replaceAll('_', '-');
-      final String localePrefix = localeKey.split('-').first;
-      final bool wantFemale = persona.isFemaleVoice;
-      Map<String, String>? best;
-      int bestScore = -1;
-      for (final dynamic item in raw) {
-        if (item is! Map) {
-          continue;
-        }
-        final String name = '${item['name'] ?? ''}'.toLowerCase();
-        final String voiceLocale = '${item['locale'] ?? ''}'
-            .toLowerCase()
-            .replaceAll('_', '-');
-        if (voiceLocale.isEmpty && name.isEmpty) {
-          continue;
-        }
-        int score = 0;
-        if (voiceLocale == localeKey || name.contains(localeKey)) {
-          score += 4;
-        } else if (voiceLocale.startsWith(localePrefix) ||
-            name.startsWith(localePrefix)) {
-          score += 2;
-        } else {
-          continue;
-        }
-        final bool looksFemale = RegExp(
-          r'female|woman|girl|aria|jenny|xiaoxiao|xiaoyi|sfg|language',
-        ).hasMatch(name);
-        final bool looksMale = RegExp(
-          r'male|man|boy|guy|prabhat|yunxi|yunjian|tpd|x-m',
-        ).hasMatch(name);
-        if (wantFemale && looksFemale) {
-          score += 3;
-        } else if (!wantFemale && looksMale) {
-          score += 3;
-        } else if (wantFemale && looksMale) {
-          score -= 2;
-        } else if (!wantFemale && looksFemale) {
-          score -= 2;
-        }
-        // Prefer neural / enhanced when available.
-        if (name.contains('neural') || name.contains('enhanced')) {
-          score += 1;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          best = <String, String>{
-            'name': '${item['name'] ?? ''}',
-            'locale': '${item['locale'] ?? locale}',
-          };
-        }
-      }
-      if (best != null && best['name']!.isNotEmpty) {
-        await _cartoonTts.setVoice(best);
-      }
-      _configuredLocalVoiceSignature = signature;
-    } catch (_) {
-      _configuredLocalVoiceSignature = signature;
     }
   }
 
@@ -3153,7 +2934,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _speakCoach(
         speakText,
         settings,
-        ttsUrl: speakText == rawSpeak ? turn.ttsUrl?.trim() : null,
       ).whenComplete(() {
         _resumeArticlePodcast();
         if (_isGuidedTutorLesson) {
@@ -4165,7 +3945,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _speakGen++;
     _endDigitalMouth();
     _saveHistory();
-    await _cartoonTts.stop();
     await _speechPlayer?.stop();
     if (!mounted) return;
     final ValueChanged<OralRoundSummary>? onRoundFinished =

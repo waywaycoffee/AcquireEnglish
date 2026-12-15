@@ -83,7 +83,6 @@ const List<CoachEnglishVoice> coachVoices = <CoachEnglishVoice>[
 
 /// Legacy ids → the one id the server and reading packs use now.
 const Map<String, String> coachVoiceAliases = <String, String>{
-  'longanlingxi': 'longanlingxin_v3.1',
 };
 
 String normalizeCoachVoiceId(String? id) {
@@ -132,7 +131,7 @@ List<CoachEnglishVoice> coachVoicesForPersona(DigitalHumanPersona persona) =>
 // Reset Mia's previous voice once, while respecting future picker changes.
 String coachVoicePreferenceKey(DigitalHumanPersona persona) =>
     persona.id == 'mia'
-        ? '$coachEnglishVoicePreference:mia:flash30'
+        ? '$coachEnglishVoicePreference:mia:plus31_02'
         : '$coachEnglishVoicePreference:${persona.id}';
 
 Future<String?> readCoachVoicePreference(

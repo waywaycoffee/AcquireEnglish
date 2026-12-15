@@ -238,8 +238,8 @@ class OralCoachPipelineClient {
       throw TimeoutException('Voice latency budget exceeded', latencyBudget);
     });
     final Map<String, dynamic> body = _asMap(response.data);
-    // Never play a substitute speaker in place of Mia's auditioned voice.
-    if (digitalHumanId == 'mia' &&
+    // Only dual-host podcasts explicitly request an Edge Neural speaker.
+    if (!(ttsVoice ?? '').toLowerCase().endsWith('neural') &&
         body['provider'] != 'qwen-audio' &&
         body['provider'] != 'cache') {
       return null;

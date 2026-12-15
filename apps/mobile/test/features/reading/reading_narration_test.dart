@@ -32,18 +32,24 @@ void main() {
             heard.add(url);
             if (fault == 'stop') active = false;
           },
-          device: (ReadingSpeakUnit u) async => heard.add('local ${u.text}'),
+          synthesize: (ReadingSpeakUnit u) async {
+            switches++;
+            return 'same voice ${u.text}';
+          },
           onUnit: (_) {},
-          onFallback: () => switches++,
         );
       }
       expect(heard, switch (fault) {
         'stop' => ['One.'],
         'normal' => ['One.', 'Two.', 'Three.'],
-        'first' => ['local One.', 'local Two.', 'local Three.'],
-        _ => ['One.', 'local Two.', 'local Three.'],
+        'first' => ['same voice One.', 'same voice Two.', 'same voice Three.'],
+        _ => ['One.', 'same voice Two.', 'Three.'],
       });
-      expect(switches, session.local ? 1 : 0);
+      expect(switches, switch (fault) {
+        'first' => 3,
+        'decode' || 'prefetch' => 1,
+        _ => 0,
+      });
     });
   }
 }

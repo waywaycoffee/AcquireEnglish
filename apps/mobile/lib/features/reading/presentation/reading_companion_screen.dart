@@ -12,6 +12,7 @@ import 'package:record/record.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../player/data/pronunciation_providers.dart';
 import '../../player/domain/pronunciation_assessment.dart';
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../digital_human/presentation/widgets/coach_landscape.dart';
 import '../../digital_human/presentation/widgets/oral_session_colors.dart';
@@ -560,8 +561,16 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
     _stopVoice = stop;
     try {
+      final settings = ref.read(learningSettingsProvider);
+      final audio = await companionVoice.resolve(settings, text);
+      if (!mounted || _stopVoice != stop ||
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
+              settings.selectedDigitalHuman.id) return;
       await player.speak(
         text,
+        recordedUrl: audio,
+        allowSynthesisFallback: false,
+        rate: 1.0,
         preferCloud: false,
         onSpeechWav: (bytes) {
           if (mounted && _stopVoice == stop) _mia.waveform(bytes);
@@ -584,7 +593,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         language: RegExp(r'[一-龥]').hasMatch(text) ? 'zh-CN' : 'en-US',
       );
     } catch (_) {
-      if (mounted) setState(() => _error = '暂时无法朗读，可以继续看文字。');
+      if (mounted && _stopVoice == stop) setState(() => _error = '伴读音频暂不可用，请点消息喇叭重试。');
     } finally {
       if (_stopVoice == stop) {
         _stopVoice = null;

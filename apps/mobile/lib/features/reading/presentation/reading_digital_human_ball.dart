@@ -18,6 +18,7 @@ import '../../membership/domain/oral_explore_entitlements.dart';
 import '../../player/data/pronunciation_providers.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -523,24 +524,24 @@ class _ReadingCoachAskSheetState extends ConsumerState<ReadingCoachAskSheet> {
     if (spoken.isEmpty || !_coachVoiceEnabled) return;
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     try {
-      final String? url = await _pipeline.synthesizeSpeech(
-        rawBaseUrl: settings.oralCoachPipelineUrl,
-        text: spoken,
-        digitalHumanId: persona.id,
-        ttsVoice: readingCoachVoiceForPersona(persona),
-        language: 'zh',
-      );
-      if (!mounted) return;
-      if (url != null && url.isNotEmpty) {
+      final url = await companionVoice.resolve(settings, spoken);
+      if (!mounted || !_coachVoiceEnabled || _recordingActive ||
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) return;
+      if (url.isNotEmpty) {
         await ref.read(wordPronunciationServiceProvider).speak(
               spoken,
               recordedUrl: url,
+              preferCloud: false,
+              rate: 1.0,
               allowSynthesisFallback: false,
             );
         return;
       }
-    } catch (_) {}
-    // No device/OEM fallback — avoids “AI 语音偷跑”.
+    } catch (_) {
+      if (mounted && _coachVoiceEnabled) {
+        setState(() => _error = '所选音色暂不可用，请稍后重试');
+      }
+    }
   }
 
   Future<void> _onHoldStart() async {
@@ -859,16 +860,6 @@ class _ReadingCoachAskSheetState extends ConsumerState<ReadingCoachAskSheet> {
     _scrollToEnd();
 
     if (!_coachVoiceEnabled) return;
-    if (turn.ttsUrl != null && turn.ttsUrl!.isNotEmpty) {
-      try {
-        await ref.read(wordPronunciationServiceProvider).speak(
-              shown,
-              recordedUrl: turn.ttsUrl,
-              allowSynthesisFallback: false,
-            );
-        return;
-      } catch (_) {}
-    }
     await _speakCoach(shown, settings);
   }
 

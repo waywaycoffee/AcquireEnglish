@@ -28,6 +28,7 @@ import '../../ai_tutor/presentation/companion_proactive_teach.dart';
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
 import '../../player/presentation/widgets/ai_grammar_analysis_sheet.dart';
 import '../../player/presentation/widgets/subtitle_chunk_highlight.dart';
+import '../../digital_human/data/oral_coach_pipeline_client.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_lookup_service.dart';
 import '../../shared/presentation/book_page_flip.dart';
@@ -1195,22 +1196,39 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
     );
   }
 
+  Future<String> _generateSelectedNarration(String text, String voiceId) async {
+    final result = await OralCoachPipelineClient().synthesizeSpeechWithProvider(
+      rawBaseUrl: ref.read(learningSettingsProvider).oralCoachPipelineUrl,
+      digitalHumanId: 'reader',
+      ttsVoice: voiceId,
+      language: 'en',
+      text: text,
+      latencyBudget: const Duration(seconds: 15),
+    );
+    if (result == null) throw StateError('所选音色暂不可用');
+    return result.url;
+  }
+
   Future<void> _speakReading(String text, {double? rate}) async {
     if (!await _allowReadingAudio()) return;
     final generation = _continuousGeneration;
     try {
       final reader = ref.read(wordPronunciationServiceProvider);
-      final url = await ref
+      final voiceId = _ttsGender.aliyunVoiceId;
+      var url = await ref
           .read(acquireApiClientProvider)
-          .readingSpeech(text, _ttsGender.aliyunVoiceId)
+          .readingSpeech(text, voiceId)
           .timeout(const Duration(seconds: 4))
           .catchError((Object _) => '');
       if (!mounted || generation != _continuousGeneration) return;
+      if (url.isEmpty) url = await _generateSelectedNarration(text, voiceId);
+      if (!mounted || generation != _continuousGeneration || voiceId != _ttsGender.aliyunVoiceId) return;
       _localReader = reader;
       await reader.speak(
         text,
         rate: rate ?? _effectiveRate,
-        recordedUrl: url.isEmpty ? null : url,
+        recordedUrl: url,
+        allowSynthesisFallback: false,
         preferCloud: false,
       );
       if (generation == _continuousGeneration) _localReader = null;
@@ -1417,25 +1435,16 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
     try {
       // Finished books already have public packs. Read those before any
       // authenticated enqueue, so a stale login cannot hide existing audio.
-      // A long novel keeps one voice: 龙安风悦 or 龙泽. Try the reader's
-      // voice first, then the other book-pair id.
-      final List<String> publishedVoices = <String>[
-        voiceId,
-        if (voiceId != 'longanfengyue') 'longanfengyue',
-        if (voiceId != 'longze_v3.1') 'longze_v3.1',
-      ];
-      for (final String publishedVoice in publishedVoices) {
-        final Map<String, dynamic>? published = await api
-            .fetchPublishedReadingSpeechPack(
-              relativePath: readingSharedPackRelativePath(
-                docId: doc.id,
-                voice: publishedVoice,
-                pageIndex: pageIndex,
-              ),
-              voice: voiceId,
-            );
-        if (published == null) continue;
-        final Map<String, String> publishedUrls = readingPackUrlByText(
+      final published = await api.fetchPublishedReadingSpeechPack(
+        relativePath: readingSharedPackRelativePath(
+          docId: doc.id,
+          voice: voiceId,
+          pageIndex: pageIndex,
+        ),
+        voice: voiceId,
+      );
+      if (published != null) {
+        final publishedUrls = readingPackUrlByText(
           published,
           absoluteUrl: api.absoluteReadingMediaUrl,
         );
@@ -1522,7 +1531,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
         if (initial.isEmpty) ahead = null;
         if (initial.isNotEmpty) {
           spoke = true;
-          final pack = narration.local || index.isNotEmpty
+          final pack = index.isNotEmpty
               ? null
               : await (ahead ?? _warmPageSpeech(doc, pageIndex: pageIndex))
                     .timeout(
@@ -1546,7 +1555,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
             resolve: (unit) =>
                 _resolveSpeakUrl(unit: unit, voiceId: voiceId, packUrls: urls),
             onUnit: (i) {
-              if (index.isEmpty && !narration.local &&
+              if (index.isEmpty &&
                   i == units.length - 1 &&
                   pageIndex + 1 < _pages.length) {
                 ahead = _warmPageSpeech(doc, pageIndex: pageIndex + 1);
@@ -1558,24 +1567,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                 _audioPos = _audioDur = Duration.zero;
               });
             },
-            onFallback: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('云端配音暂不可用，本次改用设备英文朗读')),
-              );
-            },
-            device: (unit) async {
-              final reader = ref.read(wordPronunciationServiceProvider);
-              _localReader = reader;
-              try {
-                await reader.speak(
-                  unit.text,
-                  rate: _effectiveRate,
-                  preferCloud: false,
-                );
-              } finally {
-                if (active()) _localReader = null;
-              }
-            },
+            synthesize: (unit) => _generateSelectedNarration(unit.text, voiceId),
             play: (url, unit) async {
               try {
                 await player.stop();
@@ -1706,9 +1698,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              narration.local
-                  ? '设备英文朗读不可用，请检查系统英文语音包'
-                  : readingSpeechFailureMessage(error),
+              '所选音色暂时无法播放，请稍后重试。',
             ),
           ),
         );

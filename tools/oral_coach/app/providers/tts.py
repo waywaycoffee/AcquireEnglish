@@ -179,7 +179,7 @@ class CoachTts:
         try:
             return await self.english.synthesize(text, out_path, **options)
         except Exception as exc:
-            if (digital_human_id or '').strip().lower() == 'mia':
+            if voice or (digital_human_id or '').strip().lower() == 'mia':
                 # Don't cache a different speaker under the requested Mia voice.
                 raise
             logger.warning('Coach TTS fell back to Edge (%s)', type(exc).__name__)

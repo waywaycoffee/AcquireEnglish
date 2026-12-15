@@ -1,18 +1,16 @@
 import 'reading_continuous_tts.dart';
 
-/// Retain the same local narrator after the first unavailable sentence.
+/// Retry a missing clip using the selected narrator, then resume the book.
 /// Attach error handlers immediately, even for speculative requests.
 class ReadingNarration {
-  bool local = false;
 
   Future<void> page({
     required List<ReadingSpeakUnit> units,
     required bool Function() active,
     required Future<String> Function(ReadingSpeakUnit) resolve,
     required Future<void> Function(String, ReadingSpeakUnit) play,
-    required Future<void> Function(ReadingSpeakUnit) device,
+    required Future<String> Function(ReadingSpeakUnit) synthesize,
     required void Function(int) onUnit,
-    required void Function() onFallback,
   }) async {
     Future<String> lookup(ReadingSpeakUnit unit) async {
       try {
@@ -26,22 +24,19 @@ class ReadingNarration {
     for (int i = 0; i < units.length && active(); i++) {
       final ReadingSpeakUnit unit = units[i];
       onUnit(i);
-      if (!local) {
-        final String url = await (pending ?? lookup(unit));
-        if (!active()) return;
-        if (url.isNotEmpty) {
-          pending = i + 1 < units.length ? lookup(units[i + 1]) : null;
-          try {
-            await play(url, unit);
-            continue;
-          } catch (_) {
-            if (!active()) return;
-          }
+      final url = await (pending ?? lookup(unit));
+      if (!active()) return;
+      pending = i + 1 < units.length ? lookup(units[i + 1]) : null;
+      if (url.isNotEmpty) {
+        try {
+          await play(url, unit);
+          continue;
+        } catch (_) {
+          if (!active()) return;
         }
-        local = true;
-        onFallback();
       }
-      if (active()) await device(unit);
+      final generated = await synthesize(unit);
+      if (active()) await play(generated, unit);
     }
   }
 }

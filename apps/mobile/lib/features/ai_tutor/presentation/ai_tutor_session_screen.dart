@@ -20,6 +20,7 @@ import '../../learn_loop/data/learn_loop_client.dart';
 import '../../membership/domain/module_access.dart';
 import '../../membership/presentation/premium_gate.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -133,7 +134,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   ];
   bool _voiceDialogue = true;
   /// `cn_teacher` | `native_teacher`
-  String _tutorVoiceStyle = 'cn_teacher';
+  int _voiceRequest = 0;
   bool _captionsExpanded = false;
   bool _holdPressed = false;
   bool _recording = false;
@@ -415,12 +416,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : const <String>['再讲细一点', '给我举个例子'];
       });
       _scrollToEnd();
-      if (_voiceDialogue && cached.hasAudio) {
-        await _playTutorReply(
-          text: cached.reply,
-          audioBase64: cached.audioBase64,
-          audioUrl: cached.audioUrl,
-        );
+      if (_voiceDialogue) {
+        await _playTutorReply(text: cached.reply);
       }
       return;
     }
@@ -567,8 +564,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : _contextExcerpt,
         timedMediaId: _timedMediaId,
         timeSeconds: _timeSeconds,
-        withTts: _voiceDialogue,
-        tutorVoiceStyle: _tutorVoiceStyle,
+        withTts: false,
+        tutorVoiceStyle: 'cn_teacher',
         companionMode: _companionMode.apiValue,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
@@ -599,12 +596,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : const <String>['再讲细一点', '给我举个例子'];
         _busy = false;
       });
-      if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
-        await _playTutorReply(
-          text: finalReply,
-          audioBase64: audioB64,
-          audioUrl: audioUrl,
-        );
+      if (_voiceDialogue) {
+        await _playTutorReply(text: finalReply);
       }
     } catch (_) {
       if (!mounted) return;
@@ -647,8 +640,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         contextPassage: _contextPassage.isNotEmpty
             ? _contextPassage
             : _contextExcerpt,
-        withTts: _voiceDialogue,
-        tutorVoiceStyle: _tutorVoiceStyle,
+        withTts: false,
+        tutorVoiceStyle: 'cn_teacher',
         companionMode: CompanionMode.dailyLesson.apiValue,
       );
       if (!mounted) return;
@@ -677,11 +670,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       });
       if (_voiceDialogue) {
         unawaited(
-          _playTutorReply(
-            text: reply,
-            audioBase64: '${res['audio_base64'] ?? ''}',
-            audioUrl: '${res['audio_url'] ?? ''}',
-          ),
+          _playTutorReply(text: reply),
         );
       }
       _scrollToEnd();
@@ -764,8 +753,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : _contextExcerpt,
         timedMediaId: _timedMediaId,
         timeSeconds: _timeSeconds,
-        withTts: _voiceDialogue,
-        tutorVoiceStyle: _tutorVoiceStyle,
+        withTts: false,
+        tutorVoiceStyle: 'cn_teacher',
         companionMode: _companionMode.apiValue,
       );
       final String reply = '${res['reply'] ?? ''}'.trim();
@@ -818,12 +807,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
             : followups;
         _busy = false;
       });
-      if (_voiceDialogue && (audioB64.isNotEmpty || audioUrl.isNotEmpty)) {
-        await _playTutorReply(
-          text: finalReply,
-          audioBase64: audioB64,
-          audioUrl: audioUrl,
-        );
+      if (_voiceDialogue) {
+        await _playTutorReply(text: finalReply);
       }
       if (intent == CompanionVoiceIntent.understood) {
         _showReaction(CoachMotion.encouraging, const Duration(milliseconds: 1200));
@@ -853,24 +838,20 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     });
   }
 
-  Future<void> _playTutorReply({
-    required String text,
-    String audioBase64 = '',
-    String audioUrl = '',
-  }) async {
-    final String base =
-        ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
-    if (!mounted || _stagePaused || _holdPressed || _recording) return;
-    _spokenText = text;
-    // A track replacement can retain playing=true throughout the transition.
-    _speech.prepare(text);
-    _replyTimeline = null;
+  Future<void> _playTutorReply({required String text}) async {
+    if (!mounted || _stagePaused || _holdPressed || _recording || !_voiceDialogue) return;
+    final generation = ++_voiceRequest;
+    final settings = ref.read(learningSettingsProvider);
     try {
-      await _replyAudio.playReply(
-        audioBase64: audioBase64,
-        audioUrl: audioUrl,
-        apiBase: base,
-      );
+      await _replyAudio.stop();
+      final audio = await companionVoice.resolve(settings, text);
+      if (!mounted || generation != _voiceRequest || _stagePaused ||
+          _holdPressed || _recording || !_voiceDialogue ||
+          ref.read(learningSettingsProvider).digitalHumanId != settings.digitalHumanId) return;
+      _spokenText = text;
+      _speech.prepare(text);
+      _replyTimeline = null;
+      await _replyAudio.playReply(audioUrl: audio);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -881,6 +862,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   }
 
   Future<void> _onVoiceHoldStart() async {
+    _voiceRequest++;
     _holdPressed = true;
     if (_busy || _recording) return;
     await _replyAudio.stop();
@@ -1395,7 +1377,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                     expressionLabel: widget.proactiveTeach || widget.embedded,
                     onTogglePause: () {
                       setState(() => _stagePaused = !_stagePaused);
-                      if (_stagePaused) unawaited(_replyAudio.stop());
+                      if (_stagePaused) { _voiceRequest++; unawaited(_replyAudio.stop()); }
                     },
                     onShadow: () => unawaited(_openGuided()),
                     onBoardFallback: () {
@@ -1531,7 +1513,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                                           (_ChatTurn t) => t.role == 'assistant',
                                           orElse: () => const _ChatTurn(
                                             role: 'assistant',
-                                            text: '像口语课堂：中英都能说，按住问我',
+                                            text: '使用当前老师的选定音色，按住问我',
                                           ),
                                         )
                                         .text)
@@ -1590,6 +1572,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                       selected: !_voiceDialogue,
                       onTap: () => setState(() {
                         _voiceDialogue = false;
+                        _voiceRequest++;
+                        unawaited(_replyAudio.stop());
                         _captionsExpanded = true;
                         _askMode = true;
                       }),
@@ -1610,29 +1594,9 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
                   child: Row(
                     children: <Widget>[
-                      _OutlineChip(
-                        label: _tutorVoiceStyle == 'cn_teacher'
-                            ? '中教腔 ✓'
-                            : '中教腔',
-                        selected: _tutorVoiceStyle == 'cn_teacher',
-                        onTap: () => setState(
-                          () => _tutorVoiceStyle = 'cn_teacher',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      _OutlineChip(
-                        label: _tutorVoiceStyle == 'native_teacher'
-                            ? '外教腔 ✓'
-                            : '外教腔',
-                        selected: _tutorVoiceStyle == 'native_teacher',
-                        onTap: () => setState(
-                          () => _tutorVoiceStyle = 'native_teacher',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '像口语课堂：中英都能说',
+                          '使用当前老师的选定音色',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

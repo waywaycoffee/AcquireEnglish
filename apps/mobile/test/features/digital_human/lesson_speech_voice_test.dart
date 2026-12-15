@@ -36,11 +36,11 @@ void main() {
   test('personas that are already bilingual do not change speaker', () {
     expect(
       lessonSpeechVoice(persona: _persona('mia'), text: '看着沙发，跟我说一说。'),
-      'longanfengyue',
+      'longanfengyue_v3.1',
     );
     expect(
       lessonSpeechVoice(persona: _persona('mia'), text: 'Hello!'),
-      'longanfengyue',
+      'longanfengyue_v3.1',
     );
     expect(normalizeCoachVoiceId('longanfengyue'), 'longanfengyue');
   });

@@ -15,16 +15,14 @@ import '../../learn_loop/data/learn_loop_client.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../ai_tutor/presentation/companion_course_chrome.dart';
+import '../data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
-import '../../shared/data/aliyun_speech_service.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../words/domain/vocab_card_kind.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../../words/presentation/word_clip_launch.dart';
-import '../data/coach_english_voices.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/guided_lesson_client.dart';
-import '../data/oral_coach_pipeline_client.dart';
 import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
@@ -145,13 +143,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final int ms = DateTime.now().difference(_dhOpenedAt).inMilliseconds;
     debugPrint('[DH +${ms}ms] $tag: $message');
   }
-
-  /// B/C: text → CosyVoice/GPU MP3 URL (memory). Survives the lesson session.
-  final Map<String, String> _speechUrlCache = <String, String>{};
-  final Set<String> _speechWarmInflight = <String>{};
-
-  /// D: skip GPU pipeline briefly after a miss so ECS cache stays primary.
-  DateTime? _gpuTtsCooldownUntil;
 
   /// One-shot celebrate / encourage after follow-read scoring.
   CoachMotion? _scoreReaction;
@@ -489,7 +480,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         _dhLog('boot', '脚本没有段，讲解不会开讲');
       }
       // Prefetch persona CosyVoice MP3s into ECS+memory cache while UI paints.
-      _warmPersonaSpeechCache(script);
+      _prefetchAround(0);
       unawaited(_speakNarration());
     } on GuidedLessonQuotaException catch (e) {
       _dhLog('boot', '配额不足：${e.message}');
@@ -675,19 +666,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     return RegExp(r'[\u4e00-\u9fff]').hasMatch(text) ? 'zh-CN' : 'en-US';
   }
 
-  /// One timbre for this line. Chinese beats stay on a bilingual speaker so
-  /// an English-only persona voice does not hand the Han span to another voice.
-  String _speechVoiceFor(String text) {
-    final DhSegment? seg = _current;
-    final bool lessonIsChinese = seg != null &&
-        RegExp(r'[\u4e00-\u9fff]').hasMatch(seg.narration);
-    return lessonSpeechVoice(
-      persona: _selectedPersona,
-      text: text,
-      sameSpeakerAsChinese: lessonIsChinese,
-    );
-  }
-
   DigitalHumanPersona get _selectedPersona =>
       ref.read(learningSettingsProvider).selectedDigitalHuman;
 
@@ -707,194 +685,20 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     return lines;
   }
 
-  /// Baked persona clip for exactly this line, else ''.
-  /// narration → narration_audio_url, demo → demo_audio_url. Never crosses
-  /// them: an English take under a Chinese sentence made the timbre jump.
-  String _bakedUrlFor(DhSegment seg, String line) {
-    final String spoken = line.trim();
-    if (spoken.isEmpty) return '';
-    // Baked clips belong to one persona; another avatar must not lip-sync to it.
-    final String bakedFor = seg.audioPersona.trim();
-    if (bakedFor.isNotEmpty && bakedFor != _selectedPersona.id) return '';
-    final String narration = seg.narration.trim();
-    final String demo = seg.demoText.trim();
-    String matchingClip(String url) {
-      final String clip = url.trim();
-      if (_selectedPersona.id != 'mia') return clip;
-      // Legacy clips carry only the persona and may contain the 3.1 voice.
-      final String? path = Uri.tryParse(clip)?.path;
-      return path?.endsWith('-${_speechVoiceFor(spoken)}.mp3') == true
-          ? clip
-          : '';
-    }
-
-    final String narrationUrl = matchingClip(seg.narrationAudioUrl);
-    final String demoUrl = matchingClip(seg.demoAudioUrl);
-    if (spoken == narration && narrationUrl.isNotEmpty) return narrationUrl;
-    if (spoken == demo && demoUrl.isNotEmpty) return demoUrl;
-    if (spoken == narration && demo == narration && demoUrl.isNotEmpty) {
-      return demoUrl;
-    }
-    return '';
-  }
-
-  void _rememberSpeechUrl(String text, String url) {
-    final String key = text.trim();
-    final String value = url.trim();
-    if (key.isEmpty || value.isEmpty) return;
-    _speechUrlCache[key] = value;
-  }
-
-  /// D — optional oral-coach pipeline persona voice (cloud CosyVoice).
-  /// Cold synth measured 4.4–9.8s on prod, so the foreground budget only
-  /// covers warm hits; background warming gets the long budget.
-  Future<String?> _tryGpuPersonaSpeech(
-    String text, {
-    Duration budget = const Duration(milliseconds: 2600),
-  }) async {
-    final DateTime? cool = _gpuTtsCooldownUntil;
-    if (cool != null && DateTime.now().isBefore(cool)) {
-      return null;
-    }
-    final LearningSettingsState settings = ref.read(learningSettingsProvider);
-    final String pipeline = settings.oralCoachPipelineUrl.trim();
-    if (pipeline.isEmpty) return null;
-    try {
-      final ({String url, String provider})? hit =
-          await OralCoachPipelineClient().synthesizeSpeechWithProvider(
-        rawBaseUrl: pipeline,
-        text: text,
-        digitalHumanId: _selectedPersona.id,
-        ttsVoice: _speechVoiceFor(text),
-        language: _ttsLanguageFor(text).startsWith('zh') ? 'zh' : 'en',
-        latencyBudget: budget,
-      );
-      final String? url = hit?.url.trim();
-      if (url == null || url.isEmpty) {
-        // Empty body = pipeline reachable but no audio; retry soon, not 45s.
-        _gpuTtsCooldownUntil =
-            DateTime.now().add(const Duration(seconds: 8));
-        return null;
-      }
-      _rememberSpeechUrl(text, url);
-      return url;
-    } catch (_) {
-      // Timeout is the normal cold-synth case — do not lock the path out.
-      _gpuTtsCooldownUntil = DateTime.now().add(const Duration(seconds: 5));
-      return null;
-    }
-  }
-
-  /// B — ECS/OSS reading-speech cache for the persona voice.
-  Future<String?> _tryEcsPersonaSpeech(
-    String text, {
-    Duration budget = const Duration(milliseconds: 1800),
-  }) async {
-    final AliyunSpeechService aliyun = ref.read(aliyunSpeechServiceProvider);
-    if (!aliyun.isAvailable) return null;
-    try {
-      final String? url = await aliyun
-          .resolveAudioUrl(text, voice: _speechVoiceFor(text))
-          .timeout(budget);
-      if (url == null || url.trim().isEmpty) return null;
-      _rememberSpeechUrl(text, url);
-      return url.trim();
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Resolve playable URL: memory → race(GPU D, ECS B) → null (device TTS).
-  /// [background] uses the long synth budget because nobody is waiting.
-  Future<String?> _resolvePersonaSpeechUrl(
-    String text, {
-    bool background = false,
-  }) async {
-    final String spoken = text.trim();
-    if (spoken.isEmpty) return null;
-    final String? cached = _speechUrlCache[spoken];
-    if (cached != null && cached.isNotEmpty) return cached;
-
-    final Completer<String?> winner = Completer<String?>();
-    int remaining = 2;
-    void offer(String? url) {
-      final String value = (url ?? '').trim();
-      if (winner.isCompleted) return;
-      remaining--;
-      if (value.isNotEmpty) {
-        winner.complete(value);
-      } else if (remaining == 0) {
-        winner.complete(null);
-      }
-    }
-
-    final Duration budget = background || _selectedPersona.id == 'mia'
-        ? const Duration(milliseconds: 12000)
-        : const Duration(milliseconds: 3200);
-    final Future<String?> gpu = _tryGpuPersonaSpeech(spoken, budget: budget);
-    final Future<String?> ecs = _tryEcsPersonaSpeech(
-      spoken,
-      budget: background ? budget : const Duration(milliseconds: 1800),
-    );
-    unawaited(gpu.then(offer));
-    unawaited(ecs.then(offer));
-
-    final String? hit = await winner.future.timeout(budget, onTimeout: () => null);
-    if (hit != null) _rememberSpeechUrl(spoken, hit);
-    return hit;
-  }
-
-  /// Warm one line into memory without blocking the UI.
-  void _warmSpeechLine(String text) {
-    final String spoken = text.trim();
-    if (spoken.length < 4) return;
-    if (_speechUrlCache.containsKey(spoken)) return;
-    if (_speechWarmInflight.contains(spoken)) return;
-    _speechWarmInflight.add(spoken);
-    unawaited(() async {
-      try {
-        await _resolvePersonaSpeechUrl(spoken, background: true);
-      } finally {
-        _speechWarmInflight.remove(spoken);
-      }
-    }());
-  }
-
-  /// C — while on [index], prefetch this + next segment lines.
   void _prefetchAround(int index) {
-    final DhScript? script = _script;
+    final script = _script;
     if (script == null) return;
+    final settings = ref.read(learningSettingsProvider);
     for (int i = index; i <= index + 1 && i < script.segments.length; i++) {
-      for (final String line in _speechLinesForSegment(script.segments[i])) {
-        final String baked = _bakedUrlFor(script.segments[i], line);
-        if (baked.isNotEmpty) {
-          _rememberSpeechUrl(line, baked);
-          continue;
-        }
-        _warmSpeechLine(line);
+      for (final line in _speechLinesForSegment(script.segments[i])) {
+        unawaited(companionVoice.resolve(settings, line).then<void>(
+          (_) {}, onError: (Object _) {},
+        ));
       }
     }
   }
 
-  /// B — warm whole lesson (capped) after boot; C handles the hot path.
-  void _warmPersonaSpeechCache(DhScript script) {
-    final List<String> lines = <String>[];
-    for (final DhSegment seg in script.segments) {
-      for (final String line in _speechLinesForSegment(seg)) {
-        final String baked = _bakedUrlFor(seg, line);
-        if (baked.isNotEmpty) {
-          _rememberSpeechUrl(line, baked);
-        }
-        lines.add(line);
-      }
-    }
-    for (final String line in lines.take(12)) {
-      _warmSpeechLine(line);
-    }
-    _prefetchAround(0);
-  }
-
-  Future<void> _speakUtterance(String text, {String? recordedUrl}) async {
+  Future<void> _speakUtterance(String text) async {
     final String spoken = text.trim();
     if (spoken.isEmpty) return;
     final int gen = ++_speakGen;
@@ -912,7 +716,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     // 让后面所有段落的讲解全部跳过。超出预估两倍仍没结束时强制释放。
     _speakWatchdog?.cancel();
     final int rawWatchdogMs = estimate.inMilliseconds * 2 + 5000 +
-        (_selectedPersona.id == 'mia' ? 12000 : 0);
+        12000;
     final int watchdogMs =
         rawWatchdogMs > 45000 ? 45000 : (rawWatchdogMs < 6000 ? 6000 : rawWatchdogMs);
     _speakWatchdog = Timer(Duration(milliseconds: watchdogMs), () {
@@ -923,36 +727,19 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     // C: start fetching the next beat while this one resolves/plays.
     _prefetchAround(_index);
     try {
-      // B/C/D stack for real persona voice:
-      // 1) segment demo_audio_url (OSS lesson pregen) → instant
-      // 2) memory cache from warm/prefetch
-      // 3) race GPU pipeline (D) vs ECS CosyVoice cache (B)
-      // 4) device TTS fallback — never stall ~10s
-      String? playUrl = (recordedUrl == null || recordedUrl.trim().isEmpty)
-          ? null
-          : recordedUrl.trim();
-      if (playUrl != null) {
-        _rememberSpeechUrl(spoken, playUrl);
-      } else {
-        final int t0 = DateTime.now().millisecondsSinceEpoch;
-        playUrl = await _resolvePersonaSpeechUrl(spoken);
-        _dhLog(
-          'speak $_speakSeq',
-          '解析音频 ${DateTime.now().millisecondsSinceEpoch - t0}ms → '
-          '${playUrl == null ? '无（走设备 TTS）' : '有音频'}',
-        );
-      }
-      _dhLog(
-        'speak $_speakSeq',
-        '调 speak() 语言=${_ttsLanguageFor(spoken)} '
-        '音频=${playUrl == null ? '设备合成' : '录音 MP3'}',
+      final personaId = _selectedPersona.id;
+      final playUrl = await companionVoice.resolve(
+        ref.read(learningSettingsProvider), spoken,
       );
       if (!mounted || gen != _speakGen) return;
-      _beginDigitalMouth(spoken, deviceTts: playUrl == null, estimated: estimate);
+      if (_selectedPersona.id != personaId) return;
+      _beginDigitalMouth(spoken, deviceTts: false, estimated: estimate);
       await ref.read(wordPronunciationServiceProvider).speak(
             spoken,
             language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
+            rate: 1.0,
+            allowSynthesisFallback: false,
             preferCloud: false,
             onSpeechWav: (bytes) {
               if (mounted && gen == _speakGen) _mia.waveform(bytes);
@@ -969,6 +756,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         'speak() 返回，耗时 ${DateTime.now().millisecondsSinceEpoch - _speakStartMs}ms',
       );
     } catch (e, st) {
+      if (mounted && gen == _speakGen) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text('所选音色暂不可用，请重新播放')),
+        );
+      }
       _dhLog('speak $_speakSeq', 'speak() 抛错：$e\n${st.toString().split('\n').first}');
       rethrow;
     } finally {
@@ -1022,13 +814,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         : (seg?.narration ?? '');
     if (text.trim().isEmpty || _speaking) return;
     try {
-      final String baked = seg == null ? '' : _bakedUrlFor(seg, text);
-      await _speakUtterance(
-        text,
-        recordedUrl: baked.isEmpty ? null : baked,
-      );
+      await _speakUtterance(text);
     } catch (_) {
-      // Local TTS may be unavailable; text board remains usable.
+      // Voice service may be unavailable; text board remains usable.
     }
   }
 
@@ -1084,9 +872,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     );
     final int expectedGen = _speakGen + 1;
     try {
-      // Baked clip for this exact line (narration ≠ demo take).
-      final String baked = _bakedUrlFor(seg, spoken);
-      await _speakUtterance(spoken, recordedUrl: baked.isEmpty ? null : baked);
+      await _speakUtterance(spoken);
     } catch (e, st) {
       _dhLog('narration', '播放抛错：$e\n${st.toString().split('\n').first}');
       return;
@@ -1199,7 +985,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final bool useCartoon =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
-    unawaited(_speakUtterance(line));
+    unawaited(_speakUtterance(line).catchError((Object _) {}));
     await showGuidedLessonScoreCelebration(
       context,
       score: score,

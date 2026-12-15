@@ -120,9 +120,13 @@ class OralCoachPipeline:
         voice = (tts_voice or '').strip().lower()
         lang = (language or 'en').strip().lower() or 'en'
         payload = f'{persona}|{voice}|{lang}|{text.strip()}'
-        if persona == 'mia':
+        if persona == 'mia' and not voice:
+            payload = 'mia-default-plus31|' + payload
+        elif persona == 'mia':
             # Previous cache entries may contain Edge fallback or the old speaker.
             payload = 'mia-preview-v2|' + payload
+        elif voice and not voice.endswith('neural'):
+            payload = 'selected-speaker-v1|' + payload
         return hashlib.sha256(payload.encode('utf-8')).hexdigest()[:40]
 
     async def synthesize_speech_with_provider(

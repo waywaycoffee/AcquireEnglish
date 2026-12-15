@@ -60,7 +60,7 @@ def test_edge_fallback_uses_catalog_voice_per_persona(monkeypatch, tmp_path):
 def test_mia_default_matches_preview_and_avoids_old_cache():
     import hashlib
     from app.pipeline import OralCoachPipeline
-    assert resolve_persona_speaker(voice='', digital_human_id='mia') == 'longanfengyue'
+    assert resolve_persona_speaker(voice='', digital_human_id='mia') == 'longanfengyue_v3.1'
     old = hashlib.sha256(b'mia|longanfengyue|en|Hello').hexdigest()[:40]
     key = OralCoachPipeline._tts_cache_key(
         'Hello', digital_human_id='mia', tts_voice='longanfengyue', language='en',

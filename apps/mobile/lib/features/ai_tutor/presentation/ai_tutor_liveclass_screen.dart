@@ -11,6 +11,7 @@ import '../../digital_human/data/live_scene_camera.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
+import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/app_orientation.dart';
@@ -151,18 +152,27 @@ class _AiTutorLiveclassScreenState
     final int gen = ++_speakGen;
     if (mounted) setState(() => _speaking = true);
     try {
+      final audio = await companionVoice.resolve(
+        ref.read(learningSettingsProvider), spoken,
+      );
+      if (!mounted || gen != _speakGen) return;
       await ref
           .read(wordPronunciationServiceProvider)
           .speak(
             spoken,
             language: _ttsLanguageFor(spoken),
-            recordedUrl: scene.demoAudioUrl.trim().isEmpty
-                ? null
-                : scene.demoAudioUrl.trim(),
+            recordedUrl: audio,
+            allowSynthesisFallback: false,
+            rate: 1.0,
             preferCloud: false,
           );
     } catch (_) {
-      // Device TTS missing — board text still shows.
+      if (mounted && gen == _speakGen) {
+        setState(() { _playing = false; _speaking = false; });
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          const SnackBar(content: Text('所选音色暂不可用，请重新播放')),
+        );
+      }
     }
     if (!mounted || gen != _speakGen) return;
     setState(() => _speaking = false);

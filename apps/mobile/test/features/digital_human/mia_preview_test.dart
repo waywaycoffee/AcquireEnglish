@@ -7,8 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final mia = digitalHumanCatalog.firstWhere((p) => p.id == 'mia');
   test('Mia uses auditioned default or an explicit saved speaker', () {
-    expect(coachPreviewVoice(mia, null), 'longanfengyue');
-    expect(coachPreviewVoice(mia, 'invalid'), 'longanfengyue');
+    expect(coachPreviewVoice(mia, null), 'longanfengyue_v3.1');
+    expect(coachPreviewVoice(mia, 'invalid'), 'longanfengyue_v3.1');
     expect(coachPreviewVoice(mia, 'longanfengyue_v3.1'), 'longanfengyue_v3.1');
   });
   for (final provider in ['edge', 'cache', 'qwen-audio', '']) {
