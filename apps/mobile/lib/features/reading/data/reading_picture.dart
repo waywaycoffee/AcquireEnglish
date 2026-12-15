@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../domain/companion_dialogue.dart';
+import '../domain/picture_lesson.dart';
 
 /// Only book ID and page index go over the wire. The path keys local revisions.
 typedef ReadingPageKey = ({String bookId, int index, String imagePath});
@@ -17,12 +18,16 @@ class PictureObservation {
     required this.question,
     required this.hint,
     required this.word,
+    this.lessons = const <String, PictureLesson>{},
   });
   final String side;
   final String detail;
   final String question;
   final String hint;
   final String word;
+  final Map<String, PictureLesson> lessons;
+
+  PictureLesson? lessonFor(String band) => lessons[band] ?? lessons['starter'];
 
   String get ask => switch (side) {
     'left' => 'Look on the left. $question',
@@ -54,7 +59,22 @@ class PictureObservation {
         hint.isEmpty) {
       return null;
     }
+    final Map<String, PictureLesson> plans = <String, PictureLesson>{};
+    final Object? rawLessons = raw['lessons'];
+    if (rawLessons is Map<Object?, Object?>) {
+      for (final String band in const <String>[
+        'starter',
+        'builder',
+        'explorer',
+      ]) {
+        final PictureLesson? plan = PictureLesson.parse(rawLessons[band]);
+        if (plan != null && plan.band == band && plan.groundedIn(detail)) {
+          plans[band] = plan;
+        }
+      }
+    }
     return PictureObservation(
+      lessons: Map<String, PictureLesson>.unmodifiable(plans),
       side: side,
       detail: detail,
       question: question,
@@ -62,6 +82,30 @@ class PictureObservation {
       word: word,
     );
   }
+}
+
+/// RAZ AA–D start with short responses, E–J build sentences, K+ extend them.
+/// Offer one easier band if the learner has recently needed repeated help.
+String pictureLessonBand(
+  String level,
+  String bookId, {
+  required bool needsHints,
+}) {
+  final String? fromId = RegExp(
+    '^raz-(aa|[a-z])-',
+  ).firstMatch(bookId.toLowerCase())?[1];
+  final String supplied = level.trim().toLowerCase().replaceFirst(
+    RegExp(r'^(?:raz[- ]*)?(?:level\s*)?'),
+    '',
+  );
+  final String code = fromId ?? supplied;
+  if (RegExp(r'^[k-z]$|^[bc][12]$').hasMatch(code)) {
+    return needsHints ? 'builder' : 'explorer';
+  }
+  if (RegExp(r'^[e-j]$|^a2$').hasMatch(code)) {
+    return needsHints ? 'starter' : 'builder';
+  }
+  return 'starter';
 }
 
 class ReadingPicture {
@@ -150,15 +194,26 @@ class ReadingPictureClient {
   final String _base;
   final String _token;
   final Dio _dio;
-  final Map<ReadingPageKey, Future<ReadingPicture>> _pending =
-      <ReadingPageKey, Future<ReadingPicture>>{};
+  final Map<(ReadingPageKey, bool), Future<ReadingPicture>> _pending =
+      <(ReadingPageKey, bool), Future<ReadingPicture>>{};
   final Map<ReadingPageKey, ReadingPicture> _cache =
       <ReadingPageKey, ReadingPicture>{};
   bool _closed = false;
 
   ReadingPicture? cached(ReadingPageKey key) => _cache[key];
 
-  Future<ReadingPicture> load(ReadingPageKey key) {
+  Future<ReadingPicture> load(ReadingPageKey key) =>
+      _request(key, prepared: false);
+
+  // Separate in-flight lookups. A read-only miss must not swallow a deliberate
+  // analysis, nor should opening a page wait for an ongoing paid request.
+  Future<ReadingPicture> prepared(ReadingPageKey key) =>
+      _request(key, prepared: true);
+
+  Future<ReadingPicture> _request(
+    ReadingPageKey key, {
+    required bool prepared,
+  }) {
     if (_closed ||
         _token.trim().isEmpty ||
         key.index < 0 ||
@@ -170,23 +225,25 @@ class ReadingPictureClient {
     }
     final ReadingPicture? hit = _cache[key];
     if (hit != null) return Future<ReadingPicture>.value(hit);
+    final (ReadingPageKey, bool) request = (key, prepared);
     return _pending.putIfAbsent(
-      key,
-      () => _fetch(key).whenComplete(() {
-        _pending.remove(key);
+      request,
+      () => _fetch(key, prepared).whenComplete(() {
+        _pending.remove(request);
       }),
     );
   }
 
-  Future<ReadingPicture> _fetch(ReadingPageKey key) async {
+  Future<ReadingPicture> _fetch(ReadingPageKey key, bool prepared) async {
     final CancelToken cancel = CancelToken();
     try {
       final String encoded = Uri.encodeComponent(key.bookId);
+      final String action = prepared ? 'prepared' : 'vision';
       final Response<dynamic> response = await _dio
           .post<dynamic>(
             Uri.parse(
               _base,
-            ).resolve('api/reading/tapbooks/$encoded/vision').toString(),
+            ).resolve('api/reading/tapbooks/$encoded/$action').toString(),
             data: <String, int>{'page_index': key.index},
             options: Options(
               headers: <String, String>{'Authorization': 'Bearer $_token'},
@@ -195,7 +252,7 @@ class ReadingPictureClient {
             cancelToken: cancel,
           )
           .timeout(
-            const Duration(seconds: 16),
+            Duration(seconds: prepared ? 2 : 16),
             onTimeout: () {
               cancel.cancel();
               throw TimeoutException('Illustration unavailable');
@@ -205,7 +262,9 @@ class ReadingPictureClient {
         response.data,
         key.index,
       );
-      if (!_closed && value.items.isNotEmpty) {
+      if (!_closed &&
+          value.items.isNotEmpty &&
+          (!prepared || !_cache.containsKey(key))) {
         if (_cache.length >= 48) _cache.remove(_cache.keys.first);
         _cache[key] = value;
       }

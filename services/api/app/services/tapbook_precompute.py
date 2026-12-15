@@ -23,7 +23,7 @@ from fastapi import HTTPException
 from filelock import FileLock, Timeout
 
 from app.routers import reading_tapbooks as books
-from app.services import tapbook_vision as vision
+from app.services import tapbook_prepared, tapbook_vision as vision
 
 MODEL = "Qwen3-VL-4B-Instruct-Q8_0"
 GPU = "Administrator@100.115.252.55"
@@ -323,7 +323,8 @@ async def process(pages, db, worker, *, limit=5, preview=False, delay=1, retry=F
             counts["duplicate"] += 1
             continue
         seen.add(digest)
-        if not preview and vision.cached_illustrations(raw):
+        if not preview and (cached := vision.cached_illustrations(raw)):
+            tapbook_prepared.prepare_rows(cached)
             counts["cache"] += 1
             continue
         if not preview and not retry and db.execute(
@@ -367,7 +368,8 @@ async def process(pages, db, worker, *, limit=5, preview=False, delay=1, retry=F
             state = "preview"
         elif not still_current(page, raw):
             state = "changed"
-        elif vision.publish_offline(raw, accepted, model=MODEL):
+        elif saved := vision.publish_offline(raw, accepted, model=MODEL):
+            tapbook_prepared.prepare_rows(saved)
             state = "saved"
         else:
             state = "deferred"

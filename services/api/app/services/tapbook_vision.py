@@ -50,21 +50,22 @@ Use only letters, spaces, commas and apostrophes within each sentence. End only 
 For two pictures ask different kinds of questions (action, position, object or color).
 Use child-friendly English. Only report observations with confidence of at least 0.86. No markdown."""
 _VERSION = hashlib.sha256(_SYSTEM.encode()).hexdigest()[:12]
-_recent: OrderedDict[int, deque[float]] = OrderedDict()
+_recent: OrderedDict[tuple[int, bool], deque[float]] = OrderedDict()
 _pending: dict[str, asyncio.Task[list[dict[str, str]]]] = {}
 _active: set[int] = set()
 
 
-def admit(user_id: int) -> bool:
+def admit(user_id: int, *, prepared: bool = False) -> bool:
     """Bound metadata reads per account, including malformed and cached lookups."""
     now = time.monotonic()
-    requests = _recent.setdefault(user_id, deque())
+    key = (user_id, prepared)  # Passive lookups never starve deliberate picture questions.
+    requests = _recent.setdefault(key, deque())
     while requests and requests[0] <= now - 60:
         requests.popleft()
     if len(requests) >= 20:
         return False
     requests.append(now)
-    _recent.move_to_end(user_id)
+    _recent.move_to_end(key)
     if len(_recent) > 8192:
         _recent.popitem(last=False)
     return True
@@ -256,7 +257,7 @@ def _read_cache(path: Path) -> list[dict[str, str]] | None:
                 retry = rows.get("retry_at")
                 if type(retry) in (int, float) and time.time() < retry <= time.time() + 901:
                     return []
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         pass
     return None
 
