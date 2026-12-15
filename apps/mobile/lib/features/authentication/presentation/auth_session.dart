@@ -11,13 +11,18 @@ class AuthSessionState {
     this.email = '',
     this.displayName = '',
     this.memberNo = '',
+    this.loginGeneration = 0,
   });
 
   final String accessToken;
   final String email;
   final String displayName;
+
   /// Public registration serial from API, e.g. AE-000123.
   final String memberNo;
+
+  /// A new login can reuse a still-valid token. Profile edits keep this value.
+  final int loginGeneration;
 
   bool get isLoggedIn => accessToken.isNotEmpty;
 
@@ -31,6 +36,7 @@ class AuthSessionState {
     email: email ?? this.email,
     displayName: displayName ?? this.displayName,
     memberNo: memberNo ?? this.memberNo,
+    loginGeneration: loginGeneration,
   );
 }
 
@@ -73,18 +79,23 @@ class AuthSession extends _$AuthSession {
     String? memberNo,
   }) async {
     final Box<String>? prefs = _prefsOrNull;
-    await prefs?.put(_tokenKey, accessToken);
-    await prefs?.put(_emailKey, email);
-    await prefs?.put(_nameKey, displayName ?? '');
-    if (memberNo != null) {
-      await prefs?.put(_memberNoKey, memberNo);
-    }
+    final bool sameAccount =
+        email.trim().isNotEmpty &&
+        state.email.trim().toLowerCase() == email.trim().toLowerCase();
+    final String nextMember = memberNo ?? (sameAccount ? state.memberNo : '');
+    await prefs?.putAll(<String, String>{
+      _tokenKey: accessToken,
+      _emailKey: email,
+      _nameKey: displayName ?? '',
+      _memberNoKey: nextMember,
+    });
     ref.read(networkRepositoryProvider.notifier).setToken(accessToken);
     state = AuthSessionState(
       accessToken: accessToken,
       email: email,
       displayName: displayName ?? '',
-      memberNo: memberNo ?? state.memberNo,
+      memberNo: nextMember,
+      loginGeneration: state.loginGeneration + 1,
     );
   }
 
@@ -92,17 +103,23 @@ class AuthSession extends _$AuthSession {
     final Box<String>? prefs = _prefsOrNull;
     final String nextName = displayName ?? state.displayName;
     final String nextNo = memberNo ?? state.memberNo;
-    await prefs?.put(_nameKey, nextName);
-    await prefs?.put(_memberNoKey, nextNo);
+    final AuthSessionState before = state;
+    await prefs?.putAll(<String, String>{
+      _nameKey: nextName,
+      _memberNoKey: nextNo,
+    });
+    if (!identical(before, state)) return;
     state = state.copyWith(displayName: nextName, memberNo: nextNo);
   }
 
   Future<void> signOut() async {
     final Box<String>? prefs = _prefsOrNull;
-    await prefs?.delete(_tokenKey);
-    await prefs?.delete(_emailKey);
-    await prefs?.delete(_nameKey);
-    await prefs?.delete(_memberNoKey);
+    await prefs?.deleteAll(<String>[
+      _tokenKey,
+      _emailKey,
+      _nameKey,
+      _memberNoKey,
+    ]);
     ref.read(networkRepositoryProvider.notifier).clearToken();
     state = const AuthSessionState();
   }

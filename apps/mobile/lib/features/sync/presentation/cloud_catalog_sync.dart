@@ -108,8 +108,10 @@ final FutureProvider<void> cloudCatalogSyncProvider = FutureProvider<void>((
   Ref ref,
 ) async {
   // Rebuild when the user signs in / switches account on a new device.
-  final String token = ref.watch(
-    authSessionProvider.select((AuthSessionState s) => s.accessToken),
+  final (token, _) = ref.watch(
+    authSessionProvider.select(
+      (AuthSessionState s) => (s.accessToken, s.loginGeneration),
+    ),
   );
   if (token.isEmpty) {
     return;

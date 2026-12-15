@@ -6,6 +6,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../onboarding/presentation/auth_guide_keys.dart';
 import '../data/acquire_api_client.dart';
+import 'account_asset_sync.dart';
 import 'cloud_catalog_sync.dart';
 import 'daily_feed_provider.dart';
 
@@ -64,7 +65,7 @@ class _DailyFeedLifecycleHostState extends ConsumerState<DailyFeedLifecycleHost>
         .map((AcquireDailyFeedItemDto item) => item.id)
         .toSet();
     if (invalidate) {
-      ref.invalidate(cloudCatalogSyncProvider);
+      refreshAccountAssets(ref);
     }
     await ref.read(cloudCatalogSyncProvider.future);
     // Vocab / phrase / reading / wordbook / settings pull runs inside
@@ -102,5 +103,8 @@ class _DailyFeedLifecycleHostState extends ConsumerState<DailyFeedLifecycleHost>
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) {
+    ref.watch(accountAssetSyncProvider);
+    return widget.child;
+  }
 }

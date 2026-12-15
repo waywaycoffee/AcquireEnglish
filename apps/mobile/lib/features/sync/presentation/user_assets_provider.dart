@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import 'asset_retry.dart';
 import '../data/user_assets_service.dart';
 
 final AsyncNotifierProvider<UserAssetsNotifier, UserAssetsSnapshot?>
@@ -10,20 +11,28 @@ userAssetsProvider =
     );
 
 class UserAssetsNotifier extends AsyncNotifier<UserAssetsSnapshot?> {
+  final _retry = AssetRetry();
+
   @override
   Future<UserAssetsSnapshot?> build() async {
-    if (!ref.watch(authSessionProvider).isLoggedIn) {
+    final session = ref.watch(authSessionProvider);
+    _retry.start(session.accessToken);
+    if (!session.isLoggedIn) {
       return null;
     }
+    final activeRef = ref;
     try {
-      return await ref.read(userAssetsServiceProvider).fetch();
+      final result = await activeRef.read(userAssetsServiceProvider).fetch();
+      if (activeRef.mounted) _retry.success();
+      return result;
     } catch (_) {
+      _retry.schedule(activeRef);
       return null;
     }
   }
 
   Future<void> refresh() async {
-    state = const AsyncLoading<UserAssetsSnapshot?>();
-    state = await AsyncValue.guard(build);
+    ref.invalidateSelf();
+    await future;
   }
 }

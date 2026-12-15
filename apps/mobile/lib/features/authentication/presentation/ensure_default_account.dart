@@ -37,7 +37,7 @@ Future<bool> ensureDefaultAccountSignIn(WidgetRef ref) async {
           email: DefaultAccount.email,
           displayName: DefaultAccount.displayName,
         );
-    await syncCloudCatalogAndFeed(ref);
+    await ref.read(cloudCatalogSyncProvider.future);
     return true;
   } catch (_) {
     return false;

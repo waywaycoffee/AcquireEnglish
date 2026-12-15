@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -1358,7 +1359,7 @@ class AcquireApiClient {
           ? null
           : <String, String>{'Authorization': 'Bearer $token'},
       extra: <String, dynamic>{
-        ...?_noCache.extra,
+        ...?_liveAssets.extra,
         // A delayed backup must never be re-stamped with a different account.
         if (token != null && token.isNotEmpty) ...<String, dynamic>{
           'skip_auth_stamp': true,
@@ -1982,8 +1983,13 @@ class AcquireApiClient {
     );
   }
 
+  // Wallet and inventory endpoints have identical URLs across accounts.
+  Options get _liveAssets => const CacheOptions(
+    store: null, policy: CachePolicy.noCache,
+  ).toOptions();
+
   Future<Map<String, dynamic>> getAssets() async {
-    final Response<dynamic> response = await _dio.get(Endpoints.assets);
+    final Response<dynamic> response = await _dio.get(Endpoints.assets, options: _liveAssets);
     return response.data as Map<String, dynamic>;
   }
 
@@ -5779,7 +5785,7 @@ class AcquireApiClient {
   Future<AvatarMeDto> cosmeticsMe() async {
     final Response<dynamic> response = await _dio.get(
       Endpoints.cosmeticsMe,
-      options: _noCache,
+      options: _liveAssets,
     );
     return AvatarMeDto.fromJson(response.data as Map<String, dynamic>);
   }

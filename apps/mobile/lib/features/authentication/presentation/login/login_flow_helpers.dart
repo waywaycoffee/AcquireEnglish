@@ -51,13 +51,12 @@ Future<void> completeLoginAndGoHome(
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(
-        isNew ? '欢迎加入！进入首页可领取 1 个月 Pro' : '正在同步云端视频与字幕…',
+        isNew ? '欢迎加入！进入首页可领取 1 个月 Pro' : '正在同步账号资产和学习进度…',
       ),
       duration: Duration(seconds: isNew ? 4 : 3),
     ),
   );
-  ref.invalidate(cloudCatalogSyncProvider);
-  unawaited(syncCloudCatalogAndFeed(ref));
+  unawaited(ref.read(cloudCatalogSyncProvider.future));
   if (!context.mounted) {
     return;
   }

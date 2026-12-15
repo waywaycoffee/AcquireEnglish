@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
+import '../../sync/presentation/asset_retry.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/avatar_models.dart';
 
@@ -8,32 +9,45 @@ final AsyncNotifierProvider<AvatarMeNotifier, AvatarMeDto> avatarMeProvider =
     AsyncNotifierProvider<AvatarMeNotifier, AvatarMeDto>(AvatarMeNotifier.new);
 
 class AvatarMeNotifier extends AsyncNotifier<AvatarMeDto> {
+  final _retry = AssetRetry();
+
   @override
   Future<AvatarMeDto> build() async {
-    if (!ref.watch(authSessionProvider).isLoggedIn) {
+    final session = ref.watch(authSessionProvider);
+    _retry.start(session.accessToken);
+    if (!session.isLoggedIn) {
       return AvatarMeDto.empty;
     }
+    final activeRef = ref;
     try {
-      return await ref.read(acquireApiClientProvider).cosmeticsMe();
+      final result = await activeRef
+          .read(acquireApiClientProvider)
+          .cosmeticsMe();
+      if (activeRef.mounted) _retry.success();
+      return result;
     } catch (_) {
+      _retry.schedule(activeRef);
       return AvatarMeDto.empty;
     }
   }
 
   Future<void> refresh() async {
-    state = const AsyncLoading<AvatarMeDto>();
-    state = await AsyncValue.guard(build);
+    ref.invalidateSelf();
+    await future;
   }
 
   Future<ReviewPointsEarnResult?> earn({
     required String reason,
     required String clientEventId,
   }) async {
-    if (!ref.read(authSessionProvider).isLoggedIn) return null;
+    final token = ref.read(authSessionProvider).accessToken;
+    if (token.isEmpty) return null;
     try {
       final ReviewPointsEarnResult result = await ref
           .read(acquireApiClientProvider)
           .earnReviewPoints(reason: reason, clientEventId: clientEventId);
+      if (!ref.mounted || ref.read(authSessionProvider).accessToken != token)
+        return null;
       if (result.awarded) {
         final AvatarMeDto? current = state.asData?.value;
         if (current != null) {
