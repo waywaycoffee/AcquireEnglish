@@ -11,6 +11,8 @@ class ReadingNarration {
     required Future<void> Function(String, ReadingSpeakUnit) play,
     required Future<String> Function(ReadingSpeakUnit) synthesize,
     required void Function(int) onUnit,
+    /// 云端音色找不到也不再中断：用设备语音把这一句读完，继续下一页。
+    Future<void> Function(ReadingSpeakUnit)? fallback,
   }) async {
     Future<String> lookup(ReadingSpeakUnit unit) async {
       try {
@@ -35,8 +37,23 @@ class ReadingNarration {
           if (!active()) return;
         }
       }
-      final generated = await synthesize(unit);
-      if (active()) await play(generated, unit);
+      String generated;
+      try {
+        generated = await synthesize(unit);
+      } catch (_) {
+        if (!active()) return;
+        if (fallback == null) rethrow;
+        await fallback(unit);
+        continue;
+      }
+      if (!active()) return;
+      try {
+        await play(generated, unit);
+      } catch (_) {
+        if (!active()) return;
+        if (fallback == null) rethrow;
+        await fallback(unit);
+      }
     }
   }
 }

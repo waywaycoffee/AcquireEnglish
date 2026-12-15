@@ -16,6 +16,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import 'shell_page.dart';
+import 'watch_shelf_grid.dart';
 import 'watch_swipe.dart';
 
 enum WatchLaneId { inProgress, recommend, film, cartoon, study }
@@ -325,11 +326,6 @@ class _Feed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<LibraryCourseData> left = <LibraryCourseData>[];
-    final List<LibraryCourseData> right = <LibraryCourseData>[];
-    for (int i = 0; i < courses.length; i++) {
-      (i.isEven ? left : right).add(courses[i]);
-    }
     final bool pinned =
         courses.isNotEmpty && (courses.first.lastStudiedAtMs ?? 0) > 0;
 
@@ -396,175 +392,50 @@ class _Feed extends StatelessWidget {
             ),
           )
         else
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: _Column(
-                  courses: left,
-                  tall: true,
-                  pinnedFirst: pinned,
-                  onOpen: onOpen,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _Column(
-                  courses: right,
-                  tall: false,
-                  pinnedFirst: false,
-                  onOpen: onOpen,
-                ),
-              ),
-            ],
+          WatchShelfGrid(
+            entries: watchShelfEntries(
+              courses: courses,
+              pinned: pinned,
+              onOpen: onOpen,
+            ),
           ),
       ],
     );
   }
 }
 
-class _Column extends StatelessWidget {
-  const _Column({
-    required this.courses,
-    required this.tall,
-    required this.pinnedFirst,
-    required this.onOpen,
-  });
-
-  final List<LibraryCourseData> courses;
-  final bool tall;
-  final bool pinnedFirst;
-  final ValueChanged<LibraryCourseData> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        for (int i = 0; i < courses.length; i++) ...<Widget>[
-          _CollectionCard(
-            course: courses[i],
-            height: tall ? (i.isEven ? 168 : 132) : (i.isEven ? 148 : 156),
-            pinned: pinnedFirst && i == 0,
-            onTap: () => onOpen(courses[i]),
-          ),
-          if (i != courses.length - 1) const SizedBox(height: 10),
-        ],
-      ],
-    );
-  }
-}
-
-class _CollectionCard extends StatelessWidget {
-  const _CollectionCard({
-    required this.course,
-    required this.height,
-    required this.pinned,
-    required this.onTap,
-  });
-
-  final LibraryCourseData course;
-  final double height;
-  final bool pinned;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final int count = course.episodes.length;
-    final LibraryEpisodeItem? resume = resumeEpisode(course);
-    final String? seen = resume == null
-        ? null
-        : '看到第 ${episodeChipLabel(resume, course.episodes.indexOf(resume))} 集';
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          ClipRRect(
+/// 首页货架：封面 + 等级标签 + 左下角胶囊 + 标题，和视频库共用同一份列布局。
+List<WatchShelfEntry> watchShelfEntries({
+  required List<LibraryCourseData> courses,
+  required bool pinned,
+  required ValueChanged<LibraryCourseData> onOpen,
+}) {
+  return <WatchShelfEntry>[
+    for (final (int i, LibraryCourseData course) in courses.indexed)
+      () {
+        final int count = course.episodes.length;
+        final LibraryEpisodeItem? resume = resumeEpisode(course);
+        final String? seen = resume == null
+            ? null
+            : '看到第 ${episodeChipLabel(resume, course.episodes.indexOf(resume))} 集';
+        return WatchShelfEntry(
+          poster: LibraryCoursePoster(
+            title: libraryCourseDisplayTitle(course),
+            path: course.coverImage,
             borderRadius: BorderRadius.circular(8),
-            child: SizedBox(
-              height: height,
-              width: double.infinity,
-              child: Stack(
-                fit: StackFit.expand,
-                children: <Widget>[
-                  ColoredBox(
-                    color: AppDesignTokens.softGray,
-                    child: LibraryCoursePoster(
-                      title: libraryCourseDisplayTitle(course),
-                      path: course.coverImage,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  Positioned(
-                    left: 8, right: 36, top: 8,
-                    child: Align(alignment: Alignment.topLeft, child: VideoLevelLabel(course: course)),
-                  ),
-                  Positioned(
-                    right: 8,
-                    top: 8,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppDesignTokens.appWhite,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: Icon(
-                          Icons.play_arrow_rounded,
-                          size: 14,
-                          color: AppDesignTokens.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 8,
-                    bottom: 8,
-                    right: 8,
-                    child: Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: <Widget>[
-                        if (pinned) const _Pill(label: '刚看过'),
-                        _Pill(label: count > 1 ? '合集 · 共 $count 集' : '视频'),
-                        if (seen != null) _Pill(label: seen),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            libraryCourseDisplayTitle(course),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          if (courseNeedsYoutubeLadder(course)) ...<Widget>[
-            const SizedBox(height: 4),
-            Text(
-              kYoutubeLadderLabel,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                height: 1.3,
-              ),
-            ),
+          topLeft: VideoLevelLabel(course: course),
+          title: libraryCourseDisplayTitle(course),
+          pills: <String>[
+            if (pinned && i == 0) '刚看过',
+            count > 1 ? '合集 · 共 $count 集' : '视频',
+            if (seen != null) seen,
           ],
-        ],
-      ),
-    );
-  }
+          footer: courseNeedsYoutubeLadder(course) ? kYoutubeLadderLabel : null,
+          onTap: () => onOpen(course),
+        );
+      }(),
+  ];
 }
 
 class _FeedActions extends StatelessWidget {
@@ -630,33 +501,6 @@ class _ActionButton extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: AppDesignTokens.textPrimary,
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
           ),
         ),
       ),

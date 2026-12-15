@@ -3,6 +3,7 @@ import 'dart:developer' as dev;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../community/data/english_browse_actions.dart';
 import '../../../shared/presentation/media/cover_disk_cache.dart';
@@ -16,6 +17,7 @@ import '../../../shared/presentation/media/cover_image.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
+import '../../../shell/presentation/watch_shelf_grid.dart';
 import '../../../sync/data/acquire_api_client.dart';
 import '../../../sync/presentation/daily_feed_provider.dart';
 import '../../data/video_home_taxonomy.dart';
@@ -23,6 +25,7 @@ import '../../data/video_taxonomy_provider.dart';
 import '../../domain/episode_local_ready.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
+import 'video_level_label.dart';
 
 export '../../data/video_home_taxonomy.dart'
     show
@@ -510,7 +513,7 @@ class VideoHomeCategoriesView extends ConsumerWidget {
 
 /// Chips pick one channel. The waterfall under them shows that channel only,
 /// and a 合集 is a single card rather than a row of its episodes.
-class _VideoDiscoverBody extends StatefulWidget {
+class _VideoDiscoverBody extends ConsumerStatefulWidget {
   const _VideoDiscoverBody({
     required this.rails,
     required this.firstInterestId,
@@ -538,10 +541,11 @@ class _VideoDiscoverBody extends StatefulWidget {
   final ValueChanged<String>? onOpenChannel;
 
   @override
-  State<_VideoDiscoverBody> createState() => _VideoDiscoverBodyState();
+  ConsumerState<_VideoDiscoverBody> createState() =>
+      _VideoDiscoverBodyState();
 }
 
-class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
+class _VideoDiscoverBodyState extends ConsumerState<_VideoDiscoverBody> {
   String? _selectedId;
 
   VideoHomeCategory? get _selected {
@@ -570,12 +574,6 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
       FrameJankMeter.span('lib.shelf', shelfSw.elapsedMicroseconds);
     }
     final bool isCourseRail = cat?.kind == VideoColumnKind.course;
-    final List<VideoHomeShelfItem> left = <VideoHomeShelfItem>[];
-    final List<VideoHomeShelfItem> right = <VideoHomeShelfItem>[];
-    for (int i = 0; i < items.length; i++) {
-      (i.isEven ? left : right).add(items[i]);
-    }
-
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
       cacheExtent: 720,
@@ -585,6 +583,15 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
           filesLabeled: true,
           onSearchTap: widget.onSearch,
           onFilesTap: widget.onOpenFiles,
+          onBack: () {
+            final NavigatorState nav = Navigator.of(context);
+            if (nav.canPop()) {
+              nav.pop();
+              return;
+            }
+            // 视频库和看看在同一个 shell 分支里，pop 不到上一页时回看看首页。
+            context.go('/library');
+          },
         ),
         Text(
           '视频',
@@ -694,20 +701,15 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
           else
             PerfLayoutProbe(
               name: 'lib.waterfall',
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(child: _WaterfallColumn(
-                    items: left,
-                    tallFirst: true,
-                    onOpenCourse: widget.onOpenCourse,
-                  )),
-                  const SizedBox(width: 10),
-                  Expanded(child: _WaterfallColumn(
-                    items: right,
-                    tallFirst: false,
-                    onOpenCourse: widget.onOpenCourse,
-                  )),
+              child: WatchShelfGrid(
+                entries: <WatchShelfEntry>[
+                  for (final VideoHomeShelfItem item in items)
+                    videoShelfEntry(
+                      context: context,
+                      ref: ref,
+                      item: item,
+                      onOpenCourse: widget.onOpenCourse,
+                    ),
                 ],
               ),
             ),
@@ -763,154 +765,46 @@ class _ChannelChip extends StatelessWidget {
   }
 }
 
-class _WaterfallColumn extends StatelessWidget {
-  const _WaterfallColumn({
-    required this.items,
-    required this.tallFirst,
-    required this.onOpenCourse,
-  });
-
-  final List<VideoHomeShelfItem> items;
-  final bool tallFirst;
-  final ValueChanged<LibraryCourseData> onOpenCourse;
-
-  @override
-  Widget build(BuildContext context) {
-    final Stopwatch sw = Stopwatch()..start();
-    final Widget built = Column(
-      children: <Widget>[
-        for (int i = 0; i < items.length; i++) ...<Widget>[
-          _WaterfallCard(
-            item: items[i],
-            tall: tallFirst ? i.isEven : i.isOdd,
-            onOpenCourse: onOpenCourse,
+/// 视频库货架卡片：与首页共用 [WatchShelfGrid] 的列布局与卡片规格。
+WatchShelfEntry videoShelfEntry({
+  required BuildContext context,
+  required WidgetRef ref,
+  required VideoHomeShelfItem item,
+  required ValueChanged<LibraryCourseData> onOpenCourse,
+}) {
+  final AcquireDailyFeedItemDto? feed = item.feed;
+  final LibraryCourseData? course = item.course;
+  final bool collection = item.isCollection;
+  final String meta = course != null
+      ? (collection ? '合集 · ${_courseProgressLabel(course)}' : '视频')
+      : <String>[
+          if (collection) '合集',
+          if ((feed?.author ?? '').isNotEmpty) feed!.author,
+        ].join(' · ');
+  final String? ladder =
+      course != null && courseNeedsYoutubeLadder(course)
+          ? kYoutubeLadderLabel
+          : null;
+  return WatchShelfEntry(
+    poster: feed != null
+        ? _FeedPosterCover(url: _effectiveFeedCover(feed))
+        : EnsuringCoursePoster(
+            course: course!,
+            borderRadius: BorderRadius.zero,
+            fit: BoxFit.cover,
           ),
-          if (i != items.length - 1) const SizedBox(height: 10),
-        ],
-      ],
-    );
-    if (FrameJankMeter.enabled) {
-      FrameJankMeter.span('lib.waterfall.build', sw.elapsedMicroseconds);
-    }
-    return built;
-  }
-}
-
-class _WaterfallCard extends ConsumerWidget {
-  const _WaterfallCard({
-    required this.item,
-    required this.tall,
-    required this.onOpenCourse,
-  });
-
-  final VideoHomeShelfItem item;
-  final bool tall;
-  final ValueChanged<LibraryCourseData> onOpenCourse;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final Stopwatch cardSw = Stopwatch()..start();
-    final AcquireDailyFeedItemDto? feed = item.feed;
-    final LibraryCourseData? course = item.course;
-    final String title = item.title;
-    final bool collection = item.isCollection;
-    final String meta = course != null
-        ? (collection ? '合集 · ${_courseProgressLabel(course)}' : '视频')
-        : <String>[
-            if (collection) '合集',
-            if ((feed?.author ?? '').isNotEmpty) feed!.author,
-          ].join(' · ');
-
-    if (FrameJankMeter.enabled) {
-      // 卡片自身的 build（含封面 provider 解析）单独计时，瀑布整体 span 看不到它。
-      FrameJankMeter.spanAccum('lib.card', cardSw.elapsedMicroseconds);
-    }
-    return Material(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(12),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          if (feed != null) {
-            unawaited(openEnglishBrowsePreview(context, ref, item: feed));
-            return;
-          }
-          if (course != null) onOpenCourse(course);
-        },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            AspectRatio(
-              aspectRatio: tall ? 0.78 : 1.05,
-              child: Stack(
-                fit: StackFit.expand,
-                children: <Widget>[
-                  if (feed != null)
-                    _FeedPosterCover(url: _effectiveFeedCover(feed))
-                  else
-                    EnsuringCoursePoster(
-                      course: course!,
-                      borderRadius: BorderRadius.zero,
-                      fit: BoxFit.cover,
-                    ),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: <Color>[
-                          Color(0x00000000),
-                          Color(0x99000000),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (collection)
-                    const Positioned(
-                      left: 8,
-                      top: 8,
-                      child: _LangChip(label: '合集', bilingual: false),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13,
-                      height: 1.25,
-                    ),
-                  ),
-                  if (meta.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 4),
-                    Text(
-                      meta,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+    topLeft: course != null ? VideoLevelLabel(course: course) : null,
+    title: item.title,
+    pills: <String>[if (collection) '合集'],
+    footer: ladder ?? meta,
+    onTap: () {
+      if (feed != null) {
+        unawaited(openEnglishBrowsePreview(context, ref, item: feed));
+        return;
+      }
+      if (course != null) onOpenCourse(course);
+    },
+  );
 }
 
 /// 工具行：只留工具与片单，不再做片源 Tab。
@@ -1078,35 +972,6 @@ class _FeedPosterCover extends StatelessWidget {
           Icons.movie_outlined,
           color: AppDesignTokens.textSecondary,
           size: 36,
-        ),
-      ),
-    );
-  }
-}
-
-class _LangChip extends StatelessWidget {
-  const _LangChip({required this.label, required this.bilingual});
-
-  final String label;
-  final bool bilingual;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color bg = bilingual
-        ? AppDesignTokens.brandGreenDark
-        : Colors.black.withValues(alpha: 0.55);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
         ),
       ),
     );

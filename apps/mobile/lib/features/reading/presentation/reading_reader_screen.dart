@@ -158,6 +158,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
   bool _speakingSentence = false;
   bool _continuousPlaying = false;
 
+  /// 云端音色不可用时改用设备语音，只提示一次，避免每页打断。
+  bool _deviceFallbackNoticed = false;
+
   /// When banxue teach stops with 懂了, restart continuous if it was on.
   bool _resumeContinuousAfterTeach = false;
   bool _slowMode = false;
@@ -1218,11 +1221,34 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
       );
       if (generation == _continuousGeneration) _localReader = null;
     } catch (error) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(readingSpeechFailureMessage(error))),
-      );
+      if (!mounted || generation != _continuousGeneration) return;
+      // 云端音色还没生成 / 已停用：退回设备英文语音，不直接报「朗读暂不可用」。
+      try {
+        final reader = ref.read(wordPronunciationServiceProvider);
+        _localReader = reader;
+        await reader.speak(
+          text,
+          rate: rate ?? _effectiveRate,
+          preferCloud: false,
+          allowSynthesisFallback: true,
+        );
+        if (generation == _continuousGeneration) _localReader = null;
+        _noticeDeviceFallbackOnce();
+      } catch (_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(readingSpeechFailureMessage(error))),
+        );
+      }
     }
+  }
+
+  void _noticeDeviceFallbackOnce() {
+    if (_deviceFallbackNoticed || !mounted) return;
+    _deviceFallbackNoticed = true;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('云端音色暂不可用，已改用设备语音朗读')),
+    );
   }
 
   Future<void> _toggleTtsGender() async {
@@ -1553,6 +1579,16 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
               });
             },
             synthesize: (unit) => _generateSelectedNarration(unit.text, voiceId),
+            fallback: (unit) async {
+              if (!active()) return;
+              _noticeDeviceFallbackOnce();
+              await ref.read(wordPronunciationServiceProvider).speak(
+                unit.text,
+                rate: _effectiveRate,
+                preferCloud: false,
+                allowSynthesisFallback: true,
+              );
+            },
             play: (url, unit) async {
               try {
                 await player.stop();
