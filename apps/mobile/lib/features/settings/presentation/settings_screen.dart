@@ -79,14 +79,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final bool isGoogleTranslate = settings.translationProvider == 'Google 翻译';
     final bool isBaiduTranslate = settings.translationProvider == '百度翻译';
     final bool isAliyunTranslate = settings.translationProvider == '阿里云翻译';
-    final AsyncValue<TtsEngineSnapshot> ttsEngines = ref.watch(
-      ttsEngineSnapshotProvider,
-    );
-    final AsyncValue<TtsVoiceSnapshot> ttsVoices = ref.watch(
-      ttsVoiceSnapshotProvider(settings.ttsEngine),
-    );
-    final AppUpdateState updateState = ref.watch(appUpdateProvider);
-    final AsyncValue<String> appVersion = ref.watch(appVersionProvider);
     final AuthSessionState authSession = ref.watch(authSessionProvider);
     ref.listen<AppUpdateState>(appUpdateProvider, (
       AppUpdateState? previous,
@@ -457,32 +449,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       .setEnabled(value);
                 },
               ),
-              _TtsEngineRow(
-                selectedEngine: settings.ttsEngine,
-                snapshot: ttsEngines.value,
-                isLoading: ttsEngines.isLoading,
-                onChanged: (String? value) {
-                  if (value == null) {
-                    return;
-                  }
-                  ref
-                      .read(learningSettingsProvider.notifier)
-                      .setTtsEngine(value);
+              Consumer(
+                builder: (BuildContext context, WidgetRef ref, Widget? child) {
+                  final AsyncValue<TtsEngineSnapshot> ttsEngines = ref.watch(ttsEngineSnapshotProvider);
+                  return _TtsEngineRow(
+                    selectedEngine: settings.ttsEngine,
+                    snapshot: ttsEngines.value,
+                    isLoading: ttsEngines.isLoading,
+                    onChanged: (String? value) {
+                      if (value == null) {
+                        return;
+                      }
+                      ref
+                          .read(learningSettingsProvider.notifier)
+                          .setTtsEngine(value);
+                    },
+                  );
                 },
               ),
-              _TtsVoiceRow(
-                selectedEngine: settings.ttsEngine,
-                selectedVoice: settings.ttsVoice,
-                selectedRate: settings.ttsRate,
-                snapshot: ttsVoices.value,
-                isLoading: ttsVoices.isLoading,
-                onChanged: (String? value) {
-                  if (value == null) {
-                    return;
-                  }
-                  ref
-                      .read(learningSettingsProvider.notifier)
-                      .setTtsVoice(value);
+              Consumer(
+                builder: (BuildContext context, WidgetRef ref, Widget? child) {
+                  final AsyncValue<TtsVoiceSnapshot> ttsVoices = ref.watch(ttsVoiceSnapshotProvider(settings.ttsEngine));
+                  return _TtsVoiceRow(
+                    selectedEngine: settings.ttsEngine,
+                    selectedVoice: settings.ttsVoice,
+                    selectedRate: settings.ttsRate,
+                    snapshot: ttsVoices.value,
+                    isLoading: ttsVoices.isLoading,
+                    onChanged: (String? value) {
+                      if (value == null) {
+                        return;
+                      }
+                      ref
+                          .read(learningSettingsProvider.notifier)
+                          .setTtsVoice(value);
+                    },
+                  );
                 },
               ),
               _TtsRateRow(
@@ -1031,25 +1033,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             title: '数据与系统',
             icon: Icons.settings_system_daydream_rounded,
             children: <Widget>[
-              _ActionRow(
-                title: updateState.downloadedPath != null
-                    ? (updateState.isInstalling
-                          ? '正在打开安装包…'
-                          : '安装 v${updateState.update!.version}')
-                    : updateState.update == null
-                    ? (updateState.isChecking ? '正在检查更新…' : '检查更新')
-                    : (updateState.isDownloading
-                          ? _downloadTitle(updateState)
-                          : '更新到 v${updateState.update!.version}'),
-                description: updateState.isDownloading
-                    ? _downloadDescription(updateState)
-                    : updateState.downloadedPath != null
-                    ? '安装包已校验完成，点击开始安装。'
-                    : updateState.update == null
-                    ? '从 GitHub Release 检查当前平台的最新安装包。'
-                    : '已找到适用于当前平台的安装包。',
-                icon: Icons.system_update_rounded,
-                onTap: () => _handleUpdateAction(ref, updateState),
+              Consumer(
+                builder: (BuildContext context, WidgetRef ref, Widget? child) {
+                  final AppUpdateState updateState = ref.watch(appUpdateProvider);
+                  return _ActionRow(
+                    title: updateState.downloadedPath != null
+                        ? (updateState.isInstalling
+                              ? '正在打开安装包…'
+                              : '安装 v${updateState.update!.version}')
+                        : updateState.update == null
+                        ? (updateState.isChecking ? '正在检查更新…' : '检查更新')
+                        : (updateState.isDownloading
+                              ? _downloadTitle(updateState)
+                              : '更新到 v${updateState.update!.version}'),
+                    description: updateState.isDownloading
+                        ? _downloadDescription(updateState)
+                        : updateState.downloadedPath != null
+                        ? '安装包已校验完成，点击开始安装。'
+                        : updateState.update == null
+                        ? '从 GitHub Release 检查当前平台的最新安装包。'
+                        : '已找到适用于当前平台的安装包。',
+                    icon: Icons.system_update_rounded,
+                    onTap: () => _handleUpdateAction(ref, updateState),
+                  );
+                },
               ),
               _ActionRow(
                 title: '管理 AI 字幕',
@@ -1220,18 +1227,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   _showMessage(context, '已开启开发者选项（含 API Key 配置）');
                 }
               },
-              child: Text(
-                appVersion.when(
-                  data: (String version) =>
-                      '当前版本 v$version · ${AppLegalInfo.companyName}',
-                  loading: () => '当前版本',
-                  error: (_, _) => '当前版本未知',
-                ),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppDesignTokens.textSecondary,
-                ),
+              child: Consumer(
+                builder: (BuildContext context, WidgetRef ref, Widget? child) {
+                  final AsyncValue<String> appVersion = ref.watch(appVersionProvider);
+                  return Text(
+                    appVersion.when(
+                      data: (String version) =>
+                          '当前版本 v$version · ${AppLegalInfo.companyName}',
+                      loading: () => '当前版本',
+                      error: (_, _) => '当前版本未知',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppDesignTokens.textSecondary,
+                    ),
+                  );
+                },
               ),
             ),
           ),

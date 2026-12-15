@@ -186,6 +186,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
 
   late final GameSpeech _speech;
+  final Map<String, String> _bookClips = <String, String>{};
   bool _voiceWarningShown = false;
   final List<WgWordCard> _speakQueue = <WgWordCard>[];
   Timer? _speakTimer;
@@ -276,13 +277,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             .map((WordGuardCard c) => c.audioUrl.trim())
             .where((String url) => url.startsWith('https://') || url.startsWith('http://'))
             .firstOrNull;
-        return GameSpeech.audio(ref.read(aliyunSpeechServiceProvider), text, clip);
+        return GameSpeech.audio(
+          ref.read(aliyunSpeechServiceProvider),
+          text,
+          clip ?? _bookClips[key],
+        );
       },
       () {
         if (!mounted || _voiceWarningShown) return;
         _voiceWarningShown = true;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('云端发音暂不可用，请检查登录状态和网络。')),
+          const SnackBar(content: Text('暂无可用的单词录音，请查看释义。')),
         );
       },
     );
@@ -322,6 +327,20 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   Future<void> _bootstrap() async {
     final List<WordGuardCard> deck = _loadDeck();
+    final Set<String> needed = deck
+        .where((WordGuardCard c) => c.audioUrl.trim().isEmpty)
+        .map((WordGuardCard c) => c.lemma.trim().toLowerCase())
+        .toSet();
+    for (final SyllabusBook book in ref.read(syllabusBooksProvider).all) {
+      if (needed.isEmpty) break;
+      for (final SyllabusWord word in book.words) {
+        final String url = (word.audioUs.isEmpty ? word.audioUk : word.audioUs).trim();
+        if (!url.startsWith('https://') && !url.startsWith('http://')) continue;
+        final String key = word.word.trim().toLowerCase();
+        if (needed.remove(key)) _bookClips[key] = url;
+        if (needed.isEmpty) break;
+      }
+    }
     final Set<String> art = <String>{
       WgLaneArt.ofZone(widget.stage.zoneId),
       WordGuardAssets.bossForZone(widget.stage.zoneId),
