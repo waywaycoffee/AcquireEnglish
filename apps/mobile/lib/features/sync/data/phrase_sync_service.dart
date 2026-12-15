@@ -59,15 +59,12 @@ class PhraseSyncService {
   Future<void> pullAndMerge() async {
     final String token = _ref.read(authSessionProvider).accessToken;
     if (token.isEmpty) return;
-    try {
-      final List<AcquirePhraseDto> remote = await _ref
-          .read(acquireApiClientProvider)
-          .listPhrases();
-      if (remote.isEmpty ||
-          _ref.read(authSessionProvider).accessToken != token) {
-        return;
-      }
-      await _ref.read(phraseBookProvider.notifier).mergeRemotePhrases(remote);
-    } catch (_) {}
+    final List<AcquirePhraseDto> remote = await _ref
+        .read(acquireApiClientProvider)
+        .listPhrases();
+    if (remote.isEmpty || _ref.read(authSessionProvider).accessToken != token) {
+      return;
+    }
+    await _ref.read(phraseBookProvider.notifier).mergeRemotePhrases(remote);
   }
 }

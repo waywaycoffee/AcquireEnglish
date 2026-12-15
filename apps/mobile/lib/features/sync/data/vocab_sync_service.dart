@@ -71,36 +71,33 @@ class VocabSyncService {
   Future<void> pullAndMerge() async {
     final String token = _ref.read(authSessionProvider).accessToken;
     if (token.isEmpty) return;
+    final List<AcquireVocabDto> remote = await _ref
+        .read(acquireApiClientProvider)
+        .listVocab();
+    if (remote.isEmpty || _ref.read(authSessionProvider).accessToken != token) {
+      return;
+    }
+    final WordBookNotifier book = _ref.read(wordBookProvider.notifier);
+    // 整批合成一次 state 变更：否则 80 条远程词 = 80 次整书复制 + 80 次重建。
+    book.beginRemoteMergeBatch();
     try {
-      final List<AcquireVocabDto> remote = await _ref
-          .read(acquireApiClientProvider)
-          .listVocab();
-      if (remote.isEmpty ||
-          _ref.read(authSessionProvider).accessToken != token) {
-        return;
+      for (final AcquireVocabDto row in remote) {
+        if (_ref.read(authSessionProvider).accessToken != token) break;
+        await book.mergeRemoteSrs(
+          word: row.word,
+          mastery: _parseMastery(row.mastery),
+          ease: row.ease,
+          intervalDays: row.intervalDays,
+          repetitions: row.repetitions,
+          dueAtMs: row.dueAt?.millisecondsSinceEpoch,
+          contextSentence: row.context,
+          courseId: row.courseId,
+          lessonId: row.lessonId,
+        );
       }
-      final WordBookNotifier book = _ref.read(wordBookProvider.notifier);
-      // 整批合成一次 state 变更：否则 80 条远程词 = 80 次整书复制 + 80 次重建。
-      book.beginRemoteMergeBatch();
-      try {
-        for (final AcquireVocabDto row in remote) {
-          if (_ref.read(authSessionProvider).accessToken != token) break;
-          await book.mergeRemoteSrs(
-            word: row.word,
-            mastery: _parseMastery(row.mastery),
-            ease: row.ease,
-            intervalDays: row.intervalDays,
-            repetitions: row.repetitions,
-            dueAtMs: row.dueAt?.millisecondsSinceEpoch,
-            contextSentence: row.context,
-            courseId: row.courseId,
-            lessonId: row.lessonId,
-          );
-        }
-      } finally {
-        await book.endRemoteMergeBatch();
-      }
-    } catch (_) {}
+    } finally {
+      await book.endRemoteMergeBatch();
+    }
   }
 
   WordMastery _parseMastery(String raw) {

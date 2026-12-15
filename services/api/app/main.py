@@ -32,6 +32,7 @@ from app.routers import (
     exam_generate,
     learning_cards,
     learning_module_progress,
+    forest_backup,
     media_identity,
     public_challenges,
     cosmetics,
@@ -248,6 +249,7 @@ app.include_router(wordbook_backup.router, prefix="/api")
 app.include_router(app_settings_backup.router, prefix="/api")
 app.include_router(sync_status.router, prefix="/api")
 app.include_router(learning_module_progress.router, prefix="/api")
+app.include_router(forest_backup.router, prefix="/api")
 app.include_router(foundation_media.router, prefix="/api")
 app.include_router(stem_separation.router, prefix="/api")
 app.include_router(content_media.router, prefix="/api")

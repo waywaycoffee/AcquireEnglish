@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../sync/data/schedule_device_cloud_sync.dart';
 import '../domain/writing_models.dart';
 
@@ -14,7 +15,10 @@ class WritingDraftStore extends Notifier<List<WritingDraft>> {
 
   List<WritingDraft> _load() {
     if (!Hive.isBoxOpen('prefs')) return const <WritingDraft>[];
-    final String? raw = Hive.box<String>('prefs').get(kWritingDraftsKey);
+    final String? raw = readStudyStorage(
+      kWritingDraftsKey,
+      ref.watch(studyAccountProvider),
+    );
     if (raw == null || raw.isEmpty) return const <WritingDraft>[];
     try {
       final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
@@ -27,14 +31,17 @@ class WritingDraftStore extends Notifier<List<WritingDraft>> {
     }
   }
 
-  Future<void> _persist(List<WritingDraft> next) async {
+  Future<void> _persist(
+    List<WritingDraft> next, {
+    bool fromCloud = false,
+  }) async {
     state = List<WritingDraft>.unmodifiable(next);
     if (!Hive.isBoxOpen('prefs')) return;
     await Hive.box<String>('prefs').put(
-          kWritingDraftsKey,
-          jsonEncode(next.map((WritingDraft e) => e.toJson()).toList()),
-        );
-    scheduleDeviceCloudSync(key: 'settings');
+      studyStorageKey(kWritingDraftsKey, ref.read(studyAccountProvider)),
+      jsonEncode(next.map((WritingDraft e) => e.toJson()).toList()),
+    );
+    if (!fromCloud) scheduleDeviceCloudSync(key: 'settings');
   }
 
   Future<WritingDraft> upsert(WritingDraft draft) async {
@@ -63,13 +70,12 @@ class WritingDraftStore extends Notifier<List<WritingDraft>> {
   }
 
   Future<void> replaceFromCloud(List<WritingDraft> drafts) async {
-    await _persist(drafts.take(80).toList(growable: false));
+    await _persist(drafts.take(80).toList(growable: false), fromCloud: true);
   }
 }
 
 final NotifierProvider<WritingDraftStore, List<WritingDraft>>
-    writingDraftsProvider =
-    NotifierProvider<WritingDraftStore, List<WritingDraft>>(
+writingDraftsProvider = NotifierProvider<WritingDraftStore, List<WritingDraft>>(
   WritingDraftStore.new,
 );
 
