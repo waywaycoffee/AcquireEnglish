@@ -45,6 +45,7 @@ import 'features/sync/presentation/daily_feed_lifecycle.dart';
 import 'features/sync/presentation/user_assets_provider.dart';
 import 'flavors/app_flavor.dart';
 import 'router/app_router.dart';
+import 'features/shared/presentation/perf/route_sweep.dart';
 
 export 'features/shared/presentation/app_orientation.dart';
 
@@ -74,6 +75,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           : matches.last.matchedLocation;
     }
 
+    if (const bool.fromEnvironment('ROUTE_SWEEP')) {
+      unawaited(runRouteSweep(router));
+    }
     _routeSync = sync;
     router.routerDelegate.addListener(sync);
     sync();
