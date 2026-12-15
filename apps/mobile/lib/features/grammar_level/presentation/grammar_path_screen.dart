@@ -35,7 +35,7 @@ class GrammarPathScreen extends ConsumerWidget {
             children: <Widget>[
               Text(
                 point.title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textPrimary,
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -44,7 +44,7 @@ class GrammarPathScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(
                 point.summary,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textSecondary,
                   height: 1.5,
                 ),
@@ -52,7 +52,7 @@ class GrammarPathScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               GrammarPointKnowledge(pointId: point.id),
               const SizedBox(height: 20),
-              const Text(
+              Text(
                 '本节点关卡',
                 style: TextStyle(
                   color: GrammarTheme.textPrimary,
@@ -94,7 +94,7 @@ class GrammarPathScreen extends ConsumerWidget {
                         : level.bestStars > 0
                         ? '已获得 ${level.bestStars} 星 · 可再次挑战'
                         : '开始挑战',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GrammarTheme.textMuted,
                       fontSize: 12,
                     ),
@@ -139,12 +139,12 @@ class GrammarPathScreen extends ConsumerWidget {
           IconButton(
             tooltip: '错题复习',
             onPressed: () => context.push('/grammar/review'),
-            icon: const Icon(Icons.history_edu_rounded, color: GrammarTheme.limeMuted),
+            icon: Icon(Icons.history_edu_rounded, color: GrammarTheme.limeMuted),
           ),
           IconButton(
             tooltip: '情景练习',
             onPressed: () => context.push('/grammar/scenes'),
-            icon: const Icon(
+            icon: Icon(
               Icons.travel_explore_rounded,
               color: GrammarTheme.limeMuted,
             ),
@@ -242,13 +242,13 @@ class _PathBody extends StatelessWidget {
             children: <Widget>[
               Text(
                 '${data.allPoints.length} 个知识点 · ${data.allPoints.fold<int>(0, (int count, GrammarPointNode p) => count + p.levels.length)} 关',
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textSecondary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 '点击节点，先看知识讲解，再逐关练习。',
                 style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
               ),
@@ -285,12 +285,12 @@ class _PathBody extends StatelessWidget {
         if (next != null)
           _ContinueBar(point: next, onTap: () => onOpen(next))
         else if (data.isComplete)
-          const SafeArea(
+          SafeArea(
             top: false,
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text('全部通关！可点击已学节点巩固，或进入错题复习。',
-                style: TextStyle(color: GrammarTheme.lime)),
+                style: TextStyle(color: GrammarTheme.limeMuted)),
             ),
           ),
       ],
@@ -309,7 +309,7 @@ class _ContinueBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: GrammarTheme.bg,
         border: Border(top: BorderSide(color: Color(0xFF23262E))),
       ),
@@ -545,7 +545,7 @@ class _EmptyUnit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.all(20),
       child: Text(
         '本单元题目待填充',
@@ -706,8 +706,8 @@ class _PathNode extends StatelessWidget {
     final bool locked = stop.locked;
     final bool done = stop.done;
     final Color fill = locked
-        ? const Color(0xFF23262E)
-        : (done ? GrammarTheme.lime : const Color(0xFF2A3140));
+        ? GrammarTheme.cardElevated
+        : (done ? GrammarTheme.lime : GrammarTheme.border);
     final Color ring = locked
         ? const Color(0xFF333844)
         : (done ? GrammarTheme.lime : GrammarTheme.limeMuted);
@@ -787,7 +787,7 @@ class _PathNode extends StatelessWidget {
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textPrimary,
                   fontSize: 11,
                   height: 1.15,
@@ -935,8 +935,8 @@ class _UnitBanner extends StatelessWidget {
               children: <Widget>[
                 Text(
                   '单元 $unitNo / $totalUnits',
-                  style: const TextStyle(
-                    color: GrammarTheme.lime,
+                  style: TextStyle(
+                    color: GrammarTheme.limeMuted,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
@@ -947,7 +947,7 @@ class _UnitBanner extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: GrammarTheme.textPrimary,
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
@@ -974,7 +974,7 @@ class _UnitBanner extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 '$mastered/$total',
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textSecondary,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -1028,7 +1028,7 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.cloud_off_rounded,
               color: GrammarTheme.textMuted,
               size: 40,
@@ -1037,7 +1037,7 @@ class _ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: GrammarTheme.textSecondary),
+              style: TextStyle(color: GrammarTheme.textSecondary),
             ),
             const SizedBox(height: 14),
             FilledButton(onPressed: onRetry, child: const Text('重试')),

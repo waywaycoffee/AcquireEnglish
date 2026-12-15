@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 import 'secondary_route.dart';
 
@@ -8,106 +9,189 @@ final ValueNotifier<bool> globalBackBubbleSuppressed = ValueNotifier<bool>(
   false,
 );
 
-/// 全局返回侧边键：只要还能回退，屏幕左缘就常驻一个返回把手。
-///
-/// 为什么不做成标题栏按钮：全项目 160 个 Scaffold 里只有 75 个带 AppBar，
-/// 剩下八十多个页面（详情、报告、练习、导入……）根本没有标题栏，
-/// 逐个补 `leading` 既慢又容易漏。这里挂在 `MaterialApp.builder` 上，
-/// 覆盖所有路由与 `Navigator.push` 出来的页面，位置固定在左缘中上部，
-/// 不会和标题栏的返回箭头、页面内的按钮重叠。
+/// Reserve a top row only when the current page has no leading back control.
+/// Keep the navigator mounted at the same position while the stack changes.
 class GlobalBackBubble extends StatefulWidget {
   const GlobalBackBubble({
-    required this.navigatorKey,
+    required this.router,
     required this.probe,
+    required this.child,
     super.key,
   });
-
-  final GlobalKey<NavigatorState> navigatorKey;
+  final GoRouter router;
   final RouteStackProbe probe;
-
+  final Widget child;
   @override
   State<GlobalBackBubble> createState() => _GlobalBackBubbleState();
 }
 
 class _GlobalBackBubbleState extends State<GlobalBackBubble> {
   bool _visible = false;
-  bool _stuckSecondary = false;
+  bool _pending = false;
+  NavigatorState? _nested;
+  void _subscribe(bool add) {
+    for (final Listenable listenable in [
+      widget.probe.ticks,
+      widget.router.routerDelegate,
+      globalBackBubbleSuppressed,
+    ]) {
+      if (add) {
+        listenable.addListener(_schedule);
+      } else {
+        listenable.removeListener(_schedule);
+      }
+    }
+  }
 
   @override
   void initState() {
     super.initState();
-    widget.probe.ticks.addListener(_sync);
-    globalBackBubbleSuppressed.addListener(_sync);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
+    _subscribe(true);
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(GlobalBackBubble old) {
+    super.didUpdateWidget(old);
+    if (widget.router != old.router || widget.probe != old.probe) {
+      old.router.routerDelegate.removeListener(_schedule);
+      old.probe.ticks.removeListener(_schedule);
+      globalBackBubbleSuppressed.removeListener(_schedule);
+      _subscribe(true);
+    }
+    _schedule();
   }
 
   @override
   void dispose() {
-    widget.probe.ticks.removeListener(_sync);
-    globalBackBubbleSuppressed.removeListener(_sync);
+    _subscribe(false);
     super.dispose();
   }
 
-  void _sync() {
-    if (!mounted) return;
-    final bool suppressed = globalBackBubbleSuppressed.value;
-    final bool canPop = widget.probe.canPopPage;
-    final String path = currentRoutePath(context) ?? '';
-    final bool stuckSecondary = !suppressed &&
-        widget.probe.topIsFullPage &&
-        !canPop &&
-        isSecondaryPagePath(path);
-    final bool next = !suppressed && (canPop || stuckSecondary);
-    if (next == _visible && stuckSecondary == _stuckSecondary) return;
-    setState(() {
-      _visible = next;
-      _stuckSecondary = stuckSecondary;
-    });
-  }
-
-  void _back() {
-    HapticFeedback.selectionClick();
-    if (_stuckSecondary) {
-      popOrReturnPrimary(context);
-    } else {
-      final NavigatorState? nav = widget.navigatorKey.currentState;
-      if (nav != null && nav.canPop()) nav.maybePop();
-    }
+  void _schedule() {
+    if (_pending) return;
+    _pending = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _pending = false;
       if (mounted) _sync();
     });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  void _sync() {
+    final PageRoute<dynamic>? page = widget.probe.currentPage;
+    final String path =
+        widget.router.routerDelegate.currentConfiguration.uri.path;
+    bool hasBack = false;
+    _nested = null;
+    void inspect(Element element) {
+      if (hasBack) return;
+      final Widget w = element.widget;
+      if (w is Offstage && w.offstage) return;
+      if (w is Navigator && element is StatefulElement) {
+        final NavigatorState nav = element.state as NavigatorState;
+        if (nav.canPop()) _nested = nav;
+      }
+      if (w is BackButton ||
+          w is CloseButton ||
+          w is Icon &&
+              const <IconData>[
+                Icons.arrow_back,
+                Icons.arrow_back_ios,
+                Icons.arrow_back_ios_new,
+                Icons.arrow_back_rounded,
+                Icons.arrow_back_ios_new_rounded,
+                Icons.chevron_left,
+                Icons.chevron_left_rounded,
+              ].contains(w.icon)) {
+        final RenderObject? box = element.findRenderObject();
+        if (box is RenderBox && box.attached && box.hasSize) {
+          final Offset pos = box.localToGlobal(
+            Offset.zero,
+            ancestor: page?.subtreeContext?.findRenderObject(),
+          );
+          if (pos.dx >= -1 &&
+              pos.dx < 100 &&
+              pos.dy >= -1 &&
+              pos.dy < MediaQuery.paddingOf(context).top + 76) {
+            hasBack = true;
+            return;
+          }
+        }
+      }
+      element.visitChildren(inspect);
+    }
+
+    if (page != null && !globalBackBubbleSuppressed.value) {
+      page.subtreeContext?.visitChildElements(inspect);
+    }
+    final bool next =
+        page != null &&
+        !globalBackBubbleSuppressed.value &&
+        !hasBack &&
+        (widget.probe.canPopPage ||
+            _nested != null ||
+            isSecondaryPagePath(path) ||
+            isPrimaryPagePath(path) && path != '/home');
+    if (_visible != next) setState(() => _visible = next);
+  }
+
+  Future<void> _back() async {
+    HapticFeedback.selectionClick();
+    final NavigatorState? nav = _nested;
+    if (nav != null && nav.mounted && nav.canPop()) {
+      await nav.maybePop();
+    } else if (widget.probe.canPopPage) {
+      await widget.router.routerDelegate.navigatorKey.currentState?.maybePop();
+    } else {
+      final String path =
+          widget.router.routerDelegate.currentConfiguration.uri.path;
+      widget.router.go(
+        isPrimaryPagePath(path) ? '/home' : primaryRouteFor(path),
+      );
+    }
+    _schedule();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_visible) return const SizedBox.shrink();
-    final double top = MediaQuery.paddingOf(context).top;
-    return Positioned(
-      left: 0,
-      top: top + MediaQuery.sizeOf(context).height * 0.26,
-      child: Semantics(
-        button: true,
-        label: '返回上一页',
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _back,
-          child: Container(
-            width: 30,
-            height: 76,
-            decoration: const BoxDecoration(
-              color: Color(0xB3161A14),
-              borderRadius: BorderRadius.horizontal(right: Radius.circular(18)),
-              boxShadow: <BoxShadow>[
-                BoxShadow(color: Color(0x40000000), blurRadius: 8),
-              ],
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: Column(
+        children: [
+          if (_visible)
+            SafeArea(
+              bottom: false,
+              child: Material(
+                color: Theme.of(context).colorScheme.surface,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    key: const Key('global-top-back'),
+                    icon: const Icon(
+                      Icons.arrow_back_rounded,
+                      semanticLabel: '返回上一页',
+                    ),
+                    onPressed: _back,
+                  ),
+                ),
+              ),
             ),
-            child: const Icon(
-              Icons.chevron_left_rounded,
-              size: 26,
-              color: Colors.white,
+          Expanded(
+            key: const ValueKey('page-stack'),
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: _visible,
+              child: NotificationListener<NavigationNotification>(
+                onNotification: (n) {
+                  _schedule();
+                  return false;
+                },
+                child: widget.child,
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

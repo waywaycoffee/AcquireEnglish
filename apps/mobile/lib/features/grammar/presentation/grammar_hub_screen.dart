@@ -119,7 +119,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
           IconButton(
             tooltip: '闯关模式',
             onPressed: () => context.push('/grammar/path'),
-            icon: const Icon(
+            icon: Icon(
               Icons.flag_circle_outlined,
               color: GrammarTheme.limeMuted,
             ),
@@ -127,7 +127,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
           IconButton(
             tooltip: '情景袋',
             onPressed: () => context.push('/grammar/scenes'),
-            icon: const Icon(
+            icon: Icon(
               Icons.travel_explore_outlined,
               color: GrammarTheme.limeMuted,
             ),
@@ -136,7 +136,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
             tooltip: 'AI 语法解析',
             onPressed: () =>
                 context.push('/grammar/analyze?en=I%20know%20that.'),
-            icon: const Icon(
+            icon: Icon(
               Icons.auto_awesome_outlined,
               color: GrammarTheme.limeMuted,
             ),
@@ -152,7 +152,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
                 Expanded(
                   child: Text(
                     '已标绿 $lit',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: GrammarTheme.textSecondary,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
@@ -213,7 +213,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
                     data: (GrammarClubGraph graph) {
                       final GrammarTreeNode? tree = graph.tree;
                       if (tree == null) {
-                        return const Center(
+                        return Center(
                           child: Text(
                             '暂无语法大纲',
                             style: TextStyle(
@@ -240,7 +240,7 @@ class _GrammarHubScreenState extends ConsumerState<GrammarHubScreen> {
                           Text(
                             '知识点按需从服务器加载 · ${graph.sourceBook}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GrammarTheme.textMuted,
                               fontSize: 11,
                             ),
@@ -271,7 +271,7 @@ class _RetryPane extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Text(
+            Text(
               '评测服务暂未开通，请稍后重试',
               style: TextStyle(color: GrammarTheme.textSecondary),
             ),
@@ -318,7 +318,7 @@ class _TabChip extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: selected ? GrammarTheme.lime : GrammarTheme.textSecondary,
+              color: selected ? GrammarTheme.limeMuted : GrammarTheme.textSecondary,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -392,7 +392,7 @@ class _KnowledgeCatalogBody extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           '共 ${items.length} 个知识点 · v${catalog.version}',
-          style: const TextStyle(
+          style: TextStyle(
             color: GrammarTheme.textMuted,
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -440,7 +440,7 @@ class _FilterChip extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: selected ? GrammarTheme.lime : GrammarTheme.textSecondary,
+              color: selected ? GrammarTheme.limeMuted : GrammarTheme.textSecondary,
               fontWeight: FontWeight.w800,
               fontSize: 12,
             ),
@@ -496,7 +496,7 @@ class _KnowledgeCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               '${item.chapterNumber.toString().padLeft(2, '0')}  ${item.name}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: GrammarTheme.textPrimary,
                                 fontWeight: FontWeight.w900,
                                 fontSize: 15,
@@ -505,8 +505,8 @@ class _KnowledgeCard extends StatelessWidget {
                           ),
                           Text(
                             item.levelLabel,
-                            style: const TextStyle(
-                              color: GrammarTheme.lime,
+                            style: TextStyle(
+                              color: GrammarTheme.limeMuted,
                               fontWeight: FontWeight.w800,
                               fontSize: 11,
                             ),
@@ -518,7 +518,7 @@ class _KnowledgeCard extends StatelessWidget {
                         item.brief,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: GrammarTheme.textSecondary,
                           fontSize: 12,
                           height: 1.35,
@@ -541,7 +541,7 @@ class _KnowledgeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
                   color: GrammarTheme.textMuted,
                 ),
@@ -574,7 +574,7 @@ class _MiniTag extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          color: accent ? GrammarTheme.lime : GrammarTheme.textMuted,
+          color: accent ? GrammarTheme.limeMuted : GrammarTheme.textMuted,
           fontSize: 10,
           fontWeight: FontWeight.w700,
         ),
@@ -614,7 +614,7 @@ class _GraphBody extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: GrammarTheme.lime.withValues(alpha: 0.4)),
           ),
-          child: const Row(
+          child: Row(
             children: <Widget>[
               Icon(Icons.account_tree_rounded, color: GrammarTheme.lime),
               SizedBox(width: 10),
@@ -622,7 +622,7 @@ class _GraphBody extends StatelessWidget {
                 child: Text(
                   '语法脚手架 · 点 ▶ 展开支干与知识点',
                   style: TextStyle(
-                    color: GrammarTheme.lime,
+                    color: GrammarTheme.limeMuted,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -686,14 +686,14 @@ class _PartCard extends StatelessWidget {
               onTap: () => onToggle(part.id),
               title: Text(
                 part.titleZh,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textPrimary,
                   fontWeight: FontWeight.w900,
                 ),
               ),
               subtitle: Text(
                 '${part.children.length} 章',
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textSecondary,
                   fontSize: 12,
                 ),
@@ -755,7 +755,7 @@ class _ChapterTile extends StatelessWidget {
           leading: _MasteryDot(value: m),
           title: Text(
             chapter.titleZh,
-            style: const TextStyle(
+            style: TextStyle(
               color: GrammarTheme.textPrimary,
               fontWeight: FontWeight.w800,
               fontSize: 14,
@@ -786,7 +786,7 @@ class _ChapterTile extends StatelessWidget {
               leading: _MasteryDot(value: mastery[section.id] ?? 0, size: 14),
               title: Text(
                 section.titleZh,
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textPrimary,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -794,12 +794,12 @@ class _ChapterTile extends StatelessWidget {
               ),
               subtitle: Text(
                 '${section.examples.length} 典型例',
-                style: const TextStyle(
+                style: TextStyle(
                   color: GrammarTheme.textMuted,
                   fontSize: 11,
                 ),
               ),
-              trailing: const Icon(
+              trailing: Icon(
                 Icons.play_arrow_rounded,
                 color: GrammarTheme.limeMuted,
                 size: 20,
@@ -812,7 +812,7 @@ class _ChapterTile extends StatelessWidget {
               onPressed: () => onToggle(chapter.id),
               style: OutlinedButton.styleFrom(
                 foregroundColor: GrammarTheme.lime,
-                side: const BorderSide(color: GrammarTheme.border),
+                side: BorderSide(color: GrammarTheme.border),
               ),
               child: const Text('收起本章'),
             ),

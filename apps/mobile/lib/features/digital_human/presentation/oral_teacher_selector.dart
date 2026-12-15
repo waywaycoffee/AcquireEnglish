@@ -30,18 +30,18 @@ class OralTeacherSelector extends ConsumerWidget {
               ),
             ),
             TextButton(
-              onPressed: () => _openFullPicker(context, ref),
+              onPressed: () => openOralTeacherPicker(context, ref),
               child: const Text('选择数字人 ›'),
             ),
           ],
         ),
-        _CompactPartnerRow(onAdd: () => _openFullPicker(context, ref)),
+        _CompactPartnerRow(onAdd: () => openOralTeacherPicker(context, ref)),
       ],
     );
   }
 }
 
-Future<void> _openFullPicker(BuildContext context, WidgetRef ref) async {
+Future<void> openOralTeacherPicker(BuildContext context, WidgetRef ref) async {
   final Color accent = AppDesignTokens.navAccent;
   final String selectedId = ref.read(learningSettingsProvider).digitalHumanId;
   await showModalBottomSheet<void>(

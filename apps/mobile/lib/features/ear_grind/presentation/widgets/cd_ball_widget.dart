@@ -184,7 +184,7 @@ class _ProgressRingPainter extends CustomPainter {
     final Paint arc = Paint()
       ..shader = SweepGradient(
         startAngle: -math.pi / 2,
-        colors: const <Color>[
+        colors: <Color>[
           EarPolishTheme.limeMuted,
           EarPolishTheme.lime,
         ],

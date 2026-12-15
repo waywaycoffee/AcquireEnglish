@@ -143,7 +143,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
         leading: IconButton(
           onPressed: () =>
               context.canPop() ? context.pop() : context.go('/grammar'),
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_rounded,
             color: GrammarTheme.textPrimary,
           ),
@@ -153,7 +153,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
         loading: () => const Center(
           child: CircularProgressIndicator(color: GrammarTheme.lime),
         ),
-        error: (_, __) => const Center(
+        error: (_, __) => Center(
           child: Text(
             '评测服务暂未开通，请稍后重试',
             style: TextStyle(color: GrammarTheme.textSecondary),
@@ -162,7 +162,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
         data: (GrammarKnowledgeCatalog catalog) {
           final GrammarKnowledgeItem? item = catalog.byId(widget.topicId);
           if (item == null) {
-            return const Center(
+            return Center(
               child: Text(
                 '知识点不存在',
                 style: TextStyle(color: GrammarTheme.textSecondary),
@@ -192,7 +192,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                         Expanded(
                           child: Text(
                             item.name,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: GrammarTheme.textPrimary,
                               fontWeight: FontWeight.w900,
                               fontSize: 20,
@@ -204,10 +204,10 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                     ),
                     if (item.isExamKey) ...<Widget>[
                       const SizedBox(height: 8),
-                      const Text(
+                      Text(
                         '高频考点',
                         style: TextStyle(
-                          color: GrammarTheme.lime,
+                          color: GrammarTheme.limeMuted,
                           fontWeight: FontWeight.w800,
                           fontSize: 12,
                         ),
@@ -216,7 +216,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                     const SizedBox(height: 10),
                     Text(
                       item.brief,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GrammarTheme.textSecondary,
                         fontSize: 16,
                         height: 1.6,
@@ -236,7 +236,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                       children: <Widget>[
                         Text(
                           '掌握 ${(m * 100).round()}%',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: GrammarTheme.textSecondary,
                             fontWeight: FontWeight.w700,
                           ),
@@ -279,7 +279,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
               ),
               if (deps.isNotEmpty) ...<Widget>[
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   '学习依赖',
                   style: TextStyle(
                     color: GrammarTheme.textPrimary,
@@ -290,18 +290,18 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                 for (final GrammarKnowledgeItem dep in deps)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(
+                    leading: Icon(
                       Icons.link_rounded,
                       color: GrammarTheme.limeMuted,
                     ),
                     title: Text(
                       dep.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GrammarTheme.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.chevron_right_rounded,
                       color: GrammarTheme.textMuted,
                     ),
@@ -313,7 +313,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
               const SizedBox(height: 16),
               Row(
                 children: <Widget>[
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       '本章小节',
                       style: TextStyle(
@@ -336,7 +336,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _sectionError!,
-                  style: const TextStyle(color: GrammarTheme.textSecondary),
+                  style: TextStyle(color: GrammarTheme.textSecondary),
                 ),
               ],
               if (_detail != null) ...<Widget>[
@@ -353,7 +353,7 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                     ),
                     title: Text(
                       section.titleZh,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GrammarTheme.textPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
@@ -362,12 +362,12 @@ class _GrammarTopicScreenState extends ConsumerState<GrammarTopicScreen> {
                     ),
                     subtitle: Text(
                       '${section.examples.length} 典型例',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: GrammarTheme.textMuted,
                         fontSize: 13,
                       ),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.play_arrow_rounded,
                       color: GrammarTheme.limeMuted,
                     ),
@@ -398,8 +398,8 @@ class _LevelChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: GrammarTheme.lime,
+        style: TextStyle(
+          color: GrammarTheme.limeMuted,
           fontWeight: FontWeight.w800,
           fontSize: 12,
         ),
@@ -424,7 +424,7 @@ class _TagChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           color: GrammarTheme.textSecondary,
           fontSize: 11,
           fontWeight: FontWeight.w700,

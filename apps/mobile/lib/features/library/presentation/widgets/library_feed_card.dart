@@ -62,7 +62,7 @@ class LibraryFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     final int filledStars = course.rating.round().clamp(0, 5);
 
     return Material(

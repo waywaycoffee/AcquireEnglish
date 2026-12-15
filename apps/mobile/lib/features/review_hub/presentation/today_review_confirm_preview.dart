@@ -10,7 +10,7 @@ class TodayReviewFullConfirmPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppDesignTokens.brightness = Brightness.dark;
-    final StudyShellColors colors = StudyShellColors.dark;
+    final StudyShellColors colors = Theme.of(context).brightness == Brightness.dark ? StudyShellColors.dark : StudyShellColors.light;
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(

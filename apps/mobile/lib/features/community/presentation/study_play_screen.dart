@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/presentation/auth_session.dart';
@@ -16,18 +17,18 @@ import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Dark library-like palette from the approved check-in board design.
 class _PlayTone {
-  static const Color bg = Color(0xFF12141A);
-  static const Color surface = Color(0xFF22252E);
-  static const Color surface2 = Color(0xFF2A2E39);
-  static const Color text = Color(0xFFF3F4F6);
-  static const Color muted = Color(0xFFA5ADBB);
+  static Color get bg => AppDesignTokens.isDark ? const Color(0xFF12141A) : const Color(0xFFF5F7F9);
+  static Color get surface => AppDesignTokens.isDark ? const Color(0xFF22252E) : const Color(0xFFFFFFFF);
+  static Color get surface2 => AppDesignTokens.isDark ? const Color(0xFF2A2E39) : const Color(0xFFE8EEF5);
+  static Color get text => AppDesignTokens.isDark ? const Color(0xFFF3F4F6) : const Color(0xFF151E2C);
+  static Color get muted => AppDesignTokens.isDark ? const Color(0xFFA5ADBB) : const Color(0xFF49596C);
   static const Color blue = Color(0xFF1CB0F6);
   static const Color blueDim = Color(0x241CB0F6);
-  static const Color border = Color(0x0FFFFFFF);
-  static const Color disabled = Color(0xFF3A3E4A);
-  static const Color disabledText = Color(0xFF8B919C);
+  static Color get border => AppDesignTokens.isDark ? const Color(0x0FFFFFFF) : const Color(0xFFCBD5E1);
+  static Color get disabled => AppDesignTokens.isDark ? const Color(0xFF3A3E4A) : const Color(0xFFDFE5EC);
+  static Color get disabledText => AppDesignTokens.isDark ? const Color(0xFF8B919C) : const Color(0xFF515E70);
   static const Color amber = Color(0xFFF0A020);
-  static const Color sheet = Color(0xFF1A1D26);
+  static Color get sheet => AppDesignTokens.isDark ? const Color(0xFF1A1D26) : const Color(0xFFFFFFFF);
 }
 
 class StudyPlayScreen extends ConsumerStatefulWidget {
@@ -277,7 +278,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
             child: DecoratedBox(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _PlayTone.sheet,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
                 border: Border(
@@ -303,14 +304,14 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                     const SizedBox(height: 16),
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: _PlayTone.text,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 6),
-                    const Text(
+                    Text(
                       '仅在需要时展开，不占主界面',
                       style: TextStyle(
                         color: _PlayTone.muted,
@@ -353,7 +354,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                                 children: <Widget>[
                                   Text(
                                     rules[i].title,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: _PlayTone.text,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -363,7 +364,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                                   const SizedBox(height: 2),
                                   Text(
                                     rules[i].body,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: _PlayTone.muted,
                                       fontSize: 12,
                                       height: 1.45,
@@ -429,7 +430,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
       data: Theme.of(context).copyWith(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: _PlayTone.bg,
-        appBarTheme: const AppBarTheme(
+        appBarTheme: AppBarTheme(
           backgroundColor: _PlayTone.bg,
           foregroundColor: _PlayTone.text,
           elevation: 0,
@@ -441,7 +442,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
           ),
           iconTheme: IconThemeData(color: _PlayTone.text),
         ),
-        snackBarTheme: const SnackBarThemeData(
+        snackBarTheme: SnackBarThemeData(
           backgroundColor: _PlayTone.surface2,
           contentTextStyle: TextStyle(color: _PlayTone.text),
         ),
@@ -469,7 +470,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
               _PlayCard(
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: _PlayTone.muted, fontSize: 13),
+                  style: TextStyle(color: _PlayTone.muted, fontSize: 13),
                 ),
               ),
             ],
@@ -514,7 +515,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
             child: AvatarPreview(loadout: mine, height: 48),
           ),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -621,7 +622,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
           const SizedBox(height: 10),
           Row(
             children: <Widget>[
-              const Expanded(
+              Expanded(
                 child: Text.rich(
                   TextSpan(
                     style: TextStyle(
@@ -645,7 +646,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
               ),
               Text(
                 '连续 $streak/7 天',
-                style: const TextStyle(color: _PlayTone.muted, fontSize: 11),
+                style: TextStyle(color: _PlayTone.muted, fontSize: 11),
               ),
             ],
           ),
@@ -719,7 +720,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
             ],
           ),
           if (_challenges.isEmpty)
-            const Text(
+            Text(
               '活动加载中…',
               style: TextStyle(color: _PlayTone.muted, fontSize: 13),
             )
@@ -817,7 +818,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
               Expanded(
                 child: Text(
                   statusText,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: _PlayTone.muted,
                     fontSize: 13,
                   ),
@@ -922,7 +923,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
         children: <Widget>[
           Text(
             '第 ${_battle!['id']} 场战报',
-            style: const TextStyle(
+            style: TextStyle(
               color: _PlayTone.text,
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -937,7 +938,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                     children: <Widget>[
                       Text(
                         id == myId ? '我' : peerLabel,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: _PlayTone.muted,
                           fontSize: 12,
                         ),
@@ -945,7 +946,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                       const SizedBox(height: 4),
                       Text(
                         'HP ${health[id]} / 100',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: _PlayTone.text,
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -1005,7 +1006,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                 ? '双方准备就绪 · 100 HP'
                 : '第${step['round']}回合 · ${step['action']}\n'
                     '${_battleText('${step['text']}', myId, peerId)}',
-            style: const TextStyle(
+            style: TextStyle(
               color: _PlayTone.text,
               fontSize: 13,
               height: 1.45,
@@ -1070,7 +1071,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
               ),
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: const Text(
+                title: Text(
                   '完整战斗日志与属性',
                   style: TextStyle(color: _PlayTone.muted, fontSize: 13),
                 ),
@@ -1086,7 +1087,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                         return '我：${_statsText(stats[myId])}\n'
                             '$peerLabel：${_statsText(stats[peerId])}';
                       }(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: _PlayTone.text,
                         fontSize: 12,
                         height: 1.45,
@@ -1102,7 +1103,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
                         child: Text(
                           '回合${(row as Map<String, dynamic>)['round']} · '
                           '${_battleText('${row['text']}', myId, peerId)}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: _PlayTone.muted,
                             fontSize: 12,
                             height: 1.4,
@@ -1157,7 +1158,7 @@ class _CardHead extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 color: _PlayTone.text,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -1214,7 +1215,7 @@ class _TipButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(11),
           border: Border.all(color: _PlayTone.muted.withValues(alpha: 0.35)),
         ),
-        child: const Text(
+        child: Text(
           '?',
           style: TextStyle(
             color: _PlayTone.muted,
@@ -1254,12 +1255,12 @@ class _MetricTile extends StatelessWidget {
           children: <Widget>[
             Text(
               label,
-              style: const TextStyle(color: _PlayTone.muted, fontSize: 11),
+              style: TextStyle(color: _PlayTone.muted, fontSize: 11),
             ),
             const SizedBox(height: 4),
             Text.rich(
               TextSpan(
-                style: const TextStyle(
+                style: TextStyle(
                   color: _PlayTone.text,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -1269,7 +1270,7 @@ class _MetricTile extends StatelessWidget {
                   TextSpan(text: value),
                   TextSpan(
                     text: suffix,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: _PlayTone.muted,
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
@@ -1304,12 +1305,12 @@ class _MiniStat extends StatelessWidget {
           children: <Widget>[
             Text(
               label,
-              style: const TextStyle(color: _PlayTone.muted, fontSize: 11),
+              style: TextStyle(color: _PlayTone.muted, fontSize: 11),
             ),
             const SizedBox(height: 4),
             Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 color: _PlayTone.text,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -1442,7 +1443,7 @@ class _ChallengeRow extends StatelessWidget {
           children: <Widget>[
             Text(
               '${challenge['title']}',
-              style: const TextStyle(
+              style: TextStyle(
                 color: _PlayTone.text,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1468,7 +1469,7 @@ class _ChallengeRow extends StatelessWidget {
                   child: Text(
                     '$progress/7',
                     textAlign: TextAlign.right,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: _PlayTone.muted,
                       fontSize: 12,
                     ),
@@ -1489,7 +1490,7 @@ class _ChallengeRow extends StatelessWidget {
                   ),
                   child: Text(
                     '奖励 · ${rewardLabel(challenge['reward'])}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: _PlayTone.muted,
                       fontSize: 11,
                     ),
@@ -1569,7 +1570,7 @@ class _MatchTile extends StatelessWidget {
             children: <Widget>[
               Text(
                 '第 $id 场 · $statusLabel',
-                style: const TextStyle(
+                style: TextStyle(
                   color: _PlayTone.text,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,

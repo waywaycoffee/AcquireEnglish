@@ -68,7 +68,7 @@ class ReviewBoundaryCard extends StatelessWidget {
         children: <Widget>[
           Text(
             copy.title,
-            style: const TextStyle(
+            style: TextStyle(
               color: ReviewRecallTheme.textPrimary,
               fontSize: 20,
               fontWeight: FontWeight.w900,
@@ -78,7 +78,7 @@ class ReviewBoundaryCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             copy.body,
-            style: const TextStyle(
+            style: TextStyle(
               color: ReviewRecallTheme.textSecondary,
               fontSize: 14,
               height: 1.5,
@@ -124,7 +124,7 @@ class ReviewBoundaryCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               copy.caption!,
-              style: const TextStyle(
+              style: TextStyle(
                 color: ReviewRecallTheme.textMuted,
                 fontSize: 12,
                 height: 1.4,

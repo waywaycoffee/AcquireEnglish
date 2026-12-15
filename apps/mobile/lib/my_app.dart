@@ -359,11 +359,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                         child: Stack(
                           fit: StackFit.expand,
                           children: <Widget>[
-                            child ?? const SizedBox.shrink(),
-                            // 全局返回把手：任何还能回退的页面左缘都有一个。
                             GlobalBackBubble(
-                              navigatorKey: router.routerDelegate.navigatorKey,
+                              router: router,
                               probe: appRouteStackProbe,
+                              child: child ?? const SizedBox.shrink(),
                             ),
                             const RewardToastHost(),
                             CoachOverlayGate(
