@@ -160,23 +160,6 @@ class _ReadingHomeCategoriesViewState
     } catch (_) {}
   }
 
-  List<ReadingDoc> get _harryPotterBooks {
-    final List<ReadingDoc> books = <ReadingDoc>[
-      for (final ReadingDoc doc in widget.books)
-        if (doc.id.startsWith('ebook-harry-potter-') ||
-            (doc.courseId ?? '') == 'harry-potter' ||
-            doc.titleZh.contains('哈利') ||
-            doc.title.toLowerCase().contains('harry potter'))
-          doc,
-    ]..sort((ReadingDoc a, ReadingDoc b) {
-      final int ai = int.tryParse(a.episodeId ?? '') ?? 0;
-      final int bi = int.tryParse(b.episodeId ?? '') ?? 0;
-      if (ai != bi) return ai.compareTo(bi);
-      return a.displayTitle.compareTo(b.displayTitle);
-    });
-    return books;
-  }
-
   List<ReadingDoc> get _audiobookDocs {
     final List<ReadingDoc> books = <ReadingDoc>[
       for (final ReadingDoc doc in widget.books)
@@ -396,7 +379,6 @@ class _ReadingHomeCategoriesViewState
 
   List<Widget> _discoverChildren({
     required List<ReadingDoc> audioDocs,
-    required List<ReadingDoc> harry,
     required Map<String, String> sliceBadges,
     required ReadingActiveSlice? serial,
     required List<ReadingDoc> iPlus1Docs,
@@ -617,18 +599,13 @@ class _ReadingHomeCategoriesViewState
           downloadingId: widget.downloadingId,
           onOpen: widget.onOpenCatalog,
         ),
-      if (harry.isNotEmpty) ...<Widget>[
-        const SizedBox(height: 22),
-        const _SectionHeader(title: '哈利波特'),
-        const SizedBox(height: 10),
-        ReadingBookRow(
-          books: harry,
-          onOpen: widget.onOpenBook,
-          onLongPress: widget.onLongPressBook,
-          audioBadge: true,
-          sliceBadges: sliceBadges,
-        ),
-      ],
+      _catalogSection(
+        title: '哈利波特',
+        entries: kContemporaryNovelEntries,
+        kind: ReadingCatalogKind.contemporary,
+        badge: kReadingAudiobookBadge,
+        onMore: () => context.push('/reading/novels'),
+      ),
       _catalogSection(
         title: 'Lit2Go 听读',
         entries: _lit2go,
@@ -719,7 +696,6 @@ class _ReadingHomeCategoriesViewState
   Widget build(BuildContext context) {
     final List<ReadingDoc> readingNow = _continueBooks;
     final List<ReadingDoc> audioDocs = _audiobookDocs;
-    final List<ReadingDoc> harry = _harryPotterBooks;
     final bool studyPick = widget.selectForStudy;
     final Map<String, String> sliceBadges = ref.watch(
       readingSliceBadgesProvider,
@@ -792,7 +768,6 @@ class _ReadingHomeCategoriesViewState
           const SizedBox(height: 8),
           ..._discoverChildren(
             audioDocs: audioDocs,
-            harry: harry,
             sliceBadges: sliceBadges,
             serial: serial,
             iPlus1Docs: iPlus1Docs,

@@ -1,17 +1,22 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shell/presentation/shell_page.dart';
+import '../../word_guard/presentation/pet_companion.dart';
+import '../data/reading_catalog.dart';
 import '../data/reading_cover_cache.dart';
+import '../data/reading_home_taxonomy.dart';
 import '../data/reading_iplus1.dart';
 import '../data/reading_stats.dart';
 import '../data/reading_vocab_lists.dart';
 import '../domain/reading_doc.dart';
 import 'reading_book_cover.dart';
+import 'reading_catalog_download.dart';
 import 'reading_home_categories_view.dart';
 import 'reading_iplus1_provider.dart';
 import 'reading_library_provider.dart';
@@ -164,6 +169,8 @@ class ReadingBookshelfHome extends ConsumerWidget {
               ),
             ),
           ),
+          const SizedBox(height: 22),
+          const _HarryPotterShelf(),
           if (suited.isNotEmpty) ...<Widget>[
             const SizedBox(height: 22),
             Row(
@@ -352,6 +359,145 @@ class _CategoryTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// 我的书架直接列出 7 本，不用等下载进「我的书」才出现。
+class _HarryPotterShelf extends ConsumerStatefulWidget {
+  const _HarryPotterShelf();
+
+  @override
+  ConsumerState<_HarryPotterShelf> createState() => _HarryPotterShelfState();
+}
+
+class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
+  String? _busyId;
+
+  Future<void> _open(ReadingCatalogEntry entry) async {
+    if (_busyId != null) return;
+    final ReadingLibraryState library = ref.read(readingLibraryProvider);
+    ReadingDoc? existing = library.docById(entry.id);
+    existing ??= library.docById(entry.stableDocId);
+    if (existing != null && existing.hasBody) {
+      if (!mounted) return;
+      await context.push('/reading/${Uri.encodeComponent(existing.id)}');
+      return;
+    }
+    setState(() => _busyId = entry.id);
+    try {
+      final ReadingDoc doc = await downloadReadingCatalogEntry(
+        ref,
+        kind: ReadingCatalogKind.contemporary,
+        entry: entry,
+      );
+      await ref.read(readingLibraryProvider.notifier).addDoc(
+            doc,
+            checkQuota: false,
+          );
+      if (!mounted) return;
+      await context.push('/reading/${Uri.encodeComponent(doc.id)}');
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('打开失败：$error')),
+      );
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          '哈利波特',
+          style: TextStyle(
+            color: AppDesignTokens.textPrimary,
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '1–7 · 已有配音',
+          style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 12),
+        ),
+        const SizedBox(height: 10),
+        for (final ReadingCatalogEntry book in kContemporaryNovelEntries)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Material(
+              color: AppDesignTokens.appWhite,
+              borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: _busyId == null ? () => unawaited(_open(book)) : null,
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    children: <Widget>[
+                      SizedBox(
+                        width: 48,
+                        height: 68,
+                        child: ReadingBookCover(
+                          title: book.title,
+                          subtitle: book.titleZh,
+                          coverUrl:
+                              featuredReadingCoverRelativeForTitle(book.title) ??
+                              featuredReadingCoverRelativeForTitle(
+                                book.titleZh,
+                              ) ??
+                              '',
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              book.titleZh.trim().isEmpty
+                                  ? book.displayTitle
+                                  : book.titleZh,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppDesignTokens.textPrimary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '$kReadingAudiobookBadge · ${book.level}',
+                              style: TextStyle(
+                                color: AppDesignTokens.textSecondary,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (_busyId == book.id)
+                        const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          color: AppDesignTokens.textSecondary,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
