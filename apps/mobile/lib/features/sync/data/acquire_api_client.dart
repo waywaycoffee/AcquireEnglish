@@ -1357,7 +1357,14 @@ class AcquireApiClient {
       headers: token == null || token.isEmpty
           ? null
           : <String, String>{'Authorization': 'Bearer $token'},
-      extra: _noCache.extra,
+      extra: <String, dynamic>{
+        ...?_noCache.extra,
+        // A delayed backup must never be re-stamped with a different account.
+        if (token != null && token.isNotEmpty) ...<String, dynamic>{
+          'skip_auth_stamp': true,
+          'auth_retried': true,
+        },
+      },
     );
     final Response<Map<String, dynamic>> response = revision == null
         ? await _dio.get<Map<String, dynamic>>(path, options: options)
@@ -1511,9 +1518,14 @@ class AcquireApiClient {
     required double positionSec,
     bool completed = false,
     DateTime? clientUpdatedAt,
+    String? token,
   }) async {
     final Response<dynamic> response = await _dio.put(
       Endpoints.progress,
+      options: token == null ? null : Options(
+        headers: <String,String>{'Authorization':'Bearer $token'},
+        extra: const <String,bool>{'skip_auth_stamp':true,'auth_retried':true},
+      ),
       data: <String, dynamic>{
         'course_id': courseId,
         'lesson_id': lessonId,

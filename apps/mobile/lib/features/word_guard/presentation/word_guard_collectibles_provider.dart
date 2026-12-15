@@ -67,6 +67,18 @@ class WordGuardCollectiblesNotifier
     return const WordGuardCollectiblesState();
   }
 
+  // Update the visible state synchronously with the durable sync baseline.
+  Future<void> restoreForest(String account, WordGuardCollectiblesState next,
+      String metadataKey, String metadata) {
+    if (account != _account || account.isEmpty) throw StateError('账号已切换');
+    final write = Hive.box<String>('prefs').putAll(<String,String>{
+      studyStorageKey(_storageBase, account): jsonEncode(next.toJson()),
+      metadataKey: metadata,
+    });
+    state = next;
+    return write;
+  }
+
   /// 击杀标记怪收一张词卡；已收过的只累加次数，返回是否新卡。
   Future<bool> collectWordCard(String lemma, String gloss) async {
     final String word = lemma.trim();

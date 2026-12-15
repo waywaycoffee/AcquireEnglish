@@ -15,6 +15,9 @@ class AppSettingsState(BaseModel):
     version: int = Field(ge=1, le=1)
     learningSettings: dict = Field(default_factory=dict)
     wordReviewPrefs: dict = Field(default_factory=dict)
+    examProfile: dict | None = None
+    examErrorBook: list[dict] | None = Field(default=None, max_length=500)
+    writingDrafts: list[dict] | None = Field(default=None, max_length=80)
 
 
 class AppSettingsUpload(BaseModel):
@@ -49,6 +52,16 @@ async def upload(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> AppSettingsDownload:
+    # Older clients omit these fields. An explicit empty list still means deletion.
+    missing = {"examProfile", "examErrorBook", "writingDrafts"} - payload.state.model_fields_set
+    if missing and payload.revision:
+        _, previous = await download_document(
+            db=db, model=AppSettingsBackup, user_id=user.id, state_cls=AppSettingsState,
+        )
+        if previous:
+            payload.state = payload.state.model_copy(
+                update={field: getattr(previous, field) for field in missing}
+            )
     revision = await upload_document(
         db=db,
         model=AppSettingsBackup,

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../sync/data/schedule_device_cloud_sync.dart';
 import '../domain/exam_profile.dart';
 import '../domain/exam_registry.dart';
@@ -13,7 +14,10 @@ class ExamProfileNotifier extends Notifier<ExamProfile> {
   @override
   ExamProfile build() {
     if (!Hive.isBoxOpen('prefs')) return const ExamProfile();
-    final String? raw = Hive.box<String>('prefs').get(kExamProfileKey);
+    final String? raw = readStudyStorage(
+      kExamProfileKey,
+      ref.watch(studyAccountProvider),
+    );
     if (raw == null || raw.isEmpty) return const ExamProfile();
     try {
       return ExamProfile.fromJson(
@@ -27,7 +31,10 @@ class ExamProfileNotifier extends Notifier<ExamProfile> {
   Future<void> _persist(ExamProfile next) async {
     state = next;
     if (!Hive.isBoxOpen('prefs')) return;
-    await Hive.box<String>('prefs').put(kExamProfileKey, jsonEncode(next.toJson()));
+    await Hive.box<String>('prefs').put(
+      studyStorageKey(kExamProfileKey, ref.read(studyAccountProvider)),
+      jsonEncode(next.toJson()),
+    );
     scheduleDeviceCloudSync(key: 'settings');
   }
 
@@ -65,9 +72,10 @@ class ExamProfileNotifier extends Notifier<ExamProfile> {
   Future<void> replaceFromCloud(ExamProfile profile) async {
     state = profile;
     if (!Hive.isBoxOpen('prefs')) return;
-    await Hive.box<String>(
-      'prefs',
-    ).put(kExamProfileKey, jsonEncode(profile.toJson()));
+    await Hive.box<String>('prefs').put(
+      studyStorageKey(kExamProfileKey, ref.read(studyAccountProvider)),
+      jsonEncode(profile.toJson()),
+    );
   }
 }
 

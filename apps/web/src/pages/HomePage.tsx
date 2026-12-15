@@ -1,8 +1,38 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { api, type Course, type Preferences } from "../api";
+import { api, type Course, type ForestSummary, type Preferences } from "../api";
 import ReadAloudReport from "./ReadAloudReport";
 import { useAuth } from "../auth";
+
+function ForestProgress({ token }: { token: string }) {
+  const [save, setSave] = useState<ForestSummary | null>(null);
+  useEffect(() => {
+    let active = true;
+    let request = 0;
+    const refresh = () => {
+      const id = ++request;
+      api.forestSummary(token).then(({ state }) => {
+        if (active && id === request) setSave(state);
+      }).catch(() => {
+        if (active && id === request) setSave(null);
+      });
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+    };
+  }, [token]);
+  if (!save) return null;
+  return (
+    <section className="card" style={{ marginBottom: 24 }}>
+      <h2 style={{ marginTop: 0 }}>森林守卫 · 云端进度</h2>
+      <p>已通关 {save.stages} 关 · {save.stars} 颗星 · {save.pets} 只伙伴</p>
+      <div className="muted">糖果 {save.candy} · 碎片 {save.shards} · 词卡 {save.cards}</div>
+    </section>
+  );
+}
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const TAGS: { id: string; label: string }[] = [
@@ -106,6 +136,7 @@ export default function HomePage() {
 
       {error ? <div className="error">{error}</div> : null}
 
+      {token && <ForestProgress key={token} token={token} />}
       {token && <ReadAloudReport key={user?.id} token={token} />}
       <section className="card" style={{ marginBottom: 24 }}>
         <h2 style={{ fontFamily: "var(--font-display)", marginTop: 0 }}>网盘剧集导入</h2>
