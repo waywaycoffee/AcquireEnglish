@@ -4,7 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_tts/flutter_tts.dart';
+import '../../shared/data/aliyun_speech_service.dart';
+import 'game_speech.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/brand_palette.dart';
@@ -184,7 +185,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   final List<WordGuardCard> _wrong = <WordGuardCard>[];
 
-  final FlutterTts _tts = FlutterTts();
+  late final GameSpeech _speech;
+  bool _voiceWarningShown = false;
   final List<WgWordCard> _speakQueue = <WgWordCard>[];
   Timer? _speakTimer;
   final Set<String> _spokenWords = <String>{};
@@ -266,10 +268,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     super.initState();
     _account = ref.read(studyAccountProvider);
     pushShellPetQuiet();
-    _tts
-      ..setSpeechRate(0.42)
-      ..setVolume(1.0)
-      ..awaitSpeakCompletion(true);
+    _speech = GameSpeech(
+      (String text) {
+        final String key = text.trim().toLowerCase();
+        final String? clip = _deck
+            .where((WordGuardCard c) => c.lemma.trim().toLowerCase() == key)
+            .map((WordGuardCard c) => c.audioUrl.trim())
+            .where((String url) => url.startsWith('https://') || url.startsWith('http://'))
+            .firstOrNull;
+        return GameSpeech.audio(ref.read(aliyunSpeechServiceProvider), text, clip);
+      },
+      () {
+        if (!mounted || _voiceWarningShown) return;
+        _voiceWarningShown = true;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('云端发音暂不可用，请检查登录状态和网络。')),
+        );
+      },
+    );
     _ticker = createTicker(_onTick);
     globalBackBubbleSuppressed.value = true;
   }
@@ -299,8 +315,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     for (final ui.Image image in _sheets.values) {
       image.dispose();
     }
-    _speakTimer?.cancel();
-    unawaited(_tts.stop());
+    _cancelSpeech();
     unawaited(_audio.stopMusic());
     super.dispose();
   }
@@ -352,7 +367,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   List<WordGuardCard> _loadDeck() {
     final List<WordGuardCard>? forced = widget.forcedDeck;
-    if (forced != null && forced.length >= 4) {
+    if (forced != null && forced.isNotEmpty) {
       return List<WordGuardCard>.from(forced)..shuffle(_rng);
     }
     final List<WordGuardCard> pool = <WordGuardCard>[];
@@ -362,7 +377,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       for (final SyllabusWord w in book.words) {
         final String lemma = w.word.trim();
         if (lemma.isEmpty) continue;
-        pool.add(WordGuardCard(lemma: lemma, gloss: w.gloss));
+        pool.add(WordGuardCard(
+          lemma: lemma,
+          gloss: w.gloss,
+          audioUrl: w.audioUs.isNotEmpty ? w.audioUs : w.audioUk,
+        ));
       }
     }
     if (pool.length < 6) {
@@ -1001,22 +1020,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     }
   }
 
-  Future<void> _flushSpeak() async {
-    final List<WgWordCard> batch = List<WgWordCard>.from(_speakQueue);
+  void _cancelSpeech() {
+    _speakTimer?.cancel();
     _speakQueue.clear();
-    for (final WgWordCard c in batch) {
-      try {
-        await _tts.setLanguage('en-US');
-        await _tts.speak(c.lemma);
-        final String zh = _shortGloss(c.gloss);
-        if (zh.isNotEmpty) {
-          await _tts.setLanguage('zh-CN');
-          await _tts.speak(zh);
-        }
-      } catch (_) {
-        return;
-      }
+    unawaited(_speech.cancel());
+  }
+
+  void _flushSpeak() {
+    for (final WgWordCard c in _speakQueue) {
+      unawaited(_speech.reward(c.lemma, _shortGloss(c.gloss)));
     }
+    _speakQueue.clear();
   }
 
   void _addFloat({
@@ -1039,6 +1053,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_quizBusy || !mounted || _finishing) return;
     if (!auto && _manualCd > 0) return;
     _quizBusy = true;
+    _cancelSpeech();
     final WordGuardCard card = _deck[_deckIndex % _deck.length];
     _deckIndex++;
     // 看中文选英文：题干给中文释义，选项必须是英文单词本身。
@@ -1064,8 +1079,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ],
       onPlay: (String lemma) async {
         try {
-          await _tts.stop();
-          await _tts.speak(lemma);
+          await _speech.quiz(lemma);
         } catch (_) {
           if (mounted)
             ScaffoldMessenger.of(
@@ -1075,6 +1089,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       },
       title: auto ? '路上遇到考官' : '主动抽考',
     );
+    _cancelSpeech();
     if (!mounted) {
       _quizBusy = false;
       return;
@@ -1179,6 +1194,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }) async {
     if (_quizBusy || !mounted) return;
     _quizBusy = true;
+    _cancelSpeech();
     final List<BossQuizQuestion> questions = <BossQuizQuestion>[];
     for (int i = 0; i < 2; i++) {
       final WordGuardCard card = round[i];
@@ -1211,8 +1227,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       portrait: _challengePortrait(phase),
       onPlay: (String lemma) async {
         try {
-          await _tts.stop();
-          await _tts.speak(lemma);
+          await _speech.quiz(lemma);
         } catch (_) {
           if (mounted)
             ScaffoldMessenger.of(
@@ -1222,6 +1237,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       },
       title: '${widget.stage.bossName} · 第 $phase 轮',
     );
+    _cancelSpeech();
     _skipped += questions.length - outcome.asked;
     _wrong.addAll(_deck.where((c) => outcome.leaks.contains(c.lemma)));
     asked += outcome.asked;
@@ -1486,6 +1502,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   Future<void> _finish({required bool cleared}) async {
     if (_finishing) return;
     _finishing = true;
+    _cancelSpeech();
     _ticker?.stop();
     await _audio.stopMusic();
     final misses = forestMisses(_wrong);

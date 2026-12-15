@@ -174,10 +174,22 @@ class _CardBodyState extends ConsumerState<_CardBody>
   @override
   Future<CompanionPassage> prepareCompanion() async {
     final card = widget.card;
-    return CompanionPassage('当前闪卡', [
-      card.words.map((word) => word.lemma).join(', '),
-      if (_showBack) card.storyZh,
-    ].join('\n'), id: card.id);
+    final String words = card.words.map((word) => word.lemma).join(', ');
+    return CompanionPassage(
+      words.isEmpty ? '当前闪卡' : words,
+      <String>[
+        words,
+        if (_showBack) card.storyZh,
+      ].join('\n'),
+      type: 'review',
+      id: card.id,
+      page: CompanionPage(
+        title: words.isEmpty ? '当前闪卡' : words,
+        number: 1,
+        total: 1,
+        unit: '词',
+      ),
+    );
   }
 
   late final AnimationController _flip = AnimationController(

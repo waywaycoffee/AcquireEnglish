@@ -47,7 +47,18 @@ class _NceSentencePlayerScreenState
     );
     final int index = int.tryParse('$result') ?? 0;
     final String text = index >= 0 && index < _sentences.length ? _sentences[index] : '';
-    return CompanionPassage(_title, text, type: 'reading', id: widget.docId ?? '');
+    return CompanionPassage(
+      _title,
+      text,
+      type: 'reading',
+      id: widget.docId ?? '',
+      page: CompanionPage(
+        title: _title,
+        number: index + 1,
+        total: _sentences.length,
+        unit: '句',
+      ),
+    );
   }
 
   List<String> _sentences = const <String>[];

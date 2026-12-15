@@ -52,6 +52,32 @@ List<WordGuardCard> forestDeck({
   return result.values.toList();
 }
 
+/// Words that walk onto the field: today's new words, today's saves, then due.
+/// Later lists do not replace a lemma already taken. Nothing else is added.
+List<WordGuardCard> assembleTodayBattle({
+  required Iterable<WordGuardCard> due,
+  required Iterable<WordGuardCard> toLearn,
+  required Iterable<WordGuardCard> collectedToday,
+  int limit = 20,
+}) {
+  final Map<String, WordGuardCard> result = <String, WordGuardCard>{};
+  void take(Iterable<WordGuardCard> cards) {
+    for (final WordGuardCard card in cards) {
+      if (result.length >= limit) return;
+      final String key = card.lemma.trim().toLowerCase();
+      if (key.isEmpty || card.gloss.trim().isEmpty || result.containsKey(key)) {
+        continue;
+      }
+      result[key] = card;
+    }
+  }
+
+  take(toLearn);
+  take(collectedToday);
+  take(due);
+  return result.values.toList(growable: false);
+}
+
 List<WordGuardCard> forestMisses(Iterable<WordGuardCard> cards) =>
     <String, WordGuardCard>{
       for (final c in cards) c.lemma.trim().toLowerCase(): c,

@@ -362,13 +362,15 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 primary: true,
                 onTap: () {
                   final WordGuardStage? stage = widget.stage;
-                  Navigator.of(context).pushReplacement(
-                    MaterialPageRoute<void>(
-                      builder: (_) => stage == null
-                          ? const WgStageMapScreen()
-                          : WgLoadoutScreen(stage: stage),
-                    ),
-                  );
+                  if (stage == null) {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const WgStageMapScreen(),
+                      ),
+                    );
+                    return;
+                  }
+                  openTodayBattle(context, ref, stage, replace: true);
                 },
               ),
               const SizedBox(height: 10),
@@ -377,12 +379,9 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                 icon: Icons.shield_outlined,
                 primary: false,
                 onTap: () {
-                  final WordGuardStage? stage = widget.stage;
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                      builder: (_) => stage == null
-                          ? const WgStageMapScreen()
-                          : WgLoadoutScreen(stage: stage),
+                      builder: (_) => const WgStageMapScreen(),
                     ),
                   );
                 },

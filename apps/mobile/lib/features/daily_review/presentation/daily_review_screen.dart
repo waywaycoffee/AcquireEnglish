@@ -142,8 +142,19 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
     if (item == null || item.key != _currentKey) {
       return const CompanionPassage('复习', '');
     }
-    return CompanionPassage(item.kind == ReviewKind.word ? '单词复习' : '句子复习',
-        {item.question, item.english}.join('\n'), id: item.key);
+    final int at = _deckKeys?.indexOf(item.key) ?? 0;
+    return CompanionPassage(
+      item.kind == ReviewKind.word ? item.question : '句子复习',
+      <String>{item.question, item.english, item.answer}.join('\n'),
+      type: 'review',
+      id: item.key,
+      page: CompanionPage(
+        title: item.question,
+        number: at < 0 ? 1 : at + 1,
+        total: _deckKeys?.length ?? 1,
+        unit: item.kind == ReviewKind.word ? '词' : '条',
+      ),
+    );
   }
 
   ReviewSource? _companionItem;

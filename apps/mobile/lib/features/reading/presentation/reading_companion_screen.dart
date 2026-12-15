@@ -1784,11 +1784,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final subject = switch (widget.materialType) {
       'episode' => '视频伴读',
       'tapbook' => '绘本伴读',
+      'review' => '单词伴读',
       _ => '英文伴读',
     };
     final subtitle = [
       subject,
-      if (page != null && page.total > 0) '${page.number} / ${page.total} 页',
+      if (page != null && page.total > 0)
+        '${page.number} / ${page.total} ${page.unit}',
       if (widget.level.isNotEmpty) widget.level,
     ].join('  ·  ');
     final compact =
