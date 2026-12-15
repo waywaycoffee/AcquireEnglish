@@ -74,8 +74,8 @@ class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
   @override
   ChunkLibrary build() {
     if (Hive.isBoxOpen('prefs')) {
-      final raw = Hive.box<dynamic>('prefs').get(_cacheKey);
-      if (raw is String) {
+      final raw = Hive.box<String>('prefs').get(_cacheKey);
+      if (raw != null) {
         try {
           return parseChunkBook(jsonDecode(raw) as Map<String, dynamic>);
         } on FormatException {
@@ -96,7 +96,7 @@ class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
     if (state.lessons.any((c) => keys[c.id] != c.phrase))
       throw const FormatException('Incomplete update');
     if (Hive.isBoxOpen('prefs'))
-      await Hive.box<dynamic>('prefs').put(_cacheKey, raw);
+      await Hive.box<String>('prefs').put(_cacheKey, raw);
     if (ref.mounted) state = updated;
     return updated.lessons.length;
   }
