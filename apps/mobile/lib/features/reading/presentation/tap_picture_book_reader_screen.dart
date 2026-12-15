@@ -943,7 +943,7 @@ class _TapPictureBookReaderScreenState
       );
       if (!mounted || chat == null || !identical(page,_currentPage)) return;
       if (chat) {
-        await openCompanionPractice(context, widget.bookId, '${book.title} · 第 ${page.index} 页', excerpt, type: 'tapbook', conversation: true);
+        await _openPagePractice(book, page, excerpt, conversation: true);
         return;
       }
     }
@@ -961,6 +961,26 @@ class _TapPictureBookReaderScreenState
           .toList(growable: false),
     );
   }
+
+  Future<void> _openPagePractice(
+    TapPictureBookMedia book,
+    TapPicturePage page,
+    String text, {
+    bool conversation = false,
+  }) => openCompanionPractice(
+    context,
+    widget.bookId,
+    '${book.title} · 第 ${page.index} 页',
+    text,
+    type: 'tapbook',
+    conversation: conversation,
+    page: CompanionPage(
+      title: book.title,
+      number: page.index,
+      total: book.pages.length,
+      imageUrl: page.imageUrl,
+    ),
+  );
 
   Future<void> _shadowPageOrWord({String? word}) async {
     final String text = (word ?? _pageEnText).trim();
@@ -1254,9 +1274,12 @@ class _TapPictureBookReaderScreenState
               final page=_currentPage!;
               final text=await _lessonText(page);
               if(!mounted||text.isEmpty||!identical(page,_currentPage))return;
-              final source = '${_book?.title} · 第 ${_currentPage?.index} 页';
+              final book = _book;
+              if (book == null) return;
               await _pauseForStudy();
-              if (mounted) await openCompanionPractice(context, widget.bookId, source, text,type:'tapbook');
+              if (mounted && identical(page, _currentPage)) {
+                await _openPagePractice(book, page, text);
+              }
             }),
           TextButton(
             onPressed: _book == null || _book!.pages.isEmpty

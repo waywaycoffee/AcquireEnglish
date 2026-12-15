@@ -8,16 +8,136 @@ import '../../domain/mia_expression.dart';
 import '../../domain/mia_gestures.dart';
 import '../../domain/mia_speech.dart';
 
+// Centers in each original 720x720 portrait. Each role samples only its own
+// assets. An uncalibrated pack uses FaceGridAvatar until it has landmarks.
+typedef _FaceAnchors = ({Offset left, Offset right, Offset mouth});
+
+const _anchors = <String, _FaceAnchors>{
+  'adrian': (
+    left: Offset(311, 225),
+    right: Offset(436, 230),
+    mouth: Offset(374, 385),
+  ),
+  'alexander': (
+    left: Offset(290, 231),
+    right: Offset(413, 224),
+    mouth: Offset(357, 378),
+  ),
+  'arun': (
+    left: Offset(278, 273),
+    right: Offset(413, 271),
+    mouth: Offset(348, 397),
+  ),
+  'emma': (
+    left: Offset(280, 248),
+    right: Offset(425, 249),
+    mouth: Offset(352, 374),
+  ),
+  'finley': (
+    left: Offset(294, 289),
+    right: Offset(434, 296),
+    mouth: Offset(366, 423),
+  ),
+  'ivy': (
+    left: Offset(303, 236),
+    right: Offset(419, 225),
+    mouth: Offset(371, 374),
+  ),
+  'james': (
+    left: Offset(280, 253),
+    right: Offset(430, 247),
+    mouth: Offset(353, 397),
+  ),
+  'leo': (
+    left: Offset(282, 250),
+    right: Offset(428, 248),
+    mouth: Offset(351, 382),
+  ),
+  'luna': (
+    left: Offset(287, 276),
+    right: Offset(445, 276),
+    mouth: Offset(361, 391),
+  ),
+  'mia': (
+    left: Offset(291, 278),
+    right: Offset(412, 270),
+    mouth: Offset(356, 422),
+  ),
+  'miles': (
+    left: Offset(286, 266),
+    right: Offset(441, 266),
+    mouth: Offset(363, 381),
+  ),
+  'nora': (
+    left: Offset(294, 266),
+    right: Offset(420, 265),
+    mouth: Offset(359, 394),
+  ),
+  'olivia': (
+    left: Offset(311, 248),
+    right: Offset(428, 245),
+    mouth: Offset(373, 374),
+  ),
+  'ruby': (
+    left: Offset(292, 268),
+    right: Offset(431, 256),
+    mouth: Offset(378, 404),
+  ),
+  'ryan': (
+    left: Offset(316, 241),
+    right: Offset(438, 243),
+    mouth: Offset(372, 393),
+  ),
+  'sophie': (
+    left: Offset(299, 260),
+    right: Offset(432, 256),
+    mouth: Offset(380, 405),
+  ),
+};
+
 class MiaFace extends StatefulWidget {
   const MiaFace({
     super.key,
     required this.speech,
     required this.motion,
     required this.fallback,
+    this.personaId = 'mia',
+    this.expressionOverride,
+    this.mouth = CoachViseme.closed,
   });
   final MiaSpeech speech;
   final CoachMotion motion;
   final Widget fallback;
+  final String personaId;
+  final FaceExpression? expressionOverride;
+  final CoachViseme mouth;
+
+  static Widget forSpeaker({
+    required BuildContext context,
+    required String personaId,
+    required MiaSpeech? speech,
+    required CoachMotion motion,
+    required CoachViseme mouth,
+    required Widget fallback,
+    FaceExpression? expressionOverride,
+    bool enabled = true,
+  }) {
+    if (!enabled ||
+        speech == null ||
+        !_anchors.containsKey(personaId) ||
+        MediaQuery.disableAnimationsOf(context))
+      return fallback;
+    return MiaFace(
+      key: ValueKey('speech-face-$personaId'),
+      speech: speech,
+      personaId: personaId,
+      mouth: mouth,
+      motion: motion,
+      expressionOverride: expressionOverride,
+      fallback: fallback,
+    );
+  }
+
   @override
   State<MiaFace> createState() => _MiaFaceState();
 }
@@ -34,16 +154,17 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    if (_anchors.containsKey(widget.personaId)) unawaited(_load());
   }
 
   Future<void> _load() async {
     try {
+      final id = widget.personaId;
       final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
       final assets = <String, String>{
         'closed': 'face_demo_mouth0',
-        'half': 'face_demo_mouth1',
-        'wide': 'face_demo_mouth2',
+        if (id == 'mia') 'half': 'face_demo_mouth1',
+        if (id == 'mia') 'wide': 'face_demo_mouth2',
         'blink': 'blink_demo',
         'smile': 'face_praise_mouth0',
         for (final key in [
@@ -65,7 +186,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
       await Future.wait(
         assets.entries.map((entry) async {
           final data = await rootBundle.load(
-            'assets/img/digital_human/mia/${entry.value}.webp',
+            'assets/img/digital_human/$id/${entry.value}.webp',
           );
           final codec = await ui.instantiateImageCodec(
             Uint8List.sublistView(data),
@@ -116,6 +237,10 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           widget.motion,
           _expression,
           _gestures,
+          _anchors[widget.personaId]!,
+          widget.personaId == 'mia',
+          widget.expressionOverride,
+          widget.mouth,
         ),
         child: const SizedBox.expand(),
       ),
@@ -132,6 +257,10 @@ class _MiaPainter extends CustomPainter {
     this.motion,
     this.expression,
     this.gestures,
+    this.anchors,
+    this.isMia,
+    this.expressionHint,
+    this.mouth,
   ) : super(repaint: ticker);
   final ui.FragmentShader shader;
   final Map<String, ui.Image> images;
@@ -140,16 +269,32 @@ class _MiaPainter extends CustomPainter {
   final CoachMotion motion;
   final MiaExpression expression;
   final MiaGestures gestures;
+  final _FaceAnchors anchors;
+  final bool isMia;
+  final FaceExpression? expressionHint;
+  final CoachViseme mouth;
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final t = (ticker.lastElapsedDuration?.inMicroseconds ?? 0) / 1e6;
-    final active = speech.active;
-    final pose = speech.current;
+    // A live stream may have only coarse visemes and no position samples.
+    // Once a real playback clock starts, its own pauses always win.
+    final timed = speech.active;
+    final coarse = !speech.started && mouth != CoachViseme.closed;
+    final active = timed || coarse;
+    final shape = switch (mouth) {
+      CoachViseme.closed => 'closed',
+      CoachViseme.teeth => 'i',
+      CoachViseme.rounded => 'u',
+      CoachViseme.open => 'half',
+      CoachViseme.wide => 'wide',
+    };
+    final pose = coarse ? (a: shape, b: shape, mix: 0.0) : speech.current;
     final praise =
         motion == CoachMotion.encouraging ||
         motion == CoachMotion.celebrating ||
-        (active && speech.praise);
+        expressionHint == FaceExpression.praise ||
+        (timed && speech.praise);
     double opening(String k) => switch (k) {
       'closed' || 'smile' => 0,
       'wide' || 'ae' => 1,
@@ -161,16 +306,20 @@ class _MiaPainter extends CustomPainter {
       motion,
       active: active,
       praise: praise,
-      question: active && speech.question,
+      question:
+          active &&
+          (speech.question || expressionHint == FaceExpression.expect),
     );
-    final intent = switch (motion) {
-      CoachMotion.encouraging ||
-      CoachMotion.celebrating => faceExpressionFor(motion),
-      _ when !active => faceExpressionFor(motion),
-      _ when speech.praise => FaceExpression.praise,
-      _ when speech.question => FaceExpression.expect,
-      _ => FaceExpression.demo,
-    };
+    final intent =
+        expressionHint ??
+        switch (motion) {
+          CoachMotion.encouraging ||
+          CoachMotion.celebrating => faceExpressionFor(motion),
+          _ when !active => faceExpressionFor(motion),
+          _ when speech.praise => FaceExpression.praise,
+          _ when speech.question => FaceExpression.expect,
+          _ => FaceExpression.demo,
+        };
     final gesture = gestures.sample(t, intent);
     // Blend both cues into a single nod. While listening, favor the one-off
     // acknowledgement so a long answer doesn't trigger a nod on every loop.
@@ -193,14 +342,30 @@ class _MiaPainter extends CustomPainter {
       gesture.tilt,
       gesture.turn,
       gesture.lean,
+      anchors.left.dx,
+      anchors.left.dy,
+      anchors.right.dx,
+      anchors.right.dy,
+      anchors.mouth.dx,
+      anchors.mouth.dy,
+      isMia ? 1 : 0,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);
     }
+    // Some three-frame packs hardly open at level 2. Their own vowel
+    // close-ups provide a much clearer open / half-open distinction.
+    String lip(String shape) => isMia
+        ? shape
+        : switch (shape) {
+            'wide' => 'ae',
+            'half' => 'i',
+            _ => shape,
+          };
     final keys = [
       'closed',
-      active ? pose.a : 'closed',
-      active ? pose.b : 'closed',
+      active ? lip(pose.a) : 'closed',
+      active ? lip(pose.b) : 'closed',
       'blink',
       'smile',
     ];
@@ -212,5 +377,9 @@ class _MiaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MiaPainter old) =>
-      old.motion != motion || old.speech != speech || old.shader != shader;
+      old.motion != motion ||
+      old.speech != speech ||
+      old.shader != shader ||
+      old.mouth != mouth ||
+      old.expressionHint != expressionHint;
 }

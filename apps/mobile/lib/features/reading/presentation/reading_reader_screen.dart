@@ -707,9 +707,21 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> {
                             label: const Text('本页外教课'),
                             onPressed: _pageText.isEmpty ? null : () async {
                               final text = _pageText;
-                              final source = '${doc.title} · 第 ${_pageIndex + 1} 页';
+                              final page = CompanionPage(
+                                title: doc.title,
+                                number: _pageIndex + 1,
+                                total: _pages.length,
+                              );
                               await _stopContinuous();
-                              if (context.mounted) await openCompanionPractice(context, doc.id, source, text, level: doc.level);
+                              if (!context.mounted) return;
+                              await openCompanionPractice(
+                                context,
+                                doc.id,
+                                '${doc.title} · 第 ${page.number} 页',
+                                text,
+                                level: doc.level,
+                                page: page,
+                              );
                             },
                           ),
                         ],

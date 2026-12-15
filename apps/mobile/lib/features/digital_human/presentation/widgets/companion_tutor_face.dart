@@ -5,6 +5,8 @@ import '../../domain/coach_animation_timeline.dart';
 import 'cartoon_coach_sprite.dart';
 import 'coach_avatar_stage.dart';
 import 'face_grid_avatar.dart';
+import '../../domain/mia_speech.dart';
+import 'mia_face.dart';
 
 /// Compact face for 伴读 / 拍照识词 circular stage (not the full oral coach stage).
 ///
@@ -18,9 +20,11 @@ class CompanionTutorFace extends StatelessWidget {
     required this.mouth,
     this.reduceMotion = false,
     this.fallbackIconSize = 36,
+    this.speech,
     super.key,
   });
 
+  final MiaSpeech? speech;
   final DigitalHumanPersona persona;
   final bool useMotionPack;
   final CoachMotion motion;
@@ -36,9 +40,10 @@ class CompanionTutorFace extends StatelessWidget {
       spriteAsset: persona.motionAtlasPath,
     );
     if (useMotionPack && gridChar != null) {
-      final String? fallback = persona.motionAtlasPath ??
+      final String? fallback =
+          persona.motionAtlasPath ??
           ((persona.assetPath.trim().isNotEmpty) ? persona.assetPath : null);
-      return ColoredBox(
+      final fallbackFace = ColoredBox(
         color: const Color(0xFFEDE9E4),
         child: FaceGridAvatar(
           char: gridChar,
@@ -53,6 +58,15 @@ class CompanionTutorFace extends StatelessWidget {
               ? const Duration(milliseconds: 9000)
               : const Duration(milliseconds: 6500),
         ),
+      );
+      return MiaFace.forSpeaker(
+        context: context,
+        personaId: gridChar,
+        motion: motion,
+        speech: speech,
+        mouth: mouth,
+        enabled: !reduceMotion,
+        fallback: fallbackFace,
       );
     }
     if (useMotionPack && persona.hasMotionAtlas) {

@@ -5,6 +5,9 @@ import '../../domain/coach_animation_timeline.dart';
 import '../../domain/face_grid_expression.dart';
 import 'cartoon_coach_sprite.dart';
 import 'face_grid_avatar.dart';
+import '../../domain/mia_speech.dart';
+import 'mia_face.dart';
+import 'coach_landscape.dart';
 
 /// Characters that ship a face-grid pack under `assets/img/digital_human/<id>/`.
 const Set<String> kFaceGridChars = <String>{
@@ -67,9 +70,11 @@ class CoachAvatarStage extends StatelessWidget {
     this.mouth,
     this.expressionOverride,
     this.paused = false,
+    this.speech,
     super.key,
   });
 
+  final MiaSpeech? speech;
   final Animation<double> pulse;
   final bool speaking;
   final bool listening;
@@ -95,8 +100,10 @@ class CoachAvatarStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final String? sprite = spriteAsset;
+    final bool reduceMotion = paused || MediaQuery.disableAnimationsOf(context);
+    final String? sprite = (spriteAsset ?? '').trim().isEmpty
+        ? null
+        : spriteAsset;
     final String? gridChar = resolveFaceGridChar(
       faceGridChar: faceGridChar,
       imageAsset: imageAsset,
@@ -107,30 +114,37 @@ class CoachAvatarStage extends StatelessWidget {
       final CoachMotion motion = celebrating
           ? CoachMotion.celebrating
           : encouraging
-              ? CoachMotion.encouraging
-              : speaking
-                  ? CoachMotion.speaking
-                  : listening
-                      ? CoachMotion.listening
-                      : thinking
-                          ? CoachMotion.thinking
-                          : CoachMotion.idle;
+          ? CoachMotion.encouraging
+          : speaking
+          ? CoachMotion.speaking
+          : listening
+          ? CoachMotion.listening
+          : thinking
+          ? CoachMotion.thinking
+          : CoachMotion.idle;
       // FaceGridAvatar already does breathe/sway/nod; atlas path keeps stage pulse.
       final bool atlasBreath =
           gridChar == null && !reduceMotion && (speaking || listening);
       final bool pulseLips = speaking && mouth == null && !reduceMotion;
-      final String? fallback = (sprite != null && sprite.isNotEmpty)
-          ? sprite
-          : ((imageAsset ?? '').trim().isNotEmpty ? imageAsset : null);
+      final String? fallback = (imageAsset ?? '').trim().isNotEmpty
+          ? imageAsset
+          : sprite;
       return LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          final double stage = math.min(
-            constraints.maxWidth,
-            constraints.maxHeight,
+          final width = constraints.hasBoundedWidth
+              ? constraints.maxWidth
+              : 320.0;
+          final height = constraints.hasBoundedHeight
+              ? constraints.maxHeight
+              : 320.0;
+          final showLabel = label.trim().isNotEmpty && height >= 92;
+          final dim = math.max(
+            1.0,
+            math.min(
+              280.0,
+              math.min(width * .67, height - (showLabel ? 58 : 24)),
+            ),
           );
-          final double dim = (stage.isFinite && stage > 0)
-              ? (stage * 0.72).clamp(168.0, 280.0)
-              : 196.0;
 
           Widget faceForMouth(CoachViseme lips) {
             final Widget face = gridChar != null
@@ -138,8 +152,8 @@ class CoachAvatarStage extends StatelessWidget {
                     char: gridChar,
                     motion: motion,
                     viseme: lips,
-                    motionEnabled: !paused,
-                    blinkEnabled: !paused,
+                    motionEnabled: !reduceMotion,
+                    blinkEnabled: !reduceMotion,
                     expressionOverride: expressionOverride,
                     fallbackAsset: fallback,
                     // 系统"移除动画"时只降幅，不整块关掉：全关会读成一张静态照片。
@@ -157,21 +171,60 @@ class CoachAvatarStage extends StatelessWidget {
                     phase: 0,
                     motion: motion,
                   );
-            return ClipOval(
-              child: SizedBox.square(
-                dimension: dim,
+            final portrait = gridChar == null
+                ? face
+                : MiaFace.forSpeaker(
+                    context: context,
+                    personaId: gridChar,
+                    motion: motion,
+                    speech: speech,
+                    mouth: lips,
+                    fallback: face,
+                    expressionOverride: expressionOverride,
+                    enabled: !paused,
+                  );
+            final accent = listening
+                ? const Color(0xff20af91)
+                : speaking
+                ? const Color(0xff169dda)
+                : const Color(0xff689dca);
+            return Container(
+              width: dim,
+              height: dim,
+              padding: EdgeInsets.all(math.min(5, dim * .032)),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: .94),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: accent.withValues(alpha: .54),
+                  width: 1.3,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: accent.withValues(alpha: .13),
+                    spreadRadius: 5,
+                  ),
+                  const BoxShadow(
+                    color: Color(0x240e5573),
+                    offset: Offset(0, 6),
+                    blurRadius: 18,
+                  ),
+                ],
+              ),
+              child: ClipOval(
                 child: ColoredBox(
                   color: gridChar != null
                       ? const Color(0xFFEDE9E4)
                       : const Color(0xFF18122A),
-                  child: face,
+                  child: portrait,
                 ),
               ),
             );
           }
 
-          final CoachViseme staticMouth =
-              mouth ?? (speaking ? CoachViseme.open : CoachViseme.closed);
+          final CoachViseme staticMouth = paused
+              ? CoachViseme.closed
+              : mouth ?? (speaking ? CoachViseme.open : CoachViseme.closed);
           final Widget avatar = (atlasBreath || pulseLips)
               ? AnimatedBuilder(
                   animation: pulse,
@@ -187,41 +240,26 @@ class CoachAvatarStage extends StatelessWidget {
                     final double scale = speaking
                         ? 1.0 + math.sin(t * math.pi * 2) * 0.012
                         : listening
-                            ? 1.0 + math.sin(t * math.pi * 2) * 0.006
-                            : 1.0;
+                        ? 1.0 + math.sin(t * math.pi * 2) * 0.006
+                        : 1.0;
                     return Transform.scale(scale: scale, child: face);
                   },
                 )
               : faceForMouth(staticMouth);
           return Stack(
             fit: StackFit.expand,
-            children: <Widget>[
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment(0, -0.2),
-                    radius: 0.95,
-                    colors: <Color>[
-                      Color(0xFF4A3A6E),
-                      Color(0xFF2A2038),
-                      Color(0xFF18122A),
+            children: [
+              const CoachLandscape(),
+              Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    avatar,
+                    if (showLabel) ...[
+                      const SizedBox(height: 10),
+                      _StageCaption(label),
                     ],
-                  ),
-                ),
-              ),
-              Center(child: avatar),
-              Positioned(
-                left: 24,
-                right: 24,
-                bottom: 28,
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.78),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
+                  ],
                 ),
               ),
             ],
@@ -236,32 +274,20 @@ class CoachAvatarStage extends StatelessWidget {
         final double bob = speaking
             ? math.sin(t * math.pi * 2) * 6
             : listening
-                ? math.sin(t * math.pi * 2) * 3
-                : math.sin(t * math.pi) * 2;
+            ? math.sin(t * math.pi * 2) * 3
+            : math.sin(t * math.pi) * 2;
         final double scale = speaking
             ? 1.0 + math.sin(t * math.pi * 2) * 0.008
             : listening
-                ? 1.0 + math.sin(t * math.pi * 2) * 0.005
-                : 1.0;
+            ? 1.0 + math.sin(t * math.pi * 2) * 0.005
+            : 1.0;
         final double tilt = !reduceMotion && listening && !speaking
             ? math.sin(t * math.pi * 2) * 0.018
             : 0;
         return Stack(
           fit: StackFit.expand,
           children: <Widget>[
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment(0, -0.2),
-                  radius: 0.95,
-                  colors: <Color>[
-                    Color(0xFF4A3A6E),
-                    Color(0xFF2A2038),
-                    Color(0xFF18122A),
-                  ],
-                ),
-              ),
-            ),
+            const CoachLandscape(),
             Center(
               child: Transform.translate(
                 offset: Offset(0, bob),
@@ -271,20 +297,13 @@ class CoachAvatarStage extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              left: 24,
-              right: 24,
-              bottom: 28,
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.78),
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
-                ),
+            if (label.trim().isNotEmpty)
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 8,
+                child: Center(child: _StageCaption(label)),
               ),
-            ),
           ],
         );
       },
@@ -319,8 +338,8 @@ class _AvatarDisc extends StatelessWidget {
     final Color ring = speaking
         ? const Color(0xFF7C9CFF)
         : listening
-            ? const Color(0xFF6EE7B7)
-            : const Color(0xFF9B8EC4);
+        ? const Color(0xFF6EE7B7)
+        : const Color(0xFF9B8EC4);
     final String asset = (imageAsset ?? '').trim();
     return AnimatedBuilder(
       animation: pulse,
@@ -392,6 +411,34 @@ class _FallbackFace extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StageCaption extends StatelessWidget {
+  const _StageCaption(this.label);
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final night = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      constraints: const BoxConstraints(maxHeight: 32),
+      decoration: BoxDecoration(
+        color: night ? const Color(0xec1b3346) : const Color(0xedffffff),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: night ? Colors.white : const Color(0xff154768),
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

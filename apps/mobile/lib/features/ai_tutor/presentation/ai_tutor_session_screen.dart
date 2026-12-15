@@ -10,6 +10,7 @@ import 'package:record/record.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/domain/mia_speech.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
@@ -137,6 +138,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   bool _recording = false;
   String? _recordingPath;
   final AudioRecorder _recorder = AudioRecorder();
+  final _speech = MiaSpeech();
   final TutorReplyAudio _replyAudio = TutorReplyAudio();
   bool _tutorSpeaking = false;
   StreamSubscription<bool>? _replyPlaying;
@@ -169,9 +171,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
   @override
   void initState() {
     super.initState();
+    unawaited(MiaDictionary.warm());
     _replyPlaying = _replyAudio.playing.listen((bool playing) {
       if (!mounted) return;
       setState(() {
+        if (playing && !_tutorSpeaking) {
+          _speech.prepare(_spokenText);
+        } else if (!playing) {
+          _speech.stop();
+        }
         _tutorSpeaking = playing;
         if (!playing) _replyMouth = CoachViseme.closed;
       });
@@ -180,13 +188,15 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
       }
     });
     _replyPosition = _replyAudio.position.listen((Duration position) {
-      if (!mounted || !_tutorSpeaking || _recording) return;
+      if (!mounted || !_tutorSpeaking || _recording || _stagePaused) return;
       final Duration duration = _replyAudio.duration;
       if (duration <= Duration.zero) return;
       if (_replyTimeline == null || duration != _replyDuration) {
         _replyDuration = duration;
+        _speech.duration(duration);
         _replyTimeline = CoachAnimationTimeline.estimate(_spokenText, duration);
       }
+      _speech.position(position);
       final CoachViseme mouth = _replyTimeline!.mouthAt(position, playing: true);
       if (mouth != _replyMouth) setState(() => _replyMouth = mouth);
     });
@@ -266,6 +276,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
     _input.dispose();
     _scroll.dispose();
     unawaited(_recorder.dispose());
+    _speech.stop();
     unawaited(_replyAudio.dispose());
     super.dispose();
   }
@@ -850,6 +861,8 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
         ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
     if (!mounted || _stagePaused || _holdPressed || _recording) return;
     _spokenText = text;
+    // A track replacement can retain playing=true throughout the transition.
+    _speech.prepare(text);
     _replyTimeline = null;
     try {
       await _replyAudio.playReply(
@@ -1374,6 +1387,7 @@ class _AiTutorSessionScreenState extends ConsumerState<AiTutorSessionScreen>
                     ),
                     reaction: _reaction,
                     mouth: _replyMouth,
+                    speech: _speech,
                     expressionLabel: widget.proactiveTeach || widget.embedded,
                     onTogglePause: () {
                       setState(() => _stagePaused = !_stagePaused);
@@ -1867,6 +1881,7 @@ class _DhStage extends StatelessWidget {
     required this.motion,
     this.reaction,
     required this.mouth,
+    required this.speech,
     required this.onTogglePause,
     required this.onShadow,
     required this.onBoardFallback,
@@ -1884,6 +1899,7 @@ class _DhStage extends StatelessWidget {
   final CoachMotion motion;
   final CoachMotion? reaction;
   final CoachViseme mouth;
+  final MiaSpeech speech;
   final bool expressionLabel;
   final VoidCallback onTogglePause;
   final VoidCallback onShadow;
@@ -1908,25 +1924,30 @@ class _DhStage extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: <Widget>[
-            CoachAvatarStage(
+            const ColoredBox(color: Color(0xff17394c)),
+            Positioned.fill(
+              top: 32, bottom: 44,
+              child: CoachAvatarStage(
               pulse: pulse,
               speaking: liveMotion == CoachMotion.speaking,
               listening: liveMotion == CoachMotion.listening,
               thinking: liveMotion == CoachMotion.thinking,
               encouraging: liveMotion == CoachMotion.encouraging,
               celebrating: liveMotion == CoachMotion.celebrating,
-              label: stageLabel,
+              label: '',
               imageAsset: persona.assetPath,
               spriteAsset:
                   useCartoon ? persona.motionAtlasPath : null,
               displayName: personaName,
+              speech: speech,
               mouth: paused ? CoachViseme.closed : mouth,
               paused: paused,
+              ),
             ),
             Positioned(
               left: 16,
               right: 16,
-              bottom: 52,
+              top: 8,
               child: Center(
                 child: Container(
                   padding:
@@ -1936,9 +1957,9 @@ class _DhStage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    expressionLabel
-                        ? '伴读表情 · 素材 ${focus.materialId}'
-                        : '精讲节点 $nodeIndex/$nodeTotal · 共用素材 ${focus.materialId}',
+                    expressionLabel ? stageLabel : '$stageLabel · $nodeIndex/$nodeTotal',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data' show Endian;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../constants/feature_flags.dart';
@@ -29,6 +31,7 @@ import '../../player/data/pronunciation_providers.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../reading/data/reading_gloss.dart';
 import '../../reading/data/reading_vocab_lists.dart';
+import '../../reading/domain/reading_voice.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -48,6 +51,7 @@ import '../domain/coach_animation_timeline.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
+import '../domain/mia_speech.dart';
 import '../domain/free_chat_topic.dart';
 import '../domain/silent_idle_reminder.dart';
 import '../domain/oral_round_summary.dart';
@@ -59,9 +63,194 @@ import 'coach_explain_style_switch.dart';
 import 'digital_human_picker.dart';
 import 'widgets/coach_avatar_stage.dart';
 import 'widgets/oral_diagnosis_card.dart';
+import 'widgets/oral_session_colors.dart';
 import 'widgets/scene_photo_sheet.dart';
 
 final RegExp _hanChars = RegExp(r'[\u4e00-\u9fff]');
+
+// Keep the 16 kHz PCM contract used by the pronunciation pipeline. Scope the
+// speech capture profile to this tab, leaving exam and shadowing mics alone.
+class _OralRecorder extends AudioRecorder {
+  @override
+  Future<Stream<Uint8List>> startStream(RecordConfig config) async {
+    try {
+      return await super.startStream(
+        config.copyWith(
+          noiseSuppress: true,
+          echoCancel: true,
+          autoGain: false,
+          androidConfig: const AndroidRecordConfig(
+            audioSource: AndroidAudioSource.voiceRecognition,
+          ),
+        ),
+      );
+    } catch (_) {
+      // Some OEM audio stacks do not expose the recognition source.
+      return super.startStream(config);
+    }
+  }
+}
+
+/// Match the companion's 80 ms peak meter before trimming quiet frames.
+VoiceQuality oralRecordingQuality(Pcm16MonoAudio audio) {
+  final ReadingVoiceLevels levels = ReadingVoiceLevels();
+  final ByteData data = ByteData.sublistView(audio.bytes);
+  final int frameBytes = max(1, audio.sampleRate * 80 ~/ 1000) * 2;
+  for (int start = 0; start + frameBytes <= data.lengthInBytes;
+      start += frameBytes) {
+    int peak = 0;
+    for (int i = start; i < start + frameBytes; i += 2) {
+      peak = max(peak, data.getInt16(i, Endian.little).abs());
+    }
+    levels.add(peak == 0 ? -100 : 20 * log(peak / 32768) / ln10);
+  }
+  return levels.quality;
+}
+
+String? oralVoiceReview({
+  required String transcript,
+  required VoiceQuality quality,
+  required String lastTeacher,
+  required bool allowChinese,
+  required bool alwaysConfirm,
+  bool repeating = false,
+}) {
+  final text = transcript.trim();
+  final chinese = _hanChars.hasMatch(text);
+  final canUseChinese = allowChinese ||
+      learnerRequestsChineseReply(text) ||
+      learnerRequestsEnglishReply(text);
+  // Chinese explanations and code switching are normal in bilingual practice.
+  // The shared reading policy assumes the pupil answers an English book.
+  final bilingual = chinese && canUseChinese;
+  final reason = readingVoiceReview(
+    transcript: bilingual ? '' : text,
+    quality: quality,
+    lastTeacher: repeating ? '' : lastTeacher,
+    alwaysConfirm: alwaysConfirm,
+  );
+  if (reason != null) return reason;
+  if (!RegExp('[a-zA-Z一-龥0-9]').hasMatch(text)) return '我听对了吗？';
+  if (bilingual && RegExp(r'(?:嗯|啊|呃|然后|那个|就是)[。！…，,.!]*$').hasMatch(text)) {
+    return '可能没听完整，请确认';
+  }
+  if (!repeating && lastTeacher.isNotEmpty) {
+    String normalize(String s) =>
+        s.toLowerCase().replaceAll(RegExp('[^a-z0-9一-龥]'), '');
+    final answer = normalize(text);
+    final teacher = normalize(lastTeacher);
+    if (answer.length >= (chinese ? 8 : 14) &&
+        (teacher == answer || teacher.endsWith(answer))) {
+      return '像是老师的回声，请确认';
+    }
+  }
+  return null;
+}
+
+/// An unconfirmed draft stays local to this route, outside the chat history.
+class OralTranscriptDialog extends StatefulWidget {
+  const OralTranscriptDialog({
+    required this.transcript,
+    required this.reason,
+    super.key,
+  });
+
+  final String transcript;
+  final String reason;
+
+  @override
+  State<OralTranscriptDialog> createState() => _OralTranscriptDialogState();
+}
+
+class _OralTranscriptDialogState extends State<OralTranscriptDialog> {
+  late final _text = TextEditingController(text: widget.transcript);
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = OralSessionColors.of(context);
+    return PopScope(
+      canPop: false,
+      child: AlertDialog(
+        scrollable: true,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        backgroundColor: colors.surface,
+        titlePadding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+        title: Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: colors.tint,
+              child: Icon(Icons.hearing_rounded, color: colors.accent, size: 21),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                '确认这句话',
+                style: TextStyle(color: colors.ink, fontSize: 18, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        ),
+        contentPadding: const EdgeInsets.fromLTRB(18, 4, 18, 4),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.reason, style: TextStyle(color: colors.subtle, fontSize: 14)),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _text,
+              minLines: 2,
+              maxLines: 4,
+              style: TextStyle(color: colors.ink, height: 1.4),
+              decoration: InputDecoration(
+                hintText: '可修改听错的地方',
+                filled: true,
+                fillColor: colors.canvas,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text('取消', style: TextStyle(color: colors.subtle)),
+          ),
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).pop(''),
+            icon: const Icon(Icons.replay_rounded, size: 18),
+            label: const Text('重说'),
+            style: TextButton.styleFrom(foregroundColor: colors.accent),
+          ),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _text,
+            builder: (context, value, child) {
+              final line = value.text.trim();
+              return FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: OralSessionColors.primary,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: line.isEmpty ? null : () => Navigator.of(context).pop(line),
+                child: const Text('发送'),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 String preferEnglishCoachReply(
   String raw, {
@@ -245,7 +434,7 @@ class StudyOralCoachTab extends ConsumerStatefulWidget {
 }
 
 class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const int _maxRecordingBytes =
       Pcm16MonoAudio.expectedSampleRate * 2 * 60;
   static const Duration _sessionBudget = Duration(minutes: 3);
@@ -417,6 +606,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   /// True while the finger is down on hold-to-talk (survives async mic start).
   bool _startingMic = false;
   bool _holdPressed = false;
+  bool _confirmAll = false;
+  bool _awaitingTranscript = false;
+  int _oralGeneration = 0;
+  String _lastSpoken = '';
+  DialogRoute<String>? _reviewRoute;
+  final _mia = MiaSpeech();
   bool _started = false;
   String _status = '你可以开始说';
   String? _error;
@@ -501,7 +696,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       vsync: this,
       duration: const Duration(milliseconds: 1400),
     );
-    _microphone = ref.read(pronunciationMicrophoneFactoryProvider)();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(MiaDictionary.warm());
+    final factory = ref.read(pronunciationMicrophoneFactoryProvider);
+    _microphone = factory == RecordPronunciationMicrophone.new
+        ? RecordPronunciationMicrophone(recorder: _OralRecorder())
+        : factory();
     // 本机 TTS 在 Android 26+ / iOS 会按词回调字符区间；用它把估计时间轴钉回真实语速。
     _cartoonTts.setProgressHandler(_onTtsWordProgress);
     _talkTopics = _localHeuristicTalkTopics();
@@ -674,6 +874,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _oralGeneration++;
+    _speakGen++;
+    _holdPressed = false;
+    _mia.stop();
     _mouthTicker?.cancel();
     _coachGestureTimer?.cancel();
     _coachReactionTimer?.cancel();
@@ -713,6 +918,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final Duration dur =
         estimated ??
         Duration(milliseconds: (speak.length * 55).clamp(800, 12000));
+    _lastSpoken = speak;
+    _mia.prepare(speak);
+    _mia.duration(dur);
+    _mia.position(const Duration(milliseconds: 1));
     _mouthTimeline = CoachAnimationTimeline.estimate(speak, dur);
     _mouthSpeechText = speak;
     _mouthRebased = false;
@@ -747,6 +956,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (tl == null || clock == null) {
       return;
     }
+    if (!mounted || text.trim() != _mouthSpeechText || _speechPlayer != null) return;
+    _mia.word(start);
     final int? ms = tl.msForTextOffset(start);
     if (ms == null) {
       return;
@@ -768,11 +979,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       return;
     }
     _mouthRebased = true;
+    _mia.duration(audioDuration);
     _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
     _mouthClockStart = DateTime.now();
   }
 
   void _endDigitalMouth() {
+    _mia.stop();
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _mouthTimeline = null;
@@ -1542,10 +1755,17 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       }
       // 真实音频已经出声：用真实时长重排一次口型轴，再按播放位置持续纠偏。
       // 这是"音素级对齐"的可用替代——只有整体相位，但对 3 档口型已经够用。
+      _beginDigitalMouth(sourceText);
       _rebaseDigitalMouthToDuration(player.state.duration);
+      _mia.position(player.state.position);
+      posSubs.add(player.stream.duration.listen((duration) {
+        if (mounted && gen == _speakGen) _rebaseDigitalMouthToDuration(duration);
+      }));
       final StreamSubscription<Duration> posSub = player.stream.position.listen((
         Duration pos,
       ) {
+        if (!mounted || gen != _speakGen) return;
+        _mia.position(pos);
         final CoachAnimationTimeline? tl = _mouthTimeline;
         final DateTime? clock = _mouthClockStart;
         if (tl == null || clock == null || pos <= Duration.zero) {
@@ -1583,6 +1803,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       }
       posSubs.clear();
       if (identical(_speechPlayer, player)) {
+        if (gen == _speakGen && _mouthTimeline != null) _endDigitalMouth();
         _speechPlayer = null;
       }
       try {
@@ -1839,7 +2060,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
     final int gen = ++_speakGen;
     if (mounted) setState(() => _coachSpeaking = true);
-    _beginDigitalMouth(speak);
     try {
       // Re-read selection at speak time (photo chat may open after a late tap).
       final DigitalHumanPersona persona = ref
@@ -1891,6 +2111,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       await _configureLocalPersonaVoice(persona, chinese: chineseVoice);
       await _cartoonTts.awaitSpeakCompletion(true);
       if (!mounted || !_started || gen != _speakGen) return;
+      _beginDigitalMouth(speak);
       await _cartoonTts.speak(speak).timeout(const Duration(seconds: 90));
       // OEM onDone often fires before the last syllable finishes.
       if (mounted && gen == _speakGen) {
@@ -1898,7 +2119,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       }
     } catch (_) {
     } finally {
-      if (gen == _speakGen) {
+      if (gen == _speakGen && _mouthTimeline != null) {
         _endDigitalMouth();
       }
       if (mounted && gen == _speakGen) {
@@ -2349,7 +2570,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _applyScenario(LearningScenario scenario) async {
-    if (_busy || _coachSpeaking || _openingPending) return;
+    if (_busy || _coachSpeaking || _openingPending || _recordingActive || _holdPressed) return;
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
     if (widget.standalone) _saveHistory();
     setState(() {
@@ -2410,6 +2631,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   void _armSessionClock() {
+    _lastSpoken = '';
     _sessionStartedAt = DateTime.now();
     _sessionLeft = _budget;
     _sessionTicker?.cancel();
@@ -2428,6 +2650,83 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         unawaited(_hangUp());
       }
     });
+  }
+
+  Widget _voiceReviewSwitch() {
+    if (_duplexLive || !_usesVoicePipeline(ref.read(learningSettingsProvider))) {
+      return const SizedBox.shrink();
+    }
+    final colors = OralSessionColors.of(context);
+    return IconButton(
+      key: const ValueKey('oral-confirm-all'),
+      tooltip: _confirmAll ? '已逐句确认，点此恢复自动判断' : '嘈杂环境，逐句确认',
+      isSelected: _confirmAll,
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(48),
+        foregroundColor: _confirmAll ? colors.accent : colors.subtle,
+        backgroundColor: _confirmAll ? colors.tint : colors.surface,
+        side: BorderSide(color: _confirmAll ? colors.accent : colors.line),
+      ),
+      icon: const Icon(Icons.hearing_rounded),
+      selectedIcon: const Icon(Icons.fact_check_rounded),
+      onPressed: _busy || _recordingActive || _holdPressed
+          ? null
+          : () => setState(() {
+              _confirmAll = !_confirmAll;
+              _status = _confirmAll ? '逐句确认已开，转写后由你发送' : '仅在没听清时确认';
+            }),
+    );
+  }
+
+  Future<String?> _reviewTranscript(String text, String reason) async {
+    final route = DialogRoute<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => OralTranscriptDialog(transcript: text, reason: reason),
+    );
+    _reviewRoute = route;
+    try {
+      return await Navigator.of(context).push(route);
+    } finally {
+      if (identical(_reviewRoute, route)) _reviewRoute = null;
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      if (_holdPressed || _recordingActive || (_awaitingTranscript && _reviewRoute == null)) {
+        unawaited(_cancelHold());
+      }
+    }
+  }
+
+  Future<void> _cancelHold({String notice = '录音已取消，未发送'}) async {
+    _holdPressed = false;
+    final active = _recordingActive;
+    if (!active && !_awaitingTranscript) return;
+    _oralGeneration++;
+    _recordingLimitTimer?.cancel();
+    final sub = _recordingSubscription;
+    _recordingSubscription = null;
+    _recordingActive = false;
+    _awaitingTranscript = false;
+    if (mounted) {
+      setState(() {
+        _busy = active || sub != null;
+        _status = notice;
+      });
+    }
+    if (active || sub != null) {
+      try {
+        await sub?.cancel();
+        await _microphone?.cancel();
+      } catch (_) {
+        // An OS interruption may have already stopped the recorder.
+      }
+      _recordingBytesWritten = 0;
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _startRecording() async {
@@ -2461,6 +2760,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _status = '正在听你说…';
     });
     try {
+      final int generation = ++_oralGeneration;
       _recordingBuffer.fillRange(0, _recordingBytesWritten, 0);
       _recordingBytesWritten = 0;
       final bool allowed = await microphone.requestPermission();
@@ -2479,9 +2779,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       setState(() => _recordingActive = true);
       _recordingSubscription = stream.listen(
         (Uint8List chunk) {
+          if (generation != _oralGeneration) return;
           final int remaining = _maxRecordingBytes - _recordingBytesWritten;
           if (remaining <= 0) {
-            unawaited(_stopRecordingAndSend());
+            unawaited(_cancelHold(notice: '录音太长，请分句重说'));
             return;
           }
           final int n = min(remaining, chunk.length);
@@ -2493,18 +2794,19 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           _recordingBytesWritten += n;
         },
         onError: (_) {
-          if (!mounted) {
-            return;
+          if (mounted && generation == _oralGeneration) {
+            unawaited(_cancelHold(notice: '录音中断，请重说'));
           }
-          setState(() {
-            _error = '录音中断';
-            _recordingActive = false;
-          });
+        },
+        onDone: () {
+          if (mounted && _recordingActive && generation == _oralGeneration) {
+            unawaited(_cancelHold(notice: '录音中断，请重说'));
+          }
         },
       );
       _recordingLimitTimer = Timer(
         const Duration(seconds: 45),
-        () => unawaited(_stopRecordingAndSend()),
+        () => unawaited(_cancelHold(notice: '已到 45 秒，请分句重说')),
       );
     } catch (_) {
       if (mounted) {
@@ -2520,77 +2822,70 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (!_recordingActive) {
       return;
     }
+    final int generation = _oralGeneration;
+    final startedAt = _sessionStartedAt;
+    bool current() =>
+        mounted && generation == _oralGeneration && startedAt == _sessionStartedAt;
     _recordingLimitTimer?.cancel();
     _scheduleIdlePrompt();
-    _recordingActive = false;
-    if (mounted) {
-      setState(() {
-        _busy = true;
-        _status = '正在理解你的话…';
-      });
-    }
-    try {
-      await _microphone?.stop();
-    } catch (_) {}
-    await _recordingSubscription?.cancel();
-    _recordingSubscription = null;
-
-    final int audioLength = _recordingBytesWritten & ~1;
-    final Pcm16MonoAudio audio = Pcm16MonoAudio(
-      bytes: _recordingBuffer.sublist(0, audioLength),
-      sampleRate: Pcm16MonoAudio.expectedSampleRate,
-    ).trimLeadingSilence();
-    _recordingBytesWritten = 0;
-    if (!mounted) return;
-    if (!audio.hasSpeechEnergy) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _status = '没听清，请再说一次';
-        });
-      }
-      return;
-    }
-
-    final LearningSettingsState settings = ref.read(learningSettingsProvider);
-    final DateTime? startedAt = _sessionStartedAt;
+    setState(() {
+      _recordingActive = false;
+      _busy = true;
+      _awaitingTranscript = true;
+      _status = '正在转写…';
+    });
     String? path;
     try {
+      await _microphone?.stop();
+      if (!current()) return;
+      await _recordingSubscription?.cancel();
+      if (!current()) return;
+      _recordingSubscription = null;
+      final raw = Pcm16MonoAudio(
+        bytes: _recordingBuffer.sublist(0, _recordingBytesWritten & ~1),
+        sampleRate: Pcm16MonoAudio.expectedSampleRate,
+      );
+      _recordingBytesWritten = 0;
+      final audio = raw.trimLeadingSilence();
+      if (!audio.hasSpeechEnergy) {
+        _clearBusy('没听清，请再说一次');
+        return;
+      }
+      final quality = oralRecordingQuality(raw);
+      final settings = ref.read(learningSettingsProvider);
+      if (!_usesVoicePipeline(settings)) {
+        _awaitingTranscript = false;
+        if (_confirmAll || quality == VoiceQuality.crowded || quality == VoiceQuality.weak) {
+          _clearBusy('本机模式无法核对转写，请靠近麦克风重说');
+          return;
+        }
+        await _runLocalFreeTalk(settings: settings);
+        return;
+      }
       final Directory directory = await getTemporaryDirectory();
+      if (!current()) return;
       path =
           '${directory.path}/oral-topic-${DateTime.now().microsecondsSinceEpoch}.wav';
       await File(path).writeAsBytes(audio.toWav(), flush: true);
-
-      if (!mounted || startedAt != _sessionStartedAt) return;
-      if (_usesVoicePipeline(settings)) {
-        final int messageCount = _bubbles.length;
-        try {
-          await _runPipelineFreeTalk(settings: settings, audioPath: path);
-          return;
-        } catch (error) {
-          if (!mounted || startedAt != _sessionStartedAt) return;
-          if (mounted) {
-            setState(() {
-              _error = '管线暂不可用：${_pretty(error)} · 已用本地回复';
-            });
-          }
-        }
-        await _runLocalFreeTalk(
-          settings: settings,
-          addVoiceNote: _bubbles.length == messageCount,
-        );
-      } else {
-        await _runLocalFreeTalk(settings: settings);
+      if (!current()) return;
+      await _runPipelineFreeTalk(
+        settings: settings,
+        audioPath: path,
+        quality: quality,
+        generation: generation,
+      );
+    } catch (_) {
+      if (!current()) return;
+      if (_recordingSubscription != null) {
+        await _cancelHold(notice: '录音中断，请重说');
+        return;
       }
-    } catch (error) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = _pretty(error);
-          _status = '本回合失败';
-        });
-      }
+      // Never retry /turn after a draft failure: it auto-confirms the audio.
+      _clearBusy(_awaitingTranscript
+          ? '暂时无法转写，未发送。请重说'
+          : '暂时没能收到回复，请重试');
     } finally {
+      if (current()) _awaitingTranscript = false;
       if (path != null) {
         try {
           final File file = File(path);
@@ -2604,7 +2899,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   Future<void> _runLocalFreeTalk({
     required LearningSettingsState settings,
-    bool addVoiceNote = true,
   }) async {
     final String reply = _guidedCoachFallback(
       topic: _topicLabel,
@@ -2613,9 +2907,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     );
     if (mounted) {
       setState(() {
-        if (addVoiceNote) {
-          _bubbles.add(const _ChatBubble(role: 'user', text: '语音消息（暂无转写）'));
-        }
+        _bubbles.add(const _ChatBubble(role: 'user', text: '语音消息（暂无转写）'));
         _bubbles.add(_ChatBubble(role: 'coach', text: reply));
         _busy = false;
         _status = '你可以开始说';
@@ -2657,34 +2949,49 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Future<void> _runPipelineFreeTalk({
     required LearningSettingsState settings,
     required String audioPath,
+    required VoiceQuality quality,
+    required int generation,
   }) async {
     await _ensurePipelineSession(settings);
-    final OralCoachSession? session = _session;
-    if (!mounted || !_started || session == null) {
-      _clearBusy('点麦克风继续说');
+    if (!mounted || !_started || generation != _oralGeneration) return;
+    final session = _session;
+    if (session == null) {
+      _clearBusy('连接失败，请重说');
       return;
     }
-
-    final OralExpressionDiagnosis? pending = _pendingResay;
+    bool current() => mounted && _started &&
+        generation == _oralGeneration && identical(_session, session);
+    final pending = _pendingResay;
+    // A one-shot /turn writes teacher and learner history before we can
+    // inspect the transcript. Use its two underlying operations separately.
+    final draft = await _pipelineClient.createDraft(
+      session: session,
+      audioPath: audioPath,
+    );
+    if (!current()) return;
+    final raw = draft.transcript.trim();
+    if (raw.isEmpty || raw == '(empty)') {
+      _clearBusy('没听清，请再说一次');
+      return;
+    }
+    final reason = oralVoiceReview(
+      transcript: raw,
+      quality: quality,
+      lastTeacher: _lastSpoken,
+      allowChinese: _preferChineseReply || _isTutorQaMode || _isGuidedTutorLesson,
+      alwaysConfirm: _confirmAll,
+      repeating: pending != null || _tutorStep == TutorLessonStep.shadow,
+    );
+    final confirmed = reason == null ? raw : await _reviewTranscript(raw, reason);
+    if (!current()) return;
+    if (confirmed == null || confirmed.isEmpty) {
+      _clearBusy(confirmed == null ? '已取消，未发送' : '按住麦克风重说');
+      return;
+    }
+    _awaitingTranscript = false;
     if (pending != null) {
-      // Resay path still needs draft text before rewriting the confirm prompt.
-      final OralCoachDraftResult draft = await _pipelineClient.createDraft(
-        session: session,
-        audioPath: audioPath,
-      );
-      if (!mounted || !identical(_session, session)) {
-        _clearBusy('点麦克风继续说');
-        return;
-      }
-      final String confirmed = draft.transcript.trim();
-      if (confirmed.isEmpty || confirmed == '(empty)') {
-        setState(() {
-          _busy = false;
-          _status = '点麦克风重新录音';
-        });
-        return;
-      }
       await _completePendingResay(
+        generation: generation,
         settings: settings,
         session: session,
         draft: draft,
@@ -2693,34 +3000,18 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       );
       return;
     }
-
-    // One-shot /turn: ASR + LLM in a single phone↔ECS round trip.
-    setState(() {
-      _busy = true;
-      _status = '识别并思考中…';
-    });
-    final DigitalHumanPersona persona = settings.selectedDigitalHuman;
-    final OralCoachTurnResult turn = await _pipelineClient.turn(
+    setState(() => _status = '外教思考中…');
+    final persona = settings.selectedDigitalHuman;
+    final turn = await _pipelineClient.confirmDraft(
       session: session,
-      audioPath: audioPath,
+      draftId: draft.draftId,
+      confirmedText: confirmed,
       digitalHumanId: persona.id,
       ttsVoice: _coachVoice(persona),
       replyLanguage: _preferChineseReply ? 'zh' : 'en',
       textOnly: true,
     );
-    if (!mounted || !identical(_session, session)) {
-      _clearBusy('点麦克风继续说');
-      return;
-    }
-    final String confirmed = turn.transcript.trim();
-    if (confirmed.isEmpty || confirmed == '(empty)') {
-      setState(() {
-        _busy = false;
-        _status = '点麦克风重新录音';
-      });
-      return;
-    }
-
+    if (!current()) return;
     _updateReplyLanguageFromLearner(confirmed);
     setState(() {
       _busy = true;
@@ -2853,24 +3144,13 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _completePendingResay({
+    required int generation,
     required LearningSettingsState settings,
     required OralCoachSession session,
     required OralCoachDraftResult draft,
     required String confirmed,
     required OralExpressionDiagnosis pending,
   }) async {
-    setState(() {
-      _busy = true;
-      _status = '已收到跟读，继续对话…';
-      _bubbles.add(_ChatBubble(role: 'user', text: confirmed));
-      _pendingResay = null;
-      _lastSuggestedEn = '';
-    });
-    // 按建议复述成功 = "纠正后对"，这是最典型的一次正反馈。
-    _cleanTurnStreak += 1;
-    _lastTurnHadCorrections = false;
-    _flashCoachReaction(FaceExpression.correct, const Duration(milliseconds: 600));
-    _scrollChatToEnd();
     final DigitalHumanPersona persona = settings.selectedDigitalHuman;
     final String prompt =
         'I practiced the idiomatic line “${pending.idiomaticEn.isNotEmpty ? pending.idiomaticEn : pending.literalEn}”. '
@@ -2884,10 +3164,19 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       replyLanguage: _preferChineseReply ? 'zh' : 'en',
       textOnly: true,
     );
-    if (!mounted || !identical(_session, session)) {
-      _clearBusy('点麦克风继续说');
-      return;
-    }
+    if (!mounted || generation != _oralGeneration || !identical(_session, session)) return;
+    setState(() {
+      _busy = true;
+      _status = '已收到跟读，继续对话…';
+      _bubbles.add(_ChatBubble(role: 'user', text: confirmed));
+      _pendingResay = null;
+      _lastSuggestedEn = '';
+    });
+    // 按建议复述成功 = "纠正后对"，这是最典型的一次正反馈。
+    _cleanTurnStreak += 1;
+    _lastTurnHadCorrections = false;
+    _flashCoachReaction(FaceExpression.correct, const Duration(milliseconds: 600));
+    _scrollChatToEnd();
     if (_isGuidedTutorLesson && _tutorStep == TutorLessonStep.shadow) {
       widget.onConfirmedLearnerTurn?.call(confirmed);
       _clearBusy('跟读完成');
@@ -3759,10 +4048,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _onHoldStart() async {
-    if (_busy || _recordingActive || _holdPressed) return;
+    if (_busy || _recordingActive || _holdPressed || _startingMic) return;
     _holdPressed = true;
     _idleReminder.cancel();
-    if (_startingMic) return;
     _startingMic = true;
     try {
       if (_duplexLive || _liveKit.room != null) {
@@ -3797,9 +4085,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     await _pauseArticlePodcast();
     _idleReminder.cancel();
     if (!_started) return;
-    if (_recordingActive) {
-      await _stopRecordingAndSend();
-    }
+    final route = _reviewRoute;
+    if (route != null && route.isActive) route.navigator?.removeRoute(route);
+    await _cancelHold();
+    _oralGeneration++;
     if (!mounted || !_started) return;
     await _stopLiveSceneShare();
     _sessionTicker?.cancel();
@@ -3854,6 +4143,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _status = '已结束 · 点麦克风重新开始';
     });
     _speakGen++;
+    _endDigitalMouth();
     _saveHistory();
     await _cartoonTts.stop();
     await _speechPlayer?.stop();
@@ -4150,7 +4440,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final String orbHint = _recordingActive
         ? (_pendingResay != null ? '正在跟读地道英文…' : '正在听你说…')
         : (_busy
-              ? '外教思考中…'
+              ? (_status.trim().isNotEmpty ? _status : '外教思考中…')
               : (_pendingResay != null
                     ? '按住再说一次'
                     : (_status.trim().isNotEmpty
@@ -4160,8 +4450,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                                 : (_isTutorQaMode
                                       ? '按住麦克风开始答疑'
                                       : '按住麦克风开始对话')))));
-    final bool avatarSpeaking = _coachSpeaking || _duplexAgentSpeaking;
-    final bool avatarThinking = _busy || (_duplexLive && _duplexThinking);
+    final bool avatarSpeaking = _mouthTimeline != null || _duplexAgentSpeaking;
+    final bool avatarThinking =
+        _busy ||
+        (_coachSpeaking && !avatarSpeaking) ||
+        (_duplexLive && _duplexThinking);
     // Only real listening — idle waiting stays on closed mouth (no pose thrash).
     final bool avatarListening = _recordingActive || _duplexLearnerSpeaking;
     final bool wantPulse = avatarSpeaking || avatarListening;
@@ -4173,21 +4466,22 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
     final bool useCartoonLips =
         settings.cartoonDigitalHuman && persona.hasMotionAtlas;
-    final String stageLabel = _coachEncouraging
+    final c = OralSessionColors.of(context);
+    final stageStatus = avatarListening
+        ? '正在听'
+        : _coachEncouraging
         ? '加油！'
-        : (avatarSpeaking
-              ? (useCartoonLips ? '数字人唇形…' : '外教在说…')
-              : (avatarThinking
-                    ? '外教思考中…'
-                    : (avatarListening
-                          ? '外教在听…'
-                          : (useCartoonLips
-                                ? '${persona.displayName} · 数字人'
-                                : persona.displayName))));
+        : avatarSpeaking
+        ? '正在讲'
+        : avatarThinking
+        ? '思考中'
+        : '等你开口';
+    final stageLabel = '${persona.displayName}  ·  $stageStatus';
     final Widget avatarStage = Stack(
       fit: StackFit.expand,
       children: <Widget>[
         CoachAvatarStage(
+          speech: _duplexLive ? null : _mia,
           pulse: _orbPulse,
           speaking: avatarSpeaking,
           listening: avatarListening,
@@ -4203,59 +4497,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               ? CoachViseme.closed
               : (_mouthTimeline != null ? _coachMouth : null),
         ),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: <Color>[
-                Color(0x33000000),
-                Color(0x00000000),
-                Color(0xCC14102A),
-              ],
-              stops: <double>[0, 0.45, 1],
-            ),
-          ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 8,
-          child: Text(
-            _sceneDescription.isNotEmpty
-                ? '正在看你的真实场景 · $_topicLabel'
-                : '内容由 AI 生成 · $_topicLabel',
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.55),
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        Positioned(
-          left: 12,
-          top: 12,
-          child: ActionChip(
-            avatar: const Icon(Icons.swap_horiz_rounded, size: 18),
-            label: const Text('换教练'),
-            onPressed: _busy || _recordingActive || _coachSpeaking
-                ? null
-                : () => unawaited(_chooseCoach()),
-          ),
-        ),
-        const Positioned(
-          left: 12,
-          top: 52,
-          child: CoachExplainStyleSwitch(),
-        ),
         if (_liveSceneOn ||
             (_sceneImagePath != null && File(_sceneImagePath!).existsSync()))
           Positioned(
-            right: 12,
-            top: 12,
+            right: 8,
+            top: 8,
             child: GestureDetector(
               onTap: () {
                 if (_liveSceneOn) {
@@ -4268,8 +4514,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                 }
               },
               child: Container(
-                width: 78,
-                height: 104,
+                width: 64,
+                height: 84,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
@@ -4319,78 +4565,127 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       ],
     );
 
-    final Widget stage = widget.articleExcerpt.trim().isEmpty
-        ? avatarStage
-        : Stack(
-            fit: StackFit.expand,
-            children: [
-              avatarStage,
-              if (widget.articleExcerpt.trim().isNotEmpty)
-                Positioned(
-                  right: 18,
-                  top: 16,
-                  child: ActionChip(
+    final stage = ColoredBox(
+      color: c.sky,
+      child: Column(
+        children: [
+          SizedBox(
+            height: 46,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  ActionChip(
                     avatar: Icon(
-                      _podcastPlaying ? Icons.pause : Icons.headphones,
+                      Icons.swap_horiz_rounded,
+                      size: 18,
+                      color: c.accent,
                     ),
-                    label: Text(
-                      _podcastPlaying
+                    label: const Text('换教练'),
+                    backgroundColor: c.surface,
+                    labelStyle: TextStyle(
+                      color: c.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    side: BorderSide.none,
+                    onPressed: _busy || _recordingActive || _coachSpeaking
+                        ? null
+                        : () => unawaited(_chooseCoach()),
+                  ),
+                  const SizedBox(width: 8),
+                  const CoachExplainStyleSwitch(),
+                  if (widget.articleExcerpt.trim().isNotEmpty)
+                    IconButton(
+                      tooltip: _podcastPlaying
                           ? '暂停口播'
                           : (_podcastIndex > 0 &&
                                     _podcastIndex < _podcastLines.length
                                 ? '继续口播'
                                 : (widget.episodeId != null ? '视频口播' : '文章口播')),
+                      icon: Icon(
+                        _podcastPlaying
+                            ? Icons.pause_rounded
+                            : Icons.headphones_rounded,
+                      ),
+                      color: c.accent,
+                      onPressed: () => unawaited(_openArticlePodcast()),
                     ),
-                    onPressed: () => unawaited(_openArticlePodcast()),
-                  ),
-                ),
-            ],
-          );
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: <Color>[
-              Color(0xFF14102A),
-              Color(0xFF2A1B4A),
-              Color(0xFF1A1240),
-              Color(0xFF0E0A22),
-            ],
+                ],
+              ),
+            ),
           ),
-        ),
+          Expanded(child: avatarStage),
+        ],
+      ),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(widget.embedded ? 22 : 0),
+      child: ColoredBox(
+        color: c.canvas,
         child: LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            if (_hasTutorMaterial) {
-              return _buildTutorClassroomLayout(
-                constraints: constraints,
-                stage: stage,
-                persona: persona,
-                orbHint: orbHint,
-              );
-            }
-            final bool wide = constraints.maxWidth >= 800 && !widget.embedded;
-            final Widget conversation = _buildLegacyCoachColumn(
-              stage: wide ? null : stage,
-              persona: persona,
-              orbHint: orbHint,
-            );
-            if (!wide) return conversation;
-            return Column(
-              children: <Widget>[
-                Expanded(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Expanded(flex: 2, child: stage),
-                      Expanded(flex: 3, child: conversation),
+          builder: (context, constraints) {
+            final wide =
+                constraints.maxWidth >= 760 ||
+                (constraints.maxWidth >= 480 &&
+                    constraints.maxWidth > constraints.maxHeight * 1.3);
+            final exercise = _hasTutorMaterial;
+            final Widget dialogue = exercise
+                ? Column(
+                    children: [
+                      Expanded(
+                        flex: 6,
+                        child: _buildTutorCoursewarePane(persona),
+                      ),
+                      Divider(height: 1, color: c.line),
+                      Expanded(
+                        flex: 4,
+                        child: _buildTutorDialoguePane(persona),
+                      ),
                     ],
+                  )
+                : _buildConversation(persona);
+            final Widget main = wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(flex: 2, child: stage),
+                      Expanded(flex: 3, child: dialogue),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      SizedBox(
+                        height: (constraints.maxHeight * (exercise ? .33 : .39))
+                            .clamp(155.0, 350.0),
+                        child: stage,
+                      ),
+                      Expanded(child: dialogue),
+                    ],
+                  );
+            // Always keep the mic within reach. A short player sheet or a
+            // hardware keyboard can leave too little room for a portrait.
+            return Column(
+              children: [
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, limits) {
+                      final minimum = wide
+                          ? (exercise ? 275.0 : 202.0)
+                          : (exercise ? 465.0 : 388.0);
+                      if (limits.maxHeight >= minimum) return main;
+                      return SingleChildScrollView(
+                        child: SizedBox(height: minimum, child: main),
+                      );
+                    },
                   ),
                 ),
-                _buildHoldToTalkButton(),
+                _buildTalkDock(
+                  orbHint,
+                  exercise: exercise,
+                  compact: constraints.maxHeight < 470,
+                  showTools: constraints.maxHeight >= 134,
+                ),
               ],
             );
           },
@@ -4399,45 +4694,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     );
   }
 
-  /// Left: courseware (top) + dialogue (bottom) · Right: call.
-  Widget _buildTutorClassroomLayout({
-    required BoxConstraints constraints,
-    required Widget stage,
-    required DigitalHumanPersona persona,
-    required String orbHint,
-  }) {
-    final bool narrow = constraints.maxWidth < 700;
-    final Widget callPane = stage;
-    final Widget contentPane = Column(
-      children: <Widget>[
-        Expanded(flex: 7, child: _buildTutorCoursewarePane(persona)),
-        Container(height: 1, color: Colors.white.withValues(alpha: 0.1)),
-        Expanded(flex: 3, child: _buildTutorDialoguePane(persona)),
-        _buildTutorMicDock(orbHint),
-      ],
-    );
-    if (narrow) {
-      return Column(
-        children: <Widget>[
-          Expanded(child: contentPane),
-          SizedBox(
-            height: (constraints.maxHeight * 0.28).clamp(150.0, 240.0),
-            child: callPane,
-          ),
-        ],
-      );
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Expanded(child: contentPane),
-        Container(width: 1, color: Colors.white.withValues(alpha: 0.1)),
-        SizedBox(width: constraints.maxWidth * 0.38, child: callPane),
-      ],
-    );
-  }
-
   Widget _buildTutorCoursewarePane(DigitalHumanPersona persona) {
+    final c = OralSessionColors.of(context);
     final OralExpressionDiagnosis? pending = _pendingResay;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4448,49 +4706,52 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               : _buildTutorLessonPanel(),
         ),
         if (pending != null && pending.isUseful)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-            child: OralDiagnosisCard(
-              diagnosis: pending,
-              saved: _pendingDiagnosisSaved,
-              onSpeakLiteral: () => unawaited(
-                _replayBubble(
-                  pending.literalEn.isNotEmpty
-                      ? pending.literalEn
-                      : pending.idiomaticEn,
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+              child: OralDiagnosisCard(
+                diagnosis: pending,
+                saved: _pendingDiagnosisSaved,
+                onSpeakLiteral: () => unawaited(
+                  _replayBubble(
+                    pending.literalEn.isNotEmpty
+                        ? pending.literalEn
+                        : pending.idiomaticEn,
+                  ),
                 ),
-              ),
-              onSpeakIdiomatic: () => unawaited(
-                _replayBubble(
-                  pending.idiomaticEn.isNotEmpty
-                      ? pending.idiomaticEn
-                      : pending.literalEn,
+                onSpeakIdiomatic: () => unawaited(
+                  _replayBubble(
+                    pending.idiomaticEn.isNotEmpty
+                        ? pending.idiomaticEn
+                        : pending.literalEn,
+                  ),
                 ),
+                onSave: () {
+                  _saveDiagnosisToLanguageBank(pending, notify: true);
+                  setState(() => _pendingDiagnosisSaved = true);
+                },
+                onGrammar: () {
+                  final String tip = pending.tip.isNotEmpty
+                      ? pending.tip
+                      : '对比直译与地道说法，注意动词搭配与时态。';
+                  setState(() {
+                    _tutorCoachQuestion = tip;
+                  });
+                },
               ),
-              onSave: () {
-                _saveDiagnosisToLanguageBank(pending, notify: true);
-                setState(() => _pendingDiagnosisSaved = true);
-              },
-              onGrammar: () {
-                final String tip = pending.tip.isNotEmpty
-                    ? pending.tip
-                    : '对比直译与地道说法，注意动词搭配与时态。';
-                setState(() {
-                  _tutorCoachQuestion = tip;
-                });
-              },
             ),
           )
         else if (_tutorCorrections.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Text(
-              '纠错：${_tutorCorrections.last}',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: _tutorCartoonStyle(
-                size: 15,
-                color: const Color(0xFFFCA5A5),
+          Flexible(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Text(
+                  '纠错：${_tutorCorrections.last}',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: _tutorCartoonStyle(size: 15, color: c.error),
+                ),
               ),
             ),
           ),
@@ -4499,6 +4760,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Widget _buildTutorDialoguePane(DigitalHumanPersona persona) {
+    final c = OralSessionColors.of(context);
     final List<(int, _ChatBubble)> dialogue = <(int, _ChatBubble)>[];
     for (int i = 0; i < _bubbles.length; i++) {
       final _ChatBubble b = _bubbles[i];
@@ -4513,18 +4775,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
           child: Row(
             children: <Widget>[
-              Text(
-                '对话',
-                style: _tutorCartoonStyle(
-                  size: 14,
-                  color: Colors.white.withValues(alpha: 0.72),
-                ),
-              ),
+              Text('对话', style: _tutorCartoonStyle(size: 14, color: c.ink)),
               const Spacer(),
               if (_started)
                 Text(
                   _sessionClockLabel,
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
+                  style: TextStyle(color: c.subtle, fontSize: 12),
                 ),
             ],
           ),
@@ -4536,7 +4792,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               _error!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Color(0xFFFFB4A8), fontSize: 11),
+              style: TextStyle(color: c.error, fontSize: 12),
             ),
           ),
         Expanded(
@@ -4544,10 +4800,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               ? Center(
                   child: Text(
                     '对话会出现在这里',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.45),
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: c.subtle, fontSize: 13),
                   ),
                 )
               : ListView.builder(
@@ -4573,100 +4826,55 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     );
   }
 
-  Widget _buildTutorMicDock(String orbHint) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Material(
-            key: const ValueKey<String>('study-oral-coach-tutor-hold-to-talk'),
-            color: const Color(0xFF6D28D9),
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTapDown: _busy ? null : (_) => unawaited(_onHoldStart()),
-              onTapUp: _busy ? null : (_) => unawaited(_onHoldEnd()),
-              onTapCancel: _busy ? null : () => unawaited(_onHoldEnd()),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Icon(
-                      _recordingActive
-                          ? Icons.graphic_eq_rounded
-                          : Icons.mic_rounded,
-                      color: Colors.white,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      _recordingActive
-                          ? '松开发送'
-                          : (_pendingResay != null ? '按住再说一次' : '按住说话'),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            orbHint,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.72),
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLegacyCoachColumn({
-    required Widget? stage,
-    required DigitalHumanPersona persona,
-    required String orbHint,
-  }) {
+  Widget _buildConversation(DigitalHumanPersona persona) {
+    final c = OralSessionColors.of(context);
     return Column(
-      children: <Widget>[
-        if (stage != null)
-          Expanded(flex: _podcastLines.isNotEmpty ? 2 : 3, child: stage),
+      children: [
         if (_podcastLines.isNotEmpty)
           Expanded(flex: 3, child: _buildPodcastScriptPane(persona)),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          padding: const EdgeInsets.fromLTRB(14, 6, 12, 0),
           child: Row(
-            children: <Widget>[
-              const Expanded(
-                child: Text('对话记录', style: TextStyle(color: Colors.white)),
-              ),
-              if (_coachMinutesLeft != null) ...<Widget>[
-                _GlassChip(
-                  onTap: null,
-                  child: Text(
-                    '陪练 ${_coachMinutesLeft!} 分',
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
+            children: [
+              Icon(Icons.forum_outlined, size: 17, color: c.accent),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  '对话记录',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: c.ink,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
                   ),
                 ),
-                const SizedBox(width: 6),
-              ],
-              _GlassChip(
-                onTap: _showSceneSheet,
-                child: Text(
+              ),
+              if (_coachMinutesLeft != null)
+                Flexible(
+                  child: Text(
+                    '陪练 ${_coachMinutesLeft!} 分',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: c.subtle, fontSize: 11),
+                  ),
+                ),
+              const SizedBox(width: 6),
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: c.accent,
+                  backgroundColor: c.tint,
+                  padding: const EdgeInsets.symmetric(horizontal: 11),
+                  visualDensity: VisualDensity.compact,
+                ),
+                icon: const Icon(Icons.timer_outlined, size: 15),
+                onPressed: _showSceneSheet,
+                label: Text(
                   _started ? _sessionClockLabel : '已结束',
-                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -4674,13 +4882,30 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         ),
         if (_started)
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 4, 14, 0),
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 6),
             child: Row(
-              children: <Widget>[
-                Expanded(
+              children: [
+                Flexible(
                   child: Text(
                     '开口目标 $_questUtterances/$_questTargetUtterances',
-                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: c.subtle,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 58,
+                  child: LinearProgressIndicator(
+                    value: (_questUtterances / max(1, _questTargetUtterances))
+                        .clamp(0.0, 1.0),
+                    color: c.accent,
+                    backgroundColor: c.line,
+                    borderRadius: BorderRadius.circular(5),
                   ),
                 ),
               ],
@@ -4703,19 +4928,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Color(0xFFFFB4A8),
-                fontSize: 11,
-                height: 1.3,
-              ),
+              style: TextStyle(color: c.error, fontSize: 11, height: 1.3),
             ),
           ),
         Expanded(
           flex: 4,
           child: _bubbles.isEmpty
               ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Text(
                       _activeScenario != null && _activeScenario!.isTutorQa
                           ? '随时问伴读：按住麦克风轮流提问。可问词义、语法、用法或怎么说；伴读简短解答、轻纠错后再轮到你。'
@@ -4726,11 +4947,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                                           !_activeScenario!.isVideoGrounded
                                       ? '数字人将主动教你「${_activeScenario!.title}」情景对话。点上方时钟可换场景。'
                                       : (_talkTopics.isEmpty
-                                          ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
-                                          : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。'))),
+                                            ? 'Hi~ 我会先读字幕，再围绕“$_topicLabel”生成口语问答。'
+                                            : '已准备 ${_talkTopics.length} 个口语话题，点下方话题或按住麦克风说话。'))),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.78),
+                        color: c.subtle,
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         height: 1.4,
@@ -4822,15 +5043,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: active
-                          ? Colors.white
-                          : Colors.white.withValues(alpha: 0.88),
+                      color: active ? Colors.white : c.accent,
                     ),
                   ),
-                  backgroundColor: active
-                      ? const Color(0xFF5B3FD4)
-                      : Colors.white.withValues(alpha: 0.12),
-                  side: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
+                  backgroundColor: active ? OralSessionColors.primary : c.tint,
+                  side: BorderSide.none,
                   onPressed: _busy
                       ? null
                       : () => unawaited(_askPreparedTopic(index)),
@@ -4838,128 +5055,160 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               },
             ),
           ),
-        if (stage != null) _buildHoldToTalkButton(),
-        if (_voicePlaybackLabel case final String label)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              label,
-              style: const TextStyle(color: Colors.white70, fontSize: 11),
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(
-            orbHint,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.78),
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(28, 10, 28, 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              _DockRoundButton(
-                label: _liveSceneOn ? '关闭相机' : '相机',
-                icon: _liveSceneOn
-                    ? Icons.videocam_rounded
-                    : Icons.photo_camera_outlined,
-                active: _liveSceneOn,
-                onTap: _liveSceneOn
-                    ? () => unawaited(_stopLiveSceneShare())
-                    : (_busy ? null : () => unawaited(_openSceneCapture())),
-              ),
-              _DockRoundButton(
-                label: '场景',
-                icon: Icons.grid_view_rounded,
-                onTap: _showSceneSheet,
-              ),
-              _DockRoundButton(
-                label: '音色',
-                icon: Icons.record_voice_over_outlined,
-                onTap: _busy ? null : _chooseEnglishVoice,
-              ),
-              if (widget.hintEnable)
-                _DockRoundButton(
-                  label: '卡壳',
-                  icon: Icons.lightbulb_outline_rounded,
-                  onTap: _busy ? null : () => unawaited(_requestStuckHint()),
-                ),
-              // Bottom dock is the only mic; center orb was removed as duplicate.
-              Listener(
-                key: const ValueKey<String>('study-oral-coach-mic-legacy'),
-                behavior: HitTestBehavior.opaque,
-                onPointerDown: _busy ? null : (_) => unawaited(_onHoldStart()),
-                onPointerUp: _busy ? null : (_) => unawaited(_onHoldEnd()),
-                onPointerCancel: _busy ? null : (_) => unawaited(_onHoldEnd()),
-                child: _DockRoundButton(
-                  label: _recordingActive
-                      ? '松开'
-                      : (_pendingResay != null ? '再说' : '说话'),
-                  icon: _recordingActive
-                      ? Icons.graphic_eq_rounded
-                      : Icons.mic_rounded,
-                  active: _recordingActive,
-                  onTap: null,
-                ),
-              ),
-              _DockRoundButton(
-                label: '结束',
-                icon: Icons.call_end_rounded,
-                danger: true,
-                onTap: () => unawaited(_hangUp()),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
 
-  Widget _buildHoldToTalkButton() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-      child: Material(
-        key: const ValueKey<String>('study-oral-coach-hold-to-talk'),
-        color: const Color(0xFF6D28D9),
-        borderRadius: BorderRadius.circular(16),
-        child: Listener(
-          behavior: HitTestBehavior.opaque,
-          onPointerDown: _busy ? null : (_) => unawaited(_onHoldStart()),
-          onPointerUp: (_) => unawaited(_onHoldEnd()),
-          onPointerCancel: (_) => unawaited(_onHoldEnd()),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 14,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(
-                  _recordingActive
-                      ? Icons.graphic_eq_rounded
-                      : Icons.mic_rounded,
-                  color: Colors.white,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  _recordingActive
-                      ? '松开发送'
-                      : (_pendingResay != null ? '按住再说一次' : '按住说话'),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
+  Widget _buildTalkDock(
+    String hint, {
+    required bool exercise,
+    required bool compact,
+    required bool showTools,
+  }) {
+    final c = OralSessionColors.of(context);
+    final action = _recordingActive
+        ? (_confirmAll ? '松开确认' : '松开发送')
+        : (_pendingResay != null ? '按住再说一次' : '按住说话');
+    final recording = _recordingActive;
+    final fill = recording
+        ? const Color(0xFFB84B34)
+        : OralSessionColors.primary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.line)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(10, compact ? 4 : 8, 10, compact ? 4 : 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!compact)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  [
+                    hint,
+                    if (_sceneDescription.isNotEmpty)
+                      '正在看你的场景'
+                    else
+                      '内容由 AI 生成',
+                    if (!recording && !_busy && _voicePlaybackLabel != null)
+                      _voicePlaybackLabel!,
+                  ].where((s) => s.isNotEmpty).join('  ·  '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: c.subtle,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
                   ),
                 ),
+              ),
+            Row(
+              children: [
+                _voiceReviewSwitch(),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Material(
+                    key: ValueKey<String>(
+                      exercise
+                          ? 'study-oral-coach-tutor-hold-to-talk'
+                          : 'study-oral-coach-hold-to-talk',
+                    ),
+                    color: _busy && !recording ? c.line : fill,
+                    borderRadius: BorderRadius.circular(18),
+                    child: Listener(
+                      behavior: HitTestBehavior.opaque,
+                      onPointerDown: _busy
+                          ? null
+                          : (_) => unawaited(_onHoldStart()),
+                      onPointerUp: (_) => unawaited(_onHoldEnd()),
+                      onPointerCancel: (_) => unawaited(_cancelHold()),
+                      child: SizedBox(
+                        height: 52,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              recording
+                                  ? Icons.graphic_eq_rounded
+                                  : Icons.mic_rounded,
+                              color: _busy && !recording
+                                  ? c.subtle
+                                  : Colors.white,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                _busy && !recording ? '请稍候' : action,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: _busy && !recording
+                                      ? c.subtle
+                                      : Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (exercise || !showTools)
+                  IconButton(
+                    tooltip: '结束',
+                    icon: Icon(Icons.call_end_rounded, color: c.error),
+                    onPressed: () => unawaited(_hangUp()),
+                  ),
               ],
             ),
-          ),
+            if (!exercise && showTools) ...[
+              if (!compact) const SizedBox(height: 4),
+              Row(
+                children: [
+                  _DockRoundButton(
+                    label: _liveSceneOn ? '关闭相机' : '相机',
+                    icon: _liveSceneOn
+                        ? Icons.videocam_rounded
+                        : Icons.photo_camera_outlined,
+                    active: _liveSceneOn,
+                    onTap: _liveSceneOn
+                        ? () => unawaited(_stopLiveSceneShare())
+                        : (_busy ? null : () => unawaited(_openSceneCapture())),
+                  ),
+                  _DockRoundButton(
+                    label: '场景',
+                    icon: Icons.grid_view_rounded,
+                    onTap: _showSceneSheet,
+                  ),
+                  _DockRoundButton(
+                    label: '音色',
+                    icon: Icons.record_voice_over_outlined,
+                    onTap: _busy ? null : _chooseEnglishVoice,
+                  ),
+                  if (widget.hintEnable)
+                    _DockRoundButton(
+                      label: '提示',
+                      icon: Icons.lightbulb_outline_rounded,
+                      onTap: _busy
+                          ? null
+                          : () => unawaited(_requestStuckHint()),
+                    ),
+                  _DockRoundButton(
+                    label: '结束',
+                    icon: Icons.call_end_rounded,
+                    danger: true,
+                    onTap: () => unawaited(_hangUp()),
+                  ),
+                ],
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -5057,17 +5306,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       fontWeight: weight,
       height: height,
       letterSpacing: letterSpacing,
-      shadows: <Shadow>[
-        Shadow(
-          color: Colors.black.withValues(alpha: 0.28),
-          offset: const Offset(0, 2),
-          blurRadius: 6,
-        ),
-      ],
     );
   }
 
   Widget _buildPodcastScriptPane(DigitalHumanPersona persona) {
+    final c = OralSessionColors.of(context);
     final int speakingIndex = _podcastPlaying
         ? _podcastIndex.clamp(
             0,
@@ -5078,10 +5321,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               : 0);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: c.surface,
         border: Border(
-          right: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
-          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+          right: BorderSide(color: c.line),
+          bottom: BorderSide(color: c.line),
         ),
       ),
       child: Column(
@@ -5091,25 +5334,24 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
             child: Row(
               children: <Widget>[
-                Icon(
-                  Icons.headphones,
-                  size: 18,
-                  color: Colors.white.withValues(alpha: 0.85),
-                ),
+                Icon(Icons.headphones, size: 18, color: c.accent),
                 const SizedBox(width: 8),
-                Text(
-                  _podcastSingleHost ? '口播稿 · 单人' : '口播稿 · 双人',
-                  style: _tutorCartoonStyle(
-                    size: 15,
-                    color: Colors.white.withValues(alpha: 0.9),
-                    weight: FontWeight.w700,
+                Expanded(
+                  child: Text(
+                    _podcastSingleHost ? '口播稿 · 单人' : '口播稿 · 双人',
+                    style: _tutorCartoonStyle(
+                      size: 15,
+                      color: c.ink,
+                      weight: FontWeight.w700,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const Spacer(),
                 Text(
                   '${_podcastLines.isEmpty ? 0 : speakingIndex + 1}/${_podcastLines.length}',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.55),
+                    color: c.subtle,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
@@ -5132,15 +5374,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                   decoration: BoxDecoration(
-                    color: active
-                        ? const Color(0xFF6D28D9).withValues(alpha: 0.35)
-                        : Colors.white.withValues(alpha: 0.04),
+                    color: active ? c.tint : c.canvas,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: active
-                          ? const Color(0xFFA78BFA)
-                          : Colors.white.withValues(alpha: 0.08),
-                    ),
+                    border: Border.all(color: active ? c.accent : c.line),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -5148,9 +5384,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                       Text(
                         '$speaker · ${index + 1}',
                         style: TextStyle(
-                          color: active
-                              ? const Color(0xFFE9D5FF)
-                              : Colors.white54,
+                          color: active ? c.accent : c.subtle,
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                         ),
@@ -5159,9 +5393,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                       Text(
                         segment.text,
                         style: TextStyle(
-                          color: Colors.white.withValues(
-                            alpha: active ? 0.96 : 0.78,
-                          ),
+                          color: active ? c.ink : c.subtle,
                           fontSize: active ? 16 : 14,
                           height: 1.4,
                           fontWeight: active
@@ -5181,18 +5413,19 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Widget _buildTutorLessonPanel() {
+    final c = OralSessionColors.of(context);
     final TutorLessonStep current = _tutorStep ?? TutorLessonStep.intro;
     final ({String title, String prompt, String hint}) q = _tutorOneQuestion();
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: c.surface,
         border: Border(
-          right: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
-          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+          right: BorderSide(color: c.line),
+          bottom: BorderSide(color: c.line),
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -5207,9 +5440,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                         borderRadius: BorderRadius.circular(999),
                         color: step.index <= current.index
                             ? (step == current
-                                  ? const Color(0xFFA78BFA)
-                                  : const Color(0xFF34D399))
-                            : Colors.white24,
+                                  ? const Color(0xFFF4BC53)
+                                  : c.accent)
+                            : c.line,
                       ),
                     ),
                   ),
@@ -5218,27 +5451,18 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             const SizedBox(height: 14),
             Text(
               '第 ${current.index1}/6 步 · ${q.title}',
-              style: _tutorCartoonStyle(
-                size: 16,
-                color: Colors.white.withValues(alpha: 0.78),
-              ),
+              style: _tutorCartoonStyle(size: 16, color: c.accent),
             ),
             const SizedBox(height: 12),
-            Expanded(
-              child: Center(
-                child: SingleChildScrollView(
-                  child: Text(
-                    q.prompt,
-                    textAlign: TextAlign.center,
-                    style: _tutorCartoonStyle(
-                      size: current == TutorLessonStep.summary ? 44 : 30,
-                      color: current == TutorLessonStep.summary
-                          ? const Color(0xFF34D399)
-                          : Colors.white,
-                      letterSpacing: 0.6,
-                      height: 1.4,
-                    ),
-                  ),
+            Center(
+              child: Text(
+                q.prompt,
+                textAlign: TextAlign.center,
+                style: _tutorCartoonStyle(
+                  size: current == TutorLessonStep.summary ? 38 : 24,
+                  color: current == TutorLessonStep.summary ? c.accent : c.ink,
+                  letterSpacing: 0.6,
+                  height: 1.4,
                 ),
               ),
             ),
@@ -5251,17 +5475,14 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                   onPressed: () => unawaited(
                     showGrammarSplitForText(context, english: q.prompt),
                   ),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.auto_awesome_outlined,
-                    color: Color(0xFFC4B5FD),
+                    color: c.accent,
                     size: 18,
                   ),
                   label: Text(
                     '语法拆分',
-                    style: _tutorCartoonStyle(
-                      size: 14,
-                      color: const Color(0xFFC4B5FD),
-                    ),
+                    style: _tutorCartoonStyle(size: 14, color: c.accent),
                   ),
                 ),
               ),
@@ -5271,34 +5492,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               textAlign: TextAlign.center,
               style: _tutorCartoonStyle(
                 size: 17,
-                color: Colors.white.withValues(alpha: 0.75),
+                color: c.subtle,
                 letterSpacing: 0.3,
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _GlassChip extends StatelessWidget {
-  const _GlassChip({required this.child, this.onTap});
-
-  final Widget child;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white.withValues(alpha: 0.12),
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: child,
         ),
       ),
     );
@@ -5322,37 +5520,46 @@ class _DockRoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color fill = danger
-        ? const Color(0x66B42318)
+    final c = OralSessionColors.of(context);
+    final color = onTap == null
+        ? c.subtle.withValues(alpha: .5)
+        : danger
+        ? c.error
         : active
-        ? const Color(0xFF7C5CFF)
-        : Colors.white.withValues(alpha: 0.12);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Material(
-          color: fill,
-          shape: const CircleBorder(),
+        ? c.accent
+        : c.ink;
+    return Expanded(
+      child: Tooltip(
+        message: label,
+        child: Material(
+          color: active ? c.tint : Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
           child: InkWell(
-            customBorder: const CircleBorder(),
             onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
             child: SizedBox(
-              width: 48,
-              height: 48,
-              child: Icon(
-                icon,
-                color: danger ? const Color(0xFFFF8A80) : Colors.white,
-                size: 22,
+              height: 50,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, color: color, size: 21),
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
             ),
           ),
         ),
-        const SizedBox(height: 3),
-        Text(
-          label,
-          style: const TextStyle(color: Colors.white70, fontSize: 11),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -5376,6 +5583,7 @@ class _ConversationBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
     final bool mine = bubble.role == 'user';
     final String body = showZh && bubble.zh.trim().isNotEmpty
         ? bubble.zh
@@ -5393,7 +5601,7 @@ class _ConversationBubble extends StatelessWidget {
           if (!mine) ...<Widget>[
             CircleAvatar(
               radius: 16,
-              backgroundColor: const Color(0xFF5B3FD4),
+              backgroundColor: OralSessionColors.primary,
               backgroundImage: avatar.isEmpty ? null : AssetImage(avatar),
               onBackgroundImageError: avatar.isEmpty ? null : (_, __) {},
               child: avatar.isEmpty
@@ -5418,7 +5626,7 @@ class _ConversationBubble extends StatelessWidget {
                     child: Text(
                       '外教反馈',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.45),
+                        color: c.subtle,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -5427,9 +5635,7 @@ class _ConversationBubble extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
                   decoration: BoxDecoration(
-                    color: mine
-                        ? const Color(0xFF5140A0)
-                        : const Color(0xFF302842),
+                    color: mine ? OralSessionColors.primary : c.surface,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(mine ? 14 : 4),
                       topRight: Radius.circular(mine ? 4 : 14),
@@ -5437,7 +5643,7 @@ class _ConversationBubble extends StatelessWidget {
                       bottomRight: const Radius.circular(14),
                     ),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.10),
+                      color: mine ? OralSessionColors.primary : c.line,
                     ),
                   ),
                   child: Column(
@@ -5445,28 +5651,33 @@ class _ConversationBubble extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         body,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
+                        style: TextStyle(
+                          color: mine ? Colors.white : c.ink,
+                          fontSize: 16,
                           height: 1.4,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
+                      const SizedBox(height: 4),
+                      Wrap(
                         children: <Widget>[
                           _BubbleAction(
                             icon: Icons.translate_rounded,
+                            tooltip: '翻译',
+                            color: mine ? Colors.white : c.accent,
                             onTap: onToggleZh,
                           ),
                           if (!mine)
                             _BubbleAction(
                               icon: Icons.copy_rounded,
+                              tooltip: '复制',
+                              color: mine ? Colors.white : c.accent,
                               onTap: onCopy,
                             ),
                           _BubbleAction(
                             icon: Icons.volume_up_rounded,
+                            tooltip: '朗读',
+                            color: mine ? Colors.white : c.accent,
                             onTap: onSpeak,
                           ),
                         ],
@@ -5484,24 +5695,26 @@ class _ConversationBubble extends StatelessWidget {
 }
 
 class _BubbleAction extends StatelessWidget {
-  const _BubbleAction({required this.icon, required this.onTap});
+  const _BubbleAction({
+    required this.icon,
+    required this.onTap,
+    required this.tooltip,
+    required this.color,
+  });
+  final String tooltip;
+  final Color color;
 
   final IconData icon;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Icon(
-          icon,
-          size: 16,
-          color: Colors.white.withValues(alpha: 0.55),
-        ),
-      ),
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onTap,
+      icon: Icon(icon, size: 18),
+      color: color,
+      visualDensity: VisualDensity.compact,
     );
   }
 }

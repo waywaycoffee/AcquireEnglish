@@ -13,7 +13,8 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../player/data/pronunciation_providers.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../settings/presentation/settings_provider.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../digital_human/presentation/widgets/coach_landscape.dart';
+import '../../digital_human/presentation/widgets/oral_session_colors.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../exam/data/exam_error_book_store.dart';
 import '../../exam/presentation/exam_errorbook_screen.dart';
@@ -28,7 +29,8 @@ import '../domain/companion_review.dart';
 import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
 import '../../digital_human/domain/mia_speech.dart';
-import '../../digital_human/presentation/widgets/mia_face.dart';
+import 'widgets/companion_page.dart';
+export 'widgets/companion_page.dart' show CompanionPage;
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -42,6 +44,7 @@ Future<void> openCompanionPractice(
   String id,
   String source,
   String passage, {
+  CompanionPage? page,
   bool conversation = false,
   String type = 'reading',
   String level = '',
@@ -51,6 +54,7 @@ Future<void> openCompanionPractice(
   await Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder: (_) => ReadingCompanionScreen(
+        page: page,
         conversation: conversation,
         materialId: companionKey([type, id, text]),
         source: source,
@@ -71,6 +75,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   const ReadingCompanionScreen({
     super.key,
     required this.materialId,
+    this.page,
     this.conversation = false,
     this.source = '外教伴读',
     this.materialType = 'reading',
@@ -80,6 +85,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.questionLevel = 'L1',
   });
 
+  final CompanionPage? page;
   final bool conversation;
   final String source;
   final String materialId;
@@ -532,6 +538,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   bool _waitingForTutor = false;
 
   Future<void> _playLine(String text) async {
+    if (_answeringRecording || _readbackRecording) return;
     final player = ref.read(wordPronunciationServiceProvider);
     unawaited(_stopVoice?.call());
     Future<void> stop() async {
@@ -948,14 +955,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _messages.add(
           _ChatMsg(
             role: 'ai',
-            text: '本块收口：${_blockStateLabel(_blockState)}。',
+            text: '本节练习结果　${_blockStateLabel(_blockState)}。',
             kind: 'note',
           ),
         );
       });
     } catch (exc) {
       if (!mounted) return;
-      setState(() => _error = '块收口失败：$exc');
+      setState(() => _error = '暂时无法结束练习，请重试。');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -969,88 +976,151 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _ => '待开始',
   };
 
+  OralSessionColors get _colors => OralSessionColors.of(context);
+  bool get _dark => _colors.dark;
+  Color get _ink => _colors.ink;
+  Color get _soft => _colors.subtle;
+  Color get _accent => _colors.accent;
+  Color get _paper => _colors.surface;
+  Color get _wash => _colors.canvas;
+  bool get _recording => _answeringRecording || _readbackRecording;
+
+  Future<void> _showPage() => showCompanionPage(
+    context,
+    source: widget.source,
+    text: widget.chunkText,
+    page: widget.page,
+  );
+
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
-    return Scaffold(
-      appBar: AppBar(
-        leading: secondaryBackLeading(context),
-        toolbarHeight: _largeFace ? 124 : 60,
-        titleSpacing: 0,
-        title: Row(
-          children: [
-            Tooltip(
-              message: _largeFace ? '缩小老师头像' : '放大老师头像',
-              child: GestureDetector(
-                onTap: () => setState(() => _largeFace = !_largeFace),
-                child: SizedBox.square(
-                  dimension: _largeFace ? 112 : 50,
-                  child: ClipOval(
-                    child: ValueListenableBuilder<CoachViseme?>(
-                      valueListenable: _mouth,
-                      builder: (context, mouth, child) {
-                        final animate = !MediaQuery.disableAnimationsOf(
-                          context,
-                        );
-                        final fallback = CompanionDhFace(
-                          persona: settings.selectedDigitalHuman,
-                          motion: _answeringRecording
-                              ? CoachMotion.listening
-                              : _busy
-                              ? CoachMotion.thinking
-                              : mouth != null
-                              ? CoachMotion.speaking
-                              : CoachMotion.idle,
-                          viseme: animate
-                              ? mouth ?? CoachViseme.closed
-                              : CoachViseme.closed,
-                          cartoonEnabled: settings.cartoonDigitalHuman,
-                          motionEnabled: animate,
-                          blinkEnabled: animate,
-                          motionScale: 0.3,
-                          useMidFrames: false,
-                        );
-                        if (!animate ||
-                            settings.selectedDigitalHuman.id != 'mia')
-                          return fallback;
-                        return MiaFace(
-                          speech: _mia,
-                          motion: _answeringRecording || _readbackRecording
-                              ? CoachMotion.listening
-                              : fallback.motion,
-                          fallback: fallback,
-                        );
-                      },
-                    ),
+    final teacher = settings.selectedDigitalHuman;
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    final page = widget.page;
+    final title = page?.title ?? widget.source;
+    final subject = switch (widget.materialType) {
+      'episode' => '视频伴读',
+      'tapbook' => '绘本伴读',
+      _ => '英文伴读',
+    };
+    final subtitle = [
+      subject,
+      if (page != null && page.total > 0) '${page.number} / ${page.total} 页',
+      if (widget.level.isNotEmpty) widget.level,
+    ].join('  ·  ');
+    final compact =
+        MediaQuery.viewInsetsOf(context).bottom > 0 ||
+        MediaQuery.sizeOf(context).height < 520;
+
+    final portrait = RepaintBoundary(
+      child: Tooltip(
+        message: _largeFace ? '缩小老师头像' : '放大老师头像',
+        child: GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            setState(() => _largeFace = !_largeFace);
+          },
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: _paper,
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x27065650),
+                  offset: Offset(0, 5),
+                  blurRadius: 15,
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(compact ? 2 : 5),
+              child: ClipOval(
+                child: ValueListenableBuilder<CoachViseme?>(
+                  valueListenable: _mouth,
+                  builder: (_, mouth, child) => CompanionDhFace(
+                    persona: teacher,
+                    speech: _mia,
+                    motion: _recording
+                        ? CoachMotion.listening
+                        : mouth != null
+                        ? CoachMotion.speaking
+                        : _busy
+                        ? CoachMotion.thinking
+                        : CoachMotion.idle,
+                    viseme: animate
+                        ? mouth ?? CoachViseme.closed
+                        : CoachViseme.closed,
+                    cartoonEnabled: settings.cartoonDigitalHuman,
+                    motionEnabled: animate,
+                    blinkEnabled: animate,
+                    motionScale: .4,
+                    useMidFrames: false,
                   ),
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+          ),
+        ),
+      ),
+    );
+    return Scaffold(
+      backgroundColor: _wash,
+      appBar: AppBar(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        foregroundColor: _ink,
+        backgroundColor: _dark
+            ? const Color(0xff14293c)
+            : const Color(0xffd8f5ff),
+        leading: secondaryBackLeading(context),
+        titleSpacing: 0,
+        toolbarHeight: compact ? 52 : 63,
+        title: Row(
+          children: [
+            if (compact) ...[
+              SizedBox.square(dimension: 41, child: portrait),
+              const SizedBox(width: 8),
+            ],
             Expanded(
-              child: Text(widget.source, overflow: TextOverflow.ellipsis),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: _ink,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (!compact &&
+                      MediaQuery.textScalerOf(context).scale(14) < 19)
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: _soft,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ],
         ),
-        actions: <Widget>[
-          if (_chat)
-            IconButton(
-              tooltip: '看原文',
-              icon: const Icon(Icons.article_outlined),
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                showDragHandle: true,
-                builder: (_) => SafeArea(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
-                    child: SelectableText(widget.chunkText),
-                  ),
-                ),
-              ),
-            ),
+        actions: [
+          IconButton(
+            tooltip: '看原文',
+            icon: const Icon(Icons.auto_stories_outlined),
+            onPressed: _showPage,
+          ),
           IconButton(
             tooltip: '错题本',
-            icon: const Icon(Icons.menu_book_outlined),
+            icon: const Icon(Icons.collections_bookmark_outlined),
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(
                 builder: (_) =>
@@ -1061,309 +1131,719 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           if (!_chat)
             IconButton(
               tooltip: '完成本块',
-              onPressed: _busy ? null : _finishBlock,
+              onPressed: _busy || _recording ? null : _finishBlock,
               icon: const Icon(Icons.check_circle_outline),
             ),
+          const SizedBox(width: 4),
         ],
       ),
-      body: Column(
-        children: <Widget>[
-          if (_failedLine != null)
-            FilledButton(
-              onPressed: () => _talk(_failedLine!, retry: true),
-              child: const Text('重试'),
-            ),
-          if (_error != null)
-            Container(
-              width: double.infinity,
-              color: AppDesignTokens.dangerSoft,
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                _error!,
-                style: TextStyle(color: AppDesignTokens.textPrimary),
-              ),
-            ),
-          Expanded(
-            child: ListView.builder(
-              reverse: true,
-              padding: const EdgeInsets.all(16),
-              itemCount: _messages.length,
-              itemBuilder: (BuildContext context, int index) =>
-                  _buildBubble(_messages[_messages.length - 1 - index]),
-            ),
-          ),
-          if (_voiceNotice != null && !_answeringRecording && !_busy)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(_voiceNotice!),
-            ),
-          if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
-          if (_busy && _waitingForTutor)
-            TextButton(
-              onPressed: () => setState(() {
-                _turnGeneration++;
-                _waitingForTutor = false;
-                _busy = false;
-              }),
-              child: const Text('换个问题'),
-            ),
-          if (_busy)
-            Column(
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final stageHeight = compact
+                ? 0.0
+                : (box.maxHeight * (_largeFace ? .4 : .31)).clamp(
+                    126.0,
+                    _largeFace ? 310.0 : 244.0,
+                  );
+            return Stack(
               children: [
-                Text(_transcribing ? '正在听你的回答…' : '老师正在准备回答…'),
-                const LinearProgressIndicator(),
-              ],
-            )
-          else if (!_chat && _currentQuestion == null)
-            TextButton(
-              onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
-              child: const Text('重试'),
-            )
-          else if (!_awaitingReadback &&
-              !_awaitingRetry &&
-              _currentTurnId != null)
-            FilledButton(onPressed: _nextQuestion, child: const Text('下一题'))
-          else if (!_awaitingReadback) ...[
-            if (_answeringRecording)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  children: [
-                    const Icon(Icons.graphic_eq, size: 18),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: ValueListenableBuilder<double>(
-                        valueListenable: _level,
-                        builder: (_, value, __) =>
-                            LinearProgressIndicator(value: value, minHeight: 5),
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: _discardAnswer,
-                      child: const Text('取消录音'),
-                    ),
-                  ],
-                ),
-              )
-            else if (_reviewReason != null)
-              Padding(
-                padding: const EdgeInsets.only(left: 16, right: 8),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(_reviewReason!)),
-                    TextButton(
-                      onPressed: _toggleAnswerRecording,
-                      child: const Text('重说'),
-                    ),
-                    TextButton(
-                      onPressed: () => setState(() {
-                        _answerController.clear();
-                        _reviewReason = null;
-                      }),
-                      child: const Text('清除'),
-                    ),
-                  ],
-                ),
-              )
-            else
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    IconButton(
-                      tooltip: _confirmAll ? '逐句确认已开，点此恢复自动判断' : '嘈杂环境，逐句确认',
-                      isSelected: _confirmAll,
-                      icon: const Icon(Icons.hearing_outlined),
-                      selectedIcon: const Icon(Icons.fact_check_outlined),
-                      onPressed: () => setState(() {
-                        _confirmAll = !_confirmAll;
-                        _voiceNotice = null;
-                      }),
-                    ),
-                    for (final line in ['没听懂', '给我提示', '示范一下'])
-                      TextButton(
-                        onPressed: () => _talk(line),
-                        child: Text(line),
-                      ),
-                    TextButton(
-                      onPressed: () => _playLine(
-                        _messages.lastWhere((m) => m.role == 'ai').text,
-                      ),
-                      child: const Text('再听一次'),
-                    ),
-                  ],
-                ),
-              ),
-            _buildInputBar(),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBubble(_ChatMsg msg) {
-    final bool isAi = msg.role == 'ai';
-    final Color surface = isAi
-        ? AppDesignTokens.appWhite
-        : AppDesignTokens.skyLight;
-    final Alignment align = isAi ? Alignment.centerLeft : Alignment.centerRight;
-    final EdgeInsets margin = EdgeInsets.only(
-      bottom: 12,
-      left: isAi ? 0 : 48,
-      right: isAi ? 48 : 0,
-    );
-
-    return Align(
-      alignment: align,
-      child: Container(
-        margin: margin,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppDesignTokens.borderGray),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              msg.text,
-              style: TextStyle(
-                color: AppDesignTokens.textPrimary,
-                fontSize: 15,
-              ),
-            ),
-            if (isAi &&
-                msg.kind != 'note' &&
-                companionWords(msg.text).isNotEmpty)
-              TextButton.icon(
-                icon: const Icon(Icons.bookmark_add_outlined, size: 18),
-                label: Text(msg.mistake == null ? '收藏讲解 / 单词' : '收藏 / 加入错题本'),
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (_) => CompanionReviewSheet(
-                    text: msg.text,
-                    source: widget.source,
-                    materialId: widget.materialId,
-                    mistake: msg.mistake,
+                if (!compact)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: stageHeight + 28,
+                    child: const CoachLandscape(),
                   ),
+                Column(
+                  children: [
+                    if (!compact)
+                      SizedBox(
+                        height: stageHeight,
+                        width: double.infinity,
+                        child: _stage(portrait, teacher.displayName),
+                      ),
+                    Expanded(
+                      child: Container(
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: _wash,
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(compact ? 0 : 26),
+                          ),
+                        ),
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 760),
+                          child: Column(
+                            children: [
+                              Expanded(child: _dialogue(teacher.displayName)),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight:
+                                      (box.maxHeight - stageHeight) * .76,
+                                ),
+                                child: SingleChildScrollView(
+                                  child: _controls(),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildReadbackCard() {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppDesignTokens.selectedSurface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            '跟着说一遍：',
-            style: TextStyle(
-              color: AppDesignTokens.textSecondary,
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _modelSentence ?? '',
-            style: TextStyle(
-              color: AppDesignTokens.textPrimary,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: <Widget>[
-              TextButton.icon(
-                onPressed: _busy ? null : () => _playLine(_modelSentence ?? ''),
-                icon: const Icon(Icons.volume_up),
-                label: const Text('播放'),
+  Widget _stage(Widget portrait, String name) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth.clamp(0.0, 620.0);
+      final height = box.maxHeight;
+      final diameter = (height - 32).clamp(
+        0.0,
+        width * (_largeFace ? .57 : .425),
+      );
+      final bookWidth = (height * .73).clamp(
+        0.0,
+        width * (_largeFace ? .30 : .397),
+      );
+      return Center(
+        child: SizedBox(
+          width: width,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              SizedBox(
+                width: diameter,
+                height: diameter + 20,
+                child: Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    SizedBox.square(dimension: diameter, child: portrait),
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Center(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: _paper,
+                            borderRadius: BorderRadius.circular(28),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x21065650),
+                                offset: Offset(0, 3),
+                                blurRadius: 10,
+                              ),
+                            ],
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: ValueListenableBuilder<CoachViseme?>(
+                              valueListenable: _mouth,
+                              builder: (_, mouth, child) {
+                                final (icon, label) = _recording
+                                    ? (Icons.mic_rounded, '在听')
+                                    : _transcribing
+                                    ? (Icons.graphic_eq_rounded, '转写中')
+                                    : mouth != null
+                                    ? (Icons.graphic_eq_rounded, '朗读中')
+                                    : _busy
+                                    ? (Icons.more_horiz_rounded, '思考中')
+                                    : (
+                                        Icons.chat_bubble_outline_rounded,
+                                        '等你说',
+                                      );
+                                return Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(icon, size: 16, color: _accent),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      name,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 14,
+                                        color: _ink,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      label,
+                                      style: TextStyle(
+                                        color: _accent,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const Spacer(),
-              ElevatedButton.icon(
-                onPressed: _busy ? null : _toggleReadbackRecording,
-                style: _readbackRecording
-                    ? ElevatedButton.styleFrom(
-                        backgroundColor: AppDesignTokens.dangerSoft,
-                      )
-                    : null,
-                icon: Icon(_readbackRecording ? Icons.stop : Icons.mic),
-                label: Text(_readbackRecording ? '结束并评分' : '跟读录音'),
+              SizedBox(
+                width: bookWidth,
+                height: height * .82,
+                child: CompanionPagePreview(
+                  page: widget.page,
+                  text: widget.chunkText,
+                  onOpen: _showPage,
+                ),
               ),
             ],
           ),
-        ],
+        ),
+      );
+    },
+  );
+
+  Widget _dialogue(String teacher) {
+    final initial =
+        _messages.length == 1 && _messages.first.role == 'ai' && _chat;
+    final words = initial
+        ? companionWords(widget.chunkText)
+              .where(
+                (word) =>
+                    word.length >= 3 &&
+                    word.length <= 14 &&
+                    !const {
+                      'this',
+                      'that',
+                      'the',
+                      'and',
+                      'you',
+                      'are',
+                      'was',
+                      'can',
+                      'has',
+                      'with',
+                      'have',
+                      'but',
+                      'for',
+                      'from',
+                      'they',
+                      'she',
+                      'his',
+                      'her',
+                      'what',
+                      'does',
+                    }.contains(word.toLowerCase()),
+              )
+              .take(4)
+              .toList()
+        : const <String>[];
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ListView.builder(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        reverse: true,
+        shrinkWrap: _messages.length < 4,
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
+        itemCount: _messages.length,
+        itemBuilder: (context, index) {
+          final msg = _messages[_messages.length - 1 - index];
+          final bubble = _buildBubble(msg, teacher, initial);
+          if (!initial ||
+              words.isEmpty ||
+              MediaQuery.viewInsetsOf(context).bottom > 0)
+            return bubble;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              bubble,
+              Padding(
+                padding: const EdgeInsets.only(top: 3, left: 2),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      '听单词',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: _soft,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    for (final word in words)
+                      ActionChip(
+                        avatar: Icon(
+                          Icons.volume_up_outlined,
+                          size: 16,
+                          color: _accent,
+                        ),
+                        label: Text(
+                          word,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: _accent,
+                          ),
+                        ),
+                        backgroundColor: _paper,
+                        shape: const StadiumBorder(),
+                        side: BorderSide(color: _accent.withValues(alpha: .18)),
+                        onPressed: _recording || _busy
+                            ? null
+                            : () => _playLine(word),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 
-  Widget _buildInputBar() {
-    final bool canSend =
-        !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        8,
-        16,
-        MediaQuery.of(context).padding.bottom + 12,
-      ),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: TextField(
-              controller: _answerController,
-              maxLines: _reviewReason == null ? 1 : 3,
-              minLines: 1,
-              textInputAction: TextInputAction.send,
-              enabled: !_busy && !_awaitingReadback && !_answeringRecording,
-              decoration: InputDecoration(
-                hintText: _answeringRecording
-                    ? '正在听，点停止结束（限55秒）'
-                    : _confirmAll
-                    ? '逐句确认已开，转写后由你发送'
-                    : _chat
-                    ? '说说你的想法，也可以问老师'
-                    : _awaitingRetry
-                    ? '用自己的话再说一遍'
-                    : '用英文回答',
-                border: const OutlineInputBorder(),
-                isDense: true,
+  Widget _buildBubble(_ChatMsg msg, String teacher, bool initial) {
+    final ai = msg.role == 'ai';
+    final saved =
+        ai && msg.kind != 'note' && companionWords(msg.text).isNotEmpty;
+    final label = msg.mistake == null ? '收藏讲解 / 单词' : '收藏 / 加入错题本';
+    return Align(
+      alignment: ai ? Alignment.centerLeft : Alignment.centerRight,
+      child: Container(
+        margin: EdgeInsets.only(
+          bottom: 13,
+          left: ai ? 0 : 42,
+          right: ai && !initial ? 24 : 0,
+        ),
+        padding: EdgeInsets.fromLTRB(17, 13, 17, saved ? 4 : 13),
+        decoration: BoxDecoration(
+          color: ai ? _paper : OralSessionColors.primary,
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0c1e5852),
+              offset: Offset(0, 4),
+              blurRadius: 12,
+            ),
+          ],
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(ai ? 5 : 21),
+            topRight: Radius.circular(ai ? 21 : 5),
+            bottomLeft: const Radius.circular(21),
+            bottomRight: const Radius.circular(21),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (ai)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 5),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      msg.mistake != null
+                          ? Icons.tips_and_updates_rounded
+                          : Icons.auto_awesome_rounded,
+                      size: 16,
+                      color: const Color(0xffeca331),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      teacher,
+                      style: TextStyle(
+                        color: _accent,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              onSubmitted: (_) => _submitAnswer(),
+            Text(
+              msg.text,
+              style: TextStyle(
+                color: ai ? _ink : Colors.white,
+                fontSize: initial ? 21 : 18,
+                height: 1.44,
+                fontWeight: initial ? FontWeight.w600 : FontWeight.w500,
+              ),
             ),
-          ),
-          const SizedBox(width: 10),
-          IconButton(
-            onPressed: canSend ? _toggleAnswerRecording : null,
-            icon: Icon(
-              _answeringRecording ? Icons.stop_circle : Icons.mic,
-              color: _answeringRecording
-                  ? Theme.of(context).colorScheme.error
-                  : null,
-            ),
-            tooltip: _answeringRecording ? '结束并转写' : '语音作答',
-          ),
-          IconButton(
-            onPressed: canSend && !_answeringRecording ? _submitAnswer : null,
-            icon: const Icon(Icons.send),
-            tooltip: '发送作答',
-          ),
-        ],
+            if (saved)
+              Wrap(
+                spacing: 10,
+                children: [
+                  TextButton.icon(
+                    style: _compactButton(_accent),
+                    icon: const Icon(Icons.volume_up_rounded, size: 18),
+                    label: const Text('再听一次'),
+                    onPressed: _recording || _busy
+                        ? null
+                        : () => _playLine(msg.text),
+                  ),
+                  TextButton.icon(
+                    style: _compactButton(_soft),
+                    icon: const Icon(Icons.bookmark_add_outlined, size: 18),
+                    label: Text(label),
+                    onPressed: () => showModalBottomSheet<void>(
+                      context: context,
+                      showDragHandle: true,
+                      builder: (_) => CompanionReviewSheet(
+                        text: msg.text,
+                        source: widget.source,
+                        materialId: widget.materialId,
+                        mistake: msg.mistake,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
+    );
+  }
+
+  ButtonStyle _compactButton(Color color) => TextButton.styleFrom(
+    foregroundColor: color,
+    padding: const EdgeInsets.symmetric(horizontal: 3),
+    minimumSize: const Size(40, 40),
+    textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  );
+
+  Widget _controls() => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+    decoration: BoxDecoration(
+      color: _paper,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      border: Border.all(color: _soft.withValues(alpha: .09)),
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_error != null)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _error!,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+              if (_failedLine != null)
+                TextButton(
+                  onPressed: () => _talk(_failedLine!, retry: true),
+                  child: const Text('重试'),
+                ),
+            ],
+          ),
+        if (_voiceNotice != null && !_answeringRecording && !_busy)
+          Text(_voiceNotice!, style: TextStyle(color: _accent)),
+        if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
+        if (_busy)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Row(
+              children: [
+                const SizedBox(width: 8),
+                SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: _accent,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    _transcribing
+                        ? '正在转写你的回答…'
+                        : _waitingForTutor
+                        ? '老师正在思考…'
+                        : '正在准备…',
+                    style: TextStyle(color: _soft),
+                  ),
+                ),
+                if (_waitingForTutor)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      _turnGeneration++;
+                      _waitingForTutor = false;
+                      _busy = false;
+                    }),
+                    child: const Text('换个问题'),
+                  ),
+              ],
+            ),
+          )
+        else if (!_chat && _currentQuestion == null)
+          TextButton(
+            onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
+            child: const Text('重试'),
+          )
+        else if (!_awaitingReadback &&
+            !_awaitingRetry &&
+            _currentTurnId != null)
+          FilledButton(onPressed: _nextQuestion, child: const Text('下一题'))
+        else if (!_awaitingReadback) ...[
+          if (_answeringRecording)
+            Row(
+              children: [
+                Icon(Icons.graphic_eq_rounded, color: _accent),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: ValueListenableBuilder<double>(
+                    valueListenable: _level,
+                    builder: (_, v, child) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 7,
+                      color: _accent,
+                      backgroundColor: _wash,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _discardAnswer,
+                  child: const Text('取消录音'),
+                ),
+              ],
+            )
+          else if (_reviewReason != null)
+            Row(
+              children: [
+                const Icon(Icons.fact_check_outlined, color: Color(0xffdc9127)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _reviewReason!,
+                    style: TextStyle(color: _ink, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _toggleAnswerRecording,
+                  child: const Text('重说'),
+                ),
+                TextButton(
+                  onPressed: () => setState(() {
+                    _answerController.clear();
+                    _reviewReason = null;
+                  }),
+                  child: const Text('清除'),
+                ),
+              ],
+            )
+          else
+            _quickActions(),
+          const SizedBox(height: 6),
+          _buildInputBar(),
+        ],
+      ],
+    ),
+  );
+
+  Widget _quickActions() => Row(
+    children: [
+      IconButton(
+        tooltip: _confirmAll ? '逐句确认已开，点此恢复自动判断' : '嘈杂环境，逐句确认',
+        isSelected: _confirmAll,
+        style: IconButton.styleFrom(
+          foregroundColor: _confirmAll ? _paper : _accent,
+          backgroundColor: _confirmAll ? _accent : _wash,
+        ),
+        icon: const Icon(Icons.hearing_outlined, size: 21),
+        selectedIcon: const Icon(Icons.fact_check_outlined, size: 21),
+        onPressed: () => setState(() {
+          _confirmAll = !_confirmAll;
+          _voiceNotice = null;
+        }),
+      ),
+      const SizedBox(width: 4),
+      Expanded(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (line, icon, tint) in const [
+                ('没听懂', Icons.question_mark_rounded, Color(0xff528ed2)),
+                ('给我提示', Icons.lightbulb_outline_rounded, Color(0xffdb8c22)),
+                ('示范一下', Icons.record_voice_over_outlined, Color(0xff079383)),
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(right: 7),
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      backgroundColor: tint.withValues(
+                        alpha: _dark ? .22 : .11,
+                      ),
+                      foregroundColor: _ink,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      minimumSize: const Size(36, 37),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      textStyle: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    onPressed: () => _talk(line),
+                    icon: Icon(icon, size: 16, color: tint),
+                    label: Text(line),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget _buildReadbackCard() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '跟着说一遍',
+          style: TextStyle(
+            color: _accent,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _modelSentence ?? '',
+          style: TextStyle(
+            color: _ink,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 12,
+          children: [
+            TextButton.icon(
+              onPressed: _busy || _recording
+                  ? null
+                  : () => _playLine(_modelSentence ?? ''),
+              icon: const Icon(Icons.volume_up),
+              label: const Text('播放'),
+            ),
+            FilledButton.icon(
+              onPressed: _busy ? null : _toggleReadbackRecording,
+              style: FilledButton.styleFrom(
+                backgroundColor: _readbackRecording
+                    ? const Color(0xffc04943)
+                    : OralSessionColors.primary,
+              ),
+              icon: Icon(_readbackRecording ? Icons.stop : Icons.mic),
+              label: Text(_readbackRecording ? '结束并评分' : '跟读录音'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget _buildInputBar() {
+    final canSend =
+        !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
+    final hint = _answeringRecording
+        ? '正在听，点停止结束（限55秒）'
+        : _confirmAll
+        ? '逐句确认已开，转写后由你发送'
+        : _chat
+        ? '说说你的想法，也可以问老师'
+        : _awaitingRetry
+        ? '用自己的话再说一遍'
+        : '用英文回答';
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: _answerController,
+            maxLines: _reviewReason == null ? 1 : 3,
+            minLines: 1,
+            textInputAction: TextInputAction.send,
+            enabled: canSend && !_answeringRecording,
+            style: TextStyle(fontSize: 16, color: _ink),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: TextStyle(fontSize: 14, color: _soft),
+              isDense: true,
+              filled: true,
+              fillColor: _wash,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 17,
+                vertical: 16,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25),
+                borderSide: BorderSide(color: _accent),
+              ),
+            ),
+            onSubmitted: (_) => _submitAnswer(),
+          ),
+        ),
+        const SizedBox(width: 9),
+        IconButton.filled(
+          style: IconButton.styleFrom(
+            backgroundColor: _answeringRecording
+                ? const Color(0xffc74a40)
+                : OralSessionColors.primary,
+            foregroundColor: Colors.white,
+            minimumSize: const Size.square(54),
+            elevation: 2,
+            shadowColor: const Color(0x6000564e),
+          ),
+          onPressed: canSend ? _toggleAnswerRecording : null,
+          icon: Icon(
+            _answeringRecording ? Icons.stop_rounded : Icons.mic_rounded,
+            size: 28,
+          ),
+          tooltip: _answeringRecording ? '结束并转写' : '语音作答',
+        ),
+        if (!_answeringRecording)
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _answerController,
+            builder: (_, value, child) => value.text.trim().isEmpty
+                ? const SizedBox.shrink()
+                : IconButton(
+                    tooltip: '发送作答',
+                    onPressed: canSend ? _submitAnswer : null,
+                    icon: Icon(Icons.send, color: _accent),
+                  ),
+          ),
+      ],
     );
   }
 }

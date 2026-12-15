@@ -237,6 +237,8 @@ class MiaSpeech {
     return _anchor + elapsed + _drift * (1 - elapsed / 140).clamp(0.0, 1.0);
   }
 
+  /// The first media position or word callback has arrived for this turn.
+  bool get started => _clock.isRunning;
   bool get active => _clock.isRunning && _playhead < _duration;
   void stop() {
     _clock.stop();

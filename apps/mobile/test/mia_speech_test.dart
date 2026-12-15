@@ -111,7 +111,7 @@ void main() {
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
     final shader = program.fragmentShader();
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < 23; i++) {
       shader.setFloat(i, 0);
     }
     shader.setFloat(0, 48);

@@ -33,7 +33,6 @@ import 'coach_explain_style_provider.dart';
 import 'guided_lesson_score_celebration.dart';
 import 'widgets/word_phoneme_hint.dart';
 import 'widgets/companion_dh_face.dart';
-import 'widgets/mia_face.dart';
 import '../domain/mia_speech.dart';
 import 'widgets/photo_express_sheet.dart';
 
@@ -955,11 +954,9 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
             preferCloud: false,
-            onSpeechWav: _selectedPersona.id == 'mia'
-                ? (bytes) {
-                    if (mounted && gen == _speakGen) _mia.waveform(bytes);
-                  }
-                : null,
+            onSpeechWav: (bytes) {
+              if (mounted && gen == _speakGen) _mia.waveform(bytes);
+            },
             onAudioDuration: (Duration d) {
               _dhLog('speak $_speakSeq', '收到音频时长 ${d.inMilliseconds}ms');
               if (gen == _speakGen) _rebaseDigitalMouthToDuration(d);
@@ -2220,10 +2217,11 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
     final bool compactStage = interactive && !_speaking && reaction == null;
     final double stageDiameter = compactStage ? 44 : 72;
     final bool animate = !MediaQuery.disableAnimationsOf(context);
-    final Widget fallbackFace = ValueListenableBuilder<CoachViseme>(
+    final Widget face = ValueListenableBuilder<CoachViseme>(
       valueListenable: _coachMouth,
       builder: (_, mouth, child) => CompanionDhFace(
         persona: persona,
+        speech: _mia,
         motion: stageMotion,
         // 对错反应优先；否则用讲解文案意图（提问/赞许/规律），避免全程 demo。
         expressionOverride: _reactionFace ?? _speechFaceHint,
@@ -2240,9 +2238,6 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
         motionScale: 0.4,
       ),
     );
-    final Widget face = animate && persona.id == 'mia'
-        ? MiaFace(speech: _mia, motion: stageMotion, fallback: fallbackFace)
-        : fallbackFace;
     final Widget stage = CompanionCircularStage(
       diameter: stageDiameter,
       caption: compactStage ? null : stageCaption,

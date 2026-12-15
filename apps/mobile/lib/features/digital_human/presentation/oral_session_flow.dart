@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import 'widgets/oral_session_colors.dart';
+import 'widgets/coach_landscape.dart';
 import '../domain/oral_round_summary.dart';
 import '../domain/free_chat_topic.dart';
 import 'study_oral_coach_tab.dart';
@@ -45,12 +46,21 @@ class OralSessionRequest {
   final bool showPrep;
   final FreeChatTopic? freeChatTopic;
 
-  OralSessionRequest withFreeChatTopic(FreeChatTopic topic) => OralSessionRequest(
-    title: title, subtitle: subtitle, scenarioId: scenarioId, material: material,
-    hasTranscript: hasTranscript, courseTitle: courseTitle, episodeTitle: episodeTitle,
-    episodeId: episodeId, duration: duration, guidedLesson: guidedLesson,
-    showPrep: showPrep, freeChatTopic: topic,
-  );
+  OralSessionRequest withFreeChatTopic(FreeChatTopic topic) =>
+      OralSessionRequest(
+        title: title,
+        subtitle: subtitle,
+        scenarioId: scenarioId,
+        material: material,
+        hasTranscript: hasTranscript,
+        courseTitle: courseTitle,
+        episodeTitle: episodeTitle,
+        episodeId: episodeId,
+        duration: duration,
+        guidedLesson: guidedLesson,
+        showPrep: showPrep,
+        freeChatTopic: topic,
+      );
 }
 
 /// 准备页 → 聊天 → 报告页.
@@ -62,12 +72,14 @@ Future<OralRoundSummary?> openOralSession(
   OralSessionRequest request,
 ) async {
   OralSessionRequest sessionRequest = request;
-  if (request.showPrep || (request.scenarioId == 'freechat' && request.freeChatTopic == null)) {
-    final OralSessionRequest? start = await Navigator.of(context).push<OralSessionRequest>(
-      MaterialPageRoute<OralSessionRequest>(
-        builder: (_) => OralSessionPrepPage(request: request),
-      ),
-    );
+  if (request.showPrep ||
+      (request.scenarioId == 'freechat' && request.freeChatTopic == null)) {
+    final OralSessionRequest? start = await Navigator.of(context)
+        .push<OralSessionRequest>(
+          MaterialPageRoute<OralSessionRequest>(
+            builder: (_) => OralSessionPrepPage(request: request),
+          ),
+        );
     if (start == null || !context.mounted) return null;
     sessionRequest = start;
   }
@@ -110,13 +122,15 @@ class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
     final int minutes = (request.duration ?? const Duration(minutes: 3))
         .inMinutes
         .clamp(1, 60);
+    final c = OralSessionColors.of(context);
+    final free = request.scenarioId == 'freechat';
     return Scaffold(
-      backgroundColor: AppDesignTokens.softWhite,
+      backgroundColor: c.canvas,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        backgroundColor: Colors.transparent,
+        backgroundColor: c.canvas,
         elevation: 0,
-        foregroundColor: AppDesignTokens.textPrimary,
+        foregroundColor: c.ink,
         title: const Text('准备开始'),
       ),
       body: SafeArea(
@@ -124,115 +138,221 @@ class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+              padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
               children: <Widget>[
-                Text(
-                  request.title,
-                  style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    height: 1.3,
-                  ),
-                ),
-                if (request.subtitle.trim().isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 6),
-                  Text(
-                    request.subtitle,
-                    style: TextStyle(
-                      color: AppDesignTokens.textSecondary,
-                      fontSize: 14,
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-                if (request.scenarioId == 'freechat') ...<Widget>[
-                  const SizedBox(height: 20),
-                  const Text('今天想聊什么？', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 6),
-                  const Text('选一个话题，教练会先问一个具体的小问题。'),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8, runSpacing: 8,
-                    children: <Widget>[
-                      for (final FreeChatTopic topic in FreeChatTopic.choices)
-                        ChoiceChip(
-                          key: ValueKey<String>('free-chat-topic-${topic.id}'),
-                          label: Text(topic.title),
-                          selected: _topic?.id == topic.id,
-                          onSelected: (_) => setState(() => _topic = topic),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Stack(
+                    children: [
+                      const Positioned.fill(child: CoachLandscape()),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.timer_outlined,
+                                  size: 17,
+                                  color: c.accent,
+                                ),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    '大约 $minutes 分钟',
+                                    style: TextStyle(
+                                      color: c.accent,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              request.title,
+                              style: TextStyle(
+                                color: c.ink,
+                                fontSize: 23,
+                                fontWeight: FontWeight.w800,
+                                height: 1.3,
+                              ),
+                            ),
+                            if (request.subtitle.trim().isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Text(
+                                  request.subtitle,
+                                  style: TextStyle(color: c.ink, height: 1.45),
+                                ),
+                              ),
+                          ],
                         ),
+                      ),
                     ],
                   ),
-                  if (_topic case final FreeChatTopic topic) ...<Widget>[
-                    const SizedBox(height: 16),
-                    Text('第一问：${topic.question}', style: const TextStyle(height: 1.5)),
-                    const SizedBox(height: 6),
-                    Text('需要时可以这样起头：${topic.starter}', style: TextStyle(color: AppDesignTokens.textSecondary)),
-                  ],
-                ],
-                const SizedBox(height: 20),
-                _PrepLine(
-                  icon: Icons.timer_outlined,
-                  title: '大约 $minutes 分钟',
-                  detail: '到时间自己会停，也可以随时点挂断',
                 ),
+                if (free) ...<Widget>[
+                  const SizedBox(height: 22),
+                  Text(
+                    '今天想聊什么？',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: c.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final textWidth =
+                          MediaQuery.textScalerOf(context).scale(13) * 5 + 22;
+                      final count =
+                          ((constraints.maxWidth + 8) / (textWidth + 8))
+                              .floor()
+                              .clamp(1, 3);
+                      return Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final topic in FreeChatTopic.choices)
+                            SizedBox(
+                              width:
+                                  (constraints.maxWidth - 8 * (count - 1)) /
+                                  count,
+                              child: _TopicChoice(
+                                key: ValueKey<String>(
+                                  'free-chat-topic-${topic.id}',
+                                ),
+                                topic: topic,
+                                selected: _topic?.id == topic.id,
+                                onTap: () => setState(() => _topic = topic),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                  if (_topic case final FreeChatTopic topic)
+                    Container(
+                      margin: const EdgeInsets.only(top: 16),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: c.tint,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '第一问：${topic.question}',
+                            style: TextStyle(
+                              height: 1.4,
+                              fontSize: 16,
+                              color: c.ink,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            '可以用这句话开头',
+                            style: TextStyle(fontSize: 12, color: c.subtle),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            topic.starter,
+                            style: TextStyle(
+                              color: c.accent,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 18),
                 _PrepLine(
                   icon: Icons.chat_bubble_outline_rounded,
                   title: '外教先说，你跟着说',
                   detail: request.hasTranscript
-                      ? '只用这一集的台词和情节，不会跑题'
-                      : '只聊这个情景，不考语法填空',
+                      ? '围绕这一集的台词和情节练习'
+                      : '先听问题，再用自己的话回答',
                 ),
                 _PrepLine(
                   icon: Icons.mic_none_rounded,
-                  title: '说错不要紧',
-                  detail: '一次只说一个问题，纠正完继续往前走',
+                  title: '按住说话，松开结束',
+                  detail: '说错没关系，外教会帮你换个更自然的说法',
                 ),
-                if (request.material.trim().isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 16),
+                if (request.material.trim().isNotEmpty)
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppDesignTokens.appWhite,
+                      color: c.surface,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppDesignTokens.borderGray),
+                      border: Border.all(color: c.line),
                     ),
                     child: Text(
                       _firstLines(request.material),
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
-                        fontSize: 13,
+                        color: c.subtle,
+                        fontSize: 14,
                         height: 1.6,
                       ),
                     ),
                   ),
-                ],
-                const SizedBox(height: 28),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppDesignTokens.brandGreen,
-                    foregroundColor: AppDesignTokens.onAccent,
-                    minimumSize: const Size.fromHeight(52),
-                  ),
-                  onPressed: request.scenarioId == 'freechat' && _topic == null
-                      ? null
-                      : () => Navigator.of(context).pop(_topic == null ? request : request.withFreeChatTopic(_topic!)),
-                  child: Text(
-                    request.scenarioId == 'freechat' ? '开始聊' : '开始',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    '先不练',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
-                  ),
-                ),
               ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Align(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Row(
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text('先不练', style: TextStyle(color: c.subtle)),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: OralSessionColors.primary,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size(0, 52),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      icon: const Icon(Icons.mic_rounded),
+                      onPressed: free && _topic == null
+                          ? null
+                          : () => Navigator.of(context).pop(
+                              _topic == null
+                                  ? request
+                                  : request.withFreeChatTopic(_topic!),
+                            ),
+                      label: Text(
+                        free ? '开始聊' : '开始',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -250,6 +370,71 @@ class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
   }
 }
 
+class _TopicChoice extends StatelessWidget {
+  const _TopicChoice({
+    required this.topic,
+    required this.selected,
+    required this.onTap,
+    super.key,
+  });
+
+  final FreeChatTopic topic;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
+    final (icon, hue) = switch (topic.id) {
+      'today' => (Icons.wb_sunny_rounded, const Color(0xFFCF7817)),
+      'food' => (Icons.ramen_dining_rounded, const Color(0xFFD95443)),
+      'travel' => (Icons.flight_takeoff_rounded, const Color(0xFF237EB6)),
+      'hobbies' => (Icons.sports_basketball_rounded, const Color(0xFFC25D27)),
+      'work' => (Icons.auto_stories_rounded, const Color(0xFF087F73)),
+      'movies' => (Icons.headphones_rounded, const Color(0xFF7858B8)),
+      'friends' => (Icons.groups_rounded, const Color(0xFFBE4A75)),
+      'dreams' => (Icons.rocket_launch_rounded, const Color(0xFF5575C3)),
+      _ => (Icons.forum_rounded, const Color(0xFF147773)),
+    };
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? OralSessionColors.primary : c.surface,
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+            child: Column(
+              children: [
+                Icon(
+                  selected ? Icons.check_circle_rounded : icon,
+                  color: selected
+                      ? const Color(0xFFFFDC79)
+                      : (c.dark ? Color.lerp(hue, Colors.white, .42) : hue),
+                  size: 25,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  topic.title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: selected ? Colors.white : c.ink,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _PrepLine extends StatelessWidget {
   const _PrepLine({
     required this.icon,
@@ -263,6 +448,7 @@ class _PrepLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
@@ -272,10 +458,10 @@ class _PrepLine extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: AppDesignTokens.brandGreen.withValues(alpha: 0.12),
+              color: c.tint,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: Icon(icon, size: 20, color: AppDesignTokens.brandGreenDark),
+            child: Icon(icon, size: 20, color: c.accent),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -285,7 +471,7 @@ class _PrepLine extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
+                    color: c.ink,
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                   ),
@@ -293,11 +479,7 @@ class _PrepLine extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   detail,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 13,
-                    height: 1.4,
-                  ),
+                  style: TextStyle(color: c.subtle, fontSize: 13, height: 1.4),
                 ),
               ],
             ),
@@ -320,19 +502,25 @@ class OralSessionChatPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFF14102A),
+      backgroundColor: c.sky,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        title: Text(request.freeChatTopic == null ? request.title : '${request.title} · ${request.freeChatTopic!.title}'),
+        title: Text(
+          request.freeChatTopic == null
+              ? request.title
+              : '${request.title} · ${request.freeChatTopic!.title}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
+        foregroundColor: c.ink,
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: EdgeInsets.zero,
           child: StudyOralCoachTab(
             topicSummary: request.subtitle.trim().isNotEmpty
                 ? request.subtitle
@@ -368,9 +556,10 @@ class OralSessionReportPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
     final int? pron = summary.pronPercent;
     return Scaffold(
-      backgroundColor: AppDesignTokens.softWhite,
+      backgroundColor: c.canvas,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -381,7 +570,7 @@ class OralSessionReportPage extends StatelessWidget {
                 Text(
                   summary.isGuidedLesson ? '本轮小结' : '练习报告',
                   style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
+                    color: c.ink,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                   ),
@@ -389,10 +578,7 @@ class OralSessionReportPage extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   summary.topicLabel,
-                  style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: c.subtle, fontSize: 13),
                 ),
                 const SizedBox(height: 18),
                 Row(
@@ -438,9 +624,9 @@ class OralSessionReportPage extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: AppDesignTokens.appWhite,
+                    color: c.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppDesignTokens.borderGray),
+                    border: Border.all(color: c.line),
                   ),
                   child: Row(
                     children: <Widget>[
@@ -448,9 +634,7 @@ class OralSessionReportPage extends StatelessWidget {
                         summary.questComplete
                             ? Icons.check_circle_rounded
                             : Icons.flag_outlined,
-                        color: summary.questComplete
-                            ? AppDesignTokens.brandGreenDark
-                            : AppDesignTokens.textSecondary,
+                        color: summary.questComplete ? c.accent : c.subtle,
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -458,7 +642,7 @@ class OralSessionReportPage extends StatelessWidget {
                           '今日目标 ${summary.questDone}/${summary.questTarget}'
                           '${summary.questComplete ? ' · 已达成' : ''}',
                           style: TextStyle(
-                            color: AppDesignTokens.textPrimary,
+                            color: c.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
@@ -472,7 +656,7 @@ class OralSessionReportPage extends StatelessWidget {
                   Text(
                     '明天可以复习的表达',
                     style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
+                      color: c.ink,
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                     ),
@@ -483,14 +667,14 @@ class OralSessionReportPage extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 8),
                       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                       decoration: BoxDecoration(
-                        color: AppDesignTokens.appWhite,
+                        color: c.surface,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppDesignTokens.borderGray),
+                        border: Border.all(color: c.line),
                       ),
                       child: SelectableText(
                         expression,
                         style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
+                          color: c.ink,
                           fontSize: 14,
                           height: 1.45,
                         ),
@@ -500,8 +684,8 @@ class OralSessionReportPage extends StatelessWidget {
                 const SizedBox(height: 26),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppDesignTokens.brandGreen,
-                    foregroundColor: AppDesignTokens.onAccent,
+                    backgroundColor: OralSessionColors.primary,
+                    foregroundColor: Colors.white,
                     minimumSize: const Size.fromHeight(50),
                   ),
                   onPressed: () => Navigator.of(context).pop(),
@@ -515,10 +699,7 @@ class OralSessionReportPage extends StatelessWidget {
                     Navigator.of(context).pop();
                     context.push('/review/learning');
                   },
-                  child: Text(
-                    '去复习这几项',
-                    style: TextStyle(color: AppDesignTokens.textSecondary),
-                  ),
+                  child: Text('去复习这几项', style: TextStyle(color: c.subtle)),
                 ),
               ],
             ),
@@ -542,12 +723,13 @@ class _MetricTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = OralSessionColors.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
+        color: c.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        border: Border.all(color: c.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -555,7 +737,7 @@ class _MetricTile extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: AppDesignTokens.textSecondary,
+              color: c.subtle,
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
@@ -564,7 +746,7 @@ class _MetricTile extends StatelessWidget {
           RichText(
             text: TextSpan(
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
+                color: c.accent,
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
               ),
@@ -576,7 +758,7 @@ class _MetricTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppDesignTokens.textSecondary,
+                      color: c.subtle,
                     ),
                   ),
               ],

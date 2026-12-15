@@ -15,6 +15,7 @@ import '../../daily_review/domain/daily_review.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/scene_word_recognizer.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/domain/mia_speech.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
 import '../../digital_human/domain/scene_word_label.dart';
 import '../../digital_human/domain/scene_word_label_layout.dart';
@@ -66,6 +67,7 @@ class _AiTutorPhotoChatScreenState
   bool _mouthAwaitingAudio = false;
   bool _mouthRebased = false;
   int _speakGen = 0;
+  final _speech = MiaSpeech();
 
   /// 0..1 while recognizing / preparing course; null = hide bar.
   double? _progress;
@@ -79,6 +81,7 @@ class _AiTutorPhotoChatScreenState
   @override
   void initState() {
     super.initState();
+    unawaited(MiaDictionary.warm());
     unawaited(_restoreTodayQuota());
   }
 
@@ -86,6 +89,8 @@ class _AiTutorPhotoChatScreenState
   void dispose() {
     _mouthTicker?.cancel();
     _mouthStartFallback?.cancel();
+    _speakGen++;
+    _speech.stop();
     super.dispose();
   }
 
@@ -367,6 +372,7 @@ class _AiTutorPhotoChatScreenState
       _speaking = true;
       _mouth = CoachViseme.open;
     });
+    _speech.prepare(spoken);
     _beginMouth(spoken);
     try {
       await ref.read(wordPronunciationServiceProvider).speak(
@@ -374,9 +380,18 @@ class _AiTutorPhotoChatScreenState
         language: _ttsLanguageFor(spoken),
         // 交互场景不等云端冷启动，直接走本机 TTS。
         preferCloud: false,
-        onAudioDuration: _rebaseMouthToDuration,
-        onAudioPosition: _onAudioPosition,
-        onTtsProgress: _onTtsWordProgress,
+        onSpeechWav: (bytes) {
+          if (mounted && gen == _speakGen) _speech.waveform(bytes);
+        },
+        onAudioDuration: (duration) {
+          if (mounted && gen == _speakGen) _rebaseMouthToDuration(duration);
+        },
+        onAudioPosition: (position) {
+          if (mounted && gen == _speakGen) _onAudioPosition(position);
+        },
+        onTtsProgress: (t, a, b, w) {
+          if (mounted && gen == _speakGen) _onTtsWordProgress(t, a, b, w);
+        },
       );
     } catch (_) {
       // 设备 TTS 不可用时保持文字提示，不阻塞拍照流程。
@@ -430,6 +445,7 @@ class _AiTutorPhotoChatScreenState
   }
 
   void _onTtsWordProgress(String text, int start, int end, String word) {
+    _speech.word(start);
     if (_mouthAwaitingAudio) _armMouthClock();
     final CoachAnimationTimeline? tl = _mouthTimeline;
     final DateTime? clock = _mouthClock;
@@ -444,12 +460,14 @@ class _AiTutorPhotoChatScreenState
   void _rebaseMouthToDuration(Duration audioDuration) {
     final String? text = _mouthText;
     if (text == null || audioDuration <= Duration.zero || _mouthRebased) return;
+    _speech.duration(audioDuration);
     _mouthRebased = true;
     _mouthTimeline = CoachAnimationTimeline.estimate(text, audioDuration);
     _armMouthClock();
   }
 
   void _onAudioPosition(Duration pos) {
+    _speech.position(pos);
     if (_mouthAwaitingAudio && pos > Duration.zero) _armMouthClock();
     final CoachAnimationTimeline? tl = _mouthTimeline;
     final DateTime? clock = _mouthClock;
@@ -460,6 +478,7 @@ class _AiTutorPhotoChatScreenState
   }
 
   void _endMouth() {
+    _speech.stop();
     _mouthTicker?.cancel();
     _mouthTicker = null;
     _mouthStartFallback?.cancel();
@@ -810,6 +829,7 @@ class _AiTutorPhotoChatScreenState
         ? CoachViseme.closed
         : (_mouthTimeline != null ? _mouth : CoachViseme.open);
     final CompanionDhFace teacherFace = CompanionDhFace(
+      speech: _speech,
       persona: persona,
       motion: _speaking
           ? CoachMotion.speaking

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'study_oral_coach_tab.dart';
+import 'widgets/oral_session_colors.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Digital human conversation, with a guided lesson when material is supplied.
@@ -33,19 +34,19 @@ class DigitalHumanCoachScreen extends StatelessWidget {
         : (tutorQa
               ? '语音答疑'
               : (guidedLesson && hasMaterial ? 'AI 外教课' : '数字人口语'));
+    final c = OralSessionColors.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFF14102A),
+      backgroundColor: c.sky,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        title: Text(displayTitle),
+        title: Text(displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
+        foregroundColor: c.ink,
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: EdgeInsets.zero,
           child: StudyOralCoachTab(
             topicSummary: hasMaterial
                 ? 'Practise the scenario: $displayTitle. The learner plays role ${practiceRole ?? 'learner'}. You play the other role. Use the example dialogue as context and provide helpful feedback.'

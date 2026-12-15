@@ -16,6 +16,77 @@ class _Settings extends LearningSettingsNotifier {
 
 void main() {
   testWidgets(
+    'a narrow page still exposes the story, word audio and answer controls',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final audio = <String>[];
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            learningSettingsProvider.overrideWith(_Settings.new),
+            wordPronunciationServiceProvider.overrideWithValue(
+              WordPronunciationService(
+                speakOverride: (line) async {
+                  audio.add(line);
+                },
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            theme: ThemeData.dark(),
+            home: const ReadingCompanionScreen(
+              materialId: 'page',
+              materialType: 'tapbook',
+              conversation: true,
+              page: CompanionPage(
+                title: 'Light and Heavy',
+                number: 4,
+                total: 11,
+                imageUrl: 'not-a-url',
+              ),
+              source: 'Light and Heavy · 第 4 页',
+              chunkText: 'This dog is light. I can lift it.',
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('4 / 11 页'), findsOneWidget);
+      expect(
+        find.text('This dog is light. I can lift it. Can I lift it?'),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(find.text('lift'));
+      await tester.tap(find.text('lift'));
+      await tester.pump();
+      expect(audio.last, 'lift');
+      await tester.tap(find.byTooltip('看原文'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SelectableText), findsOneWidget);
+      await tester.tap(find.byTooltip('关闭原文'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+      await tester.enterText(find.byType(TextField), 'Yes');
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.byTooltip('发送作答').hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip('发送作答'));
+      await tester.pump();
+      expect(find.textContaining('What can you lift?'), findsOneWidget);
+      tester.view.viewInsets = FakeViewPadding.zero;
+      tester.view.physicalSize = const Size(680, 320);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
     'continue a page conversation, retry a missing reply without duplicating the child',
     (tester) async {
       final requests = <Map<String, dynamic>>[];
@@ -83,6 +154,7 @@ void main() {
       await tester.tap(find.byTooltip('缩小老师头像'));
       await tester.pump();
       await tester.enterText(find.byType(TextField), 'Why does he need water?');
+      await tester.pump();
       await tester.tap(find.byIcon(Icons.send));
       await pumpReply();
       await tester.tap(find.text('重试'));

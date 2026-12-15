@@ -6,6 +6,8 @@ import '../../domain/face_grid_expression.dart';
 import 'cartoon_coach_sprite.dart';
 import 'coach_avatar_stage.dart';
 import 'face_grid_avatar.dart';
+import '../../domain/mia_speech.dart';
+import 'mia_face.dart';
 
 /// Compact companion face for circular stages (拍照识词 lobby / 精讲层 / 庆祝卡).
 ///
@@ -26,14 +28,17 @@ class CompanionDhFace extends StatelessWidget {
     this.useMidFrames = true,
     this.expressionOverride,
     this.fallbackIconSize = 36,
+    this.speech,
     super.key,
   });
 
+  final MiaSpeech? speech;
   final DigitalHumanPersona persona;
   final CoachMotion motion;
   final CoachViseme viseme;
   final bool cartoonEnabled;
   final bool motionEnabled;
+
   /// 微动作幅度倍数（系统"移除动画"时用 0.35 降幅而不是关掉）。
   final double motionScale;
   final bool blinkEnabled;
@@ -64,14 +69,14 @@ class CompanionDhFace extends StatelessWidget {
       spriteAsset: persona.motionAtlasPath,
     );
     if (gridChar != null) {
-      return ColoredBox(
+      final fallbackFace = ColoredBox(
         color: const Color(0xFFEDE9E4),
         child: FaceGridAvatar(
           key: ValueKey<String>('face-grid-$gridChar'),
           char: gridChar,
           motion: motion,
           viseme: viseme,
-          fallbackAsset: persona.motionAtlasPath ?? persona.assetPath,
+          fallbackAsset: persona.assetPath,
           motionEnabled: motionEnabled,
           motionScale: motionScale,
           blinkEnabled: blinkEnabled,
@@ -83,6 +88,16 @@ class CompanionDhFace extends StatelessWidget {
           useMidFrames: useMidFrames,
           expressionOverride: expressionOverride,
         ),
+      );
+      return MiaFace.forSpeaker(
+        context: context,
+        personaId: gridChar,
+        motion: motion,
+        speech: speech,
+        mouth: viseme,
+        expressionOverride: expressionOverride,
+        enabled: motionEnabled && blinkEnabled && motionScale > 0,
+        fallback: fallbackFace,
       );
     }
     if (cartoonEnabled && persona.hasMotionAtlas) {
