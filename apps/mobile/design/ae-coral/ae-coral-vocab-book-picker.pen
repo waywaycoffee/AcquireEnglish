@@ -1,0 +1,285 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label 00-overview-dark",
+      "x": 0,
+      "y": 0,
+      "content": "00-overview-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-00-overview-dark",
+      "name": "00-overview-dark",
+      "x": 0,
+      "y": 40,
+      "width": 1300,
+      "height": 960,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/00-overview-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label A-hero-grid-dark",
+      "x": 1380,
+      "y": 0,
+      "content": "A-hero-grid-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-a-hero-grid-dark",
+      "name": "A-hero-grid-dark",
+      "x": 1380,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/A-hero-grid-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label A-hero-grid-light",
+      "x": 2240,
+      "y": 0,
+      "content": "A-hero-grid-light",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-a-hero-grid-light",
+      "name": "A-hero-grid-light",
+      "x": 2240,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/A-hero-grid-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label B-rail-list-dark",
+      "x": 3100,
+      "y": 0,
+      "content": "B-rail-list-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-b-rail-list-dark",
+      "name": "B-rail-list-dark",
+      "x": 3100,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/B-rail-list-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label B-rail-list-light",
+      "x": 3960,
+      "y": 0,
+      "content": "B-rail-list-light",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-b-rail-list-light",
+      "name": "B-rail-list-light",
+      "x": 3960,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/B-rail-list-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label C-goal-shelves-dark",
+      "x": 4820,
+      "y": 0,
+      "content": "C-goal-shelves-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-c-goal-shelves-dark",
+      "name": "C-goal-shelves-dark",
+      "x": 4820,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/C-goal-shelves-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label C-goal-shelves-light",
+      "x": 5680,
+      "y": 0,
+      "content": "C-goal-shelves-light",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-c-goal-shelves-light",
+      "name": "C-goal-shelves-light",
+      "x": 5680,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/C-goal-shelves-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label C-left-rail-dark",
+      "x": 6540,
+      "y": 0,
+      "content": "C-left-rail-dark",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-c-left-rail-dark",
+      "name": "C-left-rail-dark",
+      "x": 6540,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/C-left-rail-dark.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label C-left-rail-light",
+      "x": 7400,
+      "y": 0,
+      "content": "C-left-rail-light",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-c-left-rail-light",
+      "name": "C-left-rail-light",
+      "x": 7400,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/C-left-rail-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label overview",
+      "x": 8260,
+      "y": 0,
+      "content": "overview",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-overview",
+      "name": "overview",
+      "x": 8260,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/vocab/overview.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

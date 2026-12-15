@@ -4,9 +4,19 @@ import 'package:common_learn_english/features/membership/presentation/premium_ga
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('temporary access applies to video and reading without changing the catalog', () {
+    expect(videoResourceIsFree(courseId: 'netdisk-my-show'), kFreeAccessMode);
+    expect(videoResourceIsFree(courseId: 'bilibili-BV1fV4y1p7Ex', pageHint: 2), kFreeAccessMode);
+    expect(readingResourceIsFree(docId: 'starter-first-morning', sourceType: 'import'), kFreeAccessMode);
+    expect(readingResourceTier(docId: 'catalog-other'),
+        kFreeAccessMode ? ResourceAccessTier.free : ResourceAccessTier.member);
+    expect(videoResourceIsFree(courseId: 'american_ipa_20'), isTrue);
+    expect(readingResourceIsFree(docId: 'starter-library-corner'), isTrue);
+  });
+
   test('seed video page 1 is free and another page is member', () {
     expect(
-      videoResourceIsFree(
+      videoOnFreeList(
         courseId: 'bilibili-BV1fV4y1p7Ex',
         episodeId: 'bilibili-BV1fV4y1p7Ex-01',
         urls: const <String>[
@@ -17,7 +27,7 @@ void main() {
       isTrue,
     );
     expect(
-      videoResourceIsFree(
+      videoOnFreeList(
         courseId: 'bilibili-BV1fV4y1p7Ex',
         episodeId: 'bilibili-BV1fV4y1p7Ex-02',
         urls: const <String>[
@@ -33,26 +43,26 @@ void main() {
 
   test('imports do not bypass the free reading list', () {
     expect(
-      readingResourceIsFree(
+      readingOnFreeList(
         docId: 'starter-first-morning',
         sourceType: 'import',
       ),
       isFalse,
     );
     expect(
-      readingResourceIsFree(docId: 'starter-library-corner'),
+      readingOnFreeList(docId: 'starter-library-corner'),
       isTrue,
     );
     expect(
-      readingResourceTier(docId: 'catalog-other'),
-      ResourceAccessTier.member,
+      readingOnFreeList(docId: 'catalog-other'),
+      isFalse,
     );
   });
 
   test('foundation courses stay free and random videos do not', () {
-    expect(videoResourceIsFree(courseId: 'american_ipa_20'), isTrue);
-    expect(videoResourceIsFree(courseId: 'phonics_nessy-03'), isTrue);
-    expect(videoResourceIsFree(courseId: 'netdisk-my-show'), isFalse);
+    expect(videoOnFreeList(courseId: 'american_ipa_20'), isTrue);
+    expect(videoOnFreeList(courseId: 'phonics_nessy-03'), isTrue);
+    expect(videoOnFreeList(courseId: 'netdisk-my-show'), isFalse);
   });
 
   test('gate copy names 高级会员 and not a module year card', () {

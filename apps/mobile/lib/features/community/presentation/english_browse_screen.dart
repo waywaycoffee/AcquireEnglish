@@ -9,7 +9,8 @@ import '../../import_course/data/bilibili_open_or_import.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../../router/app_router.dart';
-import '../../shared/presentation/media/cover_image.dart';
+import '../../library/data/authorized_cover_paths.dart';
+import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../data/english_browse_actions.dart';
@@ -21,6 +22,7 @@ enum _BrowsePane { daily, history, study }
 /// English-audio-first Bilibili browse (video module 「全英可逛」).
 class EnglishBrowseScreen extends ConsumerStatefulWidget {
   const EnglishBrowseScreen({
+    this.autofocusSearch = false,
     this.embedded = false,
     this.initialLevel = 'A2',
     this.onSelectVideo,
@@ -31,6 +33,7 @@ class EnglishBrowseScreen extends ConsumerStatefulWidget {
   static const String route = '/community/english-browse';
 
   /// When true, omit Scaffold/AppBar for embedding in [LibraryScreen].
+  final bool autofocusSearch;
   final bool embedded;
   final String initialLevel;
   final ValueChanged<AcquireDailyFeedItemDto>? onSelectVideo;
@@ -78,10 +81,9 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
     required String q,
     String? level,
   }) {
-    return ref.read(acquireApiClientProvider).englishBrowseFeed(
-          query: q,
-          level: level ?? _level,
-        );
+    return ref
+        .read(acquireApiClientProvider)
+        .englishBrowseFeed(query: q, level: level ?? _level);
   }
 
   void _runSearch({String? q, String? level}) {
@@ -108,7 +110,9 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
       return;
     }
     if (_hasQuery) {
-      final Future<List<AcquireDailyFeedItemDto>> next = _search(q: _query.text);
+      final Future<List<AcquireDailyFeedItemDto>> next = _search(
+        q: _query.text,
+      );
       setState(() => _searchFuture = next);
       await next;
       return;
@@ -146,9 +150,12 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
       coverUrl: entry.coverUrl.isEmpty ? null : entry.coverUrl,
     );
     if (entry.episodeId.isNotEmpty) {
-      final bool exists = ref.read(libraryCatalogProvider).any(
-            (LibraryCourseData c) =>
-                c.episodes.any((LibraryEpisodeItem e) => e.id == entry.episodeId),
+      final bool exists = ref
+          .read(libraryCatalogProvider)
+          .any(
+            (LibraryCourseData c) => c.episodes.any(
+              (LibraryEpisodeItem e) => e.id == entry.episodeId,
+            ),
           );
       if (exists && context.mounted) {
         await context.pushNamed<void>(
@@ -249,8 +256,17 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
                       child: SizedBox(
                         width: 118,
                         height: 74,
-                        child: CoverImage(
-                          path: item.coverUrl ?? '',
+                        child: LibraryCoursePoster(
+                          bvid: item.bvid,
+                          title: item.title,
+                          borderRadius: BorderRadius.circular(12),
+                          path: authorizedFeedCover(
+                            id: item.id,
+                            coverUrl: item.coverUrl ?? '',
+                          ),
+                          alternatives: <String>[
+                            authorizedFeedCover(id: item.id, coverUrl: ''),
+                          ],
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -309,9 +325,7 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      favorited ? '已在学习列表' : '已收藏，可在「我的学习」长期学习',
-                    ),
+                    content: Text(favorited ? '已在学习列表' : '已收藏，可在「我的学习」长期学习'),
                   ),
                 );
                 setState(() {});
@@ -363,7 +377,9 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
                       child: SizedBox(
                         width: 118,
                         height: 74,
-                        child: CoverImage(
+                        child: LibraryCoursePoster(
+                          title: entry.title,
+                          borderRadius: BorderRadius.circular(12),
                           path: entry.coverUrl,
                           fit: BoxFit.cover,
                         ),
@@ -451,13 +467,13 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
     );
   }
 
-  Widget _listForStored(List<EnglishBrowseEntry> items, {required String empty}) {
+  Widget _listForStored(
+    List<EnglishBrowseEntry> items, {
+    required String empty,
+  }) {
     if (items.isEmpty) {
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(empty),
-        ),
+        child: Padding(padding: const EdgeInsets.all(24), child: Text(empty)),
       );
     }
     return RefreshIndicator(
@@ -474,8 +490,9 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
 
   Widget _buildListPane() {
     if (_pane == _BrowsePane.history) {
-      final List<EnglishBrowseEntry> history =
-          ref.watch(englishBrowseStoreProvider);
+      final List<EnglishBrowseEntry> history = ref.watch(
+        englishBrowseStoreProvider,
+      );
       return _listForStored(history, empty: '还没有播放记录。去「今日精选」点开试看吧。');
     }
     if (_pane == _BrowsePane.study) {
@@ -483,37 +500,38 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
           .watch(englishBrowseStoreProvider)
           .where((EnglishBrowseEntry e) => e.inStudyList)
           .toList(growable: false);
-      return _listForStored(
-        study,
-        empty: '还没有长期学习片。试看后点「喜欢」，或点爱心收藏。',
-      );
+      return _listForStored(study, empty: '还没有长期学习片。试看后点「喜欢」，或点爱心收藏。');
     }
 
     if (_searchFuture != null) {
       return FutureBuilder<List<AcquireDailyFeedItemDto>>(
         future: _searchFuture,
-        builder: (
-          BuildContext context,
-          AsyncSnapshot<List<AcquireDailyFeedItemDto>> snapshot,
-        ) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text('搜索失败：${snapshot.error}'),
-              ),
-            );
-          }
-          return _listForFeed(snapshot.data ?? const <AcquireDailyFeedItemDto>[]);
-        },
+        builder:
+            (
+              BuildContext context,
+              AsyncSnapshot<List<AcquireDailyFeedItemDto>> snapshot,
+            ) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (snapshot.hasError) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text('搜索失败：${snapshot.error}'),
+                  ),
+                );
+              }
+              return _listForFeed(
+                snapshot.data ?? const <AcquireDailyFeedItemDto>[],
+              );
+            },
       );
     }
 
-    final AsyncValue<List<AcquireDailyFeedItemDto>> daily =
-        ref.watch(englishBrowseDailyProvider(_level));
+    final AsyncValue<List<AcquireDailyFeedItemDto>> daily = ref.watch(
+      englishBrowseDailyProvider(_level),
+    );
     return daily.when(
       data: _listForFeed,
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -533,6 +551,7 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: TextField(
+            autofocus: widget.autofocusSearch,
             controller: _query,
             textInputAction: TextInputAction.search,
             onSubmitted: (String value) => _runSearch(q: value),
@@ -564,7 +583,8 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: Row(
             children: <Widget>[
-              for (final String level in EnglishBrowseScreen.cefrLevels) ...<Widget>[
+              for (final String level
+                  in EnglishBrowseScreen.cefrLevels) ...<Widget>[
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(
@@ -607,10 +627,7 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
   @override
   Widget build(BuildContext context) {
     if (widget.embedded) {
-      return ColoredBox(
-        color: AppDesignTokens.softWhite,
-        child: _buildBody(),
-      );
+      return ColoredBox(color: AppDesignTokens.softWhite, child: _buildBody());
     }
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,

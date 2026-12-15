@@ -9,10 +9,9 @@ import '../../../shared/presentation/media/cover_disk_cache.dart';
 import '../../../shared/presentation/perf/perf_layout_probe.dart';
 import '../../../sync/data/video_catalog_index.dart';
 import '../../data/authorized_cover_paths.dart';
-import '../../../import_course/data/bilibili_cover_refresh.dart';
 import '../../../onboarding/presentation/onboarding_provider.dart';
 import '../../../settings/presentation/learning_preferences_screen.dart';
-import '../../../shared/presentation/media/cover_image.dart';
+import 'library_course_poster.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/perf/frame_jank_meter.dart';
 import '../../../shared/presentation/shell_top_chrome.dart';
@@ -125,9 +124,11 @@ List<VideoHomeShelfItem> videoHomeShelfItemsFor({
       .map((VideoHomeShelfItem item) => item.key)
       .toList(growable: false);
   if (FrameJankMeter.enabled) {
-    dev.log('[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
-        'feed=${feed.length} courses=${courses.length} out=${computed.length}',
-        name: 'perf');
+    dev.log(
+      '[perf] shelf ${category.id} ${sw.elapsedMilliseconds}ms '
+      'feed=${feed.length} courses=${courses.length} out=${computed.length}',
+      name: 'perf',
+    );
   }
   return computed;
 }
@@ -140,7 +141,10 @@ void _prewarmFeedCovers(List<AcquireDailyFeedItemDto> feed) {
   if (feed.isEmpty) return;
   final List<String> urls = <String>[];
   for (final AcquireDailyFeedItemDto item in feed) {
-    final String cover = authorizedFeedCover(id: item.id, coverUrl: item.coverUrl ?? '');
+    final String cover = authorizedFeedCover(
+      id: item.id,
+      coverUrl: item.coverUrl ?? '',
+    );
     if (cover.isNotEmpty) urls.add(cover);
     if (urls.length >= 60) break;
   }
@@ -198,7 +202,8 @@ List<VideoHomeShelfItem> _resolveShelfKeys(
   for (final AcquireDailyFeedItemDto item in feed) {
     feedByKey['f:${item.watchUrl.isNotEmpty ? item.watchUrl : item.id}'] = item;
   }
-  final Map<String, LibraryCourseData> courseById = <String, LibraryCourseData>{};
+  final Map<String, LibraryCourseData> courseById =
+      <String, LibraryCourseData>{};
   for (final LibraryCourseData course in courses) {
     courseById[course.id] = course;
   }
@@ -235,7 +240,10 @@ const Map<String, List<String>> _kServerSkillByRail = <String, List<String>>{
 };
 
 /// null = 该条目没有服务端标签，调用方继续走关键词兜底。
-bool? _serverRailMatch(VideoHomeCategory category, AcquireDailyFeedItemDto item) {
+bool? _serverRailMatch(
+  VideoHomeCategory category,
+  AcquireDailyFeedItemDto item,
+) {
   final String? skill = item.skillTag;
   final bool hasSkill = skill != null && skill.isNotEmpty;
   final bool hasTopic = item.topicTags.isNotEmpty;
@@ -263,13 +271,14 @@ List<VideoHomeShelfItem> _computeShelfItems({
 }) {
   // 英语学习：只放有集数的课程包，进行中的优先，其次按集数。
   if (category.kind == VideoColumnKind.course) {
-    final List<LibraryCourseData> packs = courses
-        .where((LibraryCourseData c) => c.episodes.length >= 2)
-        .toList(growable: false)
-      ..sort(
-        (LibraryCourseData a, LibraryCourseData b) =>
-            _courseProgressScore(b).compareTo(_courseProgressScore(a)),
-      );
+    final List<LibraryCourseData> packs =
+        courses
+            .where((LibraryCourseData c) => c.episodes.length >= 2)
+            .toList(growable: false)
+          ..sort(
+            (LibraryCourseData a, LibraryCourseData b) =>
+                _courseProgressScore(b).compareTo(_courseProgressScore(a)),
+          );
     return <VideoHomeShelfItem>[
       for (final LibraryCourseData c in packs.take(limit))
         VideoHomeShelfItem.course(c),
@@ -280,38 +289,39 @@ List<VideoHomeShelfItem> _computeShelfItems({
       category.kind == VideoColumnKind.interest ||
       category.kind == VideoColumnKind.skill;
 
-  final List<AcquireDailyFeedItemDto> feedHits = feed.where((
-    AcquireDailyFeedItemDto item,
-  ) {
-    final bool? serverMatch = _serverRailMatch(category, item);
-    if (serverMatch != null) return serverMatch;
-    if (!exclusive) {
-      return category.matchesFeed(
-        title: item.title,
-        description: item.description,
-        tags: item.tags,
-        author: item.author,
-      );
-    }
-    final VideoHomeCategory? best = bestInterestOrSkillCategoryForFeed(
-      title: item.title,
-      description: item.description,
-      tags: item.tags,
-      author: item.author,
-    );
-    return best?.id == category.id;
-  }).toList(growable: false);
+  final List<AcquireDailyFeedItemDto> feedHits = feed
+      .where((AcquireDailyFeedItemDto item) {
+        final bool? serverMatch = _serverRailMatch(category, item);
+        if (serverMatch != null) return serverMatch;
+        if (!exclusive) {
+          return category.matchesFeed(
+            title: item.title,
+            description: item.description,
+            tags: item.tags,
+            author: item.author,
+          );
+        }
+        final VideoHomeCategory? best = bestInterestOrSkillCategoryForFeed(
+          title: item.title,
+          description: item.description,
+          tags: item.tags,
+          author: item.author,
+        );
+        return best?.id == category.id;
+      })
+      .toList(growable: false);
 
-  final List<LibraryCourseData> courseHits = courses.where((
-    LibraryCourseData course,
-  ) {
-    if (!exclusive) {
-      return category.matchesCourse(course);
-    }
-    final VideoHomeCategory? best =
-        bestInterestOrSkillCategoryForCourse(course);
-    return best?.id == category.id;
-  }).toList(growable: false);
+  final List<LibraryCourseData> courseHits = courses
+      .where((LibraryCourseData course) {
+        if (!exclusive) {
+          return category.matchesCourse(course);
+        }
+        final VideoHomeCategory? best = bestInterestOrSkillCategoryForCourse(
+          course,
+        );
+        return best?.id == category.id;
+      })
+      .toList(growable: false);
 
   final List<VideoHomeShelfItem> out = <VideoHomeShelfItem>[
     for (final AcquireDailyFeedItemDto item in feedHits)
@@ -340,8 +350,9 @@ List<VideoHomeShelfItem> _computeShelfItems({
   }
   // Prefer subtitle-ready / smooth-play items (Minecraft with softsubs first).
   deduped.sort((VideoHomeShelfItem a, VideoHomeShelfItem b) {
-    final int byReady =
-        _shelfItemReadiness(b).compareTo(_shelfItemReadiness(a));
+    final int byReady = _shelfItemReadiness(
+      b,
+    ).compareTo(_shelfItemReadiness(a));
     if (byReady != 0) return byReady;
     return a.title.compareTo(b.title);
   });
@@ -456,8 +467,10 @@ class VideoHomeCategoriesView extends ConsumerWidget {
     AppDesignTokens.brightness = Theme.of(context).brightness;
     final List<AcquireDailyFeedItemDto> feed = ref.watch(dailyFeedProvider);
     // 本地目录索引：条目集合稳定，封面预热与兜底列表都走它，不依赖实时拼装。
-    final VideoCatalogIndex? catalogIndex =
-        ref.watch(videoCatalogIndexProvider).asData?.value;
+    final VideoCatalogIndex? catalogIndex = ref
+        .watch(videoCatalogIndexProvider)
+        .asData
+        ?.value;
     final profile = ref.watch(onboardingProvider);
     final AsyncValue<VideoTaxonomyData> taxonomyAsync = ref.watch(
       videoTaxonomyProvider,
@@ -661,7 +674,10 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
               ),
               child: Text(
                 isCourseRail ? '全部课程' : '更多',
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
               ),
             ),
           ),
@@ -697,17 +713,21 @@ class _VideoDiscoverBodyState extends State<_VideoDiscoverBody> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Expanded(child: _WaterfallColumn(
-                    items: left,
-                    tallFirst: true,
-                    onOpenCourse: widget.onOpenCourse,
-                  )),
+                  Expanded(
+                    child: _WaterfallColumn(
+                      items: left,
+                      tallFirst: true,
+                      onOpenCourse: widget.onOpenCourse,
+                    ),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(child: _WaterfallColumn(
-                    items: right,
-                    tallFirst: false,
-                    onOpenCourse: widget.onOpenCourse,
-                  )),
+                  Expanded(
+                    child: _WaterfallColumn(
+                      items: right,
+                      tallFirst: false,
+                      onOpenCourse: widget.onOpenCourse,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -846,7 +866,15 @@ class _WaterfallCard extends ConsumerWidget {
                 fit: StackFit.expand,
                 children: <Widget>[
                   if (feed != null)
-                    _FeedPosterCover(url: _effectiveFeedCover(feed))
+                    LibraryCoursePoster(
+                      bvid: feed.bvid,
+                      title: feed.title,
+                      path: _effectiveFeedCover(feed),
+                      borderRadius: BorderRadius.circular(10),
+                      alternatives: <String>[
+                        authorizedFeedCover(id: feed.id, coverUrl: ''),
+                      ],
+                    )
                   else
                     EnsuringCoursePoster(
                       course: course!,
@@ -858,10 +886,7 @@ class _WaterfallCard extends ConsumerWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: <Color>[
-                          Color(0x00000000),
-                          Color(0x99000000),
-                        ],
+                        colors: <Color>[Color(0x00000000), Color(0x99000000)],
                       ),
                     ),
                   ),
@@ -934,8 +959,7 @@ class _VideoToolsRow extends StatelessWidget {
           (Icons.local_movies_outlined, '美剧片单', onDrama),
           (Icons.record_voice_over_outlined, '配音', onDubbing),
           (Icons.headphones_outlined, '磨耳朵', onEarGrind),
-          if (onFiles != null)
-            (Icons.folder_outlined, '本地视频', onFiles!),
+          if (onFiles != null) (Icons.folder_outlined, '本地视频', onFiles!),
         ];
     return SizedBox(
       height: 64,
@@ -1050,40 +1074,6 @@ String _courseProgressLabel(LibraryCourseData course) {
   return '共 $total 集';
 }
 
-class _FeedPosterCover extends StatelessWidget {
-  const _FeedPosterCover({required this.url});
-
-  final String url;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!isDisplayableCover(url)) {
-      return ColoredBox(
-        color: AppDesignTokens.softGray,
-        child: Icon(
-          Icons.movie_outlined,
-          color: AppDesignTokens.textSecondary,
-          size: 36,
-        ),
-      );
-    }
-    return CoverImage(
-      path: url,
-      fit: BoxFit.cover,
-      // Poster tile is ~110–140 logical px tall; decode near that size.
-      cacheExtent: 160,
-      errorBuilder: (_, __, ___) => ColoredBox(
-        color: AppDesignTokens.softGray,
-        child: Icon(
-          Icons.movie_outlined,
-          color: AppDesignTokens.textSecondary,
-          size: 36,
-        ),
-      ),
-    );
-  }
-}
-
 class _LangChip extends StatelessWidget {
   const _LangChip({required this.label, required this.bilingual});
 
@@ -1139,10 +1129,7 @@ class _EmptyFeedCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          TextButton(
-            onPressed: onOpenPrefs,
-            child: const Text('去设置兴趣'),
-          ),
+          TextButton(onPressed: onOpenPrefs, child: const Text('去设置兴趣')),
         ],
       ),
     );

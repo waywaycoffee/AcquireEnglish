@@ -69,7 +69,9 @@ Future<void> _syncCuratedEbooks(
   try {
     final List<ReadingEbookSeries> seriesList = await client.listSeries();
     for (final ReadingEbookSeries series in seriesList) {
+      if (_isTestShortSeries(series.seriesId)) continue;
       for (final ReadingEbookSeriesBook book in series.books) {
+        if (book.wordCount > 0 && book.wordCount < 8000) continue;
         if (!ref.mounted || account != ref.read(studyAccountProvider)) return;
         final ReadingDoc? existing =
             ref.read(readingLibraryProvider).docById(book.docId);
@@ -90,5 +92,16 @@ Future<void> _syncCuratedEbooks(
     // Offline / not logged in: keep whatever is already on device.
   } finally {
     client.close();
+  }
+}
+
+bool _isTestShortSeries(String seriesId) {
+  switch (seriesId.trim().toLowerCase()) {
+    case 'freekids':
+    case 'newsinlevels':
+    case 'onestop':
+      return true;
+    default:
+      return false;
   }
 }

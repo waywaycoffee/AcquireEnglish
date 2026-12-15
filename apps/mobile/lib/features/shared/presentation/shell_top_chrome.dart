@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../community/presentation/community_social_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import 'pad/app_design_tokens.dart';
@@ -102,7 +103,9 @@ class ShellTopChrome extends ConsumerWidget {
             _ChromeIconButton(
               icon: Icons.notifications_none_rounded,
               tooltip: '通知',
-              onTap: () => context.push(AppNavDestination.settings.route),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const CommunitySocialScreen()),
+              ),
             ),
         ],
       ),

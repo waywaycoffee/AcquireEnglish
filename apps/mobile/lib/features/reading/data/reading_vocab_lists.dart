@@ -70,9 +70,9 @@ class ReadingVocabLists {
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'known': known.toList()..sort(),
-        'focus': focus.toList()..sort(),
-      };
+    'known': known.toList()..sort(),
+    'focus': focus.toList()..sort(),
+  };
 
   factory ReadingVocabLists.fromJson(Map<String, dynamic>? json) {
     if (json == null) return const ReadingVocabLists();
@@ -97,8 +97,7 @@ String _norm(String word) => normalizeWord(word);
 Set<String> effectiveKnownWords({
   required ReadingVocabLists lists,
   Set<String> learned = const <String>{},
-}) =>
-    <String>{...lists.known, ...learned.map(_norm)}..remove('');
+}) => <String>{...lists.known, ...learned.map(_norm)}..remove('');
 
 /// Whether [word] should count as hard / get a gloss under lists + frequency.
 bool isReadingHardWord({
@@ -116,10 +115,10 @@ bool isReadingHardWord({
 }
 
 final NotifierProvider<ReadingVocabListsNotifier, ReadingVocabLists>
-    readingVocabListsProvider =
+readingVocabListsProvider =
     NotifierProvider<ReadingVocabListsNotifier, ReadingVocabLists>(
-  ReadingVocabListsNotifier.new,
-);
+      ReadingVocabListsNotifier.new,
+    );
 
 class ReadingVocabListsNotifier extends Notifier<ReadingVocabLists> {
   String get _account => ref.watch(studyAccountProvider);
@@ -139,9 +138,7 @@ class ReadingVocabListsNotifier extends Notifier<ReadingVocabLists> {
     try {
       final Object? decoded = jsonDecode(raw);
       if (decoded is Map) {
-        return ReadingVocabLists.fromJson(
-          Map<String, dynamic>.from(decoded),
-        );
+        return ReadingVocabLists.fromJson(Map<String, dynamic>.from(decoded));
       }
     } catch (_) {}
     return const ReadingVocabLists();
@@ -155,6 +152,14 @@ class ReadingVocabListsNotifier extends Notifier<ReadingVocabLists> {
     if (!Hive.isBoxOpen('prefs')) return;
     await Hive.box<String>('prefs').put(_key, jsonEncode(next.toJson()));
     if (scheduleSync) scheduleDeviceCloudSync(key: 'reading');
+  }
+
+  Future<void> importWords(Set<String> words, {required bool known}) {
+    final Set<String> white = {...state.known};
+    final Set<String> focus = {...state.focus};
+    (known ? white : focus).addAll(words);
+    (known ? focus : white).removeAll(words);
+    return _persist(ReadingVocabLists(known: white, focus: focus));
   }
 
   Future<void> markKnown(String word) => _persist(state.markKnown(word));

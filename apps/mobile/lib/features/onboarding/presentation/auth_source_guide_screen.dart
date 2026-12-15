@@ -83,11 +83,11 @@ class _AuthSourceGuideScreenState extends ConsumerState<AuthSourceGuideScreen>
       return;
     }
     if (openSettings) {
-      context.go(SGRoute.home.route);
+      context.go('/vocab?hub=study');
       context.push(AuthSourcesSettingsScreen.route);
       return;
     }
-    context.go(SGRoute.home.route);
+    context.go('/vocab?hub=study');
   }
 
   Color get _accent => switch (_index) {

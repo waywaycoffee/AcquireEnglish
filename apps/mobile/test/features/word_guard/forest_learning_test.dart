@@ -69,8 +69,8 @@ void main() {
     );
     expect(forestMisses([card('Crow'), card('crow')]).length, 1);
   });
-  test('all five rigs and nine moments produce finite poses', () {
-    expect(ForestMoment.values.map((e) => e.action).toSet().length, 9);
+  test('all five rigs and fourteen moments produce finite poses', () {
+    expect(ForestMoment.values.map((e) => e.action).toSet().length, 14);
     for (final pet in WordGuardPetId.values) {
       for (final m in ForestMoment.values) {
         for (int i = 0; i <= 20; i++) {

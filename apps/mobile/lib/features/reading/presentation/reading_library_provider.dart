@@ -18,7 +18,7 @@ import '../domain/reading_shelf_prune.dart';
 
 const String kReadingLibraryKey = 'reading_library_v1';
 const String kReadingProgressKey = 'reading_progress_v1';
-const String kReadingShelfDropSeedsKey = 'reading_shelf_drop_seeds_v2';
+const String kReadingShelfDropSeedsKey = 'reading_shelf_drop_seeds_v3';
 const int _kSyncReadingJsonChars = 48 * 1024;
 
 /// JSON decode only — doc mapping yields back on the caller isolate.

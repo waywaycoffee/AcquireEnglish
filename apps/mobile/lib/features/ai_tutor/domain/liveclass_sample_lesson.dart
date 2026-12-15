@@ -188,11 +188,7 @@ class LiveclassLesson {
           wordCards: cards,
           quizPrompt: quizPrompt,
           quizOptions: kind == 'quiz'
-              ? _syntheticQuizOptions(
-                  focus: demo.isNotEmpty
-                      ? demo
-                      : (words.isNotEmpty ? words.first : 'practice'),
-                )
+              ? _quizOptions(m, question)
               : const <LiveclassQuizOption>[],
           demoAudioUrl: audio,
         ),
@@ -434,39 +430,29 @@ List<LiveclassNoteItem> _parseNotes(
   return out;
 }
 
-List<LiveclassQuizOption> _syntheticQuizOptions({required String focus}) {
-  final String clean = focus
-      .replaceAll(RegExp(r'[^\w\s\-]'), ' ')
-      .split(RegExp(r'\s+'))
-      .where((String t) => t.length >= 3)
-      .take(1)
-      .join();
-  final String answer = clean.isEmpty ? 'practice' : clean;
+List<LiveclassQuizOption> _quizOptions(
+  Map<String, dynamic> scene,
+  Map<String, dynamic>? question,
+) {
+  final Object? choices = scene['choices'] ?? question?['choices'];
+  final int? correct = int.tryParse('${scene['correct_index'] ?? question?['correct_index']}');
+  if (choices is! List<dynamic> ||
+      choices.length < 2 ||
+      choices.length > 6 ||
+      choices.any((dynamic c) => c is! String || c.trim().isEmpty) ||
+      correct == null ||
+      correct < 0 ||
+      correct >= choices.length) {
+    return const <LiveclassQuizOption>[];
+  }
   return <LiveclassQuizOption>[
-    LiveclassQuizOption(
-      letter: 'A',
-      word: answer,
-      gloss: '本课焦点',
-      correct: true,
-    ),
-    const LiveclassQuizOption(
-      letter: 'B',
-      word: 'borrow',
-      gloss: '借入',
-      correct: false,
-    ),
-    const LiveclassQuizOption(
-      letter: 'C',
-      word: 'return',
-      gloss: '归还',
-      correct: false,
-    ),
-    const LiveclassQuizOption(
-      letter: 'D',
-      word: 'recommend',
-      gloss: '推荐',
-      correct: false,
-    ),
+    for (int i = 0; i < choices.length; i++)
+      LiveclassQuizOption(
+        letter: String.fromCharCode(65 + i),
+        word: (choices[i] as String).trim(),
+        gloss: '',
+        correct: i == correct,
+      ),
   ];
 }
 

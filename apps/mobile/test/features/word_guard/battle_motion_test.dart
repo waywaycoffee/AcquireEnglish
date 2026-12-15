@@ -81,4 +81,51 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     },
   );
+  testWidgets('final wave spawns a boss and opens its first word challenge', (
+    WidgetTester tester,
+  ) async {
+    final ProviderContainer container = scope();
+    addTearDown(container.dispose);
+    const MethodChannel tts = MethodChannel('flutter_tts');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      tts,
+      (MethodCall call) async => 1,
+    );
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: WgRushBattleScreen(
+            prepareAssets: (BuildContext context, Set<String> art) async {},
+            stage: const WordGuardStage(
+              id: 1,
+              zoneId: 1,
+              indexInZone: 1,
+              waveCount: 1,
+              enemyPool: <String>['slime'],
+              firstClearCandy: 6,
+              firstClearBoxes: 2,
+              bossName: '森林精英',
+            ),
+            forcedDeck: <WordGuardCard>[
+              for (int i = 0; i < 8; i++)
+                WordGuardCard(lemma: 'english$i', gloss: '英语'),
+            ],
+          ),
+        ),
+      ),
+    );
+    for (int i = 0; i < 320; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      if (find.textContaining('森林精英 · 第 1 轮').evaluate().isNotEmpty) break;
+    }
+    expect(find.textContaining('森林精英 · 第 1 轮'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'森林精英 · [0-9]+%')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+  });
 }

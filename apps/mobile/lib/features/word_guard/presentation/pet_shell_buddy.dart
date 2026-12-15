@@ -125,6 +125,35 @@ class PetShellBuddy extends ConsumerStatefulWidget {
   ConsumerState<PetShellBuddy> createState() => _PetShellBuddyState();
 }
 
+const Map<String, (String, WgPetAction)> modulePetMoments =
+    <String, (String, WgPetAction)>{
+      '/home': ('今天先完成一个小目标吧。', WgPetAction.wave),
+      '/home/recommend': ('一起挑一段喜欢的内容。', WgPetAction.collect),
+      '/vocab': ('把今天的新词收进来。', WgPetAction.collect),
+      '/review': ('想一想，再翻卡。', WgPetAction.think),
+      '/library': ('先听一遍，再看字幕。', WgPetAction.listen),
+      '/oral': ('你先说一句，我来听！', WgPetAction.speak),
+      '/ai-tutor': ('遇到难句，咱们一起拆开读。', WgPetAction.read),
+      '/reading': ('挑一本，我趴着听。', WgPetAction.read),
+      '/tapbooks': ('点一点，听听它怎么读。', WgPetAction.listen),
+      '/reading/tapbooks': ('点一点，听听它怎么读。', WgPetAction.listen),
+      '/textbooks': ('跟着课本读一句吧。', WgPetAction.read),
+      '/reading/textbooks': ('跟着课本读一句吧。', WgPetAction.read),
+      '/reading/novels': ('今天接着读哪本？', WgPetAction.read),
+      '/serial-manga': ('猜猜下一句台词？', WgPetAction.think),
+      '/grammar': ('找找句子里的主语。', WgPetAction.think),
+      '/phrases': ('试试用新短语造句。', WgPetAction.collect),
+      '/writing': ('从一句话开始写。', WgPetAction.write),
+      '/exam': ('先看题干，再找线索。', WgPetAction.write),
+      '/battle': ('我准备好出发啦！', WgPetAction.play),
+      '/growth': ('来看看我们一起攒下的星星。', WgPetAction.trophy),
+      '/growth/badges': ('一起看看新徽章。', WgPetAction.trophy),
+      '/season': ('看看这赛季的成绩吧！', WgPetAction.trophy),
+      '/discover': ('走，去发现新内容！', WgPetAction.walk),
+      '/guide': ('我来带路。', WgPetAction.wave),
+      '/settings': ('按你的习惯来。', WgPetAction.wave),
+    };
+
 class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     with SingleTickerProviderStateMixin {
   static const Duration _minGap = Duration(seconds: 45);
@@ -260,45 +289,29 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
         _tryShow(pending.$1, force: true, action: pending.$2);
         return;
       }
-      if (_rng.nextDouble() > 0.65) return;
-      _tryShow(
-        _lineFor(path),
-        action: switch (path) {
-          '/oral' => WgPetAction.speak,
-          '/library' => WgPetAction.listen,
-          '/reading' => WgPetAction.read,
-          '/vocab' => WgPetAction.win,
-          _ => WgPetAction.walk,
-        },
-      );
+      final (String, WgPetAction)? arrival = modulePetMoments[path];
+      if (arrival == null) return;
+      _tryShow(arrival.$1, action: arrival.$2);
     });
   }
 
-  static bool _isMainTab(String path) {
-    const Set<String> tabs = <String>{
-      '/home',
-      '/vocab',
-      '/library',
-      '/oral',
-      '/reading',
-    };
-    return tabs.contains(path);
-  }
-
-  static String _lineFor(String path) => switch (path) {
-    '/home' => '今天先学十分钟？',
-    '/vocab' => '这些词我陪你过。',
-    '/library' => '找个片子看？',
-    '/oral' => '先说一句，我来听！',
-    '/reading' => '挑一本，我趴着听。',
-    _ => '我在这儿。',
-  };
+  static bool _isMainTab(String path) => modulePetMoments.containsKey(path);
 
   /// 奖励事件也是出场时机：结算拿到糖 / 碎片、首次通关、解锁新宠物。
   /// 击杀掉落、答题小奖励不打扰，只在「有代价换来的结果」上出现。
   void _onReward(RewardEvent event) {
     if (!mounted) return;
+    if (event.kind == RewardKind.task) {
+      _tryShow(
+        '${event.label}完成，击个掌！',
+        force: true,
+        action: WgPetAction.highFive,
+      );
+      return;
+    }
     final String? line = switch (event.source) {
+      'stageReplay' => '又守住了，击个掌！',
+      'journal' => '今天的默契又多了一点。',
       'stageFirstClear' => '这一关过了，我记下进度了。',
       'reviewSession' => '今天的复习清空了，不错。',
       'forest' => '森林跑到头了，喘口气。',
@@ -313,8 +326,19 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       );
       return;
     }
+    if (event.kind == RewardKind.candy && event.amount > 0) {
+      _tryShow('收到糖果啦，来吃点心！', action: WgPetAction.eat);
+      return;
+    }
     // 奖励是明确的正反馈时机，跳过最小间隔与次数上限，只受沉浸页约束。
-    if (line != null) _tryShow(line, force: true, action: WgPetAction.win);
+    if (line != null)
+      _tryShow(
+        line,
+        force: true,
+        action: event.source == 'journal'
+            ? WgPetAction.highFive
+            : WgPetAction.trophy,
+      );
   }
 
   void _onSummon() {
@@ -329,7 +353,11 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     if (_suppressed(shellRoutePath.value)) return;
     if (DateTime.now().difference(_lastShownAt) < _minGap) return;
     if (_rng.nextDouble() > 0.45) return;
-    _tryShow(_idleLines[_rng.nextInt(_idleLines.length)]);
+    if (_rng.nextBool()) {
+      _tryShow('我眯一会儿，等你回来。', action: WgPetAction.rest);
+    } else {
+      _tryShow(_idleLines[_rng.nextInt(_idleLines.length)]);
+    }
   }
 
   bool _canShow({bool force = false}) {
@@ -428,7 +456,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
                 children: [
                   Semantics(
                     button: true,
-                    label: '和${pet.name}击掌，长按本次静音',
+                    label: '摸摸${pet.name}，长按本次静音',
                     child: GestureDetector(
                       onLongPress: () {
                         _muted = true;
@@ -440,8 +468,11 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
                         _ctl.forward();
                         setState(() {
                           _seq++;
-                          _action = WgPetAction.highFive;
-                          _line = 'High five! 一起加油！';
+                          final bool cuddle = _action != WgPetAction.love;
+                          _action = cuddle
+                              ? WgPetAction.love
+                              : WgPetAction.highFive;
+                          _line = cuddle ? '再摸摸我吧！' : 'High five! 一起加油！';
                         });
                         _holdTimer?.cancel();
                         _holdTimer = Timer(_holdFor, _startLeave);

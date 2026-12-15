@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../community/presentation/community_provider.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
@@ -127,6 +128,9 @@ class _WritingEditorScreenState extends ConsumerState<WritingEditorScreen> {
       );
     }
     if (!mounted) return;
+    if (_body.text.trim().isNotEmpty) {
+      ref.read(rewardBusProvider).completeTask('作文批改');
+    }
     setState(() {
       _grade = result;
       _busy = false;

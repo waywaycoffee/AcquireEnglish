@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../shared/presentation/grammar_split_button.dart';
 import '../data/exam_error_book_store.dart';
 import '../data/exam_progress_store.dart';
@@ -98,6 +99,7 @@ class _ExamClozeSessionState extends ConsumerState<ExamClozeSession> {
             wrong: p.questions.length - _correct,
           );
       if (!mounted) return;
+      ref.read(rewardBusProvider).completeTask('完形填空');
       await showDialog<void>(
         context: context,
         builder: (BuildContext context) => AlertDialog(

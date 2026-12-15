@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../import_course/domain/bilibili_import.dart';
 import 'acquire_api_client.dart';
 
 /// 视频目录的本地索引。
@@ -126,6 +127,9 @@ class VideoCatalogIndexStore {
 final FutureProvider<VideoCatalogIndex?> videoCatalogIndexProvider =
     FutureProvider<VideoCatalogIndex?>((Ref ref) async {
   final VideoCatalogIndex? local = await VideoCatalogIndexStore.loadAsync();
+  if (local != null) {
+    BilibiliImport.indexCatalogIds(local.items.map((AcquireDailyFeedItemDto item) => item.bvid));
+  }
   try {
     final AcquireApiClient api = ref.watch(acquireApiClientProvider);
     final ({String version, List<AcquireDailyFeedItemDto> items}) remote =
@@ -137,6 +141,7 @@ final FutureProvider<VideoCatalogIndex?> videoCatalogIndexProvider =
       items: remote.items,
       savedAt: DateTime.now().millisecondsSinceEpoch,
     );
+    BilibiliImport.indexCatalogIds(index.items.map((AcquireDailyFeedItemDto item) => item.bvid));
     await VideoCatalogIndexStore.save(index);
     debugPrint(
       '[catalogindex] updated v=${index.version} n=${index.items.length}',

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>导师会话 v2 · quieter hierarchy</title>
+<style>
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "AE UI";
+    src: url("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc") format("collection");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #0e0c0b;
+    --lift: #1c1714;
+    --card: #1a1614;
+    --coral: #F26D5B;
+    --coral-deep: #E25545;
+    --coral-soft: rgba(242, 109, 91, 0.16);
+    --coral-line: rgba(242, 109, 91, 0.55);
+    --text: #F7F1EC;
+    --muted: #A89B94;
+    --faint: #6E635C;
+    --line: rgba(247, 241, 236, 0.08);
+    --rail: #120f0e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    background: #0e0c0b;
+  }
+  body {
+    font-family: "AE UI", "AE Sans", sans-serif;
+    color: var(--text);
+  }
+
+  .phone {
+    width: 390px;
+    height: 844px;
+    background:
+      radial-gradient(120% 70% at 88% -8%, rgba(242,109,91,0.18) 0%, transparent 55%),
+      linear-gradient(180deg, #14110f 0%, var(--bg) 38%, #0b0908 100%);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    z-index: 5;
+  }
+
+  .rail {
+    width: 56px;
+    background: linear-gradient(180deg, #1a1412 0%, var(--rail) 100%);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 0 16px;
+    gap: 10px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .rail .item {
+    width: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--faint);
+  }
+  .rail .item .ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.03);
+  }
+  .rail .item svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rail .item span { font-size: 9px; letter-spacing: 0.02em; }
+  .rail .item.active { color: #fff; }
+  .rail .item.active .ico {
+    background: var(--coral);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(226,85,69,0.38);
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px 12px 12px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 2px 4px;
+    font-family: "AE Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .status .right { display: flex; gap: 5px; align-items: center; opacity: 0.88; font-size: 11px; }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand .ae {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--coral);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .brand .name {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .brand-actions { display: flex; align-items: center; gap: 8px; }
+  .bell {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    display: grid; place-items: center;
+    color: var(--coral);
+    position: relative;
+  }
+  .bell::after {
+    content: "";
+    position: absolute; top: 5px; right: 6px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    object-fit: cover;
+    border: 1.4px solid rgba(242,109,91,0.5);
+  }
+
+  .title-block { padding: 8px 2px 8px; }
+  .title-block h1 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .title-block p {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .title-block p em {
+    font-style: normal;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .stage {
+    position: relative;
+    height: 196px;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .stage img.hero {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    display: block;
+  }
+  .mic {
+    position: absolute;
+    left: 12px; top: 12px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(12,10,9,0.38);
+    border: 1.5px solid var(--coral);
+    box-shadow: 0 0 0 4px rgba(242,109,91,0.12), 0 0 18px rgba(242,109,91,0.35);
+    color: var(--coral);
+  }
+  .mic svg { width: 18px; height: 18px; }
+  .caption {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(8,6,5,0.52);
+    padding: 5px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .player {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(8,6,5,0.78) 40%);
+    color: rgba(255,255,255,0.92);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .player .acts { display: flex; gap: 14px; align-items: center; }
+  .player .act { display: flex; align-items: center; gap: 4px; opacity: 0.92; }
+  .player svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+  .toolbar {
+    padding: 10px 2px 2px;
+    min-width: 0;
+  }
+  .modes { display: flex; align-items: flex-end; gap: 16px; }
+  .mode {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+  }
+  .mode.on {
+    color: var(--coral);
+    font-weight: 800;
+    border-bottom-color: var(--coral);
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0 2px;
+    min-width: 0;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: transparent;
+    white-space: nowrap;
+  }
+  .chip.on {
+    border-color: var(--coral-line);
+    color: var(--coral);
+    font-weight: 700;
+    background: transparent;
+  }
+
+  .chat {
+    flex: 1;
+    min-height: 0;
+    padding: 6px 2px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .asst {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .asst img {
+    width: 28px; height: 28px; border-radius: 50%;
+    object-fit: cover; object-position: 50% 20%;
+    flex-shrink: 0;
+  }
+  .asst .msg {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text);
+    padding-top: 3px;
+  }
+  .user {
+    align-self: flex-end;
+    max-width: 88%;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: right;
+    padding: 0 2px;
+  }
+  .sys {
+    text-align: center;
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 0.01em;
+  }
+
+  .composer { padding-top: 4px; }
+  .cta {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 0;
+    font-family: "AE UI", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(180deg, #F57A69 0%, #E25545 100%);
+    box-shadow: 0 8px 20px rgba(226,85,69,0.32);
+    letter-spacing: 0.02em;
+  }
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 8px 0 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .links b { color: var(--text); font-weight: 700; }
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  .field {
+    flex: 1;
+    font-size: 13px;
+    color: var(--faint);
+    padding: 8px 0;
+  }
+  .send {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    font-family: "AE UI", sans-serif;
+  }
+</style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <aside class="rail" aria-label="sidebar">
+      <div class="item" title="学习">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg></div>
+        <span>学习</span>
+      </div>
+      <div class="item" title="推荐">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.4H21l-5.3 3.9 2 6.4L12 16.6 6.3 19.7l2-6.4L3 9.4h6.8z"/></svg></div>
+        <span>推荐</span>
+      </div>
+      <div class="item" title="配置">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7.7 7.7 0 0 0 .1-1.5 7.7 7.7 0 0 0-.1-1.5l2-1.5-2-3.5-2.4 1a7 7 0 0 0-2.6-1.5L14 3h-4l-.4 2.5A7 7 0 0 0 7 7L4.6 6 2.6 9.5l2 1.5a7.7 7.7 0 0 0-.1 1.5 7.7 7.7 0 0 0 .1 1.5l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 2.6 1.5L10 21h4l.4-2.5a7 7 0 0 0 2.6-1.5l2.4 1 2-3.5z"/></svg></div>
+        <span>配置</span>
+      </div>
+      <div class="item" title="词汇">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><path d="M7 8.2 9.8 10M17 8.2 14.2 10M7 15.8 9.8 14"/></svg></div>
+        <span>词汇</span>
+      </div>
+      <div class="item" title="视频">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></div>
+        <span>视频</span>
+      </div>
+      <div class="item active" title="导师">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M7 11.5v4.2c0 .7 2.2 2.3 5 2.3s5-1.6 5-2.3v-4.2"/></svg></div>
+        <span>导师</span>
+      </div>
+      <div class="item" title="阅读">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div>
+        <span>阅读</span>
+      </div>
+      <div class="item" title="社区">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c1.5-3 4-4.5 6-4.5S14 16 15.5 19M14 15.5c1.2 0 2.7.7 4 2.5"/></svg></div>
+        <span>社区</span>
+      </div>
+      <div class="item" title="收藏">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.8 7.2 19l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+        <span>收藏</span>
+      </div>
+      <div class="item" title="成长">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-8"/><path d="M16 7h4v4"/></svg></div>
+        <span>成长</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">●●● ▮▮▮ 100%</div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand">
+          <div class="ae">爱快</div>
+          <div class="name">爱快英语</div>
+        </div>
+        <div class="brand-actions">
+          <div class="bell">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17H9a4 4 0 0 1-4-4V10a7 7 0 0 1 14 0v3a4 4 0 0 1-4 4z"/><path d="M10 20h4"/></svg>
+          </div>
+          <img class="avatar" src="session-v2-assets/avatar.jpg" alt="" />
+        </div>
+      </div>
+
+      <div class="title-block">
+        <h1>导师 · 数字人</h1>
+        <p>焦点：<em>语块 · it turns out</em></p>
+      </div>
+
+      <div class="stage">
+        <img class="hero" src="session-v2-assets/dh-stage.png" alt="" />
+        <div class="mic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <rect x="9" y="3.5" width="6" height="11" rx="3"/>
+            <path d="M7 11a5 5 0 0 0 10 0M12 16v3.5M9.5 19.5h5"/>
+          </svg>
+        </div>
+        <div class="caption">精讲节点 2/4 · 共用素材 it turns out</div>
+        <div class="player">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></svg>
+          <div class="acts">
+            <div class="act">
+              <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              暂停
+            </div>
+            <div class="act">
+              <svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4v3a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4z"/><path d="M6 12a6 6 0 0 0 12 0"/></svg>
+              跟读
+            </div>
+            <div class="act">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+              板书降级
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="modes">
+          <div class="mode on">精讲 ✓</div>
+          <div class="mode">答疑</div>
+        </div>
+        <div class="chips">
+          <div class="chip on">语块 · it turns out</div>
+          <div class="chip">library</div>
+          <div class="chip">阅读泛讲</div>
+        </div>
+      </div>
+
+      <div class="chat">
+        <div class="asst">
+          <img src="session-v2-assets/dh-avatar.png" alt="" />
+          <div class="msg">it turns out = 原来 / 结果是…<br/>例如：It turns out she was right.<br/>请跟读。</div>
+        </div>
+        <div class="user">请用中文简要讲解 it turns out 的核心用法，并给一句跟读例句。</div>
+        <div class="asst">
+          <img src="session-v2-assets/dh-avatar.png" alt="" />
+          <div class="msg">口语里就是「后来发现、结果是」。结构很简单：It turns out + 从句。比如 It turns out he forgot.</div>
+        </div>
+        <div class="sys">已进入精讲层 · 可随时切回文字答疑</div>
+      </div>
+
+      <div class="composer">
+        <button class="cta" type="button">继续精讲 / 跟读</button>
+        <div class="links">文字追问<span>·</span>开口互动</div>
+        <div class="input-row">
+          <div class="field">继续问这位数字人导师…</div>
+          <button class="send" type="button">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

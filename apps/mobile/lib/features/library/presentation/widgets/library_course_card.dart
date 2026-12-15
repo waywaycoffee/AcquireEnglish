@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../library_mock_data.dart';
-import 'library_course_poster.dart';
+import 'ensuring_course_poster.dart';
 import 'video_source_badge.dart';
 
 class LibraryCourseCard extends StatelessWidget {
@@ -61,9 +61,7 @@ class LibraryCourseCard extends StatelessWidget {
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(32),
                       ),
-                      child: LibraryCoursePoster(
-                        title: libraryCourseDisplayTitle(course),
-                        path: course.coverImage,
+                      child: EnsuringCoursePoster(course:course,
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(32),
                         ),

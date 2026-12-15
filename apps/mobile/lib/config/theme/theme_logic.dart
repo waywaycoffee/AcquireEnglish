@@ -17,11 +17,6 @@ class ThemeLogic extends _$ThemeLogic {
       return const ThemeUiModel(themeMode: ThemeMode.dark);
     }
     final Box<String> prefsBox = Hive.box<String>('prefs');
-    // Product default is dark canvas; re-assert once for the dark redesign.
-    if (prefsBox.get('themeDarkCanvasV4') != '1') {
-      prefsBox.put('themeDarkCanvasV4', '1');
-      prefsBox.put('themeMode', ThemeMode.dark.toString());
-    }
     ThemeMode themeMode = ThemeMode.dark;
     final String mode =
         prefsBox.get('themeMode', defaultValue: ThemeMode.dark.toString())
@@ -38,7 +33,9 @@ class ThemeLogic extends _$ThemeLogic {
   }
 
   void setThemeMode(ThemeMode mode) {
-    Hive.box<String>('prefs').put('themeMode', mode.toString());
+    if (Hive.isBoxOpen('prefs')) {
+      Hive.box<String>('prefs').put('themeMode', mode.toString());
+    }
     state = state.copyWith(themeMode: mode);
   }
 

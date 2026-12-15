@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../library_mock_data.dart';
-import 'library_course_poster.dart';
+import 'ensuring_course_poster.dart';
 
 class CourseOverviewCard extends StatelessWidget {
   const CourseOverviewCard({
@@ -43,9 +43,7 @@ class CourseOverviewCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: <Widget>[
-                  LibraryCoursePoster(
-                    title: libraryCourseDisplayTitle(course),
-                    path: course.coverImage,
+                  EnsuringCoursePoster(course:course,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   Positioned.fill(

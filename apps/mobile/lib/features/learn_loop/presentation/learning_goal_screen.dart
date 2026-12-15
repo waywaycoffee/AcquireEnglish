@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -290,63 +289,17 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                         },
                       ),
                       const SizedBox(height: 22),
-                      Text(
-                        '目标层说明',
-                        style: TextStyle(
-                          color: ink,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
-                        decoration: BoxDecoration(
-                          color: card,
+                      ListTile(
+                        tileColor: card,
+                        shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: border),
+                          side: BorderSide(color: border),
                         ),
-                        child: Column(
-                          children: <Widget>[
-                            Text(
-                              '水平雷达图暂未对全体开放，达到灰度条件后再显示。本页只设定目标，不展示真实分数。',
-                              style: TextStyle(
-                                color: muted,
-                                height: 1.45,
-                                fontSize: 13,
-                              ),
-                            ),
-                            const SizedBox(height: 18),
-                            SizedBox(
-                              height: 160,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: <Widget>[
-                                  CustomPaint(
-                                    size: const Size(160, 160),
-                                    painter: _RadarPlaceholderPainter(
-                                      color: border.withValues(alpha: 0.85),
-                                    ),
-                                  ),
-                                  Icon(
-                                    Icons.lock_rounded,
-                                    color: ink.withValues(alpha: 0.9),
-                                    size: 40,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              '雷达预览 · 即将开放',
-                              style: TextStyle(
-                                color: muted,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
+                        leading: Icon(Icons.insights_rounded, color: accent),
+                        title: const Text('查看学习成长'),
+                        subtitle: const Text('根据练习记录查看六维能力和学习投入'),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => context.push('/growth?tab=viz'),
                       ),
                     ],
                   ),
@@ -478,53 +431,4 @@ class _GoalChip extends StatelessWidget {
       ),
     );
   }
-}
-
-class _RadarPlaceholderPainter extends CustomPainter {
-  const _RadarPlaceholderPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Offset center = Offset(size.width / 2, size.height / 2);
-    final double radius = size.width * 0.42;
-    final Paint stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    for (int ring = 1; ring <= 3; ring++) {
-      final Path path = Path();
-      for (int i = 0; i < 5; i++) {
-        final double angle = -math.pi / 2 + (i * 2 * math.pi / 5);
-        final double rr = radius * ring / 3;
-        final Offset point = Offset(
-          center.dx + rr * math.cos(angle),
-          center.dy + rr * math.sin(angle),
-        );
-        if (i == 0) {
-          path.moveTo(point.dx, point.dy);
-        } else {
-          path.lineTo(point.dx, point.dy);
-        }
-      }
-      path.close();
-      canvas.drawPath(path, stroke);
-    }
-    for (int i = 0; i < 5; i++) {
-      final double angle = -math.pi / 2 + (i * 2 * math.pi / 5);
-      canvas.drawLine(
-        center,
-        Offset(
-          center.dx + radius * math.cos(angle),
-          center.dy + radius * math.sin(angle),
-        ),
-        stroke,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _RadarPlaceholderPainter oldDelegate) =>
-      oldDelegate.color != color;
 }

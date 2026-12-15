@@ -75,7 +75,6 @@ import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/shell/presentation/door_screens.dart';
 import '../features/shell/presentation/watch_feed_screen.dart';
-import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
 import '../features/player/presentation/player_screen.dart';
 import '../features/tv/presentation/tv_home_screen.dart';
@@ -204,7 +203,7 @@ GoRouter goRouter(Ref ref) {
     if (!readSessionSplashDone()) return '/onboarding/auth-guide';
     if (!signedIn) return SGRoute.login.route;
     if (!readOnboardingCompletedSync()) return '/onboarding';
-    return SGRoute.library.route;
+    return '/vocab?hub=study';
   }
 
   return GoRouter(
@@ -1007,15 +1006,10 @@ GoRouter goRouter(Ref ref) {
     // 伴读 hub + session stay deep-linkable; no longer a left-rail shell branch.
     GoRoute(
       path: AppNavDestination.aiTutor.route,
-      pageBuilder: (BuildContext context, GoRouterState state) {
-        return _railPage(
-          state,
-          AiTutorScreen(
-            materialId: state.uri.queryParameters['material']?.trim() ?? '',
-            materialType: state.uri.queryParameters['type']?.trim() ?? '',
-          ),
-        );
-      },
+      builder: (BuildContext context, GoRouterState state) => AiTutorScreen(
+        materialId: state.uri.queryParameters['material']?.trim() ?? '',
+        materialType: state.uri.queryParameters['type']?.trim() ?? '',
+      ),
     ).fade(),
     GoRoute(
       path: '/ai-tutor/session',
@@ -1270,6 +1264,7 @@ StatefulShellRoute _primaryRailShell() {
               return _railPage(
                 state,
                 LibraryScreen(
+                  autofocusSearch: state.uri.queryParameters['search'] == '1',
                   initialView: _parseLibraryView(initialView),
                   selectForStudy:
                       state.uri.queryParameters['selectForStudy'] == '1',
@@ -1310,8 +1305,8 @@ StatefulShellRoute _primaryRailShell() {
                   state.uri.queryParameters['selectForStudy'] == '1';
               return _railPage(
                 state,
-                selectForStudy
-                    ? const ReadingHubScreen(selectForStudy: true)
+                selectForStudy || state.uri.queryParameters['view'] == 'library'
+                    ? ReadingHubScreen(selectForStudy: selectForStudy)
                     : const ReadDoorScreen(),
               );
             },
@@ -1323,6 +1318,9 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
+              if (state.uri.queryParameters['hub'] == 'study') {
+                return _railPage(state, const StudyDoorScreen());
+              }
               final String? tabQ = state.uri.queryParameters['tab'];
               final int tab = switch ((tabQ ?? '').trim()) {
                 'graph' || 'map' || 'roots' => 1,
@@ -1409,8 +1407,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              // 游戏首屏 = 森林守卫大厅；关卡地图、弹珠台、宠物房都从这里进。
-              return _railPage(state, const WgHallScreen(asModule: true));
+              return _railPage(state, const PlayDoorScreen());
             },
           ),
         ],

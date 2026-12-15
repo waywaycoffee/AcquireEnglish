@@ -79,7 +79,7 @@ class _FirstOpenOnboardingScreenState
       context.go('${SGRoute.vocabularyPlacement.route}?firstOpen=1&mode=quick');
       return;
     }
-    context.go('/home');
+    context.go('/vocab?hub=study');
     if (contentRoute != null && contentRoute.isNotEmpty) {
       context.push(contentRoute);
     }

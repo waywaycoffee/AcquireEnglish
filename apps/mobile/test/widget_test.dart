@@ -143,12 +143,19 @@ void main() {
     );
     await _pumpFrames(tester);
 
-    final Finder speedChip = find.byKey(
-      const ValueKey<String>('study-chip-speed'),
+    final Finder speedChip = find.ancestor(
+      of: find.byTooltip('倍速'),
+      matching: find.byType(PopupMenuButton<String>),
     );
-    expect(speedChip, findsOneWidget);
     final PopupMenuButton<String> menu = tester.widget<PopupMenuButton<String>>(
       speedChip,
+    );
+    expect(
+      menu
+          .itemBuilder(tester.element(speedChip))
+          .whereType<PopupMenuItem<String>>()
+          .map((item) => item.value),
+      contains('1.25×'),
     );
     menu.onSelected!('1.25×');
     await _pumpFrames(tester);

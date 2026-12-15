@@ -320,6 +320,8 @@ void main() {
               .map((LibraryCourseData course) => course.id),
           <String>[sheldon.id, peppa.id],
         );
+        // Model the lifecycle pause that flushes the debounced playback journal.
+        await notifier.flushPendingProgress();
         final ProviderContainer restored = ProviderContainer();
         addTearDown(restored.dispose);
         expect(

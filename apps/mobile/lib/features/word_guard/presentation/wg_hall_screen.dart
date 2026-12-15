@@ -10,6 +10,7 @@ import '../domain/wg_rotating_games.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import 'forest_cinema.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'wg_pachinko_screen.dart';
@@ -488,6 +489,11 @@ class _Header extends StatelessWidget {
               shadows: <Shadow>[Shadow(color: Colors.black54, blurRadius: 4)],
             ),
           ),
+        ),
+        IconButton(
+          tooltip: '动作图鉴',
+          icon: const Icon(Icons.movie_filter_rounded, color: Colors.white),
+          onPressed: () => openForestCinema(context),
         ),
         Material(
           color: Colors.black.withValues(alpha: 0.35),

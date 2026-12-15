@@ -227,6 +227,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
   int _scrollFollowGeneration = 0;
   DateTime? _userDragPausedAt;
   String? _lastSelectedPlainText;
+
   /// Line text used as phrase-selection key (space-split chips can't drag-select).
   String? _phraseAnchorLine;
   int? _phraseAnchorIndex;
@@ -238,8 +239,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
   bool get _showCurrentOnly => widget.showCurrentOnly;
 
   /// App is dark-first; studyDarkStyle alone used to leave phone UI light.
-  bool get _darkShell =>
-      widget.studyDarkStyle || AppDesignTokens.isDark;
+  bool get _darkShell => widget.studyDarkStyle || AppDesignTokens.isDark;
 
   bool _isChunkKindEnabled(SubtitleChunkKind kind) {
     final Set<SubtitleChunkKind>? enabled = widget.enabledChunkKinds;
@@ -748,13 +748,14 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
     final String word = normalizeWord(rawWord);
     if (word.isEmpty) return;
     // Count encounters for active favorited 生词 (and legacy learned lookups).
-    final bool trackFavorite =
-        widget.savedVocabularyWords.contains(word);
-    final bool trackLearned =
-        widget.learnedVocabularyWords.contains(word);
+    final bool trackFavorite = widget.savedVocabularyWords.contains(word);
+    final bool trackLearned = widget.learnedVocabularyWords.contains(word);
     if (!trackFavorite && !trackLearned) return;
     unawaited(() async {
-      final int count = await WordEncounterStore().recordContext(word, sentence);
+      final int count = await WordEncounterStore().recordContext(
+        word,
+        sentence,
+      );
       if (!mounted) return;
       _showMessage(
         context,
@@ -1133,8 +1134,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
         body: hardsub
             ? '硬字幕烧在画面里，不能直接点词跟读。点下方用语音识别生成可学习的词级字幕。'
             : (hasEmbedded
-                ? '内嵌软字幕还需提取后才能点词。可点下方语音识别生成学习字幕。'
-                : '点击下方按钮，用语音识别自动生成可跟读的词级同步字幕。'),
+                  ? '内嵌软字幕还需提取后才能点词。可点下方语音识别生成学习字幕。'
+                  : '点击下方按钮，用语音识别自动生成可跟读的词级同步字幕。'),
         showAiGenerateSubtitles: widget.showAiGenerateSubtitles,
         generatingAiSubtitles: emptyGenerating,
         progressValue: emptyProgressValue,
@@ -1338,7 +1339,9 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Text(
-                              (widget.activeDifficultyLabel ?? '').trim().isEmpty
+                              (widget.activeDifficultyLabel ?? '')
+                                      .trim()
+                                      .isEmpty
                                   ? '正在学习'
                                   : widget.activeDifficultyLabel!.trim(),
                               style: TextStyle(
@@ -1380,312 +1383,226 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          if (dark) ...<Widget>[
-                            Row(
-                              children: <Widget>[
-                                Icon(
-                                  Icons.lock_open_rounded,
-                                  size: 16,
-                                  color: active
-                                      ? shell.textSecondary
-                                      : shell.textMuted.withValues(
-                                          alpha: textOpacity,
-                                        ),
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  line.startTime,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: active
-                                        ? shell.textSecondary
-                                        : inactiveStartTimeColor.withValues(
-                                            alpha: textOpacity,
-                                          ),
-                                  ),
-                                ),
-                                Expanded(
-                                  child:
-                                      active && widget.onTogglePlaying != null
-                                      ? Center(
-                                          child: IconButton(
-                                            onPressed: widget.onTogglePlaying,
-                                            visualDensity:
-                                                VisualDensity.compact,
-                                            padding: EdgeInsets.zero,
-                                            constraints: const BoxConstraints(
-                                              minWidth: 36,
-                                              minHeight: 36,
-                                            ),
-                                            icon: Icon(
-                                              widget.isPlaying
-                                                  ? Icons.pause_rounded
-                                                  : Icons.play_arrow_rounded,
-                                              color: shell.textPrimary,
-                                              size: 26,
-                                            ),
-                                          ),
-                                        )
-                                      : const SizedBox.shrink(),
-                                ),
-                                if (widget.onEditSubtitleLine != null)
-                                  IconButton(
-                                    tooltip: '改这句字幕',
-                                    onPressed: () =>
-                                        _beginInlineEdit(originalIndex, line),
-                                    visualDensity: VisualDensity.compact,
+                          LayoutBuilder(
+                            builder:
+                                (BuildContext context, BoxConstraints box) {
+                                  final bool narrow = box.maxWidth < 340;
+                                  final double btn = narrow ? 36.0 : 40.0;
+                                  final Size btnSize = Size(btn, btn);
+                                  ButtonStyle tonal({
+                                    required Color bg,
+                                    required Color fg,
+                                  }) => FilledButton.styleFrom(
+                                    backgroundColor: bg,
+                                    foregroundColor: fg,
+                                    minimumSize: btnSize,
+                                    fixedSize: btnSize,
                                     padding: EdgeInsets.zero,
-                                    constraints: const BoxConstraints(
-                                      minWidth: 36,
-                                      minHeight: 36,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
                                     ),
-                                    icon: Icon(
-                                      Icons.edit_rounded,
-                                      color: shell.textSecondary,
-                                      size: 20,
+                                  );
+                                  final Color chipIdleBg = dark
+                                      ? AppDesignTokens.softGray
+                                      : const Color(0xFFF3F4F7);
+                                  final Color chipIdleFg = dark
+                                      ? AppDesignTokens.textSecondary
+                                      : const Color(0xFF667085);
+                                  final Color chipActiveBg = dark
+                                      ? AppDesignTokens.successSoft
+                                      : const Color(0xFFDFF8C8);
+                                  final Color chipActiveFg = dark
+                                      ? AppDesignTokens.brandGreen
+                                      : AppDesignTokens.brandGreenDark;
+                                  final Color chipInfoBg = dark
+                                      ? AppDesignTokens.infoSoft
+                                      : const Color(0xFFE8F1FF);
+                                  final Color chipInfoFg =
+                                      AppDesignTokens.primaryBlue;
+                                  final List<Widget> actions = <Widget>[
+                                    FilledButton.tonal(
+                                      onPressed: active
+                                          ? widget.onTogglePlaying
+                                          : () =>
+                                                widget.onTapLine(originalIndex),
+                                      style: tonal(
+                                        bg: active ? chipActiveBg : chipIdleBg,
+                                        fg: active ? chipActiveFg : chipInfoFg,
+                                      ),
+                                      child: Icon(
+                                        active && widget.isPlaying
+                                            ? Icons.pause_rounded
+                                            : Icons.play_arrow_rounded,
+                                        size: narrow ? 18 : 22,
+                                      ),
                                     ),
-                                  ),
-                                Builder(
-                                  builder: (BuildContext context) {
-                                    final bool bookmarked =
-                                        widget.isLineBookmarked?.call(
+                                    if (widget.onAssessLine !=
+                                        null) ...<Widget>[
+                                      const SizedBox(width: 4),
+                                      IconButton.filledTonal(
+                                        key: ValueKey<String>(
+                                          'subtitle-line-assess-$originalIndex',
+                                        ),
+                                        tooltip:
+                                            pronunciationUnavailableReason ??
+                                            '跟读录音',
+                                        onPressed:
+                                            pronunciationUnavailableReason ==
+                                                null
+                                            ? () => widget.onAssessLine!(
+                                                originalIndex,
+                                              )
+                                            : null,
+                                        icon: Icon(
+                                          Icons.mic_rounded,
+                                          size: narrow ? 18 : 20,
+                                        ),
+                                        style: IconButton.styleFrom(
+                                          foregroundColor: chipInfoFg,
+                                          backgroundColor: chipIdleBg,
+                                          minimumSize: btnSize,
+                                          fixedSize: btnSize,
+                                          padding: EdgeInsets.zero,
+                                          tapTargetSize:
+                                              MaterialTapTargetSize.shrinkWrap,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(width: 4),
+                                    FilledButton.tonal(
+                                      key: ValueKey<String>(
+                                        'subtitle-line-loop-$originalIndex',
+                                      ),
+                                      onPressed: () =>
+                                          widget.onLoopFromLine(originalIndex),
+                                      style: tonal(
+                                        bg: isLooping
+                                            ? chipActiveBg
+                                            : chipIdleBg,
+                                        fg: isLooping
+                                            ? chipActiveFg
+                                            : chipIdleFg,
+                                      ),
+                                      child: Icon(
+                                        Icons.repeat_one_rounded,
+                                        size: narrow ? 18 : 22,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Builder(
+                                      builder: (BuildContext context) {
+                                        final bool bookmarked =
+                                            widget.isLineBookmarked?.call(
                                               originalIndex,
                                             ) ??
                                             false;
-                                    return IconButton(
-                                      tooltip: bookmarked ? '已收藏句子' : '收藏句子',
-                                      onPressed: () =>
-                                          widget.onBookmarkLine(originalIndex),
-                                      visualDensity: VisualDensity.compact,
-                                      padding: EdgeInsets.zero,
-                                      constraints: const BoxConstraints(
-                                        minWidth: 36,
-                                        minHeight: 36,
-                                      ),
-                                      icon: Icon(
-                                        bookmarked
-                                            ? Icons.favorite_rounded
-                                            : Icons.favorite_border_rounded,
-                                        color: bookmarked
-                                            ? shell.favorite
-                                            : shell.textSecondary,
-                                        size: 20,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ] else
-                            LayoutBuilder(
-                              builder:
-                                  (BuildContext context, BoxConstraints box) {
-                                final bool narrow = box.maxWidth < 340;
-                                final double btn = narrow ? 36.0 : 40.0;
-                                final Size btnSize = Size(btn, btn);
-                                ButtonStyle tonal({
-                                  required Color bg,
-                                  required Color fg,
-                                }) => FilledButton.styleFrom(
-                                  backgroundColor: bg,
-                                  foregroundColor: fg,
-                                  minimumSize: btnSize,
-                                  fixedSize: btnSize,
-                                  padding: EdgeInsets.zero,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                );
-                                final Color chipIdleBg = dark
-                                    ? AppDesignTokens.softGray
-                                    : const Color(0xFFF3F4F7);
-                                final Color chipIdleFg = dark
-                                    ? AppDesignTokens.textSecondary
-                                    : const Color(0xFF667085);
-                                final Color chipActiveBg = dark
-                                    ? AppDesignTokens.successSoft
-                                    : const Color(0xFFDFF8C8);
-                                final Color chipActiveFg = dark
-                                    ? AppDesignTokens.brandGreen
-                                    : AppDesignTokens.brandGreenDark;
-                                final Color chipInfoBg = dark
-                                    ? AppDesignTokens.infoSoft
-                                    : const Color(0xFFE8F1FF);
-                                final Color chipInfoFg =
-                                    AppDesignTokens.primaryBlue;
-                                final List<Widget> actions = <Widget>[
-                                  FilledButton.tonal(
-                                    onPressed: active
-                                        ? widget.onTogglePlaying
-                                        : () =>
-                                              widget.onTapLine(originalIndex),
-                                    style: tonal(
-                                      bg: active ? chipActiveBg : chipIdleBg,
-                                      fg: active ? chipActiveFg : chipInfoFg,
+                                        return FilledButton.tonal(
+                                          onPressed: () => widget
+                                              .onBookmarkLine(originalIndex),
+                                          style: tonal(
+                                            bg: bookmarked
+                                                ? (dark
+                                                      ? AppDesignTokens
+                                                            .dangerSoft
+                                                      : const Color(0xFFFFE0E0))
+                                                : (dark
+                                                      ? const Color(0xFF3A3220)
+                                                      : const Color(
+                                                          0xFFFFF7D6,
+                                                        )),
+                                            fg: bookmarked
+                                                ? AppDesignTokens.dangerText
+                                                : (dark
+                                                      ? const Color(0xFFFFD699)
+                                                      : const Color(
+                                                          0xFFB58600,
+                                                        )),
+                                          ),
+                                          child: Icon(
+                                            bookmarked
+                                                ? Icons.favorite_rounded
+                                                : Icons.favorite_border_rounded,
+                                            size: narrow ? 18 : 22,
+                                          ),
+                                        );
+                                      },
                                     ),
-                                    child: Icon(
-                                      active && widget.isPlaying
-                                          ? Icons.pause_rounded
-                                          : Icons.play_arrow_rounded,
-                                      size: narrow ? 18 : 22,
-                                    ),
-                                  ),
-                                  if (widget.onAssessLine != null) ...<Widget>[
-                                    const SizedBox(width: 4),
-                                    IconButton.filledTonal(
-                                      key: ValueKey<String>(
-                                        'subtitle-line-assess-$originalIndex',
-                                      ),
-                                      tooltip:
-                                          pronunciationUnavailableReason ??
-                                          '跟读录音',
-                                      onPressed:
-                                          pronunciationUnavailableReason ==
-                                              null
-                                          ? () => widget.onAssessLine!(
-                                              originalIndex,
-                                            )
-                                          : null,
-                                      icon: Icon(
-                                        Icons.mic_rounded,
-                                        size: narrow ? 18 : 20,
-                                      ),
-                                      style: IconButton.styleFrom(
-                                        foregroundColor: chipInfoFg,
-                                        backgroundColor: chipIdleBg,
-                                        minimumSize: btnSize,
-                                        fixedSize: btnSize,
-                                        padding: EdgeInsets.zero,
-                                        tapTargetSize: MaterialTapTargetSize
-                                            .shrinkWrap,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            14,
+                                    if (!narrow &&
+                                        widget.onEditSubtitleLine !=
+                                            null) ...<Widget>[
+                                      const SizedBox(width: 4),
+                                      Tooltip(
+                                        message: '改这句字幕',
+                                        child: FilledButton.tonal(
+                                          onPressed: () => _beginInlineEdit(
+                                            originalIndex,
+                                            line,
+                                          ),
+                                          style: tonal(
+                                            bg: chipInfoBg,
+                                            fg: chipInfoFg,
+                                          ),
+                                          child: Icon(
+                                            Icons.edit_rounded,
+                                            size: narrow ? 18 : 22,
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                  const SizedBox(width: 4),
-                                  FilledButton.tonal(
-                                    key: ValueKey<String>(
-                                      'subtitle-line-loop-$originalIndex',
-                                    ),
-                                    onPressed: () =>
-                                        widget.onLoopFromLine(originalIndex),
-                                    style: tonal(
-                                      bg: isLooping ? chipActiveBg : chipIdleBg,
-                                      fg: isLooping ? chipActiveFg : chipIdleFg,
-                                    ),
-                                    child: Icon(
-                                      Icons.repeat_one_rounded,
-                                      size: narrow ? 18 : 22,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Builder(
-                                    builder: (BuildContext context) {
-                                      final bool bookmarked =
-                                          widget.isLineBookmarked?.call(
-                                                originalIndex,
-                                              ) ??
-                                              false;
-                                      return FilledButton.tonal(
-                                        onPressed: () => widget
-                                            .onBookmarkLine(originalIndex),
-                                        style: tonal(
-                                          bg: bookmarked
-                                              ? (dark
-                                                    ? AppDesignTokens.dangerSoft
-                                                    : const Color(0xFFFFE0E0))
-                                              : (dark
-                                                    ? const Color(0xFF3A3220)
-                                                    : const Color(0xFFFFF7D6)),
-                                          fg: bookmarked
-                                              ? AppDesignTokens.dangerText
-                                              : (dark
-                                                    ? const Color(0xFFFFD699)
-                                                    : const Color(0xFFB58600)),
-                                        ),
-                                        child: Icon(
-                                          bookmarked
-                                              ? Icons.favorite_rounded
-                                              : Icons.favorite_border_rounded,
-                                          size: narrow ? 18 : 22,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                  if (!narrow &&
-                                      widget.onEditSubtitleLine !=
-                                          null) ...<Widget>[
+                                    ],
                                     const SizedBox(width: 4),
-                                    Tooltip(
-                                      message: '改这句字幕',
-                                      child: FilledButton.tonal(
-                                        onPressed: () => _beginInlineEdit(
-                                          originalIndex,
-                                          line,
-                                        ),
-                                        style: tonal(
-                                          bg: chipInfoBg,
-                                          fg: chipInfoFg,
-                                        ),
-                                        child: Icon(
-                                          Icons.edit_rounded,
-                                          size: narrow ? 18 : 22,
-                                        ),
+                                    FilledButton.tonal(
+                                      onPressed: () => _openActions(
+                                        context,
+                                        line,
+                                        originalIndex,
+                                      ),
+                                      style: tonal(
+                                        bg: chipIdleBg,
+                                        fg: chipIdleFg,
+                                      ),
+                                      child: Icon(
+                                        Icons.more_horiz_rounded,
+                                        size: narrow ? 18 : 22,
                                       ),
                                     ),
-                                  ],
-                                  const SizedBox(width: 4),
-                                  FilledButton.tonal(
-                                    onPressed: () => _openActions(
-                                      context,
-                                      line,
-                                      originalIndex,
-                                    ),
-                                    style: tonal(
-                                      bg: chipIdleBg,
-                                      fg: chipIdleFg,
-                                    ),
-                                    child: Icon(
-                                      Icons.more_horiz_rounded,
-                                      size: narrow ? 18 : 22,
-                                    ),
-                                  ),
-                                ];
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Text(
-                                      line.startTime,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        color: active
-                                            ? (dark
-                                                  ? AppDesignTokens.brandGreen
-                                                  : const Color(0xFF7E8A82))
-                                            : inactiveStartTimeColor.withValues(
-                                                alpha: textOpacity,
-                                              ),
+                                  ];
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        line.startTime,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          color: active
+                                              ? (dark
+                                                    ? AppDesignTokens.brandGreen
+                                                    : const Color(0xFF7E8A82))
+                                              : inactiveStartTimeColor
+                                                    .withValues(
+                                                      alpha: textOpacity,
+                                                    ),
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(children: actions),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
+                                      const SizedBox(height: 6),
+                                      SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(children: actions),
+                                      ),
+                                    ],
+                                  );
+                                },
+                          ),
                           SizedBox(height: dark ? 4 : 8),
                           if (blindHidden) ...<Widget>[
                             Container(
@@ -1851,12 +1768,17 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                               ),
                           ],
                           if (widget.episodeId != null)
-                            Align(alignment: Alignment.bottomRight, child: SentenceRecordingButton(
-                              episodeId: widget.episodeId!, line: line,
-                              pauseVideo: () {
-                                if (widget.isPlaying) widget.onTogglePlaying?.call();
-                              },
-                            )),
+                            Align(
+                              alignment: Alignment.bottomRight,
+                              child: SentenceRecordingButton(
+                                episodeId: widget.episodeId!,
+                                line: line,
+                                pauseVideo: () {
+                                  if (widget.isPlaying)
+                                    widget.onTogglePlaying?.call();
+                                },
+                              ),
+                            ),
                           const _SelectableLineBreak(),
                         ],
                       ),
@@ -1864,7 +1786,10 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                   ),
                 ),
               );
-              FrameJankMeter.spanAccum('subsrow.build', rowWatch.elapsedMicroseconds);
+              FrameJankMeter.spanAccum(
+                'subsrow.build',
+                rowWatch.elapsedMicroseconds,
+              );
               return rowTree;
             },
             separatorBuilder: (_, __) => Padding(
@@ -1902,9 +1827,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
             padding: const EdgeInsets.fromLTRB(10, 0, 10, 6),
             child: Row(
               children: <Widget>[
-                for (final SubtitleChunkKind kind in SubtitleChunkKind.values) ...<
-                  Widget
-                >[
+                for (final SubtitleChunkKind kind
+                    in SubtitleChunkKind.values) ...<Widget>[
                   _ChunkKindToggleChip(
                     kind: kind,
                     selected: _isChunkKindEnabled(kind),
@@ -1936,14 +1860,10 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: _darkShell
-                    ? shell.chipIdle
-                    : const Color(0xFFF2F6F3),
+                color: _darkShell ? shell.chipIdle : const Color(0xFFF2F6F3),
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                  color: _darkShell
-                      ? shell.border
-                      : const Color(0xFFE1E7E1),
+                  color: _darkShell ? shell.border : const Color(0xFFE1E7E1),
                 ),
               ),
               child: Padding(
@@ -2107,10 +2027,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                     widget.onResetEpisodeSubtitles != null)
                   TextButton.icon(
                     onPressed: widget.onResetEpisodeSubtitles,
-                    icon: Icon(
-                      Icons.restart_alt_rounded,
-                      color: toolbarColor,
-                    ),
+                    icon: Icon(Icons.restart_alt_rounded, color: toolbarColor),
                     label: Text('重新识别', style: TextStyle(color: toolbarColor)),
                   ),
               ],
@@ -2159,71 +2076,6 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
       },
     );
     controller.dispose();
-    return edited;
-  }
-
-  Future<({String english, String chinese})?> _askSubtitleEdit(
-    BuildContext context,
-    PlayerSubtitleLine line,
-  ) async {
-    final TextEditingController englishController = TextEditingController(
-      text: line.english,
-    );
-    final TextEditingController chineseController = TextEditingController(
-      text: line.chinese,
-    );
-    final ({String english, String chinese})? edited =
-        await showDialog<({String english, String chinese})>(
-          context: context,
-          builder: (BuildContext context) {
-            return AlertDialog(
-              scrollable: true,
-              title: const Text('手工修改字幕'),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    TextField(
-                      controller: englishController,
-                      autofocus: true,
-                      minLines: 2,
-                      maxLines: 5,
-                      decoration: const InputDecoration(
-                        labelText: '英文',
-                        hintText: '按视频里的句子修改',
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: chineseController,
-                      minLines: 2,
-                      maxLines: 5,
-                      decoration: const InputDecoration(
-                        labelText: '中文',
-                        hintText: '可同步改正译文',
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('取消'),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.of(context).pop((
-                    english: englishController.text.trim(),
-                    chinese: chineseController.text.trim(),
-                  )),
-                  child: const Text('保存'),
-                ),
-              ],
-            );
-          },
-        );
-    englishController.dispose();
-    chineseController.dispose();
     return edited;
   }
 
@@ -2324,7 +2176,11 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                     title: const Text('AI 拆分字幕'),
                     onTap: () => Navigator.of(context).pop('split'),
                   ),
-                  for (int count = 2; count <= 4 && index + count <= widget.lines.length; count++)
+                  for (
+                    int count = 2;
+                    count <= 4 && index + count <= widget.lines.length;
+                    count++
+                  )
                     ListTile(
                       leading: const Icon(Icons.merge_type),
                       title: Text('AI 合并从这里开始的 $count 段字幕'),
@@ -2437,7 +2293,10 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
       case 'merge:2':
       case 'merge:3':
       case 'merge:4':
-        await widget.onResegment?.call(index, int.parse(action!.split(':').last));
+        await widget.onResegment?.call(
+          index,
+          int.parse(action.split(':').last),
+        );
         return;
       case 'ai-explain':
         widget.onAiExplain(index);
@@ -2646,8 +2505,9 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
         .map((String word) => _WordToken(value: word))
         .toList(growable: false);
     final StudyShellColors? shell = shellColors;
-    final int? phraseAnchor =
-        _phraseAnchorLine == text ? _phraseAnchorIndex : null;
+    final int? phraseAnchor = _phraseAnchorLine == text
+        ? _phraseAnchorIndex
+        : null;
     final Map<int, SubtitleChunkSpan> chunkHits =
         widget.chunkHighlighter?.matchLine(text) ??
         const <int, SubtitleChunkSpan>{};
@@ -2666,10 +2526,11 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                 widget.highlightWords &&
                 highlightIndex != null &&
                 index == highlightIndex;
-            final bool phraseSelected = phraseAnchor != null &&
-                index == phraseAnchor;
-            final SubtitleChunkSpan? chunkSpan =
-                _visibleChunkSpan(chunkHits[index]);
+            final bool phraseSelected =
+                phraseAnchor != null && index == phraseAnchor;
+            final SubtitleChunkSpan? chunkSpan = _visibleChunkSpan(
+              chunkHits[index],
+            );
             // 「生词」chip gates word-book favorites (and highlighter vocab spans).
             final SubtitleVocabMark vocabMark =
                 !_isChunkKindEnabled(SubtitleChunkKind.vocab)
@@ -2698,7 +2559,8 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                     fallback: vocabWordColor,
                     onDarkVideo: false,
                   );
-            final Color wordColor = karaoke &&
+            final Color wordColor =
+                karaoke &&
                     vocabMark == SubtitleVocabMark.none &&
                     chunkSpan == null
                 ? SubtitleWordHighlightStyle.textColor(
@@ -2934,8 +2796,8 @@ class _SubtitlePlaceholder extends StatelessWidget {
     // by ~26px (yellow/black stripes). Scroll + compact generating layout.
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final bool tight = constraints.hasBoundedHeight &&
-            constraints.maxHeight < 280;
+        final bool tight =
+            constraints.hasBoundedHeight && constraints.maxHeight < 280;
         final bool generating = generatingAiSubtitles;
         final double minHeight = constraints.hasBoundedHeight
             ? constraints.maxHeight
@@ -3035,8 +2897,7 @@ class _SubtitlePlaceholder extends StatelessWidget {
                   ],
                   FilledButton.icon(
                     key: const ValueKey<String>('study-asr-generate'),
-                    onPressed:
-                        generating ? null : onGenerateAiSubtitles,
+                    onPressed: generating ? null : onGenerateAiSubtitles,
                     style: FilledButton.styleFrom(
                       backgroundColor: shell.accent,
                       foregroundColor: Colors.white,
@@ -3069,10 +2930,7 @@ class _SubtitlePlaceholder extends StatelessWidget {
 }
 
 class _SubtitleMarkTag extends StatelessWidget {
-  const _SubtitleMarkTag({
-    required this.label,
-    required this.color,
-  });
+  const _SubtitleMarkTag({required this.label, required this.color});
 
   final String label;
   final Color color;
@@ -3153,8 +3011,9 @@ class _ChunkKindToggleChip extends StatelessWidget {
               fontWeight: FontWeight.w800,
               color: selected
                   ? ink
-                  : (onDarkVideo ? shell.textMuted : fallbackColor)
-                      .withValues(alpha: selected ? 1 : 0.72),
+                  : (onDarkVideo ? shell.textMuted : fallbackColor).withValues(
+                      alpha: selected ? 1 : 0.72,
+                    ),
             ),
           ),
         ),
@@ -3184,8 +3043,9 @@ class _SubtitleLineStudyHooks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color idleFg =
-        dark ? shell.textSecondary : AppDesignTokens.textSecondary;
+    final Color idleFg = dark
+        ? shell.textSecondary
+        : AppDesignTokens.textSecondary;
     final Color idleBg = dark ? shell.surfaceRaised : AppDesignTokens.softGray;
     final Color idleBorder = dark ? shell.border : AppDesignTokens.borderGray;
     final Color redIcon = AppDesignTokens.dangerText;

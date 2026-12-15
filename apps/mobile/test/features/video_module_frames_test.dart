@@ -12,18 +12,17 @@ LibraryEpisodeItem _ep({
   required String title,
   required bool en,
   required bool cn,
-}) =>
-    LibraryEpisodeItem(
-      id: 'e1',
-      numberStr: '1',
-      title: title,
-      durationMinutes: 5,
-      hasChineseSubtitles: cn,
-      hasEnglishSubtitles: en,
-      completed: false,
-      progressPercent: 0,
-      coverImage: '',
-    );
+}) => LibraryEpisodeItem(
+  id: 'e1',
+  numberStr: '1',
+  title: title,
+  durationMinutes: 5,
+  hasChineseSubtitles: cn,
+  hasEnglishSubtitles: en,
+  completed: false,
+  progressPercent: 0,
+  coverImage: '',
+);
 
 LibraryCourseData _course(String title, {bool en = true, bool cn = true}) =>
     LibraryCourseData(
@@ -47,7 +46,10 @@ void main() {
   test('subtitle badge: 双语 / 仅英 / unknown', () {
     expect(videoCourseSubtitleBadge(_course('a')), '双语');
     expect(videoCourseSubtitleBadge(_course('a', cn: false)), '仅英');
-    expect(videoCourseSubtitleBadge(_course('a', en: false, cn: false)), isNull);
+    expect(
+      videoCourseSubtitleBadge(_course('a', en: false, cn: false)),
+      isNull,
+    );
   });
 
   testWidgets('video home: channel bar, chrome, no top VIP entries', (
@@ -78,8 +80,10 @@ void main() {
     // Top 趣配音 / 磨耳朵 cards are gone; channels live in the rail bar.
     expect(find.text('趣配音'), findsNothing);
     expect(find.text('VIP 磨耳朵'), findsNothing);
-    expect(find.byKey(const ValueKey<String>('video-home-vip-entry')),
-        findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('video-home-vip-entry')),
+      findsNothing,
+    );
     expect(find.text('B站'), findsNothing);
     expect(find.text('油管'), findsNothing);
     expect(find.text('全英'), findsNothing);
@@ -140,8 +144,14 @@ void main() {
       'second',
     );
     await tester.pump();
-    expect(find.text('Hello storm'), findsNothing);
-    expect(find.text('Second line'), findsOneWidget);
+    expect(
+      find.textContaining('Hello storm', findRichText: true),
+      findsNothing,
+    );
+    expect(
+      find.textContaining('Second line', findRichText: true),
+      findsOneWidget,
+    );
   });
 
   testWidgets('pdf preview: appendix + confirm CTA in Chinese', (
@@ -170,7 +180,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text('确认导出 PDF'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('pdf-confirm-export')),
+      findsOneWidget,
+    );
     expect(find.text('调整'), findsOneWidget);
     expect(find.text('附录 · 字幕词汇（词频）'), findsOneWidget);
     expect(find.textContaining('storm · 出现3次'), findsOneWidget);

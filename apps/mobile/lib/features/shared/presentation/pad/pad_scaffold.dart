@@ -25,6 +25,7 @@ class PadScaffold extends ConsumerStatefulWidget {
     this.showNavigation = true,
     this.showContinueLearning = true,
     this.backgroundColor,
+    this.arcade = false,
     this.autoCollapseSidebar,
   });
 
@@ -38,6 +39,7 @@ class PadScaffold extends ConsumerStatefulWidget {
   final bool showContinueLearning;
 
   /// Flat canvas override (e.g. library parchment). Skips bubble backdrop.
+  final bool arcade;
   final Color? backgroundColor;
 
   /// When null, non-home destinations auto-collapse the left rail.
@@ -81,8 +83,9 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 
   void _maybeAutoCollapse() {
     if (!mounted) return;
-    final SidebarCollapsedNotifier rail =
-        ref.read(sidebarCollapsedProvider.notifier);
+    final SidebarCollapsedNotifier rail = ref.read(
+      sidebarCollapsedProvider.notifier,
+    );
     rail.noteDestination(
       widget.currentDestination,
       autoCollapse: _shouldAutoCollapse,
@@ -118,28 +121,25 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       ),
     );
 
-    final bool earGrindActive =
-        ref.watch(earGrindProvider.select((EarGrindState s) => s.session != null));
+    final bool earGrindActive = ref.watch(
+      earGrindProvider.select((EarGrindState s) => s.session != null),
+    );
     final Widget scaffold = Scaffold(
       backgroundColor: scaffoldColor,
-      floatingActionButton: widget.showContinueLearning && !earGrindActive
+      floatingActionButton:
+          widget.showContinueLearning &&
+              !earGrindActive &&
+              MediaQuery.viewInsetsOf(context).bottom == 0
           ? const ContinueLearningButton()
           : null,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: widget.showNavigation
-            ? Column(
-                children: <Widget>[
-                  Expanded(child: content),
-                  ShellTabBar(
-                    current: widget.currentDestination,
-                    attachTourKeys: tourActive,
-                  ),
-                ],
-              )
-            : content,
-      ),
+      body: SafeArea(top: false, bottom: false, child: content),
+      bottomNavigationBar: widget.showNavigation
+          ? ShellTabBar(
+              arcade: widget.arcade,
+              current: widget.currentDestination,
+              attachTourKeys: tourActive,
+            )
+          : null,
     );
 
     final Widget withCd = Stack(

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home · 学习 v2 · teal light</title>
+<style>
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: "Noto Serif Display";
+    src: url("/usr/share/fonts/truetype/noto/NotoSerifDisplay-Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE UI";
+    src: url("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc") format("collection");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "AE Sans";
+    src: url("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #F3F1EE;
+    --bg2: #EAE7E2;
+    --lift: #FFFFFF;
+    --coral: #2A9D8F;
+    --coral-deep: #1F7F74;
+    --coral-soft: rgba(42, 157, 143, 0.14);
+    --coral-glow: rgba(42, 157, 143, 0.28);
+    --text: #1C2422;
+    --muted: #5E6A67;
+    --faint: #8A9491;
+    --line: rgba(28, 36, 34, 0.08);
+    --rail: #E8E5DF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d8d4ce;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    font-family: "AE UI", "AE Sans", sans-serif;
+    color: var(--text);
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 900px;
+    background:
+      radial-gradient(120% 70% at 88% -8%, rgba(42,157,143,0.16) 0%, transparent 55%),
+      radial-gradient(80% 50% at 0% 35%, rgba(180,160,120,0.18) 0%, transparent 60%),
+      linear-gradient(180deg, #F7F5F1 0%, var(--bg) 40%, #EDEAE4 100%);
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    display: flex;
+  }
+
+  .phone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    z-index: 5;
+  }
+
+  .rail {
+    width: 52px;
+    background: linear-gradient(180deg, #F0EDE7 0%, var(--rail) 100%);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 54px 0 20px;
+    gap: 18px;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+  .rail .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    font-size: 13px;
+  }
+  .rail .dot.active {
+    background: var(--coral-soft);
+    color: var(--coral);
+    box-shadow: 0 0 0 1px rgba(242,109,91,0.35);
+  }
+  .rail .dot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px 28px 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px 6px;
+    font-family: "AE Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .status .right { display: flex; gap: 5px; align-items: center; opacity: 0.9; font-size: 11px; }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+    padding: 0 2px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .brand .ae {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--coral);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .brand .name {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .brand .name span {
+    display: block;
+    font-family: "AE UI", sans-serif;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 1px;
+  }
+  .brand-actions { display: flex; align-items: center; gap: 10px; }
+  .bell {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    display: grid; place-items: center;
+    position: relative;
+    color: var(--coral);
+  }
+  .bell::after {
+    content: "";
+    position: absolute; top: 5px; right: 6px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(242,109,91,0.55);
+  }
+
+  .hello {
+    margin: 10px 2px 0;
+  }
+  .hello h1 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .hello p {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-style: italic;
+  }
+
+  .tabs {
+    margin: 12px 0 14px;
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .tabs button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: "AE UI", sans-serif;
+    font-size: 13px;
+    padding: 8px 0;
+    border-radius: 999px;
+  }
+  .tabs button.active {
+    background: linear-gradient(180deg, #3BB5A6 0%, var(--coral-deep) 100%);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(42,157,143,0.28);
+  }
+
+  .section {
+    margin-bottom: 16px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+  .sec-head h2 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-head h2::before {
+    content: "";
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--coral);
+    box-shadow: 0 0 12px var(--coral-glow);
+  }
+  .sec-head .meta {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+  .sec-head .chev {
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* —— 今日学习: two rows (视频 + 阅读) per ref-home-study-two-rows —— */
+  .video-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .video-card {
+    position: relative;
+    height: 112px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+  .video-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05) contrast(1.04);
+  }
+  .video-card .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(20,30,28,0.55) 100%);
+  }
+  .video-card .badge {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(242,109,91,0.45);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .video-card .badge em {
+    color: var(--coral);
+    font-style: normal;
+    margin-left: 2px;
+  }
+
+  .vocab-block {
+    margin-top: 12px;
+    padding: 10px 12px 11px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+  }
+  .vocab-block .kicker {
+    font-size: 11px;
+    color: var(--coral);
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .vocab-row {
+    display: flex;
+    gap: 0;
+  }
+  .vocab-row .stat {
+    flex: 1;
+    text-align: left;
+  }
+  .vocab-row .num {
+    font-family: "Noto Serif Display", serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .vocab-row .label {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .vocab-row .stat + .stat {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+
+  .sub-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 16px 2px 10px;
+  }
+  .sub-head .left {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .sub-head h3 {
+    font-family: "Noto Serif Display", "AE UI", serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .sub-head .hint {
+    font-size: 11px;
+    color: var(--faint);
+  }
+  .sub-head .chev {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .read-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .book {
+    height: 148px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      5px 0 0 rgba(255,255,255,0.05) inset,
+      0 12px 24px rgba(0,0,0,0.42);
+    transform: perspective(700px) rotateY(-5deg);
+    transform-origin: left center;
+  }
+  .book:nth-child(2) {
+    transform: perspective(700px) rotateY(-3deg);
+  }
+  .book img { width: 100%; height: 100%; object-fit: cover; }
+  .book .title {
+    position: absolute;
+    left: 10px; right: 10px; bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    line-height: 1.25;
+  }
+  .book .chip {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: var(--coral);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(42,157,143,0.35);
+  }
+
+  /* —— 今日复习: one composition —— */
+  .review-stage {
+    position: relative;
+    border-radius: 20px;
+    padding: 16px 14px 14px;
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgba(42,157,143,0.12) 0%, transparent 55%),
+      linear-gradient(165deg, #FFFFFF 0%, #F7F5F1 100%);
+    border: 1px solid rgba(42,157,143,0.18);
+    box-shadow: 0 10px 28px rgba(40,50,45,0.08);
+    overflow: hidden;
+  }
+  .review-stage::after {
+    content: "";
+    position: absolute;
+    width: 160px; height: 160px;
+    right: -40px; top: -50px;
+    background: radial-gradient(circle, rgba(42,157,143,0.16), transparent 70%);
+    pointer-events: none;
+  }
+
+  .due-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--coral);
+    text-transform: uppercase;
+    font-family: "AE Sans", sans-serif;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .due-grid {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .due-grid .cell {
+    flex: 1;
+  }
+  .due-grid .n {
+    font-family: "Noto Serif Display", serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .due-grid .l {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .tag.warn {
+    background: rgba(242,109,91,0.16);
+    border-color: rgba(242,109,91,0.45);
+    color: #1A6B62;
+    font-weight: 700;
+  }
+
+  .mastery {
+    margin-bottom: 14px;
+  }
+  .mastery .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .mastery .row .t {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mastery .row .v {
+    font-size: 11px;
+    color: var(--text);
+    font-family: "Noto Serif Display", serif;
+  }
+  .bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 42%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1F7F74, #4EC1B3);
+    box-shadow: 0 0 12px rgba(42,157,143,0.4);
+  }
+
+  .cta {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 13px 0;
+    font-family: "AE UI", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #3BB5A6 0%, #1F7F74 100%);
+    box-shadow: 0 10px 24px rgba(42,157,143,0.32);
+    letter-spacing: 0.04em;
+  }
+  .overdue {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #2A7A70;
+  }
+
+  .recent {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .recent .rh {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .recent .film {
+    display: flex;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .recent .thumb {
+    width: 92px;
+    height: 58px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .recent .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .log {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .log .left { display: flex; align-items: center; gap: 6px; }
+  .log .right { display: flex; align-items: center; gap: 6px; color: var(--coral); }
+</style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <aside class="rail" aria-label="sidebar">
+      <div class="dot active" title="首页">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </div>
+      <div class="dot" title="课程"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
+      <div class="dot" title="视频"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></div>
+      <div class="dot" title="口语"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="dot" title="阅读"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div>
+      <div class="dot" title="社区"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c1.5-3 4-4.5 6-4.5S14 16 15.5 19M14 15.5c1.2 0 2.7.7 4 2.5"/></svg></div>
+      <div class="dot" title="收藏"><svg viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.8 7.2 19l.9-5.4L4.2 9.7l5.4-.8z"/></svg></div>
+      <div class="dot" title="历史"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></div>
+    </aside>
+
+    <div class="main">
+      <div class="status">
+        <span>9:41</span>
+        <div class="right">●●● ▮▮▮ 100%</div>
+      </div>
+
+      <div class="brand-row">
+        <div class="brand">
+          <div class="ae">AE</div>
+          <div class="name">爱快英语<span>AcquireEnglish</span></div>
+        </div>
+        <div class="brand-actions">
+          <div class="bell">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17H9a4 4 0 0 1-4-4V10a7 7 0 0 1 14 0v3a4 4 0 0 1-4 4z"/><path d="M10 20h4"/></svg>
+          </div>
+          <img class="avatar" src="avatar.jpg" alt="" />
+        </div>
+      </div>
+
+      <div class="hello">
+        <h1>Good morning, Alex</h1>
+        <p>Keep your English edge sharp today.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="active">学习</button>
+        <button>推荐</button>
+        <button>配置</button>
+      </div>
+
+      <!-- 今日学习：视频行 + 阅读行（两行分离） -->
+      <section class="section" id="study">
+        <div class="sec-head">
+          <h2>今日学习</h2>
+          <span class="chev">›</span>
+        </div>
+
+        <!-- Row 1: 视频 covers side-by-side + 需背量 -->
+        <div class="video-row">
+          <div class="video-card">
+            <img src="mic.jpg" alt="" />
+            <div class="veil"></div>
+            <div class="badge">精听<em>18分</em></div>
+          </div>
+          <div class="video-card">
+            <img src="city.jpg" alt="" />
+            <div class="veil"></div>
+            <div class="badge">换一部</div>
+          </div>
+        </div>
+
+        <div class="vocab-block">
+          <div class="kicker">需要背的单词量</div>
+          <div class="vocab-row">
+            <div class="stat"><div class="num">28</div><div class="label">单词</div></div>
+            <div class="stat"><div class="num">9</div><div class="label">短语</div></div>
+            <div class="stat"><div class="num">5</div><div class="label">句子</div></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Reading covers -->
+        <div class="sub-head">
+          <div class="left">
+            <h3>Reading covers</h3>
+            <span class="hint">生词待学</span>
+          </div>
+          <span class="chev">›</span>
+        </div>
+        <div class="read-row">
+          <div class="book">
+            <img src="lake.jpg" alt="" />
+            <div class="chip">生词 12</div>
+            <div class="title">精听学习</div>
+          </div>
+          <div class="book">
+            <img src="read.jpg" alt="" />
+            <div class="chip">生词 8</div>
+            <div class="title">阅读精选</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 今日复习 -->
+      <section class="section" id="review">
+        <div class="sec-head">
+          <h2>今日复习</h2>
+          <span class="chev">›</span>
+        </div>
+
+        <div class="review-stage">
+          <div class="due-kicker">到期 Due</div>
+          <div class="due-grid">
+            <div class="cell"><div class="n">36</div><div class="l">单词</div></div>
+            <div class="cell"><div class="n">12</div><div class="l">短语</div></div>
+            <div class="cell"><div class="n">4</div><div class="l">句子</div></div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">剧句 7</span>
+            <span class="tag warn">错题 5</span>
+          </div>
+
+          <div class="mastery">
+            <div class="row">
+              <span class="t">场景掌握</span>
+              <span class="v">近14天 3/7 达标 · 42%</span>
+            </div>
+            <div class="bar"><i></i></div>
+          </div>
+
+          <button class="cta">开始复习</button>
+          <div class="overdue">有 1 项逾期</div>
+
+          <div class="recent">
+            <div class="rh">近期看过</div>
+            <div class="film">
+              <div class="thumb"><img src="study1.jpg" alt="" /></div>
+              <div class="thumb"><img src="study2.jpg" alt="" /></div>
+              <div class="thumb"><img src="study3.jpg" alt="" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="log">
+        <div class="left">ⓘ 今日学习日志</div>
+        <div class="right">无学习记录 ▢</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

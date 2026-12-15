@@ -151,6 +151,16 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
     );
   }
 
+  void refreshLocalDay() {
+    _flushPendingPlay();
+    state = state.copyWith();
+  }
+
+  void recordOralTurn({DateTime? occurredAt}) {
+    _updateDay(occurredAt ?? DateTime.now(), (LearningDailyRecord record) =>
+        record.copyWith(oralTurns: record.oralTurns + 1));
+  }
+
   void recordPlayDuration({
     required Duration duration,
     DateTime? occurredAt,
@@ -176,6 +186,11 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
       );
       return;
     }
+    final DateTime tick = occurredAt ?? DateTime.now();
+    if (_pendingPlayAt != null && _dayKey(tick) != _dayKey(_pendingPlayAt!)) {
+      _flushPendingPlay();
+    }
+    _pendingPlayAt ??= tick;
     switch (category) {
       case 'reading':
         _pendingReadingMs += duration.inMilliseconds;
@@ -186,7 +201,6 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
       default:
         _pendingOtherMs += duration.inMilliseconds;
     }
-    _pendingPlayAt ??= occurredAt ?? DateTime.now();
     _playFlushTimer ??= Timer(const Duration(seconds: 2), () {
       _playFlushTimer = null;
       _flushPendingPlay();
@@ -908,6 +922,7 @@ class LearningDailyRecord {
     required this.readArticleKeys,
     required this.shadowedSentenceKeys,
     required this.shadowingCount,
+    this.oralTurns = 0,
     required this.savedWordCount,
     required this.savedPhraseCount,
     required this.savedSentenceCount,
@@ -944,6 +959,7 @@ class LearningDailyRecord {
                   const <Object?>[])
               .cast<String>()
               .toSet(),
+      oralTurns: json['oralTurns'] as int? ?? 0,
       shadowingCount: json['shadowingCount'] as int? ?? 0,
       savedWordCount: json['savedWordCount'] as int? ?? 0,
       savedPhraseCount: json['savedPhraseCount'] as int? ?? 0,
@@ -979,6 +995,7 @@ class LearningDailyRecord {
   final Set<String> readArticleKeys;
   final Set<String> shadowedSentenceKeys;
   final int shadowingCount;
+  final int oralTurns;
   final int savedWordCount;
   final int savedPhraseCount;
   final int savedSentenceCount;
@@ -993,6 +1010,7 @@ class LearningDailyRecord {
       watchedVideoKeys.isNotEmpty ||
       readArticleKeys.isNotEmpty ||
       shadowedSentenceKeys.isNotEmpty ||
+      oralTurns > 0 ||
       shadowingCount > 0 ||
       favoriteSaveCount > 0;
 
@@ -1005,6 +1023,7 @@ class LearningDailyRecord {
     Set<String>? watchedVideoKeys,
     Set<String>? readArticleKeys,
     Set<String>? shadowedSentenceKeys,
+    int? oralTurns,
     int? shadowingCount,
     int? savedWordCount,
     int? savedPhraseCount,
@@ -1024,6 +1043,7 @@ class LearningDailyRecord {
       watchedVideoKeys: watchedVideoKeys ?? this.watchedVideoKeys,
       readArticleKeys: readArticleKeys ?? this.readArticleKeys,
       shadowedSentenceKeys: shadowedSentenceKeys ?? this.shadowedSentenceKeys,
+      oralTurns: oralTurns ?? this.oralTurns,
       shadowingCount: shadowingCount ?? this.shadowingCount,
       savedWordCount: savedWordCount ?? this.savedWordCount,
       savedPhraseCount: savedPhraseCount ?? this.savedPhraseCount,
@@ -1041,6 +1061,7 @@ class LearningDailyRecord {
         'watchedVideoKeys': watchedVideoKeys.toList(growable: false),
         'readArticleKeys': readArticleKeys.toList(growable: false),
         'shadowedSentenceKeys': shadowedSentenceKeys.toList(growable: false),
+        'oralTurns': oralTurns,
         'shadowingCount': shadowingCount,
         'savedWordCount': savedWordCount,
         'savedPhraseCount': savedPhraseCount,

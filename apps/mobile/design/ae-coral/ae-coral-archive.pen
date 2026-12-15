@@ -1,0 +1,453 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label 01-pre-video-redesign/aikua-player-redesign-mock.jpg",
+      "x": 0,
+      "y": 0,
+      "content": "01-pre-video-redesign/aikua-player-redesign-mock.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-01-pre-video-redesign-aikua-player-redesign-mock",
+      "name": "01-pre-video-redesign/aikua-player-redesign-mock.jpg",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/01-pre-video-redesign/aikua-player-redesign-mock.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label 01-pre-video-redesign/aikua-video-home-mock.jpg",
+      "x": 800,
+      "y": 0,
+      "content": "01-pre-video-redesign/aikua-video-home-mock.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-01-pre-video-redesign-aikua-video-home-mock-jpg",
+      "name": "01-pre-video-redesign/aikua-video-home-mock.jpg",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/01-pre-video-redesign/aikua-video-home-mock.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label 01-pre-video-redesign/aikua-video-home-no-dup-nav.jpg",
+      "x": 1600,
+      "y": 0,
+      "content": "01-pre-video-redesign/aikua-video-home-no-dup-nav.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-01-pre-video-redesign-aikua-video-home-no-dup-na",
+      "name": "01-pre-video-redesign/aikua-video-home-no-dup-nav.jpg",
+      "x": 1600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/01-pre-video-redesign/aikua-video-home-no-dup-nav.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label 01-pre-video-redesign/aikua-video-player-mock.jpg",
+      "x": 2400,
+      "y": 0,
+      "content": "01-pre-video-redesign/aikua-video-player-mock.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-01-pre-video-redesign-aikua-video-player-mock-jp",
+      "name": "01-pre-video-redesign/aikua-video-player-mock.jpg",
+      "x": 2400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/01-pre-video-redesign/aikua-video-player-mock.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label 02-video-redesign-drafts/aikua-files-dark.jpg",
+      "x": 3200,
+      "y": 0,
+      "content": "02-video-redesign-drafts/aikua-files-dark.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-02-video-redesign-drafts-aikua-files-dark-jpg",
+      "name": "02-video-redesign-drafts/aikua-files-dark.jpg",
+      "x": 3200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/aikua-files-dark.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label 02-video-redesign-drafts/aikua-home-dark.jpg",
+      "x": 4000,
+      "y": 0,
+      "content": "02-video-redesign-drafts/aikua-home-dark.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-02-video-redesign-drafts-aikua-home-dark-jpg",
+      "name": "02-video-redesign-drafts/aikua-home-dark.jpg",
+      "x": 4000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/aikua-home-dark.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label 02-video-redesign-drafts/aikua-home-distinct.jpg",
+      "x": 4800,
+      "y": 0,
+      "content": "02-video-redesign-drafts/aikua-home-distinct.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-02-video-redesign-drafts-aikua-home-distinct-jpg",
+      "name": "02-video-redesign-drafts/aikua-home-distinct.jpg",
+      "x": 4800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/aikua-home-distinct.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label 02-video-redesign-drafts/aikua-player-dark.jpg",
+      "x": 5600,
+      "y": 0,
+      "content": "02-video-redesign-drafts/aikua-player-dark.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-02-video-redesign-drafts-aikua-player-dark-jpg",
+      "name": "02-video-redesign-drafts/aikua-player-dark.jpg",
+      "x": 5600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/aikua-player-dark.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label 02-video-redesign-drafts/aikua-script-dark.jpg",
+      "x": 6400,
+      "y": 0,
+      "content": "02-video-redesign-drafts/aikua-script-dark.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-02-video-redesign-drafts-aikua-script-dark-jpg",
+      "name": "02-video-redesign-drafts/aikua-script-dark.jpg",
+      "x": 6400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/aikua-script-dark.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label 02-video-redesign-drafts/final-export-pdf.jpg",
+      "x": 7200,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-export-pdf.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-02-video-redesign-drafts-final-export-pdf-jpg",
+      "name": "02-video-redesign-drafts/final-export-pdf.jpg",
+      "x": 7200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-export-pdf.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-11",
+      "name": "label 02-video-redesign-drafts/final-player-entries.jpg",
+      "x": 8000,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-player-entries.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-11-02-video-redesign-drafts-final-player-entries-jp",
+      "name": "02-video-redesign-drafts/final-player-entries.jpg",
+      "x": 8000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-player-entries.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-12",
+      "name": "label 02-video-redesign-drafts/final-script-book.jpg",
+      "x": 8800,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-script-book.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-12-02-video-redesign-drafts-final-script-book-jpg",
+      "name": "02-video-redesign-drafts/final-script-book.jpg",
+      "x": 8800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-script-book.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-13",
+      "name": "label 02-video-redesign-drafts/final-video-files.jpg",
+      "x": 9600,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-video-files.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-13-02-video-redesign-drafts-final-video-files-jpg",
+      "name": "02-video-redesign-drafts/final-video-files.jpg",
+      "x": 9600,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-video-files.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-14",
+      "name": "label 02-video-redesign-drafts/final-video-home.jpg",
+      "x": 10400,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-video-home.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-14-02-video-redesign-drafts-final-video-home-jpg",
+      "name": "02-video-redesign-drafts/final-video-home.jpg",
+      "x": 10400,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-video-home.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-15",
+      "name": "label 02-video-redesign-drafts/final-vocab-freq.jpg",
+      "x": 11200,
+      "y": 0,
+      "content": "02-video-redesign-drafts/final-vocab-freq.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-15-02-video-redesign-drafts-final-vocab-freq-jpg",
+      "name": "02-video-redesign-drafts/final-vocab-freq.jpg",
+      "x": 11200,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/02-video-redesign-drafts/final-vocab-freq.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-16",
+      "name": "label 03-home-features-keep/aikua-app-home-keep.jpg",
+      "x": 12000,
+      "y": 0,
+      "content": "03-home-features-keep/aikua-app-home-keep.jpg",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-16-03-home-features-keep-aikua-app-home-keep-jpg",
+      "name": "03-home-features-keep/aikua-app-home-keep.jpg",
+      "x": 12000,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/archive/03-home-features-keep/aikua-app-home-keep.jpg",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

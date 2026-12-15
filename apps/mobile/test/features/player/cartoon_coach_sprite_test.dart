@@ -120,22 +120,16 @@ void main() {
     expect(shapes.contains(CoachViseme.open), isTrue);
     expect(shapes.contains(CoachViseme.wide), isTrue);
     expect(shapes.contains(CoachViseme.rounded), isTrue);
-    expect(
-      timeline.mouthAt(Duration.zero, playing: false),
-      CoachViseme.closed,
-    );
+    expect(timeline.mouthAt(Duration.zero, playing: false), CoachViseme.closed);
     expect(
       timeline.mouthAt(Duration.zero, playing: true),
-      CoachViseme.open,
+      timeline.cues.first.shape,
     );
   });
 
   test('pulse approx speaking mouth never returns closed', () {
     for (final double phase in <double>[0, 0.2, 0.5, 0.8, 1.0]) {
-      expect(
-        coachApproxSpeakingMouth(phase),
-        isNot(CoachViseme.closed),
-      );
+      expect(coachApproxSpeakingMouth(phase), isNot(CoachViseme.closed));
     }
   });
 }

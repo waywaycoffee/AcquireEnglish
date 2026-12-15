@@ -19,6 +19,7 @@ class EpisodeSubtitleEditorScreen extends StatefulWidget {
     this.englishPath,
     this.chinesePath,
     this.sourceKey,
+    this.videoPath,
     this.onSaved,
     super.key,
   });
@@ -29,6 +30,7 @@ class EpisodeSubtitleEditorScreen extends StatefulWidget {
   final String? englishPath;
   final String? chinesePath;
   final String? sourceKey;
+  final String? videoPath;
   final FutureOr<void> Function(List<PlayerSubtitleLine> lines)? onSaved;
 
   static Future<List<PlayerSubtitleLine>?> open(
@@ -39,6 +41,7 @@ class EpisodeSubtitleEditorScreen extends StatefulWidget {
     String? englishPath,
     String? chinesePath,
     String? sourceKey,
+    String? videoPath,
     FutureOr<void> Function(List<PlayerSubtitleLine> lines)? onSaved,
   }) {
     return Navigator.of(context).push<List<PlayerSubtitleLine>>(
@@ -50,6 +53,7 @@ class EpisodeSubtitleEditorScreen extends StatefulWidget {
           englishPath: englishPath,
           chinesePath: chinesePath,
           sourceKey: sourceKey,
+          videoPath: videoPath,
           onSaved: onSaved,
         ),
       ),
@@ -292,6 +296,7 @@ class _EpisodeSubtitleEditorScreenState
           await persistManualSubtitleEdits(
             episodeId: widget.episodeId,
             lines: lines,
+            videoPath: widget.videoPath,
             sourceKey: widget.sourceKey,
           );
       if (files == null) {

@@ -1,227 +1,122 @@
-﻿import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter/material.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
-import '../../shared/presentation/pad/pad_scaffold.dart';
-import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shell/presentation/arcade.dart';
+import '../../shell/presentation/arcade_progress.dart';
+import '../../shell/presentation/shell_page.dart';
+import '../../shell/presentation/shortcut_group.dart';
 import 'oral_session_flow.dart';
 
-/// Independent 口语 rail column: coach, core course, peer practice.
 class OralHubScreen extends ConsumerWidget {
   const OralHubScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color muted = AppDesignTokens.textSecondary;
-    final Color accent = AppDesignTokens.navAccent;
-    final Color card = AppDesignTokens.appWhite;
-    final Color border = AppDesignTokens.borderGray;
-
-    return PadScaffold(
-      currentDestination: AppNavDestination.oralCoach,
-      showContinueLearning: false,
-      backgroundColor: AppDesignTokens.softWhite,
-      topBar: const PadTopBar(title: '拍拍'),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+    final LearningDailyRecord today = ref.watch(learningActivityProvider).today;
+    final int turns = today.oralTurns;
+    final int repeats = today.shadowingCount;
+    return ShellPage(
+      destination: AppNavDestination.oralCoach,
+      title: '说说',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: <Widget>[
-          Text(
-            '接着刚才',
-            style: TextStyle(
-              color: accent,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+          ArcadeHero(
+            tag: '每日连麦',
+            color: context.arcade.coral,
+            caption: '今日对话',
+            status: '$turns / 10 句',
+            value: turns / 10,
+            image: 'growth-level-2.webp',
+            note: repeats >= 3
+                ? '跟读已完成 · 今日 $repeats 次'
+                : '跟读 $repeats / 3 次 · 还差 ${3 - repeats} 次',
+            noteAction: TextButton(
+              onPressed: () => openPracticePlayer(context, ref),
+              child: Text(
+                '去跟读',
+                style: context.arcade.text(13, context.arcade.gold),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.mic_none_rounded,
-            title: '用刚才那句说',
-            subtitle: '按住说话。她问的是你刚看过、刚读过的那一句',
+            action: '开始对话',
+            title: '开口聊一聊',
+            subtitle: '选个话题，和 AI 练英语',
             onTap: () => openOralSession(
               context,
-              const OralSessionRequest(
-                title: '跟她说',
-                subtitle: '从刚才那一句接着聊',
-                scenarioId: 'freechat',
-              ),
+              const OralSessionRequest(title: '自由对话', subtitle: '选一个你想聊的话题'),
             ),
           ),
-          const SizedBox(height: 18),
-          Text(
-            '拍一张',
-            style: TextStyle(
-              color: ink,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.photo_camera_outlined,
-            title: '拍题讲题',
-            subtitle: '拍下来，她读题，再讲一步',
-            onTap: () => context.push('/ai-tutor/photo'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.calendar_month_rounded,
-            title: '本周口语',
-            subtitle: '七天四步，手机上就能练',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const OralPlanScreen()),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.menu_book_rounded,
-            title: '句库',
-            subtitle: '核心句，跟读再开口',
-            onTap: () => context.push('/courses/oral-core-9000'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.people_outline_rounded,
-            title: '双人对练',
-            subtitle: '另一位在线就能开口，语音走实时房间',
-            onTap: () => context.push('/peer-oral'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.school_outlined,
-            title: '私教课',
-            subtitle: '云端生成课件，老师讲解，宠物在旁边陪听',
-            onTap: () => context.push('/private-tutor'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.photo_outlined,
-            title: '拍给她看',
-            subtitle: '杯子、菜单、街道，她用一句英语讲',
-            onTap: () => context.push('/ai-tutor/photo'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OralEntryCard extends StatelessWidget {
-  const _OralEntryCard({
-    required this.card,
-    required this.border,
-    required this.accent,
-    required this.ink,
-    required this.muted,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final Color card;
-  final Color border;
-  final Color accent;
-  final Color ink;
-  final Color muted;
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: card,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: border),
-          ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: ink,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 13,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
+          ShortcutGroup(
+            title: '口语练习',
+            items: <DoorShortcut>[
+              DoorShortcut.action(
+                Icons.calendar_month_rounded,
+                '本周口语',
+                () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const OralPlanScreen(),
+                  ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: muted),
+              const DoorShortcut(
+                Icons.school_outlined,
+                '私教课',
+                '/private-tutor',
+              ),
+              const DoorShortcut(
+                Icons.people_outline_rounded,
+                '双人对练',
+                '/peer-oral',
+              ),
+              const DoorShortcut(
+                Icons.menu_book_rounded,
+                '核心句库',
+                '/courses/oral-core-9000',
+              ),
+              const DoorShortcut(
+                Icons.photo_camera_outlined,
+                '拍照识词',
+                '/ai-tutor/photo',
+              ),
+              const DoorShortcut(
+                Icons.record_voice_over_outlined,
+                '音素示范',
+                '/phoneme-lab',
+              ),
+              const DoorShortcut(
+                Icons.forum_outlined,
+                '场景对话',
+                '/learn/dialogue',
+              ),
+              const DoorShortcut(
+                Icons.history_rounded,
+                '口语错题',
+                '/review/learning',
+              ),
             ],
           ),
-        ),
+          const ShortcutGroup(
+            title: 'AI 伴读',
+            items: <DoorShortcut>[
+              DoorShortcut(Icons.auto_stories_outlined, '伴读首页', '/ai-tutor'),
+              DoorShortcut(
+                Icons.library_books_outlined,
+                '选择素材',
+                '/ai-tutor/materials',
+              ),
+              DoorShortcut(
+                Icons.view_list_outlined,
+                '课程模式',
+                '/ai-tutor/curriculum',
+              ),
+              DoorShortcut(Icons.face_outlined, '数字陪练', '/digital-human'),
+            ],
+          ),
+        ],
       ),
     );
   }

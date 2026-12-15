@@ -16,6 +16,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../../constants/feature_flags.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
@@ -2376,6 +2377,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
     final String transcript = '${score['transcript'] ?? score['text'] ?? ''}'
         .trim();
+    if (transcript.isEmpty && overall == null) return;
+    ref.read(learningActivityProvider.notifier).recordOralTurn();
     setState(() {
       _questUtterances += 1;
       if (overall != null) _roundPronScores.add(overall);
@@ -3070,6 +3073,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _persistLearningTurn(OralCoachTurnResult turn) async {
+    if (!mounted) return;
+    if (turn.transcript.trim().isNotEmpty || turn.pronunciationOverall > 0) {
+      ref.read(learningActivityProvider.notifier).recordOralTurn();
+      setState(() {
+        _questUtterances += 1;
+        final double? overall = turn.pronunciationOverall;
+        if (overall != null) _roundPronScores.add(overall);
+      });
+    }
     if (!ref.read(authSessionProvider).isLoggedIn) {
       return;
     }
@@ -3131,13 +3143,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             );
           } catch (_) {}
         }
-      }
-      if (mounted) {
-        setState(() {
-          _questUtterances += 1;
-          final double? overall = turn.pronunciationOverall;
-          if (overall != null) _roundPronScores.add(overall);
-        });
       }
       if (_isTutorQaMode) {
         unawaited(_touchTutorQaLearnLoop());

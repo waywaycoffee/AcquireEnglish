@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../shared/presentation/grammar_split_button.dart';
 import '../data/exam_error_book_store.dart';
 import '../data/exam_reading_paper_store.dart';
@@ -101,6 +102,7 @@ class _ExamReadingGuidedSessionState
     final ExamRcPaper? p = _paper;
     if (p == null) return;
     if (_qIndex + 1 >= p.questions.length) {
+      ref.read(rewardBusProvider).completeTask('阅读技巧练习');
       setState(() => _phase = _GuidedPhase.done);
       return;
     }

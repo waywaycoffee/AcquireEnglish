@@ -59,7 +59,11 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
         title: const Text('错题本'),
         actions: <Widget>[
           TextButton(
-            onPressed: () => context.go('/home/config'),
+            onPressed: items.isEmpty ? null : () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => ExamMistakeReview(items: items),
+              ),
+            ),
             child: const Text('去复习'),
           ),
         ],
@@ -220,6 +224,61 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('已加入统一 FSRS 复习队列')),
+    );
+  }
+}
+
+/// Review the filtered snapshot without changing the user's FSRS schedule.
+class ExamMistakeReview extends StatefulWidget {
+  const ExamMistakeReview({required this.items, super.key});
+
+  final List<ExamErrorItem> items;
+
+  @override
+  State<ExamMistakeReview> createState() => _ExamMistakeReviewState();
+}
+
+class _ExamMistakeReviewState extends State<ExamMistakeReview> {
+  int _index = 0;
+  bool _revealed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final ExamErrorItem item = widget.items[_index];
+    final bool last = _index == widget.items.length - 1;
+    return Scaffold(
+      appBar: AppBar(title: Text('错题复习  ${_index + 1} / ${widget.items.length}')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: <Widget>[
+          Text(examSkillLabel(item.skill)),
+          const SizedBox(height: 12),
+          SelectableText(item.prompt, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 24),
+          if (_revealed) ...<Widget>[
+            if (item.wrongAnswer.isNotEmpty) Text('上次作答：${item.wrongAnswer}'),
+            const SizedBox(height: 12),
+            SelectableText(item.correctAnswer.isEmpty ? '此题未提供参考答案' : '参考答案：${item.correctAnswer}'),
+            if (item.note.isNotEmpty) Text(item.note),
+            const SizedBox(height: 24),
+          ],
+          FilledButton(
+            onPressed: () {
+              if (!_revealed) {
+                setState(() => _revealed = true);
+              } else if (last) {
+                Navigator.of(context).pop();
+              } else {
+                setState(() {
+                  _index++;
+                  _revealed = false;
+                });
+              }
+            },
+            child: Text(!_revealed ? '查看答案' : last ? '完成复习' : '下一题'),
+          ),
+        ],
+      ),
     );
   }
 }

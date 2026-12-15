@@ -104,7 +104,7 @@ class _TapPictureBookExportSheetState extends State<_TapPictureBookExportSheet> 
             ),
             const SizedBox(height: 6),
             Text(
-              '从本绘本生成可分享文件，不导出字幕时间轴。',
+              '选择要分享的内容，生成导出文件。',
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,

@@ -64,5 +64,10 @@ if [[ -z "$SEMVER" ]]; then
 fi
 [[ -n "$SEMVER" ]] || SEMVER="0.2.0"
 
-/usr/bin/sed -i '' "s/^version: .*/version: ${SEMVER}+${NEXT}/" "$MOBILE/pubspec.yaml"
+# BSD sed (macOS) needs -i ''; GNU sed (Git Bash) treats that as an empty script.
+if /usr/bin/sed --version >/dev/null 2>&1; then
+  /usr/bin/sed -i "s/^version: .*/version: ${SEMVER}+${NEXT}/" "$MOBILE/pubspec.yaml"
+else
+  /usr/bin/sed -i '' "s/^version: .*/version: ${SEMVER}+${NEXT}/" "$MOBILE/pubspec.yaml"
+fi
 echo "${SEMVER}+${NEXT}"

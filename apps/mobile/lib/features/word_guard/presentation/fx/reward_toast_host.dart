@@ -1,20 +1,47 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/word_guard_assets.dart';
+import '../../../authentication/presentation/account_storage.dart';
+import '../../../home/presentation/learning_dashboard_provider.dart';
+import '../forest_journal.dart';
 import 'reward_events.dart';
-import 'rolling_number.dart';
 
-/// 全局奖励提示宿主：挂在 App 根，所有学习模块发奖都通过它统一展示。
-///
-/// 规则（见 design/game-replica/presentation-spec.md）：
-/// - 顶部安全区下方 12pt，不遮挡操作区；
-/// - 入场 200ms 下滑 + 淡入，停留 1.6s，出场 160ms 淡出；
-/// - 400ms 内同类奖励合并成一条累计值；
-/// - 同一时刻最多 1 条，其余排队；
-/// - 减弱动效时改为 120ms 淡入。
+/// 任务星只表示当天达成的学习目标，独立于关卡最佳星数。
+List<RewardEvent> completedTaskEvents(
+  LearningDailyRecord before,
+  LearningDailyRecord after,
+) {
+  if (before.dayKey != after.dayKey) return const <RewardEvent>[];
+  final Set<String> previous = forestTasks(before).toSet();
+  return <RewardEvent>[
+    for (final String task in forestTasks(after))
+      if (!previous.contains(task))
+        RewardEvent(
+          kind: RewardKind.task,
+          amount: 1,
+          label: task,
+          source: 'daily',
+        ),
+    if (!before.checkedIn && after.checkedIn)
+      const RewardEvent(
+        kind: RewardKind.task,
+        amount: 1,
+        label: '打卡',
+        source: 'daily',
+      ),
+    if (before.oralTurns == 0 && after.oralTurns > 0)
+      const RewardEvent(
+        kind: RewardKind.task,
+        amount: 1,
+        label: '首次开口',
+        source: 'daily',
+      ),
+  ];
+}
+
 class RewardToastHost extends ConsumerStatefulWidget {
   const RewardToastHost({super.key});
 
@@ -24,247 +51,351 @@ class RewardToastHost extends ConsumerStatefulWidget {
 
 class _RewardToastHostState extends ConsumerState<RewardToastHost> {
   StreamSubscription<RewardEvent>? _sub;
-  final Map<RewardKind, int> _visible = <RewardKind, int>{};
-  final List<RewardEvent> _queue = <RewardEvent>[];
-  String _petLabel = '';
-  Timer? _holdTimer;
-  Timer? _mergeWindow;
-  bool _showing = false;
-
-  static const Duration _slide = Duration(milliseconds: 200);
-  static const Duration _hold = Duration(milliseconds: 1600);
-  static const Duration _fadeOut = Duration(milliseconds: 160);
-  static const Duration _merge = Duration(milliseconds: 400);
+  final List<RewardEvent> _pending = <RewardEvent>[];
+  Timer? _merge;
+  Timer? _hold;
+  List<RewardEvent> _shown = const <RewardEvent>[];
+  int _sequence = 0;
 
   @override
   void initState() {
     super.initState();
-    _sub = ref.read(rewardBusProvider).stream.listen(_onEvent);
+    _sub = ref.read(rewardBusProvider).stream.listen(_receive);
+    ref.listenManual(studyAccountProvider, (_, __) {
+      _sub?.cancel();
+      _reset();
+      _sub = ref.read(rewardBusProvider).stream.listen(_receive);
+    });
+    ref.listenManual(rewardToastEnabledProvider, (_, bool enabled) {
+      if (!enabled) _reset();
+    });
+    ref.listenManual(
+      learningActivityProvider.select((LearningActivityState s) => s.today),
+      (LearningDailyRecord? before, LearningDailyRecord after) {
+        if (before == null) return;
+        for (final RewardEvent event in completedTaskEvents(before, after)) {
+          _receive(event);
+        }
+      },
+    );
+  }
+
+  void _reset() {
+    _merge?.cancel();
+    _hold?.cancel();
+    _pending.clear();
+    if (mounted && _shown.isNotEmpty)
+      setState(() => _shown = const <RewardEvent>[]);
+  }
+
+  void _receive(RewardEvent event) {
+    if (!mounted || event.amount <= 0 || !ref.read(rewardToastEnabledProvider))
+      return;
+    _pending.add(event);
+    if (_hold?.isActive == true || _merge?.isActive == true) return;
+    _merge = Timer(const Duration(milliseconds: 220), _showNext);
+  }
+
+  void _showNext() {
+    if (!mounted) return;
+    final List<RewardEvent> batch = List<RewardEvent>.of(_pending);
+    _pending.clear();
+    setState(() {
+      _shown = batch;
+      _sequence++;
+    });
+    if (batch.isEmpty) return;
+    final bool small = batch.every((RewardEvent e) => e.source == 'review');
+    _hold = Timer(Duration(milliseconds: small ? 1250 : 2650), _showNext);
   }
 
   @override
   void dispose() {
     _sub?.cancel();
-    _holdTimer?.cancel();
-    _mergeWindow?.cancel();
+    _merge?.cancel();
+    _hold?.cancel();
     super.dispose();
   }
 
-  void _onEvent(RewardEvent event) {
-    if (!mounted) return;
-    if (!ref.read(rewardToastEnabledProvider)) return;
-    if (event.kind == RewardKind.pet) {
-      _queue.add(event);
-      _pump();
-      return;
-    }
-    _mergeWindow?.cancel();
-    _mergeWindow = Timer(_merge, _flushMerge);
-    if (_showing) {
-      setState(() {
-        _visible.update(
-          event.kind,
-          (int v) => v + event.amount,
-          ifAbsent: () => event.amount,
-        );
-      });
-      _restartHold();
-      return;
-    }
-    _queue.add(event);
-    _pump();
+  @override
+  Widget build(BuildContext context) {
+    if (_shown.isEmpty) return const SizedBox.shrink();
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final bool small = _shown.every((RewardEvent e) => e.source == 'review');
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: SafeArea(
+          minimum: const EdgeInsets.all(12),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: RepaintBoundary(
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey<int>(_sequence),
+                duration: Duration(
+                  milliseconds: quiet
+                      ? 0
+                      : small
+                      ? 1250
+                      : 2650,
+                ),
+                tween: Tween<double>(
+                  begin: quiet ? .6 : 0,
+                  end: quiet ? .6 : 1,
+                ),
+                child: _RewardCard(events: _shown, small: small, quiet: quiet),
+                builder: (BuildContext context, double t, Widget? child) {
+                  final double intro = (t * 7).clamp(0, 1);
+                  final double opacity = math.min(
+                    intro,
+                    ((1 - t) * 9).clamp(0.0, 1.0),
+                  );
+                  return Opacity(
+                    opacity: opacity,
+                    child: Transform.translate(
+                      offset: Offset(
+                        0,
+                        -18 * (1 - Curves.easeOutBack.transform(intro)),
+                      ),
+                      child: CustomPaint(
+                        foregroundPainter: quiet || small ? null : _Sparkles(t),
+                        child: child,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
+}
 
-  /// 合并窗口结束：队列里同类事件累加进正在展示的那条。
-  void _flushMerge() {
-    if (!mounted || _queue.isEmpty) return;
-    setState(() {
-      for (final RewardEvent e in _queue) {
-        _visible.update(
-          e.kind,
-          (int v) => v + e.amount,
+class _RewardCard extends StatelessWidget {
+  const _RewardCard({
+    required this.events,
+    required this.small,
+    required this.quiet,
+  });
+  final List<RewardEvent> events;
+  final bool small;
+  final bool quiet;
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<(RewardKind, String), int> counts = <(RewardKind, String), int>{};
+    final Set<String> tasks = <String>{};
+    final Set<String> sources = <String>{};
+    for (final RewardEvent e in events) {
+      sources.add(e.source);
+      if (e.kind == RewardKind.task) {
+        tasks.add(e.label);
+      } else {
+        counts.update(
+          (e.kind, e.label),
+          (int n) => n + e.amount,
           ifAbsent: () => e.amount,
         );
       }
-      _queue.removeWhere((RewardEvent e) => e.kind != RewardKind.pet);
-    });
-  }
-
-  void _pump() {
-    if (_showing || _queue.isEmpty) return;
-    final RewardEvent first = _queue.removeAt(0);
-    setState(() {
-      _showing = true;
-      _visible.addAll(<RewardKind, int>{first.kind: first.amount});
-      _petLabel = first.label;
-    });
-    _restartHold();
-  }
-
-  void _restartHold() {
-    _holdTimer?.cancel();
-    _holdTimer = Timer(_hold, _hide);
-  }
-
-  void _hide() {
-    if (!mounted) return;
-    setState(() {
-      _showing = false;
-      _visible.clear();
-      _petLabel = '';
-    });
-    Future<void>.delayed(_fadeOut, () {
-      if (mounted) _pump();
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!_showing || _visible.isEmpty) return const SizedBox.shrink();
-    final bool reduceMotion = MediaQuery.of(context).disableAnimations;
-    final double top = MediaQuery.of(context).padding.top;
-    return Positioned(
-      top: top + 12,
-      left: 0,
-      right: 0,
-      child: IgnorePointer(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: TweenAnimationBuilder<double>(
-            key: ValueKey<String>('toast-${_visible.keys.join('-')}'),
-            tween: Tween<double>(begin: reduceMotion ? 1 : 0, end: 1),
-            duration: reduceMotion ? const Duration(milliseconds: 120) : _slide,
-            curve: Curves.easeOutCubic,
-            builder: (BuildContext context, double t, Widget? child) {
-              return Opacity(
-                opacity: t,
-                child: Transform.translate(
-                  offset: Offset(0, (1 - t) * -8),
-                  child: child,
-                ),
-              );
-            },
-            child: _ToastCard(visible: _visible, petLabel: _petLabel),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ToastCard extends StatelessWidget {
-  const _ToastCard({required this.visible, required this.petLabel});
-
-  final Map<RewardKind, int> visible;
-  final String petLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
+    }
+    final String title = tasks.isNotEmpty
+        ? '${tasks.join(' · ')}完成'
+        : sources.contains('stageFirstClear')
+        ? '首次通关'
+        : sources.contains('stageReplay')
+        ? '再次通关'
+        : sources.contains('journal')
+        ? '默契奖励'
+        : sources.contains('reviewSession')
+        ? '复习完成'
+        : sources.contains('petStar')
+        ? '伙伴升星'
+        : sources.contains('pachinko')
+        ? '弹珠奖励'
+        : sources.contains('bag') || sources.contains('shop')
+        ? '收入背包'
+        : sources.any((String s) => s.startsWith('rotating:'))
+        ? '挑战完成'
+        : '获得奖励';
     return Material(
       color: Colors.transparent,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        constraints: const BoxConstraints(maxWidth: 364),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: small ? 8 : 14),
         decoration: BoxDecoration(
-          color: const Color(0xE624282B),
-          borderRadius: BorderRadius.circular(18),
+          gradient: const LinearGradient(
+            colors: <Color>[Color(0xFF243954), Color(0xFF142737)],
+          ),
+          border: Border.all(color: const Color(0xFFFFD57A), width: 1.5),
+          borderRadius: BorderRadius.circular(22),
           boxShadow: const <BoxShadow>[
             BoxShadow(
               color: Color(0x33000000),
-              blurRadius: 12,
-              offset: Offset(0, 4),
+              blurRadius: 14,
+              offset: Offset(0, 5),
             ),
           ],
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            for (final MapEntry<RewardKind, int> entry in visible.entries) ...<Widget>[
-              _Chip(kind: entry.key, amount: entry.value),
-              const SizedBox(width: 10),
+        child: Semantics(
+          liveRegion: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (!small) ...<Widget>[
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFFFFE9A9),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 6,
+                children: <Widget>[
+                  if (tasks.isNotEmpty)
+                    _chip(RewardKind.task, '', tasks.length, 0),
+                  for (final (int i, MapEntry<(RewardKind, String), int> entry)
+                      in counts.entries.indexed)
+                    _chip(entry.key.$1, entry.key.$2, entry.value, i),
+                ],
+              ),
             ],
-            if (petLabel.isNotEmpty)
-              Text(
-                petLabel,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _chip(RewardKind kind, String label, int amount, int i) {
+    final (IconData icon, String name, Color color) = switch (kind) {
+      RewardKind.star => (Icons.star_rounded, '星星', Colors.amber),
+      RewardKind.task => (Icons.star_rounded, '任务星', Colors.amber),
+      RewardKind.candy => (Icons.cake, '糖果', Colors.pinkAccent),
+      RewardKind.box => (Icons.redeem_rounded, '进化盒', Colors.orangeAccent),
+      RewardKind.ball => (Icons.lens, '弹珠', Colors.lightBlueAccent),
+      RewardKind.shard => (Icons.diamond_rounded, '碎片', Colors.cyanAccent),
+      RewardKind.pet => (Icons.pets_rounded, label, Colors.orangeAccent),
+      RewardKind.item => (Icons.shield_rounded, label, Colors.lightGreenAccent),
+      RewardKind.friendship => (
+        Icons.favorite_rounded,
+        '默契',
+        Colors.pinkAccent,
+      ),
+    };
+    final int delay = math.min(i, 6) * 75;
+    return TweenAnimationBuilder<double>(
+      duration: Duration(milliseconds: quiet ? 0 : 420 + delay),
+      tween: Tween<double>(begin: quiet ? 1 : 0, end: 1),
+      builder: (BuildContext context, double t, Widget? child) {
+        final double u = ((t * (420 + delay) - delay) / 420).clamp(0, 1);
+        final double scale = Curves.easeOutBack.transform(u);
+        return Transform.translate(
+          offset: Offset(0, -14 * (1 - scale)),
+          child: Transform.scale(scale: scale, child: child),
+        );
+      },
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .10),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (kind == RewardKind.candy)
+                const CustomPaint(size: Size.square(24), painter: _CandyIcon())
+              else
+                Icon(icon, color: color, size: 24),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  '$name +$amount',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({required this.kind, required this.amount});
-
-  final RewardKind kind;
-  final int amount;
-
-  static const Map<RewardKind, String> _emoji = <RewardKind, String>{
-    RewardKind.candy: '🍬',
-    RewardKind.shard: '✨',
-    RewardKind.box: '🎁',
-    RewardKind.ball: '🔮',
-    RewardKind.pet: '🐾',
-  };
-
-  static const Map<RewardKind, String> _name = <RewardKind, String>{
-    RewardKind.candy: '糖果',
-    RewardKind.shard: '碎片',
-    RewardKind.box: '进化盒',
-    RewardKind.ball: '弹珠',
-    RewardKind.pet: '新伙伴',
-  };
+class _Sparkles extends CustomPainter {
+  const _Sparkles(this.progress);
+  final double progress;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double t = (progress * 2.2).clamp(0, 1);
+    if (t >= 1) return;
+    final Paint pen = Paint()..strokeCap = StrokeCap.round;
+    for (int i = 0; i < 18; i++) {
+      final double a = i * math.pi / 9;
+      final Offset center =
+          size.center(Offset.zero) +
+          Offset(math.cos(a) * size.width, math.sin(a) * size.height) *
+              (.36 + .25 * Curves.easeOut.transform(t));
+      final double r = math.sin(math.pi * t) * (i.isEven ? 5 : 3);
+      pen
+        ..color = (i.isEven ? Colors.amberAccent : Colors.white).withValues(
+          alpha: 1 - t,
+        )
+        ..strokeWidth = 2;
+      canvas.drawLine(center.translate(-r, 0), center.translate(r, 0), pen);
+      canvas.drawLine(center.translate(0, -r), center.translate(0, r), pen);
+    }
+  }
 
   @override
-  Widget build(BuildContext context) {
-    final String emoji = _emoji[kind] ?? '🎁';
-    final String name = _name[kind] ?? '奖励';
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        if (kind == RewardKind.candy)
-          Image.asset(
-            WordGuardAssets.iconWordCandy,
-            width: 18,
-            height: 18,
-            errorBuilder: (BuildContext context, Object error, StackTrace? stack) {
-              return Text(emoji, style: const TextStyle(fontSize: 15));
-            },
-          )
-        else
-          Text(emoji, style: const TextStyle(fontSize: 15)),
-        const SizedBox(width: 4),
-        Text(
-          '+',
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        AnimatedCount(
-          value: amount,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(width: 3),
-        Text(
-          name,
-          style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+  bool shouldRepaint(_Sparkles oldDelegate) => progress != oldDelegate.progress;
+}
+
+class _CandyIcon extends CustomPainter {
+  const _CandyIcon();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.rotate(-.55);
+    final Paint paint = Paint()..color = const Color(0xFFFF83AE);
+    for (final double side in <double>[-1, 1]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(side * 4, 0)
+          ..lineTo(side * 11, -5)
+          ..lineTo(side * 10, 0)
+          ..lineTo(side * 11, 5)
+          ..close(),
+        paint,
+      );
+    }
+    canvas.drawCircle(Offset.zero, 7, paint..color = const Color(0xFFFFDAE7));
+    canvas.clipPath(
+      Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 6)),
     );
+    paint
+      ..color = const Color(0xFFFF528E)
+      ..strokeWidth = 3;
+    for (final double x in <double>[-6, 0, 6]) {
+      canvas.drawLine(Offset(x - 3, 7), Offset(x + 3, -7), paint);
+    }
+    canvas.restore();
   }
+
+  @override
+  bool shouldRepaint(_CandyIcon oldDelegate) => false;
 }

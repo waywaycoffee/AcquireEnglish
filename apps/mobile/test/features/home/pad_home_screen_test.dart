@@ -24,7 +24,6 @@ List<Override> _homeTestOverrides({
 void main() {
   testWidgets(
     'recent course cards open their own episodes when switching courses',
-    skip: true, // Flaky: PlayerScreen keeps animating; covered by manual smoke.
     (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1366, 1024);
       tester.view.devicePixelRatio = 1;
@@ -56,6 +55,14 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
+      Future<void> finishRouteTransition() async {
+        // Navigation starts in a post-frame callback. The player can animate
+        // continuously, so wait for the route transition only.
+        for (int i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
       for (final String courseId in <String>['sheldon', 'peppa', 'sheldon']) {
         final Finder card = find.byKey(
           ValueKey<String>('recent-course-$courseId'),
@@ -72,10 +79,10 @@ void main() {
         );
         await tester.ensureVisible(card);
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 50));
+        await finishRouteTransition();
         await tester.tap(card);
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 50));
+        await finishRouteTransition();
         expect(
           GoRouterState.of(tester.element(find.byType(PlayerScreen))).uri.path,
           '/episodes/$courseId-ep1',
@@ -90,7 +97,7 @@ void main() {
         );
         router.pop();
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 50));
+        await finishRouteTransition();
       }
 
       final ProviderContainer container = ProviderScope.containerOf(
@@ -107,7 +114,7 @@ void main() {
         occurredAt: studiedAt,
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       final Finder sheldonCard = find.byKey(
         const ValueKey<String>('recent-course-sheldon'),
       );
@@ -125,7 +132,7 @@ void main() {
             .first,
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       expect(
         tester.getTopLeft(sheldonCard).dx,
         lessThan(tester.getTopLeft(peppaCard).dx),
@@ -137,21 +144,21 @@ void main() {
         occurredAt: studiedAt.add(const Duration(seconds: 1)),
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       expect(
         tester.getTopLeft(peppaCard).dx,
         lessThan(tester.getTopLeft(sheldonCard).dx),
       );
       await tester.tap(sheldonCard);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       expect(
         tester.widget<PlayerScreen>(find.byType(PlayerScreen)).episodeId,
         'sheldon-ep1',
       );
       router.pop();
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
 
       final Finder emptyCourse = find.byKey(
         const ValueKey<String>('recent-course-empty'),
@@ -168,11 +175,12 @@ void main() {
       );
       await tester.ensureVisible(emptyCourse);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       await tester.tap(emptyCourse);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
+      await finishRouteTransition();
       expect(router.routeInformationProvider.value.uri.path, '/');
+      await catalog.flushPendingProgress();
       expect(find.text('该课程暂无可播放的剧集'), findsOneWidget);
       expect(find.byType(PlayerScreen), findsNothing);
     },
@@ -216,10 +224,7 @@ void main() {
     expect(find.text('B站'), findsOneWidget);
     expect(find.text('本地'), findsOneWidget);
     expect(find.text('去导入课程'), findsNothing);
-    expect(
-      router.routeInformationProvider.value.uri.path,
-      SGRoute.home.route,
-    );
+    expect(router.routeInformationProvider.value.uri.path, SGRoute.home.route);
   });
 }
 

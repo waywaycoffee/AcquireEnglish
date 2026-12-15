@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../../../membership/domain/content_access.dart';
@@ -7,34 +5,10 @@ import '../../../membership/presentation/access_tier_badge.dart';
 import '../../../player/domain/episode_study_progress.dart';
 import '../../../player/presentation/widgets/episode_stage_dots.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
+import '../../data/authorized_cover_paths.dart';
 import '../library_mock_data.dart';
+import 'cover_recovery.dart';
 import 'library_course_poster.dart';
-
-final Map<String, bool> _displayableCoverPathCache = <String, bool>{};
-
-bool _isDisplayableCoverPath(String raw) {
-  final String value = raw.trim();
-  if (value.isEmpty || value.startsWith('assets/')) {
-    return false;
-  }
-  if (value.startsWith('http://') ||
-      value.startsWith('https://') ||
-      value.startsWith('//')) {
-    return true;
-  }
-  final bool? cached = _displayableCoverPathCache[value];
-  if (cached != null) {
-    return cached;
-  }
-  bool exists = false;
-  try {
-    exists = File(value).existsSync();
-  } catch (_) {
-    exists = false;
-  }
-  _displayableCoverPathCache[value] = exists;
-  return exists;
-}
 
 class EpisodeListItem extends StatelessWidget {
   const EpisodeListItem({
@@ -164,18 +138,18 @@ class EpisodeListItem extends StatelessWidget {
                     icon: downloadReady
                         ? Icons.download_done_rounded
                         : (downloadActive
-                            ? Icons.downloading_rounded
-                            : (downloadLabel!.trim().contains('已预约')
-                                ? Icons.schedule_rounded
-                                : Icons.download_for_offline_outlined)),
+                              ? Icons.downloading_rounded
+                              : (downloadLabel!.trim().contains('已预约')
+                                    ? Icons.schedule_rounded
+                                    : Icons.download_for_offline_outlined)),
                     label: downloadLabel!.trim(),
                     backgroundColor: downloadReady
                         ? AppDesignTokens.successSoft
                         : AppDesignTokens.infoSoft,
                     textColor: downloadReady
                         ? (AppDesignTokens.isDark
-                            ? AppDesignTokens.brandGreen
-                            : AppDesignTokens.brandGreenDark)
+                              ? AppDesignTokens.brandGreen
+                              : AppDesignTokens.brandGreenDark)
                         : AppDesignTokens.primaryBlue,
                     onTap: downloadReady || downloadActive
                         ? null
@@ -210,7 +184,8 @@ class EpisodeListItem extends StatelessWidget {
                                     onMissingEnglishTap != null)
                             ? AppDesignTokens.primaryBlue
                             : null),
-                  onTap: item.hasEnglishSubtitles ||
+                  onTap:
+                      item.hasEnglishSubtitles ||
                           _isPendingBilibiliDownload(item)
                       ? null
                       : onMissingEnglishTap,
@@ -252,7 +227,8 @@ class EpisodeListItem extends StatelessWidget {
                                   : ((chineseFillLabel ?? '').trim().isNotEmpty
                                         ? AppDesignTokens.primaryBlue
                                         : AppDesignTokens.dangerText))),
-                  onTap: item.hasChineseSubtitles ||
+                  onTap:
+                      item.hasChineseSubtitles ||
                           _isPendingBilibiliDownload(item)
                       ? null
                       : onMissingChineseTap,
@@ -354,9 +330,7 @@ class EpisodeListItem extends StatelessWidget {
         final Widget? rerecognizeEnglishButton = onRerecognizeEnglish == null
             ? null
             : OutlinedButton.icon(
-                key: ValueKey<String>(
-                  'episode-rerecognize-english-${item.id}',
-                ),
+                key: ValueKey<String>('episode-rerecognize-english-${item.id}'),
                 onPressed: onRerecognizeEnglish,
                 style: episodeActionStyle,
                 icon: const Icon(Icons.mic_none_rounded, size: 18),
@@ -365,9 +339,7 @@ class EpisodeListItem extends StatelessWidget {
         final Widget? rerecognizeChineseButton = onRerecognizeChinese == null
             ? null
             : OutlinedButton.icon(
-                key: ValueKey<String>(
-                  'episode-rerecognize-chinese-${item.id}',
-                ),
+                key: ValueKey<String>('episode-rerecognize-chinese-${item.id}'),
                 onPressed: onRerecognizeChinese,
                 style: episodeActionStyle,
                 icon: const Icon(Icons.translate_rounded, size: 18),
@@ -503,24 +475,11 @@ class _EpisodeThumb extends StatelessWidget {
   final bool narrow;
   final String? fallbackCoverImage;
 
-  String get _resolvedCover {
-    final String own = item.coverImage.trim();
-    if (_isDisplayableCoverPath(own)) {
-      return own.startsWith('//') ? 'https:$own' : own;
-    }
-    final String fallback = (fallbackCoverImage ?? '').trim();
-    if (_isDisplayableCoverPath(fallback)) {
-      return fallback.startsWith('//') ? 'https:$fallback' : fallback;
-    }
-    return '';
-  }
-
   @override
   Widget build(BuildContext context) {
     final double width = narrow ? 96 : 120;
     final double height = narrow ? 72 : 90;
     final BorderRadius radius = BorderRadius.circular(16);
-    final String cover = _resolvedCover;
     return ClipRRect(
       borderRadius: radius,
       child: SizedBox(
@@ -531,8 +490,14 @@ class _EpisodeThumb extends StatelessWidget {
           children: <Widget>[
             // Reuse course poster renderer — already proven to load B 站 covers.
             LibraryCoursePoster(
-              title: item.numberStr,
-              path: cover,
+              title: item.title.isEmpty ? item.numberStr : item.title,
+              path: authorizedFeedCover(id: item.id, coverUrl: item.coverImage),
+              alternatives: <String>[
+                fallbackCoverImage ?? '',
+                seriesPoster(item.id),
+                authorizedFeedCover(id: item.id, coverUrl: ''),
+              ],
+              localVideo: item.videoAsset,
               borderRadius: radius,
               fit: BoxFit.cover,
             ),

@@ -20,6 +20,31 @@ from app.models import User
 router = APIRouter(prefix="/reading/ebooks", tags=["reading-ebooks"])
 
 _DOC_ID_RE = re.compile(r"^ebook-[a-z0-9-]+-\d{2}$")
+# Test ingests (绘本碎片、分级新闻) are not novels. Short Lit2Go pieces too.
+_SKIP_SERIES = frozenset({"freekids", "newsinlevels", "onestop"})
+_MIN_NOVEL_WORDS = 8000
+
+# Original study jackets on ECS. Not publisher or film artwork.
+_HP_COVERS = {
+    "ebook-harry-potter-01": "/media/reading/covers/e938f2b58767e37e6428.jpg",
+    "ebook-harry-potter-02": "/media/reading/covers/f455d6fe31d752327a40.jpg",
+    "ebook-harry-potter-03": "/media/reading/covers/412a0ce3e40562e5f74a.jpg",
+    "ebook-harry-potter-04": "/media/reading/covers/cb985030e24ec3e3e4bc.jpg",
+    "ebook-harry-potter-05": "/media/reading/covers/82c9dc7abd4a1b90bc09.jpg",
+    "ebook-harry-potter-06": "/media/reading/covers/08ba80fdfc9ad1a54dd5.jpg",
+    "ebook-harry-potter-07": "/media/reading/covers/3b4bd2a5cd25b07eb6b0.jpg",
+}
+
+
+def include_curated_ebook(series_id: str, word_count: int) -> bool:
+    """True when a curated book belongs on the novel shelf."""
+    if (series_id or "").strip().lower() in _SKIP_SERIES:
+        return False
+    try:
+        words = int(word_count or 0)
+    except (TypeError, ValueError):
+        words = 0
+    return words >= _MIN_NOVEL_WORDS
 
 
 def _ebooks_root() -> Path:
@@ -81,6 +106,9 @@ async def list_series(user: User = Depends(get_current_user)):
             doc_id = str(book.get("doc_id") or "")
             if not _DOC_ID_RE.fullmatch(doc_id):
                 continue
+            series_id = str(manifest.get("series_id") or path.name)
+            if not include_curated_ebook(series_id, book.get("word_count") or 0):
+                continue
             books.append(
                 {
                     "doc_id": doc_id,
@@ -140,7 +168,7 @@ async def get_book(doc_id: str, user: User = Depends(get_current_user)):
         "courseTitle": series_title,
         "episodeTitle": author,
         "sourceLabel": "云端书库",
-        "coverUrl": "",
+        "coverUrl": _HP_COVERS.get(doc_id, ""),
         "createdAt": None,
         "builtin": False,
         "contentHash": str(book.get("content_hash") or ""),

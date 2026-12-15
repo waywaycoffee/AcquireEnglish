@@ -58,6 +58,7 @@ class PronunciationAssessmentDialog extends ConsumerStatefulWidget {
   final String? episodeId;
   final bool readingPractice;
   final ValueChanged<PronunciationAssessmentResult>? onResult;
+
   /// When true, pop the dialog with the score shortly after a successful evaluate.
   final bool autoCloseOnScore;
 
@@ -122,8 +123,10 @@ class _PronunciationAssessmentDialogState
       }
     });
     WidgetsBinding.instance.addObserver(this);
-    if (widget.target.videoSource.isNotEmpty) unawaited(_loadReferenceAudio());
-    else _loadingReference = false;
+    if (widget.target.videoSource.isNotEmpty)
+      unawaited(_loadReferenceAudio());
+    else
+      _loadingReference = false;
   }
 
   @override
@@ -386,9 +389,11 @@ class _PronunciationAssessmentDialogState
       if (widget.episodeId != null) {
         await _saveTake();
       }
-      // Always evaluate after a valid take so callers (e.g. guided lesson)
-      // do not close with a silent null score.
-      if (mounted && !_resourcesReleased) {
+      // Guided lessons and episode takes persist the score immediately. In standalone practice
+      // let the learner listen or re-record before submitting.
+      if ((widget.autoCloseOnScore || widget.episodeId != null) &&
+          mounted &&
+          !_resourcesReleased) {
         await _score();
       }
     } catch (_) {
@@ -409,9 +414,14 @@ class _PronunciationAssessmentDialogState
     final int? duration = _recording?.durationMs;
     if (id == null || at == null || duration == null) return;
     unawaited(
-      ref.read(readAloudReportProvider.notifier)
-          .record(id: id, at: at, durationMs: duration,
-              weakWords: _result?.weakWords ?? const {})
+      ref
+          .read(readAloudReportProvider.notifier)
+          .record(
+            id: id,
+            at: at,
+            durationMs: duration,
+            weakWords: _result?.weakWords ?? const {},
+          )
           .catchError((Object _) {}),
     );
   }
@@ -422,21 +432,27 @@ class _PronunciationAssessmentDialogState
     if (episode == null || path == null) return;
     final String lineId = '${widget.target.startMs}-${widget.target.endMs}';
     try {
-      await DubSessionStore.instance.saveTake(DubTake(
-        episodeId: episode,
-        lineId: lineId,
-        startMs: widget.target.startMs, endMs: widget.target.endMs,
-        english: widget.target.text, userWavPath: path,
-        createdAt: _takeCreatedAt ??= DateTime.now(),
-        scorePercent: (_result?.suggestedScore ?? _result?.accuracy)?.round(),
-        professionalScore: false,
-      ));
-      ref.read(learningActivityProvider.notifier).recordShadowAttempt(
-            sentenceKey: '$episode|$lineId',
-          );
-      if (mounted && !_resourcesReleased) setState(() => _message = '录音已保存，可在字幕句子中回听');
+      await DubSessionStore.instance.saveTake(
+        DubTake(
+          episodeId: episode,
+          lineId: lineId,
+          startMs: widget.target.startMs,
+          endMs: widget.target.endMs,
+          english: widget.target.text,
+          userWavPath: path,
+          createdAt: _takeCreatedAt ??= DateTime.now(),
+          scorePercent: (_result?.suggestedScore ?? _result?.accuracy)?.round(),
+          professionalScore: false,
+        ),
+      );
+      ref
+          .read(learningActivityProvider.notifier)
+          .recordShadowAttempt(sentenceKey: '$episode|$lineId');
+      if (mounted && !_resourcesReleased)
+        setState(() => _message = '录音已保存，可在字幕句子中回听');
     } catch (_) {
-      if (mounted && !_resourcesReleased) setState(() => _message = '录音保存失败，可先在此回听并重试');
+      if (mounted && !_resourcesReleased)
+        setState(() => _message = '录音保存失败，可先在此回听并重试');
     }
   }
 
@@ -498,7 +514,8 @@ class _PronunciationAssessmentDialogState
         cloudError = error;
         debugPrint('Pronunciation cloud score failed: $error');
       }
-      if (!mounted || _resourcesReleased || attempt != _assessmentAttempt) return;
+      if (!mounted || _resourcesReleased || attempt != _assessmentAttempt)
+        return;
 
       // Optional fallback: on-device Tencent keys from settings (dev / BYOK).
       if (result == null) {
@@ -720,7 +737,7 @@ class _PronunciationAssessmentDialogState
   @override
   Widget build(BuildContext context) {
     final bool compact = MediaQuery.sizeOf(context).width < 600;
-  final EdgeInsets sheetPadding = EdgeInsets.fromLTRB(
+    final EdgeInsets sheetPadding = EdgeInsets.fromLTRB(
       compact ? 16 : 24,
       0,
       compact ? 16 : 24,
@@ -761,7 +778,12 @@ class _PronunciationAssessmentDialogState
                             shadowColor: Colors.black45,
                             borderRadius: BorderRadius.circular(24),
                             child: SingleChildScrollView(
-                              padding: const EdgeInsets.fromLTRB(20, 16, 12, 20),
+                              padding: const EdgeInsets.fromLTRB(
+                                20,
+                                16,
+                                12,
+                                20,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: <Widget>[
@@ -847,9 +869,7 @@ class _PronunciationAssessmentDialogState
       IconButton(
         key: const ValueKey<String>('pronunciation-dialog-close'),
         tooltip: '关闭',
-        onPressed: _assessing
-            ? null
-            : () => Navigator.of(context).pop(_result),
+        onPressed: _assessing ? null : () => Navigator.of(context).pop(_result),
         icon: Icon(Icons.close_rounded, color: AppDesignTokens.textSecondary),
       ),
     ],
@@ -899,12 +919,14 @@ class _PronunciationAssessmentDialogState
   );
 
   Widget _buildPrimaryActions() {
-    final bool canRecord = !_resourcesReleased &&
+    final bool canRecord =
+        !_resourcesReleased &&
         !_finishingRecording &&
         !_assessing &&
         !_recordingActive;
     final bool canStop = _recordingActive && !_finishingRecording;
-    final bool canScore = pronunciationScoringEnabled &&
+    final bool canScore =
+        pronunciationScoringEnabled &&
         _recording != null &&
         _result == null &&
         !_recordingActive &&
@@ -943,8 +965,7 @@ class _PronunciationAssessmentDialogState
             key: const ValueKey<String>('pronunciation-record-start'),
             label: _recording == null ? '开始录音跟读' : '重新录制',
             icon: _recording == null ? Icons.mic_rounded : Icons.replay_rounded,
-            onPressed:
-                canRecord ? () => unawaited(_startRecording()) : null,
+            onPressed: canRecord ? () => unawaited(_startRecording()) : null,
           ),
         if (_result != null && !widget.autoCloseOnScore) ...<Widget>[
           const SizedBox(height: 10),
@@ -1013,9 +1034,7 @@ class _PronunciationAssessmentDialogState
           color: AppDesignTokens.textSecondary,
         ),
       ),
-      children: <Widget>[
-        _buildComparison(compact),
-      ],
+      children: <Widget>[_buildComparison(compact)],
     );
   }
 
@@ -1035,13 +1054,14 @@ class _PronunciationAssessmentDialogState
           spacing: compact ? 16 : 40,
           runSpacing: 8,
           children: <Widget>[
-            if (widget.target.videoSource.isNotEmpty) _buildLegend(
-              label: '视频原声',
-              color: _originalColor,
-              audio: _reference?.audio,
-              playKey: 'pronunciation-reference-play-wave',
-              path: _reference?.path,
-            ),
+            if (widget.target.videoSource.isNotEmpty)
+              _buildLegend(
+                label: '视频原声',
+                color: _originalColor,
+                audio: _reference?.audio,
+                playKey: 'pronunciation-reference-play-wave',
+                path: _reference?.path,
+              ),
             _buildLegend(
               label: '我的录音',
               color: _ownColor,
@@ -1172,7 +1192,8 @@ class _PronunciationAssessmentDialogState
 
   Widget _buildResult(PronunciationAssessmentResult result) {
     final int? matchScore =
-        result.scoreForReference(widget.target.text) ?? result.suggestedScore?.round();
+        result.scoreForReference(widget.target.text) ??
+        result.suggestedScore?.round();
     final String heard = result.learnerTranscript();
     final String? summary = result.shadowingMatchSummary();
     return Column(

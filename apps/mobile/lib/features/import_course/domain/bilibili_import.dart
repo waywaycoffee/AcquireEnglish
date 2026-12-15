@@ -2,6 +2,36 @@
 class BilibiliImport {
   BilibiliImport._();
 
+  // Older clients persisted uppercased deduplication keys as watch URLs.
+  // Keep the curated starter available before the remote manifest is loaded.
+  static const List<String> _starterIds = <String>[
+    'BV1Aw4m1k7qU',
+    'BV127411n7nj',
+    'BV1iy4y1v7WQ',
+    'BV1Qg4mzKENh',
+  ];
+  static Map<String, String> _catalogCase = <String, String>{
+    for (final String id in _starterIds) id.toUpperCase(): id,
+  };
+
+  static void indexCatalogIds(Iterable<String> ids) {
+    final Map<String, String> known = <String, String>{};
+    final Set<String> ambiguous = <String>{};
+    final RegExp valid = RegExp(r'^BV[0-9A-Za-z]{10}$');
+    for (final String id in _starterIds.followedBy(ids)) {
+      if (!valid.hasMatch(id)) continue;
+      final String key = id.toUpperCase();
+      if (known.containsKey(key) && known[key] != id) ambiguous.add(key);
+      known[key] = id;
+    }
+    for (final String key in ambiguous) {
+      known.remove(key);
+    }
+    _catalogCase = known;
+  }
+
+  static String canonicalBvid(String id) => _catalogCase[id] ?? id;
+
   static final RegExp _bvInUrl = RegExp(
     r'bilibili\.com/video/(BV[0-9A-Za-z]+)',
     caseSensitive: false,
@@ -28,10 +58,7 @@ class BilibiliImport {
   );
 
   /// Alternate short-link hosts (same path code).
-  static const List<String> shortLinkHosts = <String>[
-    'bili2233.cn',
-    'b23.tv',
-  ];
+  static const List<String> shortLinkHosts = <String>['bili2233.cn', 'b23.tv'];
 
   static final RegExp _invisible = RegExp(
     r'[\u200B-\u200D\uFEFF\u00A0\u202A-\u202E]',
@@ -59,9 +86,9 @@ class BilibiliImport {
     final Map<String, String> out = <String, String>{};
     final RegExpMatch? bvUrl = _bvInUrl.firstMatch(input);
     if (bvUrl != null) {
-      out['bvid'] = bvUrl.group(1)!;
+      out['bvid'] = canonicalBvid(bvUrl.group(1)!);
     } else if (_bvOnly.hasMatch(input)) {
-      out['bvid'] = input;
+      out['bvid'] = canonicalBvid(input);
     }
     final RegExpMatch? aidQuery = RegExp(
       r'[?&#]aid=(\d+)',
@@ -183,10 +210,7 @@ class BilibiliImport {
   }
 
   static String _stripTrailingPunctuation(String url) {
-    return url.replaceFirst(
-      RegExp(r'[.,;:!?）)】》」』|｜]+$'),
-      '',
-    );
+    return url.replaceFirst(RegExp(r'[.,;:!?）)】》」』|｜]+$'), '');
   }
 
   /// 1-based page index from `?p=` / `&p=` when present.
@@ -207,7 +231,7 @@ class BilibiliImport {
 
   static String watchUrl({String? bvid, String? aid, int? page}) {
     final String base = (bvid != null && bvid.isNotEmpty)
-        ? 'https://www.bilibili.com/video/$bvid'
+        ? 'https://www.bilibili.com/video/${canonicalBvid(bvid)}'
         : 'https://www.bilibili.com/video/av$aid';
     final List<String> query = <String>[];
     if (page != null && page > 1) {
@@ -349,7 +373,6 @@ class BilibiliImport {
   /// True for bilibili.com/video/... page URLs (not playable by media_kit directly).
   static bool isWatchPageUrl(String raw) {
     final String input = sanitize(raw).toLowerCase();
-    return input.contains('bilibili.com/video/') ||
-        isShortLink(input);
+    return input.contains('bilibili.com/video/') || isShortLink(input);
   }
 }

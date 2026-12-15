@@ -21,7 +21,8 @@ import '../../import_course/presentation/bilibili_collection_reservation.dart';
 import '../../import_course/data/direct_video_collection_download.dart';
 import '../../import_course/data/netdisk_drama_reservation.dart';
 import '../../import_course/data/netdisk_local_download.dart';
-import '../../shared/presentation/media/cover_image.dart';
+import '../data/authorized_cover_paths.dart';
+import 'widgets/library_course_poster.dart';
 import '../../drama/presentation/drama_hub_screen.dart';
 import '../../ear_grind/presentation/ear_grind_hub_screen.dart';
 import '../domain/episode_local_ready.dart';
@@ -96,6 +97,7 @@ class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({
     super.key,
     this.initialView = LibraryScreenView.list,
+    this.autofocusSearch=false,
     this.initialShelfTab = LibraryShelfTab.bilibili,
     this.initialCourseId,
     this.initialEpisodeId,
@@ -105,6 +107,7 @@ class LibraryScreen extends ConsumerStatefulWidget {
   });
 
   final LibraryScreenView initialView;
+  final bool autofocusSearch;
   final LibraryShelfTab initialShelfTab;
   final bool selectForStudy;
   final String? initialCourseId;
@@ -253,6 +256,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   }
 
   void _applyVideoHomeFromNavQuery() {
+    if (GoRouter.maybeOf(context) == null) return;
     final String? v =
         GoRouterState.of(context).uri.queryParameters['v'];
     if (v != _libraryVideoHomeQuery) {
@@ -1742,6 +1746,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                         )
                       : shelfTab == LibraryShelfTab.englishBrowse
                       ? EnglishBrowseScreen(
+                          autofocusSearch: widget.autofocusSearch,
                           embedded: true,
                           onSelectVideo: _selectRemoteVideo,
                           isInTodayPlan: _isWatchUrlInTodayPlan,
@@ -3323,19 +3328,18 @@ class _BilibiliSearchResults extends StatelessWidget {
                                 child: SizedBox(
                                   width: 96,
                                   height: 64,
-                                  child: (hit.coverUrl ?? '').trim().isEmpty
-                                      ? ColoredBox(
-                                          color: AppDesignTokens.borderGray,
-                                          child: Icon(
-                                            Icons.play_circle_outline,
-                                            color:
-                                                AppDesignTokens.textSecondary,
-                                          ),
-                                        )
-                                      : CoverImage(
-                                          path: hit.coverUrl!,
-                                          fit: BoxFit.cover,
-                                        ),
+                                  child: LibraryCoursePoster(
+                                    bvid: hit.bvid,
+                                    title: hit.title,
+                                    borderRadius: BorderRadius.circular(12),
+                                    path: authorizedFeedCover(
+                                      id: hit.id,
+                                      coverUrl: hit.coverUrl ?? '',
+                                    ),
+                                    alternatives: <String>[
+                                      authorizedFeedCover(id: hit.id, coverUrl: ''),
+                                    ],
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),

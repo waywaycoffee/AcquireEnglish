@@ -1,0 +1,313 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label ref-home-coral-approved",
+      "x": 0,
+      "y": 0,
+      "content": "ref-home-coral-approved",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-ref-home-coral-approved",
+      "name": "ref-home-coral-approved",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-home-coral-approved.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label ref-home-study-two-rows",
+      "x": 800,
+      "y": 0,
+      "content": "ref-home-study-two-rows",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-ref-home-study-two-rows",
+      "name": "ref-home-study-two-rows",
+      "x": 800,
+      "y": 40,
+      "width": 526,
+      "height": 398,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-home-study-two-rows.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label ref-local-files-import-approved",
+      "x": 1406,
+      "y": 0,
+      "content": "ref-local-files-import-approved",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-ref-local-files-import-approved",
+      "name": "ref-local-files-import-approved",
+      "x": 1406,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-local-files-import-approved.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label ref-pdf-export-preview-approved",
+      "x": 2206,
+      "y": 0,
+      "content": "ref-pdf-export-preview-approved",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-ref-pdf-export-preview-approved",
+      "name": "ref-pdf-export-preview-approved",
+      "x": 2206,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-pdf-export-preview-approved.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label ref-pdf-export-xiaoying",
+      "x": 3006,
+      "y": 0,
+      "content": "ref-pdf-export-xiaoying",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-ref-pdf-export-xiaoying",
+      "name": "ref-pdf-export-xiaoying",
+      "x": 3006,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-pdf-export-xiaoying.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label ref-player-blue-feature-dense",
+      "x": 3806,
+      "y": 0,
+      "content": "ref-player-blue-feature-dense",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-ref-player-blue-feature-dense",
+      "name": "ref-player-blue-feature-dense",
+      "x": 3806,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-player-blue-feature-dense.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label ref-player-coral-learn",
+      "x": 4606,
+      "y": 0,
+      "content": "ref-player-coral-learn",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-ref-player-coral-learn",
+      "name": "ref-player-coral-learn",
+      "x": 4606,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-player-coral-learn.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label ref-script-book-approved",
+      "x": 5406,
+      "y": 0,
+      "content": "ref-script-book-approved",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-ref-script-book-approved",
+      "name": "ref-script-book-approved",
+      "x": 5406,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-script-book-approved.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label ref-sidebar-home-base",
+      "x": 6206,
+      "y": 0,
+      "content": "ref-sidebar-home-base",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-ref-sidebar-home-base",
+      "name": "ref-sidebar-home-base",
+      "x": 6206,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-sidebar-home-base.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label ref-sidebar-home-light",
+      "x": 7006,
+      "y": 0,
+      "content": "ref-sidebar-home-light",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-ref-sidebar-home-light",
+      "name": "ref-sidebar-home-light",
+      "x": 7006,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-sidebar-home-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-11",
+      "name": "label ref-video-home-phone",
+      "x": 7806,
+      "y": 0,
+      "content": "ref-video-home-phone",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-11-ref-video-home-phone",
+      "name": "ref-video-home-phone",
+      "x": 7806,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/refs/ref-video-home-phone.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

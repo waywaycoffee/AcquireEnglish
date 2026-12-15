@@ -1,0 +1,509 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label confirm-home-study (dark)",
+      "x": 0,
+      "y": 0,
+      "content": "confirm-home-study (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-confirm-home-study-dark",
+      "name": "confirm-home-study (dark)",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-study.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label confirm-home-study (light)",
+      "x": 800,
+      "y": 0,
+      "content": "confirm-home-study (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-confirm-home-study-light",
+      "name": "confirm-home-study (light)",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-study-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label confirm-home-study-v2 (dark)",
+      "x": 1600,
+      "y": 0,
+      "content": "confirm-home-study-v2 (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-confirm-home-study-v2-dark",
+      "name": "confirm-home-study-v2 (dark)",
+      "x": 1600,
+      "y": 40,
+      "width": 780,
+      "height": 2006,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-study-v2.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label confirm-home-study-v2 (light)",
+      "x": 2460,
+      "y": 0,
+      "content": "confirm-home-study-v2 (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-confirm-home-study-v2-light",
+      "name": "confirm-home-study-v2 (light)",
+      "x": 2460,
+      "y": 40,
+      "width": 780,
+      "height": 2100,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-study-v2-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label confirm-home-study-v3",
+      "x": 3320,
+      "y": 0,
+      "content": "confirm-home-study-v3",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-confirm-home-study-v3",
+      "name": "confirm-home-study-v3",
+      "x": 3320,
+      "y": 40,
+      "width": 390,
+      "height": 1120,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-study-v3.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-06",
+      "name": "label confirm-today-review",
+      "x": 3790,
+      "y": 0,
+      "content": "confirm-today-review",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-06-confirm-today-review",
+      "name": "confirm-today-review",
+      "x": 3790,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-today-review.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-07",
+      "name": "label confirm-today-review-detail",
+      "x": 4590,
+      "y": 0,
+      "content": "confirm-today-review-detail",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-07-confirm-today-review-detail",
+      "name": "confirm-today-review-detail",
+      "x": 4590,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-today-review-detail.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-08",
+      "name": "label confirm-today-review-v2",
+      "x": 5390,
+      "y": 0,
+      "content": "confirm-today-review-v2",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-08-confirm-today-review-v2",
+      "name": "confirm-today-review-v2",
+      "x": 5390,
+      "y": 40,
+      "width": 780,
+      "height": 1003,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-today-review-v2.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-09",
+      "name": "label confirm-today-review-v3",
+      "x": 6250,
+      "y": 0,
+      "content": "confirm-today-review-v3",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-09-confirm-today-review-v3",
+      "name": "confirm-today-review-v3",
+      "x": 6250,
+      "y": 40,
+      "width": 390,
+      "height": 1120,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-today-review-v3.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-10",
+      "name": "label confirm-home-recommend (dark)",
+      "x": 6720,
+      "y": 0,
+      "content": "confirm-home-recommend (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-10-confirm-home-recommend-dark",
+      "name": "confirm-home-recommend (dark)",
+      "x": 6720,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-recommend.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-11",
+      "name": "label confirm-home-recommend (light)",
+      "x": 7520,
+      "y": 0,
+      "content": "confirm-home-recommend (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-11-confirm-home-recommend-light",
+      "name": "confirm-home-recommend (light)",
+      "x": 7520,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-recommend-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-12",
+      "name": "label confirm-home-recommend-v2",
+      "x": 8320,
+      "y": 0,
+      "content": "confirm-home-recommend-v2",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-12-confirm-home-recommend-v2",
+      "name": "confirm-home-recommend-v2",
+      "x": 8320,
+      "y": 40,
+      "width": 440,
+      "height": 920,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-recommend-v2.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-13",
+      "name": "label confirm-home-settings (dark)",
+      "x": 8840,
+      "y": 0,
+      "content": "confirm-home-settings (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-13-confirm-home-settings-dark",
+      "name": "confirm-home-settings (dark)",
+      "x": 8840,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-settings.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-14",
+      "name": "label confirm-home-settings (light)",
+      "x": 9640,
+      "y": 0,
+      "content": "confirm-home-settings (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-14-confirm-home-settings-light",
+      "name": "confirm-home-settings (light)",
+      "x": 9640,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-home-settings-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-15",
+      "name": "label confirm-settings-learning-goal",
+      "x": 10440,
+      "y": 0,
+      "content": "confirm-settings-learning-goal",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-15-confirm-settings-learning-goal",
+      "name": "confirm-settings-learning-goal",
+      "x": 10440,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-settings-learning-goal.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-16",
+      "name": "label confirm-settings-product (dark)",
+      "x": 11240,
+      "y": 0,
+      "content": "confirm-settings-product (dark)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-16-confirm-settings-product-dark",
+      "name": "confirm-settings-product (dark)",
+      "x": 11240,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-settings-product.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-17",
+      "name": "label confirm-settings-product (light)",
+      "x": 11710,
+      "y": 0,
+      "content": "confirm-settings-product (light)",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-17-confirm-settings-product-light",
+      "name": "confirm-settings-product (light)",
+      "x": 11710,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-settings-product-light.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-18",
+      "name": "label confirm-settings-account",
+      "x": 12180,
+      "y": 0,
+      "content": "confirm-settings-account",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-18-confirm-settings-account",
+      "name": "confirm-settings-account",
+      "x": 12180,
+      "y": 40,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-settings-account.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

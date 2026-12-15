@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/domain/daily_review.dart';
 import '../../daily_review/domain/memory_item.dart';
@@ -391,7 +392,11 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
           wrong: _wrong,
           mock: widget.mock,
         );
+    if (!mounted) return;
     final int total = _correct + _wrong;
+    if (total > 0) {
+      ref.read(rewardBusProvider).completeTask(widget.mock ? '模拟考试' : '专项练习');
+    }
     final bool readingPass = widget.skill == 'reading' &&
         total > 0 &&
         _correct * 100 >= total * 60;

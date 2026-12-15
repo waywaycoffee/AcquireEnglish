@@ -1,0 +1,145 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label confirm-ai-tutor-home",
+      "x": 0,
+      "y": 0,
+      "content": "confirm-ai-tutor-home",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-confirm-ai-tutor-home",
+      "name": "confirm-ai-tutor-home",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-ai-tutor-home.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label confirm-ai-tutor-session",
+      "x": 800,
+      "y": 0,
+      "content": "confirm-ai-tutor-session",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-confirm-ai-tutor-session",
+      "name": "confirm-ai-tutor-session",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-ai-tutor-session.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-03",
+      "name": "label confirm-ai-tutor-session-v2",
+      "x": 1600,
+      "y": 0,
+      "content": "confirm-ai-tutor-session-v2",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-03-confirm-ai-tutor-session-v2",
+      "name": "confirm-ai-tutor-session-v2",
+      "x": 1600,
+      "y": 40,
+      "width": 780,
+      "height": 1688,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-ai-tutor-session-v2.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-04",
+      "name": "label confirm-ai-tutor-material-picker",
+      "x": 2460,
+      "y": 0,
+      "content": "confirm-ai-tutor-material-picker",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-04-confirm-ai-tutor-material-picker",
+      "name": "confirm-ai-tutor-material-picker",
+      "x": 2460,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-ai-tutor-material-picker.png",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-05",
+      "name": "label confirm-ai-tutor-photo-chat",
+      "x": 3260,
+      "y": 0,
+      "content": "confirm-ai-tutor-photo-chat",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-05-confirm-ai-tutor-photo-chat",
+      "name": "confirm-ai-tutor-photo-chat",
+      "x": 3260,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/confirm-ai-tutor-photo-chat.png",
+        "mode": "stretch"
+      }
+    }
+  ]
+}

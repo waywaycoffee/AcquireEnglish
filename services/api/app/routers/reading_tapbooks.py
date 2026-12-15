@@ -17,6 +17,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 
 from app.config import settings
 from app.services import content_media as cm
+from app.services import oss_storage
 
 router = APIRouter(prefix="/reading/tapbooks", tags=["reading-tapbooks"])
 
@@ -76,17 +77,22 @@ def _book_dir(book_id: str) -> Path:
 
 
 def _public_book_url(book_id: str, rel: str) -> str:
-    """Prefer ECS ``/media/`` when the asset exists on disk.
+    """Point page images and narration at OSS when the bucket is configured.
 
-    Tapbook pages/audio are written under ``media_cache_dir``. While OSS is
-    disabled or signed URLs break, nginx local media keeps 点读 readable.
+    A local copy under ``media_cache_dir`` is only the migration cache. The
+    phone should not pull 300–600KB JPEGs through the API host while that
+    copy still exists. Signed OSS URLs are used when the bucket is private.
     """
     clean = rel.lstrip("/")
+    object_rel = f"reading/{_ROOT_NAME}/{book_id}/{clean}"
+    oss_url = oss_storage.public_url_for_relative(object_rel)
+    if oss_url:
+        return oss_url
     local = _tapbooks_root() / book_id / clean
     base = (settings.media_public_base or "").rstrip("/")
     if local.is_file() and base:
         return f"{base}/media/reading/{_ROOT_NAME}/{book_id}/{clean}"
-    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{clean}")
+    return cm.public_url("reading", object_rel)
 
 
 def _load_book_json(book_id: str) -> dict[str, Any]:
@@ -447,7 +453,7 @@ async def list_tapbooks(request: Request, response: Response) -> Any:
 
 
 @router.get("/{book_id}")
-async def get_tapbook(book_id: str) -> dict[str, Any]:
+async def get_tapbook(book_id: str, request: Request) -> Any:
     catalog = _load_catalog()
     raw = next(
         (
@@ -457,4 +463,22 @@ async def get_tapbook(book_id: str) -> dict[str, Any]:
         ),
         {"book_id": book_id},
     )
-    return _enrich_book(raw)
+    payload = _enrich_book(raw)
+    encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode(
+        "utf-8"
+    )
+    etag = f'"tapbook-{hashlib.sha1(encoded).hexdigest()[:16]}"'
+    headers = {"ETag": etag, "Cache-Control": "private, max-age=300"}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    if "gzip" in (request.headers.get("accept-encoding") or "").lower():
+        return Response(
+            content=gzip.compress(encoded, compresslevel=5),
+            media_type="application/json",
+            headers={
+                **headers,
+                "Content-Encoding": "gzip",
+                "Vary": "Accept-Encoding",
+            },
+        )
+    return Response(content=encoded, media_type="application/json", headers=headers)

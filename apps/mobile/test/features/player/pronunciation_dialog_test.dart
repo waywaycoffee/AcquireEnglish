@@ -127,12 +127,19 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('视频时间段 00:00.600 – 00:01.551'), findsOneWidget);
-        expect(
-        tester.getSize(
-          find.byKey(const ValueKey<String>('pronunciation-assessment-dialog')),
-        ).width,
+      expect(
+        tester
+            .getSize(
+              find.byKey(
+                const ValueKey<String>('pronunciation-assessment-dialog'),
+              ),
+            )
+            .width,
         320,
       );
+      await tester.ensureVisible(find.text('波形对照（可选）'));
+      await tester.tap(find.text('波形对照（可选）'));
+      await tester.pump(const Duration(milliseconds: 350));
       expect(
         find.byKey(const ValueKey<String>('pronunciation-overlaid-waveforms')),
         findsOneWidget,

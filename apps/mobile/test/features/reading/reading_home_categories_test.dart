@@ -17,8 +17,7 @@ class _EmptyCatalogClient extends ReadingCatalogClient {
   Future<List<ReadingCatalogEntry>> listPath({
     required ReadingCatalogKind kind,
     required String path,
-  }) async =>
-      const <ReadingCatalogEntry>[];
+  }) async => const <ReadingCatalogEntry>[];
 
   @override
   Future<List<ReadingCatalogEntry>> listStarterEntries() async =>
@@ -73,19 +72,28 @@ void main() {
     // Discover rails share the same cover-wall scroll (no shelf tab).
     for (final String title in const <String>[
       '今日片',
-      '名著精读',
-      '故事 / 童话',
-      '新闻 / 时文',
-      '考试阅读',
-      '有声读物',
-      'K12 教材精选',
+      '名著精选',
+      '儿童绘本',
+      '分级新闻',
+      'News in Levels',
+      'Lit2Go 听读',
+      '新概念英语全四册',
     ]) {
-      await tester.scrollUntilVisible(
-        find.text(title),
-        400,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.text(title), findsOneWidget);
+      // Keep each step below the viewport so short, lazy sections are
+      // still visited when the catalog is empty.
+      final Finder list = find.byType(Scrollable).first;
+      for (
+        int step = 0;
+        step < 60 && find.text(title).evaluate().isEmpty;
+        step++
+      ) {
+        await tester.drag(list, const Offset(0, -180));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text(title), findsOneWidget, reason: title);
+      await tester.ensureVisible(find.text(title));
+      await tester.pumpAndSettle();
+      expect(find.text(title).hitTestable(), findsOneWidget, reason: title);
     }
     expect(tester.takeException(), isNull);
   });

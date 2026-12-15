@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
@@ -33,7 +35,7 @@ class _UnlockedFileImage extends FileImage {
 
   Future<ui.Codec> _decodeBuffer(DecoderBufferCallback decode) async {
     final ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(
-      await file.readAsBytes(),
+      await _readOwned(file.path),
     );
     return decode(buffer);
   }
@@ -49,8 +51,13 @@ class _UnlockedFileImage extends FileImage {
 
   Future<ui.Codec> _decode(ImageDecoderCallback decode) async {
     final ui.ImmutableBuffer buffer = await ui.ImmutableBuffer.fromUint8List(
-      await file.readAsBytes(),
+      await _readOwned(file.path),
     );
     return decode(buffer);
   }
 }
+
+// Close the handle on the worker before delivering the bytes to the UI isolate.
+/// This also handles a disposed widget whose image stream was never listened to.
+Future<Uint8List> _readOwned(String path) =>
+    Isolate.run<Uint8List>(() => File(path).readAsBytesSync());

@@ -97,6 +97,7 @@ import 'asr_subtitle_service.dart';
 import 'bilingual_subtitle_helpers.dart';
 import 'bilingual_subtitle_pipeline.dart';
 import 'embedded_subtitle_reference.dart';
+import 'episode_subtitle_editor_screen.dart';
 import 'full_transcript_reader.dart';
 import 'script_book_screen.dart';
 import 'subtitle_vocab_freq_screen.dart';
@@ -4069,6 +4070,30 @@ class PadPortraitPlayerScreenState
     );
   }
 
+  Future<void> _editEpisodeSubtitles(String title) async {
+    _stopVideo();
+    final String id = widget.episodeId;
+    final List<PlayerSubtitleLine>? edited = await EpisodeSubtitleEditorScreen.open(
+      context,
+      episodeId: id,
+      title: title,
+      initialLines: state.lines,
+      sourceKey: _episodeSourceKey(),
+      videoPath: _videoAsset,
+    );
+    if (!mounted || id != widget.episodeId || edited == null) return;
+    final Map<int, String> english = await loadManualEnglishLocks(episodeId: id);
+    final Map<int, String> chinese = await loadManualChineseLocks(episodeId: id);
+    if (!mounted || id != widget.episodeId) return;
+    setState(() {
+      _manualEnglishByStartMs..clear()..addAll(english);
+      _manualChineseByStartMs..clear()..addAll(chinese);
+      state.replaceLines(edited, preferredSubtitleMode: state.subtitleMode);
+      _referenceSubtitleLines = edited;
+    });
+    _showMessage('字幕已保存到本机');
+  }
+
   /// 逐行校对：听一句、改一句、留一条笔记，退出时一次写回。
   Future<void> _openProofreadWizard() async {
     if (state.lines.isEmpty) {
@@ -5081,6 +5106,10 @@ class PadPortraitPlayerScreenState
                           lines: state.lines,
                         );
                         if (!mounted || action == null) return;
+                        if (action == 'edit') {
+                          await _editEpisodeSubtitles(videoTitle);
+                          return;
+                        }
                         if (action == 'dictation' ||
                             action.startsWith('dictation:')) {
                           final int? lineIndex = action.contains(':')

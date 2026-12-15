@@ -1,0 +1,61 @@
+{
+  "version": "2.22",
+  "children": [
+    {
+      "type": "text",
+      "id": "lbl-01",
+      "name": "label 15-reading-daily-slice-card",
+      "x": 0,
+      "y": 0,
+      "content": "15-reading-daily-slice-card",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-01-15-reading-daily-slice-card",
+      "name": "15-reading-daily-slice-card",
+      "x": 0,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/reading/15-reading-daily-slice-card.jpg",
+        "mode": "stretch"
+      }
+    },
+    {
+      "type": "text",
+      "id": "lbl-02",
+      "name": "label 16-reading-slice-end-practice",
+      "x": 800,
+      "y": 0,
+      "content": "16-reading-slice-end-practice",
+      "fontFamily": "Noto Sans SC",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "fill": "#1A1A1A"
+    },
+    {
+      "type": "frame",
+      "id": "art-02-16-reading-slice-end-practice",
+      "name": "16-reading-slice-end-practice",
+      "x": 800,
+      "y": 40,
+      "width": 720,
+      "height": 1280,
+      "layout": "none",
+      "clip": true,
+      "fill": {
+        "type": "image",
+        "url": "./exports/reading/16-reading-slice-end-practice.jpg",
+        "mode": "stretch"
+      }
+    }
+  ]
+}
