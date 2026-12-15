@@ -15,6 +15,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+if __package__:
+    from . import wordnet_source as wn
+else:
+    import wordnet_source as wn
+
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).with_name("chunks")
 BOOK = "chunk_studio_v1"
@@ -163,13 +168,13 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
-def grams(sentence):
+def grams(sentence, lexicon=None):
     """Yield normalized candidates and exact half-open source offsets."""
     tokens = list(WORD.finditer(sentence.replace("’", "'")))
     for i, t in enumerate(tokens):
         head = t[0].lower()
         head = VERBS.get(head, head)
-        if head in STOP:
+        if head in STOP and not lexicon:
             continue
         seq = [head]
         for j in range(i + 1, min(i + 6, len(tokens))):
@@ -184,8 +189,20 @@ def grams(sentence):
             ):
                 yield head + " " + last, [t.span(), tokens[j].span()]
                 continue
-            if last in END or any(
-                x in {"and", "or", "but", "which", "who"} for x in seq
+            # Lexicalized forms such as "take off" and "in spite of" can
+            # contain function words that the statistical filter removes.
+            if lexicon:
+                literal = " ".join([t[0].lower(), *seq[1:]])
+                normalized = " ".join(seq)
+                if literal != normalized and literal in lexicon:
+                    yield literal, [(t.start(), tokens[j].end())]
+                if normalized in lexicon:
+                    yield normalized, [(t.start(), tokens[j].end())]
+                    continue
+            if (
+                head in STOP
+                or last in END
+                or any(x in {"and", "or", "but", "which", "who"} for x in seq)
             ):
                 continue
             if len(seq) > 2 and seq[1] in OBJECTS:
@@ -222,6 +239,7 @@ def inputs(manifest, root, stats):
 
 def scan(work, manifest=CONFIG / "sources.json", root=ROOT, threshold=3):
     stats = collections.Counter()
+    lexicon = wn.load(work)
     work.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(work / "evidence.sqlite3")
     try:
@@ -244,7 +262,11 @@ def scan(work, manifest=CONFIG / "sources.json", root=ROOT, threshold=3):
                 stats["patterns" if pattern else "sentences"] += 1
                 if pattern:
                     gloss[norm] = meaning
-                matches = [(norm, [(0, len(text))])] if pattern else list(grams(text))
+                matches = (
+                    [(norm, [(0, len(text))])]
+                    if pattern
+                    else list(grams(text, lexicon))
+                )
                 counts.update({phrase for phrase, _ in matches})
                 db.executemany(
                     "INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)",
@@ -254,25 +276,48 @@ def scan(work, manifest=CONFIG / "sources.json", root=ROOT, threshold=3):
                     ),
                 )
             queue = []
-            for phrase, n in sorted(
-                counts.items(), key=lambda item: (-item[1], item[0])
-            ):
-                if n < threshold and phrase not in gloss:
-                    continue
-                src, ref, text, spans = db.execute(
-                    "SELECT source,ref,sentence,spans FROM evidence WHERE phrase=? LIMIT 1",
-                    (phrase,),
-                ).fetchone()
-                queue.append(
-                    {
-                        "phrase": phrase,
-                        "count": n,
-                        "source": src,
-                        "ref": ref,
-                        "evidence": text,
-                        "spans": json.loads(spans),
-                        "gloss": gloss.get(phrase, ""),
-                    }
+            local = {
+                phrase
+                for phrase, n in counts.items()
+                if n >= threshold or phrase in gloss
+            }
+
+            def priority(phrase):
+                lexical = lexicon.get(phrase)
+                verb = lexical and any(
+                    s["pos"] == "v" for s in lexical["senses"].values()
+                )
+                return (-counts[phrase], not verb, not lexical, phrase)
+
+            for phrase in sorted(local.union(lexicon), key=priority):
+                n = counts[phrase]
+                lexical = lexicon.get(phrase)
+                if n:
+                    src, ref, text, spans = db.execute(
+                        "SELECT source,ref,sentence,spans FROM evidence WHERE phrase=? ORDER BY source,ref,sentence,spans LIMIT 1",
+                        (phrase,),
+                    ).fetchone()
+                else:
+                    src, ref, text, spans = wn.SOURCE, lexical["id"], "", "[]"
+                row = {
+                    "phrase": phrase,
+                    "count": n,
+                    "source": src,
+                    "ref": ref,
+                    "evidence": text,
+                    "spans": json.loads(spans),
+                    "gloss": gloss.get(phrase, ""),
+                }
+                if lexical:
+                    row["lexical"] = lexical
+                queue.append(row)
+            if lexicon:
+                stats.update(
+                    wordnet_phrases=len(lexicon),
+                    wordnet_senses=sum(len(v["senses"]) for v in lexicon.values()),
+                    wordnet_local_matches=len(lexicon.keys() & counts.keys()),
+                    wordnet_queue_overlap=len(local.intersection(lexicon)),
+                    local_candidates=len(local),
                 )
             stats.update(candidates=len(queue), unique_spans=len(counts))
     finally:
@@ -351,6 +396,14 @@ def compile_book(queue, decisions):
             raise ValueError("expected explicit decision and reviewer")
         if row["phrase"] in rejected:
             raise ValueError("conflicting review decisions")
+        # Bind editorial decisions to the correct spelling and sense. Only
+        # the existing, explicit public teaching fields leave the factory.
+        candidate = evidence.get(row["phrase"], {})
+        sense = row.get("lexical_sense")
+        if (sense is not None or candidate.get("source") == wn.SOURCE) and (
+            sense not in candidate.get("lexical", {}).get("senses", {})
+        ):
+            raise ValueError("missing or mismatched lexical sense: " + row["phrase"])
         word = validate(row, evidence)
         pair = (word["word"], word["gloss"])
         if word["senseId"] in ids or pair in senses:
@@ -464,24 +517,44 @@ def suggest(queue, decisions, work, limit):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command", choices=["scan", "draft", "build", "publish"])
+    cli.add_argument(
+        "command", choices=["scan", "draft", "build", "publish", "import-wordnet"]
+    )
     cli.add_argument(
         "--work", type=Path, default=Path.home() / ".acquireenglish/chunk-factory"
     )
     cli.add_argument("--manifest", type=Path, default=CONFIG / "sources.json")
     cli.add_argument("--review", type=Path, default=CONFIG / "reviewed.jsonl")
     cli.add_argument("--target", type=Path)
+    cli.add_argument(
+        "--xml", type=Path, help="Local OEWN 2026 .xml.gz for import-wordnet"
+    )
+    cli.add_argument(
+        "--verify-csv",
+        type=Path,
+        help="Compare the installed index with the two-table ZIP",
+    )
     cli.add_argument("--limit", type=int, default=5)
     args = cli.parse_args()
+    if args.xml and args.command != "import-wordnet":
+        cli.error("--xml requires import-wordnet")
     import fcntl
 
     work = args.work
     work.mkdir(parents=True, exist_ok=True)
     with (work / "run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if args.command == "import-wordnet":
+            wn.install(work, args.xml)
+        if args.verify_csv:
+            wn.verify_csv(work, args.verify_csv)
         queue, stats = scan(work, args.manifest)
+        if args.verify_csv:
+            stats["csv_verified"] = True
         if args.command != "scan":
             reviews = list(jsonl(args.review))
+            if stats.get("wordnet_phrases"):
+                wn.export(work, queue, reviews)
             if args.command == "draft":
                 stats["model_calls"] = suggest(queue, reviews, work, args.limit)
             else:
@@ -523,7 +596,7 @@ def main():
                         cli.error("publish requires --target")
                     target = args.target
                 outcome = publish(work, book, target)
-                stats["result"] = "preview" if args.command == "build" else outcome
+                stats["result"] = "preview" if args.command != "publish" else outcome
                 atomic(work / "stats.json", dump(stats) + "\n")
         print(dump(stats))
 
