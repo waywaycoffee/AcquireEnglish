@@ -215,6 +215,9 @@ def prepare(source, output, count, seed):
                         entry["pages"] = len(document)
                         if not questions and sum(len(page.get_text().strip()) for page in document) < 30 * len(document):
                             entry["issues"].append("疑似扫描件，待 OCR 后拆卷")
+                else:
+                    with pymupdf.open(path) as document:
+                        entry["pages"] = len(document)
                 entry["question_count"] = len(questions)
                 entry["needs_review"] = sum(1 for row in questions if row.get("needs_review"))
                 entry["papers"] = len({row.get("paper") or "" for row in questions}) if questions else 0
