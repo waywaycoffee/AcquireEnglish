@@ -141,9 +141,11 @@ class LearnLoopClient {
     String tutorVoiceStyle = 'cn_teacher',
     /// `ask_anytime` | `daily_lesson` — 随时问伴读 vs 素材精讲.
     String companionMode = 'ask_anytime',
+    CancelToken? cancelToken,
   }) async {
     final Response<dynamic> response = await _dio.post<dynamic>(
       Uri.parse(_apiBaseUrl).resolve('api/learn-loop/tutor/ask').toString(),
+      cancelToken: cancelToken,
       data: <String, Object?>{
         'message': message,
         if (sessionId.isNotEmpty) 'session_id': sessionId,
