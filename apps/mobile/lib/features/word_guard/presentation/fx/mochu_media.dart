@@ -121,8 +121,23 @@ class ForestMedia {
     ),
   );
 
-  static String folderFor(String file) =>
-      file.contains('_') ? 'actions-v2' : version;
+  static const effects = {'comet', 'strike', 'aurora'};
+  static const _cutouts = {
+    'ember',
+    'catNight',
+    'slime',
+    'shield',
+    'summon',
+    'boss4',
+    'boss1',
+  };
+  static String folderFor(String file) {
+    final id = file.split('.').first;
+    if (effects.contains(id) ||
+        (file.endsWith('.webp') && (id.contains('_') || _cutouts.contains(id))))
+      return 'cut-v3';
+    return file.contains('_') ? 'actions-v2' : version;
+  }
 
   static Uri uri(String file) =>
       Uri.parse(Endpoints.normalizeBaseUrl(Endpoints.baseUrl))
@@ -134,7 +149,8 @@ class ForestMedia {
           );
 
   Future<File> load(String id, {bool movie = false}) {
-    final String file = '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
+    final String file =
+        '${effects.contains(id) ? id : ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
     return _pending.putIfAbsent(
       file,
       () => _download(file).whenComplete(() {
@@ -340,15 +356,6 @@ class ForestFramePainter extends CustomPainter {
     this.offset = 0,
   }) : super(repaint: clock);
   final String id;
-  // Keep full silhouettes for keyed artwork. Only scenic shots need a mask.
-  static const Set<String> scenic = <String>{
-    'ember',
-    'catNight',
-    'slime',
-    'shield',
-    'summon',
-    'boss4',
-  };
   final int offset;
   final ui.Image image;
   final ValueListenable<int> clock;
@@ -356,8 +363,6 @@ class ForestFramePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect dst = Offset.zero & size;
     canvas.save();
-    if (id.contains('_') || scenic.contains(id))
-      canvas.clipPath(Path()..addOval(dst));
     canvas.drawImageRect(
       image,
       forestFrame(image, ((clock.value + offset) % 25) / 25),
@@ -383,7 +388,7 @@ class ForestActionFrame extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect bounds = Offset.zero & size;
     canvas.save();
-    canvas.clipPath(Path()..addOval(bounds));
+
     canvas.drawImageRect(
       sheet,
       forestFrame(sheet, frame / 25),

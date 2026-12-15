@@ -18,7 +18,7 @@ void main() {
         for (final String ext in <String>['mp4', 'webp']) {
           expect(
             ForestMedia.uri('$id.$ext').queryParameters['rel'],
-            'misc/forest/actions-v2/$id.$ext',
+            'misc/forest/${ext == 'webp' ? 'cut-v3' : 'actions-v2'}/$id.$ext',
           );
         }
       }

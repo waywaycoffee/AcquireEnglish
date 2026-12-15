@@ -1,3 +1,6 @@
+import 'package:common_learn_english/features/word_guard/domain/word_guard_collectibles.dart';
+import 'package:common_learn_english/features/word_guard/presentation/word_guard_collectibles_provider.dart';
+import 'package:common_learn_english/features/word_guard/presentation/game/wg_pet_actor.dart';
 import 'package:common_learn_english/features/word_guard/domain/battle_motion.dart';
 import 'package:common_learn_english/features/word_guard/domain/word_guard_models.dart';
 import 'package:common_learn_english/features/word_guard/domain/word_guard_stages.dart';
@@ -46,6 +49,9 @@ void main() {
     (WidgetTester tester) async {
       final ProviderContainer container = scope();
       addTearDown(container.dispose);
+      final inventory = container.read(wordGuardCollectiblesProvider.notifier);
+      await inventory.markStageCleared(stageId: 'test', candy: 0, shards: 15);
+      await inventory.unlockPetWithShards(WordGuardPetId.catSnow);
       const MethodChannel tts = MethodChannel('flutter_tts');
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         tts,
@@ -62,6 +68,7 @@ void main() {
             home: WgRushBattleScreen(
               prepareAssets: (BuildContext context, Set<String> art) async {},
               stage: kWordGuardStages.first,
+              support: WordGuardPetId.hamster,
               forcedDeck: <WordGuardCard>[
                 for (int i = 0; i < 8; i++)
                   WordGuardCard(lemma: 'english$i', gloss: '英语'),
@@ -74,6 +81,16 @@ void main() {
         await tester.pump(const Duration(milliseconds: 25));
       }
       expect(find.textContaining('english'), findsWidgets);
+      final actors = tester.widgetList<WgPetActor>(find.byType(WgPetActor));
+      expect(
+        actors.map((a) => a.petId),
+        containsAll([WordGuardPetId.catSnow, WordGuardPetId.hamster]),
+      );
+      expect(actors.every((a) => !a.showDisc), isTrue);
+      expect(
+        actors.firstWhere((a) => a.petId == WordGuardPetId.hamster).actionSeq,
+        greaterThan(1),
+      );
       for (int i = 0; i < 40; i++) {
         await tester.pump(const Duration(microseconds: 8333));
       }
