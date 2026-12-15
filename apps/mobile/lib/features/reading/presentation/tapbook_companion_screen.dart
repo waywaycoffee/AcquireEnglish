@@ -13,11 +13,14 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/domain/coach_explain_style.dart';
+import '../../digital_human/domain/mia_speech.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../data/reading_companion_client.dart';
+import '../domain/reading_voice.dart';
 import '../domain/tap_picture_book.dart';
 import 'widgets/tap_page_image.dart';
 
@@ -47,7 +50,8 @@ class TapbookCompanionScreen extends ConsumerStatefulWidget {
       _TapbookCompanionScreenState();
 }
 
-class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen> {
+class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
+    with WidgetsBindingObserver {
   static const double _window = 132;
 
   late int _pageIndex;
@@ -57,6 +61,17 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
   final TutorReplyAudio _audio = TutorReplyAudio();
   final AudioRecorder _recorder = AudioRecorder();
   StreamSubscription<bool>? _playingSub;
+  StreamSubscription<Duration>? _positionSub;
+  StreamSubscription<Amplitude>? _meter;
+  final _speech = MiaSpeech();
+  final _mouth = ValueNotifier<CoachViseme>(CoachViseme.closed);
+  CoachAnimationTimeline? _timeline;
+  Duration _duration = Duration.zero;
+  String _spoken = '';
+  int _playGeneration = 0;
+  bool _starting = false;
+  Timer? _limit;
+  ReadingVoiceLevels _levels = ReadingVoiceLevels();
 
   final List<_Turn> _turns = <_Turn>[];
   String? _sessionId;
@@ -74,14 +89,89 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
     final int last = widget.book.pages.length - 1;
     _pageIndex = widget.initialPageIndex.clamp(0, last < 0 ? 0 : last);
     _turns.add(_Turn(role: 'assistant', text: _greeting()));
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(MiaDictionary.warm());
     _playingSub = _audio.playing.listen((bool on) {
-      if (mounted && _speaking != on) setState(() => _speaking = on);
+      if (!mounted || _spoken.isEmpty || _holding) return;
+      if (!on) _closeMouth();
+      if (on && !_speaking) {
+        _speech.prepare(_spoken);
+        _speech.position(const Duration(milliseconds: 1));
+      }
+      if (_speaking != on) setState(() => _speaking = on);
     });
+    _positionSub = _audio.position.listen((position) {
+      if (!mounted || !_speaking || _holding || _spoken.isEmpty) return;
+      final duration = _audio.duration;
+      if (duration > Duration.zero && position >= duration) {
+        _closeMouth();
+        setState(() => _speaking = false);
+        return;
+      }
+      _speech.duration(duration);
+      _speech.position(position);
+      if (duration > Duration.zero) {
+        if (_timeline == null || duration != _duration) {
+          _duration = duration;
+          _timeline = CoachAnimationTimeline.estimate(_spoken, duration);
+        }
+        _mouth.value = _timeline!.mouthAt(position, playing: true);
+      }
+    });
+  }
+
+  void _closeMouth() {
+    _speech.stop();
+    _timeline = null;
+    _mouth.value = CoachViseme.closed;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused && _holding) {
+      unawaited(_holdEnd(cancel: true));
+    }
+  }
+
+  Future<void> _silence() async {
+    _playGeneration++;
+    _spoken = '';
+    _closeMouth();
+    if (mounted && _speaking) setState(() => _speaking = false);
+    await _audio.stop();
+  }
+
+  Future<void> _playReply(String text, Map<String, dynamic> res) async {
+    final String data = '${res['audio_base64'] ?? ''}'.trim();
+    final String url = '${res['audio_url'] ?? ''}'.trim();
+    if (data.isEmpty && url.isEmpty) return;
+    final generation = ++_playGeneration;
+    _spoken = text;
+    try {
+      await _audio.playReply(
+        audioBase64: data,
+        audioUrl: url,
+        apiBase: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+      );
+    } catch (_) {
+      if (!mounted || generation != _playGeneration) return;
+      _closeMouth();
+      _spoken = '';
+      setState(() => _speaking = false);
+      _toast('语音播放失败，可以先看文字。');
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _mouth.dispose();
+    _limit?.cancel();
+    _meter?.cancel();
+    _positionSub?.cancel();
     _playingSub?.cancel();
+    _speech.stop();
+    _playGeneration++;
     unawaited(_audio.dispose());
     unawaited(_recorder.dispose());
     _input.dispose();
@@ -107,9 +197,10 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
   }
 
   void _goPage(int delta) {
-    if (widget.book.pages.isEmpty || _busy) return;
+    if (widget.book.pages.isEmpty || _busy || _holding) return;
     final int next = (_pageIndex + delta).clamp(0, widget.book.pages.length - 1);
     if (next == _pageIndex) return;
+    unawaited(_silence().catchError((Object _) {}));
     setState(() {
       _pageIndex = next;
       _turns.add(
@@ -134,7 +225,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
 
   Future<void> _send([String? preset]) async {
     final String text = (preset ?? _input.text).trim();
-    if (text.isEmpty || _busy) return;
+    if (text.isEmpty || _busy || _holding) return;
     if (!ref.read(authSessionProvider).isLoggedIn) {
       _toast('请先登录');
       return;
@@ -160,6 +251,8 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
       if (zh.isNotEmpty) zh,
     ].join('\n');
     try {
+      await _silence();
+      if (!mounted) return;
       final Map<String, dynamic> res = await _loop().askTutor(
         message: text,
         sessionId: _sessionId ?? '',
@@ -185,17 +278,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
         _turns.add(_Turn(role: 'assistant', text: shown));
       });
       _scrollToEnd();
-      if (reply.isNotEmpty) {
-        final String base =
-            ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl;
-        unawaited(
-          _audio.playReply(
-            audioBase64: '${res['audio_base64'] ?? ''}',
-            audioUrl: '${res['audio_url'] ?? ''}',
-            apiBase: base,
-          ),
-        );
-      }
+      if (reply.isNotEmpty) unawaited(_playReply(reply, res));
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -207,60 +290,136 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
   }
 
   Future<void> _holdStart() async {
-    if (_busy || _recording) return;
-    await _audio.stop();
-    if (!await _recorder.hasPermission()) {
-      _toast('需要麦克风权限才能语音对话');
+    if (_busy || _starting || _holding) return;
+    if (!ref.read(authSessionProvider).isLoggedIn) {
+      _toast('请先登录');
       return;
     }
-    final Directory dir = await getTemporaryDirectory();
-    final String path =
-        '${dir.path}/tapbook-ask-${DateTime.now().millisecondsSinceEpoch}.m4a';
-    await _recorder.start(const RecordConfig(), path: path);
-    if (!mounted) return;
-    setState(() {
-      _holding = true;
+    _starting = true;
+    setState(() => _holding = true);
+    try {
+      await _silence();
+      if (!mounted || !_holding) return;
+      if (!await _recorder.hasPermission()) {
+        _toast('需要麦克风权限才能语音对话');
+        return;
+      }
+      final Directory dir = await getTemporaryDirectory();
+      if (!mounted || !_holding) return;
+      final path = '${dir.path}/tapbook-ask-${DateTime.now().millisecondsSinceEpoch}.m4a';
+      await _recorder.start(
+        const RecordConfig(
+          sampleRate: 24000,
+          numChannels: 1,
+          noiseSuppress: true,
+          echoCancel: true,
+          autoGain: false,
+          androidConfig: AndroidRecordConfig(
+            audioSource: AndroidAudioSource.voiceRecognition,
+          ),
+        ),
+        path: path,
+      );
+      if (!mounted || !_holding) {
+        await _recorder.cancel();
+        return;
+      }
       _recording = true;
       _recordingPath = path;
-    });
+      _levels = ReadingVoiceLevels();
+      _meter = _recorder
+          .onAmplitudeChanged(const Duration(milliseconds: 80))
+          .listen((a) => _levels.add(a.current), onError: (Object _) {});
+      _limit = Timer(const Duration(seconds: 55), () {
+        if (mounted && _recording) {
+          unawaited(_holdEnd(cancel: true));
+          _toast('已到 55 秒，录音未发送。请分成短句再说。');
+        }
+      });
+    } catch (_) {
+      if (mounted) _toast('录音中断，请再试一次。');
+    } finally {
+      _starting = false;
+      if (mounted && !_recording) setState(() => _holding = false);
+    }
   }
 
-  Future<void> _holdEnd() async {
-    if (!_recording) {
-      if (mounted) setState(() => _holding = false);
-      return;
-    }
-    final String? recorded = await _recorder.stop();
-    final String filePath = (recorded ?? _recordingPath ?? '').trim();
-    if (mounted) {
-      setState(() {
-        _holding = false;
-        _recording = false;
-        _recordingPath = null;
-        _busy = true;
-      });
-    }
-    if (filePath.isEmpty) {
-      if (mounted) setState(() => _busy = false);
-      return;
-    }
+  Future<void> _holdEnd({bool cancel = false}) async {
+    if (!_holding) return;
+    _limit?.cancel();
+    setState(() {
+      _holding = false;
+      _busy = _recording;
+    });
+    if (!_recording) return;
+    _recording = false;
+    String path = _recordingPath ?? '';
+    _recordingPath = null;
+    String text = '';
     try {
-      final List<int> bytes = await File(filePath).readAsBytes();
-      final Map<String, dynamic> asr =
-          await _loop().transcribeTutorVoice(bytes: bytes);
-      final String text = '${asr['text'] ?? ''}'.trim();
+      await _meter?.cancel();
+      if (cancel || !mounted) {
+        await _recorder.cancel();
+        return;
+      }
+      path = await _recorder.stop() ?? path;
+      if (!mounted || path.isEmpty) return;
+      final quality = _levels.quality;
+      final bytes = await File(path).readAsBytes();
       if (!mounted) return;
-      setState(() => _busy = false);
+      if (quality == VoiceQuality.quiet || bytes.length < 256) {
+        _toast('没听清，请靠近麦克风再说一次');
+        return;
+      }
+      final result = await ReadingCompanionClient(
+        apiBaseUrl: ref.read(learningSettingsProvider).resolvedCloudApiBaseUrl,
+        authToken: ref.read(authSessionProvider).accessToken,
+      ).transcribe(bytes: bytes);
+      if (!mounted) return;
+      text = '${result['text'] ?? ''}'.trim();
       if (text.isEmpty) {
         _toast('没听清，请靠近麦克风再说一次');
         return;
       }
-      await _send(text);
+      final reason = readingVoiceReview(
+        transcript: text,
+        quality: quality,
+        lastTeacher: _turns.last.text,
+      );
+      final hasDraft = _input.text.trim().isNotEmpty;
+      if (reason != null || hasDraft) {
+        final use = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(reason ?? '要替换输入框中的内容吗？'),
+            content: Text(text),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(hasDraft ? '保留原文' : '取消'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('放入输入框'),
+              ),
+            ],
+          ),
+        );
+        if (mounted && use == true) _input.text = text;
+        return;
+      }
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      _toast('请稍后重试');
+      _toast('语音识别失败，请再试一次。');
+      return;
+    } finally {
+      if (path.isNotEmpty) {
+        try {
+          await File(path).delete();
+        } catch (_) {}
+      }
+      if (mounted) setState(() => _busy = false);
     }
+    if (mounted) await _send(text);
   }
 
   void _toast(String text) {
@@ -361,6 +520,8 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                           child: _TeacherWindow(
                             persona: persona,
                             name: name,
+                            mouth: _mouth,
+                            speech: _speech,
                             speaking: _speaking,
                             thinking: _busy,
                             listening: _holding,
@@ -417,6 +578,7 @@ class _TapbookCompanionScreenState extends ConsumerState<TapbookCompanionScreen>
                       onSend: _send,
                       onHoldStart: _holdStart,
                       onHoldEnd: _holdEnd,
+                      onHoldCancel: () => unawaited(_holdEnd(cancel: true)),
                       onMicTap: () => _toast('按住麦克风说话'),
                     ),
                   ],
@@ -513,6 +675,8 @@ class _TeacherWindow extends StatelessWidget {
   const _TeacherWindow({
     required this.persona,
     required this.name,
+    required this.mouth,
+    required this.speech,
     required this.speaking,
     required this.thinking,
     required this.listening,
@@ -520,6 +684,8 @@ class _TeacherWindow extends StatelessWidget {
 
   final DigitalHumanPersona persona;
   final String name;
+  final ValueNotifier<CoachViseme> mouth;
+  final MiaSpeech speech;
   final bool speaking;
   final bool thinking;
   final bool listening;
@@ -554,10 +720,14 @@ class _TeacherWindow extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
-              CompanionDhFace(
-                persona: persona,
-                motion: motion,
-                viseme: speaking ? CoachViseme.open : CoachViseme.closed,
+              ValueListenableBuilder<CoachViseme>(
+                valueListenable: mouth,
+                builder: (context, lips, _) => CompanionDhFace(
+                  persona: persona,
+                  motion: motion,
+                  speech: speech,
+                  viseme: speaking ? lips : CoachViseme.closed,
+                ),
               ),
               const Positioned(
                 left: 6,
@@ -694,6 +864,7 @@ class _Composer extends StatelessWidget {
     required this.onSend,
     required this.onHoldStart,
     required this.onHoldEnd,
+    required this.onHoldCancel,
     required this.onMicTap,
   });
 
@@ -707,6 +878,7 @@ class _Composer extends StatelessWidget {
   final VoidCallback onSend;
   final VoidCallback onHoldStart;
   final VoidCallback onHoldEnd;
+  final VoidCallback onHoldCancel;
   final VoidCallback onMicTap;
 
   @override
@@ -718,8 +890,10 @@ class _Composer extends StatelessWidget {
           GestureDetector(
             onTap: onMicTap,
             onLongPressStart: (_) => onHoldStart(),
-            onLongPressEnd: (_) => onHoldEnd(),
-            onLongPressCancel: onHoldEnd,
+            onLongPressEnd: (e) => e.localPosition.dy < -24
+                ? onHoldCancel()
+                : onHoldEnd(),
+            onLongPressCancel: onHoldCancel,
             child: Container(
               width: 40,
               height: 40,
@@ -745,7 +919,7 @@ class _Composer extends StatelessWidget {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => onSend(),
               decoration: InputDecoration(
-                hintText: holding ? '松开发送' : '说说这一页…',
+                hintText: holding ? '松开发送，上滑取消' : '说说这一页…',
                 hintStyle: TextStyle(color: muted),
                 filled: true,
                 fillColor: fill,
