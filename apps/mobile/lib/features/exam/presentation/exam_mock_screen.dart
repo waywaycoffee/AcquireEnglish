@@ -7,6 +7,7 @@ import '../domain/exam_pack.dart';
 import '../domain/exam_profile.dart';
 import 'exam_pack_provider.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamMockScreen extends ConsumerWidget {
   const ExamMockScreen({super.key});
@@ -18,7 +19,8 @@ class ExamMockScreen extends ConsumerWidget {
 
     if (profile.family == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('限时客观卷')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('限时客观卷')),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -47,7 +49,8 @@ class ExamMockScreen extends ConsumerWidget {
             .join(' → ');
 
     return Scaffold(
-      appBar: AppBar(title: const Text('限时客观卷')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('限时客观卷')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(

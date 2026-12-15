@@ -7,6 +7,7 @@ import '../domain/word_root_models.dart';
 import '../data/word_root_catalog.dart';
 import 'word_book_provider.dart';
 import 'word_root_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Browse roots, reverse-look up by root text, and open word parses.
 class WordRootExplorerScreen extends ConsumerStatefulWidget {
@@ -88,6 +89,7 @@ class _WordRootExplorerScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: const Text('词根词缀'),

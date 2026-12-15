@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../digital_human/presentation/digital_human_coach_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class SourceCoachLessonPreview extends StatelessWidget {
   const SourceCoachLessonPreview({
@@ -36,7 +37,8 @@ class SourceCoachLessonPreview extends StatelessWidget {
       (Icons.task_alt, '小结', '查看表现并领取复习任务'),
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('外教课预览')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('外教课预览')),
       body: SafeArea(
         child: Column(
           children: <Widget>[

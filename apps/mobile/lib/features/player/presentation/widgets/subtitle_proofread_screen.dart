@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../player_mock_state.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 
 /// What the proofreading pass produced.
 class SubtitleProofreadResult {
@@ -87,7 +88,8 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
     if (widget.lines.isEmpty) {
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
-        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),backgroundColor: Colors.transparent, elevation: 0),
         body: Center(
           child: Text(
             '这一集还没有可校对的字幕',
@@ -100,6 +102,7 @@ class _SubtitleProofreadScreenState extends State<SubtitleProofreadScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

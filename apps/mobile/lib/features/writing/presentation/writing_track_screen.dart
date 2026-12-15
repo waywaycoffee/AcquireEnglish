@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../domain/writing_tracks.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class WritingTrackScreen extends StatelessWidget {
   const WritingTrackScreen({required this.trackId, super.key});
@@ -12,7 +13,8 @@ class WritingTrackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final WritingTrack track = writingTrackById(trackId);
     return Scaffold(
-      appBar: AppBar(title: Text(track.title)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text(track.title)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: <Widget>[

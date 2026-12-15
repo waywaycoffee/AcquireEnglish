@@ -9,6 +9,7 @@ import '../domain/exam_profile.dart';
 import '../domain/exam_weakness.dart';
 import 'exam_profile_provider.dart';
 import 'exam_weakness_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Learning report v2: ring score + weakness bars + two CTAs.
 class ExamReportScreen extends ConsumerWidget {
@@ -36,6 +37,7 @@ class ExamReportScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('学习报告'),
         backgroundColor: AppDesignTokens.softWhite,
         surfaceTintColor: Colors.transparent,

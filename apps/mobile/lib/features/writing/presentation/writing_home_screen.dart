@@ -7,6 +7,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/writing_draft_store.dart';
 import '../domain/writing_models.dart';
 import '../domain/writing_tracks.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class WritingHomeScreen extends ConsumerWidget {
   const WritingHomeScreen({super.key});
@@ -18,7 +19,8 @@ class WritingHomeScreen extends ConsumerWidget {
     final WritingTrackId suggested = writingTrackForFamily(familyId);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('写作训练')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('写作训练')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           final WritingTrack t = writingTrackById(suggested);

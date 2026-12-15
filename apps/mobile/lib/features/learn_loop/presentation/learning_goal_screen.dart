@@ -10,6 +10,7 @@ import '../../digital_human/data/digital_human_catalog.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/learn_loop_client.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Exam / stage goal picker — Home › 配置 › 学习目标 (Pencil confirm).
 class LearningGoalScreen extends ConsumerStatefulWidget {
@@ -152,6 +153,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: ink,
         elevation: 0,

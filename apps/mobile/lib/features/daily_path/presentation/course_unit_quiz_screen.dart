@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../domain/course_plan.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class CourseUnitQuizScreen extends StatefulWidget {
   const CourseUnitQuizScreen({
@@ -35,14 +36,16 @@ class _CourseUnitQuizScreenState extends State<CourseUnitQuizScreen> {
   Widget build(BuildContext context) {
     if (widget.quiz.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text('练习 · ${widget.topic}')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text('练习 · ${widget.topic}')),
         body: const Center(child: Text('本课暂无题目')),
       );
     }
 
     if (_finished) {
       return Scaffold(
-        appBar: AppBar(title: Text('练习 · ${widget.topic}')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text('练习 · ${widget.topic}')),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -68,7 +71,8 @@ class _CourseUnitQuizScreenState extends State<CourseUnitQuizScreen> {
 
     final CourseQuizItem item = widget.quiz[_index];
     return Scaffold(
-      appBar: AppBar(title: Text('练习 ${_index + 1}/${widget.quiz.length}')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text('练习 ${_index + 1}/${widget.quiz.length}')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: <Widget>[

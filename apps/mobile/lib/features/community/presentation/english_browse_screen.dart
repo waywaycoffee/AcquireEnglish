@@ -15,6 +15,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../data/english_browse_actions.dart';
 import '../data/english_browse_store.dart';
 import 'english_browse_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 enum _BrowsePane { daily, history, study }
 
@@ -615,6 +616,7 @@ class _EnglishBrowseScreenState extends ConsumerState<EnglishBrowseScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('全英可逛'),
         backgroundColor: AppDesignTokens.appWhite,
       ),

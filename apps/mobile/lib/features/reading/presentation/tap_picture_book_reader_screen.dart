@@ -25,6 +25,7 @@ import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 import 'reading_recent_provider.dart';
 import 'tap_picture_book_export_sheet.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
     TapPictureBookMedia.fromJson(raw);
@@ -1204,6 +1205,7 @@ class _TapPictureBookReaderScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: Text(

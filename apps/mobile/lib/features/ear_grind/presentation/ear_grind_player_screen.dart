@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/ear_grind_controller.dart';
 import 'ear_polish_theme.dart';
 import 'widgets/ear_polish_player_panel.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// 磨耳朵全屏 / 展开面板：对齐 Pencil Mt2aV，锁屏后台由 [EarGrindForeground] 维持。
 class EarGrindPlayerScreen extends ConsumerStatefulWidget {
@@ -58,6 +59,7 @@ class _EarGrindPlayerScreenState extends ConsumerState<EarGrindPlayerScreen>
       return Scaffold(
         backgroundColor: EarPolishTheme.bg,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           backgroundColor: EarPolishTheme.bg,
           foregroundColor: EarPolishTheme.textPrimary,
           title: const Text('磨耳朵'),

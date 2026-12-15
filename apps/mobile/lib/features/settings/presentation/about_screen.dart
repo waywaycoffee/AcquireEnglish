@@ -6,6 +6,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_compact.dart';
 import '../domain/app_legal_info.dart';
 import 'app_update_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Clean About / 尾页 for store & WeChat Pay review (no API keys).
 class AboutScreen extends ConsumerWidget {
@@ -21,6 +22,7 @@ class AboutScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: const Text('关于爱快英语'),

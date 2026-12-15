@@ -12,6 +12,7 @@ import 'course_plan_provider.dart';
 import 'course_unit_quiz_screen.dart';
 import 'daily_path_runner.dart';
 import '../../digital_human/presentation/digital_human_coach_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 String _formatClock(int ms) {
   final int totalSec = (ms / 1000).floor().clamp(0, 24 * 3600);
@@ -75,7 +76,8 @@ class _CourseUnitSessionScreenState
 
     if (plan == null || unit == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('课程单元')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('课程单元')),
         body: const Center(child: Text('找不到该单元，请回首页刷新路径')),
       );
     }
@@ -107,6 +109,7 @@ class _CourseUnitSessionScreenState
 
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(
           isReview
               ? '复习 · ${resolvedUnit.topic}'

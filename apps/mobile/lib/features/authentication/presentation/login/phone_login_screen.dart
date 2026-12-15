@@ -11,6 +11,7 @@ import '../../domain/login_response.dart';
 import '../legal/registration_agreement_checkbox.dart';
 import 'login_controller.dart';
 import 'login_flow_helpers.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Dedicated phone + SMS login page (works with live Aliyun or AUTH_SMS_MOCK).
 class PhoneLoginScreen extends ConsumerStatefulWidget {
@@ -148,6 +149,7 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

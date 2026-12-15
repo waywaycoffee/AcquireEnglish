@@ -25,6 +25,7 @@ import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
 import '../../digital_human/domain/mia_speech.dart';
 import '../../digital_human/presentation/widgets/mia_face.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -722,6 +723,7 @@ class _ReadingCompanionScreenState
     final settings = ref.watch(learningSettingsProvider);
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         toolbarHeight: _largeFace ? 124 : 60,
         titleSpacing: 0,
         title: Row(

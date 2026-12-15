@@ -25,6 +25,7 @@ import '../domain/oral_expression_diagnosis.dart';
 import '../domain/phoneme_hint_for_word.dart';
 import 'widgets/oral_diagnosis_card.dart';
 import 'widgets/word_phoneme_hint.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Commercial peer oral: lobby → match/invite → LiveKit + AI rewrite → favorite.
 class PeerOralPracticeScreen extends ConsumerStatefulWidget {
@@ -1257,6 +1258,7 @@ class _PeerOralPracticeScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[

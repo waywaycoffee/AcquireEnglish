@@ -10,6 +10,7 @@ import '../data/flashcards_client.dart';
 import '../domain/flashcard_models.dart';
 import '../flashcards_providers.dart';
 import 'flashcard_rarity_badge.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 final flashcardDetailProvider = FutureProvider.family<
   ({FlashcardCard card, List<FlashcardGrade> attempts}),
@@ -100,6 +101,7 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
     return Scaffold(
       backgroundColor: VocabTheme.bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: VocabTheme.bg,
         surfaceTintColor: Colors.transparent,
         foregroundColor: VocabTheme.textPrimary,

@@ -12,6 +12,7 @@ import '../domain/flashcard_models.dart';
 import '../flashcards_providers.dart';
 import 'flashcard_library_tab.dart';
 import 'flashcard_open_pack_overlay.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// `/words/flashcards` — 单词闪卡：抽卡 + 卡册。
 class FlashcardHubScreen extends ConsumerStatefulWidget {
@@ -61,6 +62,7 @@ class _FlashcardHubScreenState extends ConsumerState<FlashcardHubScreen>
     return Scaffold(
       backgroundColor: VocabTheme.bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: VocabTheme.bg,
         surfaceTintColor: Colors.transparent,
         foregroundColor: VocabTheme.textPrimary,

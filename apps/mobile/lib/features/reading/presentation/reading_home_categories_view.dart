@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../membership/domain/content_access.dart';
 import '../../membership/presentation/access_tier_badge.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/secondary_route.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../data/reading_catalog.dart';
 import '../data/reading_cover_cache.dart';
@@ -742,6 +744,13 @@ class _ReadingHomeCategoriesViewState
         ),
         Row(
           children: <Widget>[
+            if (studyPick) ...<Widget>[
+              PadBackButton(
+                tooltip: '返回',
+                onPressed: () => popOrReturnPrimary(context),
+              ),
+              const SizedBox(width: 8),
+            ],
             Expanded(
               child: Text(
                 studyPick ? '选一本书' : '阅读',

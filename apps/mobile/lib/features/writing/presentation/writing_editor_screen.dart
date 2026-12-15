@@ -15,6 +15,7 @@ import '../../shared/presentation/grammar_split_button.dart';
 import '../data/writing_draft_store.dart';
 import '../domain/writing_models.dart';
 import '../domain/writing_tracks.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class WritingEditorScreen extends ConsumerStatefulWidget {
   const WritingEditorScreen({
@@ -222,6 +223,7 @@ class _WritingEditorScreenState extends ConsumerState<WritingEditorScreen> {
         RegExp(r'[\u4e00-\u9fff]').allMatches(_body.text).length;
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('写作编辑'),
         actions: <Widget>[
           TextButton(

@@ -14,6 +14,7 @@ import '../domain/course_plan.dart';
 import '../domain/oral_core_series.dart';
 import 'course_plan_provider.dart';
 import 'oral_core_series_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 // activateOralCoreSeries / setDailyLessons live on CoursePlanNotifier.
 
 class OralCoreCourseScreen extends ConsumerStatefulWidget {
@@ -80,7 +81,8 @@ class _OralCoreCourseScreenState extends ConsumerState<OralCoreCourseScreen> {
         downloadProgress?.done == false;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('核心口语 9000 句')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('核心口语 9000 句')),
       body: seriesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object e, StackTrace st) => Center(child: Text('加载失败：$e')),

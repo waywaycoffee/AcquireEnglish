@@ -11,6 +11,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/vocab_yesno.dart';
 import 'vocabulary_placement_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 enum _Phase { guide, quiz, result }
 
@@ -319,6 +320,7 @@ class _VocabularyPlacementScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: Text(title),
         actions: <Widget>[

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamReadingPaperDetailScreen extends ConsumerWidget {
   const ExamReadingPaperDetailScreen({required this.paperId, super.key});
@@ -18,12 +19,14 @@ class ExamReadingPaperDetailScreen extends ConsumerWidget {
         ref.read(examReadingPaperProvider.notifier).byId(paperId);
     if (resolved == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('试卷')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('试卷')),
         body: const Center(child: Text('未找到试卷')),
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(resolved.title)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text(resolved.title)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: <Widget>[

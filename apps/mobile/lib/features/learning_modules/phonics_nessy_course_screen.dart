@@ -7,6 +7,7 @@ import '../shared/presentation/pad/app_design_tokens.dart';
 import 'module_drill_entry_card.dart';
 import 'module_screen.dart';
 import 'phonics_nessy_course.dart';
+import '../shared/presentation/pad/pad_top_bar.dart';
 
 /// Home「自然拼读」入口：Nessy 趣味拼读跟读（BV1Qg4mzKENh）。
 class PhonicsNessyCourseScreen extends ConsumerStatefulWidget {
@@ -40,7 +41,8 @@ class _PhonicsNessyCourseScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(PhonicsNessyCourse.kTitle)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text(PhonicsNessyCourse.kTitle)),
       body: !_ready && _error == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(

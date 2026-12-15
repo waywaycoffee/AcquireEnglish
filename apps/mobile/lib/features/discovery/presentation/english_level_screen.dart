@@ -12,6 +12,7 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import '../../words/presentation/vocabulary_placement_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 const List<String> englishLevels = <String>[
   '零基础',
@@ -174,7 +175,8 @@ class _EnglishLevelScreenState extends ConsumerState<EnglishLevelScreen> {
       ref.watch(learningPreferencesProvider).level,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('英语水平评估')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('英语水平评估')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[
@@ -407,6 +409,7 @@ class _ReadingQuizState extends State<_ReadingQuiz> {
     final _ReadingQuestion item = _readingQuestions[_index];
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text('阅读测试 · ${_index + 1} / ${_readingQuestions.length}'),
       ),
       body: ListView(

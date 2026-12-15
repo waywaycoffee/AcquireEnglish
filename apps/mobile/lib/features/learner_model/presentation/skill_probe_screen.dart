@@ -8,6 +8,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/learner_skill_profile.dart';
 import '../domain/skill_probe_bank.dart';
 import 'learner_skill_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// One or two first-attempt items for listening or reading.
 class SkillProbeScreen extends ConsumerStatefulWidget {
@@ -104,6 +105,7 @@ class _SkillProbeScreenState extends ConsumerState<SkillProbeScreen> {
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           backgroundColor: AppDesignTokens.softWhite,
           title: Text(title, style: TextStyle(color: AppDesignTokens.textPrimary)),
         ),
@@ -123,6 +125,7 @@ class _SkillProbeScreenState extends ConsumerState<SkillProbeScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: Text(
           '$title · ${_index + 1} / ${_items.length}',

@@ -11,6 +11,7 @@ import 'widgets/agreement_hint.dart';
 import 'widgets/star_row.dart';
 import 'widgets/grammar_point_knowledge.dart';
 import 'widgets/grammar_lesson_text.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// `/grammar/level/:id` — 单关作答。
 /// 讲解关直接翻卡；其余关一题一屏，交卷后由服务端算星，前端只负责呈现。
@@ -49,6 +50,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
     return Scaffold(
       backgroundColor: GrammarTheme.bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: GrammarTheme.bg,
         foregroundColor: GrammarTheme.textPrimary,
         title: Text(detail.value?.pointTitle ?? '语法关卡',

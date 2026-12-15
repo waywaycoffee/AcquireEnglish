@@ -10,6 +10,7 @@ import 'player_mock_state.dart';
 import 'player_subtitle_loader.dart';
 import 'subtitle_file_persist.dart';
 import 'subtitle_sentence_merge.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class EpisodeSubtitleEditorScreen extends StatefulWidget {
   const EpisodeSubtitleEditorScreen({
@@ -321,6 +322,7 @@ class _EpisodeSubtitleEditorScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: const Text('手工改字幕'),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../library/presentation/library_catalog_provider.dart';
 import '../shared/presentation/pad/app_design_tokens.dart';
 import 'american_ipa_course.dart';
+import '../shared/presentation/pad/pad_top_bar.dart';
 
 /// Home「美式音标」入口：20 集慢速跟读（BV1iy4y1v7WQ）。
 class AmericanIpaCourseScreen extends ConsumerStatefulWidget {
@@ -40,7 +41,8 @@ class _AmericanIpaCourseScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(AmericanIpaCourse.kTitle)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text(AmericanIpaCourse.kTitle)),
       body: !_ready && _error == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(

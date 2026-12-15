@@ -14,6 +14,7 @@ import '../../domain/login_response.dart';
 import '../legal/registration_agreement_checkbox.dart';
 import 'login_controller.dart';
 import 'login_flow_helpers.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Full-screen mock of WeChat OAuth consent (used when WECHAT_APP_ID is unset).
 class WechatMockLoginScreen extends ConsumerStatefulWidget {
@@ -158,6 +159,7 @@ class _WechatMockLoginScreenState extends ConsumerState<WechatMockLoginScreen> {
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           backgroundColor: AppDesignTokens.softWhite,
           foregroundColor: AppDesignTokens.textPrimary,
           elevation: 0,

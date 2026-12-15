@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../domain/exam_pack.dart';
 import 'exam_pack_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamGrammarHubScreen extends ConsumerWidget {
   const ExamGrammarHubScreen({super.key});
@@ -17,7 +18,8 @@ class ExamGrammarHubScreen extends ConsumerWidget {
       counts[tag] = (counts[tag] ?? 0) + 1;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('语法选择')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('语法选择')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

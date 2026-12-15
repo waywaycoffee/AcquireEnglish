@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../grammar/presentation/grammar_theme.dart';
 import '../data/grammar_level_api.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Revisit the original level so corrections use the same server grading rules.
 class GrammarReviewScreen extends ConsumerWidget {
@@ -27,6 +28,7 @@ class GrammarReviewScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: GrammarTheme.bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: GrammarTheme.bg,
         foregroundColor: GrammarTheme.textPrimary,
         title: const Text('错题复习'),

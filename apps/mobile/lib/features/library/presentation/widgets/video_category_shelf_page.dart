@@ -12,6 +12,7 @@ import '../../../sync/data/acquire_api_client.dart';
 import '../../data/video_home_taxonomy.dart';
 import '../library_mock_data.dart';
 import 'ensuring_course_poster.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 import 'video_home_categories_view.dart'
     show
         VideoHomeShelfItem,
@@ -47,6 +48,7 @@ class VideoCategoryShelfPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         elevation: 0,

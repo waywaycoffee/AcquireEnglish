@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'study_oral_coach_tab.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Digital human conversation, with a guided lesson when material is supplied.
 class DigitalHumanCoachScreen extends StatelessWidget {
@@ -35,6 +36,7 @@ class DigitalHumanCoachScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF14102A),
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(displayTitle),
         backgroundColor: Colors.transparent,
         elevation: 0,

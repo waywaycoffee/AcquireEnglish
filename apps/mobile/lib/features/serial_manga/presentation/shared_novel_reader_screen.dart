@@ -15,6 +15,7 @@ import '../domain/novel_reader_prefs.dart';
 import '../domain/shared_vocab_novel.dart';
 import 'novel_lemma_card_sheet.dart';
 import 'shared_novel_chapter_drill_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Read one shared vocab-novel chapter (book × genre).
 /// Layout mirrors bilingual vocab novels: word rail + gloss-chip body.
@@ -1040,6 +1041,7 @@ class _SharedNovelReaderScreenState
     return Scaffold(
       backgroundColor: bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: bg,
         foregroundColor: ink,
         title: Text(

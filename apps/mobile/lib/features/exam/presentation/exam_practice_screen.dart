@@ -9,6 +9,7 @@ import '../domain/exam_profile.dart';
 import '../domain/exam_registry.dart';
 import 'exam_pack_provider.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamPracticeScreen extends ConsumerWidget {
   const ExamPracticeScreen({super.key});
@@ -24,7 +25,8 @@ class ExamPracticeScreen extends ConsumerWidget {
 
     if (family == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('专项训练')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('专项训练')),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -48,7 +50,8 @@ class ExamPracticeScreen extends ConsumerWidget {
     final ExamPack? pack = packAsync.asData?.value;
 
     return Scaffold(
-      appBar: AppBar(title: Text('${family.label} · 专项训练')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text('${family.label} · 专项训练')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

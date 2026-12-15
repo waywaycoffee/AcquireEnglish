@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../sync/data/acquire_api_client.dart';
 import 'community_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class PublishLearningResultScreen extends ConsumerStatefulWidget {
   const PublishLearningResultScreen({
@@ -127,7 +128,8 @@ class _PublishLearningResultScreenState
       },
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('编辑学习成果')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('编辑学习成果')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: <Widget>[

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../home/presentation/learning_dashboard_provider.dart';
 import '../../../navigation/presentation/sidebar_collapsed_provider.dart';
+import '../secondary_route.dart';
 import 'app_design_tokens.dart';
 
 class PadTopBar extends ConsumerWidget {
@@ -30,6 +31,18 @@ class PadTopBar extends ConsumerWidget {
   final VoidCallback? onTimerPressed;
   final VoidCallback? onStreakPressed;
 
+  /// First-level pages keep their own leading (often “open the rail”).
+  /// Second-level routes always get a control that returns to that page.
+  Widget? _resolvedLeading(BuildContext context) {
+    final String? path = currentRoutePath(context);
+    if (path == null || !isSecondaryPagePath(path)) return leading;
+    if (leading != null && !_isSidebarReveal(leading!)) return leading;
+    return PadBackButton(
+      tooltip: '返回',
+      onPressed: () => popOrReturnPrimary(context),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final LearningDashboardStats dashboard = ref.watch(
@@ -40,6 +53,8 @@ class PadTopBar extends ConsumerWidget {
         defaultTargetPlatform == TargetPlatform.macOS ? 28 : 0;
     final double width = MediaQuery.sizeOf(context).width;
     final bool compact = width < 1180;
+
+    final Widget? resolvedLeading = _resolvedLeading(context);
 
     final bool hasDescription = description != null;
     final double contentHeight = hasDescription
@@ -64,8 +79,8 @@ class PadTopBar extends ConsumerWidget {
       color: Colors.transparent,
       child: Row(
         children: <Widget>[
-          if (leading != null) ...<Widget>[
-            leading!,
+          if (resolvedLeading != null) ...<Widget>[
+            resolvedLeading,
             SizedBox(width: compact ? 10 : 12),
           ],
           Expanded(
@@ -209,6 +224,21 @@ void _showLearningStatus(
         ),
       ],
     ),
+  );
+}
+
+bool _isSidebarReveal(Widget leading) {
+  return leading is PadBackButton && leading.revealSidebarOnlyWhenCollapsed;
+}
+
+/// Back control for a second-level page. Null on first-level and auth pages,
+/// so an [AppBar] can keep its automatic back button there.
+Widget? secondaryBackLeading(BuildContext context) {
+  final String? path = currentRoutePath(context);
+  if (path == null || !isSecondaryPagePath(path)) return null;
+  return PadBackButton(
+    tooltip: '返回',
+    onPressed: () => popOrReturnPrimary(context),
   );
 }
 

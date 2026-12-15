@@ -11,6 +11,7 @@ import '../domain/exam_fsrs.dart';
 import '../domain/exam_profile.dart';
 import '../domain/exam_weakness.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamErrorBookScreen extends ConsumerStatefulWidget {
   const ExamErrorBookScreen({this.initialSkill, super.key});
@@ -56,6 +57,7 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('错题本'),
         actions: <Widget>[
           TextButton(

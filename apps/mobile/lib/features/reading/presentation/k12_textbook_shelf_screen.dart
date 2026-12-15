@@ -420,6 +420,7 @@ class _K12TextbookShelfScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: Text(
           isCurriculum ? '新概念英语 · 教材' : 'K12 英语教材',

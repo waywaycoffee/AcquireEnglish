@@ -7,6 +7,7 @@ import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/oral_plan.dart';
 import 'oral_plan_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// One day of the plan: 讲解 → 开口 → 发音重试 → 小测.
 class OralPlanDayScreen extends ConsumerStatefulWidget {
@@ -46,7 +47,8 @@ class _OralPlanDayScreenState extends ConsumerState<OralPlanDayScreen> {
     if (plan == null || day == null) {
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
-        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),backgroundColor: Colors.transparent, elevation: 0),
         body: Center(
           child: Text(
             '这一天的计划不在了',
@@ -60,6 +62,7 @@ class _OralPlanDayScreenState extends ConsumerState<OralPlanDayScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

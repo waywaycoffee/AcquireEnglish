@@ -28,6 +28,7 @@ import 'features/membership/presentation/free_trial_seed_bootstrap.dart';
 import 'features/onboarding/presentation/auth_guide_keys.dart';
 import 'features/settings/presentation/settings_provider.dart';
 import 'features/shared/presentation/app_orientation.dart';
+import 'features/shared/presentation/global_back_bubble.dart';
 import 'features/shared/presentation/pad/app_design_tokens.dart';
 import 'features/subtitle_completion/overlay_permission_host.dart';
 import 'features/word_guard/presentation/fx/reward_toast_host.dart';
@@ -358,6 +359,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                           fit: StackFit.expand,
                           children: <Widget>[
                             child ?? const SizedBox.shrink(),
+                            // 全局返回把手：任何还能回退的页面左缘都有一个。
+                            GlobalBackBubble(
+                              navigatorKey: router.routerDelegate.navigatorKey,
+                              probe: appRouteStackProbe,
+                            ),
                             const RewardToastHost(),
                             const CompanionDigitalHumanBall(
                               surface: CompanionBallSurface.appShell,

@@ -7,6 +7,7 @@ import '../shared/presentation/pad/app_design_tokens.dart';
 import 'british_ipa_course.dart';
 import 'module_drill_entry_card.dart';
 import 'module_screen.dart';
+import '../shared/presentation/pad/pad_top_bar.dart';
 
 /// Home「国际音标」入口：BBC 英式音标跟读（BV127411n7nj，有字幕分集）。
 class BritishIpaCourseScreen extends ConsumerStatefulWidget {
@@ -40,7 +41,8 @@ class _BritishIpaCourseScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text(BritishIpaCourse.kTitle)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text(BritishIpaCourse.kTitle)),
       body: !_ready && _error == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(

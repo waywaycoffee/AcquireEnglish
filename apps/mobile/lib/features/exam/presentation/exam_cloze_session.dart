@@ -9,6 +9,7 @@ import '../domain/exam_pack.dart';
 import '../domain/exam_profile.dart';
 import 'exam_pack_provider.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// One passage, fill blanks in order (P0 cloze). Optional tip mode (P1).
 class ExamClozeSession extends ConsumerStatefulWidget {
@@ -139,7 +140,8 @@ class _ExamClozeSessionState extends ConsumerState<ExamClozeSession> {
     final ExamClozePassage? p = _passage;
     if (p == null || p.questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('完形填空')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('完形填空')),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -158,7 +160,8 @@ class _ExamClozeSessionState extends ConsumerState<ExamClozeSession> {
     }
     if (_showPassageFirst && widget.tipsMode) {
       return Scaffold(
-        appBar: AppBar(title: Text('完形技巧 · ${p.title}')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text('完形技巧 · ${p.title}')),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: <Widget>[
@@ -181,6 +184,7 @@ class _ExamClozeSessionState extends ConsumerState<ExamClozeSession> {
     final ExamMcq q = p.questions[_blank];
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text('完形 ${_blank + 1}/${p.questions.length}'),
         actions: <Widget>[
           GrammarSplitButton(

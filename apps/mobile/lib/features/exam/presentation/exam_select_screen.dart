@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/exam_registry.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Goal picker: first-class category chips for every exam path.
 class ExamSelectScreen extends ConsumerStatefulWidget {
@@ -57,6 +58,7 @@ class _ExamSelectScreenState extends ConsumerState<ExamSelectScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('选择考试目标'),
         backgroundColor: AppDesignTokens.softWhite,
         surfaceTintColor: Colors.transparent,

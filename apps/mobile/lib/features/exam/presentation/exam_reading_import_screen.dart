@@ -14,6 +14,7 @@ import '../data/exam_reading_paper_parser.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamReadingImportScreen extends ConsumerStatefulWidget {
   const ExamReadingImportScreen({this.editId, super.key});
@@ -207,7 +208,8 @@ class _ExamReadingImportScreenState
       return _buildReview(context);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('导入试卷')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('导入试卷')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

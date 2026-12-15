@@ -5,6 +5,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/oral_round_summary.dart';
 import '../domain/free_chat_topic.dart';
 import 'study_oral_coach_tab.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// What one speaking session is about. Built by whoever opens the flow —
 /// a plan day, the free-chat entry, or the episode finish page.
@@ -112,6 +113,7 @@ class _OralSessionPrepPageState extends State<OralSessionPrepPage> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,
@@ -321,6 +323,7 @@ class OralSessionChatPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF14102A),
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(request.freeChatTopic == null ? request.title : '${request.title} · ${request.freeChatTopic!.title}'),
         backgroundColor: Colors.transparent,
         elevation: 0,

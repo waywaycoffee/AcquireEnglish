@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Manage followed Bilibili creators for Home recommendations.
 class FollowedCreatorsScreen extends ConsumerStatefulWidget {
@@ -156,6 +157,7 @@ class _FollowedCreatorsScreenState extends ConsumerState<FollowedCreatorsScreen>
     return Scaffold(
       backgroundColor: StudyShellTokens.background,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: StudyShellTokens.background,
         foregroundColor: StudyShellTokens.textPrimary,
         title: const Text('关注博主'),

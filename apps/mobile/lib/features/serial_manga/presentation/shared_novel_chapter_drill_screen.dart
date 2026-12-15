@@ -11,6 +11,7 @@ import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/shared_vocab_novel.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// After finishing a chapter: quick recall → enroll FSRS → return lemmas for cloze.
 class SharedNovelChapterDrillScreen extends ConsumerStatefulWidget {
@@ -133,6 +134,7 @@ class _SharedNovelChapterDrillScreenState
     return Scaffold(
       backgroundColor: bg,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: bg,
         foregroundColor: ink,
         title: Text(

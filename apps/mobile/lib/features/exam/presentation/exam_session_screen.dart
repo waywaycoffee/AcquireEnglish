@@ -22,6 +22,7 @@ import '../domain/exam_profile.dart';
 import 'exam_listening_audio_bar.dart';
 import 'exam_pack_provider.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Unified objective practice: vocab / grammar / listening / reading / mock.
 class ExamSessionScreen extends ConsumerStatefulWidget {
@@ -439,7 +440,8 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
     }
     if (_qs.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(_title)),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text(_title)),
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -463,6 +465,7 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> {
     final _SessionQ q = _qs[_index.clamp(0, _qs.length - 1)];
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text('${_index + 1}/${_qs.length} · ${q.skill}'),
         actions: <Widget>[
           GrammarSplitButton(

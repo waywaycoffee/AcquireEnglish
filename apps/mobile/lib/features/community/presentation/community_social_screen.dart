@@ -5,6 +5,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../data/community_models.dart';
 import 'community_feed_tab.dart';
 import 'community_social_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class CommunitySocialScreen extends ConsumerStatefulWidget {
   const CommunitySocialScreen({super.key});
@@ -97,7 +98,8 @@ class _CommunitySocialScreenState extends ConsumerState<CommunitySocialScreen> {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('帖子与讨论')),
+          appBar: AppBar(
+            leading: secondaryBackLeading(context),title: const Text('帖子与讨论')),
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: <Widget>[
@@ -131,6 +133,7 @@ class _CommunitySocialScreenState extends ConsumerState<CommunitySocialScreen> {
       length: 5,
       child: Scaffold(
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           title: const Text('社区消息与管理'),
           actions: <Widget>[
             IconButton(
@@ -359,7 +362,8 @@ class _ModerationScreenState extends ConsumerState<_ModerationScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('社区审核')),
+    appBar: AppBar(
+      leading: secondaryBackLeading(context),title: const Text('社区审核')),
     body: ListView(
       padding: const EdgeInsets.all(20),
       children: <Widget>[

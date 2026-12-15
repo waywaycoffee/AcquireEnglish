@@ -12,6 +12,7 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/data/study_activity_service.dart';
 import 'study_desk_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Dark library-like palette from the approved check-in board design.
 class _PlayTone {
@@ -449,6 +450,7 @@ class _StudyPlayScreenState extends ConsumerState<StudyPlayScreen> {
       child: Scaffold(
         backgroundColor: _PlayTone.bg,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           title: const Text('一起练 · 打卡与大比武'),
           actions: <Widget>[
             IconButton(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../domain/user_agreement.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 
 class UserAgreementScreen extends StatelessWidget {
   const UserAgreementScreen({super.key});
@@ -11,6 +12,7 @@ class UserAgreementScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

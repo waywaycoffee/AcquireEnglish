@@ -18,6 +18,7 @@ import '../phrases/presentation/phrase_book_provider.dart';
 import '../reading/data/reading_tts.dart';
 import '../shared/data/word_pronunciation_service.dart';
 import '../shared/presentation/pad/app_design_tokens.dart';
+import '../shared/presentation/pad/pad_top_bar.dart';
 
 part 'module_curriculum.dart';
 
@@ -516,6 +517,7 @@ class _ModuleScreenState extends ConsumerState<ModuleScreen>
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(moduleTitles[widget.kind] ?? '学习'),
         actions: [
           IconButton(

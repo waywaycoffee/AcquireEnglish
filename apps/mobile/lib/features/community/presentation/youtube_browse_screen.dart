@@ -15,6 +15,7 @@ import '../../shared/presentation/widgets/youtube_brand_icon.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
 import 'youtube_browse_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// YouTube English-education browse (Library 「YouTube」 shelf).
 class YoutubeBrowseScreen extends ConsumerStatefulWidget {
@@ -518,6 +519,7 @@ class _YoutubeBrowseScreenState extends ConsumerState<YoutubeBrowseScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('YouTube 英语教育'),
         backgroundColor: AppDesignTokens.softWhite,
       ),

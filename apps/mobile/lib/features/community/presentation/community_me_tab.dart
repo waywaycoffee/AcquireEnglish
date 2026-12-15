@@ -13,6 +13,7 @@ import 'community_leaderboard_tab.dart';
 import 'community_provider.dart';
 import 'community_social_screen.dart';
 import 'community_works_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Personal asset homepage shell: 2D avatar + works / social / shop.
 class CommunityMeTab extends ConsumerWidget {
@@ -105,7 +106,8 @@ class CommunityMeTab extends ConsumerWidget {
           onPlay: () => Navigator.of(context).push<void>(
             MaterialPageRoute<void>(
               builder: (_) => Scaffold(
-                appBar: AppBar(title: const Text('学习小组')),
+                appBar: AppBar(
+                  leading: secondaryBackLeading(context),title: const Text('学习小组')),
                 body: const CommunityGroupsTab(),
               ),
             ),
@@ -171,7 +173,8 @@ class CommunityMeTab extends ConsumerWidget {
           onPlay: () => Navigator.of(context).push<void>(
             MaterialPageRoute<void>(
               builder: (_) => Scaffold(
-                appBar: AppBar(title: const Text('学习榜')),
+                appBar: AppBar(
+                  leading: secondaryBackLeading(context),title: const Text('学习榜')),
                 body: const CommunityLeaderboardTab(),
               ),
             ),

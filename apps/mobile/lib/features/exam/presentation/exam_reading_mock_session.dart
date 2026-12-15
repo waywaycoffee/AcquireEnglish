@@ -10,6 +10,7 @@ import '../domain/exam_profile.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Timed mock: 30s stem scan → timed passage + ABCD.
 class ExamReadingMockSession extends ConsumerStatefulWidget {
@@ -141,13 +142,15 @@ class _ExamReadingMockSessionState
     final ExamRcPaper? paper = _paper;
     if (paper == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('限时模考')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('限时模考')),
         body: const Center(child: Text('未找到试卷')),
       );
     }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           title: Text(widget.practicePaper == null ? '模考结束' : '练习完成'),
         ),
         body: Padding(
@@ -178,7 +181,8 @@ class _ExamReadingMockSessionState
 
     if (_scanning) {
       return Scaffold(
-        appBar: AppBar(title: Text('扫题干 · $_scanLeft s')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text('扫题干 · $_scanLeft s')),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: <Widget>[
@@ -223,6 +227,7 @@ class _ExamReadingMockSessionState
     const List<String> labels = <String>['A', 'B', 'C', 'D'];
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(
           '${widget.practicePaper == null ? '模考' : '答题'} ${_qIndex + 1}/${paper.questions.length}',
         ),

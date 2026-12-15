@@ -6,6 +6,7 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../navigation/presentation/sidebar_collapsed_provider.dart';
 import 'pad/app_design_tokens.dart';
 import 'pad/pad_top_bar.dart';
+import 'secondary_route.dart';
 
 /// 本地文件 hub (frame 02). `/local-files` stays the import deep-link.
 const String kLocalFilesHubRoute = '/library/local-files';
@@ -36,13 +37,21 @@ class ShellTopChrome extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bool railCollapsed = ref.watch(sidebarCollapsedProvider);
-    final bool showBack = showSidebarBack && railCollapsed;
+    final String? path = currentRoutePath(context);
+    final bool needsBack = path != null && isSecondaryPagePath(path);
+    final bool showRail = !needsBack && showSidebarBack && railCollapsed;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
       child: Row(
         children: <Widget>[
-          if (showBack) ...<Widget>[
+          if (needsBack) ...<Widget>[
+            PadBackButton(
+              tooltip: '返回',
+              onPressed: () => popOrReturnPrimary(context),
+            ),
+            const SizedBox(width: 8),
+          ] else if (showRail) ...<Widget>[
             PadBackButton(
               tooltip: '打开导航',
               revealSidebarOnlyWhenCollapsed: true,

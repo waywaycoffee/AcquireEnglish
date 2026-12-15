@@ -7,6 +7,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../data/community_models.dart';
 import 'community_feed_tab.dart';
 import 'community_social_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Aggregates the signed-in user's posts by kind (我的作品集).
 class CommunityWorksScreen extends ConsumerStatefulWidget {
@@ -110,7 +111,8 @@ class _CommunityWorksScreenState extends ConsumerState<CommunityWorksScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('我的作品集')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('我的作品集')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null

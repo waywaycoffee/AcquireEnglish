@@ -6,6 +6,7 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../words/presentation/word_book_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class StudyPkScreen extends ConsumerStatefulWidget {
   const StudyPkScreen({super.key, this.embedded = false});
@@ -593,6 +594,7 @@ class _StudyPkScreenState extends ConsumerState<StudyPkScreen>
 
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('近期单词 PK'),
         actions: <Widget>[
           IconButton(

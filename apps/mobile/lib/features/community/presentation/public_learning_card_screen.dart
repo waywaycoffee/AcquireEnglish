@@ -5,6 +5,7 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../import_course/data/bilibili_open_or_import.dart';
 import '../../phrases/presentation/phrase_book_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class PublicLearningCardScreen extends ConsumerStatefulWidget {
   const PublicLearningCardScreen({super.key, required this.token});
@@ -79,7 +80,8 @@ class _PublicLearningCardScreenState
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('朋友分享的学习卡')),
+    appBar: AppBar(
+      leading: secondaryBackLeading(context),title: const Text('朋友分享的学习卡')),
     body: ListView(
       padding: const EdgeInsets.all(24),
       children: <Widget>[

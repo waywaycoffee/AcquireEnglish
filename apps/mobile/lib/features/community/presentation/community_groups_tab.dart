@@ -10,6 +10,7 @@ import '../../sync/data/acquire_api_client.dart';
 import 'adventure_ui.dart';
 import 'community_people_tab.dart';
 import 'study_desk_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Formal study groups + desk + language-exchange entry.
 class CommunityGroupsTab extends ConsumerStatefulWidget {
@@ -304,7 +305,8 @@ class _CommunityGroupsTabState extends ConsumerState<CommunityGroupsTab> {
             onPlay: () => Navigator.of(context).push<void>(
               MaterialPageRoute<void>(
                 builder: (_) => Scaffold(
-                  appBar: AppBar(title: const Text('找语伴')),
+                  appBar: AppBar(
+                    leading: secondaryBackLeading(context),title: const Text('找语伴')),
                   body: const CommunityPeopleTab(),
                 ),
               ),

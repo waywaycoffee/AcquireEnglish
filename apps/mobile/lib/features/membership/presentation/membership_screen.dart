@@ -7,6 +7,7 @@ import '../../authentication/presentation/auth_session.dart';
 import '../../shared/audio/success_sfx.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/data/user_assets_service.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class MembershipScreen extends ConsumerStatefulWidget {
   const MembershipScreen({super.key});
@@ -663,6 +664,7 @@ class _MembershipScreenState extends ConsumerState<MembershipScreen> {
     final expiry = DateTime.tryParse('$ends')?.toLocal();
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('会员中心'),
         actions: [
           IconButton(

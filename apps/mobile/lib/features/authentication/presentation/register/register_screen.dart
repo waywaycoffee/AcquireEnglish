@@ -12,6 +12,7 @@ import '../../domain/register_response.dart';
 import '../account_hub_sheet.dart';
 import '../legal/registration_agreement_checkbox.dart';
 import '../login/login_controller.dart';
+import '../../../shared/presentation/pad/pad_top_bar.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -175,6 +176,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

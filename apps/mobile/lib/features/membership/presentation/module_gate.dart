@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/module_access.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Wraps a learning entry; shows a graceful paywall when the module is locked.
 ///
@@ -112,7 +113,8 @@ class _ModuleGateState extends ConsumerState<ModuleGate> {
     final String title =
         widget.title ?? kModuleTitlesZh[widget.moduleCode] ?? widget.moduleCode;
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text(title)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),

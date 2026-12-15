@@ -11,6 +11,7 @@ import '../domain/exam_profile.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
 import 'exam_profile_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 enum _GuidedPhase { stem, skim, choose, done }
 
@@ -115,13 +116,15 @@ class _ExamReadingGuidedSessionState
     final ExamRcPaper? paper = _paper;
     if (paper == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('技巧模式')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('技巧模式')),
         body: const Center(child: Text('未找到试卷')),
       );
     }
     if (paper.questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(paper.title)),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: Text(paper.title)),
         body: const Center(child: Text('本卷暂无题目，请先校对')),
       );
     }
@@ -131,6 +134,7 @@ class _ExamReadingGuidedSessionState
     final ExamRcQuestion q = _q!;
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text(
           '${paper.title} · ${_qIndex + 1}/${paper.questions.length}',
         ),
@@ -399,7 +403,8 @@ class _ExamReadingGuidedSessionState
   Widget _buildDone(ExamRcPaper paper) {
     final int total = paper.questions.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('本篇小结')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('本篇小结')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(

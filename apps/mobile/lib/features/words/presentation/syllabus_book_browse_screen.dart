@@ -10,6 +10,7 @@ import '../domain/syllabus_book.dart';
 import 'learned_vocabulary_provider.dart';
 import 'syllabus_books_provider.dart';
 import 'word_book_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Read-only word list for a syllabus book (home / shelf browse).
 ///
@@ -49,6 +50,7 @@ class _SyllabusBookBrowseScreenState
       return Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           backgroundColor: AppDesignTokens.appWhite,
           title: Text(scene ? kSceneMemoryBookTitle : '词书'),
         ),
@@ -64,6 +66,7 @@ class _SyllabusBookBrowseScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: Text(book.title),

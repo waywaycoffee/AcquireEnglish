@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Filter papers/questions by RC type and open guided mode on a synthetic paper.
 class ExamReadingTypeDrillScreen extends ConsumerWidget {
@@ -25,7 +26,8 @@ class ExamReadingTypeDrillScreen extends ConsumerWidget {
       }
     }
     return Scaffold(
-      appBar: AppBar(title: Text('${type.labelCn}专项')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: Text('${type.labelCn}专项')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

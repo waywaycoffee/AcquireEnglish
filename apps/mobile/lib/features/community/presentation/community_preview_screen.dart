@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Isolated, in-memory product preview. Never writes to production APIs.
 class CommunityPreviewScreen extends StatefulWidget {
@@ -395,6 +396,7 @@ class _CommunityPreviewScreenState extends State<CommunityPreviewScreen> {
     length: 4,
     child: Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: const Text('社区全景预览'),
         bottom: const TabBar(
           isScrollable: true,

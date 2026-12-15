@@ -15,6 +15,7 @@ import '../data/k12_textbook_audio_cache.dart';
 import '../domain/caption_lines.dart';
 import '../domain/k12_pdf_audio_sync.dart';
 import '../domain/k12_textbook_media.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class K12TextbookStudyScreen extends ConsumerStatefulWidget {
   const K12TextbookStudyScreen({
@@ -808,6 +809,7 @@ class _K12TextbookStudyScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: Text(title),
         actions: <Widget>[

@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/account_storage.dart';
 import '../domain/exam_pack.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 const String _kImportedClozeKey = 'exam_imported_cloze_v1';
 
@@ -92,7 +93,8 @@ class _ExamClozeImportScreenState extends ConsumerState<ExamClozeImportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('导入完形')),
+      appBar: AppBar(
+        leading: secondaryBackLeading(context),title: const Text('导入完形')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

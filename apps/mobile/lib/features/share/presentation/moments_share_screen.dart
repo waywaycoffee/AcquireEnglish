@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../authentication/data/wechat_share_helper.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Poster variants matching `design/exports/moments-share`.
 enum MomentsShareKind {
@@ -281,6 +282,7 @@ class _MomentsShareScreenState extends State<MomentsShareScreen> {
     return Scaffold(
       backgroundColor: canvas,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: canvas,
         foregroundColor: primary,
         title: const Text('分享到朋友圈'),

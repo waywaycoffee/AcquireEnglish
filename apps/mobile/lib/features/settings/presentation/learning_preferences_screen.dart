@@ -8,6 +8,7 @@ import '../../onboarding/presentation/onboarding_provider.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../sync/presentation/daily_feed_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class LearningPreferencesScreen extends ConsumerStatefulWidget {
   const LearningPreferencesScreen({super.key});
@@ -53,6 +54,7 @@ class _LearningPreferencesScreenState
     return Scaffold(
       backgroundColor: StudyShellTokens.background,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: StudyShellTokens.background,
         foregroundColor: StudyShellTokens.textPrimary,
         title: const Text('学习偏好'),

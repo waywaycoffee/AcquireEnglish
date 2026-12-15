@@ -8,6 +8,7 @@ import '../../words/presentation/syllabus_book_browse_screen.dart';
 import '../domain/nce_lesson_titles.dart';
 import '../domain/nce_textbook_catalog.dart';
 import 'reading_book_cover.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Unit / lesson outline for one 新概念英语 book (authorized text when ingested).
 class NceTextbookOutlineScreen extends StatefulWidget {
@@ -138,6 +139,7 @@ class _NceTextbookOutlineScreenState extends State<NceTextbookOutlineScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: Text(book.titleZh),
         actions: <Widget>[

@@ -8,6 +8,7 @@ import '../../authentication/presentation/account_storage.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/daily_fortune_store.dart';
 import '../domain/daily_fortune.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 Future<void> openDailyFortuneDraw(BuildContext context) {
   return Navigator.of(context).push<void>(
@@ -111,6 +112,7 @@ class _DailyFortuneScreenState extends ConsumerState<DailyFortuneScreen>
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: Text(

@@ -6,6 +6,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/oral_plan.dart';
 import 'oral_plan_day_screen.dart';
 import 'oral_plan_provider.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// 本周口语：one short intake, then a local seven-day plan.
 class OralPlanScreen extends ConsumerWidget {
@@ -17,6 +18,7 @@ class OralPlanScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

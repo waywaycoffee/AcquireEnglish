@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../membership/presentation/module_gate.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'exam_module_panel.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Listening skill hub — matches exam v2 skill frame.
 class ExamListeningScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class ExamListeningScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppDesignTokens.softWhite,
         appBar: AppBar(
+          leading: secondaryBackLeading(context),
           title: const Text('听力专项'),
           backgroundColor: AppDesignTokens.softWhite,
           surfaceTintColor: Colors.transparent,

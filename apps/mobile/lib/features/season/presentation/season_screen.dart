@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../data/season_api.dart';
 import '../domain/season_models.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// 赛季榜页面骨架：我的名次 + 三档范围 + 周榜/赛季榜切换。
 ///
@@ -44,6 +45,7 @@ class _SeasonScreenState extends ConsumerState<SeasonScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         title: const Text('赛季榜', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: <Widget>[

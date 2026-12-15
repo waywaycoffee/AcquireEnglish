@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../avatar/presentation/avatar_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../sync/data/acquire_api_client.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Oral wrong-items + due review expressions (ChatterPal learning loop UI).
 class LearningReviewScreen extends ConsumerStatefulWidget {
@@ -116,6 +117,7 @@ class _LearningReviewScreenState extends ConsumerState<LearningReviewScreen> {
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppDesignTokens.textPrimary,

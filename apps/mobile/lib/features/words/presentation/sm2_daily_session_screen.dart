@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Legacy SM-2 route — redirects to the formal FSRS daily review session.
 ///
@@ -15,6 +16,7 @@ class Sm2DailySessionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF0F1419),
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: const Color(0xFF0F1419),
         foregroundColor: Colors.white,
         title: const Text('今日背词'),

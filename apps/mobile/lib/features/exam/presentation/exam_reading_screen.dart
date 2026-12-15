@@ -6,6 +6,7 @@ import '../../membership/presentation/module_gate.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamReadingScreen extends ConsumerWidget {
   const ExamReadingScreen({super.key});
@@ -18,7 +19,8 @@ class ExamReadingScreen extends ConsumerWidget {
       title: '考试模块',
       softBrowse: true,
       child: Scaffold(
-        appBar: AppBar(title: const Text('考试·阅读理解')),
+        appBar: AppBar(
+          leading: secondaryBackLeading(context),title: const Text('考试·阅读理解')),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           children: <Widget>[

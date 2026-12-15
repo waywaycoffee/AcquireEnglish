@@ -16,6 +16,7 @@ import 'adventure_ui.dart';
 import 'deskmate_reminder.dart';
 import 'study_pk_screen.dart';
 import 'study_play_screen.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class StudyDeskScreen extends ConsumerStatefulWidget {
   const StudyDeskScreen({super.key});
@@ -289,6 +290,7 @@ class _StudyDeskScreenState extends ConsumerState<StudyDeskScreen>
     return Scaffold(
       backgroundColor: AppDesignTokens.softGray,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: const Text('学习桌'),

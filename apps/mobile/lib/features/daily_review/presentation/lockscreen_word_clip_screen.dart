@@ -11,6 +11,7 @@ import '../../words/presentation/word_clip_launch.dart';
 import '../domain/daily_review.dart';
 import 'daily_review_provider.dart';
 import 'widgets/new_word_fsrs_bar.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// 锁屏背单词 (design `06_lockscreen_clip`): short clip + FSRS grade.
 ///
@@ -92,6 +93,7 @@ class _LockscreenWordClipScreenState
     return Scaffold(
       backgroundColor: AppDesignTokens.softWhite,
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.softWhite,
         foregroundColor: AppDesignTokens.textPrimary,
         title: Text(

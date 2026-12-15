@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../data/exam_reading_paper_store.dart';
 import '../domain/exam_reading_paper.dart';
 import '../domain/exam_reading_strategy.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 
 class ExamReadingSkillCourseScreen extends ConsumerStatefulWidget {
   const ExamReadingSkillCourseScreen({super.key});
@@ -24,6 +25,7 @@ class _ExamReadingSkillCourseScreenState
     final bool last = _index >= kExamRcSkillLessons.length - 1;
     return Scaffold(
       appBar: AppBar(
+        leading: secondaryBackLeading(context),
         title: Text('技巧课 ${_index + 1}/${kExamRcSkillLessons.length}'),
       ),
       body: Padding(
