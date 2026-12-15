@@ -16,6 +16,8 @@ enum WgPetAction {
   idle,
   walk,
   play,
+  eat,
+  love,
   rest,
   attack,
   hurt,
@@ -428,6 +430,22 @@ WgPetPose solvePetPose({
       );
       break;
 
+    case WgPetAction.eat:
+      final double chew = math.sin(phase * math.pi * 10);
+      bodySy = 1 + .035 * chew;
+      bodyDy = .012 * chew;
+      for (final WgPetPartId part in [WgPetPartId.pawL, WgPetPartId.pawR]) {
+        _addXf(parts, part, WgPartXf(dy: -.05 + .012 * chew));
+      }
+      break;
+    case WgPetAction.love:
+      final double sway = math.sin(phase * math.pi * 4);
+      bodyRot = .12 * sway;
+      bodyDy = -.024 * sway.abs();
+      _addXf(parts, WgPetPartId.tail, WgPartXf(rot: .35 * sway));
+      _addXf(parts, WgPetPartId.earL, WgPartXf(rot: .18 * sway));
+      _addXf(parts, WgPetPartId.earR, WgPartXf(rot: -.18 * sway));
+      break;
     case WgPetAction.play:
       // 蓄力 → 起跳 → 落地压扁 → 弹性回位，1.15s
       final double p = phase;

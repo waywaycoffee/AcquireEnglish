@@ -442,7 +442,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       for (final String id in widget.stage.enemyPool) {
         unawaited(_prepareSheet(id));
       }
-      if (_isBossWave) unawaited(_prepareSheet('boss${widget.stage.zoneId}'));
+      if (_isBossWave) {
+        unawaited(_prepareSheet(_bossId));
+        for (final String clip in ForestFilm.bossActions.keys) {
+          unawaited(_prepareSheet('${_bossId}_$clip'));
+        }
+      }
     }
     _gateClock = 0;
     _spawned = 0;
@@ -542,6 +547,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_quizBusy) return;
     setState(() {
       _clock += dt;
+      if (_showDeath && _mobs.isEmpty) return;
       if (_shake > 0) _shake = max(0, _shake - dt * 3.2);
       if (_flash > 0) _flash = max(0, _flash - dt * 2.6);
       if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
@@ -711,7 +717,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         }
       }
 
-      if (_spawned >= _waveSize && _mobs.isEmpty && _waveGap <= 0) {
+      if (!_showDeath &&
+          _spawned >= _waveSize &&
+          _mobs.isEmpty &&
+          _waveGap <= 0) {
         if (_wave >= _maxWaves) {
           unawaited(_finish(cleared: true));
         } else {
@@ -905,7 +914,38 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (m.dead) _kill(m);
   }
 
+  String get _bossId => 'boss${widget.stage.zoneId}';
+  double _deathStart = -100;
+  static const double _deathDuration = 1.45;
+  bool get _showDeath => !_quietFx && _clock - _deathStart < _deathDuration;
+
+  Widget? _challengePortrait(int phase) {
+    if (_quietFx) return null;
+    final ui.Image? entry = phase == 1 ? _sheets['${_bossId}_enter'] : null;
+    final ui.Image? charge = _sheets['${_bossId}_charge'];
+    if (entry == null && charge == null) return null;
+    final bool both = entry != null && charge != null;
+    return TweenAnimationBuilder<double>(
+      duration: Duration(milliseconds: both ? 2950 : 1650),
+      tween: Tween<double>(begin: 0, end: 1),
+      builder: (BuildContext context, double t, Widget? child) {
+        final bool intro = entry != null && (charge == null || t < .43);
+        final double progress = both ? (intro ? t / .43 : (t - .43) / .57) : t;
+        return CustomPaint(
+          size: const Size.square(68),
+          painter: ForestActionFrame(
+            intro ? entry : charge!,
+            (progress * 25).floor(),
+          ),
+        );
+      },
+    );
+  }
+
   void _kill(_Mob m) {
+    if (m.boss && !_quietFx && _sheets.containsKey('${_bossId}_death')) {
+      _deathStart = _clock;
+    }
     _mobs.remove(m);
     _kills++;
     _audio.play(WgSfx.kill);
@@ -1164,6 +1204,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final BossQuizOutcome outcome = await showBossQuizSegment(
       context,
       questions: questions,
+      portrait: _challengePortrait(phase),
       onPlay: (String lemma) async {
         try {
           await _tts.stop();
@@ -1589,6 +1630,40 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                             ),
                                           ),
                                           _petView(c.biggest),
+                                          if (_showDeath)
+                                            Positioned.fill(
+                                              child: IgnorePointer(
+                                                child: Align(
+                                                  alignment: const Alignment(
+                                                    0,
+                                                    -.24,
+                                                  ),
+                                                  child: Opacity(
+                                                    opacity:
+                                                        ((_deathDuration -
+                                                                    (_clock -
+                                                                        _deathStart)) /
+                                                                .32)
+                                                            .clamp(0.0, 1.0),
+                                                    child: CustomPaint(
+                                                      size: Size.square(
+                                                        min(
+                                                          184.0,
+                                                          c.maxWidth * .55,
+                                                        ),
+                                                      ),
+                                                      painter: ForestActionFrame(
+                                                        _sheets['${_bossId}_death']!,
+                                                        ((_clock - _deathStart) *
+                                                                25 /
+                                                                _deathDuration)
+                                                            .floor(),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
                                           if (widget.support != null &&
                                               _hasPet(widget.support!))
                                             Positioned(
@@ -2225,6 +2300,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 child: WgPetActor(
                   petId: _profile.pet.id,
                   size: 72,
+                  combat: true,
                   animateIdle: !_quietFx,
                   action: _quietFx ? WgPetAction.idle : _petAction,
                   actionSeq: _petActionSeq,

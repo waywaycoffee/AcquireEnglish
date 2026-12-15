@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../domain/word_guard_assets.dart';
 import '../../domain/word_guard_collectibles.dart';
+import '../fx/mochu_media.dart';
 import 'wg_pet_rig.dart';
 import 'wg_skin.dart';
 
@@ -25,6 +26,7 @@ class WgPetActor extends StatefulWidget {
     this.action = WgPetAction.idle,
     this.actionSeq = 0,
     this.autoMood = false,
+    this.combat = false,
     this.animateIdle = true,
     this.showDisc = true,
     super.key,
@@ -40,6 +42,7 @@ class WgPetActor extends StatefulWidget {
 
   /// 大厅 / 宠物房用：自动在呼吸、玩耍、休息之间轮换。
   final bool autoMood;
+  final bool combat;
 
   /// Learning hints only need a short reaction when the answer changes.
   final bool animateIdle;
@@ -71,6 +74,61 @@ class _WgPetActorState extends State<WgPetActor>
   WordGuardPetId? _loadedFor;
   ui.Image? _image;
 
+  final Map<String, ui.Image> _sheets = <String, ui.Image>{};
+  final Set<String> _loading = <String>{};
+  bool _quiet = true;
+  final Map<String, DateTime> _retryAfter = <String, DateTime>{};
+
+  String? _clip(WgPetAction action) => switch (action) {
+    WgPetAction.attack => 'attack',
+    WgPetAction.hurt => 'hurt',
+    WgPetAction.rest => 'sleep',
+    WgPetAction.eat => 'eat',
+    WgPetAction.love => 'love',
+    _ => null,
+  };
+
+  Future<void> _prepare(WgPetAction action) async {
+    final String? clip = _clip(action);
+    if (_quiet || clip == null) return;
+    final String id = '${widget.petId.name}_$clip';
+    if (_retryAfter[id]?.isAfter(DateTime.now()) ?? false) return;
+    if (_sheets.containsKey(id) || !_loading.add(id)) return;
+    final ui.Image? img = await ForestMedia.shared.sheet(id);
+    _loading.remove(id);
+    if (img == null) {
+      _retryAfter[id] = DateTime.now().add(const Duration(seconds: 15));
+      return;
+    }
+    if (!mounted || id != '${widget.petId.name}_$clip') {
+      img.dispose();
+      return;
+    }
+    setState(() => _sheets[id] = img);
+  }
+
+  void _clearSheets() {
+    for (final ui.Image img in _sheets.values) {
+      img.dispose();
+    }
+    _sheets.clear();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _quiet = MediaQuery.disableAnimationsOf(context);
+    _warmUp();
+  }
+
+  void _warmUp() {
+    unawaited(_prepare(_mode));
+    if (widget.combat) {
+      unawaited(_prepare(WgPetAction.attack));
+      unawaited(_prepare(WgPetAction.hurt));
+    }
+  }
+
   WgPetRig get _rig => petRigFor(widget.petId);
 
   @override
@@ -91,7 +149,11 @@ class _WgPetActorState extends State<WgPetActor>
   @override
   void didUpdateWidget(WgPetActor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.petId != oldWidget.petId) _loadImage();
+    if (widget.petId != oldWidget.petId) {
+      _clearSheets();
+      _loadImage();
+      _warmUp();
+    }
     if (widget.animateIdle && !_ticker.isActive) _ticker.start();
     if ((widget.actionSeq != oldWidget.actionSeq ||
             widget.action != oldWidget.action) &&
@@ -157,7 +219,9 @@ class _WgPetActorState extends State<WgPetActor>
     _moodTimer = Timer(Duration(milliseconds: 2400 + _rng.nextInt(2600)), () {
       if (!mounted) return;
       final int roll = _rng.nextInt(10);
-      if (roll < 5) {
+      if (roll < 2) {
+        _play(WgPetAction.love);
+      } else if (roll < 5) {
         _play(WgPetAction.play);
       } else if (roll < 8) {
         _play(
@@ -184,6 +248,9 @@ class _WgPetActorState extends State<WgPetActor>
     WgPetAction.speak ||
     WgPetAction.highFive ||
     WgPetAction.cheer => const Duration(milliseconds: 1650),
+    WgPetAction.love ||
+    WgPetAction.eat ||
+    WgPetAction.rest => const Duration(milliseconds: 2200),
     WgPetAction.play => const Duration(milliseconds: 1150),
     WgPetAction.attack => const Duration(milliseconds: 620),
     WgPetAction.hurt => const Duration(milliseconds: 520),
@@ -201,6 +268,7 @@ class _WgPetActorState extends State<WgPetActor>
       _seconds = 0;
       _ticker.start();
     }
+    unawaited(_prepare(action));
     _actDur = _durationOf(action);
     _actStart = _seconds;
     setState(() => _mode = action);
@@ -230,6 +298,7 @@ class _WgPetActorState extends State<WgPetActor>
   void dispose() {
     _moodTimer?.cancel();
     _restHoldTimer?.cancel();
+    _clearSheets();
     _ticker.dispose();
     _clock.dispose();
     super.dispose();
@@ -272,6 +341,23 @@ class _WgPetActorState extends State<WgPetActor>
       child: ValueListenableBuilder<double>(
         valueListenable: _clock,
         builder: (BuildContext context, double _, Widget? __) {
+          final String? clip = _clip(_mode);
+          final ui.Image? sheet = _quiet || clip == null
+              ? null
+              : _sheets['${widget.petId.name}_$clip'];
+          if (sheet != null) {
+            final double t =
+                (_seconds - _actStart) * 1000000 / _actDur.inMicroseconds;
+            return RepaintBoundary(
+              child: CustomPaint(
+                painter: ForestActionFrame(
+                  sheet,
+                  ((_mode == WgPetAction.rest ? t % 1 : t.clamp(0.0, 1.0)) * 25)
+                      .floor(),
+                ),
+              ),
+            );
+          }
           final ui.Image? img = _image;
           if (img == null) {
             // 立绘还在解码，先用静态图占位

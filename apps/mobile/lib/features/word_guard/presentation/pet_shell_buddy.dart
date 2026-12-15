@@ -326,6 +326,10 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
       );
       return;
     }
+    if (event.kind == RewardKind.candy && event.amount > 0) {
+      _tryShow('收到糖果啦，来吃点心！', action: WgPetAction.eat);
+      return;
+    }
     // 奖励是明确的正反馈时机，跳过最小间隔与次数上限，只受沉浸页约束。
     if (line != null)
       _tryShow(
@@ -349,7 +353,11 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
     if (_suppressed(shellRoutePath.value)) return;
     if (DateTime.now().difference(_lastShownAt) < _minGap) return;
     if (_rng.nextDouble() > 0.45) return;
-    _tryShow(_idleLines[_rng.nextInt(_idleLines.length)]);
+    if (_rng.nextBool()) {
+      _tryShow('我眯一会儿，等你回来。', action: WgPetAction.rest);
+    } else {
+      _tryShow(_idleLines[_rng.nextInt(_idleLines.length)]);
+    }
   }
 
   bool _canShow({bool force = false}) {
@@ -448,7 +456,7 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
                 children: [
                   Semantics(
                     button: true,
-                    label: '和${pet.name}击掌，长按本次静音',
+                    label: '摸摸${pet.name}，长按本次静音',
                     child: GestureDetector(
                       onLongPress: () {
                         _muted = true;
@@ -460,8 +468,11 @@ class _PetShellBuddyState extends ConsumerState<PetShellBuddy>
                         _ctl.forward();
                         setState(() {
                           _seq++;
-                          _action = WgPetAction.highFive;
-                          _line = 'High five! 一起加油！';
+                          final bool cuddle = _action != WgPetAction.love;
+                          _action = cuddle
+                              ? WgPetAction.love
+                              : WgPetAction.highFive;
+                          _line = cuddle ? '再摸摸我吧！' : 'High five! 一起加油！';
                         });
                         _holdTimer?.cancel();
                         _holdTimer = Timer(_holdFor, _startLeave);

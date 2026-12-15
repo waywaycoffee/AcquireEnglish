@@ -113,6 +113,36 @@ class _ForestCinemaState extends State<ForestCinema> {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  if (_film.actions.isNotEmpty) ...<Widget>[
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 5,
+                      children: <Widget>[
+                        for (final MapEntry<String, String> action
+                            in <String, String>{
+                              '': '原片',
+                              ..._film.actions,
+                            }.entries)
+                          ChoiceChip(
+                            showCheckmark: false,
+                            label: Text(action.value),
+                            selected:
+                                _film.id ==
+                                (action.key.isEmpty
+                                    ? _film.baseId
+                                    : '${_film.baseId}_${action.key}'),
+                            onSelected: (_) => _select(
+                              ForestFilm.byId(
+                                action.key.isEmpty
+                                    ? _film.baseId
+                                    : '${_film.baseId}_${action.key}',
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const Divider(color: Colors.white24),
+                  ],
                   Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 6,
@@ -142,10 +172,10 @@ class _ForestCinemaState extends State<ForestCinema> {
                     children: <Widget>[
                       for (final ForestFilm f in films)
                         Semantics(
-                          selected: f == _film,
+                          selected: f.id == _film.baseId,
                           button: true,
                           child: Material(
-                            color: f == _film
+                            color: f.id == _film.baseId
                                 ? WgPalette.cream
                                 : Colors.white12,
                             borderRadius: BorderRadius.circular(16),
@@ -171,7 +201,7 @@ class _ForestCinemaState extends State<ForestCinema> {
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w800,
-                                          color: f == _film
+                                          color: f.id == _film.baseId
                                               ? WgPalette.ink
                                               : Colors.white,
                                         ),

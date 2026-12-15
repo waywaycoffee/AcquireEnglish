@@ -7,6 +7,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('43 action clips use their own namespace and correct character art', () {
+    expect(ForestFilm.catalog, hasLength(68));
+    for (final ForestFilm base in ForestFilm.all) {
+      for (final String act in base.actions.keys) {
+        final String id = '${base.id}_$act';
+        final ForestFilm film = ForestFilm.byId(id);
+        expect(film.baseId, base.id);
+        expect(film.art, base.art);
+        for (final String ext in <String>['mp4', 'webp']) {
+          expect(
+            ForestMedia.uri('$id.$ext').queryParameters['rel'],
+            'misc/forest/actions-v2/$id.$ext',
+          );
+        }
+      }
+    }
+  });
+  testWidgets('action selection follows the active pet or boss', (
+    WidgetTester tester,
+  ) async {
+    final List<String> requests = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ForestCinema(
+          initial: 'hamster',
+          loadMovie: (String id) async {
+            requests.add(id);
+            throw const SocketException('offline');
+          },
+        ),
+      ),
+    );
+    for (final String title in <String>['撒娇', '首领', '蓄力', '战败消散']) {
+      final Finder chip = find.text(title);
+      await tester.ensureVisible(chip);
+      await tester.pump();
+      await tester.tap(chip);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 260));
+    }
+    expect(requests, <String>[
+      'hamster_love',
+      'boss1',
+      'boss1_charge',
+      'boss1_death',
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+
   test('all forest film IDs match published media and stage pools', () {
     expect(
       ForestFilm.all.map((ForestFilm f) => f.id),

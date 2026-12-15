@@ -66,15 +66,45 @@ class ForestFilm {
       ),
   ];
 
+  static const Map<String, String> petActions = <String, String>{
+    'attack': '攻击',
+    'hurt': '受伤',
+    'sleep': '睡觉',
+    'eat': '进食',
+    'love': '撒娇',
+  };
+  static const Map<String, String> bossActions = <String, String>{
+    'enter': '出场',
+    'charge': '蓄力',
+    'death': '战败消散',
+  };
+  String get baseId => id.split('_').first;
+  Map<String, String> get actions => switch (group) {
+    ForestFilmGroup.pets => petActions,
+    ForestFilmGroup.bosses => bossActions,
+    _ => const <String, String>{},
+  };
+  static final Map<String, ForestFilm> catalog = <String, ForestFilm>{
+    for (final ForestFilm base in all) ...<String, ForestFilm>{
+      base.id: base,
+      for (final MapEntry<String, String> a in base.actions.entries)
+        '${base.id}_${a.key}': ForestFilm(
+          '${base.id}_${a.key}',
+          '${base.title} · ${a.value}',
+          base.group,
+          art: base.art,
+        ),
+    },
+  };
   static ForestFilm byId(String id) =>
-      all.firstWhere((ForestFilm f) => f.id == id);
+      catalog[id] ?? (throw ArgumentError.value(id));
 
   Widget poster(double size) => art == null
       ? Icon(icon, size: size * .68, color: Colors.amber)
       : Image.asset(art!, width: size, height: size, fit: BoxFit.contain);
 }
 
-/// A version contains exactly 25 short films and 25 sheets. Write atomically
+/// Write atomically
 /// so a partial download can never be mistaken for an offline cache hit.
 class ForestMedia {
   ForestMedia({this.directory, this.fetch});
@@ -90,12 +120,15 @@ class ForestMedia {
     ),
   );
 
+  static String folderFor(String file) =>
+      file.contains('_') ? 'actions-v2' : version;
+
   static Uri uri(String file) =>
       Uri.parse(Endpoints.normalizeBaseUrl(Endpoints.baseUrl))
           .resolve('api/content/media/oss-redirect')
           .replace(
             queryParameters: <String, String>{
-              'rel': 'misc/forest/$version/$file',
+              'rel': 'misc/forest/${folderFor(file)}/$file',
             },
           );
 
@@ -109,18 +142,33 @@ class ForestMedia {
     );
   }
 
+  Future<List<int>> _fetchBytes(Uri url) async {
+    Future<List<int>> request() async => (await _dio.getUri<List<int>>(
+      url,
+      options: Options(responseType: ResponseType.bytes),
+    )).data!;
+    try {
+      return await request();
+    } on DioException catch (error) {
+      // A transient disconnect during OSS redirect must restart at the API.
+      if (error.response != null ||
+          error.type == DioExceptionType.cancel ||
+          error.type == DioExceptionType.badCertificate)
+        rethrow;
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      return request();
+    }
+  }
+
   Future<File> _download(String file) async {
     final Directory root = directory ?? await getTemporaryDirectory();
-    final Directory folder = Directory('${root.path}/forest/$version');
+    final Directory folder = Directory(
+      '${root.path}/forest/${folderFor(file)}',
+    );
     final File local = File('${folder.path}/$file');
     if (await local.exists() && await local.length() > 0) return local;
     final Uri url = uri(file);
-    final List<int> bytes = fetch != null
-        ? await fetch!(url)
-        : (await _dio.getUri<List<int>>(
-            url,
-            options: Options(responseType: ResponseType.bytes),
-          )).data!;
+    final List<int> bytes = await (fetch ?? _fetchBytes)(url);
     if (bytes.length < 12 ||
         (file.endsWith('.webp')
             ? String.fromCharCodes(bytes, 8, 12) != 'WEBP'
@@ -279,7 +327,8 @@ class ForestFramePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect dst = Offset.zero & size;
     canvas.save();
-    if (scenic.contains(id)) canvas.clipPath(Path()..addOval(dst));
+    if (id.contains('_') || scenic.contains(id))
+      canvas.clipPath(Path()..addOval(dst));
     canvas.drawImageRect(
       image,
       forestFrame(image, ((clock.value + offset) % 25) / 25),
@@ -295,4 +344,27 @@ class ForestFramePainter extends CustomPainter {
       oldDelegate.id != id ||
       oldDelegate.offset != offset ||
       oldDelegate.clock != clock;
+}
+
+class ForestActionFrame extends CustomPainter {
+  const ForestActionFrame(this.sheet, this.frame);
+  final ui.Image sheet;
+  final int frame;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect bounds = Offset.zero & size;
+    canvas.save();
+    canvas.clipPath(Path()..addOval(bounds));
+    canvas.drawImageRect(
+      sheet,
+      forestFrame(sheet, frame / 25),
+      bounds,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(ForestActionFrame oldDelegate) =>
+      oldDelegate.sheet != sheet || oldDelegate.frame != frame;
 }

@@ -48,6 +48,7 @@ Future<BossQuizOutcome> showBossQuizSegment(
   BuildContext context, {
   required List<BossQuizQuestion> questions,
   required Future<void> Function(String lemma) onPlay,
+  Widget? portrait,
   String title = '首领考验',
 }) async {
   BossQuizOutcome partial = const BossQuizOutcome(
@@ -67,6 +68,7 @@ Future<BossQuizOutcome> showBossQuizSegment(
       questions: questions,
       onPlay: onPlay,
       title: title,
+      portrait: portrait,
     ),
   );
   return result ?? partial;
@@ -79,11 +81,13 @@ class _BossQuizBody extends StatefulWidget {
     required this.questions,
     required this.onPlay,
     required this.title,
+    required this.portrait,
   });
 
   final List<BossQuizQuestion> questions;
   final Future<void> Function(String lemma) onPlay;
   final String title;
+  final Widget? portrait;
 
   @override
   State<_BossQuizBody> createState() => _BossQuizBodyState();
@@ -149,7 +153,8 @@ class _BossQuizBodyState extends State<_BossQuizBody> {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Text('👑', style: TextStyle(fontSize: 18)),
+                widget.portrait ??
+                    const Text('👑', style: TextStyle(fontSize: 18)),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
