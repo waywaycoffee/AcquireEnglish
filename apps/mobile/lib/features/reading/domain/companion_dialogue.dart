@@ -35,6 +35,34 @@ bool usablePageText(String line) {
   return fragments * 5 < words.length && words.any((w) => w.length >= 2);
 }
 
+/// Downloaded RAZ captions can merge two printed pages and their footer
+/// into one line. Only treat numbers as folios when the footer is present.
+String companionBookText(String text, {required String title}) {
+  final normalized = text.trim().replaceAll(RegExp(r'\s+'), ' ');
+  if (normalized.isEmpty) return '';
+  final name = title.trim().replaceAll(RegExp(r'\s+'), ' ');
+  final footer = RegExp(
+    (name.isEmpty ? '' : '(?:${RegExp.escape(name)}\\s*)?') +
+        r'[•·|]\s*Level\s+(?:[A-Z]|aa)\b',
+    caseSensitive: false,
+  );
+  if (!footer.hasMatch(normalized)) return correctTapOcr(text.trim());
+  final body = normalized
+      .replaceAll(footer, ' ')
+      .replaceAll(RegExp(r'\s+'), ' ');
+  return correctTapOcr(
+    body
+        .replaceAllMapped(
+          RegExp(
+            r'(^|[.!?]\s+)\d{1,3}\s+(?=(?:I|We|He|She|They|It|This|That|The|My)\s)',
+          ),
+          (m) => m[1]!,
+        )
+        .replaceFirst(RegExp(r'(?<=[.!?])\s+\d{1,3}$'), '')
+        .trim(),
+  );
+}
+
 String bookCaption(Iterable<String> lines) {
   final cleaned = lines
       .map((s) => s.trim())

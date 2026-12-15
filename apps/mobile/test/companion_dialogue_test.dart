@@ -287,6 +287,26 @@ void main() {
     expect(question, 'This dog is light. I can lift it. Can I lift it?');
     expect(quickReadingTurn(page, 'Yes', question), contains("That's right"));
   });
+  test('RAZ page turns keep numbers in the story but skip page furniture', () {
+    final text = companionBookText(
+      '3 I read all by myself. All By Myself • Level B 10 I think all by myself.',
+      title: 'All by myself',
+    );
+    expect(text, 'I read all by myself. I think all by myself.');
+    expect(openingLine(text), isNot(contains('3 I read')));
+    expect(
+      companionBookText(
+        '3 apples cost 5 dollars. How Many? · Level aa 12',
+        title: 'How Many?',
+      ),
+      '3 apples cost 5 dollars.',
+    );
+    expect(
+      companionBookText('I have 10 books. 2 cats sleep.', title: 'Counting'),
+      'I have 10 books. 2 cats sleep.',
+    );
+  });
+
   test('page OCR and grounded opening', () {
     expect(
       usablePageText('~ O oo = C __ as DD ore yo ct 2 aO C FI Light'),

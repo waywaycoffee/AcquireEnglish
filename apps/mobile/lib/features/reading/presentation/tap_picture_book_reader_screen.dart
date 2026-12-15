@@ -906,8 +906,11 @@ class _TapPictureBookReaderScreenState
   }
 
   Future<String> _lessonText(TapPicturePage page, {bool quiet = false}) async {
-    final text = _pageText(page);
-    if (usablePageText(text)) return text;
+    final text = companionBookText(_pageText(page), title: _book?.title ?? '');
+    if (usablePageText(text) && !RegExp(
+      r'illustrated by|written by|fountas\s*&\s*pinnell|reading recovery',
+      caseSensitive: false,
+    ).hasMatch(text)) return text;
     final messenger = quiet ? null : ScaffoldMessenger.maybeOf(context);
     final notice = messenger?.showSnackBar(const SnackBar(
       content: Text('正在识别本页英文…'),
