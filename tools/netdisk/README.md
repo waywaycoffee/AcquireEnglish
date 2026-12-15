@@ -41,3 +41,7 @@ services/api/.venv/bin/python tools/netdisk/night_ingest.py \
 - 中断后重跑会跳过已识别的页和已有结果；日志与报告写在 `--job` 目录（`ingest.log`、`report.json`）。
 - 雅思官方样题按答案页核对后入库，可自动判分；扫描卷题目一律 `needs_review`，只能对照参考答案自查，不参与随机抽题。
 - 输出目录的 `试卷库.html` 是索引页，`papers/` 是每份试卷的离线答题页。
+
+守护进程放在 `~/.acquireenglish/night-ingest/runner.sh`，用 `nohup bash ~/.acquireenglish/night-ingest/runner.sh &` 启动；崩溃会自动重启，到 08:00 自行收尾。
+
+不要改用 LaunchAgent：launchd 拉起的进程没有外置卷访问权限，访问 `/Volumes/HIKVISION` 会直接报 `Operation not permitted`（`launchctl submit` 实测复现），plist 版本已停用。
