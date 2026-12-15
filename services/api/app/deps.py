@@ -84,6 +84,10 @@ async def get_learning_actor(
 
 def require_media_publisher(user: User = Depends(get_current_user)) -> User:
     allowed = {item.strip() for item in settings.media_publisher_user_ids.split(",")}
-    if str(user.id) not in allowed:
+    if "*" not in allowed and str(user.id) not in allowed:
         raise HTTPException(403, "需要教材发布权限")
     return user
+
+
+def can_replace_media(user: User) -> bool:
+    return str(user.id) in {item.strip() for item in settings.media_publisher_user_ids.split(",")}

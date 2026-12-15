@@ -717,6 +717,19 @@ class LibraryCatalogNotifier extends Notifier<List<LibraryCourseData>> {
       if (course.id != courseId) {
         return course;
       }
+      // 值没变就别换新对象：以前这里无条件 copyWith + 换整张列表，
+      // 导致"封面组件挂载 → 写目录 → 目录换新实例 → 页面重建 → 再挂载"
+      // 的正反馈，真机上看就是稳定每 2 秒一帧 130~180ms 的卡顿。
+      if (course.coverImage.trim() == next &&
+          course.episodes.every((LibraryEpisodeItem episode) {
+            final String existing = episode.coverImage.trim();
+            final bool placeholder = existing.isEmpty ||
+                existing.startsWith('assets/') ||
+                existing == 'assets/img/app_icon.png';
+            return !placeholder || existing == next;
+          })) {
+        return course;
+      }
       changed = true;
       return course.copyWith(
         coverImage: next,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../shared/presentation/perf/perf_ab.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
@@ -219,12 +220,12 @@ bool _matchesFine(LibraryCourseData course, String fineId) {
     return fineId == 'all' || fineId == 'interest_daily';
   }
   if (fineId == 'all') return true;
-  if (fineId == 'kids') {
   if (fineId == 'interest_drama') {
     // Imported series often have only the show's title and no category.
     const seriesTitles = ['绝望主妇', '生活大爆炸', '老友记', '摩登家庭', '破产姐妹'];
     if (seriesTitles.any(course.title.contains)) return true;
   }
+  if (fineId == 'kids') {
     return _isKnownKidsShow(_blob(course));
   }
   if (fineId == 'anime') {
@@ -381,7 +382,9 @@ class _Feed extends StatelessWidget {
           const SizedBox(height: 12),
         ] else
           const SizedBox(height: 4),
-        if (lane == WatchLaneId.inProgress)
+        if (PerfAb.isOff('watch.sections'))
+          const SizedBox(height: 200)
+        else if (lane == WatchLaneId.inProgress)
           // 原首页「今日学习」卡片原样保留，只是从首页搬进看看的第一个页签。
           const TodayStudySection()
         else if (courses.isEmpty)

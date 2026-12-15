@@ -210,6 +210,7 @@ def lookup_item(
 
 def save_upload(
     *,
+    create_only: bool = False,
     namespace: str,
     book_id: str,
     key: str,
@@ -237,13 +238,18 @@ def save_upload(
     if not Path(last).suffix:
         last = f"{last}{ext}"
         parts[-1] = last
+    if create_only and bid.startswith("user_"):
+        raise ValueError("个人目录不可用于教材上传")
     dest = namespace_root(namespace) / bid
     for segment in parts[:-1]:
         dest = dest / segment
     dest.mkdir(parents=True, exist_ok=True)
     dest = dest / parts[-1]
     rel = dest.relative_to(media_cache_root()).as_posix()
-    oss_storage.persist_bytes(rel, data, local_path=dest)
+    if create_only:
+        oss_storage.create_media(rel, data, dest)
+    else:
+        oss_storage.persist_bytes(rel, data, local_path=dest)
     # Audio/video rebuild book/key manifest; subtitle files are served via /media.
     if bid.startswith("user_") and ext in _AUDIO_EXT:
         item = {"book_id": bid, "key": Path(parts[-1]).stem, "video_url": None,

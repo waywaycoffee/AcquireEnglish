@@ -49,12 +49,14 @@ def lookup_item(book_id: str, key: str) -> dict[str, Any] | None:
 
 def save_upload(
     *,
+    create_only: bool = False,
     book_id: str,
     key: str,
     filename: str,
     data: bytes,
 ) -> dict[str, Any]:
     return cm.save_upload(
+        create_only=create_only,
         namespace=NAMESPACE,
         book_id=book_id,
         key=key,
