@@ -55,3 +55,28 @@ def test_edge_fallback_uses_catalog_voice_per_persona(monkeypatch, tmp_path):
     assert calls[-1] == 'en-US-JennyNeural'
     assert _edge_voice_for(voice=None, digital_human_id='leo', language='en') == 'en-US-GuyNeural'
     assert _edge_voice_for(voice=None, digital_human_id='arun', language='en') == 'en-IN-PrabhatNeural'
+
+
+def test_mia_default_matches_preview_and_avoids_old_cache():
+    import hashlib
+    from app.pipeline import OralCoachPipeline
+    assert resolve_persona_speaker(voice='', digital_human_id='mia') == 'longanfengyue'
+    old = hashlib.sha256(b'mia|longanfengyue|en|Hello').hexdigest()[:40]
+    key = OralCoachPipeline._tts_cache_key(
+        'Hello', digital_human_id='mia', tts_voice='longanfengyue', language='en',
+    )
+    assert key != old
+
+
+def test_mia_does_not_change_speakers_when_cloud_fails(tmp_path):
+    import pytest
+    from unittest.mock import AsyncMock
+    from app.providers.tts import CoachTts
+    cloud, edge = AsyncMock(), AsyncMock()
+    cloud.synthesize.side_effect = TimeoutError()
+    with pytest.raises(TimeoutError):
+        asyncio.run(CoachTts(cloud, edge).synthesize(
+            'Hello', str(tmp_path / 'mia.mp3'), voice='longanfengyue',
+            digital_human_id='mia', language='en',
+        ))
+    edge.synthesize.assert_not_awaited()

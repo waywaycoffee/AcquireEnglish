@@ -152,3 +152,11 @@ Future<String?> readCoachVoicePreference(
   // Drop stale English-only picks for Asian personas so bilingual defaults apply.
   return null;
 }
+
+
+/// Preview and conversation use the same explicit speaker, including overrides.
+String coachPreviewVoice(DigitalHumanPersona persona, String? saved) {
+  final voice = normalizeCoachVoiceId(saved);
+  if (coachVoicesForPersona(persona).any((v) => v.id == voice)) return voice;
+  return persona.recommendedVoiceId ?? persona.edgeVoiceEn;
+}

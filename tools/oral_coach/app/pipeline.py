@@ -120,6 +120,9 @@ class OralCoachPipeline:
         voice = (tts_voice or '').strip().lower()
         lang = (language or 'en').strip().lower() or 'en'
         payload = f'{persona}|{voice}|{lang}|{text.strip()}'
+        if persona == 'mia':
+            # Previous cache entries may contain Edge fallback or the old speaker.
+            payload = 'mia-preview-v2|' + payload
         return hashlib.sha256(payload.encode('utf-8')).hexdigest()[:40]
 
     async def synthesize_speech_with_provider(

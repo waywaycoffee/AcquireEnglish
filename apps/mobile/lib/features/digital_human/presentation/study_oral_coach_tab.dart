@@ -1528,6 +1528,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       isBilingualCoachVoice(_englishVoiceId ?? persona.recommendedVoiceId);
 
   String _coachVoice(DigitalHumanPersona persona) {
+    if (persona.id == 'mia') return coachPreviewVoice(persona, _englishVoiceId);
     // Always bind to *this* persona — never a stale global / Mia hardcode.
     // Chinese reply without a bilingual cloud voice → that persona's Edge zh.
     if (_preferChineseReply && !_usesCloudVoice(persona)) {
@@ -2034,7 +2035,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (!mounted || !_started || speak.isEmpty || _holdPressed || _recordingActive) {
       return;
     }
-    if (language == null &&
+    final persona = ref.read(learningSettingsProvider).selectedDigitalHuman;
+    final bool matchPreview = persona.id == 'mia';
+    if (!matchPreview &&
+        language == null &&
         (ttsUrl ?? '').trim().isEmpty &&
         speak.contains(RegExp(r'[\u4e00-\u9fff]')) &&
         speak.contains(RegExp(r'[A-Za-z]{3,}'))) {
@@ -2061,12 +2065,9 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     final int gen = ++_speakGen;
     if (mounted) setState(() => _coachSpeaking = true);
     try {
-      // Re-read selection at speak time (photo chat may open after a late tap).
-      final DigitalHumanPersona persona = ref
-          .read(learningSettingsProvider)
-          .selectedDigitalHuman;
       final bool usesCloudVoice = _usesCloudVoice(persona);
-      String? remote = ttsUrl;
+      // A pre-rendered turn has no speaker metadata. Use the preview path.
+      String? remote = matchPreview ? null : ttsUrl;
       String provider = '';
       if (remote == null || remote.isEmpty) {
         try {
@@ -2076,12 +2077,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
             text: speak,
             digitalHumanId: persona.id,
             ttsVoice: _coachVoice(persona),
-            language: language ?? (_preferChineseReply ? 'zh' : 'en'),
-            // Normal Q&A responsiveness is the priority. If cloud TTS cannot
-            // produce first audio quickly, fall back to on-device speech;
-            // lip-sync/high-fidelity voice must never hold the turn hostage.
-            latencyBudget: _coachVoice(persona) == 'longanfengyue'
-                ? const Duration(seconds: 10)
+            language: matchPreview && isBilingualCoachVoice(_coachVoice(persona))
+                ? 'zh'
+                : language ?? (_preferChineseReply ? 'zh' : 'en'),
+            latencyBudget: matchPreview
+                ? const Duration(seconds: 12)
                 : const Duration(milliseconds: 1200),
           );
           if (gen != _speakGen) return;
@@ -2105,6 +2105,25 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         }
       }
       if (!mounted || !_started || gen != _speakGen) return;
+      if (matchPreview) {
+        setState(() => _voicePlaybackLabel = 'Mia 音色暂不可用，点消息喇叭重试');
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(
+            content: const Text('Mia 的语音暂时无法播放'),
+            action: SnackBarAction(
+              label: '重试',
+              onPressed: () {
+                if (!mounted || gen != _speakGen || !_started || _busy) return;
+                final current = ref.read(learningSettingsProvider);
+                if (current.selectedDigitalHuman.id == persona.id) {
+                  unawaited(_speakCoach(speak, current));
+                }
+              },
+            ),
+          ),
+        );
+        return;
+      }
       setState(() => _voicePlaybackLabel = '流畅模式 · 本机音色');
       final bool chineseVoice =
           (language ?? (_preferChineseReply ? 'zh' : 'en')) == 'zh';

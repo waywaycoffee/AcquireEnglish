@@ -222,8 +222,7 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
       }
       if (!mounted || request != _previewRequest) return;
       setState(() => _savedVoices[persona.id] = saved);
-      final String voice =
-          saved ?? persona.recommendedVoiceId ?? persona.edgeVoiceEn;
+      final String voice = coachPreviewVoice(persona, saved);
       final bool bilingual = isBilingualCoachVoice(voice);
       final String previewText = bilingual
           ? '你好，很高兴见到你。 Hi! Let’s practise English together.'

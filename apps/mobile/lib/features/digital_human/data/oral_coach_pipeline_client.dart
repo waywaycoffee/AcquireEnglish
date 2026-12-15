@@ -238,6 +238,12 @@ class OralCoachPipelineClient {
       throw TimeoutException('Voice latency budget exceeded', latencyBudget);
     });
     final Map<String, dynamic> body = _asMap(response.data);
+    // Never play a substitute speaker in place of Mia's auditioned voice.
+    if (digitalHumanId == 'mia' &&
+        body['provider'] != 'qwen-audio' &&
+        body['provider'] != 'cache') {
+      return null;
+    }
     final String relative = '${body['tts_url'] ?? ''}'.trim();
     if (relative.isEmpty) {
       return null;
