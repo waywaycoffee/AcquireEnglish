@@ -94,6 +94,9 @@ async def test_reading_wordbook_settings_cas_and_privacy():
             "version": 1,
             "learningSettings": {"subtitleMode": "双语", "playbackSpeed": "0.8×"},
             "wordReviewPrefs": {"dailyNewLimit": 20},
+            "examProfile": {"familyId": "ielts"},
+            "writingDrafts": [{"id": "d", "body": "My story"}],
+            "examErrorBook": [{"id": "e"}],
         }
         st = await client.put(
             "/api/app-settings-backup",
@@ -103,6 +106,16 @@ async def test_reading_wordbook_settings_cas_and_privacy():
         assert st.status_code == 200 and st.json()["revision"] == 1
         got = await client.get("/api/app-settings-backup", headers=a)
         assert got.json()["state"]["learningSettings"]["subtitleMode"] == "双语"
+        assert got.json()["state"] == settings_state
+        old = await client.put("/api/app-settings-backup", headers=a, json={
+            "revision": 1, "state": {"version": 1, "learningSettings": {}},
+        })
+        assert old.json()["state"]["writingDrafts"] == settings_state["writingDrafts"]
+        assert (await client.get("/api/app-settings-backup", headers=b)).json()["state"] is None
+        cleared = await client.put("/api/app-settings-backup", headers=a, json={
+            "revision": 2, "state": {"version": 1, "writingDrafts": []},
+        })
+        assert cleared.json()["state"]["writingDrafts"] == []
 
 
 @pytest.mark.asyncio
@@ -138,3 +151,45 @@ async def test_sync_status_and_learning_modules_mounted():
         assert status2["reading"] == 1
         assert status2["learningModules"]["ipa"] == 1
         assert status2["learningModules"]["phonics"] == 0
+
+
+@pytest.mark.asyncio
+async def test_forest_two_devices_offline_replay_and_isolation():
+    path = "/api/forest-backup"
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        a = await account(client, "13900002051")
+        b = await account(client, "13900002052")
+        assert (await client.get(path)).status_code == 401
+
+        async def put(device, seq, rev, local, base=None):
+            return await client.put(path, headers=a, json={"revision": rev, "state": {
+                "version": 1, "client": device * 32, "sequence": seq,
+                "local": local, "base": base,
+            }})
+
+        first = {"candy": 40, "stageStars": {"1": 2}, "items": {"shieldCharm": 1},
+                 "wordCards": [{"lemma": "cat", "count": 1, "gloss": "猫"}]}
+        assert (await put("a", 1, 0, first)).status_code == 200
+        base = (await client.get(path, headers=a)).json()["state"]
+        assert base["candy"] == 40
+        assert (await client.get(path, headers=b)).json()["state"] is None
+        left = dict(base, candy=20, marbles=1, stageStars={"1": 3}, items={})
+        assert (await put("a", 2, 1, left, base)).status_code == 200
+        right = dict(base, candy=45, unlockedPets=["hamster", "gecko"],
+                     equippedPetId="gecko", clearedStageIds=["1", "2"])
+        assert (await put("b", 1, 1, right, base)).status_code == 409
+        saved = (await put("b", 1, 2, right, base)).json()
+        assert saved["revision"] == 3
+        state = saved["state"]
+        assert state["candy"] == 25 and state["marbles"] == 1
+        assert state["stageStars"]["1"] == 3 and state["equippedPetId"] == "gecko"
+        assert state["items"]["shieldCharm"] == 0 and state["wordCards"][0]["count"] == 1
+        assert (await put("a", 2, 1, left, base)).json() == saved
+        conflict = await put("c", 1, 3, dict(base, candy=0), base)
+        assert conflict.status_code == 409 and conflict.json()["detail"] == "forest_balance_conflict"
+        assert (await client.get(path, headers=a)).json() == saved
+        assert (await put("c", 1, 3, {"candy": -5})).status_code == 422
+        summary = await client.get(path + "/summary", headers=a)
+        assert summary.headers["cache-control"] == "no-store"
+        assert summary.json()["state"] == dict(pets=2, stages=2, stars=3, candy=25, shards=0, cards=1)
+        assert (await client.get(path + "/summary", headers=b)).json()["state"] is None

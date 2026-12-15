@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../sync/data/schedule_device_cloud_sync.dart';
 
 const String kExamErrorBookKey = 'exam_error_book_v1';
@@ -21,16 +22,16 @@ class ExamErrorItem {
   });
 
   factory ExamErrorItem.fromJson(Map<String, dynamic> json) => ExamErrorItem(
-        id: '${json['id'] ?? ''}',
-        familyId: '${json['familyId'] ?? ''}',
-        skill: '${json['skill'] ?? 'practice'}',
-        prompt: '${json['prompt'] ?? ''}',
-        wrongAnswer: '${json['wrongAnswer'] ?? ''}',
-        correctAnswer: '${json['correctAnswer'] ?? ''}',
-        note: '${json['note'] ?? ''}',
-        createdAtMs: (json['createdAtMs'] as num?)?.toInt() ?? 0,
-        addedToFsrs: json['addedToFsrs'] == true,
-      );
+    id: '${json['id'] ?? ''}',
+    familyId: '${json['familyId'] ?? ''}',
+    skill: '${json['skill'] ?? 'practice'}',
+    prompt: '${json['prompt'] ?? ''}',
+    wrongAnswer: '${json['wrongAnswer'] ?? ''}',
+    correctAnswer: '${json['correctAnswer'] ?? ''}',
+    note: '${json['note'] ?? ''}',
+    createdAtMs: (json['createdAtMs'] as num?)?.toInt() ?? 0,
+    addedToFsrs: json['addedToFsrs'] == true,
+  );
 
   final String id;
   final String familyId;
@@ -43,28 +44,28 @@ class ExamErrorItem {
   final bool addedToFsrs;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'id': id,
-        'familyId': familyId,
-        'skill': skill,
-        'prompt': prompt,
-        'wrongAnswer': wrongAnswer,
-        'correctAnswer': correctAnswer,
-        'note': note,
-        'createdAtMs': createdAtMs,
-        'addedToFsrs': addedToFsrs,
-      };
+    'id': id,
+    'familyId': familyId,
+    'skill': skill,
+    'prompt': prompt,
+    'wrongAnswer': wrongAnswer,
+    'correctAnswer': correctAnswer,
+    'note': note,
+    'createdAtMs': createdAtMs,
+    'addedToFsrs': addedToFsrs,
+  };
 
   ExamErrorItem copyWith({bool? addedToFsrs}) => ExamErrorItem(
-        id: id,
-        familyId: familyId,
-        skill: skill,
-        prompt: prompt,
-        wrongAnswer: wrongAnswer,
-        correctAnswer: correctAnswer,
-        note: note,
-        createdAtMs: createdAtMs,
-        addedToFsrs: addedToFsrs ?? this.addedToFsrs,
-      );
+    id: id,
+    familyId: familyId,
+    skill: skill,
+    prompt: prompt,
+    wrongAnswer: wrongAnswer,
+    correctAnswer: correctAnswer,
+    note: note,
+    createdAtMs: createdAtMs,
+    addedToFsrs: addedToFsrs ?? this.addedToFsrs,
+  );
 }
 
 class ExamErrorBookNotifier extends Notifier<List<ExamErrorItem>> {
@@ -73,29 +74,33 @@ class ExamErrorBookNotifier extends Notifier<List<ExamErrorItem>> {
 
   List<ExamErrorItem> _load() {
     if (!Hive.isBoxOpen('prefs')) return const <ExamErrorItem>[];
-    final String? raw = Hive.box<String>('prefs').get(kExamErrorBookKey);
+    final String? raw = readStudyStorage(
+      kExamErrorBookKey,
+      ref.watch(studyAccountProvider),
+    );
     if (raw == null || raw.isEmpty) return const <ExamErrorItem>[];
     try {
       final List<dynamic> list = jsonDecode(raw) as List<dynamic>;
       return list
           .whereType<Map>()
-          .map(
-            (Map e) => ExamErrorItem.fromJson(Map<String, dynamic>.from(e)),
-          )
+          .map((Map e) => ExamErrorItem.fromJson(Map<String, dynamic>.from(e)))
           .toList(growable: false);
     } catch (_) {
       return const <ExamErrorItem>[];
     }
   }
 
-  Future<void> _persist(List<ExamErrorItem> next) async {
+  Future<void> _persist(
+    List<ExamErrorItem> next, {
+    bool fromCloud = false,
+  }) async {
     state = List<ExamErrorItem>.unmodifiable(next);
     if (!Hive.isBoxOpen('prefs')) return;
     await Hive.box<String>('prefs').put(
-          kExamErrorBookKey,
-          jsonEncode(next.map((ExamErrorItem e) => e.toJson()).toList()),
-        );
-    scheduleDeviceCloudSync(key: 'settings');
+      studyStorageKey(kExamErrorBookKey, ref.read(studyAccountProvider)),
+      jsonEncode(next.map((ExamErrorItem e) => e.toJson()).toList()),
+    );
+    if (!fromCloud) scheduleDeviceCloudSync(key: 'settings');
   }
 
   Future<void> add(ExamErrorItem item) async {
@@ -119,19 +124,21 @@ class ExamErrorBookNotifier extends Notifier<List<ExamErrorItem>> {
   }
 
   Future<void> replaceFromCloud(List<ExamErrorItem> items) async {
-    await _persist(items.take(500).toList(growable: false));
+    await _persist(items.take(500).toList(growable: false), fromCloud: true);
   }
 
   List<ExamErrorItem> forFamily(String? familyId) {
     if (familyId == null || familyId.isEmpty) return state;
     return state
-        .where((ExamErrorItem e) => e.familyId == familyId || e.familyId.isEmpty)
+        .where(
+          (ExamErrorItem e) => e.familyId == familyId || e.familyId.isEmpty,
+        )
         .toList(growable: false);
   }
 }
 
 final NotifierProvider<ExamErrorBookNotifier, List<ExamErrorItem>>
-    examErrorBookProvider =
+examErrorBookProvider =
     NotifierProvider<ExamErrorBookNotifier, List<ExamErrorItem>>(
-  ExamErrorBookNotifier.new,
-);
+      ExamErrorBookNotifier.new,
+    );

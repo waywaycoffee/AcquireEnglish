@@ -26,6 +26,7 @@ import '../../writing/domain/writing_models.dart';
 import 'acquire_api_client.dart';
 import 'document_revision_store.dart';
 import 'phrase_sync_service.dart';
+import 'personal_records.dart';
 import 'progress_sync_service.dart';
 import 'reading_library_merge.dart';
 import 'vocab_sync_service.dart';
@@ -43,8 +44,10 @@ const List<String> kLearningModuleKinds = <String>[
 Future<void> runDeviceSyncBootstrap(
   dynamic ref, {
   bool pushLocal = false,
+  void Function(String)? onFailure,
 }) async {
-  final AuthSessionState session = ref.read(authSessionProvider) as AuthSessionState;
+  final AuthSessionState session =
+      ref.read(authSessionProvider) as AuthSessionState;
   if (!session.isLoggedIn || session.accessToken.isEmpty) return;
   final String account = ref.read(studyAccountProvider) as String;
   final AcquireApiClient api =
@@ -53,53 +56,109 @@ Future<void> runDeviceSyncBootstrap(
   Map<String, dynamic> status = <String, dynamic>{};
   try {
     status = await api.syncStatus(token: session.accessToken);
-  } catch (_) {}
+  } catch (_) {
+    onFailure?.call('同步状态');
+  }
+
+  Future<void> checked(String name, Future<void> Function() job) async {
+    try {
+      if (ref.read(studyAccountProvider) != account) throw StateError('账号已切换');
+      await job();
+    } catch (_) {
+      onFailure?.call(name);
+    }
+  }
 
   await Future.wait(<Future<void>>[
-    _safe(() => (ref.read(readAloudReportProvider.notifier) as ReadAloudReport).sync()),
-    _safe(() async {
+    checked(
+      '朗读',
+      () => (ref.read(readAloudReportProvider.notifier) as ReadAloudReport)
+          .sync(),
+    ),
+    checked('视频进度', () async {
       await (ref.read(progressSyncServiceProvider) as ProgressSyncService)
-          .pullIndexed();
+          .syncPending();
     }),
-    _safe(() async {
+    checked('收藏词', () async {
       await (ref.read(vocabSyncServiceProvider) as VocabSyncService)
           .pullAndMerge();
     }),
-    _safe(() async {
+    checked('短语', () async {
       await (ref.read(phraseSyncServiceProvider) as PhraseSyncService)
           .pullAndMerge();
     }),
-    _safe(() => _syncReadingBackup(ref, api, session.accessToken, account, status, pushLocal)),
-    _safe(() => _syncWordbookBackup(ref, api, session.accessToken, account, status, pushLocal)),
-    _safe(() => _syncAppSettingsBackup(ref, api, session.accessToken, account, status, pushLocal)),
-    _safe(() => _syncLearningModules(ref, api, status, pushLocal)),
-    _safe(() async {
+    checked(
+      '阅读书架',
+      () => _syncReadingBackup(
+        ref,
+        api,
+        session.accessToken,
+        account,
+        status,
+        pushLocal,
+      ),
+    ),
+    checked(
+      '词书',
+      () => _syncWordbookBackup(
+        ref,
+        api,
+        session.accessToken,
+        account,
+        status,
+        pushLocal,
+      ),
+    ),
+    checked(
+      '学习设置',
+      () => _syncAppSettingsBackup(
+        ref,
+        api,
+        session.accessToken,
+        account,
+        status,
+        pushLocal,
+      ),
+    ),
+    checked(
+      '学习模块',
+      () => syncLearningModules(ref, api, account, session.accessToken),
+    ),
+    checked('复习', () async {
       await (ref.read(dailyReviewProvider.notifier) as dynamic)
           .syncCloudBackup();
     }),
   ]);
 
   if (pushLocal) {
-    await _safe(() async {
-      await (ref.read(vocabSyncServiceProvider) as VocabSyncService)
-          .pushAllFavorites();
+    await checked('收藏词', () async {
+      final result =
+          await (ref.read(vocabSyncServiceProvider) as VocabSyncService)
+              .pushAllFavorites();
+      if (result.failed > 0) throw StateError('部分上传失败');
     });
-    await _safe(() async {
-      await (ref.read(phraseSyncServiceProvider) as PhraseSyncService).pushAll();
+    await checked('短语', () async {
+      final result =
+          await (ref.read(phraseSyncServiceProvider) as PhraseSyncService)
+              .pushAll();
+      if (result.failed > 0) throw StateError('部分上传失败');
     });
   }
 }
 
-Future<void> _safe(Future<void> Function() action) async {
-  try {
-    await action();
-  } catch (_) {}
-}
+Map<String, Object?> _asObjectMap(
+  Map<dynamic, dynamic> item,
+) => <String, Object?>{
+  for (final MapEntry<dynamic, dynamic> e in item.entries) '${e.key}': e.value,
+};
 
-Map<String, Object?> _asObjectMap(Map<dynamic, dynamic> item) =>
-    <String, Object?>{
-      for (final MapEntry<dynamic, dynamic> e in item.entries) '${e.key}': e.value,
-    };
+void _requireAccount(dynamic ref, String account, String token) {
+  if (account.isEmpty ||
+      ref.read(studyAccountProvider) != account ||
+      ref.read(authSessionProvider).accessToken != token) {
+    throw StateError('账号已切换');
+  }
+}
 
 Future<void> _syncReadingBackup(
   dynamic ref,
@@ -122,7 +181,10 @@ Future<void> _syncReadingBackup(
   );
 
   ({int revision, Map<String, dynamic>? state}) cloud;
-  if (remoteRev == 0 && localRev == 0 && local.docs.isEmpty && local.progress.isEmpty) {
+  if (remoteRev == 0 &&
+      localRev == 0 &&
+      local.docs.isEmpty &&
+      local.progress.isEmpty) {
     return;
   }
   if (remoteRev >= 0 && remoteRev == localRev && !pushLocal) {
@@ -130,21 +192,16 @@ Future<void> _syncReadingBackup(
     if (local.docs.isNotEmpty || local.progress.isNotEmpty) return;
   }
 
-  try {
-    cloud = await api.documentBackup(
-      Endpoints.readingBackup,
-      token: token,
-    );
-  } catch (_) {
-    return;
-  }
+  cloud = await api.documentBackup(Endpoints.readingBackup, token: token);
+  _requireAccount(ref, account, token);
 
   final ReadingLibrarySnapshot? incoming = cloud.state == null
       ? null
       : await _mergeReadingBackup(local, cloud.state!);
 
   if (incoming != null) {
-    await _applyReadingBackup(ref, incoming);
+    _requireAccount(ref, account, token);
+    await _applyReadingBackup(ref, incoming, account, token);
     local = incoming;
   } else {
     local = _shelfDropSeedSnapshot(local);
@@ -155,32 +212,32 @@ Future<void> _syncReadingBackup(
   if (!pushLocal && incoming != null && cloud.revision == localRev) return;
 
   try {
-    final ({int revision, Map<String, dynamic>? state}) uploaded =
-        await api.documentBackup(
-      Endpoints.readingBackup,
-      token: token,
-      revision: cloud.revision,
-      state: await _readingUploadState(local),
-    );
+    final ({int revision, Map<String, dynamic>? state}) uploaded = await api
+        .documentBackup(
+          Endpoints.readingBackup,
+          token: token,
+          revision: cloud.revision,
+          state: await _readingUploadState(local),
+        );
     await DocumentRevisionStore.write('reading', account, uploaded.revision);
   } on DioException catch (error) {
-    if (error.response?.statusCode != 409) return;
-    final ({int revision, Map<String, dynamic>? state}) again =
-        await api.documentBackup(
-      Endpoints.readingBackup,
-      token: token,
+    if (error.response?.statusCode != 409) rethrow;
+    final ({int revision, Map<String, dynamic>? state}) again = await api
+        .documentBackup(Endpoints.readingBackup, token: token);
+    if (again.state == null) rethrow;
+    final ReadingLibrarySnapshot merged = await _mergeReadingBackup(
+      local,
+      again.state!,
     );
-    if (again.state == null) return;
-    final ReadingLibrarySnapshot merged =
-        await _mergeReadingBackup(local, again.state!);
-    await _applyReadingBackup(ref, merged);
-    final ({int revision, Map<String, dynamic>? state}) uploaded =
-        await api.documentBackup(
-      Endpoints.readingBackup,
-      token: token,
-      revision: again.revision,
-      state: await _readingUploadState(merged),
-    );
+    _requireAccount(ref, account, token);
+    await _applyReadingBackup(ref, merged, account, token);
+    final ({int revision, Map<String, dynamic>? state}) uploaded = await api
+        .documentBackup(
+          Endpoints.readingBackup,
+          token: token,
+          revision: again.revision,
+          state: await _readingUploadState(merged),
+        );
     await DocumentRevisionStore.write('reading', account, uploaded.revision);
   }
 }
@@ -203,10 +260,7 @@ Future<ReadingLibrarySnapshot> _mergeReadingBackup(
     );
   } catch (_) {
     return _shelfDropSeedSnapshot(
-      mergeReadingLibraries(
-        local,
-        ReadingLibrarySnapshot.fromStateJson(state),
-      ),
+      mergeReadingLibraries(local, ReadingLibrarySnapshot.fromStateJson(state)),
     );
   }
 }
@@ -226,12 +280,15 @@ Future<Map<String, dynamic>> _readingUploadState(
 Future<void> _applyReadingBackup(
   dynamic ref,
   ReadingLibrarySnapshot snap,
+  String account,
+  String token,
 ) async {
   await (ref.read(readingLibraryProvider.notifier) as ReadingLibraryNotifier)
       .replaceUserLibraryFromCloud(
         userDocs: snap.docs,
         progress: snap.progress,
       );
+  _requireAccount(ref, account, token);
   await (ref.read(readingVocabListsProvider.notifier)
           as ReadingVocabListsNotifier)
       .replaceFromCloud(snap.vocabLists);
@@ -260,8 +317,9 @@ Future<void> _syncWordbookBackup(
 ) async {
   final int remoteRev = (status['wordbook'] as num?)?.toInt() ?? -1;
   final int localRev = DocumentRevisionStore.read('wordbook', account);
-  List<WordEntry> local =
-      List<WordEntry>.from(ref.read(wordBookProvider) as List<WordEntry>);
+  List<WordEntry> local = List<WordEntry>.from(
+    ref.read(wordBookProvider) as List<WordEntry>,
+  );
 
   Map<String, dynamic>? streak;
   if (Hive.isBoxOpen('prefs')) {
@@ -274,16 +332,16 @@ Future<void> _syncWordbookBackup(
   }
 
   if (remoteRev == 0 && localRev == 0 && local.isEmpty) return;
-  if (remoteRev >= 0 && remoteRev == localRev && !pushLocal && local.isNotEmpty) {
+  if (remoteRev >= 0 &&
+      remoteRev == localRev &&
+      !pushLocal &&
+      local.isNotEmpty) {
     return;
   }
 
   late final ({int revision, Map<String, dynamic>? state}) cloud;
-  try {
-    cloud = await api.documentBackup(Endpoints.wordbookBackup, token: token);
-  } catch (_) {
-    return;
-  }
+  cloud = await api.documentBackup(Endpoints.wordbookBackup, token: token);
+  _requireAccount(ref, account, token);
 
   if (cloud.state != null) {
     final Object? rawEntries = cloud.state!['entries'];
@@ -297,15 +355,15 @@ Future<void> _syncWordbookBackup(
       }
     }
     local = mergeWordBooks(local, remote);
+    _requireAccount(ref, account, token);
     await (ref.read(wordBookProvider.notifier) as WordBookNotifier)
         .replaceFromCloud(local);
 
     final Object? remoteStreak = cloud.state!['streak'];
     if (remoteStreak is Map && Hive.isBoxOpen('prefs')) {
-      await Hive.box<String>('prefs').put(
-        'word_review_streak_v1',
-        jsonEncode(remoteStreak),
-      );
+      await Hive.box<String>(
+        'prefs',
+      ).put('word_review_streak_v1', jsonEncode(remoteStreak));
       streak = Map<String, dynamic>.from(remoteStreak);
     }
   }
@@ -327,9 +385,12 @@ Future<void> _syncWordbookBackup(
     );
     await DocumentRevisionStore.write('wordbook', account, uploaded.revision);
   } on DioException catch (error) {
-    if (error.response?.statusCode != 409) return;
-    final again = await api.documentBackup(Endpoints.wordbookBackup, token: token);
-    if (again.state == null) return;
+    if (error.response?.statusCode != 409) rethrow;
+    final again = await api.documentBackup(
+      Endpoints.wordbookBackup,
+      token: token,
+    );
+    if (again.state == null) rethrow;
     final Object? rawEntries = again.state!['entries'];
     final List<WordEntry> remote = <WordEntry>[];
     if (rawEntries is List) {
@@ -341,6 +402,7 @@ Future<void> _syncWordbookBackup(
       }
     }
     final List<WordEntry> merged = mergeWordBooks(local, remote);
+    _requireAccount(ref, account, token);
     await (ref.read(wordBookProvider.notifier) as WordBookNotifier)
         .replaceFromCloud(merged);
     final uploaded = await api.documentBackup(
@@ -371,24 +433,36 @@ Future<void> _syncAppSettingsBackup(
   final LearningSettingsNotifier settingsNotifier =
       ref.read(learningSettingsProvider.notifier) as LearningSettingsNotifier;
   final Map<String, Object?> localSettings = settingsNotifier.toSyncJson();
-  final String localBiliCookie =
-      '${localSettings['bilibiliSessdata'] ?? ''}'.trim();
+  final String localBiliCookie = '${localSettings['bilibiliSessdata'] ?? ''}'
+      .trim();
 
-  if (remoteRev >= 0 && remoteRev == localRev && !pushLocal) return;
+  final box = Hive.box<String>('prefs');
+  final key = studyStorageKey('personal_records_sync_v1', account);
+  final base = jsonDecode(box.get(key) ?? '{}') as RecordJson;
+  RecordJson localRecords() => {
+    'examProfile': (ref.read(examProfileProvider) as ExamProfile).toJson(),
+    'examErrorBook': (ref.read(examErrorBookProvider) as List<ExamErrorItem>)
+        .map((e) => e.toJson())
+        .toList(),
+    'writingDrafts': (ref.read(writingDraftsProvider) as List<WritingDraft>)
+        .map((e) => e.toJson())
+        .toList(),
+  };
+  if (remoteRev > 0 &&
+      remoteRev == localRev &&
+      !pushLocal &&
+      jsonEncode(base) == jsonEncode(localRecords()))
+    return;
 
   late final ({int revision, Map<String, dynamic>? state}) cloud;
-  try {
-    cloud = await api.documentBackup(Endpoints.appSettingsBackup, token: token);
-  } catch (_) {
-    return;
-  }
+  cloud = await api.documentBackup(Endpoints.appSettingsBackup, token: token);
+  _requireAccount(ref, account, token);
 
   bool cloudMissingBiliCookie = false;
   if (cloud.state != null) {
     final Object? ls = cloud.state!['learningSettings'];
     if (ls is Map && ls.isNotEmpty) {
-      final String cloudCookie =
-          '${ls['bilibiliSessdata'] ?? ''}'.trim();
+      final String cloudCookie = '${ls['bilibiliSessdata'] ?? ''}'.trim();
       cloudMissingBiliCookie =
           localBiliCookie.isNotEmpty && cloudCookie.isEmpty;
       if (pushLocal) {
@@ -396,8 +470,9 @@ Future<void> _syncAppSettingsBackup(
         // apply cloud first — that used to wipe digitalHumanId back to mia
         // and then re-upload the stale cloud persona.
         if (localBiliCookie.isEmpty && cloudCookie.isNotEmpty) {
-          final Map<String, dynamic> patched =
-              Map<String, dynamic>.from(localSettings);
+          final Map<String, dynamic> patched = Map<String, dynamic>.from(
+            localSettings,
+          );
           patched['bilibiliSessdata'] = ls['bilibiliSessdata'];
           patched['bilibiliUserId'] = ls['bilibiliUserId'];
           await settingsNotifier.applyFromCloud(patched);
@@ -416,43 +491,29 @@ Future<void> _syncAppSettingsBackup(
               WordReviewSettings.fromJson(Map<String, dynamic>.from(wr)),
             );
       }
-      final Object? exam = cloud.state!['examProfile'];
-      if (exam is Map && exam.isNotEmpty) {
-        await (ref.read(examProfileProvider.notifier) as ExamProfileNotifier)
-            .replaceFromCloud(
-              ExamProfile.fromJson(Map<String, dynamic>.from(exam)),
-            );
-      }
-      final Object? errors = cloud.state!['examErrorBook'];
-      if (errors is List) {
-        await (ref.read(examErrorBookProvider.notifier) as ExamErrorBookNotifier)
-            .replaceFromCloud(
-              errors
-                  .whereType<Map>()
-                  .map(
-                    (Map e) =>
-                        ExamErrorItem.fromJson(Map<String, dynamic>.from(e)),
-                  )
-                  .toList(growable: false),
-            );
-      }
-      final Object? drafts = cloud.state!['writingDrafts'];
-      if (drafts is List) {
-        await (ref.read(writingDraftsProvider.notifier) as WritingDraftStore)
-            .replaceFromCloud(
-              drafts
-                  .whereType<Map>()
-                  .map(
-                    (Map e) =>
-                        WritingDraft.fromJson(Map<String, dynamic>.from(e)),
-                  )
-                  .toList(growable: false),
-            );
-      }
     }
   }
-
-  await DocumentRevisionStore.write('appSettings', account, cloud.revision);
+  _requireAccount(ref, account, token);
+  final local = localRecords();
+  final records = <String, dynamic>{};
+  final cloudProfile = cloud.state?['examProfile'];
+  records['examProfile'] =
+      cloudProfile is Map &&
+          (base.isEmpty ||
+              jsonEncode(local['examProfile']) ==
+                  jsonEncode(base['examProfile']))
+      ? cloudProfile
+      : local['examProfile'];
+  for (final field in ['examErrorBook', 'writingDrafts']) {
+    final drafts = field == 'writingDrafts';
+    records[field] = mergePersonalRecords(
+      local: (local[field] as List).cast<RecordJson>(),
+      remote: cloud.state?[field],
+      base: base[field],
+      limit: drafts ? 80 : 500,
+      timestamp: drafts ? 'updatedAtMs' : 'createdAtMs',
+    );
+  }
 
   final Map<String, dynamic> payload = <String, dynamic>{
     'version': 1,
@@ -460,100 +521,123 @@ Future<void> _syncAppSettingsBackup(
     'learningSettings': settingsNotifier.toSyncJson(),
     'wordReviewPrefs':
         (ref.read(wordReviewSettingsProvider) as WordReviewSettings).toJson(),
-    'examProfile': (ref.read(examProfileProvider) as ExamProfile).toJson(),
-    'examErrorBook': (ref.read(examErrorBookProvider) as List<ExamErrorItem>)
-        .map((ExamErrorItem e) => e.toJson())
-        .toList(growable: false),
-    'writingDrafts': (ref.read(writingDraftsProvider) as List<WritingDraft>)
-        .map((WritingDraft e) => e.toJson())
-        .toList(growable: false),
+    ...records,
   };
-
-  // If cloud was empty and local has data, or explicit push, upload.
-  // Also push when cloud settings omitted B 站 Cookie but this device has one.
-  final bool shouldUpload = pushLocal ||
-      cloud.state == null ||
-      cloudMissingBiliCookie ||
-      ((localSettings.isNotEmpty) && cloud.revision == localRev);
-  if (!shouldUpload && cloud.state != null) return;
-
-  try {
-    final uploaded = await api.documentBackup(
+  final changed = records.keys.any(
+    (field) => jsonEncode(cloud.state?[field]) != jsonEncode(records[field]),
+  );
+  var revision = cloud.revision;
+  if (pushLocal || cloud.state == null || cloudMissingBiliCookie || changed) {
+    // A conflicting save is retried from a fresh snapshot on the next sync.
+    // Do not upload an incomplete settings document at a newer revision.
+    final saved = await api.documentBackup(
       Endpoints.appSettingsBackup,
       token: token,
       revision: cloud.revision,
       state: payload,
     );
-    await DocumentRevisionStore.write('appSettings', account, uploaded.revision);
-  } on DioException catch (error) {
-    if (error.response?.statusCode != 409) return;
-    final again =
-        await api.documentBackup(Endpoints.appSettingsBackup, token: token);
-    if (again.state != null && !pushLocal) {
-      final Object? ls = again.state!['learningSettings'];
-      if (ls is Map && ls.isNotEmpty) {
-        await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
-      }
-    } else if (again.state != null && pushLocal) {
-      // Conflict during local push: keep device persona / prefs, only adopt
-      // cloud cookie when this device has none.
-      final Object? ls = again.state!['learningSettings'];
-      if (ls is Map && ls.isNotEmpty) {
-        final String cloudCookie =
-            '${ls['bilibiliSessdata'] ?? ''}'.trim();
-        final String stillLocalCookie =
-            '${settingsNotifier.toSyncJson()['bilibiliSessdata'] ?? ''}'.trim();
-        if (stillLocalCookie.isEmpty && cloudCookie.isNotEmpty) {
-          final Map<String, dynamic> patched =
-              Map<String, dynamic>.from(settingsNotifier.toSyncJson());
-          patched['bilibiliSessdata'] = ls['bilibiliSessdata'];
-          patched['bilibiliUserId'] = ls['bilibiliUserId'];
-          await settingsNotifier.applyFromCloud(patched);
-        }
-      }
+    if (records.keys.any((field) => saved.state?[field] == null)) {
+      throw StateError('服务器尚未支持个人记录备份');
     }
-    final uploaded = await api.documentBackup(
-      Endpoints.appSettingsBackup,
-      token: token,
-      revision: again.revision,
-      state: <String, dynamic>{
-        'version': 1,
-        'learningSettings': settingsNotifier.toSyncJson(),
-        'wordReviewPrefs':
-            (ref.read(wordReviewSettingsProvider) as WordReviewSettings)
-                .toJson(),
-      },
-    );
-    await DocumentRevisionStore.write('appSettings', account, uploaded.revision);
+    revision = saved.revision;
   }
+  _requireAccount(ref, account, token);
+  if (jsonEncode(local) != jsonEncode(localRecords()))
+    throw StateError('同步期间有新编辑');
+  if (jsonEncode(local['examProfile']) != jsonEncode(records['examProfile'])) {
+    await (ref.read(examProfileProvider.notifier) as ExamProfileNotifier)
+        .replaceFromCloud(
+          ExamProfile.fromJson(records['examProfile'] as RecordJson),
+        );
+  }
+  _requireAccount(ref, account, token);
+  if (jsonEncode(local['examErrorBook']) !=
+      jsonEncode(records['examErrorBook'])) {
+    await (ref.read(examErrorBookProvider.notifier) as ExamErrorBookNotifier)
+        .replaceFromCloud(
+          (records['examErrorBook'] as List<RecordJson>)
+              .map(ExamErrorItem.fromJson)
+              .toList(),
+        );
+  }
+  _requireAccount(ref, account, token);
+  if (jsonEncode(local['writingDrafts']) !=
+      jsonEncode(records['writingDrafts'])) {
+    await (ref.read(writingDraftsProvider.notifier) as WritingDraftStore)
+        .replaceFromCloud(
+          (records['writingDrafts'] as List<RecordJson>)
+              .map(WritingDraft.fromJson)
+              .toList(),
+        );
+  }
+  await box.put(key, jsonEncode(records));
+  await DocumentRevisionStore.write('appSettings', account, revision);
 }
 
-Future<void> _syncLearningModules(
+Future<void> syncLearningModules(
   dynamic ref,
   AcquireApiClient api,
-  Map<String, dynamic> status,
-  bool pushLocal,
+  String account,
+  String token,
 ) async {
-  final Object? modulesRaw = status['learningModules'];
-  final Map<String, dynamic> modules = modulesRaw is Map
-      ? Map<String, dynamic>.from(modulesRaw)
-      : <String, dynamic>{};
-
-  for (final String kind in kLearningModuleKinds) {
-    await _safe(() async {
-      final int remoteRev = (modules[kind] as num?)?.toInt() ?? 0;
-      if (!pushLocal && remoteRev == 0) {
-        // Still try pull once to hydrate empty module state.
-      }
-      final Map<String, dynamic> remote = await api.moduleProgress(kind);
-      // Module UI owns merge; ensure GET works. Push is handled by module screens.
-      if (pushLocal && remote['state'] == null) {
-        // Nothing local to push without module notifier access.
-      }
-      // Touch ensures route is warm; detailed merge stays in module_screen.
-      if (remote['revision'] is int) {
-        // no-op: presence confirms mount + auth.
-      }
-    });
+  if (account.isEmpty || !Hive.isBoxOpen('prefs')) return;
+  final box = Hive.box<String>('prefs');
+  void checkAccount() {
+    if (ref.read(studyAccountProvider) != account ||
+        ref.read(authSessionProvider).accessToken != token) {
+      throw StateError('账号已切换');
+    }
   }
+
+  await Future.wait(
+    kLearningModuleKinds.map((kind) async {
+      final key = studyStorageKey('module-v1:$kind', account);
+      final path = 'api/learning-modules/$kind/progress';
+      for (int attempt = 0; attempt < 3; attempt++) {
+        checkAccount();
+        final cloud = await api.documentBackup(path, token: token);
+        checkAccount();
+        final raw = box.get(key);
+        final local = raw == null
+            ? <String, dynamic>{}
+            : (int.tryParse(raw) != null
+                  ? <String, dynamic>{
+                      'lesson': int.parse(raw),
+                      'line': 0,
+                      'dirty': true,
+                    }
+                  : jsonDecode(raw) as Map<String, dynamic>);
+        var result = cloud.state;
+        if (local['dirty'] == true || (result == null && local.isNotEmpty)) {
+          final completed = <int>{
+            ...?(result?['completed'] as List?)?.whereType<int>(),
+            ...?(local['completed'] as List?)?.whereType<int>(),
+          };
+          try {
+            result = (await api.documentBackup(
+              path,
+              token: token,
+              revision: cloud.revision,
+              state: <String, dynamic>{
+                'version': 1,
+                'lesson': local['lesson'],
+                'line': local['line'] ?? 0,
+                'completed': completed.toList(),
+              },
+            )).state;
+          } on DioException catch (error) {
+            if (error.response?.statusCode == 409) continue;
+            rethrow;
+          }
+        }
+        checkAccount();
+        if (box.get(key) != raw) continue;
+        if (result != null) {
+          await box.put(key, jsonEncode({...result, 'dirty': false}));
+        }
+        return;
+      }
+      throw StateError('模块进度持续变化');
+    }),
+  );
 }

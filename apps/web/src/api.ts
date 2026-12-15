@@ -86,7 +86,13 @@ export type ReadAloudAttempt = {
   weakWords: string[];
 };
 
+export type ForestSummary = {
+  pets: number; stages: number; stars: number; candy: number; shards: number; cards: number;
+};
+
 export const api = {
+  forestSummary: (token: string) =>
+    request<{ state: ForestSummary | null }>("/api/forest-backup/summary", { cache: "no-store" }, token),
   readAloud: (token: string, since: string, signal: AbortSignal) =>
     request<ReadAloudAttempt[]>(`/api/read-aloud?since=${encodeURIComponent(since)}`, { signal }, token),
 

@@ -38,6 +38,7 @@ import '../../onboarding/presentation/auth_sources_settings_screen.dart';
 import 'learning_preferences_screen.dart';
 import 'settings_provider.dart';
 import '../../sync/presentation/cloud_catalog_sync.dart';
+import '../../sync/data/forest_sync.dart';
 import '../domain/app_legal_info.dart';
 import 'widgets/api_usage_card.dart';
 import 'widgets/pronunciation_settings_card.dart';
@@ -1072,10 +1073,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
               ),
-              _ActionRow(
+              ValueListenableBuilder<String>(
+                valueListenable: ref.watch(forestSyncProvider).status,
+                builder: (context, forestStatus, _) => _ActionRow(
                 title: '备份同步云端数据',
                 description: authSession.isLoggedIn
-                    ? '换机无感：推送并拉取进度 / 词书 / 短语 / 阅读书架 / 学习设置 / 复习与导入课。'
+                    ? '同步学习进度、书架、词书、设置、宠物与背包。\n$forestStatus'
                     : '请先登录爱快账号后再同步。',
                 icon: Icons.cloud_sync_rounded,
                 onTap: () async {
@@ -1084,11 +1087,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     return;
                   }
                   try {
-                    await syncCloudCatalogAndFeed(ref, pushLocal: true);
+                    final failed = <String>{};
+                    await syncCloudCatalogAndFeed(ref, pushLocal: true, onFailure: failed.add);
                     if (!context.mounted) {
                       return;
                     }
-                    _showMessage(context, '云端同步完成（含阅读书架与完整词书）。');
+                    _showMessage(context, failed.isEmpty
+                        ? '同步请求已完成，请查看森林存档时间。'
+                        : '以下项目未同步，请重试：${failed.join('、')}');
                   } catch (error) {
                     if (!context.mounted) {
                       return;
@@ -1099,7 +1105,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     );
                   }
                 },
-              ),
+              )),
               _ActionRow(
                 title: '同步复习进度',
                 description: '备份或恢复单词、短语和句子的复习次数与下次复习时间。',

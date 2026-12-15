@@ -39,6 +39,7 @@ function fetchMe() {
       header: { Authorization: `Bearer ${token}` },
       success(res) {
         if (res.statusCode >= 200 && res.statusCode < 300) {
+          if (getToken() !== token) return reject(new Error('账号已切换'))
           setSession(token, res.data)
           resolve(res.data)
           return

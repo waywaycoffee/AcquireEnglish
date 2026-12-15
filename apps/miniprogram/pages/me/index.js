@@ -1,6 +1,6 @@
 const auth = require('../../utils/auth')
 const { openApp } = require('../../utils/openApp')
-const { DOWNLOAD_URL } = require('../../utils/config')
+const { DOWNLOAD_URL, API_BASE } = require('../../utils/config')
 
 Page({
   data: {
@@ -13,9 +13,22 @@ Page({
     this.setData({
       loggedIn: !!auth.getToken(),
       user,
+      forest: null,
     })
-    if (auth.getToken()) {
-      auth.fetchMe().then((u) => this.setData({ user: u || {} })).catch(() => {})
+    const token = auth.getToken()
+    if (token) {
+      auth.fetchMe().then((u) => {
+        if (auth.getToken() === token) this.setData({ user: u || {} })
+      }).catch(() => {})
+      wx.request({
+        url: `${API_BASE}/api/forest-backup/summary`,
+        header: { Authorization: `Bearer ${token}` },
+        success: ({ statusCode, data }) => {
+          if (auth.getToken() === token && statusCode === 200) {
+            this.setData({ forest: data.state })
+          }
+        },
+      })
     }
   },
 
@@ -25,7 +38,7 @@ Page({
 
   logout() {
     auth.clearSession()
-    this.setData({ loggedIn: false, user: {} })
+    this.setData({ loggedIn: false, user: {}, forest: null })
     wx.showToast({ title: '已退出', icon: 'none' })
   },
 

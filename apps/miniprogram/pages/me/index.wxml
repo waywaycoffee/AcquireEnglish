@@ -4,6 +4,12 @@
   <view class="muted" wx:else>登录后同步复习、预约与成长数据</view>
 </view>
 
+<view class="card" wx:if="{{loggedIn && forest}}">
+  <view>森林守卫 · 云端进度</view>
+  <view>已通关 {{forest.stages}} 关 · {{forest.stars}} 颗星 · {{forest.pets}} 只伙伴</view>
+  <view class="muted">糖果 {{forest.candy}} · 碎片 {{forest.shards}} · 词卡 {{forest.cards}}</view>
+</view>
+
 <view class="card">
   <view class="btn btn-primary" wx:if="{{!loggedIn}}" bindtap="goLogin">微信登录</view>
   <view class="btn btn-ghost" wx:else bindtap="logout">退出登录</view>

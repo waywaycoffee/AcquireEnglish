@@ -1,15 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../authentication/presentation/account_storage.dart';
+import '../../authentication/presentation/auth_session.dart';
 import 'acquire_api_client.dart';
 
 final Provider<ProgressSyncService> progressSyncServiceProvider =
     Provider<ProgressSyncService>((Ref ref) {
-      return ProgressSyncService(ref.watch(acquireApiClientProvider));
+      return ProgressSyncService(
+        ref.watch(acquireApiClientProvider),
+        account: ref.watch(studyAccountProvider),
+        token: ref.watch(authSessionProvider.select((s) => s.accessToken)),
+      );
     });
 
 class ProgressSyncService {
-  ProgressSyncService(this._api);
+  ProgressSyncService(this._api, {this.account = '', this.token = ''});
+  final String account;
+  final String token;
+  String get _prefix => 'v2:${Uri.encodeComponent(account)}:';
 
   final AcquireApiClient _api;
   DateTime? _lastPushAt;
@@ -26,7 +35,7 @@ class ProgressSyncService {
 
   Future<DateTime?> localUpdatedAt(String lessonId) async {
     final Box<dynamic> box = await _box();
-    final Object? raw = box.get(lessonId);
+    final Object? raw = box.get('$_prefix$lessonId');
     if (raw is! Map) {
       return null;
     }
@@ -44,7 +53,7 @@ class ProgressSyncService {
     bool completed = false,
   }) async {
     final Box<dynamic> box = await _box();
-    await box.put(lessonId, <String, dynamic>{
+    await box.put('$_prefix$lessonId', <String, dynamic>{
       'positionSec': positionSec,
       'completed': completed,
       'updatedAt': updatedAt.toUtc().toIso8601String(),
@@ -94,29 +103,60 @@ class ProgressSyncService {
     }
     _lastKey = key;
     _lastPushAt = now;
-    await rememberLocal(
-      lessonId: lessonId,
-      positionSec: positionSec,
-      updatedAt: now,
-      completed: completed,
-    );
+    if (account.isEmpty || token.isEmpty) return;
+    final box = await _box();
+    final storage = '$_prefix$lessonId';
+    final row = <String, dynamic>{
+      'courseId': courseId,
+      'lessonId': lessonId,
+      'positionSec': positionSec,
+      'updatedAt': now.toIso8601String(),
+      'completed': completed,
+      'pending': true,
+    };
+    await box.put(storage, row);
     try {
-      final AcquireProgressDto saved = await _api.upsertProgress(
-        courseId: courseId,
-        lessonId: lessonId,
-        positionSec: positionSec,
-        completed: completed,
-        clientUpdatedAt: now,
-      );
-      await rememberLocal(
-        lessonId: lessonId,
-        positionSec: saved.positionSec,
-        updatedAt: saved.updatedAt.toUtc(),
-        completed: saved.completed,
-      );
+      await _send(box, storage, row);
     } catch (_) {
-      // Offline / unauthenticated — ignore; local Hive still holds progress.
+      // The original timestamp stays on disk for the next account sync.
     }
+  }
+
+  Future<void> _send(
+    Box<dynamic> box,
+    String storage,
+    Map<dynamic, dynamic> row,
+  ) async {
+    final saved = await _api.upsertProgress(
+      courseId: row['courseId'] as String,
+      lessonId: row['lessonId'] as String,
+      positionSec: (row['positionSec'] as num).toDouble(),
+      completed: row['completed'] as bool,
+      clientUpdatedAt: DateTime.parse(row['updatedAt'] as String),
+      token: token,
+    );
+    final current = box.get(storage);
+    if (current is Map && current['updatedAt'] == row['updatedAt']) {
+      await box.put(storage, <String, dynamic>{
+        'positionSec': saved.positionSec,
+        'completed': saved.completed,
+        'updatedAt': saved.updatedAt.toUtc().toIso8601String(),
+      });
+    }
+  }
+
+  Future<void> syncPending() async {
+    if (account.isEmpty || token.isEmpty) return;
+    final box = await _box();
+    final pending = box.keys
+        .whereType<String>()
+        .where((key) => key.startsWith(_prefix))
+        .toList();
+    for (final key in pending) {
+      final row = box.get(key);
+      if (row is Map && row['pending'] == true) await _send(box, key, row);
+    }
+    await _api.listProgress();
   }
 
   Future<Map<String, AcquireProgressDto>> pullIndexed() async {
