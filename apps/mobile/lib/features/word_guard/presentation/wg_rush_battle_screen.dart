@@ -1265,20 +1265,27 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _quizBusy = false;
       return;
     }
-    final BossSpeakState? speak = await BossSpeakSheet.show(
-      context,
-      turn: BossSpeakTurn(
-        turnId:
-            'wg-rush-w$_wave-p$phase-${DateTime.now().millisecondsSinceEpoch}',
-        promptZh:
-            '说出这个单词：${speakCard.gloss.isEmpty ? speakCard.lemma : _shortGloss(speakCard.gloss)}',
-        modelSentence: speakCard.lemma,
-        targetWord: speakCard.lemma,
-        hintCue: speakCard.lemma.isEmpty
-            ? ''
-            : '${speakCard.lemma[0]}${'·' * (speakCard.lemma.length - 1).clamp(0, 8)}',
-      ),
-    );
+    // 配乐会灌进麦克风，单词经常被判成没听清。开口前停掉，关面板后再开。
+    await _audio.stopMusic();
+    BossSpeakState? speak;
+    try {
+      speak = await BossSpeakSheet.show(
+        context,
+        turn: BossSpeakTurn(
+          turnId:
+              'wg-rush-w$_wave-p$phase-${DateTime.now().millisecondsSinceEpoch}',
+          promptZh:
+              '说出这个单词：${speakCard.gloss.isEmpty ? speakCard.lemma : _shortGloss(speakCard.gloss)}',
+          modelSentence: speakCard.lemma,
+          targetWord: speakCard.lemma,
+          hintCue: speakCard.lemma.isEmpty
+              ? ''
+              : '${speakCard.lemma[0]}${'·' * (speakCard.lemma.length - 1).clamp(0, 8)}',
+        ),
+      );
+    } finally {
+      if (mounted && !_finishing) unawaited(_audio.startMusic());
+    }
     final BossGrade? grade = speak?.grade;
     if (grade == null || speak!.skipped || grade.kind == BossAnswerKind.empty) {
       _skipped++;
