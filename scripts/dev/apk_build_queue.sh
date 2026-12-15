@@ -2,12 +2,12 @@
 # 多会话并行开发时，串行化「取号 -> 构建 APK -> 装机」这一段。
 #
 # 用法：
-#   scripts/dev/apk_build_queue.sh              # 沿用 pubspec 的版本名，自动取新构建号
-#   scripts/dev/apk_build_queue.sh 0.2.504      # 指定版本名，自动取新构建号
+#   scripts/dev/apk_build_queue.sh              # 检查 GitHub 版本并递增 patch 和构建号
+#   scripts/dev/apk_build_queue.sh 0.2.504      # 指定最低版本名，自动取新构建号
 #
 # 行为：
 #   1. 目录锁 /tmp/acquireenglish-apk.lock 排队，一次只允许一个会话进入；
-#   2. 进锁后调 next_version_code.sh 取号（构建号 = max(仓库计数, 设备已装) + 1）；
+#   2. 进锁后调 next_version_code.sh 取号（构建号 = max(GitHub 主线及已预留, 本地, 设备已装) + 1）；
 #   3. 等别的会话在跑的 flutter build apk 结束（别人未必用这把锁）；
 #   4. 构建 -> 复制到 ~/acquireenglish-builds/ -> 校验 versionCode；
 #   5. 装机前后回读设备版本，被并行会话覆盖时明确报出并保留 APK。

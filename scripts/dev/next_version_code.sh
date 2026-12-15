@@ -1,22 +1,13 @@
 #!/bin/bash
-# 统一版本号分配：versionCode 是本仓库的构建号，唯一权威来源。
-#
-# 规则：
-#   - apps/mobile/version_code.txt 保存上一次分配的构建号；
-#   - 每次构建先取号：next = max(文件里的号, 设备已装版本号) + 1；
-#   - pubspec.yaml 写 version: <semver>+<构建号>，semver 由人按语义递增，构建号禁止手写；
-#   - 禁止使用 9.9.999 / 99999 这类虚高号强行覆盖别人的安装。
-#
-# 用法：scripts/dev/next_version_code.sh [semver]
-#   不带 semver 时沿用 pubspec 里现有的版本名。
-set -eu
+# 先锁本机，再用 GitHub 计数分支串行分配跨机器构建号。
+# 参数为最低版本名，未指定或落后时自动递增 patch。
+set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-MOBILE="$REPO/apps/mobile"
-COUNTER="$MOBILE/version_code.txt"
+
 ADB="${ADB:-/Users/way/Library/Android/sdk/platform-tools/adb}"
 PKG="com.acquire.english"
-if [[ -z "${ADB_SERIAL:-}" ]]; then
+if [[ -z "${ADB_SERIAL:-}" && -x "$ADB" ]]; then
   ADB_SERIAL="$("$ADB" devices 2>/dev/null | tr -d '\r' | awk '$2=="device"{print $1; exit}')"
 fi
 if [[ -z "${ADB_SERIAL:-}" ]]; then
@@ -24,7 +15,6 @@ if [[ -z "${ADB_SERIAL:-}" ]]; then
 fi
 LOCK_DIR="/tmp/acquireenglish-version.lock"
 
-[[ -f "$COUNTER" ]] || echo 0 > "$COUNTER"
 
 waited=0
 while ! mkdir "$LOCK_DIR" 2>/dev/null; do
@@ -42,27 +32,10 @@ done
 echo $$ > "$LOCK_DIR/pid"
 trap 'rm -rf "$LOCK_DIR"' EXIT
 
-FROM_FILE="$(tr -dc '0-9' < "$COUNTER")"
-FROM_FILE="${FROM_FILE:-0}"
-
-FROM_DEVICE=0
-if "$ADB" devices 2>/dev/null | tr -d "\r" | grep -q "device$"; then
-  FROM_DEVICE="$("$ADB" ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell dumpsys package "$PKG" 2>/dev/null | tr -d "\r" \
-    | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)"
-  FROM_DEVICE="${FROM_DEVICE:-0}"
+DEVICE=""
+if [[ -n "$ADB_SERIAL" ]]; then
+  DEVICE="$("$ADB" -s "$ADB_SERIAL" shell dumpsys package "$PKG" | tr -d '\r')"
 fi
-
-BASE=$FROM_FILE
-if (( FROM_DEVICE > BASE )); then BASE=$FROM_DEVICE; fi
-NEXT=$(( BASE + 1 ))
-
-echo "$NEXT" > "$COUNTER"
-
-SEMVER="${1:-}"
-if [[ -z "$SEMVER" ]]; then
-  SEMVER="$(grep -m1 '^version:' "$MOBILE/pubspec.yaml" | awk '{print $2}' | cut -d+ -f1)"
-fi
-[[ -n "$SEMVER" ]] || SEMVER="0.2.0"
-
-/usr/bin/sed -i '' "s/^version: .*/version: ${SEMVER}+${NEXT}/" "$MOBILE/pubspec.yaml"
-echo "${SEMVER}+${NEXT}"
+FROM_DEVICE="$(printf '%s\n' "$DEVICE" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | sed -n '1p')"
+DEVICE_NAME="$(printf '%s\n' "$DEVICE" | sed -n 's/.*versionName=//p' | sed -n '1p')"
+python3 "$REPO/scripts/dev/reserve_android_version.py" "${1:-}" "${FROM_DEVICE:-0}" "$DEVICE_NAME"
