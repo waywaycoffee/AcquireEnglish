@@ -9,6 +9,8 @@ import random
 import re
 from pathlib import Path
 
+from ielts_reading import split_booklet
+
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 EXAM = re.compile(r"试卷|真题|模拟卷|练习卷|\b(?:exam|past paper|test paper)\b", re.I)
 COMIC = re.compile(r"漫画|绘本|\b(?:comics?|graphic novels?)\b", re.I)
@@ -120,19 +122,20 @@ def load_questions(sidecar):
 def prepare(source, output, count, seed):
     import pymupdf
 
-    manifest, corpus, bank = [], [], []
+    manifest, corpus, bank, paper_catalog = [], [], [], []
     output.mkdir(parents=True, exist_ok=True)
     papers = output / "papers"
     papers.mkdir(exist_ok=True)
     for path in sorted(source.rglob("*")):
-        if path.is_symlink() or not path.is_file():
+        if path.name.startswith(".") or path.is_symlink() or not path.is_file():
             continue
         suffix = path.suffix.lower()
         if suffix not in IMAGES | {".pdf"}:
             continue
         relative = path.relative_to(source).as_posix()
         sidecar = path.with_suffix(".questions.jsonl")
-        kind = ("exam" if suffix == ".pdf" and (EXAM.search(relative) or sidecar.is_file())
+        kind = ("exam" if suffix == ".pdf" and (EXAM.search(relative) or sidecar.is_file()
+                                          or relative.startswith("IELTS/"))
                 else "comic" if suffix in IMAGES or COMIC.search(relative) else "reading")
         entry = {"source": relative, "kind": kind, "issues": []}
         manifest.append(entry)
@@ -140,7 +143,20 @@ def prepare(source, output, count, seed):
             if kind == "exam":
                 questions = load_questions(sidecar) if sidecar.is_file() else []
                 if not questions:
+                    with pymupdf.open(path) as document:
+                        questions, issues = split_booklet(document)
+                        entry["issues"].extend(issues)
+                        entry["pages"] = len(document)
+                        if not questions and sum(len(page.get_text().strip()) for page in document) < 30 * len(document):
+                            entry["issues"].append("疑似扫描件，待 OCR 后拆卷")
+                entry["question_count"] = len(questions)
+                if not questions:
                     entry["issues"].append("待拆卷和核对答案")
+                entry["status"] = "partial" if questions and entry["issues"] else (
+                    "ready" if questions else "needs_review"
+                )
+                paper_catalog.append(entry)
+                if not questions:
                     continue
                 for index, row in enumerate(questions, 1):
                     row.update(source=relative, id=question_id(relative, index))
@@ -171,6 +187,7 @@ def prepare(source, output, count, seed):
     write_jsonl(output / "manifest.jsonl", manifest)
     write_jsonl(output / "corpus.jsonl", corpus)
     write_jsonl(output / "questions.jsonl", bank)
+    write_jsonl(output / "papers.jsonl", paper_catalog)
     print(f"资料 {len(manifest)} 份，语料 {len(corpus)} 页，题库 {len(bank)} 题，练习 {len(practice)} 题")
 
 
