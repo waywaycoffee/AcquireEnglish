@@ -9,6 +9,9 @@ import 'package:common_learn_english/features/daily_review/presentation/daily_re
 import 'package:common_learn_english/features/phrases/presentation/phrase_book_provider.dart';
 import 'package:common_learn_english/features/words/domain/vocab_entry.dart';
 import 'package:common_learn_english/features/words/presentation/word_book_provider.dart';
+import 'package:common_learn_english/features/words/domain/sm2_scheduler.dart';
+import 'package:common_learn_english/features/words/domain/syllabus_book.dart';
+import 'package:common_learn_english/features/words/presentation/syllabus_books_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
@@ -48,6 +51,44 @@ ProviderContainer containerFor({ReviewRepository? repository}) =>
     );
 
 void main() {
+  test('a known-only word-book entry does not hide the due syllabus card', () async {
+    final ReviewRepository repository = ReviewRepository();
+    const ReviewSource card = ReviewSource(
+      key: 'syllabus:old-book:hello',
+      kind: ReviewKind.word,
+      question: 'hello',
+      answer: '你好',
+      english: '',
+      chinese: '',
+      sourceLabel: '旧词书',
+      legacyReviewCount: 1,
+    );
+    final DateTime firstStudy = now.subtract(const Duration(days: 5));
+    final DailyReviewState studied = const DailyReviewState()
+        .synchronize(<ReviewSource>[card], firstStudy)
+        .grade(card.key, fsrs.Rating.good, firstStudy, expectedReviews: 0);
+    await repository.save(studied);
+    final ProviderContainer container = ProviderContainer(
+      overrides: [
+        reviewRepositoryProvider.overrideWithValue(repository),
+        reviewClockProvider.overrideWithValue(() => now),
+        syllabusBooksProvider.overrideWith(TestReviewBooks.new),
+        wordBookProvider.overrideWith(TestKnownReviewWords.new),
+      ],
+    );
+    addTearDown(container.dispose);
+    final List<ReviewSource> available = container.read(reviewSourcesProvider);
+    final DailyReviewState review = container.read(dailyReviewProvider);
+    expect(
+      review.plan(available, now).due.map((item) => item.key),
+      contains(card.key),
+    );
+    expect(
+      available.map((item) => item.key),
+      contains('syllabus:old-book:unseen'),
+    );
+  });
+
   late Directory directory;
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('daily-review-test-');
@@ -386,6 +427,46 @@ class TestPhrases extends PhraseBookNotifier {
       rating: 1,
       needsReview: true,
       today: true,
+    ),
+  ];
+}
+
+class TestReviewBooks extends SyllabusBooksNotifier {
+  @override
+  SyllabusBooksState build() => const SyllabusBooksState(
+    activeBookId: 'old-book',
+    builtin: <SyllabusBook>[
+      SyllabusBook(
+        id: 'old-book',
+        title: '旧词书',
+        examTag: 'Test',
+        words: [
+          SyllabusWord(word: 'hello', gloss: '你好'),
+          SyllabusWord(word: 'unseen', gloss: '未见'),
+        ],
+      ),
+      SyllabusBook(
+        id: 'new-book',
+        title: '新词书',
+        examTag: 'Test',
+        words: [SyllabusWord(word: 'welcome', gloss: '欢迎')],
+      ),
+    ],
+    learnedByBook: {
+      'old-book': {'hello'},
+    },
+    ready: true,
+  );
+}
+
+class TestKnownReviewWords extends WordBookNotifier {
+  @override
+  List<WordEntry> build() => [
+    WordEntry(
+      word: 'hello',
+      favorite: false,
+      occurrences: const [],
+      mastery: WordMastery.known,
     ),
   ];
 }
