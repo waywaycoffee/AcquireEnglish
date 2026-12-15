@@ -131,9 +131,9 @@ class _FoilPack extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: <Color>[
-            const Color(0xFF12141A),
+            VocabTheme.bg,
             VocabTheme.card,
-            const Color(0xFF2A2E38),
+            VocabTheme.accentSoft,
           ],
         ),
         border: Border.all(
@@ -151,7 +151,7 @@ class _FoilPack extends StatelessWidget {
             height: 36 + 20 * progress,
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF2A2E38),
+                color: VocabTheme.accentSoft,
                 borderRadius: BorderRadius.vertical(
                   top: const Radius.circular(18),
                   bottom: Radius.circular(8 * progress),
