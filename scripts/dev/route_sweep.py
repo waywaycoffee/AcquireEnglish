@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import time
 
@@ -52,7 +53,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("version", type=int)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--only", action="append", default=[], help="Repeat to select exact route templates")
     args = parser.parse_args()
+    if any(not re.fullmatch(r"(?:/|push/)[A-Za-z0-9_:/.-]+", name) for name in args.only):
+        parser.error("invalid route template")
     verify(args.version)
     if not (Path.home()/".acquireenglish-perf-device.lock").exists():
         raise RuntimeError("Reserve the performance device first")
@@ -61,23 +65,34 @@ if __name__ == "__main__":
     if dest.exists():
         raise RuntimeError("Choose a new file for this run")
     adb("am", "force-stop", PKG)
-    adb(f"rm -f {BASE}sweep.jsonl; : > {BASE}sweep.request")
+    selection = shlex.quote("\n".join(args.only))
+    adb(f"rm -f {BASE}sweep.jsonl; printf '%b' {selection} > {BASE}sweep.request")
     adb("am", "start", "-n", PKG+"/.MainActivity")
     try:
         for i in range(72):
             time.sleep(10)
-            raw = adb(f"if test -f {BASE}sweep.jsonl; then cat {BASE}sweep.jsonl; fi")
+            try:
+                raw = adb(f"if test -f {BASE}sweep.jsonl; then cat {BASE}sweep.jsonl; fi")
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                # Telemetry is stored on the phone. Resume pulling it after a Wi-Fi interruption.
+                continue
             if not raw:
                 if i >= 3:
                     raise RuntimeError("No telemetry from app")
                 continue
-            dest.write_text(raw)
+            try:
+                last = json.loads(raw.splitlines()[-1])
+            except json.JSONDecodeError:
+                continue
+            dest.write_text(raw + "\n")
             print(len(raw.splitlines()), flush=True)
-            if json.loads(raw.splitlines()[-1]).get("finished"):
+            if "finished" in last:
                 break
         else:
             raise TimeoutError("Sweep incomplete")
         verify(args.version)
         report(raw, dest)
+        if not last["finished"]:
+            raise RuntimeError("Application left foreground. Partial report saved.")
     finally:
         adb("rm", "-f", BASE+"sweep.request")

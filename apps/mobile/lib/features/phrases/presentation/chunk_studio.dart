@@ -18,7 +18,7 @@ Future<void> openChunkStudio(
   String focus = '',
 }) {
   return Navigator.of(context, rootNavigator: true).push<void>(
-    MaterialPageRoute(builder: (_) => _Studio(focus, sentence, fromPage)),
+    MaterialPageRoute(builder: (_) => ChunkStudioDirectory(focus, sentence, fromPage)),
   );
 }
 
@@ -45,16 +45,16 @@ class ChunkContextLink extends ConsumerWidget {
   }
 }
 
-class _Studio extends ConsumerStatefulWidget {
-  const _Studio(this.focus, this.sentence, this.fromPage);
+class ChunkStudioDirectory extends ConsumerStatefulWidget {
+  const ChunkStudioDirectory([this.focus = '', this.sentence = '', this.fromPage = false]);
   final String focus;
   final String sentence;
   final bool fromPage;
   @override
-  ConsumerState<_Studio> createState() => _StudioState();
+  ConsumerState<ChunkStudioDirectory> createState() => _StudioState();
 }
 
-class _StudioState extends ConsumerState<_Studio> {
+class _StudioState extends ConsumerState<ChunkStudioDirectory> {
   bool loading = false;
   String filter = '原文';
   Future<void> sync() async {

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 import '../global_back_bubble.dart';
+import 'sweep_pages.dart';
 
 /// Used only by locally instrumented builds. No button presses or form submissions.
 Iterable<String> routeInventory(
@@ -23,28 +24,12 @@ Iterable<String> routeInventory(
 }
 
 const excludedRoutes = {
-  '/onboarding',
-  '/onboarding/auth-guide',
-  '/login',
-  '/login/phone',
-  '/login/wechat',
-  '/register',
   '/exam/session',
-  '/exam/reading/paper',
-  '/exam/reading/mock',
-  '/exam/reading/guided',
-  '/review/session',
-  '/review/sm2',
-  '/study-play',
   '/ear-grind/play',
-  '/reading/nce-player',
   '/share/moments',
   '/ai-tutor/photo',
   '/ai-tutor/liveclass',
   '/ai-tutor/session',
-  '/pdf-export-preview',
-  '/subtitle-vocab',
-  '/script-book',
   '/grammar/analyze',
 };
 
@@ -73,7 +58,10 @@ Future<void> runRouteSweep(GoRouter router) async {
   final requested = (await marker.readAsLines()).toSet();
   await marker.delete();
   final output = File('${dir.path}/sweep.jsonl');
-  final paths = routeInventory(router.configuration.routes).toSet();
+  final paths = {
+    ...routeInventory(router.configuration.routes),
+    ...sweepPages.keys,
+  };
   await output.writeAsString('${jsonEncode({'inventory': paths.toList()})}\n');
   final binding = WidgetsBinding.instance;
   Future<void> wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
@@ -84,27 +72,42 @@ Future<void> runRouteSweep(GoRouter router) async {
     '/grammar/level/:levelId': '/grammar/level/L-MD-1',
     '/writing/track/:trackId': '/writing/track/zhongkao',
     '/learn/:kind': '/learn/dialogue',
+    '/review/session': '/review/session?practice=1',
+    '/reading/nce-player': '/reading/nce-player?demo=1',
+    '/episodes/:episodeId': '/episodes/american_ipa_20-01?autoplay=0',
     '/reading/textbooks/nce/:book': '/reading/textbooks/nce/1',
     '/explore/cafe/:stage': '/explore/cafe/1',
   };
   for (final path in paths) {
-    final location = samples[path] ?? path;
     if (excludedRoutes.contains(path) ||
-        location.contains(':') ||
         requested.isNotEmpty && !requested.contains(path))
       continue;
     if (binding.lifecycleState != AppLifecycleState.resumed) break;
+    final navigator = router.routerDelegate.navigatorKey.currentState;
+    if (navigator == null) break;
+    final builder = sweepPages[path];
+    String? location;
+    try {
+      location = samples[path] ?? await sweepLocation(navigator.context, path);
+    } catch (_) {
+      location = null;
+    }
+    if (location == null) continue;
     final frames = <FrameTiming>[];
     final gaps = <int>[];
     final hz = binding.platformDispatcher.views.first.display.refreshRate;
     final budget = (1000000 / (hz > 0 ? hz : 60)).round();
     final record = <String, Object>{'path': path, 'budgetUs': budget};
     for (int pass = 1; pass <= 3; pass++) {
-      if (pass > 1) {
+      if (pass > 1 && builder == null) {
         if (binding.lifecycleState != AppLifecycleState.resumed) break;
         router.go('/settings/about');
         await wait(450);
       }
+      if (binding.lifecycleState != AppLifecycleState.resumed) break;
+      final pushed = builder == null
+          ? null
+          : MaterialPageRoute<void>(builder: builder);
       final sample = <FrameTiming>[];
       void collect(List<FrameTiming> batch) => sample.addAll(batch);
       binding.addTimingsCallback(collect);
@@ -115,7 +118,11 @@ Future<void> runRouteSweep(GoRouter router) async {
             binding.currentSystemFrameTimeStamp.inMicroseconds,
           );
         });
-        router.go(location);
+        if (pushed == null) {
+          router.go(location);
+        } else {
+          unawaited(navigator.push<void>(pushed));
+        }
         final startUs = await startFrame.future.timeout(
           const Duration(seconds: 3),
         );
@@ -137,8 +144,10 @@ Future<void> runRouteSweep(GoRouter router) async {
         }
 
         final page = appRouteStackProbe.currentPage;
-        final matched =
-            router.routerDelegate.currentConfiguration.uri.path == location;
+        final matched = pushed != null
+            ? pushed.isCurrent
+            : router.routerDelegate.currentConfiguration.uri.path ==
+                  Uri.parse(location).path;
         page?.subtreeContext?.visitChildElements(inspect);
         record['status'] = !matched
             ? 'redirect'
@@ -173,6 +182,10 @@ Future<void> runRouteSweep(GoRouter router) async {
         record['status'] = 'failed';
       } finally {
         binding.removeTimingsCallback(collect);
+        if (pushed != null && pushed.isActive) {
+          navigator.removeRoute(pushed);
+          await wait(100);
+        }
       }
       final times = sample
           .map((f) => f.timestampInMicroseconds(FramePhase.vsyncStart))
@@ -207,6 +220,10 @@ Future<void> runRouteSweep(GoRouter router) async {
       mode: FileMode.append,
     );
   }
-  router.go('/home');
-  await output.writeAsString('{"finished":true}\n', mode: FileMode.append);
+  final completed = binding.lifecycleState == AppLifecycleState.resumed;
+  if (completed) router.go('/home');
+  await output.writeAsString(
+    '${jsonEncode({'finished': completed})}\n',
+    mode: FileMode.append,
+  );
 }
