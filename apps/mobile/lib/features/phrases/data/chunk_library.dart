@@ -9,9 +9,13 @@ import '../domain/chunk_course.dart';
 
 const _cacheKey = 'chunk_studio_v1.snapshot';
 
-ChunkLibrary parseChunkBook(Map<String, dynamic> data) {
+ChunkLibrary parseChunkBook(
+  Map<String, dynamic> data, {
+  bool allowReview = false,
+}) {
   final rows = data['words'];
-  if (data['id'] != 'chunk_studio_v1' ||
+  if ((!allowReview && data.containsKey('reviewOnly')) ||
+      data['id'] != 'chunk_studio_v1' ||
       data['schema'] != 1 ||
       rows is! List ||
       rows.isEmpty ||

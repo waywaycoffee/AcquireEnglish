@@ -20,3 +20,17 @@ python3 tools/corpus/chunk_factory.py build
 cd apps/mobile
 flutter test --no-pub --dart-define=CHUNK_PREVIEW="$HOME/.acquireenglish/chunk-factory/preview/chunk_studio_v1.json" test/chunk_library_test.dart test/chunk_course_test.dart test/chunk_studio_test.dart
 ```
+
+## 300 义项本地预览
+
+在仓库根目录运行 `python3 -m tools.corpus.chunk_preview`。产物在 `~/.acquireenglish/chunk-factory/review300/`，与发布目录隔离。原始批次在 batch300.psv，每行依次为场景、中文义项、英文情境、含一对方括号的例句和迁移问题，使用竖线分隔。每条必须来自候选队列，不能复用已审核词头。当前批次每个词头仅接收一个新义项，重排不变更 ID。
+
+打开 review.html 查看 246 条草稿。批注保存在当前浏览器，关闭前可导出带版本标识的 JSON 意见。导出不代表授权上线。版本变化后应重新核对修改过的内容，保留审核记录。获得正式发布批准后，按审核结果把核准行写入 reviewed.jsonl，沿用草稿 ID（移除快照自动添加的 ext. 前缀），再按正常流程校验和发布。不要复制 draft.json 到服务目录。
+
+预览测试按 30 个内置、24 个已发布和 246 个新增义项核对。本地命令如下。
+
+```sh
+PYTHONPATH=services/api services/api/.venv/bin/python -m unittest tools.corpus.test_chunk_factory tools.corpus.test_chunk_preview
+cd apps/mobile
+flutter test --no-pub --dart-define=CHUNK_PREVIEW="$HOME/.acquireenglish/chunk-factory/review300/draft.json" test/chunk_library_test.dart
+```
