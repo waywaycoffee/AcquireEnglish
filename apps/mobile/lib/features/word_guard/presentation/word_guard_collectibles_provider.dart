@@ -32,17 +32,29 @@ class WordGuardCollectiblesNotifier
 
   RewardBus get _bus => ref.read(rewardBusProvider);
 
-  void _emitReward({int candy = 0, int shards = 0, String source = ''}) {
-    if (candy > 0) {
-      _bus.emit(
-        RewardEvent(kind: RewardKind.candy, amount: candy, source: source),
-      );
-    }
-    if (shards > 0) {
-      _bus.emit(
-        RewardEvent(kind: RewardKind.shard, amount: shards, source: source),
-      );
-    }
+  void _emitReward({
+    required String source,
+    int candy = 0,
+    int shards = 0,
+    int boxes = 0,
+    int marbles = 0,
+    int stars = 0,
+    int friendship = 0,
+    void Function(Iterable<RewardEvent>)? present,
+  }) {
+    final Map<RewardKind, int> gains = <RewardKind, int>{
+      RewardKind.star: stars,
+      RewardKind.candy: candy,
+      RewardKind.shard: shards,
+      RewardKind.box: boxes,
+      RewardKind.ball: marbles,
+      RewardKind.friendship: friendship,
+    };
+    (present ?? _bus.emitAll)(<RewardEvent>[
+      for (final MapEntry<RewardKind, int> gain in gains.entries)
+        if (gain.value > 0)
+          RewardEvent(kind: gain.key, amount: gain.value, source: source),
+    ]);
   }
 
   WordGuardCollectiblesState _load() {
@@ -147,6 +159,7 @@ class WordGuardCollectiblesNotifier
         candyEarnedToday: next.candyEarnedToday + candy,
       ),
     );
+    _emitReward(source: 'journal', candy: candy, friendship: 1);
     return '默契 +1 · 糖果 +$candy';
   }
 
@@ -301,13 +314,15 @@ class WordGuardCollectiblesNotifier
     int boxes = 0,
     int stars = 0,
   }) async {
+    final int gained = (stars.clamp(0, 3) - state.starsOf(stageId)).clamp(0, 3);
     final bool firstClear = !state.clearedStageIds.contains(stageId);
     final Map<String, int> starsMap = Map<String, int>.from(state.stageStars);
-    if (stars > (starsMap[stageId] ?? 0)) starsMap[stageId] = stars;
+    if (gained > 0) starsMap[stageId] = stars.clamp(0, 3);
     if (!firstClear) {
       await _persist(
         state.copyWith(stageStars: starsMap, boxes: state.boxes + boxes),
       );
+      _emitReward(source: 'stageReplay', stars: gained, boxes: boxes);
       if (boxes > 0) {
         return WordGuardEarnResult(message: '重刷奖励 +$boxes 进化盒');
       }
@@ -326,7 +341,13 @@ class WordGuardCollectiblesNotifier
       candyEarnedToday: state.candyEarnedToday + candy,
     );
     await _persist(next);
-    _emitReward(candy: candy, shards: shards, source: 'stageFirstClear');
+    _emitReward(
+      candy: candy,
+      shards: shards,
+      stars: gained,
+      boxes: boxes,
+      source: 'stageFirstClear',
+    );
     return WordGuardEarnResult(
       candyDelta: candy,
       shardDelta: shards,
@@ -354,6 +375,7 @@ class WordGuardCollectiblesNotifier
       return const WordGuardEarnResult(message: '糖果不足或今日已买满 3 颗');
     }
     await _persist(cur);
+    _emitReward(source: 'shop', marbles: bought);
     return WordGuardEarnResult(message: '兑换 $bought 颗弹珠');
   }
 
@@ -371,6 +393,7 @@ class WordGuardCollectiblesNotifier
       return const WordGuardEarnResult(message: '糖果不足（12 糖 / 盒）');
     }
     await _persist(cur);
+    _emitReward(source: 'shop', boxes: bought);
     return WordGuardEarnResult(message: '进化盒 +$bought');
   }
 
@@ -387,6 +410,7 @@ class WordGuardCollectiblesNotifier
     int boxes = 0,
     int marbles = 0,
     bool useMarble = false,
+    void Function(Iterable<RewardEvent>)? present,
     String message = '',
   }) async {
     WordGuardCollectiblesState next = _rollDay(state);
@@ -406,16 +430,14 @@ class WordGuardCollectiblesNotifier
       candyEarnedToday: next.candyEarnedToday + room,
     );
     await _persist(next);
-    // 只要这一投真有产出就广播，避免"今日糖果已满"时玩家投空了却毫无反馈。
-    if (room > 0 || shards > 0 || boxes > 0 || marbles > 0) {
-      _bus.emit(
-        RewardEvent(
-          kind: RewardKind.candy,
-          amount: room > 0 ? room : shards + boxes + marbles,
-          source: useMarble ? 'pachinko' : 'battle',
-        ),
-      );
-    }
+    _emitReward(
+      present: present,
+      source: useMarble ? 'pachinko' : 'battle',
+      candy: room,
+      shards: shards,
+      boxes: boxes,
+      marbles: marbles,
+    );
     return WordGuardEarnResult(
       candyDelta: room,
       shardDelta: shards,
@@ -440,6 +462,7 @@ class WordGuardCollectiblesNotifier
     await _persist(
       state.copyWith(shards: state.shards - cost, petStars: stars),
     );
+    _emitReward(source: 'petStar', stars: 1);
     return WordGuardEarnResult(message: '${petDef(id).name} 升星成功');
   }
 
@@ -466,7 +489,7 @@ class WordGuardCollectiblesNotifier
       RewardEvent(
         kind: RewardKind.pet,
         amount: 1,
-        label: '解锁 ${def.name}',
+        label: def.name,
         source: 'bag',
       ),
     );
@@ -489,6 +512,14 @@ class WordGuardCollectiblesNotifier
         equippedPetId: id.name,
       ),
     );
+    _bus.emit(
+      RewardEvent(
+        kind: RewardKind.pet,
+        amount: 1,
+        label: def.name,
+        source: 'bag',
+      ),
+    );
     return WordGuardEarnResult(message: '兑换 ${def.emoji} ${def.name}！');
   }
 
@@ -501,6 +532,14 @@ class WordGuardCollectiblesNotifier
     items[id.name] = (items[id.name] ?? 0) + 1;
     await _persist(
       state.copyWith(candy: state.candy - def.candyCost, items: items),
+    );
+    _bus.emit(
+      RewardEvent(
+        kind: RewardKind.item,
+        amount: 1,
+        label: def.name,
+        source: 'bag',
+      ),
     );
     return WordGuardEarnResult(message: '获得 ${def.emoji} ${def.name} ×1');
   }

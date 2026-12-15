@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_skin.dart';
 import 'wg_loadout_screen.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -14,10 +15,12 @@ class WgStageMapScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final WordGuardCollectiblesState state =
-        ref.watch(wordGuardCollectiblesProvider);
+    final WordGuardCollectiblesState state = ref.watch(
+      wordGuardCollectiblesProvider,
+    );
     final int nextId = nextPlayableStageId(state.clearedStageCount);
 
+    final WordGuardStage next = stageOf(nextId)!;
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: WgBackdrop(
@@ -58,6 +61,15 @@ class WgStageMapScreen extends ConsumerWidget {
                     const SizedBox(width: 6),
                     WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
                   ],
+                ),
+              ),
+              WgStageBriefing(
+                stage: next,
+                replay: state.isStageCleared(next.key),
+                onPlay: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WgLoadoutScreen(stage: next),
+                  ),
                 ),
               ),
               Expanded(
@@ -234,8 +246,11 @@ class _StageCard extends StatelessWidget {
                       ),
                     )
                   else
-                    const Icon(Icons.lock_rounded,
-                        size: 18, color: WgPalette.inkSoft),
+                    const Icon(
+                      Icons.lock_rounded,
+                      size: 18,
+                      color: WgPalette.inkSoft,
+                    ),
                   const SizedBox(height: 3),
                   Text(
                     stage.isZoneFinal ? '首领' : '${stage.waveCount} 波',
@@ -251,6 +266,102 @@ class _StageCard extends StatelessWidget {
                   WgStars(count: stars, size: 10),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class WgStageBriefing extends StatelessWidget {
+  const WgStageBriefing({
+    required this.stage,
+    required this.replay,
+    required this.onPlay,
+    super.key,
+  });
+
+  final WordGuardStage stage;
+  final bool replay;
+  final VoidCallback onPlay;
+
+  String get tip {
+    final List<String> pool = stage.enemyPool;
+    if (pool.contains('flyer')) return '飞行怪抵抗普攻，留技能打它。';
+    if (pool.contains('shield')) return '盾甲虫半血前减伤，破甲后再放大招。';
+    if (pool.contains('summon')) return '优先瞄准图腾，阻止它召唤小怪。';
+    return '首领登场和半血时，选对词、读准词能造成更多伤害。';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String reward = replay
+        ? '重刷 · 进化盒 +${stage.firstClearBoxes}'
+        : '首通 · 糖果 +${stage.firstClearCandy}  碎片 +${stage.isZoneFinal ? 2 : 1}  进化盒 +${stage.firstClearBoxes}';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+      child: Material(
+        color: WgPalette.cream,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPlay,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              children: <Widget>[
+                ForestPortrait(
+                  id: 'boss${stage.zoneId}_enter',
+                  size: 54,
+                  fallback: ClipOval(
+                    child: Image.asset(
+                      WordGuardAssets.bossForZone(stage.zoneId),
+                      width: 54,
+                      height: 54,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '第 ${stage.id} 关 · ${stage.bossName} · ${stage.waveCount} 波',
+                        style: const TextStyle(
+                          color: WgPalette.ink,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        tip,
+                        style: const TextStyle(
+                          color: WgPalette.inkSoft,
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        reward,
+                        style: const TextStyle(
+                          color: WgPalette.leafDark,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.play_circle_fill_rounded,
+                  color: WgPalette.leafDark,
+                  size: 30,
+                ),
+              ],
             ),
           ),
         ),

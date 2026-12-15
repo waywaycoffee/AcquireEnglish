@@ -259,6 +259,7 @@ class VocabTodayTab extends ConsumerWidget {
         ),
         const SizedBox(height: 10),
         PetCompanionHint(
+          motion: DoorPetMotion.study,
           mood: pending > 0
               ? PetCompanionMood.waiting
               : PetCompanionMood.cheer,

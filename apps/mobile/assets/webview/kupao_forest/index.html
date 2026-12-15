@@ -919,7 +919,10 @@ function drawHero(){
   ctx.globalAlpha = alpha;
   ctx.translate(x + sway + offX, footY - Math.max(0, lift) + Math.min(0, lift)); ctx.rotate(steer + rot); ctx.scale(sx, sy);
   if (hurtFlash > 0) ctx.filter = 'saturate(0.45) brightness(1.12)';
-  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, -53, -106, 106, 106);
+  const motion = { dash: 'attack', hurt: 'hurt', cheer: 'love' }[A.k];
+  const phase = motion ? at / (A.k === 'dash' ? .85 : A.k === 'hurt' ? .75 : .60) : (G.t % 2.5) / 2.5;
+  if (!window.AcquireKupao?.drawPet?.(ctx, motion || 'idle', phase, -53, -106, 106) && imgReady(IMG.frog))
+    ctx.drawImage(IMG.frog, -53, -106, 106, 106);
   ctx.filter = 'none';
   ctx.restore();
 
@@ -1152,7 +1155,8 @@ function panelReady(){
   ctx.fillStyle = 'rgba(200,255,225,0.62)';
   ctx.font = '600 14px "PingFang SC","Noto Sans SC",sans-serif';
   ctx.fillText('四扇门迎面冲来，只有一扇写着正确答案', CW / 2, 216);
-  if (imgReady(IMG.frog)) ctx.drawImage(IMG.frog, CW / 2 - 52, 240, 104, 104);
+  if (!window.AcquireKupao?.drawPet?.(ctx, 'idle', (G.t % 2.5) / 2.5, CW / 2 - 52, 240, 104) && imgReady(IMG.frog))
+    ctx.drawImage(IMG.frog, CW / 2 - 52, 240, 104, 104);
 
   const rules = ['左右滑动 / 点屏幕切换车道', '门穿过身体那一刻判定', '撞错门掉一颗心，糖果扣 15%'];
   ctx.fillStyle = 'rgba(230,255,240,0.74)';

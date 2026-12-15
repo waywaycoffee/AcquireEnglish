@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shell/presentation/shell_page.dart';
@@ -86,6 +87,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
+          const DoorPet(DoorPetMotion.read),
           IconButton(
             tooltip: '在线书库',
             onPressed: () => context.push('/reading/catalog'),

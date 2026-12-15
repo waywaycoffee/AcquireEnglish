@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 一次奖励产出（糖果、碎片、盒子、弹珠、宠物）。
-enum RewardKind { candy, shard, box, ball, pet }
+enum RewardKind { candy, shard, box, ball, pet, star, item, friendship, task }
 
 class RewardEvent {
   const RewardEvent({
@@ -16,7 +16,7 @@ class RewardEvent {
   final RewardKind kind;
   final int amount;
 
-  /// 宠物事件用：宠物名。
+  /// 宠物、道具或已完成任务的名称。
   final String label;
 
   /// 来源模块，用于埋点与区分文案（review / listening / reading ...）。
@@ -32,6 +32,17 @@ class RewardBus {
       StreamController<RewardEvent>.broadcast();
 
   Stream<RewardEvent> get stream => _controller.stream;
+
+  void completeTask(String label) {
+    emit(
+      RewardEvent(
+        kind: RewardKind.task,
+        amount: 1,
+        label: label,
+        source: 'lesson',
+      ),
+    );
+  }
 
   void emit(RewardEvent event) {
     if (_controller.isClosed) return;

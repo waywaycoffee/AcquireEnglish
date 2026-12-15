@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -26,7 +27,10 @@ class OralHubScreen extends ConsumerWidget {
       currentDestination: AppNavDestination.oralCoach,
       showContinueLearning: false,
       backgroundColor: AppDesignTokens.softWhite,
-      topBar: const PadTopBar(title: '说说'),
+      topBar: const PadTopBar(
+        title: '说说',
+        trailing: DoorPet(DoorPetMotion.speak),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: <Widget>[

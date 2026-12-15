@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/mochu_media.dart';
 import 'fx/pet_stage_frame.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -42,12 +43,14 @@ class PetCompanionHint extends ConsumerWidget {
     required this.mood,
     this.word = '',
     this.compact = false,
+    this.motion,
     super.key,
   });
 
   final PetCompanionMood mood;
   final String word;
   final bool compact;
+  final DoorPetMotion? motion;
 
   static const Map<PetCompanionMood, List<String>> _lines =
       <PetCompanionMood, List<String>>{
@@ -96,18 +99,28 @@ class PetCompanionHint extends ConsumerWidget {
           PetStageFrame(
             tier: state.tierOf(pet.id),
             showHalo: false,
-            child: WgPetActor(
-              petId: pet.id,
-              size: size,
-              animateIdle: false,
-              action: switch (mood) {
-                PetCompanionMood.cheer => WgPetAction.win,
-                PetCompanionMood.soft => WgPetAction.rest,
-                PetCompanionMood.reveal => WgPetAction.play,
-                PetCompanionMood.waiting => WgPetAction.idle,
-              },
-              actionSeq: mood.index,
-            ),
+            child: motion != null
+                ? DoorPet(motion!, size: size)
+                : ForestPortrait(
+                    id: switch (mood) {
+                      PetCompanionMood.soft => '${pet.id.name}_sleep',
+                      PetCompanionMood.cheer => '${pet.id.name}_love',
+                      _ => pet.id.name,
+                    },
+                    size: size,
+                    fallback: WgPetActor(
+                      petId: pet.id,
+                      size: size,
+                      animateIdle: false,
+                      action: switch (mood) {
+                        PetCompanionMood.cheer => WgPetAction.win,
+                        PetCompanionMood.soft => WgPetAction.rest,
+                        PetCompanionMood.reveal => WgPetAction.play,
+                        PetCompanionMood.waiting => WgPetAction.idle,
+                      },
+                      actionSeq: mood.index,
+                    ),
+                  ),
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -134,6 +147,64 @@ class PetCompanionHint extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Per-tab clip order from the Mochu pack. The game hall has its own
+/// full-size portrait with labelled action controls.
+enum DoorPetMotion {
+  watch(['', 'love', 'eat']),
+  read(['', 'sleep', 'love']),
+  speak(['love', '', 'eat']),
+  study(['', 'eat', 'love']),
+  profile(['love', 'eat', '']);
+
+  const DoorPetMotion(this.clips);
+  final List<String> clips;
+}
+
+class DoorPet extends ConsumerStatefulWidget {
+  const DoorPet(this.motion, {this.size = 44, super.key});
+  final DoorPetMotion motion;
+  final double size;
+
+  @override
+  ConsumerState<DoorPet> createState() => _DoorPetState();
+}
+
+class _DoorPetState extends ConsumerState<DoorPet> {
+  int index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!ref.watch(petCompanionEnabledProvider)) return const SizedBox.shrink();
+    final WordGuardPetId pet = ref.watch(
+      wordGuardCollectiblesProvider.select((s) => s.equippedPet),
+    );
+    final List<String> clips = widget.motion.clips;
+    final String clip = clips[index % clips.length];
+    final String id = clip.isEmpty ? pet.name : '${pet.name}_$clip';
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final String caption = ForestFilm.petActions[clip] ?? '待机';
+    final Widget poster = ForestFilm.byId(pet.name).poster(widget.size);
+    return Semantics(
+      label: '${petDef(pet).name} · ${quiet ? "待机" : caption}',
+      hint: quiet ? null : '点一下换动作',
+      button: !quiet,
+      child: GestureDetector(
+        key: ValueKey<String>('door-pet-${widget.motion.name}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: quiet
+            ? null
+            : () => setState(() => index = (index + 1) % clips.length),
+        child: SizedBox.square(
+          dimension: widget.size,
+          child: quiet
+              ? poster
+              : ForestPortrait(id: id, size: widget.size, fallback: poster),
+        ),
       ),
     );
   }

@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../grammar/presentation/grammar_example_text.dart';
 import '../../grammar/presentation/grammar_theme.dart';
 import '../data/grammar_level_api.dart';
 import '../data/grammar_level_models.dart';
 import 'widgets/agreement_hint.dart';
-import 'widgets/star_row.dart';
+import '../../word_guard/presentation/fx/settlement_stars.dart';
 import 'widgets/grammar_point_knowledge.dart';
 import 'widgets/grammar_lesson_text.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -261,6 +262,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
       ref.invalidate(grammarPathProvider);
       ref.invalidate(grammarReviewProvider);
       ref.invalidate(grammarLevelProvider(d.levelId));
+      if (r.passed) ref.read(rewardBusProvider).completeTask('语法闯关');
       setState(() => _result = r);
     } catch (e) {
       if (mounted) {
@@ -980,7 +982,7 @@ class _ResultView extends StatelessWidget {
         Center(
           child: Column(
             children: <Widget>[
-              StarRow(stars: result.stars, size: 40, max: 3),
+              SettlementStars(stars: result.stars, size: 40),
               const SizedBox(height: 10),
               Text(
                 result.stars >= 3

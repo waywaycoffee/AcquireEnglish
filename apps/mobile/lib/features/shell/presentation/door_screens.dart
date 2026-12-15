@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/presentation/reading_bookshelf_home.dart';
 import '../../shared/presentation/media/cover_image.dart';
@@ -275,6 +276,7 @@ class MineDoorScreen extends StatelessWidget {
     return ShellPage(
       destination: AppNavDestination.settings,
       title: '我的',
+      trailing: const DoorPet(DoorPetMotion.profile),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[

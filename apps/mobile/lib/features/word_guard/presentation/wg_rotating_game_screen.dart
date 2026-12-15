@@ -9,6 +9,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../domain/wg_rotating_games.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_collectibles_provider.dart';
 
@@ -81,19 +82,53 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     }
   }
 
+  int _page = 0;
+
   Future<void> _injectEquippedPet() async {
+    final int page = ++_page;
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final WordGuardPetId petId = ref
+        .read(wordGuardCollectiblesProvider)
+        .equippedPet;
     try {
-      final WordGuardPetId petId =
-          ref.read(wordGuardCollectiblesProvider).equippedPet;
-      final ByteData data =
-          await rootBundle.load(WordGuardAssets.petFull(petId));
+      final ByteData data = await rootBundle.load(
+        WordGuardAssets.petFull(petId),
+      );
+      if (!mounted || page != _page) return;
       final String b64 = base64Encode(data.buffer.asUint8List());
       await _controller.runJavaScript(
         "window.AcquireKupao && AcquireKupao.setHeroDataUrl("
         "'data:image/webp;base64,$b64');",
       );
     } catch (_) {
-      // Keep default frog art if inject fails.
+      // The web game has a built-in fallback.
+    }
+    if (quiet || !mounted || page != _page) return;
+    try {
+      final String script = await rootBundle.loadString(
+        'assets/webview/kupao_forest/pet_motion.js',
+      );
+      if (!mounted || page != _page) return;
+      await _controller.runJavaScript(script);
+    } catch (_) {
+      return;
+    }
+    for (final String clip in const ['idle', 'attack', 'hurt', 'love']) {
+      if (!mounted || page != _page) return;
+      final String id = clip == 'idle' ? petId.name : '${petId.name}_$clip';
+      try {
+        final String data = base64Encode(
+          await (await ForestMedia.shared.load(id)).readAsBytes(),
+        );
+        if (!mounted || page != _page) return;
+        final bool circle =
+            clip != 'idle' || ForestFramePainter.scenic.contains(id);
+        await _controller.runJavaScript(
+          "window.AcquireKupao?.setPetSheet?.('$clip','data:image/webp;base64,$data',$circle);",
+        );
+      } catch (_) {
+        // Keep playing while offline or when an individual clip is unavailable.
+      }
     }
   }
 
