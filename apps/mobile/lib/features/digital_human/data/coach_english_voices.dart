@@ -51,6 +51,14 @@ const List<CoachEnglishVoice> coachEnglishVoices = <CoachEnglishVoice>[
 
 /// Qwen-Audio 3.0 Flash system voices that natively speak Mandarin + English.
 const List<CoachEnglishVoice> coachBilingualVoices = <CoachEnglishVoice>[
+  (
+    id: 'longanfengyue_v3.1',
+    name: '龙安风悦 3.1',
+    description: '自然亲切 · 女声 · 中英双语（推荐）',
+  ),
+  (id: 'longanlingxin_v3.1', name: '龙安灵心 3.1', description: '温柔细腻 · 女声 · 中英双语'),
+  (id: 'longanhuan_v3.1', name: '龙安欢 3.1', description: '元气亲切 · 女声 · 中英双语'),
+  (id: 'xunanchuan_v3.1', name: '许南川 3.1', description: '沉稳磁性 · 男声 · 中英双语（推荐）'),
   (id: 'longanfengyue', name: '龙安风悦', description: '自然亲切 · 女声 · 中英双语'),
   (id: 'longanxiaoxin', name: '龙安小昕', description: '亲切活泼 · 女声 · 中英双语'),
   (id: 'longanlingxi', name: '龙安灵希', description: '甜美轻快 · 女声 · 中英双语'),
@@ -73,6 +81,20 @@ const List<CoachEnglishVoice> coachVoices = <CoachEnglishVoice>[
   ...coachEnglishVoices,
 ];
 
+/// Legacy ids → the one id the server and reading packs use now.
+/// Saved prefs and old scripts still carry the 3.0 flash id; without this the
+/// same person turned into two different timbres after the upgrade.
+const Map<String, String> coachVoiceAliases = <String, String>{
+  'longanfengyue': 'longanfengyue_v3.1',
+  'longanlingxi': 'longanlingxin_v3.1',
+};
+
+String normalizeCoachVoiceId(String? id) {
+  final String voice = (id ?? '').trim();
+  if (voice.isEmpty) return voice;
+  return coachVoiceAliases[voice] ?? voice;
+}
+
 bool isBilingualCoachVoice(String? id) =>
     coachBilingualVoices.any((CoachEnglishVoice voice) => voice.id == id);
 
@@ -81,7 +103,7 @@ String bilingualVoiceIdForPersona(DigitalHumanPersona persona) {
   if (persona.isChild) {
     return persona.isFemaleVoice ? 'longpaopao_v3.6' : 'longjielidou_v3.6';
   }
-  return persona.isFemaleVoice ? 'longanfengyue' : 'longshu_v3.1';
+  return persona.isFemaleVoice ? 'longanfengyue_v3.1' : 'xunanchuan_v3.1';
 }
 
 /// One speaker for a lesson line.
@@ -95,7 +117,8 @@ String lessonSpeechVoice({
   required String text,
   bool sameSpeakerAsChinese = false,
 }) {
-  final String recommended = (persona.recommendedVoiceId ?? '').trim();
+  final String recommended =
+      normalizeCoachVoiceId(persona.recommendedVoiceId).trim();
   final bool chinese = RegExp(r'[\u4e00-\u9fff]').hasMatch(text);
   if (chinese || sameSpeakerAsChinese) {
     if (isBilingualCoachVoice(recommended)) return recommended;
@@ -119,8 +142,9 @@ Future<String?> readCoachVoicePreference(
           ? await prefs.getString(coachEnglishVoicePreference)
           : null);
   final List<CoachEnglishVoice> allowed = coachVoicesForPersona(persona);
-  if (allowed.any((CoachEnglishVoice voice) => voice.id == saved)) {
-    return saved;
+  final String normalized = normalizeCoachVoiceId(saved);
+  if (allowed.any((CoachEnglishVoice voice) => voice.id == normalized)) {
+    return normalized;
   }
   // Drop stale English-only picks for Asian personas so bilingual defaults apply.
   return null;

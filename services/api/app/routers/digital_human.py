@@ -62,7 +62,7 @@ async def get_script(
     if script is None:
         raise HTTPException(404, "讲解脚本不存在或未发布")
     media = dh.resolve_playback_media(script)
-    return {**script, **media}
+    return {**dh.media_ready_script(script), **media}
 
 
 @router.post("/sessions/start")
@@ -120,7 +120,7 @@ async def start_session(
     )
     return {
         "session": session,
-        "script": script,
+        "script": dh.media_ready_script(script),
         "quota": {
             "remaining": quota.get("remaining"),
             "limit": quota.get("limit"),

@@ -123,6 +123,8 @@ class DhSegment {
     this.board = const <String>[],
     this.demoText = '',
     this.demoAudioUrl = '',
+    this.narrationAudioUrl = '',
+    this.audioPersona = '',
     this.videoUrl = '',
     this.microphoneEnabled,
     this.question,
@@ -142,6 +144,8 @@ class DhSegment {
             : const <String>[],
         demoText: '${json['demo_text'] ?? ''}'.trim(),
         demoAudioUrl: '${json['demo_audio_url'] ?? ''}'.trim(),
+        narrationAudioUrl: '${json['narration_audio_url'] ?? ''}'.trim(),
+        audioPersona: '${json['audio_persona'] ?? ''}'.trim(),
         videoUrl: '${json['video_url'] ?? ''}'.trim(),
         microphoneEnabled: switch (json['mic_state']) {
           'on' => true,
@@ -167,6 +171,13 @@ class DhSegment {
   final List<String> board;
   final String demoText;
   final String demoAudioUrl;
+
+  /// Baked persona-voice clip for [narration] (Chinese beats). Empty when the
+  /// lesson is not pre-generated yet.
+  final String narrationAudioUrl;
+
+  /// Persona whose voice the baked clips were generated with ('' = unknown).
+  final String audioPersona;
   final String videoUrl;
   final bool? microphoneEnabled;
   final DhQuestion? question;

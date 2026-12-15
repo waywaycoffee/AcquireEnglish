@@ -119,6 +119,14 @@ def save_lesson(
             conn.commit()
         finally:
             conn.close()
+    # Bake the persona voice ahead of study time so the lesson never opens
+    # with device TTS. Best effort: a failure leaves the live path untouched.
+    try:
+        from app.services.dh_voice_bake import schedule as _schedule_bake
+
+        _schedule_bake(path)
+    except Exception:  # noqa: BLE001 — baking must never break saving
+        pass
     return get_lesson(lesson_id) or {
         "lesson_id": lesson_id,
         "user_id": user_id,
@@ -233,3 +241,22 @@ def load_script_by_id(script_id: str) -> dict[str, Any] | None:
         return None
     script = lesson.get("script")
     return script if isinstance(script, dict) else None
+
+
+def update_script_json(lesson_id: str, script: dict[str, Any]) -> bool:
+    """Refresh the DB copy of a script (baked audio lives in the json)."""
+    sid = (lesson_id or "").strip()
+    if not sid:
+        return False
+    payload = json.dumps(script, ensure_ascii=False)
+    with _LOCK:
+        conn = _connect()
+        try:
+            cur = conn.execute(
+                "UPDATE basic_lessons SET script_json = ? WHERE lesson_id = ?",
+                (payload, sid),
+            )
+            conn.commit()
+            return bool(cur.rowcount)
+        finally:
+            conn.close()

@@ -267,6 +267,41 @@ def _catalog_row(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_MEDIA_URL_FIELDS = ("narration_audio_url", "demo_audio_url", "video_url")
+
+
+def _playable_url(value: str) -> str:
+    """Relative media key → signed/public URL. Absolute URLs pass through."""
+    raw = (value or "").strip()
+    if not raw or "://" in raw:
+        return raw
+    try:
+        from app.services.oss_storage import public_url_for_relative
+
+        return public_url_for_relative(raw) or raw
+    except Exception:  # noqa: BLE001 — OSS is optional in local dev
+        return raw
+
+
+def media_ready_script(script: dict[str, Any]) -> dict[str, Any]:
+    """Copy of the script whose segment media keys become playable URLs.
+
+    Baked lesson audio lives in OSS as a relative key (baked once per segment
+    line so the lesson speaks one persona voice instead of device TTS).
+    """
+    prepared: list[Any] = []
+    for seg in script.get("segments") or []:
+        if not isinstance(seg, dict):
+            prepared.append(seg)
+            continue
+        row = dict(seg)
+        for field in _MEDIA_URL_FIELDS:
+            if str(row.get(field) or "").strip():
+                row[field] = _playable_url(str(row[field]))
+        prepared.append(row)
+    return {**script, "segments": prepared}
+
+
 def resolve_playback_media(script: dict[str, Any]) -> dict[str, Any]:
     """Pregen OSS hit → realtime URL on script → text/board degrade (PRD M2)."""
     version = int(script.get("version") or 1)
@@ -283,7 +318,7 @@ def resolve_playback_media(script: dict[str, Any]) -> dict[str, Any]:
         if not video_url and str(seg.get("video_url") or "").strip():
             video_url = str(seg.get("video_url")).strip()
         if not audio_url and str(seg.get("demo_audio_url") or "").strip():
-            audio_url = str(seg.get("demo_audio_url")).strip()
+            audio_url = _playable_url(str(seg.get("demo_audio_url")))
     try:
         from app.services.oss_storage import public_url_for_relative
 

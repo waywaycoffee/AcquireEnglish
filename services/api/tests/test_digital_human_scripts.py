@@ -35,3 +35,34 @@ def test_duplex_topic_lock():
     assert handoff["action"] == "handoff_tutor"
     on = dh.classify_duplex_input("这个和 run out 有什么区别")
     assert on["action"] == "answer"
+
+
+def test_media_ready_script_signs_relative_baked_audio():
+    script = {
+        "script_id": "demo",
+        "segments": [
+            {
+                "node_id": "intro",
+                "narration": "看这一句。",
+                "demo_text": "Look at this.",
+                "narration_audio_url": "dh_scripts_tts/demo/intro-narr.mp3",
+                "demo_audio_url": "https://cdn.example.com/x.mp3",
+            }
+        ],
+    }
+    ready = dh.media_ready_script(script)
+    seg = ready["segments"][0]
+    # Absolute URL passes through untouched; the relative key never leaks raw.
+    assert seg["demo_audio_url"] == "https://cdn.example.com/x.mp3"
+    assert seg["narration_audio_url"] != "dh_scripts_tts/demo/intro-narr.mp3"
+    # Original payload is not mutated.
+    assert script["segments"][0]["narration_audio_url"].startswith("dh_scripts_tts/")
+
+
+def test_bake_skips_choice_demo_lines():
+    from app.services import dh_voice_bake as bake
+
+    assert bake._skip_demo({"question": {"is_choice": True}}) is True
+    assert bake._skip_demo({"question": {"kind": "translate"}}) is True
+    assert bake._skip_demo({"question": {"kind": "shadow"}}) is False
+    assert bake._skip_demo({}) is False
