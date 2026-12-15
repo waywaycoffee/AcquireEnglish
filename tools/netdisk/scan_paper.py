@@ -14,8 +14,9 @@ import re
 OPTION = re.compile(r"(?<![A-Za-z])([A-D])\s*[.、．]\s*")
 ITEM = re.compile(r"^[（(]?\s*[）)]?\s*(\d{1,2})\s*[.、．]\s*(.*)$")
 SECTION = re.compile(r"[（(][^）)]{0,20}分[）)]\s*$")
-LISTENING = re.compile(r"听录音|听力|所听内容")
+LISTENING = re.compile(r"听录音|听力|所听内容|听两遍")
 NOISE = re.compile(r"根据|选择|任务|思维导图|给下列|填一填|读一读|（|）")
+SCORE = re.compile(r"[（(][^（）()]{0,14}分[）)]")
 DURATION = re.compile(r"(?:考试)?时间[：:]\s*\d+\s*分钟")
 PAPER_TITLE = re.compile(r"(Unit|单元|期中|期末|专项|阶段|真题|模拟)", re.I)
 HEADING = re.compile(r"专项突破提优卷")
@@ -144,7 +145,11 @@ def build(item, section):
             return None
         options.append({"key": mark.group(1), "text": value})
     if not stem:
-        stem = section or "选择正确答案"
+        # 题干为空时用大题要求兜底：只认“选出/单项选择/发音”这类指令，
+        # “（听两遍，5分）”“（每空一词，6分）”这种只有分值的分节说明直接跳过。
+        stem = SCORE.sub("", section).strip(" ，,。;；")
+        if not re.search(r"选出|单项选择|不同类|同类|发音", stem):
+            return None
     if len(stem) < 4 or len(stem) > 160:
         return None
     if "分）" in stem or "听力" in stem or "听录音" in stem:

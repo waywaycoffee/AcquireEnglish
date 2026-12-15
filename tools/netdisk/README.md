@@ -42,6 +42,8 @@ services/api/.venv/bin/python tools/netdisk/night_ingest.py \
 - 扫描卷会按每份卷的“考试时间：xx 分钟”和“专项突破提优卷”标题切分成多份试卷，答题页按卷分节，`试卷库.html` 里有可跳转的分卷目录。
 - 括号二选一填空（如“（sweep/cook）”）会转成 A/B 两选项题；其余填空、判断、连线题仍需看原卷。
 - 雅思官方样题按答案页核对后入库，可自动判分；扫描卷题目一律 `needs_review`，只能对照参考答案自查，不参与随机抽题。
+- 拼版扫描页（一页 3 栏 / 4 栏拼成多页书页）先按竖向空白缝隙切栏，再逐栏 300dpi OCR，避免相邻页面文字串到同一行。
+- 书末【听力答案】【笔试答案】页按卷名切块，作为“本卷参考答案（扫描件识别）”挂到答题页每卷标题下；OCR 噪声未核对的答案不会写进 `answer`，所以扫描卷仍标 `needs_review`。
 - 输出目录的 `试卷库.html` 是索引页，`papers/` 是每份试卷的离线答题页。
 
 守护进程放在 `~/.acquireenglish/night-ingest/runner.sh`，用 `nohup bash ~/.acquireenglish/night-ingest/runner.sh &` 启动；崩溃会自动重启，到 08:00 自行收尾。
