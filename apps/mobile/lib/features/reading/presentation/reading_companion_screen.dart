@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:dio/dio.dart' show DioException;
+import '../../words/data/offline_word_dictionary.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -19,13 +21,14 @@ import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/companion_dialogue.dart';
+import '../domain/reading_voice.dart';
 import '../domain/companion_review.dart';
 import 'companion_review_sheet.dart';
 import '../data/reading_companion_client.dart';
 import '../../digital_human/domain/mia_speech.dart';
 import '../../digital_human/presentation/widgets/mia_face.dart';
-import '../../shared/presentation/pad/pad_top_bar.dart';
 
 final readingTutorProvider = Provider<LearnLoopClient>(
   (ref) => LearnLoopClient(
@@ -109,8 +112,8 @@ class _ChatMsg {
   final ExamErrorItem? mistake;
 }
 
-class _ReadingCompanionScreenState
-    extends ConsumerState<ReadingCompanionScreen> {
+class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
+    with WidgetsBindingObserver {
   final List<_ChatMsg> _messages = <_ChatMsg>[];
   final TextEditingController _answerController = TextEditingController();
   final AudioRecorder _answerRecorder = AudioRecorder();
@@ -122,6 +125,17 @@ class _ReadingCompanionScreenState
   bool _readbackRecording = false;
 
   bool _answeringRecording = false;
+  bool _switchingMic = false;
+  bool _confirmAll = false;
+  String? _reviewReason;
+  StreamSubscription<Amplitude>? _meter;
+  StreamSubscription<RecordState>? _interruptions;
+  String? _voiceNotice;
+  final _level = ValueNotifier<double>(0);
+  var _levels = ReadingVoiceLevels();
+  int _recordGeneration = 0;
+  bool _transcribing = false;
+  Timer? _answerLimit;
   String? _answerRecordingPath;
 
   ReadingCompanionClient get _client => ReadingCompanionClient(
@@ -138,22 +152,75 @@ class _ReadingCompanionScreenState
   bool _awaitingRetry = false;
   String _blockState = 'pending';
   String? _error;
+  bool _ungraded = false;
+  bool get _chat => widget.conversation || _ungraded;
+
+  Future<void> _beginChat() async {
+    final line = openingLine(widget.chunkText);
+    if (line == null) {
+      await _talk('');
+      return;
+    }
+    await _deliver(line);
+  }
+
+  Future<void> _deliver(String line) async {
+    if (!mounted) return;
+    setState(() {
+      _messages.add(_ChatMsg(role: 'ai', text: line));
+      _busy = false;
+    });
+    await _playLine(line);
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(MiaDictionary.warm());
-    if (widget.conversation) {
-      unawaited(_talk(''));
+    if (_chat) {
+      unawaited(_beginChat());
     } else {
       _bootstrap();
     }
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _recordGeneration++;
+      unawaited(_stopVoice?.call());
+      if (_answeringRecording) unawaited(_discardAnswer());
+    }
+  }
+
+  Future<void> _discardAnswer() async {
+    _answerLimit?.cancel();
+    _recordGeneration++;
+    if (!mounted || !_answeringRecording) return;
+    setState(() {
+      _answeringRecording = false;
+      _answerRecordingPath = null;
+    });
+    await _meter?.cancel();
+    try {
+      await _answerRecorder.cancel();
+    } catch (_) {
+      if (mounted) setState(() => _error = '录音已中断，请重新录制。');
+    }
+  }
+
+  @override
   void dispose() {
-    _stopVoice?.call();
+    WidgetsBinding.instance.removeObserver(this);
+    _recordGeneration++;
+    unawaited(_meter?.cancel());
+    unawaited(_interruptions?.cancel());
+    _level.dispose();
+    unawaited(_stopVoice?.call());
     _mouth.dispose();
+    _answerLimit?.cancel();
     unawaited(_answerRecorder.dispose());
     unawaited(_readbackSub?.cancel());
     unawaited(_readbackMic?.dispose());
@@ -179,8 +246,23 @@ class _ReadingCompanionScreenState
       await _nextQuestion();
     } catch (exc) {
       if (!mounted) return;
+      if (exc is DioException &&
+          [404, 405, 503].contains(exc.response?.statusCode)) {
+        setState(() {
+          _ungraded = true;
+          _messages.add(
+            const _ChatMsg(
+              role: 'ai',
+              kind: 'note',
+              text: '评分服务暂不可用，先和老师一起读。本轮不计分。',
+            ),
+          );
+        });
+        await _beginChat();
+        return;
+      }
       setState(() {
-        _error = '伴读会话开启失败：$exc';
+        _error = '未能连接到外教课，请稍后重试。';
         _busy = false;
       });
     }
@@ -231,12 +313,31 @@ class _ReadingCompanionScreenState
   }
 
   Future<void> _toggleAnswerRecording() async {
-    if (_busy || _awaitingReadback) return;
+    if (_busy || _awaitingReadback || _switchingMic) return;
+    _switchingMic = true;
+    try {
+      await _changeRecording();
+    } catch (_) {
+      _answerLimit?.cancel();
+      if (!mounted) return;
+      setState(() {
+        _answeringRecording = false;
+        _error = '录音中断，请再试一次或改用文字。';
+      });
+    } finally {
+      _switchingMic = false;
+    }
+  }
+
+  Future<void> _changeRecording() async {
     if (_answeringRecording) {
+      _answerLimit?.cancel();
       await _stopAnswerRecording();
       return;
     }
-    _stopVoice?.call();
+    final generation = ++_recordGeneration;
+    await _stopVoice?.call();
+    if (!mounted || generation != _recordGeneration) return;
     final bool allowed = await _answerRecorder.hasPermission();
     if (!allowed) {
       if (!mounted) return;
@@ -248,51 +349,166 @@ class _ReadingCompanionScreenState
     final Directory dir = await getTemporaryDirectory();
     final String path =
         '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}.m4a';
-    await _answerRecorder.start(const RecordConfig(), path: path);
+    if (!mounted || _busy || generation != _recordGeneration) return;
+    const voiceConfig = RecordConfig(
+      sampleRate: 24000,
+      numChannels: 1,
+      bitRate: 64000,
+      noiseSuppress: true,
+      echoCancel: true,
+      autoGain: false,
+      androidConfig: AndroidRecordConfig(
+        audioSource: AndroidAudioSource.voiceRecognition,
+      ),
+    );
+    try {
+      await _answerRecorder.start(voiceConfig, path: path);
+    } catch (_) {
+      if (!mounted || generation != _recordGeneration) return;
+      // Older audio drivers may not support the speech capture profile.
+      await _answerRecorder.start(
+        const RecordConfig(numChannels: 1),
+        path: path,
+      );
+    }
     if (!mounted) return;
+    if (generation != _recordGeneration || _busy) {
+      await _answerRecorder.cancel();
+      return;
+    }
+    _interruptions ??= _answerRecorder.onStateChanged().listen((state) {
+      if (mounted && _answeringRecording && state == RecordState.pause) {
+        _voiceNotice = '录音已中断，请重新录制';
+        unawaited(_discardAnswer());
+      }
+    }, onError: (Object _) {});
+    _levels = ReadingVoiceLevels();
+    _level.value = 0;
+    _meter = _answerRecorder
+        .onAmplitudeChanged(const Duration(milliseconds: 80))
+        .listen((a) {
+          if (!mounted || generation != _recordGeneration || a.current.isNaN)
+            return;
+          _levels.add(a.current);
+          _level.value = ((a.current + 60) / 50).clamp(0.0, 1.0);
+        }, onError: (Object _) {});
     setState(() {
+      _error = null;
+      _voiceNotice = null;
+      _answerLimit = Timer(const Duration(seconds: 55), () {
+        if (mounted && _answeringRecording) unawaited(_discardLongAnswer());
+      });
       _answeringRecording = true;
       _answerRecordingPath = path;
     });
   }
 
+  Future<void> _discardLongAnswer() async {
+    // A forgotten recording may contain bystanders. Never submit it on timeout.
+    _voiceNotice = '已到 55 秒，录音未发送。请分成短句再说。';
+    await _discardAnswer();
+  }
+
   Future<void> _stopAnswerRecording() async {
+    final generation = _recordGeneration;
+    await _meter?.cancel();
+    final quality = _levels.quality;
     final String? recorded = await _answerRecorder.stop();
     final String filePath = (recorded ?? _answerRecordingPath ?? '').trim();
+    if (!mounted) {
+      if (filePath.isNotEmpty && await File(filePath).exists())
+        await File(filePath).delete();
+      return;
+    }
     setState(() {
       _answeringRecording = false;
       _answerRecordingPath = null;
     });
     if (filePath.isEmpty || !File(filePath).existsSync()) return;
-    final List<int> bytes = await File(filePath).readAsBytes();
     try {
+      final List<int> bytes = await File(filePath).readAsBytes();
+      if (!mounted || generation != _recordGeneration) return;
+      if (quality == VoiceQuality.quiet) {
+        setState(() => _voiceNotice = '声音太轻，未发送。请靠近麦克风再试一次。');
+        return;
+      }
       if (bytes.length < 256) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('录音太短，多说一会儿再提交')));
+        setState(() => _voiceNotice = '录音太短，多说一会儿再提交');
         return;
       }
       if (_busy) return;
       setState(() => _busy = true);
-      final Map<String, dynamic> asr = await _client.transcribe(bytes: bytes);
+      _transcribing = true;
+      final Map<String, dynamic> asr;
+      try {
+        asr = await _client.transcribe(bytes: bytes);
+      } finally {
+        _transcribing = false;
+      }
       final String text = '${asr['text'] ?? ''}'.trim();
       if (!mounted) return;
-      if (text.isEmpty) {
+      if (generation != _recordGeneration) {
         setState(() => _busy = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('没听清，请靠近麦克风再说一次')));
+        return;
+      }
+      if (text.isEmpty) {
+        setState(() {
+          _busy = false;
+          _voiceNotice = '没听清，请靠近麦克风再说一次';
+        });
         return;
       }
       setState(() => _busy = false);
-      await _submitAnswerText(text);
+      final reason = readingVoiceReview(
+        transcript: text,
+        quality: quality,
+        alwaysConfirm: _confirmAll,
+        lastTeacher: _messages.isEmpty ? '' : _messages.last.text,
+      );
+      final hasDraft =
+          _reviewReason == null && _answerController.text.trim().isNotEmpty;
+      if (reason != null || hasDraft) {
+        if (!hasDraft) {
+          setState(() => _reviewReason = reason);
+          _answerController.value = TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          );
+        } else {
+          // Keep an existing written draft intact unless the learner chooses
+          // to replace it with this transcript.
+          final replace = await showDialog<bool>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: const Text('我听对了吗？'),
+              content: Text(text),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('保留原文'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('放入输入框'),
+                ),
+              ],
+            ),
+          );
+          if (mounted && replace == true) {
+            _answerController.text = text;
+            setState(() => _reviewReason = reason ?? '请确认后发送');
+          }
+        }
+        return;
+      }
+      // Release the recorder while Mia speaks so the next tap can interrupt.
+      unawaited(_submitAnswerText(text));
     } catch (_) {
       if (!mounted) return;
-      setState(() => _busy = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('语音识别暂不可用，可改用打字')));
+      setState(() {
+        _busy = false;
+        _voiceNotice = '语音识别暂不可用，可改用打字';
+      });
     } finally {
       try {
         await File(filePath).delete();
@@ -310,17 +526,19 @@ class _ReadingCompanionScreenState
   final _mia = MiaSpeech();
   final ValueNotifier<CoachViseme?> _mouth = ValueNotifier<CoachViseme?>(null);
   String _dialogueId = '';
-  void Function()? _stopVoice;
+  Future<void> Function()? _stopVoice;
   String? _failedLine;
+  int _turnGeneration = 0;
+  bool _waitingForTutor = false;
 
   Future<void> _playLine(String text) async {
     final player = ref.read(wordPronunciationServiceProvider);
-    _stopVoice?.call();
-    void stop() {
+    unawaited(_stopVoice?.call());
+    Future<void> stop() async {
       _stopVoice = null;
       _mia.stop();
       _mouth.value = null;
-      unawaited(player.stop());
+      await player.stop();
     }
 
     _mia.prepare(text);
@@ -335,6 +553,10 @@ class _ReadingCompanionScreenState
     try {
       await player.speak(
         text,
+        preferCloud: false,
+        onSpeechWav: (bytes) {
+          if (mounted && _stopVoice == stop) _mia.waveform(bytes);
+        },
         onAudioDuration: (duration) {
           if (!mounted || _stopVoice != stop) return;
           _mia.duration(duration);
@@ -364,7 +586,8 @@ class _ReadingCompanionScreenState
   }
 
   Future<void> _talk(String spoken, {bool retry = false}) async {
-    _stopVoice?.call();
+    unawaited(_stopVoice?.call());
+    final generation = ++_turnGeneration;
     final history = _messages
         .where((m) => m.kind != 'note' && m.mistake == null)
         .toList();
@@ -379,6 +602,18 @@ class _ReadingCompanionScreenState
       }
     });
     try {
+      final local = _chat
+          ? quickReadingTurn(
+              widget.chunkText,
+              spoken,
+              history.isEmpty ? '' : history.last.text,
+            )
+          : null;
+      if (local != null) {
+        await _deliver(local);
+        return;
+      }
+      _waitingForTutor = true;
       final result = await ref
           .read(readingTutorProvider)
           .askTutor(
@@ -388,9 +623,7 @@ class _ReadingCompanionScreenState
             contextExcerpt: widget.chunkText,
             message: companionTurnPrompt(
               spoken,
-              practiceQuestion: widget.conversation
-                  ? ''
-                  : _currentQuestion ?? '',
+              practiceQuestion: _chat ? '' : _currentQuestion ?? '',
             ),
             history: history.reversed
                 .take(10)
@@ -405,8 +638,10 @@ class _ReadingCompanionScreenState
                 .toList(),
             tutorVoiceStyle: 'en_teacher',
             withTts: false,
-          );
-      if (!mounted) return;
+          )
+          .timeout(const Duration(seconds: 42));
+      if (!mounted || generation != _turnGeneration) return;
+      _waitingForTutor = false;
       _dialogueId = result['session_id'] as String? ?? _dialogueId;
       final reply = (result['reply'] as String? ?? '').trim();
       if (reply.isEmpty || result['source'] == 'fallback')
@@ -417,19 +652,35 @@ class _ReadingCompanionScreenState
       });
       await _playLine(reply);
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _turnGeneration) return;
+      _waitingForTutor = false;
+      final word = requestedWord(spoken);
+      if (word != null) {
+        final entry = await ref
+            .read(offlineWordDictionaryProvider)
+            .lookup(word);
+        if (!mounted || generation != _turnGeneration) return;
+        if (entry != null && entry.translation.isNotEmpty) {
+          await _deliver(
+            '$word 的意思是 ${entry.translation.split("\n").first}。Can you try a sentence with $word?',
+          );
+          return;
+        }
+      }
       setState(() {
         _busy = false;
         _failedLine = spoken;
-        _error = '老师暂时没能回复，请重试。';
+        _error = '老师暂时没能回复。可以重试，或继续读原文。';
       });
     }
   }
 
   Future<void> _submitAnswerText(String spoken) async {
     if (_busy || spoken.trim().isEmpty) return;
-    _stopVoice?.call();
-    if (widget.conversation || asksForReadingHelp(spoken)) {
+    _reviewReason = null;
+    _voiceNotice = null;
+    unawaited(_stopVoice?.call());
+    if (_chat || asksForReadingHelp(spoken)) {
       await _talk(spoken);
       return;
     }
@@ -782,7 +1033,7 @@ class _ReadingCompanionScreenState
           ],
         ),
         actions: <Widget>[
-          if (widget.conversation)
+          if (_chat)
             IconButton(
               tooltip: '看原文',
               icon: const Icon(Icons.article_outlined),
@@ -807,7 +1058,7 @@ class _ReadingCompanionScreenState
               ),
             ),
           ),
-          if (!widget.conversation)
+          if (!_chat)
             IconButton(
               tooltip: '完成本块',
               onPressed: _busy ? null : _finishBlock,
@@ -817,6 +1068,11 @@ class _ReadingCompanionScreenState
       ),
       body: Column(
         children: <Widget>[
+          if (_failedLine != null)
+            FilledButton(
+              onPressed: () => _talk(_failedLine!, retry: true),
+              child: const Text('重试'),
+            ),
           if (_error != null)
             Container(
               width: double.infinity,
@@ -836,15 +1092,29 @@ class _ReadingCompanionScreenState
                   _buildBubble(_messages[_messages.length - 1 - index]),
             ),
           ),
+          if (_voiceNotice != null && !_answeringRecording && !_busy)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(_voiceNotice!),
+            ),
           if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
-          if (_busy)
-            const LinearProgressIndicator()
-          else if (_failedLine != null)
+          if (_busy && _waitingForTutor)
             TextButton(
-              onPressed: () => _talk(_failedLine!, retry: true),
-              child: const Text('重试'),
+              onPressed: () => setState(() {
+                _turnGeneration++;
+                _waitingForTutor = false;
+                _busy = false;
+              }),
+              child: const Text('换个问题'),
+            ),
+          if (_busy)
+            Column(
+              children: [
+                Text(_transcribing ? '正在听你的回答…' : '老师正在准备回答…'),
+                const LinearProgressIndicator(),
+              ],
             )
-          else if (!widget.conversation && _currentQuestion == null)
+          else if (!_chat && _currentQuestion == null)
             TextButton(
               onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
               child: const Text('重试'),
@@ -854,11 +1124,62 @@ class _ReadingCompanionScreenState
               _currentTurnId != null)
             FilledButton(onPressed: _nextQuestion, child: const Text('下一题'))
           else if (!_awaitingReadback) ...[
-            if (!_answeringRecording)
+            if (_answeringRecording)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    const Icon(Icons.graphic_eq, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: ValueListenableBuilder<double>(
+                        valueListenable: _level,
+                        builder: (_, value, __) =>
+                            LinearProgressIndicator(value: value, minHeight: 5),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _discardAnswer,
+                      child: const Text('取消录音'),
+                    ),
+                  ],
+                ),
+              )
+            else if (_reviewReason != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 8),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(_reviewReason!)),
+                    TextButton(
+                      onPressed: _toggleAnswerRecording,
+                      child: const Text('重说'),
+                    ),
+                    TextButton(
+                      onPressed: () => setState(() {
+                        _answerController.clear();
+                        _reviewReason = null;
+                      }),
+                      child: const Text('清除'),
+                    ),
+                  ],
+                ),
+              )
+            else
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
+                    IconButton(
+                      tooltip: _confirmAll ? '逐句确认已开，点此恢复自动判断' : '嘈杂环境，逐句确认',
+                      isSelected: _confirmAll,
+                      icon: const Icon(Icons.hearing_outlined),
+                      selectedIcon: const Icon(Icons.fact_check_outlined),
+                      onPressed: () => setState(() {
+                        _confirmAll = !_confirmAll;
+                        _voiceNotice = null;
+                      }),
+                    ),
                     for (final line in ['没听懂', '给我提示', '示范一下'])
                       TextButton(
                         onPressed: () => _talk(line),
@@ -992,9 +1313,7 @@ class _ReadingCompanionScreenState
 
   Widget _buildInputBar() {
     final bool canSend =
-        !_busy &&
-        (widget.conversation || _currentQuestion != null) &&
-        !_awaitingReadback;
+        !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         16,
@@ -1007,9 +1326,16 @@ class _ReadingCompanionScreenState
           Expanded(
             child: TextField(
               controller: _answerController,
+              maxLines: _reviewReason == null ? 1 : 3,
+              minLines: 1,
+              textInputAction: TextInputAction.send,
               enabled: !_busy && !_awaitingReadback && !_answeringRecording,
               decoration: InputDecoration(
-                hintText: widget.conversation
+                hintText: _answeringRecording
+                    ? '正在听，点停止结束（限55秒）'
+                    : _confirmAll
+                    ? '逐句确认已开，转写后由你发送'
+                    : _chat
                     ? '说说你的想法，也可以问老师'
                     : _awaitingRetry
                     ? '用自己的话再说一遍'
@@ -1025,7 +1351,9 @@ class _ReadingCompanionScreenState
             onPressed: canSend ? _toggleAnswerRecording : null,
             icon: Icon(
               _answeringRecording ? Icons.stop_circle : Icons.mic,
-              color: _answeringRecording ? AppDesignTokens.dangerSoft : null,
+              color: _answeringRecording
+                  ? Theme.of(context).colorScheme.error
+                  : null,
             ),
             tooltip: _answeringRecording ? '结束并转写' : '语音作答',
           ),

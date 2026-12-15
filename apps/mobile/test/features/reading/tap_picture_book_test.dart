@@ -2,6 +2,27 @@ import 'package:common_learn_english/features/reading/domain/tap_picture_book.da
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'correct confused f/t in verb position across captions, taps and lesson',
+    () {
+      const line = 'This dog is light. I can litt it.';
+      final tokens = line
+          .split(' ')
+          .map((word) => {'text': word, 'duration': .3, 'start': 1.5})
+          .toList();
+      final page = TapPicturePage.fromJson({
+        'enText': line,
+        'words': tokens,
+        'wordTimings': tokens,
+      });
+      expect(page.enText, 'This dog is light. I can lift it.');
+      expect(page.words[6].text, 'lift');
+      expect(TapKaraokeClock.captionTokens(page)[6], 'lift');
+      expect(page.wordTimings[6].start, 1.5);
+      expect(correctTapOcr('Dr. Litt is little.'), 'Dr. Litt is little.');
+      expect(correctTapOcr('I cannot litt the bag.'), 'I cannot lift the bag.');
+    },
+  );
   test('TapPictureBookMedia parses enriched API shape with wordTimings', () {
     final TapPictureBookMedia book = TapPictureBookMedia.fromJson(
       <String, dynamic>{
@@ -17,11 +38,7 @@ void main() {
             'zhText': '你好世界',
             'english_audio_url': 'https://example/page-en.mp3',
             'wordTimings': <Map<String, dynamic>>[
-              <String, dynamic>{
-                'text': 'Hello',
-                'start': 0.0,
-                'duration': 0.4,
-              },
+              <String, dynamic>{'text': 'Hello', 'start': 0.0, 'duration': 0.4},
               <String, dynamic>{
                 'text': 'world',
                 'start': 0.45,
@@ -72,7 +89,10 @@ void main() {
       frameHeight: 600,
     );
     expect(rect.width, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
-    expect(rect.height, greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget));
+    expect(
+      rect.height,
+      greaterThanOrEqualTo(TapHotspotGeometry.minTouchTarget),
+    );
   });
 
   test('TapHotspotGeometry wordAtPoint accepts near miss within slop', () {
@@ -113,17 +133,20 @@ void main() {
     expect(rect.height, closeTo(24, 0.01));
   });
 
-  test('TapHotspotGeometry containRect letterboxes landscape into portrait', () {
-    final RectLike content = TapHotspotGeometry.containRect(
-      frameWidth: 300,
-      frameHeight: 400,
-      imageAspect: 3000 / 1941,
-    );
-    expect(content.left, 0);
-    expect(content.width, 300);
-    expect(content.height, lessThan(400));
-    expect(content.top, greaterThan(0));
-  });
+  test(
+    'TapHotspotGeometry containRect letterboxes landscape into portrait',
+    () {
+      final RectLike content = TapHotspotGeometry.containRect(
+        frameWidth: 300,
+        frameHeight: 400,
+        imageAspect: 3000 / 1941,
+      );
+      expect(content.left, 0);
+      expect(content.width, 300);
+      expect(content.height, lessThan(400));
+      expect(content.top, greaterThan(0));
+    },
+  );
 
   test('TapKaraokeClock picks timing index by audio seconds', () {
     const List<TapWordTiming> timings = <TapWordTiming>[
@@ -154,10 +177,7 @@ void main() {
         TapWordTiming(text: 'there', start: 0.25, duration: 0.3),
       ],
     );
-    expect(
-      TapKaraokeClock.captionTokens(page),
-      <String>['Hello', 'there'],
-    );
+    expect(TapKaraokeClock.captionTokens(page), <String>['Hello', 'there']);
   });
 
   test('TapKaraokeClock proportionalIndex spreads by token weight', () {
@@ -215,10 +235,7 @@ void main() {
     );
     expect(TapRazLevels.compare('aa', 'a'), lessThan(0));
     expect(TapRazLevels.display('aa'), 'AA');
-    expect(
-      TapRazLevels.levelOfRow(<String, dynamic>{'level': '  b '}),
-      'b',
-    );
+    expect(TapRazLevels.levelOfRow(<String, dynamic>{'level': '  b '}), 'b');
   });
 
   test('TapBookPlayAll prefers English and skips silent pages', () {
@@ -249,14 +266,8 @@ void main() {
       ),
     ];
     expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 0), 1);
-    expect(
-      TapBookPlayAll.sentenceAudioUrl(pages[1]),
-      'https://example/zh.mp3',
-    );
-    expect(
-      TapBookPlayAll.sentenceAudioUrl(pages[2]),
-      'https://example/en.mp3',
-    );
+    expect(TapBookPlayAll.sentenceAudioUrl(pages[1]), 'https://example/zh.mp3');
+    expect(TapBookPlayAll.sentenceAudioUrl(pages[2]), 'https://example/en.mp3');
     expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 2), 2);
     expect(TapBookPlayAll.nextPlayablePageIndex(pages, fromIndex: 3), isNull);
   });

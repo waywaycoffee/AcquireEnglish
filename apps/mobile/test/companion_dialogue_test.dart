@@ -57,7 +57,7 @@ void main() {
             home: ReadingCompanionScreen(
               materialId: 'book1',
               materialType: 'tapbook',
-              chunkText: 'The crow was thirsty.',
+              chunkText: 'Crow.',
               conversation: true,
             ),
           ),
@@ -71,27 +71,81 @@ void main() {
 
       await pumpReply();
       expect(find.text('Who is thirsty?'), findsOneWidget);
+      await tester.tap(find.byTooltip('嘈杂环境，逐句确认'));
+      await tester.pump();
+      expect(find.text('逐句确认已开，转写后由你发送'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.tap(find.byTooltip('逐句确认已开，点此恢复自动判断'));
+      await tester.pump();
       await tester.tap(find.byTooltip('放大老师头像'));
       await tester.pump();
       expect(find.byTooltip('缩小老师头像'), findsOneWidget);
       await tester.tap(find.byTooltip('缩小老师头像'));
       await tester.pump();
-      await tester.enterText(find.byType(TextField), 'What does thirsty mean?');
+      await tester.enterText(find.byType(TextField), 'Why does he need water?');
       await tester.tap(find.byIcon(Icons.send));
       await pumpReply();
       await tester.tap(find.text('重试'));
       await pumpReply();
-      expect(requests.last['context_excerpt'], 'The crow was thirsty.');
+      expect(requests.last['context_excerpt'], 'Crow.');
       expect(requests.last['session_id'], 'session1');
       expect(requests.last['history'], [
         {'role': 'assistant', 'content': 'Who is thirsty?'},
       ]);
-      expect(find.text('What does thirsty mean?'), findsOneWidget);
+      expect(find.text('Why does he need water?'), findsOneWidget);
       expect(audio, ['Who is thirsty?', 'Thirsty means you need a drink.']);
       await tester.pumpWidget(const SizedBox());
     },
   );
 
+  test('lift survives OCR across a line break and an affirmative answer', () {
+    final page = bookCaption(['This dog is light.', 'I can litt', 'it.']);
+    final question = openingLine(page)!;
+    expect(question, 'This dog is light. I can lift it. Can I lift it?');
+    expect(quickReadingTurn(page, 'Yes', question), contains("That's right"));
+  });
+  test('page OCR and grounded opening', () {
+    expect(
+      usablePageText('~ O oo = C __ as DD ore yo ct 2 aO C FI Light'),
+      isFalse,
+    );
+    final text = bookCaption([
+      'This dog is heavy.',
+      'I cannot lift it.',
+      'Light and Heavy • Level B',
+      '3',
+    ]);
+    expect(text, 'This dog is heavy. I cannot lift it.');
+    final prompt = openingLine(text)!;
+    expect(prompt, endsWith('Can I lift it?'));
+    expect(quickReadingTurn(text, 'No', prompt), contains("That's right"));
+    expect(quickReadingTurn(text, 'Yes', prompt), contains('check'));
+    expect(
+      quickReadingTurn(text, 'What does heavy mean?', prompt),
+      contains('hard to lift'),
+    );
+  });
+  test(
+    'recast a missing copula without rewriting a valid or negative phrase',
+    () {
+      expect(
+        recastDescription('My school bag very heavy', 'What feels heavy?'),
+        contains('My school bag is very heavy.'),
+      );
+      expect(
+        recastDescription('The puppy really small', 'small'),
+        contains('The puppy is really small.'),
+      );
+      for (final line in [
+        'My bag is heavy',
+        'My bag not heavy',
+        'My books heavy',
+        'My bag feels heavy',
+      ]) {
+        expect(recastDescription(line, 'heavy'), isNull);
+      }
+    },
+  );
   test('requests for help bypass grading', () {
     for (final text in [
       "I don’t know what is fable",

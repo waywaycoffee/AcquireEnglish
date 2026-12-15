@@ -1,3 +1,25 @@
+// OCR may read the crossbar on the f in “lift” as another t.
+// Require a verb slot and an object, leaving names and unrelated text alone.
+final RegExp _mistakenLift = RegExp(
+  r"\b([Cc]an(?:not|['’]t)?\s+)litt(?=\s+(?:it|this|that|them|the|a|my|your)\b)",
+);
+
+String correctTapOcr(String text) =>
+    text.replaceAllMapped(_mistakenLift, (Match m) => '${m[1]}lift');
+
+List<T> _correctTapTokens<T>(
+  List<T> items,
+  String Function(T) text,
+  T Function(T) corrected,
+) {
+  for (int i = 1; i + 1 < items.length; i++) {
+    if (text(items[i]) != 'litt') continue;
+    final phrase = '${text(items[i - 1])} litt ${text(items[i + 1])}';
+    if (_mistakenLift.hasMatch(phrase)) items[i] = corrected(items[i]);
+  }
+  return items;
+}
+
 /// TapBook-format picture book served from ECS (/api/reading/tapbooks).
 ///
 /// Primary reader UX is karaoke caption highlight driven by [TapWordTiming]
@@ -16,11 +38,11 @@ class TapWordBox {
   final double h;
 
   factory TapWordBox.fromJson(Map<String, dynamic> json) => TapWordBox(
-        x: (json['x'] as num?)?.toDouble() ?? 0,
-        y: (json['y'] as num?)?.toDouble() ?? 0,
-        w: (json['w'] as num?)?.toDouble() ?? 0,
-        h: (json['h'] as num?)?.toDouble() ?? 0,
-      );
+    x: (json['x'] as num?)?.toDouble() ?? 0,
+    y: (json['y'] as num?)?.toDouble() ?? 0,
+    w: (json['w'] as num?)?.toDouble() ?? 0,
+    h: (json['h'] as num?)?.toDouble() ?? 0,
+  );
 }
 
 class TapWordTiming {
@@ -42,10 +64,10 @@ class TapWordTiming {
   double get end => start + duration;
 
   factory TapWordTiming.fromJson(Map<String, dynamic> json) => TapWordTiming(
-        text: '${json['text'] ?? ''}'.trim(),
-        start: (json['start'] as num?)?.toDouble() ?? 0,
-        duration: (json['duration'] as num?)?.toDouble() ?? 0,
-      );
+    text: '${json['text'] ?? ''}'.trim(),
+    start: (json['start'] as num?)?.toDouble() ?? 0,
+    duration: (json['duration'] as num?)?.toDouble() ?? 0,
+  );
 }
 
 class TapPictureWord {
@@ -96,30 +118,44 @@ class TapPicturePage {
   final String chineseAudioUrl;
 
   factory TapPicturePage.fromJson(Map<String, dynamic> json) => TapPicturePage(
-        index: (json['index'] as num?)?.toInt() ?? 0,
-        imageUrl: '${json['image_url'] ?? json['image'] ?? ''}'.trim(),
-        enText: '${json['enText'] ?? ''}'.trim(),
-        zhText: '${json['zhText'] ?? ''}'.trim(),
-        englishAudioUrl:
-            '${json['english_audio_url'] ?? json['englishAudio'] ?? ''}'
-                .trim(),
-        chineseAudioUrl:
-            '${json['chinese_audio_url'] ?? json['chineseAudio'] ?? ''}'
-                .trim(),
-        words: (json['words'] as List?)
-                ?.whereType<Map>()
-                .map((Map<dynamic, dynamic> row) =>
-                    TapPictureWord.fromJson(Map<String, dynamic>.from(row)))
-                .toList(growable: false) ??
-            const <TapPictureWord>[],
-        wordTimings: (json['wordTimings'] as List? ??
-                    json['word_timings'] as List?)
-                ?.whereType<Map>()
-                .map((Map<dynamic, dynamic> row) =>
-                    TapWordTiming.fromJson(Map<String, dynamic>.from(row)))
-                .toList(growable: false) ??
-            const <TapWordTiming>[],
-      );
+    index: (json['index'] as num?)?.toInt() ?? 0,
+    imageUrl: '${json['image_url'] ?? json['image'] ?? ''}'.trim(),
+    enText: correctTapOcr('${json['enText'] ?? ''}'.trim()),
+    zhText: '${json['zhText'] ?? ''}'.trim(),
+    englishAudioUrl:
+        '${json['english_audio_url'] ?? json['englishAudio'] ?? ''}'.trim(),
+    chineseAudioUrl:
+        '${json['chinese_audio_url'] ?? json['chineseAudio'] ?? ''}'.trim(),
+    words: _correctTapTokens<TapPictureWord>(
+      (json['words'] as List?)
+              ?.whereType<Map<dynamic, dynamic>>()
+              .map(
+                (Map<dynamic, dynamic> row) =>
+                    TapPictureWord.fromJson(Map<String, dynamic>.from(row)),
+              )
+              .toList(growable: false) ??
+          const <TapPictureWord>[],
+      (w) => w.text,
+      (w) => TapPictureWord(
+        text: 'lift',
+        meaningZh: '举起',
+        audioUrl: '',
+        box: w.box,
+      ),
+    ),
+    wordTimings: _correctTapTokens<TapWordTiming>(
+      (json['wordTimings'] as List? ?? json['word_timings'] as List?)
+              ?.whereType<Map<dynamic, dynamic>>()
+              .map(
+                (Map<dynamic, dynamic> row) =>
+                    TapWordTiming.fromJson(Map<String, dynamic>.from(row)),
+              )
+              .toList(growable: false) ??
+          const <TapWordTiming>[],
+      (w) => w.text,
+      (w) => TapWordTiming(text: 'lift', start: w.start, duration: w.duration),
+    ),
+  );
 }
 
 class TapPictureBookMedia {
@@ -143,10 +179,13 @@ class TapPictureBookMedia {
         title: '${json['title'] ?? ''}'.trim(),
         level: '${json['level'] ?? 'A1'}'.trim(),
         coverUrl: '${json['cover_url'] ?? ''}'.trim(),
-        pages: (json['pages'] as List?)
-                ?.whereType<Map>()
-                .map((Map<dynamic, dynamic> row) =>
-                    TapPicturePage.fromJson(Map<String, dynamic>.from(row)))
+        pages:
+            (json['pages'] as List?)
+                ?.whereType<Map<dynamic, dynamic>>()
+                .map(
+                  (Map<dynamic, dynamic> row) =>
+                      TapPicturePage.fromJson(Map<String, dynamic>.from(row)),
+                )
                 .toList(growable: false) ??
             const <TapPicturePage>[],
       );
@@ -312,7 +351,9 @@ class TapKaraokeClock {
   /// 超长句按逗号/分号切成不超过 [_maxSegmentTokens] 个词的小段。
   static List<List<int>> _splitLong(List<String> tokens, int from, int to) {
     if (to - from <= _maxSegmentTokens) {
-      return <List<int>>[<int>[from, to]];
+      return <List<int>>[
+        <int>[from, to],
+      ];
     }
     final List<List<int>> out = <List<int>>[];
     int start = from;
@@ -374,8 +415,10 @@ class TapKaraokeClock {
     required Duration total,
   }) {
     if (tokens.isEmpty || total.inMilliseconds <= 0) return -1;
-    final double ratio =
-        (position.inMilliseconds / total.inMilliseconds).clamp(0.0, 0.999);
+    final double ratio = (position.inMilliseconds / total.inMilliseconds).clamp(
+      0.0,
+      0.999,
+    );
     final List<int> weights = tokens
         .map((String t) => normalizeWord(t).length.clamp(1, 64))
         .toList(growable: false);
@@ -430,12 +473,8 @@ class TapHotspotGeometry {
     required double frameHeight,
     RectLike? content,
   }) {
-    final RectLike base = content ??
-        RectLike(0, 0, frameWidth, frameHeight);
-    if (base.width <= 0 ||
-        base.height <= 0 ||
-        box.w <= 0 ||
-        box.h <= 0) {
+    final RectLike base = content ?? RectLike(0, 0, frameWidth, frameHeight);
+    if (base.width <= 0 || base.height <= 0 || box.w <= 0 || box.h <= 0) {
       return RectLike.zero;
     }
     return RectLike(
@@ -463,8 +502,7 @@ class TapHotspotGeometry {
     if (exact.width <= 0 || exact.height <= 0) {
       return RectLike.zero;
     }
-    final RectLike base = content ??
-        RectLike(0, 0, frameWidth, frameHeight);
+    final RectLike base = content ?? RectLike(0, 0, frameWidth, frameHeight);
     final double targetWidth = exact.width < minSize
         ? (exact.width < base.width ? minSize : base.width)
         : exact.width;
@@ -650,18 +688,21 @@ enum TapPlaybackMode {
 
 extension TapPlaybackModeX on TapPlaybackMode {
   String get label => switch (this) {
-        TapPlaybackMode.page => '单页播放',
-        TapPlaybackMode.playAll => '整本播放',
-        TapPlaybackMode.pointRead => '手工点读',
-      };
+    TapPlaybackMode.page => '单页播放',
+    TapPlaybackMode.playAll => '整本播放',
+    TapPlaybackMode.pointRead => '手工点读',
+  };
 
   String get shortLabel => switch (this) {
-        TapPlaybackMode.page => '单页',
-        TapPlaybackMode.playAll => '整本',
-        TapPlaybackMode.pointRead => '点读',
-      };
+    TapPlaybackMode.page => '单页',
+    TapPlaybackMode.playAll => '整本',
+    TapPlaybackMode.pointRead => '点读',
+  };
 
-  static TapPlaybackMode parse(String? raw, {TapPlaybackMode fallback = TapPlaybackMode.page}) {
+  static TapPlaybackMode parse(
+    String? raw, {
+    TapPlaybackMode fallback = TapPlaybackMode.page,
+  }) {
     switch ((raw ?? '').trim().toLowerCase()) {
       case 'playall':
       case 'play_all':
@@ -679,10 +720,10 @@ extension TapPlaybackModeX on TapPlaybackMode {
   }
 
   String get storageValue => switch (this) {
-        TapPlaybackMode.page => 'page',
-        TapPlaybackMode.playAll => 'playAll',
-        TapPlaybackMode.pointRead => 'pointRead',
-      };
+    TapPlaybackMode.page => 'page',
+    TapPlaybackMode.playAll => 'playAll',
+    TapPlaybackMode.pointRead => 'pointRead',
+  };
 }
 
 class TapBookPlayAll {

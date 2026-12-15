@@ -1,12 +1,12 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../domain/mia_speech.dart';
-import '../../domain/mia_gestures.dart';
-import '../../domain/face_grid_expression.dart';
 import '../../domain/coach_animation_timeline.dart';
+import '../../domain/face_grid_expression.dart';
+import '../../domain/mia_expression.dart';
+import '../../domain/mia_gestures.dart';
+import '../../domain/mia_speech.dart';
 
 class MiaFace extends StatefulWidget {
   const MiaFace({
@@ -27,9 +27,10 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
     vsync: this,
     duration: const Duration(seconds: 3600),
   );
-  final gestures = MiaGestures();
   final images = <String, ui.Image>{};
   ui.FragmentShader? shader;
+  final _expression = MiaExpression();
+  final _gestures = MiaGestures();
   @override
   void initState() {
     super.initState();
@@ -113,7 +114,8 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           ticker,
           widget.speech,
           widget.motion,
-          gestures,
+          _expression,
+          _gestures,
         ),
         child: const SizedBox.expand(),
       ),
@@ -128,65 +130,66 @@ class _MiaPainter extends CustomPainter {
     this.ticker,
     this.speech,
     this.motion,
+    this.expression,
     this.gestures,
   ) : super(repaint: ticker);
   final ui.FragmentShader shader;
   final Map<String, ui.Image> images;
   final AnimationController ticker;
-  final MiaGestures gestures;
   final MiaSpeech speech;
   final CoachMotion motion;
+  final MiaExpression expression;
+  final MiaGestures gestures;
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    final t = ticker.value * 3600;
+    final t = (ticker.lastElapsedDuration?.inMicroseconds ?? 0) / 1e6;
     final active = speech.active;
     final pose = speech.current;
-    final listening = !active && motion == CoachMotion.listening;
     final praise =
         motion == CoachMotion.encouraging ||
         motion == CoachMotion.celebrating ||
         (active && speech.praise);
-    final phase = t % 8.3;
-    final blink = math.min((phase - 2.51).abs(), (phase - 6.87).abs());
-    final intent =
-        active &&
-            motion != CoachMotion.encouraging &&
-            motion != CoachMotion.celebrating
-        ? speech.praise
-              ? FaceExpression.praise
-              : speech.question
-              ? FaceExpression.expect
-              : FaceExpression.demo
-        : faceExpressionFor(motion);
-    final gesture = gestures.sample(t, intent);
     double opening(String k) => switch (k) {
       'closed' || 'smile' => 0,
       'wide' || 'ae' => 1,
       'i' => .2,
       _ => .44,
     };
+    expression.update(
+      t,
+      motion,
+      active: active,
+      praise: praise,
+      question: active && speech.question,
+    );
+    final intent = switch (motion) {
+      CoachMotion.encouraging ||
+      CoachMotion.celebrating => faceExpressionFor(motion),
+      _ when !active => faceExpressionFor(motion),
+      _ when speech.praise => FaceExpression.praise,
+      _ when speech.question => FaceExpression.expect,
+      _ => FaceExpression.demo,
+    };
+    final gesture = gestures.sample(t, intent);
+    // Blend both cues into a single nod. While listening, favor the one-off
+    // acknowledgement so a long answer doesn't trigger a nod on every loop.
+    final weight = .7 * (1 - expression.attention);
+    final nod = expression.nod + (gesture.nod - expression.nod) * weight;
     final values = <double>[
       size.width,
       size.height,
       t,
-      listening ? 1 : 0,
-      praise
-          ? 0.94
-          : listening
-          ? 0.48
-          : .15,
-      active && speech.question
-          ? 0.76
-          : listening
-          ? 0.41
-          : motion == CoachMotion.thinking
-          ? 0.32
-          : .1,
-      (1.4 - blink * 14).clamp(0.0, 1.0),
+      expression.attention,
+      expression.smile,
+      expression.brow,
+      expression.blink,
       opening(pose.a) * (1 - pose.mix) + opening(pose.b) * pose.mix,
-      pose.mix,
-      gesture.nod,
+      active ? pose.mix : 0,
+      nod,
+      expression.gazeX,
+      expression.gazeY,
+      expression.mouthSmile,
       gesture.tilt,
       gesture.turn,
       gesture.lean,
@@ -196,8 +199,8 @@ class _MiaPainter extends CustomPainter {
     }
     final keys = [
       'closed',
-      active ? pose.a : 'smile',
-      active ? pose.b : 'smile',
+      active ? pose.a : 'closed',
+      active ? pose.b : 'closed',
       'blink',
       'smile',
     ];

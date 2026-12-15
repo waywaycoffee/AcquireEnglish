@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from typing import Any
 
@@ -478,6 +479,17 @@ async def tutor_ask(
     material_type = tutor_persona.normalize_material_type(body.material_type)
     companion_mode = tutor_persona.normalize_companion_mode(body.companion_mode)
 
+    tutor_endpoint = deeptutor.endpoint()
+    # Older mobile clients identify this short, locally voiced turn by its prompt.
+    short_turn = (
+        material_type in {"reading", "tapbook", "episode"}
+        and not body.with_tts
+        and bool((body.context_excerpt or body.context_passage or "").strip())
+        and message.startswith("你是陪孩子共读的外教。")
+    )
+    llm = resolve_deepseek() if short_turn or not tutor_endpoint else {}
+    can_retry = short_turn and bool(llm.get("key"))
+
     session_id = (body.session_id or "").strip()
     if not session_id:
         started = await loop.start_tutor_session(
@@ -485,11 +497,10 @@ async def tutor_ask(
             user_id=int(user.id),
             material_id=body.material_id,
             intent=material_type or "general",
+            fetch_memory=not can_retry,
         )
         session_id = str(started.get("session_id") or "")
 
-    tutor_endpoint = deeptutor.endpoint()
-    llm = {} if tutor_endpoint else resolve_deepseek()
     reply = ""
     source = "fallback"
     model = ""
@@ -519,6 +530,14 @@ async def tutor_ask(
             companion_mode=companion_mode,
             material_type=material_type,
         )
+        if short_turn:
+            system += (
+                "\nFor this read-along, use plain spoken English unless Chinese is requested. "
+                "Use at most 25 words, no emoji, no markdown. Pick up one specific detail "
+                "the child gave. Ask at most one easy, new question. After two personal "
+                "exchanges, connect back to the page. If the excerpt is garbled, ask what "
+                "the child notices instead of inventing a story."
+            )
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
             role = str(row.get("role") or "").strip().lower()
@@ -562,14 +581,15 @@ async def tutor_ask(
             )
             t_mem = time.perf_counter()
             memory_excerpt = ""
-            if not hot_voice:
+            # Short turns already include the page and the recent conversation.
+            if not hot_voice and not can_retry:
                 memory_excerpt = await _tutor_memory_excerpt(
                     db, user_id=int(user.id), session_id=session_id
                 )
             timings["memory_ms"] = int((time.perf_counter() - t_mem) * 1000)
             try:
                 t_llm = time.perf_counter()
-                turn = await deeptutor.ask(
+                request = deeptutor.ask(
                     tutor_endpoint,
                     messages,
                     upstream_session_id=upstream or None,
@@ -579,6 +599,12 @@ async def tutor_ask(
                     reading_viewport=viewport,
                     memory_excerpt=memory_excerpt or None,
                 )
+                turn = await asyncio.wait_for(request, 1.5) if can_retry else await request
+            except (deeptutor.DeepTutorUnavailable, asyncio.TimeoutError) as exc:
+                if not can_retry:
+                    raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
+                timings["primary_ms"] = int((time.perf_counter() - t_llm) * 1000)
+            else:
                 reply = turn.text
                 timings["llm_ms"] = int((time.perf_counter() - t_llm) * 1000)
                 if turn.upstream_session_id and session_id:
@@ -588,20 +614,19 @@ async def tutor_ask(
                         session_id=session_id,
                         upstream_session_id=turn.upstream_session_id,
                     )
-            except deeptutor.DeepTutorUnavailable as exc:
-                raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
-            await _tutor_memory_note(
-                int(user.id),
-                f"ask/{material_type or 'misc'}:"
-                f" {(body.material_id or '-')[:40]} · {message[:100]}",
-                kind="ask",
-            )
-            source = "deeptutor"
-            model = f"deeptutor/{capability}"
-        else:
+                if not can_retry:
+                    await _tutor_memory_note(
+                        int(user.id),
+                        f"ask/{material_type or 'misc'}:"
+                        f" {(body.material_id or '-')[:40]} · {message[:100]}",
+                        kind="ask",
+                    )
+                source = "deeptutor"
+                model = f"deeptutor/{capability}"
+        if not tutor_endpoint or (can_retry and not reply):
             try:
                 t_llm = time.perf_counter()
-                async with httpx.AsyncClient(timeout=45.0) as client:
+                async with httpx.AsyncClient(timeout=25.0 if short_turn else 45.0) as client:
                     response = await client.post(
                         f"{llm['base']}/chat/completions",
                         headers={
@@ -715,12 +740,35 @@ async def tutor_ask(
     }
 
 
+@router.post("/tutor/reading-asr")
+async def reading_asr(
+    audio: UploadFile = File(...),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    started = time.perf_counter()
+    raw = await audio.read(8_000_001)
+    if len(raw) > 8_000_000:
+        raise HTTPException(400, "录音过大，请缩短后再试")
+    try:
+        text = await tutor_asr_svc.transcribe_reading_answer(raw)
+    except ValueError as exc:
+        raise HTTPException(400, "请检查录音并在一分钟内完成回答") from exc
+    except (RuntimeError, OSError, httpx.HTTPError, TimeoutError, LookupError, TypeError):
+        raise HTTPException(503, "伴读转写暂不可用，请稍后再试") from None
+    elapsed = int((time.perf_counter() - started) * 1000)
+    return {"text": text, "source": "dashscope" if text else "no_speech",
+            "timings": {"asr_ms": elapsed, "route_ms": elapsed}}
+
+
 @router.post("/tutor/asr")
 async def tutor_asr(
     audio: UploadFile = File(...),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Hold-to-talk: learner audio → plain text (DashScope on ECS)."""
+    # Pre-0.2.672 ReadingCompanionClient uses this exact multipart filename.
+    if audio.filename == "answer.m4a":
+        return await reading_asr(audio, user)
     t0 = time.perf_counter()
     raw = await audio.read()
     if len(raw) > 8_000_000:

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -98,13 +99,152 @@ class MiaSpeech {
   static const rest = (a: 'closed', b: 'closed', mix: 0.0);
   final _clock = Stopwatch();
   final _beats = <({int start, int offset, String shape})>[];
+  final _punctuation = <int>{};
   int _total = 0, _duration = 0, _anchor = 0;
   bool question = false, praise = false;
-  bool get active =>
-      _clock.isRunning && _anchor + _clock.elapsedMilliseconds < _duration;
+  List<double> _strength = const [];
+  int _drift = 0;
+  List<int> _voiced = const [];
+  // 20 ms PCM windows. Ignore RIFF metadata and measure actual pauses,
+  // retaining the dictionary order for articulation inside voiced spans.
+  void waveform(Uint8List bytes) {
+    if (_strength.isNotEmpty || _beats.isEmpty) return;
+    final data = ByteData.sublistView(bytes);
+    if (bytes.length < 44 ||
+        data.getUint32(0) != 0x52494646 ||
+        data.getUint32(8) != 0x57415645)
+      return;
+    int stride = 0;
+    for (int p = 12; p + 8 <= bytes.length;) {
+      final tag = data.getUint32(p);
+      final len = data.getUint32(p + 4, Endian.little);
+      p += 8;
+      if (tag == 0x666d7420 && len >= 16 && p + 16 <= bytes.length) {
+        if (data.getUint16(p, Endian.little) != 1 ||
+            data.getUint16(p + 14, Endian.little) != 16)
+          return;
+        stride = data.getUint32(p + 8, Endian.little) ~/ 50;
+        stride -= stride % 2;
+      }
+      if (tag == 0x64617461 && stride >= 2) {
+        final end = (p + len).clamp(0, bytes.length);
+        final power = <double>[];
+        for (int i = p; i + stride <= end; i += stride) {
+          double sum = 0;
+          for (int j = i; j < i + stride; j += 2) {
+            final v = data.getInt16(j, Endian.little) / 32768;
+            sum += v * v;
+          }
+          power.add(2 * sum / stride);
+        }
+        if (power.isEmpty) return;
+        final sorted = [...power]..sort();
+        final peak = math.max(sorted[sorted.length * 95 ~/ 100], .000008);
+        final threshold = (peak * .002).clamp(.000008, .00025);
+        final voiced = <int>[0];
+        for (int i = 0; i < power.length; i++) {
+          final isVoice =
+              power[i] > threshold ||
+              (i > 0 && power[i - 1] > threshold) ||
+              (i + 1 < power.length && power[i + 1] > threshold);
+          voiced.add(voiced.last + (isVoice ? 1 : 0));
+        }
+        // Average three windows before mapping RMS to aperture. Keep soft
+        // vowels readable and preserve closed consonants irrespective of level.
+        _strength = List.generate(power.length, (i) {
+          final before = power[math.max(0, i - 1)];
+          final after = power[math.min(power.length - 1, i + 1)];
+          final rms = math.sqrt((before + 2 * power[i] + after) / (4 * peak));
+          return .60 + .40 * math.min(1.0, rms * 2);
+        }, growable: false);
+        _voiced = voiced;
+        _duration = power.length * 20;
+        if (voiced.last > 0) _alignPhrases();
+        return;
+      }
+      p += len + (len % 2);
+    }
+  }
+
+  // Pauses already occupy time in the WAV. Keep only articulation on the
+  // voiced clock and anchor phrase starts to nearby observed silence.
+  void _alignPhrases() {
+    if (_beats.length < 2 || _total <= 0) return;
+    final boundaries = <int>{};
+    var elapsed = 0;
+    final original = _beats.toList();
+    _beats.clear();
+    for (var i = 0; i < original.length - 1; i++) {
+      if (_punctuation.contains(i)) {
+        if (elapsed > 0) boundaries.add(elapsed);
+        continue;
+      }
+      final beat = original[i];
+      _beats.add((start: elapsed, offset: beat.offset, shape: beat.shape));
+      elapsed += original[i + 1].start - beat.start;
+    }
+    _punctuation.clear();
+    if (_beats.isEmpty) return;
+    final gaps = <int>[];
+    for (var i = 1; i < _voiced.length; i++) {
+      final start = i - 1;
+      while (i < _voiced.length && _voiced[i] == _voiced[start]) {
+        i++;
+      }
+      if (i - start > 5 && _voiced[start] > 0 && i < _voiced.length) {
+        gaps.add(_voiced[start]);
+      }
+    }
+    final anchors = <int, int>{0: 0};
+    for (final boundary in boundaries) {
+      if (boundary == elapsed) continue;
+      final estimate = boundary * _voiced.last / elapsed;
+      double distance = (_voiced.last * .18).clamp(2.0, 24.0);
+      final last = anchors.values.last;
+      for (final gap in gaps) {
+        final delta = (estimate - gap).abs();
+        if (gap > last && delta < distance) {
+          anchors[boundary] = gap;
+          distance = delta;
+        }
+      }
+    }
+    anchors[elapsed] = _voiced.last;
+    final marks = anchors.keys.toList();
+    var segment = 0;
+    for (var i = 0; i < _beats.length; i++) {
+      final beat = _beats[i];
+      while (beat.start >= marks[segment + 1]) {
+        segment++;
+      }
+      final a = marks[segment], b = marks[segment + 1];
+      final frame =
+          anchors[a]! +
+          (beat.start - a) * (anchors[b]! - anchors[a]!) / (b - a);
+      _beats[i] = (
+        start: (frame * 20).round(),
+        offset: beat.offset,
+        shape: beat.shape,
+      );
+    }
+    _total = _voiced.last * 20;
+  }
+
+  // Pay off small media callback discrepancies gradually. Even an early
+  // callback cannot turn the clock backwards during this 140 ms correction.
+  double get _playhead {
+    final elapsed = _clock.elapsedMilliseconds;
+    return _anchor + elapsed + _drift * (1 - elapsed / 140).clamp(0.0, 1.0);
+  }
+
+  bool get active => _clock.isRunning && _playhead < _duration;
   void stop() {
     _clock.stop();
+    _strength = const [];
+    _drift = 0;
+    _voiced = const [];
     _beats.clear();
+    _punctuation.clear();
     _total = 0;
     _anchor = 0;
   }
@@ -145,6 +285,7 @@ class MiaSpeech {
           );
         }
       } else {
+        _punctuation.add(_beats.length);
         add('closed', word == ',' ? 120 : 205, m.start);
       }
     }
@@ -158,6 +299,8 @@ class MiaSpeech {
 
   void position(Duration d) {
     if (d.inMilliseconds <= 0 || _beats.isEmpty) return;
+    final delta = _clock.isRunning ? _playhead.round() - d.inMilliseconds : 0;
+    _drift = delta.abs() <= 100 && d.inMilliseconds < _duration ? delta : 0;
     _anchor = d.inMilliseconds;
     _clock
       ..reset()
@@ -172,13 +315,38 @@ class MiaSpeech {
     );
     final first = _beats.firstWhere((b) => b.offset == beat.offset);
     position(Duration(milliseconds: 1 + first.start * _duration ~/ _total));
+    // A word callback is a discrete pronunciation boundary.
+    _drift = 0;
   }
 
-  MiaPose get current => active
-      ? sample((_anchor + _clock.elapsedMilliseconds) / _duration)
-      : rest;
+  MiaPose get current => active ? sample(_playhead / _duration) : rest;
   MiaPose sample(double fraction) {
     if (_beats.isEmpty || fraction < 0 || fraction >= 1) return rest;
+    var strength = 1.0;
+    var sincePause = double.infinity;
+    var untilPause = double.infinity;
+    if (_strength.isNotEmpty) {
+      final at = fraction * _strength.length;
+      final frame = at.floor().clamp(0, _strength.length - 1);
+      if (_voiced[frame] == _voiced[frame + 1]) return rest;
+      final next = _strength[math.min(frame + 1, _strength.length - 1)];
+      strength = _strength[frame] + (next - _strength[frame]) * (at - frame);
+      // The voiced clock skips pauses. Release towards closed on both
+      // sides, including gaps without punctuation in the transcript.
+      for (int i = frame; i >= frame - 2; i--) {
+        if (i == 0 || _voiced[i] == _voiced[i - 1]) {
+          sincePause = (at - i) * 20;
+          break;
+        }
+      }
+      for (int i = frame + 1; i <= frame + 2; i++) {
+        if (i == _strength.length || _voiced[i] == _voiced[i + 1]) {
+          untilPause = (i - at) * 20;
+          break;
+        }
+      }
+      fraction = (_voiced[frame] + at - frame) / _voiced.last;
+    }
     final time = fraction * _total;
     int lo = 0, hi = _beats.length;
     while (lo + 1 < hi) {
@@ -190,11 +358,33 @@ class MiaSpeech {
       }
     }
     final b = _beats[lo];
-    final v = ((time - b.start) / 48).clamp(0.0, 1.0);
-    return (
-      a: lo == 0 ? 'closed' : _beats[lo - 1].shape,
-      b: b.shape,
-      mix: v * v * (3 - 2 * v),
-    );
+    final previous = lo == 0 ? 'closed' : _beats[lo - 1].shape;
+    final elapsed = time - b.start;
+    final end = lo + 1 < _beats.length ? _beats[lo + 1].start : _total;
+    // Short phones should reach their target before the next one starts.
+    final blend = ((end - b.start) * .65).clamp(12.0, 48.0);
+    final v = (elapsed / blend).clamp(0.0, 1.0);
+    final mix = v * v * (3 - 2 * v);
+    if (_strength.isEmpty) return (a: previous, b: b.shape, mix: mix);
+    final attack = (sincePause / 36).clamp(0.0, 1.0);
+    final release = (untilPause / 30).clamp(0.0, 1.0);
+    final resumed = sincePause < 48 && elapsed >= sincePause - 1;
+    final crossfade = previous != 'closed' && previous != b.shape && !resumed;
+    if (crossfade && v < 1) {
+      return (a: previous, b: b.shape, mix: mix);
+    }
+    // Two samplers can either crossfade shapes or scale an open shape
+    // towards rest. Ease the amplitude change where the two modes meet.
+    final enter = crossfade ? ((elapsed - blend) / 24).clamp(0.0, 1.0) : 1.0;
+    final leave = lo + 1 < _beats.length && _beats[lo + 1].shape != b.shape
+        ? ((end - time) / 24).clamp(0.0, 1.0)
+        : 1.0;
+    final aperture = 1 - (1 - strength) * math.min(enter, leave);
+    final amount = resumed
+        ? attack
+        : previous == b.shape
+        ? 1.0
+        : mix;
+    return (a: 'closed', b: b.shape, mix: aperture * amount * release);
   }
 }
