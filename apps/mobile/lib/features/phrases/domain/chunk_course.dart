@@ -366,7 +366,14 @@ Map<String, List<ChunkSense>> _buildIndex(List<ChunkSense> lessons) {
 Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
   final raw = text.trim().split(RegExp(r'\s+'));
   final tokens = raw
-      .map((s) => _words.firstMatch(s)?.group(0)?.toLowerCase() ?? '')
+      .map(
+        (s) =>
+            _words
+                .firstMatch(s.replaceAll("’", "'"))
+                ?.group(0)
+                ?.toLowerCase() ??
+            '',
+      )
       .toList();
   for (int i = 0; i < tokens.length; i++) {
     final group = (library ?? defaultLibrary)._starts[tokens[i]];

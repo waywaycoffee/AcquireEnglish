@@ -290,6 +290,7 @@ class _Lesson extends ConsumerStatefulWidget {
 class _LessonState extends ConsumerState<_Lesson> {
   late int index = widget.initial;
   ChunkTask? task;
+  late final quizLessons = ref.read(chunkLibraryProvider).lessons;
   final mistakes = <String>{};
   final answers = <(String, ChunkTask), String>{};
   final seed = DateTime.now().millisecondsSinceEpoch;
@@ -305,7 +306,7 @@ class _LessonState extends ConsumerState<_Lesson> {
     final mode = task;
     final q = mode == null || mode == ChunkTask.talk
         ? null
-        : challengeFor(c, mode, seed + index);
+        : challengeFor(c, mode, seed + index, lessons: quizLessons);
     final chosen = mode == null ? null : answers[(c.id, mode)];
     final text = switch (mode) {
       ChunkTask.blank => c.blank,
