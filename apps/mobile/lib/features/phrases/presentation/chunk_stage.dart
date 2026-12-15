@@ -16,7 +16,9 @@ class ChunkStage extends ConsumerStatefulWidget {
     required this.lesson,
     required this.text,
     required this.reaction,
+    this.neighbors = const [],
   });
+  final List<ChunkSense> neighbors;
   final ChunkSense lesson;
   final String text;
   final CoachMotion reaction;
@@ -25,12 +27,34 @@ class ChunkStage extends ConsumerStatefulWidget {
 }
 
 class _ChunkStageState extends ConsumerState<ChunkStage> {
+  Timer? warmup;
+  bool requested = false;
+  void scheduleVoice() {
+    if (!requested) return;
+    warmup?.cancel();
+    final n = ticket;
+    warmup = Timer(const Duration(milliseconds: 550), () async {
+      for (final c in widget.neighbors) {
+        if (!mounted || n != ticket || !requested) return;
+        try {
+          await ref
+              .read(companionVoiceProvider)
+              .resolve(ref.read(learningSettingsProvider), c.example);
+        } catch (_) {
+          return;
+        }
+      }
+    });
+  }
+
   final speech = MiaSpeech();
   int ticket = 0;
   bool loading = false;
   WordPronunciationService? player;
   void stop() {
+    warmup?.cancel();
     ticket++;
+
     speech.stop();
     loading = false;
     final current = player;
@@ -43,6 +67,9 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.text != widget.text || oldWidget.lesson != widget.lesson)
       stop();
+    if (oldWidget.lesson != widget.lesson) {
+      scheduleVoice();
+    }
   }
 
   @override
@@ -53,9 +80,11 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
 
   Future<void> read() async {
     if (loading || player != null) {
+      requested = false;
       setState(stop);
       return;
     }
+    warmup?.cancel();
     final n = ++ticket;
     final text = widget.text.contains('___')
         ? widget.lesson.example
@@ -72,6 +101,8 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
               settings.selectedDigitalHuman.id)
         return;
       final service = ref.read(wordPronunciationServiceProvider);
+      requested = true;
+      scheduleVoice();
       speech.prepare(text);
       setState(() {
         loading = false;
@@ -84,7 +115,8 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
           if (n == ticket) speech.duration(d);
         },
         onAudioPosition: (d) {
-          if (n == ticket) speech.position(d);
+          if (!mounted || n != ticket) return;
+          speech.position(d);
         },
       );
     } catch (_) {
@@ -97,6 +129,7 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
         setState(() {
           player = null;
           loading = false;
+
           speech.stop();
         });
     }
@@ -120,9 +153,10 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
           children: [
             Row(
               children: [
-                ClipOval(
+                Flexible(
+                  flex: 2,
                   child: SizedBox.square(
-                    dimension: 78,
+                    dimension: 132,
                     child: CompanionDhFace(
                       persona: persona,
                       speech: speech,
@@ -156,101 +190,7 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
             ),
             const SizedBox(height: 8),
             Text(lesson.setup, style: Theme.of(context).textTheme.titleMedium),
-            SizedBox(
-              height: 72,
-              child: RepaintBoundary(
-                child: TweenAnimationBuilder<double>(
-                  key: ValueKey(lesson.id),
-                  tween: Tween(begin: 0.0, end: 1.0),
-                  duration: reduced
-                      ? Duration.zero
-                      : const Duration(milliseconds: 1500),
-                  curve: Curves.easeInOutCubic,
-                  builder: (context, t, child) {
-                    final (icon, from, to, target) = switch (lesson.id) {
-                      'pick.lift' => (
-                        Icons.edit,
-                        const Alignment(-.8, 1),
-                        const Alignment(.65, -1),
-                        Icons.back_hand_outlined,
-                      ),
-                      'pick.collect' => (
-                        Icons.directions_car_filled,
-                        const Alignment(-1, 0),
-                        const Alignment(.55, 0),
-                        Icons.school,
-                      ),
-                      'pick.learn' => (
-                        Icons.translate,
-                        const Alignment(-1, -1),
-                        const Alignment(.55, 0),
-                        Icons.hearing,
-                      ),
-                      'look.for' => (
-                        Icons.search,
-                        const Alignment(-1, 0),
-                        const Alignment(.65, 0),
-                        Icons.confirmation_number_outlined,
-                      ),
-                      _ => (
-                        switch (lesson.id) {
-                          'look.after' => Icons.child_care,
-                          'give.up' => Icons.extension,
-                          'decision' => Icons.alt_route,
-                          'break' => Icons.coffee,
-                          'homework' => Icons.menu_book,
-                          'bed' => Icons.bed,
-                          'bus' => Icons.directions_bus,
-                          'shower' => Icons.shower,
-                          'attention' => Icons.arrow_forward,
-                          'time' => Icons.timer,
-                          'mistake' => Icons.edit_note,
-                          'walk' => Icons.directions_walk,
-                          'photos' => Icons.photo_camera,
-                          'dishes' => Icons.soup_kitchen,
-                          'good' => Icons.mic,
-                          'proud' => Icons.emoji_events,
-                          'ready' => Icons.luggage,
-                          'interested' => Icons.smart_toy,
-                          'afraid' => Icons.thunderstorm,
-                          'late' => Icons.alarm,
-                          'front' => Icons.hotel,
-                          'way' => Icons.local_taxi,
-                          'mind' => Icons.window,
-                          'about' => Icons.sports_tennis,
-                          'like' => Icons.local_drink,
-                          'help' => Icons.shopping_bag,
-                          _ => Icons.place_outlined,
-                        },
-                        const Alignment(-1, 0),
-                        const Alignment(.55, 0),
-                        switch (lesson.scene) {
-                          school => Icons.school,
-                          home => Icons.home_rounded,
-                          _ => Icons.flight_takeoff,
-                        },
-                      ),
-                    };
-                    return Stack(
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Icon(target, size: 34),
-                        ),
-                        Align(
-                          alignment: Alignment.lerp(from, to, t)!,
-                          child: Icon(
-                            icon,
-                            size: 30,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
+            const SizedBox(height: 10),
             AnimatedSwitcher(
               duration: reduced
                   ? Duration.zero

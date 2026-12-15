@@ -29,6 +29,14 @@ class ChunkProduction(unittest.TestCase):
             "question": "Will it rain again?",
         }
 
+    def test_sense_cues(self):
+        row = dict(self.card, cues=["storm", "sky", "storm"])
+        word = f.compile_book(self.queue, [row])["words"][0]
+        self.assertEqual(word["cues"], ["storm", "sky"])
+        for bad in ("text", ["wrong cue"], [None], ["x"] * 33):
+            with self.assertRaises(ValueError):
+                f.compile_book(self.queue, [dict(row, cues=bad)])
+
     def test_split_and_boundary(self):
         matches = dict(f.grams("She picked it up. Wait here!"))
         self.assertEqual(matches["pick up"], [(4, 10), (14, 16)])

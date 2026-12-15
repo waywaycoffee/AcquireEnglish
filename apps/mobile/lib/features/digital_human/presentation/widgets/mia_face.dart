@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'speech_actor.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +8,7 @@ import '../../domain/face_grid_expression.dart';
 import '../../domain/mia_expression.dart';
 import '../../domain/mia_gestures.dart';
 import '../../domain/mia_speech.dart';
+import '../../domain/semantic_motion.dart';
 
 // Centers in each original 720x720 portrait. Each role samples only its own
 // assets. An uncalibrated pack uses FaceGridAvatar until it has landmarks.
@@ -127,7 +129,7 @@ class MiaFace extends StatefulWidget {
         !_anchors.containsKey(personaId) ||
         MediaQuery.disableAnimationsOf(context))
       return fallback;
-    return MiaFace(
+    final face = MiaFace(
       key: ValueKey('speech-face-$personaId'),
       speech: speech,
       personaId: personaId,
@@ -136,6 +138,9 @@ class MiaFace extends StatefulWidget {
       expressionOverride: expressionOverride,
       fallback: fallback,
     );
+    return personaId == 'mia'
+        ? SpeechActor(speech: speech, motion: motion, face: face)
+        : face;
   }
 
   @override
@@ -310,16 +315,26 @@ class _MiaPainter extends CustomPainter {
           active &&
           (speech.question || expressionHint == FaceExpression.expect),
     );
-    final intent =
+    final semantic = timed ? speech.currentAction : null;
+    final intent = switch (motion) {
+      CoachMotion.celebrating ||
+      CoachMotion.encouraging => faceExpressionFor(motion),
+      _
+          when semantic != null &&
+              (expressionHint == null ||
+                  expressionHint == FaceExpression.demo) =>
+        motionExpression(semantic),
+      _ =>
         expressionHint ??
-        switch (motion) {
-          CoachMotion.encouraging ||
-          CoachMotion.celebrating => faceExpressionFor(motion),
-          _ when !active => faceExpressionFor(motion),
-          _ when speech.praise => FaceExpression.praise,
-          _ when speech.question => FaceExpression.expect,
-          _ => FaceExpression.demo,
-        };
+            switch (motion) {
+              CoachMotion.encouraging ||
+              CoachMotion.celebrating => faceExpressionFor(motion),
+              _ when !active => faceExpressionFor(motion),
+              _ when speech.praise => FaceExpression.praise,
+              _ when speech.question => FaceExpression.expect,
+              _ => FaceExpression.demo,
+            },
+    };
     final gesture = gestures.sample(t, intent);
     // Blend both cues into a single nod. While listening, favor the one-off
     // acknowledgement so a long answer doesn't trigger a nod on every loop.

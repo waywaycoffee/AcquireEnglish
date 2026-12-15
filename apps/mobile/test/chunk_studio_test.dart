@@ -1,3 +1,6 @@
+import 'package:common_learn_english/features/phrases/domain/chunk_course.dart';
+import 'package:common_learn_english/features/phrases/presentation/chunk_stage.dart';
+import 'package:common_learn_english/features/digital_human/domain/coach_animation_timeline.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +19,40 @@ class _Book extends PhraseBookNotifier {
 }
 
 void main() {
+  testWidgets('stage survives rapid navigation and reduced motion', (
+    tester,
+  ) async {
+    Widget show(int i, {bool reduced = false}) => ProviderScope(
+      overrides: [learningSettingsProvider.overrideWith(_Settings.new)],
+      child: MaterialApp(
+        home: Scaffold(
+          body: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: ChunkStage(
+              lesson: chunkCourse[i],
+              text: chunkCourse[i].example,
+              reaction: CoachMotion.idle,
+              neighbors: [if (i > 0) chunkCourse[i - 1], chunkCourse[i + 1]],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpWidget(show(0));
+    final stage = tester.state(find.byType(ChunkStage));
+    for (final i in [1, 2, 3, 2, 1, 0]) {
+      await tester.pumpWidget(show(i));
+      await tester.pump(const Duration(milliseconds: 55));
+      expect(tester.state(find.byType(ChunkStage)), same(stage));
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(show(3, reduced: true));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text(chunkCourse[3].example), findsOneWidget);
+    expect(find.text(chunkCourse[0].example), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('open from a sentence, disambiguate, switch tasks and return', (
     tester,
   ) async {

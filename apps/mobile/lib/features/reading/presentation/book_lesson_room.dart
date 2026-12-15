@@ -245,9 +245,11 @@ class _LessonProgress extends StatelessWidget {
     this.color,
     this.ink, {
     this.free = false,
+    this.warmup = false,
     this.toggle,
   });
   final bool free;
+  final bool warmup;
   final VoidCallback? toggle;
   final BookLesson lesson;
   final Color color;
@@ -273,6 +275,8 @@ class _LessonProgress extends StatelessWidget {
             Icon(
               lesson.finished
                   ? Icons.check_circle_rounded
+                  : warmup
+                  ? Icons.landscape_rounded
                   : Icons.auto_stories_rounded,
               size: 17,
               color: color,
@@ -281,7 +285,11 @@ class _LessonProgress extends StatelessWidget {
             Flexible(
               flex: 3,
               child: Text(
-                free ? '课堂已暂停' : lesson.label,
+                free
+                    ? '课堂已暂停'
+                    : warmup
+                    ? '看图热身'
+                    : lesson.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

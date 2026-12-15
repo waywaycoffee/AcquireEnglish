@@ -73,53 +73,63 @@ String? readingCachedSpeechPath(
 
 /// Split [text] into sentence units with absolute word indices.
 List<ReadingSpeakUnit> splitReadingSpeakUnits(String text) {
-  final List<ReadingToken> tokens = tokenizeReadingText(text);
-  final List<int> wordAbs = <int>[
-    for (int i = 0; i < tokens.length; i++)
-      if (tokens[i].isWord) i,
-  ];
-  if (wordAbs.isEmpty) return const <ReadingSpeakUnit>[];
+  final words = tokenizeReadingText(
+    text,
+  ).where((token) => token.isWord).toList();
+  if (words.isEmpty) return const <ReadingSpeakUnit>[];
 
-  final List<ReadingSpeakUnit> units = <ReadingSpeakUnit>[];
-  int cursor = 0;
-  while (cursor < text.length) {
-    while (cursor < text.length && text[cursor].trim().isEmpty) {
-      cursor += 1;
+  final units = <ReadingSpeakUnit>[];
+  final endings = RegExp(r'''[.!?…。！？]+[”’"'»）)\]]*|\n[ \t]*\n+''');
+  final abbreviation = RegExp(
+    r'(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs)\.|\b[A-Z]\.)$',
+  );
+  final attribution = RegExp(r'[ \t]+[a-z]');
+  int start = 0;
+  int firstWord = 0;
+
+  void addUnit(int end) {
+    while (start < end && text[start].trim().isEmpty) {
+      start++;
     }
-    if (cursor >= text.length) break;
-    final ({int start, int end, String text}) bounds = sentenceBounds(
-      text,
-      cursor,
-      cursor + 1,
-    );
-    final String sentence = bounds.text;
-    if (sentence.isEmpty) {
-      cursor = bounds.end;
-      continue;
+    int lastWord = firstWord;
+    while (lastWord < words.length && words[lastWord].start < end) {
+      lastWord++;
     }
-    int firstWord = -1;
-    int count = 0;
-    for (int wi = 0; wi < wordAbs.length; wi++) {
-      final ReadingToken t = tokens[wordAbs[wi]];
-      if (t.end <= bounds.start) continue;
-      if (t.start >= bounds.end) break;
-      if (firstWord < 0) firstWord = wi;
-      count += 1;
-    }
-    if (firstWord >= 0 && count > 0) {
+    final spoken = text.substring(start, end).trimRight();
+    if (lastWord > firstWord) {
       units.add(
         ReadingSpeakUnit(
-          text: sentence,
-          startChar: bounds.start,
-          endChar: bounds.end,
+          text: spoken,
+          startChar: start,
+          endChar: start + spoken.length,
           firstWordIndex: firstWord,
-          wordCount: count,
+          wordCount: lastWord - firstWord,
         ),
       );
     }
-    cursor = bounds.end;
-    if (cursor <= bounds.start) cursor = bounds.start + 1;
+    firstWord = lastWord;
+    start = end;
   }
+
+  for (final match in endings.allMatches(text)) {
+    final punctuation = match.group(0)!;
+    if (punctuation.startsWith('\n')) {
+      addUnit(match.start);
+      start = match.end;
+      continue;
+    }
+    if (punctuation == '.' &&
+        (abbreviation.hasMatch(text.substring(start, match.end)) ||
+            (match.end < text.length && text[match.end].trim().isNotEmpty))) {
+      continue;
+    }
+    if (RegExp(r'''[”’"']$''').hasMatch(punctuation) &&
+        attribution.matchAsPrefix(text, match.end) != null) {
+      continue;
+    }
+    addUnit(match.end);
+  }
+  addUnit(text.length);
   return units;
 }
 
@@ -163,8 +173,9 @@ List<ReadingSpeakUnit> splitReadingSpeakChunks(
   for (final ReadingSpeakUnit sentence in sentences) {
     final String piece = sentence.text.trim();
     if (piece.isEmpty) continue;
-    final int nextLen =
-        buf.isEmpty ? piece.length : buf.length + 1 + piece.length;
+    final int nextLen = buf.isEmpty
+        ? piece.length
+        : buf.length + 1 + piece.length;
     if (buf.isNotEmpty && nextLen > budget) {
       flush();
     }
@@ -188,10 +199,10 @@ List<ReadingSpeakUnit> splitReadingSpeakChunks(
 
 /// Match ECS `_doc_segment`: lowercase, non-alnum to `-`, trim hyphens, cap 80.
 String readingSharedPackSegment(String raw, {String fallback = 'doc'}) {
-  var cleaned = raw
-      .trim()
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z0-9_\-]+'), '-');
+  var cleaned = raw.trim().toLowerCase().replaceAll(
+    RegExp(r'[^a-z0-9_\-]+'),
+    '-',
+  );
   cleaned = cleaned.replaceAll(RegExp(r'^-+|-+$'), '');
   if (cleaned.length > 80) cleaned = cleaned.substring(0, 80);
   return cleaned.isEmpty ? fallback : cleaned;
@@ -382,13 +393,26 @@ List<ReadingSpeakUnit> alignPublishedNarration(
     for (int j = i; j < units.length && j < i + 10; j++) {
       final ReadingSpeakUnit last = units[j];
       final String text = page.substring(first.startChar, last.endChar).trim();
-      final String canonical = words.allMatches(text.toLowerCase()).map((Match m) => m[0]!).join(' ');
-      final String key = sha256.convert(utf8.encode(canonical)).toString().substring(0,24);
+      final String canonical = words
+          .allMatches(text.toLowerCase())
+          .map((Match m) => m[0]!)
+          .join(' ');
+      final String key = sha256
+          .convert(utf8.encode(canonical))
+          .toString()
+          .substring(0, 24);
       final Object? hash = index[key];
       if (hash is! String || !valid.hasMatch(hash)) continue;
-      urls[normalizeReadingSpeechText(text)] = absoluteUrl('/media/reading/tts/${readingVoiceSegment(voice)}/$hash.mp3');
-      chosen = ReadingSpeakUnit(text: text, startChar:first.startChar, endChar:last.endChar,
-        firstWordIndex:first.firstWordIndex, wordCount:last.firstWordIndex+last.wordCount-first.firstWordIndex);
+      urls[normalizeReadingSpeechText(text)] = absoluteUrl(
+        '/media/reading/tts/${readingVoiceSegment(voice)}/$hash.mp3',
+      );
+      chosen = ReadingSpeakUnit(
+        text: text,
+        startChar: first.startChar,
+        endChar: last.endChar,
+        firstWordIndex: first.firstWordIndex,
+        wordCount: last.firstWordIndex + last.wordCount - first.firstWordIndex,
+      );
       i = j;
       break;
     }

@@ -167,3 +167,38 @@ def test_shelf_thumbnails_are_optional_and_invalidated(tmp_path, monkeypatch):
     assert pymupdf.Pixmap(str(thumbnail)).width <= 420
     source.write_bytes(original + b" ")
     assert tb._shelf_cover("book", source.name) == source.name
+
+
+def test_detail_revalidates_when_missing_oss_assets_become_local(tmp_path, monkeypatch):
+    directory = tmp_path / "lake"
+    assets = directory / "v3"
+    assets.mkdir(parents=True)
+    page = {"image": "v3/page-001.jpg", "englishAudio": "v3/voice.mp3"}
+    (directory / "book.json").write_text(
+        json.dumps({"book_id": "lake", "pages": [page]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(tb, "_tapbooks_root", lambda: tmp_path)
+    monkeypatch.setattr(tb.settings, "media_public_base", "https://reader.test/")
+    monkeypatch.setattr(
+        tb.cm, "public_url", lambda ns, rel: f"https://oss.test/{ns}/{rel}"
+    )
+
+    remote = asyncio.run(tb.get_tapbook("lake", _req()))
+    assert json.loads(remote.body)["pages"][0]["image_url"].startswith("https://oss.test/")
+    (assets / "page-001.jpg").touch()
+    (assets / "cover.jpg").touch()
+    req = _req({"If-None-Match": remote.headers["etag"], "Accept-Encoding": "gzip"})
+    restored = asyncio.run(tb.get_tapbook("lake", req))
+    assert restored.status_code == 200
+    assert restored.headers["etag"] != remote.headers["etag"]
+    assert restored.headers["content-encoding"] == "gzip"
+    payload = json.loads(gzip.decompress(restored.body))
+    base = "https://reader.test/media/reading/tapbooks/lake/v3"
+    assert payload["cover_url"] == f"{base}/cover.jpg"
+    assert payload["pages"][0]["image_url"] == f"{base}/page-001.jpg"
+    assert payload["pages"][0]["english_audio_url"].startswith("https://oss.test/")
+    unchanged = _req({"If-None-Match": restored.headers["etag"]})
+    assert asyncio.run(tb.get_tapbook("lake", unchanged)).status_code == 304
+    (assets / "voice.mp3").touch()
+    local = asyncio.run(tb.get_tapbook("lake", unchanged))
+    assert json.loads(local.body)["pages"][0]["english_audio_url"] == f"{base}/voice.mp3"

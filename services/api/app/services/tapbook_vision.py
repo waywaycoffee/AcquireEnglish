@@ -50,27 +50,28 @@ Use only letters, spaces, commas and apostrophes within each sentence. End only 
 For two pictures ask different kinds of questions (action, position, object or color).
 Use child-friendly English. Only report observations with confidence of at least 0.86. No markdown."""
 _VERSION = hashlib.sha256(_SYSTEM.encode()).hexdigest()[:12]
-_recent: OrderedDict[int, deque[float]] = OrderedDict()
+_recent: OrderedDict[tuple[int, bool], deque[float]] = OrderedDict()
 _pending: dict[str, asyncio.Task[list[dict[str, str]]]] = {}
 _active: set[int] = set()
 
 
-def admit(user_id: int) -> bool:
+def admit(user_id: int, *, prepared: bool = False) -> bool:
     """Bound metadata reads per account, including malformed and cached lookups."""
     now = time.monotonic()
-    requests = _recent.setdefault(user_id, deque())
+    key = (user_id, prepared)  # Passive lookups never starve deliberate picture questions.
+    requests = _recent.setdefault(key, deque())
     while requests and requests[0] <= now - 60:
         requests.popleft()
     if len(requests) >= 20:
         return False
     requests.append(now)
-    _recent.move_to_end(user_id)
+    _recent.move_to_end(key)
     if len(_recent) > 8192:
         _recent.popitem(last=False)
     return True
 
 
-def _read_image(directory: Path, image: Any) -> bytes | None:
+def _image_path(directory: Path, image: Any) -> Path | None:
     if not isinstance(image, str) or not image or any(c in image for c in (":", "\\", "\x00")):
         return None
     rel = Path(image)
@@ -83,6 +84,13 @@ def _read_image(directory: Path, image: Any) -> bytes | None:
     if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
         return None
     if path.stat().st_size > _MAX_BYTES:
+        return None
+    return path
+
+
+def _read_image(directory: Path, image: Any) -> bytes | None:
+    path = _image_path(directory, image)
+    if not path:
         return None
     with path.open("rb") as source:
         data = source.read(_MAX_BYTES + 1)
@@ -128,7 +136,9 @@ _UNSAFE = re.compile(
 )
 
 
-def _observations(payload: Any, *, cached: bool = False) -> list[dict[str, str]]:
+def _observations(
+    payload: Any, *, cached: bool = False, scores: list[float] | None = None
+) -> list[dict[str, str]]:
     """Only pass bounded, single, visually grounded phrases into tutor context."""
     if not isinstance(payload, list):
         return []
@@ -170,6 +180,8 @@ def _observations(payload: Any, *, cached: bool = False) -> list[dict[str, str]]
             fields[key] = text
         if len(fields) == 5:
             results.append(fields)
+            if scores is not None and not cached:
+                scores.append(float(confidence))
         if len(results) == 2:
             break
     return results
@@ -199,12 +211,20 @@ async def _describe(jpeg: bytes, model: str, attempt: tapbook_budget.Attempt) ->
         payload = response.json()
         attempt.measure(payload)
         text = payload["choices"][0]["message"]["content"]
+    return parse_observations(text)
+
+
+def parse_observations(text: Any, *, allow_single: bool = False) -> list[Any]:
+    """Decode model output, keeping confidence for the acceptance check."""
     if isinstance(text, list):
         text = "".join(part.get("text", "") for part in text if isinstance(part, dict))
     if not isinstance(text, str) or len(text) > 6000:
         raise ValueError("invalid vision reply")
     value = json.loads(re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text))
     rows = value["observations"] if isinstance(value, dict) else value
+    # Some local models use a single object instead of a one-element array.
+    if allow_single and isinstance(rows, dict):
+        return [rows]
     if not isinstance(rows, list):
         raise ValueError("missing observations")
     return rows
@@ -237,7 +257,7 @@ def _read_cache(path: Path) -> list[dict[str, str]] | None:
                 retry = rows.get("retry_at")
                 if type(retry) in (int, float) and time.time() < retry <= time.time() + 901:
                     return []
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         pass
     return None
 
@@ -248,13 +268,97 @@ def _publish(path: Path, value: Any) -> None:
     tmp.replace(path)
 
 
+def _cloud_model() -> str:
+    return (settings.scene_vl_model or "").strip() or "qwen3-vl-plus"
+
+
+def _cache_root() -> Path:
+    return Path(settings.media_cache_dir).expanduser() / ".tapbook-vision"
+
+
+def _cloud_path(raw: bytes, model: str) -> Path:
+    # Keep the original key format so previously paid pages remain reusable.
+    digest = hashlib.sha256(f"{_VERSION}:{model}:".encode())
+    digest.update(raw)
+    return _cache_root() / f"{digest.hexdigest()}.json"
+
+
+def offline_path(raw: bytes) -> Path:
+    """Address an accepted batch result by the original page, never its thumbnail."""
+    return _cache_root() / "offline" / _VERSION / f"{hashlib.sha256(raw).hexdigest()}.json"
+
+
+def _valid_model(model: Any) -> bool:
+    return isinstance(model, str) and bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:+/-]{0,159}", model))
+
+
+def _read_offline(path: Path) -> list[dict[str, str]]:
+    try:
+        if path.stat().st_size > 4096:
+            return []
+        entry = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):
+        return []
+    if (not isinstance(entry, dict) or entry.get("source") != "offline"
+            or entry.get("version") != _VERSION or entry.get("sha256") != path.stem
+            or not _valid_model(entry.get("model"))):
+        return []
+    return _observations(entry.get("observations"), cached=False)
+
+
+def _cached(cloud: Path, offline: Path) -> list[dict[str, str]] | None:
+    # Keep the distinction between a negative cache entry ([]) and a miss
+    # (None). Only a miss can authorize a new provider request.
+    previous = _read_cache(cloud)
+    if previous:
+        return previous
+    return _read_offline(offline) or previous
+
+
+def cached_illustrations(raw: bytes) -> list[dict[str, str]]:
+    """Read only usable observations without creating files or reserving quota."""
+    return _cached(_cloud_path(raw, _cloud_model()), offline_path(raw)) or []
+
+
+def publish_offline(raw: bytes, rows: Any, *, model: str) -> list[dict[str, str]]:
+    """Accept a local model result, preserving any successful existing work."""
+    if not raw or len(raw) > _MAX_BYTES or not _valid_model(model):
+        return []
+    scores: list[float] = []
+    observations = _observations(rows, cached=False, scores=scores)
+    if not observations:
+        return []
+    cloud = _cloud_path(raw, _cloud_model())
+    offline = offline_path(raw)
+    offline.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        # Same image lock as the live worker. A running cloud analysis has
+        # priority; a batch worker may retry this page on its next sweep.
+        with FileLock(cloud.with_suffix(".lock"), timeout=0.5):
+            cached = _cached(cloud, offline)
+            if cached:
+                return cached
+            _publish(offline, {
+                "source": "offline",
+                "model": model,
+                "version": _VERSION,
+                "sha256": offline.stem,
+                "observations": [
+                    dict(row, confidence=score) for row, score in zip(observations, scores)
+                ],
+            })
+            return observations
+    except Timeout:
+        return _cached(cloud, offline) or []
+
+
 async def _generate(
-    path: Path, raw: bytes, model: str, user_id: int
+    path: Path, offline: Path, raw: bytes, model: str, user_id: int
 ) -> list[dict[str, str]]:
     try:
         # Other workers might be rendering this same page. Do not spend two slots.
         with FileLock(path.with_suffix(".lock"), timeout=0):
-            cached = _read_cache(path)
+            cached = _cached(path, offline)
             if cached is not None:
                 return cached
             with _slot(path.parent) as available:
@@ -286,7 +390,7 @@ async def _generate(
         # Another API worker owns the render. Its result becomes visible atomically.
         for _ in range(_TIMEOUT * 4):
             await asyncio.sleep(0.25)
-            cached = _read_cache(path)
+            cached = _cached(path, offline)
             if cached is not None:
                 return cached
         return []
@@ -305,24 +409,23 @@ async def observe(directory: Path, image: Any, *, user_id: int) -> list[dict[str
         raw = await asyncio.to_thread(_read_image, directory, image)
         if not raw:
             return []
-        model = (settings.scene_vl_model or "").strip() or "qwen3-vl-plus"
-        digest = hashlib.sha256(f"{_VERSION}:{model}:".encode() + raw).hexdigest()
-        root = Path(settings.media_cache_dir).expanduser() / ".tapbook-vision"
-        root.mkdir(parents=True, exist_ok=True)
-        path = root / f"{digest}.json"
+        model = _cloud_model()
+        path = _cloud_path(raw, model)
+        offline = offline_path(raw)
+        path.parent.mkdir(parents=True, exist_ok=True)
     except (OSError, ValueError, RuntimeError):
         return []
 
     # Wait for completion of both the shared result and its ledger entry.
     task = _pending.get(str(path))
     if task is None:
-        cached = _read_cache(path)
+        cached = _cached(path, offline)
         if cached is not None:
             return cached
         if (not (settings.dashscope_api_key or "").strip()
                 or len(_pending) >= _SLOTS or user_id in _active):
             return []
-        task = asyncio.create_task(_generate(path, raw, model, user_id))
+        task = asyncio.create_task(_generate(path, offline, raw, model, user_id))
         _active.add(user_id)
         _pending[str(path)] = task
     return await asyncio.shield(task)

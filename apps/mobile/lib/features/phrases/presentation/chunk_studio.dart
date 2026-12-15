@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../sync/data/acquire_api_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
@@ -128,7 +129,7 @@ class _StudioState extends ConsumerState<_Studio> {
           builder: (_) => _Lesson(
             group,
             index,
-            selected == '原文' && !widget.fromPage ? widget.sentence : '',
+            selected == '原文' && identical(group, items) ? widget.sentence : '',
           ),
         ),
       );
@@ -155,36 +156,14 @@ class _StudioState extends ConsumerState<_Studio> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Card(
-                  color: Theme.of(context).colorScheme.secondaryContainer,
-                  child: ExpansionTile(
-                    leading: const Icon(Icons.mark_email_unread_outlined),
-                    title: const Text('今日故事 · 时光胶囊'),
-                    subtitle: Text(
-                      saved.isEmpty ? '先读一篇示范故事，收藏后优先复习你的语块' : '根据收藏与复习记录选词',
-                    ),
-                    childrenPadding: const EdgeInsets.all(16),
-                    children: [
-                      Text(
-                        storyFor(story),
-                        style: const TextStyle(fontSize: 17, height: 1.45),
-                      ),
-                      Wrap(
-                        children: [
-                          for (final c in story)
-                            TextButton(
-                              onPressed: () => lesson(story, story.indexOf(c)),
-                              child: Text(c.phrase),
-                            ),
-                        ],
-                      ),
-                      FilledButton.tonal(
-                        onPressed: () =>
-                            _talk(context, ref, story.last, storyFor(story)),
-                        child: const Text('和老师一起续写'),
-                      ),
-                    ],
+                _StoryCard(
+                  key: ValueKey(story.map((c) => c.id).join('|')),
+                  scenes: story,
+                  saved: saved.isNotEmpty,
+                  support: story.any(
+                    (c) => entries[c.cardId]?.isDue() ?? false,
                   ),
+                  onStudy: (i) => lesson(story, i),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -263,8 +242,10 @@ Future<void> _talk(
   BuildContext context,
   WidgetRef ref,
   ChunkSense c,
-  String passage,
-) => openImmersiveTutorOrGrammar(
+  String passage, {
+  List<ChunkSense>? targets,
+  bool support = false,
+}) => openImmersiveTutorOrGrammar(
   context,
   ref,
   asSheet: true,
@@ -273,8 +254,7 @@ Future<void> _talk(
     materialId: c.cardId,
     contextExcerpt: c.example,
     chinese: c.meaning,
-    contextPassage:
-        '$passage\nPractice "${c.phrase}" (${c.meaning}). Ask one question at a time. ${c.question}',
+    contextPassage: '$passage\n${tutorPlan(targets ?? [c], support: support)}',
   ),
 );
 
@@ -298,11 +278,18 @@ class _LessonState extends ConsumerState<_Lesson> {
   @override
   Widget build(BuildContext context) {
     final c = widget.items[index];
-    final saved = ref.watch(
+    final source = sourceForSense(
+      widget.source,
+      c,
+      ref.read(chunkLibraryProvider),
+    );
+    final record = ref.watch(
       phraseBookProvider.select(
-        (rows) => rows.any((e) => !e.archived && e.id == c.cardId),
+        (rows) =>
+            rows.where((e) => !e.archived && e.id == c.cardId).firstOrNull,
       ),
     );
+    final saved = record != null;
     final mode = task;
     final q = mode == null || mode == ChunkTask.talk
         ? null
@@ -327,7 +314,7 @@ class _LessonState extends ConsumerState<_Lesson> {
                 ? null
                 : () => ref
                       .read(phraseBookProvider.notifier)
-                      .studySense(c, source: widget.source),
+                      .studySense(c, source: source),
             icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
           ),
         ],
@@ -336,120 +323,193 @@ class _LessonState extends ConsumerState<_Lesson> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                if (!chatting)
-                  ChunkStage(
-                    lesson: c,
-                    text: text,
-                    reaction: chosen == null
-                        ? (mode == null
-                              ? CoachMotion.idle
-                              : CoachMotion.listening)
-                        : chosen == q?.answer
-                        ? CoachMotion.celebrating
-                        : CoachMotion.encouraging,
-                  ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 6,
-                  children: [
-                    ChoiceChip(
-                      label: const Text('示范'),
-                      selected: mode == null,
-                      onSelected: (_) => setState(() => task = null),
-                    ),
-                    for (final m in ChunkTask.values)
-                      ChoiceChip(
-                        label: Text(m.title),
-                        selected: mode == m,
-                        onSelected: (_) => setState(() => task = m),
+            child: LayoutBuilder(
+              builder: (context, bounds) => Column(
+                children: [
+                  if (!chatting)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: bounds.maxHeight * .56,
                       ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                if (mode == null) ...[
-                  Text(
-                    c.phrase,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  Text(
-                    c.meaning,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  if (widget.source.isNotEmpty) Text('原句 · ${widget.source}'),
-                  const SizedBox(height: 20),
-                  FilledButton(
-                    onPressed: () => setState(() => task = ChunkTask.meaning),
-                    child: const Text('开始练习'),
-                  ),
-                ] else if (q != null) ...[
-                  Text(
-                    q.prompt,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  for (final option in q.options)
-                    OutlinedButton(
-                      onPressed: chosen != null
-                          ? null
-                          : () async {
-                              setState(() => answers[(c.id, mode)] = option);
-                              final failed = option != q.answer;
-                              final firstError = failed && mistakes.add(c.id);
-                              final completed = ChunkTask.values
-                                  .take(4)
-                                  .every((m) => answers.containsKey((c.id, m)));
-                              await ref
-                                  .read(phraseBookProvider.notifier)
-                                  .studySense(
-                                    c,
-                                    source: widget.source,
-                                    result: firstError
-                                        ? PhraseReviewResult.needPractice
-                                        : completed && !mistakes.contains(c.id)
-                                        ? PhraseReviewResult.canUse
-                                        : null,
-                                  );
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                        child: ChunkStage(
+                          lesson: c,
+                          neighbors: [
+                            if (index + 1 < widget.items.length)
+                              widget.items[index + 1],
+                            if (index > 0) widget.items[index - 1],
+                          ],
+                          text: text,
+                          reaction: chosen == null
+                              ? (mode == null
+                                    ? CoachMotion.idle
+                                    : CoachMotion.listening)
+                              : chosen == q?.answer
+                              ? CoachMotion.celebrating
+                              : CoachMotion.encouraging,
+                        ),
+                      ),
+                    ),
+                  Expanded(
+                    child: ListView(
+                      key: ValueKey(c.id),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      children: [
+                        const SizedBox(height: 16),
+                        Wrap(
+                          spacing: 6,
+                          children: [
+                            ChoiceChip(
+                              label: const Text('示范'),
+                              selected: mode == null,
+                              onSelected: (_) => setState(() => task = null),
+                            ),
+                            for (final m in ChunkTask.values)
+                              ChoiceChip(
+                                label: Text(m.title),
+                                selected: mode == m,
+                                onSelected: (_) => setState(() => task = m),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        if (mode == null) ...[
+                          TweenAnimationBuilder<double>(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 210),
+                            tween: Tween(begin: 0, end: 1),
+                            curve: Curves.easeOutCubic,
+                            builder: (_, t, child) => Opacity(
+                              opacity: t,
+                              child: Transform.translate(
+                                offset: Offset(0, 10 * (1 - t)),
+                                child: child,
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  c.phrase,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.headlineMedium,
+                                ),
+                                Text(
+                                  c.meaning,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          if (source.isNotEmpty) Text('原句 · $source'),
+                          const SizedBox(height: 20),
+                          FilledButton(
+                            onPressed: () =>
+                                setState(() => task = ChunkTask.meaning),
+                            child: const Text('开始练习'),
+                          ),
+                        ] else if (q != null) ...[
+                          Text(
+                            q.prompt,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          for (final option in q.options)
+                            OutlinedButton(
+                              onPressed: chosen != null
+                                  ? null
+                                  : () async {
+                                      setState(
+                                        () => answers[(c.id, mode)] = option,
+                                      );
+                                      final failed = option != q.answer;
+                                      final firstError =
+                                          failed && mistakes.add(c.id);
+                                      final completed = ChunkTask.values
+                                          .take(4)
+                                          .every(
+                                            (m) =>
+                                                answers.containsKey((c.id, m)),
+                                          );
+                                      await ref
+                                          .read(phraseBookProvider.notifier)
+                                          .studySense(
+                                            c,
+                                            source: source,
+                                            result: firstError
+                                                ? PhraseReviewResult
+                                                      .needPractice
+                                                : completed &&
+                                                      !mistakes.contains(c.id)
+                                                ? PhraseReviewResult.canUse
+                                                : null,
+                                          );
+                                    },
+                              child: Text(
+                                chosen != null && option == q.answer
+                                    ? '✓  $option'
+                                    : chosen == option
+                                    ? '✗  $option'
+                                    : option,
+                              ),
+                            ),
+                          if (chosen != null) ...[
+                            Text(
+                              chosen == q.answer
+                                  ? '答对了 · 本题已完成'
+                                  : '再看一遍 · 已加入待复习',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            Text(q.reason),
+                            if (chosen != q.answer)
+                              TextButton.icon(
+                                icon: const Icon(Icons.replay),
+                                label: const Text('重试本题 · 保留复习记录'),
+                                onPressed: () => setState(
+                                  () => answers.remove((c.id, mode)),
+                                ),
+                              ),
+                            FilledButton(
+                              onPressed: () => setState(
+                                () => task = ChunkTask.values[mode.index + 1],
+                              ),
+                              child: const Text('继续'),
+                            ),
+                          ] else
+                            const Text('作答后自动收藏。四题全对延长复习间隔，错题保留在待复习。'),
+                        ] else ...[
+                          Text('用 ${c.phrase} 回答老师，试着换一个场景。'),
+                          FilledButton.icon(
+                            onPressed: () async {
+                              setState(() => chatting = true);
+                              try {
+                                await _talk(
+                                  context,
+                                  ref,
+                                  c,
+                                  '${c.setup} ${c.example}',
+                                  support:
+                                      mistakes.contains(c.id) ||
+                                      (record?.isDue() ?? false),
+                                );
+                              } finally {
+                                if (mounted) setState(() => chatting = false);
+                              }
                             },
-                      child: Text(
-                        chosen != null && option == q.answer
-                            ? '✓  $option'
-                            : chosen == option
-                            ? '✗  $option'
-                            : option,
-                      ),
+                            icon: const Icon(Icons.forum_outlined),
+                            label: const Text('进入伴读对话'),
+                          ),
+                        ],
+                      ],
                     ),
-                  if (chosen != null) ...[
-                    Text(
-                      chosen == q.answer ? '答对了 · 本题已完成' : '再看一遍 · 已加入待复习',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    Text(q.reason),
-                    FilledButton(
-                      onPressed: () => setState(
-                        () => task = ChunkTask.values[mode.index + 1],
-                      ),
-                      child: const Text('继续'),
-                    ),
-                  ] else
-                    const Text('作答后自动收藏。四题全对延长复习间隔，错题保留在待复习。'),
-                ] else ...[
-                  Text('用 ${c.phrase} 回答老师，试着换一个场景。'),
-                  FilledButton.icon(
-                    onPressed: () async {
-                      setState(() => chatting = true);
-                      try {
-                        await _talk(context, ref, c, '${c.setup} ${c.example}');
-                      } finally {
-                        if (mounted) setState(() => chatting = false);
-                      }
-                    },
-                    icon: const Icon(Icons.forum_outlined),
-                    label: const Text('进入伴读对话'),
                   ),
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -474,6 +534,111 @@ class _LessonState extends ConsumerState<_Lesson> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _StoryCard extends ConsumerStatefulWidget {
+  const _StoryCard({
+    super.key,
+    required this.scenes,
+    required this.saved,
+    required this.support,
+    required this.onStudy,
+  });
+  final List<ChunkSense> scenes;
+  final bool saved, support;
+  final ValueChanged<int> onStudy;
+  @override
+  ConsumerState<_StoryCard> createState() => _StoryCardState();
+}
+
+class _StoryCardState extends ConsumerState<_StoryCard> {
+  bool busy = false;
+  String? generated, title, question;
+  Future<void> generate() async {
+    if (busy) return;
+    setState(() => busy = true);
+    final scenes = widget.scenes;
+    try {
+      final response = await ref
+          .read(acquireApiClientProvider)
+          .chunkPractice(
+            chunks: scenes.map((c) => c.phrase).toList(),
+            sentences: scenes.map((c) => c.example).toList(),
+            cefr: widget.support ? 'A2' : 'B1',
+          );
+      if (!mounted) return;
+      if (!coversLessons(
+        response.story,
+        scenes,
+        ref.read(chunkLibraryProvider),
+      )) {
+        throw const FormatException('Missing targets');
+      }
+      setState(() {
+        generated = response.story.replaceAll('**', '');
+        title = response.title;
+        question = response.question;
+      });
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('未能生成包含全部目标语块的故事，已保留当前故事。')),
+        );
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scenes = widget.scenes;
+    final text = generated ?? storyFor(scenes);
+    return Card(
+      color: Theme.of(context).colorScheme.secondaryContainer,
+      child: ExpansionTile(
+        leading: const Icon(Icons.mark_email_unread_outlined),
+        title: Text('今日故事 · ${title ?? "时光胶囊"}'),
+        subtitle: Text(widget.saved ? '优先练习待复习和易错语块' : '先读一篇示范故事，收藏后优先复习你的语块'),
+        childrenPadding: const EdgeInsets.all(16),
+        children: [
+          Text(text, style: const TextStyle(fontSize: 17, height: 1.45)),
+          if (question != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                question!,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          Wrap(
+            children: [
+              for (int i = 0; i < scenes.length; i++)
+                TextButton(
+                  onPressed: () => widget.onStudy(i),
+                  child: Text(scenes[i].phrase),
+                ),
+            ],
+          ),
+          if (generated == null)
+            OutlinedButton(
+              onPressed: busy ? null : generate,
+              child: Text(busy ? '正在编写故事…' : '用这三个语块生成故事'),
+            ),
+          FilledButton.tonal(
+            onPressed: () => _talk(
+              context,
+              ref,
+              scenes.first,
+              text,
+              targets: scenes,
+              support: widget.support,
+            ),
+            child: const Text('和老师一起续写'),
+          ),
+        ],
       ),
     );
   }
