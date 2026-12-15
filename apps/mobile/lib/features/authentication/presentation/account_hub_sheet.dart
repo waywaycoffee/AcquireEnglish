@@ -72,6 +72,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
     try {
       final AcquireUser me =
           await ref.read(acquireApiClientProvider).fetchMe();
+      if (!mounted || ref.read(authSessionProvider).accessToken != auth.accessToken) return;
       await ref.read(authSessionProvider.notifier).updateProfile(
             displayName: me.displayName ?? auth.displayName,
             memberNo: me.memberNo,
@@ -105,8 +106,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
             email: DefaultAccount.email,
             displayName: DefaultAccount.displayName,
           );
-      ref.invalidate(cloudCatalogSyncProvider);
-      unawaited(syncCloudCatalogAndFeed(ref));
+      unawaited(ref.read(cloudCatalogSyncProvider.future));
       if (!mounted) {
         return;
       }
@@ -151,8 +151,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
     }
     setState(() => _busy = true);
     try {
-      ref.invalidate(cloudCatalogSyncProvider);
-      await syncCloudCatalogAndFeed(ref);
+      await ref.refresh(cloudCatalogSyncProvider.future);
       await _toast('已开始同步云端视频与字幕');
     } catch (error) {
       await _toast('同步失败：$error');

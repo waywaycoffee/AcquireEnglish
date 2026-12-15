@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import '../../player/domain/pronunciation_assessment.dart' show Pcm16MonoAudio;
 import 'companion_dialogue.dart';
 
 enum VoiceQuality { unknown, quiet, weak, crowded, clear }
@@ -54,4 +57,26 @@ String? readingVoiceReview({
     return '可能没听完整，请确认';
   }
   return null;
+}
+
+/// Use a standard PCM header and leave quiet or ambiguous recordings intact
+/// for server-side silence detection and transcript review.
+({String filename, Uint8List bytes}) readingUpload(
+  Uint8List recording,
+  VoiceQuality quality,
+) {
+  if (recording.length < 4 ||
+      String.fromCharCodes(recording.take(4)) != 'RIFF') {
+    return (filename: 'answer.m4a', bytes: recording);
+  }
+  final Pcm16MonoAudio audio = Pcm16MonoAudio.parseWav(recording);
+  if (audio.durationMs < 200 || audio.durationMs > 60000) {
+    throw const FormatException('Invalid recording duration');
+  }
+  final Pcm16MonoAudio clipped = quality == VoiceQuality.clear
+      ? audio.trimSilence()
+      : audio;
+  final Pcm16MonoAudio selected =
+      clipped.durationMs >= 300 && clipped.hasSpeechEnergy ? clipped : audio;
+  return (filename: 'answer.wav', bytes: selected.toWav());
 }

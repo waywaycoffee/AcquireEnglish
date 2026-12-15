@@ -64,7 +64,7 @@ class ReadingCompanionClient {
   }
 
   /// 语音作答转写：复用既有 DashScope ASR 链路，返回 `{text}`。
-  /// 音频为客户端录制的 m4a；转写失败由前端降级到文本输入。
+  /// 接受 16 kHz 单声道 WAV，兼容已有 M4A 录音。
   Future<Map<String, dynamic>> transcribe({
     required List<int> bytes,
     String filename = 'answer.m4a',

@@ -149,8 +149,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             duration: Duration(seconds: 4),
           ),
         );
-        ref.invalidate(cloudCatalogSyncProvider);
-        unawaited(syncCloudCatalogAndFeed(ref));
+        unawaited(ref.read(cloudCatalogSyncProvider.future));
         context.go(SGRoute.vocabularyPlacement.route);
       }
     } catch (error) {

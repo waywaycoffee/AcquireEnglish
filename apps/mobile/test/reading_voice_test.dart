@@ -1,7 +1,43 @@
+import 'dart:typed_data';
+import 'package:common_learn_english/features/player/domain/pronunciation_assessment.dart'
+    show Pcm16MonoAudio;
 import 'package:common_learn_english/features/reading/domain/reading_voice.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'reading upload keeps speech, interior pauses and weak audio while reducing silent margins',
+    () {
+      final Int16List pcm = Int16List(16000 * 4);
+      for (int i = 8000; i < 48000; i++) {
+        if (i < 20000 || i > 30000) pcm[i] = i.isEven ? 5700 : -5700;
+      }
+      final Uint8List wav = Pcm16MonoAudio(
+        bytes: pcm.buffer.asUint8List(),
+        sampleRate: 16000,
+      ).toWav();
+      final clear = readingUpload(wav, VoiceQuality.clear);
+      expect(clear.filename, 'answer.wav');
+      final clipped = Pcm16MonoAudio.parseWav(clear.bytes);
+      expect(clipped.durationMs, inInclusiveRange(2500, 3000));
+      expect(readingUpload(wav, VoiceQuality.weak).bytes, orderedEquals(wav));
+      expect(
+        readingUpload(wav, VoiceQuality.crowded).bytes,
+        orderedEquals(wav),
+      );
+      final m4a = Uint8List.fromList([0, 0, 0, 24, 102, 116, 121, 112]);
+      expect(readingUpload(m4a, VoiceQuality.clear).bytes, same(m4a));
+      expect(readingUpload(m4a, VoiceQuality.clear).filename, 'answer.m4a');
+      expect(
+        () => readingUpload(
+          Uint8List.sublistView(wav, 0, 200),
+          VoiceQuality.clear,
+        ),
+        throwsFormatException,
+      );
+    },
+  );
+
   VoiceQuality signal(List<double> samples) {
     final levels = ReadingVoiceLevels();
     samples.forEach(levels.add);
