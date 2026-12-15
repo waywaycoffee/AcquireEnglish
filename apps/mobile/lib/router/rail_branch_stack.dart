@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Keeps visited rail branches in the tree.
 ///
-/// Hidden branches stay laid out. Opacity 0/1 is Flutter's fast path, so a
+/// Hidden branches stay laid out behind repaint boundaries, so a
 /// return visit composites the existing layer instead of laying the catalog
 /// out again. [RailBranchActive] lets a heavy page return its last child
 /// while it is offstage, so a provider tick on a hidden tab does not rebuild
@@ -52,14 +52,54 @@ class RailBranchActive extends InheritedWidget {
       active != oldWidget.active;
 }
 
-class _RailBranchSlot extends StatelessWidget {
+class _RailBranchSlot extends StatefulWidget {
   const _RailBranchSlot({required this.active, required this.child});
 
   final bool active;
   final Widget child;
 
   @override
+  State<_RailBranchSlot> createState() => _RailBranchSlotState();
+}
+
+class _RailBranchSlotState extends State<_RailBranchSlot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 180),
+    value: 1,
+  );
+  late final Animation<Offset> _position = Tween<Offset>(
+    begin: const Offset(0, 0.012),
+    end: Offset.zero,
+  ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(_controller);
+
+  @override
+  void didUpdateWidget(_RailBranchSlot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active == oldWidget.active) return;
+    if (widget.active && !MediaQuery.disableAnimationsOf(context)) {
+      _controller.forward(from: 0);
+    } else {
+      _controller.value = 1;
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) _controller.value = 1;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final bool active = widget.active;
     return IgnorePointer(
       ignoring: !active,
       child: TickerMode(
@@ -72,7 +112,10 @@ class _RailBranchSlot extends StatelessWidget {
             // and was a steady GPU tax after visiting several tabs).
             child: Offstage(
               offstage: !active,
-              child: RepaintBoundary(child: child),
+              child: SlideTransition(
+                position: _position,
+                child: RepaintBoundary(child: widget.child),
+              ),
             ),
           ),
         ),

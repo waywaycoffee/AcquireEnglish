@@ -37,7 +37,10 @@ class _AiTutorCurriculumScreenState
   String _state = 'level_test';
   String _uiTitle = '课程模式';
   String _uiHint = '';
-  String _liveSubtitle = '';
+  final ValueNotifier<String> _liveSubtitle = ValueNotifier<String>('');
+  TutorCurriculumClient? _activeChat;
+  int _generation = 0;
+  bool _scrollScheduled = false;
   List<String> _allowedEvents = <String>[];
   bool _busy = false;
   bool _booting = true;
@@ -62,13 +65,29 @@ class _AiTutorCurriculumScreenState
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(_boot());
+      if (!mounted) return;
+      final Animation<double>? animation = ModalRoute.of(context)?.animation;
+      if (animation == null || animation.isCompleted) {
+        unawaited(_boot());
+        return;
+      }
+      void onStatus(AnimationStatus status) {
+        if (status != AnimationStatus.completed && status != AnimationStatus.dismissed) return;
+        animation.removeStatusListener(onStatus);
+        if (mounted && status == AnimationStatus.completed) unawaited(_boot());
+      }
+      animation.addStatusListener(onStatus);
     });
   }
 
   @override
   void dispose() {
-    unawaited(_client().abort().catchError((_) => <String, dynamic>{}));
+    _generation++;
+    final TutorCurriculumClient? active = _activeChat;
+    if (active != null) {
+      unawaited(active.abort().catchError((_) => <String, dynamic>{}));
+    }
+    _liveSubtitle.dispose();
     _ttsQueue.clear();
     _input.dispose();
     _scroll.dispose();
@@ -77,7 +96,7 @@ class _AiTutorCurriculumScreenState
 
   Future<void> _boot() async {
     try {
-      final Map<String, dynamic> started = await _client().start(reset: true);
+      final Map<String, dynamic> started = await _client().start();
       if (!mounted) return;
       setState(() {
         _state = '${started['state'] ?? 'level_test'}';
@@ -115,11 +134,18 @@ class _AiTutorCurriculumScreenState
     return raw.map((Object? e) => '$e').where((String s) => s.isNotEmpty).toList();
   }
 
-  void _scrollToEnd() {
+  void _scrollToEnd({bool streaming = false}) {
+    if (_scrollScheduled) return;
+    _scrollScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scroll.hasClients) return;
+      _scrollScheduled = false;
+      if (!mounted || !_scroll.hasClients || _scroll.position.extentAfter < 1) return;
+      if (streaming) {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+        return;
+      }
       _scroll.animateTo(
-        _scroll.position.maxScrollExtent + 80,
+        _scroll.position.maxScrollExtent,
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOut,
       );
@@ -128,10 +154,10 @@ class _AiTutorCurriculumScreenState
 
   Future<void> _send() async {
     final String text = _input.text.trim();
-    if (text.isEmpty || _busy) return;
+    if (text.isEmpty || _busy || _booting) return;
     setState(() {
       _busy = true;
-      _liveSubtitle = '';
+      _liveSubtitle.value = '';
       _uiHint = '';
       _turns.add(_Turn(role: 'user', text: text));
     });
@@ -139,10 +165,13 @@ class _AiTutorCurriculumScreenState
     _scrollToEnd();
     _ttsQueue.reset();
 
+    final int generation = ++_generation;
+    final TutorCurriculumClient chat = _client();
+    _activeChat = chat;
     final StringBuffer replyBuf = StringBuffer();
     try {
-      await for (final Map<String, dynamic> ev in _client().chatStream(text: text)) {
-        if (!mounted) return;
+      await for (final Map<String, dynamic> ev in chat.chatStream(text: text)) {
+        if (!mounted || generation != _generation) return;
         final String type = '${ev['type'] ?? ''}';
         if (type == 'meta') {
           setState(() {
@@ -153,7 +182,9 @@ class _AiTutorCurriculumScreenState
         } else if (type == 'delta') {
           final String delta = '${ev['text'] ?? ''}';
           replyBuf.write(delta);
-          setState(() => _liveSubtitle = replyBuf.toString());
+          _liveSubtitle.value = replyBuf.toString();
+          _scrollToEnd(streaming: true);
+          continue;
         } else if (type == 'sentence') {
           final String sentence = '${ev['text'] ?? ''}'.trim();
           if (sentence.isNotEmpty) {
@@ -166,7 +197,7 @@ class _AiTutorCurriculumScreenState
           setState(() {
             _state = '${ev['state'] ?? _state}';
             _uiTitle = '${ev['ui_title'] ?? _uiTitle}';
-            _liveSubtitle = '';
+            _liveSubtitle.value = '';
             _turns.add(
               _Turn(
                 role: 'assistant',
@@ -180,8 +211,8 @@ class _AiTutorCurriculumScreenState
             }
             _busy = false;
           });
-          final Map<String, dynamic> st = await _client().state();
-          if (mounted) {
+          final Map<String, dynamic> st = await chat.state();
+          if (mounted && generation == _generation) {
             setState(() {
               _allowedEvents = _asStringList(st['allowed_events']);
             });
@@ -190,10 +221,10 @@ class _AiTutorCurriculumScreenState
         _scrollToEnd();
       }
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       setState(() {
         _busy = false;
-        _liveSubtitle = '';
+        _liveSubtitle.value = '';
         _turns.add(
           const _Turn(
             role: 'assistant',
@@ -202,7 +233,8 @@ class _AiTutorCurriculumScreenState
         );
       });
     } finally {
-      if (mounted && _busy) {
+      if (generation == _generation) _activeChat = null;
+      if (mounted && generation == _generation && _busy) {
         setState(() => _busy = false);
       }
     }
@@ -242,11 +274,14 @@ class _AiTutorCurriculumScreenState
 
   Future<void> _abort() async {
     _ttsQueue.clear();
-    await _client().abort().catchError((_) => <String, dynamic>{});
+    _generation++;
+    final TutorCurriculumClient chat = _activeChat ?? _client();
+    _activeChat = null;
+    await chat.abort().catchError((_) => <String, dynamic>{});
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _liveSubtitle = '';
+      _liveSubtitle.value = '';
       _turns.add(const _Turn(role: 'system', text: '已打断当前生成。'));
     });
   }
@@ -350,13 +385,18 @@ class _AiTutorCurriculumScreenState
                   : ListView.builder(
                       controller: _scroll,
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                      itemCount: _turns.length + (_liveSubtitle.isEmpty ? 0 : 1),
+                      itemCount: _turns.length + (_busy ? 1 : 0),
                       itemBuilder: (BuildContext context, int index) {
                         if (index >= _turns.length) {
-                          return _Bubble(
-                            role: 'assistant',
-                            text: _liveSubtitle,
-                            streaming: true,
+                          return ValueListenableBuilder<String>(
+                            valueListenable: _liveSubtitle,
+                            builder: (_, String text, _) => text.isEmpty
+                                ? const SizedBox.shrink()
+                                : _Bubble(
+                                    role: 'assistant',
+                                    text: text,
+                                    streaming: true,
+                                  ),
                           );
                         }
                         final _Turn t = _turns[index];
@@ -383,7 +423,7 @@ class _AiTutorCurriculumScreenState
                   Expanded(
                     child: TextField(
                       controller: _input,
-                      enabled: !_busy,
+                      enabled: !_busy && !_booting,
                       style: TextStyle(color: AppDesignTokens.textPrimary),
                       decoration: InputDecoration(
                         hintText: '输入回答…',
@@ -404,7 +444,7 @@ class _AiTutorCurriculumScreenState
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
-                    onPressed: _busy ? null : () => unawaited(_send()),
+                    onPressed: _busy || _booting ? null : () => unawaited(_send()),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppDesignTokens.navAccent,
                       foregroundColor: AppDesignTokens.onAccent,
