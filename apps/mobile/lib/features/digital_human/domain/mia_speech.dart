@@ -98,6 +98,7 @@ class MiaSpeech {
   static const rest = (a: 'closed', b: 'closed', mix: 0.0);
   final _clock = Stopwatch();
   final _beats = <({int start, int offset, String shape})>[];
+  final _punctuation = <int>{};
   int _total = 0, _duration = 0, _anchor = 0;
   bool question = false, praise = false;
   List<double> _energy = const [];
@@ -151,11 +152,76 @@ class MiaSpeech {
           _energy = power;
           _voiced = voiced;
           _duration = power.length * 20;
+          _alignPhrases();
         }
         return;
       }
       p += len + (len % 2);
     }
+  }
+
+  // Pauses already occupy time in the WAV. Keep only articulation on the
+  // voiced clock and anchor phrase starts to nearby observed silence.
+  void _alignPhrases() {
+    if (_beats.length < 2 || _total <= 0) return;
+    final boundaries = <int>{};
+    var elapsed = 0;
+    final original = _beats.toList();
+    _beats.clear();
+    for (var i = 0; i < original.length - 1; i++) {
+      if (_punctuation.contains(i)) {
+        if (elapsed > 0) boundaries.add(elapsed);
+        continue;
+      }
+      final beat = original[i];
+      _beats.add((start: elapsed, offset: beat.offset, shape: beat.shape));
+      elapsed += original[i + 1].start - beat.start;
+    }
+    _punctuation.clear();
+    if (_beats.isEmpty) return;
+    final gaps = <int>[];
+    for (var i = 1; i < _voiced.length; i++) {
+      final start = i - 1;
+      while (i < _voiced.length && _voiced[i] == _voiced[start]) {
+        i++;
+      }
+      if (i - start > 5 && _voiced[start] > 0 && i < _voiced.length) {
+        gaps.add(_voiced[start]);
+      }
+    }
+    final anchors = <int, int>{0: 0};
+    for (final boundary in boundaries) {
+      if (boundary == elapsed) continue;
+      final estimate = boundary * _voiced.last / elapsed;
+      double distance = (_voiced.last * .18).clamp(2.0, 24.0);
+      final last = anchors.values.last;
+      for (final gap in gaps) {
+        final delta = (estimate - gap).abs();
+        if (gap > last && delta < distance) {
+          anchors[boundary] = gap;
+          distance = delta;
+        }
+      }
+    }
+    anchors[elapsed] = _voiced.last;
+    final marks = anchors.keys.toList();
+    var segment = 0;
+    for (var i = 0; i < _beats.length; i++) {
+      final beat = _beats[i];
+      while (beat.start >= marks[segment + 1]) {
+        segment++;
+      }
+      final a = marks[segment], b = marks[segment + 1];
+      final frame =
+          anchors[a]! +
+          (beat.start - a) * (anchors[b]! - anchors[a]!) / (b - a);
+      _beats[i] = (
+        start: (frame * 20).round(),
+        offset: beat.offset,
+        shape: beat.shape,
+      );
+    }
+    _total = _voiced.last * 20;
   }
 
   bool get active =>
@@ -165,6 +231,7 @@ class MiaSpeech {
     _energy = const [];
     _voiced = const [];
     _beats.clear();
+    _punctuation.clear();
     _total = 0;
     _anchor = 0;
   }
@@ -205,6 +272,7 @@ class MiaSpeech {
           );
         }
       } else {
+        _punctuation.add(_beats.length);
         add('closed', word == ',' ? 120 : 205, m.start);
       }
     }
@@ -256,11 +324,6 @@ class MiaSpeech {
       }
     }
     final b = _beats[lo];
-    if (_energy.isNotEmpty &&
-        b.shape == 'closed' &&
-        lo + 1 < _beats.length &&
-        _beats[lo + 1].start - b.start >= 120)
-      return (a: 'half', b: 'half', mix: 1.0);
     final v = ((time - b.start) / 48).clamp(0.0, 1.0);
     return (
       a: lo == 0 ? 'closed' : _beats[lo - 1].shape,

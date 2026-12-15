@@ -53,6 +53,20 @@ void main() {
     expect(speech.sample(.04), MiaSpeech.rest);
     expect(speech.sample(.19), isNot(MiaSpeech.rest));
     expect(speech.sample(.93), MiaSpeech.rest);
+
+    // Same estimated word lengths, but first word takes only 35% of speech.
+    for (int i = 44; i < 32044; i += 2) {
+      final voiced = i < 9004 || i >= 16684;
+      wav.setInt16(i, voiced ? 8000 : 0, Endian.little);
+    }
+    final split = MiaSpeech()
+      ..prepare('aaaa. oooo oooo!')
+      ..waveform(bytes);
+    expect(split.sample(.4), MiaSpeech.rest);
+    expect(split.sample(.55).b, miaShape('OW'));
+    expect(split.sample(.95).b, miaShape('OW'));
+    split.prepare('aaaa. oooo oooo!');
+    expect(split.sample(.95).b, 'closed');
   });
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
