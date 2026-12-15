@@ -16,7 +16,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
 from fastapi.responses import RedirectResponse, Response, StreamingResponse
 
-from app.deps import get_current_user, require_media_publisher
+from app.deps import can_replace_media, get_current_user, require_media_publisher
 from app.models import User
 from app.services import content_media as cm
 from app.services import drama_covers as drama_covers_svc
@@ -492,6 +492,7 @@ async def media_upload(
     key: str = Form(...),
     namespace: str = Form("reading"),
 ) -> dict:
+    create_only = False
     # Never honor client-supplied paths for learner contributions.
     ext = Path(file.filename or "").suffix.lower()
     if namespace == "oral" and book_id.startswith("user_") and key.startswith("shadow_"):
@@ -506,6 +507,7 @@ async def media_upload(
         limit = 10 * 1024 * 1024
     else:
         require_media_publisher(user)
+        create_only = not can_replace_media(user)
         limit = 256 * 1024 * 1024
     if file.size is not None and file.size > limit:
         raise HTTPException(413, "文件过大")
@@ -519,7 +521,10 @@ async def media_upload(
             book_id=book_id,
             key=key,
             filename=filename,
+            create_only=create_only,
             data=data,
         )
+    except FileExistsError as exc:
+        raise HTTPException(409, "教材已存在，请更换文件标识或联系发布者") from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc

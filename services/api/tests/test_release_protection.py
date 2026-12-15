@@ -78,3 +78,35 @@ def test_shared_task_visibility(tmp_path, monkeypatch):
             assert "requesters" not in response.json()
             items = client.get(route.router.prefix + "/reservations").json()["items"]
             assert [x["job_id"] for x in items] == ([] if uid == 7 else [job["id"]])
+
+
+@pytest.mark.parametrize("route", ["content", "foundation"])
+def test_default_publish(api, monkeypatch, route):
+    default = type(settings).model_fields["media_publisher_user_ids"].default
+    monkeypatch.setattr(settings, "media_publisher_user_ids", default)
+    assert upload(api, route=route).status_code == 401
+    api.app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=2)
+    assert upload(api, book="USER_42", route=route).status_code == 400
+    assert upload(api, route=route).status_code == 200
+    assert upload(api, route=route).status_code == 409
+    monkeypatch.setattr(settings, "media_publisher_user_ids", "*,2")
+    assert upload(api, route=route).status_code == 200
+    monkeypatch.setattr(settings, "media_publisher_user_ids", "")
+    assert upload(api, route=route).status_code == 403
+
+
+def test_oss_conflict_no_local_fallback(tmp_path, monkeypatch):
+    oss = cm.oss_storage
+
+    def conflict(key, data, headers):
+        assert headers["x-oss-forbid-overwrite"] == "true"
+        err = RuntimeError("conflict")
+        err.status = 409
+        raise err
+
+    monkeypatch.setattr(oss, "oss_configured", lambda: True)
+    monkeypatch.setattr(oss, "_bucket", lambda: SimpleNamespace(put_object=conflict))
+    dest = tmp_path / "story.mp3"
+    with pytest.raises(FileExistsError):
+        oss.create_media("reading/book/story.mp3", b"audio", dest)
+    assert not dest.exists()
