@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../router/app_router.dart';
+import '../../../phrases/presentation/chunk_studio.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../words/domain/learner_level.dart';
 import '../../../words/presentation/estimated_vocabulary_provider.dart';
@@ -37,6 +38,20 @@ class HomeConfigProductCards extends ConsumerWidget {
       children: <Widget>[
         const LevelVocabBookModules(showStartButton: false),
         const SizedBox(height: 18),
+        _ConfigProductCard(
+          key: const Key('home-chunk-studio'),
+          icon: Icons.auto_stories_outlined,
+          title: '语块情景课',
+          lines: const <String>['跟老师听例句、练搭配', '用复习语块编故事'],
+          cta: '去练习',
+          accent: accent,
+          ink: ink,
+          muted: muted,
+          surface: surface,
+          border: border,
+          onTap: () => openChunkStudio(context),
+        ),
+        const SizedBox(height: 12),
         _ConfigProductCard(
           key: const Key('home-config-wordbook'),
           icon: Icons.menu_book_rounded,

@@ -93,14 +93,14 @@ class EarPolishPlayerPanel extends ConsumerWidget {
           Text(
             '$kindLabel · ${session.title}',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: EarPolishTheme.lime,
+            style: TextStyle(
+              color: EarPolishTheme.limeMuted,
               fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             '磨耳朵 · 循环本集音频',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -115,7 +115,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
             '${st.speed.toStringAsFixed(1)}x  ·  '
             '${st.loop ? '单曲循环' : '播完即停'}',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: EarPolishTheme.textSecondary,
               fontSize: 13,
             ),
@@ -125,7 +125,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
             Text(
               st.error!,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: EarPolishTheme.danger, fontSize: 12),
+              style: TextStyle(color: EarPolishTheme.danger, fontSize: 12),
             ),
           ],
           const SizedBox(height: 18),
@@ -153,7 +153,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
             children: <Widget>[
               IconButton(
                 onPressed: () => unawaited(ctrl.seek(Duration.zero)),
-                icon: const Icon(
+                icon: Icon(
                   Icons.skip_previous_rounded,
                   color: EarPolishTheme.textPrimary,
                   size: 28,
@@ -167,7 +167,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
                     ctrl.seek(next < Duration.zero ? Duration.zero : next),
                   );
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.replay_10_rounded,
                   color: EarPolishTheme.textPrimary,
                   size: 30,
@@ -203,7 +203,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
                       : (next > st.duration ? st.duration : next);
                   unawaited(ctrl.seek(capped));
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.forward_10_rounded,
                   color: EarPolishTheme.textPrimary,
                   size: 30,
@@ -215,7 +215,7 @@ class EarPolishPlayerPanel extends ConsumerWidget {
                     unawaited(ctrl.seek(st.duration));
                   }
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.skip_next_rounded,
                   color: EarPolishTheme.textPrimary,
                   size: 28,
@@ -314,7 +314,7 @@ class _SpeedChip extends StatelessWidget {
             label,
             style: TextStyle(
               color:
-                  selected ? EarPolishTheme.lime : EarPolishTheme.textSecondary,
+                  selected ? EarPolishTheme.limeMuted : EarPolishTheme.textSecondary,
               fontWeight: FontWeight.w800,
               fontSize: 13,
             ),

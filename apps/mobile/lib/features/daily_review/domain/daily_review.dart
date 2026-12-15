@@ -44,6 +44,11 @@ class ReviewSourceLink {
   }
 }
 
+/// The general review queue includes previously studied recommendations.
+bool isGeneralReviewSource(ReviewSource source, DailyReviewState state) =>
+    !source.key.startsWith('recommended:') ||
+    state.records[source.key]?.isNew == false;
+
 class ReviewSource {
   const ReviewSource({
     required this.key,

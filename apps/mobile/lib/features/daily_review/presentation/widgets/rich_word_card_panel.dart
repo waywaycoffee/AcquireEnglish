@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/presentation/card_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -142,7 +143,10 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
                 ? (_isFrequencyBand(cefr) ? '词频' : 'CEFR')
                 : ''));
 
-    return Column(
+    return CardMotion(
+      identity: widget.source.key,
+      revealed: widget.revealed,
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         if (!widget.revealed) ...<Widget>[
@@ -259,6 +263,7 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
           ),
         ],
       ],
+    ),
     );
   }
 }

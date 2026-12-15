@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 class FadeTransitionPage extends CustomTransitionPage {
   FadeTransitionPage({required LocalKey super.key, required super.child})
     : super(
+        transitionDuration: const Duration(milliseconds: 220),
+        reverseTransitionDuration: const Duration(milliseconds: 180),
         transitionsBuilder:
             (
               BuildContext context,
@@ -13,7 +15,20 @@ class FadeTransitionPage extends CustomTransitionPage {
               Animation<double> secondaryAnimation,
               Widget child,
             ) {
-              return FadeTransition(opacity: animation, child: child);
+              if (MediaQuery.disableAnimationsOf(context)) return child;
+              final Animation<double> progress = animation.drive(
+                CurveTween(curve: Curves.easeOutCubic),
+              );
+              return FadeTransition(
+                opacity: progress,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.018),
+                    end: Offset.zero,
+                  ).animate(progress),
+                  child: child,
+                ),
+              );
             },
       );
 }

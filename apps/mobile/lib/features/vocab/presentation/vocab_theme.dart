@@ -14,7 +14,7 @@ abstract final class VocabTheme {
   static Color get textPrimary => AppDesignTokens.textPrimary;
   static Color get textSecondary => AppDesignTokens.textSecondary;
   static Color get textMuted =>
-      _dark ? const Color(0xFF6F7585) : const Color(0xFF98A2B3);
+      _dark ? const Color(0xFF6F7585) : const Color(0xFF536276);
   static Color get border => AppDesignTokens.borderGray;
 
   /// Mastered / fully-done glow (design: neon green).

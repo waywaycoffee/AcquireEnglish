@@ -73,7 +73,7 @@ class _SyllabusBookBrowseScreenState
         actions: <Widget>[
           if (scene)
             TextButton(
-              onPressed: () => context.push('/growth?tab=scene'),
+              onPressed: () => context.push('/words?favorites=1'),
               child: const Text('情景详情'),
             ),
         ],
