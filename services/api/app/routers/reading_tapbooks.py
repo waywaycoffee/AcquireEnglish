@@ -476,7 +476,7 @@ async def list_tapbooks(request: Request, response: Response) -> Any:
 
 
 @router.get("/{book_id}")
-async def get_tapbook(book_id: str) -> dict[str, Any]:
+async def get_tapbook(book_id: str, request: Request) -> Response:
     catalog = _load_catalog()
     raw = next(
         (
@@ -486,7 +486,24 @@ async def get_tapbook(book_id: str) -> dict[str, Any]:
         ),
         {"book_id": book_id},
     )
-    return _enrich_book(raw)
+    # Include resolved media URLs in the validator. A restored local image
+    # must replace the old OSS URL even if book.json itself did not change.
+    encoded = json.dumps(
+        _enrich_book(raw), ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
+    etag = f'W/"tapbook-{hashlib.sha256(encoded).hexdigest()[:20]}"'
+    headers = {
+        "ETag": etag,
+        "Cache-Control": "private, max-age=300",
+        "Vary": "Accept-Encoding",
+    }
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    encodings = request.headers.get("accept-encoding", "").lower().split(",")
+    if "gzip" in (value.strip() for value in encodings):
+        encoded = gzip.compress(encoded, compresslevel=5)
+        headers["Content-Encoding"] = "gzip"
+    return Response(content=encoded, media_type="application/json", headers=headers)
 
 
 class PageVisionRequest(BaseModel):
