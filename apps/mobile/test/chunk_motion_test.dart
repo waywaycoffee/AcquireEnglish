@@ -1,4 +1,6 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:common_learn_english/features/digital_human/presentation/widgets/speech_actor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:common_learn_english/features/digital_human/domain/semantic_motion.dart';
@@ -9,6 +11,47 @@ import 'package:common_learn_english/features/phrases/domain/chunk_practice.dart
 import 'package:common_learn_english/features/player/presentation/widgets/subtitle_chunk_highlight.dart';
 
 void main() {
+  testWidgets('thinking hand stays visible at the chin with lips unobscured', (
+    tester,
+  ) async {
+    final key = GlobalKey();
+    const face = Color(0xff283540);
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: RepaintBoundary(
+            key: key,
+            child: const GestureActor(
+              action: StageAction.think,
+              cueId: 'think',
+              reduced: false,
+              face: ClipOval(child: ColoredBox(color: face)),
+            ),
+          ),
+        ),
+      ),
+    );
+    // Third keyframe of the 2.1 s gesture, with the wrist at the chin.
+    await tester.pump(const Duration(milliseconds: 1260));
+    final boundary =
+        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final colors = await tester.runAsync(() async {
+      final image = await boundary.toImage();
+      try {
+        final rgba = (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
+        int at(int x, int y) => rgba.getUint32(4 * (image.width * y + x));
+        return (at(71, 71), at(64, 48));
+      } finally {
+        image.dispose();
+      }
+    });
+    expect(colors, (0xffc99fff, 0x283540ff));
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets(
     'every authored pose paints through transitions and can be interrupted',
     (tester) async {

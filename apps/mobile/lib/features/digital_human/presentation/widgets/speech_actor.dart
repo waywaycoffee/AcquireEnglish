@@ -248,6 +248,7 @@ class _ActorState extends State<GestureActor>
           final p = _sample(widget.action, clock.value, start, widget.resting);
           return CustomPaint(
             painter: _Body(p, widget.action, widget.resting ? 1 : clock.value),
+            foregroundPainter: _Hands(p),
             child: Stack(
               children: [
                 Positioned(
@@ -266,6 +267,33 @@ class _ActorState extends State<GestureActor>
   );
 }
 
+Offset _collar(_Pose pose) => Offset(68 + pose.tilt * 12, 71 + pose.dip * .55);
+
+// The portrait is opaque. Paint the hands above its rim so the chin and
+// cheek cannot hide a raised hand. Keep the sleeves behind the portrait.
+class _Hands extends CustomPainter {
+  const _Hands(this.pose);
+  final _Pose pose;
+
+  @override
+  bool shouldRepaint(_Hands old) => old.pose != pose;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final origin = _collar(pose);
+    final brush = Paint()..color = const Color(0xffffc99f);
+    void hand(Offset wrist, double side) {
+      final center = origin + wrist;
+      canvas.drawCircle(center, 6.5, brush);
+      // A thumb stays on its own hand even when the wrists cross.
+      canvas.drawCircle(center + Offset(-5 * side, -3), 3, brush);
+    }
+
+    hand(pose.left, -1);
+    hand(pose.right, 1);
+  }
+}
+
 class _Body extends CustomPainter {
   const _Body(this.pose, this.action, this.time);
   final _Pose pose;
@@ -276,11 +304,11 @@ class _Body extends CustomPainter {
       old.pose != pose || old.action != action || old.time != time;
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.translate(68 + pose.tilt * 12, 71 + pose.dip * .55);
+    final origin = _collar(pose);
+    canvas.translate(origin.dx, origin.dy);
     final brush = Paint()..strokeCap = StrokeCap.round;
     const ink = Color(0xff213954),
         shirt = Color(0xff258681),
-        skin = Color(0xffffc99f),
         gold = Color(0xffffbc49);
     void line(Offset a, Offset b, double width, Color c) => canvas.drawLine(
       a,
@@ -312,13 +340,15 @@ class _Body extends CustomPainter {
       final wrist = side < 0 ? pose.left : pose.right;
       final delta = wrist - shoulder;
       final mid = Offset.lerp(shoulder, wrist, .5)!;
-      final bend = math.sqrt(
-        math.max(0.0, 26 * 26 - delta.distanceSquared / 4),
-      );
-      final elbow =
-          mid +
-          Offset(-delta.dy, delta.dx) *
-              (side * bend / math.sqrt(delta.distanceSquared + 64));
+      // As the wrist moves inward, keep the elbow below the chin. Shorten
+      // the projected bend so neither arm segment stretches past 26 units.
+      final axis =
+          Offset(-side * delta.dy, delta.dx.abs()) /
+          math.sqrt(delta.distanceSquared + 64);
+      final projection = (delta.dx * axis.dx + delta.dy * axis.dy).abs() / 2;
+      final reach = math.max(0.0, 26 * 26 - delta.distanceSquared / 4);
+      final bend = math.sqrt(reach + projection * projection) - projection;
+      final elbow = mid + axis * bend;
       line(shoulder, elbow, 14, shirt);
       line(elbow, wrist, 12, shirt);
       line(Offset.lerp(elbow, wrist, .76)!, wrist, 12, gold);
@@ -417,10 +447,6 @@ class _Body extends CustomPainter {
         default:
           break;
       }
-    }
-    for (final hand in [pose.left, pose.right]) {
-      dot(hand, 6.5, skin);
-      dot(hand + Offset(hand.dx.sign * -5, -3), 3, skin);
     }
   }
 }
