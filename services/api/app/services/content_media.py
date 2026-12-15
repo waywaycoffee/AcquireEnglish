@@ -111,6 +111,8 @@ def _scan_items(namespace: str) -> list[dict[str, Any]]:
         # them here made a manifest request sign 19k URLs on the API event loop.
         if namespace == "reading" and parts[0] in _READING_DEDICATED_ROOTS:
             continue
+        if parts[0].startswith("user_"):
+            continue
         book_id = parts[0]
         key = path.stem
         entry = by_key.setdefault(
@@ -186,6 +188,9 @@ def load_manifest(namespace: str) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("items"), list):
             data.setdefault("namespace", assert_namespace(namespace))
+            data["items"] = [item for item in data["items"]
+                             if not str(item.get("book_id", "")).startswith("user_")]
+            data["count"] = len(data["items"])
             return _refresh_oss_urls(data)
     except (OSError, json.JSONDecodeError):
         pass
@@ -217,6 +222,7 @@ def save_upload(
     if (
         ext not in _AUDIO_EXT
         and ext not in _VIDEO_EXT
+        and not (namespace == "misc" and key.startswith("feedback_") and ext in {".png", ".jpg", ".jpeg", ".webp"})
         and ext not in _SUBTITLE_EXT
     ):
         raise ValueError(f"unsupported media type: {ext or '(none)'}")
@@ -239,7 +245,11 @@ def save_upload(
     rel = dest.relative_to(media_cache_root()).as_posix()
     oss_storage.persist_bytes(rel, data, local_path=dest)
     # Audio/video rebuild book/key manifest; subtitle files are served via /media.
-    if ext in _AUDIO_EXT or ext in _VIDEO_EXT:
+    if bid.startswith("user_") and ext in _AUDIO_EXT:
+        item = {"book_id": bid, "key": Path(parts[-1]).stem, "video_url": None,
+                "audio_url": public_url(namespace, "/".join([bid, *parts]))}
+        manifest_count = None
+    elif ext in _AUDIO_EXT or ext in _VIDEO_EXT:
         manifest = rebuild_manifest(namespace)
         item = next(
             (

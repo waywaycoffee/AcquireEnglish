@@ -3,7 +3,7 @@
 #
 # 用法：
 #   ADB_SERIAL=<新地址> scripts/dev/apk_build_queue.sh --resume-install <手机硬件序列号>  # 仅续装本次已验证的本地包
-#   scripts/dev/apk_build_queue.sh --publish   # 正式发布候选包，必须通过 mPaaS
+#   scripts/dev/apk_build_queue.sh --publish-local   # 本地免费保护，--publish-mpaas 使用云端
 #   scripts/dev/apk_build_queue.sh              # 检查 GitHub 版本并递增 patch 和构建号
 #   scripts/dev/apk_build_queue.sh 0.2.504      # 指定最低版本名，自动取新构建号
 #
@@ -32,7 +32,7 @@ fi
 MAX_WAIT=${MAX_WAIT:-3600}
 
 # 正式发版专用；本地装机和性能测试不上传。
-MPAAS=0
+RELEASE_MODE=test
 RESUME_SERIAL=""
 if [[ "${1:-}" == "--resume-install" ]]; then
   if [[ "$#" != 2 || -z "$2" || -z "$ADB_SERIAL" ]]; then
@@ -42,17 +42,31 @@ if [[ "${1:-}" == "--resume-install" ]]; then
   RESUME_SERIAL="$2"
   shift 2
 fi
+if [[ -n "$RESUME_SERIAL" && $# -ne 0 ]]; then
+  echo "续装不能和发布选项组合" >&2
+  exit 1
+fi
 if [[ "${1:-}" == "--publish" ]]; then
-  MPAAS=1
+  echo "请明确指定 --publish-local 或 --publish-mpaas，避免意外上传或降级保护" >&2
+  exit 1
+fi
+if [[ "${1:-}" == "--publish-local" || "${1:-}" == "--publish-mpaas" ]]; then
+  RELEASE_MODE="${1#--}"
   shift
   [[ -z "${EXTRA_ARGS:-}" ]] || { echo "正式发布禁止测试参数" >&2; exit 1; }
+fi
+if [[ "$RELEASE_MODE" == publish-mpaas ]]; then
   MPAAS_PYTHON="${MPAAS_PYTHON:-$HOME/.acquireenglish/mpaas/bin/python}"
   [[ -x "$MPAAS_PYTHON" ]] || { echo "请按 docs/APP_UPDATE_CHANNEL.md 安装发布依赖" >&2; exit 1; }
   "$MPAAS_PYTHON" "$REPO/scripts/dev/mpaas_release.py" --check
   # 不把发布凭据传给 Flutter、Gradle 或其他构建子进程。
-  export -n MPAAS_ACCESS_KEY_ID MPAAS_ACCESS_KEY_SECRET MPAAS_SECURITY_TOKEN
 fi
+export -n MPAAS_ACCESS_KEY_ID MPAAS_ACCESS_KEY_SECRET MPAAS_SECURITY_TOKEN
 SEMVER="${1:-}"
+if [[ "$SEMVER" == -* || $# -gt 1 ]]; then
+  echo "未知发布选项或多余参数" >&2
+  exit 1
+fi
 
 log() { printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 
@@ -137,8 +151,7 @@ else
   APK="$MOBILE/build/app/outputs/flutter-apk/app-prod-release.apk"
   mkdir -p "$OUT_DIR"
   SNAP="$OUT_DIR/acquireenglish-${VERSION}.apk"
-  if ! unzip -Z1 "$APK" > "$SYMBOLS/entries.txt" ||
-     grep -Eq '(^|/)(mapping[.]txt|[^/]*[.]symbols|[^/]*[.]dart)$' "$SYMBOLS/entries.txt"; then
+  if ! python3 "$REPO/scripts/dev/apk_policy.py" "$APK"; then
     log "APK 检查失败，无法读取包或包含源码、符号文件"
     exit 1
   fi
@@ -153,11 +166,16 @@ if [[ "$BUILT_CODE" != "$CODE" ]]; then
   exit 1
 fi
 
-if [[ "$MPAAS" == 1 ]]; then
+if [[ "$RELEASE_MODE" == publish-local ]]; then
+  log "本地免费保护：Dart、R8、密钥扫描及签名校验，不上传 APK"
+  SNAP="$(python3 "$REPO/scripts/dev/mpaas_release.py" "$SNAP" --provider local)"
+  [[ -s "$SNAP" ]] || exit 1
+  log "本地保护候选文件：$SNAP 和同目录 android-latest.json"
+elif [[ "$RELEASE_MODE" == publish-mpaas ]]; then
   log "提交 mPaaS 专业版，失败时禁止回退到原包"
   SNAP="$(
     export MPAAS_ACCESS_KEY_ID MPAAS_ACCESS_KEY_SECRET MPAAS_SECURITY_TOKEN
-    "$MPAAS_PYTHON" "$REPO/scripts/dev/mpaas_release.py" "$SNAP"
+    "$MPAAS_PYTHON" "$REPO/scripts/dev/mpaas_release.py" "$SNAP" --provider mpaas
   )"
   [[ -s "$SNAP" ]] || { log "没有经过验证的加固包"; exit 1; }
   log "官网待发布文件：$SNAP 和同目录 android-latest.json"

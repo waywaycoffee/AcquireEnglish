@@ -303,8 +303,9 @@ async def enqueue_youtube_subtitles(
         UserLinkCourse.external_id == payload.video_id,
     ))
     ready = asset and asset.subtitle_en_srt and asset.subtitle_zh_srt
-    return enqueue(f'YT:{payload.video_id}', 1, user_id=user.id,
+    job = enqueue(f'YT:{payload.video_id}', 1, user_id=user.id,
                    rerun_completed=not ready)
+    return {key: value for key, value in job.items() if key != "requesters"}
 
 
 @router.post('/jobs')
@@ -340,7 +341,7 @@ async def enqueue_gpu_subtitles(
                 duration_sec=shared.duration_sec,
                 requester_user_ids=[user.id],
             )
-    return job
+    return {key: value for key, value in job.items() if key != "requesters"}
 
 
 class GpuTranslateJobIn(BaseModel):
@@ -389,7 +390,7 @@ async def enqueue_gpu_translation(
                 duration_sec=shared.duration_sec or payload.duration_sec,
                 requester_user_ids=[user.id],
             )
-    return job
+    return {key: value for key, value in job.items() if key != "requesters"}
 
 
 @router.get('/jobs/{job_id}')
@@ -399,7 +400,10 @@ async def gpu_subtitle_status(job_id: str, user: User = Depends(get_current_user
         row = db.execute('SELECT * FROM jobs WHERE id=?', (job_id,)).fetchone()
         if row is None:
             raise HTTPException(404, 'Task not found')
-        return public(row)
+        result = public(row)
+        if user.id not in result.pop('requesters', []):
+            raise HTTPException(404, 'Task not found')
+        return result
 
 
 @router.get('/reservations')
@@ -410,36 +414,18 @@ async def list_my_reservations(
     """Mini program / App: list GPU subtitle jobs reserved by the current user."""
     if not mine:
         return {"items": []}
-    try:
-        from app.services.gpu_subtitle_queue import connection, public
-    except Exception:  # noqa: BLE001
-        return {"items": []}
-    items: list[dict] = []
-    try:
-        with connection() as gdb:
-            rows = gdb.execute(
-                """
-                SELECT * FROM jobs
-                WHERE user_id = ?
-                ORDER BY id DESC
-                LIMIT 50
-                """,
-                (user.id,),
-            ).fetchall()
-            for row in rows:
-                pub = public(row)
-                items.append(
-                    {
-                        "job_id": pub.get("id") or pub.get("job_id"),
-                        "bvid": pub.get("bvid"),
-                        "page": pub.get("page") or 1,
-                        "title": pub.get("title"),
-                        "status": pub.get("state") or pub.get("status"),
-                        "created_at": pub.get("created_at"),
-                        "updated_at": pub.get("updated_at"),
-                        "error": pub.get("error"),
-                    }
-                )
-    except Exception:  # noqa: BLE001 — queue may lack user_id yet
-        return {"items": []}
-    return {"items": items}
+    from app.services.gpu_subtitle_queue import connection
+    with connection() as db:
+        rows = db.execute(
+            """
+            SELECT id AS job_id, bvid, page, state AS status, updated AS updated_at, error
+            FROM jobs
+            WHERE EXISTS (
+                SELECT 1 FROM json_each(CASE WHEN json_valid(requesters) THEN requesters ELSE '[]' END)
+                WHERE value = ?
+            )
+            ORDER BY updated DESC LIMIT 50
+            """,
+            (user.id,),
+        ).fetchall()
+    return {"items": [dict(row, title=None, created_at=None) for row in rows]}

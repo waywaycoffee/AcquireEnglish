@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 
-from app.deps import get_current_user
+from app.deps import require_media_publisher
 from app.models import User
 from app.services import foundation_media as fm
 
@@ -42,9 +42,9 @@ async def upload(
     book_id: str = Form(...),
     key: str = Form(...),
     file: UploadFile = File(...),
-    user: User = Depends(get_current_user),
+    user: User = Depends(require_media_publisher),
 ) -> dict:
-    del user  # any logged-in user may contribute teaching media for now
+    del user
     raw = await file.read(_MAX_UPLOAD_BYTES + 1)
     if len(raw) > _MAX_UPLOAD_BYTES:
         raise HTTPException(413, "文件过大（上限 80MB）")

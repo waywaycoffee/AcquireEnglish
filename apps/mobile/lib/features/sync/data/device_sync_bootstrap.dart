@@ -432,10 +432,6 @@ Future<void> _syncAppSettingsBackup(
 
   final LearningSettingsNotifier settingsNotifier =
       ref.read(learningSettingsProvider.notifier) as LearningSettingsNotifier;
-  final Map<String, Object?> localSettings = settingsNotifier.toSyncJson();
-  final String localBiliCookie = '${localSettings['bilibiliSessdata'] ?? ''}'
-      .trim();
-
   final box = Hive.box<String>('prefs');
   final key = studyStorageKey('personal_records_sync_v1', account);
   final base = jsonDecode(box.get(key) ?? '{}') as RecordJson;
@@ -458,28 +454,11 @@ Future<void> _syncAppSettingsBackup(
   cloud = await api.documentBackup(Endpoints.appSettingsBackup, token: token);
   _requireAccount(ref, account, token);
 
-  bool cloudMissingBiliCookie = false;
   if (cloud.state != null) {
     final Object? ls = cloud.state!['learningSettings'];
-    if (ls is Map && ls.isNotEmpty) {
-      final String cloudCookie = '${ls['bilibiliSessdata'] ?? ''}'.trim();
-      cloudMissingBiliCookie =
-          localBiliCookie.isNotEmpty && cloudCookie.isEmpty;
-      if (pushLocal) {
-        // Local edit triggered this sync (e.g. digital-human picker). Do NOT
-        // apply cloud first — that used to wipe digitalHumanId back to mia
-        // and then re-upload the stale cloud persona.
-        if (localBiliCookie.isEmpty && cloudCookie.isNotEmpty) {
-          final Map<String, dynamic> patched = Map<String, dynamic>.from(
-            localSettings,
-          );
-          patched['bilibiliSessdata'] = ls['bilibiliSessdata'];
-          patched['bilibiliUserId'] = ls['bilibiliUserId'];
-          await settingsNotifier.applyFromCloud(patched);
-        }
-      } else {
-        await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
-      }
+    // A local edit (including the teacher selection) wins over a stale backup.
+    if (!pushLocal && ls is Map && ls.isNotEmpty) {
+      await settingsNotifier.applyFromCloud(Map<String, dynamic>.from(ls));
     }
     // On explicit local push, keep device prefs/drafts; only pull when !pushLocal.
     if (!pushLocal) {
@@ -527,7 +506,7 @@ Future<void> _syncAppSettingsBackup(
     (field) => jsonEncode(cloud.state?[field]) != jsonEncode(records[field]),
   );
   var revision = cloud.revision;
-  if (pushLocal || cloud.state == null || cloudMissingBiliCookie || changed) {
+  if (pushLocal || cloud.state == null || changed) {
     // A conflicting save is retried from a fresh snapshot on the next sync.
     // Do not upload an incomplete settings document at a newer revision.
     final saved = await api.documentBackup(
