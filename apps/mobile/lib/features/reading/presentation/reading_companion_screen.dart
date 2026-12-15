@@ -478,7 +478,7 @@ class _ReadingCompanionScreenState
         final entry = await ref
             .read(offlineWordDictionaryProvider)
             .lookup(word);
-        if (!mounted) return;
+        if (!mounted || generation != _turnGeneration) return;
         if (entry != null && entry.translation.isNotEmpty) {
           await _deliver(
             '$word 的意思是 ${entry.translation.split("\n").first}。Can you try a sentence with $word?',
