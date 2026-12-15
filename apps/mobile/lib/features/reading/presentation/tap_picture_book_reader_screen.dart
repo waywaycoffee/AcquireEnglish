@@ -1001,6 +1001,54 @@ class _TapPictureBookReaderScreenState
     if (book == null || page == null) return;
     await _player.pause();
     if (!mounted) return;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Theme.of(sheet).colorScheme.primaryContainer,
+                child: const Icon(Icons.auto_stories_rounded),
+              ),
+              title: const Text('整本伴读', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('读故事、练词句、随堂小测，自动续课'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.pop(sheet, 'book'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.forum_outlined),
+              title: const Text('和外教一起读'),
+              subtitle: const Text('随时提问、说想法，老师接着聊，不打分'),
+              onTap: () => Navigator.pop(sheet, 'chat'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.record_voice_over_outlined),
+              title: const Text('数字人精讲'),
+              subtitle: const Text('听讲解、跟读、做练习'),
+              onTap: () => Navigator.pop(sheet, 'guide'),
+            ),
+          ]),
+        ),
+      ),
+    );
+    if (!mounted || choice == null || !identical(page, _currentPage)) return;
+    if (choice == 'book') {
+      final pages = [
+        for (final p in book.pages)
+          companionBookText(_pageText(p), title: book.title),
+      ];
+      final source = _companionBook(book);
+      await Navigator.of(context).push<void>(MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/companion/book-lesson'),
+        builder: (_) => BookLessonRoom(
+          id: widget.bookId, level: book.level, title: book.title,
+          pages: pages, book: source,
+        ),
+      ));
+      return;
+    }
     final String en = await _lessonText(page);
     if(!mounted||!identical(page,_currentPage)||en.isEmpty)return;
     final String zh = page.zhText.trim();
@@ -1011,20 +1059,9 @@ class _TapPictureBookReaderScreenState
     final String clipped = excerpt.length > 1200
         ? '${excerpt.substring(0, 1200)}…'
         : excerpt;
-    if (excerpt.isNotEmpty) {
-      final chat = await showModalBottomSheet<bool>(
-        context: context,
-        showDragHandle: true,
-        builder: (sheet) => SafeArea(child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(leading: const Icon(Icons.forum_outlined), title: const Text('和外教一起读'), subtitle: const Text('随时提问、说想法，老师接着聊，不打分'), onTap: () => Navigator.pop(sheet, true)),
-          ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('数字人精讲'), subtitle: const Text('听讲解、跟读、做练习'), onTap: () => Navigator.pop(sheet, false)),
-        ])),
-      );
-      if (!mounted || chat == null || !identical(page,_currentPage)) return;
-      if (chat) {
-        await _openPagePractice(book, page, excerpt, conversation: true);
-        return;
-      }
+    if (choice == 'chat') {
+      await _openPagePractice(book, page, excerpt, conversation: true);
+      return;
     }
     await showGuidedLessonLayer(
       context,

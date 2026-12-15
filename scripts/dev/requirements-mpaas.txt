@@ -1,0 +1,2 @@
+alibabacloud-mpaas20201028==3.6.5
+requests==2.34.2

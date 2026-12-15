@@ -2,6 +2,7 @@
 # 多会话并行开发时，串行化「取号 -> 构建 APK -> 装机」这一段。
 #
 # 用法：
+#   scripts/dev/apk_build_queue.sh --publish   # 正式发布候选包，必须通过 mPaaS
 #   scripts/dev/apk_build_queue.sh              # 检查 GitHub 版本并递增 patch 和构建号
 #   scripts/dev/apk_build_queue.sh 0.2.504      # 指定最低版本名，自动取新构建号
 #
@@ -29,6 +30,18 @@ if [[ -z "${ADB_SERIAL:-}" ]]; then
 fi
 MAX_WAIT=${MAX_WAIT:-3600}
 
+# 正式发版专用；本地装机和性能测试不上传。
+MPAAS=0
+if [[ "${1:-}" == "--publish" ]]; then
+  MPAAS=1
+  shift
+  [[ -z "${EXTRA_ARGS:-}" ]] || { echo "正式发布禁止测试参数" >&2; exit 1; }
+  MPAAS_PYTHON="${MPAAS_PYTHON:-$HOME/.acquireenglish/mpaas/bin/python}"
+  [[ -x "$MPAAS_PYTHON" ]] || { echo "请按 docs/APP_UPDATE_CHANNEL.md 安装发布依赖" >&2; exit 1; }
+  "$MPAAS_PYTHON" "$REPO/scripts/dev/mpaas_release.py" --check
+  # 不把发布凭据传给 Flutter、Gradle 或其他构建子进程。
+  export -n MPAAS_ACCESS_KEY_ID MPAAS_ACCESS_KEY_SECRET MPAAS_SECURITY_TOKEN
+fi
 SEMVER="${1:-}"
 
 log() { printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
@@ -115,6 +128,16 @@ log "产物 ${SNAP} versionCode=${BUILT_CODE}"
 if [[ "$BUILT_CODE" != "$CODE" ]]; then
   log "产物版本号与预期不一致，终止"
   exit 1
+fi
+
+if [[ "$MPAAS" == 1 ]]; then
+  log "提交 mPaaS 专业版，失败时禁止回退到原包"
+  SNAP="$(
+    export MPAAS_ACCESS_KEY_ID MPAAS_ACCESS_KEY_SECRET MPAAS_SECURITY_TOKEN
+    "$MPAAS_PYTHON" "$REPO/scripts/dev/mpaas_release.py" "$SNAP"
+  )"
+  [[ -s "$SNAP" ]] || { log "没有经过验证的加固包"; exit 1; }
+  log "官网待发布文件：$SNAP 和同目录 android-latest.json"
 fi
 
 assert_device_free
