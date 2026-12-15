@@ -189,7 +189,8 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
       });
       _loadManifest();
     }
-    if (oldWidget.motionEnabled != widget.motionEnabled ||
+    if (oldWidget.char != widget.char ||
+        oldWidget.motionEnabled != widget.motionEnabled ||
         oldWidget.motion != widget.motion ||
         oldWidget.motionScale != widget.motionScale) {
       _syncMicroMotion();
@@ -230,9 +231,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     }
   }
 
-  /// Idle faces stay still — breathe/sway only while speaking / listening /
-  /// thinking / reacting. Forever `.repeat()` was rebuilding ~60fps even when
-  /// the coach was just sitting on a tab.
+  /// Only Mia has an idle gesture. Offstage and paused avatars stay still.
   bool get _wantMicroMotion {
     if (!widget.motionEnabled || widget.motionScale <= 0.01) {
       return false;
@@ -242,7 +241,7 @@ class _FaceGridAvatarState extends State<FaceGridAvatar>
     }
     switch (widget.motion) {
       case CoachMotion.idle:
-        return false;
+        return widget.char == 'mia' && !MediaQuery.disableAnimationsOf(context);
       case CoachMotion.speaking:
       case CoachMotion.listening:
       case CoachMotion.thinking:
