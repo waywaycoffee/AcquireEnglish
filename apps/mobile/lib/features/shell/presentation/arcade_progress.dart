@@ -11,6 +11,8 @@ import '../../grammar_level/data/grammar_level_models.dart';
 import '../../growth/presentation/growth_provider.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../word_guard/domain/word_guard_stages.dart';
+import '../../word_guard/domain/wg_rotating_games.dart';
+import '../../word_guard/presentation/wg_rotating_game_screen.dart';
 import '../../word_guard/presentation/forest_journal.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -290,11 +292,11 @@ class ForestProgress extends ConsumerWidget {
         const SizedBox(height: 16),
         ArcadeHero(
           petMotion: DoorPetMotion.play,
-          tag: '第 $stage 关',
+          tag: state.clearedStageCount >= count ? '全关通关' : '第 $stage 关',
           extra: '★ ${state.totalStars}',
           title: '森林守卫',
           subtitle: '听音辨词，和伙伴守护森林',
-          action: '继续挑战',
+          action: state.clearedStageCount >= count ? '挑战满星' : '继续挑战',
           image: 'word_guard/wg-pet-leafCat.png',
           onTap: () => Navigator.of(
             context,
@@ -302,6 +304,55 @@ class ForestProgress extends ConsumerWidget {
           caption: '已通关',
           status: '${state.clearedStageCount} / $count',
           value: state.clearedStageCount / count,
+        ),
+        const SizedBox(height: 12),
+        Material(
+          clipBehavior: Clip.antiAlias,
+          borderRadius: BorderRadius.circular(20),
+          child: Ink.image(
+            image: const AssetImage('assets/webview/kupao_forest/moon.webp'),
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -.45),
+            child: Ink(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xEF082E29), Color(0x66052022)],
+                ),
+              ),
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                title: const Text(
+                  '酷跑森林',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 21,
+                  ),
+                ),
+                subtitle: const Text(
+                  '滑动穿词门 · 三座森林无限跑',
+                  style: TextStyle(color: Color(0xFFFFECC2), fontSize: 13),
+                ),
+                trailing: const Icon(
+                  Icons.play_circle_fill_rounded,
+                  color: Color(0xFFAAFFD2),
+                  size: 42,
+                ),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => WgRotatingGameScreen(
+                      game: kWgRotatingGames.firstWhere(
+                        (g) => g.id == 'kupao_forest',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
         ArcadeTitle('今日任务', hint: '${completed.length} / 5 完成'),
         ArcadePanel(

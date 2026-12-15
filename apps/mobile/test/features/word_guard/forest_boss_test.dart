@@ -7,6 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('通关后轮换六区首领且不收回地图权限', () {
+    expect(recommendedStage(29).id, 30);
+    final ids = <int>{
+      for (int i = 0; i < 6; i++)
+        recommendedStage(30, DateTime(2026, 12, 30 + i)).id,
+    };
+    expect(ids, {5, 10, 15, 20, 25, 30});
+    expect(nextPlayableStageId(30), 30);
+  });
+
   test('首领两轮只触发一次，手动加练不挤占六个考词', () {
     final ForestBossChallenge challenge = ForestBossChallenge();
     final List<WordGuardCard> deck = List<WordGuardCard>.generate(

@@ -20,7 +20,7 @@ class WgStageMapScreen extends ConsumerWidget {
     );
     final int nextId = nextPlayableStageId(state.clearedStageCount);
 
-    final WordGuardStage next = stageOf(nextId)!;
+    final WordGuardStage next = recommendedStage(state.clearedStageCount);
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: WgBackdrop(

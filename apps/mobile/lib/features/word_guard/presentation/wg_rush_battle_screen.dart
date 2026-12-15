@@ -438,6 +438,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!reset && _hasPet(WordGuardPetId.gecko))
       _barrier = min(_barrierMax, _barrier + 6);
     _assistSeq++;
+    if (reset) {
+      _volley = 0;
+      for (final id in ForestMedia.effects) {
+        unawaited(_prepareSheet(id));
+      }
+    }
     if (reset || _isBossWave) {
       for (final String id in widget.stage.enemyPool) {
         unawaited(_prepareSheet(id));
@@ -775,7 +781,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   /// 自动瞄准：最靠近屏障的那只怪。没有怪时朝正前方。
-  Offset? _autoDir() {
+  Offset? _autoDir([Offset origin = _petAnchor]) {
     if (_mobs.isEmpty) return null;
     _Mob? best;
     for (final _Mob m in _mobs) {
@@ -783,7 +789,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (best == null || m.progress > best.progress) best = m;
     }
     if (best == null) return null;
-    final Offset v = Offset(best.x, _targetY(best)) - _petAnchor;
+    final Offset v = Offset(best.x, _targetY(best)) - origin;
     if (v.distance < 0.02) return null;
     return v / v.distance;
   }
@@ -807,6 +813,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _turretAngle += delta.clamp(-step, step);
   }
 
+  int _volley = 0;
+  static const _wing = Offset(.30, .855);
   void _fire() {
     if (_mobs.isEmpty) return;
     final double hold = _aimHold();
@@ -829,6 +837,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         manual: manual,
       ),
     );
+    if (widget.support != null &&
+        _hasPet(widget.support!) &&
+        ++_volley % 4 == 0) {
+      final aim = _autoDir(_wing);
+      if (aim != null) {
+        _assistSeq++;
+        _bullets.add(
+          _Bullet(
+            x: _wing.dx,
+            y: _wing.dy,
+            vx: aim.dx,
+            vy: aim.dy,
+            power: max(2, (base * .42).round()),
+            speed: 1.5,
+          ),
+        );
+      }
+    }
     _audio.play(WgSfx.shot);
   }
 
@@ -1668,8 +1694,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                           if (widget.support != null &&
                                               _hasPet(widget.support!))
                                             Positioned(
-                                              left: c.maxWidth * .5 - 93,
-                                              top: c.maxHeight * .82 - 8,
+                                              left: c.maxWidth * _wing.dx - 24,
+                                              top: c.maxHeight * _wing.dy - 24,
                                               child: IgnorePointer(
                                                 child: WgPetActor(
                                                   petId: widget.support!,
@@ -1829,8 +1855,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 ),
               ),
             )
-          : m.boss
-          ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
           : Image.asset(asset, fit: BoxFit.contain),
     );
   }
@@ -2268,45 +2292,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Widget _petView(Size size) {
-    final bool rapid = _rapidUntil > _clock;
     return Positioned(
-      left: 0.5 * size.width - 52,
-      top: 0.82 * size.height - 52,
+      left: .5 * size.width - 43,
+      top: .82 * size.height - 43,
       child: IgnorePointer(
-        child: SizedBox(
-          width: 104,
-          height: 104,
-          child: Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              Container(
-                width: 78,
-                height: 78,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: rapid ? BrandPalette.candy : BrandPalette.gold,
-                    width: 2.5,
-                  ),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: BrandPalette.brandRed.withValues(alpha: 0.45),
-                      blurRadius: 18,
-                    ),
-                  ],
-                ),
-                alignment: Alignment.center,
-                child: WgPetActor(
-                  petId: _profile.pet.id,
-                  size: 72,
-                  combat: true,
-                  animateIdle: !_quietFx,
-                  action: _quietFx ? WgPetAction.idle : _petAction,
-                  actionSeq: _petActionSeq,
-                ),
-              ),
-            ],
-          ),
+        child: WgPetActor(
+          petId: _profile.pet.id,
+          size: 86,
+          combat: true,
+          animateIdle: !_quietFx,
+          action: _quietFx ? WgPetAction.idle : _petAction,
+          actionSeq: _petActionSeq,
         ),
       ),
     );

@@ -28,7 +28,7 @@ class WgPetActor extends StatefulWidget {
     this.autoMood = false,
     this.combat = false,
     this.animateIdle = true,
-    this.showDisc = true,
+    this.showDisc = false,
     super.key,
   });
 

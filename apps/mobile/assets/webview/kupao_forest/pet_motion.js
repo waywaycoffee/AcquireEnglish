@@ -3,11 +3,11 @@
   const bridge = window.AcquireKupao;
   if (!bridge || bridge.setPetSheet) return;
   const sheets = new Map();
-  bridge.setPetSheet = (action, url, circular) => {
+  bridge.setPetSheet = (action, url) => {
     const image = new Image();
     image.onload = () => {
       if (image.width === image.height && image.width % 5 === 0)
-        sheets.set(action, { image, circular });
+        sheets.set(action, { image });
     };
     image.src = url;
   };
@@ -17,11 +17,6 @@
     const frame = Math.max(0, Math.min(24, Math.floor(phase * 25)));
     const side = sheet.image.width / 5;
     ctx.save();
-    if (sheet.circular) {
-      ctx.beginPath();
-      ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-      ctx.clip();
-    }
     ctx.drawImage(sheet.image, (frame % 5) * side, Math.floor(frame / 5) * side,
       side, side, x, y, size, size);
     ctx.restore();

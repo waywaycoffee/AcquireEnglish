@@ -40,8 +40,8 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
       wordGuardCollectiblesProvider,
     );
     final WordGuardPetDef pet = petDef(state.equippedPet);
-    final int nextStage = nextPlayableStageId(state.clearedStageCount);
-    final WordGuardStage stage = stageOf(nextStage) ?? kWordGuardStages.first;
+    final bool complete = state.clearedStageCount >= kWordGuardStages.length;
+    final stage = recommendedStage(state.clearedStageCount);
 
     void open(Widget page) {
       Navigator.of(
@@ -205,9 +205,11 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                               border: Border.all(color: WgPalette.line),
                             ),
                             child: Text(
-                              '下一关 · 第 ${stage.id} 关 '
-                              '${zoneOf(stage.zoneId).name} · '
-                              '${stage.waveCount} 波',
+                              complete
+                                  ? '今日首领 · 第 ${stage.id} 关 ${stage.bossName}\n重挑战赢进化盒，补齐 90 星'
+                                  : '下一关 · 第 ${stage.id} 关 '
+                                        '${zoneOf(stage.zoneId).name} · '
+                                        '${stage.waveCount} 波',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontSize: 12,
@@ -230,7 +232,7 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
               ),
               const SizedBox(height: 10),
               WgButton(
-                label: '开始闯关',
+                label: complete ? '挑战今日首领 · 自选关卡' : '开始闯关',
                 height: 56,
                 icon: const Icon(Icons.forest_rounded),
                 onPressed: () => open(const WgStageMapScreen()),
