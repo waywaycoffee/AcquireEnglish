@@ -87,6 +87,8 @@ String? requestedWord(String line) {
 }
 
 String? quickReadingTurn(String text, String child, String previous) {
+  final recast = recastDescription(child, '$text $previous');
+  if (recast != null) return recast;
   final word = requestedWord(child);
   const explanations = {
     'heavy':
@@ -115,11 +117,51 @@ String? quickReadingTurn(String text, String child, String previous) {
     if (yes != no) {
       if (no != negative)
         return "Let's check this part. ${lines[1]} ${previous.split('. ').last}";
-      return "That's right. ${lines[1]} ${lines.first} What about you? What can you lift?";
+      final verb = RegExp(
+        r"^I (?:cannot|can't|can) ([a-z]+)",
+      ).firstMatch(lines[1])?[1];
+      return "That's right. ${lines[1]} ${verb == null ? 'Can you say it with me?' : 'What can you $verb?'}";
     }
     if (asksForReadingHelp(child))
       return "Listen for the little word: ${negative ? 'cannot' : 'can'}. ${lines[1]} Is that a yes or a no?";
   }
+  if (child != '示范一下' && asksForReadingHelp(child) && word == null) {
+    final first = lines.first;
+    final words = first.split(' ');
+    if (words.length >= 4) {
+      final cue = words.take(3).join(' ');
+      return 'Let’s try a little at a time. $cue... What comes next?';
+    }
+  }
   if (child == '示范一下') return 'Listen first. ${lines.first} Now you try.';
   return null;
+}
+
+/// Narrow, affirmative noun phrases only. Leave negation, comparisons,
+/// questions and ambiguous answers for the tutor.
+String? recastDescription(String line, String context) {
+  final match = RegExp(
+    r"^(my|your|the|this|that|his|her|our|a|an) ([a-z]+(?: [a-z]+)??) (very |really |so )?(heavy|light|cold|hot|big|small|soft|hard|long|short|fast|slow|thirsty|hungry|happy|sad)[.!]?$",
+  ).firstMatch(line.toLowerCase().trim());
+  if (match == null) return null;
+  final noun = match[2]!;
+  final adjective = match[4]!;
+  if (!RegExp('\\b$adjective\\b', caseSensitive: false).hasMatch(context))
+    return null;
+  if (RegExp(
+        r'\b(is|was|are|not|can|very|really|so|looks|feels|seems|gets|got|became|too|quite|pretty|and|or)\b',
+      ).hasMatch(noun) ||
+      noun.endsWith('s'))
+    return null;
+  final modifier = match[3] ?? '';
+  final subject = '${match[1]} $noun';
+  final model =
+      '${subject[0].toUpperCase()}${subject.substring(1)} is $modifier$adjective.';
+  final question = switch (adjective) {
+    'heavy' || 'light' => 'What makes it $adjective?',
+    'cold' || 'hot' => 'How does it feel when you touch it?',
+    'hungry' || 'thirsty' => 'What would help?',
+    _ => 'Can you tell me more about the $noun?',
+  };
+  return 'Try adding “is”. $model $question';
 }

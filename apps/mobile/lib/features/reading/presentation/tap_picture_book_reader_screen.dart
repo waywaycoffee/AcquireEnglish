@@ -1432,6 +1432,7 @@ class _TapPictureBookReaderScreenState
           ),
         ),
         _CaptionBar(
+          recoveredText: _captions[current.imageUrl],
           page: current,
           karaokeIndex: _karaokeIndex,
           segmentIndex: _segmentIndex,
@@ -1879,7 +1880,9 @@ class _AllHotspotOutlinePainter extends CustomPainter {
 }
 
 class _CaptionBar extends StatelessWidget {
+  final String? recoveredText;
   const _CaptionBar({
+    required this.recoveredText,
     required this.page,
     required this.karaokeIndex,
     required this.segmentIndex,
@@ -2180,7 +2183,7 @@ class _CaptionBar extends StatelessWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 92),
                   child: SingleChildScrollView(
-                    child: tokens.isNotEmpty
+                    child: recoveredText!=null ? Text(recoveredText!,style:TextStyle(color:AppDesignTokens.textPrimary,fontSize:16)) : tokens.isNotEmpty
                         ? Wrap(
                             spacing: 2,
                             runSpacing: 3,

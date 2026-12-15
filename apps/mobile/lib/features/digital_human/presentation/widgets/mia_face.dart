@@ -27,6 +27,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   );
   final images = <String, ui.Image>{};
   ui.FragmentShader? shader;
+  final _expression = _Expression();
   @override
   void initState() {
     super.initState();
@@ -110,6 +111,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           ticker,
           widget.speech,
           widget.motion,
+          _expression,
         ),
         child: const SizedBox.expand(),
       ),
@@ -117,14 +119,68 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   }
 }
 
+// Retain expression state when a new viseme rebuilds the parent.
+class _Expression {
+  double last = 0, attention = 0, smile = .15, brow = .1, nod = 0, rest = 1;
+  void update(
+    double t,
+    bool active,
+    bool listening,
+    bool praise,
+    bool question,
+    bool thinking,
+    double beat,
+  ) {
+    final dt = (t - last).clamp(0.0, .08);
+    last = t;
+    final rate = 1 - math.exp(-dt / .115);
+    attention += ((listening ? 1 : 0) - attention) * rate;
+    smile +=
+        ((praise
+                ? 0.94
+                : listening
+                ? 0.48
+                : .15) -
+            smile) *
+        rate;
+    brow +=
+        ((question
+                ? 0.76
+                : listening
+                ? 0.41
+                : thinking
+                ? 0.32
+                : .1) -
+            brow) *
+        rate;
+    nod +=
+        (beat *
+                (praise
+                    ? 1
+                    : listening
+                    ? 0.46
+                    : .12) -
+            nod) *
+        rate;
+    rest = active ? 0 : math.min(1, rest + dt / .24);
+  }
+}
+
 class _MiaPainter extends CustomPainter {
-  _MiaPainter(this.shader, this.images, this.ticker, this.speech, this.motion)
-    : super(repaint: ticker);
+  _MiaPainter(
+    this.shader,
+    this.images,
+    this.ticker,
+    this.speech,
+    this.motion,
+    this.expression,
+  ) : super(repaint: ticker);
   final ui.FragmentShader shader;
   final Map<String, ui.Image> images;
   final AnimationController ticker;
   final MiaSpeech speech;
   final CoachMotion motion;
+  final _Expression expression;
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
@@ -145,39 +201,33 @@ class _MiaPainter extends CustomPainter {
       'i' => .2,
       _ => .44,
     };
+    expression.update(
+      t,
+      active,
+      listening,
+      praise,
+      active && speech.question,
+      motion == CoachMotion.thinking,
+      nod,
+    );
     final values = <double>[
       size.width,
       size.height,
       t,
-      listening ? 1 : 0,
-      praise
-          ? 0.94
-          : listening
-          ? 0.48
-          : .15,
-      active && speech.question
-          ? 0.76
-          : listening
-          ? 0.41
-          : motion == CoachMotion.thinking
-          ? 0.32
-          : .1,
+      expression.attention,
+      expression.smile,
+      expression.brow,
       (1.4 - blink * 14).clamp(0.0, 1.0),
       opening(pose.a) * (1 - pose.mix) + opening(pose.b) * pose.mix,
-      pose.mix,
-      nod *
-          (praise
-              ? 1
-              : listening
-              ? 0.46
-              : .12),
+      active ? pose.mix : expression.rest,
+      expression.nod,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);
     }
     final keys = [
       'closed',
-      active ? pose.a : 'smile',
+      active ? pose.a : 'closed',
       active ? pose.b : 'smile',
       'blink',
       'smile',

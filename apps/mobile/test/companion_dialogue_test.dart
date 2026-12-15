@@ -113,6 +113,27 @@ void main() {
       contains('hard to lift'),
     );
   });
+  test(
+    'recast a missing copula without rewriting a valid or negative phrase',
+    () {
+      expect(
+        recastDescription('My school bag very heavy', 'What feels heavy?'),
+        contains('My school bag is very heavy.'),
+      );
+      expect(
+        recastDescription('The puppy really small', 'small'),
+        contains('The puppy is really small.'),
+      );
+      for (final line in [
+        'My bag is heavy',
+        'My bag not heavy',
+        'My books heavy',
+        'My bag feels heavy',
+      ]) {
+        expect(recastDescription(line, 'heavy'), isNull);
+      }
+    },
+  );
   test('requests for help bypass grading', () {
     for (final text in [
       "I don’t know what is fable",

@@ -348,6 +348,8 @@ class _ReadingCompanionScreenState
   String _dialogueId = '';
   void Function()? _stopVoice;
   String? _failedLine;
+  int _turnGeneration = 0;
+  bool _waitingForTutor = false;
 
   Future<void> _playLine(String text) async {
     final player = ref.read(wordPronunciationServiceProvider);
@@ -404,6 +406,7 @@ class _ReadingCompanionScreenState
 
   Future<void> _talk(String spoken, {bool retry = false}) async {
     _stopVoice?.call();
+    final generation = ++_turnGeneration;
     final history = _messages
         .where((m) => m.kind != 'note' && m.mistake == null)
         .toList();
@@ -429,6 +432,7 @@ class _ReadingCompanionScreenState
         await _deliver(local);
         return;
       }
+      _waitingForTutor = true;
       final result = await ref
           .read(readingTutorProvider)
           .askTutor(
@@ -454,8 +458,9 @@ class _ReadingCompanionScreenState
             tutorVoiceStyle: 'en_teacher',
             withTts: false,
           )
-          .timeout(const Duration(seconds: 9));
-      if (!mounted) return;
+          .timeout(const Duration(seconds: 42));
+      if (!mounted || generation != _turnGeneration) return;
+      _waitingForTutor = false;
       _dialogueId = result['session_id'] as String? ?? _dialogueId;
       final reply = (result['reply'] as String? ?? '').trim();
       if (reply.isEmpty || result['source'] == 'fallback')
@@ -466,7 +471,8 @@ class _ReadingCompanionScreenState
       });
       await _playLine(reply);
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _turnGeneration) return;
+      _waitingForTutor = false;
       final word = requestedWord(spoken);
       if (word != null) {
         final entry = await ref
@@ -903,6 +909,15 @@ class _ReadingCompanionScreenState
             ),
           ),
           if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
+          if (_busy && _waitingForTutor)
+            TextButton(
+              onPressed: () => setState(() {
+                _turnGeneration++;
+                _waitingForTutor = false;
+                _busy = false;
+              }),
+              child: const Text('换个问题'),
+            ),
           if (_busy)
             const Column(
               children: [Text('老师正在准备回答…'), LinearProgressIndicator()],
