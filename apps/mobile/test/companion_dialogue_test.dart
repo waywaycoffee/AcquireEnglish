@@ -71,6 +71,12 @@ void main() {
 
       await pumpReply();
       expect(find.text('Who is thirsty?'), findsOneWidget);
+      await tester.tap(find.byTooltip('嘈杂环境，逐句确认'));
+      await tester.pump();
+      expect(find.text('逐句确认已开，转写后由你发送'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.tap(find.byTooltip('逐句确认已开，点此恢复自动判断'));
+      await tester.pump();
       await tester.tap(find.byTooltip('放大老师头像'));
       await tester.pump();
       expect(find.byTooltip('缩小老师头像'), findsOneWidget);

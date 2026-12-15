@@ -128,6 +128,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   bool _confirmAll = false;
   String? _reviewReason;
   StreamSubscription<Amplitude>? _meter;
+  StreamSubscription<RecordState>? _interruptions;
+  String? _voiceNotice;
   final _level = ValueNotifier<double>(0);
   var _levels = ReadingVoiceLevels();
   int _recordGeneration = 0;
@@ -187,7 +189,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       _recordGeneration++;
-      _stopVoice?.call();
+      unawaited(_stopVoice?.call());
       if (_answeringRecording) unawaited(_discardAnswer());
     }
   }
@@ -213,8 +215,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     WidgetsBinding.instance.removeObserver(this);
     _recordGeneration++;
     unawaited(_meter?.cancel());
+    unawaited(_interruptions?.cancel());
     _level.dispose();
-    _stopVoice?.call();
+    unawaited(_stopVoice?.call());
     _mouth.dispose();
     _answerLimit?.cancel();
     unawaited(_answerRecorder.dispose());
@@ -368,10 +371,16 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       );
     }
     if (!mounted) return;
-    if (generation != _recordGeneration) {
+    if (generation != _recordGeneration || _busy) {
       await _answerRecorder.cancel();
       return;
     }
+    _interruptions ??= _answerRecorder.onStateChanged().listen((state) {
+      if (mounted && _answeringRecording && state == RecordState.pause) {
+        _voiceNotice = '录音已中断，请重新录制';
+        unawaited(_discardAnswer());
+      }
+    }, onError: (Object _) {});
     _levels = ReadingVoiceLevels();
     _level.value = 0;
     _meter = _answerRecorder
@@ -384,12 +393,19 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         }, onError: (Object _) {});
     setState(() {
       _error = null;
+      _voiceNotice = null;
       _answerLimit = Timer(const Duration(seconds: 55), () {
-        if (mounted && _answeringRecording) unawaited(_toggleAnswerRecording());
+        if (mounted && _answeringRecording) unawaited(_discardLongAnswer());
       });
       _answeringRecording = true;
       _answerRecordingPath = path;
     });
+  }
+
+  Future<void> _discardLongAnswer() async {
+    // A forgotten recording may contain bystanders. Never submit it on timeout.
+    _voiceNotice = '已到 55 秒，录音未发送。请分成短句再说。';
+    await _discardAnswer();
   }
 
   Future<void> _stopAnswerRecording() async {
@@ -410,19 +426,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (filePath.isEmpty || !File(filePath).existsSync()) return;
     try {
       final List<int> bytes = await File(filePath).readAsBytes();
-      if (!mounted) return;
-      if (generation != _recordGeneration) return;
+      if (!mounted || generation != _recordGeneration) return;
       if (quality == VoiceQuality.quiet) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('声音太轻，未发送。请靠近麦克风再试一次。')));
+        setState(() => _voiceNotice = '声音太轻，未发送。请靠近麦克风再试一次。');
         return;
       }
       if (bytes.length < 256) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('录音太短，多说一会儿再提交')));
+        setState(() => _voiceNotice = '录音太短，多说一会儿再提交');
         return;
       }
       if (_busy) return;
@@ -441,10 +451,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         return;
       }
       if (text.isEmpty) {
-        setState(() => _busy = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('没听清，请靠近麦克风再说一次')));
+        setState(() {
+          _busy = false;
+          _voiceNotice = '没听清，请靠近麦克风再说一次';
+        });
         return;
       }
       setState(() => _busy = false);
@@ -494,10 +504,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       unawaited(_submitAnswerText(text));
     } catch (_) {
       if (!mounted) return;
-      setState(() => _busy = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('语音识别暂不可用，可改用打字')));
+      setState(() {
+        _busy = false;
+        _voiceNotice = '语音识别暂不可用，可改用打字';
+      });
     } finally {
       try {
         await File(filePath).delete();
@@ -522,7 +532,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   Future<void> _playLine(String text) async {
     final player = ref.read(wordPronunciationServiceProvider);
-    _stopVoice?.call();
+    unawaited(_stopVoice?.call());
     Future<void> stop() async {
       _stopVoice = null;
       _mia.stop();
@@ -575,7 +585,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   Future<void> _talk(String spoken, {bool retry = false}) async {
-    _stopVoice?.call();
+    unawaited(_stopVoice?.call());
     final generation = ++_turnGeneration;
     final history = _messages
         .where((m) => m.kind != 'note' && m.mistake == null)
@@ -667,7 +677,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Future<void> _submitAnswerText(String spoken) async {
     if (_busy || spoken.trim().isEmpty) return;
     _reviewReason = null;
-    _stopVoice?.call();
+    _voiceNotice = null;
+    unawaited(_stopVoice?.call());
     if (_chat || asksForReadingHelp(spoken)) {
       await _talk(spoken);
       return;
@@ -1079,6 +1090,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                   _buildBubble(_messages[_messages.length - 1 - index]),
             ),
           ),
+          if (_voiceNotice != null && !_answeringRecording && !_busy)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(_voiceNotice!),
+            ),
           if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
           if (_busy && _waitingForTutor)
             TextButton(
@@ -1157,19 +1173,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                       isSelected: _confirmAll,
                       icon: const Icon(Icons.hearing_outlined),
                       selectedIcon: const Icon(Icons.fact_check_outlined),
-                      onPressed: () {
-                        setState(() => _confirmAll = !_confirmAll);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            duration: const Duration(seconds: 2),
-                            content: Text(
-                              _confirmAll
-                                  ? '逐句确认已开启，转写后由你发送'
-                                  : '已恢复自动判断，仅在可能误听时确认',
-                            ),
-                          ),
-                        );
-                      },
+                      onPressed: () => setState(() {
+                        _confirmAll = !_confirmAll;
+                        _voiceNotice = null;
+                      }),
                     ),
                     for (final line in ['没听懂', '给我提示', '示范一下'])
                       TextButton(
@@ -1319,10 +1326,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               controller: _answerController,
               maxLines: _reviewReason == null ? 1 : 3,
               minLines: 1,
+              textInputAction: TextInputAction.send,
               enabled: !_busy && !_awaitingReadback && !_answeringRecording,
               decoration: InputDecoration(
                 hintText: _answeringRecording
                     ? '正在听，点停止结束（限55秒）'
+                    : _confirmAll
+                    ? '逐句确认已开，转写后由你发送'
                     : _chat
                     ? '说说你的想法，也可以问老师'
                     : _awaitingRetry
@@ -1339,7 +1349,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             onPressed: canSend ? _toggleAnswerRecording : null,
             icon: Icon(
               _answeringRecording ? Icons.stop_circle : Icons.mic,
-              color: _answeringRecording ? AppDesignTokens.dangerSoft : null,
+              color: _answeringRecording
+                  ? Theme.of(context).colorScheme.error
+                  : null,
             ),
             tooltip: _answeringRecording ? '结束并转写' : '语音作答',
           ),
