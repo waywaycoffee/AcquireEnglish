@@ -1,0 +1,24 @@
+# 百度网盘英语资料整理
+
+用百度网盘客户端把有权使用的英语资料同步或下载到本机，再运行：
+
+```sh
+python3 -m pip install 'pymupdf>=1.24,<2'
+python3 tools/netdisk/english_materials.py \
+  "/你的本地网盘目录/英语资料" "$HOME/EnglishMaterialReview" --count 10
+```
+
+建议使用现有 API 虚拟环境或另建虚拟环境。输出目录应独立于源目录，包含原卷答案和资料文本，请保持私有。脚本不登录网盘，也不会发布资料或改动项目的正式数据。
+
+- `manifest.jsonl` 记录资料类别、源路径和待处理问题。文件名或目录名包含「试卷」「真题」等关键词的 PDF 进入试卷流程。漫画和绘本 PDF 提取文字层，图片素材只登记。
+- `corpus.jsonl` 按 PDF 页保存阅读及漫画语料。图像扫描页和图片对白需要 OCR。
+- `questions.jsonl` 汇总结构化试题，`practice.html` 从可判分的客观题中随机抽题，`--seed` 可复现。
+- `papers/` 为每套已拆卷资料生成离线答题页，提供原卷链接、选择题判分、解析和主观题作答栏。答题页刷新后会清空作答。
+
+把现有拆卷工具的输出保存为原卷旁的同名 `试卷名.questions.jsonl`，每行一题。先核对原卷题号、答案和选项。需要人工审核的题保留 `needs_review: true`，它们可以作答但不会自动判分或进入随机练习。脚本只为已录入的题生成答题栏，未拆出的题仍需回看原 PDF。
+
+```json
+{"q_no":1,"stem":"Which word is a fruit?","options":[{"key":"A","text":"Apple"},{"key":"B","text":"Chair"}],"answer":"A","analysis":"Apple 是水果。"}
+```
+
+仓库已有的 [试卷拆解工具](../exam_bank/decompose_exam.py) 也能生成该格式。扫描卷 OCR、开放式写作评分和实时 AI 交流仍需接入现有服务。
