@@ -26,6 +26,25 @@ base class ProviderUpdateProbe extends ProviderObserver {
   }
 
   @override
+  void didAddProvider(
+    ProviderObserverContext context,
+    Object? value,
+  ) {
+    // 全量重建（autoDispose 抖动）不会走 didUpdate，单独记一笔。
+    final String label = _label(context);
+    _adds[label] = (_adds[label] ?? 0) + 1;
+  }
+
+  final Map<String, int> _adds = <String, int>{};
+
+  /// 只给少数关键 Notifier 打调用栈，用来看"是谁在改状态"。
+  static const Set<String> _tracePrefixes = <String>{
+    'NotifierProvider<LibraryCatalogNotifier',
+    'NotifierProvider<WordBookNotifier',
+  };
+  final Map<String, int> _traced = <String, int>{};
+
+  @override
   void didUpdateProvider(
     ProviderObserverContext context,
     Object? previousValue,
@@ -34,6 +53,22 @@ base class ProviderUpdateProbe extends ProviderObserver {
     final String label = _label(context);
     _counts[label] = (_counts[label] ?? 0) + 1;
     _total++;
+    if (!FrameJankMeter.enabled) return;
+    for (final String prefix in _tracePrefixes) {
+      if (!label.startsWith(prefix)) continue;
+      final int n = _traced[label] ?? 0;
+      if (n >= 6) break;
+      _traced[label] = n + 1;
+      final List<String> frames = StackTrace.current
+          .toString()
+          .split('\n')
+          .where((String line) => line.contains('package:'))
+          .take(4)
+          .map((String line) => line.trim().replaceAll('#', ''))
+          .toList(growable: false);
+      FrameJankMeter.note('write $label | ${frames.join(' | ')}');
+      break;
+    }
   }
 
   void _flush() {
@@ -45,7 +80,13 @@ base class ProviderUpdateProbe extends ProviderObserver {
         .take(10)
         .map((MapEntry<String, int> e) => '${e.key}=${e.value}')
         .join(' ');
-    FrameJankMeter.note('prov total=$_total ${detail.isEmpty ? "-" : detail}');
+    final String adds = _adds.entries
+        .take(6)
+        .map((MapEntry<String, int> e) => '${e.key}+${e.value}')
+        .join(' ');
+    FrameJankMeter.note('prov total=$_total ${detail.isEmpty ? "-" : detail}'
+        '${adds.isEmpty ? "" : " | adds $adds"}');
+    _adds.clear();
     _counts.clear();
     _total = 0;
   }

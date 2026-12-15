@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../shared/presentation/perf/frame_jank_meter.dart';
+import '../../../shared/presentation/perf/perf_ab.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../router/app_router.dart';
@@ -234,7 +235,9 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
           onTap: () => context.push('/reading?selectForStudy=1'),
         ),
         const SizedBox(height: 10),
-        if (covers.isEmpty)
+        if (PerfAb.isOff('today.covers'))
+          const SizedBox(height: 118)
+        else if (covers.isEmpty)
           InkWell(
             onTap: () => context.push('/reading?selectForStudy=1'),
             child: Text(

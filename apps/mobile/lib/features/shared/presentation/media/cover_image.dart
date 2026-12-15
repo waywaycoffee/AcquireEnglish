@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import '../perf/frame_jank_meter.dart';
+import '../perf/perf_ab.dart';
 
 import 'dart:io';
 
@@ -39,6 +40,10 @@ class CoverImage extends StatelessWidget {
   }
 
   Widget _buildInner(BuildContext context) {
+    if (PerfAb.isOff('cover')) {
+      // A/B：完全跳过图片解析与解码，用来判断卡顿是否来自封面。
+      return const ColoredBox(color: Color(0xFFD9D9D9));
+    }
     final String normalized = _normalizeRemote(path);
     final bool remote = _isRemote(normalized);
     final ImageProvider<Object>? localProvider =
