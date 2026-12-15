@@ -15,6 +15,44 @@ BookLessonPlan _plan(
 String _answer(BookCheck check) => check.options[check.correctIndex];
 
 void main() {
+  test('a repetitive early reader varies the teaching move and quiz clues', () {
+    const List<String> pages = <String>[
+      'I read all by myself. I think all by myself.',
+      'I color all by myself. I dress all by myself.',
+      'I ride all by myself. I listen all by myself.',
+      'I play all by myself. I build all by myself.',
+    ];
+    final BookLessonPlan book = _plan(pages);
+    expect(book.scenes[2].question, contains('What can you do'));
+    expect(book.scenes[2].shortAnswer, isNull);
+    expect(book.scenes.last.question, contains('say it too'));
+    expect(book.checks.map(_answer), <String>[
+      'think',
+      'dress',
+      'listen',
+      'build',
+    ]);
+    expect(book.checks.first.question, contains('mind'));
+    expect(book.checks[1].question, contains('shirt'));
+    expect(book.checks[1].question, contains('I ___ all by myself.'));
+    expect(book.checks[2].question, contains('ears'));
+    expect(book.checks.last.question, contains('blocks'));
+    for (final BookCheck check in book.checks) {
+      expect(pages[check.pageIndex], contains(check.evidence));
+      expect(check.evidence, contains(_answer(check)));
+      expect(check.question, isNot(contains('What can I do without help?')));
+    }
+    final BookLessonPlan second = _plan(pages, variation: 1);
+    expect(second.checks.map(_answer), <String>[
+      'read',
+      'color',
+      'ride',
+      'play',
+    ]);
+    expect(second.checks.first.question, contains('book'));
+    expect(second.checks.last.question, contains('toys'));
+  });
+
   test('skips covers, credits, contents, broken OCR and empty pages', () {
     final BookLessonPlan plan = _plan(<String>[
       '',

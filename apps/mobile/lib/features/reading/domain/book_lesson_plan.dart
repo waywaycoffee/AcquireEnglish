@@ -106,11 +106,23 @@ class BookLessonPlan {
       final _Fact? fact = line.fact;
       final String word =
           fact?.word ?? line.words[variation % line.words.length];
+      final bool familiar = fact != null && repeated.contains(fact.question);
+      final int style = (scenes.length + variation) % 4;
+      final bool personal = familiar && style == 2 && line.solo;
       final bool revisit =
           (variation.isOdd && scenes.length.isEven) ||
-          (fact != null &&
-              repeated.contains(fact.question) &&
-              scenes.length.isOdd);
+          (familiar && scenes.length.isOdd);
+      final String? clue = line.actionClue;
+      final String? alternate = !familiar
+          ? null
+          : personal
+          ? 'Listen. ${line.text} What can you do all by yourself?'
+          : style == 0 && clue != null
+          ? '$clue Which word on this page goes with it?'
+          : style == 3 && line.solo
+          ? 'Listen. ${line.text} Can you say it too?'
+          : null;
+      final bool readAloud = alternate == null ? revisit : style == 3;
       final String question = revisit
           ? (early
                 ? 'Can you say the line with “$word”?'
@@ -122,14 +134,20 @@ class BookLessonPlan {
       scenes.add(
         BookPrompt(
           pageIndex: line.page,
-          question: revisit || fact == null
-              ? question
-              : line.focus(question, repeated),
-          shortAnswer: revisit ? null : fact?.answer,
-          alternatives: revisit
+          question:
+              alternate ??
+              (revisit || fact == null
+                  ? question
+                  : line.focus(question, repeated)),
+          shortAnswer: readAloud || personal ? null : fact?.answer,
+          alternatives: readAloud || personal
               ? const <String>[]
               : fact?.foils ?? const <String>[],
-          hint: revisit ? line.starter : fact?.hint ?? line.starter,
+          hint: personal
+              ? 'Try “I can…” and name one thing you do on your own.'
+              : readAloud
+              ? line.starter
+              : fact?.hint ?? line.starter,
           model: line.text,
           sentence: line.text,
           word: word,
@@ -144,13 +162,22 @@ class BookLessonPlan {
         : <_Line>[
             for (final _Group g in groups) _choose(g, variation + 1, early),
           ];
+    final Set<String> usedStems = <String>{};
     for (final int i in _spread(pool.length, 5, variation)) {
       final _Line line = pool[i];
       final _Fact? candidate = line.fact ?? line.cloze(vocabulary, variation);
       if (candidate == null) continue;
-      final String question = line.fact == null && lines.length > 1
-          ? line.locate(candidate.question)
-          : line.focus(candidate.question, repeated);
+      final int style = (checks.length + variation) % 4;
+      final bool repeatedStem = !usedStems.add(candidate.question);
+      final String? alternative =
+          repeated.contains(candidate.question) && groups.length >= 3
+          ? line.practiceQuestion(candidate, style, repeatedStem)
+          : null;
+      final String question =
+          alternative ??
+          (line.fact == null && lines.length > 1
+              ? line.locate(candidate.question)
+              : line.focus(candidate.question, repeated));
       if (!asked.add(question)) continue;
       final List<String> distinct = candidate.foils
           .where(
@@ -384,6 +411,43 @@ class _Line {
     );
   }
 
+  bool get solo => _solo.hasMatch(_normalize(text));
+  String? get actionClue => solo ? _actionClues[fact?.word] : null;
+
+  /// Give repeated patterns different purposes. A new situation is a clue
+  /// about the word, never a claim about what the illustration contains.
+  String? practiceQuestion(_Fact candidate, int style, bool repeatedStem) {
+    final String? clue = actionClue;
+    if (clue != null) {
+      final String gap = text.replaceFirst(
+        RegExp(
+          '\\b${RegExp.escape(candidate.answer)}\\b',
+          caseSensitive: false,
+        ),
+        '___',
+      );
+      return switch (style) {
+        0 => '$clue Which action fits?',
+        1 => '$clue Fill in the missing word. “$gap”',
+        2 => 'Guess the word. $clue What do I do?',
+        _ => '$clue Can you finish the line? “$gap”',
+      };
+    }
+    if (!repeatedStem ||
+        style.isEven ||
+        label != null ||
+        candidate.answer.length < 2) {
+      return null;
+    }
+    final RegExp slot = RegExp(
+      '\\b${RegExp.escape(candidate.answer)}\\b',
+      caseSensitive: false,
+    );
+    if (slot.allMatches(text).length != 1) return null;
+    final String gap = text.replaceFirst(slot, '___');
+    return locate('Which word fits here? “$gap”');
+  }
+
   String locate(String question) =>
       'Page ${page + 1}, sentence $ordinal. $question';
 
@@ -496,6 +560,29 @@ final RegExp _number = RegExp(
 final RegExp _ability = RegExp(
   r"^(i|we|they|it|he|she|the [a-z]+) (can|cannot|can't) ([a-z]+(?: [a-z]+){0,4})$",
 );
+// Keep the clues tied to the verb sense in "I <verb> (all) by myself".
+const Map<String, String> _actionClues = <String, String>{
+  'read': 'I look at the words in a book to find out what they say.',
+  'think': 'I use my mind to work out an answer.',
+  'dress': 'I put on my shirt and pants.',
+  'listen': 'I use my ears to hear a sound.',
+  'ride': 'I sit on a bike and pedal.',
+  'color': 'I fill a picture with red and blue.',
+  'colour': 'I fill a picture with red and blue.',
+  'draw': 'I make a picture with a pencil.',
+  'write': 'I put words on paper with my pen.',
+  'build': 'I put blocks together to make a tower.',
+  'play': 'I have fun with my toys.',
+  'sing': 'I use my voice to make music.',
+  'dance': 'I move my body to music.',
+  'cook': 'I make a hot meal in the kitchen.',
+  'swim': 'I move through water using my arms and legs.',
+  'jump': 'I push off the ground with both feet.',
+  'eat': 'I take a bite, chew and swallow.',
+  'brush': 'I use a small tool with bristles to clean my teeth.',
+  'sleep': 'I close my eyes and rest all night.',
+};
+
 final RegExp _solo = RegExp(r'^i ([a-z]+) (?:all )?by myself$');
 final RegExp _subject = RegExp(
   r'^((?:a|an|the|my) [a-z]+) ((?:saw|found|sang|went|walked|flew|ran|jumped|picked|put|lost|looked|wanted|gave|tried|tricked|dropped|ate|took|fell|made|used|brought|built|swam|drank|helped|carried|played|lived|needed|asked|came|stood|sat|grew|opened|closed|got|climbed|learned|thought)(?: .+)?)$',
