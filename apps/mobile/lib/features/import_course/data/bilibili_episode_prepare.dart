@@ -162,6 +162,46 @@ Future<String?> _findLocalOfficialSubtitle({
 /// BV ids whose server-side softsub fetch already failed this session.
 final Set<String> _serverSoftsubMisses = <String>{};
 
+/// How long a missing OSS official subtitle stays remembered on disk.
+///
+/// Without this, every app launch re-probed the same absent `BV/en.srt` and
+/// `BV/zh.srt` keys, producing tens of thousands of /oss-redirect 404s a day.
+const Duration kOfficialSubtitleMissTtl = Duration(hours: 24);
+
+File _officialSubtitleMissMarker(Directory docs, String missKey) {
+  final String safe = missKey.replaceAll(RegExp('[^A-Za-z0-9_.-]'), '_');
+  return File(
+    '${docs.path}${Platform.pathSeparator}bilibili'
+    '${Platform.pathSeparator}.subtitle_misses'
+    '${Platform.pathSeparator}$safe.miss',
+  );
+}
+
+/// True while a recorded miss for [missKey] is younger than the TTL.
+bool _isFreshOfficialSubtitleMiss(Directory docs, String missKey) {
+  try {
+    final File marker = _officialSubtitleMissMarker(docs, missKey);
+    if (!marker.existsSync()) {
+      return false;
+    }
+    final Duration age = DateTime.now().difference(marker.lastModifiedSync());
+    return age.isNegative || age < kOfficialSubtitleMissTtl;
+  } catch (_) {
+    return false;
+  }
+}
+
+void _rememberOfficialSubtitleMiss(Directory docs, String missKey) {
+  _serverSoftsubMisses.add(missKey);
+  try {
+    final File marker = _officialSubtitleMissMarker(docs, missKey);
+    marker.parent.createSync(recursive: true);
+    marker.writeAsStringSync(DateTime.now().toIso8601String());
+  } catch (_) {
+    // Best effort only; an unwritable cache must not block subtitle lookup.
+  }
+}
+
 /// Fallback: pull the OSS copy (`subtitles/bilibili/<BV>/<en|zh>.srt`).
 ///
 /// The catalog has carried both tracks for every cleared B站 row, but the
@@ -174,7 +214,10 @@ Future<String?> _downloadOfficialSubtitleFromServer({
   required String fileName,
 }) async {
   final String bv = bvKey.split('-').first.trim();
-  if (bv.isEmpty || _serverSoftsubMisses.contains('$bv/$fileName')) {
+  final String missKey = '$bv/$fileName';
+  if (bv.isEmpty ||
+      _serverSoftsubMisses.contains(missKey) ||
+      _isFreshOfficialSubtitleMiss(docs, missKey)) {
     return null;
   }
   final String base =
@@ -194,12 +237,12 @@ Future<String?> _downloadOfficialSubtitleFromServer({
     );
     final List<int>? bytes = res.data;
     if (bytes == null || bytes.length < 64) {
-      _serverSoftsubMisses.add('$bv/$fileName');
+      _rememberOfficialSubtitleMiss(docs, missKey);
       return null;
     }
     final String text = utf8.decode(bytes, allowMalformed: true);
     if (!text.contains('-->')) {
-      _serverSoftsubMisses.add('$bv/$fileName');
+      _rememberOfficialSubtitleMiss(docs, missKey);
       return null;
     }
     final Directory dir = Directory('${docs.path}/bilibili/$bv');
@@ -209,8 +252,17 @@ Future<String?> _downloadOfficialSubtitleFromServer({
     final File file = File('${dir.path}${Platform.pathSeparator}$fileName');
     await file.writeAsBytes(bytes, flush: true);
     return isUsableSubtitlePath(file.path) ? file.path : null;
+  } on DioException catch (error) {
+    if (error.response?.statusCode == 404) {
+      // Confirmed absent on OSS: remember for a day instead of re-probing.
+      _rememberOfficialSubtitleMiss(docs, missKey);
+    } else {
+      // Transient (offline/timeout/5xx): only skip within this session.
+      _serverSoftsubMisses.add(missKey);
+    }
+    return null;
   } catch (_) {
-    _serverSoftsubMisses.add('$bv/$fileName');
+    _serverSoftsubMisses.add(missKey);
     return null;
   }
 }

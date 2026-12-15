@@ -79,8 +79,17 @@ def _safe_oss_relative(rel: str) -> str:
 
 
 _EXISTS_TTL_SECONDS = 300.0
+# A confirmed-missing object is remembered far longer than a hit: absent
+# subtitle probes used to cost an OSS round trip every 5 minutes, tens of
+# thousands of times a day. Hits keep the short TTL so new uploads play soon;
+# a backfill shows up within this window.
+_MISS_TTL_SECONDS = 6 * 3600.0
 _EXISTS_CACHE: dict[str, tuple[float, bool]] = {}
 _LENGTH_CACHE: dict[str, tuple[float, int]] = {}
+
+
+def _exists_cache_ttl(found: bool) -> float:
+    return _EXISTS_TTL_SECONDS if found else _MISS_TTL_SECONDS
 
 
 def _cached_exists(rel: str) -> bool:
@@ -91,7 +100,7 @@ def _cached_exists(rel: str) -> bool:
     """
     now = time.monotonic()
     hit = _EXISTS_CACHE.get(rel)
-    if hit and now - hit[0] < _EXISTS_TTL_SECONDS:
+    if hit and now - hit[0] < _exists_cache_ttl(hit[1]):
         return hit[1]
     try:
         exists = bool(oss_storage.object_exists(rel))
@@ -114,11 +123,13 @@ def _cached_exists(rel: str) -> bool:
 def _cached_length(rel: str) -> int | None:
     now = time.monotonic()
     hit = _LENGTH_CACHE.get(rel)
-    if hit and now - hit[0] < _EXISTS_TTL_SECONDS:
+    if hit and now - hit[0] < _exists_cache_ttl(bool(hit[1])):
         return hit[1] or None
     length = oss_storage.object_content_length(rel)
-    if length is not None:
-        _LENGTH_CACHE[rel] = (now, int(length))
+    _LENGTH_CACHE[rel] = (now, int(length) if length is not None else 0)
+    if len(_LENGTH_CACHE) > 4096:
+        for key in list(_LENGTH_CACHE)[:1024]:
+            _LENGTH_CACHE.pop(key, None)
     return length
 
 

@@ -169,3 +169,21 @@ def test_oss_account_error_is_503_not_500(monkeypatch: pytest.MonkeyPatch) -> No
     res = client.get(f"/api/content/media/oss-redirect?rel={rel}", follow_redirects=False)
     assert res.status_code == 503
     assert rel not in content_media_router._EXISTS_CACHE
+
+
+def test_cached_exists_remembers_missing_object(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A confirmed-missing rel must not hit OSS again on every request."""
+    content_media_router._EXISTS_CACHE.clear()
+    calls = {"n": 0}
+
+    def _fake_exists(_rel: str) -> bool:
+        calls["n"] += 1
+        return False
+
+    monkeypatch.setattr(oss_storage, "object_exists", _fake_exists)
+    rel = "subtitles/bilibili/BVNOPE000/en.srt"
+    assert content_media_router._cached_exists(rel) is False
+    assert content_media_router._cached_exists(rel) is False
+    assert calls["n"] == 1
