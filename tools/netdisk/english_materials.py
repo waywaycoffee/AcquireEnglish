@@ -53,6 +53,16 @@ def render(title, questions, target, original=None):
                     f'<h2 class="paper" id="paper-{anchor_no}">{esc(paper)}</h2>'
                     f'<p class="hint">本节 {count} 题</p>'
                 )
+                reference = next(
+                    (row["paper_reference"] for row in questions
+                     if (row.get("paper") or "") == paper and row.get("paper_reference")),
+                    "",
+                )
+                if reference:
+                    parts.append(
+                        '<details class="paper-reference"><summary>本卷参考答案（扫描件识别）</summary>'
+                        f'<pre>{esc(reference)}</pre></details>'
+                    )
             seen_paper = paper
         options = question.get("options") or []
         answer = question.get("answer")

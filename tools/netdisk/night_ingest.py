@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import answer_book
 import english_materials
 import scan_paper
 from ielts_reading import split_booklet
@@ -73,6 +74,46 @@ def slug(name):
     return re.sub(r"[^\w\u4e00-\u9fff]+", "-", name)[:60].strip("-")
 
 
+def page_columns(page, dpi=110):
+    """拼版扫描页按竖向空白缝隙切成 3/4 栏，返回 [(x0, x1), ...] 比例。
+
+    整本教辅是 3 页拼一张或 4 栏拼一张；整页送 OCR 会把相邻页面同一行
+    串在一起，按栏切开后阅读顺序才正确。
+    """
+    import numpy as np
+    import pymupdf
+    from PIL import Image
+
+    pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY)
+    image = Image.frombytes("L", (pix.width, pix.height), pix.samples)
+    ink = (np.asarray(image) < 160).mean(axis=0)
+    width = len(ink)
+    runs, start = [], None
+    for x in range(int(width * 0.08), int(width * 0.95)):
+        if ink[x] < 0.004:
+            if start is None:
+                start = x
+        elif start is not None:
+            if x - start >= 2:
+                runs.append(((start + x) / 2) / width)
+            start = None
+    centers = []
+    for c in runs:
+        if centers and c - centers[-1][-1] < 0.05:
+            centers[-1].append(c)
+        else:
+            centers.append([c])
+    bounds = [0.0]
+    for group in centers:
+        gutter = sum(group) / len(group)
+        if 0.12 < gutter < 0.9 and gutter - bounds[-1] > 0.12:
+            bounds.append(gutter)
+    bounds.append(1.0)
+    if len(bounds) < 3:
+        return [(0.0, 1.0)]
+    return [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)]
+
+
 def ocr_pages(path, job, binary):
     """逐页渲染并用本地 Vision 识别，已识别的页直接复用。"""
     import pymupdf
@@ -81,17 +122,37 @@ def ocr_pages(path, job, binary):
     texts = job / "ocr" / slug(path.stem)
     folder.mkdir(parents=True, exist_ok=True)
     texts.mkdir(parents=True, exist_ok=True)
+    columns = {}
     with pymupdf.open(path) as document:
         for index, page in enumerate(document, 1):
-            target = folder / f"page-{index:03d}.png"
-            if not target.exists():
-                page.get_pixmap(dpi=200).save(target)
+            spans = page_columns(page)
+            columns[index] = len(spans)
+            rect = page.rect
+            for k, (x0, x1) in enumerate(spans, 1):
+                name = f"page-{index:03d}.png" if len(spans) == 1 else f"page-{index:03d}-c{k}.png"
+                target = folder / name
+                if target.exists():
+                    continue
+                if len(spans) == 1:
+                    page.get_pixmap(dpi=200).save(target)
+                else:
+                    clip = pymupdf.Rect(rect.x0 + rect.width * x0, rect.y0, rect.x0 + rect.width * x1, rect.y1)
+                    page.get_pixmap(dpi=300, clip=clip).save(target)
         total = len(document)
     subprocess.run([str(binary), str(folder), str(texts)], check=True)
     pages = []
     for index in range(1, total + 1):
-        target = texts / f"page-{index:03d}.txt"
-        pages.append((index, target.read_text(encoding="utf-8", errors="ignore") if target.exists() else ""))
+        count = columns[index]
+        parts = []
+        for k in range(1, count + 1):
+            target = texts / (f"page-{index:03d}.txt" if count == 1 else f"page-{index:03d}-c{k}.txt")
+            if target.exists():
+                parts.append(target.read_text(encoding="utf-8", errors="ignore"))
+        if not parts:
+            legacy = texts / f"page-{index:03d}.txt"
+            if legacy.exists():
+                parts.append(legacy.read_text(encoding="utf-8", errors="ignore"))
+        pages.append((index, "\n".join(parts)))
     return pages
 
 
@@ -122,6 +183,7 @@ def ingest_one(path, relative, job, binary, report):
                 encoding="utf-8",
             )
         rows, issues = scan_paper.extract(pages)
+        entry["answer_papers"] = answer_book.attach(rows, pages)
     seen, unique = set(), []
     for row in rows:
         key = (row.get("section", ""), row.get("q_no"), row["stem"],
