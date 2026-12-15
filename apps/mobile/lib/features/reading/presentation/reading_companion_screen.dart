@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:dio/dio.dart' show DioException;
+import '../../words/data/offline_word_dictionary.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -137,13 +139,33 @@ class _ReadingCompanionScreenState
   bool _awaitingRetry = false;
   String _blockState = 'pending';
   String? _error;
+  bool _ungraded = false;
+  bool get _chat => widget.conversation || _ungraded;
+
+  Future<void> _beginChat() async {
+    final line = openingLine(widget.chunkText);
+    if (line == null) {
+      await _talk('');
+      return;
+    }
+    await _deliver(line);
+  }
+
+  Future<void> _deliver(String line) async {
+    if (!mounted) return;
+    setState(() {
+      _messages.add(_ChatMsg(role: 'ai', text: line));
+      _busy = false;
+    });
+    await _playLine(line);
+  }
 
   @override
   void initState() {
     super.initState();
     unawaited(MiaDictionary.warm());
-    if (widget.conversation) {
-      unawaited(_talk(''));
+    if (_chat) {
+      unawaited(_beginChat());
     } else {
       _bootstrap();
     }
@@ -178,8 +200,23 @@ class _ReadingCompanionScreenState
       await _nextQuestion();
     } catch (exc) {
       if (!mounted) return;
+      if (exc is DioException &&
+          [404, 405, 503].contains(exc.response?.statusCode)) {
+        setState(() {
+          _ungraded = true;
+          _messages.add(
+            const _ChatMsg(
+              role: 'ai',
+              kind: 'note',
+              text: '评分服务暂不可用，先和老师一起读。本轮不计分。',
+            ),
+          );
+        });
+        await _beginChat();
+        return;
+      }
       setState(() {
-        _error = '伴读会话开启失败：$exc';
+        _error = '未能连接到外教课，请稍后重试。';
         _busy = false;
       });
     }
@@ -334,6 +371,9 @@ class _ReadingCompanionScreenState
     try {
       await player.speak(
         text,
+        onSpeechWav: (bytes) {
+          if (mounted && _stopVoice == stop) _mia.waveform(bytes);
+        },
         onAudioDuration: (duration) {
           if (!mounted || _stopVoice != stop) return;
           _mia.duration(duration);
@@ -378,6 +418,17 @@ class _ReadingCompanionScreenState
       }
     });
     try {
+      final local = _chat
+          ? quickReadingTurn(
+              widget.chunkText,
+              spoken,
+              history.isEmpty ? '' : history.last.text,
+            )
+          : null;
+      if (local != null) {
+        await _deliver(local);
+        return;
+      }
       final result = await ref
           .read(readingTutorProvider)
           .askTutor(
@@ -387,9 +438,7 @@ class _ReadingCompanionScreenState
             contextExcerpt: widget.chunkText,
             message: companionTurnPrompt(
               spoken,
-              practiceQuestion: widget.conversation
-                  ? ''
-                  : _currentQuestion ?? '',
+              practiceQuestion: _chat ? '' : _currentQuestion ?? '',
             ),
             history: history.reversed
                 .take(10)
@@ -404,7 +453,8 @@ class _ReadingCompanionScreenState
                 .toList(),
             tutorVoiceStyle: 'en_teacher',
             withTts: false,
-          );
+          )
+          .timeout(const Duration(seconds: 9));
       if (!mounted) return;
       _dialogueId = result['session_id'] as String? ?? _dialogueId;
       final reply = (result['reply'] as String? ?? '').trim();
@@ -417,10 +467,23 @@ class _ReadingCompanionScreenState
       await _playLine(reply);
     } catch (_) {
       if (!mounted) return;
+      final word = requestedWord(spoken);
+      if (word != null) {
+        final entry = await ref
+            .read(offlineWordDictionaryProvider)
+            .lookup(word);
+        if (!mounted) return;
+        if (entry != null && entry.translation.isNotEmpty) {
+          await _deliver(
+            '$word 的意思是 ${entry.translation.split("\n").first}。Can you try a sentence with $word?',
+          );
+          return;
+        }
+      }
       setState(() {
         _busy = false;
         _failedLine = spoken;
-        _error = '老师暂时没能回复，请重试。';
+        _error = '老师暂时没能回复。可以重试，或继续读原文。';
       });
     }
   }
@@ -428,7 +491,7 @@ class _ReadingCompanionScreenState
   Future<void> _submitAnswerText(String spoken) async {
     if (_busy || spoken.trim().isEmpty) return;
     _stopVoice?.call();
-    if (widget.conversation || asksForReadingHelp(spoken)) {
+    if (_chat || asksForReadingHelp(spoken)) {
       await _talk(spoken);
       return;
     }
@@ -780,7 +843,7 @@ class _ReadingCompanionScreenState
           ],
         ),
         actions: <Widget>[
-          if (widget.conversation)
+          if (_chat)
             IconButton(
               tooltip: '看原文',
               icon: const Icon(Icons.article_outlined),
@@ -805,7 +868,7 @@ class _ReadingCompanionScreenState
               ),
             ),
           ),
-          if (!widget.conversation)
+          if (!_chat)
             IconButton(
               tooltip: '完成本块',
               onPressed: _busy ? null : _finishBlock,
@@ -815,6 +878,11 @@ class _ReadingCompanionScreenState
       ),
       body: Column(
         children: <Widget>[
+          if (_failedLine != null)
+            FilledButton(
+              onPressed: () => _talk(_failedLine!, retry: true),
+              child: const Text('重试'),
+            ),
           if (_error != null)
             Container(
               width: double.infinity,
@@ -836,13 +904,10 @@ class _ReadingCompanionScreenState
           ),
           if (_awaitingReadback && _modelSentence != null) _buildReadbackCard(),
           if (_busy)
-            const LinearProgressIndicator()
-          else if (_failedLine != null)
-            TextButton(
-              onPressed: () => _talk(_failedLine!, retry: true),
-              child: const Text('重试'),
+            const Column(
+              children: [Text('老师正在准备回答…'), LinearProgressIndicator()],
             )
-          else if (!widget.conversation && _currentQuestion == null)
+          else if (!_chat && _currentQuestion == null)
             TextButton(
               onPressed: _sessionId == null ? _bootstrap : _nextQuestion,
               child: const Text('重试'),
@@ -990,9 +1055,7 @@ class _ReadingCompanionScreenState
 
   Widget _buildInputBar() {
     final bool canSend =
-        !_busy &&
-        (widget.conversation || _currentQuestion != null) &&
-        !_awaitingReadback;
+        !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         16,
@@ -1007,7 +1070,7 @@ class _ReadingCompanionScreenState
               controller: _answerController,
               enabled: !_busy && !_awaitingReadback && !_answeringRecording,
               decoration: InputDecoration(
-                hintText: widget.conversation
+                hintText: _chat
                     ? '说说你的想法，也可以问老师'
                     : _awaitingRetry
                     ? '用自己的话再说一遍'

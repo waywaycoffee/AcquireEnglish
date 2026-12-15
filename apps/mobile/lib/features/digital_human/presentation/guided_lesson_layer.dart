@@ -925,6 +925,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
             language: _ttsLanguageFor(spoken),
             recordedUrl: playUrl,
             preferCloud: false,
+            onSpeechWav: (bytes) {if(mounted && gen==_speakGen) _mia.waveform(bytes);},
             onAudioDuration: (Duration d) {
               _dhLog('speak $_speakSeq', '收到音频时长 ${d.inMilliseconds}ms');
               if (gen == _speakGen) _rebaseDigitalMouthToDuration(d);

@@ -100,10 +100,70 @@ class MiaSpeech {
   final _beats = <({int start, int offset, String shape})>[];
   int _total = 0, _duration = 0, _anchor = 0;
   bool question = false, praise = false;
+  List<double> _energy = const [];
+  List<int> _voiced = const [];
+  // 20 ms PCM windows. Ignore RIFF metadata and measure actual pauses,
+  // retaining the dictionary order for articulation inside voiced spans.
+  void waveform(Uint8List bytes) {
+    final data = ByteData.sublistView(bytes);
+    if (bytes.length < 44 ||
+        data.getUint32(0) != 0x52494646 ||
+        data.getUint32(8) != 0x57415645)
+      return;
+    int stride = 0;
+    for (int p = 12; p + 8 <= bytes.length;) {
+      final tag = data.getUint32(p);
+      final len = data.getUint32(p + 4, Endian.little);
+      p += 8;
+      if (tag == 0x666d7420 && len >= 16 && p + 16 <= bytes.length) {
+        if (data.getUint16(p, Endian.little) != 1 ||
+            data.getUint16(p + 14, Endian.little) != 16)
+          return;
+        stride = data.getUint32(p + 8, Endian.little) ~/ 50;
+        stride -= stride % 2;
+      }
+      if (tag == 0x64617461 && stride >= 2) {
+        final end = (p + len).clamp(0, bytes.length);
+        final power = <double>[];
+        for (int i = p; i + stride <= end; i += stride) {
+          double sum = 0;
+          for (int j = i; j < i + stride; j += 2) {
+            final v = data.getInt16(j, Endian.little) / 32768;
+            sum += v * v;
+          }
+          power.add(2 * sum / stride);
+        }
+        if (power.isEmpty) return;
+        final sorted = [...power]..sort();
+        final threshold = (sorted[sorted.length * 95 ~/ 100] * .002).clamp(
+          .000008,
+          .00025,
+        );
+        final voiced = <int>[0];
+        for (int i = 0; i < power.length; i++) {
+          final isVoice =
+              power[i] > threshold ||
+              (i > 0 && power[i - 1] > threshold) ||
+              (i + 1 < power.length && power[i + 1] > threshold);
+          voiced.add(voiced.last + (isVoice ? 1 : 0));
+        }
+        if (voiced.last > 0) {
+          _energy = power;
+          _voiced = voiced;
+          _duration = power.length * 20;
+        }
+        return;
+      }
+      p += len + (len % 2);
+    }
+  }
+
   bool get active =>
       _clock.isRunning && _anchor + _clock.elapsedMilliseconds < _duration;
   void stop() {
     _clock.stop();
+    _energy = const [];
+    _voiced = const [];
     _beats.clear();
     _total = 0;
     _anchor = 0;
@@ -179,6 +239,12 @@ class MiaSpeech {
       : rest;
   MiaPose sample(double fraction) {
     if (_beats.isEmpty || fraction < 0 || fraction >= 1) return rest;
+    if (_energy.isNotEmpty) {
+      final at = fraction * _energy.length;
+      final frame = at.floor().clamp(0, _energy.length - 1);
+      if (_voiced[frame] == _voiced[frame + 1]) return rest;
+      fraction = (_voiced[frame] + at - frame) / _voiced.last;
+    }
     final time = fraction * _total;
     int lo = 0, hi = _beats.length;
     while (lo + 1 < hi) {
@@ -190,6 +256,11 @@ class MiaSpeech {
       }
     }
     final b = _beats[lo];
+    if (_energy.isNotEmpty &&
+        b.shape == 'closed' &&
+        lo + 1 < _beats.length &&
+        _beats[lo + 1].start - b.start >= 120)
+      return (a: 'half', b: 'half', mix: 1.0);
     final v = ((time - b.start) / 48).clamp(0.0, 1.0);
     return (
       a: lo == 0 ? 'closed' : _beats[lo - 1].shape,

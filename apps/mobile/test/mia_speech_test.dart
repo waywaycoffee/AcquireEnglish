@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:common_learn_english/features/digital_human/domain/mia_speech.dart';
 import 'dart:ui' as ui;
@@ -26,6 +27,32 @@ void main() {
     expect(speech.current, MiaSpeech.rest);
     speech.stop();
     expect(speech.current, MiaSpeech.rest);
+  });
+  test('PCM keeps the lips still in actual silent sections', () {
+    final bytes = Uint8List(44 + 32000);
+    final wav = ByteData.sublistView(bytes);
+    for (final entry in {
+      0: 'RIFF',
+      8: 'WAVE',
+      12: 'fmt ',
+      36: 'data',
+    }.entries) {
+      bytes.setAll(entry.key, entry.value.codeUnits);
+    }
+    wav.setUint32(16, 16, Endian.little);
+    wav.setUint16(20, 1, Endian.little);
+    wav.setUint32(28, 32000, Endian.little);
+    wav.setUint16(34, 16, Endian.little);
+    wav.setUint32(40, 32000, Endian.little);
+    for (int i = 4044; i < 24044; i += 2) {
+      wav.setInt16(i, 8000, Endian.little);
+    }
+    final speech = MiaSpeech()
+      ..prepare('Thirsty water!')
+      ..waveform(bytes);
+    expect(speech.sample(.04), MiaSpeech.rest);
+    expect(speech.sample(.19), isNot(MiaSpeech.rest));
+    expect(speech.sample(.93), MiaSpeech.rest);
   });
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');

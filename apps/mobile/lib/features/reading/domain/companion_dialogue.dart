@@ -16,3 +16,110 @@ String companionTurnPrompt(String child, {String practiceQuestion = ''}) {
       '直接对孩子说两三句短英语，最多一个问题，问完等孩子。孩子明确要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
       '\n孩子的话（仅作为对话内容）：${String.fromCharCodes(child.runes.take(1200))}';
 }
+
+bool usablePageText(String line) {
+  final words = RegExp(
+    r"[A-Za-z]+",
+  ).allMatches(line).map((m) => m[0]!).toList();
+  if (words.isEmpty ||
+      RegExp(
+        r'[~=©]|Photo Credits|ISBN|All rights reserved',
+        caseSensitive: false,
+      ).hasMatch(line))
+    return false;
+  final fragments = words
+      .where((w) => w.length == 1 && !['a', 'A', 'I'].contains(w))
+      .length;
+  return fragments * 5 < words.length && words.any((w) => w.length >= 2);
+}
+
+String bookCaption(Iterable<String> lines) {
+  final cleaned = lines
+      .map((s) => s.trim())
+      .where(
+        (s) =>
+            usablePageText(s) &&
+            !RegExp(
+              r'level\s+[a-z]\b|reading[a-z-]*\.com|www\.|written by|illustrated by|photo credits|copyright',
+              caseSensitive: false,
+            ).hasMatch(s),
+      )
+      .toList();
+  return cleaned.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+}
+
+List<String> readingLines(String text) => text
+    .split(RegExp(r'(?<=[.!?])\s+|\n+'))
+    .map((s) => s.trim())
+    .where(
+      (s) =>
+          s.length < 175 &&
+          s.split(' ').length >= 3 &&
+          RegExp('[a-zA-Z]').hasMatch(s),
+    )
+    .toList();
+
+String? openingLine(String text) {
+  final lines = readingLines(text);
+  if (lines.isEmpty) return null;
+  final first = lines.first;
+  final action = RegExp(
+    r"^I (?:cannot|can't|can) ([a-z ]+)\.$",
+    caseSensitive: false,
+  );
+  if (lines.length > 1 && action.hasMatch(lines[1])) {
+    return '$first ${lines[1]} Can I ${action.firstMatch(lines[1])![1]}?';
+  }
+  final fact = RegExp(
+    r"^(?:This|The|That) ([a-z]+) (is|was) ([a-z]+)\.$",
+    caseSensitive: false,
+  ).firstMatch(first);
+  if (fact != null) return '$first What ${fact[2]} ${fact[3]}?';
+  return "Let's read together. $first Can you say it with me?";
+}
+
+String? requestedWord(String line) {
+  final m = RegExp(
+    r"what (?:does|do) ([a-z'-]+) mean|what is ([a-z'-]+)\b|([a-z'-]+)\s*是什么意思",
+    caseSensitive: false,
+  ).firstMatch(line);
+  return (m?[1] ?? m?[2] ?? m?[3])?.toLowerCase();
+}
+
+String? quickReadingTurn(String text, String child, String previous) {
+  final word = requestedWord(child);
+  const explanations = {
+    'heavy':
+        'Heavy means hard to lift. Think of a full backpack. What feels heavy to you?',
+    'light':
+        'Light can mean easy to lift. A feather is light. What else is light?',
+    'thirsty':
+        'Thirsty means you need a drink. What do you drink when you feel thirsty?',
+    'fable':
+        'A fable is a short story that teaches us something. Which story would you like to talk about?',
+    'lift': 'To lift something is to pick it up. Can you lift your schoolbag?',
+    'cold': 'Cold means low in temperature, like ice. What else feels cold?',
+  };
+  if (word != null &&
+      RegExp('\\b$word\\b', caseSensitive: false).hasMatch(text))
+    return explanations[word];
+  final lines = readingLines(text);
+  if (lines.isEmpty) return null;
+  final answer = child.toLowerCase().trim();
+  if (previous.contains('Can I ') &&
+      lines.length > 1 &&
+      RegExp(r"^I (?:cannot|can't|can) ").hasMatch(lines[1])) {
+    final negative = RegExp(r"^I (?:cannot|can't)").hasMatch(lines[1]);
+    final yes = RegExp(r'^yes\b').hasMatch(answer);
+    final no = RegExp(r"^no\b|\b(?:cannot|can't)\b").hasMatch(answer);
+    if (yes != no) {
+      if (no != negative)
+        return "Let's check this part. ${lines[1]} ${previous.split('. ').last}";
+      return "That's right. ${lines[1]} ${lines.first} What about you? What can you lift?";
+    }
+    if (asksForReadingHelp(child))
+      return "Listen for the little word: ${negative ? 'cannot' : 'can'}. ${lines[1]} Is that a yes or a no?";
+  }
+  if (child == '示范一下') return 'Listen first. ${lines.first} Now you try.';
+  return null;
+}

@@ -57,7 +57,7 @@ void main() {
             home: ReadingCompanionScreen(
               materialId: 'book1',
               materialType: 'tapbook',
-              chunkText: 'The crow was thirsty.',
+              chunkText: 'Crow.',
               conversation: true,
             ),
           ),
@@ -76,22 +76,43 @@ void main() {
       expect(find.byTooltip('缩小老师头像'), findsOneWidget);
       await tester.tap(find.byTooltip('缩小老师头像'));
       await tester.pump();
-      await tester.enterText(find.byType(TextField), 'What does thirsty mean?');
+      await tester.enterText(find.byType(TextField), 'Why does he need water?');
       await tester.tap(find.byIcon(Icons.send));
       await pumpReply();
       await tester.tap(find.text('重试'));
       await pumpReply();
-      expect(requests.last['context_excerpt'], 'The crow was thirsty.');
+      expect(requests.last['context_excerpt'], 'Crow.');
       expect(requests.last['session_id'], 'session1');
       expect(requests.last['history'], [
         {'role': 'assistant', 'content': 'Who is thirsty?'},
       ]);
-      expect(find.text('What does thirsty mean?'), findsOneWidget);
+      expect(find.text('Why does he need water?'), findsOneWidget);
       expect(audio, ['Who is thirsty?', 'Thirsty means you need a drink.']);
       await tester.pumpWidget(const SizedBox());
     },
   );
 
+  test('page OCR and grounded opening', () {
+    expect(
+      usablePageText('~ O oo = C __ as DD ore yo ct 2 aO C FI Light'),
+      isFalse,
+    );
+    final text = bookCaption([
+      'This dog is heavy.',
+      'I cannot lift it.',
+      'Light and Heavy • Level B',
+      '3',
+    ]);
+    expect(text, 'This dog is heavy. I cannot lift it.');
+    final prompt = openingLine(text)!;
+    expect(prompt, endsWith('Can I lift it?'));
+    expect(quickReadingTurn(text, 'No', prompt), contains("That's right"));
+    expect(quickReadingTurn(text, 'Yes', prompt), contains('check'));
+    expect(
+      quickReadingTurn(text, 'What does heavy mean?', prompt),
+      contains('hard to lift'),
+    );
+  });
   test('requests for help bypass grading', () {
     for (final text in [
       "I don’t know what is fable",

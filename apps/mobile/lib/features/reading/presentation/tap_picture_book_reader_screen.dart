@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import '../domain/companion_dialogue.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -847,10 +849,43 @@ class _TapPictureBookReaderScreenState
     );
   }
 
+  final _captions=<String,String>{};
+  bool _recognizing=false;
+
+  Future<String> _lessonText(TapPicturePage page)async{
+    final old=_pageEnText;
+    if(usablePageText(old))return old;
+    if(_recognizing)return '';
+    _recognizing=true;
+    final messenger=ScaffoldMessenger.of(context);
+    messenger.showSnackBar(const SnackBar(content:Text('正在识别本页英文…'),duration:Duration(seconds:2)));
+    try{
+      final file=await TapPageImageCache.fileFor(page.imageUrl);
+      if(file!=null){
+        final reader=TextRecognizer(script:TextRecognitionScript.latin);
+        try{
+          final result=await reader.processImage(InputImage.fromFilePath(file.path));
+          final text=bookCaption(result.blocks.expand((block)=>block.lines.map((l)=>l.text)));
+          if(mounted&&identical(page,_currentPage)&&text.isNotEmpty){
+            setState(()=>_captions[page.imageUrl]=text);
+            return text;
+          }
+        }finally{await reader.close();}
+      }
+    }catch(_){
+      // Leave unrelated pages untouched if the image is unavailable.
+    }finally{
+      _recognizing=false;
+      if(mounted)messenger.hideCurrentSnackBar();
+    }
+    if(mounted&&identical(page,_currentPage))messenger.showSnackBar(const SnackBar(content:Text('没能读出本页英文，请换一页或重试。')));
+    return '';
+  }
+
   String get _pageEnText {
     final TapPicturePage? page = _currentPage;
     if (page == null) return '';
-    final String en = page.enText.trim();
+    final String en = _captions[page.imageUrl] ?? page.enText.trim();
     if (en.isNotEmpty) return en;
     return TapKaraokeClock.captionTokens(page).join(' ').trim();
   }
@@ -886,7 +921,8 @@ class _TapPictureBookReaderScreenState
     if (book == null || page == null) return;
     await _player.pause();
     if (!mounted) return;
-    final String en = _pageEnText;
+    final String en = await _lessonText(page);
+    if(!mounted||!identical(page,_currentPage)||en.isEmpty)return;
     final String zh = page.zhText.trim();
     final String excerpt = <String>[
       if (en.isNotEmpty) en,
@@ -904,7 +940,7 @@ class _TapPictureBookReaderScreenState
           ListTile(leading: const Icon(Icons.record_voice_over_outlined), title: const Text('数字人精讲'), subtitle: const Text('听讲解、跟读、做练习'), onTap: () => Navigator.pop(sheet, false)),
         ])),
       );
-      if (!mounted || chat == null) return;
+      if (!mounted || chat == null || !identical(page,_currentPage)) return;
       if (chat) {
         await openCompanionPractice(context, widget.bookId, '${book.title} · 第 ${page.index} 页', excerpt, type: 'tapbook', conversation: true);
         return;
@@ -918,7 +954,7 @@ class _TapPictureBookReaderScreenState
           '绘本精讲《${book.title}》第 ${page.index} 页。\n'
           '从本页一个有趣的细节切入，每次说一两句。示范一句原文让孩子跟读，再问一个能从原文找到线索的问题，最后用生活例子收尾。不虚构画面，不念流程。\n'
           '$clipped',
-      words: TapKaraokeClock.captionTokens(page)
+      words: en.split(RegExp(r'[^A-Za-z]+'))
           .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))
           .take(12)
           .toList(growable: false),
@@ -1212,11 +1248,13 @@ class _TapPictureBookReaderScreenState
         ),
         actions: <Widget>[
           IconButton(tooltip: '本页外教课', icon: const Icon(Icons.school_outlined),
-            onPressed: _pageEnText.isEmpty ? null : () async {
-              final text = _pageEnText;
+            onPressed: _currentPage==null?null:() async {
+              final page=_currentPage!;
+              final text=await _lessonText(page);
+              if(!mounted||text.isEmpty||!identical(page,_currentPage))return;
               final source = '${_book?.title} · 第 ${_currentPage?.index} 页';
               await _pauseForStudy();
-              if (mounted) await openCompanionPractice(context, widget.bookId, source, text);
+              if (mounted) await openCompanionPractice(context, widget.bookId, source, text,type:'tapbook');
             }),
           TextButton(
             onPressed: _book == null || _book!.pages.isEmpty

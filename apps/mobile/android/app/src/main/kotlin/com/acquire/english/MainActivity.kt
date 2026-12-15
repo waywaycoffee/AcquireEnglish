@@ -632,6 +632,7 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
             pendingTtsRequests.addLast(
                 NativeTtsRequest(
                     text = text,
+                    renderPath = call.argument<String>("renderPath"),
                     language = call.argument<String>("language") ?: "en-US",
                     engine = call.argument<String>("engine")?.trim().orEmpty(),
                     voice = call.argument<String>("voice")?.trim().orEmpty(),
@@ -1369,7 +1370,18 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
         activeTtsResult = request.result
         val params = Bundle()
         params.putString(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, utteranceId)
-        if (tts.speak(request.text, TextToSpeech.QUEUE_FLUSH, params, utteranceId) == TextToSpeech.ERROR) {
+        // Only the app's private, per-turn cache can receive rendered speech.
+        val status = try {
+            if (request.renderPath == null) {
+                tts.speak(request.text, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+            } else {
+                val target = java.io.File(request.renderPath).canonicalFile
+                require(target.parentFile == cacheDir.canonicalFile &&
+                    target.name.matches(Regex("mia-[0-9]+[.]wav")))
+                tts.synthesizeToFile(request.text, params, target, utteranceId)
+            }
+        } catch (_: Exception) { TextToSpeech.ERROR }
+        if (status == TextToSpeech.ERROR) {
             activeTtsResult = null
             activeTtsUtteranceId = null
             request.result.error("tts_speak_failed", "Android TTS failed to speak.", null)
@@ -1465,6 +1477,7 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
 
     private data class NativeTtsRequest(
         val text: String,
+        val renderPath: String?,
         val language: String,
         val engine: String,
         val voice: String,

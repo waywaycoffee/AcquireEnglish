@@ -132,6 +132,7 @@ class _FakeWordPronunciationTtsClient extends WordPronunciationTtsClient {
     String engine = '',
     String voice = '',
     double rate = 0.75,
+    String? renderPath,
     void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
     languages.add(language);

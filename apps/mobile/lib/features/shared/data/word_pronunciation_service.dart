@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -117,6 +119,7 @@ class WordPronunciationService {
     bool preferCloud = true,
     void Function(Duration duration)? onAudioDuration,
     void Function(Duration position)? onAudioPosition,
+    void Function(Uint8List bytes)? onSpeechWav,
     void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
     if (speakOverride != null) {
@@ -195,6 +198,33 @@ class WordPronunciationService {
       throw const WordPronunciationException('词库发音暂不可用。');
     }
 
+    // Some Android engines send no onRangeStart. Play their rendered waveform
+    // on the same clock as recorded lessons, without touching normal word taps.
+    if (onSpeechWav != null && Platform.isAndroid) {
+      File? wav;
+      try {
+        final dir = await getTemporaryDirectory();
+        if (generation != _speechGeneration) return;
+        wav = File('${dir.path}/mia-${DateTime.now().microsecondsSinceEpoch}.wav');
+        await _ttsClient.speakText(normalizedText,language:language,engine:selectedEngine,
+          voice:selectedVoice,rate:effectiveRate,renderPath:wav.path)
+          .timeout(const Duration(seconds:6));
+        if (generation != _speechGeneration) return;
+        final bytes = await wav.readAsBytes();
+        if (generation != _speechGeneration) return;
+        if (bytes.length > 44) {
+          onSpeechWav(bytes);
+          if (await _playRecording(wav.uri.toString(),rate:1,sourceText:normalizedText,
+              onAudioDuration:onAudioDuration,onAudioPosition:onAudioPosition)) return;
+        }
+      } catch (_) {
+        if (generation == _speechGeneration) await _ttsClient.stop();
+      } finally {
+        try { await wav?.delete(); } catch (_) {}
+      }
+      if (generation != _speechGeneration) return;
+    }
+    if (onSpeechWav != null) onTtsProgress?.call(normalizedText,0,0,'');
     await _ttsClient.speakText(
       normalizedText,
       language: language,
@@ -450,6 +480,7 @@ class WordPronunciationTtsClient {
     String language = 'en-US',
     String engine = '',
     String voice = '',
+    String? renderPath,
     double rate = _defaultPronunciationSpeechRate,
     void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
@@ -458,6 +489,7 @@ class WordPronunciationTtsClient {
         'speak',
         <String, Object>{
           'text': text,
+          if (renderPath != null) 'renderPath': renderPath,
           'language': language,
           'engine': engine,
           'voice': voice,
@@ -470,6 +502,7 @@ class WordPronunciationTtsClient {
       }
       throw const WordPronunciationException();
     } on MissingPluginException {
+      if (renderPath != null) rethrow;
       await _speakWithFlutterTts(
         text,
         language: language,
