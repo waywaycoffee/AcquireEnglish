@@ -4,7 +4,6 @@ import 'package:flutter/rendering.dart';
 import '../../digital_human/presentation/guided_lesson_layer.dart';
 import '../../reading/domain/companion_review.dart';
 import '../../reading/domain/tap_picture_book.dart';
-import '../../reading/presentation/tapbook_companion_screen.dart';
 import '../../reading/presentation/reading_companion_screen.dart';
 
 /// Media and card screens supply the current unit, including non-text content.
@@ -136,32 +135,16 @@ Future<void> showPageCompanion(BuildContext page) async {
   if (choice == null || !page.mounted) return;
   final (mode, text) = choice;
   final String id = companionKey([material.type, material.id, text]);
-  if (mode == _Lesson.ask) {
-    final original = material.book;
-    final current = TapPicturePage(
-      index: material.page?.number ?? 1,
-      imageUrl: material.page?.imageUrl ?? '',
-      enText: text,
-      zhText: '',
-      words: const [],
-    );
-    final pages = original == null ? [current] : [...original.pages];
-    pages[material.bookIndex] = current;
-    await Navigator.of(page).push<void>(
-      MaterialPageRoute<void>(
-        settings: const RouteSettings(name: '/companion/practice'),
-        builder: (_) => TapbookCompanionScreen(
-          materialType: material.type,
-          initialPageIndex: material.bookIndex,
-          book: TapPictureBookMedia(
-            bookId: original?.bookId ?? id,
-            title: material.title,
-            level: material.level,
-            coverUrl: original?.coverUrl ?? '',
-            pages: pages,
-          ),
-        ),
-      ),
+  if (mode == _Lesson.ask || mode == _Lesson.talk) {
+    await openCompanionPractice(
+      page,
+      material.id,
+      material.title,
+      text,
+      type: material.type,
+      page: material.page,
+      level: material.level,
+      conversation: true,
     );
   } else if (mode == _Lesson.guide) {
     await showGuidedLessonLayer(
@@ -239,7 +222,7 @@ class _LessonPickerState extends State<_LessonPicker> {
                 _Lesson.ask,
                 Icons.question_answer_outlined,
                 '随时问伴读',
-                '边看原文边提问，拖动老师窗口调整位置',
+                '当前页缩在旁边，点一下放大，边看边问',
               ),
               action(
                 _Lesson.talk,

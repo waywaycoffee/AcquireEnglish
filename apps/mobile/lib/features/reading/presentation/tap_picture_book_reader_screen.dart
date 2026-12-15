@@ -30,7 +30,6 @@ import '../data/tapbook_progress_store.dart';
 import '../domain/tap_picture_book.dart';
 import 'reading_recent_provider.dart';
 import 'tap_picture_book_export_sheet.dart';
-import 'tapbook_companion_screen.dart';
 
 TapPictureBookMedia _parseTapbookIsolate(Map<String, dynamic> raw) =>
     TapPictureBookMedia.fromJson(raw);
@@ -936,15 +935,14 @@ class _TapPictureBookReaderScreenState
       );
       return;
     }
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        settings: const RouteSettings(name: '/companion/practice'),
-        builder: (_) => TapbookCompanionScreen(
-          book: book,
-          initialPageIndex: _pageIndex,
-        ),
-      ),
-    );
+    final String en = await _lessonText(page);
+    if (!mounted || !identical(page, _currentPage) || en.isEmpty) return;
+    final String zh = page.zhText.trim();
+    final String excerpt = <String>[
+      en,
+      if (zh.isNotEmpty) zh,
+    ].join('\n');
+    await _openPagePractice(book, page, excerpt, conversation: true);
   }
 
   Future<void> _openGuidedLesson() async {
@@ -1005,6 +1003,7 @@ class _TapPictureBookReaderScreenState
     text,
     type: 'tapbook',
     conversation: conversation,
+    level: book.level,
     page: CompanionPage(
       title: book.title,
       number: page.index,

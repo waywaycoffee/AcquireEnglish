@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/presentation/pad/app_design_tokens.dart';
 import 'tap_page_image.dart';
 
 /// Reader metadata stays on device, separate from the conversation sent to ASR.
@@ -143,72 +144,86 @@ Future<void> showCompanionPage(
   required String source,
   required String text,
   CompanionPage? page,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (sheet) => SafeArea(
-    top: false,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(sheet).height * .8,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 22, right: 6),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    source,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: '关闭原文',
-                  onPressed: () => Navigator.pop(sheet),
-                  icon: const Icon(Icons.close_rounded),
-                ),
-              ],
-            ),
-          ),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(22, 4, 22, 22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (page != null && page.hasPicture) ...[
-                    SizedBox(
-                      height: MediaQuery.sizeOf(sheet).height * .47,
-                      child: InteractiveViewer(
-                        maxScale: 4,
-                        child: TapPageImage(
-                          url: page.imageUrl,
-                          fit: BoxFit.contain,
+}) {
+  final bool picture = page?.hasPicture == true;
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    backgroundColor: AppDesignTokens.appWhite,
+    builder: (sheet) {
+      final double height = MediaQuery.sizeOf(sheet).height;
+      return SafeArea(
+        top: false,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: height * (picture ? .92 : .8)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 22, right: 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        source,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppDesignTokens.textPrimary,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    IconButton(
+                      tooltip: '关闭原文',
+                      onPressed: () => Navigator.pop(sheet),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: AppDesignTokens.textPrimary,
+                      ),
+                    ),
                   ],
-                  SelectableText(
-                    text,
-                    style: const TextStyle(fontSize: 19, height: 1.55),
-                  ),
-                ],
+                ),
               ),
-            ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(22, 4, 22, 22),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (picture) ...[
+                        SizedBox(
+                          height: height * .68,
+                          child: InteractiveViewer(
+                            maxScale: 4,
+                            child: TapPageImage(
+                              url: page!.imageUrl,
+                              fit: BoxFit.contain,
+                              backgroundColor: AppDesignTokens.appWhite,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      SelectableText(
+                        text,
+                        style: TextStyle(
+                          fontSize: 19,
+                          height: 1.55,
+                          color: AppDesignTokens.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ),
-  ),
-);
+        ),
+      );
+    },
+  );
+}
