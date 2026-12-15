@@ -12,9 +12,13 @@ void main() {
   const preview = String.fromEnvironment('CHUNK_PREVIEW');
   if (preview.isNotEmpty) {
     test('Python snapshot keeps every example reachable and playable', () {
-      final lib = parseChunkBook(
-        jsonDecode(File(preview).readAsStringSync()) as Map<String, dynamic>,
-      );
+      final snapshot =
+          jsonDecode(File(preview).readAsStringSync()) as Map<String, dynamic>;
+      if (snapshot['reviewOnly'] == true) {
+        expect(() => parseChunkBook(snapshot), throwsFormatException);
+      }
+      final lib = parseChunkBook(snapshot, allowReview: true);
+      if (snapshot['reviewOnly'] == true) expect(lib.lessons, hasLength(300));
       expect(lib.lessons.length, greaterThan(chunkCourse.length));
       for (final c in lib.lessons) {
         expect(
@@ -23,7 +27,8 @@ void main() {
           reason: c.example,
         );
         for (final task in ChunkTask.values.take(4)) {
-          final quiz = challengeFor(c, task, 11);
+          final quiz = challengeFor(c, task, 11, lessons: lib.lessons);
+          expect(quiz.options.toSet(), hasLength(quiz.options.length));
           expect(quiz.options.where((o) => o == quiz.answer), hasLength(1));
         }
       }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>语块情景课 · 300 义项审核</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5ef;color:#163b37;margin:auto;padding:24px;max-width:1080px;font:16px/1.55 system-ui}header{background:#113d38;color:white;padding:28px;border-radius:22px}h1{font-size:clamp(22px,4vw,36px);margin:8px 0}small{color:#52706c}header small{color:#b5eacf;letter-spacing:.1em}nav,footer,section{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{position:sticky;top:0;background:#f3f5ef;padding:14px 0;border-bottom:1px solid #ccd7cc}footer{justify-content:center;margin:20px}input,select,button{font:inherit;border:1px solid #cddace;border-radius:10px;background:white;color:inherit;padding:8px 12px}button{cursor:pointer}button:disabled{opacity:.5}input{min-width:100px;flex:1}button[aria-pressed=true],#export{background:#116457;color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px}article{display:flex;flex-direction:column;background:white;border-radius:16px;border:1px solid #dce3d9;padding:18px}h2{font-size:21px;margin:8px 0}p{margin:5px 0}mark{background:#ffecac;color:#273e30;border-radius:4px;padding:0 3px}section{margin-top:auto;padding-top:16px}article input{width:100%;margin-top:12px}#summary{margin:14px 0}progress{accent-color:#39cd9e;width:100%}button:hover{border-color:#158672}#warn{color:#ffdd98}
+</style>
+<header><small>ACQUIRE ENGLISH　 /　 本地审核</small><h1>语块情景课 · 新增 246 个义项</h1>
+<p>30 个内置 ＋ 24 个已发布 ＋ 246 个待审 ＝ 300 个义项</p>
+<p>标记与批注只保存在本机浏览器。导出文件用于反馈，不会发布课程。</p><progress max="246" value="0"></progress><div id="warn"></div></header>
+<nav><input type="search" id="search" placeholder="搜索短语、释义或例句" aria-label="搜索"><select id="scene" aria-label="场景"><option value="">全部场景</option><option>校园</option><option>家庭</option><option>出行</option></select><select id="state" aria-label="状态"><option value="">全部状态</option><option>待审</option><option>通过</option><option>需修改</option></select><button id="export">导出审核意见</button></nav>
+<div id="summary"></div><main></main>
+<footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+<script>
+const batch=__DATA__;
+const el=s=>document.querySelector(s),key='ae300-'+batch.version;
+let reviews={},page=0,rows=[];
+const warning=()=>el('#warn').textContent='浏览器无法保存本地进度，关闭前请导出意见。';
+try{reviews=JSON.parse(localStorage.getItem(key)||'{}')}catch{warning()}
+function store(){try{localStorage.setItem(key,JSON.stringify(reviews))}catch{warning()}}
+const review=c=>reviews[c.senseId]??={state:'待审',note:''};
+function add(parent,tag,text){const item=document.createElement(tag);item.textContent=text;parent.append(item);return item}
+function render(){
+ const q=el('#search').value.trim().toLowerCase(), scene=el('#scene').value, status=el('#state').value;
+ rows=batch.cards.filter(c=>(!scene||scene===c.topic)&&(!status||review(c).state===status)&&[c.word,c.gloss,c.example,c.question].join(' ').toLowerCase().includes(q));
+ const total=Math.ceil(rows.length/12);page=Math.max(0,Math.min(page,total-1));
+ const n=batch.cards.filter(c=>review(c).state==='通过').length,m=batch.cards.filter(c=>review(c).state==='需修改').length;
+ el('progress').value=n+m;el('#summary').textContent='通过 '+n+'　需修改 '+m+'　待审 '+(246-n-m)+'　·　当前筛选 '+rows.length+' 条';
+ el('#prev').disabled=!page;el('#next').disabled=page+1>=total;el('#page').textContent=total?(page+1)+' / '+total:'暂无结果';
+ const main=el('main');main.replaceChildren();
+ for(const c of rows.slice(page*12,page*12+12)){
+  const a=add(main,'article',''),r=review(c);
+  add(a,'small','#'+(batch.cards.indexOf(c)+1)+'　'+c.topic+'　·　来源文本数 '+c.count);
+  add(a,'h2',c.word+'　'+c.gloss);
+  add(a,'small',c.setup);
+  const [left,focus,right]=c.line.split(/[\[\]]/),p=add(a,'p',left);
+  add(p,'mark',focus);p.append(right);
+  add(a,'p','追问 · '+c.question);
+  add(a,'small','出处索引 · '+c.ref);
+  const controls=add(a,'section','');
+  for(const s of ['通过','需修改','待审']){
+   const btn=add(controls,'button',s);btn.setAttribute('aria-pressed',s===r.state);
+   btn.onclick=()=>{r.state=s;store();render()};
+  }
+  const input=add(a,'input','');input.placeholder='修改建议（选填）';input.value=r.note;
+  input.oninput=()=>{r.note=input.value;store()};
+ }
+}
+for(const selector of ['#search','#state','#scene'])el(selector).oninput=()=>{page=0;render()};
+for(const [selector,d] of [['#prev',-1],['#next',1]])el(selector).onclick=()=>{page+=d;render();window.scrollTo(0,0)};
+el('#export').onclick=()=>{
+ const data={version:batch.version,feedback:batch.cards.map(c=>({id:c.senseId,word:c.word,...review(c)}))};
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ link.download='chunk-review-'+batch.version.slice(0,8)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};render();
+</script></html>

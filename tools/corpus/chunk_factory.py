@@ -360,7 +360,11 @@ def compile_book(queue, decisions):
         words.append(word)
     if not words:
         raise ValueError("empty release refused")
-    words.sort(key=lambda row: row["senseId"])
+    return snapshot(words)
+
+
+def snapshot(words):
+    words = sorted(words, key=lambda row: row["senseId"])
     return {
         "id": BOOK,
         "title": "语块情景课 · 日常表达",
@@ -374,6 +378,8 @@ def compile_book(queue, decisions):
 
 
 def publish(work, book, target):
+    if "reviewOnly" in book:
+        raise ValueError("review-only snapshots cannot be published")
     path = target / (BOOK + ".json")
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf8"))

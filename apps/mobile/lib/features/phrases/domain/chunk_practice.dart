@@ -19,18 +19,33 @@ typedef Challenge = ({
   String reason,
 });
 
-Challenge challengeFor(ChunkSense c, ChunkTask task, int seed) {
-  final others =
-      chunkCourse
-          .where(
-            (s) =>
-                s.phrase != c.phrase &&
-                s.meaning != c.meaning &&
-                s.answer != c.answer &&
-                s.setup != c.setup,
-          )
-          .toList()
-        ..shuffle(Random(seed));
+Challenge challengeFor(
+  ChunkSense c,
+  ChunkTask task,
+  int seed, {
+  List<ChunkSense> lessons = chunkCourse,
+}) {
+  // Keep choices stable for a given question even when the library grows.
+  final options = lessons.toList()..shuffle(Random(seed));
+  final meanings = {c.meaning};
+  final answers = {c.answer.toLowerCase()};
+  final setups = {c.setup};
+  final others = <ChunkSense>[];
+  for (final item in options) {
+    if (item.phrase.toLowerCase() == c.phrase.toLowerCase() ||
+        meanings.contains(item.meaning) ||
+        answers.contains(item.answer.toLowerCase()) ||
+        setups.contains(item.setup))
+      continue;
+    meanings.add(item.meaning);
+    answers.add(item.answer.toLowerCase());
+    setups.add(item.setup);
+    others.add(item);
+    if (others.length >= 3 &&
+        others.any((s) => s.scene == c.scene) &&
+        others.any((s) => s.scene != c.scene))
+      break;
+  }
   final other = others.first;
   final answerIsTrue = seed.isEven;
   final meaning = answerIsTrue ? c.meaning : other.meaning;
@@ -44,7 +59,7 @@ Challenge challengeFor(ChunkSense c, ChunkTask task, int seed) {
         options: [
           c.meaning,
           if (c.phrase == 'pick up')
-            ...chunkCourse
+            ...lessons
                 .where((s) => s.phrase == c.phrase && s != c)
                 .map((s) => s.meaning)
           else
