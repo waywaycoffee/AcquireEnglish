@@ -515,7 +515,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 description:
                     '本地 TTS=头像+语音（推荐，不占 5060 Ti 动态人像）；'
                     '视频陪练管线=主题对话 + 本地卡通口型。'
-                    '已去掉 LiveTalking / LiveKit。对话为按住说话（半双工）。',
+                    '按住说话，松开发送。',
                 value: oralCoachBackendOptions.contains(settings.oralCoachBackend)
                     ? settings.oralCoachBackend
                     : '本地 TTS',
@@ -546,7 +546,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               const Padding(
                 padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: Text(
-                  'LiveTalking / LiveKit 已下线：数字人只用静态/卡通头像 + 语音，按住麦克风单工。',
+                  '数字人动画由本机播放。按住麦克风说话，松开后听老师回复。',
                   style: TextStyle(fontSize: 13, height: 1.4),
                 ),
               ),

@@ -3,7 +3,7 @@
     <!--
       Cleartext is required for:
       - localhost Bilibili CDN proxy
-      - GPU-box LiveTalking / Ollama over LAN or Tailscale (http://…:8010 / :11434)
+      - GPU-box Ollama over LAN or Tailscale (http://…:11434)
       base-config permits LAN IPs (CIDR cannot be listed as <domain>).
     -->
     <base-config cleartextTrafficPermitted="true" />

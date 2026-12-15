@@ -116,50 +116,7 @@ const List<String> oralCoachBackendOptions = <String>[
   '本地 TTS',
 ];
 
-/// Public HTTPS reverse proxy on ECS → GPU LiveTalking (phones must use this).
-const String defaultLiveTalkingUrlPublic =
-    'https://acquireenglish.curlhairai.com/livetalking';
-
-/// Same-WiFi GPU box (optional LAN shortcut; not required).
-const String defaultLiveTalkingUrlLan = 'http://192.168.31.121:8010';
-
-/// @Deprecated Tailscale-only — do not use on phones. Alias of public URL.
-const String defaultLiveTalkingUrl = defaultLiveTalkingUrlPublic;
-
-/// @Deprecated Tailscale CGNAT — do not use on phones.
-const String defaultLiveTalkingUrlIp = 'http://100.115.252.55:8010';
-
-/// Legacy Tailscale-only URLs — migrate saved settings to the public base.
-const Set<String> legacyTailscaleLiveTalkingUrls = <String>{
-  'http://100.115.252.55:8010',
-  'http://100.115.252.55:8010/',
-  'http://5060ti.tailc30b42.ts.net:8010',
-  'http://5060ti.tailc30b42.ts.net:8010/',
-};
-
-/// Probe order for digital-human connect (public HTTPS first).
-const List<String> liveTalkingUrlCandidates = <String>[
-  defaultLiveTalkingUrlPublic,
-  defaultLiveTalkingUrlLan,
-];
-
-/// Default wav2lip avatar id on the GPU LiveTalking checkout.
-const String defaultLiveTalkingAvatarId = 'wav2lip_avatar_glass_man';
-
-/// Public STUN + TURNS so phones can receive GPU WebRTC media without Tailscale.
-/// Mirrors `GET /coach/api/health` → `webrtc_ice_servers`.
-const List<Map<String, dynamic>> defaultLiveTalkingIceServers =
-    <Map<String, dynamic>>[
-      <String, dynamic>{'urls': 'stun:stun.l.google.com:19302'},
-      <String, dynamic>{
-        'urls': 'turns:turn.curlhairai.com:443?transport=tcp',
-        'username': 'acquire',
-        'credential': 'sElj0IvyOQCe7vb6VIDCW8ax3KcKv3VT',
-      },
-    ];
-
 /// Public Ollama OpenAI-compatible API (ECS nginx → GPU Tailscale :11434).
-/// Phone needs no Tailscale — same pattern as LiveTalking.
 const String defaultOllamaBaseUrl =
     'https://acquireenglish.curlhairai.com/ollama/v1';
 
@@ -287,9 +244,7 @@ class LearningSettingsState {
     this.preferAliyunTts = true,
     this.cloudTtsVoice = '',
     this.cloudApiBaseUrl = '',
-    // Avatar + voice only by default (no LiveTalking / wav2lip GPU load).
     this.oralCoachBackend = '本地 TTS',
-    this.oralCoachServerUrl = defaultLiveTalkingUrlPublic,
     this.oralCoachPipelineUrl = 'https://acquireenglish.curlhairai.com/coach',
     this.voicePracticeServerUrl = '',
     // Oral coach defaults to half-duplex hold-to-talk; LiveKit is optional.
@@ -382,7 +337,6 @@ class LearningSettingsState {
   /// Empty → use compile-time [Endpoints.baseUrl] (`API_BASE`).
   final String cloudApiBaseUrl;
   final String oralCoachBackend;
-  final String oralCoachServerUrl;
   /// Hosted or LAN `tools/oral_coach` pipeline.
   final String oralCoachPipelineUrl;
   /// Laptop sidecar for [Zemksh/voice](https://github.com/Zemksh/voice), e.g. http://192.168.1.8:8765
@@ -405,10 +359,6 @@ class LearningSettingsState {
     return Endpoints.normalizeBaseUrl(Endpoints.baseUrl);
   }
 
-  bool get usesLiveTalkingCoach =>
-      oralCoachBackend == 'LiveTalking' &&
-      resolvedOralCoachServerUrl.trim().isNotEmpty;
-
   bool get usesOralCoachPipeline =>
       oralCoachBackend == '视频陪练管线' && oralCoachPipelineUrl.trim().isNotEmpty;
 
@@ -416,33 +366,9 @@ class LearningSettingsState {
 
   bool get usesLiveKit => liveKitUrl.trim().isNotEmpty;
 
-  /// LiveTalking / 数字人 base URL (settings → public HTTPS).
-  String get resolvedOralCoachServerUrl {
-    final String fromSettings = oralCoachServerUrl.trim();
-    if (fromSettings.isNotEmpty) {
-      final String normalized = fromSettings.replaceAll(RegExp(r'/+$'), '');
-      // Migrate away from Tailscale-only endpoints on phones.
-      if (normalized.contains('100.115.252.55') ||
-          normalized.contains('ts.net')) {
-        return defaultLiveTalkingUrlPublic;
-      }
-      return normalized;
-    }
-    return defaultLiveTalkingUrlPublic;
-  }
-
-  /// Show a coach stage (local avatar / fixed motions). Does **not** imply
-  /// LiveTalking WebRTC lip-sync — that is [usesRealtimeLipSync] only.
   bool get wantsDigitalHumanAvatar =>
-      usesLiveTalkingCoach ||
       usesOralCoachPipeline ||
       oralCoachBackend == '本地 TTS';
-
-  /// Real-time wav2lip WebRTC on the GPU box.
-  ///
-  /// Off while scheme 2 (local cartoon atlas) is the default digital-human
-  /// presentation. Flip on later when a persona should use LiveTalking.
-  bool get usesRealtimeLipSync => false;
 
   bool get isBilibiliLoggedIn => hasBilibiliCookie;
 
@@ -516,7 +442,6 @@ class LearningSettingsState {
     String? cloudTtsVoice,
     String? cloudApiBaseUrl,
     String? oralCoachBackend,
-    String? oralCoachServerUrl,
     String? oralCoachPipelineUrl,
     String? voicePracticeServerUrl,
     String? liveKitUrl,
@@ -567,7 +492,6 @@ class LearningSettingsState {
       cloudTtsVoice: cloudTtsVoice ?? this.cloudTtsVoice,
       cloudApiBaseUrl: cloudApiBaseUrl ?? this.cloudApiBaseUrl,
       oralCoachBackend: oralCoachBackend ?? this.oralCoachBackend,
-      oralCoachServerUrl: oralCoachServerUrl ?? this.oralCoachServerUrl,
       oralCoachPipelineUrl: oralCoachPipelineUrl ?? this.oralCoachPipelineUrl,
       voicePracticeServerUrl:
           voicePracticeServerUrl ?? this.voicePracticeServerUrl,
@@ -753,7 +677,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
             )
             ? json['oralCoachBackend'] as String
             : null,
-        oralCoachServerUrl: _stringOrNull(json['oralCoachServerUrl']),
         oralCoachPipelineUrl: _stringOrNull(json['oralCoachPipelineUrl']),
         voicePracticeServerUrl: _stringOrNull(json['voicePracticeServerUrl']),
         liveKitUrl: _stringOrNull(json['liveKitUrl']),
@@ -777,24 +700,11 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       if (!coerced.cartoonDigitalHuman) {
         coerced = coerced.copyWith(cartoonDigitalHuman: true);
       }
-      // Drop LiveTalking / LiveKit: digital human is avatar + voice only.
-      if (coerced.oralCoachBackend == 'LiveTalking' ||
-          !oralCoachBackendOptions.contains(coerced.oralCoachBackend)) {
+      if (!oralCoachBackendOptions.contains(coerced.oralCoachBackend)) {
         coerced = coerced.copyWith(oralCoachBackend: '本地 TTS');
       }
       if (coerced.liveKitUrl.trim().isNotEmpty) {
         coerced = coerced.copyWith(liveKitUrl: '');
-      }
-      // Digital-human URL: empty → public HTTPS; migrate Tailscale / LAN saves.
-      final String oralCoachUrl = coerced.oralCoachServerUrl.trim();
-      if (oralCoachUrl.isEmpty ||
-          legacyTailscaleLiveTalkingUrls.contains(oralCoachUrl) ||
-          oralCoachUrl.contains('100.115.252.55') ||
-          oralCoachUrl.contains('ts.net') ||
-          oralCoachUrl.contains('192.168.31.121')) {
-        coerced = coerced.copyWith(
-          oralCoachServerUrl: defaultLiveTalkingUrlPublic,
-        );
       }
       // Translation Ollama: migrate Tailscale / LAN → public HTTPS.
       final String ollamaBase = coerced.translationBaseUrl.trim();
@@ -811,7 +721,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
         oralCoachPipelineUrl: fixCurlhairaiTypoHost(
           coerced.oralCoachPipelineUrl,
         ),
-        oralCoachServerUrl: fixCurlhairaiTypoHost(coerced.oralCoachServerUrl),
         voicePracticeServerUrl: fixCurlhairaiTypoHost(
           coerced.voicePracticeServerUrl,
         ),
@@ -826,7 +735,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
           coerced.translationModel != loaded.translationModel ||
           coerced.liveKitUrl != loaded.liveKitUrl ||
           coerced.oralCoachPipelineUrl != loaded.oralCoachPipelineUrl ||
-          coerced.oralCoachServerUrl != loaded.oralCoachServerUrl ||
           coerced.voicePracticeServerUrl != loaded.voicePracticeServerUrl ||
           coerced.cloudApiBaseUrl != loaded.cloudApiBaseUrl) {
         Future.microtask(() {
@@ -1178,13 +1086,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
     _persist();
   }
 
-  void setOralCoachServerUrl(String value) {
-    state = state.copyWith(
-      oralCoachServerUrl: fixCurlhairaiTypoHost(value.trim()),
-    );
-    _persist();
-  }
-
   void setOralCoachPipelineUrl(String value) {
     state = state.copyWith(
       oralCoachPipelineUrl: fixCurlhairaiTypoHost(value.trim()),
@@ -1340,8 +1241,7 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
     'cartoonDigitalHuman': state.cartoonDigitalHuman,
     // Non-secret companion teach policy (伴学 / 精讲 / off).
     ...ref.read(companionBallProvider.notifier).toSyncJson(),
-    // Device-local keys intentionally omitted: cloudApiBaseUrl,
-    // voicePracticeServerUrl, oralCoachServerUrl (often LAN).
+    // Device-local cloud and voice practice URLs are omitted.
   };
 
   /// Apply cloud learning settings while keeping this device's API / LAN URLs.
@@ -1423,7 +1323,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
       // Preserve device-local endpoints.
       cloudApiBaseUrl: state.cloudApiBaseUrl,
       voicePracticeServerUrl: state.voicePracticeServerUrl,
-      oralCoachServerUrl: state.oralCoachServerUrl,
     );
     state = loaded;
     ref.read(companionBallProvider.notifier).applyFromSyncJson(json);
@@ -1444,7 +1343,6 @@ class LearningSettingsNotifier extends Notifier<LearningSettingsState> {
           'translationApiSecret': state.translationApiSecret,
           'asrApiKey': state.asrApiKey,
           'cloudApiBaseUrl': state.cloudApiBaseUrl,
-          'oralCoachServerUrl': state.oralCoachServerUrl,
           'voicePracticeServerUrl': state.voicePracticeServerUrl,
         }),
       ),

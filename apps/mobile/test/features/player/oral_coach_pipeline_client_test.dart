@@ -28,9 +28,8 @@ void main() {
         'corrections': <String>['ending /s/'],
         'tts_url': '/api/tts/a.wav',
         'avatar': <String, Object?>{
-          'action': 'livetalking_connect',
+          'action': 'none',
           'text': 'Nice work.',
-          'livetalking_url': 'http://127.0.0.1:8010',
         },
         'providers': <String, Object?>{'asr': 'mock'},
       },
@@ -38,9 +37,8 @@ void main() {
     );
     expect(turn.scoreLabel, '80%');
     expect(turn.ttsUrl, 'http://127.0.0.1:8770/api/tts/a.wav');
-    expect(turn.avatarAction, 'livetalking_connect');
+    expect(turn.avatarAction, 'none');
     expect(turn.avatarText, 'Nice work.');
-    expect(turn.livetalkingUrl, 'http://127.0.0.1:8010');
   });
 
   test('turn result parses diagnosis and Chinese fallback', () {
