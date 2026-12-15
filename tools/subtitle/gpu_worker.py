@@ -208,12 +208,18 @@ def main(once=False,model='small.en'):
     recognizer=WhisperModel(model,device='cuda',compute_type='float16')
     finisher=ThreadPoolExecutor(max_workers=1,thread_name_prefix='finalize')
     pending: Future | None=None
+
+    def drain_translate() -> None:
+        nonlocal pending
+        if pending is None:
+            return
+        pending.result()
+        pending = None
+
     while True:
-        # Whisper (float16) and the local Qwen shim share the 5060 Ti. Overlapping
-        # ASR with EN→ZH OOMs the translator and trips local_zh_missing on ECS.
-        if pending is not None:
-            pending.result()
-            pending = None
+        # One Whisper at a time. EN→ZH runs in the separate Qwen process, so the
+        # next transcription starts while the previous page is still translating.
+        # A second Whisper on this 16GB card just splits the same GPU and OOMs.
         try:
             job=rpc({'action':'claim'})
         except Exception as exc:
@@ -224,6 +230,7 @@ def main(once=False,model='small.en'):
             time.sleep(2)
             continue
         if not job:
+            drain_translate()
             if once: break
             time.sleep(10)
             continue
@@ -237,11 +244,14 @@ def main(once=False,model='small.en'):
                 cues=transcribe(recognizer,job,beat=beat)
         except Exception as exc:
             beat.stop()
+            drain_translate()
             print('Job failed',job['id'],type(exc).__name__,flush=True)
             try: rpc({'action':'fail','job':job})
             except Exception: pass
             if once: break
             continue
+        # Don't stack two translations; the Qwen process is already the slow stage.
+        drain_translate()
         pending=finisher.submit(finalize,job,cues,beat)
         if once: break
     if pending is not None:
