@@ -479,16 +479,6 @@ async def tutor_ask(
     material_type = tutor_persona.normalize_material_type(body.material_type)
     companion_mode = tutor_persona.normalize_companion_mode(body.companion_mode)
 
-    session_id = (body.session_id or "").strip()
-    if not session_id:
-        started = await loop.start_tutor_session(
-            db,
-            user_id=int(user.id),
-            material_id=body.material_id,
-            intent=material_type or "general",
-        )
-        session_id = str(started.get("session_id") or "")
-
     tutor_endpoint = deeptutor.endpoint()
     # Older mobile clients identify this short, locally voiced turn by its prompt.
     short_turn = (
@@ -499,6 +489,18 @@ async def tutor_ask(
     )
     llm = resolve_deepseek() if short_turn or not tutor_endpoint else {}
     can_retry = short_turn and bool(llm.get("key"))
+
+    session_id = (body.session_id or "").strip()
+    if not session_id:
+        started = await loop.start_tutor_session(
+            db,
+            user_id=int(user.id),
+            material_id=body.material_id,
+            intent=material_type or "general",
+            fetch_memory=not can_retry,
+        )
+        session_id = str(started.get("session_id") or "")
+
     reply = ""
     source = "fallback"
     model = ""
@@ -528,6 +530,14 @@ async def tutor_ask(
             companion_mode=companion_mode,
             material_type=material_type,
         )
+        if short_turn:
+            system += (
+                "\nFor this read-along, use plain spoken English unless Chinese is requested. "
+                "Use at most 25 words, no emoji, no markdown. Pick up one specific detail "
+                "the child gave. Ask at most one easy, new question. After two personal "
+                "exchanges, connect back to the page. If the excerpt is garbled, ask what "
+                "the child notices instead of inventing a story."
+            )
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         for row in body.history[-8:]:
             role = str(row.get("role") or "").strip().lower()
@@ -571,7 +581,8 @@ async def tutor_ask(
             )
             t_mem = time.perf_counter()
             memory_excerpt = ""
-            if not hot_voice:
+            # Short turns already include the page and the recent conversation.
+            if not hot_voice and not can_retry:
                 memory_excerpt = await _tutor_memory_excerpt(
                     db, user_id=int(user.id), session_id=session_id
                 )
@@ -588,7 +599,7 @@ async def tutor_ask(
                     reading_viewport=viewport,
                     memory_excerpt=memory_excerpt or None,
                 )
-                turn = await asyncio.wait_for(request, 4.0) if can_retry else await request
+                turn = await asyncio.wait_for(request, 1.5) if can_retry else await request
             except (deeptutor.DeepTutorUnavailable, asyncio.TimeoutError) as exc:
                 if not can_retry:
                     raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
@@ -603,12 +614,13 @@ async def tutor_ask(
                         session_id=session_id,
                         upstream_session_id=turn.upstream_session_id,
                     )
-                await _tutor_memory_note(
-                    int(user.id),
-                    f"ask/{material_type or 'misc'}:"
-                    f" {(body.material_id or '-')[:40]} · {message[:100]}",
-                    kind="ask",
-                )
+                if not can_retry:
+                    await _tutor_memory_note(
+                        int(user.id),
+                        f"ask/{material_type or 'misc'}:"
+                        f" {(body.material_id or '-')[:40]} · {message[:100]}",
+                        kind="ask",
+                    )
                 source = "deeptutor"
                 model = f"deeptutor/{capability}"
         if not tutor_endpoint or (can_retry and not reply):

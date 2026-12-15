@@ -63,3 +63,15 @@ def test_no_extra_call(turn, case):
             ask(body)
         assert exc.value.status_code == 503
     client.assert_not_called()
+
+
+def test_opening_does_not_block_on_external_memory(turn, monkeypatch):
+    body, _, _ = turn
+    body.session_id = ""
+    start = AsyncMock(return_value={"session_id": "new"})
+    monkeypatch.setattr(api.loop, "start_tutor_session", start)
+    result = ask(body)
+    assert result["session_id"] == "new"
+    assert start.call_args.kwargs["fetch_memory"] is False
+    api._tutor_memory_excerpt.assert_not_awaited()
+    api._tutor_memory_note.assert_not_awaited()

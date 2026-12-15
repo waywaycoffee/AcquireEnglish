@@ -515,12 +515,13 @@ async def start_tutor_session(
     material_id: str = "",
     intent: str = "general",
     meta: dict[str, Any] | None = None,
+    fetch_memory: bool = True,
 ) -> dict[str, Any]:
     from app.services import deeptutor
 
     sid = uuid.uuid4().hex
     session_meta = dict(meta or {})
-    excerpt = await deeptutor.fetch_learner_memory_excerpt(user_id)
+    excerpt = await deeptutor.fetch_learner_memory_excerpt(user_id) if fetch_memory else ""
     if excerpt:
         session_meta["deeptutor_memory_excerpt"] = excerpt[:2000]
     row = TutorSessionRow(
