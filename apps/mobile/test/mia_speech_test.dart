@@ -3,6 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:common_learn_english/features/digital_human/domain/mia_speech.dart';
 import 'dart:ui' as ui;
 
+Uint8List _wav(List<int> levels) {
+  final bytes = Uint8List(44 + levels.length * 640);
+  final wav = ByteData.sublistView(bytes);
+  for (final entry in {0: 'RIFF', 8: 'WAVE', 12: 'fmt ', 36: 'data'}.entries) {
+    bytes.setAll(entry.key, entry.value.codeUnits);
+  }
+  wav.setUint32(16, 16, Endian.little);
+  wav.setUint16(20, 1, Endian.little);
+  wav.setUint32(28, 32000, Endian.little);
+  wav.setUint16(34, 16, Endian.little);
+  wav.setUint32(40, levels.length * 640, Endian.little);
+  for (int i = 44; i < bytes.length; i += 2) {
+    wav.setInt16(i, levels[(i - 44) ~/ 640], Endian.little);
+  }
+  return bytes;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('real dictionary and representative consonants', () async {
@@ -29,24 +46,7 @@ void main() {
     expect(speech.current, MiaSpeech.rest);
   });
   test('PCM keeps the lips still in actual silent sections', () {
-    final bytes = Uint8List(44 + 32000);
-    final wav = ByteData.sublistView(bytes);
-    for (final entry in {
-      0: 'RIFF',
-      8: 'WAVE',
-      12: 'fmt ',
-      36: 'data',
-    }.entries) {
-      bytes.setAll(entry.key, entry.value.codeUnits);
-    }
-    wav.setUint32(16, 16, Endian.little);
-    wav.setUint16(20, 1, Endian.little);
-    wav.setUint32(28, 32000, Endian.little);
-    wav.setUint16(34, 16, Endian.little);
-    wav.setUint32(40, 32000, Endian.little);
-    for (int i = 4044; i < 24044; i += 2) {
-      wav.setInt16(i, 8000, Endian.little);
-    }
+    final bytes = _wav(List.generate(50, (i) => i >= 6 && i < 38 ? 8000 : 0));
     final speech = MiaSpeech()
       ..prepare('Thirsty water!')
       ..waveform(bytes);
@@ -55,23 +55,63 @@ void main() {
     expect(speech.sample(.93), MiaSpeech.rest);
 
     // Same estimated word lengths, but first word takes only 35% of speech.
-    for (int i = 44; i < 32044; i += 2) {
-      final voiced = i < 9004 || i >= 16684;
-      wav.setInt16(i, voiced ? 8000 : 0, Endian.little);
-    }
+    final splitBytes = _wav(
+      List.generate(50, (i) => i < 14 || i >= 26 ? 8000 : 0),
+    );
     final split = MiaSpeech()
       ..prepare('aaaa. oooo oooo!')
-      ..waveform(bytes);
+      ..waveform(splitBytes);
     expect(split.sample(.4), MiaSpeech.rest);
+    expect(
+      split.sample(.51).a,
+      'closed',
+      reason: 'do not re-open the previous syllable after a pause',
+    );
     expect(split.sample(.55).b, miaShape('OW'));
     expect(split.sample(.95).b, miaShape('OW'));
     split.prepare('aaaa. oooo oooo!');
     expect(split.sample(.95).b, 'closed');
   });
+  test('valid silent WAV overrides estimated mouth motion', () {
+    final silent = MiaSpeech()
+      ..prepare('My puppy')
+      ..waveform(_wav(List.filled(50, 0)));
+    expect(silent.sample(.5), MiaSpeech.rest);
+  });
+  test('soft speech attenuates opening without changing vowel identity', () {
+    final speech = MiaSpeech()
+      ..prepare('a', dictionary: MiaDictionary('a AA1\n'))
+      ..waveform(_wav(List.generate(50, (i) => i < 25 ? 8000 : 900)));
+    expect(speech.sample(.2).b, 'wide');
+    expect(speech.sample(.7).b, 'wide');
+    expect(speech.sample(.7).mix, lessThan(speech.sample(.2).mix));
+    expect(speech.sample(.7).mix, greaterThan(.35));
+  });
+  test('small late position updates do not replay a completed phone', () {
+    final speech = MiaSpeech()
+      ..prepare('a b', dictionary: MiaDictionary('a AE1\nb B\n'))
+      ..duration(const Duration(seconds: 1))
+      ..position(const Duration(milliseconds: 530));
+    expect(speech.current.b, 'closed');
+    speech.position(const Duration(milliseconds: 450));
+    expect(speech.current.b, 'closed');
+    speech.position(const Duration(milliseconds: 100));
+    expect(speech.current.b, 'ae', reason: 'explicit seeks should re-anchor');
+  });
+  test('rapid phones reach the target and release into the next pause', () {
+    final speech = MiaSpeech()
+      ..prepare('aaaa', dictionary: MiaDictionary('aaaa B AA1 B AA1\n'))
+      ..waveform(_wav(List.filled(9, 8000)));
+    final vowel = speech.sample(.43);
+    expect(vowel.b, 'wide');
+    expect(vowel.mix, greaterThan(.95));
+    expect(speech.sample(.67).b, 'closed');
+    expect(speech.sample(.99).mix, lessThan(.1));
+  });
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
     final shader = program.fragmentShader();
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 13; i++) {
       shader.setFloat(i, 0);
     }
     shader.setFloat(0, 48);

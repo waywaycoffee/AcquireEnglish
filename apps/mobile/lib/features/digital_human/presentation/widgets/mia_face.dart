@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../domain/mia_speech.dart';
 import '../../domain/coach_animation_timeline.dart';
+import '../../domain/mia_expression.dart';
+import '../../domain/mia_speech.dart';
 
 class MiaFace extends StatefulWidget {
   const MiaFace({
@@ -27,7 +27,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   );
   final images = <String, ui.Image>{};
   ui.FragmentShader? shader;
-  final _expression = _Expression();
+  final _expression = MiaExpression();
   @override
   void initState() {
     super.initState();
@@ -119,53 +119,6 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   }
 }
 
-// Retain expression state when a new viseme rebuilds the parent.
-class _Expression {
-  double last = 0, attention = 0, smile = .15, brow = .1, nod = 0, rest = 1;
-  void update(
-    double t,
-    bool active,
-    bool listening,
-    bool praise,
-    bool question,
-    bool thinking,
-    double beat,
-  ) {
-    final dt = (t - last).clamp(0.0, .08);
-    last = t;
-    final rate = 1 - math.exp(-dt / .115);
-    attention += ((listening ? 1 : 0) - attention) * rate;
-    smile +=
-        ((praise
-                ? 0.94
-                : listening
-                ? 0.48
-                : .15) -
-            smile) *
-        rate;
-    brow +=
-        ((question
-                ? 0.76
-                : listening
-                ? 0.41
-                : thinking
-                ? 0.32
-                : .1) -
-            brow) *
-        rate;
-    nod +=
-        (beat *
-                (praise
-                    ? 1
-                    : listening
-                    ? 0.46
-                    : .12) -
-            nod) *
-        rate;
-    rest = active ? 0 : math.min(1, rest + dt / .24);
-  }
-}
-
 class _MiaPainter extends CustomPainter {
   _MiaPainter(
     this.shader,
@@ -180,21 +133,17 @@ class _MiaPainter extends CustomPainter {
   final AnimationController ticker;
   final MiaSpeech speech;
   final CoachMotion motion;
-  final _Expression expression;
+  final MiaExpression expression;
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    final t = ticker.value * 3600;
+    final t = (ticker.lastElapsedDuration?.inMicroseconds ?? 0) / 1e6;
     final active = speech.active;
     final pose = speech.current;
-    final listening = !active && motion == CoachMotion.listening;
     final praise =
         motion == CoachMotion.encouraging ||
         motion == CoachMotion.celebrating ||
         (active && speech.praise);
-    final phase = t % 8.3;
-    final blink = math.min((phase - 2.51).abs(), (phase - 6.87).abs());
-    final nod = math.exp(-math.pow((t % 3.6 - 1.43) / .21, 2));
     double opening(String k) => switch (k) {
       'closed' || 'smile' => 0,
       'wide' || 'ae' => 1,
@@ -203,12 +152,10 @@ class _MiaPainter extends CustomPainter {
     };
     expression.update(
       t,
-      active,
-      listening,
-      praise,
-      active && speech.question,
-      motion == CoachMotion.thinking,
-      nod,
+      motion,
+      active: active,
+      praise: praise,
+      question: active && speech.question,
     );
     final values = <double>[
       size.width,
@@ -217,10 +164,13 @@ class _MiaPainter extends CustomPainter {
       expression.attention,
       expression.smile,
       expression.brow,
-      (1.4 - blink * 14).clamp(0.0, 1.0),
+      expression.blink,
       opening(pose.a) * (1 - pose.mix) + opening(pose.b) * pose.mix,
-      active ? pose.mix : expression.rest,
+      active ? pose.mix : 0,
       expression.nod,
+      expression.gazeX,
+      expression.gazeY,
+      expression.mouthSmile,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);
@@ -228,7 +178,7 @@ class _MiaPainter extends CustomPainter {
     final keys = [
       'closed',
       active ? pose.a : 'closed',
-      active ? pose.b : 'smile',
+      active ? pose.b : 'closed',
       'blink',
       'smile',
     ];
