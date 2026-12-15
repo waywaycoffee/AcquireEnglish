@@ -321,9 +321,9 @@ class _PackHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: <Color>[
-            const Color(0xFF12141A),
+            VocabTheme.bg,
             VocabTheme.card,
-            const Color(0xFF2A2E38),
+            VocabTheme.accentSoft,
           ],
         ),
         border: Border.all(
@@ -336,7 +336,7 @@ class _PackHero extends StatelessWidget {
             width: 52,
             height: 68,
             decoration: BoxDecoration(
-              color: const Color(0xFF0E1014),
+              color: VocabTheme.card,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: AppDesignTokens.navAccent.withValues(alpha: 0.5),
