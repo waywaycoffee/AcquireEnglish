@@ -143,8 +143,19 @@ class PadLandscapePlayerScreenState
     final launch = banxueLaunchFromSubtitle(
       line: line, episodeId: widget.episodeId, allLines: state.lines,
     );
-    return CompanionPassage('当前字幕', launch.contextPassage,
-        type: 'episode', id: launch.materialId);
+    final int index = state.activeLineIndex.clamp(0, state.lines.length - 1);
+    return CompanionPassage(
+      '当前字幕',
+      launch.contextPassage,
+      type: 'episode',
+      id: launch.materialId,
+      page: CompanionPage(
+        title: '当前字幕',
+        number: index + 1,
+        total: state.lines.length,
+        unit: '句',
+      ),
+    );
   }
 
   late final PlayerMockState state;
@@ -5107,17 +5118,37 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
       }
       await _pauseVideoForTeach();
       if (!mounted) return;
-      await openImmersiveTutorOrGrammar(
-        context,
-        ref,
-        launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
-          line: line,
-          episodeId: widget.episodeId,
-          allLines: state.lines,
-          nearbyRadius: kBanxueNearbyRadius,
-        ),
+      final String excerpt = line.english.trim();
+      if (excerpt.isEmpty) {
+        _showMessage('本集暂无可用于伴读的英文字幕');
+        return;
+      }
+      final ImmersiveTutorLaunchContext launch =
+          ImmersiveTutorLaunchContext.fromSubtitleLine(
+        line: line,
         episodeId: widget.episodeId,
-        asSheet: true,
+        allLines: state.lines,
+        nearbyRadius: kBanxueNearbyRadius,
+      );
+      final String chinese = line.chinese.trim();
+      await openCompanionPassage(
+        context,
+        CompanionPassage(
+          '当前字幕',
+          <String>[
+            excerpt,
+            if (chinese.isNotEmpty) chinese,
+            launch.contextPassage,
+          ].join('\n'),
+          type: 'episode',
+          id: widget.episodeId,
+          page: CompanionPage(
+            title: '当前字幕',
+            number: index + 1,
+            total: state.lines.length,
+            unit: '句',
+          ),
+        ),
       );
     }());
   }

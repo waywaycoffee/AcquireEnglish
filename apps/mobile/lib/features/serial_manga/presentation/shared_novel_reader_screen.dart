@@ -48,8 +48,20 @@ class _SharedNovelReaderScreenState
   @override
   Future<CompanionPassage> prepareCompanion() async {
     final text = _pageIndex < _pages.length ? _pages[_pageIndex] : '';
-    return CompanionPassage('小说 · 第 $_chapterNum 章 · 第 ${_pageIndex + 1} 页',
-        text, type: 'reading');
+    final title = _detail?.title.trim().isNotEmpty == true
+        ? _detail!.title.trim()
+        : '小说';
+    return CompanionPassage(
+      title,
+      text,
+      type: 'reading',
+      id: _detail?.bookId ?? '',
+      page: CompanionPage(
+        title: '$title · 第 $_chapterNum 章',
+        number: _pageIndex + 1,
+        total: _pages.length,
+      ),
+    );
   }
 
   SharedNovelDetail? _detail;

@@ -279,8 +279,19 @@ class PadPortraitPlayerScreenState
     final launch = banxueLaunchFromSubtitle(
       line: line, episodeId: widget.episodeId, allLines: state.lines,
     );
-    return CompanionPassage('当前字幕', launch.contextPassage,
-        type: 'episode', id: launch.materialId);
+    final int index = state.activeLineIndex.clamp(0, state.lines.length - 1);
+    return CompanionPassage(
+      '当前字幕',
+      launch.contextPassage,
+      type: 'episode',
+      id: launch.materialId,
+      page: CompanionPage(
+        title: '当前字幕',
+        number: index + 1,
+        total: state.lines.length,
+        unit: '句',
+      ),
+    );
   }
 
   late final PlayerMockState state;
@@ -5360,17 +5371,33 @@ class PadPortraitPlayerScreenState
       _showMessage('本集暂无可用于伴读的英文字幕');
       return;
     }
-    await openImmersiveTutorOrGrammar(
-      context,
-      ref,
-      launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
-        line: activeLine,
-        episodeId: widget.episodeId,
-        allLines: state.lines,
-        nearbyRadius: kBanxueNearbyRadius,
-      ),
+    final int index = state.lines.indexOf(activeLine);
+    final ImmersiveTutorLaunchContext launch =
+        ImmersiveTutorLaunchContext.fromSubtitleLine(
+      line: activeLine,
       episodeId: widget.episodeId,
-      asSheet: true,
+      allLines: state.lines,
+      nearbyRadius: kBanxueNearbyRadius,
+    );
+    final String chinese = activeLine.chinese.trim();
+    await openCompanionPassage(
+      context,
+      CompanionPassage(
+        '当前字幕',
+        <String>[
+          excerpt,
+          if (chinese.isNotEmpty) chinese,
+          launch.contextPassage,
+        ].join('\n'),
+        type: 'episode',
+        id: widget.episodeId,
+        page: CompanionPage(
+          title: '当前字幕',
+          number: index < 0 ? 1 : index + 1,
+          total: state.lines.length,
+          unit: '句',
+        ),
+      ),
     );
   }
 
@@ -8194,20 +8221,7 @@ class PadPortraitPlayerScreenState
         await _openBanxueTeach(line, force: true);
         return;
       }
-      await _pauseVideoForTeach();
-      if (!mounted) return;
-      await openImmersiveTutorOrGrammar(
-        context,
-        ref,
-        launch: ImmersiveTutorLaunchContext.fromSubtitleLine(
-          line: line,
-          episodeId: widget.episodeId,
-          allLines: state.lines,
-          nearbyRadius: kBanxueNearbyRadius,
-        ),
-        episodeId: widget.episodeId,
-        asSheet: true,
-      );
+      await _openCompanionAsk(line);
     }());
   }
 

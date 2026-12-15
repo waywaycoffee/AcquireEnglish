@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-import '../../digital_human/presentation/guided_lesson_layer.dart';
-import '../../reading/domain/companion_review.dart';
 import '../../reading/presentation/reading_companion_screen.dart';
+
+export '../../reading/presentation/widgets/companion_page.dart' show CompanionPage;
 
 /// Media and card screens supply the current unit, including non-text content.
 abstract interface class CompanionSource {
@@ -107,7 +107,30 @@ Future<CompanionPassage> currentCompanionPassage(BuildContext page) async {
   return CompanionPassage('当前页面', entries.map((e) => e.key).join('\n'));
 }
 
-enum _Lesson { ask, talk, guide, practice }
+/// Open the shared companion page: current content stays in the small card.
+Future<void> openCompanionPassage(
+  BuildContext context,
+  CompanionPassage material,
+) {
+  final String text = material.text.trim();
+  if (text.isEmpty && material.page?.hasPicture != true) {
+    ScaffoldMessenger.maybeOf(
+      context,
+    )?.showSnackBar(const SnackBar(content: Text('这一页还没有可以一起读的内容')));
+    return Future<void>.value();
+  }
+  return openCompanionPractice(
+    context,
+    material.id,
+    material.title,
+    text,
+    type: material.type,
+    page: material.page,
+    book: material.book,
+    level: material.level,
+    conversation: true,
+  );
+}
 
 Future<void> showPageCompanion(BuildContext page) async {
   final CompanionPassage material;
@@ -121,130 +144,5 @@ Future<void> showPageCompanion(BuildContext page) async {
     return;
   }
   if (!page.mounted || ModalRoute.of(page)?.isCurrent == false) return;
-  final choice = await showModalBottomSheet<(_Lesson, String)>(
-    context: page,
-    useRootNavigator: true,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (_) => _LessonPicker(material),
-  );
-  if (choice == null || !page.mounted) return;
-  final (mode, text) = choice;
-  final String id = companionKey([material.type, material.id, text]);
-  if (mode == _Lesson.ask || mode == _Lesson.talk) {
-    await openCompanionPractice(
-      page,
-      material.id,
-      material.title,
-      text,
-      type: material.type,
-      page: material.page,
-      book: material.book,
-      level: material.level,
-      conversation: true,
-    );
-  } else if (mode == _Lesson.guide) {
-    await showGuidedLessonLayer(
-      page,
-      materialType: material.type,
-      materialId: id,
-      words: companionWords(text).take(12).toList(),
-      extraContext:
-          '围绕下面的学习材料，用简短中文讲解一个要点，示范英文并邀请跟读，再根据原文提问。单词或短语请配生活例句。\n$text',
-    );
-  } else {
-    await openCompanionPractice(
-      page,
-      material.id,
-      material.title,
-      text,
-      type: material.type,
-      page: material.page,
-      book: material.book,
-      level: material.level,
-      conversation: mode == _Lesson.talk,
-    );
-  }
-}
-
-class _LessonPicker extends StatefulWidget {
-  const _LessonPicker(this.material);
-  final CompanionPassage material;
-  @override
-  State<_LessonPicker> createState() => _LessonPickerState();
-}
-
-class _LessonPickerState extends State<_LessonPicker> {
-  late String text = String.fromCharCodes(
-    widget.material.text.trim().runes.take(2000),
-  );
-  @override
-  Widget build(BuildContext context) {
-    Widget action(_Lesson mode, IconData icon, String title, String detail) =>
-        ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Text(detail),
-          enabled: text.trim().isNotEmpty,
-          onTap: () => Navigator.pop(context, (mode, text.trim())),
-        );
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '数字人伴读 · ${widget.material.title}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                initialValue: text,
-                minLines: 2,
-                maxLines: 4,
-                maxLength: 2000,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: '学习内容',
-                  hintText: '输入想学的单词、句子或文章',
-                ),
-                onChanged: (value) => setState(() => text = value),
-              ),
-              action(
-                _Lesson.ask,
-                Icons.question_answer_outlined,
-                '随时问伴读',
-                '当前页缩在旁边，点一下放大，边看边问',
-              ),
-              action(
-                _Lesson.talk,
-                Icons.forum_outlined,
-                '和外教一起读',
-                '自由提问、说想法，不打分',
-              ),
-              action(
-                _Lesson.guide,
-                Icons.record_voice_over_outlined,
-                '数字人精讲',
-                '听讲解、跟读、做练习',
-              ),
-              action(
-                _Lesson.practice,
-                Icons.school_outlined,
-                '外教练习',
-                '口述或打字作答，听反馈、练发音',
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  await openCompanionPassage(page, material);
 }

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../sync/data/acquire_api_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../ai_tutor/presentation/immersive_tutor_launch.dart';
+import '../../ai_tutor/presentation/page_companion.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/presentation/oral_teacher_selector.dart';
 import '../domain/chunk_course.dart';
@@ -251,16 +251,24 @@ Future<void> _talk(
   String passage, {
   List<ChunkSense>? targets,
   bool support = false,
-}) => openImmersiveTutorOrGrammar(
+}) => openCompanionPassage(
   context,
-  ref,
-  asSheet: true,
-  launch: ImmersiveTutorLaunchContext(
-    materialType: 'reading',
-    materialId: c.cardId,
-    contextExcerpt: c.example,
-    chinese: c.meaning,
-    contextPassage: '$passage\n${tutorPlan(targets ?? [c], support: support)}',
+  CompanionPassage(
+    c.example,
+    <String>[
+      c.example,
+      c.meaning,
+      passage,
+      tutorPlan(targets ?? [c], support: support),
+    ].where((String line) => line.trim().isNotEmpty).join('\n'),
+    type: 'reading',
+    id: c.cardId,
+    page: CompanionPage(
+      title: c.example,
+      number: 1,
+      total: targets?.length ?? 1,
+      unit: '条',
+    ),
   ),
 );
 
