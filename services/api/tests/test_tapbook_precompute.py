@@ -268,3 +268,27 @@ async def test_bulk_resume_avoids_reads_but_rechecks_changes_and_broken_cache(li
     result = await batch.process(pages, db, worker(), delay=0, limit=0, scope="raz-")
     assert result["saved"] == 1
     assert vision.cached_illustrations(original(changed.directory, changed.image))
+
+
+async def test_new_gpu_results_prepare_lessons_and_backfill_is_interruptible(library):
+    db, pages = library
+    prepared = batch.tapbook_prepared
+    assert (await batch.process(pages, db, worker(), limit=1))["saved"] == 1
+    page = pages[0]
+    items = prepared.cached_page(page.directory, page.image)
+    assert [r["side"] for r in items] == ["left", "right"]
+    assert all(set(r["lessons"]) == set(prepared.BANDS) for r in items)
+    assert prepared.backfill(pressure=lambda: "io_pressure") == {"busy": 1}
+    assert prepared.backfill()["reused"] == 2
+    (vision._cache_root() / "lessons.pause").touch()
+    assert prepared.backfill() == {"paused": 1}
+
+
+async def test_lesson_write_failure_does_not_lose_vision_result(library, monkeypatch):
+    db, pages = library
+    def failure(row):
+        raise OSError("no room")
+    monkeypatch.setattr(batch.tapbook_prepared, "prepare", failure)
+    assert (await batch.process(pages, db, worker(), limit=1))["saved"] == 1
+    assert len(vision.cached_illustrations(image(True))) == 2
+    assert batch.tapbook_prepared.backfill()["failed"] == 2

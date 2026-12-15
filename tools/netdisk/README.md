@@ -24,3 +24,20 @@ python3 tools/netdisk/english_materials.py \
 仓库已有的 [试卷拆解工具](../exam_bank/decompose_exam.py) 也能生成该格式。扫描卷 OCR、开放式写作评分和实时 AI 交流仍需接入现有服务。
 
 将 IELTS Academic Reading 官方样题合集放在源目录的 `IELTS/` 下。脚本会自动拆出该合集的单选、判断和句尾配对题，只有整组题号和官方答案一一对应时才写入题库。其他版式和扫描件保留待复核记录。`papers.jsonl` 是本地试卷库索引，记录每份原卷的路径、题数、处理状态及待处理问题。状态 `partial` 表示答题页只覆盖已成功拆出的题组。
+
+## 夜间批量拆卷
+
+扫描卷没有文字层时，用 macOS 自带 Vision 在本地逐页 OCR，再按选项结构整理题目：
+
+```sh
+services/api/.venv/bin/python tools/netdisk/night_ingest.py \
+  "/Volumes/HIKVISION/AcquireEnglish/英语资料" \
+  "/Volumes/HIKVISION/AcquireEnglish/处理结果" \
+  --job "/Volumes/HIKVISION/AcquireEnglish/处理结果/夜间拆题-当天日期" \
+  --until 08:00 --interval 10
+```
+
+- 每份试卷的拆题结果存为原卷旁同名 `.questions.jsonl`，来源目录新增试卷会在下一轮自动补跑。
+- 中断后重跑会跳过已识别的页和已有结果；日志与报告写在 `--job` 目录（`ingest.log`、`report.json`）。
+- 雅思官方样题按答案页核对后入库，可自动判分；扫描卷题目一律 `needs_review`，只能对照参考答案自查，不参与随机抽题。
+- 输出目录的 `试卷库.html` 是索引页，`papers/` 是每份试卷的离线答题页。

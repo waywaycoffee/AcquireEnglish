@@ -1,0 +1,310 @@
+import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
+import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
+import 'package:common_learn_english/features/reading/data/reading_picture.dart';
+import 'package:common_learn_english/features/reading/domain/book_lesson.dart';
+import 'package:common_learn_english/features/reading/domain/book_lesson_plan.dart';
+import 'package:common_learn_english/features/reading/presentation/reading_companion_screen.dart';
+import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
+import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+
+class _Voice extends CompanionVoice {
+  @override
+  Future<String> resolve(
+    LearningSettingsState settings,
+    String text, {
+    String? selected,
+  }) async => 'https://example.org/teacher.mp3';
+}
+
+class _Settings extends LearningSettingsNotifier {
+  @override
+  LearningSettingsState build() => LearningSettingsState.defaults();
+}
+
+const String _id = 'raz-b-test';
+const String _prepared = '/api/reading/tapbooks/$_id/prepared';
+const String _ask = '/api/learn-loop/tutor/ask';
+const String _text = 'The girl can draw.';
+const String _question = 'What color is the pencil?';
+const String _hint = 'Look at the tip.';
+const String _followUp = 'Can you tell me in a sentence?';
+const String _model = 'The pencil is yellow.';
+const String _extension = 'Yellow is a color.';
+const String _reply = 'What do you draw with your blue pencil?';
+final Map<String, Object> _page = <String, Object>{
+  'page_index': 1,
+  'observations': <Map<String, Object>>[
+    <String, Object>{
+      'side': 'whole',
+      'detail': 'She has a yellow pencil.',
+      'question': _question,
+      'hint': _hint,
+      'word': 'pencil',
+      'lessons': <String, Object>{
+        for (final String band in const <String>[
+          'starter',
+          'builder',
+          'explorer',
+        ])
+          band: <String, Object>{
+            'version': 1,
+            'band': band,
+            'kind': 'color',
+            'subject': 'pencil',
+            'answer': 'yellow',
+            'question': _question,
+            'hint': _hint,
+            'choice': 'Is it blue or yellow?',
+            'model': _model,
+            'follow_up': _followUp,
+            'extension': _extension,
+            'transfer': 'What else is yellow?',
+          },
+      },
+    },
+  ],
+};
+
+class _Room {
+  _Room(this.tester);
+  final WidgetTester tester;
+  final List<String> heard = <String>[];
+  final List<RequestOptions> calls = <RequestOptions>[];
+  final BookLesson lesson = BookLesson(
+    title: 'Art',
+    level: 'B',
+    plan: BookLessonPlan.build(
+      title: 'Art',
+      level: 'B',
+      pages: const <String>['', _text],
+    ),
+  );
+
+  Future<void> open({bool guided = true, bool slow = false}) async {
+    tester.view.physicalSize = const Size(360, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final Dio dio = Dio();
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest:
+            (RequestOptions opts, RequestInterceptorHandler handler) async {
+              calls.add(opts);
+              if (slow && opts.uri.path == _prepared) {
+                await Future<void>.delayed(const Duration(seconds: 5));
+              }
+              handler.resolve(
+                Response<Map<String, Object>>(
+                  requestOptions: opts,
+                  data: opts.uri.path == _ask
+                      ? const <String, String>{'reply': _reply}
+                      : _page,
+                ),
+              );
+            },
+      ),
+    );
+    final ReadingPictureClient pictures = ReadingPictureClient(
+      baseUrl: 'https://api.example/',
+      token: 'test',
+      dio: dio,
+    );
+    addTearDown(pictures.dispose);
+    final CompanionBook book = CompanionBook(
+      index: 1,
+      length: 2,
+      pageAt: (int i) => CompanionPage(
+        number: i + 1,
+        total: 2,
+        title: 'Art',
+        imageUrl: 'https://example.org/page-$i.jpg',
+      ),
+      textAt: (int i) async => i == 1 ? _text : '',
+      onPageChanged: (int _) {},
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: <Override>[
+          readingPictureProvider.overrideWithValue(pictures),
+          readingTutorProvider.overrideWithValue(LearnLoopClient(dio: dio)),
+          companionVoiceProvider.overrideWithValue(_Voice()),
+          learningSettingsProvider.overrideWith(_Settings.new),
+          wordPronunciationServiceProvider.overrideWithValue(
+            WordPronunciationService(
+              speakOverride: (String text) async => heard.add(text),
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          home: ReadingCompanionScreen(
+            lesson: guided ? lesson : null,
+            conversation: true,
+            pictureBookId: _id,
+            page: book.pageAt(1),
+            book: book,
+            materialId: _id,
+            materialType: 'tapbook',
+            chunkText: _text,
+            level: 'B',
+          ),
+        ),
+      ),
+    );
+    await step();
+  }
+
+  Future<void> step() async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 450));
+    await tester.pump();
+  }
+
+  Future<void> say(String text) async {
+    await tester.enterText(find.byType(TextField), text);
+    await tester.pump();
+    await tester.tap(find.byTooltip('发送作答'));
+    await step();
+  }
+}
+
+void main() {
+  testWidgets(
+    'prepared warm-up gives a hint, builds a sentence and returns to the same story task',
+    (WidgetTester tester) async {
+      final _Room room = _Room(tester);
+      final Map<String, dynamic> before = room.lesson.snapshot();
+      await room.open();
+      expect(room.heard.single, contains(_question));
+      await room.say('Blue.');
+      expect(room.heard.last, contains(_hint));
+      expect(room.heard.last, isNot(contains('yellow')));
+      await room.say('Yellow.');
+      expect(room.heard.last, contains(_followUp));
+      await room.say(_model);
+      expect(room.heard.last, contains(_extension));
+      expect(room.heard.last, endsWith(room.lesson.question));
+      expect(room.lesson.snapshot(), before);
+      final RequestOptions only = room.calls.single;
+      expect(only.method, 'POST');
+      expect(only.uri.path, _prepared);
+      expect(only.data, <String, int>{'page_index': 1});
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('a personal aside in picture chat is not a wrong color answer', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    await room.open(guided: false);
+    await tester.tap(find.text('看图聊'));
+    await room.step();
+    expect(room.heard.last, contains(_question));
+    await room.say('My pencil is blue.');
+    final RequestOptions call = room.calls
+        .where((RequestOptions c) => c.uri.path == _ask)
+        .single;
+    expect(
+      (call.data as Map<String, Object?>)['message'],
+      contains('My pencil is blue.'),
+    );
+    expect(room.heard.last, _reply);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a late lesson cannot replace an already spoken story opening', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    await room.open(slow: true);
+    await tester.pump(const Duration(seconds: 2));
+    await room.step();
+    expect(room.heard.single, endsWith(room.lesson.question));
+    await tester.pump(const Duration(seconds: 4));
+    await room.step();
+    expect(room.heard.single, endsWith(room.lesson.question));
+    expect(room.calls.single.uri.path, _prepared);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('book level and the learner support signal select the band locally', () {
+    expect(pictureLessonBand('A', 'raz-aa-fox', needsHints: false), 'starter');
+    expect(pictureLessonBand('B1', 'raz-f-fox', needsHints: false), 'builder');
+    expect(pictureLessonBand('F', 'raz-f-fox', needsHints: true), 'starter');
+    expect(pictureLessonBand('K', 'raz-k-fox', needsHints: false), 'explorer');
+    expect(pictureLessonBand('K', 'raz-k-fox', needsHints: true), 'builder');
+    expect(pictureLessonBand('Level D', '', needsHints: false), 'starter');
+    expect(pictureLessonBand('A2', 'other', needsHints: false), 'builder');
+  });
+
+  test('only plans grounded in this panel can start a closed exercise', () {
+    final Map<String, Object> row =
+        (_page['observations']! as List<Map<String, Object>>).first;
+    final PictureObservation? stale = PictureObservation.parse(<String, Object>{
+      ...row,
+      'detail': 'She has a green ball.',
+    });
+    expect(stale?.lessons, isEmpty);
+    expect(stale?.question, _question);
+    expect(PictureObservation.parse(row)?.lessons.length, 3);
+    expect(ReadingPicture.fromResponse(_page, 3).items, isEmpty);
+  });
+
+  testWidgets('a child may leave the warm-up without affecting the book', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    final Map<String, dynamic> before = room.lesson.snapshot();
+    await room.open();
+    expect(find.text('看图热身'), findsOneWidget);
+    await room.say('继续读');
+    expect(find.text('看图热身'), findsNothing);
+    expect(room.heard.last, room.lesson.question);
+    expect(room.lesson.snapshot(), before);
+    expect(room.calls.single.uri.path, _prepared);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets(
+    'warm-up can pause for an aside then return to the unanswered prompt',
+    (WidgetTester tester) async {
+      final _Room room = _Room(tester);
+      final Map<String, dynamic> before = room.lesson.snapshot();
+      await room.open();
+      await room.say('My pencil is blue.');
+      expect(room.calls.last.uri.path, _ask);
+      expect(room.heard.last, _reply);
+      expect(find.text('回课堂'), findsOneWidget);
+      await tester.tap(find.text('回课堂'));
+      await room.step();
+      expect(room.heard.last, endsWith(room.lesson.question));
+      expect(room.lesson.snapshot(), before);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'two requests for help lead to a choice and a spoken model without asking the tutor',
+    (WidgetTester tester) async {
+      final _Room room = _Room(tester);
+      await room.open();
+      await room.say('给我提示');
+      expect(room.heard.last, contains(_hint));
+      await room.say('I don’t know.');
+      expect(room.heard.last, contains('blue or yellow'));
+      await room.say('示范一下');
+      expect(room.heard.last, contains(_model));
+      await room.say(_model);
+      expect(room.heard.last, endsWith(room.lesson.question));
+      expect(room.calls.single.uri.path, _prepared);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+}

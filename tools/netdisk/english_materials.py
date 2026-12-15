@@ -61,6 +61,11 @@ def render(title, questions, target, original=None):
         parts.append('<p class="result" aria-live="polite"></p>')
         if verified and question.get("analysis"):
             parts.append(f'<details hidden><summary>查看解析</summary>{esc(question["analysis"])}</details>')
+        if question.get("reference"):
+            parts.append(
+                '<details><summary>参考答案</summary>'
+                f'{esc(question["reference"])}</details>'
+            )
         parts.append('</fieldset>')
     parts.append("""
 <button type="button" id="grade">提交并批改</button>
@@ -88,6 +93,40 @@ document.querySelector('#grade').onclick = () => {
 };
 </script></html>
 """)
+    target.write_text("\n".join(parts), encoding="utf-8")
+
+
+def render_index(catalog, target):
+    esc = lambda value: html.escape(str(value), quote=True)
+    rows = []
+    for entry in catalog:
+        total = entry.get("question_count", 0)
+        review = entry.get("needs_review", 0)
+        status = {"ready": "可判分", "partial": "部分题可判分", "needs_review": "待拆题"}.get(entry.get("status", ""), "待处理")
+        link = entry.get("worksheet")
+        name = esc(entry["source"].split("/")[-1])
+        worksheet = f'<a href="{esc(link)}">{name}</a>' if link else name
+        rows.append(
+            "<tr>"
+            f"<td>{worksheet}</td><td>{entry.get('pages', '')}</td>"
+            f"<td>{total}</td><td>{total - review}</td><td>{review}</td><td>{status}</td>"
+            "</tr>"
+        )
+    parts = [
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>试卷库</title>",
+        "<style>body{font:16px system-ui;margin:2rem auto;max-width:60rem;padding:0 1rem}"
+        "table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:.5rem;text-align:left}"
+        "th{background:#f6f6f6}.hint{color:#666}</style>",
+        "<h1>试卷库</h1>",
+        f'<p class="hint">共 {len(catalog)} 份试卷。可判分题有官方答案；待复核题只能对照参考答案自查。</p>',
+        "<table><tr><th>试卷</th><th>页数</th><th>题数</th><th>可判分</th><th>待复核</th><th>状态</th></tr>",
+        *rows,
+        "</table>",
+        '<p class="hint"><a href="practice.html">随机抽题练习</a></p>',
+        "</html>",
+    ]
     target.write_text("\n".join(parts), encoding="utf-8")
 
 
@@ -150,9 +189,10 @@ def prepare(source, output, count, seed):
                         if not questions and sum(len(page.get_text().strip()) for page in document) < 30 * len(document):
                             entry["issues"].append("疑似扫描件，待 OCR 后拆卷")
                 entry["question_count"] = len(questions)
+                entry["needs_review"] = sum(1 for row in questions if row.get("needs_review"))
                 if not questions:
                     entry["issues"].append("待拆卷和核对答案")
-                entry["status"] = "partial" if questions and entry["issues"] else (
+                entry["status"] = "partial" if questions and (entry["issues"] or entry["needs_review"]) else (
                     "ready" if questions else "needs_review"
                 )
                 paper_catalog.append(entry)
@@ -160,7 +200,8 @@ def prepare(source, output, count, seed):
                     continue
                 for index, row in enumerate(questions, 1):
                     row.update(source=relative, id=question_id(relative, index))
-                name = question_id(relative, 0) + ".html"
+                safe = re.sub(r"[^\w\u4e00-\u9fff]+", "-", path.stem).strip("-")[:48] or "paper"
+                name = f"{safe}-{question_id(relative, 0)[:6]}.html"
                 render(path.stem, questions, papers / name, path.as_uri())
                 bank.extend(questions)
                 entry["worksheet"] = f"papers/{name}"
@@ -176,6 +217,7 @@ def prepare(source, output, count, seed):
                 entry["issues"].append("图片已登记，待识别对白")
         except (OSError, ValueError, RuntimeError, TypeError) as exc:
             entry["issues"].append(str(exc))
+    render_index(paper_catalog, output / "试卷库.html")
     eligible = [
         row for row in bank if not row.get("needs_review")
         and any(option["key"] == row.get("answer") for option in row.get("options") or [])
