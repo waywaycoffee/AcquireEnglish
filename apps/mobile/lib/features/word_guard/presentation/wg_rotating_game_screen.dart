@@ -114,7 +114,13 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     } catch (_) {
       return;
     }
-    for (final String clip in const ['idle', 'attack', 'hurt', 'love']) {
+    for (final String clip in [
+      'idle',
+      'attack',
+      'hurt',
+      'love',
+      if (widget.game.id == 'kupao_forest') ...['eat', 'sleep'],
+    ]) {
       if (!mounted || page != _page) return;
       final String id = clip == 'idle' ? petId.name : '${petId.name}_$clip';
       try {

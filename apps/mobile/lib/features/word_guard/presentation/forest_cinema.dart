@@ -34,9 +34,27 @@ class _ForestCinemaState extends State<ForestCinema> {
   late ForestFilm _film;
   final ScrollController _scroll = ScrollController();
   int _attempt = 0;
+  StreamSubscription<int>? _cache;
+  int? _ready;
+
+  void _cacheAnimations() {
+    if (_cache != null) {
+      unawaited(_cache!.cancel());
+      setState(() => _cache = null);
+      return;
+    }
+    setState(() {
+      _ready = 0;
+      _cache = ForestMedia.shared.cacheSheets().listen(
+        (int count) => setState(() => _ready = count),
+        onDone: () => setState(() => _cache = null),
+      );
+    });
+  }
 
   @override
   void dispose() {
+    unawaited(_cache?.cancel());
     _scroll.dispose();
     super.dispose();
   }
@@ -71,6 +89,29 @@ class _ForestCinemaState extends State<ForestCinema> {
         backgroundColor: WgPalette.night,
         foregroundColor: Colors.white,
         title: const Text('森林动作图鉴'),
+        actions: [
+          TextButton.icon(
+            onPressed: _cache == null && _ready == ForestFilm.catalog.length
+                ? null
+                : _cacheAnimations,
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+              disabledForegroundColor: Colors.white70,
+            ),
+            icon: Icon(
+              _cache == null ? Icons.download_rounded : Icons.stop_rounded,
+            ),
+            label: Text(
+              _cache != null
+                  ? '停止'
+                  : _ready == null
+                  ? '缓存动画'
+                  : _ready == ForestFilm.catalog.length
+                  ? '已缓存'
+                  : '重试',
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -82,6 +123,17 @@ class _ForestCinemaState extends State<ForestCinema> {
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               child: Column(
                 children: <Widget>[
+                  if (_ready != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        '游戏动画已缓存 $_ready / ${ForestFilm.catalog.length} · 原片按需加载',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
                   Center(
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
