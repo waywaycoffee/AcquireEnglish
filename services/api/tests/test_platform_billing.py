@@ -18,7 +18,6 @@ def test_discover_keys_includes_multiple_platforms(monkeypatch, tmp_path: Path):
                 "DEEPSEEK_API_KEY=sk-deepseek-test-key-1234",
                 "DEEPGRAM_API_KEY=dg-test-key-abcd",
                 "DASHSCOPE_API_KEY=sk-dash-test-9999",
-                "LIVETALKING_URL=http://100.115.252.55:8010",
             ]
         ),
         encoding="utf-8",
@@ -38,7 +37,7 @@ def test_discover_keys_includes_multiple_platforms(monkeypatch, tmp_path: Path):
     assert keys["deepseek"]["configured"] is True
     assert keys["deepgram"]["configured"] is True
     assert keys["dashscope"]["configured"] is True
-    assert keys["livetalking"]["configured"] is True
+    assert "livetalking" not in keys
     assert keys["local_gpu_ollama"]["configured"] is True
     assert "…" in (keys["deepseek"]["key_label"] or "")
     # Never leak full secret

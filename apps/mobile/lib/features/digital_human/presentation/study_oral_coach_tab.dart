@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -43,7 +42,6 @@ import '../data/coach_english_voices.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/live_scene_camera.dart';
 import '../data/livekit_oral_client.dart';
-import '../data/livetalking_client.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../data/scene_word_recognizer.dart';
 import '../domain/coach_animation_timeline.dart';
@@ -257,7 +255,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   static const int _questTargetUtterances = 10;
 
   final OralCoachPipelineClient _pipelineClient = OralCoachPipelineClient();
-  final LiveTalkingClient _liveTalking = LiveTalkingClient();
   final LiveKitOralClient _liveKit = LiveKitOralClient();
   final List<_ChatBubble> _bubbles = <_ChatBubble>[];
   final Set<int> _showZhIndexes = <int>{};
@@ -278,9 +275,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Duration _sessionLeft = _sessionBudget;
   OralCoachSession? _session;
   Future<void>? _sessionPreparation;
-  Future<void>? _liveTalkingPreparation;
-  RTCVideoRenderer? _liveRenderer;
-  bool _liveConnected = false;
   bool _quotaConsumed = false;
   int? _coachMinutesLeft;
   late final String _historyAccount;
@@ -689,7 +683,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     unawaited(_liveSceneCamera.stop());
     unawaited(_cartoonTts.stop());
     unawaited(_speechPlayer?.stop());
-    unawaited(_liveTalking.disconnect());
     _liveKit.onSpeakingChanged = null;
     unawaited(_liveKit.disconnect());
     _orbPulse.dispose();
@@ -1182,10 +1175,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       settings.oralCoachBackend != '本地 TTS' &&
       settings.oralCoachPipelineUrl.trim().isNotEmpty;
 
-  /// LiveTalking wav2lip when the persona has an avatar id (simplex unchanged).
-  bool _wantsLiveTalking(LearningSettingsState settings) =>
-      settings.usesRealtimeLipSync;
-
   Future<void> _ensurePipelineSession(LearningSettingsState settings) async {
     if (_session != null) return;
     final Future<void> preparation = _sessionPreparation ??=
@@ -1195,81 +1184,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     } finally {
       if (identical(_sessionPreparation, preparation))
         _sessionPreparation = null;
-    }
-  }
-
-  Future<void> _ensureLiveTalking(LearningSettingsState settings) async {
-    if (!_wantsLiveTalking(settings)) {
-      return;
-    }
-    if (_liveTalking.isConnected && _liveRenderer != null) {
-      _liveConnected = true;
-      return;
-    }
-    final Future<void> preparation = _liveTalkingPreparation ??=
-        _connectLiveTalking(settings, _sessionStartedAt);
-    try {
-      await preparation;
-    } finally {
-      if (identical(_liveTalkingPreparation, preparation)) {
-        _liveTalkingPreparation = null;
-      }
-    }
-  }
-
-  Future<void> _connectLiveTalking(
-    LearningSettingsState settings,
-    DateTime? startedAt,
-  ) async {
-    try {
-      final String baseUrl = await LiveTalkingClient.pickReachableBaseUrl(
-        preferred: settings.resolvedOralCoachServerUrl,
-      );
-      if (!mounted || !_started || startedAt != _sessionStartedAt) return;
-      final RTCVideoRenderer renderer = await _liveTalking.connect(
-        baseUrl,
-        avatar: settings.selectedDigitalHuman.liveTalkingAvatarId,
-        iceServers: defaultLiveTalkingIceServers,
-      );
-      if (!mounted || !_started || startedAt != _sessionStartedAt) {
-        await _liveTalking.disconnect();
-        return;
-      }
-      setState(() {
-        _liveRenderer = renderer;
-        _liveConnected = _liveTalking.isConnected;
-        if (_liveTalking.hasRemoteVideo) {
-          _status = '数字人已连接';
-        } else {
-          _status = '数字人已建连 · 等待画面';
-        }
-      });
-      // ICE may deliver video after /offer returns — refresh status once.
-      if (!_liveTalking.hasRemoteVideo) {
-        unawaited(
-          Future<void>.delayed(const Duration(seconds: 2), () {
-            if (!mounted ||
-                startedAt != _sessionStartedAt ||
-                !_liveTalking.isConnected) {
-              return;
-            }
-            if (_liveTalking.hasRemoteVideo) {
-              setState(() => _status = '数字人已连接');
-            }
-          }),
-        );
-      }
-    } catch (error) {
-      if (!mounted || startedAt != _sessionStartedAt) {
-        return;
-      }
-      setState(() {
-        _liveConnected = false;
-        _liveRenderer = null;
-        _error =
-            'LiveTalking 未接通，改用本地形象：'
-            '${'$error'.replaceFirst('Exception: ', '')}';
-      });
     }
   }
 
@@ -1871,8 +1785,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     try {
       await _cartoonTts.stop();
     } catch (_) {}
-    // Remote lip-sync is optional. Never stall the microphone on signaling.
-    unawaited(_liveTalking.interruptTalk());
     if (mounted && _coachSpeaking) {
       setState(() => _coachSpeaking = false);
     }
@@ -1929,10 +1841,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     if (mounted) setState(() => _coachSpeaking = true);
     _beginDigitalMouth(speak);
     try {
-      // LiveTalking's /human endpoint does not accept the selected TTS voice.
-      // Letting it synthesize here can replace a male coach with its default
-      // female voice. Keep the selected persona voice authoritative; realtime
-      // lip-sync may render the avatar but must not take over speech audio.
       // Re-read selection at speak time (photo chat may open after a late tap).
       final DigitalHumanPersona persona = ref
           .read(learningSettingsProvider)
@@ -2163,9 +2071,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     unawaited(_consumeCoachQuotaIfNeeded());
     if (_usesVoicePipeline(settings)) {
       unawaited(_ensurePipelineSession(settings).catchError((Object _) {}));
-    }
-    if (_wantsLiveTalking(settings)) {
-      unawaited(_ensureLiveTalking(settings).catchError((Object _) {}));
     }
     // Prefer simplex: never auto-join LiveKit full-duplex for this tab.
     if (_duplexLive || _liveKit.room != null) {
@@ -3898,9 +3803,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _sessionTicker?.cancel();
     _sessionTicker = null;
     _sessionStartedAt = null;
-    _liveTalkingPreparation = null;
     await _stopDuplexMeter(flush: true);
-    await _liveTalking.disconnect();
     await _liveKit.disconnect();
     Map<String, dynamic>? closed;
     final String? sid = _learningSessionId;
@@ -3941,8 +3844,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _lastRoundExpressions = expressions.take(5).toList(growable: false);
       _session = null;
       _sessionPreparation = null;
-      _liveRenderer = null;
-      _liveConnected = false;
       _quotaConsumed = false;
       _busy = false;
       _coachSpeaking = false;
@@ -4281,19 +4182,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                           : (useCartoonLips
                                 ? '${persona.displayName} · 数字人'
                                 : persona.displayName))));
-    // Scheme 2: local cartoon atlas. LiveTalking only if cartoon is off.
-    final Widget? liveVideo =
-        (!useCartoonLips &&
-            _wantsLiveTalking(settings) &&
-            _liveConnected &&
-            _liveRenderer != null)
-        ? RTCVideoView(
-            _liveRenderer!,
-            objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover,
-            mirror: false,
-          )
-        : null;
-
     final Widget avatarStage = Stack(
       fit: StackFit.expand,
       children: <Widget>[
@@ -4309,7 +4197,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           expressionOverride: _coachReaction ?? _speechFaceHint,
           thinking: avatarThinking,
           displayName: persona.displayName,
-          liveVideo: liveVideo,
           mouth: !avatarSpeaking
               ? CoachViseme.closed
               : (_mouthTimeline != null ? _coachMouth : null),

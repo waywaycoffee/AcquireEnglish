@@ -5,10 +5,9 @@ Runs against live services (not ASGI). Default targets:
 
   API:         https://acquireenglish.curlhairai.com
   Oral coach:  https://acquireenglish.curlhairai.com/coach
-  LiveTalking: http://100.115.252.55:8010
 
 Override with env:
-  PROD_API_BASE, PROD_COACH_BASE, PROD_LIVETALKING_BASE
+  PROD_API_BASE, PROD_COACH_BASE
 
 Auth mocks (AUTH_SMS_MOCK / AUTH_WECHAT_MOCK) are expected on production;
 SMS uses code 123456. WeChat/SMS successes are asserted as mock-mode passes.
@@ -30,7 +29,6 @@ import pytest
 
 API_BASE = os.getenv("PROD_API_BASE", "https://acquireenglish.curlhairai.com").rstrip("/")
 COACH_BASE = os.getenv("PROD_COACH_BASE", f"{API_BASE}/coach").rstrip("/")
-LIVETALKING_BASE = os.getenv("PROD_LIVETALKING_BASE", "http://100.115.252.55:8010").rstrip("/")
 
 # Public short English video often used in deploy probes.
 BILI_PUBLIC_URL = os.getenv(
@@ -77,11 +75,6 @@ def coach() -> httpx.Client:
     with httpx.Client(base_url=COACH_BASE, timeout=TIMEOUT, follow_redirects=True) as client:
         yield client
 
-
-@pytest.fixture(scope="session")
-def livetalking() -> httpx.Client:
-    with httpx.Client(base_url=LIVETALKING_BASE, trust_env=False, timeout=httpx.Timeout(15.0), follow_redirects=False) as client:
-        yield client
 
 
 @pytest.fixture(scope="session")
@@ -612,74 +605,6 @@ class TestOralCoach:
             tts = coach.get(path)
             assert tts.status_code == 200, tts.text[:200]
             assert len(tts.content) > 44  # WAV header at minimum
-
-
-# ---------------------------------------------------------------------------
-# LiveTalking (HTTP + WebRTC lip-sync via tools/livetalking/test_webrtc_e2e.py)
-# ---------------------------------------------------------------------------
-
-
-class TestLiveTalking:
-    def test_livetalking_http_up(self, livetalking: httpx.Client):
-        r = livetalking.get("/")
-        assert r.status_code in {200, 302}, f"unexpected {r.status_code}"
-
-    def test_livetalking_human_without_session(self, livetalking: httpx.Client):
-        r = livetalking.post("/human", json={})
-        assert r.status_code == 200, r.text[:300]
-        body = r.json()
-        assert body.get("code") == -1
-        assert "session" in str(body.get("msg", "")).lower()
-
-    def test_livetalking_webrtc_offer_human_tracks(self):
-        """Full WebRTC: /offer answer + sessionid + /human code=0 + media frames."""
-        import json
-        import subprocess
-        import sys
-        from pathlib import Path
-
-        repo = Path(__file__).resolve().parents[3]
-        script = repo / "tools" / "livetalking" / "test_webrtc_e2e.py"
-        assert script.is_file(), f"missing {script}"
-        lt_win = repo / "third_party" / "LiveTalking" / ".venv" / "Scripts" / "python.exe"
-        lt_unix = repo / "third_party" / "LiveTalking" / ".venv" / "bin" / "python"
-        py = str(lt_win if lt_win.is_file() else lt_unix if lt_unix.is_file() else Path(sys.executable))
-        proc = subprocess.run(
-            [
-                py,
-                str(script),
-                "--base",
-                LIVETALKING_BASE,
-                "--avatar",
-                os.getenv("LIVETALKING_AVATAR", "wav2lip_avatar_glass_man"),
-                "--track-wait",
-                "20",
-                "--speak-wait",
-                "6",
-            ],
-            capture_output=True,
-            text=True,
-            cwd=str(repo),
-            timeout=180,
-            check=False,
-        )
-        raw = (proc.stdout or "").strip()
-        try:
-            summary = json.loads(raw)
-        except json.JSONDecodeError:
-            summary = {"ok": False, "raw": ((proc.stdout or "") + (proc.stderr or ""))[-600:]}
-        assert proc.returncode == 0 and summary.get("ok") is True, (
-            f"WebRTC E2E failed rc={proc.returncode} summary={summary}"
-        )
-        offer = (summary.get("steps") or {}).get("offer") or {}
-        human = (summary.get("steps") or {}).get("human") or {}
-        assert offer.get("has_sdp") is True
-        assert offer.get("sessionid")
-        assert human.get("code") == 0
-        after = (summary.get("steps") or {}).get("webrtc_after_speak") or {}
-        frames = int(after.get("video_frames") or 0) + int(after.get("audio_frames") or 0)
-        kinds = summary.get("tracks_signaled") or []
-        assert frames > 0 or kinds, "expected media frames or ontrack kinds"
 
 
 # ---------------------------------------------------------------------------

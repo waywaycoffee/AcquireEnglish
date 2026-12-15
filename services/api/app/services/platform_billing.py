@@ -259,15 +259,6 @@ def discover_keys() -> list[dict[str, Any]]:
             },
         },
         {
-            "id": "livetalking",
-            "label": "LiveTalking 数字人（5060 Ti）",
-            "env": "LIVETALKING_URL",
-            "value": val("LIVETALKING_URL"),
-            "source": src("LIVETALKING_URL"),
-            "usage": "数字人口型驱动（GPU，不计 LLM token）",
-            "billing": "local_gpu_runtime",
-        },
-        {
             "id": "fingerprint_embed",
             "label": "素材指纹 Embedding（可选远程 GPU）",
             "env": "FINGERPRINT_EMBED_URL",
@@ -285,7 +276,6 @@ def discover_keys() -> list[dict[str, Any]]:
         # For URL-only entries, fingerprint the URL string (not a secret).
         is_url = str(val_raw).startswith("http") or item["id"] in {
             "local_gpu_ollama",
-            "livetalking",
             "fingerprint_embed",
         }
         if present and val_raw and not is_url:
@@ -947,7 +937,6 @@ def fetch_gpu_usage() -> dict[str, Any]:
         "error": "",
         "note": (
             "Token 来自 GPU 箱 usage_monitor；按 X-Acquire-Module 归因到 App 模块。"
-            "LiveTalking 口型不产生 LLM token，单独计 GPU 运行时。"
         ),
     }
     req = urllib.request.Request(stats_url, method="GET")

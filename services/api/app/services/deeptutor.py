@@ -11,7 +11,6 @@ Not provided by DeepTutor (other ECS services fill the gaps):
 
 - DashScope CosyVoice TTS → OSS
 - AcquireEnglish lexicon IPA / 词库 lookup (App WordLookupService)
-- LiveTalking / digital-human avatar video stream
 - Slide / courseware bitmap rendering
 """
 

@@ -64,7 +64,6 @@ class CoachAvatarStage extends StatelessWidget {
     this.celebrating = false,
     this.thinking = false,
     this.displayName,
-    this.liveVideo,
     this.mouth,
     this.expressionOverride,
     this.paused = false,
@@ -86,10 +85,6 @@ class CoachAvatarStage extends StatelessWidget {
   /// When null, inferred from [imageAsset] / [spriteAsset] when possible.
   final String? faceGridChar;
 
-  /// LiveTalking WebRTC remote video (full-bleed). When set, replaces still/cartoon.
-  /// Prefer null for 数字人卡通口型 — local atlas lips, not 真人 wav2lip.
-  final Widget? liveVideo;
-
   /// Digital-human (cartoon atlas) mouth shape. When null and [speaking],
   /// a pulse-based open/wide/rounded cycle is used (never a closed hold).
   final CoachViseme? mouth;
@@ -100,29 +95,6 @@ class CoachAvatarStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (liveVideo != null) {
-      return Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          const ColoredBox(color: Color(0xFF18122A)),
-          liveVideo!,
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 28,
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.78),
-                fontWeight: FontWeight.w700,
-                fontSize: 14,
-              ),
-            ),
-          ),
-        ],
-      );
-    }
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
     final String? sprite = spriteAsset;
     final String? gridChar = resolveFaceGridChar(

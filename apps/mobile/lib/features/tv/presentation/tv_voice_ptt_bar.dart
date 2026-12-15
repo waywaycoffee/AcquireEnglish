@@ -246,7 +246,7 @@ class TvVoicePttBarState extends ConsumerState<TvVoicePttBar> {
 
   Future<void> _finishCoach(String path) async {
     final LearningSettingsState settings = ref.read(learningSettingsProvider);
-    final String base = settings.oralCoachServerUrl.trim();
+    final String base = settings.oralCoachPipelineUrl.trim();
     if (base.isEmpty) {
       setState(() {
         _busy = false;

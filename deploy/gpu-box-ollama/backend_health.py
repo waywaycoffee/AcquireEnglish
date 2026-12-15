@@ -34,7 +34,6 @@ PUBLIC_COACH = _env(
 LOCAL_LLM = _env("AE_LOCAL_LLM_HEALTH", "http://127.0.0.1:11434/health")
 LOCAL_LLM_PS = _env("AE_LOCAL_LLM_PS", "http://127.0.0.1:11434/api/ps")
 LOCAL_STATS = _env("AE_LOCAL_STATS", "http://127.0.0.1:11435/stats")
-LOCAL_LIVETALKING = _env("AE_LIVETALKING_URL", "http://127.0.0.1:8010/")
 GPU_SUBTITLE_MARK = _env(
     "AE_GPU_SUBTITLE_MARK",
     "tools\\subtitle\\gpu_worker.py",
@@ -487,13 +486,6 @@ def _catalog(usage_store: Any | None = None) -> list[dict[str, Any]]:
             "where": "nvidia-smi",
             "critical": True,
             "probe": _probe_gpu,
-        },
-        {
-            "id": "livetalking",
-            "name": "LiveTalking",
-            "where": "本机 :8010",
-            "critical": False,
-            "probe": lambda: _http_probe(LOCAL_LIVETALKING, timeout=5.0),
         },
         {
             "id": "ecs_api",

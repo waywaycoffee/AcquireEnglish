@@ -157,9 +157,8 @@ class TtsResult:
 @dataclass
 class AvatarCue:
     provider: str
-    action: str  # none | speak_text | livetalking_human
+    action: str  # none | speak_text
     text: str = ''
-    livetalking_url: str = ''
 
 
 class AsrProvider(Protocol):

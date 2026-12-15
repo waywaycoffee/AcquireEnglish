@@ -5,7 +5,6 @@ class DigitalHumanPersona {
     required this.displayName,
     required this.tagline,
     required this.assetPath,
-    required this.liveTalkingAvatarId,
     required this.edgeVoiceEn,
     required this.edgeVoiceZh,
     required this.voiceLabel,
@@ -26,7 +25,6 @@ class DigitalHumanPersona {
   /// Local Flutter asset for idle stage / home picker (portrait photo).
   final String assetPath;
 
-  /// Real-person 3×3 expression atlas (same cell map as cartoon; no LiveTalking).
   ///
   /// Cells (row-major): 0 closed · 1 open · 2 wide · 3 rounded · 4 playful ·
   /// 5 blink · 6 listen · 7 think · 8 encourage.
@@ -45,8 +43,6 @@ class DigitalHumanPersona {
   /// True when [motionAtlasPath] resolves to a local 3×3 atlas.
   bool get hasMotionAtlas => motionAtlasPath != null;
 
-  /// Matching LiveTalking `--avatar_id` when lip-sync backend is used.
-  final String liveTalkingAvatarId;
 
   /// Microsoft Edge Neural voice for English replies.
   final String edgeVoiceEn;
@@ -92,7 +88,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Mia',
     tagline: '温柔耐心 · 中英同音色',
     assetPath: 'assets/img/digital_human/mia.webp',
-    liveTalkingAvatarId: 'wav2lip_avatar_glass_man',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安风悦 3.1 · 中英双语',
@@ -107,7 +102,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Leo',
     tagline: '清晰稳重 · 中英同音色',
     assetPath: 'assets/img/digital_human/leo.webp',
-    liveTalkingAvatarId: 'wav2lip_avatar_glass_man',
     edgeVoiceEn: 'en-US-GuyNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙书 · 中英双语',
@@ -122,7 +116,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Emma',
     tagline: '活泼鼓励 · 美式口语',
     assetPath: 'assets/img/digital_human/emma.webp',
-    liveTalkingAvatarId: 'wav2lip256_avatar1',
     edgeVoiceEn: 'en-US-JennyNeural',
     edgeVoiceZh: 'zh-CN-XiaoyiNeural',
     voiceLabel: 'Nora Hu · 英音',
@@ -136,7 +129,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Arun',
     tagline: '友善细致 · 美式口语',
     assetPath: 'assets/img/digital_human/arun.webp',
-    liveTalkingAvatarId: 'wav2lip256_avatar1',
     edgeVoiceEn: 'en-IN-PrabhatNeural',
     edgeVoiceZh: 'zh-CN-YunjianNeural',
     voiceLabel: 'Adrian Gao · 英音',
@@ -150,7 +142,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Olivia',
     tagline: '温柔知性 · 中英同音色',
     assetPath: 'assets/img/digital_human/olivia.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安风悦 · 中英双语',
@@ -163,7 +154,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Luna',
     tagline: '日常对话 · 中英同音色',
     assetPath: 'assets/img/digital_human/luna.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安小昕 · 中英双语',
@@ -176,7 +166,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Nora',
     tagline: '活泼鼓励 · 中英同音色',
     assetPath: 'assets/img/digital_human/nora.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安灵希 · 中英双语',
@@ -189,7 +178,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Ivy',
     tagline: '自信从容 · 中英同音色',
     assetPath: 'assets/img/digital_human/ivy.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AriaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安欢 · 中英双语',
@@ -202,7 +190,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Alexander',
     tagline: '复古质感 · 中英同音色',
     assetPath: 'assets/img/digital_human/alexander.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-GuyNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙小诚 · 中英双语',
@@ -215,7 +202,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Adrian',
     tagline: '沉稳大气 · 中英同音色',
     assetPath: 'assets/img/digital_human/adrian.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-GuyNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙三叔 · 中英双语',
@@ -228,7 +214,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'James',
     tagline: '清晰讲解 · 中英同音色',
     assetPath: 'assets/img/digital_human/james.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-GuyNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '李白 · 中英双语',
@@ -241,7 +226,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Ryan',
     tagline: '轻快潮流 · 中英同音色',
     assetPath: 'assets/img/digital_human/ryan.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-GuyNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙泽 · 中英双语',
@@ -254,7 +238,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Finley',
     tagline: '好奇爱提问 · 中英同音色',
     assetPath: 'assets/img/digital_human/finley.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-ChristopherNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙杰力豆 · 中英双语',
@@ -268,7 +251,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Miles',
     tagline: '开朗爱分享 · 中英同音色',
     assetPath: 'assets/img/digital_human/miles.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-ChristopherNeural',
     edgeVoiceZh: 'zh-CN-YunxiNeural',
     voiceLabel: '龙火火 · 中英双语',
@@ -282,7 +264,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Ruby',
     tagline: '喜欢讲故事 · 中英同音色',
     assetPath: 'assets/img/digital_human/ruby.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AnaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安小昕 · 中英双语',
@@ -296,7 +277,6 @@ const List<DigitalHumanPersona> digitalHumanCatalog = <DigitalHumanPersona>[
     displayName: 'Sophie',
     tagline: '喜欢猜谜语 · 中英同音色',
     assetPath: 'assets/img/digital_human/sophie.webp',
-    liveTalkingAvatarId: '',
     edgeVoiceEn: 'en-US-AnaNeural',
     edgeVoiceZh: 'zh-CN-XiaoxiaoNeural',
     voiceLabel: '龙安灵希 · 中英双语',

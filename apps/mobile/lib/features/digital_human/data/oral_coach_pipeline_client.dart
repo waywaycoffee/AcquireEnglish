@@ -454,7 +454,6 @@ class OralCoachTurnResult {
     required this.ttsUrl,
     required this.avatarAction,
     required this.avatarText,
-    required this.livetalkingUrl,
     required this.providers,
     this.diagnosis,
     this.scaffoldHints = const <String>[],
@@ -542,7 +541,6 @@ class OralCoachTurnResult {
       ttsUrl: ttsUrl,
       avatarAction: '${avatar['action'] ?? 'none'}',
       avatarText: '${avatar['text'] ?? raw['coach_text'] ?? ''}',
-      livetalkingUrl: '${avatar['livetalking_url'] ?? ''}',
       providers: providers,
       diagnosis: diagnosis,
       scaffoldHints: scaffoldHints,
@@ -559,7 +557,6 @@ class OralCoachTurnResult {
   final String? ttsUrl;
   final String avatarAction;
   final String avatarText;
-  final String livetalkingUrl;
   final Map<String, String> providers;
   final OralExpressionDiagnosis? diagnosis;
   final List<String> scaffoldHints;

@@ -722,13 +722,6 @@ def _probe_backend_endpoints() -> dict[str, Any]:
         ("api_local", "API 本机", "http://127.0.0.1:5200/api/health", status_ok, True),
         ("oral_coach_local", "口语管线本机", "http://127.0.0.1:8770/api/health", coach_ready, True),
         (
-            "livetalking_gpu",
-            "LiveTalking GPU",
-            f"http://{gpu_ip}:8010/",
-            None,
-            False,
-        ),
-        (
             "ollama_gpu",
             "本地 Qwen GPU",
             f"http://{gpu_ip}:11434/health",
@@ -738,7 +731,6 @@ def _probe_backend_endpoints() -> dict[str, Any]:
     ]
     services: list[dict[str, Any]] = []
     for sid, name, url, expect, critical in probes:
-        # livetalking often returns HTML/302 — treat any 2xx/3xx without expect as up
         if expect is None:
             started = time.perf_counter()
             try:

@@ -9,7 +9,7 @@ pip install -U pip
 pip install -r requirements.txt
 if [[ ! -f .env ]]; then
   cp .env.example .env
-  echo "Wrote .env (default providers=mock, avatar=livetalking)."
+  echo "Wrote .env (default providers=mock, avatar=none)."
 fi
 echo "Start: ./run_server.sh"
 echo "Health: curl http://127.0.0.1:8770/api/health"

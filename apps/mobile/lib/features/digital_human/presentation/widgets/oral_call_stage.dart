@@ -20,7 +20,6 @@ class OralCallStage extends StatelessWidget {
     this.spriteAsset,
     this.encouraging = false,
     this.thinking = false,
-    this.liveVideo,
     this.selfPreview,
     this.selfCamOn = false,
     this.micMuted = false,
@@ -38,7 +37,6 @@ class OralCallStage extends StatelessWidget {
   final String? spriteAsset;
   final bool encouraging;
   final bool thinking;
-  final Widget? liveVideo;
   final Widget? selfPreview;
   final bool selfCamOn;
   final bool micMuted;
@@ -66,7 +64,6 @@ class OralCallStage extends StatelessWidget {
             encouraging: encouraging,
             thinking: thinking,
             displayName: displayName,
-            liveVideo: liveVideo,
           ),
           const DecoratedBox(
             decoration: BoxDecoration(

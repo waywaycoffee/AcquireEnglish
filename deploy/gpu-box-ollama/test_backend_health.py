@@ -18,10 +18,6 @@ class BackendHealthTests(unittest.TestCase):
                 return dict(
                     ok=True, state="healthy", http_status=200, latency_ms=5, detail="ok"
                 )
-            if ":8010" in url:
-                return dict(
-                    ok=False, state="unhealthy", http_status=0, latency_ms=3, detail="down"
-                )
             if "/api/health" in url and "/coach/" not in url:
                 return dict(
                     ok=True, state="healthy", http_status=200, latency_ms=80, detail="ok"
@@ -84,8 +80,7 @@ class BackendHealthTests(unittest.TestCase):
         ):
             snap = bh.collect_backend_health(max_workers=4, usage_store=FakeStore())
         self.assertEqual(snap["overall"], "unhealthy")
-        # livetalking + oral_coach unhealthy
-        self.assertEqual(snap["counts"]["unhealthy"], 2)
+        self.assertEqual(snap["counts"]["unhealthy"], 1)
         self.assertEqual(snap["counts"]["critical_unhealthy"], 1)
         self.assertTrue(any(a["service"] == "oral_coach" for a in snap["alerts"]))
         self.assertEqual(snap["services"][0]["id"], "local_llm")

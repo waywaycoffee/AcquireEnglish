@@ -176,15 +176,12 @@ def health() -> dict[str, Any]:
         'ready': True,
         'providers': pipeline.provider_map(),
         'allow_lan': settings.allow_lan,
-        'livetalking_url': settings.livetalking_client_url,
-        'livetalking_internal_url': settings.livetalking_url,
-        'webrtc_ice_servers': settings.webrtc_ice_servers(),
         'stack': {
             'asr': 'WhisperX / Deepgram / mock',
             'pronunciation': 'simple / phoneme / http / wav2vec2',
             'llm': 'deepseek / openai / ollama / mock',
             'tts': 'edge / xtts / fishspeech / mock',
-            'avatar': 'livetalking / musetalk / liveportrait / none',
+            'avatar': 'musetalk / liveportrait / none',
         },
     }
 
@@ -198,7 +195,7 @@ def providers() -> dict[str, Any]:
             'pronunciation': ['simple', 'phoneme', 'http', 'wav2vec2', 'mock'],
             'llm': ['mock', 'openai', 'deepseek', 'ollama'],
             'tts': ['mock', 'xtts', 'fishspeech', 'edge'],
-            'avatar': ['none', 'livetalking', 'musetalk', 'liveportrait'],
+            'avatar': ['none', 'musetalk', 'liveportrait'],
         },
     }
 

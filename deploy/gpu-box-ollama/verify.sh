@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Health-check Ollama (+ optional LiveTalking) on the GPU box.
+# Health-check Ollama on the GPU box.
 # Run on 5060 Ti or any machine on the same Tailscale.
 #
 # Usage:
@@ -11,7 +11,6 @@ OLLAMA_BASE="${OLLAMA_BASE:-http://127.0.0.1:11434}"
 # App uses OpenAI-compatible /v1; tags endpoint is native Ollama.
 NATIVE_BASE="${OLLAMA_BASE%/v1}"
 MODEL="${MODEL:-qwen2.5:3b}"
-LIVE_URL="${LIVETALKING_URL:-http://127.0.0.1:8010}"
 
 echo "==> Ollama tags @ ${NATIVE_BASE}/api/tags"
 if ! curl -fsS --max-time 8 "${NATIVE_BASE}/api/tags" | head -c 400; then
@@ -51,20 +50,6 @@ if echo "${RESP}" | grep -qiE '你好|怎样|怎么样|吗'; then
   echo "OK: translation-shaped reply"
 else
   echo "WARN: reply did not look like Chinese — check model tag / GPU"
-fi
-
-echo "==> LiveTalking probe @ ${LIVE_URL}"
-if curl -fsS --max-time 5 "${LIVE_URL}/" >/dev/null 2>&1 \
-  || curl -fsS --max-time 5 "${LIVE_URL}/offer" -X OPTIONS >/dev/null 2>&1; then
-  echo "OK: LiveTalking reachable"
-else
-  # Many LiveTalking builds expose /human or just accept WebRTC on root.
-  CODE="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 "${LIVE_URL}/" || true)"
-  if [[ "${CODE}" != "000" ]]; then
-    echo "OK: LiveTalking HTTP ${CODE}"
-  else
-    echo "WARN: LiveTalking not reachable (optional for translation-only)"
-  fi
 fi
 
 echo ""
