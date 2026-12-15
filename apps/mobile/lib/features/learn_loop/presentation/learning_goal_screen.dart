@@ -405,7 +405,7 @@ class _LearningGoalScreenState extends ConsumerState<LearningGoalScreen> {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          '选定数字人可在配置页另一项设置',
+                          '在「说说」顶部选择数字人',
                           style: TextStyle(color: muted, fontSize: 12),
                         ),
                       ],

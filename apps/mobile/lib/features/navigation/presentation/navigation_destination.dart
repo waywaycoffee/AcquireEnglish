@@ -245,7 +245,7 @@ enum AppNavDestination {
 
   static const int bottomBarVisibleCount = 5;
 
-  /// Phone shell: 看看、读读、拍拍、学学、玩玩、我的.
+  /// Phone shell: 看看、读读、说说、学学、玩玩、我的.
   static const List<AppNavDestination> shellDestinations = <AppNavDestination>[
     library,
     reading,
@@ -296,7 +296,7 @@ enum AppNavDestination {
       case reading:
         return '读读';
       case oralCoach:
-        return '拍拍';
+        return '说说';
       case words:
         return '学学';
       case battle:
@@ -315,7 +315,7 @@ enum AppNavDestination {
       case reading:
         return LucideIcons.bookOpen;
       case oralCoach:
-        return LucideIcons.camera;
+        return Icons.mic_none_rounded;
       case words:
         return LucideIcons.layers;
       case battle:

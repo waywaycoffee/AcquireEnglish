@@ -432,60 +432,6 @@ class _SettingsTabPreview extends StatelessWidget {
           subtitle: '词汇量 · CEFR 估级',
           cta: '去配置',
         ),
-        const SizedBox(height: 10),
-        _ConfigTile(
-          colors: colors,
-          icon: Icons.smart_toy_outlined,
-          title: '选定数字人',
-          subtitle: '点下方头像即可切换伙伴',
-          cta: '去配置',
-        ),
-        const SizedBox(height: 16),
-        Text(
-          '当前伙伴',
-          style: TextStyle(
-            color: colors.textPrimary,
-            fontWeight: FontWeight.w800,
-            fontSize: 15,
-          ),
-        ),
-        const SizedBox(height: 10),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: <Widget>[
-              for (int i = 0; i < 4; i++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: i == 0 ? colors.accent : colors.border,
-                        width: i == 0 ? 2.5 : 1,
-                      ),
-                      color: colors.surfaceRaised,
-                    ),
-                    child: Icon(
-                      Icons.person_rounded,
-                      color: i == 0 ? colors.accent : colors.textMuted,
-                    ),
-                  ),
-                ),
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: colors.accent),
-                ),
-                child: Icon(Icons.add, color: colors.accent),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

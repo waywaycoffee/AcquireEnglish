@@ -8,6 +8,7 @@ import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import 'oral_session_flow.dart';
+import 'oral_teacher_selector.dart';
 
 /// Independent 口语 rail column: coach, core course, peer practice.
 class OralHubScreen extends ConsumerWidget {
@@ -25,10 +26,12 @@ class OralHubScreen extends ConsumerWidget {
       currentDestination: AppNavDestination.oralCoach,
       showContinueLearning: false,
       backgroundColor: AppDesignTokens.softWhite,
-      topBar: const PadTopBar(title: '拍拍'),
+      topBar: const PadTopBar(title: '说说'),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: <Widget>[
+          const OralTeacherSelector(),
+          const SizedBox(height: 18),
           Text(
             '接着刚才',
             style: TextStyle(
@@ -46,11 +49,11 @@ class OralHubScreen extends ConsumerWidget {
             muted: muted,
             icon: Icons.mic_none_rounded,
             title: '用刚才那句说',
-            subtitle: '按住说话。她问的是你刚看过、刚读过的那一句',
+            subtitle: '按住说话。外教问的是你刚看过、刚读过的那一句',
             onTap: () => openOralSession(
               context,
               const OralSessionRequest(
-                title: '跟她说',
+                title: '跟外教说',
                 subtitle: '从刚才那一句接着聊',
                 scenarioId: 'freechat',
               ),
@@ -74,7 +77,7 @@ class OralHubScreen extends ConsumerWidget {
             muted: muted,
             icon: Icons.photo_camera_outlined,
             title: '拍题讲题',
-            subtitle: '拍下来，她读题，再讲一步',
+            subtitle: '拍下来，外教读题，再讲一步',
             onTap: () => context.push('/ai-tutor/photo'),
           ),
           const SizedBox(height: 12),
@@ -135,8 +138,8 @@ class OralHubScreen extends ConsumerWidget {
             ink: ink,
             muted: muted,
             icon: Icons.photo_outlined,
-            title: '拍给她看',
-            subtitle: '杯子、菜单、街道，她用一句英语讲',
+            title: '拍给外教看',
+            subtitle: '杯子、菜单、街道，外教用一句英语讲',
             onTap: () => context.push('/ai-tutor/photo'),
           ),
         ],
