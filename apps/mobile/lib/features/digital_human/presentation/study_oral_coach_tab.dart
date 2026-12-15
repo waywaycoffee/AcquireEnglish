@@ -19,6 +19,7 @@ import '../../../constants/feature_flags.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../learner_model/data/oral_line_store.dart';
 import '../../learner_model/domain/learner_skill_profile.dart';
 import '../../learner_model/domain/oral_line_memory.dart';
@@ -2409,6 +2410,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
     final String transcript = '${score['transcript'] ?? score['text'] ?? ''}'
         .trim();
+    if (transcript.isEmpty && overall == null) return;
+    ref.read(learningActivityProvider.notifier).recordOralTurn();
     setState(() {
       _questUtterances += 1;
       if (overall != null) _roundPronScores.add(overall);
@@ -3189,6 +3192,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     String? freeReply,
     List<String>? freeCorrections,
   }) async {
+    if (!mounted) return;
+    if (turn.transcript.trim().isNotEmpty || turn.pronunciationOverall > 0) {
+      ref.read(learningActivityProvider.notifier).recordOralTurn();
+    }
     if (!ref.read(authSessionProvider).isLoggedIn) {
       return;
     }

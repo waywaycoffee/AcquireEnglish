@@ -13,6 +13,7 @@ import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../library/presentation/widgets/video_level_label.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../word_guard/presentation/pet_companion.dart';
 import 'shell_page.dart';
 import 'watch_swipe.dart';
 
@@ -60,6 +61,7 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
     return ShellPage(
       destination: AppNavDestination.library,
       title: '看看',
+      trailing: const DoorPet(DoorPetMotion.watch),
       clearStatusBar: true,
       child: _Feed(
         lane: _lane,
@@ -683,12 +685,17 @@ class _TopTab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Text(
-              label,
-              style: TextStyle(
-                color: color,
-                fontSize: selected ? 16 : 15,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: selected ? 16 : 15,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 3),

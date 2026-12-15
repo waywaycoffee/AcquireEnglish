@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_fx_atlas.dart';
+import 'forest_cinema.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'forest_journal.dart';
@@ -21,7 +23,7 @@ class WgPetRoomScreen extends ConsumerStatefulWidget {
 }
 
 class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
-  ForestMoment _preview = ForestMoment.greet;
+  ForestMoment _preview = ForestMoment.love;
   int _previewSeq = 0;
   WordGuardFxAtlas? _atlas;
   String _fxName = '';
@@ -146,13 +148,24 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                               children: [
                                 Row(
                                   children: [
-                                    WgPetActor(
-                                      petId: lead,
-                                      size: 76,
-                                      action: _preview.action,
-                                      actionSeq: _previewSeq,
-                                      showDisc: false,
-                                    ),
+                                    if (ForestFilm.petActions.containsKey(
+                                      _preview.name,
+                                    ))
+                                      ForestPortrait(
+                                        id: '${lead.name}_${_preview.name}',
+                                        size: 76,
+                                        fallback: ForestFilm.byId(
+                                          lead.name,
+                                        ).poster(76),
+                                      )
+                                    else
+                                      WgPetActor(
+                                        petId: lead,
+                                        size: 76,
+                                        action: _preview.action,
+                                        actionSeq: _previewSeq,
+                                        showDisc: false,
+                                      ),
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Column(
@@ -318,11 +331,40 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            WgPetActor(
-              petId: pet.id,
-              size: 84,
-              halo: equipped,
-              autoMood: owned,
+            InkWell(
+              onTap: () => openForestCinema(context, initial: pet.id.name),
+              child: Column(
+                children: <Widget>[
+                  ForestPortrait(
+                    id: pet.id.name,
+                    size: 84,
+                    fallback: WgPetActor(
+                      petId: pet.id,
+                      size: 84,
+                      halo: equipped,
+                      animateIdle: false,
+                    ),
+                  ),
+                  const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Icon(
+                        Icons.play_circle_fill_rounded,
+                        size: 16,
+                        color: WgPalette.leafDark,
+                      ),
+                      Text(
+                        ' 看动作',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: WgPalette.leafDark,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(

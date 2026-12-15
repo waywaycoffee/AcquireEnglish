@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -16,6 +17,7 @@ import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
+import '../domain/forest_boss_challenge.dart';
 import '../domain/forest_learning.dart';
 import '../domain/battle_motion.dart';
 import '../../daily_review/domain/daily_review.dart';
@@ -26,6 +28,8 @@ import '../domain/word_guard_stages.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
+import 'fx/mochu_media.dart';
+import 'fx/skill_motion.dart';
 import 'game/wg_pet_actor.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
@@ -84,6 +88,36 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   late final _BattleFxPainter _effects = _BattleFxPainter(this);
   late final _SparkPainter _sparks = _SparkPainter(this);
   bool _quietFx = false;
+  final Map<String, ui.Image> _sheets = <String, ui.Image>{};
+  final ValueNotifier<int> _filmFrame = ValueNotifier<int>(0);
+  final Set<String> _loadingSheets = <String>{};
+
+  Future<void> _prepareSheet(String id) async {
+    if (_quietFx || _sheets.containsKey(id) || !_loadingSheets.add(id)) return;
+    final ui.Image? image = await ForestMedia.shared.sheet(id);
+    _loadingSheets.remove(id);
+    if (image == null) return;
+    if (!mounted || _finishing) {
+      image.dispose();
+      return;
+    }
+    _sheets[id] = image;
+    for (final _Mob mob in _mobs) {
+      if (_filmId(mob) == id) mob.sprite = null;
+    }
+  }
+
+  int _petActionSeq = 0;
+  double _nextPetAttack = 0;
+  WgPetAction _petAction = WgPetAction.idle;
+
+  void _react(WgPetAction action) {
+    if (_quietFx) return;
+    _nextPetAttack = _clock + (action == WgPetAction.cheer ? 1.65 : .75);
+    _petAction = action;
+    _petActionSeq++;
+  }
+
   bool _started = false;
 
   /// 战斗内部时钟，技能冷却都用它算。
@@ -210,8 +244,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _lootCandy = 0;
   int _lootShards = 0;
   bool _quizBusy = false;
-  bool _bossPhase1Done = false;
-  bool _bossPhase2Done = false;
+  final ForestBossChallenge _challenge = ForestBossChallenge();
   bool _finishing = false;
   bool _loading = true;
   String? _loadError;
@@ -238,14 +271,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ..setVolume(1.0)
       ..awaitSpeakCompletion(true);
     _ticker = createTicker(_onTick);
-    // 整屏都是瞄准手势，左缘的全局返回把手会误触，进场期间先收起来。
     globalBackBubbleSuppressed.value = true;
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _quietFx = MediaQuery.disableAnimationsOf(context);
+    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    if (_quietFx != quiet) {
+      for (final _Mob mob in _mobs) {
+        mob.sprite = null;
+      }
+      _quietFx = quiet;
+    }
     if (_started) return;
     _started = true;
     unawaited(_bootstrap());
@@ -257,6 +295,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     popShellPetQuiet();
     _ticker?.dispose();
     _fxTime.dispose();
+    _filmFrame.dispose();
+    for (final ui.Image image in _sheets.values) {
+      image.dispose();
+    }
     _speakTimer?.cancel();
     unawaited(_tts.stop());
     unawaited(_audio.stopMusic());
@@ -399,6 +441,18 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!reset && _hasPet(WordGuardPetId.gecko))
       _barrier = min(_barrierMax, _barrier + 6);
     _assistSeq++;
+    if (reset || _isBossWave) {
+      for (final String id in widget.stage.enemyPool) {
+        unawaited(_prepareSheet(id));
+      }
+      if (_isBossWave) {
+        unawaited(_prepareSheet(_bossId));
+        unawaited(_prepareSheet(WgSkillId.wordBurst.name));
+        for (final String clip in ForestFilm.bossActions.keys) {
+          unawaited(_prepareSheet('${_bossId}_$clip'));
+        }
+      }
+    }
     _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
@@ -487,6 +541,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _pulses.removeWhere((_Pulse p) => (p.life -= dt * 1.8) <= 0);
     _beams.removeWhere((_Beam b) => (b.life -= dt * 2.6) <= 0);
     _fxTime.value += dt;
+    if (!_quietFx) _filmFrame.value = (_fxTime.value * 10).floor() % 25;
     _impacts.removeWhere((_Impact hit) => _fxTime.value - hit.start >= .2);
     final double step = _motion.advance(dt);
     if (step > 0) _simulate(step);
@@ -496,6 +551,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_quizBusy) return;
     setState(() {
       _clock += dt;
+      if (_showDeath && _mobs.isEmpty) return;
       if (_shake > 0) _shake = max(0, _shake - dt * 3.2);
       if (_flash > 0) _flash = max(0, _flash - dt * 2.6);
       if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
@@ -559,6 +615,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           if (!blocked) {
             _barrier = (_barrier - dmg).clamp(0, _barrierMax);
             _audio.play(WgSfx.breach);
+            _react(WgPetAction.hurt);
             _shake = max(_shake, 0.8);
             _flash = max(_flash, 0.5);
           }
@@ -649,18 +706,25 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
       final _Mob? boss = _boss;
       if (boss != null) {
-        if (!_bossPhase1Done) {
-          _bossPhase1Done = true;
-          _audio.play(WgSfx.boss);
-          _shake = 1;
-          unawaited(_runBossSegment(phase: 1));
-        } else if (!_bossPhase2Done && boss.hp <= boss.maxHp * 0.5) {
-          _bossPhase2Done = true;
-          unawaited(_runBossSegment(phase: 2));
+        final List<WordGuardCard>? round = _challenge.beginRound(
+          hp: boss.hp,
+          maxHp: boss.maxHp,
+          deck: _deck,
+          nextWord: _deckIndex,
+        );
+        if (round != null) {
+          if (_challenge.phase == 1) {
+            _audio.play(WgSfx.boss);
+            _shake = 1;
+          }
+          unawaited(_runBossSegment(round, phase: _challenge.phase));
         }
       }
 
-      if (_spawned >= _waveSize && _mobs.isEmpty && _waveGap <= 0) {
+      if (!_showDeath &&
+          _spawned >= _waveSize &&
+          _mobs.isEmpty &&
+          _waveGap <= 0) {
         if (_wave >= _maxWaves) {
           unawaited(_finish(cleared: true));
         } else {
@@ -755,6 +819,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
     final int base = max(4, (_profile.atk * 0.45 * mul).round());
     final int power = max(3, (base * (0.5 + 0.5 * hold)).round());
+    if (_clock >= _nextPetAttack) _react(WgPetAction.attack);
     _bullets.add(
       _Bullet(
         x: _petAnchor.dx,
@@ -853,7 +918,38 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (m.dead) _kill(m);
   }
 
+  String get _bossId => 'boss${widget.stage.zoneId}';
+  double _deathStart = -100;
+  static const double _deathDuration = 1.45;
+  bool get _showDeath => !_quietFx && _clock - _deathStart < _deathDuration;
+
+  Widget? _challengePortrait(int phase) {
+    if (_quietFx) return null;
+    final ui.Image? entry = phase == 1 ? _sheets['${_bossId}_enter'] : null;
+    final ui.Image? charge = _sheets['${_bossId}_charge'];
+    if (entry == null && charge == null) return null;
+    final bool both = entry != null && charge != null;
+    return TweenAnimationBuilder<double>(
+      duration: Duration(milliseconds: both ? 2950 : 1650),
+      tween: Tween<double>(begin: 0, end: 1),
+      builder: (BuildContext context, double t, Widget? child) {
+        final bool intro = entry != null && (charge == null || t < .43);
+        final double progress = both ? (intro ? t / .43 : (t - .43) / .57) : t;
+        return CustomPaint(
+          size: const Size.square(68),
+          painter: ForestActionFrame(
+            intro ? entry : charge!,
+            (progress * 25).floor(),
+          ),
+        );
+      },
+    );
+  }
+
   void _kill(_Mob m) {
+    if (m.boss && !_quietFx && _sheets.containsKey('${_bossId}_death')) {
+      _deathStart = _clock;
+    }
     _mobs.remove(m);
     _kills++;
     _audio.play(WgSfx.kill);
@@ -1045,6 +1141,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   void _applyChoice(WgSkillChoice choice) {
+    unawaited(_prepareSheet(choice.id.name));
     for (final WgSkillSlot s in _skills) {
       if (s.id == choice.id) {
         s.level = min(3, max(s.level + 1, choice.level));
@@ -1075,14 +1172,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  /// 一段首领题 = 两道选择 + 一道口语跟读；两段平均分决定大招伤害。
-  Future<void> _runBossSegment({required int phase}) async {
+  /// 一段首领题 = 两道选择 + 一道口语跟读；每段独立结算伤害。
+  Future<void> _runBossSegment(
+    List<WordGuardCard> round, {
+    required int phase,
+  }) async {
     if (_quizBusy || !mounted) return;
     _quizBusy = true;
     final List<BossQuizQuestion> questions = <BossQuizQuestion>[];
     for (int i = 0; i < 2; i++) {
-      final WordGuardCard card =
-          _deck[(_deckIndex + phase * 2 + i) % _deck.length];
+      final WordGuardCard card = round[i];
       // 同上：中文题干 → 英文选项。
       final String right = card.lemma;
       final Set<String> seen = <String>{right};
@@ -1103,13 +1202,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         ),
       );
     }
-    final WordGuardCard speakCard =
-        _deck[(_deckIndex + phase * 2 + 2) % _deck.length];
+    final WordGuardCard speakCard = round.last;
     double earned = 0;
     int asked = 0;
     final BossQuizOutcome outcome = await showBossQuizSegment(
       context,
       questions: questions,
+      portrait: _challengePortrait(phase),
       onPlay: (String lemma) async {
         try {
           await _tts.stop();
@@ -1121,7 +1220,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             ).showSnackBar(const SnackBar(content: Text("暂时无法播放，请切换到释义")));
         }
       },
-      title: phase == 1 ? '首领考验' : '首领再考',
+      title: '${widget.stage.bossName} · 第 $phase 轮',
     );
     _skipped += questions.length - outcome.asked;
     _wrong.addAll(_deck.where((c) => outcome.leaks.contains(c.lemma)));
@@ -1182,6 +1281,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _flash = 1;
         _shake = 1;
         _audio.play(WgSfx.skill);
+        _react(WgPetAction.attack);
+        _pulses.add(
+          _Pulse(
+            skill: WgSkillId.wordBurst,
+            x: boss.x,
+            y: _targetY(boss),
+            color: BrandPalette.gold,
+            radius: .36,
+          ),
+        );
         _hit(boss, max(1, (boss.maxHp * damage).round()), ability: true);
       });
     }
@@ -1191,7 +1300,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   // ------------------------------------------------------------ 技能释放
 
   void _cast(WgSkillSlot slot) {
-    if (!slot.ready(_clock) || _finishing) return;
+    if (!slot.ready(_clock) || _finishing || _quizBusy) return;
+    _react(
+      slot.id == WgSkillId.healPulse ? WgPetAction.cheer : WgPetAction.attack,
+    );
+    unawaited(_prepareSheet(slot.id.name));
     final WgSkillPower p = skillPower(slot.id, slot.level, _profile);
     slot.readyAt = _clock + slot.def.cooldown;
     _audio.play(WgSfx.skill);
@@ -1206,6 +1319,19 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         _bannerSeq++;
         _banner = active.map((c) => c.title).join(' · ');
         _assistSeq++;
+      }
+      if (slot.id == WgSkillId.rapidFire ||
+          slot.id == WgSkillId.guardShield ||
+          slot.id == WgSkillId.chainBolt) {
+        _pulses.add(
+          _Pulse(
+            skill: slot.id,
+            x: .5,
+            y: .82,
+            color: slot.def.color,
+            radius: .19,
+          ),
+        );
       }
       switch (slot.id) {
         case WgSkillId.frostNova:
@@ -1233,6 +1359,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
               break;
             if (_paired(ForestCombo.iceBolt))
               m.slowUntil = max(m.slowUntil, _clock + 2);
+            _pulses.add(
+              _Pulse(
+                skill: slot.id,
+                x: m.x,
+                y: _targetY(m),
+                color: const Color(0xFFB49BFF),
+                radius: .15,
+              ),
+            );
             _beams.add(
               _Beam(
                 x1: fx,
@@ -1372,7 +1507,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
     String hint = '';
     if (cleared) {
-      await notifier.grantRewards(candy: _lootCandy, shards: _lootShards);
+      final WordGuardEarnResult loot = await notifier.grantRewards(
+        candy: _lootCandy,
+        shards: _lootShards,
+      );
       final WordGuardEarnResult first = await notifier.markStageCleared(
         stageId: widget.stage.key,
         candy: widget.stage.firstClearCandy,
@@ -1380,9 +1518,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         boxes: widget.stage.firstClearBoxes,
         stars: stars,
       );
-      hint = first.message.isEmpty
-          ? '本局战利品 +$_lootCandy 糖果 · +$_lootShards 碎片'
-          : first.message;
+      hint = <String>[
+        if (loot.candyDelta > 0) '糖果 +${loot.candyDelta}',
+        if (loot.shardDelta > 0) '碎片 +${loot.shardDelta}',
+        if (first.message.isNotEmpty) first.message,
+      ].join(' · ');
     }
     if (!mounted) return;
     await Navigator.of(context).pushReplacement<void, void>(
@@ -1440,7 +1580,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                         candy: state.candy + _lootCandy,
                         onQuit: () => Navigator.of(context).maybePop(),
                       ),
-                      if (boss != null) _BossBar(boss: boss),
+                      if (boss != null)
+                        _BossBar(boss: boss, name: widget.stage.bossName),
                       Expanded(
                         child: LayoutBuilder(
                           builder: (BuildContext context, BoxConstraints c) {
@@ -1493,6 +1634,40 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                             ),
                                           ),
                                           _petView(c.biggest),
+                                          if (_showDeath)
+                                            Positioned.fill(
+                                              child: IgnorePointer(
+                                                child: Align(
+                                                  alignment: const Alignment(
+                                                    0,
+                                                    -.24,
+                                                  ),
+                                                  child: Opacity(
+                                                    opacity:
+                                                        ((_deathDuration -
+                                                                    (_clock -
+                                                                        _deathStart)) /
+                                                                .32)
+                                                            .clamp(0.0, 1.0),
+                                                    child: CustomPaint(
+                                                      size: Size.square(
+                                                        min(
+                                                          184.0,
+                                                          c.maxWidth * .55,
+                                                        ),
+                                                      ),
+                                                      painter: ForestActionFrame(
+                                                        _sheets['${_bossId}_death']!,
+                                                        ((_clock - _deathStart) *
+                                                                25 /
+                                                                _deathDuration)
+                                                            .floor(),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
                                           if (widget.support != null &&
                                               _hasPet(widget.support!))
                                             Positioned(
@@ -1503,7 +1678,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                                   petId: widget.support!,
                                                   size: 48,
                                                   showDisc: false,
-                                                  action: WgPetAction.play,
+                                                  action: WgPetAction.attack,
                                                   actionSeq: _assistSeq,
                                                 ),
                                               ),
@@ -1631,25 +1806,33 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
-  String _enemyArt(String kind) => switch (kind) {
-    'flyer' => WordGuardAssets.enemyBatTypoIcon,
-    'shield' => WordGuardAssets.enemyShieldBeetle,
-    'split' => WordGuardAssets.enemySplitSlime,
-    'heal' => WordGuardAssets.enemyHealMushroom,
-    'summon' => WordGuardAssets.enemySummonTotem,
-    _ => 'assets/word_guard/mob_mushroom_puff.webp',
-  };
+  String _enemyArt(String kind) =>
+      (forestEnemies[kind] ?? forestEnemies['slime']!).$2;
+
+  String _filmId(_Mob m) => m.boss ? 'boss${widget.stage.zoneId}' : m.kind.name;
 
   Widget _sprite(_Mob m) {
     final double side = m.boss ? 150 : 78;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
-    final bool circle = m.boss && m.kind != _MobKind.flyer;
+    // All monsters of a species share one decoded sheet and the battle clock.
+    final ui.Image? sheet = _quietFx ? null : _sheets[_filmId(m)];
     return SizedBox.square(
       key: ObjectKey(m),
       dimension: side,
-      child: circle
+      child: sheet != null
+          ? RepaintBoundary(
+              child: CustomPaint(
+                painter: ForestFramePainter(
+                  sheet,
+                  _filmFrame,
+                  id: _filmId(m),
+                  offset: (m.x * 25).floor(),
+                ),
+              ),
+            )
+          : m.boss
           ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
           : Image.asset(asset, fit: BoxFit.contain),
     );
@@ -2119,9 +2302,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 child: WgPetActor(
                   petId: _profile.pet.id,
                   size: 72,
-                  autoMood: !rapid,
-                  action: rapid ? WgPetAction.attack : WgPetAction.idle,
-                  actionSeq: rapid ? (_clock * 3).floor() : 0,
+                  combat: true,
+                  animateIdle: !_quietFx,
+                  action: _quietFx ? WgPetAction.idle : _petAction,
+                  actionSeq: _petActionSeq,
                 ),
               ),
             ],
@@ -2163,7 +2347,6 @@ class _Mob {
     required this.x,
     this.kind = _MobKind.slime,
     this.progress = 0,
-    this.boss = false,
     this.marked = false,
   });
 
@@ -2172,7 +2355,7 @@ class _Mob {
   final _MobKind kind;
   final double x;
   final double speed;
-  final bool boss;
+  bool get boss => kind == _MobKind.boss;
   final bool marked;
   final int maxHp;
   int hp;
@@ -2370,6 +2553,48 @@ class _SkillPickerSheet extends StatelessWidget {
   }
 }
 
+class _SkillPreview extends StatelessWidget {
+  const _SkillPreview(this.skill, this.size, {this.ready = true});
+  final WgSkillDef skill;
+  final double size;
+  final bool ready;
+  @override
+  Widget build(BuildContext context) {
+    final Widget icon = skill.art == null
+        ? Icon(
+            skill.icon,
+            size: size * .52,
+            color: ready ? skill.color : Colors.white54,
+          )
+        : Padding(
+            padding: const EdgeInsets.all(6),
+            child: Image.asset(skill.art!, fit: BoxFit.contain),
+          );
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: Color(0xff152437),
+      ),
+      child: TickerMode(
+        enabled: ready,
+        child: Stack(
+          alignment: Alignment.center,
+          fit: StackFit.expand,
+          children: <Widget>[
+            Opacity(opacity: ready ? .55 : .8, child: icon),
+            if (ready)
+              ForestPortrait(
+                id: skill.id.name,
+                size: size,
+                fallback: const SizedBox.shrink(),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SkillCard extends StatelessWidget {
   final List<ForestCombo> combos;
   const _SkillCard({
@@ -2417,12 +2642,7 @@ class _SkillCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: d.color.withValues(alpha: 0.18),
                 ),
-                child: d.art == null
-                    ? Icon(d.icon, size: 22, color: d.color)
-                    : Padding(
-                        padding: const EdgeInsets.all(6),
-                        child: Image.asset(d.art!, fit: BoxFit.contain),
-                      ),
+                child: _SkillPreview(d, 42),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -2581,7 +2801,8 @@ class _TopBar extends StatelessWidget {
 }
 
 class _BossBar extends StatelessWidget {
-  const _BossBar({required this.boss});
+  const _BossBar({required this.boss, required this.name});
+  final String name;
 
   final _Mob boss;
 
@@ -2600,7 +2821,7 @@ class _BossBar extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                '${boss.card.lemma}  首领',
+                '$name · ${(boss.hp * 100 / boss.maxHp).ceil()}%',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 12,
@@ -2749,19 +2970,7 @@ class _SkillButton extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: ready ? d.color : const Color(0xFF3A3F44),
                   ),
-                  child: d.art == null
-                      ? Icon(
-                          d.icon,
-                          size: 19,
-                          color: ready ? Colors.white : Colors.white54,
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.all(6),
-                          child: Opacity(
-                            opacity: ready ? 1 : 0.5,
-                            child: Image.asset(d.art!, fit: BoxFit.contain),
-                          ),
-                        ),
+                  child: _SkillPreview(d, 38, ready: ready),
                 ),
                 Positioned(
                   right: 0,

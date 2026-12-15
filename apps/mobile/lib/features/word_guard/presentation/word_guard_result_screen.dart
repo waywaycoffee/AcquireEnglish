@@ -13,6 +13,7 @@ import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
 import 'fx/settlement_stars.dart';
+import 'fx/mochu_media.dart';
 import 'game/wg_pet_actor.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -162,14 +163,23 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          WgPetActor(
-                            petId: ally.id,
-                            size: 72,
-                            action: cleared
-                                ? WgPetAction.win
-                                : WgPetAction.idle,
-                            actionSeq: 1,
-                          ),
+                          if (cleared)
+                            ForestPortrait(
+                              id: ally.id.name,
+                              size: 72,
+                              fallback: WgPetActor(
+                                petId: ally.id,
+                                size: 72,
+                                action: WgPetAction.win,
+                                actionSeq: 1,
+                              ),
+                            )
+                          else
+                            ForestPortrait(
+                              id: '${ally.id.name}_sleep',
+                              size: 72,
+                              fallback: WgPetActor(petId: ally.id, size: 72),
+                            ),
                           const SizedBox(width: 12),
                           Container(
                             width: 108,

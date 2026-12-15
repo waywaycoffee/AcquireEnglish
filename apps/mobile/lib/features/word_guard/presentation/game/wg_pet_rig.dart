@@ -16,6 +16,8 @@ enum WgPetAction {
   idle,
   walk,
   play,
+  eat,
+  love,
   rest,
   attack,
   hurt,
@@ -28,6 +30,9 @@ enum WgPetAction {
   cheer,
   wave,
   speak,
+  write,
+  think,
+  trophy,
 }
 
 /// 宠物的可动部件。
@@ -211,6 +216,53 @@ WgPetPose solvePetPose({
   final bool hasFlame = rig.part(WgPetPartId.crest) != null;
 
   switch (action) {
+    case WgPetAction.write:
+    case WgPetAction.think:
+    case WgPetAction.trophy:
+      final double lift = math.sin(math.pi * phase);
+      final double beat = math.sin(phase * 8 * math.pi) * lift;
+      final bool writing = action == WgPetAction.write;
+      final bool trophy = action == WgPetAction.trophy;
+      bodyRot = writing
+          ? .06 * lift + .025 * beat
+          : trophy
+          ? .04 * beat
+          : -.18 * lift;
+      bodyDy = trophy
+          ? -.085 * lift
+          : writing
+          ? .04 * lift
+          : .015 * beat;
+      bodySy = 1 + .025 * beat;
+      glow = trophy ? lift : 0;
+      _addXf(parts, WgPetPartId.tail, WgPartXf(rot: .24 * beat));
+      _addXf(parts, WgPetPartId.earR, WgPartXf(rot: .22 * lift));
+      for (final WgPetPartId id in <WgPetPartId>[
+        WgPetPartId.pawR,
+        WgPetPartId.armR,
+      ]) {
+        _addXf(
+          parts,
+          id,
+          WgPartXf(
+            rot: writing ? -.25 * beat : -.64 * lift,
+            dy: writing ? .026 * beat : -.09 * lift,
+          ),
+        );
+      }
+      for (final WgPetPartId id in <WgPetPartId>[
+        WgPetPartId.pawL,
+        WgPetPartId.armL,
+      ]) {
+        _addXf(
+          parts,
+          id,
+          WgPartXf(
+            rot: trophy ? .64 * lift : .15 * lift,
+            dy: trophy ? -.09 * lift : 0,
+          ),
+        );
+      }
     case WgPetAction.wave:
     case WgPetAction.read:
     case WgPetAction.listen:
@@ -378,6 +430,22 @@ WgPetPose solvePetPose({
       );
       break;
 
+    case WgPetAction.eat:
+      final double chew = math.sin(phase * math.pi * 10);
+      bodySy = 1 + .035 * chew;
+      bodyDy = .012 * chew;
+      for (final WgPetPartId part in [WgPetPartId.pawL, WgPetPartId.pawR]) {
+        _addXf(parts, part, WgPartXf(dy: -.05 + .012 * chew));
+      }
+      break;
+    case WgPetAction.love:
+      final double sway = math.sin(phase * math.pi * 4);
+      bodyRot = .12 * sway;
+      bodyDy = -.024 * sway.abs();
+      _addXf(parts, WgPetPartId.tail, WgPartXf(rot: .35 * sway));
+      _addXf(parts, WgPetPartId.earL, WgPartXf(rot: .18 * sway));
+      _addXf(parts, WgPetPartId.earR, WgPartXf(rot: -.18 * sway));
+      break;
     case WgPetAction.play:
       // 蓄力 → 起跳 → 落地压扁 → 弹性回位，1.15s
       final double p = phase;

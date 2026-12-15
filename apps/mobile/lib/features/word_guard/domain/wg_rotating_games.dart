@@ -29,7 +29,7 @@ const List<WgRotatingGame> kWgRotatingGames = <WgRotatingGame>[
   WgRotatingGame(
     id: 'ciyue_jungle',
     title: '词跃丛林',
-    subtitle: '踩对词跳上去，OpenGame 平台跳跃闯关',
+    subtitle: '看清词义，踩对英文单词向上跳',
     assetHtml: 'assets/webview/ciyue_jungle/index.html',
     tag: '今日轮动',
   ),
@@ -38,7 +38,12 @@ const List<WgRotatingGame> kWgRotatingGames = <WgRotatingGame>[
 /// Picks today's featured rotating game (stable for the local calendar day).
 WgRotatingGame wgRotatingGameForDay([DateTime? now]) {
   final DateTime day = now ?? DateTime.now();
-  final int seed = day.year * 1000 + day.month * 40 + day.day;
+  // 用本地日期对应的 UTC 零点计天，跨月和夏令时也只前进一格。
+  final int seed = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026, 12, 14)).inDays;
   const List<WgRotatingGame> pool = kWgRotatingGames;
   if (pool.isEmpty) {
     throw StateError('kWgRotatingGames is empty');

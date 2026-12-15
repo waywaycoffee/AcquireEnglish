@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
 import '../../drama/data/drama_cover_cache.dart';
@@ -475,14 +476,19 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Text(
-                                'AcquireEnglish',
-                                style: TextStyle(
-                                  color: ink,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16,
+                              Expanded(
+                                child: Text(
+                                  'AcquireEnglish',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: ink,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 16,
+                                  ),
                                 ),
                               ),
+                              const DoorPet(DoorPetMotion.watch),
                             ],
                           ),
                           const SizedBox(height: 8),
