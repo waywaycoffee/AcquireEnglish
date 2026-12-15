@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -55,7 +56,10 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
   final TextEditingController _input = TextEditingController();
   final AudioRecorder _recorder = AudioRecorder();
   bool _busy = false;
+  bool _holding = false;
+  bool _ending = false;
   bool _recording = false;
+  int _generation = 0;
   String? _recordingPath;
 
   @override
@@ -71,35 +75,80 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
 
   @override
   void dispose() {
+    _generation++;
+    _holding = false;
+    unawaited(_recorder.stop().then((_) {}, onError: (_) {}));
     _input.dispose();
     unawaited(_recorder.dispose());
     super.dispose();
   }
 
-  /// 点按录音：再点一次结束，转写后直接提交判分。
-  Future<void> _toggleRecording() async {
-    if (_busy) return;
-    if (_recording) {
-      await _stopRecording();
-      return;
-    }
+  /// 按住才录。松开后再收尾 160ms，避免词尾被切掉。
+  Future<void> _beginHold() async {
+    if (_busy || _recording || _holding) return;
+    final int generation = ++_generation;
+    _holding = true;
     final bool allowed = await _recorder.hasPermission();
+    if (!mounted || generation != _generation) return;
     if (!allowed) {
-      if (!mounted) return;
+      _holding = false;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('需要麦克风权限才能语音作答')),
       );
       return;
     }
     final Directory dir = await getTemporaryDirectory();
-    final String path =
-        '${dir.path}/boss-speak-${DateTime.now().millisecondsSinceEpoch}.m4a';
-    await _recorder.start(const RecordConfig(), path: path);
-    if (!mounted) return;
+    final String base =
+        '${dir.path}/boss-speak-${DateTime.now().millisecondsSinceEpoch}';
+    if (!mounted || generation != _generation) return;
+    final bool wav = Platform.isAndroid;
+    String path = wav ? '$base.wav' : '$base.m4a';
+    final RecordConfig voiceConfig = RecordConfig(
+      encoder: wav ? AudioEncoder.wav : AudioEncoder.aacLc,
+      sampleRate: wav ? 16000 : 24000,
+      numChannels: 1,
+      bitRate: wav ? 256000 : 64000,
+      noiseSuppress: true,
+      echoCancel: true,
+      autoGain: false,
+      androidConfig: const AndroidRecordConfig(
+        audioSource: AndroidAudioSource.voiceRecognition,
+      ),
+    );
+    try {
+      await _recorder.start(voiceConfig, path: path);
+    } catch (_) {
+      if (!mounted || generation != _generation) return;
+      if (wav) {
+        final File partial = File(path);
+        if (partial.existsSync()) partial.deleteSync();
+      }
+      path = '$base.m4a';
+      await _recorder.start(const RecordConfig(numChannels: 1), path: path);
+    }
+    if (!mounted || generation != _generation) {
+      await _recorder.stop();
+      return;
+    }
     setState(() {
       _recording = true;
       _recordingPath = path;
     });
+  }
+
+  Future<void> _endHold() async {
+    if (_ending || (!_holding && !_recording)) return;
+    _ending = true;
+    _holding = false;
+    if (!_recording) {
+      _generation++;
+      _ending = false;
+      return;
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 160));
+    _ending = false;
+    if (!mounted || !_recording) return;
+    await _stopRecording();
   }
 
   Future<void> _stopRecording() async {
@@ -123,18 +172,33 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
       }
       if (!mounted) return;
       setState(() => _busy = true);
-      final Map<String, dynamic> asr = await _client.transcribe(bytes: bytes);
+      final String name =
+          filePath.toLowerCase().endsWith('.wav') ? 'answer.wav' : 'answer.m4a';
+      final Map<String, dynamic> asr =
+          await _client.transcribe(bytes: bytes, filename: name);
       final String text = '${asr['text'] ?? ''}'.trim();
       if (!mounted) return;
       setState(() => _busy = false);
       if (text.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('没听清，靠近麦克风再说一次')),
+          const SnackBar(content: Text('没听清，按住说完整个单词再松开')),
         );
         return;
       }
       _input.text = text;
       await _submit();
+    } on DioException catch (error) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final Object? data = error.response?.data;
+      final String detail = data is Map ? '${data['detail'] ?? ''}' : '';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            detail.contains('短') ? '录音太短，按住说完整个单词再松开' : '没听清，靠近麦克风再说一次',
+          ),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -292,13 +356,22 @@ class _BossSpeakSheetState extends ConsumerState<BossSpeakSheet> {
                       label: const Text('提示'),
                     ),
                   const SizedBox(width: 8),
-                  FilledButton.tonalIcon(
-                    onPressed: _busy ? null : _toggleRecording,
-                    icon: Icon(
-                      _recording ? Icons.stop_circle_outlined : Icons.mic_none,
-                      size: 18,
+                  Listener(
+                    onPointerDown: (_) {
+                      if (!_busy) unawaited(_beginHold());
+                    },
+                    onPointerUp: (_) => unawaited(_endHold()),
+                    onPointerCancel: (_) => unawaited(_endHold()),
+                    child: IgnorePointer(
+                      child: FilledButton.tonalIcon(
+                        onPressed: _busy ? null : () {},
+                        icon: Icon(
+                          _recording ? Icons.stop_circle_outlined : Icons.mic_none,
+                          size: 18,
+                        ),
+                        label: Text(_recording ? '松开发送' : '按住说话'),
+                      ),
                     ),
-                    label: Text(_recording ? '停止并提交' : '按住说话'),
                   ),
                   const Spacer(),
                   if (s.canSkip)
