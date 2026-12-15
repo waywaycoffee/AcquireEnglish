@@ -7,7 +7,7 @@ from html import escape
 import re
 import shlex
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -141,6 +141,26 @@ def existing():
     return known
 
 
+def exception_sample(records):
+    """Review one example per failure group, preserving every blocked record."""
+    buckets = defaultdict(list)
+    for r in records:
+        if r["status"] != "exception":
+            continue
+        last = r["attempts"][-1] if r["attempts"] else {}
+        audit = last.get("second", last.get("audit", {}))
+        reason = r["reason"].split(":")[0]
+        if audit.get("safe") is False:
+            reason = "安全性"
+        elif reason == "未通过独立复核":
+            scores = {k: audit[k] for k in ("meaning", "natural", "useful", "pedagogy")
+                      if type(audit.get(k)) is int}
+            reason = min(scores, key=scores.get) if len(scores) == 4 else "复核格式"
+        buckets[reason].append(r)
+    return [dict(min(rows, key=lambda r: key(dump(r["seed"]))),
+                 reason=f"{reason} · 同类 {len(rows)} 条") for reason, rows in sorted(buckets.items())]
+
+
 def review_page(records):
     parts = ["""<!doctype html><html lang="zh"><meta charset="UTF-8">
 <title>语块抽查</title><style>
@@ -191,7 +211,9 @@ def run(work, bank, limit, workers):
             atomic(out / "records" / (digest + ".json"), dump(result))
             return digest, result
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            records.update(pool.map(process, list(jobs)[:limit]))
+            # A persistent provider failure must not permanently starve new rows.
+            ordered = sorted(jobs, key=lambda k: k in records)
+            records.update(pool.map(process, ordered[:limit]))
         seen = set()
         output = []
         for r in records.values():
@@ -205,10 +227,12 @@ def run(work, bank, limit, workers):
             output.append(r)
         for status in ("candidate", "exception", "deferred"):
             atomic(out / (status + ".jsonl"), "".join(dump(r) + "\n" for r in output if r["status"] == status))
+        sample = exception_sample(output)
+        atomic(out / "sample.html", review_page(sample))
         atomic(out / "review.html", review_page(output))
         counts = Counter(r["status"] for r in output)
-        counts.update(pending=len(jobs) - min(len(jobs), limit))
-        counts["pending"] -= sum(1 for k in list(jobs)[limit:] if k in records)
+        counts["pending"] = sum(k not in records for k in jobs)
+        counts["sample"] = len(sample)
         counts["reworked"] = sum(len(r.get("attempts", [])) > 1 for r in output)
         atomic(out / "summary.json", dump(counts))
         print(dump(counts))

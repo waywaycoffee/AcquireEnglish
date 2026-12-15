@@ -62,3 +62,4 @@ WHERE l.phrase='pick up' GROUP BY l.sense_id;
 - 输出在 ~/.acquireenglish/chunk-factory/auto/。按来源和提示版本缓存每条结果，重跑跳过已完成记录。提示变更会重新出稿。中断后重跑保留已落盘记录。
 - 硬规则检查挖空、来源义项、长度、场景和格式。模型分开请求，使用同一模型，评分仅作筛选参考。四项均达 90、无问题且安全才进入 candidate.jsonl。语义与自然度均达 90、其余达 85 且无问题的临界项可另行盲审，仍须全部达 90。重复内容进入异常。
 - review.html 供人工抽查。exception.jsonl 记录异常和返工，deferred.jsonl 记录网络故障。索引只覆盖本次输入清单，旧记录保留在 records 下。生成内容不写 reviewed.jsonl、正式词书或手机资源。发布另行确认。
+- sample.html 每个异常类别抽一条，完整记录在 review.html。抽样不改变任何条目的状态。
