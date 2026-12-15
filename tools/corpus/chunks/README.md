@@ -34,3 +34,23 @@ PYTHONPATH=services/api services/api/.venv/bin/python -m unittest tools.corpus.t
 cd apps/mobile
 flutter test --no-pub --dart-define=CHUNK_PREVIEW="$HOME/.acquireenglish/chunk-factory/review300/draft.json" test/chunk_library_test.dart
 ```
+
+## 后台候选词典（不进入客户端）
+
+在仓库根目录运行一次 `python3 tools/corpus/chunk_factory.py import-wordnet`，或加 `--xml /path/to/english-wordnet-2026.xml.gz` 离线安装。使用 [2026 版 GWA XML](https://en-word.net/static/english-wordnet-2026.xml.gz)，校验压缩文件 SHA-256、版本、许可、记录总数和外键后原子替换。可用 `--verify-csv /path/to/FreeChunks-OEWN2026.zip` 复核先前两张 CSV 的拼写、词性、动词义项数和同义词集。默认使用 ~/.acquireenglish/chunk-factory，其他工作目录需要独立初始化。没有安装索引时保留原有提取方式。
+
+后续 build 与既有语料导入命令自动读取同一工作目录内的索引，不联网。只保留由 2 至 5 个小写英文字母单词组成的表达，按完全相同的写法合并。38,350 个候选、41,803 条词义、31,110 个同义词集。一个表达可以具有多个词性。原始名称、许可和修改说明见 SQLite 的 metadata 表及随附的 LICENSE-OEWN.md、WNDB_License.txt，复制或转交数据时应保留。
+
+- wordnet.sqlite3 中 candidate 存标准拼写，sense 保存唯一义项 ID，synset 保存英文定义和语义类别，member 保存同义词集成员（包括单词）。lexical_senses 是关联视图。
+- wordnet-candidates.csv 是这批候选的完整清单，不按审核状态删行。wordnet-senses.csv 逐义项列出释义和同组表达。两者仅供内部使用。
+- queue.jsonl 合并全部来源，同一写法只排一次。词典入选不会增加使用次数。count 仅指本地去重文本匹配数（含句型表），不表示真实英语使用频率或命中具体词义。无匹配时不伪造例句。词典词头中的动词提示用于同频排序，技术术语可能仍需淘汰。
+- 仅词典支持的候选在 approved 记录中还必须有 lexical_sense，值取该表达的具体 sense_id。AI 草稿只接收候选表达，编辑应核定语义并原创例句。词典匹配不产生审核决定，不代表可以发布原始数据。不要向 App 提供数据库、原始释义、来源标记或内部队列。公开快照仅输出既有教学字段。
+
+内部查证示例：
+
+```sql
+SELECT l.sense_id,l.pos,l.definition,group_concat(m.lemma,' | ') AS alternatives
+FROM lexical_senses l LEFT JOIN member m
+ ON m.synset_id=l.synset_id AND m.lemma<>l.phrase
+WHERE l.phrase='pick up' GROUP BY l.sense_id;
+```
