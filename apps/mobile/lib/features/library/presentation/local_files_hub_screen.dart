@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../router/app_router.dart';
 import '../../import_course/presentation/import_course_screen.dart';
 import '../../import_course/presentation/netdisk_import_sheet.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -39,6 +40,8 @@ class _LocalMediaRow {
     this.formatTag = '',
     this.bytes,
     this.modified,
+    this.courseId,
+    this.episodeId,
   });
 
   final _MediaKind kind;
@@ -52,6 +55,10 @@ class _LocalMediaRow {
   final int? bytes;
   final DateTime? modified;
 
+  /// 视频/字幕所属的课程与剧集，用来把这一行点开成播放器。
+  final String? courseId;
+  final String? episodeId;
+
   _LocalMediaRow withStat(FileStat st) => _LocalMediaRow(
         kind: kind,
         name: name,
@@ -61,6 +68,8 @@ class _LocalMediaRow {
         formatTag: formatTag,
         bytes: st.size,
         modified: st.modified,
+        courseId: courseId,
+        episodeId: episodeId,
       );
 }
 
@@ -279,11 +288,34 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
             )
           else
             for (final _LocalMediaRow row in filtered) ...<Widget>[
-              _FileTile(row: row),
+              _FileTile(
+                row: row,
+                onTap: () => _openRow(context, row),
+              ),
               Divider(height: 1, color: AppDesignTokens.borderGray),
             ],
         ],
       ),
+    );
+  }
+
+  /// 点一行本地视频/字幕：直接进播放器，读本地文件 + 同集字幕。
+  void _openRow(BuildContext context, _LocalMediaRow row) {
+    final String? courseId = row.courseId;
+    final String? episodeId = row.episodeId;
+    if (courseId == null || episodeId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('这条还没有关联到课程，先导入一次再播放')),
+      );
+      return;
+    }
+    context.pushNamed(
+      SGRoute.player.name,
+      pathParameters: <String, String>{'episodeId': episodeId},
+      queryParameters: <String, String>{
+        'courseId': courseId,
+        'autoplay': '1',
+      },
     );
   }
 
@@ -313,6 +345,8 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
               sideLabel: course.sourceLabel,
               path: asset,
               formatTag: ext,
+              courseId: course.id,
+              episodeId: ep.id,
             ),
           );
         }
@@ -330,6 +364,8 @@ class _LocalFilesHubScreenState extends ConsumerState<LocalFilesHubScreen> {
               sideLabel: course.sourceLabel,
               path: ep.enSubtitleAsset ?? ep.cnSubtitleAsset ?? '',
               formatTag: 'SRT',
+              courseId: course.id,
+              episodeId: ep.id,
             ),
           );
         }
@@ -554,9 +590,10 @@ class _TabStrip extends StatelessWidget {
 }
 
 class _FileTile extends StatelessWidget {
-  const _FileTile({required this.row});
+  const _FileTile({required this.row, required this.onTap});
 
   final _LocalMediaRow row;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -569,7 +606,9 @@ class _FileTile extends StatelessWidget {
     final String sideBottom = row.modified == null
         ? (sizeText.isEmpty ? '' : row.sideLabel)
         : _formatModified(row.modified!);
-    return Padding(
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: <Widget>[
@@ -663,6 +702,7 @@ class _FileTile extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

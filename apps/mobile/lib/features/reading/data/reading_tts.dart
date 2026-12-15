@@ -130,8 +130,8 @@ Future<String> prefetchReadingSpeechUrl(
       .readingSpeech(spoken, voice.aliyunVoiceId);
 }
 
-/// Synthesize only through the authenticated ECS Aliyun endpoint.
-/// Never falls back to device/Edge TTS (keeps reading voice consistent).
+/// 朗读单句：优先云端真人音色（内容寻址缓存），拿不到就退到设备英文语音，
+/// 不再因为「这一句还没生成」直接报「朗读暂不可用」。
 Future<void> speakReadingText(
   WidgetRef ref,
   String text, {
@@ -142,14 +142,21 @@ Future<void> speakReadingText(
   if (spoken.isEmpty) return;
   final ReadingTtsGender voice =
       (gender ?? loadReadingTtsGender()).asBookPairVoice;
-  final String url = await ref
-      .read(acquireApiClientProvider)
-      .readingSpeech(spoken, voice.aliyunVoiceId);
+  String? url;
+  try {
+    url = await ref
+        .read(acquireApiClientProvider)
+        .readingSpeech(spoken, voice.aliyunVoiceId);
+  } catch (_) {
+    url = null;
+  }
   await ref
       .read(wordPronunciationServiceProvider)
-      .playRecordingOnly(
+      .speak(
         spoken,
         recordedUrl: url,
-        rate: rate ?? 1.0,
+        rate: rate,
+        preferCloud: false,
+        allowSynthesisFallback: true,
       );
 }

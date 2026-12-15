@@ -18,6 +18,7 @@ class ShellTopChrome extends ConsumerWidget {
     this.searchHint = '搜索',
     this.onSearchTap,
     this.onFilesTap,
+    this.onBack,
     this.showNotifications = true,
     this.filesLabeled = false,
     this.showSidebarBack = true,
@@ -27,6 +28,10 @@ class ShellTopChrome extends ConsumerWidget {
   final VoidCallback? onSearchTap;
   final VoidCallback? onFilesTap;
   final bool showNotifications;
+
+  /// 返回上一页。给到就当作真正的返回（例如视频库 → 看看），
+  /// 不再是「展开侧栏」那个点了没反应的箭头。
+  final VoidCallback? onBack;
 
   /// Pencil video-home: show「本地文件」caption under the folder icon.
   final bool filesLabeled;
@@ -38,7 +43,9 @@ class ShellTopChrome extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bool railCollapsed = ref.watch(sidebarCollapsedProvider);
     final String? path = currentRoutePath(context);
-    final bool needsBack = path != null && isSecondaryPagePath(path);
+    final VoidCallback? onBack = this.onBack;
+    final bool needsBack = onBack != null ||
+        (path != null && isSecondaryPagePath(path));
     final bool showRail = !needsBack && showSidebarBack && railCollapsed;
 
     return Padding(
@@ -48,7 +55,7 @@ class ShellTopChrome extends ConsumerWidget {
           if (needsBack) ...<Widget>[
             PadBackButton(
               tooltip: '返回',
-              onPressed: () => popOrReturnPrimary(context),
+              onPressed: onBack ?? () => popOrReturnPrimary(context),
             ),
             const SizedBox(width: 8),
           ] else if (showRail) ...<Widget>[
