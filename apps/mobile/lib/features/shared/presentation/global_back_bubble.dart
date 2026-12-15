@@ -138,14 +138,20 @@ class _GlobalBackBubbleState extends State<GlobalBackBubble> {
 
   Future<void> _back() async {
     HapticFeedback.selectionClick();
+    final String path =
+        widget.router.routerDelegate.currentConfiguration.uri.path;
+    // 先尝试弹栈；页面里若有 PopScope 之类拦下 pop，再退回到「跳一级路由」，
+    // 保证这个按钮点了永远有反应。
+    bool popped = false;
     final NavigatorState? nav = _nested;
     if (nav != null && nav.mounted && nav.canPop()) {
-      await nav.maybePop();
+      popped = await nav.maybePop();
     } else if (widget.probe.canPopPage) {
-      await widget.router.routerDelegate.navigatorKey.currentState?.maybePop();
-    } else {
-      final String path =
-          widget.router.routerDelegate.currentConfiguration.uri.path;
+      final NavigatorState? root =
+          widget.router.routerDelegate.navigatorKey.currentState;
+      if (root != null && root.canPop()) popped = await root.maybePop();
+    }
+    if (!popped && path.isNotEmpty) {
       widget.router.go(
         isPrimaryPagePath(path) ? '/home' : primaryRouteFor(path),
       );
