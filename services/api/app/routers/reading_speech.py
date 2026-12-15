@@ -310,6 +310,12 @@ async def speech(
             "provider": "aliyun-cache",
             "hash": hit["hash"],
         }
+    from app.services.compute_routing import online_tts_provider
+
+    if online_tts_provider() == "local_gpu":
+        # Dynamic replies are not present in the GPU pre-generated book cache.
+        # Let the player use its device engine without invoking blocked CosyVoice.
+        return {"provider": "device", "voice": voice, "audio_url": "", "fallback": "device_tts"}
     tmp_path: str | None = None
     try:
         with NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:

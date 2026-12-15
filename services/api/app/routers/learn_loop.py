@@ -740,12 +740,35 @@ async def tutor_ask(
     }
 
 
+@router.post("/tutor/reading-asr")
+async def reading_asr(
+    audio: UploadFile = File(...),
+    user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    started = time.perf_counter()
+    raw = await audio.read(8_000_001)
+    if len(raw) > 8_000_000:
+        raise HTTPException(400, "录音过大，请缩短后再试")
+    try:
+        text = await tutor_asr_svc.transcribe_reading_answer(raw)
+    except ValueError as exc:
+        raise HTTPException(400, "请检查录音并在一分钟内完成回答") from exc
+    except (RuntimeError, OSError, httpx.HTTPError, TimeoutError, LookupError, TypeError):
+        raise HTTPException(503, "伴读转写暂不可用，请稍后再试") from None
+    elapsed = int((time.perf_counter() - started) * 1000)
+    return {"text": text, "source": "dashscope" if text else "no_speech",
+            "timings": {"asr_ms": elapsed, "route_ms": elapsed}}
+
+
 @router.post("/tutor/asr")
 async def tutor_asr(
     audio: UploadFile = File(...),
     user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Hold-to-talk: learner audio → plain text (DashScope on ECS)."""
+    # Pre-0.2.672 ReadingCompanionClient uses this exact multipart filename.
+    if audio.filename == "answer.m4a":
+        return await reading_asr(audio, user)
     t0 = time.perf_counter()
     raw = await audio.read()
     if len(raw) > 8_000_000:

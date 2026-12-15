@@ -123,6 +123,9 @@ class _ReadingCompanionScreenState
   bool _readbackRecording = false;
 
   bool _answeringRecording = false;
+  bool _switchingMic = false;
+  bool _transcribing = false;
+  Timer? _answerLimit;
   String? _answerRecordingPath;
 
   ReadingCompanionClient get _client => ReadingCompanionClient(
@@ -175,6 +178,7 @@ class _ReadingCompanionScreenState
   void dispose() {
     _stopVoice?.call();
     _mouth.dispose();
+    _answerLimit?.cancel();
     unawaited(_answerRecorder.dispose());
     unawaited(_readbackSub?.cancel());
     unawaited(_readbackMic?.dispose());
@@ -267,8 +271,25 @@ class _ReadingCompanionScreenState
   }
 
   Future<void> _toggleAnswerRecording() async {
-    if (_busy || _awaitingReadback) return;
+    if (_busy || _awaitingReadback || _switchingMic) return;
+    _switchingMic = true;
+    try {
+      await _changeRecording();
+    } catch (_) {
+      _answerLimit?.cancel();
+      if (!mounted) return;
+      setState(() {
+        _answeringRecording = false;
+        _error = '录音中断，请再试一次或改用文字。';
+      });
+    } finally {
+      _switchingMic = false;
+    }
+  }
+
+  Future<void> _changeRecording() async {
     if (_answeringRecording) {
+      _answerLimit?.cancel();
       await _stopAnswerRecording();
       return;
     }
@@ -284,9 +305,14 @@ class _ReadingCompanionScreenState
     final Directory dir = await getTemporaryDirectory();
     final String path =
         '${dir.path}/companion-answer-${DateTime.now().millisecondsSinceEpoch}.m4a';
+    if (!mounted || _busy) return;
     await _answerRecorder.start(const RecordConfig(), path: path);
     if (!mounted) return;
     setState(() {
+      _error = null;
+      _answerLimit = Timer(const Duration(seconds: 55), () {
+        if (mounted && _answeringRecording) unawaited(_toggleAnswerRecording());
+      });
       _answeringRecording = true;
       _answerRecordingPath = path;
     });
@@ -295,13 +321,19 @@ class _ReadingCompanionScreenState
   Future<void> _stopAnswerRecording() async {
     final String? recorded = await _answerRecorder.stop();
     final String filePath = (recorded ?? _answerRecordingPath ?? '').trim();
+    if (!mounted) {
+      if (filePath.isNotEmpty && await File(filePath).exists())
+        await File(filePath).delete();
+      return;
+    }
     setState(() {
       _answeringRecording = false;
       _answerRecordingPath = null;
     });
     if (filePath.isEmpty || !File(filePath).existsSync()) return;
-    final List<int> bytes = await File(filePath).readAsBytes();
     try {
+      final List<int> bytes = await File(filePath).readAsBytes();
+      if (!mounted) return;
       if (bytes.length < 256) {
         if (!mounted) return;
         ScaffoldMessenger.of(
@@ -311,7 +343,13 @@ class _ReadingCompanionScreenState
       }
       if (_busy) return;
       setState(() => _busy = true);
-      final Map<String, dynamic> asr = await _client.transcribe(bytes: bytes);
+      _transcribing = true;
+      final Map<String, dynamic> asr;
+      try {
+        asr = await _client.transcribe(bytes: bytes);
+      } finally {
+        _transcribing = false;
+      }
       final String text = '${asr['text'] ?? ''}'.trim();
       if (!mounted) return;
       if (text.isEmpty) {
@@ -322,7 +360,8 @@ class _ReadingCompanionScreenState
         return;
       }
       setState(() => _busy = false);
-      await _submitAnswerText(text);
+      // Release the recorder while Mia speaks so the next tap can interrupt.
+      unawaited(_submitAnswerText(text));
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -373,6 +412,7 @@ class _ReadingCompanionScreenState
     try {
       await player.speak(
         text,
+        preferCloud: false,
         onSpeechWav: (bytes) {
           if (mounted && _stopVoice == stop) _mia.waveform(bytes);
         },
@@ -919,8 +959,11 @@ class _ReadingCompanionScreenState
               child: const Text('换个问题'),
             ),
           if (_busy)
-            const Column(
-              children: [Text('老师正在准备回答…'), LinearProgressIndicator()],
+            Column(
+              children: [
+                Text(_transcribing ? '正在听你的回答…' : '老师正在准备回答…'),
+                const LinearProgressIndicator(),
+              ],
             )
           else if (!_chat && _currentQuestion == null)
             TextButton(
@@ -1085,7 +1128,9 @@ class _ReadingCompanionScreenState
               controller: _answerController,
               enabled: !_busy && !_awaitingReadback && !_answeringRecording,
               decoration: InputDecoration(
-                hintText: _chat
+                hintText: _answeringRecording
+                    ? '正在录音，点停止发送（最长55秒）'
+                    : _chat
                     ? '说说你的想法，也可以问老师'
                     : _awaitingRetry
                     ? '用自己的话再说一遍'

@@ -76,7 +76,7 @@ class ReadingCompanionClient {
       ),
     });
     final Response<dynamic> response = await _dio.post<dynamic>(
-      _resolve('api/learn-loop/tutor/asr'),
+      _resolve('api/learn-loop/tutor/reading-asr'),
       data: form,
       options: Options(
         headers: _headers,
