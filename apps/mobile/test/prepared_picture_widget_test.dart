@@ -97,6 +97,8 @@ class _Room {
 
   Future<void> open({
     bool guided = true,
+    bool lastPage = true,
+    String reply = _reply,
     DateTime Function()? clock,
     bool slow = false,
     Completer<String>? voiceDelay,
@@ -123,7 +125,7 @@ class _Room {
                 Response<Map<String, Object>>(
                   requestOptions: opts,
                   data: opts.uri.path == _ask
-                      ? const <String, String>{'reply': _reply}
+                      ? <String, String>{'reply': reply}
                       : _page,
                 ),
               );
@@ -138,10 +140,10 @@ class _Room {
     addTearDown(pictures.dispose);
     final CompanionBook book = CompanionBook(
       index: 1,
-      length: 2,
+      length: lastPage ? 2 : 3,
       pageAt: (int i) => CompanionPage(
         number: i + 1,
-        total: 2,
+        total: lastPage ? 2 : 3,
         title: 'Art',
         imageUrl: 'https://example.org/page-$i.jpg',
       ),
@@ -197,6 +199,47 @@ class _Room {
 }
 
 void main() {
+  for (final bool last in [false, true]) {
+    testWidgets('a missing view never turns into homework (last page $last)', (
+      tester,
+    ) async {
+      final room = _Room(tester);
+      await room.open(
+        guided: false,
+        lastPage: last,
+        reply:
+            "I don't have the page in front of me. What else do you see on it?",
+      );
+      await room.say('My pencil is blue.');
+      expect(room.calls.where((call) => call.uri.path == _ask), hasLength(1));
+      expect(room.heard.join(' '), isNot(contains("don't have the page")));
+      expect(room.heard.last, isNot(contains('?')));
+      if (last) {
+        expect(find.text('结束并返回'), findsOneWidget);
+      } else {
+        expect(find.byType(TextField), findsOneWidget);
+        expect(room.heard.last, contains('turn the page'));
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets(
+    'what comes next at the end closes locally without a tutor call',
+    (tester) async {
+      final room = _Room(tester);
+      await room.open(guided: false);
+      await room.say('A clown face. What comes next?');
+      expect(room.calls.where((call) => call.uri.path == _ask), isEmpty);
+      expect(room.heard.last, contains('end of the story'));
+      expect(find.text('结束并返回'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 15));
+      expect(room.heard.last, contains('end of the story'));
+      expect(find.byType(TextField), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   test(
     'grounded lessons skip unreadable pages and do not treat title-page metadata as a prompt',
     () {
@@ -259,18 +302,16 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a repeat loop in free chat ends at the third prompt', (
+  testWidgets('a repeated question on the last story page closes the room', (
     tester,
   ) async {
     final room = _Room(tester);
     await room.open(guided: false);
     await room.say('My pencil is blue.');
+    expect(room.heard.last, _reply);
     await room.say('I draw old trains.');
-    await room.say('I draw old trains.');
-    expect(room.heard.where((s) => s == _reply).length, lessThanOrEqualTo(2));
-    expect(room.heard.last, contains('pause here'));
-    await tester.tap(find.text('提前下课'));
-    await room.step();
+    expect(room.heard.where((s) => s == _reply), hasLength(1));
+    expect(room.heard.last, contains('end of the story'));
     expect(find.text('结束并返回'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });

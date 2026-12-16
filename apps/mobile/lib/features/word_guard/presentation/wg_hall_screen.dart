@@ -105,7 +105,7 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          for (final String id in stage.enemyPool.take(3))
+                          for (final String id in forestPreview(stage).take(3))
                             GestureDetector(
                               onTap: () =>
                                   openForestCinema(context, initial: id),

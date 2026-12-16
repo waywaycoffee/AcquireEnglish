@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../../constants/endpoints.dart';
 import '../../domain/word_guard_assets.dart';
+import '../../domain/forest_team.dart';
 import '../../domain/word_guard_collectibles.dart';
 import '../../domain/word_guard_stages.dart';
 import '../wg_skills.dart';
@@ -18,6 +19,23 @@ const specialArt = <String, String>{
   'heal': 'bloom',
   'split': 'twins',
 };
+
+Iterable<String> forestPreview(
+  WordGuardStage stage, {
+  bool endless = false,
+}) sync* {
+  for (final kind in endless ? forestKinds : stage.enemyPool) {
+    yield specialArt[kind] ?? kind;
+  }
+  if (forestRanged(
+    stage: stage.id,
+    wave: stage.waveCount,
+    spawn: 3,
+    endless: endless,
+  )) {
+    yield 'moth';
+  }
+}
 
 const Map<String, (String, String)> forestEnemies = <String, (String, String)>{
   'slime': ('蘑菇蹦跳', 'assets/word_guard/mob_mushroom_puff.webp'),
@@ -76,6 +94,24 @@ class ForestFilm {
         ForestFilmGroup.pets,
         art: WordGuardAssets.petFull(pet.id),
       ),
+    const ForestFilm(
+      'moth',
+      '星莓灯蛾',
+      ForestFilmGroup.mobs,
+      art: 'assets/word_guard/mob_moth.webp',
+    ),
+    const ForestFilm(
+      'bloom',
+      '蜜露伞灵',
+      ForestFilmGroup.mobs,
+      art: 'assets/word_guard/mob_bloom.webp',
+    ),
+    const ForestFilm(
+      'twins',
+      '双芯软糖怪',
+      ForestFilmGroup.mobs,
+      art: 'assets/word_guard/mob_twins.webp',
+    ),
     for (final MapEntry<String, (String, String)> e in forestEnemies.entries)
       ForestFilm(e.key, e.value.$1, ForestFilmGroup.mobs, art: e.value.$2),
     for (final WordGuardStage stage in kWordGuardStages)
@@ -178,9 +214,7 @@ class ForestMedia {
           );
 
   Future<File> load(String id, {bool movie = false}) {
-    final String file = !movie && specialArt.values.contains(id)
-        ? '$id.webp'
-        : '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
+    final String file = '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
     return _pending.putIfAbsent(
       file,
       () => _download(file).whenComplete(() {
@@ -268,6 +302,12 @@ class ForestMedia {
   }
 }
 
+Rect specialFrame(ui.Image image, int frame) {
+  final side = image.width / 3;
+  final index = frame % 9;
+  return Rect.fromLTWH((index % 3) * side, (index ~/ 3) * side, side, side);
+}
+
 Rect forestFrame(ui.Image image, double t) {
   final int index = (t * 25).floor().clamp(0, 24);
   final double side = image.width / 5;
@@ -305,7 +345,8 @@ class _ForestPortraitState extends State<ForestPortrait>
   void initState() {
     super.initState();
     _clock.addListener(() {
-      _frame.value = (_clock.value * 25).floor().clamp(0, 24);
+      final count = specialArt.values.contains(widget.id) ? 9 : 25;
+      _frame.value = (_clock.value * count).floor().clamp(0, count - 1);
     });
   }
 
@@ -363,6 +404,9 @@ class _ForestPortraitState extends State<ForestPortrait>
         }
         return;
       }
+      _clock.duration = Duration(
+        milliseconds: specialArt.values.contains(id) ? 1800 : 2500,
+      );
       _clock.reset();
       _image?.dispose();
       setState(() {
@@ -412,7 +456,9 @@ class ForestFramePainter extends CustomPainter {
     canvas.save();
     canvas.drawImageRect(
       image,
-      forestFrame(image, ((clock.value + offset) % 25) / 25),
+      specialArt.values.contains(id)
+          ? specialFrame(image, clock.value)
+          : forestFrame(image, ((clock.value + offset) % 25) / 25),
       dst,
       Paint()..filterQuality = FilterQuality.low,
     );

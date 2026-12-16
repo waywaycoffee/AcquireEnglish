@@ -71,20 +71,28 @@ Future<void> openCompanionPractice(
   String type = 'reading',
   String level = '',
 }) async {
-  final text = String.fromCharCodes(passage.trim().runes.take(2000));
-  if (text.isEmpty && !(conversation && type == 'tapbook' && page?.hasPicture == true)) return;
+  final title = page?.title ?? source;
+  final tapbook = type == 'tapbook';
+  final clean = tapbook ? companionPageText(passage, title: title) : passage.trim();
+  final text = String.fromCharCodes(clean.runes.take(2000));
+  final credits = tapbook && text.isEmpty &&
+      (book?.isCreditsPage?.call(book.index) == true ||
+          companionIsCreditsPage(passage, title: title));
+  if (text.isEmpty && !credits && !(conversation && tapbook && page?.hasPicture == true)) return;
   final route = MaterialPageRoute<void>(
     settings: const RouteSettings(name: '/companion/practice'),
     builder: (_) {
-      if (book != null && book.length > 1) {
+      if (book != null && (book.length > 1 || credits)) {
         return TimedTutorRoom(child: _BookPractice(
           book: book,
           id: id,
           initialText: text,
+          initialCredits: credits,
           level: level,
           conversation: conversation,
         ));
       }
+      if (credits) return _BookBoundary(title: title);
       return TimedTutorRoom(child: ReadingCompanionScreen(
         page: page,
         conversation: conversation,
@@ -107,6 +115,7 @@ class _BookPractice extends StatefulWidget {
     required this.book,
     required this.id,
     required this.initialText,
+    required this.initialCredits,
     required this.level,
     required this.conversation,
   });
@@ -114,6 +123,7 @@ class _BookPractice extends StatefulWidget {
   final CompanionBook book;
   final String id;
   final String initialText;
+  final bool initialCredits;
   final String level;
   final bool conversation;
 
@@ -124,6 +134,10 @@ class _BookPractice extends StatefulWidget {
 class _BookPracticeState extends State<_BookPractice> {
   late int _index = widget.book.index;
   late String? _text = widget.initialText;
+  late final Set<int> _credits = {if (widget.initialCredits) widget.book.index};
+
+  bool _isCredits(int index) =>
+      _credits.contains(index) || widget.book.isCreditsPage?.call(index) == true;
   int _request = 0;
   bool _confirmAll = false;
 
@@ -142,7 +156,12 @@ class _BookPracticeState extends State<_BookPractice> {
     if (changed) widget.book.onPageChanged(index);
     String text;
     try {
-      text = String.fromCharCodes((await _textAt(index)).trim().runes.take(2000));
+      final raw = _isCredits(index) ? '' : await _textAt(index);
+      if (!mounted || request != _request) return;
+      final title = widget.book.pageAt(index).title;
+      if (companionIsCreditsPage(raw, title: title)) _credits.add(index);
+      final clean = companionPageText(raw, title: title);
+      text = String.fromCharCodes(clean.runes.take(2000));
     } catch (_) {
       text = '';
     }
@@ -154,6 +173,15 @@ class _BookPracticeState extends State<_BookPractice> {
   Widget build(BuildContext context) {
     final CompanionPage page = widget.book.pageAt(_index);
     final String text = _text ?? '';
+    if (_isCredits(_index)) {
+      final next = widget.book.storyPageFrom(_index + 1);
+      final previous = widget.book.storyPageFrom(_index - 1, backwards: true);
+      return _BookBoundary(
+        title: page.title,
+        onContinue: next == null ? null : () => _goTo(next),
+        onReview: previous == null ? null : () => _goTo(previous),
+      );
+    }
     return ReadingCompanionScreen(
       key: ValueKey((_index, _request, _text != null)),
       page: page,
@@ -161,6 +189,7 @@ class _BookPracticeState extends State<_BookPractice> {
         index: _index,
         length: widget.book.length,
         pageAt: widget.book.pageAt,
+        isCreditsPage: _isCredits,
         textAt: _textAt,
         onPageChanged: _goTo,
       ),
@@ -174,6 +203,46 @@ class _BookPracticeState extends State<_BookPractice> {
       materialType: 'tapbook',
       chunkText: text,
       level: widget.level,
+    );
+  }
+}
+
+/// A title or imprint is a navigation point, never a teaching or visual task.
+/// Opening the last page directly does not award credit for reading the book.
+class _BookBoundary extends StatelessWidget {
+  const _BookBoundary({required this.title, this.onContinue, this.onReview});
+
+  final String title;
+  final VoidCallback? onContinue;
+  final VoidCallback? onReview;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final end = onContinue == null;
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(Icons.auto_stories_rounded, size: 48, color: theme.colorScheme.primary),
+            const SizedBox(height: 16),
+            Text(end ? '故事到这里就结束了' : '从正文开始吧',
+                style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(end ? '这是书目信息页，无需跟读。' : '跳过书名和作者信息，跟老师一起读故事。'),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onContinue ?? () => Navigator.of(context).maybePop(),
+              icon: Icon(end ? Icons.check_rounded : Icons.arrow_forward_rounded),
+              label: Text(end ? '结束并返回' : '进入正文'),
+            ),
+            if (onReview != null)
+              TextButton(onPressed: onReview, child: const Text('回看上一页正文')),
+          ]),
+        ),
+      ),
     );
   }
 }
@@ -300,8 +369,17 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   final _answerFocus = FocusNode();
   String get _guideText => _hasBook && !usablePageText(widget.chunkText)
       ? '' : widget.chunkText;
-  late ReadingGuide _guide =
-      ReadingGuide(_guideText, reviewPrompt: widget.reviewPrompt);
+  bool get _lastStoryPage {
+    if (!_hasBook || widget.lesson != null) return false;
+    final book = widget.book;
+    if (book != null) return book.storyPageFrom(book.index + 1) == null;
+    final page = widget.page;
+    return page != null && page.total > 0 && page.number == page.total;
+  }
+
+  ReadingGuide _pageGuide() => ReadingGuide(_guideText,
+      reviewPrompt: widget.reviewPrompt, lastPage: _lastStoryPage);
+  late ReadingGuide _guide = _pageGuide();
   bool _free = false;
   bool _looking = false;
   int _focusIndex = 0;
@@ -323,6 +401,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final id = widget.pictureBookId;
     final page = widget.page;
     if (id == null || page == null || !page.hasPicture || !_chat || widget.loadingPage) return null;
+    final book = widget.book;
+    if (book != null && book.isCreditsPage?.call(book.index) == true) return null;
     return (bookId: id, index: widget.book?.index ?? 0,
       imagePath: Uri.tryParse(page.imageUrl)?.path ?? '');
   }
@@ -397,7 +477,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _hintTimer?.cancel();
     _endHandsFree();
     _recentQuestions.clear();
-    _guide = ReadingGuide(_guideText, reviewPrompt: widget.reviewPrompt);
+    _guide = _pageGuide();
     if (_waitingForTutor || _looking) {
       _turnGeneration++;
       _tutorRequest?.cancel();
@@ -514,6 +594,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (!_hasBook) return lesson?.excerpt ?? widget.chunkText;
     final guidance = _profile.tutorContext([widget.chunkText]);
     final lines = <String>[
+      if (_lastStoryPage)
+        '这是故事的最后一页。回应孩子的想法，简短收尾。不要预测后文、要求翻页或追问下一件事。',
       if (_picture.items.isNotEmpty) _picture.evidence,
       if (_focus != null) '当前在讨论画面 ${_focus!.side}，以最近一轮对话为准。孩子也可能在说自己的生活，不把个人经历按画面判错。',
       if (_guided == null && _recentQuestions.where((s) => s.contains('?')).length >= 4)
@@ -685,10 +767,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         title: widget.page?.title ?? widget.source, child: child, text: text);
   }
 
-  Future<void> _deliver(String line) async {
+  Future<void> _deliver(String line, {bool endStory = false}) async {
     if (!mounted) return;
     final last = _messages.lastOrNull;
-    if (last?.role == 'child') {
+    if (!endStory && last?.role == 'child') {
       final lesson = _guided;
       final wasPicture = _pictureTurn != null;
       final freeChat = _chat && !wasPicture && lesson == null;
@@ -706,6 +788,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _focus = null;
         if (!freeChat) _recentQuestions.clear();
         line = exit;
+        endStory = _lastStoryPage;
         if (lesson != null && !lesson.finished) {
           // Never pass or score a question on behalf of the learner.
           if (wasPicture) {
@@ -719,11 +802,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
     }
     final room = TimedTutorRoom.of(context);
-    final closing = room?.windingDown == true;
+    final closing = endStory || room?.windingDown == true;
     if (closing) {
+      _hintTimer?.cancel();
       _endHandsFree();
-      // No new question when the learner has less than half a minute left.
-      line = "Let's stop here for today. See you next time!";
+      _pictureTurn = null;
+      _focus = null;
+      line = endStory
+          ? "That's the end of the story. Thanks for reading with me!"
+          : "Let's stop here for today. See you next time!";
     }
     final edit = _messages.lastOrNull?.correction;
     if (edit != null && !line.toLowerCase().contains(edit.corrected.toLowerCase()) &&
@@ -736,12 +823,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _rememberLine(line, child: false);
     setState(() {
       _messages.add(_ChatMsg(role: 'ai', text: line));
-      _busy = false;
+      _busy = closing && room != null;
     });
     final bool first = _chat && _firstQuestion && (widget.lesson != null || _focus != null || _guide.nudge != null);
     final bool pictureOpening = _pictureTurn != null && line.endsWith(_pictureTurn!.opening);
     final int generation = _turnGeneration;
-    final played = await _playLine(line, reply: true);
+    final playback = _playLine(line, reply: true);
+    final played = closing
+        ? await playback.timeout(const Duration(seconds: 10), onTimeout: () => false)
+        : await playback;
     if (!mounted || generation != _turnGeneration) return;
     if (closing) {
       room?.finish();
@@ -1531,6 +1621,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     });
     try {
       final previous = history.where((m) => m.role == 'ai').lastOrNull?.text ?? '';
+      if (_lastStoryPage && asksBeyondStory(spoken)) {
+        await _deliver('', endStory: true);
+        return;
+      }
       if (_chat && intent == ReadingIntent.pause) {
         _endHandsFree();
         await _deliver("Take your time. I'm listening.");
@@ -1642,8 +1736,24 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           _messages.last.text == spoken && correction == null) {
         _messages.last = _childLine(spoken, feedback: edit);
       }
+      if (_hasBook && asksForUnavailablePage(reply)) {
+        _endHandsFree();
+        _pictureTurn = null;
+        _focus = null;
+        if (lesson != null) {
+          await _advanceLesson(lesson, spoken);
+        } else {
+          await _deliver("Let's leave that picture for now. You can turn the page when you're ready.",
+              endStory: _lastStoryPage);
+        }
+        return;
+      }
       if (lesson != null) {
         await _advanceLesson(lesson, spoken, feedback: reply);
+        return;
+      }
+      if (_lastStoryPage && asksBeyondStory(reply)) {
+        await _deliver('', endStory: true);
         return;
       }
       await _deliver(reply);

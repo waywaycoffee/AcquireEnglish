@@ -62,7 +62,7 @@ class _TapPictureBookReaderScreenState
     if (!mounted || page != _currentPage) throw StateError('Page changed');
     final en = await _lessonText(page);
     if (!mounted || page != _currentPage) throw StateError('Page changed');
-    return CompanionPassage(book.title, [en, page.zhText].join('\n'),
+    return CompanionPassage(book.title, _passage(page, en),
       type: 'tapbook', id: widget.bookId, book: _companionBook(book), level: book.level,
       page: CompanionPage(title: book.title, number: page.index,
           total: book.pages.length, imageUrl: page.imageUrl));
@@ -717,6 +717,7 @@ class _TapPictureBookReaderScreenState
 
   ImmersiveTutorLaunchContext _companionLaunchForPage(TapPicturePage page) {
     final List<String> tokens = TapKaraokeClock.captionTokens(page);
+    final String en = _pageText(page);
     String excerpt = '';
     if (_karaokeIndex >= 0 && _karaokeIndex < tokens.length) {
       excerpt = tokens[_karaokeIndex].trim();
@@ -724,17 +725,9 @@ class _TapPictureBookReaderScreenState
     if (excerpt.isEmpty && _activeHotspotWord != null) {
       excerpt = _activeHotspotWord!.text.trim();
     }
-    if (excerpt.isEmpty) {
-      excerpt = page.enText.trim();
-    }
-    if (excerpt.isEmpty && tokens.isNotEmpty) {
-      excerpt = tokens.join(' ');
-    }
-    final String zh = page.zhText.trim();
-    final String en = page.enText.trim().isNotEmpty
-        ? page.enText.trim()
-        : tokens.join(' ');
-    final String passage = zh.isEmpty ? en : (en.isEmpty ? zh : '$en\n$zh');
+    if (excerpt.isEmpty || !en.contains(excerpt)) excerpt = en;
+    final String zh = en.isEmpty ? '' : page.zhText.trim();
+    final String passage = _passage(page, en);
     return ImmersiveTutorLaunchContext.fromTapBook(
       bookId: widget.bookId,
       excerpt: excerpt.isNotEmpty ? excerpt : '绘本第 ${page.index} 页',
@@ -872,11 +865,24 @@ class _TapPictureBookReaderScreenState
 
   final _captions = <String, String>{};
   final _recognizing = <String, Future<String>>{};
+  final _creditImages = <String>{};
+
+  bool _isCreditsPage(TapPicturePage page) =>
+      page.isCreditsPage || _creditImages.contains(page.imageUrl);
+
+  String _passage(TapPicturePage page, String en) {
+    if (en.isEmpty || _isCreditsPage(page)) return '';
+    return companionPageText([en, page.zhText].join('\n'), title: _book?.title ?? '');
+  }
 
   String _pageText(TapPicturePage page) {
+    if (_isCreditsPage(page)) return '';
     final String en = _captions[page.imageUrl] ?? page.enText.trim();
     if (en.isNotEmpty) return en;
-    return TapKaraokeClock.captionTokens(page).join(' ').trim();
+    return companionBookText(
+      TapKaraokeClock.captionTokens(page).join(' '),
+      title: _book?.title ?? '',
+    );
   }
 
   String get _pageEnText {
@@ -891,11 +897,13 @@ class _TapPictureBookReaderScreenState
       final reader = TextRecognizer(script: TextRecognitionScript.latin);
       try {
         final result = await reader.processImage(InputImage.fromFilePath(file.path));
-        final caption = bookCaption(
-          result.blocks.expand((block) => block.lines.map((line) => line.text)),
-        );
+        final lines = result.blocks.expand((block) => block.lines.map((line) => line.text));
+        final String title = _book?.title ?? '';
+        final String caption = bookCaption(lines, title: title);
         if (mounted && caption.isNotEmpty) {
           setState(() => _captions[url] = caption);
+        } else if (mounted && companionIsCreditsPage(lines.join('\n'), title: title)) {
+          setState(() => _creditImages.add(url));
         }
         return caption;
       } finally {
@@ -909,11 +917,9 @@ class _TapPictureBookReaderScreenState
   }
 
   Future<String> _lessonText(TapPicturePage page, {bool quiet = false}) async {
-    final text = companionBookText(_pageText(page), title: _book?.title ?? '');
-    if (usablePageText(text) && !RegExp(
-      r'illustrated by|written by|fountas\s*&\s*pinnell|reading recovery',
-      caseSensitive: false,
-    ).hasMatch(text)) return text;
+    if (_isCreditsPage(page)) return '';
+    final String text = _pageText(page);
+    if (usablePageText(text)) return text;
     final messenger = quiet ? null : ScaffoldMessenger.maybeOf(context);
     final notice = messenger?.showSnackBar(const SnackBar(
       content: Text('正在识别本页英文…'),
@@ -925,7 +931,7 @@ class _TapPictureBookReaderScreenState
         : await _recognizing.putIfAbsent(url, () => _recognizePage(url));
     if (mounted && messenger != null) {
       notice?.close();
-      if (result.isEmpty && identical(page, _currentPage)) {
+      if (result.isEmpty && !_isCreditsPage(page) && identical(page, _currentPage)) {
         messenger.showSnackBar(
           const SnackBar(content: Text('没能读出本页英文，请换一页或重试。')),
         );
@@ -937,6 +943,7 @@ class _TapPictureBookReaderScreenState
   CompanionBook _companionBook(TapPictureBookMedia book) => CompanionBook(
     index: _pageIndex,
     length: book.pages.length,
+    isCreditsPage: (index) => _isCreditsPage(book.pages[index]),
     pageAt: (index) {
       final page = book.pages[index];
       return CompanionPage(
@@ -949,9 +956,7 @@ class _TapPictureBookReaderScreenState
     textAt: (index) async {
       final page = book.pages[index];
       final english = await _lessonText(page, quiet: true);
-      if (english.isEmpty) return '';
-      return [english, if (page.zhText.trim().isNotEmpty) page.zhText.trim()]
-          .join('\n');
+      return _passage(page, english);
     },
     onPageChanged: (index) {
       if (!mounted || !identical(book, _book) || _pageIndex == index) return;
@@ -988,13 +993,9 @@ class _TapPictureBookReaderScreenState
       return;
     }
     final String en = await _lessonText(page, quiet: page.imageUrl.isNotEmpty);
-    if (!mounted || !identical(page, _currentPage) || (en.isEmpty && page.imageUrl.isEmpty)) return;
-    final String zh = page.zhText.trim();
-    final String excerpt = <String>[
-      en,
-      if (zh.isNotEmpty) zh,
-    ].join('\n');
-    await _openPagePractice(book, page, excerpt, conversation: true);
+    if (!mounted || !identical(page, _currentPage)) return;
+    if (en.isEmpty && page.imageUrl.isEmpty && !_isCreditsPage(page)) return;
+    await _openPagePractice(book, page, _passage(page, en), conversation: true);
   }
 
   Future<void> _openGuidedLesson() async {
@@ -1058,12 +1059,13 @@ class _TapPictureBookReaderScreenState
     }
     final bool pictureChat = choice == 'chat' && page.imageUrl.isNotEmpty;
     final String en = await _lessonText(page, quiet: pictureChat);
-    if (!mounted || !identical(page, _currentPage) || (en.isEmpty && !pictureChat)) return;
-    final String zh = page.zhText.trim();
-    final String excerpt = <String>[
-      if (en.isNotEmpty) en,
-      if (zh.isNotEmpty) zh,
-    ].join('\n');
+    if (!mounted || !identical(page, _currentPage)) return;
+    if (_isCreditsPage(page)) {
+      await _openPagePractice(book, page, '', conversation: choice == 'chat');
+      return;
+    }
+    if (en.isEmpty && !pictureChat) return;
+    final String excerpt = _passage(page, en);
     final String clipped = excerpt.length > 1200
         ? '${excerpt.substring(0, 1200)}…'
         : excerpt;
@@ -1236,7 +1238,7 @@ class _TapPictureBookReaderScreenState
         ImmersiveTutorLaunchContext.fromTapBook(
       bookId: widget.bookId,
       excerpt: _actionWord,
-      passage: _pageEnText.isNotEmpty ? _pageEnText : page.enText,
+      passage: _pageEnText,
       chinese: _actionMeaning.isNotEmpty ? _actionMeaning : page.zhText,
       pageIndex: page.index,
     );
@@ -1404,19 +1406,20 @@ class _TapPictureBookReaderScreenState
               final page = _currentPage!;
               await _pauseForStudy();
               final text = await _lessonText(page);
-              if (!mounted || !identical(page, _currentPage)) return;
+              if (!mounted || text.isEmpty || !identical(page, _currentPage)) return;
               await openChunkStudio(context, sentence: text, fromPage: true);
             }),
           IconButton(tooltip: '本页外教课', icon: const Icon(Icons.school_outlined),
-            onPressed: _currentPage==null?null:() async {
-              final page=_currentPage!;
-              final text=await _lessonText(page);
-              if(!mounted||text.isEmpty||!identical(page,_currentPage))return;
+            onPressed: _currentPage == null ? null : () async {
+              final page = _currentPage!;
+              final text = await _lessonText(page);
+              if (!mounted || !identical(page, _currentPage)) return;
+              if (text.isEmpty && !_isCreditsPage(page)) return;
               final book = _book;
               if (book == null) return;
               await _pauseForStudy();
               if (mounted && identical(page, _currentPage)) {
-                await _openPagePractice(book, page, text);
+                await _openPagePractice(book, page, _passage(page, text));
               }
             }),
           TextButton(

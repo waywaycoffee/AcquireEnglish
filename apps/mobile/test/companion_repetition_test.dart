@@ -2,6 +2,91 @@ import 'package:common_learn_english/features/reading/domain/companion_repetitio
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('a missing page cannot become another visual task for the learner', () {
+    expect(
+      asksForUnavailablePage(
+        "I can't see the page, so I don't know what comes next. Can you describe the picture to me?",
+      ),
+      isTrue,
+    );
+    expect(
+      asksForUnavailablePage(
+        "I don't have the page in front of me. What else do you see on it?",
+      ),
+      isTrue,
+    );
+    expect(
+      asksForUnavailablePage('I can see the dog. Where is the ball?'),
+      isFalse,
+    );
+    expect(asksForUnavailablePage("I can't see the moon. Can you?"), isFalse);
+    expect(asksForUnavailablePage("I can't see the picture."), isFalse);
+  });
+
+  test('only close on a request for the next page or the end', () {
+    for (final line in [
+      'A clown face. What comes next?',
+      'What happens next',
+      'Is there a next page?',
+      'Next page, please.',
+      '翻到下一页。',
+      '故事读完了吗？',
+    ]) {
+      expect(asksBeyondStory(line), isTrue, reason: line);
+    }
+    for (final line in [
+      'I do not know what comes next.',
+      'We can draw on the next page.',
+      'What does next mean?',
+      'Can we read that again?',
+      'What comes next in the alphabet?',
+      'I like the ending.',
+    ]) {
+      expect(asksBeyondStory(line), isFalse, reason: line);
+    }
+  });
+
+  test('same reaction with a new phrasing is still one question', () {
+    String? check(String line, {String child = 'Yes!'}) =>
+        companionQuestionExit(
+          reply: line,
+          previousTeacherLines: [
+            'Did it make you laugh when the clown fell down?',
+          ],
+          child: child,
+          freeChat: true,
+        );
+    const again = 'Nice try. Does the clown falling over make you laugh?';
+    expect(check(again), isNotNull);
+    expect(check('Did you laugh when the clown fell?'), isNotNull);
+    expect(check('Did you laugh when the dog fell?'), isNull);
+    expect(check('Why did you laugh when the clown fell?'), isNull);
+    expect(check('Did you cry when the clown fell?'), isNull);
+    expect(check(again, child: 'Please repeat.'), isNull);
+  });
+
+  test(
+    'a fifth unrelated request cannot restart a stalled page through hints',
+    () {
+      for (final child in ["I don't know.", 'Next question.', 'Yes.']) {
+        expect(
+          companionQuestionExit(
+            reply: 'Can you tell me about your pet?',
+            previousTeacherLines: [
+              'Tell me about the show.',
+              'What do you see?',
+              'Where are they?',
+              'Did you laugh?',
+            ],
+            child: child,
+            freeChat: true,
+          ),
+          isNotNull,
+        );
+      }
+    },
+  );
+
   test(
     'free chat remembers a prediction across long tangents and yields the floor',
     () {

@@ -2769,10 +2769,9 @@ class _SpecialFrame extends CustomPainter {
     } else if (mob.fragment && mob.age < .36) {
       frame = mob.age < .18 ? 6 : 7;
     }
-    final side = image.width / 3;
     canvas.drawImageRect(
       image,
-      Rect.fromLTWH((frame % 3) * side, (frame ~/ 3) * side, side, side),
+      specialFrame(image, frame),
       Offset.zero & size,
       Paint()..filterQuality = FilterQuality.low,
     );

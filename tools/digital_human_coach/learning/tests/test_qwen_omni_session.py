@@ -25,6 +25,16 @@ class OmniSessionTest(unittest.TestCase):
         self.assertEqual({"model": "qwen3-asr-flash-realtime"}, session["input_audio_transcription"])
         self.assertNotIn("voice", session)
 
+    def test_patient_turn_keeps_the_selected_voice_and_is_session_local(self):
+        _, _, slow = session_options("listen", self.env, patient=True)
+        _, _, regular = session_options("listen", self.env)
+        self.assertEqual(
+            {"type": "semantic_vad_ec", "silence_duration_ms": 2100},
+            slow["turn_detection"],
+        )
+        self.assertEqual({"type": "semantic_vad"}, regular["turn_detection"])
+        self.assertEqual(regular["audio"], slow["audio"])
+
     def test_explicit_short_answer_trial_and_no_transcription(self):
         self.env.update(QWEN_OMNI_VAD="semantic_vad_ec", QWEN_OMNI_TRANSCRIBE="0")
         self.env["QWEN_REALTIME_URL"] = self.env["QWEN_REALTIME_URL"].replace("cn-beijing", "ap-southeast-1")

@@ -35,6 +35,7 @@ class CompanionBook {
     required this.pageAt,
     required this.textAt,
     required this.onPageChanged,
+    this.isCreditsPage,
   });
 
   final int index;
@@ -42,6 +43,17 @@ class CompanionBook {
   final CompanionPage Function(int) pageAt;
   final Future<String> Function(int) textAt;
   final ValueChanged<int> onPageChanged;
+
+  /// Unknown pages, including illustrations, stay navigable. Never start OCR
+  /// for other pages just to find out if the current one ends the story.
+  final bool Function(int)? isCreditsPage;
+
+  int? storyPageFrom(int from, {bool backwards = false}) {
+    for (int i = from; i >= 0 && i < length; i += backwards ? -1 : 1) {
+      if (isCreditsPage?.call(i) != true) return i;
+    }
+    return null;
+  }
 }
 
 class CompanionPagePreview extends StatelessWidget {

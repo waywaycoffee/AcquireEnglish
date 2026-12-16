@@ -293,7 +293,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
           children: <Widget>[
             for (final String id in <String>[
               pet.name,
-              ...widget.stage.enemyPool,
+              ...forestPreview(widget.stage),
               'boss${widget.stage.zoneId}',
             ])
               Expanded(
@@ -659,19 +659,16 @@ void openTodayBattle(
                 Wrap(
                   spacing: 8,
                   children: [
-                    for (final id in (endless ? forestKinds : stage.enemyPool))
+                    for (final id in forestPreview(stage, endless: endless))
                       Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           ForestPortrait(
                             id: id,
                             size: 48,
-                            fallback: Image.asset(
-                              forestEnemies[id]!.$2,
-                              width: 48,
-                            ),
+                            fallback: ForestFilm.byId(id).poster(48),
                           ),
-                          Text(forestEnemies[id]!.$1),
+                          Text(ForestFilm.byId(id).title),
                         ],
                       ),
                   ],

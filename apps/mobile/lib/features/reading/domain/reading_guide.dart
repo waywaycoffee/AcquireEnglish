@@ -5,11 +5,12 @@ enum _Step { explore, clue, choice, echo, extend, inside, detail, free }
 /// One session per page. Answers are matched to the current question, never
 /// to an arbitrary word in the story or in the learner's last utterance.
 class ReadingGuide {
-  ReadingGuide(this.passage, {this.reviewPrompt})
+  ReadingGuide(this.passage, {this.reviewPrompt, this.lastPage = false})
     : _lines = readingLines(passage),
       _focus = _PageFocus.fromText(passage);
 
   final String passage;
+  final bool lastPage;
 
   /// An FSRS example supplies context for a practice task, never a story page.
   final String? reviewPrompt;
@@ -30,6 +31,7 @@ class ReadingGuide {
     caseSensitive: false,
   ).firstMatch(passage)?[1];
   bool get _story =>
+      !lastPage &&
       !_definition &&
       _lines.isNotEmpty &&
       _lines.first.endsWith('.') &&
@@ -333,12 +335,14 @@ class ReadingGuide {
     if (_asked(cue)) return _newTopic();
     return _say(_Step.echo, 'Let’s try a shorter part. $cue');
   }
-}
 
-String _starter(String line) {
-  final List<String> words = line.split(' ');
-  if (words.length < 4) return 'Listen first. $line Now you try.';
-  return 'Start small. ${words.take(3).join(' ')}... What comes next?';
+  String _starter(String line) {
+    final List<String> words = line.split(' ');
+    if (words.length < 4) return 'Listen first. $line Now you try.';
+    final first = words.take(3).join(' ');
+    if (lastPage) return 'Try just these words with me: “$first.”';
+    return 'Start small. $first... What comes next?';
+  }
 }
 
 String _plain(String raw) => raw

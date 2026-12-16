@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../data/private_reference.dart';
 import '../../shared/presentation/learning_palette.dart';
@@ -51,6 +52,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   String query = '';
   int offset = 0;
   late Future<List<Entry>> data = load();
+  late final practice = queryReference(
+    widget.path,
+    'practice',
+    widget.item!['id'] as String,
+    0,
+  );
   Future<List<Entry>> load() => queryReference(
     widget.path,
     section,
@@ -159,6 +166,23 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                           "卡号 · ${widget.item!['id'].toString().substring(4, 16)}",
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
+                        FutureBuilder<List<Entry>>(
+                          future: practice,
+                          builder: (context, snap) {
+                            final row = snap.data?.firstOrNull;
+                            if (row == null) return const SizedBox.shrink();
+                            return FilledButton.icon(
+                              icon: const Icon(Icons.edit_outlined),
+                              label: const Text('语境填空'),
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ReferencePractice(row: row),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                         if (!rows.any((row) => row['type'] == 'example'))
                           const Text('本义项的例句正在校对'),
                         const SizedBox(height: 14),
@@ -232,6 +256,96 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           ),
           onTap: tag || example ? null : () => open(r),
           trailing: tag || example ? null : const Icon(Icons.chevron_right),
+        ),
+      ),
+    );
+  }
+}
+
+class ReferencePractice extends StatefulWidget {
+  const ReferencePractice({super.key, required this.row});
+  final Entry row;
+
+  @override
+  State<ReferencePractice> createState() => _ReferencePracticeState();
+}
+
+class _ReferencePracticeState extends State<ReferencePractice> {
+  late final answers = (jsonDecode(widget.row['answers'] as String) as List)
+      .cast<String>();
+  late final inputs = List.generate(
+    answers.length,
+    (_) => TextEditingController(),
+  );
+  bool checked = false;
+  bool reveal = false;
+  String clean(String s) => s
+      .trim()
+      .toLowerCase()
+      .replaceAll('’', "'")
+      .replaceAll(RegExp(r'\s+'), ' ');
+  bool matches(int i) => clean(inputs[i].text) == clean(answers[i]);
+  @override
+  void dispose() {
+    for (final input in inputs) {
+      input.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final prompt = widget.row['prompt'] as String;
+    final correct = checked && inputs.asMap().keys.every(matches);
+    var n = 0;
+    return Scaffold(
+      appBar: AppBar(leading: const BackButton(), title: const Text('语境填空')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(22),
+          children: [
+            Text(prompt, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 12),
+            Text(widget.row['hint'] as String),
+            for (var i = 0; i < inputs.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(top: 18),
+                child: TextField(
+                  controller: inputs[i],
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(
+                    border: const OutlineInputBorder(),
+                    labelText: '第 ${i + 1} 空',
+                    errorText: checked && !matches(i)
+                        ? '和参考答案不同，再想想词形或搭配'
+                        : null,
+                    suffixIcon: checked && matches(i)
+                        ? const Icon(Icons.check_circle)
+                        : null,
+                  ),
+                  onChanged: (_) => setState(() {
+                    checked = false;
+                    reveal = false;
+                  }),
+                ),
+              ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: () => setState(() => checked = true),
+              child: const Text('核对答案'),
+            ),
+            TextButton(
+              onPressed: () => setState(() => reveal = !reveal),
+              child: Text(reveal ? '收起答案' : '查看参考答案'),
+            ),
+            if (correct) const Text('全部答对了！'),
+            if (correct || reveal)
+              Text(
+                prompt.replaceAllMapped('____', (_) => answers[n++]),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+          ],
         ),
       ),
     );
