@@ -26,3 +26,8 @@ class OfflineWorkerTests(unittest.TestCase):
                          follow='Thanks.',exampleIds=['fake']) for i in range(4)])
         out=gpu.write_scene(model,dict(definition='lift'),card,[])
         self.assertEqual(len({k for step in out['phases'] for k in step['exampleIds']}),8)
+
+    def test_fresh_work_is_not_starved_by_repair(self):
+        status={'0001':'待返工','0002':'原卡待修','0003':'原卡待修','0044':'待生产'}
+        selected=gpu.next_keys(status,status,gpu.WRITES,{},3)
+        self.assertEqual(selected,['0001','0002','0044'])
