@@ -12,6 +12,7 @@ import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
+import '../domain/wg_stage_tier.dart';
 import 'fx/settlement_stars.dart';
 import 'fx/mochu_media.dart';
 import 'game/wg_pet_actor.dart';
@@ -27,6 +28,7 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
     required this.result,
     this.earnHint = '',
     this.stage,
+    this.tier = WgStageTier.normal,
     super.key,
   });
 
@@ -34,6 +36,9 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
 
   /// 来自哪一关；有值时“再来一局”直接重打这一关。
   final WordGuardStage? stage;
+
+  /// 本局难度档位，重打时沿用。
+  final WgStageTier tier;
 
   /// 局内已经落账的战利品说明（糖果 / 碎片 / 首通），由战斗页传入。
   final String earnHint;
@@ -242,9 +247,23 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                result.bookTitle.isEmpty ? '本局结算' : result.bookTitle,
+                <String>[
+                  result.bookTitle.isEmpty ? '本局结算' : result.bookTitle,
+                  if (widget.tier != WgStageTier.normal) '${widget.tier.label}难度',
+                ].join(' · '),
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
+                  color: AppDesignTokens.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                cleared
+                    ? '${widget.tier.label}档已过关；${WgStarRules.summary}'
+                    : WgStarRules.summary,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
                   color: AppDesignTokens.textSecondary,
                 ),
               ),
@@ -308,6 +327,14 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                       label: '屏障剩余',
                       value: '${result.barrierHp}/${result.barrierMax}',
                     ),
+                    const SizedBox(height: 12),
+                    _StatRow(
+                      icon: Icons.warning_amber_rounded,
+                      iconColor: AppDesignTokens.dangerText,
+                      label: '漏怪',
+                      value: '${result.leaks} 只',
+                      showChevron: false,
+                    ),
                   ],
                 ),
               ),
@@ -370,7 +397,13 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                     );
                     return;
                   }
-                  openTodayBattle(context, ref, stage, replace: true);
+                  openTodayBattle(
+                    context,
+                    ref,
+                    stage,
+                    tier: widget.tier,
+                    replace: true,
+                  );
                 },
               ),
               const SizedBox(height: 10),

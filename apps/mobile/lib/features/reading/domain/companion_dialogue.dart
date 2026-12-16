@@ -116,6 +116,7 @@ String companionTurnPrompt(
   String child, {
   String practiceQuestion = '',
   String previous = '',
+  bool addingDetail = false,
 }) {
   final String last = practiceQuestion.isEmpty && previous.isNotEmpty
       ? '你上一句是「${String.fromCharCodes(previous.runes.take(180))}」。'
@@ -128,6 +129,7 @@ String companionTurnPrompt(
   // This prefix selects the short spoken-turn path in the tutor service.
   final String instruction =
       '你是陪孩子共读的外教。$last$task'
+      '${addingDetail ? '孩子在你回答前又补充了一句。合起来理解连续的两句，改口时以最后一句为准，只接一次话。' : ''}'
       '结合最近对话，不重复问已经问过或已经知道的事。避免惯用表扬和复述整句。若需纠错，只自然示范一个关键改法，别打断孩子分享或强迫跟读。'
       '两轮生活延伸后，用孩子的例子轻轻带回书中一句话。只使用提供的材料和明确的图像观察，没有图像证据时不可声称看到了画面。不要声称听出了发音好坏。'
       '按孩子句长调整难度。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
@@ -503,4 +505,132 @@ String retryReadingHint(String question, List<String> focusWords) {
     _ => 'Look back at the sentence for one clue.',
   };
   return '$cue Can you try again?';
+}
+
+/// A short, ungraded exchange about the child's example. Only expand a bare
+/// noun in response to a matching transfer question. Keep descriptions of
+/// unseen things, conflicting details and open questions for the tutor.
+String? personalReadingReply(
+  String spoken, {
+  required String previous,
+  Iterable<String> recentTeacherLines = const <String>[],
+}) {
+  if (spoken.isEmpty || spoken.length > 120 || previous.isEmpty) return null;
+  final ReadingIntent intent = readingIntent(spoken);
+  if (intent != ReadingIntent.personal && intent != ReadingIntent.answer) {
+    return null;
+  }
+  final String line = _spokenLine(spoken);
+  final String last = _spokenLine(previous);
+  String? ask(String detail, String question) {
+    final String key = _spokenLine(question);
+    if (last.endsWith(key) ||
+        recentTeacherLines.any(
+          (String turn) => _spokenLine(turn).endsWith(key),
+        )) {
+      return null;
+    }
+    return '$detail $question';
+  }
+
+  const String seat = 'Where do you like to sit on the bus?';
+  final RegExpMatch? passenger = RegExp(
+    r'^(?:i (?:ride|sit)(?: on the bus)? )?with my (sister|brother|friend|mom|dad|cousin)$',
+  ).firstMatch(line);
+  if (passenger != null &&
+      RegExp(r'\b(?:bus|ride|window seat)\b').hasMatch(last)) {
+    return ask(
+      'You ride with your ${passenger[1]}!',
+      'What do you two talk about on the way?',
+    );
+  }
+  final RegExpMatch? namedPet = RegExp(
+    r"^my (dog|cat|rabbit|puppy|kitten|hamster)(?: is called| is named|'s name is) ([a-z]{2,15})$",
+  ).firstMatch(line);
+  if (namedPet != null) {
+    final String name = namedPet[2]!;
+    final String petName = name[0].toUpperCase() + name.substring(1);
+    return ask('Oh, $petName!', 'What does $petName like to do?');
+  }
+  if (last.endsWith(_spokenLine(seat))) {
+    if (RegExp(
+      r'^(?:i (?:like to )?sit )?(?:(?:by|near|next to) (?:a |the )?|the )?window(?: seat)?$',
+    ).hasMatch(line)) {
+      return ask('A window seat!', 'What do you see on the way?');
+    }
+    if (RegExp(
+          r'^(?:i (?:like to )?sit )?(?:(?:in|at|near) )?(?:the )?(front|back)$',
+        ).firstMatch(line)
+        case final RegExpMatch m?) {
+      return ask('Near the ${m[1]}!', 'What do you do on the ride?');
+    }
+  }
+
+  final RegExpMatch? activity = RegExp(
+    r'^i (?:can |like to |love to )?(draw|read|sing|play|swim|dance|cook|ride bikes)(?: with my (sister|brother|friend|mom|dad|family|grandma|grandpa|cousin))$',
+  ).firstMatch(line);
+  if (activity != null) {
+    final String action = activity[1]!;
+    final String question = switch (action) {
+      'sing' => 'Which song do you sing together?',
+      'swim' || 'dance' || 'ride bikes' => 'Where do you $action together?',
+      _ => 'What do you $action together?',
+    };
+    return ask('With your ${activity[2]}!', question);
+  }
+  final RegExpMatch? pet = RegExp(
+    r'^i (?:have|got) a (dog|cat|rabbit|puppy|kitten|hamster)(?:,? too)?$',
+  ).firstMatch(line);
+  if (pet != null) {
+    return ask('A ${pet[1]}!', 'What does your ${pet[1]} like to do?');
+  }
+
+  final RegExpMatch? transfer = RegExp(
+    r'\b(?:what else (?:can be|is) ([a-z]+)|what ([a-z]+) things can you find at home)$',
+  ).firstMatch(last);
+  final String? target = transfer?[1] ?? transfer?[2];
+  const String colors =
+      'red|orange|yellow|green|blue|purple|pink|black|white|brown|gray|grey';
+  final RegExpMatch? object = RegExp(
+    '^(?:(my|the|an?) )?(?:($colors) )?'
+    '(school bus|bus|car|bike|bicycle|boat|backpack|bag|pencil|ball|apple|lemon|banana|orange|flower|sun|star|duck|bird|cat|dog)'
+    '(?: (?:is |are )?($colors))?'
+    r'(?:,? too)?$',
+  ).firstMatch(line);
+  if (object == null) return null;
+  final String noun = object[3]!;
+  final bool own = object[1] == 'my';
+  final String? color = object[2] ?? object[4] ?? target;
+  if (color == null ||
+      object[2] != null && object[4] != null ||
+      !colors.split('|').contains(color) ||
+      (target != null && target != color) ||
+      (target == null && (!own || !last.endsWith("what's on your mind")))) {
+    return null;
+  }
+  final String article = own
+      ? 'Your'
+      : noun == 'sun'
+      ? 'The'
+      : color == 'orange'
+      ? 'An'
+      : 'A';
+  final String detail = own && target != null
+      ? 'Your $noun is $color too!'
+      : '$article $color $noun!';
+  final String question = switch (noun) {
+    'school bus' || 'bus' => seat,
+    'car' ||
+    'bike' ||
+    'bicycle' => 'Would you like a long ride or a short ride?',
+    'boat' => 'Who would you take on your boat?',
+    'backpack' || 'bag' => 'What would you put inside?',
+    'pencil' => 'What would you draw with it?',
+    'ball' => 'Would you kick it or throw it?',
+    'apple' || 'orange' || 'lemon' || 'banana' => 'How does it taste?',
+    'flower' => 'What might land on it?',
+    'sun' || 'star' => 'When can you see it?',
+    _ => 'What might the $noun do next?',
+  };
+  return ask(detail, question);
 }

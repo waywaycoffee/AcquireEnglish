@@ -103,3 +103,17 @@ WordGuardStage? stageOf(int stageId) {
 /// 已首通 n 关时可打的最大关卡号（未通关的下一关）。
 int nextPlayableStageId(int clearedCount) =>
     (clearedCount + 1).clamp(1, kWordGuardStages.length);
+
+/// After the campaign rotate the six zone bosses, keeping all stages unlocked.
+WordGuardStage recommendedStage(int clearedCount, [DateTime? date]) {
+  if (clearedCount < kWordGuardStages.length)
+    return stageOf(nextPlayableStageId(clearedCount))!;
+  final day = date ?? DateTime.now();
+  final bosses = kWordGuardStages.where((s) => s.isZoneFinal).toList();
+  final index = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026)).inDays;
+  return bosses[index % bosses.length];
+}

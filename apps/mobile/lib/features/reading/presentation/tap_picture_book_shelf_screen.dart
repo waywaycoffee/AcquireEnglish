@@ -1045,11 +1045,6 @@ class _TapPictureBookShelfScreenState
     final String cover = level.books
         .map(_coverUrl)
         .firstWhere((String url) => url.isNotEmpty, orElse: () => '');
-    final List<String> stack = level.books
-        .map(_coverUrl)
-        .where((String url) => url.isNotEmpty)
-        .take(3)
-        .toList();
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(16),
@@ -1070,6 +1065,9 @@ class _TapPictureBookShelfScreenState
                       title: 'Level ${level.label}',
                       coverUrl: cover,
                       standing: false,
+                      // One jacket per level. Extra page scans for the 28px
+                      // stack were full RAZ images and stalled the first row.
+                      cacheExtent: 240,
                     )
                   else
                     _coverFallback(),
@@ -1085,31 +1083,6 @@ class _TapPictureBookShelfScreenState
                       ),
                     ),
                   ),
-                  if (stack.length > 1)
-                    Positioned(
-                      right: 8,
-                      top: 8,
-                      child: Row(
-                        children: <Widget>[
-                          for (int i = 1; i < stack.length; i++)
-                            Padding(
-                              padding: const EdgeInsets.only(left: 4),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(6),
-                                child: Image.network(
-                                  stack[i],
-                                  width: 28,
-                                  height: 36,
-                                  cacheWidth: 96,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) =>
-                                      const SizedBox.shrink(),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
                   Positioned(
                     left: 10,
                     bottom: 10,
@@ -1317,6 +1290,7 @@ class _TapPictureBookShelfScreenState
                       title: title,
                       level: level,
                       coverUrl: cover,
+                      cacheExtent: 240,
                     ),
                   ),
                   if (level.isNotEmpty)

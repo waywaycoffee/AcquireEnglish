@@ -53,8 +53,17 @@ def object_key_for_relative(relative: str) -> str:
     return f"{prefix}/{rel.as_posix()}"
 
 
-def public_url_for_relative(relative: str) -> str | None:
-    """Absolute playback URL (public/CDN or short-lived V4 signed URL)."""
+def public_url_for_relative(
+    relative: str,
+    *,
+    image_process: str | None = None,
+) -> str | None:
+    """Absolute playback URL (public/CDN or short-lived V4 signed URL).
+
+    ``image_process`` is an Aliyun image style such as
+    ``image/resize,m_lfit,w_420``. It is part of the signed query when the
+    bucket is private, so the phone still downloads the processed JPEG.
+    """
     if not oss_configured():
         return None
     base = (settings.oss_public_base or "").rstrip("/")
@@ -64,23 +73,29 @@ def public_url_for_relative(relative: str) -> str | None:
         endpoint = endpoint.removeprefix("https://").removeprefix("http://")
         base = f"https://{settings.oss_bucket.strip()}.{endpoint}"
     key = object_key_for_relative(relative)
+    process = (image_process or "").strip()
     if settings.oss_public_read:
-        return f"{base}/{key}"
+        url = f"{base}/{key}"
+        if process:
+            return f"{url}?x-oss-process={process}"
+        return url
     ttl = max(300, int(settings.oss_signed_url_ttl_seconds or 21600))
     # Prefer inline over bucket force-download. Do not override
     # response-content-type here: Aliyun returns 400 on Range requests when
     # that override is signed into the URL (breaks media_kit seeking).
-    params: dict[str, str] | None = None
+    params: dict[str, str] = {}
     ctype = mimetypes.guess_type(relative)[0] or ""
     if ctype.startswith(("video/", "audio/", "image/")) or relative.lower().endswith(
         (".srt", ".vtt", ".ass")
     ):
-        params = {"response-content-disposition": "inline"}
+        params["response-content-disposition"] = "inline"
+    if process:
+        params["x-oss-process"] = process
     return _public_bucket().sign_url(
         "GET",
         key,
         ttl,
-        params=params,
+        params=params or None,
         slash_safe=True,
     )
 

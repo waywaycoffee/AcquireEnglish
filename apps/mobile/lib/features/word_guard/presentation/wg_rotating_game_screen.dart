@@ -53,6 +53,7 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
             unawaited(_injectEquippedPet());
           },
           onWebResourceError: (WebResourceError error) {
+            if (error.isForMainFrame == false) return;
             if (!mounted) return;
             setState(() {
               _loading = false;
@@ -113,7 +114,13 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     } catch (_) {
       return;
     }
-    for (final String clip in const ['idle', 'attack', 'hurt', 'love']) {
+    for (final String clip in [
+      'idle',
+      'attack',
+      'hurt',
+      'love',
+      if (widget.game.id == 'kupao_forest') ...['eat', 'sleep'],
+    ]) {
       if (!mounted || page != _page) return;
       final String id = clip == 'idle' ? petId.name : '${petId.name}_$clip';
       try {
@@ -121,10 +128,8 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
           await (await ForestMedia.shared.load(id)).readAsBytes(),
         );
         if (!mounted || page != _page) return;
-        final bool circle =
-            clip != 'idle' || ForestFramePainter.scenic.contains(id);
         await _controller.runJavaScript(
-          "window.AcquireKupao?.setPetSheet?.('$clip','data:image/webp;base64,$data',$circle);",
+          "window.AcquireKupao?.setPetSheet?.('$clip','data:image/webp;base64,$data');",
         );
       } catch (_) {
         // Keep playing while offline or when an individual clip is unavailable.
@@ -150,9 +155,16 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     final int layers = (json['layer'] as num?)?.toInt() ?? 0;
     _settling = true;
     try {
-      await ref
+      final result = await ref
           .read(wordGuardCollectiblesProvider.notifier)
           .onRotatingGameClear(layers: layers, gameId: widget.game.id);
+      if (mounted && widget.game.id == 'kupao_forest') {
+        final summary =
+            '入账  糖果 +${result.candyDelta}   碎片 +${result.shardDelta}';
+        await _controller.runJavaScript(
+          'window.AcquireKupao?.settled?.(${jsonEncode(summary)});',
+        );
+      }
     } finally {
       _settling = false;
     }

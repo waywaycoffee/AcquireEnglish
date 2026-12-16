@@ -7,6 +7,37 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets(
+    'a hint without a model cannot save a question as the correction',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: CompanionReviewSheet(
+                text: '请结合原文再试一次',
+                source: 'Book',
+                materialId: 'book',
+                mistake: ExamErrorItem(
+                  id: 'hint',
+                  familyId: '',
+                  skill: 'reading',
+                  prompt: 'Which boat?',
+                  wrongAnswer: 'Red',
+                  correctAnswer: '',
+                  createdAtMs: 1,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('收藏纠错记录'), findsNothing);
+      expect(find.text('加入错题本'), findsOneWidget);
+      expect(find.text('boat'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'review a correction, save its model and a word, prevent duplicate errors',
     (WidgetTester tester) async {
       final ProviderContainer container = ProviderContainer();
@@ -65,6 +96,18 @@ void main() {
         isNull,
       );
       await tap('收藏纠错记录');
+      final record = container
+          .read(wordBookProvider)
+          .singleWhere((e) => e.word == 'he was thirsty');
+      expect(record.isSchedulable, isTrue);
+      expect(record.occurrences.single.sentence, 'He was thirsty.');
+      expect(record.occurrences.single.course, '外教纠错');
+      expect(record.occurrences.single.chinese, contains('原句：He thirsty'));
+      expect(container.read(examErrorBookProvider).single.addedToFsrs, isTrue);
+      expect(
+        container.read(wordBookProvider).any((e) => e.word == 'he thirsty'),
+        isFalse,
+      );
       expect(
         container
             .read(wordBookProvider)

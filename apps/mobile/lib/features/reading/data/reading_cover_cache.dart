@@ -22,6 +22,37 @@ final Map<String, String> _memoryLocalByKey = <String, String>{};
 String? _coversRoot;
 final Map<String, Future<String?>> _inflight = <String, Future<String?>>{};
 
+/// RAZ jackets are full page scans. A level grid starts dozens at once and
+/// none finish until the pipe is split across all of them. Keep a few in
+/// flight so the first row can paint. On-screen requests jump the queue
+/// ahead of background prefetch.
+const int _maxCoverDownloads = 4;
+int _activeCoverDownloads = 0;
+final List<Completer<void>> _coverWaiters = <Completer<void>>[];
+
+Future<void> _acquireCoverDownload({required bool priority}) async {
+  if (_activeCoverDownloads < _maxCoverDownloads) {
+    _activeCoverDownloads++;
+    return;
+  }
+  final Completer<void> gate = Completer<void>();
+  if (priority) {
+    _coverWaiters.insert(0, gate);
+  } else {
+    _coverWaiters.add(gate);
+  }
+  await gate.future;
+  // The releasing download transferred this slot; do not increment again.
+}
+
+void _releaseCoverDownload() {
+  if (_coverWaiters.isNotEmpty) {
+    _coverWaiters.removeAt(0).complete();
+    return;
+  }
+  _activeCoverDownloads = (_activeCoverDownloads - 1).clamp(0, _maxCoverDownloads);
+}
+
 /// Pictorial cover keys (`p:` title hash) from media/reading/covers/index.json.
 /// Blank cloth bindings used an older `t:` generation and must not be reused.
 const Map<String, String> kFeaturedReadingCoverKeys = <String, String>{
@@ -60,6 +91,22 @@ const Map<String, String> kFeaturedReadingCoverKeys = <String, String>{
   '道林·格雷的画像': 'f7665fcc198960190590',
   'the war of the worlds': '2ba384d5bef4533c4bf0',
   '世界大战': '2ba384d5bef4533c4bf0',
+  "harry potter and the sorcerer's stone": 'e938f2b58767e37e6428',
+  'harry potter and the sorcerers stone': 'e938f2b58767e37e6428',
+  "harry potter and the philosopher's stone": 'e938f2b58767e37e6428',
+  '哈利·波特与魔法石': 'e938f2b58767e37e6428',
+  'harry potter and the chamber of secrets': 'f455d6fe31d752327a40',
+  '哈利·波特与密室': 'f455d6fe31d752327a40',
+  'harry potter and the prisoner of azkaban': '412a0ce3e40562e5f74a',
+  '哈利·波特与阿兹卡班的囚徒': '412a0ce3e40562e5f74a',
+  'harry potter and the goblet of fire': 'cb985030e24ec3e3e4bc',
+  '哈利·波特与火焰杯': 'cb985030e24ec3e3e4bc',
+  'harry potter and the order of the phoenix': '82c9dc7abd4a1b90bc09',
+  '哈利·波特与凤凰社': '82c9dc7abd4a1b90bc09',
+  'harry potter and the half-blood prince': '08ba80fdfc9ad1a54dd5',
+  '哈利·波特与混血王子': '08ba80fdfc9ad1a54dd5',
+  'harry potter and the deathly hallows': '3b4bd2a5cd25b07eb6b0',
+  '哈利·波特与死亡圣器': '3b4bd2a5cd25b07eb6b0',
 };
 
 /// Stable relative cover path for Wizard of Oz (seeded on ECS / OSS).
@@ -245,7 +292,13 @@ String? cachedReadingCoverPathSync(String coverUrlOrDocId) {
 }
 
 /// Download (or reuse) a jacket into Documents/reading_covers.
-Future<String?> ensureReadingCoverCached(String coverUrl) async {
+///
+/// [priority] is for a cover that is on screen. Background prefetch stays
+/// behind those so a RAZ shelf is not stuck behind a library warm-up.
+Future<String?> ensureReadingCoverCached(
+  String coverUrl, {
+  bool priority = true,
+}) async {
   final String remote = resolveReadingCoverRemoteUrl(coverUrl);
   if (remote.isEmpty) {
     return null;
@@ -264,6 +317,7 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
     if (hit != null) {
       return hit.path;
     }
+    await _acquireCoverDownload(priority: priority);
     final File out = File('${dir.path}/$key.jpg');
     final File part = File('${out.path}.part');
     final Dio dio = Dio(
@@ -305,6 +359,7 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
       } catch (_) {}
       return null;
     } finally {
+      _releaseCoverDownload();
       dio.close();
     }
   }();
@@ -326,5 +381,7 @@ Future<void> prefetchReadingCovers(Iterable<String> coverUrls) async {
   if (urls.isEmpty) {
     return;
   }
-  await Future.wait(urls.map(ensureReadingCoverCached));
+  await Future.wait(
+    urls.map((String url) => ensureReadingCoverCached(url, priority: false)),
+  );
 }

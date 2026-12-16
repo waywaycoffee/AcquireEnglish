@@ -8,6 +8,7 @@ import 'package:common_learn_english/features/reading/domain/book_lesson_plan.da
 import 'package:common_learn_english/features/reading/presentation/reading_companion_screen.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
+import 'package:common_learn_english/features/words/presentation/word_book_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,6 +97,7 @@ class _Room {
     bool guided = true,
     bool slow = false,
     Completer<String>? voiceDelay,
+    Completer<void>? tutorDelay,
   }) async {
     tester.view.physicalSize = const Size(360, 720);
     tester.view.devicePixelRatio = 1;
@@ -108,6 +110,9 @@ class _Room {
         onRequest:
             (RequestOptions opts, RequestInterceptorHandler handler) async {
               calls.add(opts);
+              if (opts.uri.path == _ask && tutorDelay != null) {
+                await tutorDelay.future;
+              }
               if (slow && opts.uri.path == _prepared) {
                 await Future<void>.delayed(const Duration(seconds: 5));
               }
@@ -186,6 +191,108 @@ class _Room {
 }
 
 void main() {
+  testWidgets(
+    'a child can save a grammar correction and the teacher example to FSRS',
+    (WidgetTester tester) async {
+      final _Room room = _Room(tester);
+      await room.open();
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ReadingCompanionScreen)),
+        listen: false,
+      );
+      Future<void> tap(Finder button) async {
+        await tester.ensureVisible(button);
+        await tester.pump();
+        await tester.tap(button);
+        await room.step();
+      }
+
+      await tap(find.text('收藏讲解 / 单词').first);
+      await tap(find.text('收藏整段讲解'));
+      final teacher = container.read(wordBookProvider).single;
+      expect(teacher.isSchedulable, isTrue);
+      expect(teacher.occurrences.single.sentence, contains(_question));
+      expect(teacher.occurrences.single.course, '外教伴读');
+
+      await room.say('The pencil yellow.');
+      expect(find.textContaining('这里少了 is'), findsOneWidget);
+      expect(find.text('地道说法'), findsOneWidget);
+      expect(room.heard.last, contains(_model));
+      expect(room.heard.last, isNot(contains('The pencil yellow.')));
+      await tap(find.text('收藏纠错到 FSRS'));
+      await tap(find.text('收藏纠错记录'));
+      final correction = container
+          .read(wordBookProvider)
+          .singleWhere((e) => e.word == 'the pencil is yellow');
+      expect(correction.isSchedulable, isTrue);
+      final example = correction.occurrences.single;
+      expect(example.sentence, _model);
+      expect(example.chinese, contains('原句：The pencil yellow.'));
+      expect(example.chinese, contains('地道说法：$_model'));
+      expect(example.chinese, contains('语法：这里少了 is'));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('a child can add to a pending turn without a late spoken reply', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    final Completer<void> pending = Completer<void>();
+    await room.open(tutorDelay: pending);
+    final Map<String, dynamic> before = room.lesson.snapshot();
+    await room.say('My pencil is blue.');
+    expect(find.byTooltip('我还想说'), findsOneWidget);
+    await tester.tap(find.byTooltip('补充文字'));
+    await room.step();
+    expect(find.byType(TextField), findsOneWidget);
+    pending.complete();
+    await room.step();
+    expect(room.heard, isNot(contains(_reply)));
+    expect(find.text('重试'), findsNothing);
+    expect(room.lesson.snapshot(), before);
+    await room.say('My dog is called Max.');
+    expect(room.calls.where((r) => r.uri.path == _ask), hasLength(1));
+    expect(room.heard.last, contains('Max'));
+    expect(room.lesson.snapshot(), before);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('continuous listening requires an explicit start', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    await room.open();
+    await tester.tap(find.text('连续对话'));
+    await room.step();
+    expect(find.text('开始对话'), findsOneWidget);
+    await tester.tap(find.text('取消'));
+    await room.step();
+    expect(find.byTooltip('语音作答'), findsOneWidget);
+    expect(find.text('结束对话'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('a reply arriving in the background cannot start playback', (
+    WidgetTester tester,
+  ) async {
+    final _Room room = _Room(tester);
+    final audio = Completer<String>();
+    await room.open(voiceDelay: audio);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    audio.complete('https://example.org/background.mp3');
+    await room.step();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await room.step();
+    expect(room.heard, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('turning a preview page discards a pending teacher clip', (
     WidgetTester tester,
   ) async {

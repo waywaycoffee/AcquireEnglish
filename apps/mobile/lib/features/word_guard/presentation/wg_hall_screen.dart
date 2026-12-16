@@ -40,8 +40,8 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
       wordGuardCollectiblesProvider,
     );
     final WordGuardPetDef pet = petDef(state.equippedPet);
-    final int nextStage = nextPlayableStageId(state.clearedStageCount);
-    final WordGuardStage stage = stageOf(nextStage) ?? kWordGuardStages.first;
+    final bool complete = state.clearedStageCount >= kWordGuardStages.length;
+    final stage = recommendedStage(state.clearedStageCount);
 
     void open(Widget page) {
       Navigator.of(
@@ -205,9 +205,11 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                               border: Border.all(color: WgPalette.line),
                             ),
                             child: Text(
-                              '下一关 · 第 ${stage.id} 关 '
-                              '${zoneOf(stage.zoneId).name} · '
-                              '${stage.waveCount} 波',
+                              complete
+                                  ? '今日首领 · 第 ${stage.id} 关 ${stage.bossName}\n重挑战赢进化盒，补齐 90 星'
+                                  : '下一关 · 第 ${stage.id} 关 '
+                                        '${zoneOf(stage.zoneId).name} · '
+                                        '${stage.waveCount} 波',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 fontSize: 12,
@@ -223,14 +225,23 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              _RotatingGameCard(
-                game: wgRotatingGameForDay(),
-                onOpen: () =>
-                    open(WgRotatingGameScreen(game: wgRotatingGameForDay())),
+              Row(
+                children: [
+                  for (final WgRotatingGame game in kWgRotatingGames) ...[
+                    if (game != kWgRotatingGames.first)
+                      const SizedBox(width: 10),
+                    Expanded(
+                      child: _RotatingGameCard(
+                        game: game,
+                        onOpen: () => open(WgRotatingGameScreen(game: game)),
+                      ),
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: 10),
               WgButton(
-                label: '开始闯关',
+                label: complete ? '挑战今日首领 · 自选关卡' : '开始闯关',
                 height: 56,
                 icon: const Icon(Icons.forest_rounded),
                 onPressed: () => open(const WgStageMapScreen()),
@@ -289,99 +300,82 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
   }
 }
 
-/// 今日轮动旁线（酷跑森林等），与塔防主线并列。
+/// Keep both games accessible on non-featured days.
 class _RotatingGameCard extends StatelessWidget {
   const _RotatingGameCard({required this.game, required this.onOpen});
-
   final WgRotatingGame game;
   final VoidCallback onOpen;
-
   @override
   Widget build(BuildContext context) {
+    final bool runner = game.id == 'kupao_forest';
     return Material(
-      color: WgPalette.cream,
+      clipBehavior: Clip.antiAlias,
+      color: WgPalette.leafDark,
       borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onOpen,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: WgPalette.border),
+      child: Ink(
+        height: 74,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(
+              runner
+                  ? 'assets/webview/kupao_forest/moon.webp'
+                  : WordGuardAssets.bgMap,
+            ),
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -.45),
           ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 48,
-                height: 48,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: WgPalette.leaf.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(
-                  Icons.directions_run_rounded,
-                  color: WgPalette.leafDark,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: WgPalette.leaf,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            game.tag,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
+        ),
+        child: Ink(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xE6083026), Color(0x66062022)],
+            ),
+          ),
+          child: InkWell(
+            onTap: onOpen,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      alignment: Alignment.centerLeft,
+                      fit: BoxFit.scaleDown,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
                             game.title,
                             style: const TextStyle(
-                              color: WgPalette.ink,
-                              fontSize: 16,
+                              fontSize: 18,
                               fontWeight: FontWeight.w900,
+                              color: Colors.white,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      game.subtitle,
-                      style: const TextStyle(
-                        color: WgPalette.inkSoft,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        height: 1.3,
+                          Text(
+                            game == wgRotatingGameForDay()
+                                ? '今日推荐'
+                                : runner
+                                ? '滑动穿词门'
+                                : '跳跃选单词',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFFFFE49A),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  const Icon(
+                    Icons.play_circle_fill_rounded,
+                    color: Color(0xFFAAFFD2),
+                    size: 27,
+                  ),
+                ],
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: WgPalette.leafDark,
-              ),
-            ],
+            ),
           ),
         ),
       ),

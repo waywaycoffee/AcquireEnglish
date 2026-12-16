@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../../constants/endpoints.dart';
 
 import '../../library/presentation/library_mock_data.dart';
+import '../../player/data/softsub_miss_cache.dart';
 import '../../player/data/softsub_paths.dart';
 import '../domain/bilibili_import.dart';
 import 'bilibili_import_service.dart';
@@ -208,21 +209,53 @@ void _rememberOfficialSubtitleMiss(Directory docs, String missKey) {
 /// player only looked at `Documents/bilibili/<BV>/`, which is populated by the
 /// manual official-CC download. Result: almost every clip claimed "当前视频没有
 /// 可跟读字幕". Fetch once, cache on disk, then the normal local lookup hits.
+final Map<String, Future<String?>> _officialSubtitleInflight =
+    <String, Future<String?>>{};
+
 Future<String?> _downloadOfficialSubtitleFromServer({
   required Directory docs,
   required String bvKey,
   required String fileName,
-}) async {
+}) {
   final String bv = bvKey.split('-').first.trim();
   final String missKey = '$bv/$fileName';
   if (bv.isEmpty ||
       _serverSoftsubMisses.contains(missKey) ||
       _isFreshOfficialSubtitleMiss(docs, missKey)) {
+    return Future<String?>.value();
+  }
+  // Several screens ask for the same subtitle at once on first open; share
+  // one request instead of firing a duplicate pair that both 404.
+  final String inflightKey = '${docs.path}|$missKey';
+  final Future<String?>? running = _officialSubtitleInflight[inflightKey];
+  if (running != null) {
+    return running;
+  }
+  final Future<String?> job = _downloadOfficialSubtitleFromServerOnce(
+    docs: docs,
+    bv: bv,
+    missKey: missKey,
+    fileName: fileName,
+  ).whenComplete(() => _officialSubtitleInflight.remove(inflightKey));
+  _officialSubtitleInflight[inflightKey] = job;
+  return job;
+}
+
+Future<String?> _downloadOfficialSubtitleFromServerOnce({
+  required Directory docs,
+  required String bv,
+  required String missKey,
+  required String fileName,
+}) async {
+  final String rel = 'subtitles/bilibili/$bv/$fileName';
+  // 跨会话的缺失记忆：OSS 上多数 BV 本来就没有这两条字幕，
+  // 不加这一层就会每次打开视频都重新探测一遍（实测一天近万次 404）。
+  if (await SoftsubMissCache.isFresh(rel)) {
+    _serverSoftsubMisses.add(missKey);
     return null;
   }
   final String base =
       Endpoints.normalizeBaseUrl(Endpoints.baseUrl).replaceAll(RegExp(r'/$'), '');
-  final String rel = 'subtitles/bilibili/$bv/$fileName';
   final String url =
       '$base/api/content/media/oss-redirect?rel=${Uri.encodeComponent(rel)}';
   try {
@@ -238,11 +271,13 @@ Future<String?> _downloadOfficialSubtitleFromServer({
     final List<int>? bytes = res.data;
     if (bytes == null || bytes.length < 64) {
       _rememberOfficialSubtitleMiss(docs, missKey);
+      await SoftsubMissCache.remember(rel);
       return null;
     }
     final String text = utf8.decode(bytes, allowMalformed: true);
     if (!text.contains('-->')) {
       _rememberOfficialSubtitleMiss(docs, missKey);
+      await SoftsubMissCache.remember(rel);
       return null;
     }
     final Directory dir = Directory('${docs.path}/bilibili/$bv');
@@ -254,8 +289,9 @@ Future<String?> _downloadOfficialSubtitleFromServer({
     return isUsableSubtitlePath(file.path) ? file.path : null;
   } on DioException catch (error) {
     if (error.response?.statusCode == 404) {
-      // Confirmed absent on OSS: remember for a day instead of re-probing.
+      // Confirmed absent on OSS: remember for a few days instead of re-probing.
       _rememberOfficialSubtitleMiss(docs, missKey);
+      await SoftsubMissCache.remember(rel);
     } else {
       // Transient (offline/timeout/5xx): only skip within this session.
       _serverSoftsubMisses.add(missKey);

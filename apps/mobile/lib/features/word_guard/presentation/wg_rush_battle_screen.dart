@@ -26,6 +26,7 @@ import '../../daily_review/domain/memory_item.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_stages.dart';
+import '../domain/wg_stage_tier.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
@@ -49,6 +50,7 @@ part 'fx/wg_battle_fx.dart';
 class WgRushBattleScreen extends ConsumerStatefulWidget {
   const WgRushBattleScreen({
     required this.stage,
+    this.tier = WgStageTier.normal,
     this.forcedDeck,
     this.prepareAssets,
     this.support,
@@ -59,6 +61,9 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
   /// Optional preloader for hosts with an existing asset cache.
   final Future<void> Function(BuildContext, Set<String>)? prepareAssets;
   final WordGuardStage stage;
+
+  /// 难度档位：同一关按档位放大怪物血量/移速/密度与漏怪惩罚。
+  final WgStageTier tier;
   final List<WordGuardCard>? forcedDeck;
   final WordGuardPetId? support;
   final String bookTitle;
@@ -244,6 +249,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _flash = 0;
 
   int _kills = 0;
+  int _leaks = 0;
   int _lootCandy = 0;
   int _lootShards = 0;
   bool _quizBusy = false;
@@ -254,8 +260,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   String _banner = '';
   int _bannerSeq = 0;
 
+  WgTierRules get _rules => rulesOfTier(widget.tier);
   int get _maxWaves => widget.stage.waveCount;
   bool get _isBossWave => _wave == _maxWaves;
+
+  /// 三路出怪：左 / 中 / 右三条林道，每波把落点打乱后轮流派人。
+  static const List<double> _laneXs = <double>[0.2, 0.5, 0.8];
+  final List<int> _laneOrder = <int>[0, 1, 2];
+  int _laneCursor = 0;
 
   _Mob? get _boss {
     for (final _Mob m in _mobs) {
@@ -366,7 +378,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!mounted) return;
     setState(() {
       _profile = ref.read(wordGuardCollectiblesProvider).combatProfile;
-      _barrierMax = _profile.barrierMax;
+      _barrierMax = (_profile.barrierMax * _rules.barrierMul)
+          .round()
+          .clamp(1, 999);
       _barrier = _barrierMax;
       _deck = deck;
       _loading = false;
@@ -479,23 +493,33 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!reset && _hasPet(WordGuardPetId.gecko))
       _barrier = min(_barrierMax, _barrier + 6);
     _assistSeq++;
+    if (reset) {
+      _volley = 0;
+      for (final ForestFilm effect in ForestFilm.effects) {
+        unawaited(_prepareSheet(effect.id));
+      }
+    }
     if (reset || _isBossWave) {
       for (final String id in widget.stage.enemyPool) {
         unawaited(_prepareSheet(id));
       }
-      if (_isBossWave) {
-        unawaited(_prepareSheet(_bossId));
-        unawaited(_prepareSheet(WgSkillId.wordBurst.name));
-        for (final String clip in ForestFilm.bossActions.keys) {
-          unawaited(_prepareSheet('${_bossId}_$clip'));
-        }
+    }
+    // Warm up one wave early. Retry missing clips when the boss wave begins.
+    if (_wave >= _maxWaves - 1) {
+      unawaited(_prepareSheet(_bossId));
+      unawaited(_prepareSheet(WgSkillId.wordBurst.name));
+      for (final String clip in ForestFilm.bossActions.keys) {
+        unawaited(_prepareSheet('${_bossId}_$clip'));
       }
     }
     _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
     _waveGap = reset ? 0.8 : 1.1;
-    _waveSize = 4 + _wave * 2 + (_isBossWave ? 1 : 0);
+    _waveSize =
+        4 + _wave * 2 + (_isBossWave ? 1 : 0) + _rules.extraPerWave;
+    _laneOrder.shuffle(_rng);
+    _laneCursor = 0;
   }
 
   void _spawnMob() {
@@ -521,31 +545,31 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             _ => _MobKind.slime,
           };
     final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
+    final WgTierRules r = _rules;
     final int baseHp =
-        (100 * (1 + 0.1 * step) * hpMul * (1 + 0.12 * (_wave - 1))).round();
+        (100 *
+                (1 + 0.1 * step) *
+                hpMul *
+                (1 + 0.12 * (_wave - 1)) *
+                r.hpMul)
+            .round();
     final int hp = boss
-        ? (420 * hpMul * (1 + 0.12 * step)).round()
+        ? (420 * hpMul * (1 + 0.12 * step) * r.hpMul).round()
         : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
-    final double speed = boss
-        ? 0.030
-        : (0.055 + _wave * 0.005) *
-              switch (kind) {
-                _MobKind.flyer => 1.28,
-                _MobKind.shield => 0.8,
-                _MobKind.heal => 0.86,
-                _ => 1.0,
-              };
-    double x = boss ? 0.5 : (0.12 + _rng.nextDouble() * 0.76);
-    if (!boss) {
-      // 避让：同高度且同列的怪会把单词标签叠在一起，重抽一次位置。
-      for (int attempt = 0; attempt < 8; attempt++) {
-        final bool clash = _mobs.any(
-          (_Mob m) => (m.x - x).abs() < 0.15 && m.progress.abs() < 0.24,
-        );
-        if (!clash) break;
-        x = 0.12 + _rng.nextDouble() * 0.76;
-      }
-    }
+    final double speed =
+        (boss
+            ? 0.030
+            : (0.055 + _wave * 0.005) *
+                  switch (kind) {
+                    _MobKind.flyer => 1.28,
+                    _MobKind.shield => 0.8,
+                    _MobKind.heal => 0.86,
+                    _ => 1.0,
+                  }) *
+        r.speedMul;
+    // 三路出怪：按打乱后的列序轮流落位，首领居中。
+    final double x =
+        boss ? 0.5 : _laneXs[_laneOrder[_laneCursor++ % _laneOrder.length]];
     _mobs.add(
       _Mob(
         id: '${boss ? 'boss' : 'm'}_${_wave}_$_spawned',
@@ -603,7 +627,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         if (_spawnClock <= 0) {
           _spawnMob();
           _spawned++;
-          _spawnClock = _isBossWave ? 1.8 : 0.42;
+          _spawnClock = _isBossWave ? 1.8 : 0.42 * _rules.spawnMul;
         }
       }
 
@@ -649,8 +673,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         if (m.progress >= 1.0) {
           _mobs.remove(m);
           final bool blocked = _shieldUntil > _clock;
-          final int dmg = m.boss ? 28 : 7;
-          if (!blocked) {
+          if (blocked) {
+            // 护盾挡下的不算漏怪。
+          } else {
+            final int dmg = m.boss
+                ? (28 * _rules.leakMul).round()
+                : (8 * _rules.leakMul).round();
+            _leaks++;
             _barrier = (_barrier - dmg).clamp(0, _barrierMax);
             _audio.play(WgSfx.breach);
             _react(WgPetAction.hurt);
@@ -660,7 +689,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _addFloat(
             x: m.x,
             y: 0.9,
-            text: blocked ? '挡下' : '-$dmg',
+            text: blocked
+                ? '挡下'
+                : '-${m.boss ? (28 * _rules.leakMul).round() : (8 * _rules.leakMul).round()}',
             color: blocked ? WgPalette.leaf : WgPalette.danger,
             big: true,
           );
@@ -816,7 +847,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   /// 自动瞄准：最靠近屏障的那只怪。没有怪时朝正前方。
-  Offset? _autoDir() {
+  Offset? _autoDir([Offset origin = _petAnchor]) {
     if (_mobs.isEmpty) return null;
     _Mob? best;
     for (final _Mob m in _mobs) {
@@ -824,7 +855,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (best == null || m.progress > best.progress) best = m;
     }
     if (best == null) return null;
-    final Offset v = Offset(best.x, _targetY(best)) - _petAnchor;
+    final Offset v = Offset(best.x, _targetY(best)) - origin;
     if (v.distance < 0.02) return null;
     return v / v.distance;
   }
@@ -848,6 +879,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _turretAngle += delta.clamp(-step, step);
   }
 
+  int _volley = 0;
+  static const _wing = Offset(.30, .855);
   void _fire() {
     if (_mobs.isEmpty) return;
     final double hold = _aimHold();
@@ -870,6 +903,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         manual: manual,
       ),
     );
+    if (widget.support != null &&
+        _hasPet(widget.support!) &&
+        ++_volley % 4 == 0) {
+      final aim = _autoDir(_wing);
+      if (aim != null) {
+        _assistSeq++;
+        _bullets.add(
+          _Bullet(
+            x: _wing.dx,
+            y: _wing.dy,
+            vx: aim.dx,
+            vy: aim.dy,
+            power: max(2, (base * .42).round()),
+            speed: 1.5,
+          ),
+        );
+      }
+    }
     _audio.play(WgSfx.shot);
   }
 
@@ -1538,13 +1589,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       Navigator.of(context).maybePop();
       return;
     }
-    final int stars = !cleared
-        ? 0
-        : _barrier >= _barrierMax * 0.8
-        ? 3
-        : _barrier >= _barrierMax * 0.4
-        ? 2
-        : 1;
+    final int stars = WgStarRules.starsFor(
+      cleared: cleared,
+      barrierHp: _barrier,
+      barrierMax: _barrierMax,
+      leaks: _leaks,
+      asked: _asked,
+      correct: _correct,
+    );
     final WordGuardCollectiblesNotifier notifier = ref.read(
       wordGuardCollectiblesProvider.notifier,
     );
@@ -1555,7 +1607,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         shards: _lootShards,
       );
       final WordGuardEarnResult first = await notifier.markStageCleared(
-        stageId: widget.stage.key,
+        stageId: widget.tier.starKeyFor(widget.stage.key),
         candy: widget.stage.firstClearCandy,
         shards: widget.stage.isZoneFinal ? 2 : 1,
         boxes: widget.stage.firstClearBoxes,
@@ -1572,6 +1624,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       MaterialPageRoute<void>(
         builder: (_) => WordGuardResultScreen(
           stage: widget.stage,
+          tier: widget.tier,
           result: WordGuardResult(
             total: _asked,
             queued: saved,
@@ -1582,6 +1635,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             barrierHp: _barrier,
             barrierMax: _barrierMax,
             cleared: cleared,
+            leaks: _leaks,
             bookTitle: widget.bookTitle,
           ),
           earnHint: hint,
@@ -1714,8 +1768,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                           if (widget.support != null &&
                                               _hasPet(widget.support!))
                                             Positioned(
-                                              left: c.maxWidth * .5 - 93,
-                                              top: c.maxHeight * .82 - 8,
+                                              left: c.maxWidth * _wing.dx - 24,
+                                              top: c.maxHeight * _wing.dy - 24,
                                               child: IgnorePointer(
                                                 child: WgPetActor(
                                                   petId: widget.support!,
@@ -1875,8 +1929,6 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 ),
               ),
             )
-          : m.boss
-          ? ClipOval(child: Image.asset(asset, fit: BoxFit.cover))
           : Image.asset(asset, fit: BoxFit.contain),
     );
   }
@@ -2314,45 +2366,17 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   Widget _petView(Size size) {
-    final bool rapid = _rapidUntil > _clock;
     return Positioned(
-      left: 0.5 * size.width - 52,
-      top: 0.82 * size.height - 52,
+      left: .5 * size.width - 43,
+      top: .82 * size.height - 43,
       child: IgnorePointer(
-        child: SizedBox(
-          width: 104,
-          height: 104,
-          child: Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              Container(
-                width: 78,
-                height: 78,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: rapid ? BrandPalette.candy : BrandPalette.gold,
-                    width: 2.5,
-                  ),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: BrandPalette.brandRed.withValues(alpha: 0.45),
-                      blurRadius: 18,
-                    ),
-                  ],
-                ),
-                alignment: Alignment.center,
-                child: WgPetActor(
-                  petId: _profile.pet.id,
-                  size: 72,
-                  combat: true,
-                  animateIdle: !_quietFx,
-                  action: _quietFx ? WgPetAction.idle : _petAction,
-                  actionSeq: _petActionSeq,
-                ),
-              ),
-            ],
-          ),
+        child: WgPetActor(
+          petId: _profile.pet.id,
+          size: 86,
+          combat: true,
+          animateIdle: !_quietFx,
+          action: _quietFx ? WgPetAction.idle : _petAction,
+          actionSeq: _petActionSeq,
         ),
       ),
     );

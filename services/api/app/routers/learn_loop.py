@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from typing import Any
@@ -69,6 +70,7 @@ class TutorTouchIn(BaseModel):
 
 
 class TutorAskIn(BaseModel):
+    reading_feedback: bool = False
     message: str = Field(..., min_length=1, max_length=2000)
     session_id: str = Field(default="", max_length=64)
     material_id: str = Field(default="", max_length=120)
@@ -475,6 +477,37 @@ _TAPBOOK_SYSTEM = (
 )
 _TAPBOOK_TIMEOUT = 7.0  # Leave headroom under the app's nine-second turn timeout.
 
+_READING_FEEDBACK = (
+    '\n先给正常口语回复。只看孩子最新一句，确有语法错误时，在回复中自然示范一次，'
+    '保留孩子的本意，不评价口音。只在这时另起一行附加 [[EDIT]] 和紧凑 JSON：'
+    '{"corrected":"最小改动后的完整英文句","explanation":"简短中文指出错误位置和语法原因",'
+    '"natural":"同一意思的地道口语英文，可用缩写"}。'
+    '两个英文句都不添加事实或追问。正常短答、改口、复述、中文、语音歧义及仅风格不同，均不附加。'
+)
+
+
+def _separate_reading_feedback(text: str) -> tuple[str, dict[str, str] | None]:
+    """Keep private teaching annotations out of speech, follow-ups and history."""
+    spoken, marker, tail = text.partition("[[EDIT")
+    if not marker:
+        return text, None
+    spoken = spoken.strip()
+    if not spoken or not tail.startswith("]]"):
+        return spoken, None
+    try:
+        data = json.loads(tail[2:].strip())
+    except (ValueError, RecursionError):
+        return spoken, None
+    if not isinstance(data, dict):
+        return spoken, None
+    result = {}
+    for key, limit in (("corrected", 200), ("explanation", 120), ("natural", 200)):
+        value = data.get(key)
+        if not isinstance(value, str) or not 1 <= len(value.strip()) <= limit:
+            return spoken, None
+        result[key] = value.strip()
+    return spoken, result
+
 
 def _tapbook_history(history: list[dict[str, str]]) -> list[dict[str, str]]:
     """Spend the character budget on recent turns, never on the current page or task."""
@@ -544,7 +577,8 @@ async def tutor_ask(
     tutor_endpoint = deeptutor.endpoint()
     # Older mobile clients identify this short, locally voiced turn by its prompt.
     short_turn = (
-        material_type in {"reading", "tapbook", "episode"}
+        (material_type in {"reading", "tapbook", "episode"}
+         or (material_type == "review" and body.reading_feedback))
         and not body.with_tts
         and bool((body.context_excerpt or body.context_passage or "").strip())
         and message.startswith("你是陪孩子共读的外教。")
@@ -556,6 +590,8 @@ async def tutor_ask(
     direct_tapbook = (
         can_retry and material_type == "tapbook" and llm.get("model") == "deepseek-chat"
     )
+    feedback = short_turn and body.reading_feedback
+    correction = None
     if direct_tapbook:
         tutor_endpoint = ""
 
@@ -607,6 +643,8 @@ async def tutor_ask(
                 "exchanges, connect back to the page. If the excerpt is garbled, ask what "
                 "the child notices instead of inventing a story."
             )
+        if feedback:
+            system += _READING_FEEDBACK
         messages: list[dict[str, str]] = [{"role": "system", "content": system}]
         history = _tapbook_history(body.history) if direct_tapbook else body.history[-8:]
         for row in history:
@@ -709,7 +747,7 @@ async def tutor_ask(
                         json={
                             "model": llm["model"],
                             "temperature": 0.4,
-                            "max_tokens": 160 if direct_tapbook else (
+                            "max_tokens": 240 if feedback else 160 if direct_tapbook else (
                                 480 if (body.with_tts and body.voice_fast) else 700
                             ),
                             "messages": messages,
@@ -733,6 +771,8 @@ async def tutor_ask(
                 reply = ""
                 timings.setdefault("llm_ms", 0)
 
+    if feedback and reply:
+        reply, correction = _separate_reading_feedback(reply)
     if not reply:
         reply = _tutor_fallback_reply(
             message=message,
@@ -802,6 +842,7 @@ async def tutor_ask(
 
     return {
         "reply": reply,
+        **({"correction": correction} if correction else {}),
         "session_id": session_id,
         "source": source,
         "model": model,

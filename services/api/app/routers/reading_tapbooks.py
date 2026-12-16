@@ -22,8 +22,9 @@ from app.config import settings
 from app.database import get_db
 from app.deps import get_current_user
 from app.models import User
-from app.services import tapbook_prepared, tapbook_vision
 from app.services import content_media as cm
+from app.services import oss_storage
+from app.services import tapbook_prepared, tapbook_vision
 
 router = APIRouter(prefix="/reading/tapbooks", tags=["reading-tapbooks"])
 
@@ -82,18 +83,32 @@ def _book_dir(book_id: str) -> Path:
     return path
 
 
-def _public_book_url(book_id: str, rel: str) -> str:
-    """Prefer ECS ``/media/`` when the asset exists on disk.
+# Shelf jackets only. Page images and audio stay at the original object.
+# Longest edge matches the on-screen cover (about 420×640).
+_SHELF_COVER_PROCESS = "image/resize,m_lfit,w_420,h_640/quality,q_80"
+_SHELF_IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp")
 
-    Tapbook pages/audio are written under ``media_cache_dir``. While OSS is
-    disabled or signed URLs break, nginx local media keeps 点读 readable.
+
+def _public_book_url(book_id: str, rel: str, *, shelf: bool = False) -> str:
+    """OSS object when OSS is configured.
+
+    A copy on the ECS disk is only a migration cache. Clients read
+    ``reading/tapbooks/{book}/{file}`` from OSS. Cover URLs ask OSS to
+    resize the JPEG in place; page images and narration stay original.
+    ``content_media.public_url`` falls back to the ECS ``/media/`` URL
+    only when OSS is not configured.
     """
-    clean = rel.lstrip("/")
-    local = _tapbooks_root() / book_id / clean
-    base = (settings.media_public_base or "").rstrip("/")
-    if local.is_file() and base:
-        return f"{base}/media/reading/{_ROOT_NAME}/{book_id}/{clean}"
-    return cm.public_url("reading", f"{_ROOT_NAME}/{book_id}/{clean}")
+    clean = rel.strip().replace("\\", "/").lstrip("/")
+    if not clean or ".." in Path(clean).parts:
+        clean = "cover.jpg"
+    process = None
+    if shelf and clean.lower().endswith(_SHELF_IMAGE_SUFFIXES):
+        process = _SHELF_COVER_PROCESS
+    return cm.public_url(
+        "reading",
+        f"{_ROOT_NAME}/{book_id}/{clean}",
+        image_process=process,
+    )
 
 
 def _load_book_json(book_id: str) -> dict[str, Any]:
@@ -173,7 +188,7 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
         "presentation": detail.get("presentation") or {},
         "reader_theme": detail.get("readerTheme") or {},
         "voices": detail.get("voices") or {},
-        "cover_url": _public_book_url(book_id, cover_rel)
+        "cover_url": _public_book_url(book_id, cover_rel, shelf=True)
         if cover_path.is_file() or pages_out
         else None,
         "pages": pages_out,
@@ -353,7 +368,11 @@ def shelf_thumbnail_name(relative: str, metadata: Any) -> str:
 
 
 def _shelf_cover(book_id: str, relative: str) -> str:
-    """Only advertise prebuilt local thumbnails. The reader keeps the original."""
+    """Local shelf JPEGs stay on the ECS cache. OSS clients use the original."""
+    if oss_storage.public_url_for_relative(
+        f"reading/{_ROOT_NAME}/{book_id}/{relative.lstrip('/')}"
+    ):
+        return relative
     if not settings.media_public_base:
         return relative
     directory = _tapbooks_root() / book_id
@@ -442,7 +461,9 @@ async def list_tapbooks(request: Request, response: Response) -> Any:
                 book_id,
                 str(item.get("cover_relpath") or item.get("cover") or "cover.jpg"),
             )
-            item["cover_url"] = _public_book_url(book_id, _shelf_cover(book_id, cover_rel))
+            item["cover_url"] = _public_book_url(
+                book_id, _shelf_cover(book_id, cover_rel), shelf=True
+            )
             item.setdefault("book_json_url", _public_book_url(book_id, "book.json"))
             books.append(item)
         payload = {
@@ -486,8 +507,8 @@ async def get_tapbook(book_id: str, request: Request) -> Response:
         ),
         {"book_id": book_id},
     )
-    # Include resolved media URLs in the validator. A restored local image
-    # must replace the old OSS URL even if book.json itself did not change.
+    # Include resolved media URLs in the validator so a newly discovered
+    # cover.jpg replaces a page-image fallback even when book.json is unchanged.
     encoded = json.dumps(
         _enrich_book(raw), ensure_ascii=False, separators=(",", ":")
     ).encode("utf-8")

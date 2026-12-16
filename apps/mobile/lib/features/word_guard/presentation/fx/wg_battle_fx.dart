@@ -20,50 +20,24 @@ class _BattleFxPainter extends CustomPainter {
     final bool quiet = battle._quietFx;
     final Offset pet = Offset(size.width * .5, size.height * .82);
     final double phase = quiet ? 0 : now;
-    if (battle._shieldUntil > battle._clock) {
-      final Rect halo = Rect.fromCircle(
-        center: pet,
-        radius: 53 + sin(phase * 4),
-      );
-      for (int j = 0; j < 6; j++) {
-        canvas.drawArc(
-          halo,
-          phase * 1.4 + j * pi / 3,
-          .91,
-          false,
+    if (battle._shieldUntil > battle._clock ||
+        battle._rapidUntil > battle._clock ||
+        battle._thornUntil > battle._clock) {
+      final color = battle._shieldUntil > battle._clock
+          ? const Color(0xFF62FECB)
+          : battle._rapidUntil > battle._clock
+          ? BrandPalette.gold
+          : BrandPalette.candy;
+      _light(canvas, pet, color, 66 + 4 * sin(phase * 5), .54);
+      for (int j = 0; j < 7; j++) {
+        final t = (j / 7 + phase * .8) % 1;
+        final base = pet + Offset((j - 3) * 13.0, 39 - t * 74);
+        canvas.drawLine(
+          base,
+          base - Offset(0, 10 * t),
           pen
-            ..color = const Color(0xD874EEC0)
-            ..strokeWidth = 3,
-        );
-      }
-    }
-    if (battle._thornUntil > battle._clock) {
-      for (int j = 0; j < 10; j++) {
-        final double a = j * pi / 5 - phase * 1.7;
-        final Offset start = pet + Offset.fromDirection(a - .16, 43);
-        final Offset tip = pet + Offset.fromDirection(a, 51);
-        final Offset end = pet + Offset.fromDirection(a + .06, 43);
-        canvas.drawPath(
-          Path()
-            ..moveTo(start.dx, start.dy)
-            ..lineTo(tip.dx, tip.dy)
-            ..lineTo(end.dx, end.dy),
-          pen
-            ..color = const Color(0xF4FF83B5)
+            ..color = color.withValues(alpha: sin(t * pi) * .9)
             ..strokeWidth = 2,
-        );
-      }
-    }
-    if (battle._rapidUntil > battle._clock) {
-      for (int j = 0; j < 3; j++) {
-        canvas.drawArc(
-          Rect.fromCircle(center: pet, radius: 41),
-          phase * 6 + j * 2 * pi / 3,
-          .82,
-          false,
-          pen
-            ..color = const Color(0xFFFFD166)
-            ..strokeWidth = 3,
         );
       }
     }
@@ -84,15 +58,7 @@ class _BattleFxPainter extends CustomPainter {
             : armored
             ? const Color(0xE8FFC461)
             : const Color(0xE89EFF97);
-      for (int i = 0; i < 6; i++) {
-        canvas.drawArc(
-          Rect.fromCircle(center: center, radius: r),
-          i * pi / 3 + phase,
-          .82,
-          false,
-          pen,
-        );
-      }
+      _light(canvas, center, pen.color, r * 1.45, .52);
     }
     final List<_Pulse> rings = battle._pulses;
     for (
@@ -108,21 +74,17 @@ class _BattleFxPainter extends CustomPainter {
       final double radius =
           min(limit, p.radius * size.shortestSide) * (.14 + .86 * (1 - fade));
       final bool large = p.radius >= .25;
-      final Rect rim = Rect.fromCircle(center: center, radius: radius);
-      pen
-        ..strokeWidth = 1 + 2 * p.life
-        ..color = p.color.withValues(alpha: .76 * p.life);
-      for (int j = 0; j < 3; j++) {
-        canvas.drawArc(
-          rim,
-          j * 2 * pi / 3 + (quiet ? 0 : t * 1.7),
-          1.62,
-          false,
-          pen,
-        );
-      }
+      _light(canvas, center, p.color, radius * 1.65, .62 * p.life);
       if (quiet) continue;
       if (p.skill != null) {
+        _flash(
+          canvas,
+          battle._sheets['aurora'],
+          center,
+          radius * 1.6,
+          t,
+          .55 * p.life,
+        );
         final ui.Image? sheet = battle._sheets[p.skill!.name];
         if (sheet == null) {
           paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
@@ -215,6 +177,25 @@ class _BattleFxPainter extends CustomPainter {
           velocity * battle._motion.remainder;
       final Offset dir = velocity / max(1.0, velocity.distance);
       final Color tint = b.manual ? BrandPalette.candy : BrandPalette.gold;
+      if (!quiet) {
+        _light(canvas, tip, tint, b.manual ? 28 : 19, .86);
+        final comet = battle._sheets['comet'];
+        if (comet != null) {
+          canvas.save();
+          canvas.translate(tip.dx, tip.dy);
+          canvas.rotate(dir.direction + pi / 2);
+          final side = b.manual ? 70.0 : 52.0;
+          _flash(
+            canvas,
+            comet,
+            Offset(0, side * .26),
+            side * .5,
+            (now * 1.6) % 1,
+            1,
+          );
+          canvas.restore();
+        }
+      }
       for (int j = quiet ? 1 : 4; j > 0; j--) {
         canvas.drawLine(
           tip - dir * (j * 6.0),
@@ -344,6 +325,15 @@ class _SparkPainter extends CustomPainter {
           : hit.strong
           ? 52
           : 36;
+      _light(canvas, center, BrandPalette.gold, reach * 1.35, fade * .9);
+      _flash(
+        canvas,
+        battle._sheets['strike'],
+        center,
+        reach * (.65 + .55 * u),
+        .04 + u * .28,
+        fade,
+      );
       for (int j = 0; j < rays; j++) {
         final Offset direction = Offset.fromDirection(
           hit.start * 11 + j * 2 * pi / rays,
@@ -397,4 +387,44 @@ class _WordMotion extends FlowDelegate {
 
   @override
   bool shouldRepaint(_WordMotion oldDelegate) => true;
+}
+
+void _light(
+  Canvas canvas,
+  Offset center,
+  Color color,
+  double radius,
+  double intensity,
+) {
+  if (radius <= 0 || intensity <= 0) return;
+  final rect = Rect.fromCircle(center: center, radius: radius);
+  canvas.drawRect(
+    rect,
+    Paint()
+      ..shader = ui.Gradient.radial(center, radius, [
+        color.withValues(alpha: intensity.clamp(0.0, 1.0)),
+        color.withValues(alpha: 0),
+      ])
+      ..blendMode = BlendMode.screen,
+  );
+}
+
+void _flash(
+  Canvas canvas,
+  ui.Image? sheet,
+  Offset center,
+  double radius,
+  double t,
+  double opacity,
+) {
+  if (sheet == null || radius <= 0) return;
+  canvas.drawImageRect(
+    sheet,
+    forestFrame(sheet, t),
+    Rect.fromCircle(center: center, radius: radius),
+    Paint()
+      ..filterQuality = FilterQuality.low
+      ..blendMode = BlendMode.screen
+      ..color = Colors.white.withValues(alpha: opacity.clamp(0.0, 1.0)),
+  );
 }

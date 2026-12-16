@@ -27,6 +27,36 @@ def test_public_url_prefers_oss(monkeypatch) -> None:
     assert url == (
         "https://ae-media.oss-cn-guangzhou.aliyuncs.com/media/reading/covers/x.jpg"
     )
+    cover = cm.public_url(
+        "reading",
+        "tapbooks/raz-aa-pasta/cover.jpg",
+        image_process="image/resize,m_lfit,w_420,h_640/quality,q_80",
+    )
+    assert cover.startswith(
+        "https://ae-media.oss-cn-guangzhou.aliyuncs.com/media/reading/tapbooks/raz-aa-pasta/cover.jpg?"
+    )
+    assert "x-oss-process=image/resize,m_lfit,w_420,h_640/quality,q_80" in cover
+
+
+def test_signed_cover_url_includes_image_process(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "oss_enabled", True)
+    monkeypatch.setattr(settings, "oss_bucket", "ae-media")
+    monkeypatch.setattr(settings, "oss_endpoint", "oss-cn-guangzhou.aliyuncs.com")
+    monkeypatch.setattr(settings, "oss_access_key_id", "ak")
+    monkeypatch.setattr(settings, "oss_access_key_secret", "sk")
+    monkeypatch.setattr(settings, "oss_public_read", False)
+    monkeypatch.setattr(settings, "oss_public_base", "")
+    monkeypatch.setattr(settings, "oss_key_prefix", "media")
+    monkeypatch.setattr(settings, "oss_region", "cn-guangzhou")
+    oss_storage.clear_bucket_cache()
+    url = oss_storage.public_url_for_relative(
+        "reading/tapbooks/raz-aa-pasta/cover.jpg",
+        image_process="image/resize,m_lfit,w_420,h_640/quality,q_80",
+    )
+    assert url is not None
+    assert "x-oss-process=" in url
+    assert "image" in url
+    oss_storage.clear_bucket_cache()
 
 
 def test_public_url_falls_back_to_media_base(monkeypatch) -> None:

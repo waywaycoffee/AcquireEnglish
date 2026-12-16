@@ -7,7 +7,16 @@ const Set<String> kReadingAudioReadyDocIds = <String>{
   'catalog_400aaea940af82d2',
   'se-l-frank-baum-the-wonderful-wizard-of-oz',
   'ebook-harry-potter-01',
+  'ebook-harry-potter-02',
+  'ebook-harry-potter-03',
+  'ebook-harry-potter-04',
+  'ebook-harry-potter-05',
+  'ebook-harry-potter-06',
+  'ebook-harry-potter-07',
 };
+
+/// Shelf label for a book whose narration pack is already on ECS.
+const String kReadingAudiobookBadge = '已有配音';
 
 bool readingDocHasAudiobook(String docId) {
   final String id = docId.trim().toLowerCase();
@@ -15,7 +24,8 @@ bool readingDocHasAudiobook(String docId) {
       kReadingAudioReadyDocIds.contains(id)) {
     return true;
   }
-  return id.contains('wizard-of-oz') || id == 'ebook-harry-potter-01';
+  return id.contains('wizard-of-oz') ||
+      RegExp(r'^ebook-harry-potter-0[1-7]$').hasMatch(id);
 }
 
 ReadingCatalogEntry featuredEntryFromSpec(

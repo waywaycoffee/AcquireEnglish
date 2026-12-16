@@ -326,7 +326,7 @@ class PictureLessonTurn {
     return _help();
   }
 
-  String _help({bool model = false}) {
+  String _help({bool model = false, bool recast = false}) {
     if (_step == _Step.echo) return prompt;
     if (_step == _Step.find && !model) {
       if (++_support == 1) return _prompt = '${plan.hint} ${plan.question}';
@@ -334,7 +334,9 @@ class PictureLessonTurn {
     }
     _support = 3;
     _step = _Step.echo;
-    return _prompt = 'Say it with me. ${plan.model}';
+    return _prompt = recast
+        ? 'You spotted it! Try “${plan.model}”'
+        : 'Say it with me. ${plan.model}';
   }
 
   String? respond(String spoken, {required bool returnToBook}) {
@@ -356,8 +358,51 @@ class PictureLessonTurn {
         ).hasMatch(spoken.trim())) {
       return _step == _Step.echo ? _finish(plan.model) : _help();
     }
-    if (intent != ReadingIntent.answer) return null;
-    final _Answer? answer = _match(plan, spoken);
+    if (intent != ReadingIntent.answer && intent != ReadingIntent.revision) {
+      return null;
+    }
+    // Keep a correction only when both parts belong to this exact exercise.
+    // A correction of a teacher's misunderstanding is a conversation.
+    String attempt = spoken;
+    if (intent == ReadingIntent.revision) {
+      final RegExpMatch? correction = RegExp(
+        r'^(.*?)[, .…]+(?:no[, ]+)?i meant?[, ]+(.+)$',
+        caseSensitive: false,
+      ).firstMatch(spoken.trim());
+      if (correction == null || _match(plan, correction[1]!) == null) {
+        return null;
+      }
+      attempt = correction[2]!;
+    }
+    // "The second one" only has a referent after the either/or hint.
+    // Never interpret a number in a counting answer as an option index.
+    if (_step == _Step.find && prompt == plan.choice) {
+      final String option = attempt.trim().toLowerCase().replaceFirst(
+        RegExp(r'[.!。！]+$'),
+        '',
+      );
+      final bool? first = switch (option) {
+        'first' ||
+        'the first' ||
+        'first one' ||
+        'the first one' ||
+        '第一个' => true,
+        'second' ||
+        'the second' ||
+        'second one' ||
+        'the second one' ||
+        '第二个' => false,
+        _ => null,
+      };
+      if (first != null) {
+        final bool correctFirst = plan.choice
+            .split(' or ')
+            .first
+            .endsWith(' ${plan.answer}');
+        attempt = first == correctFirst ? plan.answer : plan._other;
+      }
+    }
+    final _Answer? answer = _match(plan, attempt);
     if (answer == null) return null;
     if (_step == _Step.echo) {
       if (answer != _Answer.sentence) return _finish(plan.model);
@@ -366,7 +411,7 @@ class PictureLessonTurn {
       return _help();
     } else {
       _solved = true;
-      if (answer == _Answer.recast) return _help(model: true);
+      if (answer == _Answer.recast) return _help(model: true, recast: true);
       if (answer == _Answer.short) {
         if (_step == _Step.expand) return _help(model: true);
         _step = _Step.expand;
@@ -400,14 +445,22 @@ _Answer? _match(PictureLesson p, String spoken) {
       .toLowerCase()
       .replaceAll('’', "'")
       .replaceFirst(RegExp(r'[.!。！]+$'), '')
-      .replaceAll(RegExp(r'\s+'), ' ');
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceFirst(RegExp('^(?:um+|uh+|well)[, ]+'), '')
+      .replaceFirst(RegExp('^(?:i think|maybe)[, ]+'), '');
   if (p.kind == 'action' || p.kind == 'place') return _movement(p, line);
   final String? word = switch (p.kind) {
     'color' => _color(p.subject, line),
     'count' => _count(p.subject, line),
     _ => _object(p, line),
   };
-  if (word == null) return null;
+  if (word == null) {
+    if (p.kind == 'color' &&
+        RegExp('^(?:it|they|the ${p.subject}) ${p.answer}\$').hasMatch(line)) {
+      return _Answer.recast;
+    }
+    return null;
+  }
   final bool sentence = RegExp(
     "^(?:i (?:can )?see |(?:it|that|this)(?: is|'s) |(?:they|these|those)(?: are|'re) |there (?:is|are) |(?:the |a |an )?[a-z]+ (?:is|are) )",
   ).hasMatch(line);

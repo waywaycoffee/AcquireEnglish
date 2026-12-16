@@ -76,11 +76,18 @@ def sanitize_segment(raw: str, *, fallback: str = "item") -> str:
     return text or fallback
 
 
-def public_url(namespace: str, relative: str) -> str:
+def public_url(
+    namespace: str,
+    relative: str,
+    *,
+    image_process: str | None = None,
+) -> str:
     rel = relative.lstrip("/")
     ns = assert_namespace(namespace)
     cache_rel = f"{ns}/{rel}"
-    oss_url = oss_storage.public_url_for_relative(cache_rel)
+    oss_url = oss_storage.public_url_for_relative(
+        cache_rel, image_process=image_process
+    )
     if oss_url:
         return oss_url
     base = (settings.media_public_base or "").rstrip("/")

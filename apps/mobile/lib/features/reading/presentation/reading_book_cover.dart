@@ -18,6 +18,7 @@ class ReadingBookCover extends StatelessWidget {
     this.standing = true,
     this.paletteIndex,
     this.coverUrl = '',
+    this.cacheExtent,
     super.key,
   });
 
@@ -36,6 +37,10 @@ class ReadingBookCover extends StatelessWidget {
 
   /// Optional ECS-hosted classic cover (`/media/reading/covers/...`).
   final String coverUrl;
+
+  /// Longest-edge decode cap in logical pixels. Shelf tiles pass a small
+  /// value so a RAZ page scan is not decoded at full resolution.
+  final double? cacheExtent;
 
   /// Cloth colors (green, rust, navy, mustard, burgundy, plum, then extras).
   static const List<Color> palette = <Color>[
@@ -68,7 +73,11 @@ class ReadingBookCover extends StatelessWidget {
         glyph: _glyphFor(title, seed),
       );
       if (url.isEmpty) return cloth;
-      return _RemoteJacket(url: url, fallback: cloth);
+      return _RemoteJacket(
+        url: url,
+        fallback: cloth,
+        cacheExtent: cacheExtent,
+      );
     }
 
     final Widget flatFallback = _FlatClothCover(
@@ -81,7 +90,11 @@ class ReadingBookCover extends StatelessWidget {
       aspectRatio: 0.68,
       child: url.isEmpty
           ? flatFallback
-          : _RemoteFlatJacket(url: url, fallback: flatFallback),
+          : _RemoteFlatJacket(
+              url: url,
+              fallback: flatFallback,
+              cacheExtent: cacheExtent,
+            ),
     );
   }
 
@@ -217,10 +230,12 @@ class _CachedJacket extends StatefulWidget {
     required super.key,
     required this.url,
     required this.fallback,
+    this.cacheExtent,
   });
 
   final String url;
   final Widget fallback;
+  final double? cacheExtent;
 
   @override
   State<_CachedJacket> createState() => _CachedJacketState();
@@ -249,16 +264,22 @@ class _CachedJacketState extends State<_CachedJacket> {
   Widget _image(String path) => CoverImage(
     path: path,
     fit: BoxFit.cover,
+    cacheExtent: widget.cacheExtent,
     errorBuilder: (_, __, ___) => widget.fallback,
   );
 }
 
 /// Flat shelf tile jacket (K12 textbooks): cache then paint real cover art.
 class _RemoteFlatJacket extends StatelessWidget {
-  const _RemoteFlatJacket({required this.url, required this.fallback});
+  const _RemoteFlatJacket({
+    required this.url,
+    required this.fallback,
+    this.cacheExtent,
+  });
 
   final String url;
   final Widget fallback;
+  final double? cacheExtent;
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +296,12 @@ class _RemoteFlatJacket extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(3),
-        child: _CachedJacket(key: ValueKey(url), url: url, fallback: fallback),
+        child: _CachedJacket(
+          key: ValueKey(url),
+          url: url,
+          fallback: fallback,
+          cacheExtent: cacheExtent,
+        ),
       ),
     );
   }
@@ -299,10 +325,15 @@ const List<String> _serifFallback = <String>[
 ];
 
 class _RemoteJacket extends StatelessWidget {
-  const _RemoteJacket({required this.url, required this.fallback});
+  const _RemoteJacket({
+    required this.url,
+    required this.fallback,
+    this.cacheExtent,
+  });
 
   final String url;
   final Widget fallback;
+  final double? cacheExtent;
 
   static const BorderRadius _radius = BorderRadius.only(
     topLeft: Radius.circular(2),
@@ -332,7 +363,12 @@ class _RemoteJacket extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: _radius,
-        child: _CachedJacket(key: ValueKey(url), url: url, fallback: fallback),
+        child: _CachedJacket(
+          key: ValueKey(url),
+          url: url,
+          fallback: fallback,
+          cacheExtent: cacheExtent,
+        ),
       ),
     );
   }
