@@ -61,3 +61,9 @@ echo '{"op":"stats"}' | python3 -m tools.corpus.factory.client
 打开 budget.html 可离线调整用量假设。费率来自 [DeepSeek 官方定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，2026-12-16 核对。每个义项用量须合计所有轮次。服务端私有目录运行 `python3 report.py` 可查看每批 Flash 实际记录到的 Token 与对应的价格区间。缺少用量或其他模型单独计数，不能将其费用当作零。用量缺少缓存拆分时按未命中估算。以厂商账单为准。历史 trial-20261216 没有 Token 记录。仅工厂将旧 deepseek-chat 映射到 deepseek-flash，关闭思考。未改变正式 API 配置。
 
 在仓库根目录用 `python3 -m tools.corpus.factory.preview /tmp/review.json 任务ID` 生成独立内审快照，可追加更多任务 ID。仅接受已人工批准卡片。每个义项取首条符合移动端约束的校园、家庭或出行连续挖空例句，其他例句保留在工厂。遇到不支持的卡片整批报错。内审包不合并已有线上数据，不能替换正式词书。正式客户端拒绝此包。后续发布前仍需合并全量词书、处理与内置义项的重复并完成模块验收。
+
+## 7900 XTX 本地模式
+
+在 Mac 上双击“启动本地试产.command”，输入可信内网或 Tailscale IPv4，选择 Ollama 已安装的本地模型。留空语块可做 JSON 及显存探测。输入语块后按释义选择，最多 6 次写作与审核调用。不要向公网开放端口。若已有 SSH 转发至远端 Ollama，可使用本机回环地址。模型占用显存不能证明具体显卡型号，双卡主机请在主机确认 GPU。建议先用单个义项校验输出。
+
+程序调用可用 `python3 -m tools.corpus.factory.gpu --host "$GPU_IP" --model "$LOCAL_MODEL" --max-calls 12 "$SENSE_1" "$SENSE_2"`。不传义项只检查连接。每批实际发出请求前另有一次不含语料的本地探测。模型主机只接收提示、候选义项和返工所需草稿。Mac 保持在线，通过 SSH 将结果回传私有 ECS。单并发，模型不可用或未检测到显存时停止，不改用 DeepSeek。中断任务可再次提交相同义项。正式发布仍需单独批准。

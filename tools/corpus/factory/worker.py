@@ -12,8 +12,10 @@ else:
     import engine as e
 
 
-def start(path, request, ask=e.model):
+def start(path, request, ask=e.model, *, local=False):
     name = request["batch"]
+    if name.startswith("gpu-") != local or (local and ask is e.model):
+        raise ValueError("invalid inference route")
     ids = request["jobs"]
     limit = request["max_calls"]
     if (
@@ -63,7 +65,7 @@ def start(path, request, ask=e.model):
                             ).fetchone()[0]
                         )["resume"]
                         db.execute("update job set status=? where id=?", (state, jid))
-                e.run(path, name, ask=ask)
+                e.run(path, name, workers=1 if local else 2, ask=ask)
             finally:
                 e.disable(db, name)
             return {

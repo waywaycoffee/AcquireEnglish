@@ -16,7 +16,7 @@ def report(db):
         select c.name,count(*),count(u.prompt+u.completion),sum(u.prompt),
         sum(coalesce(u.cached,0)),sum(u.completion) from calls c
         left join usage u on c.id=u.call_id and u.model like 'deepseek%flash%'
-        group by c.name"""):
+        where c.name not glob 'gpu-*' group by c.name"""):
         yield dict(batch=name, reserved=total, flash_usage_known=known,
                    missing_or_other=total-known, prompt=prompt, cached=cached,
                    completion=completion, known_only=estimate(1,prompt,completion,cached) if known else None)
