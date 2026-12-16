@@ -18,7 +18,16 @@ class ReadingGuide {
 
   // Ask for a prediction on narrative pages instead of always requesting an echo.
   late final String? opening = _opening();
+  late final bool _definition = RegExp(
+    r'^\s*(?:glossary\b|(?:[A-Za-z-]+[ ,]+)?(?:noun|verb|adjective|adverb|pronoun|n\.|v\.|adj\.|adv\.)[,:. )])',
+    caseSensitive: false,
+  ).hasMatch(passage);
+  late final String? _headword = RegExp(
+    r'^\s*(?:glossary[ :]+)?([A-Za-z-]{2,})[ ,(]+(?:noun|verb|adjective|adverb|pronoun|n\.|v\.|adj\.|adv\.)[,:. )]',
+    caseSensitive: false,
+  ).firstMatch(passage)?[1];
   bool get _story =>
+      !_definition &&
       _lines.isNotEmpty &&
       _lines.first.endsWith('.') &&
       _lines.first.split(' ').length >= 8 &&
@@ -28,6 +37,11 @@ class ReadingGuide {
         caseSensitive: false,
       ).hasMatch(_lines.first);
   String? _opening() {
+    if (_definition) {
+      return _headword == null
+          ? 'Which word would you like to explore?'
+          : 'Let’s look at “$_headword”. What do you think it means?';
+    }
     if (_focus != null) return _focus.question;
     if (_story) return '${_lines.first} What do you think happens next?';
     return openingLine(passage);
@@ -39,6 +53,7 @@ class ReadingGuide {
   /// Only the first, book-derived question gets a single automatic nudge.
   String? get nudge {
     if (_step != _Step.explore || _last != null || opening == null) return null;
+    if (_definition) return null;
     if (_focus != null) return _focus.clue;
     if (_story) return _storyClue;
     if (!opening!.endsWith('Can you say it with me?')) return null;
@@ -75,6 +90,7 @@ class ReadingGuide {
   String? respond(String child, String previous) {
     _remember(previous);
     if (wantsRepeat(child)) return previous.isEmpty ? null : previous;
+    if (_definition) return null;
     // Reading a question aloud can itself sound like an interruption.
     final bool active = previous == (_last ?? opening);
     final String? first = _lines.firstOrNull;
@@ -303,6 +319,7 @@ class ReadingGuide {
 
   /// For an explicit "换个问题", never pretend the cancelled turn succeeded.
   String? changeQuestion() {
+    if (_definition) return 'Which word would you like to use in a sentence?';
     if (_lines.isEmpty) return null;
     final String line = _lines.first;
     final String cue = _starter(line);

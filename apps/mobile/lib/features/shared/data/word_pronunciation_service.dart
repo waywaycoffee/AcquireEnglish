@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:media_kit/media_kit.dart';
 
+import '../../../diagnostics.dart';
 import '../../settings/presentation/settings_provider.dart';
 import 'aliyun_speech_service.dart';
 
@@ -124,6 +125,7 @@ class WordPronunciationService {
     if (url.isEmpty) {
       throw const WordPronunciationException('音频暂不可用，请重试。');
     }
+    diagnostics.playback(video: false);
     if (speakOverride != null) {
       await speakOverride!(text);
       return;
@@ -159,6 +161,7 @@ class WordPronunciationService {
     void Function(Uint8List bytes)? onSpeechWav,
     void Function(String text, int start, int end, String word)? onTtsProgress,
   }) async {
+    diagnostics.playback(video: false);
     if (speakOverride != null) {
       await speakOverride!(text);
       return;
@@ -334,6 +337,7 @@ class WordPronunciationService {
         }
       });
       errors = activePlayer.stream.error.listen((String _) {
+        diagnostics.playback(video: false, failed: true);
         if (!result.isCompleted) result.complete(false);
       });
       await activePlayer.open(Media(url), play: false).timeout(
@@ -372,6 +376,7 @@ class WordPronunciationService {
         const Duration(seconds: 60) + endGrace,
       );
     } catch (_) {
+      diagnostics.playback(video: false, failed: true);
       return false;
     } finally {
       await completed?.cancel();
@@ -393,6 +398,7 @@ class WordPronunciationService {
       return;
     }
     // speakOverride is used by widget tests / mocks; skip real TTS channels.
+    diagnostics.playback(video: false);
     if (speakOverride != null) {
       return;
     }

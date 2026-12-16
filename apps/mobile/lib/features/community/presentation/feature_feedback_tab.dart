@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../../diagnostics.dart';
 import '../../../router/app_router.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../shared/presentation/media/cover_image.dart';
@@ -333,6 +334,7 @@ class _FeatureFeedbackComposeSheetState
   final TextEditingController _body = TextEditingController();
   String _category = 'bug';
   XFile? _shot;
+  bool _attach = false;
   bool _sending = false;
   String? _error;
 
@@ -399,7 +401,8 @@ class _FeatureFeedbackComposeSheetState
                 );
         screenshotUrl = '${uploaded['url'] ?? uploaded['path'] ?? ''}'.trim();
       }
-      await ref.read(acquireApiClientProvider).submitProductFeedback(
+      final Map<String, dynamic> receipt =
+          await ref.read(acquireApiClientProvider).submitProductFeedback(
             body: text,
             title: _title.text.trim().isEmpty
                 ? '功能问题反馈'
@@ -408,10 +411,12 @@ class _FeatureFeedbackComposeSheetState
             appVersion: version,
             screenshotUrl: screenshotUrl,
           );
+      final bool attached = !_attach ||
+          await diagnostics.feedback(receipt['id'] as int);
       if (!mounted) return;
       Navigator.pop(context, true);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('反馈已提交，可在本页查看解决进度')),
+        SnackBar(content: Text(attached ? '反馈已提交，可在本页查看解决进度' : '反馈已提交，诊断日志未上传')),
       );
     } catch (e) {
       if (!mounted) return;
@@ -545,6 +550,12 @@ class _FeatureFeedbackComposeSheetState
               ),
             ],
             const SizedBox(height: 16),
+            CheckboxListTile(
+              value: _attach,
+              onChanged: _sending ? null : (bool? v) => setState(() => _attach = v ?? false),
+              title: const Text('附带最近 15 分钟诊断记录'),
+              subtitle: const Text('含机型、版本、页面类别、请求状态与错误位置，仅供后台排查，可用云端 AI 分析，保留 14 天。'),
+            ),
             FilledButton.icon(
               onPressed: _sending ? null : () => unawaited(_submit()),
               style: FilledButton.styleFrom(

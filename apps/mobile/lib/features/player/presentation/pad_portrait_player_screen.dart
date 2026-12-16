@@ -1,3 +1,4 @@
+import '../../../diagnostics.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import '../../learner_model/domain/learner_skill_profile.dart';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
@@ -2002,6 +2003,7 @@ class PadPortraitPlayerScreenState
   }
 
   Future<void> _initVideo() async {
+    diagnostics.playback(video: true);
     await _disposeVideo();
     if (!mounted) return;
 
@@ -2209,6 +2211,7 @@ class PadPortraitPlayerScreenState
       // Do not start live OCR/ZH→EN fill on open — import queue owns completion.
       unawaited(_ensureImportTimeSubtitleCompletion());
     } catch (error) {
+      diagnostics.playback(video: true, failed: true);
       if (identical(_videoPlayer, player)) await _disposeVideo();
       if (!mounted) {
         return;

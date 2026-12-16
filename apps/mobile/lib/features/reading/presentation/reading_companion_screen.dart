@@ -294,7 +294,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     receiveTimeout: const Duration(seconds: 45),
   ));
   final _answerFocus = FocusNode();
-  late ReadingGuide _guide = ReadingGuide(widget.chunkText);
+  String get _guideText => _hasBook && !usablePageText(widget.chunkText)
+      ? '' : widget.chunkText;
+  late ReadingGuide _guide = ReadingGuide(_guideText);
   bool _free = false;
   bool _looking = false;
   int _focusIndex = 0;
@@ -390,7 +392,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _hintTimer?.cancel();
     _endHandsFree();
     _recentQuestions.clear();
-    _guide = ReadingGuide(widget.chunkText);
+    _guide = ReadingGuide(_guideText);
     if (_waitingForTutor || _looking) {
       _turnGeneration++;
       _tutorRequest?.cancel();
@@ -509,6 +511,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final lines = <String>[
       if (_picture.items.isNotEmpty) _picture.evidence,
       if (_focus != null) '当前在讨论画面 ${_focus!.side}，以最近一轮对话为准。孩子也可能在说自己的生活，不把个人经历按画面判错。',
+      if (_guided == null && _recentQuestions.where((s) => s.contains('?')).length >= 4)
+        '这一页已经聊够了。回应或回答孩子，不再提问，不要让他重复，给他翻页或结束的空间。',
       if (_free) '主课暂停，接住孩子主动的话题，不催答原题，不打分。',
       if (guidance.isNotEmpty && widget.lesson?.check == null) guidance,
       if (usablePageText(widget.chunkText)) ...[
@@ -682,9 +686,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (last?.role == 'child') {
       final lesson = _guided;
       final wasPicture = _pictureTurn != null;
+      final freeChat = _chat && !wasPicture && lesson == null;
       final exit = companionQuestionExit(
         reply: line,
         previousTeacherLines: _recentQuestions,
+        freeChat: freeChat,
         child: last!.text,
         example: _pictureTurn?.plan.model ??
             (lesson?.echoing == true ? lesson!.echo : null),
@@ -693,7 +699,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _endHandsFree();
         _pictureTurn = null;
         _focus = null;
-        _recentQuestions.clear();
+        if (!freeChat) _recentQuestions.clear();
         line = exit;
         if (lesson != null && !lesson.finished) {
           // Never pass or score a question on behalf of the learner.
@@ -721,7 +727,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       line = 'You can say, “${edit.natural}” $line';
     }
     _recentQuestions.add(line);
-    if (_recentQuestions.length > 8) _recentQuestions.removeAt(0);
+    if (_recentQuestions.length > 40) _recentQuestions.removeAt(0);
     _rememberLine(line, child: false);
     setState(() {
       _messages.add(_ChatMsg(role: 'ai', text: line));
@@ -766,7 +772,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         ModalRoute.of(context)?.isCurrent != true) return;
     final String? clue = _pictureTurn != null ? _pictureTurn!.nudge() :
         _focus?.hint ?? _guided?.reminder ?? _guide.giveNudge();
-    if (clue != null && clue.isNotEmpty) unawaited(_deliver(clue));
+    if (clue != null && clue.isNotEmpty && TimedTutorRoom.of(context)?.windingDown != true) unawaited(_deliver(clue));
   }
 
   @override

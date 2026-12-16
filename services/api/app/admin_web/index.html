@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AcquireEnglish 运营后台</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <link rel="stylesheet" href="./styles.css?v=20261129b" />
+  <link rel="stylesheet" href="./styles.css?v=20261216d" />
 </head>
 <body>
   <div id="loginView" class="shell login-shell hidden">
@@ -50,6 +50,7 @@
 
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="dashboard" class="tab active">看板</button>
+      <button type="button" data-tab="diagnostics" class="tab">异常监控</button>
       <button type="button" data-tab="feedback" class="tab">优化建议</button>
       <button type="button" data-tab="tts" class="tab">TTS 进度</button>
       <button type="button" data-tab="routing" class="tab">算力链路</button>
@@ -67,6 +68,26 @@
 
     <section id="panel-dashboard" class="tab-panel"></section>
     <section id="panel-fingerprint" class="tab-panel hidden"></section>
+    <section id="panel-diagnostics" class="tab-panel hidden">
+      <div class="panel">
+        <form id="diagForm" class="search" style="flex-wrap:wrap">
+          <input id="diag-uid" type="number" min="1" placeholder="用户 ID">
+          <input id="diag-version" placeholder="完整版本号（含 + 构建号）">
+          <input id="diag-feedback" type="number" min="1" placeholder="反馈 ID">
+          <select id="diagHours"><option value="24">24 小时</option><option value="1">1 小时</option><option value="336">14 天</option></select>
+          <button class="btn">查询</button>
+          <button type="button" class="btn ghost" id="diagInvite">发起诊断邀请</button>
+        </form>
+        <h2>按影响人数排序 · 前 100 组</h2>
+        <p class="muted">仅统计已上报样本。所选时段内未捕获异常或同组错误达到 5 份标红。慢帧指耗时超过 32ms。</p>
+        <div id="diagGroups"></div>
+        <div id="diagDetail"></div>
+        <h2>最近报告</h2>
+        <div id="diagRows" class="user-list"></div>
+        <button class="btn ghost" id="diagPrev">上一页</button>
+        <button class="btn ghost" id="diagNext">下一页</button>
+      </div>
+    </section>
     <section id="panel-feedback" class="tab-panel hidden">
       <div class="panel">
         <div class="panel-head">
@@ -337,6 +358,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261129b"></script>
+  <script src="./app.js?v=20261216d"></script>
 </body>
 </html>

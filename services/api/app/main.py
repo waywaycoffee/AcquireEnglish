@@ -1,3 +1,4 @@
+import asyncio
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -40,6 +41,7 @@ from app.routers import (
     creators,
     feed,
     feedback,
+    diagnostics,
     fingerprint_cache,
     content_courses,
     content_media,
@@ -151,12 +153,16 @@ async def lifespan(_: FastAPI):
         target=phoneme_hints.lexicon.table, name="phoneme-warmup", daemon=True
     ).start()
     try:
+        diagnostic_task = asyncio.create_task(diagnostics.cleanup())
         yield
     finally:
+        diagnostic_task.cancel()
+        await asyncio.gather(diagnostic_task, return_exceptions=True)
         await stop_background_worker()
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
+app.add_middleware(diagnostics.RequestTrace)
 _cors_origins = settings.cors_origin_list
 _cors_wildcard = _cors_origins == ["*"]
 app.add_middleware(
@@ -186,6 +192,8 @@ app.include_router(public_lexicon.router, prefix="/api")
 app.include_router(preferences.router, prefix="/api")
 app.include_router(creators.router, prefix="/api")
 app.include_router(feed.router, prefix="/api")
+app.include_router(diagnostics.router, prefix="/api")
+app.include_router(diagnostics.admin, prefix="/api")
 app.include_router(feedback.router, prefix="/api")
 app.include_router(feedback.admin_router, prefix="/api")
 app.include_router(community.router, prefix="/api")

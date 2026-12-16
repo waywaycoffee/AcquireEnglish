@@ -12,6 +12,7 @@ import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'package:window_manager/window_manager.dart';
 
 import 'constants/strings.dart';
+import 'diagnostics.dart';
 import 'features/shared/presentation/perf/provider_update_probe.dart';
 import 'features/digital_human/domain/phoneme_hint_for_word.dart';
 import 'features/digital_human/domain/phoneme_lexicon.dart';
@@ -46,6 +47,7 @@ void overlayMain() {
 Future<void> bootstrap({List<String> args = const <String>[]}) async {
   /// Initialize packages
   WidgetsFlutterBinding.ensureInitialized();
+  diagnostics.install();
   if (await maybeRunTranscriptReaderWindow()) {
     return;
   }
