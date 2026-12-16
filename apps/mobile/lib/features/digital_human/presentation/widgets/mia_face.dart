@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../domain/coach_animation_timeline.dart';
 import '../../domain/face_grid_expression.dart';
-import '../../domain/mia_expression.dart';
 import '../../domain/mia_body.dart';
-import 'mia_arm.dart';
+import '../../domain/mia_expression.dart';
 import '../../domain/mia_gestures.dart';
+import '../../domain/mia_hair.dart';
 import '../../domain/mia_speech.dart';
 import '../../domain/semantic_motion.dart';
+import 'mia_arm.dart';
 
 // Centers in each original 720x720 portrait. Each role samples only its own
 // assets. An uncalibrated pack uses FaceGridAvatar until it has landmarks.
@@ -164,6 +165,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   final _expression = MiaExpression();
   final _gestures = MiaGestures();
   final MiaBodyRig _body = MiaBodyRig();
+  final MiaHairRig _hair = MiaHairRig();
   final MiaArmLayer _arms = MiaArmLayer();
   @override
   void initState() {
@@ -254,6 +256,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           _expression,
           _gestures,
           _body,
+          _hair,
           _arms,
           _anchors[widget.personaId]!,
           widget.personaId == 'mia',
@@ -276,6 +279,7 @@ class _MiaPainter extends CustomPainter {
     this.expression,
     this.gestures,
     this.rig,
+    this.hair,
     this.arms,
     this.anchors,
     this.isMia,
@@ -290,6 +294,7 @@ class _MiaPainter extends CustomPainter {
   final MiaExpression expression;
   final MiaGestures gestures;
   final MiaBodyRig rig;
+  final MiaHairRig hair;
   final MiaArmLayer arms;
   final _FaceAnchors anchors;
   final bool isMia;
@@ -373,6 +378,9 @@ class _MiaPainter extends CustomPainter {
             ),
           )
         : null;
+    final MiaHairPose? strands = body == null
+        ? null
+        : hair.sample(t, head: gesture, nod: nod, body: body);
     final Offset? leftPalm = body?.left.palm;
     final Offset? rightPalm = body?.right.palm;
     final List<double> values = <double>[
@@ -419,6 +427,14 @@ class _MiaPainter extends CustomPainter {
       body?.right.wrist.dy ?? 0,
       rightPalm?.dx ?? 0,
       rightPalm?.dy ?? 0,
+      strands?.left.dx ?? 0,
+      strands?.left.dy ?? 0,
+      strands?.right.dx ?? 0,
+      strands?.right.dy ?? 0,
+      strands?.middle.dx ?? 0,
+      strands?.middle.dy ?? 0,
+      strands?.tip.dx ?? 0,
+      strands?.tip.dy ?? 0,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);

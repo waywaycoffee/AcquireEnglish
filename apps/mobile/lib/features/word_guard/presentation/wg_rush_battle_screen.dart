@@ -30,6 +30,7 @@ import '../domain/wg_stage_tier.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
+import 'fx/forest_burst.dart';
 import 'fx/mochu_media.dart';
 import 'fx/skill_motion.dart';
 import 'game/wg_pet_actor.dart';
@@ -247,6 +248,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   double _shake = 0;
   double _flash = 0;
+  Color _flashColor = BrandPalette.gold;
+  ForestBurst? _burst;
+
+  void _burstLight(Color tint) {
+    if (_quietFx) return;
+    _flashColor = tint;
+    _shake = 1;
+    _flash = 1;
+    _burst = ForestBurst(_fxTime, _fxTime.value, tint, _sheets);
+  }
 
   int _kills = 0;
   int _leaks = 0;
@@ -316,6 +327,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         mob.sprite = null;
       }
       _quietFx = quiet;
+      if (quiet) _burst = null;
     }
     if (_started) return;
     _started = true;
@@ -613,9 +625,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (_quizBusy) return;
     setState(() {
       _clock += dt;
+      if (_burst != null &&
+          _fxTime.value - _burst!.start >= ForestBurst.duration) {
+        _burst = null;
+      }
       if (_showDeath && _mobs.isEmpty) return;
       if (_shake > 0) _shake = max(0, _shake - dt * 3.2);
-      if (_flash > 0) _flash = max(0, _flash - dt * 2.6);
+      if (_flash > 0) {
+        _flash = max(0, _flash - dt * 2.6);
+        if (_flash == 0) _flashColor = BrandPalette.gold;
+      }
       if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
 
       // 答题只走手动按钮，不再定时弹出：避免和词门抢时间。
@@ -795,6 +814,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _mobs.isEmpty &&
           _waveGap <= 0) {
         if (_wave >= _maxWaves) {
+          // Let the impact land even if the boss death sheet is offline.
+          if (_burst != null && _fxTime.value - _burst!.start < .48) return;
           unawaited(_finish(cleared: true));
         } else {
           _wave++;
@@ -1371,8 +1392,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       final double ratio = (earned / 3).clamp(0.0, 1.0);
       final double damage = 0.5 * (0.55 + 0.45 * ratio);
       setState(() {
-        _flash = 1;
-        _shake = 1;
+        _burstLight(BrandPalette.gold);
         _audio.play(WgSfx.skill);
         _react(WgPetAction.attack);
         _pulses.add(
@@ -1405,6 +1425,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     setState(() {
       _flash = max(_flash, 0.55);
       _shake = max(_shake, 0.6);
+      _flashColor = slot.def.color;
       final active = ForestCombo.values
           .where((c) => _paired(c) && c.triggers(slot.id))
           .toList();
@@ -1540,6 +1561,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         case WgSkillId.rapidFire:
           _rapidUntil = _clock + p.duration;
         case WgSkillId.wordBurst:
+          _burstLight(slot.def.color);
           if (_paired(ForestCombo.letters)) {
             _skills.firstWhere((s) => s.id == WgSkillId.chainBolt).readyAt =
                 _clock;
@@ -1658,7 +1680,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         child: WgBackdrop(
           asset: WgLaneArt.ofZone(widget.stage.zoneId),
           scrim: 0.26,
-          child: SafeArea(
+          child: _battleLayers(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
                 : _loadError != null
@@ -1818,10 +1840,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                             decoration: BoxDecoration(
                                               border: Border.all(
                                                 width: 2,
-                                                color: BrandPalette.gold
-                                                    .withValues(
-                                                      alpha: .7 * _flash,
-                                                    ),
+                                                color: _flashColor.withValues(
+                                                  alpha: .7 * _flash,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1902,6 +1923,14 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ),
     );
   }
+
+  Widget _battleLayers({required Widget child}) => Stack(
+    fit: StackFit.expand,
+    children: [
+      RepaintBoundary(child: CustomPaint(painter: _burst)),
+      SafeArea(child: child),
+    ],
+  );
 
   String _enemyArt(String kind) =>
       (forestEnemies[kind] ?? forestEnemies['slime']!).$2;

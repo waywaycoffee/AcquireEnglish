@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'mia_body_cues.dart';
+import 'mia_motion_capture.dart';
 import 'semantic_motion.dart';
 
 /// Coordinates are in the 1402-unit studio frame, centred at the sternum.
@@ -210,7 +211,6 @@ class MiaBodyRig {
       final double t = beat.phase;
       final double arc = math.sin(math.pi * t);
       final double accent = math.sin(4 * math.pi * t) * arc;
-      final double wave = math.sin(8 * math.pi * (t - .20)) * arc;
       final double pulse = math.sin(2 * math.pi * (t - .22));
       final double counter = accent * side;
       // One loose hand rests over the other. The lower hand cups the
@@ -261,54 +261,74 @@ class MiaBodyRig {
         out: 55,
         reach: 84,
       );
+      _Target captured(
+        MiaStroke stroke, {
+        required double roll,
+        required double pitch,
+        required double curl,
+        double? index,
+        double thumb = .25,
+        double spread = .3,
+      }) {
+        final MiaStrokePose pose = stroke.sample(t);
+        return _Target(
+          pose.x,
+          pose.y,
+          pose.angle,
+          stroke == MiaStroke.wave ? roll + pose.angle * .34 : roll,
+          pitch: pitch,
+          curl: curl,
+          index: index,
+          thumb: thumb,
+          spread: spread,
+          out: pose.out,
+          reach: pose.reach,
+        );
+      }
+
       final _Target goal = switch (beat.action) {
         null => rest,
         StageAction.welcome =>
           !lead
               ? other
-              : _Target(
-                  470 + 30 * wave,
-                  673 - 16 * accent,
-                  .04 + .31 * wave,
-                  .05 + .12 * wave,
+              : captured(
+                  MiaStroke.wave,
+                  roll: .05,
                   pitch: .07,
                   curl: .04,
                   index: .015,
                   thumb: .1,
                   spread: .87,
-                  out: 104,
-                  reach: 194,
                 ),
         StageAction.explain =>
           !lead
               ? other
-              : _Target(
-                  323 + 32 * pulse,
-                  938 + 39 * accent,
-                  -.77 + .25 * accent,
-                  .78,
-                  pitch: .68,
+              : captured(
+                  MiaStroke.explain,
+                  roll: 1.29,
+                  pitch: .88,
                   curl: .13 - .05 * accent,
                   spread: .34,
-                  out: 38,
-                  reach: 76,
                 ),
-        StageAction.open => show(361 + 74 * arc, 930 + 33 * side - 26 * accent),
+        StageAction.open => captured(
+          lead ? MiaStroke.offer : MiaStroke.respond,
+          roll: 2.08,
+          pitch: 2.28,
+          curl: .14,
+          index: .09,
+          spread: .44,
+        ),
         StageAction.point =>
           !lead
               ? other
-              : _Target(
-                  380 + 14 * pulse,
-                  820 - 29 * accent,
-                  .76 + .065 * accent,
-                  1.92,
+              : captured(
+                  MiaStroke.point,
+                  roll: 1.92,
                   pitch: .13,
                   curl: .85,
                   index: 0,
                   thumb: .79,
                   spread: .03,
-                  out: 29,
-                  reach: 141,
                 ),
         StageAction.listen =>
           !lead
@@ -329,18 +349,14 @@ class MiaBodyRig {
         StageAction.think =>
           !lead
               ? other
-              : _Target(
-                  206,
-                  772 + 5 * accent,
-                  -.5,
-                  2.30,
+              : captured(
+                  MiaStroke.think,
+                  roll: 2.30,
                   pitch: .09,
                   curl: .87,
                   index: .08,
                   thumb: .7,
                   spread: .06,
-                  out: 6,
-                  reach: 142,
                 ),
         StageAction.support =>
           !lead
@@ -372,16 +388,13 @@ class MiaBodyRig {
                   reach: 129,
                 ),
         StageAction.read => book(1000 + 10 * counter),
-        StageAction.drive => _Target(
-          288,
-          899 + counter * 55,
-          -.28 + accent * .21,
-          2.53,
+        StageAction.drive => captured(
+          lead ? MiaStroke.steer : MiaStroke.follow,
+          roll: 2.53,
           pitch: .42,
           curl: .88,
           index: .78,
           thumb: .68,
-          reach: 94,
         ),
         StageAction.photo => _Target(
           311,
@@ -471,17 +484,13 @@ class MiaBodyRig {
         StageAction.drink =>
           !lead
               ? other
-              : _Target(
-                  228,
-                  704 - 65 * pulse,
-                  -.5,
-                  2.61,
+              : captured(
+                  MiaStroke.sip,
+                  roll: 2.61,
                   pitch: .31,
                   curl: .66,
                   index: .53,
                   thumb: .55,
-                  out: 18,
-                  reach: 175,
                 ),
         StageAction.eat =>
           !lead
