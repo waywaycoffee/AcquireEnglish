@@ -20,7 +20,7 @@ from filelock import FileLock, Timeout
 import httpx
 
 from app.config import settings
-from app.services import tapbook_budget
+from app.services import oss_storage, tapbook_budget
 
 log = logging.getLogger(__name__)
 
@@ -71,7 +71,7 @@ def admit(user_id: int, *, prepared: bool = False) -> bool:
     return True
 
 
-def _image_path(directory: Path, image: Any) -> Path | None:
+def _candidate_image(directory: Path, image: Any) -> Path | None:
     if not isinstance(image, str) or not image or any(c in image for c in (":", "\\", "\x00")):
         return None
     rel = Path(image)
@@ -79,21 +79,51 @@ def _image_path(directory: Path, image: Any) -> Path | None:
         return None
     root = directory.resolve()
     path = (root / rel).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
+    if not path.is_relative_to(root):
         return None
     if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
-        return None
-    if path.stat().st_size > _MAX_BYTES:
         return None
     return path
 
 
-def _read_image(directory: Path, image: Any) -> bytes | None:
-    path = _image_path(directory, image)
-    if not path:
+def _image_path(directory: Path, image: Any) -> Path | None:
+    path = _candidate_image(directory, image)
+    if path is None or not path.is_file() or path.stat().st_size > _MAX_BYTES:
         return None
-    with path.open("rb") as source:
-        data = source.read(_MAX_BYTES + 1)
+    return path
+
+
+def _oss_image(directory: Path, path: Path) -> bytes | None:
+    """Only read missing images of a server-managed book using the original key."""
+    shelf = (Path(settings.media_cache_dir).expanduser() / "reading" / "tapbooks").resolve()
+    book = directory.resolve()
+    if (book.parent != shelf or directory.is_symlink() or not path.is_relative_to(book)
+            or not (book / "book.json").is_file() or (book / "book.json").is_symlink()
+            or not oss_storage.oss_configured()):
+        return None
+    key = "reading/tapbooks/" + path.relative_to(shelf).as_posix()
+    try:
+        stream = oss_storage.open_object_stream(key, byte_start=0, byte_end=_MAX_BYTES)
+        raw = stream.read(_MAX_BYTES + 1)
+    except Exception as exc:
+        log.warning("Tapbook image unavailable (%s)", type(exc).__name__)
+        return None
+    return raw if 0 < len(raw) <= _MAX_BYTES else None
+
+
+def _read_image(directory: Path, image: Any) -> bytes | None:
+    path = _candidate_image(directory, image)
+    if path is None:
+        return None
+    try:
+        if not path.exists():
+            return _oss_image(directory, path)
+        if not path.is_file() or path.stat().st_size > _MAX_BYTES:
+            return None
+        with path.open("rb") as source:
+            data = source.read(_MAX_BYTES + 1)
+    except FileNotFoundError:
+        return _oss_image(directory, path)
     return data if 0 < len(data) <= _MAX_BYTES else None
 
 
@@ -404,7 +434,7 @@ async def _generate(
 
 
 async def observe(directory: Path, image: Any, *, user_id: int) -> list[dict[str, str]]:
-    """Read only locally packaged pages. Never send a client URI or a learner identifier."""
+    """Read only server-managed pages. Never send a client URI or a learner identifier."""
     try:
         raw = await asyncio.to_thread(_read_image, directory, image)
         if not raw:
