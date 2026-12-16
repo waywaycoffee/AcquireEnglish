@@ -127,6 +127,7 @@ class LearnLoopClient {
 
   Future<Map<String, dynamic>> askTutor({
     required String message,
+    bool readingFeedback = false,
     String sessionId = '',
     String materialId = '',
     /// Bound 伴读 types: `episode` | `reading` | `tapbook` (API aliases `picture_book`).
@@ -148,6 +149,7 @@ class LearnLoopClient {
       cancelToken: cancelToken,
       data: <String, Object?>{
         'message': message,
+        if (readingFeedback) 'reading_feedback': true,
         if (sessionId.isNotEmpty) 'session_id': sessionId,
         if (materialId.isNotEmpty) 'material_id': materialId,
         // episode | reading | tapbook (API aliases picture_book → tapbook).

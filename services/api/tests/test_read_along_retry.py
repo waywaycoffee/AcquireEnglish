@@ -1,4 +1,5 @@
 import asyncio
+import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -93,6 +94,32 @@ def direct(turn):
     config["model"] = "deepseek-chat"
     post = client.return_value.__aenter__.return_value.post
     return body, config, client, post
+
+
+@pytest.mark.parametrize("material", ["tapbook", "reading", "episode", "review"])
+def test_feedback_shares_the_existing_read_along_call(direct, material):
+    body, _, _, post = direct
+    body.material_type = material
+    body.reading_feedback = True
+    body.message = "你是陪孩子共读的外教。He like dogs."
+    note = dict(corrected="He likes dogs.", explanation="he 作主语，like 加 s。", natural="He likes dogs.")
+    reply = "He likes dogs. Do you?"
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"),
+        json={"choices": [{"message": {"content": reply + "\n[[EDIT]]" + json.dumps(note)}}]},
+    )
+    output = ask(body)
+    assert output["reply"] == reply and output["correction"] == note
+    assert "[[EDIT]]" not in str(output["followups"])
+    assert "[[EDIT]]" in post.call_args.kwargs["json"]["messages"][0]["content"]
+    assert post.call_args.kwargs["json"]["max_tokens"] == 240
+    post.assert_awaited_once()
+
+
+@pytest.mark.parametrize("suffix", ["", "[]", "null", "{", '{"corrected":"He likes dogs."}'])
+def test_partial_annotation_never_reaches_speech(suffix):
+    assert api._separate_reading_feedback("Yes!\n[[EDIT]]" + suffix) == ("Yes!", None)
+    assert api._separate_reading_feedback("A window seat!") == ("A window seat!", None)
 
 
 def test_single_tapbook_request_keeps_page_question_and_recent_correction(direct):

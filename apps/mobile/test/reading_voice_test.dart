@@ -216,4 +216,112 @@ void main() {
       expect(review('No', confirm: true), isNotNull);
     },
   );
+
+  test('a two-sample word after a long pause is not a weak reply', () {
+    final List<double> thinking = List<double>.filled(50, -82);
+    expect(signal(<double>[...thinking, -23, -18]), VoiceQuality.clear);
+    expect(signal(<double>[...thinking, -23, -82]), VoiceQuality.weak);
+  });
+
+  test('reject separated taps, clicks in hiss and steady hum', () {
+    for (final Uint8List wav in <Uint8List>[
+      wavFrames(100, (int n) => n % 14 == 0 ? 30000 : 12),
+      wavFrames(100, (int n) => n == 51 || n == 52 ? 22000 : 125),
+      wavFrames(100, (int n) => 520 + n % 18),
+    ]) {
+      expect(
+        () => readingUpload(wav, VoiceQuality.crowded),
+        throwsA(isA<ReadingNoSpeech>()),
+      );
+    }
+  });
+
+  test('trim fan noise around two words, keep initial consonant and pause', () {
+    final Uint8List wav = wavFrames(210, (int n) {
+      if (n == 46) return 540;
+      if (n >= 50 && n < 58 || n >= 115 && n < 125) return 2100;
+      return 480 + n % 17;
+    });
+    final Pcm16MonoAudio result = Pcm16MonoAudio.parseWav(
+      readingUpload(wav, VoiceQuality.crowded).bytes,
+    );
+    final Uint8List pcm = Pcm16MonoAudio.parseWav(wav).bytes;
+    expect(result.durationMs, 1860);
+    // 160 ms of pre-roll, 200 ms at the end. No edits inside the utterance.
+    expect(
+      result.bytes,
+      orderedEquals(Uint8List.sublistView(pcm, 42 * 640, 135 * 640)),
+    );
+  });
+
+  test('retain the quieter first word and a soft final short answer', () {
+    final Uint8List wav = wavFrames(170, (int n) {
+      if (n >= 16 && n < 25) return 150;
+      if (n >= 75 && n < 110) return 2700;
+      return 0;
+    });
+    final Pcm16MonoAudio result = Pcm16MonoAudio.parseWav(
+      readingUpload(wav, VoiceQuality.clear).bytes,
+    );
+    expect(
+      result.bytes,
+      orderedEquals(
+        Uint8List.sublistView(
+          Pcm16MonoAudio.parseWav(wav).bytes,
+          8 * 640,
+          120 * 640,
+        ),
+      ),
+    );
+    final Uint8List weak = wavFrames(120, (int n) => n >= 117 ? 310 : 240);
+    expect(readingUpload(weak, VoiceQuality.weak).bytes, orderedEquals(weak));
+  });
+
+  test(
+    'confirm prompt bleed, unrelated background clauses and broadcast audio',
+    () {
+      String? review(
+        String transcript, [
+        String teacher = 'Look. What color is it?',
+      ]) => readingVoiceReview(
+        transcript: transcript,
+        quality: VoiceQuality.clear,
+        lastTeacher: teacher,
+      );
+      for (final String text in <String>[
+        'What color is it?',
+        'What color is it yellow.',
+        'Yellow, what color is it?',
+        'Yellow. 妈妈去开门。',
+        'Yellow 妈妈快去开门',
+        '隔壁刚才说过了。',
+        '快去吃饭，yellow!',
+        '感谢收看 Yellow TV',
+        'Blue! 你在干嘛？',
+      ]) {
+        expect(review(text), isNotNull, reason: text);
+      }
+      expect(review('谁在开这条船', '看看这页。谁在开这条船？'), isNotNull);
+      for (final String text in <String>[
+        'Yellow!',
+        'It is yellow.',
+        'What color is the boat?',
+        'Yellow. 这个词怎么读？',
+        '我觉得，yellow。',
+        '我喜欢黄色 yellow。',
+        'Yellow 的意思是什么？',
+        '我不知道 yellow 是什么意思。',
+        '等一下。',
+        '换一个。',
+        'I mean yellow.',
+        'Let me finish!',
+      ]) {
+        expect(review(text), isNull, reason: text);
+      }
+      expect(
+        review('The boat is yellow.', 'Say it with me. The boat is yellow.'),
+        isNull,
+      );
+    },
+  );
 }
