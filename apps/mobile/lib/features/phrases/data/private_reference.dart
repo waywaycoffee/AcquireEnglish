@@ -36,6 +36,17 @@ List<Entry> readReference(
           'SELECT c.*,p.title AS angle,n.title AS groupName FROM perspectives p JOIN nodes n ON n.perspective=p.id JOIN links l ON l.node=n.id JOIN cards c ON c.id=l.card_id WHERE p.particle=? ORDER BY p.id,n.id,c.word LIMIT 41 OFFSET ?',
           [value, offset],
         );
+      case 'practice':
+        if (db
+            .select(
+              "SELECT 1 FROM sqlite_master WHERE type='table' AND name='practice'",
+            )
+            .isEmpty)
+          return [];
+        return rows(
+          'SELECT prompt,answers,hint FROM practice WHERE card_id=?',
+          [value],
+        );
       case 'details':
         return [
           ...rows(
