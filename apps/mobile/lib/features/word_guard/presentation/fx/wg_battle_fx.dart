@@ -45,36 +45,12 @@ class _BattleFxPainter extends CustomPainter {
       final bool frozen = m.slowUntil > battle._clock;
       final bool armored = m.kind == _MobKind.shield && m.hp * 2 > m.maxHp;
       final bool summoning = m.kind == _MobKind.summon && m.age > 2;
-      final charging = m.ranged && !m.fired;
-      if (!frozen && !armored && !summoning && !charging) continue;
+      if (!frozen && !armored && !summoning) continue;
       final Offset center = Offset(
         m.x * size.width,
         battle._targetY(m) * size.height,
       );
       final double r = (m.boss ? 68.0 : 36.0) + sin(phase * 6) * 2;
-      if (charging) {
-        final warning = frozen || battle._chillUntil > battle._clock
-            ? const Color(0xff7cdfff)
-            : const Color(0xffff724f);
-        final ring = Rect.fromCircle(center: center, radius: r);
-        pen
-          ..strokeWidth = 2
-          ..color = warning.withValues(alpha: .65);
-        canvas.drawCircle(center, r, pen);
-        if (m.charge > 0) {
-          canvas.drawLine(center, pet, pen..strokeWidth = 1.3);
-          canvas.drawArc(
-            ring,
-            -pi / 2,
-            2 * pi * m.charge,
-            false,
-            pen
-              ..strokeWidth = 4
-              ..color = warning,
-          );
-        }
-      }
-      if (!frozen && !armored && !summoning) continue;
       pen
         ..strokeWidth = 2.5
         ..color = frozen
@@ -94,30 +70,27 @@ class _BattleFxPainter extends CustomPainter {
       final Offset center = Offset(p.x * size.width, p.y * size.height);
       final double t = 1 - p.life;
       final double fade = p.life * p.life;
-      final double limit = p.skill == WgSkillId.wordBurst
-          ? size.shortestSide * .58
-          : min(130.0, size.shortestSide * .32);
+      final double limit = min(130.0, size.shortestSide * .32);
       final double radius =
           min(limit, p.radius * size.shortestSide) * (.14 + .86 * (1 - fade));
       final bool large = p.radius >= .25;
       _light(canvas, center, p.color, radius * 1.65, .62 * p.life);
       if (quiet) continue;
       if (p.skill != null) {
+        _flash(
+          canvas,
+          battle._sheets['aurora'],
+          center,
+          radius * 1.6,
+          t,
+          .55 * p.life,
+        );
         final ui.Image? sheet = battle._sheets[p.skill!.name];
-        // Keep each cast recognizable around the sprite, even on a cache miss.
-        if (sheet == null || large || p.skill != WgSkillId.chainBolt) {
-          paintSkillMotion(
-            canvas,
-            p.skill!,
-            center,
-            sheet == null ? radius : radius * 1.42,
-            t,
-            p.color,
-          );
-        }
-        if (sheet != null) {
+        if (sheet == null) {
+          paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
+        } else {
           final double reach = min(
-            size.shortestSide * (p.skill == WgSkillId.wordBurst ? .72 : .46),
+            size.shortestSide * .46,
             max(54.0, p.radius * size.shortestSide * 1.35),
           );
           canvas.drawImageRect(
@@ -279,8 +252,29 @@ class _MobMotion extends FlowDelegate {
   void paintChildren(FlowPaintingContext context) {
     final Size size = context.size;
     final double now = battle._fxTime.value;
-    for (int i = 0; i < context.childCount; i += 2) {
-      final _Mob m = battle._mobs[i ~/ 2];
+    final int count = context.childCount ~/ 2;
+    final _Mob? focus = battle._focusMob();
+    int focusIndex = -1;
+    for (int k = 0; k < count; k++) {
+      if (identical(battle._mobs[k], focus)) {
+        focusIndex = k;
+        break;
+      }
+    }
+    final List<int> order = <int>[
+      for (int k = 0; k < count; k++)
+        if (k != focusIndex) k,
+      if (focusIndex >= 0) focusIndex,
+    ];
+
+    // Pass 1: draw sprites, remember where each wordplate wants to sit.
+    final List<double> labelLeft = List<double>.filled(count, 0);
+    final List<double> labelTop = List<double>.filled(count, 0);
+    final List<double> labelW = List<double>.filled(count, 0);
+    final List<double> labelH = List<double>.filled(count, 0);
+    for (int k = 0; k < count; k++) {
+      final int i = k * 2;
+      final _Mob m = battle._mobs[k];
       final Size body = context.getChildSize(i)!;
       final Size label = context.getChildSize(i + 1)!;
       final double x = m.x * size.width;
@@ -289,7 +283,7 @@ class _MobMotion extends FlowDelegate {
         m.boss,
         size,
       );
-      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit) * (m.skillHit ? 1.42 : 1.0);
+      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit);
       final double beat = battle._quietFx
           ? 0
           : sin(now * (m.boss ? 3.4 : 6.2) + m.x * 9);
@@ -315,13 +309,57 @@ class _MobMotion extends FlowDelegate {
           )
           ..translateByDouble(-body.width / 2, -body.height / 2, 0, 1),
       );
+      labelW[k] = label.width;
+      labelH[k] = label.height;
+      labelLeft[k] = (x - label.width / 2).clamp(
+        0.0,
+        max(0.0, size.width - label.width),
+      );
+      labelTop[k] = y - lift - body.height / 2 - label.height - 2;
+    }
+
+    // Pass 2: resolve wordplate collisions. The focused word keeps its own
+    // spot; every other plate that would collide is nudged above the one it
+    // hits, so long words on neighbouring lanes stay fully readable.
+    final List<Rect> placed = <Rect>[];
+    final List<int> remaining = <int>[
+      for (final int k in order)
+        if (k != focusIndex) k,
+    ]..sort((int a, int b) => labelTop[a].compareTo(labelTop[b]));
+    final List<int> layoutOrder = <int>[
+      if (focusIndex >= 0) focusIndex,
+      ...remaining,
+    ];
+    for (final int k in layoutOrder) {
+      final double w = labelW[k];
+      final double h = labelH[k];
+      final double l = labelLeft[k];
+      double t = labelTop[k];
+      final double minTop = 2;
+      final double maxTop = max(minTop, size.height - h - 2);
+      for (int iter = 0; iter < 12; iter++) {
+        bool moved = false;
+        for (final Rect r in placed) {
+          if (l < r.right + 1 && r.left < l + w + 1) {
+            if (t < r.bottom + 2 && r.top - 2 < t + h) {
+              final double above = r.top - 2 - h;
+              t = above >= minTop ? above : r.bottom + 2;
+              moved = true;
+            }
+          }
+        }
+        t = t.clamp(minTop, maxTop);
+        if (!moved) break;
+      }
+      labelTop[k] = t;
+      placed.add(Rect.fromLTWH(l, t, w, h));
+    }
+
+    // Pass 3: draw plates in layout order so the focused word sits on top.
+    for (final int k in layoutOrder) {
       context.paintChild(
-        i + 1,
-        transform: Matrix4.translationValues(
-          (x - label.width / 2).clamp(0.0, max(0.0, size.width - label.width)),
-          y - lift - body.height / 2 - label.height - 2,
-          0,
-        ),
+        k * 2 + 1,
+        transform: Matrix4.translationValues(labelLeft[k], labelTop[k], 0),
       );
     }
   }

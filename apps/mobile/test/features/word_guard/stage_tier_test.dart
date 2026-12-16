@@ -126,4 +126,12 @@ void main() {
     expect(h.leakMul, greaterThan(n.leakMul));
     expect(x.barrierMul, lessThan(h.barrierMul));
   });
+
+  test('前五关漏怪扣血更轻', () {
+    expect(WgLeakRules.baseDamage(boss: false, stageId: 1), 6);
+    expect(WgLeakRules.baseDamage(boss: false, stageId: 5), 6);
+    expect(WgLeakRules.baseDamage(boss: false, stageId: 6), 8);
+    expect(WgLeakRules.baseDamage(boss: true, stageId: 5), 20);
+    expect(WgLeakRules.baseDamage(boss: true, stageId: 6), 28);
+  });
 }
