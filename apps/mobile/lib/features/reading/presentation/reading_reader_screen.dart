@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 
@@ -2815,6 +2816,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                   : '精读 · ${_ttsGender.labelCn} · 难词(>$_freqThreshold)${_slowMode ? ' · 慢读' : ''}$rateLabel'),
         leading: PadBackButton(onPressed: _goBack),
         actions: <Widget>[
+          IconButton(tooltip: '语块情景课', icon: const Icon(Icons.extension_outlined), onPressed: () => openChunkStudio(context, sentence: _pageText, fromPage: true)),
           TextButton(
             key: const Key('reading-eye-care-toggle'),
             onPressed: _toggleEyeCare,

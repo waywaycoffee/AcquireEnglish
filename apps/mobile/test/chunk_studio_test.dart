@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/phrases/presentation/family_session.dart';
 import 'dart:io';
 import 'package:hive_ce/hive.dart';
 import 'package:common_learn_english/features/phrases/domain/chunk_course.dart';
@@ -21,6 +22,43 @@ class _Book extends PhraseBookNotifier {
 }
 
 void main() {
+  testWidgets('save nonverbal family response independently', (tester) async {
+    await tester.runAsync(() async {
+      final dir = await Directory.systemTemp.createTemp('chunk-prefs');
+      Hive.init(dir.path);
+      addTearDown(() async {
+        await Hive.close();
+        await dir.delete(recursive: true);
+      });
+      await Hive.openBox<String>('prefs');
+    });
+    final sense = chunkCourse.singleWhere((c) => c.id == 'walk');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FamilySession(sense.skill!, 'sample-observation', (_) {}),
+      ),
+    );
+    await tester.scrollUntilVisible(
+      find.text('听懂了邀请或指令'),
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('听懂了邀请或指令'));
+    await tester.scrollUntilVisible(
+      find.text('保存本轮观察'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await tester.tap(find.text('保存本轮观察'));
+      await Hive.box<String>('prefs').flush();
+    });
+    final raw = Hive.box<String>('prefs').get('sample-observation');
+    expect(raw, contains('"understood":true'));
+    expect(raw, contains('"repeated":false'));
+  });
   testWidgets('open all scenes directly and return', (tester) async {
     await tester.runAsync(() async {
       final dir = await Directory.systemTemp.createTemp('chunk-prefs');

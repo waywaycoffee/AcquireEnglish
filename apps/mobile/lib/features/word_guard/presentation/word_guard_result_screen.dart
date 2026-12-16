@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import '../../shared/presentation/prize_burst.dart';
 import 'dart:async';
 
@@ -362,6 +363,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                     children: [
                       for (final c in result.wrongWords)
                         ListTile(
+                          onTap: () => openChunkStudio(context, sentence: c.example, focus: c.lemma),
                           title: Text('${c.lemma} · ${c.gloss}'),
                           subtitle: Text(
                             [
