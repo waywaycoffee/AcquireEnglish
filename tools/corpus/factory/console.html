@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爱快英语 · 语料工厂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#183931;font:15px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px}header,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1,h2,h3,p{margin:4px 0}h1{font-size:34px;letter-spacing:-1px}small,.muted{color:#586e65}strong{font-size:28px;display:block}section,article{background:white;border:1px solid #dfe6de;border-radius:16px;padding:20px}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}button,input,select{font:inherit;padding:9px 15px;border:1px solid #becfc7;border-radius:10px;background:white;color:#183931}input{min-width:170px;flex:1}button{cursor:pointer}button:hover,button.on{background:#145b49;color:white}nav{margin:18px 0}#work{display:grid;grid-template-columns:28% 1fr;gap:16px;align-items:start}aside button{text-align:left;width:100%;margin-bottom:6px;display:block}aside button span{display:block;font-size:12px;opacity:.85}article{margin-top:10px}section article{background:#f9faf6}label{background:#e4f3e7;border-radius:6px;padding:4px 9px;font-size:13px;color:#20614c}summary{cursor:pointer;color:#19614b}summary b{font-size:18px;color:#163b30}details{margin:7px 0}h2{font-size:24px}#msg{min-height:25px;margin:10px 0;color:#895419}#result{overflow-wrap:anywhere}#msg:empty{display:none}footer{margin:32px 0;color:#586e65;font-size:12px}button:disabled{opacity:.5} @media(max-width:670px){#metrics{grid-template-columns:1fr 1fr}#work{display:block}aside{max-height:240px;overflow:auto;margin-bottom:14px}main{padding:20px 14px}section{padding:14px}}
+</style>
+<main><header><div><small>爱快英语　 /　内容管理</small><h1>语料工厂</h1></div><label id="state"></label></header>
+<div id="metrics"></div>
+<nav id="tabs"></nav><div id="msg" role="status"></div><div id="panel"></div>
+<footer>正式词书与工厂草稿相互隔离。批准只允许导出，不会自动发布。候选词源及许可见随附说明，教学例句另行创作。分级为教学估计。</footer></main>
+<script>
+const snapshot=/*SNAPSHOT*/null, key=location.hash.slice(1), $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const titles={audit:'待模型复核',review:'待人工审核',exception:'异常',approved:'已批准',rejected:'已拒绝',rewrite:'待返工',queued:'已排队',running:'生产中',deferred:'暂缓'};
+let data=snapshot,sel=0,cursor=0,filter='';
+async function rpc(op,params={}){
+ $('msg').textContent='正在连接语料库…';
+ const r=await fetch('/api',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({op,...params})});
+ let obj=await r.json(); if(obj.error)throw Error(obj.error);
+ $('msg').textContent='';return obj.result
+}
+window.onunhandledrejection=e=>{$('msg').textContent=e.reason.message};
+function metric(name,n){return '<section><small>'+name+'</small><strong>'+Number(n).toLocaleString()+'</strong></section>'}
+async function load(){
+ if(!snapshot)data=await rpc('preview',{after:cursor,status:filter});
+ let s=data.stats, n=data.cards.reduce((sum,c)=>sum+(c.draft?.examples.length||0),0);
+ $('state').textContent=snapshot?'离线预览 · 仅供审核':s.enabled?'本批剩余 '+s.enabled+' 次':'付费调用已关闭';
+ $('metrics').innerHTML=metric('候选表达',s.phrases)+metric('已有释义',s.senses)+metric('本页例句',n)+metric('累计模型请求',s.requests);
+ tab(0)
+}
+function tab(i){
+ $('msg').textContent='';
+ $('tabs').innerHTML=(snapshot?['试产样本']:['生产队列','查找义项','随文练习']).map((x,k)=>'<button class="'+(i===k?'on':'')+'" onclick="tab('+k+')">'+x+'</button>').join('');
+ if(!data)return;
+ if(i===0){
+ $('panel').innerHTML=(snapshot?'':'<div class="bar"><select id="filter"><option value="">全部状态</option>'+Object.entries(titles).map(([k,t])=>'<option value="'+k+'" '+(filter===k?'selected':'')+'>'+t+'</option>').join('')+'</select><button onclick="cursor=0;filter=$(\'filter\').value;sel=0;load()">筛选 / 刷新</button><button onclick="cursor=0;sel=0;load()">首页</button>'+(data.cards.length===100?'<button onclick="cursor=data.jobs.at(-1).cursor;sel=0;load()">下一页</button>':'')+'</div><br>')+'<div id="work"><aside id="side"></aside><section id="result"></section></div>';show(sel)
+ }else if(i===1){
+ $('panel').innerHTML='<section><h2>按义项生产</h2><p>选择具体意思加入队列。同一义项重复提交会返回原任务。新增付费批次需单独授权。</p><div class="bar"><input id="phrase" value="pick up"><button onclick="search()">查找</button></div><div id="result"></div></section>'
+ }else{
+ $('panel').innerHTML='<section><h2>从已有句子生成练习</h2><p>请只输入有权使用的教学内容，不要填写学生个人信息。标出目标时支持分离式，未标注时扫描连续短语。此操作不调用模型。</p><div class="bar"><input id="eng" value="Please [pick] it [up] before lunch."><input id="zh" value="请在午饭前把它捡起来。"><button onclick="practice()">生成练习</button></div><div id="result"></div></section>'
+ }}
+function show(i){
+ sel=i;let c=data.cards[i];
+ $('side').innerHTML=data.cards.map((v,k)=>'<button class="'+(k===i?'on':'')+'" onclick="show('+k+')"><b>'+safe(v.phrase)+'</b> '+safe(v.draft?.gloss)+'<span>'+titles[v.status]+'</span></button>').join('');
+ if(!c){$('result').textContent='暂无任务';return}
+ let d=c.draft;
+ $('result').innerHTML='<label>'+titles[c.status]+'</label><h2>'+safe(c.phrase)+'　'+safe(d?.gloss)+'</h2><small>'+safe(c.definition)+'</small>'+(c.feedback?'<p>'+safe(c.feedback)+'</p>':'')+(d?'<p>'+safe(d.pattern)+'</p><p>'+safe(d.tip)+'</p><h3>换个场景试一试</h3><p>'+safe(d.question)+'</p>'+d.examples.map(r=>'<article><small>'+safe(r.scene)+' · '+safe(r.level)+'</small><details><summary><b>'+safe(r.cloze)+'</b></summary>'+safe(r.english)+'<p>填空答案　'+r.answers.map(safe).join(' / ')+'</p></details><div>'+safe(r.zh)+'</div></article>').join(''):'')+'<p class="muted">任务编号　'+safe(c.id)+'</p><small>'+c.history.map(v=>safe(v.stage)).join(' → ')+'</small>';
+ if(!snapshot&&['exception','review'].includes(c.status))$('result').innerHTML+='<div class="bar"><input id="note" placeholder="审核意见">'+(c.status==='review'?'<button onclick="decide(\'approved\')">批准导出</button>':'')+'<button onclick="decide(\'rewrite\')">退回返工</button><button onclick="decide(\'rejected\')">拒绝</button></div>';
+ if(!snapshot&&c.status==='approved')$('result').innerHTML+='<button onclick="downloadCard()">导出 JSON</button>'
+}
+async function decide(decision){await rpc('decide',{id:data.cards[sel].id,decision,note:$('note').value});sel=0;await load()}
+async function downloadCard(){let v=await rpc('export',{ids:[data.cards[sel].id]});let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));link.download='lesson.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+let found=[];
+async function search(){found=await rpc('search',{phrase:$('phrase').value});$('result').innerHTML=found.map((r,i)=>'<article><b>'+safe(r.phrase)+'</b><p>'+safe(r.definition||'待核定义项')+'</p>'+(r.definition?'<button onclick="queue('+i+')">'+(r.status?titles[r.status]:'加入队列')+'</button>':'')+'</article>').join('')||'未找到'}
+async function queue(i){let r=await rpc('generate',{senses:[found[i].id]});$('msg').textContent=titles[r[0].status]+' · '+r[0].id;cursor=0;filter='';sel=0;await load()}
+async function practice(){let english=$('eng').value,zh=$('zh').value,phrase=Array.from(english.matchAll(/\[([^\]]+)\]/g),m=>m[1]).join(' ');
+ let list=phrase?[{phrase,exercises:await rpc('exercises',{phrase,line:english,zh})}]:await rpc('analyze',{english,zh});
+ $('result').innerHTML=list.map(v=>'<article><h3>'+safe(v.phrase)+'</h3>'+v.exercises.map(r=>'<details><summary>'+({cloze:'填空',recall:'中译英',listen:'听读理解'})[r.kind]+'　'+safe(r.prompt)+'</summary>'+safe(r.reference||r.answers.join(' / '))+'</details>').join('')+'</article>').join('')||'没有找到连续语块，可用方括号自行标注。'}
+load()
+</script></html>

@@ -1,0 +1,57 @@
+# 爱快英语语料工厂
+
+后台使用独立的 SQLite 数据库，放在 ECS 的 `/opt/acquireenglish/private-corpus-v1`。未开放公网端口，不重启正式 API。Mac 使用已有的 `ecs-ts` SSH 身份访问。模型密钥始终由 ECS 的 `app.services.llm_env` 解析。生产库和待审库分开，工厂不写正式词书、学生记录或 FSRS。
+
+## 工作台
+
+Mac 上双击“启动语料工厂.command”，浏览器会打开仅监听本机的临时工作台。需连接 ECS 专用网络。窗口关闭后可重新启动。不要转发带访问令牌的地址。也可在项目根目录执行 `python3 -m tools.corpus.factory.console`。不联网时打开“首批10个义项.html”查看试产时的只读快照。
+
+1. 在“查找义项”输入英文，根据释义选择义项。已存在的任务会返回原编号，重复点击不会重复生成。
+2. 在“生产队列”筛选状态、展开卡片、检查参考答案。付费调用关闭时，排队不会扣费。修订稿需重新复核。审核批准仅允许导出。
+3. 在“随文练习”填入有使用权的例句和译文。例句可以写成 `Please [pick] it [up] before lunch.`。无括号时自动扫描连续短语并保留歧义。只生成练习文本，听读题须由播放器另取已授权录音。不要输入学生身份信息。
+4. 生成的例句等级为估计。人工重点检查多义、分离式、中文地道程度和年龄适宜性。只能将已通过模型复核且人工批准的 JSON 导出给内审人员。上线仍需另外审核和授权。
+
+## 程序调用
+
+从项目根目录使用 Python 3.11 或更高版本。下列操作不调用付费模型。
+
+```python
+from tools.corpus.factory.client import call
+
+hits = call("search", phrase="pick up")
+matches = call(
+    "analyze", english="We can take turns feeding the cat.", zh="我们可以轮流喂猫。"
+)
+drills = call(
+    "exercises",
+    phrase="pick up",
+    line="Please [pick] it [up] before lunch.",
+    zh="午饭前请把它捡起来。",
+)
+stats = call("stats")
+```
+
+- `search` 支持精准和前缀检索。无释义的本地候选需使用 `define` 提交 phrase、英文 definition，返回稳定义项编号。候选不等于已审核内容。
+- `generate` 接受 1 至 100 个 senses 编号，原子入队。根据版本、义项和释义计算任务编号。不会单独产生模型请求。
+- `list` 可按 status 筛选，after 为上页末尾 cursor。每页最多 100 个。`get` 与 `history` 接受任务 id。后者仅供后台查阅，可能含未审核的模型原始输出。
+- `repair` 接受 id 和完整 lesson，只允许修订异常或已退回的任务。lesson 包含 gloss、pattern、tip、question 以及 8 个带 scene、level、line、zh 的 examples。line 使用英文方括号标记目标，覆盖至少 3 个场景和 2 个等级。
+- `decide` 接受 id、decision 和 note。decision 为 approved、rejected 或 rewrite。`export` 按 ids 导出整批已批准数据。附带词源许可说明时请同时保留随附的三份许可文件。
+
+工作台也提供 POST /api，JSON 参数为 op 与上述参数，使用本机临时 Bearer 令牌。内网模块可直接导入 `rpc.dispatch(db, request)`，不允许把写入或管理权限暴露给学生端。只读统计示例：
+
+```sh
+echo '{"op":"stats"}' | python3 -m tools.corpus.factory.client
+```
+
+## 有限额的自动生产
+
+仅后台操作员在获得新批次授权后才能调用 `tools.corpus.factory.producer.produce(senses, batch=唯一批次名, max_calls=请求上限)`。该函数执行入队、生成、规则检查、独立请求复核、返工、自动停用。默认不运行。接口要求每批显式设置总次数，最多 100 个义项，每个任务最多三轮写作与复核。重新送审使用新的批次名。不要用定时器循环创建新额度。
+
+每次外部调用前先在事务中扣减。超时、格式错误和重写也占次数。次数上限不是金额上限。生成和复核使用同一配置的模型，分别请求。语义、自然度、实用性和教学价值都须达到 90 分，且 safe 为 true、issues 为空。失败可按反馈返工，安全异常或反复失败进入 exception，网络异常进入 deferred，额度耗尽时保留进度。进程锁防止两个收费批次同时运行。中断后下一批在独占锁下恢复阶段，不恢复旧授权。
+
+## 部署和检查
+
+1. 先按上级 chunks/README.md 建立已登记候选。运行 `python3 -m tools.corpus.factory.catalog` 生成 JSONL。只包含候选编号、表达、公开释义、源、频次和同义词集。不得上传第三方参考数据库、私人例句或未经筛选的原文。
+2. 将 catalog.jsonl、许可文件、engine.py、rpc.py 和 worker.py 放到独立目录，权限 0700。后台通过 `engine.connect`、`initialize`、`seed` 导入。已有编号不会覆盖。数据库使用 WAL，做一致性备份请使用 SQLite backup API。试产脚本不属于常规部署入口。
+3. 使用服务端 Python 环境和已配置的 PYTHONPATH。数据源为 Open English Wordnet 2026（CC BY 4.0，基于 Princeton WordNet）和本项目筛选出的本地候选。词源信息保留在后台，许可见 LICENSE-OEWN.md、WNDB_License.txt 和 wordnet-license.txt。
+4. 本地测试运行 `python3 -m unittest tools.corpus.factory.test_engine tools.corpus.factory.test_rpc`，使用临时数据库和模拟提供方，不产生外部费用。
