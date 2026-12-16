@@ -7,8 +7,10 @@ from pathlib import Path
 
 if __package__:
     from . import engine as e
+    from .report import report
 else:
     import engine as e
+    from report import report
 
 STATES = (
     "queued",
@@ -85,6 +87,7 @@ def dispatch(db, req):
         )
         return dict(
             totals,
+            costs=list(report(db)),
             jobs=dict(db.execute("select status,count(*) from job group by status")),
             requests=db.execute("select count(*) from calls").fetchone()[0],
             enabled=db.execute(
