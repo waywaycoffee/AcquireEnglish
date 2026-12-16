@@ -19,6 +19,7 @@ import '../domain/liveclass_sample_lesson.dart';
 import '../domain/private_tutor_daily_theme.dart';
 import '../domain/tutor_focus_material.dart';
 import 'ai_tutor_liveclass_screen.dart';
+import 'fsrs_tutor_lesson.dart';
 
 /// 私教 · AI 口语课堂首页（与「伴读」素材状态机分离）。
 class PrivateTutorHomeScreen extends ConsumerStatefulWidget {
@@ -125,6 +126,16 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
     }
   }
 
+  Future<void> _reviewWithTutor() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await openFsrsTutorLesson(context);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final DigitalHumanPersona persona =
@@ -133,6 +144,9 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
         tutorPersonaDisplayName(persona.id, persona.displayName);
     final PrivateTutorDailyTheme theme = personalLesson(ref.watch(learnerSkillProfileProvider.notifier).probes(), DateTime.now());
 
+    final bool ready = ref.watch(
+      fsrsTutorCountProvider.select((int n) => n >= minFsrsTutorItems),
+    );
     return PadScaffold(
       currentDestination: AppNavDestination.privateTutor,
       showContinueLearning: false,
@@ -161,6 +175,22 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                 color: AppDesignTokens.textSecondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Material(
+              color: AppDesignTokens.navAccentSoft,
+              borderRadius: BorderRadius.circular(18),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                leading: Icon(Icons.history_edu_rounded, color: AppDesignTokens.navAccent),
+                title: const Text('近期知识点复习', style: TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(ready
+                    ? '和 $personaName 一起练习 · 约 15 分钟'
+                    : '近期可复习的知识点还不够，积累到 $minFsrsTutorItems 项就能开课。'),
+                trailing: ready ? const Icon(Icons.chevron_right_rounded) : null,
+                onTap: ready && !_busy ? _reviewWithTutor : null,
               ),
             ),
             const SizedBox(height: 16),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../ai_tutor/presentation/fsrs_tutor_invitation.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/presentation/today_path_card.dart';
@@ -311,7 +312,6 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     );
   }
 
-  @override
   /// PERF 二分区：首页卡顿定位时用 `--dart-define=HOME_SECTION=today,path`
   /// 只渲染部分区块，看帧率是否恢复。非 PERF_LOG 构建恒为 true，不影响线上。
   static const String _homeSectionFilter = String.fromEnvironment(
@@ -332,6 +332,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
   Widget _mount(String name, Widget child) =>
       FrameJankMeter.enabled ? PerfMountProbe(name: name, child: child) : child;
 
+  @override
   Widget build(BuildContext context) {
     final Stopwatch buildSw = Stopwatch()..start();
     try {
@@ -555,6 +556,8 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                         ],
                       ),
                     ),
+                    if (_homeTab == HomeInpageTab.study)
+                      _probe('home.fsrsInvite', const FsrsTutorInvitation()),
                     Expanded(
                       child: _mount(
                         'home.list',

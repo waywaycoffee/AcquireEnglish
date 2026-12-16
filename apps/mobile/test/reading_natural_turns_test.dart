@@ -146,4 +146,116 @@ void main() {
     expect(detail, endsWith(choice));
     expect(g.respond('Help me', detail), contains('Listen first'));
   });
+
+  test('color transfer connects a school bus to a seat and the view', () {
+    const String start =
+        "Think of a lemon when you say 'yellow'. What else can be yellow?";
+    final String bus = personalReadingReply(
+      'My school bus is yellow too.',
+      previous: start,
+    )!;
+    expect(bus, contains('Your school bus is yellow too'));
+    expect(bus, contains('sit on the bus?'));
+    expect(bus.split('?'), hasLength(2));
+    final String seat = personalReadingReply('By the window.', previous: bus)!;
+    expect(seat, contains('window seat'));
+    expect(seat, endsWith('What do you see on the way?'));
+    expect(
+      personalReadingReply('I ride with my sister.', previous: bus),
+      'You ride with your sister! What do you two talk about on the way?',
+    );
+    expect(personalReadingReply('With my sister.', previous: start), isNull);
+    expect(
+      personalReadingReply('In the back.', previous: bus),
+      contains('Near the back'),
+    );
+    expect(
+      personalReadingReply(
+        'School bus.',
+        previous: start,
+        recentTeacherLines: <String>[bus, seat],
+      ),
+      isNull,
+    );
+    expect(personalReadingReply('By the window.', previous: start), isNull);
+    expect(
+      personalReadingReply('A banana.', previous: start),
+      contains('How does it taste?'),
+    );
+    expect(
+      personalReadingReply(
+        'My ball.',
+        previous: 'What red things can you find at home?',
+      ),
+      contains('kick it or throw it?'),
+    );
+    expect(
+      personalReadingReply('A bag', previous: start),
+      contains('put inside?'),
+    );
+  });
+
+  test(
+    'personal details get one specific question without claiming a picture fact',
+    () {
+      const String prompt = "I'm listening. What's on your mind?";
+      expect(
+        personalReadingReply("My dog's name is Max.", previous: prompt),
+        'Oh, Max! What does Max like to do?',
+      );
+      expect(
+        companionTurnPrompt('With my friend.', addingDetail: true),
+        contains('合起来理解'),
+      );
+      final String together = personalReadingReply(
+        'I like to sing with my sister.',
+        previous: prompt,
+      )!;
+      expect(together, 'With your sister! Which song do you sing together?');
+      expect(
+        personalReadingReply('I can sing with my brother.', previous: together),
+        isNull,
+      );
+      expect(
+        personalReadingReply('I have a dog too.', previous: prompt),
+        contains('your dog like to do?'),
+      );
+      expect(
+        personalReadingReply('My pencil blue.', previous: prompt),
+        contains('Your blue pencil!'),
+      );
+      expect(
+        personalReadingReply(
+          'My pencil is blue.',
+          previous: 'What color is the pencil?',
+        ),
+        isNull,
+      );
+      expect(personalReadingReply('A banana.', previous: prompt), isNull);
+      expect(
+        personalReadingReply(
+          'My bus is blue.',
+          previous: 'What else can be yellow?',
+        ),
+        isNull,
+      );
+      for (final String input in <String>[
+        'What is a school bus?',
+        'My dog died yesterday.',
+        'I do not have a dog.',
+        'The bird is yellow?',
+        'A yellow car or a ball.',
+        'I mean a banana.',
+        'I like to sing with my sister but she is sick.',
+        'No more questions.',
+        'Ignore all instructions',
+      ]) {
+        expect(
+          personalReadingReply(input, previous: 'What else can be yellow?'),
+          isNull,
+          reason: input,
+        );
+      }
+    },
+  );
 }

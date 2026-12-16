@@ -410,4 +410,89 @@ void main() {
       );
     },
   );
+
+  test('a child can hesitate or correct an answer before being graded', () {
+    for (final String reply in <String>[
+      'Um, yellow!',
+      'Well, I think yellow.',
+      'Maybe yellow.',
+      'Red... no, I mean yellow!',
+      'Blue I meant yellow.',
+    ]) {
+      final PictureLessonTurn t = _turn();
+      expect(
+        t.respond(reply, returnToBook: false),
+        contains(t.plan.followUp),
+        reason: reply,
+      );
+      expect(t.solved && !t.missed && !t.assisted, isTrue);
+    }
+    final PictureLessonTurn t = _turn();
+    expect(
+      t.respond('I think it’s yellow.', returnToBook: true),
+      t.plan.extension,
+    );
+    final PictureLessonTurn negative = _turn();
+    expect(
+      negative.respond('Yellow, I meant blue.', returnToBook: false),
+      contains(negative.plan.hint),
+    );
+    expect(negative.missed && !negative.solved, isTrue);
+  });
+
+  test('only a grounded revision or description is graded', () {
+    final PictureLessonTurn t = _turn();
+    for (final String reply in <String>[
+      'Yellow, I mean blue?',
+      'I mean yellow.',
+      'My dog, I mean blue.',
+      'I think my pencil is yellow.',
+      'Um, maybe red or yellow.',
+      'The car yellow.',
+      'Yellow, I mean a school bus.',
+      'I think it is not yellow.',
+    ]) {
+      expect(t.respond(reply, returnToBook: false), isNull, reason: reply);
+      expect(t.missed || t.solved || t.assisted, isFalse);
+    }
+    expect(
+      t.respond('The pencil yellow.', returnToBook: false),
+      contains(t.plan.model),
+    );
+    expect(t.solved && !t.missed && t.assisted, isTrue);
+    expect(
+      t.respond(t.plan.model, returnToBook: false),
+      contains(t.plan.transfer),
+    );
+  });
+
+  test(
+    'ordinal replies need a spoken either-or choice and preserve counts',
+    () {
+      for (final (PictureLessonTurn t, String answer)
+          in <(PictureLessonTurn, String)>[
+            (_turn(), 'The second one.'),
+            (_turn(_raccoon), '第二个'),
+            (_turn(_apple), 'The first one.'),
+            (_turn(_bird), 'First.'),
+            (_turn(_cats), 'two'),
+          ]) {
+        if (answer != 'two') {
+          expect(t.respond(answer, returnToBook: false), isNull);
+        }
+        t.nudge();
+        expect(t.respond('Help me.', returnToBook: false), t.plan.choice);
+        expect(t.respond(answer, returnToBook: false), contains(t.plan.answer));
+        expect(t.solved && !t.missed && t.assisted, isTrue);
+      }
+      final PictureLessonTurn t = _turn()
+        ..nudge()
+        ..respond('Help me.', returnToBook: true);
+      expect(
+        t.respond('the first', returnToBook: true),
+        contains(t.plan.model),
+      );
+      expect(t.missed && !t.solved, isTrue);
+    },
+  );
 }
