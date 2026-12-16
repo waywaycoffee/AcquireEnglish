@@ -32,10 +32,19 @@ def ingest(db, item):
         job = db.execute("select status,draft from job where id=?",(jid,)).fetchone()
         if job["draft"] == draft:
             return dict(job=jid,status=job["status"],duplicate=True)
-        if job["status"] != "queued" or job["draft"]:
+        expected = item.get("replace")
+        if expected:
+            prior = db.execute(
+                "select payload from event where job=? and stage='doubao_work' order by seq desc limit 1",
+                (jid,),
+            ).fetchone()
+            if (job["status"] != "audit" or not prior or prior[0] != job["draft"]
+                    or e.digest(job["draft"]) != expected):
+                raise ValueError("原稿状态已更新，不可覆盖")
+        elif job["status"] != "queued" or job["draft"]:
             raise ValueError("该义项已有其他任务，禁止覆盖")
         seen = {e.norm(r["english"]) for r in card["examples"]}
-        for row in db.execute("select draft from job where draft is not null and status!='rejected'"):
+        for row in db.execute("select draft from job where id<>? and draft is not null and status!='rejected'",(jid,)):
             if any(e.norm(r["english"]) in seen for r in json.loads(row[0])["examples"]):
                 raise ValueError("出现跨卡重复句，请改写")
         db.execute("update job set status='audit',attempts=1,draft=?,updated=? where id=?",

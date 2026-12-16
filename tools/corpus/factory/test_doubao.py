@@ -80,3 +80,22 @@ class HandoffTests(unittest.TestCase):
             d.collect(lost)
         self.assertEqual(self.submit()["received"],1)
         self.assertEqual(self.db.execute("select count(*) from event").fetchone()[0],1)
+
+    def test_revision_requires_exact_pending_version(self):
+        from .doubao_revise import revise
+        self.submit()
+        self.lesson["tip"]="请把代词放在两个词中间"
+        d.write(d.ROOT/"交稿/001.json",self.lesson)
+        def send(items):
+            return [ingest.ingest(self.db,i) for i in items]
+        revise("001",send)
+        self.assertEqual(self.db.execute("select count(*) from event").fetchone()[0],2)
+        self.assertEqual(len(list((d.PRIVATE/"历史").glob("*.json"))),1)
+        self.lesson["tip"]="另一个版本"
+        with self.assertRaises(ValueError):
+            ingest.ingest(self.db,self.item|dict(replace="stale"))
+        self.db.execute("update job set status='review'")
+        self.lesson["tip"]="用法提示"
+        d.write(d.ROOT/"交稿/001.json",self.lesson)
+        with self.assertRaises(ValueError):
+            revise("001",send)
