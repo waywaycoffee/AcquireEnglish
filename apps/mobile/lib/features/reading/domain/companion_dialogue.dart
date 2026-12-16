@@ -147,16 +147,20 @@ String companionTurnPrompt(
   return '$instruction$utterance';
 }
 
+final RegExp _bookCredits = RegExp(
+  r'Photo Credits|ISBN|All rights reserved|illustrated by|written by|fountas\s*(?:&|and)\s*pinnell|reading recovery|www\.|\bDRA\s+\d+',
+  caseSensitive: false,
+);
+
 bool usablePageText(String line) {
   final words = RegExp(
     r"[A-Za-z]+",
   ).allMatches(line).map((m) => m[0]!).toList();
   if (words.isEmpty ||
-      RegExp(
-        r'[~=©]|Photo Credits|ISBN|All rights reserved',
-        caseSensitive: false,
-      ).hasMatch(line))
+      _bookCredits.hasMatch(line) ||
+      RegExp(r'[~=©]').hasMatch(line)) {
     return false;
+  }
   // Repeated OCR fragments sometimes form a plausible-looking long line.
   // Keep normal refrains with a varied sentence, not a repeated cluster of
   // isolated glyphs masquerading as a reading prompt.
@@ -178,10 +182,7 @@ bool usablePageText(String line) {
 /// Cover, attribution and noisy OCR pages must not seed a generated lesson.
 bool canTeachBookText(String text) =>
     usablePageText(text) &&
-    !RegExp(
-      r'illustrated by|written by|fountas\s*&\s*pinnell|reading recovery|all rights reserved|www\.|[|_<>~¢=]',
-      caseSensitive: false,
-    ).hasMatch(text) &&
+    !RegExp(r'[|_<>~¢=]').hasMatch(text) &&
     RegExp(r"[A-Za-z]{2,}").allMatches(text).length >= 2;
 
 /// Downloaded RAZ captions can merge two printed pages and their footer

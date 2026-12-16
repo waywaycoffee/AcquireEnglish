@@ -5,6 +5,20 @@ import 'package:common_learn_english/features/shared/data/word_pronunciation_ser
 
 void main() {
   test(
+    'illustrator and leveled reading metadata do not become spoken practice',
+    () {
+      expect(
+        usablePageText(
+          'A Book Illustrated by A. Author Correlation Reading Recovery 9-10',
+        ),
+        isFalse,
+      );
+      expect(usablePageText('A Book Fountas and Pinnell DRA 10'), isFalse);
+      expect(usablePageText('How does a clown put on her face?'), isTrue);
+    },
+  );
+
+  test(
     'a glossary gets a meaning question without a story prediction or garbled echo',
     () {
       final guide = ReadingGuide(

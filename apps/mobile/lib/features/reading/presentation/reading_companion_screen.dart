@@ -294,7 +294,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     receiveTimeout: const Duration(seconds: 45),
   ));
   final _answerFocus = FocusNode();
-  late ReadingGuide _guide = ReadingGuide(widget.chunkText);
+  String get _guideText => _hasBook && !usablePageText(widget.chunkText)
+      ? '' : widget.chunkText;
+  late ReadingGuide _guide = ReadingGuide(_guideText);
   bool _free = false;
   bool _looking = false;
   int _focusIndex = 0;
@@ -390,7 +392,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _hintTimer?.cancel();
     _endHandsFree();
     _recentQuestions.clear();
-    _guide = ReadingGuide(widget.chunkText);
+    _guide = ReadingGuide(_guideText);
     if (_waitingForTutor || _looking) {
       _turnGeneration++;
       _tutorRequest?.cancel();
