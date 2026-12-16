@@ -55,3 +55,9 @@ echo '{"op":"stats"}' | python3 -m tools.corpus.factory.client
 2. 将 catalog.jsonl、许可文件、engine.py、rpc.py 和 worker.py 放到独立目录，权限 0700。后台通过 `engine.connect`、`initialize`、`seed` 导入。已有编号不会覆盖。数据库使用 WAL，做一致性备份请使用 SQLite backup API。试产脚本不属于常规部署入口。
 3. 使用服务端 Python 环境和已配置的 PYTHONPATH。数据源为 Open English Wordnet 2026（CC BY 4.0，基于 Princeton WordNet）和本项目筛选出的本地候选。词源信息保留在后台，许可见 LICENSE-OEWN.md、WNDB_License.txt 和 wordnet-license.txt。
 4. 本地测试运行 `python3 -m unittest tools.corpus.factory.test_engine tools.corpus.factory.test_rpc`，使用临时数据库和模拟提供方，不产生外部费用。
+
+## 费用和内审卡片
+
+打开 budget.html 可离线调整用量假设。费率来自 [DeepSeek 官方定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，2026-12-16 核对。每个义项用量须合计所有轮次。服务端私有目录运行 `python3 report.py` 可查看每批 Flash 实际记录到的 Token 与对应的价格区间。缺少用量或其他模型单独计数，不能将其费用当作零。用量缺少缓存拆分时按未命中估算。以厂商账单为准。历史 trial-20261216 没有 Token 记录。仅工厂将旧 deepseek-chat 映射到 deepseek-flash，关闭思考。未改变正式 API 配置。
+
+在仓库根目录用 `python3 -m tools.corpus.factory.preview /tmp/review.json 任务ID` 生成独立内审快照，可追加更多任务 ID。仅接受已人工批准卡片。每个义项取首条符合移动端约束的校园、家庭或出行连续挖空例句，其他例句保留在工厂。遇到不支持的卡片整批报错。内审包不合并已有线上数据，不能替换正式词书。正式客户端拒绝此包。后续发布前仍需合并全量词书、处理与内置义项的重复并完成模块验收。

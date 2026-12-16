@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爱快英语 · 语料成本估算</title>
+<style>
+body{font:17px/1.7 system-ui;background:#eff5f3;color:#163f37;margin:7vh auto;max-width:700px;padding:16px}
+section{background:white;padding:25px;border-radius:18px}label{display:flex;justify-content:space-between;margin:14px 0}input{width:32%;font:inherit;border:1px solid #bacac7;border-radius:8px;padding:4px 10px}
+output{display:block;color:#00684c;font-size:clamp(22px,5vw,32px);font-weight:700}small,a{color:#47675e}button{border:0;color:#075947;border-radius:16px;background:#dcf6ec;padding:8px 14px;margin:3px;cursor:pointer}
+</style>
+<small>爱快英语　/　语料工厂</small><h1>DeepSeek Flash 成本估算</h1>
+<section><div><button>10</button><button>100</button><button>1000</button><button>10000</button><button>41803</button></div>
+<form><label>计划生产的义项数<input type=number min=1 required value=1000></label>
+<label>每义项总输入 Token<input type=number min=0 required value=5000></label>
+<label>其中缓存命中 Token<input type=number min=0 required value=0></label>
+<label>每义项总输出 Token<input type=number min=0 required value=2000></label></form>
+<small>预估模型费用（人民币）</small><output></output>
+<small>按空闲至高峰价格估算。请输入写作、审核、返工合计用量。默认值为预算假设，未包含语音、服务器与人工费用。</small></section>
+<p>北京时间工作日 9–12 点和 14–18 点为高峰，周末及法定节假日全天按空闲价。空闲时每百万 Token 未命中输入 1 元、缓存输入 0.02 元、输出 4 元，高峰翻倍。</p>
+<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">官方价格</a> · 本地计算，不会发起模型请求
+<script>
+const form=document.querySelector('form'), out=document.querySelector('output')
+function update(){
+ const [n,p,c,o]=Array.from(form.elements,x=>x.valueAsNumber)
+ const cost=n*(p-c+c*.02+o*4)/1e6
+ out.textContent=form.checkValidity()&&c<=p&&Number.isFinite(cost)?'¥'+cost.toFixed(2)+' – ¥'+(2*cost).toFixed(2):'请检查数量和缓存命中量'
+}
+form.oninput=update
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{form.elements[0].value=b.textContent;update()})
+update()
+</script></html>

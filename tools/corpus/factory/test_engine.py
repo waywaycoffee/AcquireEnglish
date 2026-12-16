@@ -105,3 +105,44 @@ class Tests(unittest.TestCase):
             1,
         )
         self.assertEqual(self.db.execute("select count(*) from calls").fetchone()[0], 1)
+
+
+class ProductionTests(unittest.TestCase):
+    source = dict(id="abc", phrase="pick up", origin="sample", definition="lift")
+
+    def test_round_trip(self):
+        raw = example()
+        card = e.validate(self.source, raw)
+        self.assertEqual(e.for_writer(card), raw)
+
+    def test_question(self):
+        raw = example()
+        raw["question"] += ' Use "pick up" in your answer.'
+        self.assertEqual(e.validate(self.source, raw)["question"], example()["question"])
+        for invalid in ["What? A. house B. cat", "What? Why?", "中文？"]:
+            with self.assertRaises(ValueError):
+                e.validate(self.source, raw | dict(question=invalid))
+
+    def test_usage(self):
+        from .report import report, estimate
+        with e.connect(":memory:") as db:
+            e.initialize(db)
+            for i in range(2):
+                db.execute("insert into calls values(?, 'trial','abc','audit',0)", (i,))
+            e.save_usage(db, 1, dict(model="deepseek-flash", usage=dict(
+                prompt_tokens=5000, prompt_cache_hit_tokens=1000, completion_tokens=2000)))
+            row = next(report(db))
+            self.assertEqual(row["missing_or_other"], 1)
+            self.assertEqual(row["known_only"]["off_peak_cny"], 0.01202)
+            self.assertEqual(estimate(1000)["peak_cny"], 26)
+
+    def test_preview(self):
+        from .preview import snapshot
+        raw = example()
+        def pack():
+            return snapshot(dict(license="test", cards=[e.validate(self.source, raw)]))
+        with self.assertRaises(ValueError):
+            pack()
+        raw["examples"][0]["line"] = "Please [pick up] your coat."
+        self.assertTrue(pack()["reviewOnly"])
+        self.assertEqual(pack()["words"][0]["example"], "Please pick up your coat.")
