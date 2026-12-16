@@ -711,7 +711,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _beams.removeWhere((_Beam b) => (b.life -= dt * 2.6) <= 0);
     _fxTime.value += dt;
     if (!_quietFx) _filmFrame.value = (_fxTime.value * 10).floor() % 25;
-    _impacts.removeWhere((_Impact hit) => _fxTime.value - hit.start >= .2);
+    _impacts.removeWhere(
+      (_Impact hit) => _fxTime.value - hit.start >= hit.duration,
+    );
     final double step = _motion.advance(dt);
     if (step > 0) _simulate(step);
   }
@@ -724,12 +726,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _fxTime.value - _burst!.start >= ForestBurst.duration) {
         _burst = null;
       }
-      if (_showDeath && _mobs.isEmpty) return;
       if (_shake > 0) _shake = max(0, _shake - dt * 3.2);
       if (_flash > 0) {
         _flash = max(0, _flash - dt * 2.6);
         if (_flash == 0) _flashColor = BrandPalette.gold;
       }
+      if (_showDeath && _mobs.isEmpty) return;
       if (_manualCd > 0) _manualCd = max(0, _manualCd - dt);
 
       // 答题只走手动按钮，不再定时弹出：避免和词门抢时间。
@@ -933,7 +935,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         }
         if (!widget.endless && _wave >= _maxWaves) {
           // Let the impact land even if the boss death sheet is offline.
-          if (_burst != null && _fxTime.value - _burst!.start < .48) return;
+          if (_burst != null || _impacts.any((hit) => hit.strong)) return;
           unawaited(_finish(cleared: true));
         } else {
           if (widget.endless && _isBossWave) {
@@ -1686,7 +1688,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 y1: fy,
                 x2: m.x,
                 y2: _targetY(m),
-                color: const Color(0xFFFFD166),
+                color: const Color(0xFF8654FF),
+                chain: true,
               ),
             );
             fx = m.x;
@@ -2875,6 +2878,7 @@ class _Beam {
     required this.x2,
     required this.y2,
     required this.color,
+    this.chain = false,
   });
 
   final double x1;
@@ -2882,6 +2886,7 @@ class _Beam {
   final double x2;
   final double y2;
   final Color color;
+  final bool chain;
   double life = 1;
 }
 
