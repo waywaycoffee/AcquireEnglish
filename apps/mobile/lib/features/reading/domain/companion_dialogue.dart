@@ -1,4 +1,4 @@
-import 'tap_picture_book.dart' show correctTapOcr;
+export 'tap_story_text.dart' hide correctTapOcr;
 
 bool wantsRepeat(String text) => RegExp(
   r"^(?:(?:(?:can|could|would) you )?(?:please )?"
@@ -145,89 +145,6 @@ String companionTurnPrompt(
     utterance.writeCharCode(rune);
   }
   return '$instruction$utterance';
-}
-
-final RegExp _bookCredits = RegExp(
-  r'Photo Credits|ISBN|All rights reserved|illustrated by|written by|fountas\s*(?:&|and)\s*pinnell|reading recovery|www\.|\bDRA\s+\d+',
-  caseSensitive: false,
-);
-
-bool usablePageText(String line) {
-  final words = RegExp(
-    r"[A-Za-z]+",
-  ).allMatches(line).map((m) => m[0]!).toList();
-  if (words.isEmpty ||
-      _bookCredits.hasMatch(line) ||
-      RegExp(r'[~=©]').hasMatch(line)) {
-    return false;
-  }
-  // Repeated OCR fragments sometimes form a plausible-looking long line.
-  // Keep normal refrains with a varied sentence, not a repeated cluster of
-  // isolated glyphs masquerading as a reading prompt.
-  if (RegExp(
-        r'\b(?:[a-z]{1,2} ){4,}[a-z]{1,2}\b',
-        caseSensitive: false,
-      ).hasMatch(line) &&
-      !RegExp(
-        r'\b(?:I|he|we|it|is|my|do|go|in|on|up|at|to|me|so|if)\b',
-        caseSensitive: false,
-      ).hasMatch(line))
-    return false;
-  final fragments = words
-      .where((w) => w.length == 1 && !['a', 'A', 'I'].contains(w))
-      .length;
-  return fragments * 5 < words.length && words.any((w) => w.length >= 2);
-}
-
-/// Cover, attribution and noisy OCR pages must not seed a generated lesson.
-bool canTeachBookText(String text) =>
-    usablePageText(text) &&
-    !RegExp(r'[|_<>~¢=]').hasMatch(text) &&
-    RegExp(r"[A-Za-z]{2,}").allMatches(text).length >= 2;
-
-/// Downloaded RAZ captions can merge two printed pages and their footer
-/// into one line. Only treat numbers as folios when the footer is present.
-String companionBookText(String text, {required String title}) {
-  final normalized = text.trim().replaceAll(RegExp(r'\s+'), ' ');
-  if (normalized.isEmpty) return '';
-  final name = title.trim().replaceAll(RegExp(r'\s+'), ' ');
-  final footer = RegExp(
-    (name.isEmpty ? '' : '(?:${RegExp.escape(name)}\\s*)?') +
-        r'[•·|¢]\s*Level\s+(?:[A-Z]|aa)\b',
-    caseSensitive: false,
-  );
-  if (!footer.hasMatch(normalized)) return correctTapOcr(text.trim());
-  final body = normalized
-      .replaceAll(footer, ' ')
-      .replaceAll(RegExp(r'\s+'), ' ');
-  return correctTapOcr(
-    body
-        .replaceAllMapped(
-          RegExp(
-            r'(^|[.!?]\s+)\d{1,3}\s+(?=(?:I|We|He|She|They|It|This|That|The|My)\s)',
-          ),
-          (m) => m[1]!,
-        )
-        .replaceFirst(RegExp(r'(?<=[.!?])\s+\d{1,3}$'), '')
-        .trim(),
-  );
-}
-
-String bookCaption(Iterable<String> lines) {
-  final cleaned = lines
-      .map((s) => s.trim())
-      .where(
-        (s) =>
-            usablePageText(s) &&
-            !RegExp(
-              r'level\s+[a-z]\b|reading[a-z-]*\.com|www\.|written by|illustrated by|photo credits|copyright',
-              caseSensitive: false,
-            ).hasMatch(s),
-      )
-      .toList();
-  return correctTapOcr(
-    cleaned.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim(),
-  );
 }
 
 List<String> readingLines(String text) => text

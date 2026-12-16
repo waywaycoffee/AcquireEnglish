@@ -229,6 +229,7 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
         index: _index,
         length: _pages.length,
         pageAt: widget.book.pageAt,
+        isCreditsPage: widget.book.isCreditsPage,
         textAt: (int i) => _pages[i].isEmpty
             ? widget.book.textAt(i)
             : Future<String>.value(_pages[i]),

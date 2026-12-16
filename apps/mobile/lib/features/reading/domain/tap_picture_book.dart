@@ -1,11 +1,6 @@
-// OCR may read the crossbar on the f in “lift” as another t.
-// Require a verb slot and an object, leaving names and unrelated text alone.
-final RegExp _mistakenLift = RegExp(
-  r"\b([Cc]an(?:not|['’]t)?\s+)litt(?=\s+(?:it|this|that|them|the|a|my|your)\b)",
-);
+import 'tap_story_text.dart';
 
-String correctTapOcr(String text) =>
-    text.replaceAllMapped(_mistakenLift, (Match m) => '${m[1]}lift');
+export 'tap_story_text.dart' show correctTapOcr;
 
 List<T> _correctTapTokens<T>(
   List<T> items,
@@ -15,7 +10,7 @@ List<T> _correctTapTokens<T>(
   for (int i = 1; i + 1 < items.length; i++) {
     if (text(items[i]) != 'litt') continue;
     final phrase = '${text(items[i - 1])} litt ${text(items[i + 1])}';
-    if (_mistakenLift.hasMatch(phrase)) items[i] = corrected(items[i]);
+    if (correctTapOcr(phrase) != phrase) items[i] = corrected(items[i]);
   }
   return items;
 }
@@ -106,6 +101,7 @@ class TapPicturePage {
     this.wordTimings = const <TapWordTiming>[],
     this.englishAudioUrl = '',
     this.chineseAudioUrl = '',
+    this.isCreditsPage = false,
   });
 
   final int index;
@@ -117,7 +113,12 @@ class TapPicturePage {
   final String englishAudioUrl;
   final String chineseAudioUrl;
 
-  factory TapPicturePage.fromJson(Map<String, dynamic> json) => TapPicturePage(
+  final bool isCreditsPage;
+
+  factory TapPicturePage.fromJson(
+    Map<String, dynamic> json, {
+    String title = '',
+  }) => TapPicturePage(
     index: (json['index'] as num?)?.toInt() ?? 0,
     imageUrl: '${json['image_url'] ?? json['image'] ?? ''}'.trim(),
     enText: correctTapOcr('${json['enText'] ?? ''}'.trim()),
@@ -155,7 +156,72 @@ class TapPicturePage {
       (w) => w.text,
       (w) => TapWordTiming(text: 'lift', start: w.start, duration: w.duration),
     ),
-  );
+  )._story(title);
+
+  // Never persist a modified pack. Older downloads and freshly fetched pages
+  // pass through this factory with the same original image and page index.
+  TapPicturePage _story(String title) {
+    final String raw = enText.isNotEmpty
+        ? enText
+        : TapKaraokeClock.captionTokens(this).join(' ');
+    if (raw.isEmpty) return this;
+    final String text = companionBookText(raw, title: title);
+    // A partial cache refresh can replace the page text while leaving old
+    // photo or credit tokens in either independent caption source.
+    bool stale(Iterable<String> labels) {
+      final String line = labels.join(' ').trim();
+      return line.isNotEmpty &&
+          line != raw &&
+          companionBookText(line, title: title) != line;
+    }
+
+    final bool trimmed = text != raw.replaceAll(RegExp(r'\s+'), ' ');
+    final bool trimWords =
+        trimmed || stale(words.map((TapPictureWord w) => w.text));
+    final bool trimTimings =
+        trimmed || stale(wordTimings.map((TapWordTiming w) => w.text));
+    if (text == raw && !trimWords && !trimTimings) return this;
+    final bool credits =
+        text.isEmpty && companionIsCreditsPage(raw, title: title);
+    final List<String> tokens = text
+        .split(RegExp(r'\s+'))
+        .map(TapKaraokeClock.normalizeWord)
+        .where((String token) => token.isNotEmpty)
+        .toList();
+
+    // A bad prefix may occur twice, including the same name in a photo
+    // caption. Keep only an exact aligned span, preserving the source clock.
+    List<T> aligned<T>(List<T> source, String Function(T) label) {
+      if (tokens.isEmpty || source.length < tokens.length) return <T>[];
+      final List<String> keys = source
+          .map((T item) => TapKaraokeClock.normalizeWord(label(item)))
+          .toList();
+      for (int i = 0; i <= keys.length - tokens.length; i++) {
+        int n = 0;
+        while (n < tokens.length && keys[i + n] == tokens[n]) {
+          n++;
+        }
+        if (n == tokens.length) return source.sublist(i, i + n);
+      }
+      return <T>[];
+    }
+
+    return TapPicturePage(
+      index: index,
+      imageUrl: imageUrl,
+      enText: text,
+      zhText: text.isEmpty ? '' : zhText,
+      isCreditsPage: credits,
+      englishAudioUrl: englishAudioUrl,
+      chineseAudioUrl: chineseAudioUrl,
+      words: trimWords
+          ? aligned(words, (TapPictureWord word) => word.text)
+          : words,
+      wordTimings: trimTimings
+          ? aligned(wordTimings, (TapWordTiming timing) => timing.text)
+          : wordTimings,
+    );
+  }
 }
 
 class TapPictureBookMedia {
@@ -183,8 +249,10 @@ class TapPictureBookMedia {
             (json['pages'] as List?)
                 ?.whereType<Map<dynamic, dynamic>>()
                 .map(
-                  (Map<dynamic, dynamic> row) =>
-                      TapPicturePage.fromJson(Map<String, dynamic>.from(row)),
+                  (Map<dynamic, dynamic> row) => TapPicturePage.fromJson(
+                    Map<String, dynamic>.from(row),
+                    title: '${json['title'] ?? ''}'.trim(),
+                  ),
                 )
                 .toList(growable: false) ??
             const <TapPicturePage>[],

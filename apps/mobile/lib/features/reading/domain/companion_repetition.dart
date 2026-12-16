@@ -1,5 +1,70 @@
 import 'companion_dialogue.dart' show ReadingIntent, readingIntent, wantsRepeat;
 
+/// Match an actual navigation or prediction question, including one following
+/// the child's own answer. Avoid matching a quoted word or a hypothetical.
+bool asksBeyondStory(String text) => _next.hasMatch(
+  text
+      .trim()
+      .toLowerCase()
+      .replaceAll('’', "'")
+      .replaceAll(RegExp(r'\s+'), ' '),
+);
+
+final _next = RegExp(
+  r"(?:^|[.!?。！？,，]\s*)(?:(?:so |and )?what(?:'s| is| comes| happens| do you think (?:comes|happens)) next"
+  r"|(?:what (?:is|happens) on |is there |(?:can we |let's )?(?:go to |turn to )?)"
+  r"(?:the |a )?next page(?:,? please)?|are we (?:done|finished)|is (?:that|this) the end)"
+  r"[.!?。！？]*$"
+  r"|(?:接下来(?:呢|会发生什么)|然后呢|下一页(?:呢|是什么)?|翻到下一页|读完了吗|还有下一页吗)[?？.!。！]*$",
+);
+
+/// A text-only fallback can ask the child for a picture the child has already
+/// shared. Stop the exchange instead of turning missing context into a quiz.
+bool asksForUnavailablePage(String reply) {
+  final line = reply.toLowerCase().replaceAll('’', "'").trim();
+  return _missingView.hasMatch(line) &&
+      (line.contains('?') ||
+          line.contains('？') ||
+          RegExp(r'\b(?:describe|tell me|show me)\b').hasMatch(line));
+}
+
+final _missingView = RegExp(
+  r"\bi (?:can't|cannot|can not|don't|do not|am unable to) "
+  r"(?:see|view|access|have)(?: access to)? (?:this|that|the|your|a) "
+  r"(?:book|picture|page|illustration|image)\b"
+  r"|我(?:现在|暂时)?(?:看不到|看不见|无法看到|没有看到)(?:这|你|图|书|画)",
+);
+
+/// Compare reaction questions by event and reaction. Keep the actual actors,
+/// negation, and different kinds of question distinct.
+String? _reactionKey(String clause) {
+  if (RegExp(
+    r"\b(?:not|never|why|where|who|how|what|which|or)\b|n't",
+  ).hasMatch(clause)) {
+    return null;
+  }
+  final reaction = RegExp(
+    r'\b(laugh|smile|cry|giggle|cheer)\b',
+  ).firstMatch(clause);
+  if (reaction == null || !RegExp(r'\byou\b').hasMatch(clause)) return null;
+  final event = clause
+      .replaceAll(
+        RegExp(r'\b(?:fell|falling|falls|fall)(?: down| over)?\b'),
+        'fall',
+      )
+      .replaceAll(
+        RegExp(
+          r'\b(?:did|does|do|will|would|when|if|you|make|makes|made|the|a|an|it|to|see|saw|watch|watching)\b',
+        ),
+        ' ',
+      )
+      .replaceFirst(reaction[0]!, ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  if (event.split(' ').length < 2) return null;
+  return 'reaction ${reaction[0]} $event';
+}
+
 /// Allow a hint on the first retry. If the same prompt would come back a
 /// third time, let the child move on without pretending they got it right.
 /// Callers provide only the current page's teacher turns, oldest first.
@@ -38,8 +103,6 @@ String? companionQuestionExit({
   // different. Answer the learner, then leave room for a page turn or a
   // child-led question. This never changes progress or marks a book read.
   if (freeChat &&
-      intent != ReadingIntent.change &&
-      intent != ReadingIntent.help &&
       history.where((line) => _promptKey(line) != null).length >= 4) {
     final question = reply.lastIndexOf(RegExp('[?？]'));
     final before = question < 0 ? '' : reply.substring(0, question);
@@ -95,7 +158,15 @@ String? _promptKey(String text) {
       '';
   String q = _words(clause);
   if (q.isEmpty) return null;
-  if (mark < 0 && !_question.hasMatch(q) && !_lead.hasMatch(q)) return null;
+  final reaction = _reactionKey(q);
+  if (reaction != null && mark >= 0) return '$locator|$gap|$reaction';
+  if (mark < 0 &&
+      !_question.hasMatch(q) &&
+      !_lead.hasMatch(q) &&
+      !RegExp(
+        r'^(?:tell me|describe|does|did|do you|can you|could you|would you)\b',
+      ).hasMatch(q))
+    return null;
 
   // Ignore changing praise and polite lead-ins. Keep word order, names,
   // targets, negation and "else" so new details remain genuine questions.

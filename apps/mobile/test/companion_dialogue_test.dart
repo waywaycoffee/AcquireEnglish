@@ -27,6 +27,102 @@ class _Settings extends LearningSettingsNotifier {
 }
 
 void main() {
+  testWidgets(
+    'title, mixed photo text, final story page and imprint remain separate',
+    (tester) async {
+      final heard = <String>[];
+      final visited = <int>[];
+      const title = 'Our Neighbors';
+      const pages = [
+        'Our Neighbors Written by Jill Blue Illustrated by Al Red',
+        'VAAAP XTRX QWAAE Ann giving a speech QWQQSA CXCC BBA, Ann made a big speech in 2010.',
+        'All the neighbors walked back home together that night.',
+        'Our Neighbors Illustrated by Al Red Fountas & Pinnell DRA Reading Recovery9-10',
+      ];
+      final book = CompanionBook(
+        index: 0,
+        length: pages.length,
+        pageAt: (i) =>
+            CompanionPage(title: title, number: i + 1, total: pages.length),
+        isCreditsPage: (i) => i == 3,
+        textAt: (i) async {
+          expect(
+            i,
+            isNot(3),
+            reason: 'do not even request OCR for a known imprint',
+          );
+          return pages[i];
+        },
+        onPageChanged: visited.add,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            learningSettingsProvider.overrideWith(_Settings.new),
+            companionVoiceProvider.overrideWithValue(_RecordedTeacher()),
+            wordPronunciationServiceProvider.overrideWithValue(
+              WordPronunciationService(
+                speakOverride: (line) async {
+                  heard.add(line);
+                },
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => openCompanionPractice(
+                    context,
+                    'book',
+                    title,
+                    pages.first,
+                    page: book.pageAt(0),
+                    book: book,
+                    type: 'tapbook',
+                    conversation: true,
+                  ),
+                  child: const Text('Read'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      Future<void> tap(Finder target) async {
+        await tester.tap(target);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 450));
+        await tester.pump();
+      }
+
+      await tap(find.text('Read'));
+      expect(heard, isEmpty);
+      await tap(find.text('进入正文'));
+      expect(heard.single, contains('Ann made a big speech'));
+      expect(heard.single, isNot(contains('XTRX')));
+      await tap(find.byTooltip('下一页'));
+      expect(heard.last, contains('neighbors'));
+      expect(heard.last, isNot(contains('next?')));
+      final count = heard.length;
+      await tap(find.byTooltip('下一页'));
+      expect(find.text('结束并返回'), findsOneWidget);
+      expect(find.textContaining('Illustrated'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+      expect(heard, hasLength(count));
+      await tap(find.text('回看上一页正文'));
+      expect(visited, [1, 2, 3, 2]);
+      await tester.enterText(find.byType(TextField), 'What comes next?');
+      await tester.pump();
+      await tap(find.byTooltip('发送作答'));
+      expect(find.text('结束并返回'), findsOneWidget);
+      expect(heard.last, contains('end of the story'));
+      await tap(find.text('结束并返回'));
+      expect(find.text('Read'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   test('the ASR upload can be cancelled when switching to typing', () async {
     final dio = Dio();
     final token = CancelToken();

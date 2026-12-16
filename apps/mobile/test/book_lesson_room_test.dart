@@ -90,8 +90,13 @@ void main() {
       await advance();
       expect(visited.last, 2);
       expect(heard, hasLength(1));
+      // Speech may be streamed in two chunks. Check the entire new answer.
+      final beforeHelp = heard.length;
       await submit('What does thirsty mean?');
-      expect(heard.last, contains('want a drink'));
+      expect(
+        heard.skip(beforeHelp).join(' '),
+        contains('Thirsty means you want a drink. Back to our question.'),
+      );
       expect(visited.last, 1);
       await submit('The fox was thirsty.');
       expect(visited.last, 2);
