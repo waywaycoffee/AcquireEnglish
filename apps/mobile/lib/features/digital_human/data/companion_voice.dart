@@ -40,6 +40,15 @@ class CompanionVoice {
     if (_levels.length > 64) _levels.remove(_levels.keys.first);
   }
 
+  /// Stay on one bilingual cloud speaker for both the explanation and
+  /// English demonstration. A saved bilingual preference takes precedence.
+  Future<String> resolveChineseLesson(LearningSettingsState settings, String text) async {
+    final persona = settings.selectedDigitalHuman;
+    final preferred = coachPreviewVoice(persona, await _preference(persona));
+    return resolve(settings, text, selected: isBilingualCoachVoice(preferred)
+        ? preferred : lessonSpeechVoice(persona: persona, text: text, sameSpeakerAsChinese: true));
+  }
+
   Future<String> resolve(
     LearningSettingsState settings,
     String text, {

@@ -296,20 +296,230 @@ class PictureLesson {
   }
 }
 
+// Chinese delivery uses the same checked panel, answer and option order.
+// Unknown labels stay as target words, never infer another picture fact.
+const Map<String, String> _labels = <String, String>{
+  'standing': '站着',
+  'sitting': '坐着',
+  'lying': '躺着',
+  'jumping': '跳跃',
+  'running': '跑步',
+  'swimming': '游泳',
+  'walking': '走路',
+  'flying': '飞',
+  'floating': '漂浮',
+  'sleeping': '睡觉',
+  'leaping': '跳起',
+  'riding': '骑行',
+  'painting': '涂色',
+  'drawing': '画画',
+  'kneeling': '跪着',
+  'drinking': '喝东西',
+  'eating': '吃东西',
+  'dancing': '跳舞',
+  'climbing': '攀爬',
+  'reading': '看书',
+  'playing': '玩耍',
+  'waving': '挥手',
+  'in': '里面',
+  'inside': '里面',
+  'outside': '外面',
+  'on': '上面',
+  'under': '下面',
+  'near': '附近',
+  'beside': '旁边',
+  'above': '上方',
+  'behind': '后面',
+  'boy': '男孩',
+  'girl': '女孩',
+  'baby': '宝宝',
+  'child': '孩子',
+  'children': '孩子们',
+  'teacher': '老师',
+  'clown': '小丑',
+  'person': '人',
+  'woman': '女士',
+  'man': '男士',
+  'cat': '猫',
+  'dog': '狗',
+  'bird': '小鸟',
+  'fish': '鱼',
+  'rabbit': '兔子',
+  'bear': '熊',
+  'duck': '鸭子',
+  'frog': '青蛙',
+  'raccoon': '浣熊',
+  'cow': '奶牛',
+  'horse': '马',
+  'monkey': '猴子',
+  'pig': '猪',
+  'mouse': '老鼠',
+  'lion': '狮子',
+  'tree': '树',
+  'flower': '花',
+  'chair': '椅子',
+  'table': '桌子',
+  'box': '盒子',
+  'water': '水',
+  'grass': '草地',
+  'bed': '床',
+  'house': '房子',
+  'car': '汽车',
+  'pencil': '铅笔',
+  'crayon': '蜡笔',
+  'pen': '钢笔',
+  'book': '书',
+  'ruler': '尺子',
+  'apple': '苹果',
+  'pear': '梨',
+  'banana': '香蕉',
+  'lemon': '柠檬',
+  'shoes': '鞋子',
+  'socks': '袜子',
+  'hat': '帽子',
+  'shirt': '衬衫',
+  'ball': '球',
+};
+
+String _label(String word) {
+  final String? color = _colors[word];
+  if (color != null) return '$color色';
+  final int count = _numbers.indexOf(word);
+  if (count >= 0) return '一二三四五六七八九十'[count];
+  return _labels[word] ??
+      (word.endsWith('s')
+          ? _labels[word.substring(0, word.length - 1)]
+          : null) ??
+      '“$word”';
+}
+
+extension _ChinesePicture on PictureLesson {
+  String get _question => switch (kind) {
+    'action' => '${_label(subject)}在做什么？',
+    'place' => '${_label(subject)}在${_label(anchor!)}的什么位置？',
+    'count' => '找找图里的${_label(subject)}，一共有多少？',
+    'color' => '${_label(subject)}是什么颜色的？',
+    _ => _objectQuestion,
+  };
+
+  String get _objectQuestion {
+    final RegExpMatch? actor = RegExp(
+      r'^What (?:is|are) the ([a-z]+) (.+)\?$',
+    ).firstMatch(question);
+    if (actor != null) {
+      final String? action = switch (actor[2]) {
+        'eating' => '在吃',
+        'drawing' => '在画',
+        'drawing with' => '用什么画画',
+        'holding' || 'carrying' => '拿着',
+        'wearing' => '穿戴着',
+        'pointing at' || 'pointing to' => '指着',
+        'riding' => '骑着',
+        _ => null,
+      };
+      if (action != null) {
+        final String who = _label(actor[1]!);
+        return actor[2] == 'drawing with' ? '$who$action？' : '$who$action什么？';
+      }
+    }
+    if (question == 'What covers the table?') return '桌子上盖着什么？';
+    if (question == "What is on the child's head?") return '孩子头上有什么？';
+    if (question == "What is on the child's lap?") return '孩子腿上放着什么？';
+    if (question == "What is on the child's chest?") return '孩子胸前有什么？';
+    return switch (hint) {
+      'Look for a fruit.' => '你看到了什么水果？',
+      'Look for an animal.' => '你看到了什么动物？',
+      'Look for a vehicle.' => '你看到了什么交通工具？',
+      'Look for a toy.' => '你看到了什么玩具？',
+      'Look for a plant.' => '你看到了什么植物？',
+      'Look for a piece of clothing.' => '你看到了什么衣服？',
+      'Look for a school supply.' => '你看到了什么学习用品？',
+      'Look for a kitchen item.' => '你看到了什么厨房用品？',
+      'Look for a household item.' => '你看到了什么家居用品？',
+      _ => '看看图里，$_choice',
+    };
+  }
+
+  String get _hint => switch (kind) {
+    'action' => '先看看动作，再说说${_label(subject)}在做什么。',
+    'place' => '先找到${_label(anchor!)}，再找${_label(subject)}，它们的位置有什么关系？',
+    'count' => '用手指一个一个点着数，数到几了？',
+    'color' => '先找到${_label(subject)}，仔细看它的颜色。',
+    _ => '看看形状和用途，想一想它叫什么。',
+  };
+
+  bool get _correctFirst => choice.split(' or ').first.endsWith(' $answer');
+  String get _choice {
+    final String first = _label(_correctFirst ? answer : _other);
+    final String second = _label(_correctFirst ? _other : answer);
+    return '是$first，还是$second？';
+  }
+
+  String get _explanation => switch (kind) {
+    'action' => '这里的“$answer”表示正在做的动作，也就是${_label(answer)}。',
+    'place' => '“$answer”表示位置，这里说的是在${_label(anchor!)}${_label(answer)}。',
+    'count' => '“$answer”就是“${_label(answer)}”，数量要放在东西的名称前面。',
+    'color' => '“$answer”就是${_label(answer)}，这里说的是${_label(subject)}的颜色。',
+    _ when model.startsWith('I see an ') => '“$answer”以元音音素开头，表示一个时前面用“an”。',
+    _ when model.startsWith('I see a ') => '“$answer”在这里表示一个，前面要加“a”。',
+    _ => '先说“我看见”，再说看见了什么。',
+  };
+
+  String get _transfer => switch (kind) {
+    'color' => '生活里还有什么是${_label(answer)}的？',
+    'count' => '你想数一数身边的什么东西？',
+    'place' => '你身边有什么东西也在这个位置？',
+    'action' => '你在哪里见过这个动作？',
+    _ => '你还在哪里见过${_label(answer)}？',
+  };
+
+  // Only accept the two named concepts, not other activities or objects.
+  String _canonical(String spoken) {
+    if (kind == 'color' || kind == 'count') return spoken;
+    String token = spoken.trim().replaceFirst(RegExp(r'[。！.!]+$'), '');
+    if (kind == 'object') {
+      token = token.replaceFirst(RegExp('^是?一[个只条张把颗本双顶件辆支]'), '');
+    }
+    for (final String word in <String>[answer, _other]) {
+      final String label = _label(word);
+      if (token == label ||
+          token == '是$label' ||
+          kind == 'action' && (token == '在$label' || token == '正在$label') ||
+          kind == 'place' &&
+              (token == '在$label' || token == '在${_label(anchor!)}$label')) {
+        return word;
+      }
+    }
+    return spoken;
+  }
+}
+
 enum _Step { find, expand, echo, done }
 
 /// A side activity independent of the book's checkpoint and quiz score.
 /// Null means an open turn. The caller hands this activity back to the tutor.
 class PictureLessonTurn {
-  PictureLessonTurn(this.plan, {required this.side});
+  PictureLessonTurn(
+    this.plan, {
+    required this.side,
+    this.chineseTeacher = false,
+  });
+
+  final bool chineseTeacher;
 
   final PictureLesson plan;
   final String side;
-  String get opening => switch (side) {
-    'left' => 'Look on the left. ${plan.question}',
-    'right' => 'Look on the right. ${plan.question}',
-    _ => plan.question,
-  };
+  String get opening => chineseTeacher
+      ? switch (side) {
+          'left' => '看看左边，${plan._question}',
+          'right' => '看看右边，${plan._question}',
+          _ => plan._question,
+        }
+      : switch (side) {
+          'left' => 'Look on the left. ${plan.question}',
+          'right' => 'Look on the right. ${plan.question}',
+          _ => plan.question,
+        };
   late String _prompt = opening;
   String get prompt => _prompt;
   _Step _step = _Step.find;
@@ -329,11 +539,21 @@ class PictureLessonTurn {
   String _help({bool model = false, bool recast = false}) {
     if (_step == _Step.echo) return prompt;
     if (_step == _Step.find && !model) {
-      if (++_support == 1) return _prompt = '${plan.hint} ${plan.question}';
-      if (_support == 2) return _prompt = plan.choice;
+      if (++_support == 1) {
+        return _prompt = chineseTeacher
+            ? plan._hint
+            : '${plan.hint} ${plan.question}';
+      }
+      if (_support == 2) {
+        return _prompt = chineseTeacher ? plan._choice : plan.choice;
+      }
     }
     _support = 3;
     _step = _Step.echo;
+    if (chineseTeacher) {
+      final String lead = recast ? '意思说对了，听听完整的说法。' : '';
+      return _prompt = '$lead${plan._explanation}跟我读。 ${plan.model}';
+    }
     return _prompt = recast
         ? 'You spotted it! Try “${plan.model}”'
         : 'Say it with me. ${plan.model}';
@@ -344,6 +564,9 @@ class PictureLessonTurn {
     if (wantsRepeat(spoken)) return prompt;
     final ReadingIntent intent = readingIntent(spoken);
     if (intent == ReadingIntent.change) {
+      if (chineseTeacher) {
+        return _finish(returnToBook ? '我们接着读。' : '那我们换个话题，你想聊什么？');
+      }
       return _finish(
         returnToBook
             ? "Let's keep reading."
@@ -356,7 +579,9 @@ class PictureLessonTurn {
           r'^(?:no idea|too hard|not sure|有点难|太难了?|提示一下|提示|帮帮我)[.!?。！？]*$',
           caseSensitive: false,
         ).hasMatch(spoken.trim())) {
-      return _step == _Step.echo ? _finish(plan.model) : _help();
+      return _step == _Step.echo
+          ? _finish(chineseTeacher ? '先听一遍完整的说法。 ${plan.model}' : plan.model)
+          : _help();
     }
     if (intent != ReadingIntent.answer && intent != ReadingIntent.revision) {
       return null;
@@ -376,7 +601,8 @@ class PictureLessonTurn {
     }
     // "The second one" only has a referent after the either/or hint.
     // Never interpret a number in a counting answer as an option index.
-    if (_step == _Step.find && prompt == plan.choice) {
+    if (_step == _Step.find &&
+        (_support == 2 || (chineseTeacher && prompt.endsWith(plan._choice)))) {
       final String option = attempt.trim().toLowerCase().replaceFirst(
         RegExp(r'[.!。！]+$'),
         '',
@@ -395,17 +621,20 @@ class PictureLessonTurn {
         _ => null,
       };
       if (first != null) {
-        final bool correctFirst = plan.choice
-            .split(' or ')
-            .first
-            .endsWith(' ${plan.answer}');
-        attempt = first == correctFirst ? plan.answer : plan._other;
+        attempt = first == plan._correctFirst ? plan.answer : plan._other;
       }
     }
-    final _Answer? answer = _match(plan, attempt);
+    final _Answer? answer = _match(
+      plan,
+      chineseTeacher ? plan._canonical(attempt) : attempt,
+    );
     if (answer == null) return null;
     if (_step == _Step.echo) {
-      if (answer != _Answer.sentence) return _finish(plan.model);
+      if (answer != _Answer.sentence) {
+        return _finish(
+          chineseTeacher ? '先听一遍完整的说法。 ${plan.model}' : plan.model,
+        );
+      }
     } else if (answer == _Answer.wrong) {
       _missed = true;
       return _help();
@@ -415,6 +644,9 @@ class PictureLessonTurn {
       if (answer == _Answer.short) {
         if (_step == _Step.expand) return _help(model: true);
         _step = _Step.expand;
+        if (chineseTeacher) {
+          return _prompt = '答对了！${plan._explanation}跟我读。 ${plan.model}';
+        }
         final String detail = switch (plan.kind) {
           'object' => plan.model.substring('I see '.length),
           'place' => '${plan.answer} the ${plan.anchor}.',
@@ -423,6 +655,12 @@ class PictureLessonTurn {
         final String feedback = _missed ? 'Right' : 'Yes';
         return _prompt = '$feedback, $detail ${plan.followUp}';
       }
+    }
+    if (chineseTeacher) {
+      final String line = _step == _Step.find
+          ? '答对了！${plan._explanation}'
+          : '这次说完整了！';
+      return _finish(returnToBook ? line : '$line${plan._transfer}');
     }
     return _finish(
       returnToBook ? plan.extension : '${plan.extension} ${plan.transfer}',

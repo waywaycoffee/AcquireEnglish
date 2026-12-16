@@ -240,11 +240,24 @@ vec4 portrait(vec2 p) {
   vec2 lipUV=(p-delta*mouthSmile*miaProfile)/720.;
   vec4 lips=mix(texture(fromLip,lipUV),texture(toLip,lipUV),blend);
   lips=mix(lips,texture(happy,lipUV+delta/720.),mouthSmile*miaProfile);
-  vec4 grin=texture(happy,uv);
-  vec4 expression=mix(mix(skin,grin,.48*smile*miaProfile),texture(eyes,uv),blink);
-  skin=mix(skin,expression,1.-smoothstep(.5,1.,dot(e,e)));
-  vec4 result=mix(skin,lips,1.-smoothstep(.48,1.,dot(l,l)));
-  return result;
+  if(miaProfile>.5){
+    // Keep the studio brow, bridge and cheek texture through a blink.
+    // Follow the upper lid down to the lash line, not a dissolve through
+    // two portraits. The closed lashes in the 720 pack are slightly lower.
+    vec2 lid=vec2(eye.x,eye.y+.076*eye.x);
+    vec2 mask=(lid-vec2(0.,3.))/vec2(50.,28.);
+    float edge=mix(-14.,7.,blink);
+    float cover=(1.-smoothstep(edge-2.,edge+3.,lid.y))*
+                (1.-smoothstep(.46,1.,dot(mask,mask)));
+    vec2 closed=p+vec2(-5.,11.-edge);
+    skin=mix(skin,texture(eyes,closed/720.),cover*smoothstep(0.,.32,blink));
+    // The corners of the resting smile must stay inside the feather.
+    // Exclude the nose and jaw from changes in aperture.
+    vec2 lipMask=(p-mouthCenter)/vec2(84.,56.);
+    return mix(skin,lips,1.-smoothstep(.58,1.,dot(lipMask,lipMask)));
+  }
+  skin=mix(skin,texture(eyes,uv),blink*(1.-smoothstep(.5,1.,dot(e,e))));
+  return mix(skin,lips,1.-smoothstep(.48,1.,dot(l,l)));
 }
 void main(){
   vec2 pixel=FlutterFragCoord().xy;

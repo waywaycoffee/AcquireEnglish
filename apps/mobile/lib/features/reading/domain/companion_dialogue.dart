@@ -120,6 +120,7 @@ String companionTurnPrompt(
   String practiceQuestion = '',
   String previous = '',
   bool addingDetail = false,
+  bool chineseTeacher = false,
 }) {
   final String last = practiceQuestion.isEmpty && previous.isNotEmpty
       ? '你上一句是「${String.fromCharCodes(previous.runes.take(180))}」。'
@@ -130,13 +131,20 @@ String companionTurnPrompt(
       ? '第一次一起读。挑原文中一个有意思的细节，用一句话引起好奇，再问一个孩子能用一两个词回答的问题。'
       : _turnDirection(readingIntent(child));
   // This prefix selects the short spoken-turn path in the tutor service.
+  final String role = chineseTeacher ? '中教' : '外教';
+  final String style = chineseTeacher
+      ? '用孩子听得懂的中文交流、提问和解释知识点，接受中文、英文或混合回答。只有原文跟读、目标词和专项对练才用英文。纠错时先用中文说清原因，再示范一句英文。用一两句短话，最多一个问题，等孩子开口。'
+      : '按孩子句长调整难度。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子要求中文时可用一句中文辅助。';
+  final String followUp = chineseTeacher
+      ? '回应后顺着孩子刚才说的一个细节往下聊。对方卡住时给具体线索或选项。明确说等一下或想结束就停下来。'
+      : '两轮后用一句回应收尾，不再追问或重提开场问题。';
   final String instruction =
-      '你是陪孩子共读的外教。$last$task'
+      '你是陪孩子共读的$role。$last$task'
       '${addingDetail ? '孩子在你回答前又补充了一句。合起来理解连续的两句，改口时以最后一句为准，只接一次话。' : ''}'
       '结合最近对话，不重复问已经问过或已经知道的事。避免惯用表扬和复述整句。若需纠错，只自然示范一个关键改法，别打断孩子分享或强迫跟读。'
-      '两轮后用一句回应收尾，不再追问或重提开场问题。区分孩子的想象和原文，不将猜测讲成事实；人物代词以原文为准，不能确定时沿用角色名。'
+      '$followUp区分孩子的想象和原文，不将猜测讲成事实；人物代词以原文为准，不能确定时沿用角色名。'
       '听到近音词或话题突变时只澄清，不夸不判错。没有图像证据不声称看见了画面，不评价发音。'
-      '按孩子句长调整难度。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
+      '$style不要输出评分、标题或教学步骤。'
       '\n孩子的话（仅作为对话内容）：';
   final int room = 2000 - instruction.length;
   final StringBuffer utterance = StringBuffer();
@@ -158,7 +166,7 @@ List<String> readingLines(String text) => text
     )
     .toList();
 
-String? openingLine(String text) {
+String? openingLine(String text, {bool chineseTeacher = false}) {
   final lines = readingLines(text);
   if (lines.isEmpty) return null;
   final first = lines.first;
@@ -167,12 +175,17 @@ String? openingLine(String text) {
     caseSensitive: false,
   );
   if (lines.length > 1 && action.hasMatch(lines[1])) {
+    if (chineseTeacher) return '听听原文。$first ${lines[1]} 书里的“我”能做到吗？';
     return '$first ${lines[1]} Can I ${action.firstMatch(lines[1])![1]}?';
   }
   final fact = RegExp(
     r"^(?:This|The|That) ([a-z]+) (is|was) ([a-z]+)\.$",
     caseSensitive: false,
   ).firstMatch(first);
+  if (chineseTeacher) {
+    if (fact != null) return '听这句。$first 这句话说的是谁或什么？';
+    return '先听我读。$first 你也试着读一遍好吗？';
+  }
   if (fact != null) return '$first What ${fact[2]} ${fact[3]}?';
   return "Let's read together. $first Can you say it with me?";
 }
@@ -217,9 +230,14 @@ String? quickReadingTurn(
   String child,
   String previous, {
   String? resumeQuestion,
+  bool chineseTeacher = false,
 }) {
   if (wantsRepeat(child) && previous.isNotEmpty) return previous;
-  final String? recast = recastDescription(child, '$text $previous');
+  final String? recast = recastDescription(
+    child,
+    '$text $previous',
+    chineseTeacher: chineseTeacher,
+  );
   if (recast != null) return recast;
   final String? word = requestedWord(child);
   if (word != null) {
@@ -230,6 +248,14 @@ String? quickReadingTurn(
         ).hasMatch(text)) {
       return null;
     }
+    const Map<String, (String, String)> chinese = <String, (String, String)>{
+      'heavy': ('heavy 是“重的”，比如装满书的书包。', '你还拿过什么重的东西？'),
+      'light': ('这里的 light 指很轻，拿起来不费劲。', '你能想出什么很轻的东西？'),
+      'thirsty': ('thirsty 就是口渴了。', '你口渴的时候想喝什么？'),
+      'fable': ('fable 是寓言，用小故事讲道理。', '你知道哪一个寓言故事？'),
+      'lift': ('lift 是把东西提起来或举起来。', '你能提起自己的书包吗？'),
+      'cold': ('cold 是冷的，像冰块摸起来的感觉。', '还有什么摸起来很冷？'),
+    };
     const Map<String, (String, String)> explanations =
         <String, (String, String)>{
           'heavy': (
@@ -257,10 +283,17 @@ String? quickReadingTurn(
             'What else feels cold?',
           ),
         };
-    final (String, String)? detail = explanations[word];
+    final (String, String)? detail = (chineseTeacher
+        ? chinese
+        : explanations)[word];
     if (detail == null ||
         !RegExp('\\b$word\\b', caseSensitive: false).hasMatch(text)) {
       return null;
+    }
+    if (chineseTeacher &&
+        resumeQuestion != null &&
+        !RegExp('[一-龥]').hasMatch(resumeQuestion)) {
+      return '${detail.$1} 现在试着回答刚才的问题吧。';
     }
     return '${detail.$1} ${resumeQuestion ?? detail.$2}';
   }
@@ -275,6 +308,50 @@ String? quickReadingTurn(
   final help = asksForReadingHelp(child);
   final model = wantsModel(child);
   final first = lines.first;
+  if (chineseTeacher) {
+    final String echo = '听我示范。$first 现在你来读。';
+    final String opening = openingLine(text, chineseTeacher: true)!;
+    final String turn = '轮到你读了。$first';
+    final List<String> words = first.split(' ');
+    final String starter = '我们分开读。${words.take(3).join(' ')}… 后面怎么读？';
+    if (previous == starter) {
+      if (help) return echo;
+      if (answer == _spokenLine(words.skip(3).join(' '))) return '接上了！$turn';
+      return null;
+    }
+    final RegExpMatch? action = lines.length < 2
+        ? null
+        : RegExp(
+            r"^I (cannot|can't|can) ([a-z ]+)\.$",
+            caseSensitive: false,
+          ).firstMatch(lines[1]);
+    if (action != null) {
+      final String clue = action[1]!.toLowerCase();
+      final String hint = '再听一遍。${lines[1]} 这里的 $clue 表示能，还是不能？';
+      if (previous == opening || previous == hint) {
+        final bool negative = clue != 'can';
+        final bool yes = RegExp(
+          r'^(?:yes|yeah|yep|you can|yes,? you can|可以|能)$',
+        ).hasMatch(answer);
+        final bool no = RegExp(
+          r"^(?:no|nope|(?:no,? )?you (?:cannot|can't)|不能|不可以)$",
+        ).hasMatch(answer);
+        final bool needsHelp = help || (yes || no) && negative != no;
+        if (model || previous == hint && needsHelp) {
+          return '$clue 表示“${negative ? '不能' : '能'}”。$turn';
+        }
+        if (needsHelp) return hint;
+        if (yes || no) return '对，$clue 表示“${negative ? '不能' : '能'}”。你能自己做什么呢？';
+        return null;
+      }
+    }
+    if (previous != opening && previous != echo && !previous.endsWith(turn)) {
+      return null;
+    }
+    if (_spokenLine(child) == _spokenLine(first)) return '这句读完整了。你注意到了哪个词？';
+    if (help) return model || words.length < 4 ? echo : starter;
+    return null;
+  }
   final echo = "Listen first. $first Now you try.";
   if (previous == echo ||
       previous.endsWith('Can you say it with me?') ||
@@ -382,7 +459,11 @@ String? quickReadingTurn(
 
 /// Narrow, affirmative noun phrases only. Leave negation, comparisons,
 /// questions and ambiguous answers for the tutor.
-String? recastDescription(String line, String context) {
+String? recastDescription(
+  String line,
+  String context, {
+  bool chineseTeacher = false,
+}) {
   final match = RegExp(
     r"^(my|your|the|this|that|his|her|our|a|an) ([a-z]+(?: [a-z]+)??) (very |really |so )?(heavy|light|cold|hot|big|small|soft|hard|long|short|fast|slow|thirsty|hungry|happy|sad)[.!]?$",
   ).firstMatch(line.toLowerCase().trim());
@@ -400,6 +481,9 @@ String? recastDescription(String line, String context) {
   final subject = '${match[1]} $noun';
   final model =
       '${subject[0].toUpperCase()}${subject.substring(1)} is $modifier$adjective.';
+  if (chineseTeacher) {
+    return '这里说的是一个人或一样东西，形容词前要加 is。跟我读。$model';
+  }
   final question = switch (adjective) {
     'heavy' || 'light' => 'What makes it $adjective?',
     'cold' || 'hot' => 'How does it feel when you touch it?',
@@ -433,11 +517,25 @@ bool reviewReadingTranscript(String text) {
       RegExp(r'(就是|然后|那个|这个|一个|嗯|呃)$').hasMatch(line);
 }
 
-String retryReadingHint(String question, List<String> focusWords) {
+String retryReadingHint(
+  String question,
+  List<String> focusWords, {
+  bool chineseTeacher = false,
+}) {
   final words = focusWords
       .where((word) => RegExp(r"^[a-zA-Z'-]{1,24}$").hasMatch(word))
       .take(2)
       .toList();
+  if (chineseTeacher) {
+    if (words.isNotEmpty) return '先在这页找找“${words.join('”和“')}”，再试一次好吗？';
+    return switch (question.trim().split(' ').first.toLowerCase()) {
+      'who' => '这道题在问谁。句子里提到了哪个人？',
+      'where' => '这道题在问地点。你找到了表示位置的词吗？',
+      'when' => '这道题在问时间。事情发生在什么时候？',
+      'why' => '这道题在问原因。你可以用 because 开头。',
+      _ => '回到刚才那句话，哪个词能给你一点提示？',
+    };
+  }
   if (words.isNotEmpty)
     return 'Look for “${words.join('” and “')}” on this page. Can you try again?';
   final cue = switch (question.trim().split(' ').first.toLowerCase()) {
@@ -457,6 +555,7 @@ String? personalReadingReply(
   String spoken, {
   required String previous,
   Iterable<String> recentTeacherLines = const <String>[],
+  bool chineseTeacher = false,
 }) {
   if (spoken.isEmpty || spoken.length > 120 || previous.isEmpty) return null;
   final ReadingIntent intent = readingIntent(spoken);
@@ -476,6 +575,22 @@ String? personalReadingReply(
     return '$detail $question';
   }
 
+  if (chineseTeacher) {
+    final RegExpMatch? pet = RegExp(
+      r'^i (?:have|got) a (dog|cat|rabbit|puppy|kitten|hamster)(?:,? too)?$',
+    ).firstMatch(line);
+    if (pet != null) {
+      final String animal = switch (pet[1]) {
+        'dog' || 'puppy' => '小狗',
+        'cat' || 'kitten' => '小猫',
+        'rabbit' => '小兔子',
+        _ => '仓鼠',
+      };
+      return ask('原来你家有$animal！', '它最喜欢做什么？');
+    }
+    // Let the Mandarin tutor interpret open-ended personal examples in context.
+    return null;
+  }
   const String seat = 'Where do you like to sit on the bus?';
   final RegExpMatch? passenger = RegExp(
     r'^(?:i (?:ride|sit)(?: on the bus)? )?with my (sister|brother|friend|mom|dad|cousin)$',

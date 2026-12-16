@@ -9,9 +9,11 @@ class BookLessonRoom extends ConsumerStatefulWidget {
     required this.title,
     required this.level,
     required this.pages,
+    this.chineseTeacher = false,
     required this.book,
   });
   final String id;
+  final bool chineseTeacher;
   final String title;
   final String level;
   final List<String> pages;
@@ -118,6 +120,7 @@ class _BookLessonRoomState extends ConsumerState<BookLessonRoom> {
     }
     final BookLesson lesson = BookLesson(
       plan: plan,
+      chineseTeacher: widget.chineseTeacher,
       title: widget.title,
       level: widget.level,
       round: round,

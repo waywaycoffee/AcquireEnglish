@@ -83,6 +83,79 @@ PictureLessonTurn _turn([
 ]) => PictureLessonTurn(PictureLesson.parse(data)!, side: side);
 
 void main() {
+  group('Chinese delivery of the same prepared picture lesson', () {
+    PictureLessonTurn local(Map<String, Object> data) => PictureLessonTurn(
+      PictureLesson.parse(data)!,
+      side: 'left',
+      chineseTeacher: true,
+    );
+
+    test(
+      'a Chinese answer unlocks the English model and returns to the book',
+      () {
+        for (final (Map<String, Object> task, String question, String answer)
+            in <(Map<String, Object>, String, String)>[
+              (_pencil, '铅笔是什么颜色的？', '黄色'),
+              (_cats, '找找图里的猫，一共有多少？', '两只'),
+              (_apple, '孩子在吃什么？', '一个苹果'),
+              (_bird, '小鸟在做什么？', '正在游泳'),
+              (_raccoon, '浣熊在树的什么位置？', '在树下面'),
+            ]) {
+          final PictureLessonTurn t = local(task);
+          expect(t.opening, '看看左边，$question');
+          final String line = t.respond(answer, returnToBook: true)!;
+          expect(line, contains('跟我读'));
+          expect(line, endsWith(t.plan.model));
+          expect(line, isNot(contains(t.plan.followUp)));
+          expect(t.solved && !t.missed && !t.finished, isTrue);
+          expect(t.respond('再说一遍', returnToBook: true), line);
+          expect(t.respond(t.plan.model, returnToBook: true), '这次说完整了！');
+          expect(t.finished, isTrue);
+          expect(t.respond(answer, returnToBook: true), isNull);
+        }
+      },
+    );
+
+    test(
+      'the same validated choice order works without exposing English prompts',
+      () {
+        for (final (Map<String, Object> task, String choice, String answer)
+            in <(Map<String, Object>, String, String)>[
+              (_pencil, '是红色，还是黄色？', '第二个'),
+              (_bird, '是游泳，还是走路？', '第一个'),
+              (_cats, '是二，还是三？', '二'),
+              (_raccoon, '是上面，还是下面？', '第二个'),
+              (_apple, '是苹果，还是梨？', '第一个'),
+            ]) {
+          final PictureLessonTurn t = local(task);
+          expect(t.respond('第二个', returnToBook: false), isNull);
+          expect(t.nudge(), isNot(contains(t.plan.hint)));
+          expect(t.respond('我不知道', returnToBook: false), choice);
+          expect(
+            t.respond(answer, returnToBook: false),
+            contains(t.plan.model),
+          );
+          expect(t.solved && !t.missed && t.assisted, isTrue);
+          expect(t.respond(t.plan.model, returnToBook: false), endsWith('？'));
+          expect(t.finished, isTrue);
+        }
+      },
+    );
+
+    test('unrelated comments stay open and help remains bounded', () {
+      final PictureLessonTurn t = local(_bird);
+      expect(t.respond('我喜欢走路', returnToBook: true), isNull);
+      expect(t.respond('等一下', returnToBook: true), isNull);
+      expect(t.missed || t.assisted, isFalse);
+      expect(t.respond('走路', returnToBook: true), contains('动作'));
+      expect(t.missed, isTrue);
+      expect(t.respond('示范一下', returnToBook: true), contains(t.plan.model));
+      expect(t.respond('不知道', returnToBook: true), endsWith(t.plan.model));
+      expect(t.finished, isTrue);
+      expect(local(_apple).respond('跳过', returnToBook: true), '我们接着读。');
+    });
+  });
+
   test('each fact must be grounded in its own detail', () {
     expect(_turn().plan.groundedIn('She has a yellow pencil.'), isTrue);
     expect(

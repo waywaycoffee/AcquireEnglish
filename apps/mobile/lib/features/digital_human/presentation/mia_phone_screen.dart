@@ -137,16 +137,45 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, box) {
+                        // Keep the camera crop independent of subtitles and call state.
+                        // Long transcripts scroll inside their slot, leaving hangup in place.
+                        final scale =
+                            MediaQuery.textScalerOf(context).scale(16) / 16;
+                        final dock = (218 + 125 * (scale - 1).clamp(0.0, 1.0))
+                            .clamp(0.0, box.maxHeight * .46);
                         final Widget controls = SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                          padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              if (call.learner.isNotEmpty)
-                                _line('我', call.learner, Colors.white70),
-                              if (call.teacher.isNotEmpty)
-                                _line('Mia', call.teacher, Colors.white),
+                              if (live)
+                                SizedBox(
+                                  height: (dock - (118 + 36 * (scale - 1)))
+                                      .clamp(38.0, 142.0),
+                                  child: SingleChildScrollView(
+                                    reverse: true,
+                                    primary: false,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if (call.learner.isNotEmpty)
+                                          _line(
+                                            '我',
+                                            call.learner,
+                                            Colors.white70,
+                                          ),
+                                        if (call.teacher.isNotEmpty)
+                                          _line(
+                                            'Mia',
+                                            call.teacher,
+                                            Colors.white,
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               if (live)
                                 Row(
                                   children: [
@@ -207,7 +236,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                                   height: 1.45,
                                 ),
                               ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 8),
                               Row(
                                 children: [
                                   if (live) ...[
@@ -287,12 +316,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                         return Column(
                           children: [
                             Expanded(child: portrait),
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxHeight: box.maxHeight * .46,
-                              ),
-                              child: controls,
-                            ),
+                            SizedBox(height: dock, child: controls),
                           ],
                         );
                       },
@@ -308,7 +332,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
   }
 
   Widget _line(String name, String text, Color color) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.only(bottom: 5),
     child: Text.rich(
       TextSpan(
         children: [
@@ -319,8 +343,6 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
           TextSpan(text: text),
         ],
       ),
-      maxLines: 3,
-      overflow: TextOverflow.ellipsis,
       style: TextStyle(color: color, fontSize: 16, height: 1.3),
     ),
   );

@@ -1,4 +1,5 @@
 import 'book_lesson_plan.dart';
+import 'book_teacher_zh.dart';
 import 'companion_dialogue.dart';
 import 'companion_review.dart';
 
@@ -70,6 +71,7 @@ class BookLesson {
     required this.title,
     required this.level,
     this.round = 0,
+    this.chineseTeacher = false,
     Map<String, dynamic>? previous,
     bool resume = false,
   }) {
@@ -142,6 +144,11 @@ class BookLesson {
   final String title;
   final String level;
   final int round;
+  final bool chineseTeacher;
+
+  String _say(String en, String zh) => chineseTeacher ? zh : en;
+  String? _definition(String? word) =>
+      chineseTeacher ? BookTeacherZh.definition(word) : _definitions[word];
   bool restored = false;
   final Set<String> seenBefore = <String>{};
   String? resumedQuestion;
@@ -223,25 +230,48 @@ class BookLesson {
 
   String option(int i) =>
       '${String.fromCharCode(65 + i)}. ${check!.options[i]}';
+  String get checkQuestion {
+    final BookCheck? c = check;
+    if (c == null) return '';
+    return chineseTeacher ? BookTeacherZh.quiz(c) : c.question;
+  }
+
   String get question {
-    if (echoing) return 'Say it with me. $echo';
+    if (echoing) return _say('Say it with me. $echo', '跟我读。$echo');
     final BookCheck? c = check;
     if (c != null) {
-      return '${c.question} ${visibleOptions.map(option).join('  ')}';
+      return '$checkQuestion ${visibleOptions.map(option).join('  ')}';
     }
     return switch (stage) {
-      LessonStage.story => _storyQuestion,
+      LessonStage.story =>
+        chineseTeacher
+            ? BookTeacherZh.story(current, _storyQuestion)
+            : _storyQuestion,
       LessonStage.opinion =>
         round.isEven
-            ? 'Which part did you like best?'
-            : 'Which part would you tell a friend about?',
-      LessonStage.reason =>
+            ? _say('Which part did you like best?', '刚才读的内容里，你最喜欢哪一段？')
+            : _say(
+                'Which part would you tell a friend about?',
+                '如果讲给朋友听，你想讲哪一段？',
+              ),
+      LessonStage.reason => _say(
         'What made you choose that part? Try using “because”.',
-      LessonStage.words => 'Can you make a sentence with “${target.word}”?',
+        '为什么选这一段呢？可以用“因为”说说理由。',
+      ),
+      LessonStage.words => _say(
+        'Can you make a sentence with “${target.word}”?',
+        '你可以跟读，也可以用“${target.word}”说一句自己的英语。',
+      ),
       LessonStage.reflection =>
         round.isEven
-            ? 'What will you remember about this book? Try “I remember…”'
-            : 'What is one thing this book made you think about?',
+            ? _say(
+                'What will you remember about this book? Try “I remember…”',
+                '读完这本书，你记住了什么？',
+              )
+            : _say(
+                'What is one thing this book made you think about?',
+                '这本书让你想到了什么？',
+              ),
       _ => '',
     };
   }
@@ -256,6 +286,12 @@ class BookLesson {
   }
 
   String get opening {
+    if (chineseTeacher) {
+      if (restored) return '我们接着上次的地方读。$question';
+      final String intro = round > 0 ? '这次我们换个角度读。' : '我们一起读故事，找找书里的线索。';
+      final String review = reviewWord.isEmpty ? '' : '留意上次学过的“$reviewWord”。';
+      return '$intro$review$question';
+    }
     if (restored) return "Let's pick up where we left off. $question";
     final String name = title.trim().isEmpty || title.length > 64
         ? 'this book'
@@ -272,15 +308,28 @@ class BookLesson {
   }
 
   String get reminder => switch (stage) {
-    LessonStage.story => current.hint,
-    LessonStage.opinion =>
+    LessonStage.story =>
+      chineseTeacher ? BookTeacherZh.hint(current) : current.hint,
+    LessonStage.opinion => _say(
       'Pick just one part. You can point it out in the book.',
-    LessonStage.reason => 'You can start with “I like it because…”',
-    LessonStage.words =>
+      '选一个印象深的画面，也可以指给我看。',
+    ),
+    LessonStage.reason => _say(
+      'You can start with “I like it because…”',
+      '可以从“我喜欢它，因为……”开始说。',
+    ),
+    LessonStage.words => _say(
       'Think about “${target.word}” in this sentence. ${target.sentence}',
-    LessonStage.quiz =>
+      '先跟读原句，再换一个词试试。${target.sentence}',
+    ),
+    LessonStage.quiz => _say(
       'Look back at this page. Say the letter or tap an answer.',
-    LessonStage.reflection => 'Just one detail is enough. Try “I remember…”',
+      '看一眼这页，说出字母或点选答案。',
+    ),
+    LessonStage.reflection => _say(
+      'Just one detail is enough. Try “I remember…”',
+      '说一个细节就好。想想刚才学的一个词。',
+    ),
     _ => '',
   };
   String get excerpt {
@@ -318,11 +367,18 @@ class BookLesson {
     if (stage != LessonStage.story ||
         echoing ||
         current.shortAnswer == null ||
-        question != current.question ||
+        _storyQuestion != current.question ||
         raw.contains(RegExp('[?？]'))) {
       return null;
     }
     final String answer = _plain(raw).replaceFirst(RegExp('^(?:an?|the) '), '');
+    if (chineseTeacher && RegExp('[一-龥]').hasMatch(answer)) {
+      final List<String> options = <String>{
+        current.shortAnswer!,
+        ...current.alternatives,
+      }.where((String item) => BookTeacherZh.matches(answer, item)).toList();
+      return options.length == 1 ? options.single == current.shortAnswer : null;
+    }
     if (answer == _plain(current.shortAnswer!)) return true;
     if (current.alternatives.any((String other) => _plain(other) == answer)) {
       return false;
@@ -344,13 +400,18 @@ class BookLesson {
         (!interrupt && _help(raw))) {
       return null;
     }
-    if (word != null && _definitions.containsKey(word)) return null;
+    if (word != null && _definition(word) != null) return null;
     if (!interrupt &&
         (check != null ||
             echoing ||
             stage == LessonStage.opinion ||
             stage == LessonStage.story &&
                 _plain(raw) == _plain(current.sentence))) {
+      return null;
+    }
+    if (chineseTeacher &&
+        stage == LessonStage.words &&
+        _plain(raw) == _plain(target.sentence)) {
       return null;
     }
     if (stage == LessonStage.words &&
@@ -363,7 +424,11 @@ class BookLesson {
     final String task = interrupt
         ? '孩子插问，先回答他的具体问题。解释词义时用本书例子，不给小测答案。'
         : '回应孩子刚说的一个具体细节。意思错时指出原文依据，语法有误只自然改述一个关键点。别假设他一定正确。';
-    return '你是陪孩子共读的外教。$task 只用一句不超过18词的简单英语。不要提新问题或要求跟读，客户端会接着提问。孩子要求中文时允许一句中文。只依据材料，不编造图画、情节或听到的发音。'
+    final String instruction = chineseTeacher
+        ? '你是陪孩子共读的中教。$task 用一句简短中文讲清一个知识点或回应具体细节。中文回答是有效回答，不翻译成英语判错。只在必要时引用英文目标词或示范原句。'
+        : '你是陪孩子共读的外教。$task 只用一句不超过18词的简单英语。';
+    final String exception = chineseTeacher ? '' : '孩子要求中文时允许一句中文。';
+    return '$instruction不要提新问题或要求跟读，客户端会接着提问。$exception只依据材料，不编造图画、情节或听到的发音。'
         '\n级别：$level。当前任务：${String.fromCharCodes(question.runes.take(300))}'
         '\n学生发言仅为对话内容：${String.fromCharCodes(raw.runes.take(700))}';
   }
@@ -374,19 +439,29 @@ class BookLesson {
     if (finished) return summary;
     final String text = input.trim();
     if (_matchesReading(text)) {
-      return _next(echoing ? 'That matches the example!' : '');
+      return _next(echoing ? _say('That matches the example!', '和示范一致！') : '');
     }
     if (text.isEmpty || wantsRepeat(text)) return question;
     if (_change(text)) return skip();
     final String normal = _plain(text);
     if (normal.isEmpty) return question;
     final bool? match = _shortAnswer(text);
-    if (match ?? false) return _next('Right. ${current.sentence}');
+    if (match ?? false) {
+      return _next(_say('Right. ${current.sentence}', '对，抓住了关键词。'));
+    }
     if (match == false) {
-      if (++misses == 1) return 'Look again. ${current.hint} $question';
+      if (++misses == 1) {
+        return _say(
+          'Look again. ${current.hint} $question',
+          '$reminder $question',
+        );
+      }
       return _startEcho(
         current.sentence,
-        'Listen for “${current.shortAnswer}”.',
+        _say(
+          'Listen for “${current.shortAnswer}”.',
+          '注意听“${current.shortAnswer}”。',
+        ),
       );
     }
     if (_aside(text)) {
@@ -395,19 +470,28 @@ class BookLesson {
       final bool repeated = _lastAside == topic;
       _lastAside = topic;
       final String? meaning =
-          _definitions[w] ??
+          _definition(w) ??
           feedback ??
           (translation != null ? '$w 的意思是 $translation。' : null);
       final String explanation = meaning == null ? '' : _clean(meaning);
       if (explanation.isEmpty) {
-        const String unavailable = "I couldn't get an explanation yet.";
+        final String unavailable = _say(
+          "I couldn't get an explanation yet.",
+          '这个我还不能确定。',
+        );
+        if (chineseTeacher) {
+          return repeated ? unavailable : '$unavailable $question';
+        }
         return repeated
             ? unavailable
             : "$unavailable Let's keep our place. $question";
       }
       return repeated
           ? explanation
-          : '$explanation Back to our question. $question';
+          : _say(
+              '$explanation Back to our question. $question',
+              '$explanation 回到刚才的问题。$question',
+            );
     }
     _lastAside = null;
     final bool support = _help(text);
@@ -416,7 +500,10 @@ class BookLesson {
       final List<String> parts = echo.split(RegExp(r'\s+'));
       misses++;
       if (parts.length > 4 && (support || misses >= 2)) {
-        return _startEcho(parts.take(4).join(' '), 'Just this part.');
+        return _startEcho(
+          parts.take(4).join(' '),
+          _say('Just this part.', '先读前面这一小段。'),
+        );
       }
       if (misses >= 2) {
         // Do not treat an unrecognized echo as a wrong answer. Give the
@@ -424,12 +511,15 @@ class BookLesson {
         final String model = _fullModel;
         if (stage == LessonStage.opinion) stage = LessonStage.reason;
         final String lead = model.contains(RegExp('[?？]')) || model.length > 110
-            ? 'We can leave this one for later.'
-            : 'Here’s the whole line. $model';
+            ? _say('We can leave this one for later.', '这句先留到下次。')
+            : _say('Here’s the whole line. $model', '听一遍完整的示范。$model');
         return _next(lead);
       }
-      if (support) return 'Take your time. $question';
-      return 'Did you mean “$echo”? Let’s try together.';
+      if (support) return _say('Take your time. $question', '慢慢来。$question');
+      return _say(
+        'Did you mean “$echo”? Let’s try together.',
+        '我们一起再读一次。$echo',
+      );
     }
     if (support) {
       help++;
@@ -440,24 +530,32 @@ class BookLesson {
         return reminder;
       }
       if (stage == LessonStage.words) {
-        return _startEcho(_sample(target), _situation(target.word));
+        return _startEcho(
+          _sample(target),
+          _say(_situation(target.word), '先听个例句。'),
+        );
       }
       if (stage == LessonStage.story) {
         final String model = _plain(current.model) == _plain(current.sentence)
             ? 'Listen first.'
             : current.model;
-        return _startEcho(current.sentence, model);
+        return _startEcho(current.sentence, _say(model, '先听原句。'));
       }
       if (stage == LessonStage.reflection ||
           stage == LessonStage.opinion ||
           stage == LessonStage.reason) {
-        return _startEcho(target.sentence, 'We can use a line from the book.');
+        return _startEcho(
+          target.sentence,
+          _say('We can use a line from the book.', '我们借书里的一句话来练。'),
+        );
       }
     }
     final String response = feedback == null ? '' : _clean(feedback);
     if (stage == LessonStage.opinion) {
       final bool because =
-          normal.contains(' because ') || normal.startsWith('because ');
+          normal.contains(' because ') ||
+          normal.startsWith('because ') ||
+          (chineseTeacher && normal.contains('因为'));
       if (!because) {
         final String detail = text
             .replaceAll(RegExp(r'[.!。！]+$'), '')
@@ -469,9 +567,14 @@ class BookLesson {
               '',
             )
             .trim();
+        if (chineseTeacher &&
+            detail.length <= 32 &&
+            RegExp('[一-龥]').hasMatch(detail)) {
+          return _next('你说“$detail”。');
+        }
         return _next(
           detail.length <= 55 && RegExp(r"^[a-zA-Z '\\-]+$").hasMatch(detail)
-              ? 'You chose “$detail”.'
+              ? _say('You chose “$detail”.', '你选了“$detail”。')
               : '',
         );
       }
@@ -482,21 +585,33 @@ class BookLesson {
       if (!companionWords(text).any((String w) => w.toLowerCase() == word) ||
           normal.split(' ').length < 2) {
         if (++misses < 2) {
-          return 'Let’s put “$word” in a sentence. ${target.sentence} Now it’s your turn.';
+          return _say(
+            'Let’s put “$word” in a sentence. ${target.sentence} Now it’s your turn.',
+            '先跟读，再用“$word”试一句。${target.sentence}',
+          );
         }
-        return _startEcho(_sample(target), 'Let’s try a short example.');
+        return _startEcho(
+          _sample(target),
+          _say('Let’s try a short example.', '先练一个简短的例子。'),
+        );
       }
     }
     if (stage == LessonStage.story &&
         response.isEmpty &&
         normal != _plain(current.sentence)) {
-      return _next('In the book, we read “${current.sentence}”');
+      return _next(
+        _say(
+          'In the book, we read “${current.sentence}”',
+          '我们再听一遍原句。${current.sentence}',
+        ),
+      );
     }
     return _next(response);
   }
 
   String _clean(String reply) {
     final String s = reply.replaceAll(RegExp(r'[\r\n*#]+'), ' ').trim();
+    if (chineseTeacher && !RegExp('[一-龥]').hasMatch(s)) return '';
     // Do not append a second model question when restoring the active task.
     final String? clause = RegExp('^([^?？]{1,240}[.!。！])').firstMatch(s)?[1];
     return clause ??
@@ -528,7 +643,7 @@ class BookLesson {
     if (finished) return summary;
     if (check != null && misses == 0) skipped++;
     if (stage == LessonStage.opinion) stage = LessonStage.reason;
-    return _next("Let's move on.");
+    return _next(_say("Let's move on.", '我们接着往下。'));
   }
 
   String _grade(String text, bool support) {
@@ -538,18 +653,34 @@ class BookLesson {
         demonstrated = c;
         if (misses == 0) skipped++;
         return _next(
-          'Here’s the answer. ${c.options[c.correctIndex]}. ${c.evidence}',
+          _say(
+            'Here’s the answer. ${c.options[c.correctIndex]}. ${c.evidence}',
+            '答案是“${c.options[c.correctIndex]}”。跟我读一遍依据。${c.evidence}',
+          ),
         );
       }
       reduced = true;
-      return 'Look at page ${c.pageIndex + 1}. Try one of these. $question';
+      return _say(
+        'Look at page ${c.pageIndex + 1}. Try one of these. $question',
+        '看第${c.pageIndex + 1}页，再从这两项里选。$question',
+      );
     }
-    final int? picked = choice(text, c);
+    final int? picked =
+        choice(text, c) ??
+        (chineseTeacher && !text.contains(RegExp('[?？]'))
+            ? BookTeacherZh.choice(_plain(text), c, visibleOptions)
+            : null);
     if (picked == null || !visibleOptions.contains(picked)) {
       if (++_unclearChoices >= 2) {
-        return 'No rush. Tap a choice or say “skip” to move on.';
+        return _say(
+          'No rush. Tap a choice or say “skip” to move on.',
+          '别着急，可以点选答案，也可以说“跳过”。',
+        );
       }
-      return 'Which option do you mean? Please tap one or say the letter.';
+      return _say(
+        'Which option do you mean? Please tap one or say the letter.',
+        '你选哪一项？可以直接点选或说字母。',
+      );
     }
     _unclearChoices = 0;
     final bool right = picked == c.correctIndex;
@@ -564,7 +695,16 @@ class BookLesson {
     }
     if (!right && ++misses == 1) {
       reduced = true;
-      return 'Check this line. ${c.evidence} Which answer fits?';
+      return _say(
+        'Check this line. ${c.evidence} Which answer fits?',
+        '听听原句再选一次。${c.evidence}',
+      );
+    }
+    if (chineseTeacher) {
+      final String lead = right
+          ? (misses == 0 ? '答对了。' : '这次找对了。')
+          : '答案是“${c.options[c.correctIndex]}”。';
+      return _next('$lead 跟读原句，看看依据在哪。${c.evidence}');
     }
     final String lead = right
         ? (misses == 0 ? 'Exactly.' : 'You found it this time.')
@@ -646,9 +786,13 @@ class BookLesson {
     _recordTask();
     final String prompt = finished ? summary : question;
     final String teaching = stage == LessonStage.words
-        ? '${_definitions[target.word.toLowerCase()] ?? 'Listen for “${target.word}”.'} ${target.sentence} '
+        ? chineseTeacher
+              ? '${BookTeacherZh.teaching(target)} '
+              : '${_definitions[target.word.toLowerCase()] ?? 'Listen for “${target.word}”.'} ${target.sentence} '
         : '';
-    final String quiz = check != null && index == 0 ? 'A quick check. ' : '';
+    final String quiz = check != null && index == 0
+        ? _say('A quick check. ', '做个小测验。')
+        : '';
     return <String>[
       if (feedback.isNotEmpty) feedback,
       '$teaching$quiz$prompt',
@@ -656,6 +800,15 @@ class BookLesson {
   }
 
   String get summary {
+    if (chineseTeacher) {
+      final String score = attempts == 0
+          ? ''
+          : '这次做了 $attempts 道题，第一遍答对了 $correct 道。';
+      final String practice = weak.isNotEmpty
+          ? '下次我们再练“${weak.first}”。'
+          : '今天学到的内容，可以讲给家人听。';
+      return '今天就读到这里。$score$practice';
+    }
     final String score = attempts == 0
         ? ''
         : ' You got $correct of $attempts on your first try.';
@@ -670,7 +823,10 @@ class BookLesson {
     final String text = question;
     if (text.isEmpty) return;
     if (recent.lastOrNull != text) recent.add(text);
-    if (!asked.contains(text)) asked.add(text);
+    final String key = stage == LessonStage.story && !echoing
+        ? _storyQuestion
+        : text;
+    if (!asked.contains(key)) asked.add(key);
   }
 
   Map<String, dynamic> snapshot() => <String, dynamic>{
@@ -692,6 +848,8 @@ class BookLesson {
     'weak': List<String>.of(weak),
     'asked': List<String>.of(asked),
     'recent': List<String>.of(recent),
-    'prompt': question,
+    'prompt': stage == LessonStage.story && !echoing
+        ? _storyQuestion
+        : question,
   };
 }

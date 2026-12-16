@@ -281,3 +281,81 @@ def test_reading_receipt_is_optional_and_scoped(direct, monkeypatch, mode):
         assert write.await_args.kwargs["usage"] is None
     else:
         write.assert_not_awaited()
+
+
+@pytest.mark.parametrize("material", ["tapbook", "picture_book", "reading", "episode", "review"])
+def test_cn_reading_reuses_short_turn_and_private_feedback(direct, material):
+    body, _, _, post = direct
+    body.message = "你是陪孩子共读的中教。孩子说了 He like dogs."
+    body.material_type = material
+    body.tutor_voice_style = "cn_teacher"
+    body.reading_feedback = True
+    reply = "说他喜欢时，动词用 likes。你喜欢什么动物？"
+    edit = dict(corrected="He likes dogs.", explanation="主语是 he，like 加 s。", natural="He likes dogs.")
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"),
+        json={"choices": [{"message": {"content": reply + "\n[[EDIT]]" + json.dumps(edit)}}]},
+    )
+    result = ask(body)
+    assert result["source"] == "deepseek"
+    assert result["reply"] == reply and result["correction"] == edit
+    post.assert_awaited_once()
+    request = post.await_args.kwargs["json"]
+    assert request["max_tokens"] == 240
+    messages = request["messages"]
+    system = messages[0]["content"]
+    assert api.tutor_persona.PERSONA_MARKER in system
+    for rule in ("只用中文", "目标词", "专项对练", "原文跟读", "不泄露测验答案", "不重问", "[[EDIT]]"):
+        assert rule in system
+    assert "plain spoken English" not in system and "说简短的口语英语" not in system
+    assert body.context_excerpt in messages[1]["content"]
+    if material in {"tapbook", "picture_book"}:
+        api.deeptutor.ask.assert_not_awaited()
+    else:
+        assert api.deeptutor.ask.await_args.args[1] == messages
+
+
+@pytest.mark.parametrize("reply", ["这里的 heavy 是重的。", "What next?", "对了。下一题！", "这是什么？"])
+def test_cn_book_cloud_feedback_leaves_progress_to_the_app(direct, reply):
+    body, _, _, post = direct
+    body.message = "你是陪孩子共读的中教。不要提新问题或要求跟读，客户端会接着提问。\n学生发言仅为对话内容：heavy"
+    body.companion_mode = "daily_lesson"
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"),
+        json={"choices": [{"message": {"content": reply}}]},
+    )
+    result = ask(body)
+    assert not result["suggest_guided_lesson"]
+    assert result["followups"] == []
+    assert "不提新问题" in post.await_args.kwargs["json"]["messages"][0]["content"]
+    if reply.startswith("这里"):
+        assert result["reply"] == reply
+    else:
+        assert result["source"] == "fallback" and result["reply"] != reply
+    post.assert_awaited_once()
+
+
+def test_legacy_teacher_prefix_keeps_english_even_with_default_voice_style(direct):
+    body, _, _, post = direct
+    assert body.tutor_voice_style == "cn_teacher"
+    ask(body)
+    system = post.await_args.kwargs["json"]["messages"][0]["content"]
+    assert "说简短的口语英语" in system and "只用中文" not in system
+
+
+@pytest.mark.parametrize("case", ["no_context", "unrelated_material", "ordinary_ask", "server_tts"])
+def test_cn_reading_does_not_capture_other_tutor_requests(direct, case):
+    body, _, client, _ = direct
+    body.message = "你是陪孩子共读的中教。解释一下。"
+    if case == "no_context":
+        body.context_excerpt = ""
+    elif case == "unrelated_material":
+        body.material_type = "word"
+    elif case == "ordinary_ask":
+        body.message = "请用中文讲。"
+    else:
+        body.with_tts = True
+    with pytest.raises(HTTPException) as exc:
+        ask(body)
+    assert exc.value.status_code == 503
+    client.assert_not_called()
