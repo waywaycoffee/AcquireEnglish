@@ -11,7 +11,7 @@ from time import monotonic
 
 from aiohttp import WSMsgType, web
 
-from agent.qwen_realtime import connect_qwen
+from agent.qwen_realtime import connect_qwen, greet
 from agent.realtime_usage import RealtimeUsage
 
 _ROOT = Path(__file__).resolve().parent
@@ -23,7 +23,7 @@ class _TrialError(Exception):
     """Only fixed messages in this module may reach the browser."""
 
 
-async def _relay(client, prompt, seconds, *, patient=False):
+async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
     meter = RealtimeUsage(
         os.getenv("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip(),
         os.getenv("QWEN_REALTIME_URL", ""),
@@ -33,8 +33,11 @@ async def _relay(client, prompt, seconds, *, patient=False):
     ready_at = monotonic()
     discarded = set()
     closing = False
+    # Only operational counters. Do not log any audio, text, identity or headers.
+    frames = voiced = turns = played = 0
 
     async def upload():
+        nonlocal frames, voiced
         # 40 ms frames. Allow a small initial scheduling burst, and repay up
         # to 3 s of actual network stalls without backing up the microphone.
         credit = 12.0
@@ -48,19 +51,24 @@ async def _relay(client, prompt, seconds, *, patient=False):
             last = now
             if credit < 0:
                 raise _TrialError("音频发送过快，请重新接通。")
+            if greeting:
+                frames += 1
+                if any(abs(v) > 540 for v in memoryview(packet.data).cast("h")[::8]):
+                    voiced += 1
             await cloud.send_json({
                 "type": "input_audio_buffer.append",
                 "audio": base64.b64encode(packet.data).decode("ascii"),
             })
 
     async def download():
-        nonlocal cloud, active, ready_at
+        nonlocal cloud, active, ready_at, turns, played
         connection = connect_qwen(prompt, patient=True) if patient else connect_qwen(prompt)
         async with connection as upstream:
             ready_at = monotonic()
             cloud = upstream
             await client.send_json({"type": "ready"})
-            # No generated greeting. Let the learner take the first turn.
+            if greeting:
+                await greet(upstream)
             async for packet in upstream:
                 if packet.type != WSMsgType.TEXT:
                     break
@@ -74,8 +82,14 @@ async def _relay(client, prompt, seconds, *, patient=False):
                         return
                     continue
                 if kind == "error":
+                    if greeting:
+                        error = event.get("error") or {}
+                        code = str(error.get("code") or error.get("type") or "unknown")
+                        safe = code.replace("_", "").replace(".", "").replace("-", "")
+                        print("Mia upstream error", code if safe.isalnum() and len(code)<64 else "unknown", flush=True)
                     raise _TrialError("实时语音服务暂不可用，请稍后重试。")
                 if kind == "input_audio_buffer.speech_started":
+                    turns += 1
                     if active:
                         discarded.add(active)
                     await client.send_json({"type": "clear"})
@@ -101,6 +115,7 @@ async def _relay(client, prompt, seconds, *, patient=False):
                     if kind == "response.audio.delta":
                         pcm = base64.b64decode(event.get("delta") or "", validate=True)
                         if pcm:
+                            played += len(pcm)
                             await client.send_bytes(pcm)
                     elif text := (event.get("transcript") or "").strip():
                         await client.send_json({"type": "teacher", "text": text})
@@ -129,6 +144,8 @@ async def _relay(client, prompt, seconds, *, patient=False):
             down.cancel()
             await asyncio.gather(up, down, return_exceptions=True)
             await meter.close()
+            if greeting:
+                print(f"Mia call frames={frames} voiced={voiced} turns={turns} sent_ms={played // 48}", flush=True)
 
 
 def create_app(prompt: str, portrait: Path, port: int = 18778) -> web.Application:

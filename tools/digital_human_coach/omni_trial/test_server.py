@@ -6,7 +6,7 @@ import socket
 import unittest
 from contextlib import asynccontextmanager
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from aiohttp import ClientSession, WSMsgType, WSServerHandshakeError, web
 
@@ -99,6 +99,32 @@ class TrialTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.cloud.options, [{}])
         second = await self.start()
         self.assertEqual((await second.receive_json(timeout=1))["type"], "error")
+
+    async def test_phone_opens_with_text_before_requesting_audio(self):
+        # An empty response.create was rejected on the phone before any speech.
+        client = Provider()
+        client.send_bytes = AsyncMock()
+        relay = asyncio.create_task(
+            server._relay(client, "test prompt", 3, patient=True, greeting=True)
+        )
+        try:
+            self.assertEqual(await asyncio.wait_for(client.sent.get(), 1), {"type": "ready"})
+            initial = await asyncio.wait_for(self.cloud.sent.get(), 1)
+            self.assertEqual(initial["type"], "conversation.item.create")
+            self.assertEqual(initial["item"]["content"][0]["type"], "input_text")
+            self.assertEqual(await asyncio.wait_for(self.cloud.sent.get(), 1),
+                             {"type": "response.create"})
+            self.cloud.emit("response.created", response={"id": "welcome"})
+            self.cloud.emit("response.audio.delta", response_id="welcome", delta="AQI=")
+            self.cloud.emit("response.audio_transcript.done", response_id="welcome",
+                            transcript="Hi, I'm Mia!")
+            self.cloud.emit("response.done", response={"id": "welcome", "status": "completed"})
+            self.assertEqual(await asyncio.wait_for(client.sent.get(), 1),
+                             {"type": "teacher", "text": "Hi, I'm Mia!"})
+            client.send_bytes.assert_awaited_once_with(bytes([1, 2]))
+        finally:
+            relay.cancel()
+            await asyncio.gather(relay, return_exceptions=True)
 
     async def test_patient_mode(self):
         ws = await self.start(patient=True)
