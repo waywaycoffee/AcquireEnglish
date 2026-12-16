@@ -32,14 +32,32 @@ def cuda_libraries():
         os.environ['PATH']=str(path)+os.pathsep+os.environ.get('PATH','')
         _DLL_HANDLES.append(os.add_dll_directory(str(path)))
 
+def _ssh_hosts():
+    hosts=[]
+    for host in (os.environ.get('SUBTITLE_SSH_HOST',''), 'acquireenglish-ts', 'acquireenglish'):
+        if host and host not in hosts:
+            hosts.append(host)
+    return hosts
+
 def rpc(payload):
-    result=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','acquireenglish',
-      'cd /opt/acquireenglish/services/api && .venv/bin/python -m app.services.gpu_subtitle_rpc'],
-      input=json.dumps(payload),text=True,capture_output=True,timeout=3600 if payload.get('action')=='complete' else 120)
-    if result.returncode: raise RuntimeError('ECS queue RPC failed')
-    data=json.loads(result.stdout)
-    if isinstance(data,dict) and data.get('error'): raise RuntimeError(data['error'])
-    return data
+    """Claim/complete over SSH. Tailscale first; the public host is the fallback."""
+    timeout=3600 if payload.get('action')=='complete' else 120
+    last='ECS queue RPC failed'
+    for host in _ssh_hosts():
+        try:
+            result=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10',host,
+              'cd /opt/acquireenglish/services/api && .venv/bin/python -m app.services.gpu_subtitle_rpc'],
+              input=json.dumps(payload),text=True,capture_output=True,timeout=timeout)
+        except subprocess.TimeoutExpired:
+            last=f'ECS queue RPC timed out via {host}'
+            continue
+        if result.returncode:
+            last='ECS queue RPC failed via '+host
+            continue
+        data=json.loads(result.stdout)
+        if isinstance(data,dict) and data.get('error'): raise RuntimeError(data['error'])
+        return data
+    raise RuntimeError(last)
 
 
 def _translate_batch(client, texts):
@@ -217,9 +235,9 @@ def main(once=False,model='small.en'):
         pending = None
 
     while True:
-        # One Whisper at a time. EN→ZH runs in the separate Qwen process, so the
-        # next transcription starts while the previous page is still translating.
-        # A second Whisper on this 16GB card just splits the same GPU and OOMs.
+        # One Whisper in this process. EN→ZH runs on this worker's Qwen port
+        # (SUBTITLE_LLM_BASE) while the next page is transcribed. Extra workers
+        # are separate processes, each with its own translator.
         try:
             job=rpc({'action':'claim'})
         except Exception as exc:
