@@ -1,3 +1,5 @@
+import '../domain/forest_team.dart';
+import 'wg_loadout_screen.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -40,8 +42,8 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
       wordGuardCollectiblesProvider,
     );
     final WordGuardPetDef pet = petDef(state.equippedPet);
-    final bool complete = state.clearedStageCount >= kWordGuardStages.length;
-    final stage = recommendedStage(state.clearedStageCount);
+    final bool complete = state.canSurvive;
+    final stage = recommendedStage(state.campaignWins);
 
     void open(Widget page) {
       Navigator.of(
@@ -179,7 +181,7 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                             children: <Widget>[
                               _Stat(
                                 label: '已通关',
-                                value: '${state.clearedStageCount}/30',
+                                value: '${state.campaignWins}/30',
                               ),
                               _Stat(
                                 label: '星级',
@@ -206,7 +208,7 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                             ),
                             child: Text(
                               complete
-                                  ? '今日首领 · 第 ${stage.id} 关 ${stage.bossName}\n重挑战赢进化盒，补齐 90 星'
+                                  ? '今日首领 · 第 ${stage.id} 关 ${stage.bossName}\n今日无尽最佳 ${state.bestOn(DateTime.now())} 波'
                                   : '下一关 · 第 ${stage.id} 关 '
                                         '${zoneOf(stage.zoneId).name} · '
                                         '${stage.waveCount} 波',
@@ -240,11 +242,33 @@ class _WgHallScreenState extends ConsumerState<WgHallScreen> {
                 ],
               ),
               const SizedBox(height: 10),
-              WgButton(
-                label: complete ? '挑战今日首领 · 自选关卡' : '开始闯关',
-                height: 56,
-                icon: const Icon(Icons.forest_rounded),
-                onPressed: () => open(const WgStageMapScreen()),
+              Row(
+                children: [
+                  Expanded(
+                    child: WgButton(
+                      label: complete ? '自选关卡' : '开始闯关',
+                      height: 56,
+                      icon: const Icon(Icons.forest_rounded),
+                      onPressed: () => open(const WgStageMapScreen()),
+                    ),
+                  ),
+                  if (complete) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: WgButton(
+                        label: '每日无尽',
+                        height: 56,
+                        icon: const Icon(Icons.all_inclusive),
+                        onPressed: () => openTodayBattle(
+                          context,
+                          ref,
+                          recommendedStage(kWordGuardStages.length),
+                          endless: true,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: 10),
               Row(

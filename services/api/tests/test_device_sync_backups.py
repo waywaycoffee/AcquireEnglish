@@ -193,3 +193,21 @@ async def test_forest_two_devices_offline_replay_and_isolation():
         assert summary.headers["cache-control"] == "no-store"
         assert summary.json()["state"] == dict(pets=2, stages=2, stars=3, candy=25, shards=0, cards=1)
         assert (await client.get(path + "/summary", headers=b)).json()["state"] is None
+
+
+def test_endless_record_merges_by_day_then_score():
+    from app.routers.forest_backup import Change, Save, merge
+
+    day = "2026-12-16"
+    cloud = Save(endlessDay=day, endlessBest=14)
+    for local, expected in [
+        (Save(), 14),
+        (Save(endlessDay=day, endlessBest=9), 14),
+        (Save(endlessDay=day, endlessBest=16), 16),
+        (Save(endlessDay="2026-12-17", endlessBest=1), 1),
+        (Save(endlessDay="2026-12-15", endlessBest=42), 14),
+    ]:
+        result = merge(cloud, Change(version=1, client="a" * 32, sequence=1,
+                                     base=None, local=local))
+        assert result.endlessBest == expected
+        assert result.endlessDay == max(day, local.endlessDay)

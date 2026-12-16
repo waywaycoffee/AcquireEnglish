@@ -80,10 +80,14 @@ class WordGuardCollectiblesNotifier
   }
 
   // Update the visible state synchronously with the durable sync baseline.
-  Future<void> restoreForest(String account, WordGuardCollectiblesState next,
-      String metadataKey, String metadata) {
+  Future<void> restoreForest(
+    String account,
+    WordGuardCollectiblesState next,
+    String metadataKey,
+    String metadata,
+  ) {
     if (account != _account || account.isEmpty) throw StateError('账号已切换');
-    final write = Hive.box<String>('prefs').putAll(<String,String>{
+    final write = Hive.box<String>('prefs').putAll(<String, String>{
       studyStorageKey(_storageBase, account): jsonEncode(next.toJson()),
       metadataKey: metadata,
     });
@@ -411,7 +415,20 @@ class WordGuardCollectiblesNotifier
   }
 
   /// 弹珠台 / 关卡结算的通用发奖。
+  Future<String> recordEndless(int waves) async {
+    final day = _todayKey();
+    final previous = state.endlessDay == day ? state.endlessBest : 0;
+    final best = waves > previous ? waves : previous;
+    final reward = await grantRewards(
+      candy: (best - previous) * 2,
+      boxes: best ~/ 5 - previous ~/ 5,
+      endlessBest: best,
+    );
+    return '守住 $waves 波 · 今日最佳 $best 波 · 糖果 +${reward.candyDelta} · 进化盒 +${best ~/ 5 - previous ~/ 5}';
+  }
+
   Future<WordGuardEarnResult> grantRewards({
+    int? endlessBest,
     int candy = 0,
     int shards = 0,
     int boxes = 0,
@@ -428,6 +445,8 @@ class WordGuardCollectiblesNotifier
     if (useMarble && candy > 0 && room == 0 && boxes == 0 && shards == 0)
       shards = 1;
     next = next.copyWith(
+      endlessDay: endlessBest == null ? null : _todayKey(),
+      endlessBest: endlessBest,
       candy: next.candy + room,
       shards: next.shards + shards,
       boxes: next.boxes + boxes,
@@ -611,8 +630,7 @@ class WordGuardCollectiblesNotifier
         message: '形态碎片不足（需要 $shardCost，弹珠台可抽）',
       );
     }
-    final int atkBefore = state.combatProfile.atk;
-    final int hpBefore = state.combatProfile.hp;
+    final before = state.profileFor(id);
     final Map<String, int> tiers = Map<String, int>.from(state.petTiers);
     tiers[id.name] = tier + 1;
     await _persist(
@@ -626,10 +644,10 @@ class WordGuardCollectiblesNotifier
       ok: true,
       fromTier: tier,
       toTier: tier + 1,
-      atkBefore: atkBefore,
-      atkAfter: state.combatProfile.atk,
-      hpBefore: hpBefore,
-      hpAfter: state.combatProfile.hp,
+      atkBefore: before.atk,
+      atkAfter: state.profileFor(id).atk,
+      hpBefore: before.hp,
+      hpAfter: state.profileFor(id).hp,
       message: '进化成功',
     );
   }

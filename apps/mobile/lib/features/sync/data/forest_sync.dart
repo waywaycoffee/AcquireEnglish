@@ -132,7 +132,25 @@ class ForestSync {
             );
           } on DioException catch (error) {
             if (_detail(error) == 'forest_revision_conflict') continue;
-            rethrow;
+            // Older servers reject unknown save fields before writing anything.
+            if (error.response?.statusCode != 422 ||
+                cloud.state?.containsKey('endlessDay') == true)
+              rethrow;
+            _check();
+            final legacy = _Json.from(op);
+            for (final key in ['base', 'local']) {
+              final snapshot = op[key] as _Json?;
+              if (snapshot == null) continue;
+              legacy[key] = _Json.from(snapshot)
+                ..remove('endlessDay')
+                ..remove('endlessBest');
+            }
+            cloud = await api.documentBackup(
+              path,
+              token: token,
+              revision: cloud.revision,
+              state: legacy,
+            );
           }
           _check();
           if (cloud.state == null) throw StateError('云端未确认写入');
@@ -150,9 +168,16 @@ class ForestSync {
             (meta['revision'] ?? 0) != 0) {
           throw StateError('云端存档丢失');
         }
-        final next = cloud.state == null
+        var next = cloud.state == null
             ? const WordGuardCollectiblesState()
             : WordGuardCollectiblesState.fromJson(cloud.state!);
+        if (cloud.state != null && !cloud.state!.containsKey('endlessDay')) {
+          final current = ref.read(wordGuardCollectiblesProvider);
+          next = next.copyWith(
+            endlessDay: current.endlessDay,
+            endlessBest: current.endlessBest,
+          );
+        }
         final stamp = DateTime.now().millisecondsSinceEpoch;
         meta.addAll({
           'base': next.toJson(),
