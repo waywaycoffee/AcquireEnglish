@@ -65,23 +65,21 @@ const Map<WgStageTier, WgTierRules> kWgTierRules = <WgStageTier, WgTierRules>{
     leakMul: 1.0,
     barrierMul: 1.0,
   ),
-  // 困难/噩梦的倍率按 Codex 评审调低：高难度主要靠操作与单词掌握度拉开，
-  // 避免多项数值叠乘后单位时间输出需求暴涨（原噩梦约普通 2.71 倍，现约 2.05 倍）。
   WgStageTier.hard: WgTierRules(
-    hpMul: 1.3,
+    hpMul: 1.25,
     speedMul: 1.1,
     spawnMul: 0.9,
-    extraPerWave: 2,
+    extraPerWave: 1,
     leakMul: 1.25,
     barrierMul: 1.0,
   ),
   WgStageTier.nightmare: WgTierRules(
-    hpMul: 1.7,
+    hpMul: 1.5,
     speedMul: 1.2,
     spawnMul: 0.8,
-    extraPerWave: 4,
+    extraPerWave: 2,
     leakMul: 1.5,
-    barrierMul: 0.8,
+    barrierMul: 0.9,
   ),
 };
 

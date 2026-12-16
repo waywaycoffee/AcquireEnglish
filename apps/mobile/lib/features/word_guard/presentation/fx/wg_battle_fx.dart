@@ -45,12 +45,36 @@ class _BattleFxPainter extends CustomPainter {
       final bool frozen = m.slowUntil > battle._clock;
       final bool armored = m.kind == _MobKind.shield && m.hp * 2 > m.maxHp;
       final bool summoning = m.kind == _MobKind.summon && m.age > 2;
-      if (!frozen && !armored && !summoning) continue;
+      final charging = m.ranged && !m.fired;
+      if (!frozen && !armored && !summoning && !charging) continue;
       final Offset center = Offset(
         m.x * size.width,
         battle._targetY(m) * size.height,
       );
       final double r = (m.boss ? 68.0 : 36.0) + sin(phase * 6) * 2;
+      if (charging) {
+        final warning = frozen || battle._chillUntil > battle._clock
+            ? const Color(0xff7cdfff)
+            : const Color(0xffff724f);
+        final ring = Rect.fromCircle(center: center, radius: r);
+        pen
+          ..strokeWidth = 2
+          ..color = warning.withValues(alpha: .65);
+        canvas.drawCircle(center, r, pen);
+        if (m.charge > 0) {
+          canvas.drawLine(center, pet, pen..strokeWidth = 1.3);
+          canvas.drawArc(
+            ring,
+            -pi / 2,
+            2 * pi * m.charge,
+            false,
+            pen
+              ..strokeWidth = 4
+              ..color = warning,
+          );
+        }
+      }
+      if (!frozen && !armored && !summoning) continue;
       pen
         ..strokeWidth = 2.5
         ..color = frozen
@@ -70,27 +94,30 @@ class _BattleFxPainter extends CustomPainter {
       final Offset center = Offset(p.x * size.width, p.y * size.height);
       final double t = 1 - p.life;
       final double fade = p.life * p.life;
-      final double limit = min(130.0, size.shortestSide * .32);
+      final double limit = p.skill == WgSkillId.wordBurst
+          ? size.shortestSide * .58
+          : min(130.0, size.shortestSide * .32);
       final double radius =
           min(limit, p.radius * size.shortestSide) * (.14 + .86 * (1 - fade));
       final bool large = p.radius >= .25;
       _light(canvas, center, p.color, radius * 1.65, .62 * p.life);
       if (quiet) continue;
       if (p.skill != null) {
-        _flash(
-          canvas,
-          battle._sheets['aurora'],
-          center,
-          radius * 1.6,
-          t,
-          .55 * p.life,
-        );
         final ui.Image? sheet = battle._sheets[p.skill!.name];
-        if (sheet == null) {
-          paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
-        } else {
+        // Keep each cast recognizable around the sprite, even on a cache miss.
+        if (sheet == null || large || p.skill != WgSkillId.chainBolt) {
+          paintSkillMotion(
+            canvas,
+            p.skill!,
+            center,
+            sheet == null ? radius : radius * 1.42,
+            t,
+            p.color,
+          );
+        }
+        if (sheet != null) {
           final double reach = min(
-            size.shortestSide * .46,
+            size.shortestSide * (p.skill == WgSkillId.wordBurst ? .72 : .46),
             max(54.0, p.radius * size.shortestSide * 1.35),
           );
           canvas.drawImageRect(
@@ -283,11 +310,14 @@ class _MobMotion extends FlowDelegate {
         m.boss,
         size,
       );
-      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit);
+      final double kick = battle._quietFx
+          ? 0
+          : battleRecoil(now - m.lastHit) * (m.skillHit ? 1.42 : 1.0);
       final double beat = battle._quietFx
           ? 0
           : sin(now * (m.boss ? 3.4 : 6.2) + m.x * 9);
       final (double lift, double squash, double sway) = switch (m.kind) {
+        _MobKind.moth => (beat * 6, 0.0, beat * .055),
         _MobKind.flyer => (beat * 9, beat * .04, beat * .13),
         _MobKind.shield => (beat.abs() * 2, 0.0, beat * .035),
         _MobKind.split => (beat.abs() * 7, beat * .13, beat * .05),

@@ -10,6 +10,15 @@ import 'package:flutter/services.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('special monster portraits are bundled and animated sheets stay remote', () async {
+    expect(specialArt.keys, containsAll(['moth', 'split', 'heal']));
+    for (final id in specialArt.values) {
+      final data = await rootBundle.load('assets/word_guard/mob_$id.webp');
+      expect(String.fromCharCodes(data.buffer.asUint8List(8, 4)), 'WEBP');
+      expect(ForestMedia.uri('$id.webp').queryParameters['rel'],
+          'misc/forest/special-v1/$id.webp');
+    }
+  });
   test('five slots enforce unlocks, exclude lead and deduplicate clones', () {
     const empty = WordGuardCollectiblesState();
     expect(forestWings(empty, [null, WordGuardPetId.ember]), isEmpty);
