@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 
 import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_collectibles.dart';
+import '../domain/daily_word_tide.dart';
 import 'fx/reward_events.dart';
 import 'forest_journal.dart';
 import '../../home/presentation/learning_dashboard_provider.dart';
@@ -31,6 +32,41 @@ class WordGuardCollectiblesNotifier
   String get _account => ref.read(studyAccountProvider);
 
   RewardBus get _bus => ref.read(rewardBusProvider);
+
+  String _tideKey(String day) =>
+      studyStorageKey('wg_tide_v1:$day', _account);
+
+  Future<DailyWordTide?> openTide(String day, DailyWordTide? Function() create) async {
+    final box = Hive.box<String>('prefs');
+    final key = _tideKey(day);
+    final saved = box.get(key);
+    if (saved != null) return DailyWordTide.decode(saved);
+    final tide = create();
+    if (tide != null) await box.put(key, tide.encode());
+    return tide;
+  }
+
+  Future<bool> claimTide(String day) async {
+    final box = Hive.box<String>('prefs');
+    final key = _tideKey(day);
+    final tide = DailyWordTide.decode(box.get(key)!);
+    if (tide.claimed || tide.day != day) return false;
+    final account = _account;
+    final next = state.copyWith(marbles: state.marbles + 1);
+    final write = box.putAll({
+      key: tide.finish(true).encode(),
+      studyStorageKey(_storageBase, account): jsonEncode(next.toJson()),
+    });
+    state = next;
+    try {
+      await write;
+    } catch (_) {
+      if (account == _account) state = _load();
+      rethrow;
+    }
+    if (account == _account) _emitReward(source: 'dailyTide', marbles: 1);
+    return true;
+  }
 
   void _emitReward({
     required String source,

@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/word_guard_assets.dart';
+import '../../authentication/presentation/account_storage.dart';
+import '../../daily_review/data/missed_review_book.dart';
+import '../../daily_review/domain/daily_review.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../words/domain/syllabus_book.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
+import '../domain/daily_word_tide.dart';
+import 'wg_rush_battle_screen.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
 import '../domain/forest_team.dart';
@@ -23,6 +31,46 @@ class WgStageMapScreen extends ConsumerStatefulWidget {
 
 class _WgStageMapScreenState extends ConsumerState<WgStageMapScreen> {
   WgStageTier _tier = WgStageTier.normal;
+  bool _openingTide = false;
+
+  Future<void> _openTide() async {
+    if (_openingTide) return;
+    _openingTide = true;
+    try {
+      final account = ref.read(studyAccountProvider);
+      final now = ref.read(reviewClockProvider)();
+      final tide = await ref.read(wordGuardCollectiblesProvider.notifier).openTide(
+        reviewDayKey(now),
+        () => DailyWordTide.create(
+          now,
+          ref.read(reviewSourcesProvider),
+          ref.read(dailyReviewProvider),
+          MissedReviewBook(account: account).keys(),
+          learned: <String>{
+            for (final book in ref.read(syllabusBooksProvider).learnedByBook.entries)
+              for (final word in book.value) syllabusReviewKey(book.key, word),
+          },
+        ),
+      );
+      if (!mounted || account != ref.read(studyAccountProvider)) return;
+      if (tide == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('复习词不足 10 个，先去学习更多单词吧')),
+        );
+        return;
+      }
+      await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => WgRushBattleScreen(stage: tideStage,
+          forcedDeck: tide.cards, tideDay: tide.day, bookTitle: '每日词潮'),
+      ));
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('每日词潮暂时不可用，请稍后再试')),
+      );
+    } finally {
+      _openingTide = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +125,12 @@ class _WgStageMapScreenState extends ConsumerState<WgStageMapScreen> {
                     WgCurrencyChip(kind: WgCurrency.box, value: state.boxes),
                   ],
                 ),
+              ),
+              TextButton.icon(
+                onPressed: _openTide,
+                icon: const Icon(Icons.waves, color: Colors.white),
+                label: const Text('每日词潮 · 普通 3 波 · 首通 +1 弹珠',
+                  style: TextStyle(color: Colors.white)),
               ),
               _TierSwitcher(
                 tier: _tier,

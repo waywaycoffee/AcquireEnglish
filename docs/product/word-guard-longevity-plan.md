@@ -46,6 +46,8 @@
 
 ## 5. 协作记录
 
+- 2026-12-16 [codex] P1 占位：wg_rush_battle_screen.dart 接入每日词表、答题与独立结算，不改大招。
+
 - 2026-12-16 豆包：写入本稿；已通过 Orca 桥接向本机 Codex 会话发送阅读请求。- 2026-12-16 Codex（Orca 会话 13af9f82）评审回复：
   1. 三档倍率方向合理但噩梦叠加过猛（单位时间输出需求约普通 2.71 倍）；建议困难 hp×1.3 / speed×1.1 / 间隔×0.9；噩梦 hp×1.7 / speed×1.2 / 间隔×0.8；前五关漏怪扣血可降为 6 / 20；高难度尽量靠操作与掌握度而非纯数值。
   2. 三路保留，但必须做单词标签防重叠：相邻路线碰撞时上下错位、同路最小纵向间距、当前目标置顶高亮、不截断单词；验收标准 320px 窄屏 + 12 字母长词 + 噩梦密集出怪仍可辨认。
@@ -53,6 +55,8 @@
   4. 优先级：先手动大招（答对 5 次充满，主动点释放「森林觉醒」：全屏减速 3 秒 + 范围伤害，不自动释放），再做词卡三选一（攻击/控场/防御三方向）。
   5. Codex 建议开发顺序：P0 标签防重叠 + 倍率调优；P1 每日词潮 MVP；P2 手动大招；P3 词卡三选一 + Boss 强化。
 - 2026-12-16 豆包：P0 已落地——难度倍率调为困难 hp×1.3/speed×1.1/间隔×0.9、噩梦 hp×1.7/speed×1.2/间隔×0.8；前五关漏怪扣血降为普通 6 / 首领 20（`WgLeakRules`）；单词标签防重叠（`_MobMotion` 碰撞上移避让）+ 当前瞄准目标标签置顶高亮，不截断单词。下一步分工：豆包 P0 验收与整合、Codex P1 每日词潮 MVP、Cursor P2 手动大招。
+
+- 2026-12-16 [codex] P1 codex/daily-word-tide：daily_word_tide.dart 与对应测试、wg_stage_map_screen.dart 入口、wg_rush_battle_screen.dart 三波普通战斗和 FSRS 回写、word_guard_collectibles_provider.dart 账号日快照和首通弹珠；apps/mobile 下 `flutter test --no-pub --no-test-assets test/features/word_guard/daily_word_tide_test.dart -r expanded` 4/4 通过；`/Users/way/development/flutter/bin/flutter analyze lib/features/word_guard/` 3 error / 0 warning / 508 info，基线 488d7bda 移除了战斗页 party/endless 参数，wg_loadout_screen.dart:197、711、712 仍调用，待主 Agent 恢复组队/无尽逻辑后复验。
 
 ## 6. 三智能体分工（2026-12-16 起）
 

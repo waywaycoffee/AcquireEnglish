@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:fsrs/fsrs.dart' as fsrs;
 import '../../shared/data/aliyun_speech_service.dart';
 import 'game_speech.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,7 @@ import '../../words/domain/syllabus_book.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_assets.dart';
+import '../domain/daily_word_tide.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/forest_boss_challenge.dart';
@@ -52,6 +54,7 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
     required this.stage,
     this.tier = WgStageTier.normal,
     this.forcedDeck,
+    this.tideDay,
     this.prepareAssets,
     this.support,
     this.bookTitle = '',
@@ -65,6 +68,7 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
   /// 难度档位：同一关按档位放大怪物血量/移速/密度与漏怪惩罚。
   final WgStageTier tier;
   final List<WordGuardCard>? forcedDeck;
+  final String? tideDay;
   final WordGuardPetId? support;
   final String bookTitle;
 
@@ -138,6 +142,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _chillUntil = 0;
   int _assistSeq = 0;
   late final String _account;
+  final _tideAnswers = TideAnswers();
   bool _hasPet(WordGuardPetId id) =>
       _profile.pet.id == id ||
       (widget.support == id && _profile.supportPets.any((p) => p.id == id));
@@ -388,7 +393,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       if (_loadError == null) {
         _markQueue
           ..clear()
-          ..addAll(deck.take(10));
+          ..addAll(widget.tideDay == null ? deck.take(10) : deck);
         _startWave(reset: true);
       }
     });
@@ -401,6 +406,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   List<WordGuardCard> _loadDeck() {
     final List<WordGuardCard>? forced = widget.forcedDeck;
     if (forced != null && forced.isNotEmpty) {
+      if (widget.tideDay != null) return List.of(forced);
       return List<WordGuardCard>.from(forced)..shuffle(_rng);
     }
     final List<WordGuardCard> pool = <WordGuardCard>[];
@@ -1207,6 +1213,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _asked += outcome.asked;
     _correct += outcome.correct;
     final bool ok = outcome.asked > 0 && outcome.correct >= outcome.asked;
+    if (widget.tideDay != null) _tideAnswers.record(card, ok);
     if (!auto) _manualCd = _quizManualCd;
 
     if (ok) {
@@ -1344,6 +1351,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
     _cancelSpeech();
     _skipped += questions.length - outcome.asked;
+    if (widget.tideDay != null) {
+      for (final card in round.take(outcome.asked)) {
+        _tideAnswers.record(card, !outcome.leaks.contains(card.lemma));
+      }
+    }
     _wrong.addAll(_deck.where((c) => outcome.leaks.contains(c.lemma)));
     asked += outcome.asked;
     earned += outcome.correct;
@@ -1377,6 +1389,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _skipped++;
     } else {
       asked++;
+      if (widget.tideDay != null) _tideAnswers.record(speakCard, grade.isClean);
       if (grade.isClean) {
         earned += 1;
       } else if (grade.needsReadback) {
@@ -1611,12 +1624,61 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     });
   }
 
+  Future<void> _finishTide(String day, bool cleared) async {
+    bool active() => mounted && ref.read(studyAccountProvider) == _account;
+    int failed = 0;
+    for (final answer in _tideAnswers.results.entries) {
+      if (!active()) break;
+      try {
+        final record = ref.read(dailyReviewProvider).records[answer.key];
+        if (record == null) {
+          failed++;
+          continue;
+        }
+        final review = ref.read(dailyReviewProvider.notifier);
+        final now = ref.read(reviewClockProvider)();
+        if (!record.isNew && record.card.due.isAfter(now)) {
+          final last = record.card.lastReview;
+          if (answer.value && last != null && reviewDayKey(last) == day) continue;
+          await review.reviewToday(answer.key);
+          if (!active()) break;
+        }
+        await review.grade(answer.key,
+          answer.value ? fsrs.Rating.good : fsrs.Rating.again,
+          expectedReviews: record.reviews);
+      } catch (error) {
+        failed++;
+        debugPrint('Daily tide review: $error');
+      }
+    }
+    String reward = '再试一次吧';
+    if (cleared && active()) {
+      try {
+        final granted = await ref.read(wordGuardCollectiblesProvider.notifier).claimTide(day);
+        reward = granted ? '首次通关 · 弹珠 +1' : '今日弹珠已领取';
+      } catch (error) {
+        reward = '奖励保存失败，请重试';
+      }
+    }
+    if (!mounted) return;
+    if (active()) {
+      await showDialog<void>(context: context, builder: (context) => AlertDialog(
+        title: Text(cleared ? '每日词潮通关' : '每日词潮挑战结束'),
+        content: Text('答对 $_correct / $_asked 题\n$reward${failed > 0 ? '\n$failed 个词未能写回复习' : ''}'),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('返回地图'))],
+      ));
+    }
+    if (mounted) Navigator.of(context).pop();
+  }
+
   Future<void> _finish({required bool cleared}) async {
     if (_finishing) return;
     _finishing = true;
     _cancelSpeech();
     _ticker?.stop();
     await _audio.stopMusic();
+    final day = widget.tideDay;
+    if (day != null) return _finishTide(day, cleared);
     final misses = forestMisses(_wrong);
     final saved = await _queueMisses(misses);
     if (!mounted) return;
@@ -2204,6 +2266,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (gate.resolved) return;
     gate.resolved = true;
     final bool ok = left == gate.leftIsAnswer;
+    if (widget.tideDay != null) _tideAnswers.record(gate.card, ok);
     gate.ok = ok;
     _asked++;
     if (ok) {
@@ -2866,7 +2929,7 @@ class _TopBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '${zoneOf(stage.zoneId).name} · 第 ${stage.indexInZone} 关',
+                  stage == tideStage ? '每日词潮' : '${zoneOf(stage.zoneId).name} · 第 ${stage.indexInZone} 关',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 13,
