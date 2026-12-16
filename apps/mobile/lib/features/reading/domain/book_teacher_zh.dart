@@ -129,6 +129,10 @@ abstract final class BookTeacherZh {
   };
 
   static String teaching(BookPrompt task) {
+    final LessonTeaching? teaching = task.teaching;
+    if (teaching != null) {
+      return '${teaching.explanation.zh} 听听原句。${task.sentence}';
+    }
     final String word = task.word.toLowerCase();
     final String? meaning = definition(word);
     final String note = switch (task.question) {
@@ -143,6 +147,12 @@ abstract final class BookTeacherZh {
   }
 
   static String story(BookPrompt task, String prompt) {
+    final LessonTeaching? teaching = task.teaching;
+    if (teaching != null) {
+      if (prompt == task.question) return teaching.questionZh;
+      if (prompt == teaching.followUp.en) return teaching.followUp.zh;
+      return '如果讲给朋友听，你会怎么介绍第${task.pageIndex + 1}页的内容？';
+    }
     if (prompt != task.question) return '再看“${task.word}”所在的这句话，用自己的话讲讲你读懂了什么？';
     if (prompt.contains('What can you do all by yourself')) {
       return 'by myself 表示自己做。你能独立完成什么事？试着用 I can 开头。';
@@ -157,7 +167,7 @@ abstract final class BookTeacherZh {
   }
 
   static String quiz(BookCheck task) =>
-      _question(task.question, task.pageIndex);
+      task.questionZh ?? _question(task.question, task.pageIndex);
   static String _question(String prompt, int page) {
     final RegExpMatch? location = RegExp(
       r'^Page (\d+), sentence (\d+)\. ',
@@ -204,6 +214,7 @@ abstract final class BookTeacherZh {
   }
 
   static String hint(BookPrompt task) {
+    if (task.teaching != null) return task.teaching!.hintZh;
     final String q = task.question;
     if (q.contains('How many ')) return '先找到“${task.word}”，再看看前面表示数量的词。';
     if (q.contains('Where ')) return '找一找地点前面表示位置的词。';

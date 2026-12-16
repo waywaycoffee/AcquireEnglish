@@ -7,6 +7,23 @@
 - 课程进度、选择题、常见求助和跨书复习计划由 App 处理。需要开放回答时，当前绘本短答配置使用一次 DeepSeek 请求，保留最近 8 条以内、总共最多 1,200 字符的历史，当前材料和当前发言单独传入。服务端生成限 160 个输出 token 和 7 秒，超时不自动改调第二个模型。此规则只用于已配置 deepseek-chat 的 tapbook 短答。
 - 语音合成按老师、音色、语言、文本区分音频。相同请求在同一个语音服务进程中共享进行中的合成，成功后复用文件。识别孩子的录音仍会产生独立的语音识别用量。
 
+## RAZ 整本教案
+
+在 ECS 的 `services/api` 目录使用现有虚拟环境。先处理可读取的正文，再按需要选书补 OCR。新到书或修订书在导入流程完成后重复运行发布命令，已命中的教案会跳过。
+
+```bash
+.venv/bin/python -B -m app.services.tapbook_course --report /tmp/raz-preview.jsonl
+nice -n 17 .venv/bin/python -B -m app.services.tapbook_course --publish --report /tmp/raz-course.jsonl
+OMP_THREAD_LIMIT=1 nice -n 17 .venv/bin/python -B -m app.services.tapbook_course \
+  --ocr --publish --book raz-f-a-clown-face --book raz-k-barack-obama \
+  --report /tmp/raz-ocr.jsonl
+```
+
+- 不带 `--publish` 只预览，指定 `--ocr` 仍会读取本地或 OSS 图片并缓存识别结果。整本编课只使用文本规则，补字使用本地 Tesseract 英语包，无模型 token 支出。OSS 读取、CPU、课堂对话和语音各自计费。对大批缺字的书建议分批传入 `--book`。
+- `--root` 可指定独立演练目录。线上从 `{media_cache_dir}/.tapbook-courses` 读取原子写入的结果。正文、级别、页序、图片路径、源文件版本和规则版本参与缓存键。校验失败或缓存不存在时不下发 `prepared_course`。目录、原书、朗读时间轴和学生数据均不改写。
+- 报告中的 `needs_text` 表示可靠正文不足，可离线补字。`needs_review` 表示无法提取至少两个独立教学页。`misaligned` 表示证据与页码不符。检查异常书后可用 `--force` 强制重编。变更课程规则时递增 `tapbook_course._REVISION`，变更 OCR 算法时同时递增 `tapbook_course_ocr._VERSION`。
+- 详情接口随书下发已备课程，书架接口不附带课件。学生打开书不触发服务器识图或编课。数据形态和课程实例见[整本课程说明](product/raz-companion-playbook.md)。
+
 ## 分级看图教案
 
 已通过复核的画面描述可离线生成教案。程序从描述中提取有明确依据的颜色、物品、数量、动作或位置，按同一事实准备三档英语提问、提示、二选一、示范句、完整句练习、知识拓展和开放追问。无法建立明确对应关系时跳过该题。部分描述可能漏掉画面细节，自动筛选仍不能保证识图完全准确。

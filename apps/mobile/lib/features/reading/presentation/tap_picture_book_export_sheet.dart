@@ -116,6 +116,7 @@ class _TapPictureBookExportSheetState extends State<_TapPictureBookExportSheet> 
                 in TapPictureBookExportKind.values)
               _ExportOptionTile(
                 kind: kind,
+                prepared: widget.book.preparedCourse != null,
                 busy: _busyKind == kind,
                 enabled: _busyKind == null,
                 onTap: () => _export(kind),
@@ -139,12 +140,14 @@ class _TapPictureBookExportSheetState extends State<_TapPictureBookExportSheet> 
 class _ExportOptionTile extends StatelessWidget {
   const _ExportOptionTile({
     required this.kind,
+    required this.prepared,
     required this.onTap,
     required this.busy,
     required this.enabled,
   });
 
   final TapPictureBookExportKind kind;
+  final bool prepared;
   final VoidCallback onTap;
   final bool busy;
   final bool enabled;
@@ -194,7 +197,9 @@ class _ExportOptionTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        kind.label,
+                        prepared && kind == TapPictureBookExportKind.knowledge
+                            ? '导出整本教案与知识点'
+                            : kind.label,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -203,7 +208,9 @@ class _ExportOptionTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        kind.subtitle,
+                        prepared && kind == TapPictureBookExportKind.knowledge
+                            ? '双语提问 · 原文提示 · 课后复述 · PDF / TXT'
+                            : kind.subtitle,
                         style: TextStyle(
                           fontSize: 12.5,
                           height: 1.35,

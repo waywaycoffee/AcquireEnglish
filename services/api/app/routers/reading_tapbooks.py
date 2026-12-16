@@ -24,7 +24,7 @@ from app.deps import get_current_user
 from app.models import User
 from app.services import content_media as cm
 from app.services import oss_storage
-from app.services import tapbook_prepared, tapbook_vision
+from app.services import tapbook_course, tapbook_prepared, tapbook_vision
 
 router = APIRouter(prefix="/reading/tapbooks", tags=["reading-tapbooks"])
 
@@ -205,6 +205,9 @@ def _enrich_book(raw: dict[str, Any]) -> dict[str, Any]:
         series = "RAZ"
     if series:
         payload["series"] = series
+    course = tapbook_course.published(book_id, detail)
+    if course:
+        payload["prepared_course"] = course
     return payload
 
 

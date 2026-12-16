@@ -1,3 +1,8 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
+
+import 'prepared_book_lesson.dart';
 import 'tap_story_text.dart';
 
 export 'tap_story_text.dart' show correctTapOcr;
@@ -231,6 +236,8 @@ class TapPictureBookMedia {
     required this.level,
     required this.coverUrl,
     required this.pages,
+    this.preparedCourse,
+    this.coursePages = const <String>[],
   });
 
   final String bookId;
@@ -238,25 +245,78 @@ class TapPictureBookMedia {
   final String level;
   final String coverUrl;
   final List<TapPicturePage> pages;
+  final PreparedBookLesson? preparedCourse;
 
-  factory TapPictureBookMedia.fromJson(Map<String, dynamic> json) =>
-      TapPictureBookMedia(
-        bookId: '${json['book_id'] ?? ''}'.trim(),
-        title: '${json['title'] ?? ''}'.trim(),
-        level: '${json['level'] ?? 'A1'}'.trim(),
-        coverUrl: '${json['cover_url'] ?? ''}'.trim(),
-        pages:
-            (json['pages'] as List?)
-                ?.whereType<Map<dynamic, dynamic>>()
-                .map(
-                  (Map<dynamic, dynamic> row) => TapPicturePage.fromJson(
-                    Map<String, dynamic>.from(row),
-                    title: '${json['title'] ?? ''}'.trim(),
-                  ),
-                )
-                .toList(growable: false) ??
-            const <TapPicturePage>[],
-      );
+  /// Separate text for teaching and pages with no original captions.
+  /// Do not alter the player's word anchors, timings or original text.
+  final List<String> coursePages;
+
+  String? missingCaption(int index) {
+    if (index < 0 ||
+        index >= pages.length ||
+        index >= coursePages.length ||
+        coursePages[index].isEmpty)
+      return null;
+    final TapPicturePage page = pages[index];
+    if (page.words.isNotEmpty ||
+        page.wordTimings.isNotEmpty ||
+        page.enText.isNotEmpty) {
+      return null;
+    }
+    return coursePages[index];
+  }
+
+  factory TapPictureBookMedia.fromJson(Map<String, dynamic> json) {
+    final String id = '${json['book_id'] ?? ''}'.trim();
+    final String title = '${json['title'] ?? ''}'.trim();
+    final List<Map<dynamic, dynamic>> rows =
+        (json['pages'] as List?)?.whereType<Map<dynamic, dynamic>>().toList() ??
+        const <Map<dynamic, dynamic>>[];
+    final List<TapPicturePage> pages = <TapPicturePage>[
+      for (final Map<dynamic, dynamic> row in rows)
+        TapPicturePage.fromJson(Map<String, dynamic>.from(row), title: title),
+    ];
+    final Object? pack = json['prepared_course'];
+    PreparedBookLesson? course;
+    List<String> sources = const <String>[];
+    if (pack is Map<String, dynamic> && pack['source_pages'] is List<Object?>) {
+      final List<Object?> input = pack['source_pages'] as List<Object?>;
+      // The server hashes raw ordered page coordinates before URL signing.
+      // Reject the entire pack if a different edition was paired with it.
+      if (input.length == pages.length &&
+          input.length <= 128 &&
+          input.every((Object? v) => v is String && v.length <= 3000) &&
+          pack['page_digest'] ==
+              sha256
+                  .convert(
+                    utf8.encode(
+                      jsonEncode([
+                        for (final row in rows)
+                          [row['index'], row['image'], row['enText']],
+                      ]),
+                    ),
+                  )
+                  .toString()) {
+        final List<String> clean = <String>[
+          for (int i = 0; i < pages.length; i++)
+            // A scan containing only a footer can be marked as credits in
+            // the player. Validate the independent OCR transcript itself.
+            companionBookText(input[i]! as String, title: title),
+        ];
+        course = PreparedBookLesson.tryParse(pack, bookId: id, pages: clean);
+        if (course != null) sources = List<String>.unmodifiable(clean);
+      }
+    }
+    return TapPictureBookMedia(
+      bookId: id,
+      title: title,
+      level: '${json['level'] ?? 'A1'}'.trim(),
+      coverUrl: '${json['cover_url'] ?? ''}'.trim(),
+      pages: pages,
+      coursePages: sources,
+      preparedCourse: course,
+    );
+  }
 }
 
 /// One caption line in the player-style subtitle bar.

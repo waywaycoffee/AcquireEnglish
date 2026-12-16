@@ -147,8 +147,21 @@ class BookLesson {
   final bool chineseTeacher;
 
   String _say(String en, String zh) => chineseTeacher ? zh : en;
-  String? _definition(String? word) =>
-      chineseTeacher ? BookTeacherZh.definition(word) : _definitions[word];
+  String _localized(LessonText text) => _say(text.en, text.zh);
+
+  String? _definition(String? word) {
+    if (word != null && plan.prepared && check == null) {
+      final BookPrompt? task = <BookPrompt>[target, ...plan.scenes]
+          .where(
+            (BookPrompt s) =>
+                s.word.toLowerCase() == word && s.teaching != null,
+          )
+          .firstOrNull;
+      if (task != null) return _localized(task.teaching!.explanation);
+    }
+    return chineseTeacher ? BookTeacherZh.definition(word) : _definitions[word];
+  }
+
   bool restored = false;
   final Set<String> seenBefore = <String>{};
   String? resumedQuestion;
@@ -190,7 +203,7 @@ class BookLesson {
           (BookPrompt s) =>
               s.word.trim().isNotEmpty && seen.add(s.word.toLowerCase()),
         )
-        .take(2)
+        .take(plan.wordLimit)
         .toList();
   }
 
@@ -242,6 +255,18 @@ class BookLesson {
     if (c != null) {
       return '$checkQuestion ${visibleOptions.map(option).join('  ')}';
     }
+    if (plan.prepared) {
+      if (stage == LessonStage.opinion) {
+        return _say(
+          'Tell me the main idea in your own words.',
+          '试着用自己的话，把这本书的主要内容讲给我听。',
+        );
+      }
+      if (stage == LessonStage.reason) {
+        return _localized(current.teaching!.followUp);
+      }
+      if (stage == LessonStage.reflection) return _localized(plan.reflection!);
+    }
     return switch (stage) {
       LessonStage.story =>
         chineseTeacher
@@ -280,12 +305,29 @@ class BookLesson {
     final String original = current.question;
     if (resumedQuestion?.isNotEmpty ?? false) return resumedQuestion!;
     if (round == 0 || !seenBefore.contains(original)) return original;
+    final LessonTeaching? teaching = current.teaching;
+    if (teaching != null) {
+      // Keep the final page's follow-up for the discussion phase. Earlier
+      // pages may share its template, so use each follow-up at most once.
+      final String follow = teaching.followUp.en;
+      if (follow != plan.scenes.last.teaching?.followUp.en &&
+          !seenBefore.contains(follow) &&
+          !plan.scenes
+              .take(scene)
+              .any((BookPrompt s) => s.teaching?.followUp.en == follow)) {
+        return follow;
+      }
+      return 'How would you explain page ${current.pageIndex + 1} to a friend?';
+    }
     return round.isOdd
         ? 'Listen. ${current.sentence} What do you notice here?'
         : '${current.sentence} How would you tell this part in your own words?';
   }
 
   String get opening {
+    if (plan.prepared && !restored) {
+      return _say('Let’s read together. $question', '我们一起读，找找书里的线索。$question');
+    }
     if (chineseTeacher) {
       if (restored) return '我们接着上次的地方读。$question';
       final String intro = round > 0 ? '这次我们换个角度读。' : '我们一起读故事，找找书里的线索。';
@@ -307,9 +349,36 @@ class BookLesson {
     return "Let's explore $name, practice a few words, then share an idea. $question";
   }
 
+  /// An unsolicited nudge, a wrong fact and a request for help all spend
+  /// the same single hint. This survives a teacher switch or a reopen.
+  String? offerStoryHint() {
+    if (!plan.prepared ||
+        stage != LessonStage.story ||
+        echoing ||
+        misses > 0 ||
+        help > 0)
+      return null;
+    help = 1;
+    return reminder;
+  }
+
   String get reminder => switch (stage) {
+    LessonStage.story
+        when plan.prepared && _storyQuestion != current.question =>
+      _say(
+        'Choose one detail from this line. ${current.sentence}',
+        '可以挑一个细节。先听原句。${current.sentence}',
+      ),
     LessonStage.story =>
       chineseTeacher ? BookTeacherZh.hint(current) : current.hint,
+    LessonStage.opinion when plan.prepared => _say(
+      'Start with the first page we read.',
+      '先从刚读过的第一段说起。',
+    ),
+    LessonStage.reason when plan.prepared => _say(
+      'One detail or example is enough.',
+      '说一个细节或举一个例子就可以。',
+    ),
     LessonStage.opinion => _say(
       'Pick just one part. You can point it out in the book.',
       '选一个印象深的画面，也可以指给我看。',
@@ -380,6 +449,10 @@ class BookLesson {
       return options.length == 1 ? options.single == current.shortAnswer : null;
     }
     if (answer == _plain(current.shortAnswer!)) return true;
+    if (current.teaching?.kind == 'time' &&
+        RegExp(r'^\d{4}$').hasMatch(answer)) {
+      return false;
+    }
     if (current.alternatives.any((String other) => _plain(other) == answer)) {
       return false;
     }
@@ -400,11 +473,14 @@ class BookLesson {
         (!interrupt && _help(raw))) {
       return null;
     }
+    if (plan.prepared && (check != null || (_help(raw) && word == null))) {
+      return null;
+    }
     if (word != null && _definition(word) != null) return null;
     if (!interrupt &&
         (check != null ||
             echoing ||
-            stage == LessonStage.opinion ||
+            stage == LessonStage.opinion && !plan.prepared ||
             stage == LessonStage.story &&
                 _plain(raw) == _plain(current.sentence))) {
       return null;
@@ -447,10 +523,18 @@ class BookLesson {
     if (normal.isEmpty) return question;
     final bool? match = _shortAnswer(text);
     if (match ?? false) {
+      if (current.teaching != null) {
+        return _next(
+          _say('Right. ${current.sentence}', '对，我们听听原句。${current.sentence}'),
+        );
+      }
       return _next(_say('Right. ${current.sentence}', '对，抓住了关键词。'));
     }
     if (match == false) {
-      if (++misses == 1) {
+      if (plan.prepared) {
+        final String? clue = offerStoryHint();
+        if (clue != null) return clue;
+      } else if (++misses == 1) {
         return _say(
           'Look again. ${current.hint} $question',
           '$reminder $question',
@@ -464,7 +548,12 @@ class BookLesson {
         ),
       );
     }
-    if (_aside(text)) {
+    final bool requestsHint =
+        plan.prepared && _help(text) && _wordRequest(text) == null;
+    if (_aside(text) && !requestsHint) {
+      // Do not reveal an option through vocabulary lookup or off-task
+      // feedback. Explicit hints still use the bounded quiz flow.
+      if (plan.prepared && check != null) return reminder;
       final String? w = _wordRequest(text);
       final String topic = w ?? normal;
       final bool repeated = _lastAside == topic;
@@ -522,6 +611,16 @@ class BookLesson {
       );
     }
     if (support) {
+      if (plan.prepared && stage == LessonStage.story) {
+        if (!wantsModel(text)) {
+          final String? clue = offerStoryHint();
+          if (clue != null) return clue;
+        }
+        return _startEcho(
+          current.sentence,
+          _localized(current.teaching!.explanation),
+        );
+      }
       help++;
       if (!wantsModel(text) &&
           help == 1 &&
@@ -551,7 +650,7 @@ class BookLesson {
       }
     }
     final String response = feedback == null ? '' : _clean(feedback);
-    if (stage == LessonStage.opinion) {
+    if (stage == LessonStage.opinion && !plan.prepared) {
       final bool because =
           normal.contains(' because ') ||
           normal.startsWith('because ') ||
@@ -652,6 +751,13 @@ class BookLesson {
       if (wantsModel(text) || ++help >= 2) {
         demonstrated = c;
         if (misses == 0) skipped++;
+        if (c.explanation != null) {
+          final String lead = _say(
+            'The answer is ${c.options[c.correctIndex]}.',
+            '答案是“${c.options[c.correctIndex]}”。',
+          );
+          return _next('$lead ${_localized(c.explanation!)} ${c.evidence}');
+        }
         return _next(
           _say(
             'Here’s the answer. ${c.options[c.correctIndex]}. ${c.evidence}',
@@ -699,6 +805,18 @@ class BookLesson {
         'Check this line. ${c.evidence} Which answer fits?',
         '听听原句再选一次。${c.evidence}',
       );
+    }
+    if (c.explanation != null) {
+      final String lead = right
+          ? _say('Exactly.', '答对了。')
+          : _say(
+              'The answer is ${c.options[c.correctIndex]}.',
+              '答案是“${c.options[c.correctIndex]}”。',
+            );
+      // A first-try success needs brief confirmation, not a second lesson
+      // before the next question. Keep the explanation for corrections.
+      if (right && misses == 0) return _next('$lead ${c.evidence}');
+      return _next('$lead ${_localized(c.explanation!)} ${c.evidence}');
     }
     if (chineseTeacher) {
       final String lead = right
@@ -788,7 +906,7 @@ class BookLesson {
     final String teaching = stage == LessonStage.words
         ? chineseTeacher
               ? '${BookTeacherZh.teaching(target)} '
-              : '${_definitions[target.word.toLowerCase()] ?? 'Listen for “${target.word}”.'} ${target.sentence} '
+              : '${target.teaching?.explanation.en ?? _definitions[target.word.toLowerCase()] ?? 'Listen for “${target.word}”.'} ${target.sentence} '
         : '';
     final String quiz = check != null && index == 0
         ? _say('A quick check. ', '做个小测验。')

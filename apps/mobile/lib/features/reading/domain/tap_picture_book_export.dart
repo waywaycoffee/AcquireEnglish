@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'book_lesson_plan.dart';
 import 'tap_picture_book.dart';
 
 /// Export kinds for 绘本点读 (no subtitle / SRT / VTT / TXT-subtitle path).
@@ -46,6 +47,7 @@ class TapBookQuizItem {
     required this.prompt,
     required this.options,
     required this.answerIndex,
+    this.evidence,
     required this.pageIndex,
   });
 
@@ -54,6 +56,7 @@ class TapBookQuizItem {
   final String prompt;
   final List<String> options;
   final int answerIndex;
+  final String? evidence;
   final int pageIndex;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -62,6 +65,7 @@ class TapBookQuizItem {
         'prompt': prompt,
         'options': options,
         'answerIndex': answerIndex,
+        if (evidence != null) 'evidence': evidence,
         'pageIndex': pageIndex,
       };
 }
@@ -113,6 +117,38 @@ class TapPictureBookExportBuilder {
       ..writeln(book.title)
       ..writeln('级别：${book.level}')
       ..writeln('');
+    final course = book.preparedCourse;
+    if (course != null) {
+      // Share the source plan only, never the child's turns, scores or weak words.
+      final BookLessonPlan plan = course.build(
+        minutes: 20, variation: 0, reviewWords: const <String>[],
+      );
+      final List<String> goals = course.goals(chineseTeacher: true);
+      final List<String> english = course.goals(chineseTeacher: false);
+      buf.writeln('01   本课目标');
+      for (int i = 0; i < goals.length; i++) {
+        buf..writeln(goals[i])..writeln(english[i]);
+      }
+      buf..writeln(course.keywords.join('  ·  '))
+         ..writeln()
+         ..writeln('02   看图读故事')
+         ..writeln('先提问，给孩子时间想。卡住时只给一个提示，再一起读原句。');
+      for (final BookPrompt s in plan.scenes) {
+        final LessonTeaching t = s.teaching!;
+        buf..writeln()
+           ..writeln('第 ${s.pageIndex + 1} 页  ·  ${s.word}')
+           ..writeln(t.questionZh)..writeln(s.question)
+           ..writeln('提示   ${t.hintZh}')..writeln(s.hint)
+           ..writeln('原句   ${s.sentence}')
+           ..writeln(t.explanation.zh)..writeln(t.explanation.en)
+           ..writeln('追问   ${t.followUp.zh}')..writeln(t.followUp.en);
+      }
+      buf..writeln()
+         ..writeln('03   课后复述')
+         ..writeln(plan.reflection!.zh)..writeln(plan.reflection!.en)
+         ..writeln('让孩子自己选一个词说一句话，再翻到对应页核对。');
+      return buf.toString().trimRight();
+    }
     final List<TapBookKnowledgePoint> points = knowledgePoints(book);
     for (final TapBookKnowledgePoint p in points) {
       buf.writeln('— 第 ${p.pageIndex} 页 —');
@@ -136,6 +172,24 @@ class TapPictureBookExportBuilder {
     TapPictureBookMedia book, {
     int maxItems = 12,
   }) {
+    final course = book.preparedCourse;
+    if (course != null) {
+      final BookLessonPlan plan = course.build(
+        minutes: 20, variation: 0, reviewWords: const <String>[],
+      );
+      return <TapBookQuizItem>[
+        for (final BookCheck check in plan.checks.take(maxItems))
+          TapBookQuizItem(
+            id: 'reading-${check.pageIndex + 1}-${check.word}',
+            kind: 'book_evidence',
+            prompt: '第 ${check.pageIndex + 1} 页  ${check.questionZh}  ${check.question}',
+            options: check.options,
+            answerIndex: check.correctIndex,
+            pageIndex: check.pageIndex + 1,
+            evidence: check.evidence,
+          ),
+      ];
+    }
     final List<TapBookQuizItem> items = <TapBookQuizItem>[];
     final List<TapBookKnowledgePoint> vocab = knowledgePoints(book)
         .where((TapBookKnowledgePoint p) => p.word.isNotEmpty)
