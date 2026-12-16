@@ -1,3 +1,4 @@
+import '../../shared/audio/reward_preferences.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
@@ -27,6 +28,8 @@ enum WgSfx {
 
   /// 答对，三音上行。
   correct,
+  streak,
+  victory,
 
   /// 答错，两音下行。
   wrong,
@@ -107,7 +110,7 @@ class WgBattleAudio {
 
   /// 播一个音效；同一音效 40ms 内合并，避免一帧多杀叠成噪音。
   void play(WgSfx kind) {
-    if (!sfxEnabled || !_ready) return;
+    if (!sfxEnabled || !RewardPreferences.enabled || !_ready) return;
     final DateTime now = DateTime.now();
     final DateTime? last = _lastAt[kind];
     if (last != null &&
@@ -120,7 +123,7 @@ class WgBattleAudio {
 
   /// 打击感的触觉层，和声音一起给。
   Future<void> haptic({bool heavy = false}) async {
-    if (!sfxEnabled) return;
+    if (!sfxEnabled || !RewardPreferences.enabled || RewardPreferences.reduced) return;
     try {
       if (heavy) {
         await HapticFeedback.heavyImpact();
@@ -165,7 +168,7 @@ class WgBattleAudio {
 
   /// 循环配乐：8 秒一段的低音脉冲 + 和弦垫，够玩家听出「在打」的节奏。
   Future<void> startMusic() async {
-    if (!musicEnabled || _musicOn) return;
+    if (!musicEnabled || !RewardPreferences.enabled || _musicOn) return;
     _musicOn = true;
     final int session = ++_musicSession;
     try {
@@ -239,6 +242,14 @@ class WgBattleAudio {
         _tone(pcm, fromHz: 523, ms: 70, gain: 0.24);
         _tone(pcm, fromHz: 659, ms: 80, gain: 0.26);
         _tone(pcm, fromHz: 880, ms: 130, gain: 0.28);
+      case WgSfx.streak:
+        for(final hz in [587.0,740.0,880.0,1175.0]) {
+          _tone(pcm,fromHz:hz,ms:hz>1000?155:58,gain:.22);
+        }
+      case WgSfx.victory:
+        for(final hz in [523.0,659.0,784.0,1046.0,1318.0]){
+          _tone(pcm,fromHz:hz,ms:hz>1200?280:100,gain:.20);
+        }
       case WgSfx.wrong:
         _tone(pcm, fromHz: 300, toHz: 240, ms: 110, gain: 0.24, square: true);
         _tone(pcm, fromHz: 200, toHz: 150, ms: 140, gain: 0.22, square: true);

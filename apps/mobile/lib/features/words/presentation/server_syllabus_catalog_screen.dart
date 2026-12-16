@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_palette.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../daily_review/presentation/syllabus_overlap_dialog.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -117,11 +117,12 @@ class _ServerSyllabusCatalogScreenState
         }).toList();
 
     return PadScaffold(
+      backgroundColor: LearningPalette.canvas,
       currentDestination: AppNavDestination.words,
       showContinueLearning: false,
       topBar: PadTopBar(
         title: '云端书库',
-        description: '词书/句型书/零基础资源托管在服务器；下载后可离线学习。',
+        description: '下载到我的词书，离线也能学',
         leading: PadBackButton(onPressed: () => context.pop()),
         actions: <Widget>[
           if (_kind == SyllabusBookKind.word)
@@ -212,7 +213,7 @@ class _ServerSyllabusCatalogScreenState
                             _error!,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: AppDesignTokens.textPrimary,
+                              color: LearningPalette.ink,
                               fontSize: 14,
                             ),
                           ),
@@ -236,20 +237,20 @@ class _ServerSyllabusCatalogScreenState
                       final bool downloaded = local.bookById(item.id) != null;
                       final bool busy = _downloadingId == item.id;
                       return Material(
-                        color: AppDesignTokens.appWhite,
+                        color: LearningPalette.panel,
                         borderRadius: BorderRadius.circular(16),
                         child: ListTile(
-                          minTileHeight: 84,
+                          minTileHeight: 94,
                           leading: WordBookCover(
                             title: item.title,
                             badge: item.examTag,
                             coverUrl: item.coverUrl,
-                            width: 42,
+                            width: 52,
                             height: 64,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
-                            side: BorderSide(color: AppDesignTokens.borderGray),
+                            side: BorderSide(color: LearningPalette.line),
                           ),
                           title: Text(
                             item.title,

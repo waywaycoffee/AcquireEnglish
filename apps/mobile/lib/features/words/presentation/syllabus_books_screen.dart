@@ -778,12 +778,11 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
           ),
           Expanded(
             child: Text(
-              widget.selectForStudy ? '选择今日词书' : '词书',
+              widget.selectForStudy ? '选择今日词书' : '我的词书',
               style: TextStyle(
-                fontFamily: 'serif',
-                fontSize: 28,
+                fontSize: 22,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 2,
+                letterSpacing: 0,
                 color: theme.title,
               ),
             ),

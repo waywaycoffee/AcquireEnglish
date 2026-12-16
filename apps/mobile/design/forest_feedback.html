@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>森林之门 · 英语闯关体验</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#ecf3ef;--paper:white;--ink:#16343b;--mid:#476663;--soft:#e3f5ee;--brand:#00705f;--line:#d7e5df;--on:white;margin:0;background:var(--bg);font:16px/1.55 system-ui;color:var(--ink)}
+body.dark{--bg:#0c1921;--paper:#1c2b38;--ink:#f1f7f6;--mid:#b8cbd1;--soft:#173f40;--brand:#6ee9ce;--on:#103435;--line:#3b5361}
+main{max-width:430px;margin:2vh auto;padding:10px}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+button{cursor:pointer;min-height:44px;padding:8px 12px;border:1px solid var(--line);color:inherit;font:600 15px system-ui;background:var(--paper);border-radius:15px}
+button:focus-visible{outline:3px solid #f09028}button:active{transform:scale(.98)}
+nav button{flex:1;font-size:14px;padding:6px}
+section{position:relative;overflow:hidden;border-radius:26px;margin:12px 0;background:var(--paper);box-shadow:0 14px 36px #183b3012}
+#scene{position:relative;height:clamp(220px,39vh,360px);background:linear-gradient(#0b302ba0,transparent 65%),url('../../../design/game-replica/motu-out/pack/bg-lane-grass-gate.webp') center 46%/cover;color:white;overflow:hidden}
+.dark #scene:before{content:"";position:absolute;inset:0;background:#0b153544}
+header{position:relative;padding:18px 20px;text-shadow:0 1px 5px #15322a}header b{font-size:18px}
+#meter{display:flex;gap:5px;margin-top:10px}
+#meter i{height:7px;border-radius:5px;background:#ffffff75;flex:1}
+#meter .on{background:#ffe462}
+img{position:absolute;object-fit:contain}
+#pet{bottom:3%;left:4%;width:36%;height:45%}
+#target{bottom:12%;right:5%;width:34%;height:41%}
+#shot{position:absolute;left:25%;top:68%;width:23px;height:23px;border:5px solid #ffdf71;border-radius:50%;background:white;box-shadow:0 0 15px #ffd321;opacity:0}
+#cheer{position:absolute;top:30%;text-align:center;width:100%;text-shadow:0 2px 4px #203d25;font-size:23px;font-weight:900}
+article{padding:18px 20px 22px}
+small,footer{font-size:13px;color:var(--mid)}
+h1{margin:9px 0 14px;font-size:23px;line-height:1.35}
+#options{display:grid;gap:10px}
+#options button{display:flex;align-items:center;gap:14px;min-height:53px;font-size:17px;text-align:left}
+#options span{color:var(--mid);width:25px;font-size:14px;text-align:center}
+#options .yes,button.primary{background:var(--brand);color:var(--on)}
+#options .yes span{color:inherit}
+#options .hint{background:var(--soft)}
+#tip{margin-top:13px;font-size:14px;color:var(--mid);min-height:24px}
+#win{position:absolute;inset:0;background:#092225aa;display:grid;place-items:center;padding:22px}
+#win[hidden]{display:none}
+#award{position:relative;padding:24px 16px;background:var(--paper);border-radius:25px;text-align:center;width:100%}
+#award h2{margin:4px 0 8px;font-size:26px}
+#award p{color:var(--mid);margin:8px 0 18px}
+#award button{width:100%;margin-top:8px}
+#medal{margin:0 auto;width:146px;height:146px;position:relative}
+#medal img{width:100%;height:100%;inset:0}
+#medal:before{content:"";position:absolute;inset:12px;background:#ffe9a2;border:8px solid #f9b442;box-shadow:inset 0 0 0 4px #fff3b7,0 5px #b86a19;border-radius:50%}
+.spark{position:absolute;pointer-events:none;width:8px;height:14px;border-radius:5px}
+footer{text-align:center;padding:0 8px}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<main>
+<nav><button id="theme"></button><button id="sound"></button><button id="motion"></button></nav>
+<section>
+<div id="scene">
+<header><div class="row"><b>森林之门</b><span id="count"></span></div><div id="meter"></div></header>
+<img id="pet" alt="风铃狐" src="../../../design/game-replica/motu-out/pack/pet-fox-wind.webp">
+<img id="target" alt="蘑菇精灵" src="../../../design/game-replica/motu-out/pack/mob-mushroom-puff.webp">
+<div id="shot"></div><div id="cheer" aria-live="polite"></div>
+</div>
+<article><small id="context"></small><h1 id="phrase"></h1><div id="options"></div><div id="tip" role="status"></div></article>
+<div id="win" hidden><div id="award" role="dialog" aria-labelledby="title">
+<div id="medal"><img alt="闪电球勋章示意" src="../../../design/game-replica/motu-out/pack/icon-thunder-orb.webp"></div>
+<h2 id="title">森林之门已开启！</h2><b>点亮勋章 · 语块探险家</b>
+<p id="result"></p><button id="review" class="primary">回顾刚才的语块</button><button id="again">再玩一次</button>
+</div></div>
+</section>
+<footer>交互样稿 · 使用已有魔触素材，成绩不写入学习记录</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const tasks=[
+['放学了，约爸爸来接你。','Can you ___ me ___ at four?',['pick … up','turn … off','write … down'],0,'pick someone up 表示去接某人。','Can you pick me up at four?'],
+['离开房间前，关掉灯。','Please ___ the lights.',['look for','turn off','pick up'],1,'turn off 可以表示关闭电器。','Please turn off the lights.'],
+['在森林中寻找钥匙。','Let’s ___ the key.',['put on','wake up','look for'],2,'look for 表示寻找。','Let’s look for the key.'],
+['记下开门的密码。','Please ___ the code.',['write down','run out of','turn off'],0,'write down 表示记下来。','Please write down the code.'],
+['在地上捡起一枚金币。','I ___ a coin from the ground.',['looked after','picked up','ran out of'],1,'这次 pick up 表示捡起物品。','I picked up a coin from the ground.']]
+let audio,muted=false,quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,index=0,chain=0,best=0,locked=false,miss=new Set()
+document.body.classList.toggle('dark',matchMedia('(prefers-color-scheme:dark)').matches)
+function controls(){
+ $('theme').textContent=document.body.classList.contains('dark')?'切至浅色':'切至深色'
+ $('sound').textContent=muted?'声音已关':'声音已开'
+ $('motion').textContent=quiet?'恢复动效':'减少动效'
+}
+$('theme').onclick=()=>{document.body.classList.toggle('dark');controls()}
+$('sound').onclick=()=>{muted=!muted;if(muted&&audio){audio.close();audio=null}controls()}
+$('motion').onclick=()=>{quiet=!quiet;if(quiet)document.getAnimations().forEach(a=>a.cancel());controls()}
+function tone(f,to,d=.12,offset=0,vol=.06){
+ if(muted||!audio||document.hidden)return
+ const a=audio,o=a.createOscillator(),g=a.createGain(),s=a.currentTime+offset
+ o.type='sine';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d)
+ g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(vol,s+.009);g.gain.exponentialRampToValueAtTime(.0001,s+d)
+ o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.01)
+}
+function animate(el,frames,duration){
+ if(!quiet)el.animate(frames,{duration,easing:'cubic-bezier(.22,.76,.38,1)'})
+}
+function burst(parent,x,y,num){
+ if(quiet)return
+ for(let j=0;j<num;j++){
+  const b=document.createElement('i'),a=Math.PI*2*j/num,r=40+Math.random()*55
+  b.className='spark';b.style.cssText='left:'+x+'%;top:'+y+'%;background:'+['#ffce42','#8fffd9','#fff9be','#ff8f71'][j%4]
+  parent.append(b)
+  const fx=b.animate([{transform:'scale(.2)'},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(135deg)',opacity:1,offset:.55},{transform:'translate('+Math.cos(a)*r*1.2+'px,'+(Math.sin(a)*r+50)+'px) rotate(260deg)',opacity:0}],{duration:550+j*6})
+  fx.onfinish=fx.oncancel=()=>b.remove()
+ }
+}
+function progress(){
+ $('count').textContent='已完成 '+index+' / 5'
+ $('meter').innerHTML=tasks.map((_,i)=>i<index?'<i class="on"></i>':'<i></i>').join('')
+}
+function render(){
+ const q=tasks[index];progress();$('cheer').textContent='';$('context').textContent=q[0];$('phrase').textContent=q[1];$('tip').textContent='根据场景选择合适的表达。'
+ $('options').replaceChildren()
+ q[2].forEach((v,j)=>{let b=document.createElement('button');b.innerHTML='<span>'+'ABC'[j]+'</span>'+v;b.onclick=()=>answer(j,b,q);$('options').append(b)})
+ locked=false
+}
+function answer(j,b,q){
+ if(locked)return
+ if(!muted&&window.AudioContext){audio??=new AudioContext();audio.resume().catch(()=>{})}
+ if(j!==q[3]){
+  if(!miss.has(index))tone(320,265,.16,0,.028)
+  miss.add(index);chain=0;b.classList.add('hint');$('tip').textContent=q[4];$('cheer').textContent='再试一次';return
+ }
+ locked=true;b.classList.add('yes');$('tip').textContent=q[5]
+ const retry=miss.has(index);chain=retry?0:chain+1;best=Math.max(best,chain);index++;progress()
+ animate($('pet'),[{transform:'scale(1)'},{transform:'translateX(-5px) scale(1.1,.87)'},{transform:'translate(12px,-9px)'},{transform:'none'}],310)
+ animate($('shot'),[{opacity:1},{opacity:1,transform:'translate('+($('scene').clientWidth*.48)+'px,-24px)'}],145)
+ tone(380,870,.13,0,.033)
+ setTimeout(()=>{
+  tone(185,58,.15,0,.115);tone(660,660,.23,.045)
+  if(chain===3||chain===5)tone(990,990,.3,.16)
+  animate($('target'),[{transform:'scale(1.24,.76)'},{transform:'translate(14px,-17px) rotate(13deg)'},{transform:'scale(.94,1.08)'},{transform:'none'}],370)
+  burst($('scene'),76,62,chain>=3?18:10)
+  $('cheer').textContent=retry?'这次用对了！':chain===3?'连对三题！':index===5?'大门开启！':chain===1?'答对了！':'连续答对 '+chain+' 题'
+ },quiet?0:145)
+ setTimeout(index===tasks.length?finish:render,quiet?1250:1420)
+}
+function finish(){
+ $('win').hidden=false;$('result').textContent='完成 5 个场景，最长连续答对 '+best+' 题。'
+ animate($('medal'),[{transform:'scale(.36) rotate(-22deg)'},{transform:'scale(1.16) rotate(6deg)'},{transform:'scale(.96)'},{transform:'none'}],720)
+ burst($('award'),50,25,28);[523,659,784,1046].forEach((f,i)=>tone(f,f,.49,i*.105,.045))
+ $('review').focus({preventScroll:true})
+}
+$('again').onclick=()=>{index=chain=best=0;miss.clear();$('win').hidden=true;render()}
+$('review').onclick=()=>{
+ $('win').hidden=true;$('context').textContent='本关回顾';$('phrase').textContent='同一个 pick up，两种用法';$('tip').textContent=''
+ $('options').replaceChildren()
+ tasks.forEach(q=>{const el=document.createElement('div');el.textContent=q[5];$('options').append(el)})
+ let b=document.createElement('button');b.textContent='再玩一次';b.onclick=$('again').onclick;$('options').append(b)
+}
+controls();render()
+</script>
+</html>

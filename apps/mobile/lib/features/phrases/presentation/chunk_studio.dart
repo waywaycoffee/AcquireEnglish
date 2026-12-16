@@ -1,3 +1,4 @@
+import 'private_reference_screen.dart';
 import 'package:flutter/material.dart';
 import '../../sync/data/acquire_api_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -162,6 +163,7 @@ class _StudioState extends ConsumerState<ChunkStudioDirectory> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                const ReferenceLink(),
                 _StoryCard(
                   key: ValueKey(story.map((c) => c.id).join('|')),
                   scenes: story,

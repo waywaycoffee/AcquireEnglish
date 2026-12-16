@@ -1,3 +1,4 @@
+import '../../../shared/presentation/learning_palette.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -194,13 +195,19 @@ class ReviewTodaySection extends ConsumerWidget {
       }
     }
 
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color muted = AppDesignTokens.textSecondary;
-    final Color accent = AppDesignTokens.navAccent;
+    final Color ink = LearningPalette.ink;
+    final Color muted = LearningPalette.muted;
+    final Color accent = LearningPalette.accent;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
+        Container(
+          width: double.infinity,
+          decoration:BoxDecoration(color:LearningPalette.soft,borderRadius:BorderRadius.circular(22)),
+          padding:const EdgeInsets.all(18),
+          child: Row(children:[
+            Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(
           headline,
           style: TextStyle(
@@ -226,6 +233,11 @@ class ReviewTodaySection extends ConsumerWidget {
             ),
           ),
         ],
+            ])),
+            const SizedBox(width:10),
+            Image.asset('assets/img/ae_medal_4.webp',width:78,height:78,cacheWidth:192,excludeFromSemantics:true),
+          ]),
+        ),
         const SizedBox(height: 16),
         SizedBox(
           width: double.infinity,
@@ -233,7 +245,7 @@ class ReviewTodaySection extends ConsumerWidget {
             onPressed: onCta,
             style: FilledButton.styleFrom(
               backgroundColor: accent,
-              foregroundColor: AppDesignTokens.onAccent,
+              foregroundColor: LearningPalette.onAction,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -400,9 +412,9 @@ class ReviewTodaySection extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
-                color: AppDesignTokens.appWhite,
+                color: LearningPalette.panel,
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: AppDesignTokens.borderGray),
+                border: Border.all(color: LearningPalette.line),
               ),
               child: Text(
                 'Pro 试用剩余 $trialDays 天',
@@ -477,12 +489,12 @@ class _CountPill extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: AppDesignTokens.borderGray),
+              border: Border.all(color: LearningPalette.line),
             ),
             child: Text(
               label,
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
+                color: LearningPalette.ink,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
@@ -503,7 +515,7 @@ class _SceneRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color accent = AppDesignTokens.navAccent;
+    final Color accent = LearningPalette.accent;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
@@ -516,7 +528,7 @@ class _SceneRow extends StatelessWidget {
               height: 48,
               child: course == null
                   ? ColoredBox(
-                      color: AppDesignTokens.navAccentSoft,
+                      color: LearningPalette.soft,
                       child: Icon(Icons.movie_outlined, color: accent, size: 20),
                     )
                   : EnsuringCoursePoster(
@@ -535,7 +547,7 @@ class _SceneRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppDesignTokens.textPrimary,
+                    color: LearningPalette.ink,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),
@@ -635,7 +647,7 @@ class _WeekTrace extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: studied ? accent : Colors.transparent,
                       border: Border.all(
-                        color: studied ? accent : AppDesignTokens.borderGray,
+                        color: studied ? accent : LearningPalette.line,
                         width: 2,
                       ),
                     ),
@@ -654,7 +666,7 @@ class _WeekTrace extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppDesignTokens.textSecondary,
+                      color: LearningPalette.muted,
                     ),
                   ),
                 ],

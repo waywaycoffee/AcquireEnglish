@@ -289,7 +289,7 @@ class _MobMotion extends FlowDelegate {
         m.boss,
         size,
       );
-      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit);
+      final double kick = battle._quietFx ? 0 : battleRecoil(now - m.lastHit) * (m.skillHit ? 1.42 : 1.0);
       final double beat = battle._quietFx
           ? 0
           : sin(now * (m.boss ? 3.4 : 6.2) + m.x * 9);

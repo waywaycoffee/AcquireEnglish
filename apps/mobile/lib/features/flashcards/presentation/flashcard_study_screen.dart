@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_palette.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
 import '../../shared/presentation/card_motion.dart';
@@ -101,14 +102,14 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
       }),
     );
     return Scaffold(
-      backgroundColor: VocabTheme.bg,
+      backgroundColor: LearningPalette.canvas,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        backgroundColor: VocabTheme.bg,
+        backgroundColor: LearningPalette.canvas,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: VocabTheme.textPrimary,
+        foregroundColor: LearningPalette.ink,
         title: const Text(
-          '闪卡复习',
+          '单词卡',
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 19),
         ),
       ),
@@ -125,7 +126,7 @@ class _FlashcardStudyScreenState extends ConsumerState<FlashcardStudyScreen> {
                 Text(
                   flashcardErrorMessage(error),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: VocabTheme.textSecondary),
+                  style: TextStyle(fontSize: 13, color: LearningPalette.muted),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
@@ -290,8 +291,8 @@ class _CardBodyState extends ConsumerState<_CardBody>
                 icon: const Icon(Icons.flip, size: 18),
                 label: Text(_showBack ? '翻回正面' : '翻到背面'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: VocabTheme.accent,
-                  side: BorderSide(color: VocabTheme.accent.withValues(alpha: 0.5)),
+                  foregroundColor: LearningPalette.accent,
+                  side: BorderSide(color: LearningPalette.accent.withValues(alpha: 0.5)),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -331,9 +332,9 @@ class _CardFront extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: VocabTheme.card,
+        color: LearningPalette.panel,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: VocabTheme.border),
+        border: Border.all(color: LearningPalette.line),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -416,7 +417,7 @@ class _CardFront extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.5,
-                color: VocabTheme.textSecondary,
+                color: LearningPalette.muted,
               ),
             ),
           ),
@@ -448,7 +449,7 @@ class _WordPill extends StatelessWidget {
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w900,
-              color: VocabTheme.accent,
+              color: LearningPalette.accent,
             ),
           ),
           const SizedBox(width: 5),
@@ -533,9 +534,9 @@ class _ScenePlaceholder extends StatelessWidget {
               OutlinedButton(
                 onPressed: onRetry,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: VocabTheme.accent,
+                  foregroundColor: LearningPalette.accent,
                   side: BorderSide(
-                    color: VocabTheme.accent.withValues(alpha: 0.5),
+                    color: LearningPalette.accent.withValues(alpha: 0.5),
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(11),
@@ -561,9 +562,9 @@ class _CardBack extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
       decoration: BoxDecoration(
-        color: VocabTheme.card,
+        color: LearningPalette.panel,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: VocabTheme.border),
+        border: Border.all(color: LearningPalette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -576,13 +577,13 @@ class _CardBack extends StatelessWidget {
                   fontSize: 12,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0.4,
-                  color: VocabTheme.accent,
+                  color: LearningPalette.accent,
                 ),
               ),
               const Spacer(),
               Text(
                 '${card.words.length} 词',
-                style: TextStyle(fontSize: 11, color: VocabTheme.textMuted),
+                style: TextStyle(fontSize: 11, color: LearningPalette.muted),
               ),
             ],
           ),
@@ -592,7 +593,7 @@ class _CardBack extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               height: 1.75,
-              color: VocabTheme.textPrimary,
+              color: LearningPalette.ink,
             ),
           ),
           const SizedBox(height: 14),
@@ -603,7 +604,7 @@ class _CardBack extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: VocabTheme.textSecondary,
+                  color: LearningPalette.muted,
                 ),
               ),
               const SizedBox(width: 6),
@@ -615,7 +616,7 @@ class _CardBack extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w900,
-                      color: VocabTheme.accent,
+                      color: LearningPalette.accent,
                     ),
                   ),
                 ),
@@ -626,7 +627,7 @@ class _CardBack extends StatelessWidget {
             Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
               decoration: BoxDecoration(
-                color: VocabTheme.accentSoft,
+                color: LearningPalette.soft,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
@@ -640,7 +641,7 @@ class _CardBack extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           height: 1.45,
-                          color: VocabTheme.textPrimary,
+                          color: LearningPalette.ink,
                         ),
                       ),
                     ),
@@ -673,9 +674,9 @@ class _StoryHint extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       decoration: BoxDecoration(
-        color: VocabTheme.card,
+        color: LearningPalette.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: VocabTheme.border),
+        border: Border.all(color: LearningPalette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -685,7 +686,7 @@ class _StoryHint extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w900,
-              color: VocabTheme.textPrimary,
+              color: LearningPalette.ink,
             ),
           ),
           const SizedBox(height: 8),
@@ -701,7 +702,7 @@ class _StoryHint extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12.5,
                   height: 1.5,
-                  color: VocabTheme.textSecondary,
+                  color: LearningPalette.muted,
                 ),
               ),
             ),
@@ -727,9 +728,9 @@ class _TranslateBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       decoration: BoxDecoration(
-        color: VocabTheme.card,
+        color: LearningPalette.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: VocabTheme.border),
+        border: Border.all(color: LearningPalette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -739,7 +740,7 @@ class _TranslateBox extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w900,
-              color: VocabTheme.textPrimary,
+              color: LearningPalette.ink,
             ),
           ),
           const SizedBox(height: 8),
@@ -749,19 +750,19 @@ class _TranslateBox extends StatelessWidget {
             minLines: 4,
             maxLines: 8,
             textCapitalization: TextCapitalization.sentences,
-            style: TextStyle(fontSize: 14, height: 1.55, color: VocabTheme.textPrimary),
+            style: TextStyle(fontSize: 14, height: 1.55, color: LearningPalette.ink),
             decoration: InputDecoration(
               hintText: '用英文把这个故事写出来，尽量用上卡片上的词…',
-              hintStyle: TextStyle(fontSize: 13, color: VocabTheme.textMuted),
+              hintStyle: TextStyle(fontSize: 13, color: LearningPalette.muted),
               filled: true,
-              fillColor: VocabTheme.bg,
+              fillColor: LearningPalette.canvas,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: VocabTheme.border),
+                borderSide: BorderSide(color: LearningPalette.line),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: VocabTheme.border),
+                borderSide: BorderSide(color: LearningPalette.line),
               ),
             ),
           ),
@@ -811,12 +812,12 @@ class _GradeCard extends StatelessWidget {
     final Color tone = grade.score >= 85
         ? VocabTheme.mastered
         : grade.score >= 60
-        ? VocabTheme.accent
+        ? LearningPalette.accent
         : const Color(0xFFB45309);
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       decoration: BoxDecoration(
-        color: VocabTheme.card,
+        color: LearningPalette.panel,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: tone.withValues(alpha: 0.35)),
       ),
@@ -848,7 +849,7 @@ class _GradeCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: VocabTheme.textSecondary,
+                  color: LearningPalette.muted,
                 ),
               ),
             ],
@@ -896,7 +897,7 @@ class _GradeCard extends StatelessWidget {
                 fontSize: 12.5,
                 height: 1.5,
                 fontWeight: FontWeight.w700,
-                color: VocabTheme.textPrimary,
+                color: LearningPalette.ink,
               ),
             ),
           ],
@@ -919,14 +920,14 @@ class _FeedbackLine extends StatelessWidget {
         style: TextStyle(
           fontSize: 12.5,
           height: 1.5,
-          color: VocabTheme.textSecondary,
+          color: LearningPalette.muted,
         ),
         children: <TextSpan>[
           TextSpan(
             text: '$label：',
             style: TextStyle(
               fontWeight: FontWeight.w900,
-              color: VocabTheme.textPrimary,
+              color: LearningPalette.ink,
             ),
           ),
           TextSpan(text: text),
