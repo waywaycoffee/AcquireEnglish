@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import '../../domain/coach_animation_timeline.dart';
 import '../../domain/face_grid_expression.dart';
 import '../../domain/mia_expression.dart';
+import '../../domain/mia_body.dart';
+import 'mia_arm.dart';
 import '../../domain/mia_gestures.dart';
 import '../../domain/mia_speech.dart';
 import '../../domain/semantic_motion.dart';
@@ -128,9 +130,8 @@ class MiaFace extends StatefulWidget {
         !_anchors.containsKey(personaId) ||
         MediaQuery.disableAnimationsOf(context))
       return fallback;
-    // Keep one continuous silhouette during warm-up and during playback.
-    // The live shader aligns the original blink and lip frames to the same
-    // photograph, so there is no independent head or cartoon arm layer.
+    // Match the resting portrait to the live stage during shader warm-up.
+    // The timeline drives face and hands on one clock.
     return MiaFace(
       key: ValueKey('speech-face-$personaId'),
       speech: speech,
@@ -141,8 +142,8 @@ class MiaFace extends StatefulWidget {
       fallback: personaId == 'mia'
           ? Image.asset(
               'assets/img/digital_human/mia/teacher_waist.webp',
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
+              fit: BoxFit.contain,
+              alignment: Alignment.bottomCenter,
               errorBuilder: (_, __, ___) => fallback,
             )
           : fallback,
@@ -162,6 +163,8 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   ui.FragmentShader? shader;
   final _expression = MiaExpression();
   final _gestures = MiaGestures();
+  final MiaBodyRig _body = MiaBodyRig();
+  final MiaArmLayer _arms = MiaArmLayer();
   @override
   void initState() {
     super.initState();
@@ -173,7 +176,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
       final id = widget.personaId;
       final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
       final assets = <String, String>{
-        if (id == 'mia') 'portrait': 'teacher_waist',
+        if (id == 'mia') 'portrait': 'teacher_studio',
         'closed': 'face_demo_mouth0',
         if (id == 'mia') 'half': 'face_demo_mouth1',
         if (id == 'mia') 'wide': 'face_demo_mouth2',
@@ -227,6 +230,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     ticker.dispose();
+    _arms.dispose();
     shader?.dispose();
     for (final image in images.values) {
       image.dispose();
@@ -249,6 +253,8 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           widget.motion,
           _expression,
           _gestures,
+          _body,
+          _arms,
           _anchors[widget.personaId]!,
           widget.personaId == 'mia',
           widget.expressionOverride,
@@ -269,6 +275,8 @@ class _MiaPainter extends CustomPainter {
     this.motion,
     this.expression,
     this.gestures,
+    this.rig,
+    this.arms,
     this.anchors,
     this.isMia,
     this.expressionHint,
@@ -281,6 +289,8 @@ class _MiaPainter extends CustomPainter {
   final CoachMotion motion;
   final MiaExpression expression;
   final MiaGestures gestures;
+  final MiaBodyRig rig;
+  final MiaArmLayer arms;
   final _FaceAnchors anchors;
   final bool isMia;
   final FaceExpression? expressionHint;
@@ -347,6 +357,22 @@ class _MiaPainter extends CustomPainter {
     // acknowledgement so a long answer doesn't trigger a nod on every loop.
     final weight = .7 * (1 - expression.attention);
     final nod = expression.nod + (gesture.nod - expression.nod) * weight;
+    final MiaBodyFrame? body = isMia
+        ? rig.sample(
+            t,
+            rig.cues.sample(
+              t,
+              turn: speech.turn,
+              motion: motion,
+              active: active,
+              voiced: coarse || speech.articulating,
+              question:
+                  speech.question || expressionHint == FaceExpression.expect,
+              praise: praise,
+              semantic: semantic,
+            ),
+          )
+        : null;
     final values = <double>[
       size.width,
       size.height,
@@ -371,6 +397,12 @@ class _MiaPainter extends CustomPainter {
       anchors.mouth.dx,
       anchors.mouth.dy,
       isMia ? 1 : 0,
+      body?.left.elbow.dx ?? 0,
+      body?.left.elbow.dy ?? 0,
+      body?.right.elbow.dx ?? 0,
+      body?.right.elbow.dy ?? 0,
+      body?.shift ?? 0,
+      body?.lift ?? 0,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);
@@ -395,6 +427,9 @@ class _MiaPainter extends CustomPainter {
       shader.setImageSampler(i, images[keys[i]]!);
     }
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    if (body != null) {
+      arms.paint(canvas, size, body, images['portrait']!);
+    }
   }
 
   @override

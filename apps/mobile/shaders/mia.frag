@@ -18,6 +18,9 @@ uniform vec2 leftEye;
 uniform vec2 rightEye;
 uniform vec2 mouthCenter;
 uniform float miaProfile;
+uniform vec2 leftElbow;
+uniform vec2 rightElbow;
+uniform vec2 spine;
 uniform sampler2D face;
 uniform sampler2D fromLip;
 uniform sampler2D toLip;
@@ -25,6 +28,40 @@ uniform sampler2D eyes;
 uniform sampler2D happy;
 out vec4 fragColor;
 float hill(vec2 p,vec2 radius){vec2 q=p/radius;return exp(-dot(q,q));}
+// The two sleeves share the torso texture. Split at the underarm seam,
+// then project each sleeve along its shoulder-to-elbow bone. The cuff ends
+// inside the forearm cap, independent of pronation at the wrist.
+float seam(float y, float side){
+  float belt=side<0.?288.:280.;
+  return mix(335.,belt,smoothstep(700.,1060.,y))
+         +clamp(y-1225.,0.,175.)*.255;
+}
+vec4 garment(vec2 world,vec2 src,vec4 torso) {
+  float side=world.x<0.?-1.:1.;
+  vec2 shoulder=vec2(side*341.+spine.x*.83,680.-spine.y);
+  vec2 bone=(side<0.?leftElbow:rightElbow)-shoulder;
+  vec2 v=world-shoulder;
+  float along=dot(v,bone)/dot(bone,bone);
+  float across=dot(v,vec2(bone.y,-bone.x))/length(bone);
+  vec2 ref=vec2(341.*side,680.)+vec2(42.*side,514.)*along+
+           vec2(.99668,-.08144*side)*across;
+  float split=seam(src.y,side);
+  float width=abs(src.x-561.);
+  // At the shoulder the two weights meet continuously.
+  float joint=smoothstep(658.,838.,src.y);
+  vec2 coord=mix(src,ref+vec2(561.,0.),joint);
+  float sleeveEdge=abs(coord.x-561.)-seam(coord.y,side);
+  float sleeveMask=smoothstep(-3.,3.,sleeveEdge);
+  vec4 sleeve=texture(face,coord/vec2(1122.,1402.));
+  float cuff=1197.+sqrt(max(0.,86.*86.-across*across))*.73;
+  sleeve*=sleeveMask*(1.-smoothstep(cuff-8.,cuff,coord.y));
+  // Light falls off where fabric turns away from the camera.
+  sleeve.rgb*=1.-.09*clamp((510.-bone.y)/130.,0.,1.);
+  float keep=1.-smoothstep(split-2.,split+2.,width);
+  vec4 trunk=torso*keep;
+  vec4 layered=trunk+sleeve*(1.-trunk.a);
+  return mix(torso,layered,joint);
+}
 void main(){
   vec2 pixel=FlutterFragCoord().xy;
   vec2 p=pixel/size*660.0+vec2(30.,18.);
@@ -34,9 +71,12 @@ void main(){
   const vec2 photo=vec2(1122.,1402.);
   const vec2 origin=vec2(166.,5.);
   const vec2 registration=vec2(1.10,1.);
+  vec2 world=vec2(0.);
   if(miaProfile>.5){
-    float scale=min(photo.x/size.x,photo.y/size.y);
-    vec2 source=pixel*scale+vec2((photo.x-size.x*scale)*.5,0.);
+    float scale=photo.y/min(size.x,size.y);
+    world=(pixel-vec2(.5*size.x,size.y))*scale+vec2(0.,photo.y);
+    float upper=1.-smoothstep(380.,1440.,world.y);
+    vec2 source=world+vec2(561.,0.)-vec2(spine.x,-spine.y*smoothstep(50.,600.,world.y))*upper;
     p=(source-origin)/registration;
   }
   vec2 eyeCenter=(leftEye+rightEye)*.5;
@@ -59,12 +99,8 @@ void main(){
   p.y+=shoulders*h.x*.007*sway;
   // Ease each axis back to the source coordinates near its crop boundary.
   if(miaProfile>.5){
-    // Anchor the hands at the waist. Let the shoulders follow the spine
-    // without transferring a nod or head turn down into the elbows.
     vec2 source=origin+original*registration;
-    float torso=1.-smoothstep(490.,1260.,source.y);
-    vec2 spine=vec2(4.*sway+3.*turn,-4.*breath+2.*nod);
-    p=original+mix(spine,p-original,head)*torso;
+    p=mix(original,p,head);
     vec2 margin=min(source,photo-source);
     p=mix(original,p,smoothstep(vec2(4.),vec2(55.),margin));
   }else{
@@ -85,6 +121,9 @@ void main(){
   vec2 e=(p-eyeCenter-vec2(3.5,-10.))/vec2(162.,82.);
   vec2 faceUV=miaProfile>.5 ? (origin+p*registration)/photo : uv;
   vec4 skin=texture(face,faceUV);
+  if(miaProfile>.5 && world.y>620. && abs(world.x)>198.){
+    skin=garment(world,faceUV*photo,skin);
+  }
   // Register the smile lip line to the neutral face before blending.
   float lipArea=hill(p-(mouthCenter-vec2(0.,14.)),vec2(86.,47.));
   vec2 delta=vec2(.16*(p.x-mouthCenter.x),-10.)*lipArea;
@@ -96,5 +135,6 @@ void main(){
   vec4 grin=texture(happy,uv);
   vec4 expression=mix(mix(skin,grin,.48*smile*miaProfile),texture(eyes,uv),blink);
   skin=mix(skin,expression,1.-smoothstep(.5,1.,dot(e,e)));
-  fragColor=mix(skin,lips,1.-smoothstep(.48,1.,dot(l,l)));
+  vec4 result=mix(skin,lips,1.-smoothstep(.48,1.,dot(l,l)));
+  fragColor=miaProfile>.5 && (world.y<0. || abs(world.x)>701.) ? vec4(0.) : result;
 }

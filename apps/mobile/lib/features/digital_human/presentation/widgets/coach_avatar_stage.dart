@@ -8,6 +8,7 @@ import 'face_grid_avatar.dart';
 import '../../domain/mia_speech.dart';
 import 'mia_face.dart';
 import 'coach_landscape.dart';
+import 'coach_portrait_frame.dart';
 
 /// Characters that ship a face-grid pack under `assets/img/digital_human/<id>/`.
 const Set<String> kFaceGridChars = <String>{
@@ -188,36 +189,33 @@ class CoachAvatarStage extends StatelessWidget {
                 : speaking
                 ? const Color(0xff169dda)
                 : const Color(0xff689dca);
-            return Container(
-              width: dim,
-              height: dim,
-              padding: EdgeInsets.all(math.min(5, dim * .032)),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: .94),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: accent.withValues(alpha: .54),
-                  width: 1.3,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: accent.withValues(alpha: .13),
-                    spreadRadius: 5,
+            return SizedBox.square(
+              dimension: dim,
+              child: CoachPortraitFrame(
+                fullBody: gridChar == 'mia' && speech != null && !reduceMotion,
+                inset: math.min(5, dim * .032),
+                frame: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .94),
+                  border: Border.all(
+                    color: accent.withValues(alpha: .54),
+                    width: 1.3,
                   ),
-                  const BoxShadow(
-                    color: Color(0x240e5573),
-                    offset: Offset(0, 6),
-                    blurRadius: 18,
-                  ),
-                ],
-              ),
-              child: ClipOval(
-                child: ColoredBox(
-                  color: gridChar != null
-                      ? const Color(0xFFEDE9E4)
-                      : const Color(0xFF18122A),
-                  child: portrait,
+                  boxShadow: [
+                    BoxShadow(
+                      color: accent.withValues(alpha: .13),
+                      spreadRadius: 5,
+                    ),
+                    const BoxShadow(
+                      color: Color(0x240e5573),
+                      offset: Offset(0, 6),
+                      blurRadius: 18,
+                    ),
+                  ],
                 ),
+                faceColor: gridChar != null
+                    ? const Color(0xFFEDE9E4)
+                    : const Color(0xFF18122A),
+                child: portrait,
               ),
             );
           }
