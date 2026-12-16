@@ -45,10 +45,12 @@ import '../data/coach_english_voices.dart';
 import '../data/companion_voice.dart';
 import '../data/digital_human_catalog.dart';
 import '../data/live_scene_camera.dart';
+import '../data/live_scene_sampler.dart';
 import '../data/livekit_oral_client.dart';
 import '../data/oral_coach_pipeline_client.dart';
 import '../data/scene_word_recognizer.dart';
 import '../domain/coach_animation_timeline.dart';
+import '../domain/coach_speech_chunks.dart';
 import '../domain/coach_explain_style.dart';
 import '../domain/face_grid_expression.dart';
 import '../domain/learning_scenario.dart';
@@ -64,6 +66,7 @@ import 'coach_explain_style_provider.dart';
 import 'coach_explain_style_switch.dart';
 import 'digital_human_picker.dart';
 import 'widgets/coach_avatar_stage.dart';
+import 'widgets/mia_call_stage.dart';
 import 'widgets/oral_diagnosis_card.dart';
 import 'widgets/oral_session_colors.dart';
 import 'widgets/scene_photo_sheet.dart';
@@ -613,6 +616,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   bool _historyLoading = true;
   Player? _speechPlayer;
+  VoidCallback? _cancelPlayback;
   String? _learningSessionId;
   String? _tutorQaSessionId;
   bool _busy = false;
@@ -667,6 +671,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   final Set<String> _sceneSavedWords = <String>{};
   bool _sceneSharing = false;
   bool _liveSceneOn = false;
+  bool _historyOpen = false;
   TutorLessonStep? _tutorStep;
   int _tutorShadowIndex = 0;
   int _tutorDialogueTurns = 0;
@@ -693,7 +698,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _isTutorQaMode ? '按住麦克风继续提问' : '你可以开始说';
 
   List<String> get _tutorLines => tutorSourceLines(widget.articleExcerpt);
-  Timer? _liveSceneTimer;
+  LiveSceneSampler? _sceneSampler;
+  int _cameraRun = 0;
+  bool _switchingCamera = false;
+  bool _endingCall = false;
+  Future<void> _sceneWrites = Future<void>.value();
 
   /// Pre-generated oral Q&A topics from the episode transcript.
   List<String> _talkTopics = const <String>[];
@@ -908,8 +917,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _coachReactionTimer?.cancel();
     _duplexMeterTimer?.cancel();
     _idleReminder.cancel();
-    _liveSceneTimer?.cancel();
+    _cameraRun++;
+    _sceneSampler?.stop();
+    if (_liveSceneOn && _session != null) _clearLiveContext();
     unawaited(_liveSceneCamera.stop());
+    _cancelPlayback?.call();
     unawaited(_speechPlayer?.stop());
     _liveKit.onSpeakingChanged = null;
     unawaited(_liveKit.disconnect());
@@ -1758,6 +1770,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     required int gen,
     Duration startAt = Duration.zero,
     String sourceText = '',
+    bool lastClip = true,
   }) async {
     if (!mounted || gen != _speakGen) return false;
     final Player player = Player();
@@ -1774,6 +1787,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     void finish(bool completed) {
       if (!ended.isCompleted) ended.complete(completed);
     }
+    void cancel() {
+      if (!ready.isCompleted) ready.complete();
+      finish(false);
+    }
+    _cancelPlayback = cancel;
     try {
       // Fail fast on dead coach cache URLs (historically 404 → ~45s silence).
       errorSub = player.stream.error.listen((String _) {
@@ -1812,6 +1830,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       // 真实音频已经出声：用真实时长重排一次口型轴，再按播放位置持续纠偏。
       // 这是"音素级对齐"的可用替代——只有整体相位，但对 3 档口型已经够用。
       _beginDigitalMouth(sourceText);
+      final Uint8List? envelope = ref.read(companionVoiceProvider).envelopeFor(url);
+      if (envelope != null) _mia.envelope(envelope);
       _rebaseDigitalMouthToDuration(player.state.duration);
       _mia.position(player.state.position);
       posSubs.add(player.stream.duration.listen((duration) {
@@ -1843,11 +1863,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         onTimeout: () => false,
       );
       if (!ok || !mounted || gen != _speakGen) return false;
-      await Future<void>.delayed(teacherPlaybackGrace);
+      if (lastClip) await Future<void>.delayed(teacherPlaybackGrace);
       return mounted && gen == _speakGen;
     } catch (_) {
       return false;
     } finally {
+      if (_cancelPlayback == cancel) _cancelPlayback = null;
       await completedSub?.cancel();
       await errorSub?.cancel();
       await playingSub?.cancel();
@@ -2047,6 +2068,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   Future<void> _interruptCoachSpeech() async {
     _speakGen++;
     _endDigitalMouth();
+    _cancelPlayback?.call();
     final Player? player = _speechPlayer;
     _speechPlayer = null;
     try {
@@ -2060,31 +2082,61 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     }
   }
 
-  Future<void> _speakCoach(String text, LearningSettingsState settings) async {
+  Future<void> _speakCoach(
+    String text,
+    LearningSettingsState settings, {
+    bool splitReply = false,
+  }) async {
     final speak = text.trim();
-    if (!mounted || !_started || speak.isEmpty || _holdPressed || _recordingActive) return;
+    if (!mounted ||
+        !_started ||
+        speak.isEmpty ||
+        _holdPressed ||
+        _recordingActive) {
+      return;
+    }
     final current = ref.read(learningSettingsProvider);
     final persona = current.selectedDigitalHuman;
     final speaker = _coachVoice(persona);
-    final String voiceName = coachVoices
-        .where((CoachEnglishVoice voice) => voice.id == speaker)
-        .firstOrNull?.name ?? persona.voiceLabel;
+    final String voiceName =
+        coachVoices
+            .where((CoachEnglishVoice voice) => voice.id == speaker)
+            .firstOrNull
+            ?.name ??
+        persona.voiceLabel;
     final gen = ++_speakGen;
     setState(() {
       _coachSpeaking = true;
       _voicePlaybackLabel = '正在准备老师语音…';
     });
     try {
-      final url = await ref.read(companionVoiceProvider).resolve(
-        current, speak, selected: speaker,
+      final CompanionVoice voice = ref.read(companionVoiceProvider);
+      bool valid() =>
+          mounted &&
+          _started &&
+          gen == _speakGen &&
+          !_recordingActive &&
+          !_holdPressed &&
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id ==
+              persona.id &&
+          _coachVoice(persona) == speaker;
+      final bool completed = await playCoachSpeech(
+        speak,
+        splitReply: splitReply,
+        current: valid,
+        resolve: (String line) =>
+            voice.resolve(current, line, selected: speaker),
+        play: (String line, String url, bool last) {
+          setState(() => _voicePlaybackLabel = voiceName);
+          return _playRemoteTts(
+            url,
+            gen: gen,
+            sourceText: line,
+            lastClip: last,
+          );
+        },
       );
-      if (!mounted || !_started || gen != _speakGen ||
-          ref.read(learningSettingsProvider).selectedDigitalHuman.id != persona.id) return;
-      if (_coachVoice(persona) != speaker) return;
-      setState(() => _voicePlaybackLabel = voiceName);
-      if (!await _playRemoteTts(url, gen: gen, sourceText: speak)) {
-        throw StateError('Voice playback failed');
-      }
+      if (!completed && valid()) throw StateError('Voice playback failed');
     } catch (_) {
       if (!mounted || !_started || gen != _speakGen) return;
       setState(() => _voicePlaybackLabel = '所选音色暂不可用，点消息喇叭重试');
@@ -2481,6 +2533,10 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   Future<void> _applyScenario(LearningScenario scenario) async {
     if (_busy || _coachSpeaking || _openingPending || _recordingActive || _holdPressed) return;
+    if (_liveSceneOn || _switchingCamera) {
+      await _stopLiveSceneShare();
+      if (!mounted || _busy || _recordingActive || _holdPressed) return;
+    }
     if (widget.standalone) _saveHistory();
     _idleReminder.cancel();
     setState(() {
@@ -2512,6 +2568,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                         ]));
       _topicCursor = 0;
       _bubbles.clear();
+      _historyOpen = false;
       _lastRoundTurns = 0;
       _lastRoundExpressions = const <String>[];
       _pendingResay = null;
@@ -2597,7 +2654,11 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive && _liveSceneOn) {
+      unawaited(_stopLiveSceneShare());
+    }
     if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      if (_liveSceneOn || _switchingCamera) unawaited(_stopLiveSceneShare());
       if (_holdPressed || _recordingActive || (_awaitingTranscript && _reviewRoute == null)) {
         unawaited(_cancelHold());
       }
@@ -3059,11 +3120,20 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         _status = _readyStatus;
       });
     }
+    final Future<void> speech = _speakCoach(
+      speakText,
+      settings,
+      splitReply: true,
+    );
+    final int replyGeneration = _speakGen;
     unawaited(
-      _speakCoach(
-        speakText,
-        settings,
-      ).whenComplete(() {
+      speech.whenComplete(() {
+        if (!current() ||
+            _speakGen != replyGeneration ||
+            _holdPressed ||
+            _recordingActive) {
+          return;
+        }
         _resumeArticlePodcast();
         if (_isGuidedTutorLesson) {
           unawaited(_onGuidedLearnerTurnDone(confirmed));
@@ -3319,77 +3389,92 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       backgroundColor: const Color(0xFF1B1438),
       builder: (BuildContext context) {
         return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              ListTile(
-                leading: Icon(
-                  _liveSceneOn
-                      ? Icons.videocam_off_rounded
-                      : Icons.videocam_rounded,
-                  color: Colors.white,
-                ),
-                title: Text(
-                  _liveSceneOn ? '关闭场景直播' : '持续共享场景',
-                  style: const TextStyle(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                ListTile(
+                  leading: const Icon(
+                    Icons.video_call_rounded,
                     color: Colors.white,
-                    fontWeight: FontWeight.w700,
                   ),
+                  title: const Text(
+                    '视频对话',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    '前置镜头 · 点小窗互换。每 5 秒在本机看一次，变化时只分享物品词，按住麦克风说话。',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                  onTap: () => Navigator.pop(context, 'front_live'),
                 ),
-                subtitle: Text(
-                  _liveSceneOn ? '停止摄像头，不再自动更新场景' : '打开摄像头，周期性告诉数字人眼前有什么',
-                  style: const TextStyle(color: Colors.white70),
-                ),
-                onTap: () => Navigator.pop(
-                  context,
-                  _liveSceneOn ? 'stop_live' : 'start_live',
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.photo_camera_rounded,
-                  color: Colors.white,
-                ),
-                title: const Text(
-                  '拍摄真实场景',
-                  style: TextStyle(
+                ListTile(
+                  leading: const Icon(
+                    Icons.flip_camera_android_rounded,
                     color: Colors.white,
-                    fontWeight: FontWeight.w700,
                   ),
+                  title: const Text(
+                    '给老师看实物',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    '后置镜头 · 物品变化时更新词语，不上传照片',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                  onTap: () => Navigator.pop(context, 'start_live'),
                 ),
-                subtitle: const Text(
-                  '给数字人看眼前的东西并识词',
-                  style: TextStyle(color: Colors.white70),
-                ),
-                onTap: () => Navigator.pop(context, 'camera'),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.photo_library_rounded,
-                  color: Colors.white,
-                ),
-                title: const Text(
-                  '从相册选择',
-                  style: TextStyle(
+                ListTile(
+                  leading: const Icon(
+                    Icons.photo_camera_rounded,
                     color: Colors.white,
-                    fontWeight: FontWeight.w700,
                   ),
+                  title: const Text(
+                    '拍摄真实场景',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    '给数字人看眼前的东西并识词',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                  onTap: () => Navigator.pop(context, 'camera'),
                 ),
-                onTap: () => Navigator.pop(context, 'gallery'),
-              ),
-              const SizedBox(height: 8),
-            ],
+                ListTile(
+                  leading: const Icon(
+                    Icons.photo_library_rounded,
+                    color: Colors.white,
+                  ),
+                  title: const Text(
+                    '从相册选择',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  onTap: () => Navigator.pop(context, 'gallery'),
+                ),
+                const SizedBox(height: 8),
+              ],
+            ),
           ),
         );
       },
     );
-    if (action == null || !mounted) return;
-    if (action == 'start_live') {
-      await _startLiveSceneShare();
-      return;
-    }
-    if (action == 'stop_live') {
-      await _stopLiveSceneShare();
+    if (action == null || !mounted || !_started || _endingCall) return;
+    if (action == 'start_live' || action == 'front_live') {
+      await _startLiveSceneShare(
+        action == 'front_live'
+            ? CameraLensDirection.front
+            : CameraLensDirection.back,
+      );
       return;
     }
     try {
@@ -3707,53 +3792,180 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     } catch (_) {}
   }
 
-  Future<void> _startLiveSceneShare() async {
+  // Serialize scene-only patches so a late observation cannot undo a clear.
+  Future<void> _writeLiveContext(OralCoachSession session, String text) {
+    final Future<void> write = _sceneWrites.then(
+      (_) =>
+          _pipelineClient.updateLiveScene(session: session, description: text),
+    );
+    _sceneWrites = write.catchError((Object _) {});
+    return write;
+  }
+
+  void _clearLiveContext() {
+    final OralCoachSession? session = _session;
+    if (session == null) return;
+    unawaited(
+      _writeLiveContext(session, '').catchError((Object _) {
+        // Never carry a stale camera observation into the next recording.
+        if (mounted && identical(_session, session)) _session = null;
+      }),
+    );
+  }
+
+  Future<void> _startLiveSceneShare(CameraLensDirection lens) async {
+    if (_switchingCamera || !_started || _endingCall) return;
+    final bool greet = !_liveSceneOn && lens == CameraLensDirection.back;
+    final int run = ++_cameraRun;
+    bool current() => mounted && run == _cameraRun && _started && !_endingCall;
+    _sceneSampler?.stop();
+    if (_liveSceneOn || _sceneDescription.isNotEmpty) _clearLiveContext();
+    setState(() {
+      _switchingCamera = true;
+      _sceneDescription = '';
+      _sceneImagePath = null;
+      _sceneLabels = const <SceneWordLabel>[];
+      _status = '正在打开摄像头…';
+      _error = null;
+    });
     try {
-      setState(() {
-        _busy = true;
-        _status = '正在打开摄像头…';
-        _error = null;
-      });
-      await _liveSceneCamera.start(prefer: CameraLensDirection.back);
-      if (!mounted) {
-        await _liveSceneCamera.stop();
-        return;
-      }
-      if (!_liveSceneCamera.isReady) {
-        setState(() => _busy = false);
-        return;
-      }
+      await _liveSceneCamera.start(prefer: lens);
+      if (!current()) return;
+      if (!_liveSceneCamera.isReady) throw StateError('摄像头未就绪');
       setState(() {
         _liveSceneOn = true;
-        _busy = false;
-        _status = '场景直播中 · 数字人会跟着眼前物品聊';
+        _switchingCamera = false;
+        _status = _holdMicStatus;
       });
-      _liveSceneTimer?.cancel();
-      _liveSceneTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-        unawaited(_refreshLiveSceneFrame());
-      });
-      await _refreshLiveSceneFrame(forceSpeak: true);
+      String? opening;
+      _sceneSampler = LiveSceneSampler(
+        capture: _liveSceneCamera.takeStillPath,
+        describe: (String path) async {
+          final SceneWordRecognizer recognizer = ref.read(
+            sceneWordRecognizerProvider,
+          );
+          final List<SceneWordLabel> labels = await recognizer.recognize(
+            path,
+            settings: ref.read(learningSettingsProvider),
+            offlineOnly: true,
+            limit: 6,
+          );
+          if (greet && opening == null) {
+            final String nouns = labels
+                .take(3)
+                .map((SceneWordLabel v) => v.word)
+                .join(', ');
+            opening = nouns.isEmpty
+                ? 'What would you like to show me?'
+                : 'I might see $nouns. What are you showing me?';
+          }
+          // Ranking jitter does not mean a new set of objects.
+          if (labels.isEmpty) return '';
+          labels.sort(
+            (SceneWordLabel a, SceneWordLabel b) => a.word.compareTo(b.word),
+          );
+          return recognizer.buildSceneDescription(labels);
+        },
+        publish: (String text) async {
+          if (!current()) return;
+          final LearningSettingsState settings = ref.read(
+            learningSettingsProvider,
+          );
+          if (_usesVoicePipeline(settings)) {
+            await _ensurePipelineSession(settings);
+            final OralCoachSession? session = _session;
+            if (!current() || session == null) return;
+            await _writeLiveContext(session, text);
+          }
+          if (!current()) return;
+          final String? line = opening;
+          opening = '';
+          setState(() => _sceneDescription = text);
+          if (line != null &&
+              line.isNotEmpty &&
+              !_busy &&
+              !_openingPending &&
+              !_holdPressed &&
+              !_recordingActive &&
+              !_coachSpeaking) {
+            setState(
+              () => _bubbles.add(_ChatBubble(role: 'coach', text: line)),
+            );
+            _scrollChatToEnd();
+            unawaited(_speakCoach(line, settings));
+          }
+        },
+      )..start();
     } catch (error) {
-      await _liveSceneCamera.stop();
-      if (mounted) {
-        setState(() {
-          _liveSceneOn = false;
-          _busy = false;
-          _error = '场景直播失败：${_pretty(error)}';
-        });
+      if (!current()) return;
+      await _stopLiveSceneShare();
+      if (mounted && !_liveSceneOn && !_switchingCamera) {
+        setState(() => _error = '无法打开摄像头：${_pretty(error)}');
       }
     }
   }
 
+  void _flipLiveCamera() {
+    final CameraLensDirection? lens =
+        _liveSceneCamera.controller?.description.lensDirection;
+    if (!_liveSceneOn || _switchingCamera || lens == null) return;
+    unawaited(
+      _startLiveSceneShare(
+        lens == CameraLensDirection.front
+            ? CameraLensDirection.back
+            : CameraLensDirection.front,
+      ),
+    );
+  }
+
   Future<void> _stopLiveSceneShare() async {
-    _liveSceneTimer?.cancel();
-    _liveSceneTimer = null;
-    await _liveSceneCamera.stop();
-    if (!mounted) return;
+    if (!_liveSceneOn && !_switchingCamera) return;
+    _cameraRun++;
+    _sceneSampler?.stop();
+    _sceneSampler = null;
+    _clearLiveContext();
     setState(() {
       _liveSceneOn = false;
-      _status = _sceneDescription.isEmpty ? '你可以开始说' : '场景直播已关闭';
+      _switchingCamera = false;
+      _sceneDescription = '';
+      _sceneLabels = const <SceneWordLabel>[];
+      _sceneImagePath = null;
+      if (!_recordingActive && !_coachSpeaking) _status = _readyStatus;
     });
+    await _liveSceneCamera.stop();
+  }
+
+  Widget _cameraFeed() {
+    final CameraController? camera = _liveSceneCamera.controller;
+    if (_switchingCamera || camera == null || !camera.value.isInitialized) {
+      return const ColoredBox(
+        color: Color(0xff172735),
+        child: Center(child: CircularProgressIndicator.adaptive()),
+      );
+    }
+    return ValueListenableBuilder<CameraValue>(
+      valueListenable: camera,
+      builder: (BuildContext context, CameraValue value, Widget? child) {
+        final Size? size = value.previewSize;
+        if (size == null) return const SizedBox.shrink();
+        final bool portrait =
+            value.deviceOrientation == DeviceOrientation.portraitUp ||
+            value.deviceOrientation == DeviceOrientation.portraitDown;
+        // Keep the same field of view after swapping a portrait preview
+        // into a landscape pane. The recognizer also sees the entire frame.
+        return ColoredBox(
+          color: const Color(0xff172735),
+          child: FittedBox(
+            child: SizedBox(
+              width: portrait ? size.height : size.width,
+              height: portrait ? size.width : size.height,
+              child: child,
+            ),
+          ),
+        );
+      },
+      child: CameraPreview(camera, key: ObjectKey(camera)),
+    );
   }
 
   Future<List<SceneWordLabel>> _filterSceneLabels(
@@ -3784,57 +3996,6 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       for (final WordEntry entry in ref.read(wordBookProvider))
         if (entry.favorite) normalizeWord(entry.word),
     }..remove('');
-  }
-
-  Future<void> _refreshLiveSceneFrame({bool forceSpeak = false}) async {
-    if (!_liveSceneOn || _busy || _recordingActive || _coachSpeaking) return;
-    final String? path = await _liveSceneCamera.takeStillPath();
-    if (path == null || !mounted) return;
-    final LearningSettingsState settings = ref.read(learningSettingsProvider);
-    try {
-      final List<SceneWordLabel> raw = await ref
-          .read(sceneWordRecognizerProvider)
-          .recognize(path, settings: settings, limit: 8);
-      final List<SceneWordLabel> labels = await _filterSceneLabels(raw);
-      if (!mounted || !_liveSceneOn) return;
-      final String description = ref
-          .read(sceneWordRecognizerProvider)
-          .buildSceneDescription(labels);
-      final bool changed = description != _sceneDescription;
-      setState(() {
-        _sceneImagePath = path;
-        _sceneLabels = labels;
-        _sceneDescription = description;
-      });
-      if (!changed && !forceSpeak) return;
-      if (_usesVoicePipeline(settings)) {
-        await _ensurePipelineSession(settings);
-        final OralCoachSession? session = _session;
-        if (session != null) {
-          await _pipelineClient.updateContext(
-            session: session,
-            context: _videoContext(settings: settings),
-          );
-        }
-      }
-      if (forceSpeak && mounted) {
-        final String nouns = labels
-            .take(3)
-            .map((SceneWordLabel item) => item.word)
-            .join(', ');
-        final String line = labels.isEmpty
-            ? 'I can see your camera now. What is in front of you?'
-            : 'I can see your live scene with $nouns. What are you looking at?';
-        setState(() {
-          _bubbles.add(_ChatBubble(role: 'coach', text: line));
-          _status = '场景直播中';
-        });
-        _scrollChatToEnd();
-        await _speakCoach(line, settings);
-      }
-    } catch (_) {
-      // Keep streaming; transient ML failures are OK.
-    }
   }
 
   Future<void> _presentScenePhoto(String imagePath) async {
@@ -4021,6 +4182,16 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
   }
 
   Future<void> _hangUp() async {
+    if (_endingCall) return;
+    _endingCall = true;
+    try {
+      await _finishCall();
+    } finally {
+      _endingCall = false;
+    }
+  }
+
+  Future<void> _finishCall() async {
     _podcastPausedForQuestion = false;
     await _pauseArticlePodcast();
     _idleReminder.cancel();
@@ -4031,6 +4202,8 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     _oralGeneration++;
     if (!mounted || !_started) return;
     await _stopLiveSceneShare();
+    if (_coachSpeaking) await _interruptCoachSpeech();
+    if (!mounted) return;
     _sessionTicker?.cancel();
     _sessionTicker = null;
     _sessionStartedAt = null;
@@ -4050,6 +4223,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
       _lastDueReviewCount = summary.dueReviewCount;
       _lastWrongItemCount = summary.wrongItemCount;
     } catch (_) {}
+    if (!mounted) return;
     final List<_ChatBubble> round = _bubbles.skip(_roundStartBubble).toList();
     final Set<String> expressions = <String>{
       for (final _ChatBubble bubble in round)
@@ -4428,93 +4602,96 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
         ? '思考中'
         : '等你开口';
     final stageLabel = '${persona.displayName}  ·  $stageStatus';
-    final Widget avatarStage = Stack(
-      fit: StackFit.expand,
-      children: <Widget>[
-        CoachAvatarStage(
-          speech: _duplexLive ? null : _mia,
-          pulse: _orbPulse,
-          speaking: avatarSpeaking,
-          listening: avatarListening,
-          label: stageLabel,
-          imageAsset: persona.assetPath,
-          // Show atlas as soon as the oral stage opens (not only after start).
-          spriteAsset: useCartoonLips ? persona.motionAtlasPath : null,
-          encouraging: _coachEncouraging,
-          expressionOverride: _coachReaction ?? _speechFaceHint,
-          thinking: avatarThinking,
-          displayName: persona.displayName,
-          mouth: !avatarSpeaking
-              ? CoachViseme.closed
-              : (_mouthTimeline != null ? _coachMouth : null),
-        ),
-        if (_liveSceneOn ||
-            (_sceneImagePath != null && File(_sceneImagePath!).existsSync()))
-          Positioned(
-            right: 8,
-            top: 8,
-            child: GestureDetector(
-              onTap: () {
-                if (_liveSceneOn) {
-                  unawaited(_stopLiveSceneShare());
-                  return;
-                }
-                final String? path = _sceneImagePath;
-                if (path != null) {
-                  unawaited(_presentScenePhoto(path));
-                }
-              },
-              child: Container(
-                width: 64,
-                height: 84,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: _liveSceneOn
-                        ? const Color(0xFF34D399)
-                        : Colors.white.withValues(alpha: 0.7),
-                    width: 2,
-                  ),
-                  boxShadow: const <BoxShadow>[
-                    BoxShadow(color: Color(0x66000000), blurRadius: 10),
-                  ],
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: <Widget>[
-                    if (_liveSceneOn && _liveSceneCamera.controller != null)
-                      CameraPreview(_liveSceneCamera.controller!)
-                    else if (_sceneImagePath != null)
-                      Image.file(File(_sceneImagePath!), fit: BoxFit.cover),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: Container(
-                        width: double.infinity,
-                        color: const Color(0xAA111827),
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        child: Text(
-                          _liveSceneOn
-                              ? '直播中'
-                              : (_sceneLabels.isEmpty
+    // Courseware and podcast scripts must stay visible during a lesson.
+    final bool callView = !_hasTutorMaterial &&
+        _podcastLines.isEmpty &&
+        (persona.id == 'mia' || _liveSceneOn);
+    final Widget teacher = CoachAvatarStage(
+      immersive: callView,
+      speech: _duplexLive ? null : _mia,
+      pulse: _orbPulse,
+      speaking: avatarSpeaking,
+      listening: avatarListening,
+      label: stageLabel,
+      imageAsset: persona.assetPath,
+      // Show atlas as soon as the oral stage opens (not only after start).
+      spriteAsset: useCartoonLips ? persona.motionAtlasPath : null,
+      encouraging: _coachEncouraging,
+      expressionOverride: _coachReaction ?? _speechFaceHint,
+      thinking: avatarThinking,
+      displayName: persona.displayName,
+      mouth: !avatarSpeaking
+          ? CoachViseme.closed
+          : (_mouthTimeline != null ? _coachMouth : null),
+    );
+    final Widget avatarStage = _liveSceneOn
+        ? MiaCallStage(
+            teacher: teacher,
+            camera: _cameraFeed(),
+            teacherName: persona.displayName,
+            onFlipCamera: _flipLiveCamera,
+            onClose: () => unawaited(_stopLiveSceneShare()),
+          )
+        : Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              teacher,
+              if (_sceneImagePath != null &&
+                  File(_sceneImagePath!).existsSync())
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: GestureDetector(
+                    onTap: () {
+                      final String? path = _sceneImagePath;
+                      if (path != null) {
+                        unawaited(_presentScenePhoto(path));
+                      }
+                    },
+                    child: Container(
+                      width: 64,
+                      height: 84,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.7),
+                          width: 2,
+                        ),
+                        boxShadow: const <BoxShadow>[
+                          BoxShadow(color: Color(0x66000000), blurRadius: 10),
+                        ],
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          Image.file(File(_sceneImagePath!), fit: BoxFit.cover),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Container(
+                              width: double.infinity,
+                              color: const Color(0xAA111827),
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              child: Text(
+                                (_sceneLabels.isEmpty
                                     ? '场景'
                                     : '${_sceneLabels.length}词'),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          ),
-      ],
-    );
+            ],
+          );
 
     final stage = ColoredBox(
       color: c.sky,
@@ -4595,7 +4772,7 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                       ),
                     ],
                   )
-                : _buildConversation(persona);
+                : _buildConversation(persona, canCollapse: callView);
             final Widget main = wide
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4621,6 +4798,42 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, limits) {
+                      if (callView) {
+                        final bool history = _historyOpen ||
+                            _pendingResay != null ||
+                            (!_started && _lastRoundTurns > 0);
+                        // Keep the stage mounted across caption/history changes.
+                        // The preview, swap state and voice clock belong to it.
+                        final bool side = wide && history;
+                        final double minHeight = history
+                            ? (side ? 212 : 398)
+                            : 198;
+                        final double height = max(limits.maxHeight, minHeight);
+                        final Widget view = SizedBox(
+                          height: height,
+                          child: Flex(
+                            direction: side ? Axis.horizontal : Axis.vertical,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: stage),
+                              if (history)
+                                SizedBox(
+                                  width: side ? limits.maxWidth * .47 : null,
+                                  height: side ? null : max(240, height * .51),
+                                  child: dialogue,
+                                )
+                              else
+                                _callCaption(persona, stageStatus, height < 300),
+                            ],
+                          ),
+                        );
+                        return SingleChildScrollView(
+                          physics: height > limits.maxHeight
+                              ? null
+                              : const NeverScrollableScrollPhysics(),
+                          child: view,
+                        );
+                      }
                       final minimum = wide
                           ? (exercise ? 275.0 : 202.0)
                           : (exercise ? 465.0 : 388.0);
@@ -4777,7 +4990,82 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
     );
   }
 
-  Widget _buildConversation(DigitalHumanPersona persona) {
+  Widget _callCaption(
+    DigitalHumanPersona persona,
+    String status,
+    bool compact,
+  ) {
+    final OralSessionColors c = OralSessionColors.of(context);
+    final _ChatBubble? last = _bubbles.lastOrNull;
+    final bool user = last?.role == 'user';
+    final String text = _error ?? last?.text ?? _activeScenario?.title ??
+        '按住麦克风，和${persona.displayName}聊一聊';
+    final bool correction = last?.diagnosis != null ||
+        (_bubbles.length > 1 && !user &&
+            _bubbles[_bubbles.length - 2].diagnosis != null);
+    final String who = user ? '你' : persona.displayName;
+    return Material(
+      color: c.canvas,
+      child: InkWell(
+        onTap: () => setState(() => _historyOpen = true),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!compact)
+                      Text(
+                        [
+                          who,
+                          if (!user) status,
+                          if (_started) _sessionClockLabel,
+                          if (correction) '查看纠错',
+                        ].join('  ·  '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: c.accent,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    Text(
+                      text,
+                      maxLines: compact ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: _error == null ? c.ink : c.error,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: '展开对话记录',
+                color: c.accent,
+                icon: Icon(correction
+                    ? Icons.rate_review_rounded
+                    : Icons.forum_outlined),
+                onPressed: () => setState(() => _historyOpen = true),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildConversation(
+    DigitalHumanPersona persona, {
+    bool canCollapse = false,
+  }) {
     final c = OralSessionColors.of(context);
     return Column(
       children: [
@@ -4787,7 +5075,15 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
           padding: const EdgeInsets.fromLTRB(14, 6, 12, 0),
           child: Row(
             children: [
-              Icon(Icons.forum_outlined, size: 17, color: c.accent),
+              if (canCollapse && _pendingResay == null &&
+                  (_started || _lastRoundTurns == 0))
+                IconButton(
+                  tooltip: '放大老师',
+                  icon: Icon(Icons.fullscreen_rounded, color: c.accent),
+                  onPressed: () => setState(() => _historyOpen = false),
+                )
+              else
+                Icon(Icons.forum_outlined, size: 17, color: c.accent),
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
@@ -5124,12 +5420,12 @@ class _StudyOralCoachTabState extends ConsumerState<StudyOralCoachTab>
               Row(
                 children: [
                   _DockRoundButton(
-                    label: _liveSceneOn ? '关闭相机' : '相机',
+                    label: _liveSceneOn || _switchingCamera ? '关闭相机' : '相机',
                     icon: _liveSceneOn
                         ? Icons.videocam_rounded
                         : Icons.photo_camera_outlined,
                     active: _liveSceneOn,
-                    onTap: _liveSceneOn
+                    onTap: _liveSceneOn || _switchingCamera
                         ? () => unawaited(_stopLiveSceneShare())
                         : (_busy ? null : () => unawaited(_openSceneCapture())),
                   ),

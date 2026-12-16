@@ -218,3 +218,26 @@ def test_bad_usage_never_breaks_reply_or_creates_a_charge(direct, bad_count):
     )
     assert ask(body)["source"] == "deepseek"
     api.SessionLocal.assert_not_called()
+
+
+@pytest.mark.parametrize("fast", [True, False])
+@pytest.mark.parametrize("feedback", [True, False])
+def test_book_turn_leaves_room_for_self_repair(turn, fast, feedback):
+    body, config, client = turn
+    body.message = "你是陪孩子共读的外教。只用一句不超过18词的简单英语。I have... I mean he has six."
+    body.reading_feedback = feedback
+    config["model"] = "deepseek-chat" if fast else "deepseek-reasoner"
+    post = client.return_value.__aenter__.return_value.post
+    ask(body)
+    messages = post.await_args.kwargs["json"]["messages"]
+    if fast:
+        api.deeptutor.ask.assert_not_awaited()
+    else:
+        assert api.deeptutor.ask.await_args.args[1] == messages
+    prompt = messages[0]["content"]
+    assert messages[-1]["content"] == body.message
+    for cue in ("直接插话", "不打分", "最后改口", "一词或半句", "一起说", "一处关键", "不重问"):
+        assert cue in prompt
+    assert ("[[EDIT]]" in prompt) is feedback
+    if feedback:
+        assert "已自纠" in prompt and "同一处" in prompt

@@ -17,6 +17,15 @@ void main() {
     return sends;
   }
 
+  void haltingAnswer() {
+    expect(feed(-64, 8), 0);
+    expect(feed(-24, 5), 0);
+    for (int i = 0; i < 2; i++) {
+      expect(feed(-64, 9), 0);
+      expect(feed(-30, 5), 0);
+    }
+  }
+
   test('silence and isolated taps never submit a turn', () {
     for (int i = 0; i < 5; i++) {
       expect(feed(-70, 13), 0);
@@ -42,6 +51,73 @@ void main() {
     expect(feed(-34, 6), 0);
     expect(feed(-65, 17), 0);
     expect(feed(-65, 1), 1);
+  });
+
+  test('two clear restarts allow 2240 ms of thinking time, once', () {
+    haltingAnswer();
+    expect(feed(-64, 27), 0);
+    expect(feed(-64, 1), 1);
+    expect(feed(-64, 40), 0);
+  });
+
+  test('the child can continue after 2 s, with silence capped at 2720 ms', () {
+    haltingAnswer();
+    for (int i = 0; i < 3; i++) {
+      expect(feed(-64, 25), 0);
+      expect(feed(-31, 5), 0);
+    }
+    expect(feed(-64, 33), 0);
+    expect(feed(-64, 1), 1);
+  });
+
+  test('normal word gaps and a fluent finish keep the 1440 ms response', () {
+    haltingAnswer();
+    expect(feed(-27, 32), 0);
+    for (int i = 0; i < 3; i++) {
+      expect(feed(-64, 4), 0);
+      expect(feed(-26, 4), 0);
+    }
+    expect(feed(-64, 17), 0);
+    expect(feed(-64, 1), 1);
+  });
+
+  test('brief taps after speech do not restart the silence timer', () {
+    expect(feed(-64, 8), 0);
+    expect(feed(-21, 12), 0);
+    for (int i = 0; i < 2; i++) {
+      expect(feed(-64, 6), 0);
+      expect(feed(-8, 2), 0);
+    }
+    expect(feed(-64, 1), 0);
+    expect(feed(-64, 1), 1);
+  });
+
+  test('meter dropouts cannot count as pauses or trigger a send', () {
+    expect(feed(-64, 8), 0);
+    expect(feed(-25, 12), 0);
+    for (int i = 0; i < 2; i++) {
+      ms += 2000;
+      expect(feed(-64, 2), 0);
+      expect(feed(-31, 5), 0);
+    }
+    expect(feed(-64, 17), 0);
+    expect(feed(-64, 1), 1);
+  });
+
+  test('extra thinking time fits within the remaining recording budget', () {
+    expect(feed(-25, 183), 0);
+    haltingAnswer();
+    expect(ms, 17920);
+    expect(feed(-64, 21), 0);
+    expect(feed(-64, 1), 1);
+    expect(ms, 19680);
+  });
+
+  test('the hard timeout cannot submit a still unfinished answer', () {
+    expect(feed(-22, 240), 0);
+    expect(ms, 19200);
+    expect(feed(-64, 30), 0);
+    expect(gate.add(-64, ms + 80), isFalse);
   });
 
   test('a louder answer over fan noise can finish', () {

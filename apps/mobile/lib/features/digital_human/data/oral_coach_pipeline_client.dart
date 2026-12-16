@@ -111,6 +111,23 @@ class OralCoachPipelineClient {
     );
   }
 
+  /// PATCH only the live scene. An explicit empty string clears the prior
+  /// observation. Omitting it would leave that description on the server.
+  Future<void> updateLiveScene({
+    required OralCoachSession session,
+    required String description,
+  }) async {
+    await _dio.patch<dynamic>(
+      '${session.baseUrl}/api/sessions/${session.id}/context',
+      data: <String, String>{'scene_description': description},
+      options: Options(
+        contentType: Headers.jsonContentType,
+        sendTimeout: const Duration(seconds: 4),
+        receiveTimeout: const Duration(seconds: 4),
+      ),
+    );
+  }
+
   /// Pre-read transcript on the coach server and generate oral Q&A topics.
   Future<List<String>> generateTalkTopics({
     required OralCoachSession session,
