@@ -144,12 +144,18 @@ class _ForestCinemaState extends State<ForestCinema> {
                         aspectRatio: 1,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24),
-                          child: _OriginalFilm(
-                            key: ValueKey<int>(_attempt),
-                            film: _film,
-                            loadMovie: widget.loadMovie,
-                            onRetry: () => _select(_film, retry: true),
-                          ),
+                          child: specialArt.values.contains(_film.id)
+                              ? ForestPortrait(
+                                  id: _film.id,
+                                  size: 410,
+                                  fallback: _film.poster(410),
+                                )
+                              : _OriginalFilm(
+                                  key: ValueKey<int>(_attempt),
+                                  film: _film,
+                                  loadMovie: widget.loadMovie,
+                                  onRetry: () => _select(_film, retry: true),
+                                ),
                         ),
                       ),
                     ),

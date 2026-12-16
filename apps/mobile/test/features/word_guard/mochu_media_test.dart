@@ -7,8 +7,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'previews show active skins and only include ranged enemies when unlocked',
+    () {
+      expect(forestPreview(stageOf(15)!), isNot(contains('moth')));
+      expect(forestPreview(stageOf(17)!), containsAll(['twins', 'moth']));
+      expect(forestPreview(stageOf(22)!), containsAll(['bloom', 'moth']));
+      expect(
+        forestPreview(stageOf(5)!, endless: true),
+        containsAll(specialArt.values),
+      );
+    },
+  );
+  testWidgets('special gallery plays sheets without requesting a movie', (
+    tester,
+  ) async {
+    final requested = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: ForestCinema(
+            initial: 'moth',
+            loadMovie: (id) async {
+              requested.add(id);
+              throw const SocketException('offline');
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('星莓灯蛾'), findsWidgets);
+    expect(find.byType(ForestPortrait), findsWidgets);
+    expect(requested, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
   test('43 action clips use their own namespace and correct character art', () {
-    expect(ForestFilm.catalog, hasLength(71));
+    expect(ForestFilm.catalog, hasLength(74));
     for (final ForestFilm base in ForestFilm.all) {
       for (final String act in base.actions.keys) {
         final String id = '${base.id}_$act';
@@ -60,7 +96,7 @@ void main() {
     expect(
       ForestFilm.all.map((ForestFilm f) => f.id),
       unorderedEquals(
-        'boss1 boss2 boss3 boss4 boss5 boss6 catNight catSnow chainBolt ember flyer frostNova gecko guardShield hamster heal healPulse meteor rapidFire shield slime split summon thornRing wordBurst comet strike aurora'
+        'boss1 boss2 boss3 boss4 boss5 boss6 catNight catSnow chainBolt ember flyer frostNova gecko guardShield hamster heal healPulse meteor rapidFire shield slime split summon thornRing wordBurst comet strike aurora moth bloom twins'
             .split(' '),
       ),
     );
@@ -69,7 +105,7 @@ void main() {
         (ForestFilmGroup g) =>
             ForestFilm.all.where((ForestFilm f) => f.group == g).length,
       ),
-      <int>[5, 6, 6, 8, 3],
+      <int>[5, 9, 6, 8, 3],
     );
     for (final film in ForestFilm.effects) {
       expect(ForestFilm.byId(film.id), same(film));
