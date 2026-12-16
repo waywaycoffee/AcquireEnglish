@@ -21,7 +21,7 @@ enum MiaCallPhase { idle, connecting, online, ended }
 
 class MiaPhoneCall extends ChangeNotifier {
   static const _audio = MethodChannel('acquire/mia_pcm');
-  final MiaSpeech speech = MiaSpeech();
+  final MiaSpeech speech = MiaSpeech(phoneCall: true);
   final ValueNotifier<double> input = ValueNotifier<double>(0);
   final Stopwatch _clock = Stopwatch();
   MiaCallPhase phase = MiaCallPhase.idle;
@@ -37,6 +37,8 @@ class MiaPhoneCall extends ChangeNotifier {
   int _generation = 0;
   int _lastVoice = -1, _lastInput = -1, _lastMicPacket = -1, _lastMeter = -1;
   int _lastSpeechEnd = -1;
+  int? _helpTurn;
+  int _helpOffered = 0, _helpWait = 0;
   bool _everPlayed = false, _disposed = false;
   int get _now => _clock.elapsedMilliseconds;
   bool _valid(int id) => !_disposed && id == _generation && busy;
@@ -70,7 +72,7 @@ class MiaPhoneCall extends ChangeNotifier {
       return '回复有些慢，请确认网络是否稳定。';
     }
     if (_now - math.max(_lastVoice, _lastInput) > 6000) {
-      return '麦克风声音很轻，靠近手机说一句 Hi, Mia!';
+      return _everPlayed ? '慢慢想，先说几个词也可以。' : '麦克风声音很轻，靠近手机说一句 Hi, Mia!';
     }
     return '不用按住麦克风，直接说英语就好。';
   }
@@ -82,6 +84,7 @@ class MiaPhoneCall extends ChangeNotifier {
     note = null;
     muted = speaking = listening = thinking = _everPlayed = false;
     teacher = learner = '';
+    _helpTurn = null;
     _lastVoice = _lastMicPacket = _lastInput = _lastMeter = _lastSpeechEnd = -1;
     seconds = 0;
     notifyListeners();
@@ -221,6 +224,29 @@ class MiaPhoneCall extends ChangeNotifier {
     }
   }
 
+  // The server may finish generating well before the phone finishes playing.
+  // Only acknowledge its single-use offer after audible playback and silence.
+  void _checkForPause() {
+    final turn = _helpTurn;
+    if (turn == null || muted || listening || speaking || thinking) return;
+    final now = _now;
+    if (now - _helpOffered > 30000 || now >= 286000) {
+      _helpTurn = null;
+      return;
+    }
+    if (now - math.max(_lastVoice, _helpOffered) < _helpWait ||
+        _lastVoice <= _lastSpeechEnd ||
+        now - _lastMicPacket > 220 ||
+        now - _lastInput < 1900)
+      return;
+    _helpTurn = null;
+    try {
+      _socket?.add(jsonEncode({'type': 'quiet', 'turn': turn}));
+    } catch (_) {
+      finish('上行连接断开，请重新接通。');
+    }
+  }
+
   void _message(Map<String, dynamic> packet) {
     switch (packet['type']) {
       case 'ready':
@@ -234,12 +260,21 @@ class MiaPhoneCall extends ChangeNotifier {
           if (_now >= 300000) return finish('本次通话已满 5 分钟。');
           final quiet = speaking && _now - _lastVoice > 240;
           if (quiet) speaking = false;
+          _checkForPause();
           if (seconds != _now ~/ 1000 || quiet) {
             seconds = _now ~/ 1000;
             notifyListeners();
           }
         });
+      case 'offer':
+        if (!muted && !listening && phase == MiaCallPhase.online) {
+          _helpTurn = packet['turn'] as int;
+          _helpWait = (packet['wait_ms'] as int).clamp(6500, 15000);
+          _helpOffered = _now;
+        }
+        return;
       case 'clear':
+        _helpTurn = null;
         _play('clear');
         speech.stop();
         speaking = thinking = false;
@@ -269,6 +304,7 @@ class MiaPhoneCall extends ChangeNotifier {
     if (phase != MiaCallPhase.online) return;
     muted = !muted;
     if (muted) {
+      _helpTurn = null;
       input.value = 0;
       listening = false;
     }

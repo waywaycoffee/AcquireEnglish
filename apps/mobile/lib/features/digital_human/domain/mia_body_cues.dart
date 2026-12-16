@@ -31,6 +31,10 @@ class MiaBodyCues {
   double _side = 1;
   double _explainSide = -1;
   bool _generic = false;
+  int _replies = 0;
+  double _handsFreeAt = 0;
+  double? _replyAt;
+  double _accent = 0;
 
   static double _smooth(double x) {
     final double t = x.clamp(0.0, 1.0);
@@ -55,8 +59,41 @@ class MiaBodyCues {
     _side = action == StageAction.explain ? _explainSide : 1;
   }
 
+  // A phone conversation has no word-aligned cues. Let the face carry
+  // short replies and listening, and reserve a single beat for some longer
+  // answers. Index audible replies, never audio packets or VAD events.
+  void _conversation(double now, int turn, CoachMotion motion, bool speaking) {
+    final bool waiting =
+        motion == CoachMotion.listening || motion == CoachMotion.thinking;
+    final bool interrupted = waiting || turn != _turn;
+    if (_action != null &&
+        (interrupted || (!speaking && now - (_lastVoice ?? now) > .32))) {
+      _release ??= now;
+    }
+    if (!speaking || waiting) return;
+    if (turn != _turn) {
+      _turn = turn;
+      _replyAt = now;
+      // A low-discrepancy sequence spaces accents without random frame
+      // changes. ~62% rest, ~28% light emphasis, ~10% broader gestures.
+      _replies++;
+      _accent = (.055 + _replies * .38196601125) % 1.0;
+    }
+    _lastVoice = now;
+    if (_replyAt == null || _accent < .618 || now < _handsFreeAt) return;
+    final bool broad = _accent >= .90;
+    final double age = now - _replyAt!;
+    if (age < (broad ? .74 : .34 + .22 * _accent) || age > 1.35) return;
+    _replyAt = null;
+    _start(now, broad ? StageAction.open : StageAction.explain);
+    _length = broad ? 2.26 : 1.65 + (_accent - .618);
+    _intensity = broad ? .71 : .22 + .58 * (_accent - .618);
+    _handsFreeAt = now + _length + 3.2;
+  }
+
   MiaBodyBeat sample(
     double seconds, {
+    bool phoneCall = false,
     required int turn,
     required CoachMotion motion,
     required bool active,
@@ -68,10 +105,16 @@ class MiaBodyCues {
     if (seconds < _last) {
       // The ticker may restart when the portrait returns to the foreground.
       _turn = null;
+      _handsFreeAt = 0;
+      _replyAt = null;
       _reaction = null;
       _action = null;
     }
     _last = seconds;
+    if (phoneCall) {
+      _conversation(seconds, turn, motion, active && voiced);
+      return _envelope(seconds, phoneCall: true);
+    }
     final bool changed = turn != _turn;
     if (changed) {
       _turn = turn;
@@ -134,13 +177,17 @@ class MiaBodyCues {
       }
     }
     _reaction = reaction;
+    return _envelope(seconds, phoneCall: false);
+  }
 
+  MiaBodyBeat _envelope(double seconds, {required bool phoneCall}) {
     // An interrupted reach should not keep rising while it fades out.
     final double sampleTime = math.min(seconds, _release ?? seconds);
     final double phase = ((sampleTime - _onset) / _length).clamp(0.0, 1.0);
+    final double fade = phoneCall ? .53 : .34;
     final double release = _release == null
         ? 1
-        : 1 - _smooth((seconds - _release!) / .34);
+        : 1 - _smooth((seconds - _release!) / fade);
     if (phase >= 1 || release <= 0) _action = null;
     return (
       action: _action,
@@ -149,8 +196,8 @@ class MiaBodyCues {
       weight: _action == null
           ? 0
           : _intensity *
-                _smooth(phase / .24) *
-                _smooth((1 - phase) / .31) *
+                _smooth(phase / (phoneCall ? .34 : .24)) *
+                _smooth((1 - phase) / (phoneCall ? .44 : .31)) *
                 release,
       side: _side,
     );

@@ -68,6 +68,7 @@ Future<void> openCompanionPractice(
   CompanionPage? page,
   CompanionBook? book,
   bool conversation = false,
+  bool chineseTeacher = false,
   String type = 'reading',
   String level = '',
 }) async {
@@ -90,12 +91,14 @@ Future<void> openCompanionPractice(
           initialCredits: credits,
           level: level,
           conversation: conversation,
+          chineseTeacher: chineseTeacher,
         ));
       }
       if (credits) return _BookBoundary(title: title);
       return TimedTutorRoom(child: ReadingCompanionScreen(
         page: page,
         conversation: conversation,
+        chineseTeacher: chineseTeacher,
         pictureBookId: type == 'tapbook' ? id : null,
         materialId: companionKey([type, id, text]),
         source: source,
@@ -118,11 +121,13 @@ class _BookPractice extends StatefulWidget {
     required this.initialCredits,
     required this.level,
     required this.conversation,
+    required this.chineseTeacher,
   });
 
   final CompanionBook book;
   final String id;
   final String initialText;
+  final bool chineseTeacher;
   final bool initialCredits;
   final String level;
   final bool conversation;
@@ -197,6 +202,7 @@ class _BookPracticeState extends State<_BookPractice> {
       initialConfirmAll: _confirmAll,
       onConfirmAllChanged: (value) => _confirmAll = value,
       conversation: widget.conversation,
+      chineseTeacher: widget.chineseTeacher,
       pictureBookId: widget.id,
       materialId: companionKey(['tapbook', widget.id, '$_index', text]),
       source: '${page.title} · 第 ${page.number} 页',
@@ -271,6 +277,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.initialConfirmAll = false,
     this.onConfirmAllChanged,
     this.conversation = false,
+    this.chineseTeacher = false,
     this.source = '外教伴读',
     this.materialType = 'reading',
     this.chunkText = '',
@@ -290,6 +297,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   final VoidCallback? onNewLesson;
   final String? lessonWarning;
   final String? reviewPrompt;
+  final bool chineseTeacher;
   final bool loadingPage;
   final bool initialConfirmAll;
   final ValueChanged<bool>? onConfirmAllChanged;
@@ -377,7 +385,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     return page != null && page.total > 0 && page.number == page.total;
   }
 
+  bool get _chineseTeacher => widget.lesson?.chineseTeacher ?? widget.chineseTeacher;
+  bool _chineseAnswer(String text) => _chineseTeacher && RegExp('[一-龥]').hasMatch(text);
+
   ReadingGuide _pageGuide() => ReadingGuide(_guideText,
+      chineseTeacher: _chineseTeacher,
       reviewPrompt: widget.reviewPrompt, lastPage: _lastStoryPage);
   late ReadingGuide _guide = _pageGuide();
   bool _free = false;
@@ -539,7 +551,21 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _error = null;
     _failedLine = null;
     _voiceNotice = _focus == null ? _unclearPicture : null;
-    await _deliver(_pictureTurn?.opening ?? _focus?.ask ?? 'What do you notice in the picture?');
+    await _deliver(_pictureTurn?.opening ?? _pictureQuestion(_focus));
+  }
+
+  String _pictureQuestion(PictureObservation? item) {
+    if (!_chineseTeacher) return item?.ask ?? 'What do you notice in the picture?';
+    final side = switch (item?.side) {
+      'left' => '左边', 'right' => '右边', _ => '这张图',
+    };
+    return '看一看$side，你发现了什么？';
+  }
+
+  String _pictureHint(PictureObservation item) {
+    if (!_chineseTeacher) return item.hint;
+    return item.word.isEmpty ? '从图里找一个你认识的东西，指给我看看。'
+        : '找一找和“${item.word}”有关的地方。';
   }
 
   void _toggleConversation() {
@@ -558,7 +584,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _pictureTurn = null;
     _free = !_free;
     if (!_free) widget.book?.onPageChanged(lesson.pageIndex);
-    unawaited(_deliver(_free
+    unawaited(_deliver(_chineseTeacher
+        ? (_free ? '刚才哪一处让你特别好奇？' : '我们接着读。${lesson.question}')
+        : _free
         ? "I'm listening. What's on your mind?"
         : "Let's pick up here. ${lesson.question}"));
   }
@@ -568,6 +596,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (!visual && _chat) {
       final reply = personalReadingReply(
         spoken,
+        chineseTeacher: _chineseTeacher,
         previous: previous,
         recentTeacherLines: _messages.reversed.where((m) => m.role == 'ai')
             .take(8).map((m) => m.text),
@@ -580,10 +609,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       // about the illustration when they ask for help describing their life.
       if (_hadPictureWarmup && _pictureTurn == null && !visual &&
           observation.lessons.isNotEmpty) { return null; }
-      if (wantsModel(spoken)) return observation.detail;
-      if (readingIntent(spoken) == ReadingIntent.help) return observation.hint;
+      if (wantsModel(spoken)) return _chineseTeacher ? '听我读，然后跟着说。 ${observation.detail}' : observation.detail;
+      if (readingIntent(spoken) == ReadingIntent.help) return _pictureHint(observation);
       if (RegExp(r'^(?:what (?:do|can) you see|what is in the picture|图上有什么)[?？.。!！]*$',caseSensitive:false).hasMatch(spoken.trim())) {
-        return observation.detail;
+        return _chineseTeacher ? null : observation.detail;
       }
     }
     if (visual || _free || observation != null) return null;
@@ -620,7 +649,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _focus = item;
     _pictureResultRecorded = false;
     final PictureLesson? plan = item?.lessonFor(_band);
-    _pictureTurn = plan == null ? null : PictureLessonTurn(plan, side: item!.side);
+    _pictureTurn = plan == null ? null : PictureLessonTurn(plan, side: item!.side, chineseTeacher: _chineseTeacher);
     if (_pictureTurn != null) _hadPictureWarmup = true;
   }
 
@@ -693,7 +722,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       await _waitForPicture();
       if (!_sameLearner || generation != _turnGeneration) return;
       if (_picture.items.isEmpty) {
-        await _deliver('Tell me one thing you notice in this picture.');
+        await _deliver(_chineseTeacher ? '你在图里看到了什么？' : 'Tell me one thing you notice in this picture.');
         return;
       }
     }
@@ -702,7 +731,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         !usablePageText(widget.chunkText)) {
       _startPictureTurn(cached);
       _focusIndex = 1;
-      await _deliver(_pictureTurn?.opening ?? cached.ask);
+      await _deliver(_pictureTurn?.opening ?? _pictureQuestion(cached));
       return;
     }
     final line = widget.lesson?.opening ?? _guide.opening;
@@ -716,7 +745,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   bool get _firstQuestion => _messages.where((m) => m.kind != 'note').length == 1;
 
   _ChatMsg _childLine(String text, {CompanionCorrection? feedback}) {
-    final correction = feedback ?? localCompanionCorrection(text);
+    final correction = _chineseAnswer(text) ? null : feedback ?? localCompanionCorrection(text);
     if (correction == null) return _ChatMsg(role: 'child', text: text);
     final previous = _messages.where((m) => m.role == 'ai').lastOrNull?.text ?? '';
     return _ChatMsg(
@@ -787,16 +816,16 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _pictureTurn = null;
         _focus = null;
         if (!freeChat) _recentQuestions.clear();
-        line = exit;
+        line = _chineseTeacher && !_chineseAnswer(exit) ? '这道题先放一放。' : exit;
         endStory = _lastStoryPage;
         if (lesson != null && !lesson.finished) {
           // Never pass or score a question on behalf of the learner.
           if (wasPicture) {
-            line = '$exit ${lesson.question}';
+            line = '$line ${lesson.question}';
           } else if (!lesson.awaitingChoiceTap) {
             lesson.skip();
             widget.onLessonTurn?.call();
-            line = '$exit ${lesson.finished ? lesson.summary : lesson.question}';
+            line = '$line ${lesson.finished ? lesson.summary : lesson.question}';
           }
         }
       }
@@ -808,7 +837,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       _endHandsFree();
       _pictureTurn = null;
       _focus = null;
-      line = endStory
+      line = _chineseTeacher
+          ? (endStory ? '故事读完了，今天就到这里。' : '今天就读到这里，下次再一起读。')
+          : endStory
           ? "That's the end of the story. Thanks for reading with me!"
           : "Let's stop here for today. See you next time!";
     }
@@ -816,7 +847,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (edit != null && !line.toLowerCase().contains(edit.corrected.toLowerCase()) &&
         !line.toLowerCase().contains(edit.natural.toLowerCase())) {
       // Speak the model, never the mistaken words or the written grammar note.
-      line = 'You can say, “${edit.natural}” $line';
+      line = _chineseTeacher
+          ? '${edit.explanation} 跟我说一遍。 ${edit.natural} $line'
+          : 'You can say, “${edit.natural}” $line';
     }
     _recentQuestions.add(line);
     if (_recentQuestions.length > 40) _recentQuestions.removeAt(0);
@@ -866,7 +899,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
         ModalRoute.of(context)?.isCurrent != true) return;
     final String? clue = _pictureTurn != null ? _pictureTurn!.nudge() :
-        _focus?.hint ?? _guided?.reminder ?? _guide.giveNudge();
+        _focus != null ? _pictureHint(_focus!) : _guided?.reminder ?? _guide.giveNudge();
     if (clue != null && clue.isNotEmpty && TimedTutorRoom.of(context)?.windingDown != true) unawaited(_deliver(clue));
   }
 
@@ -1334,6 +1367,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         transcript: text,
         quality: quality,
         alwaysConfirm: _confirmAll,
+        expectChinese: _chineseTeacher,
         lastTeacher: _lastSpokenTeacher,
       );
       final hasDraft =
@@ -1446,7 +1480,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         text,
         splitReply: reply,
         current: current,
-        resolve: (String line) => teacher.resolve(settings, line),
+        resolve: (String line) => _chineseTeacher
+            ? teacher.resolveChineseLesson(settings, line)
+            : teacher.resolve(settings, line),
         play: (String line, String audio, bool last) async {
           _mia.prepare(line);
           if (settings.selectedDigitalHuman.id == 'mia') {
@@ -1514,7 +1550,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       return;
     }
     unawaited(_deliver(_guide.changeQuestion() ??
-        'Which word on this page would you like to explore?'));
+        (_chineseTeacher ? '这页你想先弄懂哪个词？' : 'Which word on this page would you like to explore?')));
   }
 
   Future<void> _advanceLesson(
@@ -1627,7 +1663,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
       if (_chat && intent == ReadingIntent.pause) {
         _endHandsFree();
-        await _deliver("Take your time. I'm listening.");
+        await _deliver(_chineseTeacher ? "慢慢想，我在听。" : "Take your time. I'm listening.");
         return;
       }
       final PictureLessonTurn? turn = _pictureTurn;
@@ -1664,7 +1700,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       if (visual && _picture.items.isEmpty && explicitlyNeedsPicture(spoken)) {
         // A second, text-only model cannot fill in an unseen picture.
         _voiceNotice = _unclearPicture;
-        await _deliver('Can you point out one detail in the picture for me?');
+        await _deliver(_chineseTeacher ? '可以说说图里的一处细节吗？' : 'Can you point out one detail in the picture for me?');
         return;
       }
       if (visual && lesson == null && (_focus == null ||
@@ -1693,7 +1729,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           .read(readingTutorProvider)
           .askTutor(
             cancelToken: token,
-            readingFeedback: correction == null &&
+            readingFeedback: correction == null && !_chineseAnswer(spoken) &&
                 spoken.length <= 150 &&
                 RegExp(r'\b[A-Za-z]+\s+[A-Za-z]+').hasMatch(spoken) &&
                 (intent == ReadingIntent.answer || intent == ReadingIntent.personal),
@@ -1704,6 +1740,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             message: prompt ?? companionTurnPrompt(
               spoken,
               previous: previous,
+              chineseTeacher: _chineseTeacher,
               addingDetail: history.lastOrNull?.role == 'child',
               practiceQuestion: _chat ? '' : _currentQuestion ?? '',
             ),
@@ -1718,7 +1755,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                   },
                 )
                 .toList(),
-            tutorVoiceStyle: 'native_teacher',
+            tutorVoiceStyle: _chineseTeacher ? 'cn_teacher' : 'native_teacher',
             withTts: false,
           )
           .timeout(Duration(seconds: _hasBook ? 9 : 18), onTimeout: () {
@@ -1743,7 +1780,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         if (lesson != null) {
           await _advanceLesson(lesson, spoken);
         } else {
-          await _deliver("Let's leave that picture for now. You can turn the page when you're ready.",
+          await _deliver(_chineseTeacher ? "这幅图先看到这里，准备好就可以翻页。" : "Let's leave that picture for now. You can turn the page when you're ready.",
               endStory: _lastStoryPage);
         }
         return;
@@ -1778,7 +1815,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         return;
       }
       if (_focus != null && visual && requestedWord(spoken) == null) {
-        await _deliver(_focus!.detail);
+        await _deliver(_chineseTeacher ? _pictureHint(_focus!) : _focus!.detail);
         return;
       }
       final word = requestedWord(spoken);
@@ -1789,7 +1826,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         if (!mounted || generation != _turnGeneration || (_hasBook && !_sameLearner)) return;
         if (entry != null && entry.translation.isNotEmpty) {
           await _deliver(
-            '$word 的意思是 ${entry.translation.split("\n").first}。Can you try a sentence with $word?',
+            _chineseTeacher ? '这里可以先记住“$word”的意思。 ${entry.translation.split("\n").first}。'
+                : '$word 的意思是 ${entry.translation.split("\n").first}。Can you try a sentence with $word?',
           );
           return;
         }
@@ -1912,7 +1950,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         });
         await _playLine(modelSentence);
       } else if (outcome == 'hint_retry') {
-        final hint = retryReadingHint(question, focusWords);
+        final hint = retryReadingHint(question, focusWords, chineseTeacher: _chineseTeacher);
         setState(() {
           _awaitingRetry = true;
           _awaitingReadback = false;
@@ -2235,6 +2273,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     };
     final subtitle = [
       subject,
+      if (widget.materialType == 'tapbook') _chineseTeacher ? '中教' : '外教',
       if (page != null && page.total > 0)
         '${page.number} / ${page.total} ${page.unit}',
       if (widget.level.isNotEmpty) widget.level,

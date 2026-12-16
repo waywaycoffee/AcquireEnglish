@@ -184,21 +184,22 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
         if (id == 'mia') 'wide': 'face_demo_mouth2',
         'blink': 'blink_demo',
         'smile': 'face_praise_mouth0',
-        for (final key in [
-          'ae',
-          'ch',
-          'dh',
-          'f',
-          'i',
-          'l',
-          'r',
-          'sh',
-          'th',
-          'u',
-          'v',
-          'w',
-        ])
-          key: 'phoneme/$key',
+        if (!widget.speech.phoneCall)
+          for (final key in [
+            'ae',
+            'ch',
+            'dh',
+            'f',
+            'i',
+            'l',
+            'r',
+            'sh',
+            'th',
+            'u',
+            'v',
+            'w',
+          ])
+            key: 'phoneme/$key',
       };
       await Future.wait(
         assets.entries.map((entry) async {
@@ -207,7 +208,13 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           );
           final codec = await ui.instantiateImageCodec(
             Uint8List.sublistView(data),
-            targetWidth: entry.key == 'portrait' ? 768 : 320,
+            // Live calls need only six images. Keep those at native resolution
+            // on a full-height phone, especially the eyelids and hairline.
+            targetWidth: widget.speech.phoneCall
+                ? null
+                : entry.key == 'portrait'
+                ? 768
+                : 320,
           );
           try {
             final image = (await codec.getNextFrame()).image;
@@ -357,11 +364,12 @@ class _MiaPainter extends CustomPainter {
               _ => FaceExpression.demo,
             },
     };
-    final gesture = gestures.sample(t, intent);
+    final gesture = gestures.sample(t, intent, phoneCall: speech.phoneCall);
     // Blend both cues into a single nod. While listening, favor the one-off
     // acknowledgement so a long answer doesn't trigger a nod on every loop.
     final weight = .7 * (1 - expression.attention);
-    final nod = expression.nod + (gesture.nod - expression.nod) * weight;
+    final reaction = expression.nod * (speech.phoneCall ? .4 : 1.0);
+    final nod = reaction + (gesture.nod - reaction) * weight;
     final MiaBodyFrame? body = isMia
         ? rig.sample(
             t,
@@ -375,7 +383,9 @@ class _MiaPainter extends CustomPainter {
                   speech.question || expressionHint == FaceExpression.expect,
               praise: praise,
               semantic: semantic,
+              phoneCall: speech.phoneCall,
             ),
+            phoneCall: speech.phoneCall,
           )
         : null;
     final MiaHairPose? strands = body == null
@@ -456,7 +466,13 @@ class _MiaPainter extends CustomPainter {
       'smile',
     ];
     for (int i = 0; i < keys.length; i++) {
-      shader.setImageSampler(i, images[keys[i]]!);
+      // Nearest-neighbour sampling makes even a slow breath jump between
+      // adjacent pixels on the hairline, clothing and eyelid textures.
+      shader.setImageSampler(
+        i,
+        images[keys[i]]!,
+        filterQuality: ui.FilterQuality.low,
+      );
     }
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
     if (body != null) {

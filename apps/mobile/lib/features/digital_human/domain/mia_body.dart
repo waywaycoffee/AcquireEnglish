@@ -188,7 +188,11 @@ class MiaBodyRig {
   double _shift = 0;
   double _lift = 0;
 
-  MiaBodyFrame sample(double seconds, MiaBodyBeat beat) {
+  MiaBodyFrame sample(
+    double seconds,
+    MiaBodyBeat beat, {
+    bool phoneCall = false,
+  }) {
     final double dt = _time == null || seconds < _time! ? 1 : seconds - _time!;
     if (_serial != beat.serial || dt >= 1) {
       // If the student interrupts an active movement, start the new reach
@@ -204,10 +208,15 @@ class MiaBodyRig {
     final double breath = math.sin(
       1.49 * seconds + .21 * math.sin(.53 * seconds),
     );
-    final double sway = math.sin(1.11 * seconds);
-    final double w = beat.weight;
+    final double sway = phoneCall
+        ? .36 * math.sin(.83 * seconds) + .22 * math.sin(.46 * seconds)
+        : math.sin(1.11 * seconds);
     _Target move(double side) {
       final bool lead = beat.side == side;
+      // Keep the supporting hand low during unilateral speech accents.
+      final bool support =
+          phoneCall && !lead && beat.action == StageAction.explain;
+      final double w = support ? beat.weight * .16 : beat.weight;
       final double t = beat.phase;
       final double arc = math.sin(math.pi * t);
       final double accent = math.sin(4 * math.pi * t) * arc;
@@ -518,7 +527,7 @@ class MiaBodyRig {
         ),
       };
       // The hands separate on departure and return along a shallow arc.
-      final double bow = 4 * w * (1 - w);
+      final double bow = (phoneCall ? 1.1 : 4.0) * w * (1 - w);
       final _Target? launch = side < 0 ? _launchLeft : _launchRight;
       final double elapsed = ((seconds - _launchTime) / .56).clamp(0.0, 1.0);
       final _Target origin = launch == null
@@ -555,7 +564,9 @@ class MiaBodyRig {
     _rightShoulder.advance(rightGoal, rightLoad, dt);
     final double balance = rightLoad - leftLoad;
     final double effort = (leftLoad + rightLoad) * .5;
-    final double follow = dt >= 1 ? 1 : 1 - math.exp(-dt / .079);
+    final double follow = dt >= 1
+        ? 1
+        : 1 - math.exp(-dt / (phoneCall ? .108 : .079));
     _turn += (balance - _turn) * follow;
     _shift += (sway * 5 + 22 * _turn - _shift) * follow;
     _lift += (breath * 5 + effort * 11 - _lift) * follow;

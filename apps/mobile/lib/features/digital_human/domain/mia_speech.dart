@@ -113,7 +113,7 @@ class _LiveMouth {
     // Follow the last sample for up to two missed 20 ms callbacks, then
     // release even if the device never sends its final silent window.
     final double held = math.min(55, elapsed);
-    final double tau = _target > _from ? 18 : 27;
+    final double tau = _target > _from ? 23 : 34;
     final double value = _target + (_from - _target) * math.exp(-held / tau);
     return elapsed > held ? value * math.exp((held - elapsed) / 25) : value;
   }
@@ -121,7 +121,7 @@ class _LiveMouth {
   void update(double ms, double level) {
     _from = _opening(ms);
     _at = ms;
-    _target = level <= .01 ? 0 : .90 * math.sqrt((level - .01) / .99);
+    _target = level <= .01 ? 0 : .79 * math.sqrt((level - .01) / .99);
     if (_target > 0) _lastVoice = ms;
   }
 
@@ -138,10 +138,13 @@ class _LiveMouth {
 }
 
 class MiaSpeech {
-  MiaSpeech() : _clock = Stopwatch();
+  MiaSpeech({this.phoneCall = false}) : _clock = Stopwatch();
 
   @visibleForTesting
-  MiaSpeech.withClock(this._clock);
+  MiaSpeech.withClock(this._clock, {this.phoneCall = false});
+
+  // Stable through silence, interruption and redial, independently of _live.
+  final bool phoneCall;
 
   static const rest = (a: 'closed', b: 'closed', mix: 0.0);
   final Stopwatch _clock;

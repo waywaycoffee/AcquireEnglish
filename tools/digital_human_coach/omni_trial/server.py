@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import json
 import os
+import re
 import secrets
 from contextlib import suppress
 from pathlib import Path
@@ -23,6 +25,119 @@ class _TrialError(Exception):
     """Only fixed messages in this module may reach the browser."""
 
 
+_PAUSE = re.compile(
+    r"\b(?:wait|pause|stop|hold on|one moment|give me (?:a|one) (?:minute|second)|"
+    r"let me (?:think|finish)|no more|that's all|i(?:'m| am) (?:done|finished)|"
+    r"goodbye|bye|see you|end the (?:call|lesson)|take your time|i(?:'ll| will) wait)\b"
+    r"|等一下|等一等|等等|等我|先停|停一下|暂停|别问|让我想|我想想|慢慢想|不用了|不聊了|不说了|再见|拜拜|结束|下课|挂断",
+    re.I,
+)
+
+_HELP_TEXT = (
+    "The learner paused after your last reply. Stay on that exact topic. "
+    "Say just one short, easier example OR offer two concrete choices in simple English. "
+    "Do not repeat your question, greet again or mention the silence. Then wait."
+)
+
+
+class _QuietHelp:
+    """One optional scaffold per real spoken turn. Never retain transcripts."""
+
+    def __init__(self, patient):
+        self.wait = 12 if patient else 8
+        self.offers = self.sent = self.failed = 0
+        self.synthetic = set()
+        self.help_errors_until = 0.0
+        self.last_loud = -1.0
+        self.start(0, None)
+
+    def start(self, turn, item):
+        self.turn, self.item = turn, item
+        self.stopped = self.heard = self.blocked = False
+        self.audio = self.caption = self.complete = False
+        self.response = self.offered = None
+        self.pending = False
+
+    def observe(self, event, turn, rid):
+        kind = event.get("type")
+        item = event.get("item_id")
+        if kind == "response.created":
+            self.offered = None
+            if self.pending:
+                self.synthetic.add(rid)
+                self.pending = False
+            elif self.stopped and self.response is None:
+                self.response = rid
+            elif self.response is not None and self.response != rid:
+                self.blocked = True
+        elif kind == "input_audio_buffer.speech_stopped" and turn:
+            if item and self.item and item != self.item:
+                return
+            self.item = item or self.item
+            self.stopped = True
+        elif kind == "conversation.item.input_audio_transcription.completed" and turn:
+            if item and self.item and item != self.item:
+                return
+            # A late caption is usable only if it identifies the same utterance.
+            if self.complete and (not item or item != self.item):
+                return
+            self.item = item or self.item
+            text = (event.get("transcript") or "").strip()
+            self.heard = any(c.isalpha() or c.isdigit() for c in text)
+            if not self.heard or _PAUSE.search(text.replace("’", "'")):
+                self.blocked = True
+                self.offered = None
+        elif rid and rid == self.response and not self.complete:
+            if kind == "response.audio.delta" and event.get("delta"):
+                self.audio = True
+            elif kind == "response.audio_transcript.done":
+                text = (event.get("transcript") or "").strip()
+                self.caption = bool(text)
+                if _PAUSE.search(text.replace("’", "'")):
+                    self.blocked = True
+            elif kind == "response.done":
+                self.complete = True
+                if (event.get("response") or {}).get("status") != "completed":
+                    self.blocked = True
+        if (self.complete and self.heard and self.audio and self.caption
+                and not self.blocked and self.offered is None and self.sent < 2):
+            self.blocked = True
+            self.offers += 1
+            self.offered = monotonic()
+            return {"type": "offer", "turn": self.turn, "wait_ms": self.wait * 1000}
+
+    async def acknowledge(self, packet, cloud, last_mic):
+        if self.offered is None or last_mic is None:
+            return
+        try:
+            ack = json.loads(packet.data)
+        except (ValueError, RecursionError):
+            return
+        now = monotonic()
+        if (not isinstance(ack, dict) or type(ack.get("turn")) is not int
+                or ack != {"type": "quiet", "turn": self.turn}
+                or not self.wait <= now - self.offered <= 30
+                or now - last_mic > .45 or now - self.last_loud < .8):
+            return
+        self.offered = None
+        self.sent += 1
+        self.pending = True
+        # Rejecting the text and response request can yield two errors.
+        self.help_errors_until = now + 2
+        try:
+            await cloud.send_json({
+                "type": "conversation.item.create",
+                "item": {"type": "message", "role": "user", "content": [
+                    {"type": "input_text", "text": _HELP_TEXT}
+                ]},
+            })
+            if self.pending:
+                await cloud.send_json({"type": "response.create"})
+        except Exception:
+            self.failed += 1
+            self.pending = False
+
+
 async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
     meter = RealtimeUsage(
         os.getenv("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip(),
@@ -35,6 +150,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
     closing = False
     # Only operational counters. Do not log any audio, text, identity or headers.
     frames = voiced = turns = played = 0
+    help_turn = _QuietHelp(patient) if greeting else None
 
     async def upload():
         nonlocal frames, voiced
@@ -43,18 +159,25 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
         credit = 12.0
         last = None
         async for packet in client:
+            if help_turn and packet.type == WSMsgType.TEXT:
+                if cloud is not None and not active and not closing:
+                    await help_turn.acknowledge(packet, cloud, last)
+                continue
             if (cloud is None or packet.type != WSMsgType.BINARY
                     or len(packet.data) != 1280):
                 raise _TrialError("麦克风数据格式异常，请重新接通。")
             now = monotonic()
+            if help_turn and last is not None and now - last > 1.2:
+                help_turn.offered = None  # Muted or stalled capture.
             credit = min(75.0, credit + (now - (last if last is not None else ready_at)) * 25) - 1
             last = now
             if credit < 0:
                 raise _TrialError("音频发送过快，请重新接通。")
-            if greeting:
+            if help_turn:
                 frames += 1
                 if any(abs(v) > 540 for v in memoryview(packet.data).cast("h")[::8]):
                     voiced += 1
+                    help_turn.last_loud = now
             await cloud.send_json({
                 "type": "input_audio_buffer.append",
                 "audio": base64.b64encode(packet.data).decode("ascii"),
@@ -87,9 +210,19 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
                         code = str(error.get("code") or error.get("type") or "unknown")
                         safe = code.replace("_", "").replace(".", "").replace("-", "")
                         print("Mia upstream error", code if safe.isalnum() and len(code)<64 else "unknown", flush=True)
+                    if help_turn and (help_turn.pending or active in help_turn.synthetic
+                                      or monotonic() < help_turn.help_errors_until):
+                        help_turn.failed += 1
+                        help_turn.pending = False
+                        if active in help_turn.synthetic:
+                            discarded.add(active)
+                            active = None
+                        continue
                     raise _TrialError("实时语音服务暂不可用，请稍后重试。")
                 if kind == "input_audio_buffer.speech_started":
                     turns += 1
+                    if help_turn:
+                        help_turn.start(turns, event.get("item_id"))
                     if active:
                         discarded.add(active)
                     await client.send_json({"type": "clear"})
@@ -106,7 +239,14 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
                     # cancel its successor. Local audio may still be playing.
                     if rid and rid != active:
                         continue
+                    rid = rid or active
+                    optional = help_turn and (help_turn.pending or active in help_turn.synthetic)
                     active = None
+                    if optional:
+                        help_turn.pending = False
+                        if response.get("status") == "failed":
+                            help_turn.failed += 1
+                        continue
                     if response.get("status") == "failed":
                         raise _TrialError("老师未能完成这次回复，请重新接通。")
                 elif kind in {"response.audio.delta", "response.audio_transcript.done"}:
@@ -119,6 +259,13 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
                             await client.send_bytes(pcm)
                     elif text := (event.get("transcript") or "").strip():
                         await client.send_json({"type": "teacher", "text": text})
+
+                if help_turn and (offer := help_turn.observe(event, turns, rid or active)):
+                    try:
+                        await client.send_json(offer)
+                    except Exception:
+                        help_turn.offered = None
+                        help_turn.failed += 1
 
     up = asyncio.create_task(upload())
     down = asyncio.create_task(download())
@@ -144,8 +291,9 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
             down.cancel()
             await asyncio.gather(up, down, return_exceptions=True)
             await meter.close()
-            if greeting:
-                print(f"Mia call frames={frames} voiced={voiced} turns={turns} sent_ms={played // 48}", flush=True)
+            if help_turn:
+                print(f"Mia call frames={frames} voiced={voiced} turns={turns} sent_ms={played // 48} "
+                      f"offers={help_turn.offers} nudges={help_turn.sent} failed={help_turn.failed}", flush=True)
 
 
 def create_app(prompt: str, portrait: Path, port: int = 18778) -> web.Application:

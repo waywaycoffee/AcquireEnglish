@@ -11,6 +11,7 @@ void main() {
   MiaBodyBeat sample(
     double t, {
     int turn = 1,
+    bool phoneCall = false,
     CoachMotion motion = CoachMotion.speaking,
     bool active = true,
     bool voiced = true,
@@ -20,6 +21,7 @@ void main() {
   }) => cues.sample(
     t,
     turn: turn,
+    phoneCall: phoneCall,
     motion: motion,
     active: active,
     voiced: voiced,
@@ -27,6 +29,60 @@ void main() {
     praise: praise,
     semantic: action,
   );
+
+  test('phone replies usually rest, with at most one light or larger beat', () {
+    int resting = 0;
+    int light = 0;
+    int broad = 0;
+    int serial = 0;
+    for (int turn = 1; turn <= 32; turn++) {
+      double peak = 0;
+      for (int frame = 0; frame < 180; frame++) {
+        final MiaBodyBeat beat = sample(
+          turn * 8 + frame / 30,
+          phoneCall: true,
+          turn: turn,
+          voiced: frame % 6 != 0,
+        );
+        if (beat.weight > peak) peak = beat.weight;
+        expect(beat.serial - serial, inInclusiveRange(0, 1));
+      }
+      if (peak == 0) {
+        resting++;
+      } else if (peak < .4) {
+        light++;
+      } else {
+        broad++;
+      }
+      serial = light + broad;
+    }
+    expect(resting, greaterThan(16));
+    expect(broad, greaterThan(0));
+    expect(light, greaterThan(broad));
+  });
+
+  test('phone interruptions lower hands without a new listening gesture', () {
+    sample(0, phoneCall: true);
+    sample(4, phoneCall: true, turn: 2);
+    sample(4.6, phoneCall: true, turn: 2);
+    final MiaBodyBeat peak = sample(5.4, phoneCall: true, turn: 2);
+    expect(peak.weight, greaterThan(0));
+    double previous = peak.weight;
+    for (int frame = 0; frame < 120; frame++) {
+      final MiaBodyBeat beat = sample(
+        5.41 + frame / 30,
+        phoneCall: true,
+        turn: 3,
+        motion: frame < 60 ? CoachMotion.listening : CoachMotion.thinking,
+        active: false,
+        voiced: false,
+      );
+      expect(beat.serial, peak.serial);
+      expect(beat.weight, lessThanOrEqualTo(previous));
+      previous = beat.weight;
+    }
+    expect(previous, 0);
+  });
 
   test('short expressions win over the nouns inside them', () {
     for (final MapEntry<String, StageAction> item in <String, StageAction>{

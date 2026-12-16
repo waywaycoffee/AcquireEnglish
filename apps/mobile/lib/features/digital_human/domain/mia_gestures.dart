@@ -10,25 +10,29 @@ class MiaGestures {
   MiaGesture _previous = (tilt: 0, turn: 0, nod: 0, lean: 0);
   late MiaGesture _current = _previous;
 
-  MiaGesture sample(double seconds, FaceExpression intent) {
+  MiaGesture sample(
+    double seconds,
+    FaceExpression intent, {
+    bool phoneCall = false,
+  }) {
     if (_intent != intent || seconds < _start) {
       _previous = _current;
       _start = seconds;
       _intent = intent;
     }
-    final elapsed = seconds - _start;
+    final double elapsed = seconds - _start;
     // A reaction happens once. A long listening pause should not replay
     // the same double nod, shrug or head shake every few seconds.
-    final beat = elapsed;
+    final double beat = elapsed;
     double pulse(double center, double width) {
-      final x = (beat - center) / width;
+      final double x = (beat - center) / width;
       return exp(-x * x);
     }
 
-    final first = pulse(.46, .20);
-    final second = pulse(.94, .19);
-    final accent = pulse(2.8, .30);
-    final double energy = .2 + .8 * exp(-max(0.0, elapsed - 1.8) / 1.65);
+    final double first = pulse(.46, .20);
+    final double second = pulse(.94, .19);
+    final double accent = pulse(2.8, .30);
+    final double energy = .2 + .8 * exp(-max(0, elapsed - 1.8) / 1.65);
     final double sway = sin(elapsed * 1.7) * energy;
     // Tilt is in radians. Turn, nod and forward lean are normalized.
     final (
@@ -81,9 +85,14 @@ class MiaGestures {
       ),
       FaceExpression.neutral => (.033 * sway, .4 * sway, .45 * accent, .12),
     };
-    final x = min(1.0, elapsed / .29);
-    final weight = x * x * (3 - 2 * x);
-    double mix(double from, double to) => from + (to - from) * weight;
+    // Keep the head steady enough for eye contact on a large portrait.
+    // Slow shifts of weight carry across changes of speaking/listening state.
+    final double gain = phoneCall
+        ? .32 + .11 * sin(.82 * _start) + .065 * sin(1.31 * _start)
+        : 1;
+    final double x = min(1, elapsed / (phoneCall ? .48 : .29));
+    final double weight = x * x * (3 - 2 * x);
+    double mix(double from, double to) => from + (to * gain - from) * weight;
     return _current = (
       tilt: mix(_previous.tilt, tilt),
       turn: mix(_previous.turn, turn),

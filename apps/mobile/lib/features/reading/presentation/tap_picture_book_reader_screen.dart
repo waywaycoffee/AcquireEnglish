@@ -1,3 +1,5 @@
+import '../../digital_human/presentation/coach_explain_style_provider.dart';
+import '../../digital_human/presentation/coach_explain_style_switch.dart';
 import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import '../../ai_tutor/presentation/timed_tutor_room.dart';
@@ -1015,6 +1017,15 @@ class _TapPictureBookReaderScreenState
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               child: TutorDurationPicker(),
             ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Row(children: [
+                Expanded(child: Text('讲解方式')),
+                Flexible(flex: 3, child: FittedBox(
+                  fit: BoxFit.scaleDown, child: CoachExplainStyleSwitch(),
+                )),
+              ]),
+            ),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: Theme.of(sheet).colorScheme.primaryContainer,
@@ -1027,7 +1038,7 @@ class _TapPictureBookReaderScreenState
             ),
             ListTile(
               leading: const Icon(Icons.forum_outlined),
-              title: const Text('和外教一起读'),
+              title: const Text('和老师一起读'),
               subtitle: const Text('随时提问、说想法，老师接着聊，不打分'),
               onTap: () => Navigator.pop(sheet, 'chat'),
             ),
@@ -1042,6 +1053,7 @@ class _TapPictureBookReaderScreenState
       ),
     );
     if (!mounted || choice == null || !identical(page, _currentPage)) return;
+    final bool chineseTeacher = ref.read(coachExplainStyleProvider).speaksChinese;
     if (choice == 'book') {
       final pages = [
         for (final p in book.pages)
@@ -1052,7 +1064,7 @@ class _TapPictureBookReaderScreenState
         settings: const RouteSettings(name: '/companion/book-lesson'),
         builder: (_) => TimedTutorRoom(child: BookLessonRoom(
           id: widget.bookId, level: book.level, title: book.title,
-          pages: pages, book: source,
+          pages: pages, book: source, chineseTeacher: chineseTeacher,
         )),
       ));
       return;
@@ -1081,6 +1093,7 @@ class _TapPictureBookReaderScreenState
       materialType: 'tapbook',
       materialId: widget.bookId,
       extraContext:
+          '${chineseTeacher ? "用中文讲解和提问，只有跟读示范和口语专项对练用英语。" : "用简短的英语讲解和提问。"}'
           '绘本精讲《${book.title}》第 ${page.index} 页。\n'
           '只把以下本页英文当作事实。跟读原句必须逐字摘自本页。不要从标题猜图，不拼凑残缺词，不把举例称为原文。'
           '每次只教一个要点，短句示范，等孩子回答。不要罗列语法术语。只问一个能从原文找到线索的问题，最后用生活例子收尾。\n'
@@ -1103,6 +1116,7 @@ class _TapPictureBookReaderScreenState
     '${book.title} · 第 ${page.index} 页',
     text,
     type: 'tapbook',
+    chineseTeacher: ref.read(coachExplainStyleProvider).speaksChinese,
     conversation: conversation,
     level: book.level,
     book: _companionBook(book),
