@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
+from app.services import reading_usage
 
 MODEL = 'qwen-audio-3.0-tts-flash'
 MODEL_PLUS = 'qwen-audio-3.0-tts-plus'
@@ -103,6 +104,7 @@ class QwenAudioTts:
             })
 
         audio = bytearray()
+        usage = None
         async with asyncio.timeout(30):
             async with connect(ENDPOINT, additional_headers={'Authorization': f'Bearer {self.api_key}'}) as socket:
                 await socket.send(event(
@@ -122,7 +124,21 @@ class QwenAudioTts:
                     if isinstance(frame, bytes):
                         audio.extend(frame)
                         continue
-                    status = json.loads(frame)['header'].get('event')
+                    message = json.loads(frame)
+                    header = message['header']
+                    status = header.get('event')
+                    payload = message.get('payload')
+                    counters = payload.get('usage') if isinstance(payload, dict) else None
+                    # result-generated may contain the final counters. Account
+                    # once, on the terminal event, even for multi-chunk audio.
+                    if isinstance(counters, dict) and counters:
+                        usage = counters
+                    if status == 'task-finished' or (status == 'task-failed' and usage):
+                        reading_usage.observe(
+                            'dashscope', model, usage, header.get('task_id') or task_id,
+                            kind='tts', unit='' if model == MODEL_V31 else 'characters',
+                            estimate=len(text),
+                        )
                     if status == 'task-failed':
                         raise RuntimeError('Qwen Audio TTS could not synthesize this reply.')
                     if status == 'task-finished' and audio:

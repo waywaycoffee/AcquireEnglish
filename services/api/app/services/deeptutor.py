@@ -29,7 +29,7 @@ from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
 from app.config import settings
-from app.services import tutor_persona
+from app.services import reading_usage, tutor_persona
 
 log = logging.getLogger(__name__)
 
@@ -154,6 +154,11 @@ async def run_turn(url: str, payload: dict[str, Any]) -> TurnResult:
                         chunks.append(chunk)
                     if kind == "done":
                         meta = event.get("metadata") or {}
+                        reading_usage.observe(
+                            "deeptutor", meta.get("model") or event.get("model"),
+                            meta.get("usage") or event.get("usage"),
+                            meta.get("request_id") or event.get("request_id"),
+                        )
                         status = str(meta.get("status") or "").strip() or None
                         sid = str(event.get("session_id") or "").strip()
                         if sid:

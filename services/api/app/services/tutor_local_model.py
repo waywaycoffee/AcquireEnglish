@@ -10,6 +10,7 @@ from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
 from app.config import settings
+from app.services import reading_usage
 
 log = logging.getLogger(__name__)
 
@@ -61,7 +62,14 @@ async def generate_json(system: str, user: str, *, schema: dict) -> str | None:
                         },
                     )
                     response.raise_for_status()
-                    return response.json()["message"]["content"]
+                    payload = response.json()
+                    if isinstance(payload, dict):
+                        reading_usage.observe(
+                            "ollama", payload.get("model") or settings.tutor_ollama_model,
+                            {"prompt_tokens": payload.get("prompt_eval_count"),
+                             "completion_tokens": payload.get("eval_count")},
+                        )
+                    return payload["message"]["content"]
     except (RedisError, httpx.HTTPError, OSError, KeyError, TypeError, ValueError, RuntimeError) as exc:
         log.warning("Local tutor turn unavailable (%s)", type(exc).__name__)
         return None

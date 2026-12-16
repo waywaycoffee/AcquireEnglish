@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
+from ..provider_usage import record_oral_usage
 from .base import TtsResult
 
 MODEL = 'qwen-audio-3.0-tts-flash'
@@ -122,6 +123,7 @@ class QwenAudioTts:
             })
 
         audio = bytearray()
+        usage = None
         async with asyncio.timeout(30):
             # The provider may wait ~2s for the closing handshake after the
             # final audio frame. Bound only teardown, never the utterance.
@@ -147,7 +149,22 @@ class QwenAudioTts:
                     if isinstance(frame, bytes):
                         audio.extend(frame)
                         continue
-                    status = json.loads(frame)['header'].get('event')
+                    message = json.loads(frame)
+                    header = message['header']
+                    status = header.get('event')
+                    payload = message.get('payload')
+                    counters = payload.get('usage') if isinstance(payload, dict) else None
+                    # Some streams send the receipt on result-generated. Keep
+                    # the final reported counters and record only once per task.
+                    if isinstance(counters, dict) and counters:
+                        usage = counters
+                    if status == 'task-finished' or (status == 'task-failed' and usage):
+                        await record_oral_usage(
+                            kind='tts', provider='dashscope', model=model, usage=usage,
+                            request_id=header.get('task_id') or '',
+                            teacher=digital_human_id, unit='characters',
+                            units=usage.get('characters') if usage else None,
+                        )
                     if status == 'task-failed':
                         raise RuntimeError('Qwen Audio TTS could not synthesize this reply.')
                     if status == 'task-finished' and audio:

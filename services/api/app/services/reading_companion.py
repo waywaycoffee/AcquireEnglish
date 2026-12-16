@@ -22,7 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import ReadingCompanionSession, ReadingCompanionTurn
-from app.services import corpus_retrieval, deeptutor, tutor_local_model
+from app.services import corpus_retrieval, deeptutor, reading_usage, tutor_local_model
 from app.services.llm_env import resolve_deepseek
 
 log = logging.getLogger(__name__)
@@ -289,7 +289,9 @@ async def _judge_via_deepseek(user_prompt: str) -> dict[str, Any] | None:
                 },
             )
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
+            payload = resp.json()
+            reading_usage.deepseek(payload, llm["model"])
+            content = payload["choices"][0]["message"]["content"]
         return _parse_json_object(content)
     except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
         log.warning("companion judge deepseek failed: %s", type(exc).__name__)
@@ -380,7 +382,9 @@ async def _question_via_deepseek(user_prompt: str) -> str | None:
                 },
             )
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
+            payload = resp.json()
+            reading_usage.deepseek(payload, llm["model"])
+            content = payload["choices"][0]["message"]["content"]
         parsed = _parse_json_object(content)
         if parsed and parsed.get("question"):
             return _clean_question(str(parsed["question"])) or None
@@ -554,7 +558,8 @@ async def prepare_question(
         _question_via_local,
         _question_via_deepseek,
     ):
-        question = await generator(user_prompt)
+        async with reading_usage.collect(session_id):
+            question = await generator(user_prompt)
         if question:
             return {
                 "ok": True,
@@ -614,13 +619,14 @@ async def submit_answer(
     )
 
     # 评判依据为原文与既有参考要点；语料包不参与判定，仅随结果返回讲解。
-    judge = await judge_answer(
-        chunk_text=chunk_text,
-        reference_points=reference_points or [],
-        prompt_text=prompt_text,
-        spoken_text=spoken_text,
-        level=level,
-    )
+    async with reading_usage.collect(session_id):
+        judge = await judge_answer(
+            chunk_text=chunk_text,
+            reference_points=reference_points or [],
+            prompt_text=prompt_text,
+            spoken_text=spoken_text,
+            level=level,
+        )
 
     turn_no = session.total_turns + 1
     # 同一题重答：统计该题已有轮次作为 retry_count（按 chunk_ref + prompt 归组）

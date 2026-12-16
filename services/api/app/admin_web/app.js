@@ -2142,11 +2142,45 @@
     });
   }
 
+  function coachCosts(ledger) {
+    if (!ledger) return '<div class="note-box">数字人费用暂时无法读取</div>';
+    const rows = ledger.models || [];
+    const fmt = value => value == null ? "—" : Number(value).toLocaleString("zh-CN", { maximumFractionDigits: 3 });
+    const fee = value => value == null ? "待核对" :
+      "¥" + Number(value).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 9 });
+    const priced = rows.filter(x => x.price_cny != null);
+    const subtotal = priced.length ? priced.reduce((total, x) => total + x.price_cny, 0) : null;
+    const missing = rows.reduce((total, x) => total + x.missing, 0);
+    return `
+      <div class="dash-card full">
+        <h3>数字人费用</h3>
+        <div class="toolbar">
+          <div>已计价估算 <strong>${fee(subtotal)}</strong> · 待计价 ${fmt(missing)} 次</div>
+          <div>已核对实扣 <strong>${fee(ledger.paid_cny)}</strong> · ${fmt(ledger.paid_lines || 0)} 条日账单</div>
+          <button type="button" class="btn ghost" id="downloadCoachCosts">下载费用明细</button>
+          <button type="button" class="btn ghost" id="billTemplate">实扣模板</button>
+          <button type="button" class="btn ghost" id="importBills">导入实扣</button>
+          <input type="file" accept=".csv" id="billFile" hidden />
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>平台 / 模型</th><th>调用</th><th>输入 Token</th><th>输出 Token</th><th>识别秒数</th><th>朗读字符</th><th>估算小计</th><th>待计价</th></tr></thead>
+          <tbody>${rows.map(item => `<tr>
+            <td>${escapeHtml(item.provider)} / ${escapeHtml(item.model)}</td>
+            <td>${fmt(item.calls)}</td><td>${fmt(item.input_tokens)}</td><td>${fmt(item.output_tokens)}</td>
+            <td>${fmt(item.seconds)}</td><td>${fmt(item.characters)}</td>
+            <td>${fee(item.price_cny)}</td><td>${fmt(item.missing)}</td></tr>`).join("") ||
+            '<tr><td colspan="8" class="muted">所选日期暂无数字人调用回执</td></tr>'}</tbody>
+        </table></div>
+        <div class="note-box">按平台回执和目录价估算。仅汇总已导入账单的实扣金额。此处可能与平台账单重合，请勿重复相加。</div>
+      </div>`;
+  }
+
   async function loadUsage() {
     const q = usageQuery();
-    const [summary, pnl, platform] = await Promise.all([
+    const [summary, pnl, platform, coach] = await Promise.all([
       api(`/usage/summary?${q}`),
       api(`/usage/pnl?${q}`),
+      api(`/usage/digital-human?${q}`).catch(() => null),
       api("/usage/platform").catch((e) => ({ ok: false, error: e.message, keys: [] })),
     ]);
     const platSum = (platform && platform.summary) || {};
@@ -2202,6 +2236,7 @@
         }</strong></div>
       </div>
       <div class="dash-grid">
+        ${coachCosts(coach)}
         <div class="dash-card full">
           <h3>全部接入平台 / API Key（指纹，无明文）</h3>
           <div class="table-wrap"><table>
@@ -2505,6 +2540,58 @@
           <div class="note-box">${escapeHtml(summary.note || "")}</div>
         </div>
       </div>`;
+    const billHeader = "day,provider,model,paid_cny";
+    $("billTemplate")?.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = "data:text/csv;charset=utf-8," + encodeURIComponent(billHeader + "\r\n");
+      link.download = "coach-bills.csv";
+      link.click();
+    });
+    $("importBills")?.addEventListener("click", () => $("billFile").click());
+    $("billFile")?.addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+      try {
+        if (file.size > 262144) throw new Error("请拆分成不超过 256 KB 的日汇总文件");
+        const text = await file.text();
+        const lines = text.trim().split(/\r?\n/);
+        if (lines[0] !== billHeader || lines.length < 2 ||
+            lines.slice(1).some(line => line.split(",").length !== 4)) {
+          throw new Error("请用实扣模板，仅填写北京时间日期、平台代号、模型名、实扣人民币金额，每天每个模型一行。");
+        }
+        if (!confirm(`确认导入 ${lines.length - 1} 条已核实的数字人实扣金额？请剔除共用账号下的其他业务消费。`)) return;
+        const result = await api("/usage/digital-human/bills", {
+          method: "POST", body: JSON.stringify(text),
+        });
+        alert(`已核对 ${result.days_and_models} 条日账单。请按相应日期查看。`);
+        await loadUsage();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+    $("downloadCoachCosts")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/usage/digital-human?${q}&download=true`, {
+          headers: { "X-Admin-Token": state.token }, cache: "no-store",
+        });
+        if (!res.ok || !res.headers.get("Content-Type")?.includes("text/html")) {
+          throw new Error(res.status === 413 ? "请缩短查询时间后下载" : "费用明细暂时无法下载");
+        }
+        const url = URL.createObjectURL(await res.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "coach-costs-" + (dayValue || chinaTodayYmd()) + ".html";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
     const form = $("usageFilterForm");
     if (form) {
       form.addEventListener("submit", (ev) => {
