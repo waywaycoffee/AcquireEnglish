@@ -67,3 +67,15 @@ echo '{"op":"stats"}' | python3 -m tools.corpus.factory.client
 在 Mac 上双击“启动本地试产.command”，输入可信内网或 Tailscale IPv4，选择 Ollama 已安装的本地模型。留空语块可做 JSON 及显存探测。输入语块后按释义选择，最多 6 次写作与审核调用。不要向公网开放端口。若已有 SSH 转发至远端 Ollama，可使用本机回环地址。模型占用显存不能证明具体显卡型号，双卡主机请在主机确认 GPU。建议先用单个义项校验输出。
 
 程序调用可用 `python3 -m tools.corpus.factory.gpu --host "$GPU_IP" --model "$LOCAL_MODEL" --max-calls 12 "$SENSE_1" "$SENSE_2"`。不传义项只检查连接。每批实际发出请求前另有一次不含语料的本地探测。模型主机只接收提示、候选义项和返工所需草稿。Mac 保持在线，通过 SSH 将结果回传私有 ECS。单并发，模型不可用或未检测到显存时停止，不改用 DeepSeek。中断任务可再次提交相同义项。正式发布仍需单独批准。
+
+## 豆包工作桌面版
+
+Mac 文件交接目录为 `~/Documents/爱快英语语料工厂/豆包工作`。本批为 100 项，每份 10 项。只允许豆包读取生产规范、任务、回执及返工反馈，写入交稿。无需提供云端密钥、学生记录或参考例句。派单由豆包工作会话发起，收件程序不操作桌面、不购买额度、不调用模型。会话停止后，继续同一任务即可。可发送以下指令：
+
+> 只在本地 ~/Documents/爱快英语语料工厂/豆包工作 工作。先读生产规范.md，优先修复返工文件，跳过有回执的编号，按序逐张原创未交任务。每张立刻保存到交稿目录，按编号命名，每批末检查反馈。不调用外部服务，不修改程序、任务、回执或反馈。完成本批后停止。
+
+运行 `python3 -m tools.corpus.factory.doubao --watch` 或双击「启动豆包收件.command」。每 15 秒扫描一次，100 张全部收齐后正常退出。关闭程序可暂停，重新运行会按私有回执续收。双击「豆包试产进度.html」查看已收卡片、译文和挖空练习，刷新更新。自动检查结构、目标短语、难度和场景覆盖、重复及来源标记。独立语义复核、人工批准及上线均另外执行。回执仅表示已进入待审库，交稿文件后续改动不会覆盖已收件。已入库的修改由工厂审核流程处理。
+
+安装时将 engine.py 与 doubao_import.py 同步至 ECS 私有工厂目录。Mac 将 __init__.py、client.py、engine.py、doubao.py、doubao_import.py、doubao_view.py 放在工作台的 程序/factory/，启动脚本放在工作台根目录。首次由操作员调用 `doubao.prepare(rows)`，传入按教学顺序选好的 ECS seed 字典列表（至少 id、phrase、definition、origin）。私有映射与已收件保存在 `~/Library/Application Support/AcquireEnglish/Doubao`，不提供给豆包。换批前须同步归档该目录与工作台下的豆包工作目录，避免编号复用。
+
+定向修订只用于已收、尚未独立审核的豆包草稿。由操作员明确指定需要重写的编号，向豆包要求仅修改对应交稿，核对修改后再运行 `python3 -m tools.corpus.factory.doubao_revise 058`（编号示例）。服务端对照上次回执中的草稿指纹、来源和待审状态，拒绝过期版本。旧稿保留在私有目录的「历史」及 ECS 事件表。普通收件程序没有替换权限。部署时将 doubao_revise.py 一并放在 程序/factory/。停止收件后可用 `python3 -m tools.corpus.factory.doubao` 刷新预览。
