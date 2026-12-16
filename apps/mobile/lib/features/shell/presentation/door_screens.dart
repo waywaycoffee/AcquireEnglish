@@ -7,6 +7,8 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/presentation/reading_bookshelf_home.dart';
 import '../../shared/presentation/media/cover_image.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../word_guard/domain/wg_rotating_games.dart';
+import '../../word_guard/presentation/wg_rotating_game_screen.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
 import '../../words/presentation/syllabus_book_browse_screen.dart';
@@ -238,6 +240,22 @@ class PlayDoorScreen extends StatelessWidget {
                 MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
               );
             },
+          ),
+          const SizedBox(height: 12),
+          _OpenCard(
+            eyebrow: '竖版跑酷',
+            title: '酷跑森林',
+            subtitle: '左右滑动选词门，上滑跳跃摘星光',
+            action: '开跑',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => WgRotatingGameScreen(
+                  game: kWgRotatingGames.firstWhere(
+                    (g) => g.id == 'kupao_forest',
+                  ),
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           _OpenCard(

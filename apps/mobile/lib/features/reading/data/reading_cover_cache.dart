@@ -60,6 +60,22 @@ const Map<String, String> kFeaturedReadingCoverKeys = <String, String>{
   '道林·格雷的画像': 'f7665fcc198960190590',
   'the war of the worlds': '2ba384d5bef4533c4bf0',
   '世界大战': '2ba384d5bef4533c4bf0',
+  "harry potter and the sorcerer's stone": 'e938f2b58767e37e6428',
+  'harry potter and the sorcerers stone': 'e938f2b58767e37e6428',
+  "harry potter and the philosopher's stone": 'e938f2b58767e37e6428',
+  '哈利·波特与魔法石': 'e938f2b58767e37e6428',
+  'harry potter and the chamber of secrets': 'f455d6fe31d752327a40',
+  '哈利·波特与密室': 'f455d6fe31d752327a40',
+  'harry potter and the prisoner of azkaban': '412a0ce3e40562e5f74a',
+  '哈利·波特与阿兹卡班的囚徒': '412a0ce3e40562e5f74a',
+  'harry potter and the goblet of fire': 'cb985030e24ec3e3e4bc',
+  '哈利·波特与火焰杯': 'cb985030e24ec3e3e4bc',
+  'harry potter and the order of the phoenix': '82c9dc7abd4a1b90bc09',
+  '哈利·波特与凤凰社': '82c9dc7abd4a1b90bc09',
+  'harry potter and the half-blood prince': '08ba80fdfc9ad1a54dd5',
+  '哈利·波特与混血王子': '08ba80fdfc9ad1a54dd5',
+  'harry potter and the deathly hallows': '3b4bd2a5cd25b07eb6b0',
+  '哈利·波特与死亡圣器': '3b4bd2a5cd25b07eb6b0',
 };
 
 /// Stable relative cover path for Wizard of Oz (seeded on ECS / OSS).

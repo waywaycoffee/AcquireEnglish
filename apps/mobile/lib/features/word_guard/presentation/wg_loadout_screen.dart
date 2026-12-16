@@ -51,6 +51,12 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
     for (final WordGuardCard c in pool.take(minWords)) {
       _picked.add(c.lemma);
     }
+    _support = ref
+        .read(wordGuardCollectiblesProvider)
+        .combatProfile
+        .supportPets
+        .firstOrNull
+        ?.id;
     _loading = false;
   }
 
@@ -240,7 +246,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                     if (profile.supportPets.isEmpty)
                       const Center(
                         child: Text(
-                          '解锁第二只宠物可助战',
+                          '背包解锁雪铃猫后可双宠出战',
                           style: TextStyle(color: Colors.white70),
                         ),
                       ),
@@ -263,7 +269,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
               ),
               if (_support != null)
                 Text(
-                  petTalent(_support!),
+                  '双宠出战 · 每 4 发协射一次\n${petTalent(_support!)}',
                   style: const TextStyle(color: WgPalette.gold, fontSize: 12),
                 ),
 
