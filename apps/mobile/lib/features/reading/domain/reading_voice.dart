@@ -97,6 +97,7 @@ String? readingVoiceReview({
   required VoiceQuality quality,
   required String lastTeacher,
   bool alwaysConfirm = false,
+  bool expectChinese = false,
 }) {
   if (alwaysConfirm) return '请确认后发送';
   if (quality == VoiceQuality.crowded) return '背景声较强，请确认内容';
@@ -109,7 +110,9 @@ String? readingVoiceReview({
   }
   if (_promptEcho(line, lastTeacher)) return '像是老师的回声，请确认';
   if (_mixedAside(transcript)) return '可能录到了旁边的声音，请确认';
-  if (reviewReadingTranscript(transcript)) {
+  // A bilingual response or a request to switch language is expected in
+  // oral practice. Keep the actual words for signal, filler and echo checks.
+  if (!expectChinese && reviewReadingTranscript(transcript)) {
     final ReadingIntent intent = readingIntent(transcript);
     final bool shortCommand =
         intent == ReadingIntent.change &&
