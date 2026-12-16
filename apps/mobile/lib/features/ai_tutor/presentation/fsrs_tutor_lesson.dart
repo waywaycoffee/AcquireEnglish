@@ -15,6 +15,7 @@ import '../../reading/domain/companion_review.dart' show companionKey;
 import '../../reading/presentation/reading_companion_screen.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/fsrs_tutor_lesson.dart';
 import 'tutor_duration.dart';
@@ -92,8 +93,9 @@ Future<void> openFsrsTutorLesson(BuildContext context) async {
   await Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
       settings: const RouteSettings(name: '/private-tutor/fsrs'),
-      builder: (_) =>
-          _TutorLesson(items: items, account: account, minutes: minutes),
+      builder: (_) => CoachSurface(
+        child: _TutorLesson(items: items, account: account, minutes: minutes),
+      ),
     ),
   );
 }
@@ -260,6 +262,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
         source: '私教复习 · 第 ${_index + 1} 项',
         chunkText: item.passage,
         materialType: 'review',
+        reviewPrompt: item.practicePrompt,
         conversation: true,
       ),
     );
@@ -332,6 +335,11 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   Widget build(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
     final persona = settings.selectedDigitalHuman;
+    final portrait =
+        persona.id == 'mia' && !MediaQuery.disableAnimationsOf(context);
+    final width = portrait
+        ? (MediaQuery.sizeOf(context).width * .30).clamp(88.0, 128.0)
+        : 88.0;
     if (ref.watch(studyAccountProvider) != widget.account) {
       return Scaffold(
         appBar: AppBar(),
@@ -401,26 +409,34 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
                   const SizedBox(height: 18),
                   Row(
                     children: [
-                      SizedBox.square(
-                        dimension: 88,
-                        child: ClipOval(
-                          child: ValueListenableBuilder<CoachViseme?>(
-                            valueListenable: _mouth,
-                            builder: (_, CoachViseme? mouth, _) =>
-                                CompanionDhFace(
-                                  persona: persona,
-                                  speech: _speech,
-                                  motion: _done
-                                      ? CoachMotion.celebrating
-                                      : mouth != null
-                                      ? CoachMotion.speaking
-                                      : CoachMotion.idle,
-                                  viseme: mouth ?? CoachViseme.closed,
-                                  cartoonEnabled: settings.cartoonDigitalHuman,
-                                  motionScale: .4,
-                                  useMidFrames: false,
-                                ),
+                      Container(
+                        width: width,
+                        height: portrait ? width * 1.25 : width,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: portrait
+                              ? colors.surfaceContainerHighest
+                              : null,
+                          borderRadius: BorderRadius.circular(
+                            portrait ? 22 : 44,
                           ),
+                        ),
+                        child: ValueListenableBuilder<CoachViseme?>(
+                          valueListenable: _mouth,
+                          builder: (_, CoachViseme? mouth, _) =>
+                              CompanionDhFace(
+                                persona: persona,
+                                speech: _speech,
+                                motion: _done
+                                    ? CoachMotion.celebrating
+                                    : mouth != null
+                                    ? CoachMotion.speaking
+                                    : CoachMotion.idle,
+                                viseme: mouth ?? CoachViseme.closed,
+                                cartoonEnabled: settings.cartoonDigitalHuman,
+                                motionScale: .4,
+                                useMidFrames: false,
+                              ),
                         ),
                       ),
                       const SizedBox(width: 14),

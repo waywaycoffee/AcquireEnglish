@@ -5,11 +5,14 @@ enum _Step { explore, clue, choice, echo, extend, inside, detail, free }
 /// One session per page. Answers are matched to the current question, never
 /// to an arbitrary word in the story or in the learner's last utterance.
 class ReadingGuide {
-  ReadingGuide(this.passage)
+  ReadingGuide(this.passage, {this.reviewPrompt})
     : _lines = readingLines(passage),
       _focus = _PageFocus.fromText(passage);
 
   final String passage;
+
+  /// An FSRS example supplies context for a practice task, never a story page.
+  final String? reviewPrompt;
   final List<String> _lines;
   final _PageFocus? _focus;
   _Step _step = _Step.explore;
@@ -37,6 +40,7 @@ class ReadingGuide {
         caseSensitive: false,
       ).hasMatch(_lines.first);
   String? _opening() {
+    if (reviewPrompt != null) return reviewPrompt;
     if (_definition) {
       return _headword == null
           ? 'Which word would you like to explore?'
@@ -53,7 +57,7 @@ class ReadingGuide {
   /// Only the first, book-derived question gets a single automatic nudge.
   String? get nudge {
     if (_step != _Step.explore || _last != null || opening == null) return null;
-    if (_definition) return null;
+    if (reviewPrompt != null || _definition) return null;
     if (_focus != null) return _focus.clue;
     if (_story) return _storyClue;
     if (!opening!.endsWith('Can you say it with me?')) return null;
@@ -90,7 +94,7 @@ class ReadingGuide {
   String? respond(String child, String previous) {
     _remember(previous);
     if (wantsRepeat(child)) return previous.isEmpty ? null : previous;
-    if (_definition) return null;
+    if (reviewPrompt != null || _definition) return null;
     // Reading a question aloud can itself sound like an interruption.
     final bool active = previous == (_last ?? opening);
     final String? first = _lines.firstOrNull;
@@ -319,6 +323,9 @@ class ReadingGuide {
 
   /// For an explicit "换个问题", never pretend the cancelled turn succeeded.
   String? changeQuestion() {
+    if (reviewPrompt != null) {
+      return 'When might you use this expression?';
+    }
     if (_definition) return 'Which word would you like to use in a sentence?';
     if (_lines.isEmpty) return null;
     final String line = _lines.first;

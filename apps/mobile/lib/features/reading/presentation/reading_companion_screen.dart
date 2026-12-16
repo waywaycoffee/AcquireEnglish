@@ -195,6 +195,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.onLessonTurn,
     this.onNewLesson,
     this.lessonWarning,
+    this.reviewPrompt,
     this.loadingPage = false,
     this.initialConfirmAll = false,
     this.onConfirmAllChanged,
@@ -217,6 +218,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   final VoidCallback? onLessonTurn;
   final VoidCallback? onNewLesson;
   final String? lessonWarning;
+  final String? reviewPrompt;
   final bool loadingPage;
   final bool initialConfirmAll;
   final ValueChanged<bool>? onConfirmAllChanged;
@@ -296,7 +298,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   final _answerFocus = FocusNode();
   String get _guideText => _hasBook && !usablePageText(widget.chunkText)
       ? '' : widget.chunkText;
-  late ReadingGuide _guide = ReadingGuide(_guideText);
+  late ReadingGuide _guide =
+      ReadingGuide(_guideText, reviewPrompt: widget.reviewPrompt);
   bool _free = false;
   bool _looking = false;
   int _focusIndex = 0;
@@ -392,7 +395,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _hintTimer?.cancel();
     _endHandsFree();
     _recentQuestions.clear();
-    _guide = ReadingGuide(_guideText);
+    _guide = ReadingGuide(_guideText, reviewPrompt: widget.reviewPrompt);
     if (_waitingForTutor || _looking) {
       _turnGeneration++;
       _tutorRequest?.cancel();

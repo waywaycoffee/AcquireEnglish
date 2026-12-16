@@ -36,6 +36,18 @@ void main() {
     },
   );
 
+  test('a review example never starts a story or a prediction hint', () {
+    const passage = 'driver\nThe bus driver waited while I found my ticket.';
+    const prompt = 'Can you tell me something about yourself using “driver”?';
+    final guide = ReadingGuide(passage, reviewPrompt: prompt);
+    expect(guide.opening, prompt);
+    expect(guide.giveNudge(), isNull);
+    expect(guide.respond('again please', prompt), prompt);
+    expect(guide.respond('give me a hint', prompt), isNull);
+    expect(guide.changeQuestion(), isNot(contains('next')));
+    expect(ReadingGuide(passage).opening, contains('happens next'));
+  });
+
   const dog = 'This dog is light. I can lift it.';
   const actions = 'I read all by myself. I think all by myself.';
   test(

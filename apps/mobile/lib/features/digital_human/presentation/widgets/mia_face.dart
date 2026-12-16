@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'speech_actor.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -129,18 +128,25 @@ class MiaFace extends StatefulWidget {
         !_anchors.containsKey(personaId) ||
         MediaQuery.disableAnimationsOf(context))
       return fallback;
-    final face = MiaFace(
+    // Keep one continuous silhouette during warm-up and during playback.
+    // The live shader aligns the original blink and lip frames to the same
+    // photograph, so there is no independent head or cartoon arm layer.
+    return MiaFace(
       key: ValueKey('speech-face-$personaId'),
       speech: speech,
       personaId: personaId,
       mouth: mouth,
       motion: motion,
       expressionOverride: expressionOverride,
-      fallback: fallback,
+      fallback: personaId == 'mia'
+          ? Image.asset(
+              'assets/img/digital_human/mia/teacher_waist.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              errorBuilder: (_, __, ___) => fallback,
+            )
+          : fallback,
     );
-    return personaId == 'mia'
-        ? SpeechActor(speech: speech, motion: motion, face: face)
-        : face;
   }
 
   @override
@@ -167,6 +173,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
       final id = widget.personaId;
       final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
       final assets = <String, String>{
+        if (id == 'mia') 'portrait': 'teacher_waist',
         'closed': 'face_demo_mouth0',
         if (id == 'mia') 'half': 'face_demo_mouth1',
         if (id == 'mia') 'wide': 'face_demo_mouth2',
@@ -195,7 +202,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           );
           final codec = await ui.instantiateImageCodec(
             Uint8List.sublistView(data),
-            targetWidth: 320,
+            targetWidth: entry.key == 'portrait' ? 768 : 320,
           );
           try {
             final image = (await codec.getNextFrame()).image;
@@ -378,7 +385,7 @@ class _MiaPainter extends CustomPainter {
             _ => shape,
           };
     final keys = [
-      'closed',
+      isMia ? 'portrait' : 'closed',
       active ? lip(pose.a) : 'closed',
       active ? lip(pose.b) : 'closed',
       'blink',

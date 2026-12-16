@@ -95,6 +95,14 @@ class FsrsTutorItem {
       ? '替换句中的一个细节，说说你自己的经历。'
       : '用 “$text” 说一句和你有关的话。';
 
+  // Practice opens after reveal. Match the task above, even when an
+  // accompanying example happens to read like a story.
+  String get practicePrompt => correction
+      ? 'Can you use the corrected expression in a new situation?'
+      : text.contains(' ')
+      ? 'Can you change one detail to make this about you?'
+      : 'Can you tell me something about yourself using “$text”?';
+
   // Only the prompt type is spoken before reveal. Never send the learner's
   // original error, the translation, or a cloze answer to the voice service.
   String get spokenCue {

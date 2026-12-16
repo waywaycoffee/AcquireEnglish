@@ -13,12 +13,21 @@ import 'package:common_learn_english/features/digital_human/data/companion_voice
 import 'package:common_learn_english/features/reading/presentation/reading_companion_screen.dart';
 import 'package:common_learn_english/features/settings/presentation/settings_provider.dart';
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
+import 'package:common_learn_english/features/shared/presentation/coach_overlay_gate.dart';
 import 'package:common_learn_english/features/words/presentation/word_book_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:hive_ce/hive.dart';
+
+Widget _withShortcut(BuildContext context, Widget? child) => Stack(
+  fit: StackFit.expand,
+  children: [
+    child!,
+    const CoachOverlayGate(child: IgnorePointer(child: Text('伴读悬浮球'))),
+  ],
+);
 
 class _Settings extends LearningSettingsNotifier {
   @override
@@ -314,6 +323,7 @@ void main() {
           companionVoiceProvider.overrideWithValue(_Voice()),
         ],
         child: MaterialApp(
+          builder: _withShortcut,
           home: AiTutorLiveclassScreen(
             args: TutorLiveclassArgs(
               lesson: sampleFilmBorrowLesson,
@@ -326,6 +336,7 @@ void main() {
     );
     await tester.pump();
     expect(find.text('剩余 10:00'), findsOneWidget);
+    expect(find.text('伴读悬浮球'), findsNothing);
     t = now.add(const Duration(minutes: 9, seconds: 40));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('准备下课 0:20'), findsOneWidget);
@@ -364,6 +375,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
+            builder: _withShortcut,
             home: Scaffold(
               body: Builder(
                 builder: (BuildContext context) => TextButton(
@@ -385,13 +397,17 @@ void main() {
 
       expect(voice.calls, isEmpty);
       container.read(tutorMinutesProvider.notifier).select(5);
+      expect(find.text('伴读悬浮球'), findsOneWidget);
       await press('开课');
+      expect(find.text('伴读悬浮球'), findsNothing);
       expect(find.text('第 1 / 3 项'), findsOneWidget);
       expect(find.textContaining('5:00'), findsOneWidget);
       await press('提前结束');
       expect(find.text('本次复习结束'), findsOneWidget);
       expect(container.read(dailyReviewProvider).days, isEmpty);
       await press('结束课堂');
+      await tester.pumpAndSettle();
+      expect(find.text('伴读悬浮球'), findsOneWidget);
       voice.calls.clear();
       heard.clear();
       container.read(tutorMinutesProvider.notifier).select(15);
@@ -403,6 +419,7 @@ void main() {
       await press('给我提示');
       await press('跳过，不计分');
       await press('对照答案');
+      expect(find.text('伴读悬浮球'), findsNothing);
       expect(voice.calls.last, 'cat');
       await press('听老师示范');
       expect(heard, orderedEquals(voice.calls));
@@ -419,11 +436,20 @@ void main() {
       expect(voice.calls, hasLength(3));
       await press('和老师练习');
       expect(find.byType(ReadingCompanionScreen), findsOneWidget);
+      expect(find.text('伴读悬浮球'), findsNothing);
+      final practice = tester.widget<ReadingCompanionScreen>(
+        find.byType(ReadingCompanionScreen),
+      );
+      expect(
+        practice.reviewPrompt,
+        contains('using “${practice.chunkText.split('\n').first}”'),
+      );
       clock = now.add(const Duration(minutes: 15));
       await tester.pump(const Duration(seconds: 1));
       await tester.pump();
       expect(find.byType(ReadingCompanionScreen), findsNothing);
       expect(find.text('15 分钟到了'), findsOneWidget);
+      expect(find.text('伴读悬浮球'), findsNothing);
       expect(find.textContaining('已记录 1 项自评'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     },
