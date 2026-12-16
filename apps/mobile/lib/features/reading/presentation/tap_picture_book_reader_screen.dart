@@ -1,5 +1,7 @@
 import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
+import '../../ai_tutor/presentation/timed_tutor_room.dart';
+import '../../ai_tutor/presentation/tutor_duration.dart';
 import 'dart:async';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -1003,10 +1005,15 @@ class _TapPictureBookReaderScreenState
     if (!mounted) return;
     final choice = await showModalBottomSheet<String>(
       context: context,
+      isScrollControlled: true,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              child: TutorDurationPicker(),
+            ),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: Theme.of(sheet).colorScheme.primaryContainer,
@@ -1042,10 +1049,10 @@ class _TapPictureBookReaderScreenState
       final source = _companionBook(book);
       await Navigator.of(context).push<void>(MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/companion/book-lesson'),
-        builder: (_) => BookLessonRoom(
+        builder: (_) => TimedTutorRoom(child: BookLessonRoom(
           id: widget.bookId, level: book.level, title: book.title,
           pages: pages, book: source,
-        ),
+        )),
       ));
       return;
     }
@@ -1060,8 +1067,11 @@ class _TapPictureBookReaderScreenState
     final String clipped = excerpt.length > 1200
         ? '${excerpt.substring(0, 1200)}…'
         : excerpt;
-    if (choice == 'chat') {
-      await _openPagePractice(book, page, excerpt, conversation: true);
+    if (choice == 'chat' || !canTeachBookText(en)) {
+      if (choice != 'chat') {
+        _toast('本页可靠文字太少，先和老师看图聊一聊。');
+      }
+      await _openPagePractice(book, page, usablePageText(en) ? excerpt : '', conversation: true);
       return;
     }
     await showGuidedLessonLayer(
@@ -1070,7 +1080,8 @@ class _TapPictureBookReaderScreenState
       materialId: widget.bookId,
       extraContext:
           '绘本精讲《${book.title}》第 ${page.index} 页。\n'
-          '从本页一个有趣的细节切入，每次说一两句。示范一句原文让孩子跟读，再问一个能从原文找到线索的问题，最后用生活例子收尾。不虚构画面，不念流程。\n'
+          '只把以下本页英文当作事实。跟读原句必须逐字摘自本页。不要从标题猜图，不拼凑残缺词，不把举例称为原文。'
+          '每次只教一个要点，短句示范，等孩子回答。不要罗列语法术语。只问一个能从原文找到线索的问题，最后用生活例子收尾。\n'
           '$clipped',
       words: en.split(RegExp(r'[^A-Za-z]+'))
           .where((String t) => RegExp(r'[A-Za-z]').hasMatch(t))

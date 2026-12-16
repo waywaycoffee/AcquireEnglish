@@ -20,6 +20,7 @@ import '../domain/private_tutor_daily_theme.dart';
 import '../domain/tutor_focus_material.dart';
 import 'ai_tutor_liveclass_screen.dart';
 import 'fsrs_tutor_lesson.dart';
+import 'tutor_duration.dart';
 
 /// 私教 · AI 口语课堂首页（与「伴读」素材状态机分离）。
 class PrivateTutorHomeScreen extends ConsumerStatefulWidget {
@@ -54,10 +55,13 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
 
     final PrivateTutorDailyTheme theme = personalLesson(ref.read(learnerSkillProfileProvider.notifier).probes(), DateTime.now());
     final String day = PrivateTutorDailyTheme.dayKey();
-    final String materialId = 'daily_oral_${day}_${theme.slug}';
+    final int minutes = ref.read(tutorMinutesProvider);
+    // ECS caches courseware by material ID, not by the extra prompt.
+    final String materialId = 'daily_oral_${day}_${theme.slug}_${minutes}m';
     final CoachExplainStyle style = ref.read(coachExplainStyleProvider);
     final String extra = style.speaksChinese
         ? '生成一节完整的英语口语私教课（讲解→跟读→练习→小结）。 '
+            '课时上限 $minutes 分钟。预留孩子作答时间，最后半分钟只做小结，不再追问。'
             '今日主题：${theme.labelZh}（${theme.promptHint}）。 '
             '目标词：${theme.words.join(' / ')}。 '
             '旁白与例句必须围绕该主题重新组织，禁止使用影视样例台词 '
@@ -65,6 +69,8 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
             '场景要口语化，适合数字人课堂板书。'
         : 'Build a full spoken English private-tutor lesson '
             '(explain → shadow → practice → wrap-up). '
+            'Keep the whole class within $minutes minutes, including learner responses. '
+            'Use the last 30 seconds for a short recap, with no new questions. '
             'Today theme: ${theme.labelZh} (${theme.promptHint}). '
             'Target words: ${theme.words.join(' / ')}. '
             'Narration and examples must be freshly organized around this theme; '
@@ -112,7 +118,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
 
       await context.push(
         AiTutorLiveclassScreen.route,
-        extra: TutorLiveclassArgs(lesson: live),
+        extra: TutorLiveclassArgs(lesson: live, minutes: minutes),
       );
     } catch (_) {
       if (!mounted) return;
@@ -178,6 +184,14 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
               ),
             ),
             const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: IgnorePointer(
+                ignoring: _busy,
+                child: const TutorDurationPicker(),
+              ),
+            ),
+            const SizedBox(height: 12),
             Material(
               color: AppDesignTokens.navAccentSoft,
               borderRadius: BorderRadius.circular(18),
@@ -187,7 +201,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                 leading: Icon(Icons.history_edu_rounded, color: AppDesignTokens.navAccent),
                 title: const Text('近期知识点复习', style: TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(ready
-                    ? '和 $personaName 一起练习 · 约 15 分钟'
+                    ? '和 $personaName 一起练习 · ${ref.watch(tutorMinutesProvider)} 分钟'
                     : '近期可复习的知识点还不够，积累到 $minFsrsTutorItems 项就能开课。'),
                 trailing: ready ? const Icon(Icons.chevron_right_rounded) : null,
                 onTap: ready && !_busy ? _reviewWithTutor : null,
@@ -306,7 +320,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '登录后走云端 AI 生成；失败时提示重试，不再静默打开样例课',
+                          '课件会按所选课时准备，进入课堂后开始计时。',
                           style: TextStyle(
                             color: AppDesignTokens.textSecondary,
                             fontSize: 12,
@@ -369,8 +383,8 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
                 border: Border.all(color: AppDesignTokens.borderGray),
               ),
               child: Text(
-                '「每天一节私教课」走 learn-loop 真实生成；'
-                '伴读仍只服务你正在看的视频 / 小说 / 绘本。样例入口仅用于预览布局。',
+                '复习课和今日私教课都会按所选课时收尾，随时可以提前结束。'
+                '影视和小说样例仅供预览。',
                 style: TextStyle(
                   color: AppDesignTokens.textSecondary,
                   fontSize: 12,

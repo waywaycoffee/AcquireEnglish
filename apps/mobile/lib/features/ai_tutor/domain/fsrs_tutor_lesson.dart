@@ -3,7 +3,10 @@ import '../../daily_review/domain/daily_review.dart';
 
 const int minFsrsTutorItems = 5;
 const int maxFsrsTutorItems = 9;
-const Duration fsrsTutorLength = Duration(minutes: 15);
+// The entry threshold is independent of the number of cards taught today.
+// Allow roughly 100 seconds per card for recall, a model and spoken practice.
+int fsrsTutorCardLimit(int minutes) =>
+    (minutes * 3 ~/ 5).clamp(1, maxFsrsTutorItems);
 
 String _fingerprint(String value) =>
     value.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), ' ').trim();

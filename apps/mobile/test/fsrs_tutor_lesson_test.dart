@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:common_learn_english/features/ai_tutor/domain/fsrs_tutor_lesson.dart';
 import 'package:common_learn_english/features/ai_tutor/presentation/fsrs_tutor_lesson.dart';
+import 'package:common_learn_english/features/ai_tutor/presentation/tutor_duration.dart';
+import 'package:common_learn_english/features/ai_tutor/presentation/ai_tutor_liveclass_screen.dart';
+import 'package:common_learn_english/features/ai_tutor/domain/liveclass_sample_lesson.dart';
 import 'package:common_learn_english/features/authentication/presentation/account_storage.dart';
 import 'package:common_learn_english/features/daily_review/domain/daily_review.dart';
 import 'package:common_learn_english/features/daily_review/presentation/daily_review_provider.dart';
@@ -269,6 +272,70 @@ void main() {
     },
   );
 
+  testWidgets('a lesson clock ends exactly once, including across a resume', (
+    WidgetTester tester,
+  ) async {
+    for (final int minutes in tutorMinuteChoices) {
+      DateTime t = now;
+      int ends = 0;
+      final clock = TutorLessonClock(
+        minutes: minutes,
+        now: () => t,
+        onEnd: () => ends++,
+      );
+      expect(clock.label, '${minutes}:00');
+      t = now
+          .add(Duration(minutes: minutes))
+          .subtract(const Duration(seconds: 30));
+      await tester.pump(const Duration(seconds: 1));
+      expect(clock.windingDown, isTrue);
+      expect(clock.label, '0:30');
+      expect(ends, 0);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      t = now.add(Duration(minutes: minutes));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 1));
+      clock.refresh();
+      expect(clock.value, 0);
+      expect(ends, 1);
+      clock.dispose();
+    }
+    expect(tutorMinuteChoices.map(fsrsTutorCardLimit), [3, 6, 9, 9]);
+  });
+
+  testWidgets('a generated lesson wraps up at its selected deadline', (
+    WidgetTester tester,
+  ) async {
+    DateTime t = now;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          learningSettingsProvider.overrideWith(_Settings.new),
+          companionVoiceProvider.overrideWithValue(_Voice()),
+        ],
+        child: MaterialApp(
+          home: AiTutorLiveclassScreen(
+            args: TutorLiveclassArgs(
+              lesson: sampleFilmBorrowLesson,
+              minutes: 10,
+            ),
+            now: () => t,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('剩余 10:00'), findsOneWidget);
+    t = now.add(const Duration(minutes: 9, seconds: 40));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('准备下课 0:20'), findsOneWidget);
+    t = now.add(const Duration(minutes: 10));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('10 分钟到了'), findsOneWidget);
+    expect(find.text('提前结束'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets(
     'only explicit grades count, skip, demo and timeout do not write FSRS',
     (WidgetTester tester) async {
@@ -317,7 +384,20 @@ void main() {
       }
 
       expect(voice.calls, isEmpty);
+      container.read(tutorMinutesProvider.notifier).select(5);
       await press('开课');
+      expect(find.text('第 1 / 3 项'), findsOneWidget);
+      expect(find.textContaining('5:00'), findsOneWidget);
+      await press('提前结束');
+      expect(find.text('本次复习结束'), findsOneWidget);
+      expect(container.read(dailyReviewProvider).days, isEmpty);
+      await press('结束课堂');
+      voice.calls.clear();
+      heard.clear();
+      container.read(tutorMinutesProvider.notifier).select(15);
+      await press('开课');
+      expect(find.textContaining('15:00'), findsOneWidget);
+      container.read(tutorMinutesProvider.notifier).select(20);
       expect(voice.calls, <String>['How would you say that in English?']);
       expect(find.text('记得'), findsNothing);
       await press('给我提示');
@@ -339,7 +419,7 @@ void main() {
       expect(voice.calls, hasLength(3));
       await press('和老师练习');
       expect(find.byType(ReadingCompanionScreen), findsOneWidget);
-      clock = now.add(fsrsTutorLength);
+      clock = now.add(const Duration(minutes: 15));
       await tester.pump(const Duration(seconds: 1));
       await tester.pump();
       expect(find.byType(ReadingCompanionScreen), findsNothing);

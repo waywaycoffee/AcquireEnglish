@@ -17,6 +17,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/fsrs_tutor_lesson.dart';
+import 'tutor_duration.dart';
 
 export '../domain/fsrs_tutor_lesson.dart' show minFsrsTutorItems;
 
@@ -78,27 +79,32 @@ final Provider<int> fsrsTutorCountProvider = Provider<int>((Ref ref) {
 
 Future<void> openFsrsTutorLesson(BuildContext context) async {
   final container = ProviderScope.containerOf(context, listen: false);
-  final items = container
-      .refresh(fsrsTutorItemsProvider)
-      .take(maxFsrsTutorItems)
-      .toList();
-  if (items.length < minFsrsTutorItems) {
+  final available = container.refresh(fsrsTutorItemsProvider);
+  if (available.length < minFsrsTutorItems) {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('可复习的内容满 5 条后就能开课。')));
     return;
   }
+  final int minutes = container.read(tutorMinutesProvider);
+  final items = available.take(fsrsTutorCardLimit(minutes)).toList();
   final account = container.read(studyAccountProvider);
   await Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
       settings: const RouteSettings(name: '/private-tutor/fsrs'),
-      builder: (_) => _TutorLesson(items: items, account: account),
+      builder: (_) =>
+          _TutorLesson(items: items, account: account, minutes: minutes),
     ),
   );
 }
 
 class _TutorLesson extends ConsumerStatefulWidget {
-  const _TutorLesson({required this.items, required this.account});
+  const _TutorLesson({
+    required this.items,
+    required this.account,
+    required this.minutes,
+  });
+  final int minutes;
   final List<FsrsTutorItem> items;
   final String account;
 
@@ -108,11 +114,7 @@ class _TutorLesson extends ConsumerStatefulWidget {
 
 class _TutorLessonState extends ConsumerState<_TutorLesson>
     with WidgetsBindingObserver {
-  late final DateTime _end;
-  late final Timer _timer;
-  final ValueNotifier<int> _left = ValueNotifier<int>(
-    fsrsTutorLength.inSeconds,
-  );
+  late final TutorLessonClock _left;
   final ValueNotifier<CoachViseme?> _mouth = ValueNotifier<CoachViseme?>(null);
   final MiaSpeech _speech = MiaSpeech();
   final Map<String, fsrs.Rating> _grades = <String, fsrs.Rating>{};
@@ -136,8 +138,11 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _end = ref.read(reviewClockProvider)().add(fsrsTutorLength);
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    _left = TutorLessonClock(
+      minutes: widget.minutes,
+      now: ref.read(reviewClockProvider),
+      onEnd: _finish,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted &&
           _automatic &&
@@ -148,18 +153,9 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     });
   }
 
-  void _tick() {
-    if (_done || !mounted) return;
-    final ms = _end.difference(ref.read(reviewClockProvider)()).inMilliseconds;
-    _left.value = ((ms + 999) ~/ 1000).clamp(0, fsrsTutorLength.inSeconds);
-    if (_left.value == 0 && !_saving) _finish();
-  }
-
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _tick();
-    } else if (_speaking) {
+    if (state != AppLifecycleState.resumed && _speaking) {
       _stop();
       setState(() {});
     }
@@ -178,7 +174,6 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _timer.cancel();
     _stop();
     _left.dispose();
     _mouth.dispose();
@@ -187,7 +182,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
 
   void _finish() {
     if (_done) return;
-    _timer.cancel();
+    _left.stop();
     _stop();
     // Dispose the practice microphone and speech session at the same deadline.
     // Never pop a different route that happened to be on top.
@@ -202,7 +197,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
       setState(() {});
       return;
     }
-    _tick();
+    _left.refresh();
     if (_done || _saving || !_sameAccount) return;
     final int generation = ++_generation;
     final settings = ref.read(learningSettingsProvider);
@@ -254,7 +249,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   }
 
   Future<void> _practice() async {
-    _tick();
+    _left.refresh();
     if (_done || _saving || _inPractice || !_sameAccount) return;
     _stop();
     final item = _item;
@@ -274,16 +269,16 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     } finally {
       if (mounted) {
         setState(() => _practiceRoute = null);
-        _tick();
+        _left.refresh();
       }
     }
   }
 
   void _advance() {
     _stop();
-    _tick();
+    _left.refresh();
     if (_done) return;
-    if (_index + 1 >= widget.items.length) {
+    if (_left.windingDown || _index + 1 >= widget.items.length) {
       _finish();
     } else {
       final previousCue = _item.spokenCue;
@@ -303,7 +298,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   }
 
   Future<void> _rate(fsrs.Rating rating) async {
-    _tick();
+    _left.refresh();
     if (!_shown || _saving || _done || _inPractice || !_sameAccount) return;
     final item = _item;
     final key = item.source.key;
@@ -318,16 +313,18 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
           .read(dailyReviewProvider.notifier)
           .grade(key, rating, expectedReviews: item.record.reviews);
       if (!mounted || !_sameAccount) return;
-      _grades[key] = rating;
-      _saving = false;
-      _advance();
+      setState(() {
+        _grades[key] = rating;
+        _saving = false;
+      });
+      if (!_done) _advance();
     } catch (_) {
       if (!mounted) return;
       setState(() {
         _saving = false;
         _notice = '这条记录可能已更新或今天的新学已满。请核对今日复习，或先跳过。';
       });
-      _tick();
+      _left.refresh();
     }
   }
 
@@ -343,7 +340,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     }
     final colors = Theme.of(context).colorScheme;
     return PopScope(
-      canPop: !_saving,
+      canPop: _done || !_saving,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('私教复习课'),
@@ -384,8 +381,9 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
                         ValueListenableBuilder<int>(
                           valueListenable: _left,
                           builder: (_, int value, _) {
-                            final String clock =
-                                '${value ~/ 60}:${(value % 60).toString().padLeft(2, '0')}';
+                            final String clock = _left.label;
+                            if (_left.windingDown)
+                              return Text('最后一题  ·  $clock');
                             final int target =
                                 value ~/ (widget.items.length - _index);
                             return Text('本轮约 $target 秒  ·  $clock');
@@ -587,7 +585,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     ];
     return [
       Text(
-        _left.value == 0 ? '15 分钟到了' : '本次复习结束',
+        _left.value == 0 ? '${widget.minutes} 分钟到了' : '本次复习结束',
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const SizedBox(height: 10),

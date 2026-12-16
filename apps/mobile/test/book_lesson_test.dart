@@ -177,6 +177,100 @@ void main() {
     expect(resumed.pageIndex, _bag.pageIndex);
   });
 
+  test('an unrecognized short echo ends even after resuming the lesson', () {
+    final BookLesson lesson = _lesson()
+      ..answer('示范一下')
+      ..answer("I don't know")
+      ..answer('The little dog.');
+    expect(lesson.echo, 'The little fox was');
+    expect(lesson.misses, 1);
+    final BookLesson restored = _lesson(
+      previous: lesson.snapshot(),
+      resume: true,
+    );
+    expect(restored.answer('Can you repeat the question?'), restored.question);
+    expect(restored.misses, 1);
+    final String next = restored.answer("I don't know");
+    expect(next, contains(_fox.sentence));
+    expect(next, endsWith(_bag.question));
+    expect(next, isNot(contains('Say it with me')));
+    expect(restored.echoing, isFalse);
+    expect(restored.scene, 1);
+    expect(restored.attempts, 0);
+    expect(restored.correct, 0);
+    expect(restored.mistake, isNull);
+    expect(restored.weak, isEmpty);
+  });
+
+  test('a complete response still counts after the cue was shortened', () {
+    final BookLesson lesson = _lesson()
+      ..answer('示范一下')
+      ..answer('Help me');
+    expect(lesson.echo, 'The little fox was');
+    expect(lesson.tutorPrompt(_fox.sentence), isNull);
+    expect(lesson.answer(_fox.sentence), contains('matches the example'));
+    expect(lesson.question, _bag.question);
+  });
+
+  test(
+    'requests for help can carry a child all the way to a natural ending',
+    () {
+      final BookLesson lesson = _lesson();
+      for (int i = 0; i < 45 && !lesson.finished; i++) {
+        lesson.answer('I don’t know.');
+      }
+      expect(lesson.finished, isTrue);
+      expect(lesson.attempts, 0);
+      expect(lesson.skipped, _plan.checks.length);
+      expect(lesson.weak, isEmpty);
+      expect(lesson.mistake, isNull);
+    },
+  );
+
+  test('the first attempt to use a target is independent of echo retries', () {
+    final BookLesson lesson = _opinion()
+      ..skip()
+      ..answer('I like my bag.')
+      ..answer('thirsty');
+    expect(lesson.echo, 'I am thirsty.');
+    expect(lesson.misses, 0);
+    lesson.answer('a bag');
+    expect(lesson.target.word, 'thirsty');
+    expect(lesson.answer('too hard'), contains('I am thirsty.'));
+    expect(lesson.target.word, 'heavy');
+    expect(lesson.attempts, 0);
+  });
+
+  test(
+    'a repeated vocabulary aside is answered without pushing the task again',
+    () {
+      final BookLesson lesson = _lesson();
+      final Map<String, dynamic> before = lesson.snapshot();
+      expect(lesson.answer('What does thirsty mean?'), endsWith(_fox.question));
+      final String reply = lesson.answer('thirsty 是什么意思？');
+      expect(reply, contains('drink'));
+      expect(reply, isNot(contains(_fox.question)));
+      expect(lesson.snapshot(), before);
+      expect(lesson.answer('再问一次'), _fox.question);
+    },
+  );
+
+  test('two unclear quiz replies pause hands-free prompts without grading', () {
+    final BookLesson lesson = _quiz();
+    final Map<String, dynamic> before = lesson.snapshot();
+    expect(lesson.answer('bee'), contains('Which option'));
+    expect(lesson.awaitingChoiceTap, isFalse);
+    final String reply = lesson.answer('see');
+    expect(reply, isNot(contains('?')));
+    expect(reply, contains('skip'));
+    expect(lesson.awaitingChoiceTap, isTrue);
+    expect(lesson.snapshot(), before);
+    lesson.answer('C');
+    expect(lesson.awaitingChoiceTap, isFalse);
+    expect(lesson.correct, 1);
+    expect(lesson.check, _feeling);
+  });
+
   test('reading a question from the book is not a student interruption', () {
     const BookPrompt line = BookPrompt(
       question: 'Read the next line.',

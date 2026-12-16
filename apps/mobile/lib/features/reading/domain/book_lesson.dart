@@ -151,6 +151,11 @@ class BookLesson {
   int vocab = 0;
   int help = 0;
   int misses = 0;
+  // A failed transcription is neither an answer nor a request for help.
+  // These transient conversation hints must not affect saved scores.
+  int _unclearChoices = 0;
+  bool get awaitingChoiceTap => _unclearChoices >= 2;
+  String? _lastAside;
   int correct = 0;
   int attempts = 0;
   int skipped = 0;
@@ -289,9 +294,23 @@ class BookLesson {
   }
 
   String? vocabularyRequest(String raw) => _wordRequest(raw);
-  bool _matchesReading(String raw) =>
-      (echoing || stage == LessonStage.story) &&
-      _plain(raw) == _plain(echoing ? echo : current.sentence);
+  String get _fullModel =>
+      stage == LessonStage.words ? _sample(target) : target.sentence;
+
+  bool _matchesReading(String raw) {
+    final String line = _plain(raw);
+    if (line.isEmpty) return false;
+    if (echoing) return line == _plain(echo) || line == _plain(_fullModel);
+    return stage == LessonStage.story && line == _plain(current.sentence);
+  }
+
+  String _startEcho(String model, String lead) {
+    // A missing target word or an earlier factual mistake belongs to the
+    // previous task, not the newly offered read-back.
+    misses = 0;
+    echo = model;
+    return '$lead $question';
+  }
 
   // Only score a quiz. During the story a brief, unambiguous answer can
   // receive immediate feedback without sending a cloud request.
@@ -365,33 +384,51 @@ class BookLesson {
     if (match ?? false) return _next('Right. ${current.sentence}');
     if (match == false) {
       if (++misses == 1) return 'Look again. ${current.hint} $question';
-      echo = current.sentence;
-      misses = 0;
-      return 'Listen for “${current.shortAnswer}”. $question';
+      return _startEcho(
+        current.sentence,
+        'Listen for “${current.shortAnswer}”.',
+      );
     }
     if (_aside(text)) {
       final String? w = _wordRequest(text);
+      final String topic = w ?? normal;
+      final bool repeated = _lastAside == topic;
+      _lastAside = topic;
       final String? meaning =
           _definitions[w] ??
           feedback ??
           (translation != null ? '$w 的意思是 $translation。' : null);
-      if (meaning == null || _clean(meaning).isEmpty) {
-        return "I couldn't get an explanation yet. Let's keep our place. $question";
+      final String explanation = meaning == null ? '' : _clean(meaning);
+      if (explanation.isEmpty) {
+        const String unavailable = "I couldn't get an explanation yet.";
+        return repeated
+            ? unavailable
+            : "$unavailable Let's keep our place. $question";
       }
-      return '${_clean(meaning)} Back to our question. $question';
+      return repeated
+          ? explanation
+          : '$explanation Back to our question. $question';
     }
+    _lastAside = null;
     final bool support = _help(text);
     if (check != null) return _grade(text, support);
     if (echoing) {
-      if (support || ++misses >= 2) {
-        final List<String> parts = echo.split(RegExp(r'\s+'));
-        if (parts.length > 4) {
-          echo = parts.take(4).join(' ');
-          misses = 0;
-          return 'Just this part. $question';
-        }
-        return 'Take your time. $question';
+      final List<String> parts = echo.split(RegExp(r'\s+'));
+      misses++;
+      if (parts.length > 4 && (support || misses >= 2)) {
+        return _startEcho(parts.take(4).join(' '), 'Just this part.');
       }
+      if (misses >= 2) {
+        // Do not treat an unrecognized echo as a wrong answer. Give the
+        // complete model once, never an unfinished four-word fragment.
+        final String model = _fullModel;
+        if (stage == LessonStage.opinion) stage = LessonStage.reason;
+        final String lead = model.contains(RegExp('[?？]')) || model.length > 110
+            ? 'We can leave this one for later.'
+            : 'Here’s the whole line. $model';
+        return _next(lead);
+      }
+      if (support) return 'Take your time. $question';
       return 'Did you mean “$echo”? Let’s try together.';
     }
     if (support) {
@@ -403,21 +440,18 @@ class BookLesson {
         return reminder;
       }
       if (stage == LessonStage.words) {
-        echo = _sample(target);
-        return '${_situation(target.word)} $question';
+        return _startEcho(_sample(target), _situation(target.word));
       }
       if (stage == LessonStage.story) {
-        echo = current.sentence;
-        final String model = _plain(current.model) == _plain(echo)
+        final String model = _plain(current.model) == _plain(current.sentence)
             ? 'Listen first.'
             : current.model;
-        return '$model $question';
+        return _startEcho(current.sentence, model);
       }
       if (stage == LessonStage.reflection ||
           stage == LessonStage.opinion ||
           stage == LessonStage.reason) {
-        echo = target.sentence;
-        return 'We can use a line from the book. $question';
+        return _startEcho(target.sentence, 'We can use a line from the book.');
       }
     }
     final String response = feedback == null ? '' : _clean(feedback);
@@ -450,8 +484,7 @@ class BookLesson {
         if (++misses < 2) {
           return 'Let’s put “$word” in a sentence. ${target.sentence} Now it’s your turn.';
         }
-        echo = _sample(target);
-        return 'Let’s try a short example. $question';
+        return _startEcho(_sample(target), 'Let’s try a short example.');
       }
     }
     if (stage == LessonStage.story &&
@@ -513,8 +546,12 @@ class BookLesson {
     }
     final int? picked = choice(text, c);
     if (picked == null || !visibleOptions.contains(picked)) {
+      if (++_unclearChoices >= 2) {
+        return 'No rush. Tap a choice or say “skip” to move on.';
+      }
       return 'Which option do you mean? Please tap one or say the letter.';
     }
+    _unclearChoices = 0;
     final bool right = picked == c.correctIndex;
     if (misses == 0) {
       attempts++;
@@ -573,6 +610,8 @@ class BookLesson {
   String _next(String feedback) {
     resumedQuestion = null;
     restored = false;
+    _unclearChoices = 0;
+    _lastAside = null;
     echo = '';
     help = 0;
     misses = 0;

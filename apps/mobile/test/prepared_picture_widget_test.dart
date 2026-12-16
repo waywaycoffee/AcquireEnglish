@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:common_learn_english/features/ai_tutor/presentation/timed_tutor_room.dart';
+import 'package:common_learn_english/features/reading/domain/companion_dialogue.dart';
 
 import 'package:common_learn_english/features/digital_human/data/companion_voice.dart';
 import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
@@ -95,6 +97,7 @@ class _Room {
 
   Future<void> open({
     bool guided = true,
+    DateTime Function()? clock,
     bool slow = false,
     Completer<String>? voiceDelay,
     Completer<void>? tutorDelay,
@@ -159,16 +162,19 @@ class _Room {
           ),
         ],
         child: MaterialApp(
-          home: ReadingCompanionScreen(
-            lesson: guided ? lesson : null,
-            conversation: true,
-            pictureBookId: _id,
-            page: book.pageAt(1),
-            book: book,
-            materialId: _id,
-            materialType: 'tapbook',
-            chunkText: _text,
-            level: 'B',
+          home: TimedTutorRoom(
+            now: clock ?? DateTime.now,
+            child: ReadingCompanionScreen(
+              lesson: guided ? lesson : null,
+              conversation: true,
+              pictureBookId: _id,
+              page: book.pageAt(1),
+              book: book,
+              materialId: _id,
+              materialType: 'tapbook',
+              chunkText: _text,
+              level: 'B',
+            ),
           ),
         ),
       ),
@@ -191,6 +197,84 @@ class _Room {
 }
 
 void main() {
+  test(
+    'grounded lessons skip unreadable pages and do not treat title-page metadata as a prompt',
+    () {
+      expect(
+        canTeachBookText(
+          '~— > O.., oO = C —_ as DD ore yo ct 2) aO C - FI Light and Heavy ¢ Level B',
+        ),
+        isFalse,
+      );
+      expect(canTeachBookText('Illustrated by Tom'), isFalse);
+      expect(canTeachBookText('This dog is light. I can lift it.'), isTrue);
+      expect(
+        companionBookText(
+          'This rock is heavy. Light and Heavy ¢ Level B 5',
+          title: 'Light and Heavy',
+        ),
+        'This rock is heavy.',
+      );
+      expect(wantsToFinishTutorLesson('Can we stop now?'), isTrue);
+      expect(wantsToFinishTutorLesson('下课吧。'), isTrue);
+      expect(wantsToFinishTutorLesson('Stop asking me that.'), isFalse);
+      expect(wantsToFinishTutorLesson('I stopped at school.'), isFalse);
+    },
+  );
+
+  testWidgets(
+    'the wall clock removes an active book lesson with no late voice',
+    (tester) async {
+      final room = _Room(tester);
+      DateTime now = DateTime(2026, 12, 16, 8);
+      final pending = Completer<String>();
+      await room.open(clock: () => now, voiceDelay: pending);
+      expect(find.textContaining('剩余 15:00'), findsOneWidget);
+      final before = room.lesson.snapshot();
+      now = now.add(const Duration(minutes: 14, seconds: 32));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.textContaining('收尾时间'), findsOneWidget);
+      now = now.add(const Duration(seconds: 28));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(ReadingCompanionScreen), findsNothing);
+      expect(find.text('结束并返回'), findsOneWidget);
+      pending.complete('https://example.org/late.mp3');
+      await room.step();
+      expect(room.heard, isEmpty);
+      expect(room.lesson.snapshot(), before);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('a spoken request to finish exits without sending a new turn', (
+    tester,
+  ) async {
+    final room = _Room(tester);
+    await room.open();
+    final before = room.lesson.snapshot();
+    await room.say('Can we stop now?');
+    expect(find.text('结束并返回'), findsOneWidget);
+    expect(room.calls.where((call) => call.uri.path == _ask), isEmpty);
+    expect(room.lesson.snapshot(), before);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a repeat loop in free chat ends at the third prompt', (
+    tester,
+  ) async {
+    final room = _Room(tester);
+    await room.open(guided: false);
+    await room.say('My pencil is blue.');
+    await room.say('I draw old trains.');
+    await room.say('I draw old trains.');
+    expect(room.heard.where((s) => s == _reply).length, lessThanOrEqualTo(2));
+    expect(room.heard.last, contains('move on'));
+    await tester.tap(find.text('提前下课'));
+    await room.step();
+    expect(find.text('结束并返回'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets(
     'a child can save a grammar correction and the teacher example to FSRS',
     (WidgetTester tester) async {

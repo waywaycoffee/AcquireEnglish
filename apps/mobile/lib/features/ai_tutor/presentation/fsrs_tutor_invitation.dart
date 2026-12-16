@@ -12,6 +12,7 @@ import '../../settings/presentation/settings_provider.dart';
 import '../../shared/presentation/global_back_bubble.dart';
 import '../domain/private_tutor_daily_theme.dart';
 import 'fsrs_tutor_lesson.dart';
+import 'tutor_duration.dart';
 
 /// Only mounted on 今日待办. The rail keeps covered branches mounted, so both
 /// the branch navigator and the root navigator must be visible and idle.
@@ -147,7 +148,15 @@ class _InvitationState extends ConsumerState<FsrsTutorInvitation>
             ),
           ),
           title: Text('${persona.displayName} 陪你复习'),
-          content: const Text('要我帮你复习一下最近学过的知识点吗？\n我们一起聊一聊、练一练，大约 15 分钟。'),
+          content: const Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text('要我帮你复习一下最近学过的知识点吗？'),
+              SizedBox(height: 14),
+              TutorDurationPicker(),
+            ],
+          ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.pop(dialog, false),

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'reading_memory_sheet.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -232,6 +234,12 @@ class _TapPictureBookShelfScreenState
               : '互动点读与跟读 · ${_books.isEmpty ? '加载中' : '${_books.length} 本'}',
           leading: padSidebarRevealLeading(ref),
           actions: <Widget>[
+            if (!widget.isMagazineShelf)
+              IconButton(
+                tooltip: '伴读回顾',
+                icon: const Icon(Icons.history_rounded),
+                onPressed: () => showReadingRecaps(context),
+              ),
             IconButton(
               tooltip: '按系列选书',
               icon: const Icon(Icons.grid_view_rounded),
@@ -277,6 +285,12 @@ class _TapPictureBookShelfScreenState
           onPressed: () => context.pop(),
         ),
         actions: <Widget>[
+          if (!widget.isMagazineShelf)
+            IconButton(
+              tooltip: '伴读回顾',
+              icon: const Icon(Icons.history_rounded),
+              onPressed: () => showReadingRecaps(context),
+            ),
           IconButton(
             tooltip: '按系列选书',
             icon: const Icon(Icons.grid_view_rounded),
