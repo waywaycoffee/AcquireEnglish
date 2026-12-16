@@ -33,6 +33,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../exam/data/exam_error_book_store.dart';
 import '../../exam/presentation/exam_errorbook_screen.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/domain/coach_speech_chunks.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -1143,7 +1144,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     setState(() {
       _error = null;
       _voiceNotice = null;
-      _answerLimit = Timer(Duration(seconds: _handsFree ? 20 : 55), () {
+      final duration = _handsFree ? ReadingTurnEnd.limit : const Duration(seconds: 55);
+      _answerLimit = Timer(duration, () {
         if (mounted && _answeringRecording) unawaited(_discardLongAnswer());
       });
       _answeringRecording = true;
@@ -1154,7 +1156,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Future<void> _discardLongAnswer() async {
     // A forgotten recording may contain bystanders. Never submit it on timeout.
     _voiceNotice = _handsFree
-        ? '连续收音已到 20 秒，未发送。请试试点按录音。'
+        ? '连续收音已到 ${ReadingTurnEnd.limit.inSeconds} 秒，未发送。请试试点按录音。'
         : '已到 55 秒，录音未发送。请分成短句再说。';
     await _discardAnswer();
   }
@@ -1339,40 +1341,56 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     }
 
     _audioState.value = _TeacherAudio.preparing;
-    _mia.prepare(text);
-    CoachAnimationTimeline? timeline;
-    void position(Duration pos) {
-      if (!mounted || _stopVoice != stop || pos <= Duration.zero) return;
-      _lastSpokenTeacher = text;
-      _audioState.value = _TeacherAudio.playing;
-      _mia.position(pos);
-      _mouth.value = timeline?.mouthAt(pos, playing: true);
-    }
-
     _stopVoice = stop;
     try {
       final settings = ref.read(learningSettingsProvider);
       final CompanionVoice teacher = ref.read(companionVoiceProvider);
-      final String audio = await teacher.resolve(settings, text);
-      if (!mounted || _suspended || _stopVoice != stop ||
-          ModalRoute.of(context)?.isCurrent == false ||
-          ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
-              settings.selectedDigitalHuman.id) return false;
-      if (settings.selectedDigitalHuman.id == 'mia') {
-        final Uint8List? rms = teacher.envelopeFor(audio);
-        if (rms != null) _mia.envelope(rms);
-      }
-      await player.playRecordingOnly(
+      bool current() =>
+          mounted &&
+          !_suspended &&
+          _stopVoice == stop &&
+          (ModalRoute.of(context)?.isCurrent ?? true) &&
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id ==
+              settings.selectedDigitalHuman.id;
+      return await playCoachSpeech(
         text,
-        recordedUrl: audio,
-        onAudioDuration: (duration) {
-          if (!mounted || _stopVoice != stop) return;
-          _mia.duration(duration);
-          timeline = CoachAnimationTimeline.estimate(text, duration);
+        splitReply: reply,
+        current: current,
+        resolve: (String line) => teacher.resolve(settings, line),
+        play: (String line, String audio, bool last) async {
+          _mia.prepare(line);
+          if (settings.selectedDigitalHuman.id == 'mia') {
+            final Uint8List? rms = teacher.envelopeFor(audio);
+            if (rms != null) _mia.envelope(rms);
+          }
+          CoachAnimationTimeline? timeline;
+          await player.playRecordingOnly(
+            line,
+            recordedUrl: audio,
+            onAudioDuration: (Duration duration) {
+              if (!mounted || _stopVoice != stop) return;
+              _mia.duration(duration);
+              timeline = CoachAnimationTimeline.estimate(line, duration);
+            },
+            onAudioPosition: (Duration pos) {
+              if (!mounted || _stopVoice != stop || pos <= Duration.zero) {
+                return;
+              }
+              _lastSpokenTeacher = line;
+              _audioState.value = _TeacherAudio.playing;
+              _mia.position(pos);
+              _mouth.value = timeline?.mouthAt(pos, playing: true);
+            },
+          );
+          if (!current()) return false;
+          if (!last) {
+            _mia.stop();
+            _mouth.value = null;
+            _audioState.value = _TeacherAudio.preparing;
+          }
+          return true;
         },
-        onAudioPosition: position,
       );
-      return mounted && _stopVoice == stop;
     } catch (_) {
       if (mounted && _stopVoice == stop) setState(() => _error = '伴读音频暂不可用，请点消息喇叭重试。');
       return false;

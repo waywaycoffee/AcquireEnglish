@@ -2,14 +2,30 @@
 
 ## Qwen Audio Realtime 云端语音
 
-在 Agent 的环境文件中设置 ORAL_REALTIME_PROVIDER=qwen 和
-DASHSCOPE_API_KEY，然后重启 Agent。默认使用 qwen-audio-3.1-realtime-flash。
-QWEN_REALTIME_MODEL、QWEN_REALTIME_URL 和 QWEN_REALTIME_VOICE 可分别指定
-模型、工作空间 WebSocket 地址和兼容音色。密钥只存放在工作者。
-删除 ORAL_REALTIME_PROVIDER 后重启可恢复原链路。
+仅在 ECS 上运行的 Agent 进程启用云端模式。由 ECS 环境注入对应地域和业务空间的
+`DASHSCOPE_API_KEY`，不要将密钥复制到手机或个人工作站。Mia 试用实例的非密钥配置如下。
 
-此模式由百炼 smart_turn_v2 判断有效发言及打断。原语音链路仍使用
-Silero VAD。App 通过同一 LiveKit 房间收发音频。
+```dotenv
+ORAL_REALTIME_PROVIDER=qwen
+QWEN_REALTIME_MODEL=qwen3.8-omni-flash-realtime
+QWEN_REALTIME_URL=wss://<业务空间ID>.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime
+QWEN_REALTIME_VOICE=<经试听确认的兼容音色ID>
+QWEN_OMNI_VAD=semantic_vad
+QWEN_OMNI_TRANSCRIBE=1
+```
+
+替换两个占位符并重启试用实例。音色按实例配置，未校验其他老师前只接 Mia。
+这个入口转发 LiveKit 音频，不上传摄像头画面。手机仍需单独启用实时入口。
+在百炼同一连接中打开转写可接收孩子的最终原话。设为 `0` 可关掉转写，
+此时依赖原话的字幕和学习记录会缺少孩子这一侧。转写可能有误，不能直接判错。
+
+先用 `semantic_vad` 对照孩子停顿、主动接话、咳嗽和外放回声。若 Yes 和 No 等短答
+经常被忽略，可在对照实例试 `semantic_vad_ec`，同时记录误打断率。两种模式均由
+百炼判定发言轮次。详见[实时调用指南](https://help.aliyun.com/zh/model-studio/realtime)
+和[会话参数](https://help.aliyun.com/zh/model-studio/client-events)。
+
+未指定模型的原 Qwen 配置仍用 `qwen-audio-3.1-realtime-flash` 和 `smart_turn_v2`。
+删除 `ORAL_REALTIME_PROVIDER` 并重启可恢复原先使用 Silero VAD 的分段链路。
 
 生产 API 与 oral_coach 已在 ECS：
 
