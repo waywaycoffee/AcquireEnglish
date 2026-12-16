@@ -1,9 +1,10 @@
+import 'medal_art.dart';
+import '../../shared/presentation/learning_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/growth_badge_catalog.dart';
@@ -31,7 +32,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
 
     return PadScaffold(
       currentDestination: AppNavDestination.growth,
-      backgroundColor: AppDesignTokens.softWhite,
+      backgroundColor: LearningPalette.canvas,
       topBar: PadTopBar(
         title: '成长勋章',
         description: '点亮勋章，看见坚持',
@@ -46,7 +47,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
           },
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: AppDesignTokens.textPrimary,
+            color: LearningPalette.ink,
             size: 18,
           ),
         ),
@@ -66,6 +67,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
+                mainAxisExtent: 149,
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 12,
                 childAspectRatio: 0.78,
@@ -87,9 +89,9 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
               child: Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: AppDesignTokens.appWhite,
+                  color: LearningPalette.panel,
                   borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppDesignTokens.borderGray),
+                  border: Border.all(color: LearningPalette.line),
                 ),
                 child: Row(
                   children: <Widget>[
@@ -115,7 +117,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
   Future<void> _showBadge(BuildContext context, GrowthBadgeView badge) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppDesignTokens.appWhite,
+      backgroundColor: LearningPalette.panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -128,18 +130,13 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  Icon(
-                    badge.unlocked ? badge.icon : Icons.lock_outline_rounded,
-                    color: badge.unlocked
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.textSecondary,
-                  ),
+                  MedalArt(badge, size: 54),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       badge.title,
                       style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
+                        color: LearningPalette.ink,
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                       ),
@@ -148,7 +145,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
                   if (badge.unlocked)
                     Icon(
                       Icons.check_circle_rounded,
-                      color: AppDesignTokens.brandGreen,
+                      color: LearningPalette.accent,
                     ),
                 ],
               ),
@@ -156,7 +153,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
               Text(
                 '获得条件：${badge.description}',
                 style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
+                  color: LearningPalette.muted,
                   height: 1.45,
                 ),
               ),
@@ -166,7 +163,7 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
                     ? '已点亮'
                     : '当前进度：${badge.progress}/${badge.target}',
                 style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
+                  color: LearningPalette.ink,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -175,15 +172,15 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
                 Text(
                   '建议下一步：${badge.nextHint}',
                   style: TextStyle(
-                    color: AppDesignTokens.textSecondary,
+                    color: LearningPalette.muted,
                     height: 1.4,
                   ),
                 ),
                 const SizedBox(height: 16),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppDesignTokens.brandGreen,
-                    foregroundColor: AppDesignTokens.onAccent,
+                    backgroundColor: LearningPalette.accent,
+                    foregroundColor: LearningPalette.onAction,
                     minimumSize: const Size.fromHeight(46),
                   ),
                   onPressed: () {
@@ -217,9 +214,9 @@ class _SummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        color: LearningPalette.soft,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: LearningPalette.line),
       ),
       child: Row(
         children: <Widget>[
@@ -233,7 +230,7 @@ class _SummaryCard extends StatelessWidget {
                       TextSpan(
                         text: '$litCount',
                         style: TextStyle(
-                          color: AppDesignTokens.brandGreen,
+                          color: LearningPalette.accent,
                           fontSize: 32,
                           fontWeight: FontWeight.w900,
                           height: 1,
@@ -242,7 +239,7 @@ class _SummaryCard extends StatelessWidget {
                       TextSpan(
                         text: '/$total 勋章',
                         style: TextStyle(
-                          color: AppDesignTokens.textPrimary,
+                          color: LearningPalette.ink,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
@@ -257,7 +254,7 @@ class _SummaryCard extends StatelessWidget {
                       width: 7,
                       height: 7,
                       decoration: BoxDecoration(
-                        color: AppDesignTokens.brandGreen,
+                        color: LearningPalette.accent,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -266,7 +263,7 @@ class _SummaryCard extends StatelessWidget {
                       child: Text(
                         '继续努力，解锁更多成长！',
                         style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
+                          color: LearningPalette.muted,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -281,14 +278,14 @@ class _SummaryCard extends StatelessWidget {
             children: <Widget>[
               Icon(
                 Icons.local_fire_department_rounded,
-                color: AppDesignTokens.brandGreen,
+                color: LearningPalette.accent,
                 size: 28,
               ),
               const SizedBox(height: 2),
               Text(
                 '$streakDays',
                 style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
+                  color: LearningPalette.ink,
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
                 ),
@@ -296,7 +293,7 @@ class _SummaryCard extends StatelessWidget {
               Text(
                 '天 连续打卡',
                 style: TextStyle(
-                  color: AppDesignTokens.textSecondary,
+                  color: LearningPalette.muted,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                 ),
@@ -331,7 +328,7 @@ class _CategoryPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected
-          ? AppDesignTokens.brandGreen
+          ? LearningPalette.accent
           : Colors.transparent,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
@@ -346,16 +343,16 @@ class _CategoryPill extends StatelessWidget {
                 _icon,
                 size: 16,
                 color: selected
-                    ? AppDesignTokens.onAccent
-                    : AppDesignTokens.textSecondary,
+                    ? LearningPalette.onAction
+                    : LearningPalette.muted,
               ),
               const SizedBox(height: 2),
               Text(
                 category.labelCn,
                 style: TextStyle(
                   color: selected
-                      ? AppDesignTokens.onAccent
-                      : AppDesignTokens.textSecondary,
+                      ? LearningPalette.onAction
+                      : LearningPalette.muted,
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                 ),
@@ -378,7 +375,8 @@ class _WallBadgeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool on = badge.unlocked;
     return Material(
-      color: Colors.transparent,
+      color: LearningPalette.panel,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         key: Key('growth-badge-${badge.title}'),
         onTap: onTap,
@@ -388,37 +386,7 @@ class _WallBadgeTile extends StatelessWidget {
             Expanded(
               child: AspectRatio(
                 aspectRatio: 1,
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: on
-                        ? AppDesignTokens.successSoft
-                        : AppDesignTokens.softGray,
-                    border: Border.all(
-                      color: on
-                          ? AppDesignTokens.brandGreen
-                          : AppDesignTokens.borderGray,
-                      width: on ? 2.5 : 1.2,
-                    ),
-                    boxShadow: on
-                        ? <BoxShadow>[
-                            BoxShadow(
-                              color: AppDesignTokens.brandGreen
-                                  .withValues(alpha: 0.35),
-                              blurRadius: 16,
-                              spreadRadius: 1,
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Icon(
-                    on ? badge.icon : Icons.lock_outline_rounded,
-                    size: 34,
-                    color: on
-                        ? AppDesignTokens.brandGreen
-                        : AppDesignTokens.textSecondary,
-                  ),
-                ),
+                child: MedalArt(badge,size:96),
               ),
             ),
             const SizedBox(height: 8),
@@ -432,7 +400,7 @@ class _WallBadgeTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
+                      color: LearningPalette.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                     ),
@@ -443,7 +411,7 @@ class _WallBadgeTile extends StatelessWidget {
                   Icon(
                     Icons.check_circle_rounded,
                     size: 12,
-                    color: AppDesignTokens.brandGreen,
+                    color: LearningPalette.accent,
                   ),
                 ],
               ],
@@ -456,8 +424,8 @@ class _WallBadgeTile extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: on
-                    ? AppDesignTokens.textSecondary
-                    : AppDesignTokens.textSecondary,
+                    ? LearningPalette.muted
+                    : LearningPalette.muted,
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),

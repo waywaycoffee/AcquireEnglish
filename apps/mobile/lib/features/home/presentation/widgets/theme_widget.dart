@@ -1,3 +1,4 @@
+import '../../../shared/presentation/learning_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,8 +11,7 @@ class ThemeWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeMode mode = ref.watch(themeLogicProvider).themeMode;
-    final ThemeMode selected =
-        mode == ThemeMode.light ? ThemeMode.light : ThemeMode.dark;
+    final ThemeMode selected = mode;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,7 +25,7 @@ class ThemeWidget extends ConsumerWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '默认深色；可切换为浅色。',
+          '选择浅色、深色或跟随系统',
           style: TextStyle(
             fontSize: 13,
             color: AppDesignTokens.textSecondary,
@@ -47,7 +47,7 @@ class ThemeWidget extends ConsumerWidget {
               Set<WidgetState> states,
             ) {
               if (states.contains(WidgetState.selected)) {
-                return AppDesignTokens.softGray;
+                return LearningPalette.soft;
               }
               return Colors.transparent;
             }),
@@ -64,6 +64,7 @@ class ThemeWidget extends ConsumerWidget {
               icon: Icon(Icons.light_mode_rounded, size: 18),
               label: Text('浅色'),
             ),
+            ButtonSegment<ThemeMode>(value:ThemeMode.system,label:Text('系统')),
           ],
           onSelectionChanged: (Set<ThemeMode> next) {
             ref.read(themeLogicProvider.notifier).setThemeMode(next.first);

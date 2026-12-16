@@ -1,3 +1,4 @@
+import '../../shared/audio/reward_preferences.dart';
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -91,6 +92,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _lastHaptic = -1;
   double _lastKill = -10;
   int _chain = 0;
+  int _quizRun = 0;
   final ValueNotifier<double> _fxTime = ValueNotifier<double>(0);
   late final _BattleFxPainter _effects = _BattleFxPainter(this);
   late final _SparkPainter _sparks = _SparkPainter(this);
@@ -321,7 +323,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final bool quiet = MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced;
     if (_quietFx != quiet) {
       for (final _Mob mob in _mobs) {
         mob.sprite = null;
@@ -1001,6 +1003,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     }
     m.hp -= taken;
     m.lastHit = _fxTime.value;
+    m.skillHit = ability;
     if (!_quietFx) {
       if (_impacts.length >= 10) _impacts.removeAt(0);
       _impacts.add(
@@ -1196,8 +1199,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (!auto) _manualCd = _quizManualCd;
 
     if (ok) {
-      _audio.play(WgSfx.correct);
-      unawaited(_audio.haptic(heavy: true));
+      _quizRun++;
+      final milestone = _quizRun % 3 == 0;
+      _audio.play(milestone ? WgSfx.streak : WgSfx.correct);
+      if (!_quietFx) unawaited(_audio.haptic(heavy: milestone));
       setState(() {
         _flash = 0.8;
         _barrier = (_barrier + 2).clamp(0, _barrierMax);
@@ -1229,6 +1234,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       }
     } else {
       final spared = _spare();
+      _quizRun=0;
       _audio.play(WgSfx.wrong);
       setState(() {
         _wrong.add(card);
@@ -1238,7 +1244,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _addFloat(
         x: 0.5,
         y: 0.5,
-        text: spared ? '再试一次' : '答错　屏障 -8',
+        text: spared ? '再试一次' : '已记入错题 · 再练一次',
         color: WgPalette.danger,
         big: true,
       );
@@ -1270,6 +1276,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       isScrollControlled: true,
       builder: (BuildContext ctx) {
         return _SkillPickerSheet(
+          run: _quizRun,
           choices: choices,
           profile: _profile,
           owned: _skills,
@@ -1421,7 +1428,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final WgSkillPower p = skillPower(slot.id, slot.level, _profile);
     slot.readyAt = _clock + slot.def.cooldown;
     _audio.play(WgSfx.skill);
-    unawaited(_audio.haptic(heavy: true));
+    if (!_quietFx) unawaited(_audio.haptic(heavy: true));
     setState(() {
       _flash = max(_flash, 0.55);
       _shake = max(_shake, 0.6);
@@ -1642,6 +1649,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ].join(' · ');
     }
     if (!mounted) return;
+    if(cleared) _audio.play(WgSfx.victory);
     await Navigator.of(context).pushReplacement<void, void>(
       MaterialPageRoute<void>(
         builder: (_) => WordGuardResultScreen(
@@ -2462,6 +2470,7 @@ class _Mob {
   int? plateHp;
   double velocity = 0;
   double lastHit = -1;
+  bool skillHit = false;
   double lastWord = -1;
   double slowUntil = 0;
 
@@ -2574,7 +2583,9 @@ class _Beam {
 // ------------------------------------------------------------------ 组件
 
 class _SkillPickerSheet extends StatelessWidget {
+  final int run;
   const _SkillPickerSheet({
+    required this.run,
     required this.choices,
     required this.profile,
     required this.owned,
@@ -2610,15 +2621,14 @@ class _SkillPickerSheet extends StatelessWidget {
                   color: BrandPalette.brandRed,
                 ),
                 const SizedBox(width: 6),
-                const Text(
-                  '答对了，选一张技能',
-                  style: TextStyle(
+                Expanded(child:Text(
+                  run>1 ? '连对 $run 次，选技能！' : '答对了，选一张技能',
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w900,
                     color: WgPalette.ink,
                   ),
-                ),
-                const Spacer(),
+                )),
                 Text(
                   '${owned.length}/4 已解锁',
                   style: const TextStyle(

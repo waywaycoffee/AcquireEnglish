@@ -1,3 +1,4 @@
+import '../../../shared/audio/reward_preferences.dart';
 import 'package:flutter/material.dart';
 
 /// 关卡结算三星：按星级依次砸入，未得星为灰色（1200ms）。
@@ -26,7 +27,7 @@ class _SettlementStarsState extends State<SettlementStars>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (RewardPreferences.reduced || MediaQuery.disableAnimationsOf(context)) {
       _c.value = 1;
     } else if (_c.isDismissed) {
       _c.forward();

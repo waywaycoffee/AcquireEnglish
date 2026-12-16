@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_palette.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,11 +50,11 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
     final AsyncValue<GrammarLevelDetail> detail =
         ref.watch(grammarLevelProvider(widget.levelId));
     return Scaffold(
-      backgroundColor: GrammarTheme.bg,
+      backgroundColor: LearningPalette.canvas,
       appBar: AppBar(
         leading: secondaryBackLeading(context),
-        backgroundColor: GrammarTheme.bg,
-        foregroundColor: GrammarTheme.textPrimary,
+        backgroundColor: LearningPalette.canvas,
+        foregroundColor: LearningPalette.ink,
         title: Text(detail.value?.pointTitle ?? '语法关卡',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
         actions: <Widget>[
@@ -74,7 +75,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(_grammarFailureMessage(e),
-                  style: TextStyle(color: GrammarTheme.textSecondary)),
+                  style: TextStyle(color: LearningPalette.muted)),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: () => ref.invalidate(grammarLevelProvider(widget.levelId)),
@@ -90,7 +91,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text('完成前面的关卡后，再来挑战这一关',
-                    style: TextStyle(color: GrammarTheme.textSecondary)),
+                    style: TextStyle(color: LearningPalette.muted)),
                   const SizedBox(height: 12),
                   FilledButton(onPressed: () => context.go('/grammar'),
                     child: const Text('回到闯关路径')),
@@ -147,7 +148,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
           if (d.items.isEmpty) {
             return Center(
               child: Text('这一关还在填题，先去练已上线的关卡',
-                  style: TextStyle(color: GrammarTheme.textSecondary)),
+                  style: TextStyle(color: LearningPalette.muted)),
             );
           }
           return _quizView(d);
@@ -165,9 +166,10 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
       children: <Widget>[
         LinearProgressIndicator(
           value: (_index + 1) / d.items.length,
-          backgroundColor: GrammarTheme.border,
-          valueColor: const AlwaysStoppedAnimation<Color>(GrammarTheme.lime),
-          minHeight: 3,
+          backgroundColor: LearningPalette.line,
+          valueColor: AlwaysStoppedAnimation<Color>(LearningPalette.accent),
+          minHeight: 7,
+          borderRadius: BorderRadius.circular(6),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
@@ -175,10 +177,10 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             children: <Widget>[
               Text('${_index + 1} / ${d.items.length}',
                   style: TextStyle(
-                      color: GrammarTheme.textMuted, fontSize: 12)),
+                      color: LearningPalette.muted, fontSize: 12)),
               const Spacer(),
               Text('交卷后定星',
-                  style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+                  style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
             ],
           ),
         ),
@@ -202,7 +204,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                 if (_index > 0) ...<Widget>[
                   OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: GrammarTheme.textPrimary,
+                      foregroundColor: LearningPalette.ink,
                       minimumSize: const Size(0, 50),
                     ),
                     onPressed: _busy ? null : () => setState(() => _index--),
@@ -214,7 +216,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                   child: SizedBox(
                     height: 50,
                     child: FilledButton(
-                      style: GrammarTheme.primaryButton,
+                      style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
                       onPressed: (!answered || _busy) ? null : () => last ? _submit(d) : setState(() => _index++),
                       child: _busy
                           ? const SizedBox(width: 18, height: 18,
@@ -299,22 +301,22 @@ class _TeachView extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 14),
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: GrammarTheme.card,
+                    color: LearningPalette.panel,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: GrammarTheme.border),
+                    border: Border.all(color: LearningPalette.line),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(card.title,
                           style: TextStyle(
-                              color: GrammarTheme.textPrimary,
+                              color: LearningPalette.ink,
                               fontSize: 16,
                               fontWeight: FontWeight.w800)),
                       const SizedBox(height: 10),
                       GrammarLessonText(card.bodyMd,
                           style: TextStyle(
-                              color: GrammarTheme.textSecondary,
+                              color: LearningPalette.muted,
                               fontSize: 14,
                               height: 1.5)),
                       const SizedBox(height: 12),
@@ -324,7 +326,7 @@ class _TeachView extends StatelessWidget {
                           child: RichText(
                             text: TextSpan(
                               style: TextStyle(
-                                  color: GrammarTheme.textPrimary,
+                                  color: LearningPalette.ink,
                                   fontSize: 13,
                                   height: 1.4),
                               children: <InlineSpan>[
@@ -332,7 +334,7 @@ class _TeachView extends StatelessWidget {
                                 TextSpan(
                                     text: '  ${ex.zh}',
                                     style: TextStyle(
-                                        color: GrammarTheme.textMuted,
+                                        color: LearningPalette.muted,
                                         fontSize: 12)),
                               ],
                             ),
@@ -376,7 +378,7 @@ class _TeachView extends StatelessWidget {
             child: SizedBox(
               height: 50,
               child: FilledButton(
-                style: GrammarTheme.primaryButton,
+                style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
                 onPressed: busy ? null : onDone,
                 child: busy
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
@@ -406,7 +408,7 @@ class _ItemBody extends StatelessWidget {
       children: <Widget>[
         Text(item.stem,
             style: TextStyle(
-                color: GrammarTheme.textPrimary,
+                color: LearningPalette.ink,
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 height: 1.4)),
@@ -441,22 +443,22 @@ class _ChoiceBody extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: GrammarTheme.card,
-              borderRadius: BorderRadius.circular(12),
+              color: LearningPalette.panel,
+              borderRadius: BorderRadius.circular(16),
             ),
             child: GrammarExampleText(
               sentenceEn: item.payload['sentence'] as String,
               nodeId: item.id,
               hint: false,
               style: TextStyle(
-                  color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5),
+                  color: LearningPalette.ink, fontSize: 15, height: 1.5),
             ),
           ),
           Padding(
             padding: EdgeInsets.only(top: 6, bottom: 14),
             child: Text(
               '点句中单词可查词，并收进单词闪卡的词袋',
-              style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11),
+              style: TextStyle(color: LearningPalette.muted, fontSize: 11),
             ),
           ),
         ],
@@ -464,32 +466,32 @@ class _ChoiceBody extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: InkWell(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
               onTap: () => onChanged(opt['id'] as String),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 decoration: BoxDecoration(
                   color: picked == opt['id']
-                      ? const Color(0x228CFF00)
-                      : GrammarTheme.card,
-                  borderRadius: BorderRadius.circular(12),
+                      ? LearningPalette.soft
+                      : LearningPalette.panel,
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: picked == opt['id']
-                        ? GrammarTheme.lime
-                        : GrammarTheme.border,
+                        ? LearningPalette.accent
+                        : LearningPalette.line,
                   ),
                 ),
                 child: Row(
                   children: <Widget>[
                     Text(opt['id'] as String,
                         style: TextStyle(
-                            color: GrammarTheme.textMuted,
+                            color: LearningPalette.muted,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(opt['text'] as String,
                           style: TextStyle(
-                              color: GrammarTheme.textPrimary, fontSize: 15)),
+                              color: LearningPalette.ink, fontSize: 15)),
                     ),
                   ],
                 ),
@@ -548,7 +550,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
             for (int i = 0; i < parts.length; i++) ...<Widget>[
               Text(parts[i],
                   style: TextStyle(
-                      color: GrammarTheme.textPrimary, fontSize: 16, height: 1.6)),
+                      color: LearningPalette.ink, fontSize: 16, height: 1.6)),
               if (i < widget.item.blanks.length)
                 _blankField(widget.item.blanks[i]),
             ],
@@ -556,7 +558,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
         ),
         const SizedBox(height: 8),
         Text('提示按括号里的原形变形；否定、疑问注意助动词',
-            style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+            style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
       ],
     );
   }
@@ -574,16 +576,16 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
               controller: _controllers[blank['id']],
               onChanged: (_) => _emit(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: GrammarTheme.limeMuted, fontSize: 15),
+              style: TextStyle(color: LearningPalette.accent, fontSize: 15),
               decoration: InputDecoration(
                 isDense: true,
                 hintText: cue.isEmpty ? '填空' : cue,
                 hintStyle: TextStyle(
-                    color: GrammarTheme.textMuted, fontSize: 12),
+                    color: LearningPalette.muted, fontSize: 12),
                 enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: GrammarTheme.limeMuted)),
-                focusedBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: GrammarTheme.lime, width: 2)),
+                    borderSide: BorderSide(color: LearningPalette.accent)),
+                focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: LearningPalette.accent, width: 2)),
               ),
             ),
           ),
@@ -612,16 +614,16 @@ class _SentenceBuildBody extends StatelessWidget {
       children: <Widget>[
         if (zh != null)
           Text(zh,
-              style: TextStyle(color: GrammarTheme.textSecondary, fontSize: 13)),
+              style: TextStyle(color: LearningPalette.muted, fontSize: 13)),
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
           constraints: const BoxConstraints(minHeight: 72),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: GrammarTheme.cardElevated,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: GrammarTheme.border),
+            color: LearningPalette.soft,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: LearningPalette.line),
           ),
           child: Wrap(
             spacing: 8,
@@ -637,7 +639,7 @@ class _SentenceBuildBody extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.all(8),
                   child: Text('点下面的词块按顺序拼句',
-                      style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12)),
+                      style: TextStyle(color: LearningPalette.muted, fontSize: 12)),
                 ),
             ],
           ),
@@ -678,13 +680,13 @@ class _SentenceBuildBody extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: filled ? const Color(0x228CFF00) : GrammarTheme.card,
+          color: filled ? LearningPalette.soft : LearningPalette.panel,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: filled ? GrammarTheme.lime : GrammarTheme.border),
+          border: Border.all(color: filled ? LearningPalette.accent : LearningPalette.line),
         ),
         child: Text(label,
             style: TextStyle(
-              color: filled ? GrammarTheme.limeMuted : GrammarTheme.textPrimary,
+              color: filled ? LearningPalette.accent : LearningPalette.ink,
               fontSize: 14,
             )),
       ),
@@ -721,14 +723,14 @@ class _TransformBodyState extends State<_TransformBody> {
         _enBox((widget.item.payload['source'] as String?) ?? '', widget.item.id),
         const SizedBox(height: 10),
         Text((widget.item.payload['instruction'] as String?) ?? '',
-            style: TextStyle(color: GrammarTheme.limeMuted, fontSize: 13)),
+            style: TextStyle(color: LearningPalette.accent, fontSize: 13)),
         const SizedBox(height: 14),
         TextField(
           controller: _c,
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 3,
           minLines: 2,
-          style: TextStyle(color: GrammarTheme.textPrimary, fontSize: 15),
+          style: TextStyle(color: LearningPalette.ink, fontSize: 15),
           decoration: _inputDecoration('写出转换后的句子'),
         ),
         AgreementHint(text: _c.text),
@@ -770,7 +772,7 @@ class _TranslateBodyState extends State<_TranslateBody> {
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 4,
           minLines: 3,
-          style: TextStyle(color: GrammarTheme.textPrimary, fontSize: 15),
+          style: TextStyle(color: LearningPalette.ink, fontSize: 15),
           decoration: _inputDecoration('用目标语法点译成英文'),
         ),
         AgreementHint(text: _c.text),
@@ -863,23 +865,23 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
                     ),
                     child: Text(w.word,
                         style: TextStyle(
-                            color: GrammarTheme.textPrimary, fontSize: 15, height: 1.4)),
+                            color: LearningPalette.ink, fontSize: 15, height: 1.4)),
                   ),
                 )
               else
                 Text(w.word,
                     style: TextStyle(
-                        color: GrammarTheme.textPrimary, fontSize: 15, height: 1.4)),
+                        color: LearningPalette.ink, fontSize: 15, height: 1.4)),
           ],
         ),
         const SizedBox(height: 8),
         Text('先点出有错的那个词，再写正确形式',
-            style: TextStyle(color: GrammarTheme.textMuted, fontSize: 11)),
+            style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
         const SizedBox(height: 12),
         TextField(
           controller: _c,
           onChanged: (_) => _emit(),
-          style: TextStyle(color: GrammarTheme.limeMuted, fontSize: 15),
+          style: TextStyle(color: LearningPalette.accent, fontSize: 15),
           decoration: _inputDecoration('正确形式'),
         ),
       ],
@@ -888,9 +890,9 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
 }
 
 BoxDecoration _cardDecoration() => BoxDecoration(
-      color: GrammarTheme.card,
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: GrammarTheme.border),
+      color: LearningPalette.panel,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: LearningPalette.line),
     );
 
 /// 英文原句：逐词可点，点词即查词并可收进闪卡词袋。
@@ -902,7 +904,7 @@ Widget _enBox(String text, String refId) => Container(
         sentenceEn: text,
         nodeId: refId,
         style: TextStyle(
-            color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5),
+            color: LearningPalette.ink, fontSize: 15, height: 1.5),
       ),
     );
 
@@ -912,21 +914,21 @@ Widget _box(String text) => Container(
       decoration: _cardDecoration(),
       child: Text(text,
           style: TextStyle(
-              color: GrammarTheme.textPrimary, fontSize: 15, height: 1.5)),
+              color: LearningPalette.ink, fontSize: 15, height: 1.5)),
     );
 
 InputDecoration _inputDecoration(String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(color: GrammarTheme.textMuted, fontSize: 13),
+      hintStyle: TextStyle(color: LearningPalette.muted, fontSize: 13),
       filled: true,
-      fillColor: GrammarTheme.card,
+      fillColor: LearningPalette.panel,
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: GrammarTheme.border),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: LearningPalette.line),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: GrammarTheme.lime),
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: LearningPalette.accent),
       ),
     );
 
@@ -989,14 +991,14 @@ class _ResultView extends StatelessWidget {
                     ? '三星，零错零提示'
                     : (result.passed ? '过关，还能再稳一点' : '没过，再看一遍讲解'),
                 style: TextStyle(
-                    color: GrammarTheme.textPrimary,
+                    color: LearningPalette.ink,
                     fontSize: 18,
                     fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 6),
               Text(
                 '正确率 ${(result.accuracy * 100).round()}% · 错 ${result.wrong}/${result.total} 题 · 最好成绩 ${result.bestStars} 星',
-                style: TextStyle(color: GrammarTheme.textSecondary, fontSize: 12),
+                style: TextStyle(color: LearningPalette.muted, fontSize: 12),
               ),
             ],
           ),
@@ -1007,8 +1009,8 @@ class _ResultView extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: GrammarTheme.card,
-              borderRadius: BorderRadius.circular(12),
+              color: LearningPalette.panel,
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: f.correct ? const Color(0x338CFF00) : const Color(0x33FF6B6B),
               ),
@@ -1021,14 +1023,14 @@ class _ResultView extends StatelessWidget {
                     Icon(
                       f.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
                       size: 16,
-                      color: f.correct ? GrammarTheme.lime : const Color(0xFFFF6B6B),
+                      color: f.correct ? LearningPalette.accent : const Color(0xFFFF6B6B),
                     ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         f.correct ? '答对' : (f.reason.isEmpty ? '答错' : f.reason),
                         style: TextStyle(
-                          color: f.correct ? GrammarTheme.lime : const Color(0xFFFF9B9B),
+                          color: f.correct ? LearningPalette.accent : const Color(0xFFFF9B9B),
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1039,22 +1041,22 @@ class _ResultView extends StatelessWidget {
                 if (_item(f.itemId) case final GrammarItem item) ...<Widget>[
                   const SizedBox(height: 8),
                   Text(item.stem, style: TextStyle(
-                    color: GrammarTheme.textPrimary, height: 1.4)),
+                    color: LearningPalette.ink, height: 1.4)),
                 ],
                 const SizedBox(height: 6),
                 Text('你的答案：${_responseText(f)}',
-                  style: TextStyle(color: GrammarTheme.textSecondary, fontSize: 13)),
+                  style: TextStyle(color: LearningPalette.muted, fontSize: 13)),
                 if (!f.correct && f.answer.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text('正确答案：${f.answer}',
                       style: TextStyle(
-                          color: GrammarTheme.textPrimary, fontSize: 13)),
+                          color: LearningPalette.ink, fontSize: 13)),
                 ],
                 if (f.explanation.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text(f.explanation,
                       style: TextStyle(
-                          color: GrammarTheme.textSecondary,
+                          color: LearningPalette.muted,
                           fontSize: 12,
                           height: 1.45)),
                 ],
@@ -1068,8 +1070,8 @@ class _ResultView extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: onRetry,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: GrammarTheme.textPrimary,
-                  side: BorderSide(color: GrammarTheme.border),
+                  foregroundColor: LearningPalette.ink,
+                  side: BorderSide(color: LearningPalette.line),
                   minimumSize: const Size(0, 48),
                 ),
                 child: const Text('再来一次'),
@@ -1078,7 +1080,7 @@ class _ResultView extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: FilledButton(
-                style: GrammarTheme.primaryButton,
+                style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
                 onPressed: onNext ?? () => context.pop(),
                 child: Text(onNext == null ? '返回路径' : '下一关'),
               ),

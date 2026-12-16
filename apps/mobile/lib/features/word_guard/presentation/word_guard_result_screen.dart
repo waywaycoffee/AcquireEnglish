@@ -1,3 +1,4 @@
+import '../../shared/presentation/prize_burst.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -203,7 +204,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                               ),
                             ),
                             child: Text(
-                              cleared ? '通关' : '失守',
+                              cleared ? '通关' : '再试试',
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
@@ -214,12 +215,13 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          ClipRRect(
+                          if(cleared)
+                            PrizeBurst(child: Image.asset('assets/img/ae_medal_5.webp',
+                              width:72,height:72,cacheWidth:192,semanticLabel:'通关奖杯'))
+                          else ClipRRect(
                             borderRadius: BorderRadius.circular(16),
                             child: Image.asset(
-                              cleared
-                                  ? WordGuardAssets.bossTreeForgetPortrait
-                                  : WordGuardAssets.enemyBatTypoIcon,
+                              WordGuardAssets.enemyBatTypoIcon,
                               width: 72,
                               height: 72,
                               fit: BoxFit.cover,

@@ -1,3 +1,5 @@
+import '../../shared/audio/reward_preferences.dart';
+import '../../shared/presentation/learning_palette.dart';
 import 'dart:async';
 import '../../../diagnostics.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
@@ -97,17 +99,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     });
 
     return PadScaffold(
+      backgroundColor: LearningPalette.canvas,
       currentDestination: AppNavDestination.settings,
       topBar: PadTopBar(
-        title: 'AcquireEnglish',
-        subtitle: '我的',
-        leading: padSidebarRevealLeading(ref),
+        title: '偏好设置',
+        leading: context.canPop() ? PadBackButton(onPressed: () => context.pop()) : padSidebarRevealLeading(ref),
       ),
       body: ListView(
         padding: EdgeInsets.all(context.padPagePadding),
         children: <Widget>[
           Text(
-            '我的',
+            '偏好设置',
             style: TextStyle(
               fontSize: compact ? 30 : 34,
               fontWeight: FontWeight.w900,
@@ -121,6 +123,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               fontSize: compact ? 14 : 15,
               color: AppDesignTokens.textSecondary,
             ),
+          ),
+          SizedBox(height: context.padSectionGap),
+          const SettingsGroupCard(
+            title: '外观与反馈',
+            icon: Icons.palette_rounded,
+            children: <Widget>[
+              ThemeWidget(),
+              _FeedbackControls(),
+            ],
           ),
           SizedBox(height: context.padSectionGap),
           const SettingsAccountHeroCard(),
@@ -238,16 +249,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           SizedBox(height: context.padSectionGap),
-          const SettingsGroupCard(
-            title: '体验',
-            icon: Icons.palette_rounded,
-            children: <Widget>[
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 4),
-                child: ThemeWidget(),
-              ),
-            ],
-          ),
           if (developerMode) ...<Widget>[
             SizedBox(height: context.padSectionGap),
             const ApiUsageCard(),
@@ -2320,4 +2321,21 @@ class _SettingsSelectShell extends StatelessWidget {
       ),
     );
   }
+}
+
+class _FeedbackControls extends StatefulWidget {
+  const _FeedbackControls();
+  @override
+  State<_FeedbackControls> createState()=>_FeedbackControlsState();
+}
+class _FeedbackControlsState extends State<_FeedbackControls>{
+  @override
+  Widget build(BuildContext context)=>Column(children:[
+    SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('游戏与勋章音效'),
+      subtitle:const Text('不影响单词发音'),value:RewardPreferences.enabled,
+      onChanged:(value) async {await RewardPreferences.sound(value);if(mounted)setState((){});}),
+    SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('减少游戏动效'),
+      subtitle:const Text('减弱震动与特效，保留答题反馈'),value:RewardPreferences.reduced,
+      onChanged:(value) async {await RewardPreferences.motion(value);if(mounted)setState((){});}),
+  ]);
 }

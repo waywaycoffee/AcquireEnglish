@@ -1,9 +1,9 @@
+import '../../shared/presentation/learning_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import 'widgets/review_today_section.dart';
 
@@ -13,12 +13,12 @@ class ReviewHubScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color accent = AppDesignTokens.navAccent;
+    final Color ink = LearningPalette.ink;
+    final Color accent = LearningPalette.accent;
     return PadScaffold(
       currentDestination: AppNavDestination.home,
       showContinueLearning: false,
-      backgroundColor: AppDesignTokens.softWhite,
+      backgroundColor: LearningPalette.canvas,
       body: Column(
         children: <Widget>[
           SafeArea(

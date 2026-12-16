@@ -1,3 +1,7 @@
+import '../../shared/presentation/prize_burst.dart';
+import 'medal_art.dart';
+import '../../shared/audio/reward_preferences.dart';
+import '../../shared/presentation/learning_palette.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -11,13 +15,13 @@ Future<String> showBadgeUnlockCelebration(
   BuildContext context, {
   required GrowthBadgeView badge,
 }) async {
-  playSuccessSfx(SuccessSfxKind.fanfare);
+  if (RewardPreferences.enabled) playSuccessSfx(SuccessSfxKind.fanfare);
   final String? result = await showGeneralDialog<String>(
     context: context,
     barrierDismissible: false,
     barrierLabel: 'badge-unlock',
     barrierColor: Colors.black.withValues(alpha: 0.78),
-    transitionDuration: const Duration(milliseconds: 280),
+    transitionDuration: (RewardPreferences.reduced || MediaQuery.disableAnimationsOf(context)) ? Duration.zero : const Duration(milliseconds: 280),
     pageBuilder: (
       BuildContext dialogContext,
       Animation<double> animation,
@@ -70,7 +74,13 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
     _pulse = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1100),
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies(){
+    super.didChangeDependencies();
+    if((RewardPreferences.reduced || MediaQuery.disableAnimationsOf(context))){_pulse.stop();_pulse.value=1;} else if(!_pulse.isAnimating && !_pulse.isCompleted){_pulse.forward();}
   }
 
   @override
@@ -97,10 +107,10 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                 margin: const EdgeInsets.symmetric(horizontal: 24),
                 padding: const EdgeInsets.fromLTRB(22, 28, 22, 20),
                 decoration: BoxDecoration(
-                  color: AppDesignTokens.appWhite,
+                  color: LearningPalette.panel,
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(
-                    color: AppDesignTokens.brandGreen.withValues(alpha: 0.45),
+                    color: LearningPalette.accent.withValues(alpha: 0.45),
                   ),
                   boxShadow: AppDesignTokens.toyCardShadow,
                 ),
@@ -110,7 +120,7 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                     Text(
                       '✦ BADGE UNLOCKED ✦',
                       style: TextStyle(
-                        color: AppDesignTokens.brandGreen,
+                        color: LearningPalette.accent,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.4,
                         fontSize: 12,
@@ -120,46 +130,13 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                     Text(
                       'AcquireEnglish',
                       style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
+                        color: LearningPalette.ink,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
                     ),
                     const SizedBox(height: 18),
-                    AnimatedBuilder(
-                      animation: _pulse,
-                      builder: (BuildContext context, Widget? child) {
-                        final double glow = 0.35 + (_pulse.value * 0.35);
-                        return Container(
-                          width: 136,
-                          height: 136,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: <Color>[
-                                AppDesignTokens.brandGreen
-                                    .withValues(alpha: 0.95),
-                                AppDesignTokens.selectedSurface,
-                              ],
-                            ),
-                            boxShadow: <BoxShadow>[
-                              BoxShadow(
-                                color: AppDesignTokens.brandGreen
-                                    .withValues(alpha: glow),
-                                blurRadius: 28 + (_pulse.value * 18),
-                                spreadRadius: 2,
-                              ),
-                            ],
-                          ),
-                          child: child,
-                        );
-                      },
-                      child: Icon(
-                        badge.icon,
-                        size: 58,
-                        color: AppDesignTokens.onAccent,
-                      ),
-                    ),
+                    PrizeBurst(child:MedalArt(badge,size:144)),
                     const SizedBox(height: 10),
                     SizedBox(
                       height: 28,
@@ -173,7 +150,7 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       badge.title,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
+                        color: LearningPalette.ink,
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
                       ),
@@ -182,12 +159,12 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                     Text.rich(
                       TextSpan(
                         style: TextStyle(
-                          color: AppDesignTokens.textSecondary,
+                          color: LearningPalette.muted,
                           height: 1.35,
                         ),
                         children: <InlineSpan>[
                           TextSpan(text: badge.description),
-                          const TextSpan(text: '已点亮'),
+                          const TextSpan(text: ' · 已点亮'),
                         ],
                       ),
                       textAlign: TextAlign.center,
@@ -197,8 +174,8 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       width: double.infinity,
                       child: FilledButton.icon(
                         style: FilledButton.styleFrom(
-                          backgroundColor: AppDesignTokens.brandGreen,
-                          foregroundColor: AppDesignTokens.onAccent,
+                          backgroundColor: LearningPalette.accent,
+                          foregroundColor: LearningPalette.onAction,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
@@ -214,8 +191,8 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppDesignTokens.textPrimary,
-                          side: BorderSide(color: AppDesignTokens.borderGray),
+                          foregroundColor: LearningPalette.ink,
+                          side: BorderSide(color: LearningPalette.line),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
@@ -224,7 +201,7 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                         onPressed: widget.onOpenWall,
                         icon: Icon(
                           Icons.military_tech_outlined,
-                          color: AppDesignTokens.brandGreen,
+                          color: LearningPalette.accent,
                           size: 18,
                         ),
                         label: const Text('查看勋章墙'),
@@ -248,7 +225,7 @@ class _SparkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()..color = AppDesignTokens.brandGreen;
+    final Paint paint = Paint()..color = LearningPalette.accent;
     final double t = progress.value;
     for (int i = 0; i < 8; i++) {
       final double x = size.width * ((i + 0.5) / 8);

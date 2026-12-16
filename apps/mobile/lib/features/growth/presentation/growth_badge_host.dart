@@ -1,9 +1,9 @@
+import 'medal_art.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
-import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../domain/growth_badge_catalog.dart';
 import 'badge_unlock_celebration.dart';
@@ -104,7 +104,7 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
           duration: const Duration(seconds: 4),
           content: Row(
             children: <Widget>[
-              Icon(badge.icon, color: AppDesignTokens.brandGreen),
+              MedalArt(badge, size: 42),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
