@@ -1,0 +1,139 @@
+"""Private phone trial behind the TLS proxy, served on 127.0.0.1:18780 only."""
+from __future__ import annotations
+
+import asyncio
+import os
+import re
+from contextlib import suppress
+
+from aiohttp import ClientSession, ClientTimeout, DummyCookieJar, web
+
+from agent.qwen_realtime import OMNI_FLASH, session_options
+from omni_trial.server import _TrialError, _relay
+
+_ROUTE = "/api/coach/mia-realtime"
+_ME = "http://127.0.0.1:5200/api/auth/me"
+_CALL_SECONDS = 300
+_TOTAL_SECONDS = 1800
+
+
+async def _authorize(request: web.Request, allowed: int) -> None:
+    # Only trust the loopback reverse proxy. It must overwrite the scheme.
+    if (request.remote != "127.0.0.1" or request.raw_path != _ROUTE
+            or request.headers.getall("X-Forwarded-Proto", []) != ["https"]):
+        raise web.HTTPForbidden()
+    headers = request.headers.getall("Authorization", [])
+    if len(headers) != 1 or not re.fullmatch(
+        r"(?i:Bearer) [a-zA-Z0-9._~+/-]{1,4096}={0,2}", headers[0]
+    ):
+        raise web.HTTPUnauthorized()
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=4), trust_env=False,
+                                 cookie_jar=DummyCookieJar()) as auth:
+            async with auth.get(_ME, headers={"Authorization": headers[0]},
+                                allow_redirects=False) as result:
+                if result.status == 401:
+                    raise web.HTTPUnauthorized()
+                if result.status == 403:
+                    raise web.HTTPForbidden()
+                if result.status != 200:
+                    raise web.HTTPServiceUnavailable()
+                profile = await result.json()
+    except web.HTTPException:
+        raise
+    except Exception:
+        raise web.HTTPServiceUnavailable() from None
+    uid = profile.get("id") if isinstance(profile, dict) else None
+    if type(uid) is not int or uid != allowed:
+        raise web.HTTPForbidden()
+
+
+def create_mobile_app(prompt: str) -> web.Application:
+    permitted = os.environ.get("MIA_TRIAL_USER_ID", "")
+    if not re.fullmatch(r"[1-9][0-9]*", permitted):
+        raise ValueError("Set a single positive MIA_TRIAL_USER_ID")
+    allowed = int(permitted)
+    _, model, config = session_options(prompt, os.environ)
+    if model != OMNI_FLASH or config["audio"]["output"]["voice"] != "Jennifer":
+        raise ValueError("Mia trial requires Qwen 3.8 Omni Flash and Jennifer")
+
+    gate = asyncio.Lock()
+    remaining = float(_TOTAL_SECONDS)
+    current = None
+
+    async def call(request):
+        nonlocal remaining, current
+        await _authorize(request, allowed)
+        ws = web.WebSocketResponse(heartbeat=15, max_msg_size=2048, compress=False,
+                                   timeout=1)
+        if not ws.can_prepare(request).ok:
+            raise web.HTTPBadRequest()
+        # The prior call can take up to 600 ms to drain its cancellation receipt.
+        try:
+            await asyncio.wait_for(gate.acquire(), timeout=.9)
+        except TimeoutError:
+            raise web.HTTPConflict() from None
+        try:
+            if remaining <= 0:
+                raise web.HTTPTooManyRequests()
+            await ws.prepare(request)
+            current = ws
+            now = asyncio.get_running_loop().time
+            started = now()
+            deadline = started + min(_CALL_SECONDS, remaining)
+            try:
+                async with asyncio.timeout_at(deadline):
+                    first = await ws.receive_json(timeout=5)
+                    if (not isinstance(first, dict) or first.get("type") != "start"
+                            or first.keys() - {"type", "patient"}
+                            or not isinstance(first.get("patient", False), bool)):
+                        raise _TrialError("试音参数错误，请重新接通。")
+                    await _relay(ws, prompt, max(0, deadline - now()),
+                                 patient=first.get("patient", False), greeting=True)
+            except Exception as exc:
+                print("Mia call stopped", type(exc).__name__, flush=True)
+                text = "无法连接实时老师，请稍后重试。"
+                if isinstance(exc, _TrialError):
+                    text = str(exc)
+                elif isinstance(exc, TimeoutError):
+                    text = "试音时间已到。" if now() >= deadline else "接通超时，请重试。"
+                with suppress(Exception):
+                    await ws.send_json({"type": "error", "text": text})
+            finally:
+                remaining -= now() - started
+                current = None
+        finally:
+            gate.release()
+        with suppress(Exception):
+            await ws.send_json({"type": "closed"})
+        await ws.close()
+        return ws
+
+    async def shutdown(app):
+        if current is not None:
+            await current.close(code=1001)
+
+    app = web.Application()
+    app.router.add_get(_ROUTE, call, allow_head=False)
+    app.on_shutdown.append(shutdown)
+    return app
+
+
+def run_mobile(prompt: str) -> None:
+    web.run_app(create_mobile_app(prompt), host="127.0.0.1", port=18780,
+                access_log=None, print=None)
+
+
+if __name__ == "__main__":
+    run_mobile(
+        "You are Mia, a warm English teacher for a young learner. "
+        "Open the call by saying exactly: Hi, I'm Mia! Can you hear me? "
+        "Then wait for the learner. Never repeat that opening. "
+        "Use simple American English. Speak slowly in one or two short sentences. "
+        "If the learner speaks Chinese, give one short Chinese explanation and one English example. "
+        "Listen patiently to hesitations. If interrupted, switch to the new topic. "
+        "If a sentence is clearly incorrect, acknowledge the idea, explain one correction "
+        "in a few words, and say the natural sentence once. Never quiz on unclear audio. "
+        "Ask at most one question per turn. Never repeat a question the learner answered. "
+        "Respect requests to pause or finish. No camera is available."
+    )

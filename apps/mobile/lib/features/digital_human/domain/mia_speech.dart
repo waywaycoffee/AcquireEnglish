@@ -96,9 +96,57 @@ String miaShape(String phone) =>
 
 typedef MiaPose = ({String a, String b, double mix});
 
+// Native reports the energy of the window at the playback head, not the
+// network receive time. Evaluate between callbacks on the portrait's clock.
+class _LiveMouth {
+  double _at = 0;
+  double _lastVoice = 0;
+  double _from = 0;
+  double _target = 0;
+
+  bool active(double ms) => ms - _lastVoice < 180;
+  bool articulating(double ms) => _target > 0 && ms - _at < 55;
+
+  double _opening(double ms) {
+    if (!active(ms)) return 0;
+    final double elapsed = ms - _at;
+    // Follow the last sample for up to two missed 20 ms callbacks, then
+    // release even if the device never sends its final silent window.
+    final double held = math.min(55, elapsed);
+    final double tau = _target > _from ? 18 : 27;
+    final double value = _target + (_from - _target) * math.exp(-held / tau);
+    return elapsed > held ? value * math.exp((held - elapsed) / 25) : value;
+  }
+
+  void update(double ms, double level) {
+    _from = _opening(ms);
+    _at = ms;
+    _target = level <= .01 ? 0 : .90 * math.sqrt((level - .01) / .99);
+    if (_target > 0) _lastVoice = ms;
+  }
+
+  MiaPose pose(double ms) {
+    final double open = _opening(ms);
+    if (open < .012) return MiaSpeech.rest;
+    // The shader's half-open jaw is at .44. Energy alone cannot tell
+    // vowels or consonants apart, so only blend adjacent aperture frames.
+    const double half = .44;
+    return open < half
+        ? (a: 'closed', b: 'half', mix: open / half)
+        : (a: 'half', b: 'wide', mix: (open - half) / (1 - half));
+  }
+}
+
 class MiaSpeech {
+  MiaSpeech() : _clock = Stopwatch();
+
+  @visibleForTesting
+  MiaSpeech.withClock(this._clock);
+
   static const rest = (a: 'closed', b: 'closed', mix: 0.0);
-  final _clock = Stopwatch();
+  final Stopwatch _clock;
+  _LiveMouth? _live;
+  double get _liveMs => _clock.elapsedMicroseconds / 1000;
   final _beats = <({int start, int offset, String shape})>[];
   final _punctuation = <int>{};
   int _total = 0, _duration = 0, _anchor = 0;
@@ -106,6 +154,25 @@ class MiaSpeech {
   List<double> _strength = const [];
   int _drift = 0;
   List<int> _voiced = const [];
+
+  /// Playback RMS scaled by the native player (PCM16 RMS / 6500, 0..1).
+  /// Feed silence for natural pauses. Stop on interruption or mode change.
+  void liveLevel(double level) {
+    // Late playback callbacks must not displace a prepared TTS timeline.
+    if (_beats.isNotEmpty) return;
+    final double value = level.isFinite ? level.clamp(0.0, 1.0) : 0;
+    if (_live == null) {
+      if (value <= .01) return;
+      turn++;
+      question = praise = false;
+      _clock
+        ..reset()
+        ..start();
+      _live = _LiveMouth();
+    }
+    _live!.update(_liveMs, value);
+  }
+
   // 20 ms PCM windows. Ignore RIFF metadata and measure actual pauses,
   // retaining the dictionary order for articulation inside voiced spans.
   void waveform(Uint8List bytes) {
@@ -259,15 +326,17 @@ class MiaSpeech {
     return _anchor + elapsed + _drift * (1 - elapsed / 140).clamp(0.0, 1.0);
   }
 
-  /// The first media position or word callback has arrived for this turn.
+  /// A media position, word callback or audible live window has arrived.
   bool get started => _clock.isRunning;
-  bool get active => _clock.isRunning && _playhead < _duration;
+  bool get active =>
+      _live?.active(_liveMs) ?? (_clock.isRunning && _playhead < _duration);
   int turn = 0;
   List<MotionCue> _actions = const [];
   StageAction? get currentAction =>
-      active ? actionAt(_playhead / _duration) : null;
+      _live == null && active ? actionAt(_playhead / _duration) : null;
 
   bool get articulating {
+    if (_live != null) return _live!.articulating(_liveMs);
     if (!active) return false;
     return _voiced.isEmpty || _audibleAt(_playhead / _duration);
   }
@@ -315,6 +384,7 @@ class MiaSpeech {
 
   void stop() {
     turn++;
+    _live = null;
     _actions = const [];
     _clock.stop();
     _strength = const [];
@@ -421,7 +491,8 @@ class MiaSpeech {
     _drift = 0;
   }
 
-  MiaPose get current => active ? sample(_playhead / _duration) : rest;
+  MiaPose get current =>
+      _live?.pose(_liveMs) ?? (active ? sample(_playhead / _duration) : rest);
   MiaPose sample(double fraction) {
     if (_beats.isEmpty || fraction < 0 || fraction >= 1) return rest;
     var strength = 1.0;

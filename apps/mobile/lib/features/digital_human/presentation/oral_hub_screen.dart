@@ -8,6 +8,8 @@ import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../data/mia_phone_call.dart';
+import 'mia_phone_screen.dart';
 import 'oral_session_flow.dart';
 import 'oral_teacher_selector.dart';
 
@@ -34,6 +36,24 @@ class OralHubScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: <Widget>[
+          if (miaPhonePilot) ...<Widget>[
+            _OralEntryCard(
+              card: const Color(0xffe2f7f1),
+              border: const Color(0xffb3e4d9),
+              accent: const Color(0xff107560),
+              ink: ink,
+              muted: muted,
+              icon: Icons.call_rounded,
+              title: 'Mia 实时通话',
+              subtitle: '直接开口，随时插话 · 免按说话',
+              onTap: () => Navigator.of(context, rootNavigator: true).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MiaPhoneScreen(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           const OralTeacherSelector(),
           const SizedBox(height: 18),
           Text(

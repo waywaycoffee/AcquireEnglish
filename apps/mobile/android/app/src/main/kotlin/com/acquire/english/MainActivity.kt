@@ -44,6 +44,7 @@ import kotlin.math.ceil
 
 class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
     private var battleSounds: BattleSounds? = null
+    private var miaPcmAudio: MiaPcmAudio? = null
     private lateinit var importPickerChannel: MethodChannel
     private lateinit var nativeTtsChannel: MethodChannel
     private lateinit var audioToolsChannel: MethodChannel
@@ -90,6 +91,16 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
         allowLandscapeFullscreen = false
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        miaPcmAudio?.onStart()
+    }
+
+    override fun onStop() {
+        miaPcmAudio?.onStop()
+        super.onStop()
     }
 
     override fun onResume() {
@@ -142,6 +153,8 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
         super.configureFlutterEngine(flutterEngine)
         battleSounds?.dispose()
         battleSounds = BattleSounds(flutterEngine.dartExecutor.binaryMessenger)
+        miaPcmAudio?.dispose()
+        miaPcmAudio = MiaPcmAudio(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         importPickerChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
             "com.shadowing.english/import_picker",
@@ -1449,6 +1462,12 @@ class MainActivity : FlutterActivity(), MethodChannel.MethodCallHandler {
         while (pendingTtsRequests.isNotEmpty()) {
             pendingTtsRequests.removeFirst().result.error(code, message, null)
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        miaPcmAudio?.dispose()
+        miaPcmAudio = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     override fun onDestroy() {
