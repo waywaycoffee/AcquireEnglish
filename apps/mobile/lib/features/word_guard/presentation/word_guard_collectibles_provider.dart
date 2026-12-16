@@ -307,6 +307,10 @@ class WordGuardCollectiblesNotifier
   }
 
   /// 关卡首通：记录进度并发放首通奖励。
+  ///
+  /// [stageId] 是星级存档键：普通档为 `stage_N`，困难/噩梦为 `stage_N@hard`
+  /// 这类带 `@` 的键。只有普通档键写入 [clearedStageIds] 推进主线解锁，
+  /// 带档位的键只记星级，不影响下一关的解锁进度。
   Future<WordGuardEarnResult> markStageCleared({
     required String stageId,
     required int candy,
@@ -314,8 +318,11 @@ class WordGuardCollectiblesNotifier
     int boxes = 0,
     int stars = 0,
   }) async {
+    final bool tiered = stageId.contains('@');
     final int gained = (stars.clamp(0, 3) - state.starsOf(stageId)).clamp(0, 3);
-    final bool firstClear = !state.clearedStageIds.contains(stageId);
+    final bool firstClear = tiered
+        ? state.starsOf(stageId) == 0 && stars > 0
+        : !state.clearedStageIds.contains(stageId);
     final Map<String, int> starsMap = Map<String, int>.from(state.stageStars);
     if (gained > 0) starsMap[stageId] = stars.clamp(0, 3);
     if (!firstClear) {
@@ -328,8 +335,8 @@ class WordGuardCollectiblesNotifier
       }
       return const WordGuardEarnResult();
     }
-    final Set<String> cleared = Set<String>.from(state.clearedStageIds)
-      ..add(stageId);
+    final Set<String> cleared = Set<String>.from(state.clearedStageIds);
+    if (!tiered) cleared.add(stageId);
     final WordGuardCollectiblesState next = _rollDay(state).copyWith(
       clearedStageIds: cleared,
       stageStars: starsMap,

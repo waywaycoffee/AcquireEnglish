@@ -18,6 +18,7 @@ import '../../words/presentation/syllabus_books_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/word_guard_models.dart';
 import '../domain/word_guard_stages.dart';
+import '../domain/wg_stage_tier.dart';
 import 'game/wg_skin.dart';
 import 'wg_rush_battle_screen.dart';
 
@@ -637,6 +638,7 @@ void openTodayBattle(
   BuildContext context,
   WidgetRef ref,
   WordGuardStage stage, {
+  WgStageTier tier = WgStageTier.normal,
   bool replace = false,
 }) {
   final List<WordGuardCard> deck = todayBattleDeck(ref);
@@ -647,7 +649,8 @@ void openTodayBattle(
     return;
   }
   final Route<void> route = MaterialPageRoute<void>(
-    builder: (_) => WgRushBattleScreen(stage: stage, forcedDeck: deck),
+    builder: (_) =>
+        WgRushBattleScreen(stage: stage, forcedDeck: deck, tier: tier),
   );
   if (replace) {
     Navigator.of(context).pushReplacement<void, void>(route);

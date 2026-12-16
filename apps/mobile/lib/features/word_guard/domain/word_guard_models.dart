@@ -30,6 +30,7 @@ class WordGuardResult {
     this.queued = 0,
     this.stars = 0,
     this.skipped = 0,
+    this.leaks = 0,
   });
 
   final int total;
@@ -42,6 +43,9 @@ class WordGuardResult {
   final int queued;
   final int stars;
   final int skipped;
+
+  /// 漏怪数（含首领）。0 漏怪是三星条件之一。
+  final int leaks;
 
   int get newlyMastered =>
       (correctCount - wrongWords.length).clamp(0, correctCount);
