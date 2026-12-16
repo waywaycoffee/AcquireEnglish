@@ -165,6 +165,28 @@ void main() {
         await tester.pump();
         expect(voice.spoken, [food.question]);
         expect(coach.events, ['freechat']);
+        if (!offline) {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(390, 844);
+          addTearDown(tester.view.reset);
+          await tester.pump();
+          final stage = find.byType(CoachAvatarStage);
+          expect(tester.widget<CoachAvatarStage>(stage).immersive, isTrue);
+          final full = tester.getSize(stage);
+          expect(full.width, 390);
+          expect(full.height, greaterThan(470));
+          expect(find.text('对话记录'), findsNothing);
+          await tester.tap(find.byTooltip('展开对话记录'));
+          await tester.pump();
+          expect(find.text('对话记录'), findsOneWidget);
+          expect(tester.getSize(stage).height, lessThan(full.height));
+          expect(find.text('按住说话').hitTestable(), findsOneWidget);
+          await tester.tap(find.byTooltip('放大老师'));
+          await tester.pump();
+          expect(tester.getSize(stage), full);
+          expect(coach.events, ['freechat']);
+          expect(voice.spoken, [food.question]);
+        }
         await tester.tap(find.byKey(const ValueKey('oral-confirm-all')));
         await tester.pump();
         final gesture = await tester.startGesture(

@@ -71,6 +71,7 @@ class CoachAvatarStage extends StatelessWidget {
     this.mouth,
     this.expressionOverride,
     this.paused = false,
+    this.immersive = false,
     this.speech,
     super.key,
   });
@@ -98,6 +99,9 @@ class CoachAvatarStage extends StatelessWidget {
   /// 状态机给出的表情（correct / aha / praise / empathy），优先于 motion 的派生表情。
   final FaceExpression? expressionOverride;
   final bool paused;
+
+  /// Fill a call pane whose toolbar and captions are rendered by the host.
+  final bool immersive;
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +131,16 @@ class CoachAvatarStage extends StatelessWidget {
       final bool atlasBreath =
           gridChar == null && !reduceMotion && (speaking || listening);
       final bool pulseLips = speaking && mouth == null && !reduceMotion;
+      if (immersive && gridChar == 'mia') {
+        return _MiaStudio(
+          speech: speech,
+          motion: motion,
+          mouth: mouth ?? CoachViseme.closed,
+          expression: expressionOverride,
+          pulse: pulseLips ? pulse : null,
+          still: reduceMotion,
+        );
+      }
       final String? fallback = (imageAsset ?? '').trim().isNotEmpty
           ? imageAsset
           : sprite;
@@ -138,7 +152,8 @@ class CoachAvatarStage extends StatelessWidget {
           final height = constraints.hasBoundedHeight
               ? constraints.maxHeight
               : 320.0;
-          final showLabel = label.trim().isNotEmpty && height >= 92;
+          final bool showLabel =
+              !immersive && label.trim().isNotEmpty && height >= 92;
           final dim = math.max(
             1.0,
             math.min(
@@ -295,7 +310,7 @@ class CoachAvatarStage extends StatelessWidget {
                 ),
               ),
             ),
-            if (label.trim().isNotEmpty)
+            if (!immersive && label.trim().isNotEmpty)
               Positioned(
                 left: 12,
                 right: 12,
@@ -312,6 +327,101 @@ class CoachAvatarStage extends StatelessWidget {
         imageAsset: imageAsset,
         displayName: displayName,
       ),
+    );
+  }
+}
+
+class _MiaStudio extends StatefulWidget {
+  const _MiaStudio({
+    required this.speech,
+    required this.motion,
+    required this.mouth,
+    required this.expression,
+    required this.pulse,
+    required this.still,
+  });
+
+  final MiaSpeech? speech;
+  final CoachMotion motion;
+  final CoachViseme mouth;
+  final FaceExpression? expression;
+  final Animation<double>? pulse;
+  final bool still;
+
+  @override
+  State<_MiaStudio> createState() => _MiaStudioState();
+}
+
+class _MiaStudioState extends State<_MiaStudio> {
+  // Duplex audio has no word timeline. Keep the same portrait mounted and
+  // let its viseme input drive the mouth through listening/speaking changes.
+  late final MiaSpeech _untimed = MiaSpeech();
+
+  static const RadialGradient _day = RadialGradient(
+    center: Alignment(-.12, -.28),
+    radius: 1.1,
+    colors: <Color>[Color(0xfffff9ef), Color(0xffe7f1f2), Color(0xffb8d3d7)],
+  );
+  static const RadialGradient _night = RadialGradient(
+    center: Alignment(-.12, -.28),
+    radius: 1.1,
+    colors: <Color>[Color(0xff577386), Color(0xff344c60), Color(0xff182e3d)],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Widget still = Image.asset(
+      'assets/img/digital_human/mia/teacher_waist.webp',
+      fit: BoxFit.contain,
+      alignment: Alignment.bottomCenter,
+    );
+    final Widget portrait = widget.still
+        ? still
+        : AnimatedBuilder(
+            animation: widget.pulse ?? const AlwaysStoppedAnimation<double>(0),
+            child: still,
+            builder: (BuildContext context, Widget? child) {
+              final Animation<double>? pulse = widget.pulse;
+              return MiaFace(
+                key: const ValueKey<String>('speech-face-mia'),
+                speech: widget.speech ?? _untimed,
+                motion: widget.motion,
+                mouth: pulse == null
+                    ? widget.mouth
+                    : coachApproxSpeakingMouth(pulse.value),
+                expressionOverride: widget.expression,
+                fallback: child!,
+              );
+            },
+          );
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints box) {
+        // The shader and hand rig share a 1402-unit square. Keep 1140
+        // units across for gestures in a regular portrait. On tall phones
+        // allow a tighter crop at the elbows, keeping at least 1046 units.
+        final Size pane = box.biggest;
+        final double span = (pane.height * .89).clamp(
+          pane.width * 1.23,
+          pane.width * 1.34,
+        );
+        final double side = math.min(pane.height * .97, span);
+        return Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            DecoratedBox(
+              decoration: BoxDecoration(gradient: dark ? _night : _day),
+            ),
+            Positioned(
+              left: (pane.width - side) * .5,
+              bottom: 0,
+              width: side,
+              height: side,
+              child: portrait,
+            ),
+          ],
+        );
+      },
     );
   }
 }

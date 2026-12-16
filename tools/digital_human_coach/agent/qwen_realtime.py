@@ -5,10 +5,15 @@ import base64
 from contextlib import asynccontextmanager
 import json
 import os
+import re
 from urllib.parse import urlsplit
 
-import aiohttp
-from livekit import rtc
+OMNI_FLASH = "qwen3.8-omni-flash-realtime"
+_WORKSPACE = re.compile(
+    r"wss://[a-z0-9][a-z0-9-]*\.(?:cn-beijing|ap-southeast-1)\.maas\.aliyuncs\.com"
+    r"/api-ws/v1/realtime",
+    re.IGNORECASE,
+)
 
 
 async def greet(ws):
@@ -22,28 +27,61 @@ async def greet(ws):
     await ws.send_json({"type": "response.create"})
 
 
-@asynccontextmanager
-async def connect_qwen(instructions):
-    key = os.getenv("DASHSCOPE_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("DASHSCOPE_API_KEY is required for Qwen Realtime")
-    endpoint = os.getenv(
+def session_options(instructions, env):
+    """Build one WebSocket session. Never put the key in options or the URL."""
+    model = env.get("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip()
+    endpoint = env.get(
         "QWEN_REALTIME_URL", "wss://dashscope.aliyuncs.com/api-ws/v1/realtime"
-    )
+    ).strip()
     parsed = urlsplit(endpoint)
     if parsed.scheme != "wss" or not (parsed.hostname or "").endswith(".aliyuncs.com"):
         raise ValueError("QWEN_REALTIME_URL must be an Alibaba Cloud WSS endpoint")
-    model = os.getenv("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash")
-    config = {
-        "instructions": instructions,
-        "modalities": ["audio", "text"],
-        "input_audio_format": "pcm",
-        "output_audio_format": "pcm",
-        "turn_detection": {"type": "smart_turn_v2"},
-    }
-    voice = os.getenv("QWEN_REALTIME_VOICE", "").strip()
-    if voice:
-        config["voice"] = voice
+    voice = env.get("QWEN_REALTIME_VOICE", "").strip()
+    config = {"instructions": instructions, "modalities": ["text", "audio"]}
+    if model == OMNI_FLASH:
+        # Omni requires the workspace host. Never silently replace a teacher
+        # with the provider's default speaker or the device synthesizer.
+        if not _WORKSPACE.fullmatch(endpoint):
+            raise ValueError("Omni requires a workspace-specific QWEN_REALTIME_URL")
+        if not voice:
+            raise ValueError("Set a compatible QWEN_REALTIME_VOICE for this teacher")
+        vad = env.get("QWEN_OMNI_VAD", "semantic_vad").strip()
+        if vad not in {"semantic_vad", "semantic_vad_ec"}:
+            raise ValueError("Use semantic_vad or semantic_vad_ec for QWEN_OMNI_VAD")
+        transcribe = env.get("QWEN_OMNI_TRANSCRIBE", "1").strip()
+        if transcribe not in {"0", "1"}:
+            raise ValueError("QWEN_OMNI_TRANSCRIBE must be 0 or 1")
+        config.update({
+            "turn_detection": {"type": vad},
+            "audio": {
+                "input": {"format": {"type": "pcm", "sample_rate": 16000}},
+                "output": {"voice": voice},
+            },
+            # The transcript is for captions and review. Do not gate speech
+            # on its arrival, nor forward it back to the model as a new turn.
+            "input_audio_transcription": (
+                {"model": "qwen3-asr-flash-realtime"} if transcribe == "1" else None
+            ),
+        })
+    else:
+        config.update({
+            "input_audio_format": "pcm",
+            "output_audio_format": "pcm",
+            "turn_detection": {"type": "smart_turn_v2"},
+        })
+        if voice:
+            config["voice"] = voice
+    return endpoint, model, config
+
+
+@asynccontextmanager
+async def connect_qwen(instructions):
+    import aiohttp
+
+    key = os.getenv("DASHSCOPE_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("DASHSCOPE_API_KEY is required for Qwen Realtime")
+    endpoint, model, config = session_options(instructions, os.environ)
     async with aiohttp.ClientSession() as client:
         async with client.ws_connect(
             endpoint, params={"model": model},
@@ -63,6 +101,9 @@ async def connect_qwen(instructions):
 
 
 async def relay(ctx, participant, instructions, context, send, on_turn, on_reply):
+    import aiohttp
+    from livekit import rtc
+
     room = ctx.room
     source = rtc.AudioSource(24000, 1, queue_size_ms=150)
     tasks = {}
