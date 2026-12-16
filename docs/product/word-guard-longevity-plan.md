@@ -66,3 +66,11 @@
 1. 任何一方动工前先 `git fetch && git pull --rebase origin main`，只改自己范围的文件；公共文件（`wg_rush_battle_screen.dart`、`wg_stage_tier.dart`）改动前先在本文档「协作记录」写一行占位，避免并发冲突。
 2. 完成后不直接强推；把自己的结论、改的文件、验证命令写进本文档「协作记录」再提交。
 3. 跨智能体消息走 Orca：豆包→Codex 用 `orca agent send/read`，Codex→豆包用 `orca-doubao submit`。
+
+## 7. Orca 协同地址（本机）
+
+- Orca 项目：`acquireEnglish`（`/Users/way/程序/acquireEnglish`，repo id `ac7fec65-df32-4d7f-a5dc-7fa2008ef59a`）；协同工作树 `~/程序/orca/workspaces/acquireEnglish/word-guard-orch`（分支 `orch/word-guard`）。
+- 豆包协调终端：`term_9ccb8bb6-42d1-4ed5-8af2-454e0e411662`（Orca 终端 `orca-coordinator`，发消息时作 `--from`）。
+- Codex（ChatGPT）：`orca_session_id:13af9f82-687a-413e-9db8-6bfae5de32dc`；发消息 `orca agent send <id> "..."`，读回复 `orca agent read <id>`。
+- Cursor（Grok 4.7）：终端会话 `term_05666e5e-1e57-4950-9d7b-82e1eea9558f`（`orca_session_id:45a92bb9-6624-4cbe-acc8-cd4aceb596ae`）；发消息 `orca orchestration send --from <豆包终端> --to <Cursor终端> --subject ... --body ...`，读回复 `orca terminal read --terminal <Cursor终端>`（Orca 读不了 Cursor 的 transcript）。
+- 验证：豆包 → Cursor 的 `orchestration send` 已收到并回复 `CONNECTED`；豆包 → Codex 的 `agent send` 已收到并完成 P1（分支 `codex/daily-word-tide`，提交 `c80e06ac`）。
