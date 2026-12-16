@@ -26,6 +26,7 @@ import '../../player/data/pronunciation_providers.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../digital_human/presentation/widgets/coach_portrait_frame.dart';
 import '../../digital_human/presentation/widgets/coach_landscape.dart';
 import '../../digital_human/presentation/widgets/oral_session_colors.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -2114,6 +2115,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         MediaQuery.viewInsetsOf(context).bottom > 0 ||
         MediaQuery.sizeOf(context).height < 520;
 
+    final fullBody = teacher.id == 'mia' && animate;
     final portrait = RepaintBoundary(
       child: Tooltip(
         message: _largeFace ? '缩小老师头像' : '放大老师头像',
@@ -2122,9 +2124,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             FocusManager.instance.primaryFocus?.unfocus();
             setState(() => _largeFace = !_largeFace);
           },
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
+          child: CoachPortraitFrame(
+            fullBody: fullBody,
+            inset: compact ? 2 : 5,
+            frame: BoxDecoration(
               color: _paper,
               boxShadow: const [
                 BoxShadow(
@@ -2134,31 +2137,26 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 ),
               ],
             ),
-            child: Padding(
-              padding: EdgeInsets.all(compact ? 2 : 5),
-              child: ClipOval(
-                child: ValueListenableBuilder<CoachViseme?>(
-                  valueListenable: _mouth,
-                  builder: (_, mouth, child) => CompanionDhFace(
-                    persona: teacher,
-                    speech: _mia,
-                    motion: _recording || _transcribing
-                        ? CoachMotion.listening
-                        : mouth != null
-                        ? CoachMotion.speaking
-                        : _busy
-                        ? CoachMotion.thinking
-                        : CoachMotion.idle,
-                    viseme: animate
-                        ? mouth ?? CoachViseme.closed
-                        : CoachViseme.closed,
-                    cartoonEnabled: settings.cartoonDigitalHuman,
-                    motionEnabled: animate,
-                    blinkEnabled: animate,
-                    motionScale: .4,
-                    useMidFrames: false,
-                  ),
-                ),
+            child: ValueListenableBuilder<CoachViseme?>(
+              valueListenable: _mouth,
+              builder: (_, mouth, child) => CompanionDhFace(
+                persona: teacher,
+                speech: _mia,
+                motion: _recording || _transcribing
+                    ? CoachMotion.listening
+                    : mouth != null
+                    ? CoachMotion.speaking
+                    : _busy
+                    ? CoachMotion.thinking
+                    : CoachMotion.idle,
+                viseme: animate
+                    ? mouth ?? CoachViseme.closed
+                    : CoachViseme.closed,
+                cartoonEnabled: settings.cartoonDigitalHuman,
+                motionEnabled: animate,
+                blinkEnabled: animate,
+                motionScale: .4,
+                useMidFrames: false,
               ),
             ),
           ),
@@ -2270,7 +2268,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                       SizedBox(
                         height: stageHeight,
                         width: double.infinity,
-                        child: _stage(portrait, teacher.displayName),
+                        child: _stage(portrait, teacher.displayName, fullBody),
                       ),
                     Expanded(
                       child: Container(
@@ -2328,7 +2326,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     );
   }
 
-  Widget _stage(Widget portrait, String name) => LayoutBuilder(
+  Widget _stage(Widget portrait, String name, bool fullBody) => LayoutBuilder(
     builder: (context, box) {
       final width = box.maxWidth.clamp(0.0, 620.0);
       final height = box.maxHeight;
@@ -2348,7 +2346,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             children: [
               SizedBox(
                 width: diameter,
-                height: diameter + 20,
+                height: diameter + (fullBody ? 32 : 20),
                 child: Stack(
                   alignment: Alignment.topCenter,
                   children: [
@@ -2357,6 +2355,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                       bottom: 0,
                       left: 0,
                       right: 0,
+                      // Reserve the badge space below both wrists.
+                      height: fullBody ? 32 : null,
                       child: Center(
                         child: Container(
                           decoration: BoxDecoration(

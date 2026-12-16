@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../constants/assets.dart';
 import '../../../constants/endpoints.dart';
+import '../../digital_human/presentation/widgets/coach_portrait_frame.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
 /// Approved 伴学课 / 互动识词课 scenic plate (OSS + ECS `/media/misc`).
@@ -258,12 +259,13 @@ class CompanionGlassCard extends StatelessWidget {
   }
 }
 
-/// TOP circular digital-human stage — keep position / ring emphasis.
+/// Keep the same status ring and caption for both portrait shapes.
 class CompanionCircularStage extends StatelessWidget {
   const CompanionCircularStage({
     required this.child,
     this.caption,
     this.diameter = 118,
+    this.fullBody = false,
     this.ringColor = CompanionCourseTokens.cyan,
     this.ringWidth = 3,
     this.captionGap = 8,
@@ -273,6 +275,7 @@ class CompanionCircularStage extends StatelessWidget {
   final Widget child;
   final String? caption;
   final double diameter;
+  final bool fullBody;
   final Color ringColor;
   final double ringWidth;
   final double captionGap;
@@ -282,21 +285,22 @@ class CompanionCircularStage extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Container(
-          width: diameter,
-          height: diameter,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: ringColor, width: ringWidth),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: ringColor.withValues(alpha: 0.35),
-                blurRadius: diameter < 90 ? 10 : 16,
-                spreadRadius: 1,
-              ),
-            ],
+        SizedBox.square(
+          dimension: diameter,
+          child: CoachPortraitFrame(
+            fullBody: fullBody,
+            frame: BoxDecoration(
+              border: Border.all(color: ringColor, width: ringWidth),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: ringColor.withValues(alpha: 0.35),
+                  blurRadius: diameter < 90 ? 10 : 16,
+                  spreadRadius: 1,
+                ),
+              ],
+            ),
+            child: child,
           ),
-          child: ClipOval(child: child),
         ),
         if ((caption ?? '').trim().isNotEmpty) ...<Widget>[
           SizedBox(height: captionGap),

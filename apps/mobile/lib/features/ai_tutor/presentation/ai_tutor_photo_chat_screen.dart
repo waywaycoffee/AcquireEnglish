@@ -873,6 +873,7 @@ class _AiTutorPhotoChatScreenState
             children: <Widget>[
               Center(
                 child: CompanionCircularStage(
+                  fullBody: persona.id == 'mia' && !reduceMotion,
                   // 72 → 104：72px 上口型和表情差异看不出来，说话像"没动"。
                   diameter:
                       MediaQuery.sizeOf(context).height >= 720 ? 104 : 88,

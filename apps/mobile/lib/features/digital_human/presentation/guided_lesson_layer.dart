@@ -1976,6 +1976,7 @@ class _GuidedLessonLayerState extends ConsumerState<GuidedLessonLayer> {
       ),
     );
     final Widget stage = CompanionCircularStage(
+      fullBody: persona.id == 'mia' && animate,
       diameter: stageDiameter,
       caption: compactStage ? null : stageCaption,
       captionGap: compactStage ? 0 : 6,

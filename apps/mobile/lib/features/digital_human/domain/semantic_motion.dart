@@ -30,6 +30,35 @@ typedef MotionCue = ({int offset, StageAction action});
 RegExp _pattern(String zh, String en) =>
     RegExp('(?:$zh)|\\b(?:$en)\\b', caseSensitive: false);
 final _rules = <(StageAction, RegExp)>[
+  // A classroom phrase owns its whole span, including any matching noun.
+  (
+    StageAction.welcome,
+    _pattern(
+      '早上好|下午好|晚上好|下次见|明天见',
+      r'good (?:morning|afternoon|evening)|see you (?:soon|next time|tomorrow)',
+    ),
+  ),
+  (
+    StageAction.point,
+    _pattern(
+      '看这里|看这儿|看这幅图|看这张图|指给我看',
+      r'look (?:here|at (?:the|this) (?:picture|page|illustration|word))',
+    ),
+  ),
+  (
+    StageAction.cheer,
+    _pattern(
+      '给你点赞|做得真棒|答得好',
+      r'thumbs up|nice work|good job|you got it|great work',
+    ),
+  ),
+  (
+    StageAction.listen,
+    _pattern(
+      '你来说|该你了|你来试试|跟我说',
+      r'over to you|say it (?:with|after) me|repeat after me',
+    ),
+  ),
   (
     StageAction.wash,
     _pattern(
@@ -203,8 +232,8 @@ final _rules = <(StageAction, RegExp)>[
   (
     StageAction.drive,
     _pattern(
-      '开车|接人|驾车|驾照|乘车|坐车|公交|巴士|堵车|拥堵',
-      r'pick(?:s|ed|ing)? (?:me|him|her|them|us|you) up|pick(?:s|ed|ing)? up (?:my |the )?(?:kids|children|son|daughter|passenger)|driv(?:e|es|ing|en)|drove|buses|bus|cars?|traffic|taxi',
+      '开车|接人|驾车|司机|驾驶员|驾照|乘车|坐车|公交|巴士|堵车|拥堵',
+      r'pick(?:s|ed|ing)? (?:me|him|her|them|us|you) up|pick(?:s|ed|ing)? up (?:my |the )?(?:kids|children|son|daughter|passenger)|driv(?:e|es|ing|en|ers?)|drove|buses|bus|cars?|traffic|taxi',
     ),
   ),
   (

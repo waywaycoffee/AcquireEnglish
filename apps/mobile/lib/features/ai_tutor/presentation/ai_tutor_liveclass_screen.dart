@@ -1,15 +1,20 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../digital_human/data/companion_voice.dart';
 import '../../digital_human/data/digital_human_catalog.dart';
 import '../../digital_human/data/live_scene_camera.dart';
+import '../../digital_human/domain/coach_animation_timeline.dart';
+import '../../digital_human/domain/mia_speech.dart';
+import '../../digital_human/presentation/widgets/coach_portrait_frame.dart';
+import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/app_orientation.dart';
@@ -81,6 +86,7 @@ class _AiTutorLiveclassScreenState
   String? _camError;
   String? _selectedWord;
   double _speed = 1.0;
+  final MiaSpeech _speech = MiaSpeech();
   int _speakGen = 0;
   Timer? _hideControls;
   TutorLessonClock? _clock;
@@ -135,8 +141,7 @@ class _AiTutorLiveclassScreenState
   void dispose() {
     _clock?.dispose();
     _hideControls?.cancel();
-    _speakGen++;
-    unawaited(_player?.stop());
+    unawaited(_stopTeacher());
     unawaited(_cam.stop());
     unawaited(lockPortraitOrientation());
     super.dispose();
@@ -146,9 +151,7 @@ class _AiTutorLiveclassScreenState
     if (!mounted || _ended) return;
     _clock?.stop();
     _hideControls?.cancel();
-    _speakGen++;
-    unawaited(_player?.stop());
-    _player = null;
+    unawaited(_stopTeacher());
     unawaited(_cam.stop());
     final DialogRoute<void>? dialog = _lookup;
     if (dialog != null && dialog.isActive) {
@@ -172,13 +175,15 @@ class _AiTutorLiveclassScreenState
 
   Future<void> _stopTeacher() async {
     _speakGen++;
-    if (mounted) setState(() => _speaking = false);
+    _speech.stop();
+    final WordPronunciationService? player = _player;
+    _player = null;
     try {
-      await _player?.stop();
+      await player?.stop();
     } catch (_) {}
   }
 
-  Future<void> _speakCurrentScene({bool autoAdvance = true}) async {
+  Future<void> _speakCurrentScene({bool seeking = false}) async {
     _clock?.refresh();
     if (_done) return;
     final LiveclassScene? scene = _scene;
@@ -186,20 +191,53 @@ class _AiTutorLiveclassScreenState
     final String spoken = _teacherLineFor(scene);
     if (spoken.isEmpty) return;
     final int gen = ++_speakGen;
-    if (mounted) setState(() => _speaking = true);
+    bool current() => mounted && gen == _speakGen && !_ended;
+    final LearningSettingsState settings = ref.read(learningSettingsProvider);
+    final bool mia = settings.selectedDigitalHuman.id == 'mia';
     try {
-      final settings = ref.read(learningSettingsProvider);
-      final audio = await ref.read(companionVoiceProvider).resolve(settings, spoken);
-      if (!mounted || gen != _speakGen) return;
+      // Don't start a cloud request for every tick of the scrubber.
+      if (seeking) {
+        await Future<void>.delayed(const Duration(milliseconds: 180));
+        if (!current()) return;
+      }
+      if (!mia) setState(() => _speaking = true);
+      final CompanionVoice teacher = ref.read(companionVoiceProvider);
+      final String audio = await teacher.resolve(settings, spoken);
+      if (!current()) return;
       _clock?.refresh();
-      if (_ended) return;
-      if (ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
-          settings.selectedDigitalHuman.id) {
+      if (!mounted || !current()) return;
+      if (ModalRoute.of(context)?.isCurrent != true ||
+          ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
+              settings.selectedDigitalHuman.id) {
         setState(() { _playing = false; _speaking = false; });
         return;
       }
-      _player = ref.read(wordPronunciationServiceProvider);
-      await _player!.playRecordingOnly(spoken, recordedUrl: audio);
+      if (mia) {
+        _speech.prepare(spoken);
+        final Uint8List? levels = teacher.envelopeFor(audio);
+        if (levels != null) _speech.envelope(levels);
+      }
+      final WordPronunciationService player = ref.read(
+        wordPronunciationServiceProvider,
+      );
+      _player = player;
+      bool attached() => current() && identical(_player, player);
+      await player.playRecordingOnly(
+        spoken,
+        recordedUrl: audio,
+        onAudioDuration: mia
+            ? (Duration duration) {
+                if (attached()) _speech.duration(duration);
+              }
+            : null,
+        onAudioPosition: mia
+            ? (Duration position) {
+                if (!attached() || position <= Duration.zero) return;
+                _speech.position(position);
+                if (!_speaking) setState(() => _speaking = true);
+              }
+            : null,
+      );
     } catch (_) {
       if (mounted && gen == _speakGen) {
         setState(() { _playing = false; _speaking = false; });
@@ -207,10 +245,14 @@ class _AiTutorLiveclassScreenState
           const SnackBar(content: Text('所选音色暂不可用，请重新播放')),
         );
       }
+    } finally {
+      if (current()) {
+        _player = null;
+        _speech.stop();
+        setState(() => _speaking = false);
+      }
     }
-    if (!mounted || gen != _speakGen) return;
-    setState(() => _speaking = false);
-    if (!autoAdvance || !_playing || _done) return;
+    if (!current() || !_playing || _done) return;
     await Future<void>.delayed(
       Duration(milliseconds: (350 / _speed).round()),
     );
@@ -279,11 +321,14 @@ class _AiTutorLiveclassScreenState
     final bool next = !_playing;
     setState(() {
       _playing = next;
-      if (!next) _controlsVisible = true;
+      if (!next) {
+        _controlsVisible = true;
+        _speaking = false;
+      }
     });
     _bumpControls();
     if (next && !_done) {
-      unawaited(_speakCurrentScene(autoAdvance: true));
+      unawaited(_speakCurrentScene());
     } else {
       unawaited(_stopTeacher());
     }
@@ -296,26 +341,29 @@ class _AiTutorLiveclassScreenState
       _finishClass();
       return;
     }
-    setState(() {
-      _sceneIndex += 1;
-      _selectedWord = null;
-    });
-    _bumpControls();
-    if (_playing) {
-      unawaited(_speakCurrentScene(autoAdvance: true));
-    }
+    _selectScene(_sceneIndex + 1);
   }
 
   void _prevScene() {
-    if (_sceneIndex <= 0) return;
+    if (_sceneIndex > 0) _selectScene(_sceneIndex - 1);
+  }
+
+  void _seek(double fraction) {
+    if (_lesson.scenes.isEmpty) return;
+    _selectScene((fraction * (_lesson.scenes.length - 1)).round(), seeking: true);
+  }
+
+  void _selectScene(int index, {bool seeking = false}) {
+    if (_ended || index == _sceneIndex) return;
+    unawaited(_stopTeacher());
     setState(() {
-      _sceneIndex -= 1;
+      _sceneIndex = index;
       _selectedWord = null;
+      _speaking = false;
+      if (_done) _playing = false;
     });
     _bumpControls();
-    if (_playing) {
-      unawaited(_speakCurrentScene(autoAdvance: true));
-    }
+    if (_playing) unawaited(_speakCurrentScene(seeking: seeking));
   }
 
   Future<void> _addVocab(String word, {String gloss = ''}) async {
@@ -355,6 +403,7 @@ class _AiTutorLiveclassScreenState
   void _openWordPopup(String raw) {
     final String word = raw.replaceAll(RegExp(r"[^A-Za-z']"), '');
     if (word.isEmpty) return;
+    if (_playing) _togglePlay();
     setState(() => _selectedWord = word);
     final String sentence = _lesson.coursewareSentenceFor(_sceneIndex);
     LiveclassVocabItem? known;
@@ -440,6 +489,14 @@ class _AiTutorLiveclassScreenState
 
   Widget _buildCoachScreen(BuildContext context) {
     if (_ended) return _classSummary();
+    ref.listen(
+      learningSettingsProvider.select(
+        (LearningSettingsState s) => s.selectedDigitalHuman.id,
+      ),
+      (_, _) {
+        if (_playing) _togglePlay();
+      },
+    );
     final Size size = MediaQuery.sizeOf(context);
     final bool tabletLandscape =
         size.width > size.height && size.shortestSide >= 600;
@@ -486,6 +543,7 @@ class _AiTutorLiveclassScreenState
                 camError: _camError,
                 cam: _cam.controller,
                 speaking: _speaking,
+                speech: _speech,
                 statusLabel: _done
                     ? '这节课讲完了'
                     : (_speaking ? '老师正在讲' : (_playing ? '接着下一环节' : '点播放听老师讲')),
@@ -499,16 +557,7 @@ class _AiTutorLiveclassScreenState
                   progress: _progress,
                   timeLabel: _timeLabel,
                   accent: _accent,
-                  onSeekFraction: (double f) {
-                    final int idx = (f * (_lesson.scenes.length - 1))
-                        .round()
-                        .clamp(0, _lesson.scenes.length - 1);
-                    setState(() {
-                      _sceneIndex = idx;
-                      _selectedWord = null;
-                    });
-                    _bumpControls();
-                  },
+                  onSeekFraction: _seek,
                 ),
                 const SizedBox(height: 8),
                 _MediaControls(
@@ -539,9 +588,7 @@ class _AiTutorLiveclassScreenState
                     final int quiz = _lesson.scenes.indexWhere(
                       (LiveclassScene s) => s.kind == 'quiz',
                     );
-                    if (quiz >= 0) {
-                      setState(() => _sceneIndex = quiz);
-                    }
+                    if (quiz >= 0) _selectScene(quiz);
                   },
                 ),
                 const SizedBox(height: 12),
@@ -592,6 +639,7 @@ class _AiTutorLiveclassScreenState
                     camError: _camError,
                     cam: _cam.controller,
                     speaking: _speaking,
+                    speech: _speech,
                     statusLabel: _done
                         ? '这节课讲完了'
                         : (_speaking
@@ -608,12 +656,7 @@ class _AiTutorLiveclassScreenState
                   progress: _progress,
                   timeLabel: _timeLabel,
                   accent: _accent,
-                  onSeekFraction: (double f) {
-                    final int idx = (f * (_lesson.scenes.length - 1))
-                        .round()
-                        .clamp(0, _lesson.scenes.length - 1);
-                    setState(() => _sceneIndex = idx);
-                  },
+                  onSeekFraction: _seek,
                 ),
                 const SizedBox(height: 6),
                 _MediaControls(
@@ -792,6 +835,7 @@ class _VideoStage extends StatelessWidget {
     required this.camError,
     required this.cam,
     required this.speaking,
+    required this.speech,
     required this.statusLabel,
     required this.petId,
     required this.petLine,
@@ -805,6 +849,7 @@ class _VideoStage extends StatelessWidget {
   final String? camError;
   final CameraController? cam;
   final bool speaking;
+  final MiaSpeech speech;
   final String statusLabel;
   final WordGuardPetId petId;
   final String petLine;
@@ -813,6 +858,15 @@ class _VideoStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (persona.id == 'mia') {
+      return GestureDetector(
+        onTap: onTap,
+        child: AspectRatio(
+          aspectRatio: expand ? 16 / 11 : 16 / 10,
+          child: _miaStage(context),
+        ),
+      );
+    }
     final Widget stage = AspectRatio(
       aspectRatio: expand ? 16 / 11 : 16 / 10,
       child: DecoratedBox(
@@ -927,6 +981,86 @@ class _VideoStage extends StatelessWidget {
       ),
     );
     return GestureDetector(onTap: onTap, child: stage);
+  }
+
+  // Keep the entire square available for gestures, even while the student
+  // preview is live. Tall split panes put the side column below the teacher.
+  Widget _miaStage(BuildContext context) {
+    final bool reduced = MediaQuery.disableAnimationsOf(context);
+    final Widget teacher = CoachPortraitFrame(
+      fullBody: true,
+      child: reduced
+          ? Image.asset(
+              'assets/img/digital_human/mia/teacher_waist.webp',
+              fit: BoxFit.contain,
+            )
+          : CompanionDhFace(
+              persona: persona,
+              speech: speech,
+              motion: speaking ? CoachMotion.speaking : CoachMotion.idle,
+              viseme: CoachViseme.closed,
+              useMidFrames: false,
+            ),
+    );
+    final List<Widget> details = <Widget>[
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(
+            personaName,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            statusLabel,
+            style: const TextStyle(color: Color(0xffcfe7fa), fontSize: 12),
+          ),
+        ],
+      ),
+      _StudentPip(ready: camReady, error: camError, controller: cam),
+      _PetBuddy(petId: petId, line: petLine),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(9),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[Color(0xff346481), _AiTutorLiveclassScreenState._stage],
+        ),
+      ),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints box) {
+          final bool wide = box.maxWidth > box.maxHeight * 1.18;
+          final double side = wide
+              ? math.min(box.maxHeight, box.maxWidth * .65)
+              : math.min(box.maxWidth, box.maxHeight * .80);
+          return Flex(
+            direction: wide ? Axis.horizontal : Axis.vertical,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              SizedBox.square(dimension: side, child: teacher),
+              const SizedBox.square(dimension: 8),
+              Expanded(
+                child: Flex(
+                  direction: wide ? Axis.vertical : Axis.horizontal,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: <Widget>[
+                    for (final Widget detail in details)
+                      Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: detail)),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 }
 

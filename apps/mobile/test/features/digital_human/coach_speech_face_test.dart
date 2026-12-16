@@ -39,11 +39,14 @@ void main() {
     (tester) async {
       for (final screen in [
         stage('mia'),
+        stage('mia', speech: MiaSpeech(), paused: true),
+        stage('mia', speech: MiaSpeech(), reduce: true),
         stage('emma', speech: MiaSpeech(), reduce: true),
         stage('ryan', speech: MiaSpeech(), paused: true),
       ]) {
         await tester.pumpWidget(screen);
         expect(find.byType(MiaFace), findsNothing);
+        expect(find.byType(ClipOval), findsOneWidget);
         expect(find.byType(FaceGridAvatar), findsOneWidget);
         expect(tester.takeException(), isNull);
       }
@@ -61,6 +64,14 @@ void main() {
         await tester.pumpWidget(stage(id, speech: speech));
         final face = tester.widget<MiaFace>(find.byType(MiaFace));
         expect(face.personaId, id);
+        expect(
+          find.ancestor(
+            of: find.byType(MiaFace),
+            matching: find.byType(ClipOval),
+          ),
+          id == 'mia' ? findsNothing : findsOneWidget,
+          reason: id,
+        );
         for (
           var i = 0;
           i < 50 && find.byType(FaceGridAvatar).evaluate().isNotEmpty;

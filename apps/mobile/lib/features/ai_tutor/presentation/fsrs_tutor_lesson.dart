@@ -10,6 +10,7 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../digital_human/data/companion_voice.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart';
 import '../../digital_human/domain/mia_speech.dart';
+import '../../digital_human/presentation/widgets/coach_portrait_frame.dart';
 import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../reading/domain/companion_review.dart' show companionKey;
 import '../../reading/presentation/reading_companion_screen.dart';
@@ -338,7 +339,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     final portrait =
         persona.id == 'mia' && !MediaQuery.disableAnimationsOf(context);
     final width = portrait
-        ? (MediaQuery.sizeOf(context).width * .30).clamp(88.0, 128.0)
+        ? (MediaQuery.sizeOf(context).width * .34).clamp(100.0, 146.0)
         : 88.0;
     if (ref.watch(studyAccountProvider) != widget.account) {
       return Scaffold(
@@ -409,34 +410,27 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
                   const SizedBox(height: 18),
                   Row(
                     children: [
-                      Container(
-                        width: width,
-                        height: portrait ? width * 1.25 : width,
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          color: portrait
-                              ? colors.surfaceContainerHighest
-                              : null,
-                          borderRadius: BorderRadius.circular(
-                            portrait ? 22 : 44,
+                      SizedBox.square(
+                        dimension: width,
+                        child: CoachPortraitFrame(
+                          fullBody: portrait,
+                          child: ValueListenableBuilder<CoachViseme?>(
+                            valueListenable: _mouth,
+                            builder: (_, CoachViseme? mouth, _) =>
+                                CompanionDhFace(
+                                  persona: persona,
+                                  speech: _speech,
+                                  motion: _done
+                                      ? CoachMotion.celebrating
+                                      : mouth != null
+                                      ? CoachMotion.speaking
+                                      : CoachMotion.idle,
+                                  viseme: mouth ?? CoachViseme.closed,
+                                  cartoonEnabled: settings.cartoonDigitalHuman,
+                                  motionScale: .4,
+                                  useMidFrames: false,
+                                ),
                           ),
-                        ),
-                        child: ValueListenableBuilder<CoachViseme?>(
-                          valueListenable: _mouth,
-                          builder: (_, CoachViseme? mouth, _) =>
-                              CompanionDhFace(
-                                persona: persona,
-                                speech: _speech,
-                                motion: _done
-                                    ? CoachMotion.celebrating
-                                    : mouth != null
-                                    ? CoachMotion.speaking
-                                    : CoachMotion.idle,
-                                viseme: mouth ?? CoachViseme.closed,
-                                cartoonEnabled: settings.cartoonDigitalHuman,
-                                motionScale: .4,
-                                useMidFrames: false,
-                              ),
                         ),
                       ),
                       const SizedBox(width: 14),
