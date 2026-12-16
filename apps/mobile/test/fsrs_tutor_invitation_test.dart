@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:common_learn_english/features/ai_tutor/presentation/fsrs_tutor_invitation.dart';
 import 'package:common_learn_english/features/ai_tutor/presentation/fsrs_tutor_lesson.dart';
+import 'package:common_learn_english/features/ai_tutor/presentation/tutor_duration.dart';
 import 'package:common_learn_english/features/authentication/presentation/account_storage.dart';
 import 'package:common_learn_english/features/daily_review/domain/daily_review.dart';
 import 'package:common_learn_english/features/daily_review/presentation/daily_review_provider.dart';
@@ -85,6 +86,43 @@ void main() {
       expect(opens, 1);
       await home(tester);
       expect(find.text('一起复习'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
+    'the four durations fit a small screen and persist independently per account',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await home(tester);
+      ProviderContainer learner() => ProviderScope.containerOf(
+        tester.element(find.byType(FsrsTutorInvitation)),
+        listen: false,
+      );
+      expect(learner().read(tutorMinutesProvider), 15);
+      for (final int minutes in [5, 10, 15, 20]) {
+        await tester.tap(find.text('$minutes'));
+        await tester.pumpAndSettle();
+        expect(learner().read(tutorMinutesProvider), minutes);
+        expect(opens, 0);
+      }
+      await tester.tap(find.text('一起复习'));
+      await tester.pumpAndSettle();
+      expect(opens, 1);
+      await tester.pumpWidget(const SizedBox.shrink());
+      today = DateTime(2027);
+      await home(tester, account: 'two');
+      expect(learner().read(tutorMinutesProvider), 15);
+      await tester.tap(find.text('5'));
+      await tester.pumpAndSettle();
+      await home(tester);
+      await home(tester);
+      expect(learner().read(tutorMinutesProvider), 20);
+      learner().read(tutorMinutesProvider.notifier).select(25);
+      expect(learner().read(tutorMinutesProvider), 20);
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );

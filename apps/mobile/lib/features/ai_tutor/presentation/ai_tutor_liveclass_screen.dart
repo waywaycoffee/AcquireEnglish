@@ -21,10 +21,18 @@ import '../../word_guard/presentation/word_guard_collectibles_provider.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/liveclass_sample_lesson.dart';
 import '../domain/tutor_focus_material.dart';
+import 'tutor_duration.dart';
 
 /// Args for the K12 replay / live-class player.
 class TutorLiveclassArgs {
-  const TutorLiveclassArgs({this.lesson, this.preferNovelSample = false});
+  const TutorLiveclassArgs({
+    this.lesson,
+    this.preferNovelSample = false,
+    this.minutes,
+  });
+
+  /// Frozen when the generated lesson is requested. Samples remain untimed.
+  final int? minutes;
 
   /// When null, uses film or novel sample based on [preferNovelSample].
   final LiveclassLesson? lesson;
@@ -38,10 +46,12 @@ class TutorLiveclassArgs {
 class AiTutorLiveclassScreen extends ConsumerStatefulWidget {
   const AiTutorLiveclassScreen({
     this.args = const TutorLiveclassArgs(),
+    this.now = DateTime.now,
     super.key,
   });
 
   final TutorLiveclassArgs args;
+  final DateTime Function() now;
 
   static const String route = '/ai-tutor/liveclass';
 
@@ -72,6 +82,10 @@ class _AiTutorLiveclassScreenState
   double _speed = 1.0;
   int _speakGen = 0;
   Timer? _hideControls;
+  TutorLessonClock? _clock;
+  WordPronunciationService? _player;
+  DialogRoute<void>? _lookup;
+  bool _ended = false;
 
   // K12 light palette (approved design); dark falls back to app tokens.
   static const Color _sky = Color(0xFFD6EBF7);
@@ -84,6 +98,13 @@ class _AiTutorLiveclassScreenState
   @override
   void initState() {
     super.initState();
+    if (widget.args.lesson != null) {
+      _clock = TutorLessonClock(
+        minutes: widget.args.minutes ?? ref.read(tutorMinutesProvider),
+        onEnd: _finishClass,
+        now: widget.now,
+      );
+    }
     unawaited(lockPortraitOrientation());
     unawaited(_startCam());
     _bumpControls();
@@ -92,7 +113,7 @@ class _AiTutorLiveclassScreenState
   Future<void> _startCam() async {
     try {
       await _cam.start(prefer: CameraLensDirection.front);
-      if (!mounted) {
+      if (!mounted || _ended) {
         await _cam.stop();
         return;
       }
@@ -101,7 +122,7 @@ class _AiTutorLiveclassScreenState
         _camError = _cam.isReady ? null : '摄像头未就绪';
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || _ended) return;
       setState(() {
         _camReady = false;
         _camError = '无法打开前置摄像头';
@@ -111,12 +132,33 @@ class _AiTutorLiveclassScreenState
 
   @override
   void dispose() {
+    _clock?.dispose();
     _hideControls?.cancel();
     _speakGen++;
-    unawaited(ref.read(wordPronunciationServiceProvider).stop());
+    unawaited(_player?.stop());
     unawaited(_cam.stop());
     unawaited(lockPortraitOrientation());
     super.dispose();
+  }
+
+  void _finishClass() {
+    if (!mounted || _ended) return;
+    _clock?.stop();
+    _hideControls?.cancel();
+    _speakGen++;
+    unawaited(_player?.stop());
+    _player = null;
+    unawaited(_cam.stop());
+    final DialogRoute<void>? dialog = _lookup;
+    if (dialog != null && dialog.isActive) {
+      dialog.navigator?.removeRoute(dialog);
+    }
+    setState(() {
+      _ended = true;
+      _playing = false;
+      _speaking = false;
+      _camReady = false;
+    });
   }
 
   String _teacherLineFor(LiveclassScene scene) {
@@ -131,11 +173,12 @@ class _AiTutorLiveclassScreenState
     _speakGen++;
     if (mounted) setState(() => _speaking = false);
     try {
-      await ref.read(wordPronunciationServiceProvider).stop();
+      await _player?.stop();
     } catch (_) {}
   }
 
   Future<void> _speakCurrentScene({bool autoAdvance = true}) async {
+    _clock?.refresh();
     if (_done) return;
     final LiveclassScene? scene = _scene;
     if (scene == null) return;
@@ -145,19 +188,17 @@ class _AiTutorLiveclassScreenState
     if (mounted) setState(() => _speaking = true);
     try {
       final settings = ref.read(learningSettingsProvider);
-      final audio = await companionVoice.resolve(settings, spoken);
+      final audio = await ref.read(companionVoiceProvider).resolve(settings, spoken);
       if (!mounted || gen != _speakGen) return;
+      _clock?.refresh();
+      if (_ended) return;
       if (ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
           settings.selectedDigitalHuman.id) {
         setState(() { _playing = false; _speaking = false; });
         return;
       }
-      await ref
-          .read(wordPronunciationServiceProvider)
-          .playRecordingOnly(
-            spoken,
-            recordedUrl: audio,
-          );
+      _player = ref.read(wordPronunciationServiceProvider);
+      await _player!.playRecordingOnly(spoken, recordedUrl: audio);
     } catch (_) {
       if (mounted && gen == _speakGen) {
         setState(() { _playing = false; _speaking = false; });
@@ -173,6 +214,13 @@ class _AiTutorLiveclassScreenState
       Duration(milliseconds: (350 / _speed).round()),
     );
     if (!mounted || gen != _speakGen || !_playing) return;
+    _clock?.refresh();
+    if (_ended) return;
+    if (_clock != null &&
+        (_clock!.windingDown || _sceneIndex + 1 >= _lesson.scenes.length)) {
+      _finishClass();
+      return;
+    }
     setState(() {
       _sceneIndex += 1;
       _selectedWord = null;
@@ -193,7 +241,7 @@ class _AiTutorLiveclassScreenState
     });
   }
 
-  bool get _done => _sceneIndex >= _lesson.scenes.length;
+  bool get _done => _ended || _sceneIndex >= _lesson.scenes.length;
   LiveclassScene? get _scene => _done
       ? null
       : _lesson.scenes[_sceneIndex.clamp(0, _lesson.scenes.length - 1)];
@@ -206,6 +254,9 @@ class _AiTutorLiveclassScreenState
   }
 
   String get _timeLabel {
+    if (_clock != null) {
+      return '第 ${_sceneIndex + 1} / ${_lesson.scenes.length} 环节';
+    }
     final int total = _lesson.durationSec > 0
         ? _lesson.durationSec
         : math.max(180, 45 * _lesson.scenes.length);
@@ -239,6 +290,11 @@ class _AiTutorLiveclassScreenState
 
   void _nextScene() {
     if (_done) return;
+    if (_clock != null &&
+        (_clock!.windingDown || _sceneIndex + 1 >= _lesson.scenes.length)) {
+      _finishClass();
+      return;
+    }
     setState(() {
       _sceneIndex += 1;
       _selectedWord = null;
@@ -307,7 +363,7 @@ class _AiTutorLiveclassScreenState
         break;
       }
     }
-    showDialog<void>(
+    final DialogRoute<void> dialog = DialogRoute<void>(
       context: context,
       barrierColor: Colors.black38,
       builder: (BuildContext ctx) {
@@ -328,13 +384,58 @@ class _AiTutorLiveclassScreenState
           ),
         );
       },
-    ).whenComplete(() {
-      if (mounted) setState(() => _selectedWord = null);
-    });
+    );
+    _lookup = dialog;
+    unawaited(Navigator.of(context, rootNavigator: true).push(dialog).whenComplete(() {
+      if (mounted && _lookup == dialog) {
+        setState(() {
+          _lookup = null;
+          _selectedWord = null;
+        });
+      }
+    }));
+  }
+
+  Widget _classSummary() {
+    final TutorLessonClock clock = _clock!;
+    final String phrase = _lesson.focusSentenceEn.trim();
+    return Scaffold(
+      appBar: AppBar(title: const Text('课堂小结')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: <Widget>[
+            Text(
+              clock.value == 0 ? '${clock.minutes} 分钟到了' : '本节课结束',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 12),
+            Text(_lesson.title, style: Theme.of(context).textTheme.titleLarge),
+            if (phrase.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 16),
+              const Text('带走一句话'),
+              const SizedBox(height: 8),
+              SelectableText(phrase, style: Theme.of(context).textTheme.titleMedium),
+            ],
+            if (_addedVocab.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 16),
+              Text('本节收藏了 ${_addedVocab.length} 个词'),
+              Text(_addedVocab.join(' · ')),
+            ],
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: () => context.pop(),
+              child: const Text('结束课堂'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_ended) return _classSummary();
     final Size size = MediaQuery.sizeOf(context);
     final bool tabletLandscape =
         size.width > size.height && size.shortestSide >= 600;
@@ -362,6 +463,8 @@ class _AiTutorLiveclassScreenState
         _Header(
           title: '${_lesson.title} · 直播回放',
           duration: _lesson.durationLabel,
+          clock: _clock,
+          onFinish: _finishClass,
           onBack: () => context.pop(),
           primary: _primaryText,
           secondary: _secondaryText,
@@ -469,6 +572,8 @@ class _AiTutorLiveclassScreenState
                   title: '${_lesson.title} · 直播回放',
                   duration:
                       '${_lesson.durationLabel} · ${_lesson.teacherLabel}',
+                  clock: _clock,
+                  onFinish: _finishClass,
                   onBack: () => context.pop(),
                   primary: _primaryText,
                   secondary: _secondaryText,
@@ -604,6 +709,8 @@ class _Header extends StatelessWidget {
   const _Header({
     required this.title,
     required this.duration,
+    required this.clock,
+    required this.onFinish,
     required this.onBack,
     required this.primary,
     required this.secondary,
@@ -611,6 +718,8 @@ class _Header extends StatelessWidget {
 
   final String title;
   final String duration;
+  final TutorLessonClock? clock;
+  final VoidCallback onFinish;
   final VoidCallback onBack;
   final Color primary;
   final Color secondary;
@@ -643,18 +752,28 @@ class _Header extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                Text(
-                  duration,
+                DefaultTextStyle(
                   style: TextStyle(
                     color: secondary,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
+                  child: clock == null
+                      ? Text(duration)
+                      : ValueListenableBuilder<int>(
+                          valueListenable: clock!,
+                          builder: (_, int remaining, _) => Text(
+                            '${remaining <= 30 ? '准备下课' : '剩余'} ${clock!.label}',
+                          ),
+                        ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 40),
+          if (clock != null)
+            TextButton(onPressed: onFinish, child: const Text('提前结束'))
+          else
+            const SizedBox(width: 40),
         ],
       ),
     );

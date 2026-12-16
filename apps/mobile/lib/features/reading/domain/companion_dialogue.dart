@@ -1,7 +1,10 @@
 import 'tap_picture_book.dart' show correctTapOcr;
 
 bool wantsRepeat(String text) => RegExp(
-  r"^(?:(?:(?:can|could|would) you )?(?:please )?(?:repeat(?: (?:that|it))?|say (?:that|it) again|again|one more time)(?:,? please)?|请?再(?:说|读|讲|放)一遍)[?？.!。！]*$",
+  r"^(?:(?:(?:can|could|would) you )?(?:please )?"
+  r"(?:repeat(?: (?:that|it|(?:this|that|the|your) question))?|say (?:that|it) (?:again|once more|one more time)"
+  r"|ask (?:me )?(?:(?:that|the question) )?again|again|one more time)(?:,? please)?"
+  r"|请?(?:老师)?再(?:说|读|讲|放|问)(?:一遍|一次)(?:问题)?)[?？.!。！]*$",
   caseSensitive: false,
 ).hasMatch(text.trim());
 
@@ -159,6 +162,15 @@ bool usablePageText(String line) {
   return fragments * 5 < words.length && words.any((w) => w.length >= 2);
 }
 
+/// Cover, attribution and noisy OCR pages must not seed a generated lesson.
+bool canTeachBookText(String text) =>
+    usablePageText(text) &&
+    !RegExp(
+      r'illustrated by|written by|fountas\s*&\s*pinnell|reading recovery|all rights reserved|www\.|[|_<>~¢=]',
+      caseSensitive: false,
+    ).hasMatch(text) &&
+    RegExp(r"[A-Za-z]{2,}").allMatches(text).length >= 2;
+
 /// Downloaded RAZ captions can merge two printed pages and their footer
 /// into one line. Only treat numbers as folios when the footer is present.
 String companionBookText(String text, {required String title}) {
@@ -167,7 +179,7 @@ String companionBookText(String text, {required String title}) {
   final name = title.trim().replaceAll(RegExp(r'\s+'), ' ');
   final footer = RegExp(
     (name.isEmpty ? '' : '(?:${RegExp.escape(name)}\\s*)?') +
-        r'[•·|]\s*Level\s+(?:[A-Z]|aa)\b',
+        r'[•·|¢]\s*Level\s+(?:[A-Z]|aa)\b',
     caseSensitive: false,
   );
   if (!footer.hasMatch(normalized)) return correctTapOcr(text.trim());

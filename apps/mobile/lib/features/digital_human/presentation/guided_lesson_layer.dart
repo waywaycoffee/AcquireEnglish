@@ -15,6 +15,7 @@ import '../../learn_loop/data/learn_loop_client.dart';
 import '../../player/domain/pronunciation_assessment.dart';
 import '../../player/presentation/widgets/pronunciation_assessment_dialog.dart';
 import '../../ai_tutor/presentation/companion_course_chrome.dart';
+import '../../ai_tutor/presentation/timed_tutor_room.dart';
 import '../data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
@@ -62,7 +63,7 @@ Future<void> showGuidedLessonLayer(
       Animation<double> a1,
       Animation<double> a2,
     ) {
-      return GuidedLessonLayer(
+      return TimedTutorRoom(child: GuidedLessonLayer(
         materialType: materialType,
         materialId: materialId,
         mode: resolvedMode,
@@ -70,7 +71,7 @@ Future<void> showGuidedLessonLayer(
         extraContext: extraContext,
         words: words,
         preferGenerated: preferGenerated,
-      );
+      ));
     },
   );
 }
