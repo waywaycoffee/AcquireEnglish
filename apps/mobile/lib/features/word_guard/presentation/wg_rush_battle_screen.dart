@@ -333,7 +333,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final bool quiet = MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced;
+    final bool quiet =
+        MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced;
     if (_quietFx != quiet) {
       for (final _Mob mob in _mobs) {
         mob.sprite = null;
@@ -547,7 +548,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     }
     if (reset || _isBossWave || widget.endless) {
       for (final String id in _pool) {
-        unawaited(_prepareSheet(id));
+        unawaited(_prepareSheet(specialArt[id] ?? id));
       }
     }
     // Warm up one wave early. Retry missing clips when the boss wave begins.
@@ -560,6 +561,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         unawaited(_prepareSheet('${_bossId}_$clip'));
       }
     }
+    if (widget.endless || widget.stage.id >= 16)
+      unawaited(_prepareSheet('moth'));
     _gateClock = 0;
     _spawned = 0;
     _spawnClock = 0;
@@ -612,7 +615,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         );
     final factor = boss
         ? (widget.endless ? 6.0 : 5.0)
-        : forestHealthFactor(poolWord) * (ranged ? .9 : 1);
+        : ranged
+        ? .9
+        : forestHealthFactor(poolWord);
     final hp = (strength * factor * r.hpMul).round();
     final double speed =
         (boss
@@ -633,7 +638,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _Mob(
         id: '${boss ? 'boss' : 'm'}_${_wave}_$_spawned',
         card: card,
-        kind: kind,
+        kind: ranged ? _MobKind.moth : kind,
         ranged: ranged,
         hp: hp,
         maxHp: hp,
@@ -662,6 +667,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     m.charge += dt / 2;
     if (m.charge < 1) return;
     m.fired = true;
+    m.actionStart = m.age;
     final blocked = _shieldUntil > _clock;
     final damage = blocked ? 0 : _incoming(ranged: true);
     _barrier = max(0, _barrier - damage);
@@ -773,6 +779,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                 ally.hp >= ally.maxHp ||
                 (ally.progress - m.progress).abs() > .24)
               continue;
+            m.actionStart = m.age;
             ally.hp = min(ally.maxHp, ally.hp + max(1, ally.maxHp ~/ 10));
             _pulses.add(
               _Pulse(
@@ -979,6 +986,40 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final Offset v = aim - _petAnchor;
     if (v.distance < 0.05) return null;
     return v / v.distance;
+  }
+
+  /// 漏怪扣屏障：前五关更轻（6 / 20），之后 8 / 28，再乘档位倍率。
+
+  /// 当前瞄准目标：手机掰着炮口时取准星方向最近的那只，否则取离屏障最近的。
+  /// 用于单词标签置顶与高亮，让玩家一眼看清自己在打哪个词。
+  _Mob? _focusMob() {
+    if (_mobs.isEmpty) return null;
+    final double hold = _aimHold();
+    if (hold > 0.02) {
+      final Offset dir =
+          _fingerDir() ?? Offset(cos(_turretAngle), sin(_turretAngle));
+      _Mob? aimed;
+      double bestScore = -1;
+      for (final _Mob m in _mobs) {
+        if (m.dead) continue;
+        final Offset v = Offset(m.x, _targetY(m)) - _petAnchor;
+        if (v.distance < 0.001) continue;
+        final double cosA = (v.dx * dir.dx + v.dy * dir.dy) / v.distance;
+        if (cosA < 0.94) continue;
+        final double score = cosA + m.progress * 0.25;
+        if (score > bestScore) {
+          bestScore = score;
+          aimed = m;
+        }
+      }
+      if (aimed != null) return aimed;
+    }
+    _Mob? best;
+    for (final _Mob m in _mobs) {
+      if (m.dead) continue;
+      if (best == null || m.progress > best.progress) best = m;
+    }
+    return best;
   }
 
   /// 自动瞄准：最靠近屏障的那只怪。没有怪时朝正前方。
@@ -1384,7 +1425,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       }
     } else {
       final spared = _spare();
-      _quizRun=0;
+      _quizRun = 0;
       _audio.play(WgSfx.wrong);
       setState(() {
         _wrong.add(card);
@@ -1801,7 +1842,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       ].join(' · ');
     }
     if (!mounted) return;
-    if(cleared) _audio.play(WgSfx.victory);
+    if (cleared) _audio.play(WgSfx.victory);
     await Navigator.of(context).pushReplacement<void, void>(
       MaterialPageRoute<void>(
         builder: (_) => WordGuardResultScreen(
@@ -1835,6 +1876,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       wordGuardCollectiblesProvider,
     );
     final _Mob? boss = _boss;
+    final _Mob? focus = _focusMob();
     return Scaffold(
       backgroundColor: WgPalette.night,
       body: InkRedIntro(
@@ -1908,7 +1950,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                                     for (final _Mob m
                                                         in _mobs) ...<Widget>[
                                                       m.sprite ??= _sprite(m),
-                                                      _plate(m),
+                                                      _plate(
+                                                        m,
+                                                        focused: identical(
+                                                          m,
+                                                          focus,
+                                                        ),
+                                                      ),
                                                     ],
                                                   ],
                                                 ),
@@ -2129,7 +2177,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   String _enemyArt(String kind) =>
       (forestEnemies[kind] ?? forestEnemies['slime']!).$2;
 
-  String _filmId(_Mob m) => m.boss ? 'boss${widget.stage.zoneId}' : m.kind.name;
+  String _filmId(_Mob m) => m.boss
+      ? _bossId
+      : m.fragment
+      ? 'twins'
+      : specialArt[m.kind.name] ?? m.kind.name;
 
   Widget _sprite(_Mob m) {
     final double side = m.boss
@@ -2137,7 +2189,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         : m.fragment
         ? 52
         : 78;
-    final String asset = m.boss
+    final id = _filmId(m);
+    final special = specialArt.values.contains(id);
+    final String asset = special
+        ? 'assets/word_guard/mob_$id.webp'
+        : m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
     // All monsters of a species share one decoded sheet and the battle clock.
@@ -2148,23 +2204,29 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       child: sheet != null
           ? RepaintBoundary(
               child: CustomPaint(
-                painter: ForestFramePainter(
-                  sheet,
-                  _filmFrame,
-                  id: _filmId(m),
-                  offset: (m.x * 25).floor(),
-                ),
+                painter: special
+                    ? _SpecialFrame(sheet, m, _filmFrame)
+                    : ForestFramePainter(
+                        sheet,
+                        _filmFrame,
+                        id: _filmId(m),
+                        offset: (m.x * 25).floor(),
+                      ),
               ),
             )
           : Image.asset(asset, fit: BoxFit.contain),
     );
   }
 
-  Widget _plate(_Mob m) {
-    if (m.plateHp == m.hp && m.plate != null) return m.plate!;
+  Widget _plate(_Mob m, {bool focused = false}) {
+    if (m.plateHp == m.hp && m.plateFocus == focused && m.plate != null) {
+      return m.plate!;
+    }
     m.plateHp = m.hp;
+    m.plateFocus = focused;
     const double side = 78;
     final bool low = m.hp / m.maxHp < .4;
+    final bool lit = m.marked || focused;
     return m.plate = Column(
       key: ValueKey<_Mob>(m),
       mainAxisSize: MainAxisSize.min,
@@ -2174,15 +2236,20 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: m.marked
-                  ? const Color(0xFFFFF3C4)
-                  : const Color(0xFAFFFFFF),
+              color: lit ? const Color(0xFFFFF3C4) : const Color(0xFAFFFFFF),
               borderRadius: BorderRadius.circular(7),
-              border: m.marked
+              border: focused
+                  ? Border.all(color: BrandPalette.gold, width: 2.2)
+                  : m.marked
                   ? Border.all(color: BrandPalette.gold, width: 1.6)
                   : null,
-              boxShadow: const <BoxShadow>[
-                BoxShadow(color: Color(0x66000000), blurRadius: 5),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: focused
+                      ? const Color(0xAA000000)
+                      : const Color(0x66000000),
+                  blurRadius: focused ? 9 : 5,
+                ),
               ],
             ),
             child: Text(
@@ -2629,7 +2696,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
 // ------------------------------------------------------------------ 数据
 
-enum _MobKind { slime, flyer, shield, split, heal, summon, boss }
+enum _MobKind { moth, slime, flyer, shield, split, heal, summon, boss }
 
 class _Mob {
   _Mob({
@@ -2657,6 +2724,7 @@ class _Mob {
   final bool ranged;
   double charge = 0;
   bool fired = false;
+  double actionStart = -10;
   final int maxHp;
   int hp;
   double progress;
@@ -2664,6 +2732,7 @@ class _Mob {
   Widget? sprite;
   Widget? plate;
   int? plateHp;
+  bool? plateFocus;
   double velocity = 0;
   double lastHit = -1;
   bool skillHit = false;
@@ -2671,6 +2740,47 @@ class _Mob {
   double slowUntil = 0;
 
   bool get dead => hp <= 0;
+}
+
+/// Mochu special moves use 3x3 transparent sheets. Never play the firing
+/// frame while idle or frozen, even if another unit acts at the same time.
+class _SpecialFrame extends CustomPainter {
+  _SpecialFrame(this.image, this.mob, ValueNotifier<int> tick)
+    : super(repaint: tick);
+  final ui.Image image;
+  final _Mob mob;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final elapsed = mob.age - mob.actionStart;
+    int frame = const [0, 1, 2, 1][(mob.age * 5).floor() % 4];
+    if (mob.ranged) {
+      if (mob.fired && elapsed < .4) {
+        frame = elapsed < .2 ? 7 : 8;
+      } else if (!mob.fired && mob.charge > 0) {
+        frame = 2 + (mob.charge * 5).floor().clamp(0, 4);
+      } else {
+        frame = (mob.age * 5).floor() % 2;
+      }
+    } else if (mob.kind == _MobKind.heal && elapsed < 1.2) {
+      frame = 3 + (elapsed * 5).floor();
+    } else if (mob.kind == _MobKind.split && mob.hp * 2 <= mob.maxHp) {
+      frame = 3 + (mob.age * 5).floor() % 2;
+    } else if (mob.fragment && mob.age < .36) {
+      frame = mob.age < .18 ? 6 : 7;
+    }
+    final side = image.width / 3;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH((frame % 3) * side, (frame ~/ 3) * side, side, side),
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SpecialFrame oldDelegate) =>
+      oldDelegate.mob != mob || oldDelegate.image != image;
 }
 
 class _Bullet {
@@ -2817,14 +2927,16 @@ class _SkillPickerSheet extends StatelessWidget {
                   color: BrandPalette.brandRed,
                 ),
                 const SizedBox(width: 6),
-                Expanded(child:Text(
-                  run>1 ? '连对 $run 次，选技能！' : '答对了，选一张技能',
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
-                    color: WgPalette.ink,
+                Expanded(
+                  child: Text(
+                    run > 1 ? '连对 $run 次，选技能！' : '答对了，选一张技能',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      color: WgPalette.ink,
+                    ),
                   ),
-                )),
+                ),
                 Text(
                   '${owned.length}/4 已解锁',
                   style: const TextStyle(

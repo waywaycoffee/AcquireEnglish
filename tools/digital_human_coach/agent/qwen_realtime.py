@@ -8,6 +8,8 @@ import os
 import re
 from urllib.parse import urlsplit
 
+from .realtime_usage import RealtimeUsage
+
 OMNI_FLASH = "qwen3.8-omni-flash-realtime"
 _WORKSPACE = re.compile(
     r"wss://[a-z0-9][a-z0-9-]*\.(?:cn-beijing|ap-southeast-1)\.maas\.aliyuncs\.com"
@@ -110,6 +112,7 @@ async def relay(ctx, participant, instructions, context, send, on_turn, on_reply
     output = asyncio.Queue(maxsize=250)
     generation = 0
     turn = 0
+    usage = None
 
     def clear_audio():
         nonlocal generation
@@ -127,6 +130,11 @@ async def relay(ctx, participant, instructions, context, send, on_turn, on_reply
 
     try:
         async with connect_qwen(material_prompt()) as ws:
+            usage = RealtimeUsage(
+                os.getenv("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip(),
+                os.getenv("QWEN_REALTIME_URL", ""),
+            )
+
             async def forward(track):
                 stream = rtc.AudioStream(track, sample_rate=16000, num_channels=1,
                                          frame_size_ms=20, capacity=25)
@@ -170,6 +178,8 @@ async def relay(ctx, participant, instructions, context, send, on_turn, on_reply
                     if message.type != aiohttp.WSMsgType.TEXT:
                         break
                     event = message.json()
+                    if usage is not None:
+                        usage.observe(event, context.get("digital_human_id", ""))
                     kind = event.get("type")
                     if kind == "error":
                         code = (event.get("error") or {}).get("code", "unknown")
@@ -225,3 +235,5 @@ async def relay(ctx, participant, instructions, context, send, on_turn, on_reply
     finally:
         clear_audio()
         await source.aclose()
+        if usage is not None:
+            await usage.close()

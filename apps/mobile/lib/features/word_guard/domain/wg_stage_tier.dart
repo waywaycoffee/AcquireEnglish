@@ -83,6 +83,19 @@ const Map<WgStageTier, WgTierRules> kWgTierRules = <WgStageTier, WgTierRules>{
   ),
 };
 
+/// 前五关（新手期）漏怪扣血更轻：普通怪 6、首领 20；其后为 8 / 28。
+class WgLeakRules {
+  const WgLeakRules._();
+
+  static const int earlyStageMaxId = 5;
+
+  static int baseDamage({required bool boss, required int stageId}) {
+    final bool early = stageId <= earlyStageMaxId;
+    if (boss) return early ? 20 : 28;
+    return early ? 6 : 8;
+  }
+}
+
 WgTierRules rulesOfTier(WgStageTier tier) =>
     kWgTierRules[tier] ?? kWgTierRules[WgStageTier.normal]!;
 

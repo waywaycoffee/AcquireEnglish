@@ -36,6 +36,11 @@ if [[ -d "$ROOT/../../shared" ]]; then
   rsync -az --exclude '__pycache__' "$ROOT/../../shared/" "$HOST:$SHARED_REMOTE/"
 fi
 
+# The admin-only cost report is generated from the private local ledger.
+COST_REMOTE="${DEPLOY_COACH_COSTS:-/opt/acquireenglish/tools/coach_costs}"
+ssh "$HOST" "mkdir -p '$COST_REMOTE'"
+rsync -az "$ROOT/../../tools/coach_costs/"{report.py,coach_costs.py,bills-template.csv} "$HOST:$COST_REMOTE/"
+
 # nginx serves /admin from www (not uvicorn). Keep that tree in lockstep with admin_web.
 WWW_ADMIN="${DEPLOY_WWW_ADMIN:-/opt/acquireenglish/www/admin}"
 echo "==> Sync admin_web to $HOST:$WWW_ADMIN (nginx public /admin)"
