@@ -1,3 +1,5 @@
+import '../domain/forest_team.dart';
+import 'game/forest_monkey.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -52,16 +54,11 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
     for (final WordGuardCard c in pool.take(minWords)) {
       _picked.add(c.lemma);
     }
-    _support = ref
-        .read(wordGuardCollectiblesProvider)
-        .combatProfile
-        .supportPets
-        .firstOrNull
-        ?.id;
+    _party = forestWings(ref.read(wordGuardCollectiblesProvider), null);
     _loading = false;
   }
 
-  WordGuardPetId? _support;
+  late List<WordGuardPetId?> _party;
 
   List<WordGuardCard> _buildPool() {
     final now = DateTime.now();
@@ -197,7 +194,7 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
         builder: (_) => WgRushBattleScreen(
           stage: widget.stage,
           forcedDeck: deck,
-          support: _support,
+          party: _party,
           bookTitle: widget.bookTitle,
         ),
       ),
@@ -244,23 +241,11 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                         ),
                       ),
                     ),
-                    if (profile.supportPets.isEmpty)
-                      const Center(
-                        child: Text(
-                          '背包解锁雪铃猫后可双宠出战',
-                          style: TextStyle(color: Colors.white70),
-                        ),
-                      ),
-                    for (final pet in profile.supportPets)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: ChoiceChip(
-                          selected: _support == pet.id,
-                          label: Text('助战 · ${pet.name}'),
-                          onSelected: (v) =>
-                              setState(() => _support = v ? pet.id : null),
-                        ),
-                      ),
+                    ..._chips(
+                      ref.watch(wordGuardCollectiblesProvider),
+                      _party,
+                      setState,
+                    ),
                   ],
                 ),
               ),
@@ -268,12 +253,10 @@ class _WgLoadoutScreenState extends ConsumerState<WgLoadoutScreen> {
                 petTalent(profile.pet.id),
                 style: const TextStyle(color: Colors.white, fontSize: 12),
               ),
-              if (_support != null)
-                Text(
-                  '双宠出战 · 每 4 发协射一次\n${petTalent(_support!)}',
-                  style: const TextStyle(color: WgPalette.gold, fontSize: 12),
-                ),
-
+              Text(
+                '上阵 ${_party.length + 1}/5 · 每 4 发协射一次',
+                style: const TextStyle(color: WgPalette.gold, fontSize: 12),
+              ),
               Expanded(
                 child: _loading
                     ? const Center(child: CircularProgressIndicator())
@@ -627,8 +610,7 @@ List<WordGuardCard> todayBattleDeck(WidgetRef ref) {
     ],
     toLearn: <WordGuardCard>[
       for (final ReviewRecord record in plan.waiting.take(plan.newAvailable))
-        if (word(byKey[record.key], '今天要背') case final WordGuardCard card)
-          card,
+        if (word(byKey[record.key], '今天要背') case final WordGuardCard card) card,
     ],
     collectedToday: collected,
   );
@@ -640,17 +622,95 @@ void openTodayBattle(
   WordGuardStage stage, {
   WgStageTier tier = WgStageTier.normal,
   bool replace = false,
-}) {
+  bool endless = false,
+}) async {
   final List<WordGuardCard> deck = todayBattleDeck(ref);
   if (deck.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('今天还没有要背、刚收藏或到期的词')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('今天还没有要背、刚收藏或到期的词')));
     return;
   }
+  final state = ref.read(wordGuardCollectiblesProvider);
+  if (endless && !state.canSurvive) return;
+  final party = forestWings(state, null);
+  if (party.length > 1 || state.hasMonkey || endless) {
+    final ready = await showModalBottomSheet<bool>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheet) => StatefulBuilder(
+        builder: (_, update) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  endless
+                      ? '每日无尽 · ${stage.bossName}'
+                      : '第 ${stage.id} 关 · ${stage.bossName}',
+                  style: Theme.of(sheet).textTheme.titleLarge,
+                ),
+                if (endless)
+                  Text('今日最佳 ${state.bestOn(DateTime.now())} 波 · 每 5 波挑战首领'),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final id in (endless ? forestKinds : stage.enemyPool))
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ForestPortrait(
+                            id: id,
+                            size: 48,
+                            fallback: Image.asset(
+                              forestEnemies[id]!.$2,
+                              width: 48,
+                            ),
+                          ),
+                          Text(forestEnemies[id]!.$1),
+                        ],
+                      ),
+                  ],
+                ),
+                const Divider(),
+                Text(
+                  '主战 · ${state.combatProfile.pet.name}    上阵 ${party.length + 1}/5',
+                ),
+                Wrap(spacing: 6, children: _chips(state, party, update)),
+                for (final id in party)
+                  Text(
+                    id == null
+                        ? '孙猴子 · 每 12 发召唤两个金影，连续协射 1.25 秒'
+                        : petTalent(id),
+                  ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(sheet, true),
+                    child: const Text('出战'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!context.mounted || ready != true) return;
+  }
   final Route<void> route = MaterialPageRoute<void>(
-    builder: (_) =>
-        WgRushBattleScreen(stage: stage, forcedDeck: deck, tier: tier),
+    builder: (_) => WgRushBattleScreen(
+      stage: stage,
+      forcedDeck: deck,
+      tier: tier,
+      party: party,
+      endless: endless,
+    ),
   );
   if (replace) {
     Navigator.of(context).pushReplacement<void, void>(route);
@@ -658,3 +718,28 @@ void openTodayBattle(
     Navigator.of(context).push<void>(route);
   }
 }
+
+List<Widget> _chips(
+  WordGuardCollectiblesState state,
+  List<WordGuardPetId?> party,
+  StateSetter update,
+) => [
+  for (final id in <WordGuardPetId?>[
+    if (state.hasMonkey) null,
+    for (final p in state.combatProfile.supportPets) p.id,
+  ])
+    FilterChip(
+      selected: party.contains(id),
+      avatar: id == null ? const ForestMonkey(size: 24) : null,
+      label: Text(id == null ? '孙猴子' : petDef(id).name),
+      onSelected: party.length >= 4 && !party.contains(id)
+          ? null
+          : (on) => update(() {
+              if (on) {
+                party.add(id);
+              } else {
+                party.remove(id);
+              }
+            }),
+    ),
+];

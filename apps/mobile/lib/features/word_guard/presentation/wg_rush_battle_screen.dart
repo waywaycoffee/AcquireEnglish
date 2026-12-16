@@ -35,6 +35,8 @@ import 'fx/forest_burst.dart';
 import 'fx/mochu_media.dart';
 import 'fx/skill_motion.dart';
 import 'game/wg_pet_actor.dart';
+import 'game/forest_monkey.dart';
+import '../domain/forest_team.dart';
 import 'game/wg_skin.dart';
 import 'word_guard_bag_sheet.dart';
 import 'word_guard_collectibles_provider.dart';
@@ -56,6 +58,8 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
     this.forcedDeck,
     this.prepareAssets,
     this.support,
+    this.party,
+    this.endless = false,
     this.bookTitle = '',
     super.key,
   });
@@ -68,6 +72,8 @@ class WgRushBattleScreen extends ConsumerStatefulWidget {
   final WgStageTier tier;
   final List<WordGuardCard>? forcedDeck;
   final WordGuardPetId? support;
+  final List<WordGuardPetId?>? party;
+  final bool endless;
   final String bookTitle;
 
   @override
@@ -142,8 +148,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _assistSeq = 0;
   late final String _account;
   bool _hasPet(WordGuardPetId id) =>
-      _profile.pet.id == id ||
-      (widget.support == id && _profile.supportPets.any((p) => p.id == id));
+      _profile.pet.id == id || _wings.contains(id);
   bool _paired(ForestCombo c) => c.paired(_skills.map((s) => s.id));
   bool _spare() {
     if (!_secondChance || !_hasPet(WordGuardPetId.hamster)) return false;
@@ -266,7 +271,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _lootCandy = 0;
   int _lootShards = 0;
   bool _quizBusy = false;
-  final ForestBossChallenge _challenge = ForestBossChallenge();
+  ForestBossChallenge _challenge = ForestBossChallenge();
   bool _finishing = false;
   bool _loading = true;
   String? _loadError;
@@ -275,7 +280,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
   WgTierRules get _rules => rulesOfTier(widget.tier);
   int get _maxWaves => widget.stage.waveCount;
-  bool get _isBossWave => _wave == _maxWaves;
+  bool get _isBossWave => widget.endless ? _wave % 5 == 0 : _wave == _maxWaves;
+  List<String> _pool = const [];
+  List<WordGuardPetId?> _wings = const [];
 
   /// 三路出怪：左 / 中 / 右三条林道，每波把落点打乱后轮流派人。
   static const List<double> _laneXs = <double>[0.2, 0.5, 0.8];
@@ -300,7 +307,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         final String? clip = _deck
             .where((WordGuardCard c) => c.lemma.trim().toLowerCase() == key)
             .map((WordGuardCard c) => c.audioUrl.trim())
-            .where((String url) => url.startsWith('https://') || url.startsWith('http://'))
+            .where(
+              (String url) =>
+                  url.startsWith('https://') || url.startsWith('http://'),
+            )
             .firstOrNull;
         return GameSpeech.audio(
           ref.read(aliyunSpeechServiceProvider),
@@ -311,9 +321,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       () {
         if (!mounted || _voiceWarningShown) return;
         _voiceWarningShown = true;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('暂无可用的单词录音，请查看释义。')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('暂无可用的单词录音，请查看释义。')));
       },
     );
     _ticker = createTicker(_onTick);
@@ -360,7 +370,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     for (final SyllabusBook book in ref.read(syllabusBooksProvider).all) {
       if (needed.isEmpty) break;
       for (final SyllabusWord word in book.words) {
-        final String url = (word.audioUs.isEmpty ? word.audioUk : word.audioUs).trim();
+        final String url = (word.audioUs.isEmpty ? word.audioUk : word.audioUs)
+            .trim();
         if (!url.startsWith('https://') && !url.startsWith('http://')) continue;
         final String key = word.word.trim().toLowerCase();
         if (needed.remove(key)) _bookClips[key] = url;
@@ -370,7 +381,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final Set<String> art = <String>{
       WgLaneArt.ofZone(widget.stage.zoneId),
       WordGuardAssets.bossForZone(widget.stage.zoneId),
-      for (final String kind in widget.stage.enemyPool) _enemyArt(kind),
+      for (final String kind
+          in (widget.endless ? forestKinds : widget.stage.enemyPool))
+        _enemyArt(kind),
     };
     final Future<void> Function(BuildContext, Set<String>)? prepare =
         widget.prepareAssets;
@@ -391,14 +404,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     }
     if (!mounted) return;
     setState(() {
-      _profile = ref.read(wordGuardCollectiblesProvider).combatProfile;
-      _barrierMax = (_profile.barrierMax * _rules.barrierMul)
-          .round()
-          .clamp(1, 999);
+      final inventory = ref.read(wordGuardCollectiblesProvider);
+      _profile = inventory.combatProfile;
+      _wings = forestWings(
+        inventory,
+        widget.party ?? (widget.support == null ? null : [widget.support]),
+      );
+      _barrierMax = (_profile.barrierMax * _rules.barrierMul).round().clamp(
+        1,
+        999,
+      );
       _barrier = _barrierMax;
       _deck = deck;
       _loading = false;
-      _loadError = deck.length < 4 ? '词库太少，先去选一本词书' : null;
+      _loadError = widget.endless && !inventory.canSurvive
+          ? '通关全部 30 关后开启无尽'
+          : deck.length < 4
+          ? '词库太少，先去选一本词书'
+          : null;
       if (_loadError == null) {
         _markQueue
           ..clear()
@@ -424,11 +447,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       for (final SyllabusWord w in book.words) {
         final String lemma = w.word.trim();
         if (lemma.isEmpty) continue;
-        pool.add(WordGuardCard(
-          lemma: lemma,
-          gloss: w.gloss,
-          audioUrl: w.audioUs.isNotEmpty ? w.audioUs : w.audioUk,
-        ));
+        pool.add(
+          WordGuardCard(
+            lemma: lemma,
+            gloss: w.gloss,
+            audioUrl: w.audioUs.isNotEmpty ? w.audioUs : w.audioUk,
+          ),
+        );
       }
     }
     if (pool.length < 6) {
@@ -501,6 +526,13 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _bullets.clear();
       _gateUsed = 0;
     }
+    _pool = widget.endless
+        ? forestPool(widget.stage, _wave)
+        : widget.stage.enemyPool;
+    if (widget.endless && _isBossWave) {
+      _challenge = ForestBossChallenge();
+      _deckIndex += 6;
+    }
     // 词门允许跨波保留到自然超时；只在首领波收掉，避免和首领答题撞在一起。
     if (_isBossWave) _gate = null;
     if (_hasPet(WordGuardPetId.catSnow)) _chillUntil = _clock + 3;
@@ -513,13 +545,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         unawaited(_prepareSheet(effect.id));
       }
     }
-    if (reset || _isBossWave) {
-      for (final String id in widget.stage.enemyPool) {
+    if (reset || _isBossWave || widget.endless) {
+      for (final String id in _pool) {
         unawaited(_prepareSheet(id));
       }
     }
     // Warm up one wave early. Retry missing clips when the boss wave begins.
-    if (_wave >= _maxWaves - 1) {
+    if (widget.endless
+        ? _wave % 5 >= 4 || _isBossWave
+        : _wave >= _maxWaves - 1) {
       unawaited(_prepareSheet(_bossId));
       unawaited(_prepareSheet(WgSkillId.wordBurst.name));
       for (final String clip in ForestFilm.bossActions.keys) {
@@ -531,7 +565,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _spawnClock = 0;
     _waveGap = reset ? 0.8 : 1.1;
     _waveSize =
-        4 + _wave * 2 + (_isBossWave ? 1 : 0) + _rules.extraPerWave;
+        forestMobCount(_wave, bossWave: _isBossWave, endless: widget.endless) +
+        (_isBossWave ? 1 : 0) +
+        _rules.extraPerWave;
     _laneOrder.shuffle(_rng);
     _laneCursor = 0;
   }
@@ -545,8 +581,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     final WordGuardCard card = marked
         ? _markQueue.removeAt(0)
         : _deck[(_spawned + _wave) % _deck.length];
-    final double hpMul = zoneOf(widget.stage.zoneId).hpMul;
-    final List<String> pool = widget.stage.enemyPool;
+    final List<String> pool = _pool;
     final String poolWord = pool[_spawned % pool.length];
     final _MobKind kind = boss
         ? _MobKind.boss
@@ -558,22 +593,31 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             'summon' => _MobKind.summon,
             _ => _MobKind.slime,
           };
-    final int step = (widget.stage.indexInZone - 1).clamp(0, 4);
     final WgTierRules r = _rules;
-    final int baseHp =
-        (100 *
-                (1 + 0.1 * step) *
-                hpMul *
-                (1 + 0.12 * (_wave - 1)) *
-                r.hpMul)
-            .round();
-    final int hp = boss
-        ? (420 * hpMul * (1 + 0.12 * step) * r.hpMul).round()
-        : (kind == _MobKind.slime ? baseHp : (baseHp * 1.35).round());
+    final double strength = forestHp(
+      attack: _profile.atk,
+      wings: _wings.length,
+      wave: _wave,
+      stage: widget.stage.id,
+      monkey: _wings.contains(null),
+      endless: widget.endless,
+    );
+    final ranged =
+        !boss &&
+        forestRanged(
+          stage: widget.stage.id,
+          wave: _wave,
+          spawn: _spawned,
+          endless: widget.endless,
+        );
+    final factor = boss
+        ? (widget.endless ? 6.0 : 5.0)
+        : forestHealthFactor(poolWord) * (ranged ? .9 : 1);
+    final hp = (strength * factor * r.hpMul).round();
     final double speed =
         (boss
             ? 0.030
-            : (0.055 + _wave * 0.005) *
+            : (0.055 + min(12, _wave) * 0.005) *
                   switch (kind) {
                     _MobKind.flyer => 1.28,
                     _MobKind.shield => 0.8,
@@ -582,13 +626,15 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                   }) *
         r.speedMul;
     // 三路出怪：按打乱后的列序轮流落位，首领居中。
-    final double x =
-        boss ? 0.5 : _laneXs[_laneOrder[_laneCursor++ % _laneOrder.length]];
+    final double x = boss
+        ? 0.5
+        : _laneXs[_laneOrder[_laneCursor++ % _laneOrder.length]];
     _mobs.add(
       _Mob(
         id: '${boss ? 'boss' : 'm'}_${_wave}_$_spawned',
         card: card,
         kind: kind,
+        ranged: ranged,
         hp: hp,
         maxHp: hp,
         speed: speed,
@@ -597,6 +643,47 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         marked: marked,
       ),
     );
+  }
+
+  int _incoming({bool boss = false, bool ranged = false}) => forestDamage(
+    stage: widget.stage.id,
+    endless: widget.endless,
+    boss: boss,
+    ranged: ranged,
+    armor: _profile.armor,
+    multiplier: _rules.leakMul,
+  );
+
+  void _chargeShot(_Mob m, double dt, bool frozen) {
+    if (!m.ranged || m.fired || m.progress < .18 || frozen) return;
+    if (m.charge == 0) {
+      _addFloat(x: m.x, y: _targetY(m), text: '远程蓄力', color: WgPalette.danger);
+    }
+    m.charge += dt / 2;
+    if (m.charge < 1) return;
+    m.fired = true;
+    final blocked = _shieldUntil > _clock;
+    final damage = blocked ? 0 : _incoming(ranged: true);
+    _barrier = max(0, _barrier - damage);
+    _beams.add(
+      _Beam(
+        x1: m.x,
+        y1: _targetY(m),
+        x2: _petAnchor.dx,
+        y2: _petAnchor.dy,
+        color: blocked ? WgPalette.leaf : WgPalette.danger,
+      ),
+    );
+    _addFloat(
+      x: .5,
+      y: .8,
+      text: blocked ? '格挡' : '远袭 -$damage',
+      color: blocked ? WgPalette.leaf : WgPalette.danger,
+    );
+    if (!blocked) {
+      _react(WgPetAction.hurt);
+      _audio.play(WgSfx.breach);
+    }
   }
 
   // ------------------------------------------------------------ 主循环
@@ -659,7 +746,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _gate = null;
           _addFloat(x: 0.5, y: 0.22, text: '词门溜走了', color: Colors.white70);
         }
-      } else if (_gateUsed < 4 && alive >= 2 && !_isBossWave) {
+      } else if ((widget.endless || _gateUsed < 4) &&
+          alive >= 2 &&
+          !_isBossWave) {
         _gateClock += dt;
         if (_gateClock >= 4.5) {
           _gateClock = 0;
@@ -673,8 +762,30 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
             ? 0.45
             : 1.0;
         if (_shieldUntil > _clock) factor *= 0.55;
+        _chargeShot(m, dt, m.slowUntil > _clock || _chillUntil > _clock);
         m.velocity = m.speed * factor;
         m.progress += m.velocity * dt;
+        if (m.kind == _MobKind.heal && m.age >= 3.5) {
+          m.age = 0;
+          for (final ally in _mobs) {
+            if (ally == m ||
+                ally.boss ||
+                ally.hp >= ally.maxHp ||
+                (ally.progress - m.progress).abs() > .24)
+              continue;
+            ally.hp = min(ally.maxHp, ally.hp + max(1, ally.maxHp ~/ 10));
+            _pulses.add(
+              _Pulse(
+                skill: WgSkillId.healPulse,
+                x: ally.x,
+                y: _targetY(ally),
+                color: WgPalette.leaf,
+                radius: .12,
+              ),
+            );
+            break;
+          }
+        }
         if (m.kind == _MobKind.summon &&
             m.age > 3.0 &&
             _mobs.length < _maxAlive + 4) {
@@ -694,12 +805,8 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         if (m.progress >= 1.0) {
           _mobs.remove(m);
           final bool blocked = _shieldUntil > _clock;
-          if (blocked) {
-            // 护盾挡下的不算漏怪。
-          } else {
-            final int dmg = m.boss
-                ? (28 * _rules.leakMul).round()
-                : (8 * _rules.leakMul).round();
+          final dmg = _incoming(boss: m.boss);
+          if (!blocked) {
             _leaks++;
             _barrier = (_barrier - dmg).clamp(0, _barrierMax);
             _audio.play(WgSfx.breach);
@@ -710,9 +817,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _addFloat(
             x: m.x,
             y: 0.9,
-            text: blocked
-                ? '挡下'
-                : '-${m.boss ? (28 * _rules.leakMul).round() : (8 * _rules.leakMul).round()}',
+            text: blocked ? '挡下' : '-$dmg',
             color: blocked ? WgPalette.leaf : WgPalette.danger,
             big: true,
           );
@@ -815,11 +920,18 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           _spawned >= _waveSize &&
           _mobs.isEmpty &&
           _waveGap <= 0) {
-        if (_wave >= _maxWaves) {
+        if (_barrier <= 0) {
+          unawaited(_finish(cleared: false));
+          return;
+        }
+        if (!widget.endless && _wave >= _maxWaves) {
           // Let the impact land even if the boss death sheet is offline.
           if (_burst != null && _fxTime.value - _burst!.start < .48) return;
           unawaited(_finish(cleared: true));
         } else {
+          if (widget.endless && _isBossWave) {
+            _barrier = min(_barrierMax, _barrier + 12);
+          }
           _wave++;
           _startWave();
           _addFloat(
@@ -903,12 +1015,34 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   }
 
   int _volley = 0;
-  static const _wing = Offset(.30, .855);
+  static const _positions = [
+    Offset(.30, .855),
+    Offset(.70, .855),
+    Offset(.12, .81),
+    Offset(.88, .81),
+  ];
+  static const _clones = [Offset(.21, .71), Offset(.79, .71)];
+  double _cloneUntil = 0;
+  void _assistShot(Offset from, int power) {
+    final aim = _autoDir(from);
+    if (aim == null) return;
+    _bullets.add(
+      _Bullet(
+        x: from.dx,
+        y: from.dy,
+        vx: aim.dx,
+        vy: aim.dy,
+        power: power,
+        speed: 1.5,
+      ),
+    );
+  }
+
   void _fire() {
     if (_mobs.isEmpty) return;
     final double hold = _aimHold();
     final Offset dir = Offset(cos(_turretAngle), sin(_turretAngle));
-    // 手掰得越到位，这一发越有分量：60% → 100%。
+    // 手动瞄准将基础火力从 50% 提至 100%。
     final bool manual = hold > 0.5;
     final double mul = _atkBuffUntil > _clock ? _atkBuffMul : 1.0;
     final int base = max(4, (_profile.atk * 0.45 * mul).round());
@@ -926,22 +1060,21 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         manual: manual,
       ),
     );
-    if (widget.support != null &&
-        _hasPet(widget.support!) &&
-        ++_volley % 4 == 0) {
-      final aim = _autoDir(_wing);
-      if (aim != null) {
-        _assistSeq++;
-        _bullets.add(
-          _Bullet(
-            x: _wing.dx,
-            y: _wing.dy,
-            vx: aim.dx,
-            vy: aim.dy,
-            power: max(2, (base * .42).round()),
-            speed: 1.5,
-          ),
-        );
+    if (_wings.isNotEmpty && ++_volley % 4 == 0) {
+      _assistSeq++;
+      for (int i = 0; i < _wings.length; i++) {
+        _assistShot(_positions[i], max(2, (base * .42).round()));
+      }
+      if (_wings.contains(null) && _volley % 12 == 0) {
+        _cloneUntil = _clock + 1.25;
+        _banner = '孙猴子 · 金影分身';
+        _bannerSeq++;
+        if (!_quietFx) _shake = max(_shake, .38);
+      }
+    }
+    if (_clock < _cloneUntil) {
+      for (final pos in _clones) {
+        _assistShot(pos, max(2, (base * .48).round()));
       }
     }
     _audio.play(WgSfx.shot);
@@ -1064,6 +1197,23 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _deathStart = _clock;
     }
     _mobs.remove(m);
+    if (m.kind == _MobKind.split && _mobs.length + 2 <= _maxAlive + 4) {
+      final hp = max(1, m.maxHp ~/ 5);
+      for (final dx in [-.09, .09]) {
+        _mobs.add(
+          _Mob(
+            id: '${m.id}_$dx',
+            card: m.card,
+            fragment: true,
+            hp: hp,
+            maxHp: hp,
+            speed: m.speed * 1.12,
+            x: (m.x + dx).clamp(.08, .92),
+            progress: max(0, m.progress - .1),
+          ),
+        );
+      }
+    }
     _kills++;
     _audio.play(WgSfx.kill);
     _chain = _clock - _lastKill <= 1.6 ? _chain + 1 : 1;
@@ -1630,7 +1780,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       wordGuardCollectiblesProvider.notifier,
     );
     String hint = '';
-    if (cleared) {
+    if (widget.endless) {
+      hint = await notifier.recordEndless(_wave - 1);
+    } else if (cleared) {
       final WordGuardEarnResult loot = await notifier.grantRewards(
         candy: _lootCandy,
         shards: _lootShards,
@@ -1655,6 +1807,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         builder: (_) => WordGuardResultScreen(
           stage: widget.stage,
           tier: widget.tier,
+          endlessSummary: widget.endless ? hint : null,
           result: WordGuardResult(
             total: _asked,
             queued: saved,
@@ -1703,9 +1856,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                       _TopBar(
                         stage: widget.stage,
                         wave: _wave,
-                        maxWaves: _maxWaves,
+                        maxWaves: widget.endless ? 0 : _maxWaves,
                         candy: state.candy + _lootCandy,
-                        onQuit: () => Navigator.of(context).maybePop(),
+                        onQuit: () => widget.endless && _wave > 1
+                            ? unawaited(_finish(cleared: false))
+                            : unawaited(Navigator.of(context).maybePop()),
                       ),
                       if (boss != null)
                         _BossBar(boss: boss, name: widget.stage.bossName),
@@ -1795,21 +1950,24 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                                                 ),
                                               ),
                                             ),
-                                          if (widget.support != null &&
-                                              _hasPet(widget.support!))
-                                            Positioned(
-                                              left: c.maxWidth * _wing.dx - 24,
-                                              top: c.maxHeight * _wing.dy - 24,
-                                              child: IgnorePointer(
-                                                child: WgPetActor(
-                                                  petId: widget.support!,
-                                                  size: 48,
-                                                  showDisc: false,
-                                                  action: WgPetAction.attack,
-                                                  actionSeq: _assistSeq,
-                                                ),
-                                              ),
+                                          for (
+                                            int i = 0;
+                                            i < _wings.length;
+                                            i++
+                                          )
+                                            _wingView(
+                                              c.biggest,
+                                              _positions[i],
+                                              _wings[i],
                                             ),
+                                          if (_clock < _cloneUntil)
+                                            for (final pos in _clones)
+                                              _wingView(
+                                                c.biggest,
+                                                pos,
+                                                null,
+                                                clone: true,
+                                              ),
                                           if (_atkBuffUntil > _clock)
                                             _buffBadgeView(c.biggest),
                                           if (_impacts.isNotEmpty ||
@@ -1932,6 +2090,34 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     );
   }
 
+  Widget _wingView(
+    Size lane,
+    Offset slot,
+    WordGuardPetId? id, {
+    bool clone = false,
+  }) {
+    final side = min(clone ? 34.0 : 46.0, lane.width * .145);
+    return Positioned(
+      left: lane.width * slot.dx - side / 2,
+      top: lane.height * slot.dy - side / 2,
+      child: IgnorePointer(
+        child: id == null
+            ? Opacity(
+                opacity: clone ? .68 : 1,
+                child: ForestMonkey(size: side, attack: _assistSeq),
+              )
+            : WgPetActor(
+                petId: id,
+                size: side,
+                showDisc: false,
+                animateIdle: !_quietFx,
+                action: _quietFx ? WgPetAction.idle : WgPetAction.attack,
+                actionSeq: _assistSeq,
+              ),
+      ),
+    );
+  }
+
   Widget _battleLayers({required Widget child}) => Stack(
     fit: StackFit.expand,
     children: [
@@ -1946,7 +2132,11 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   String _filmId(_Mob m) => m.boss ? 'boss${widget.stage.zoneId}' : m.kind.name;
 
   Widget _sprite(_Mob m) {
-    final double side = m.boss ? 150 : 78;
+    final double side = m.boss
+        ? 150
+        : m.fragment
+        ? 52
+        : 78;
     final String asset = m.boss
         ? WordGuardAssets.bossForZone(widget.stage.zoneId)
         : _enemyArt(m.kind.name);
@@ -2452,6 +2642,8 @@ class _Mob {
     this.kind = _MobKind.slime,
     this.progress = 0,
     this.marked = false,
+    this.fragment = false,
+    this.ranged = false,
   });
 
   final String id;
@@ -2461,6 +2653,10 @@ class _Mob {
   final double speed;
   bool get boss => kind == _MobKind.boss;
   final bool marked;
+  final bool fragment;
+  final bool ranged;
+  double charge = 0;
+  bool fired = false;
   final int maxHp;
   int hp;
   double progress;
@@ -2863,7 +3059,9 @@ class _TopBar extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(999),
                         child: LinearProgressIndicator(
-                          value: wave / maxWaves,
+                          value: maxWaves == 0
+                              ? ((wave - 1) % 5 + 1) / 5
+                              : wave / maxWaves,
                           minHeight: 6,
                           backgroundColor: Colors.white24,
                           valueColor: const AlwaysStoppedAnimation<Color>(
@@ -2874,7 +3072,7 @@ class _TopBar extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '$wave/$maxWaves 波',
+                      maxWaves == 0 ? '无尽 · 第 $wave 波' : '$wave/$maxWaves 波',
                       style: const TextStyle(
                         color: Colors.white70,
                         fontSize: 11,

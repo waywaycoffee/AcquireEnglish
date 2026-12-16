@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
 import '../domain/word_guard_stages.dart';
+import '../domain/forest_team.dart';
 import '../domain/wg_stage_tier.dart';
 import 'fx/mochu_media.dart';
 import 'game/wg_skin.dart';
@@ -28,7 +29,7 @@ class _WgStageMapScreenState extends ConsumerState<WgStageMapScreen> {
     final WordGuardCollectiblesState state = ref.watch(
       wordGuardCollectiblesProvider,
     );
-    final int nextId = nextPlayableStageId(state.clearedStageCount);
+    final int nextId = nextPlayableStageId(state.campaignWins);
     final WordGuardStage nextStage = stageOf(nextId)!;
 
     // 顶部简报：当前档位里第一个还没 3 星的已解锁关卡，没有就回到下一关。
@@ -300,7 +301,7 @@ class _ZoneBlock extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  '血量 ×${(zone.hpMul * rulesOfTier(tier).hpMul).toStringAsFixed(1)}',
+                  zone.id >= 4 ? '红圈蓄力 · 优先集火' : '血量随队伍调整',
                   style: const TextStyle(fontSize: 10, color: WgPalette.inkSoft),
                 ),
               ],
