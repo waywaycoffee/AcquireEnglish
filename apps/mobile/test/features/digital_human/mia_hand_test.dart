@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:common_learn_english/features/digital_human/domain/mia_body.dart';
+import 'package:common_learn_english/features/digital_human/presentation/widgets/mia_arm.dart';
 import 'package:common_learn_english/features/digital_human/presentation/widgets/mia_hand.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -124,4 +126,115 @@ void main() {
       }
     },
   );
+
+  test(
+    'the near hand only shades skin in its footprint and leaves no trail',
+    () async {
+      const Offset wrist = Offset(155, 345);
+      Future<Uint8List> render({Offset? cover, double curl = 0}) =>
+          _pixels(310, 370, (Canvas canvas) {
+            paintMiaHand(
+              canvas,
+              wrist: wrist,
+              side: 1,
+              angle: 0,
+              pitch: 0,
+              roll: 0,
+              curl: 0,
+              indexCurl: 0,
+              thumbCurl: 0,
+              spread: 1,
+              scale: 1,
+              covering: cover == null ? null : _arm(cover, curl: curl),
+              contact: 1,
+            );
+          });
+
+      final Uint8List open = await render();
+      final Uint8List touching = await render(cover: wrist);
+      final Uint8List closed = await render(cover: wrist, curl: 1);
+      final Uint8List apart = await render(cover: const Offset(870, 345));
+
+      int changes = 0;
+      int fingertipChanges = 0;
+      for (int i = 0; i < open.length; i += 4) {
+        if (touching[i + 3] != open[i + 3]) fail('shadow changed silhouette');
+        if (open[i + 1] - touching[i + 1] > 9) changes++;
+        if (i < 4 * 310 * 118 && closed[i + 1] - touching[i + 1] > 9) {
+          fingertipChanges++;
+        }
+      }
+      expect(changes, greaterThan(5000));
+      expect(fingertipChanges, greaterThan(300));
+      expect(apart, orderedEquals(open));
+      expect(await render(), orderedEquals(open));
+    },
+  );
+
+  test(
+    'clasped hands keep their order through depth jitter and can swap sides',
+    () async {
+      final MiaArmLayer layer = MiaArmLayer();
+      final PictureRecorder recorder = PictureRecorder();
+      Canvas(recorder).drawColor(const Color(0xffceaf8c), BlendMode.src);
+      final Picture picture = recorder.endRecording();
+      final Image studio = await picture.toImage(32, 40);
+      picture.dispose();
+      try {
+        Future<Uint8List> pose(double depth) =>
+            _pixels(320, 320, (Canvas canvas) {
+              canvas.translate(160 - 701, 0);
+              layer.paint(canvas, const Size.square(1402), (
+                left: _arm(const Offset(-16, 319), curl: .6),
+                right: _arm(const Offset(16, 319), depth: depth),
+                shift: 0.0,
+                lift: 0.0,
+              ), studio);
+            });
+        final Uint8List right = await pose(4);
+        expect(await pose(-4), orderedEquals(right));
+        final Uint8List left = await pose(-60);
+        expect(await pose(4), orderedEquals(left));
+        expect(left, isNot(orderedEquals(right)));
+        expect(await pose(60), orderedEquals(right));
+      } finally {
+        layer.dispose();
+        studio.dispose();
+      }
+    },
+  );
+}
+
+MiaArm _arm(Offset wrist, {double curl = 0, double depth = 0}) => MiaArm(
+  wrist + const Offset(0, 860),
+  0,
+  0,
+  wrist + const Offset(0, 420),
+  wrist,
+  depth,
+  0,
+  0,
+  0,
+  curl,
+  curl,
+  curl,
+  1 - curl,
+  1,
+);
+
+Future<Uint8List> _pixels(
+  int width,
+  int height,
+  void Function(Canvas) paint,
+) async {
+  final PictureRecorder recorder = PictureRecorder();
+  paint(Canvas(recorder));
+  final Picture picture = recorder.endRecording();
+  final Image image = await picture.toImage(width, height);
+  try {
+    return (await image.toByteData())!.buffer.asUint8List();
+  } finally {
+    image.dispose();
+    picture.dispose();
+  }
 }

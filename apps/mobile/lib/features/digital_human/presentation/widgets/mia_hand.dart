@@ -2,6 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import '../../domain/mia_body.dart';
+
 /// Wrist space uses the same units as the full portrait. Positive local Y
 /// follows the middle finger and positive Z comes out of the palm. Mirroring
 /// changes the hand, not the direction of the light or the sign of roll.
@@ -18,12 +20,15 @@ void paintMiaHand(
   required double thumbCurl,
   required double spread,
   required double scale,
+  MiaArm? covering,
+  double contact = 0,
 }) {
   if (scale <= 0) return;
   final double grip = curl.clamp(0.0, 1.0);
   final double pointer = indexCurl.clamp(0.0, 1.0);
   final double thumb = thumbCurl.clamp(0.0, 1.0);
   _hand
+    ..cover(covering, side, contact)
     // The teacher's left hand is on the viewer's right, with the
     // thumb pointing inward when she shows us the palm.
     ..orient(wrist, elbow, -side, angle, pitch, roll, scale)
@@ -48,6 +53,145 @@ class _V {
   _V get unit => this * (1 / math.sqrt(x * x + y * y + z * z + 1e-9));
 }
 
+/// Metacarpal joint, proximal and distal hinges, and fingertip. Local hand
+/// coordinates make these contacts independent of camera, scale and roll.
+class _Digit {
+  const _Digit(
+    this.a,
+    this.b,
+    this.c,
+    this.d,
+    this.axis,
+    this.radius,
+    this.flex,
+  );
+  factory _Digit.finger(
+    double x,
+    double y,
+    double length,
+    double radius,
+    double curl,
+    double fan,
+    double spread,
+    double thumb,
+  ) {
+    final double angle = fan * (.16 + .84 * spread) * (1 - curl);
+    final double s = math.sin(angle);
+    final double c = math.cos(angle);
+    final _V root = _V(x, y, 5 + 8 * curl);
+    final double first = length * .46;
+    final double second = length * .29;
+    final double last = length * .25;
+    // As the hand closes the fingers settle into an arch. The outer
+    // fingertips converge towards the middle while the knuckles stay put.
+    final double close = curl * curl;
+    final double convergence = -.072 * close * x / 55;
+    final double inward = math.sin(convergence);
+    final double forward = math.cos(convergence);
+    final double m = 1.36 * curl;
+    final double p = m + 1.94 * curl;
+    double d = p + .95 * curl;
+    final _V pip =
+        root + _V(s * math.cos(m), c * math.cos(m), math.sin(m)) * first;
+    _V bend(double t) => _V(
+      s * math.cos(t) * forward + c * inward,
+      c * math.cos(t) * forward - s * inward,
+      math.sin(t) * forward,
+    );
+    final _V dip = pip + bend(p) * second;
+    // At full flexion a pad meets the palm before the fingertip centre.
+    // Stop the DIP hinge at the tangent angle instead of translating the
+    // fingertip, which would shorten the distal bone. The thenar pad rises
+    // when the thumb is opposed.
+    if (d > math.pi) {
+      final double floor = switch (x) {
+        > 40 => 38 + 12 * thumb,
+        < -40 => 35,
+        _ => 32,
+      };
+      final double pad =
+          (dip.z - floor - radius * .47) / (last * .91 * forward);
+      final double limit = math.pi + math.asin(pad.clamp(0.0, 1.0));
+      d = math.min(d, limit);
+    }
+    return _Digit(
+      root,
+      pip,
+      dip,
+      dip + bend(d) * last,
+      _V(c, -s, 0),
+      radius,
+      curl,
+    );
+  }
+
+  final _V a;
+  final _V b;
+  final _V c;
+  final _V d;
+  final _V axis;
+  final double radius;
+  final double flex;
+
+  /// Radius of the opposing digital pad measured along a cross section.
+  /// Project onto each of the three bones and keep the closest surface.
+  void support(_V point, _Contact contact) {
+    contact
+      ..consider(point, a, b, radius, .99, .9)
+      ..consider(point, b, c, radius, .9, .76)
+      ..consider(point, c, d, radius, .76, .48);
+  }
+}
+
+/// Reused for one ring of vertices. A single contact plane flattens each
+/// side of the soft pad, leaving the opposite side and the nail free.
+class _Contact {
+  double gap = 0;
+  double nx = 0;
+  double nz = 0;
+  double limit = 0;
+  double weight = 0;
+  double _x = 0;
+  double _y = 0;
+  double _z = 0;
+
+  void consider(_V p, _V a, _V b, double radius, double from, double to) {
+    final double x = a.x - p.x;
+    final double y = a.y - p.y;
+    final double z = a.z - p.z;
+    final double dx = b.x - a.x;
+    final double dy = b.y - a.y;
+    final double dz = b.z - a.z;
+    final double t =
+        (-(x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz + 1e-6))
+            .clamp(0.0, 1.0);
+    final double sx = x + dx * t;
+    final double sy = y + dy * t;
+    final double sz = z + dz * t;
+    final double r = radius * (from + (to - from) * t);
+    final double squared = sx * sx + sy * sy + sz * sz;
+    if (gap + r <= 0 || squared >= (gap + r) * (gap + r)) return;
+    final double length = math.sqrt(squared + 1e-6);
+    gap = length - r;
+    _x = sx / length;
+    _y = sy / length;
+    _z = sz / length;
+  }
+
+  void solve(_V centre, _V across, _V front, double width, _Digit? neighbor) {
+    gap = width + 19;
+    weight = 0;
+    if (neighbor == null) return;
+    neighbor.support(centre, this);
+    if (gap >= width + 19) return;
+    nx = _x * across.x + _y * across.y + _z * across.z;
+    nz = _x * front.x + _y * front.y + _z * front.z;
+    limit = math.max(.70 * width, (gap + width) * .5);
+    final double proximity = ((width + 19 - gap) / 21).clamp(0.0, 1.0);
+    weight = proximity * proximity * (3 - 2 * proximity);
+  }
+}
+
 typedef _PalmVertex = ({
   _V p,
   _V n,
@@ -56,6 +200,63 @@ typedef _PalmVertex = ({
   double pressure,
   double pad,
 });
+
+/// Soft contact footprint of the nearer hand. Rasterise the posed bones once
+/// into a 6 KB field. Only the far hand's skin samples it, so no background
+/// or sleeve is tinted and there is no saveLayer or image blur per frame.
+class _Footprint {
+  static const int _n = 39;
+  static const double _cell = 14;
+  final Float32List _map = Float32List(_n * _n);
+  double _dx = 0;
+  double _dy = 0;
+  double _step = 0;
+  double strength = 0;
+
+  void reset(Offset anchor, double scale, double weight) {
+    strength = weight;
+    _step = 1 / (_cell * scale);
+    _dx = 19 - (anchor.dx + scale * 9) * _step;
+    _dy = 19 - (anchor.dy + scale * 12) * _step;
+    _map.fillRange(0, _map.length, 0);
+  }
+
+  void patch(double px, double py, double radius) {
+    final double cx = px * _step + _dx;
+    final double cy = py * _step + _dy;
+    final double r = radius / _cell;
+    final double edge = r + 2;
+    final double falloff = 1 / (edge * edge - r * r);
+    final int last = math.min(_n - 1, (cy + edge).floor());
+    final int right = math.min(_n - 1, (cx + edge).floor());
+    final int left = math.max(0, (cx - edge).ceil());
+    for (int y = math.max(0, (cy - edge).ceil()); y <= last; y++) {
+      final double end = edge * edge - (y - cy) * (y - cy);
+      for (int x = left; x <= right; x++) {
+        final double t = ((end - (x - cx) * (x - cx)) * falloff).clamp(
+          0.0,
+          1.0,
+        );
+        final int i = y * _n + x;
+        _map[i] = math.max(_map[i], t * t * (3 - 2 * t));
+      }
+    }
+  }
+
+  double sample(double px, double py) {
+    final double x = px * _step + _dx;
+    final double y = py * _step + _dy;
+    if (x < 0 || y < 0 || x >= _n - 1 || y >= _n - 1) return 0;
+    final int i = x.floor();
+    final int j = y.floor();
+    final int k = j * _n + i;
+    final double u = x - i;
+    final double v = y - j;
+    return strength *
+        ((1 - v) * (_map[k] * (1 - u) + _map[k + 1] * u) +
+            v * (_map[k + _n] * (1 - u) + _map[k + _n + 1] * u));
+  }
+}
 
 class _HandMesh {
   static const int _sides = 14;
@@ -93,6 +294,39 @@ class _HandMesh {
   double _armNy = 0;
   double _key = 0;
   bool _hasArm = false;
+
+  final _Footprint _cover = _Footprint();
+
+  void cover(MiaArm? arm, double side, double contact) {
+    _cover.strength = 0;
+    if (arm == null || arm.scale <= 0 || contact <= 0) return;
+    // The opposite hand is mirrored relative to the one about to be drawn.
+    orient(arm.wrist, null, side, arm.angle, arm.pitch, arm.roll, arm.scale);
+    _cover.reset(arm.palm, arm.scale, .22 * contact.clamp(0.0, 1.0));
+    _patch(const _V(0, 10, 0), 40);
+    for (int x = -1; x <= 1; x++) {
+      _patch(_V(x * 32, 62, 0), 38);
+      _patch(_V(x * 43, 116, 0), 34);
+    }
+    fingers(arm.curl, arm.index, arm.thumb, arm.spread, silhouette: true);
+  }
+
+  void _patch(_V p, double r) {
+    _cover.patch(
+      _x + _scale * (p.x * _right.x + p.y * _right.y + p.z * _right.z),
+      _y - _scale * (p.x * _up.x + p.y * _up.y + p.z * _up.z),
+      r,
+    );
+  }
+
+  void _printFinger(_Digit f) {
+    _patch(f.a, f.radius);
+    _patch((f.a + f.b) * .5, f.radius);
+    _patch(f.b, f.radius * .90);
+    _patch((f.b + f.c) * .5, f.radius * .81);
+    _patch(f.c, f.radius * .76);
+    _patch(f.c * .27 + f.d * .73, f.radius * .67);
+  }
 
   void orient(
     Offset wrist,
@@ -219,6 +453,12 @@ class _HandMesh {
       red += u * (228 + 16 * sideLight - 34 * falloff - red);
       green += u * (181 + 23.5 * sideLight - 42 * falloff - green);
       blue += u * (158 + 24.5 * sideLight - 40 * falloff - blue);
+    }
+    if (_cover.strength > 0) {
+      final double shadow = _cover.sample(_xy[2 * i], _xy[2 * i + 1]);
+      red *= 1 - shadow * .76;
+      green *= 1 - shadow;
+      blue *= 1 - shadow * 1.07;
     }
     _color[i] =
         0xff000000 |
@@ -397,73 +637,89 @@ class _HandMesh {
     }
   }
 
-  void fingers(double curl, double index, double thumb, double spread) {
-    // Metacarpal, proximal and distal joint angles are coupled but not
-    // identical. The fan narrows when closing around an imaginary object.
-    void finger(
-      double x,
-      double y,
-      double length,
-      double radius,
-      double amount,
-      double fan,
-    ) {
-      final double a = fan * (.16 + .84 * spread) * (1 - amount);
-      final double s = math.sin(a);
-      final double c = math.cos(a);
-      final double m = 1.29 * amount;
-      final double p = m + 1.70 * amount;
-      final double d = p + .99 * amount;
-      _V bone(double theta, double ratio) =>
-          _V(s * math.cos(theta), c * math.cos(theta), math.sin(theta)) *
-          (length * ratio);
-      final _V root = _V(x, y, 5 + 8 * amount);
-      final _V pip = root + bone(m, .46);
-      final _V dip = pip + bone(p, .29);
-      _digit(
-        root,
-        pip,
-        dip,
-        dip + bone(d, .25),
-        _V(c, -s, 0),
-        radius,
-        amount,
-        occlusion: 1 - spread * (1 - amount),
-        outerEdge: x > 40
-            ? 1
-            : x < -40
-            ? -1
-            : 0,
-      );
-    }
+  final _Contact _outer = _Contact();
+  final _Contact _inner = _Contact();
+  final _Contact _opposing = _Contact();
 
-    finger(55, 140, 157, 20.4, index, .25);
-    finger(17, 145, 171, 21.1, curl, .033);
-    finger(-21, 139, 161, 19.8, math.min(1, curl * 1.04), -.18);
-    finger(-55, 122, 137, 17.2, math.min(1, curl * 1.10), -.45);
+  void fingers(
+    double curl,
+    double index,
+    double thumb,
+    double spread, {
+    bool silhouette = false,
+  }) {
+    final _Digit pointer = _Digit.finger(
+      55,
+      140,
+      157,
+      20.4,
+      index,
+      .25,
+      spread,
+      thumb,
+    );
+    final _Digit middle = _Digit.finger(
+      17,
+      145,
+      171,
+      21.1,
+      curl,
+      .033,
+      spread,
+      thumb,
+    );
+    final _Digit ring = _Digit.finger(
+      -21,
+      139,
+      161,
+      19.8,
+      math.min(1, curl * 1.04),
+      -.18,
+      spread,
+      thumb,
+    );
+    final _Digit little = _Digit.finger(
+      -55,
+      122,
+      137,
+      17.2,
+      math.min(1, curl * 1.10),
+      -.45,
+      spread,
+      thumb,
+    );
 
-    // The thumb swings about its basal saddle and crosses the folded fingers.
+    // Opposition follows an arc: first clear the index, then cross towards
+    // the middle finger. A partially closed fist is deeper than a tight
+    // fist, so the thumb needs extra clearance during the approach.
     final double reach = spread * (1 - thumb);
-    // In a thumbs-up the opposed thumb clears the curled index and
-    // extends along the radial edge of the fist.
     final double raised = reach * index * curl;
+    final double press = math.max(index, curl);
+    final double arc = 4 * thumb * (1 - thumb);
+    final double lift = arc * press;
     const _V base = _V(24, 18, 2);
     final _V knuckle = _V(
-      72 + 11 * reach - 8 * thumb + raised * 6,
+      72 + 11 * reach + 10 * thumb + raised * 6 + 14 * lift,
       82 - 8 * reach,
-      17 + 45 * thumb,
+      17 + 55 * thumb + 14 * lift,
     );
-    final _V joint = _V(
-      87 + 28 * reach - 48 * thumb + 36 * raised,
+    final _V freeJoint = _V(
+      87 + 28 * reach - 48 * thumb + 36 * raised + 27 * lift,
       132 - 26 * reach - 12 * thumb - 29 * raised,
-      26 + 86 * thumb,
+      26 + 95 * thumb + 42 * lift,
     );
-    final _V end = _V(
-      90 + 46 * reach - 100 * thumb + 65 * raised,
+    final _V freeEnd = _V(
+      90 + 46 * reach - 100 * thumb + 65 * raised + 20 * lift,
       179 - 35 * reach - 36 * thumb - 64 * raised,
-      31 + 81 * thumb,
+      31 + 92 * thumb + 58 * lift,
     );
-    _digit(
+    // Pointing frees the space where the index used to be. The thumb pad
+    // rests against the middle finger instead of hovering above that gap.
+    final double brace = math.max(0, curl - index) * math.min(1, thumb * 1.6);
+    final _V settle = (middle.c + const _V(-7, -3, 21) - freeEnd) * brace;
+    final _V joint = freeJoint + settle * .61;
+    final _V end = freeEnd + settle;
+    final _Digit opposed = _Digit(
       base,
       knuckle,
       joint,
@@ -471,22 +727,36 @@ class _HandMesh {
       _V(.8 - 1.65 * thumb, -.55, .3 * thumb).unit,
       24,
       thumb,
-      thumb: true,
     );
+    if (silhouette) {
+      _printFinger(pointer);
+      _printFinger(middle);
+      _printFinger(ring);
+      _printFinger(little);
+      _printFinger(opposed);
+      return;
+    }
+    _digit(pointer, outer: middle, opposing: opposed);
+    _digit(middle, inner: pointer, outer: ring, opposing: opposed);
+    _digit(ring, inner: middle, outer: little, opposing: opposed);
+    _digit(little, inner: ring);
+    _digit(opposed, thumb: true, outer: pointer, inner: middle, opposing: ring);
   }
 
   void _digit(
-    _V a,
-    _V b,
-    _V c,
-    _V d,
-    _V axis,
-    double radius,
-    double curl, {
+    _Digit finger, {
     bool thumb = false,
-    double occlusion = 0,
-    double outerEdge = 0,
+    _Digit? outer,
+    _Digit? inner,
+    _Digit? opposing,
   }) {
+    final _V a = finger.a;
+    final _V b = finger.b;
+    final _V c = finger.c;
+    final _V d = finger.d;
+    final _V axis = finger.axis;
+    final double radius = finger.radius;
+    final double curl = finger.flex;
     final _V one = (b - a).unit;
     final _V two = (c - b).unit;
     final _V three = (d - c).unit;
@@ -505,7 +775,9 @@ class _HandMesh {
       final _V front = axis.cross(dir).unit;
       final _V across = dir.cross(front);
       final double width = r * radius;
-      final double contact = occlusion * (1 - tip).clamp(0.0, 1.0);
+      _outer.solve(center, across, front, width, outer);
+      _inner.solve(center, across, front, width, inner);
+      _opposing.solve(center, across, front, width, opposing);
       for (int i = 0; i < _sides; i++) {
         final double u = _sin[i];
         final double v = _cos[i];
@@ -513,8 +785,23 @@ class _HandMesh {
         // The flexion crease is on the inner face only. A rounded warm
         // knuckle takes its place on the back, with a finer line at the fold.
         final double bulge = joint * (.037 - .076 * pad);
-        final double ax = u * width * (1 + bulge);
-        final double az = v * width * (.91 + bulge);
+        double ax = u * width * (1 + bulge);
+        double az = v * width * (.91 + bulge);
+        double shadow = 0;
+        double pressure = 0;
+        for (int j = 0; j < 3; j++) {
+          final _Contact hit = j == 0 ? _outer : (j == 1 ? _inner : _opposing);
+          if (hit.weight == 0) continue;
+          final double toward = u * hit.nx + v * hit.nz;
+          if (toward <= 0) continue;
+          final double excess = ax * hit.nx + az * hit.nz - hit.limit;
+          if (excess > 0) {
+            pressure += excess;
+            ax -= hit.nx * excess;
+            az -= hit.nz * excess;
+          }
+          shadow += hit.weight * toward * toward;
+        }
         final double along = (u * u - .4) * joint * 2;
         final double x =
             center.x + ax * across.x + az * front.x + along * dir.x;
@@ -525,10 +812,12 @@ class _HandMesh {
         double nx = .91 * u * across.x + v * front.x + tip * dir.x;
         double ny = .91 * u * across.y + v * front.y + tip * dir.y;
         double nz = .91 * u * across.z + v * front.z + tip * dir.z;
-        final double between = u * outerEdge > 0 ? 0 : u * u;
         double tone =
-            shade - joint * (5 + 13 * pad + 2 * curl) - contact * between * 17;
-        double heat = blush + joint * .68;
+            shade -
+            joint * (5 + 13 * pad + 2 * curl) -
+            shadow * 27 -
+            pressure * 1.25;
+        double heat = blush + joint * .68 + pressure * .11;
         if (web > 0) {
           // Ease the shading into the palm where the digit emerges.
           final double merge =
@@ -557,10 +846,32 @@ class _HandMesh {
       blush: .24,
     );
     ring(a + (b - a) * .71, one, thumb ? 1.13 : .87, web: thumb ? .51 : .1);
-    ring(a + (b - a) * .88, one, .89, shade: 1, blush: .49);
-    ring(a + (b - a) * .95, one, .91, shade: 3, blush: .47);
-    ring(b, (one + two).unit, .90, joint: 1, blush: .26);
-    ring(b + (c - b) * .12, two, .88, shade: 1, blush: .61);
+    // A short rounded transition over the PIP keeps the skin continuous
+    // during flexion. The bones themselves still pivot at the same joint.
+    final double arc = radius * .6;
+    final _V corner = (two - one) * (arc * .25);
+    ring(
+      b - one * (arc * .72) + corner * .08,
+      (one * .86 + two * .14).unit,
+      .89,
+      shade: 1,
+      blush: .49,
+    );
+    ring(
+      b - one * (arc * .32) + corner * .46,
+      (one * .66 + two * .34).unit,
+      .91,
+      shade: 3,
+      blush: .47,
+    );
+    ring(b + corner, (one + two).unit, .90, joint: 1, blush: .26);
+    ring(
+      b + two * (arc * .5) + corner * .25,
+      (one * .25 + two * .75).unit,
+      .88,
+      shade: 1,
+      blush: .61,
+    );
     ring(b + (c - b) * .26, two, .83, shade: 1, blush: .33);
     ring(b + (c - b) * .56, two, .77);
     ring(b + (c - b) * .87, two, .77, shade: 2, blush: .54);

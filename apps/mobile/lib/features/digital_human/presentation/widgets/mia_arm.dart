@@ -11,6 +11,11 @@ class MiaArmLayer {
   Picture? _picture;
   Size? _size;
   MiaBodyFrame? _body;
+  bool _rightFront = true;
+
+  // Compare the palms (rather than the wrist pivots) and give clasped hands
+  // a deadband. A small change in breathing cannot invert the whole pose.
+  static double _depth(MiaArm a) => a.depth + 106 * a.scale * math.sin(a.pitch);
 
   static bool _steady(MiaArm a, MiaArm b) =>
       (a.shoulder - b.shoulder).distanceSquared < 1.5 &&
@@ -19,6 +24,7 @@ class MiaArmLayer {
       (a.drape - b.drape).abs() < .012 &&
       (a.wrist - b.wrist).distanceSquared < 1.5 &&
       (a.elbow - b.elbow).distanceSquared < 1.5 &&
+      (a.scale - b.scale).abs() < .002 &&
       (a.angle - b.angle).abs() < .004 &&
       (a.roll - b.roll).abs() < .005 &&
       (a.pitch - b.pitch).abs() < .004 &&
@@ -30,18 +36,28 @@ class MiaArmLayer {
   void paint(Canvas canvas, Size size, MiaBodyFrame body, Image studio) {
     final MiaBodyFrame? last = _body;
     final Picture? picture = _picture;
+    final double gap = _depth(body.right) - _depth(body.left);
+    final double span = (body.right.scale + body.left.scale) * .5;
+    final double distance = (body.right.palm - body.left.palm).distance;
+    final bool locked =
+        last != null && distance < 290 * span && gap.abs() < 42 * span;
+    final bool rightFront = locked ? _rightFront : gap >= 0;
     if (picture != null &&
         last != null &&
         size == _size &&
-        (last.left.depth < last.right.depth) ==
-            (body.left.depth < body.right.depth) &&
+        _rightFront == rightFront &&
         _steady(body.left, last.left) &&
         _steady(body.right, last.right)) {
       canvas.drawPicture(picture);
       return;
     }
     final PictureRecorder recorder = PictureRecorder();
-    _paintMiaArms(Canvas(recorder), size, body, studio);
+    _rightFront = rightFront;
+    final double contact = span <= 0
+        ? 0
+        : ((235 - gap.abs() / span) / 160).clamp(0.0, 1.0) *
+              ((450 - distance / span) / 100).clamp(0.0, 1.0);
+    _paintMiaArms(Canvas(recorder), size, body, studio, rightFront, contact);
     _picture = recorder.endRecording();
     _body = body;
     _size = size;
@@ -52,30 +68,43 @@ class MiaArmLayer {
   void dispose() {
     _picture?.dispose();
     _picture = null;
+    _body = null;
   }
 }
 
 /// The portrait shader draws the upper arm to the elbow. The rolled cuff
 /// wraps around the forearm here. Use the projected wrist as the exact
 /// origin for the hand so a wrist turn can't separate either surface.
-void _paintMiaArms(Canvas canvas, Size size, MiaBodyFrame body, Image studio) {
+void _paintMiaArms(
+  Canvas canvas,
+  Size size,
+  MiaBodyFrame body,
+  Image studio,
+  bool rightFront,
+  double contact,
+) {
   final double scale = math.min(size.width, size.height) / 1402;
   canvas
     ..save()
     ..clipRect(Offset.zero & size)
     ..translate(size.width * .5, size.height - 1402 * scale)
     ..scale(scale);
-  if (body.left.depth < body.right.depth) {
-    _arm(canvas, body.left, -1, studio);
-    _arm(canvas, body.right, 1, studio);
-  } else {
-    _arm(canvas, body.right, 1, studio);
-    _arm(canvas, body.left, -1, studio);
-  }
+  final MiaArm near = rightFront ? body.right : body.left;
+  final MiaArm far = rightFront ? body.left : body.right;
+  final double side = rightFront ? 1 : -1;
+  _arm(canvas, far, -side, studio, covering: near, contact: contact);
+  _arm(canvas, near, side, studio);
   canvas.restore();
 }
 
-void _arm(Canvas canvas, MiaArm arm, double side, Image studio) {
+void _arm(
+  Canvas canvas,
+  MiaArm arm,
+  double side,
+  Image studio, {
+  MiaArm? covering,
+  double contact = 0,
+}) {
   final Offset delta = arm.wrist - arm.elbow;
   final double distance = delta.distance;
   final Offset axis = distance < 1 ? const Offset(0, -1) : delta / distance;
@@ -159,6 +188,8 @@ void _arm(Canvas canvas, MiaArm arm, double side, Image studio) {
     thumbCurl: arm.thumb,
     spread: arm.spread,
     scale: arm.scale,
+    covering: covering,
+    contact: contact,
   );
 }
 
