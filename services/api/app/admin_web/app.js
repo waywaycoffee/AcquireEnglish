@@ -48,6 +48,7 @@
   const loginError = $("loginError");
   const titles = {
     dashboard: "可视化看板",
+    diagnostics: "异常监控",
     feedback: "软件优化建议",
     tts: "TTS 进度监控",
     routing: "算力链路切换",
@@ -396,6 +397,7 @@
     });
     [
       "dashboard",
+      "diagnostics",
       "feedback",
       "tts",
       "voices",
@@ -1243,6 +1245,95 @@
     });
   }
 
+  let diagnosticOffset = 0;
+  let diagnosticGeneration = 0;
+  async function loadDiagnostics(offset = 0) {
+    const generation = ++diagnosticGeneration;
+    const query = new URLSearchParams({ hours: $("diagHours").value, offset });
+    for (const key of ["uid", "version", "feedback"]) {
+      const value = $("diag-" + key).value.trim();
+      if (value) query.set(key, value);
+    }
+    $("diagDetail").replaceChildren();
+    $("diagRows").textContent = "正在查询…";
+    $("diagGroups").replaceChildren();
+    const data = await api("/diagnostics?" + query);
+    if (generation !== diagnosticGeneration) return;
+    diagnosticOffset = offset;
+    $("diagPrev").disabled = !offset;
+    $("diagNext").disabled = data.rows.length < 50;
+    $("diagGroups").innerHTML = data.groups.map(g => {
+      const alarm = g.signature.startsWith("uncaught/") ||
+        (g.hits >= 5 && /^(http|flutter|action)\//.test(g.signature));
+      return `<p>${alarm ? "🔴 告警 · " : ""}${escapeHtml(g.version)} · ${escapeHtml(g.signature)}
+        · ${g.users} 人 · ${g.hits} 份${g.frames ? " · 慢帧 " + (100*g.slow/g.frames).toFixed(1)+"%" : ""}</p>`;
+    }).join("") || "该范围暂无报告";
+    $("diagRows").innerHTML = data.rows.map(r =>
+      `<button class="btn ghost" data-report="${r.id}">${new Date(r.created*1000).toLocaleString()}
+      · 用户 #${r.uid} · ${escapeHtml(r.version)} · ${escapeHtml(r.signature)}
+      ${r.feedback ? " · 反馈 #" + r.feedback : ""}</button>`).join("");
+  }
+
+  function runDiagnostic(promise) {
+    promise.catch(e => alert(e.message));
+  }
+
+  async function showReport(id) {
+    const generation = ++diagnosticGeneration;
+    const r = await api("/diagnostics/" + id);
+    if (generation !== diagnosticGeneration) return;
+    const panel = $("diagDetail");
+    panel.innerHTML = `<h3>报告 #${id} · ${escapeHtml(r.model)} · SDK ${r.sdk || "—"}</h3>
+      <button class="btn ghost" id="diagDownload">下载 JSON</button>
+      <button class="btn" id="diagAnalyze">云端 AI 分析</button>
+      <p style="white-space:pre-wrap" id="diagResult"></p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>`;
+    panel.querySelector("pre").textContent = r.events.map(e =>
+      [new Date(e.at).toLocaleString(), e.kind, e.area, e.error,
+        e.kind === "http" ? "HTTP " + (e.code || "连接失败") + " · " + e.ms + "ms" : "",
+        e.trace, ...e.stack].filter(Boolean).join("  ")).join("\n");
+    $("diagDownload").onclick = () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));
+      link.download = "diagnostic-" + id + ".json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    $("diagAnalyze").onclick = async e => {
+      const btn = e.currentTarget;
+      const result = $("diagResult");
+      btn.disabled = true;
+      result.textContent = "分析中…";
+      try {
+        result.textContent = (await api("/diagnostics/"+id+"/analyze",{method:"POST"})).analysis;
+      } catch (err) { result.textContent = err.message; }
+      finally { btn.disabled = false; }
+    };
+    panel.scrollIntoView({block:"start"});
+  }
+  $("diagRows").onclick = e => {
+    if (e.target.dataset.report) runDiagnostic(showReport(e.target.dataset.report));
+  };
+  $("diagForm").onsubmit = e => { e.preventDefault(); runDiagnostic(loadDiagnostics()); };
+  $("diagPrev").onclick = () => runDiagnostic(loadDiagnostics(Math.max(0,diagnosticOffset-50)));
+  $("diagNext").onclick = () => runDiagnostic(loadDiagnostics(diagnosticOffset+50));
+  $("diagInvite").onclick = () => {
+    const uid = $("diag-uid").value.trim();
+    if (!/^[1-9]\d*$/.test(uid)) return alert("请先填写用户 ID");
+    if (confirm("向用户 #" + uid + " 发起诊断邀请？")) {
+      runDiagnostic(api("/diagnostics/invite/"+uid,{method:"POST"}).then(() =>
+        alert("邀请有效期 24 小时。请用户在设置 → 问题诊断中刷新并确认。")));
+    }
+  };
+  $("feedbackList").addEventListener("click", e => {
+    if (!e.target.dataset.diagnostic) return;
+    $("diagForm").reset();
+    $("diag-feedback").value = e.target.dataset.diagnostic;
+    $("diagHours").value = "336";
+    setTab("diagnostics");
+    runDiagnostic(loadDiagnostics());
+  });
+
   const FEEDBACK_CAT = {
     bug: "功能缺陷",
     ux: "界面体验",
@@ -1294,6 +1385,7 @@
               <textarea class="fb-note" data-id="${item.id}" rows="2" placeholder="处理进度、跟进结论…">${escapeHtml(item.admin_note || "")}</textarea>
             </label>
             <div class="login-actions" style="margin-top:8px">
+              <button type="button" class="btn ghost" data-diagnostic="${item.id}">查看诊断</button>
               <button type="button" class="btn ghost fb-save-note" data-id="${item.id}" data-status="${escapeAttr(item.status)}">保存备注</button>
               <button type="button" class="btn ghost fb-status" data-id="${item.id}" data-status="read">标为已读</button>
               <button type="button" class="btn ghost fb-status" data-id="${item.id}" data-status="done">标为完成</button>
@@ -3257,6 +3349,7 @@
     btn.addEventListener("click", () => {
       setTab(btn.dataset.tab);
       if (btn.dataset.tab === "dashboard") loadDashboard().catch((e) => alert(e.message));
+      if (btn.dataset.tab === "diagnostics") runDiagnostic(loadDiagnostics());
       if (btn.dataset.tab === "feedback") loadFeedback().catch((e) => alert(e.message));
       if (btn.dataset.tab === "tts") loadTts().catch((e) => alert(e.message));
       if (btn.dataset.tab === "routing") loadRouting().catch((e) => alert(e.message));

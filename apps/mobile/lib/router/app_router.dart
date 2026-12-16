@@ -1,3 +1,4 @@
+import '../diagnostics.dart';
 import '../features/learning_modules/module_screen.dart';
 import '../features/community/presentation/public_learning_card_screen.dart';
 import '../features/community/presentation/community_screen.dart';
@@ -228,6 +229,7 @@ GoRouter goRouter(Ref ref) {
     appRouteStackProbe,
   ],
   redirect: (BuildContext context, GoRouterState state) {
+    diagnostics.route(state.matchedLocation);
     // 埋点：每次换页按目标路径开一个 900ms 窗口，落一行
     // `tx nav /xxx frames= intervals= slow= ...`，用来量「进这个页面卡不卡」。
     if (FrameJankMeter.enabled) {

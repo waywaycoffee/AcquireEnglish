@@ -8,6 +8,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../constants/endpoints.dart';
+import '../../diagnostics.dart';
 import '../../features/authentication/data/device_identity.dart';
 import '../../features/authentication/presentation/auth_session.dart';
 import '../../utils/cachefor_extension.dart';
@@ -78,6 +79,7 @@ class NetworkRepository extends _$NetworkRepository {
         DioCacheInterceptor(options: CacheOptions(store: MemCacheStore())),
       ) // dio_cache_interceptor
       ..add(_AuthRecoveryInterceptor(dio, ref));
+    dio.interceptors.add(diagnostics.interceptor);
     return dio;
   }
 

@@ -10,6 +10,7 @@ import 'package:hive_ce/hive.dart';
 
 import 'config/theme/theme_logic.dart';
 import 'config/theme/theme_ui_model.dart';
+import 'diagnostics.dart';
 import 'features/ai_tutor/presentation/companion_digital_human_ball.dart';
 import 'features/digital_human/data/phoneme_hint_event_reporter.dart';
 import 'features/digital_human/domain/phoneme_hint_telemetry.dart';
@@ -309,7 +310,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     // Restore JWT into Dio as early as possible.
-    ref.watch(authSessionProvider);
+    final AuthSessionState session = ref.watch(authSessionProvider);
+    diagnostics.bind(session.email, session.accessToken);
     final ThemeUiModel currentTheme = ref.watch(themeLogicProvider);
     final GoRouter router = ref.watch(goRouterProvider);
     _bindRouteWatcher(router);

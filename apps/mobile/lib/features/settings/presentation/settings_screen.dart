@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../diagnostics.dart';
 import '../../ai_tutor/presentation/companion_ball_controller.dart';
 
 import 'package:flutter/material.dart';
@@ -1182,6 +1183,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 description: '功能建议、体验优化、卡顿问题',
                 icon: Icons.lightbulb_outline,
                 onTap: () => showProductFeedbackSheet(context, ref),
+              ),
+              _ActionRow(
+                title: '问题诊断',
+                description: '异常上报与远程诊断邀请',
+                icon: Icons.monitor_heart_outlined,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const DiagnosticSettings()),
+                ),
               ),
               _ActionRow(
                 title: '关于爱快英语',
