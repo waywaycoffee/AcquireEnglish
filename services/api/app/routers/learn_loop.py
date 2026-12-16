@@ -22,6 +22,7 @@ from app.services import basic_lesson as basic_lesson_svc
 from app.services import basic_lesson_store as basic_lesson_store
 from app.services import deeptutor
 from app.services import learn_loop as loop
+from app.services import reading_usage
 from app.services import level_probe as probe_svc
 from app.services import syllabus_books as syllabus_books_svc
 from app.services.commerce.quotas import QuotaExhausted, consume_quota
@@ -612,6 +613,9 @@ async def tutor_ask(
         )
         session_id = str(started.get("session_id") or "")
 
+    reading_session = session_id if (
+        material_type in {"tapbook", "reading", "episode"} or short_turn
+    ) else None
     reply = ""
     source = "fallback"
     model = ""
@@ -715,7 +719,8 @@ async def tutor_ask(
                     reading_viewport=viewport,
                     memory_excerpt=memory_excerpt or None,
                 )
-                turn = await asyncio.wait_for(request, 1.5) if can_retry else await request
+                async with reading_usage.collect(reading_session):
+                    turn = await asyncio.wait_for(request, 1.5) if can_retry else await request
             except (deeptutor.DeepTutorUnavailable, asyncio.TimeoutError) as exc:
                 if not can_retry:
                     raise HTTPException(503, "伴学暂时无法答疑，请稍后重试") from exc
@@ -763,6 +768,8 @@ async def tutor_ask(
                     )
                     response.raise_for_status()
                     payload = response.json()
+                async with reading_usage.collect(reading_session):
+                    reading_usage.deepseek(payload, llm["model"])
                 if direct_tapbook:
                     if not isinstance(payload, dict):
                         raise ValueError("Invalid tutor response")
@@ -816,14 +823,15 @@ async def tutor_ask(
     audio_base64 = ""
     tts_error = ""
     if body.with_tts and reply:
-        tts = await attach_reply_audio(
-            user_id=int(user.id),
-            session_id=session_id,
-            material_id=body.material_id,
-            reply_text=reply,
-            fast=body.voice_fast,
-            voice_style=body.tutor_voice_style,
-        )
+        async with reading_usage.collect(reading_session):
+            tts = await attach_reply_audio(
+                user_id=int(user.id),
+                session_id=session_id,
+                material_id=body.material_id,
+                reply_text=reply,
+                fast=body.voice_fast,
+                voice_style=body.tutor_voice_style,
+            )
         audio_url = str(tts.get("audio_url") or "").strip()
         audio_base64 = str(tts.get("audio_base64") or "").strip()
         tts_error = str(tts.get("tts_error") or "").strip()

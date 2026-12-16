@@ -134,3 +134,25 @@ def test_no_cloud_synth_on_local_cache_miss(monkeypatch):
     assert asyncio.run(reading_speech.speech(body, None, None))["provider"] == "device"
     monkeypatch.setattr(reading_speech.rsc, "lookup_url", lambda **kw: dict(audio_url="cached", hash="a"))
     assert asyncio.run(reading_speech.speech(body, None, None))["audio_url"] == "cached"
+
+
+@pytest.mark.parametrize("duration", [None, 1.5])
+def test_reading_asr_usage_excludes_silence_and_marks_pcm_estimate(asr_post, monkeypatch, duration):
+    write = AsyncMock()
+    monkeypatch.setattr(tutor_asr.reading_usage, "record_usage_async", write)
+    usage = {"prompt_tokens": 42, "completion_tokens": 3}
+    if duration is not None:
+        usage["duration"] = duration
+    asr_post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://example.test/"),
+        json={**asr_post.return_value.json(), "id": "asr-01", "usage": usage},
+    )
+    assert asyncio.run(tutor_asr.transcribe_reading_answer(_wav(bytes(6400)))) == ""
+    write.assert_not_awaited()
+    assert asyncio.run(tutor_asr.transcribe_reading_answer(_wav())) == "A puppy!"
+    write.assert_awaited_once_with(
+        source="reading", kind="asr", provider="dashscope", model="qwen3-asr-flash",
+        session_id="", teacher="", request_id="asr-01", usage=usage,
+        units=duration if duration is not None else 0.2, unit="seconds",
+        **({"measured": False} if duration is None else {}),
+    )

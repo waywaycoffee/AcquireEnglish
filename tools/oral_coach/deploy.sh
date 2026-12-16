@@ -32,6 +32,11 @@ if [[ -d "$ROOT/scripts" ]]; then
   rsync -az "$ROOT/scripts/" "$HOST:$PATH_REMOTE/scripts/"
 fi
 
+# Install the same anonymous receipt meter as the API.
+SHARED_REMOTE="${DEPLOY_SHARED:-/opt/acquireenglish/shared}"
+ssh "$HOST" "mkdir -p '$SHARED_REMOTE'"
+rsync -az "$ROOT/../../shared/digital_human_usage.py" "$HOST:$SHARED_REMOTE/"
+
 echo "==> Remote bootstrap (venv / env / systemd / nginx)"
 ssh "$HOST" \
   PATH_REMOTE="$PATH_REMOTE" \

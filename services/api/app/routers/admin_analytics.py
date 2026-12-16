@@ -7,8 +7,10 @@ import json
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Any
+from pathlib import Path
+import sys
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -43,6 +45,65 @@ def _day_key(dt: datetime | None) -> str:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _cost_imports() -> None:
+    root = Path(__file__).resolve().parents[4]
+    for folder in (root / "shared", root):
+        if str(folder) not in sys.path:
+            sys.path.append(str(folder))
+
+
+@router.post("/usage/digital-human/bills")
+def reconcile_digital_human_costs(
+    text: str = Body(..., max_length=262144),
+    _: str = Depends(require_admin_token),
+):
+    """Only accept explicit day/model settlements, never general account bills."""
+    import csv
+    import io
+
+    _cost_imports()
+    try:
+        from tools.coach_costs.coach_costs import ledger_path, reconcile
+
+        count = reconcile(ledger_path(), io.StringIO(text.lstrip("\ufeff"), newline=""))
+        return {"days_and_models": count}
+    except (csv.Error, ValueError) as exc:
+        raise HTTPException(422, "请核对四列模板、日期和金额。每个模型每天一行，已有实扣不能直接改写。") from exc
+    except ImportError as exc:
+        raise HTTPException(503, "费用工具尚未部署") from exc
+
+
+@router.get("/usage/digital-human")
+def digital_human_costs(
+    response: Response,
+    days: int = Query(30, ge=1, le=365),
+    day: str | None = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
+    download: bool = False,
+    _: str = Depends(require_admin_token),
+):
+    """Independent receipts. Never add this subset back into global P&L."""
+    _cost_imports()
+    try:
+        import digital_human_usage as costs
+
+        start, end = costs.period(days, day)
+        headers = {"Cache-Control": "private, no-store"}
+        if download:
+            from tools.coach_costs.report import render_html
+
+            rows, bills = costs.read_period(start, end, limit=50000)
+            headers["Content-Disposition"] = f'attachment; filename="coach-costs-{start}-{end}.html"'
+            return Response(render_html(rows, bills), headers=headers, media_type="text/html")
+        response.headers.update(headers)
+        return costs.overview(start, end)
+    except ValueError as exc:
+        raise HTTPException(422, "日期无效") from exc
+    except OverflowError as exc:
+        raise HTTPException(413, "明细超过五万条，请缩短时间范围") from exc
+    except ImportError as exc:
+        raise HTTPException(503, "费用工具尚未部署") from exc
 
 
 @router.get("/usage/summary")

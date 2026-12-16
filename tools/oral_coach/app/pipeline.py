@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 from .aikua_prompts import filter_stream_chunk
 from .config import Settings
+from .provider_usage import usage_session
 from .providers import (
     build_asr,
     build_avatar,
@@ -232,7 +233,8 @@ class OralCoachPipeline:
             return existing[:count]
         from .providers.llm import generate_talk_topics
 
-        topics = await generate_talk_topics(self.llm, session.context, count=count)
+        with usage_session(session.id, session.digital_human_id):
+            topics = await generate_talk_topics(self.llm, session.context, count=count)
         session.context.talk_topics = topics
         return topics
 
@@ -246,7 +248,8 @@ class OralCoachPipeline:
         """ASR + pronunciation only — no LLM until confirm."""
         # Free topic talk often has no drill line — score softly vs transcript.
         reference = (reference_override or session.context.current_english or '').strip()
-        asr = await self.asr.transcribe(audio_path, language='auto')
+        with usage_session(session.id, session.digital_human_id):
+            asr = await self.asr.transcribe(audio_path, language='auto')
         transcript = asr.transcript.strip()
         if not reference:
             reference = transcript
@@ -327,15 +330,16 @@ class OralCoachPipeline:
             except Exception:
                 session.context.talk_topics = []
         try:
-            reply = await asyncio.wait_for(
-                self.llm.coach_turn(
-                    context=session.context,
-                    learner_text=transcript,
-                    pronunciation=pron,
-                    history=session.history,
-                ),
-                timeout=self.settings.llm_turn_timeout_seconds,
-            )
+            with usage_session(session.id, digital_human_id or session.digital_human_id):
+                reply = await asyncio.wait_for(
+                    self.llm.coach_turn(
+                        context=session.context,
+                        learner_text=transcript,
+                        pronunciation=pron,
+                        history=session.history,
+                    ),
+                    timeout=self.settings.llm_turn_timeout_seconds,
+                )
         except TimeoutError:
             # Conversation continuity beats a perfect answer. Return the local,
             # topic-grounded fallback instead of leaving the learner waiting on
@@ -362,12 +366,13 @@ class OralCoachPipeline:
         tts_url = None
         avatar: dict = {}
         if not text_only:
-            tts_url = await self.synthesize_speech(
-                spoken,
-                digital_human_id=session.digital_human_id or digital_human_id,
-                tts_voice=session.tts_voice or tts_voice,
-                language=session.reply_language or reply_language or 'en',
-            )
+            with usage_session(session.id, session.digital_human_id):
+                tts_url = await self.synthesize_speech(
+                    spoken,
+                    digital_human_id=session.digital_human_id or digital_human_id,
+                    tts_voice=session.tts_voice or tts_voice,
+                    language=session.reply_language or reply_language or 'en',
+                )
             avatar = asdict(await self.avatar.cue(spoken))
             avatar['emotion'] = filtered.emotion
             if filtered.emotions:

@@ -241,3 +241,43 @@ def test_book_turn_leaves_room_for_self_repair(turn, fast, feedback):
     assert ("[[EDIT]]" in prompt) is feedback
     if feedback:
         assert "已自纠" in prompt and "同一处" in prompt
+
+
+def test_reading_receipt_uses_real_model_and_preserves_legacy_accounting(direct, monkeypatch):
+    body, _, _, post = direct
+    body.session_id = "a" * 32
+    counters = {"prompt_tokens": 30, "completion_tokens": 5,
+                "prompt_tokens_details": {"cached_tokens": 10}}
+    post.return_value = httpx.Response(
+        200, request=httpx.Request("POST", "https://test"), json={
+            **post.return_value.json(), "id": "request-123", "model": "deepseek-v4-flash",
+            "usage": {**counters, "raw": body.message, "account_id": 42},
+        },
+    )
+    write = AsyncMock()
+    monkeypatch.setattr(api.reading_usage, "record_usage_async", write)
+    assert ask(body)["source"] == "deepseek"
+    write.assert_awaited_once_with(
+        source="reading", kind="chat", provider="deepseek", model="deepseek-v4-flash",
+        session_id=body.session_id, teacher="", request_id="request-123", usage=counters,
+    )
+    api.api_usage.record_usage.assert_awaited_once()
+
+
+@pytest.mark.parametrize("mode", ["missing", "failed", "unrelated", "no_response"])
+def test_reading_receipt_is_optional_and_scoped(direct, monkeypatch, mode):
+    body, _, _, post = direct
+    write = AsyncMock(side_effect=OSError("unavailable"))
+    monkeypatch.setattr(api.reading_usage, "record_usage_async", None if mode == "missing" else write)
+    if mode == "unrelated":
+        body.material_type = "word"
+        monkeypatch.setattr(api.deeptutor, "endpoint", lambda: "")
+    if mode == "no_response":
+        post.side_effect = httpx.ReadError("offline")
+    assert ask(body)["source"] == ("fallback" if mode == "no_response" else "deepseek")
+    if mode == "failed":
+        write.assert_awaited_once()
+        assert write.await_args.kwargs["session_id"] == ""
+        assert write.await_args.kwargs["usage"] is None
+    else:
+        write.assert_not_awaited()

@@ -5,6 +5,7 @@ from pathlib import Path
 import httpx
 
 from ..config import Settings
+from ..provider_usage import record_oral_usage
 from .base import AsrResult
 
 
@@ -58,6 +59,13 @@ class DeepgramAsr:
             )
             response.raise_for_status()
             body = response.json()
+        metadata = body.get('metadata')
+        metadata = metadata if isinstance(metadata, dict) else {}
+        await record_oral_usage(
+            kind='asr', provider=self.name, model='nova-2',
+            usage=body.get('usage'), request_id=metadata.get('request_id') or '',
+            unit='seconds', units=metadata.get('duration'),
+        )
         alt = (
             body.get('results', {})
             .get('channels', [{}])[0]

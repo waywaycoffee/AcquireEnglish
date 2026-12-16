@@ -7,6 +7,8 @@ import struct
 import tempfile
 from pathlib import Path
 
+from app.services import reading_usage
+
 log = logging.getLogger(__name__)
 
 
@@ -181,7 +183,16 @@ async def transcribe_reading_answer(raw: bytes) -> str:
             }]},
         )
         response.raise_for_status()
-        text = response.json()["choices"][0]["message"]["content"]
+        result = response.json()
+        if not isinstance(result, dict):
+            raise TypeError("Invalid reading ASR response")
+        async with reading_usage.collect(""):
+            reading_usage.observe(
+                "dashscope", result.get("model") or "qwen3-asr-flash",
+                result.get("usage"), result.get("id") or result.get("request_id"),
+                kind="asr", unit="seconds", estimate=len(pcm) / 32000,
+            )
+        text = result["choices"][0]["message"]["content"]
     return (text or "").strip()[:2000]
 
 

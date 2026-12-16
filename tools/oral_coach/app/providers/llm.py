@@ -11,6 +11,7 @@ from ..aikua_prompts import (
     silence_system_prompt,
 )
 from ..config import Settings
+from ..provider_usage import record_oral_usage
 from .base import LlmReply, PronunciationResult, VideoContext
 
 
@@ -233,6 +234,14 @@ def _remaining_talk_topics(
     return unused or topics
 
 
+def _chat_provider(settings: Settings) -> str:
+    if 'dashscope' in (settings.openai_base_url or '').lower():
+        return 'dashscope'
+    if 'deepseek' in (settings.openai_base_url or '').lower() or settings.llm_provider == 'deepseek':
+        return 'deepseek'
+    return 'openai'
+
+
 async def _openai_chat_json(
     settings: Settings,
     *,
@@ -261,7 +270,15 @@ async def _openai_chat_json(
             json=payload,
         )
         response.raise_for_status()
-        content = response.json()['choices'][0]['message']['content']
+        body = response.json()
+        # This call has already been metered even if the assistant's nested
+        # JSON is malformed and the teaching layer needs a local fallback.
+        model = body.get('model') or settings.openai_model
+        await record_oral_usage(
+            kind='chat', provider=_chat_provider(settings), model=model,
+            usage=body.get('usage'), request_id=body.get('id') or '',
+        )
+        content = body['choices'][0]['message']['content']
     return json.loads(content)
 
 
@@ -482,12 +499,7 @@ class OpenAiLlm:
 
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.name = (
-            'deepseek'
-            if 'deepseek' in (settings.openai_base_url or '').lower()
-            or settings.llm_provider == 'deepseek'
-            else 'openai'
-        )
+        self.name = _chat_provider(settings)
 
     async def generate_talk_topics(
         self,

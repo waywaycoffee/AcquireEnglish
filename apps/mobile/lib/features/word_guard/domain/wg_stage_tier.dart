@@ -65,23 +65,38 @@ const Map<WgStageTier, WgTierRules> kWgTierRules = <WgStageTier, WgTierRules>{
     leakMul: 1.0,
     barrierMul: 1.0,
   ),
+  // 困难/噩梦的倍率按 Codex 评审调低：高难度主要靠操作与单词掌握度拉开，
+  // 避免多项数值叠乘后单位时间输出需求暴涨（原噩梦约普通 2.71 倍，现约 2.05 倍）。
   WgStageTier.hard: WgTierRules(
-    hpMul: 1.25,
+    hpMul: 1.3,
     speedMul: 1.1,
     spawnMul: 0.9,
-    extraPerWave: 1,
+    extraPerWave: 2,
     leakMul: 1.25,
     barrierMul: 1.0,
   ),
   WgStageTier.nightmare: WgTierRules(
-    hpMul: 1.5,
+    hpMul: 1.7,
     speedMul: 1.2,
     spawnMul: 0.8,
-    extraPerWave: 2,
+    extraPerWave: 4,
     leakMul: 1.5,
-    barrierMul: 0.9,
+    barrierMul: 0.8,
   ),
 };
+
+/// 前五关（新手期）漏怪扣血更轻：普通怪 6、首领 20；其后为 8 / 28。
+class WgLeakRules {
+  const WgLeakRules._();
+
+  static const int earlyStageMaxId = 5;
+
+  static int baseDamage({required bool boss, required int stageId}) {
+    final bool early = stageId <= earlyStageMaxId;
+    if (boss) return early ? 20 : 28;
+    return early ? 6 : 8;
+  }
+}
 
 WgTierRules rulesOfTier(WgStageTier tier) =>
     kWgTierRules[tier] ?? kWgTierRules[WgStageTier.normal]!;
