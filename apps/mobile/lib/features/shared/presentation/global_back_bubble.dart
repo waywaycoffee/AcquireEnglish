@@ -88,6 +88,9 @@ class _GlobalBackBubbleState extends State<GlobalBackBubble> {
       if (hasBack) return;
       final Widget w = element.widget;
       if (w is Offstage && w.offstage) return;
+      // 模块根上的「打开导航」也是左箭头造型，但它是抽屉入口、不是返回；
+      // 跳过它，让这类页面照样补一条真正的返回。
+      if (w is Tooltip && w.message == '打开导航') return;
       if (w is Navigator && element is StatefulElement) {
         final NavigatorState nav = element.state as NavigatorState;
         if (nav.canPop()) _nested = nav;
