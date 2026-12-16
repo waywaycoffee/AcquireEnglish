@@ -29,7 +29,7 @@ async def greet(ws):
     await ws.send_json({"type": "response.create"})
 
 
-def session_options(instructions, env):
+def session_options(instructions, env, *, patient=False):
     """Build one WebSocket session. Never put the key in options or the URL."""
     model = env.get("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip()
     endpoint = env.get(
@@ -50,11 +50,17 @@ def session_options(instructions, env):
         vad = env.get("QWEN_OMNI_VAD", "semantic_vad").strip()
         if vad not in {"semantic_vad", "semantic_vad_ec"}:
             raise ValueError("Use semantic_vad or semantic_vad_ec for QWEN_OMNI_VAD")
+        # A short unfinished clause can be dropped as a backchannel by
+        # semantic_vad. Keep the more sensitive setting opt-in for slow readers.
+        detection = (
+            {"type": "semantic_vad_ec", "silence_duration_ms": 2100}
+            if patient else {"type": vad}
+        )
         transcribe = env.get("QWEN_OMNI_TRANSCRIBE", "1").strip()
         if transcribe not in {"0", "1"}:
             raise ValueError("QWEN_OMNI_TRANSCRIBE must be 0 or 1")
         config.update({
-            "turn_detection": {"type": vad},
+            "turn_detection": detection,
             "audio": {
                 "input": {"format": {"type": "pcm", "sample_rate": 16000}},
                 "output": {"voice": voice},
@@ -77,13 +83,13 @@ def session_options(instructions, env):
 
 
 @asynccontextmanager
-async def connect_qwen(instructions):
+async def connect_qwen(instructions, *, patient=False):
     import aiohttp
 
     key = os.getenv("DASHSCOPE_API_KEY", "").strip()
     if not key:
         raise RuntimeError("DASHSCOPE_API_KEY is required for Qwen Realtime")
-    endpoint, model, config = session_options(instructions, os.environ)
+    endpoint, model, config = session_options(instructions, os.environ, patient=patient)
     async with aiohttp.ClientSession() as client:
         async with client.ws_connect(
             endpoint, params={"model": model},

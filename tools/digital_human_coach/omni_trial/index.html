@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="referrer" content="no-referrer">
+  <title>和 Mia 聊英语 · 实时试音</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #152f34;
+      background: #f5f8f6;
+      --accent: #087661;
+      --muted: #597176;
+      --line: #dce7e4;
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box }
+    body, h1, p, figure { margin: 0 }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(env(safe-area-inset-top), 16px) max(4vw, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left));
+      display: grid;
+      align-content: center;
+      background: radial-gradient(ellipse at 12% 70%, #e2f0ec, transparent 60%), #f6f8f6;
+      line-height: 1.5;
+    }
+    .shell { width: min(100%, 1080px); margin: auto; min-width: 0 }
+    header, .brand, .voice-only, .badge, .timer, .speaker, .dial, .note {
+      display: flex;
+      align-items: center;
+    }
+    header { justify-content: space-between; margin-bottom: 22px; gap: 8px }
+    .brand { gap: 10px; font-weight: 680; font-size: 18px }
+    .mark { color: white; background: var(--accent); padding: 6px; width: 34px; height: 34px; border-radius: 12px }
+    .voice-only { gap: 6px; font-size: 13px; color: var(--muted) }
+    svg { display: block; width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; fill: none }
+    main {
+      display: grid;
+      grid-template-columns: 51fr 49fr;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid #e3eae8;
+      border-radius: 34px;
+      box-shadow: 0 18px 65px #143c3210, 0 2px 5px #19393205;
+    }
+    .stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: clamp(506px, 71vh, 650px);
+      border-radius: 25px;
+      background: radial-gradient(ellipse at 45% 34%, #fffaf1 1%, #e3eeec 50%, #b6ced0 100%);
+    }
+    .stage img {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      height: 96%;
+      object-fit: contain;
+      object-position: bottom center;
+      user-select: none;
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 63% 0 0;
+      background: linear-gradient(transparent, #0c27324f 64%, #1029348c);
+      pointer-events: none;
+    }
+    .timer {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      background: #ffffffdf;
+      padding: 6px 11px;
+      border-radius: 18px;
+      color: #263f45;
+    }
+    .timer svg { width: 15px; height: 15px }
+    .limit { font-size: 12px; color: var(--muted); font-weight: 450 }
+    .timer.near { background: #fff1dc; color: #934811 }
+    figcaption {
+      position: absolute;
+      z-index: 1;
+      bottom: 28px;
+      left: 28px;
+      color: white;
+      text-shadow: 0 1px 7px #0e2e355c;
+      font-size: 14px;
+    }
+    figcaption b { display: block; font-size: 34px; line-height: 1.18; letter-spacing: -.02em }
+    .console { min-width: 0; display: flex; flex-direction: column; padding: clamp(24px,3.3vw,49px) clamp(26px,4vw,58px) 24px }
+    .badge { align-self: flex-start; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 580 }
+    .dot { width: 8px; height: 8px; background: #869d9b; border-radius: 50%; flex-shrink: 0 }
+    [data-mode="connecting"] .dot { background: #c18727 }
+    [data-mode="live"] .dot { background: #15956d; box-shadow: 0 0 0 4px #e1f4eb }
+    [data-mode="live"] .badge { color: var(--accent) }
+    [data-mode="error"] .dot { background: #c94337 }
+    [data-mode="error"] .badge, [data-mode="error"] #hint { color: #a6372d }
+    h1 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.03em; margin: 12px 0 4px; line-height: 1.32 }
+    #hint { font-size: 15px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere }
+    .dialogue { display: grid; gap: 12px; margin: auto 0; padding: 26px 0 }
+    .bubble { min-width: 0; border-radius: 16px; background: #f3f6f7; border: 1px solid transparent; padding: 14px 17px 16px }
+    .bubble:first-child { background: #edf7f3 }
+    .speaker { font-size: 13px; font-weight: 630; gap: 8px; color: #475f72; margin-bottom: 6px }
+    .bubble:first-child .speaker { color: var(--accent) }
+    .bubble.active { border-color: #8aafc8 }
+    .bubble:first-child.active { border-color: #69c7a5 }
+    .line {
+      font-size: 17px;
+      min-height: 1.55em;
+      max-height: 4.65em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      overflow-wrap: anywhere;
+      line-height: 1.55;
+      user-select: text;
+    }
+    .line:empty::before { content: attr(data-empty); color: #64787c; font-size: 15px }
+    .wave { display: inline-flex; gap: 2px; align-items: center; height: 14px; visibility: hidden }
+    .wave i { width: 3px; height: 11px; border-radius: 4px; background: currentColor }
+    .active .wave { visibility: visible }
+    .active .wave i { animation: pulse .75s ease-in-out infinite alternate }
+    .active .wave i:nth-child(2) { animation-delay: -.45s }
+    .active .wave i:nth-child(3) { animation-delay: -.24s }
+    .active .wave i:nth-child(4) { animation-delay: -.58s }
+    @keyframes pulse { from { transform: scaleY(.32) } to { transform: scaleY(1.2) } }
+    .controls { margin-top: auto }
+    .pace {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 560;
+    }
+    .pace input {
+      appearance: none;
+      margin: 0;
+      width: 34px;
+      height: 20px;
+      padding: 3px;
+      border: none;
+      border-radius: 20px;
+      background: #819492;
+      flex: none;
+      cursor: inherit;
+    }
+    .pace input::before {
+      content: "";
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: white;
+    }
+    .pace input:checked { background: var(--accent) }
+    .pace input:checked::before { transform: translateX(14px) }
+    .pace input:focus-visible { outline: 3px solid #2cac98; outline-offset: 2px }
+    .pace:has(input:disabled) { cursor: default }
+    .pace input:disabled { opacity: .68 }
+    .pace span { flex: none }
+    .pace small { margin-left: auto; color: var(--muted); text-align: right; font-weight: 400; font-size: 12px }
+    .dial {
+      border: none;
+      border-radius: 18px;
+      min-height: 58px;
+      width: 100%;
+      padding: 12px 16px;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-size: 17px;
+      font-weight: 650;
+      box-shadow: 0 5px 15px #08766121;
+      touch-action: manipulation;
+    }
+    .dial svg { width: 22px; height: 22px }
+    .end, .dial[aria-pressed="true"] .begin { display: none }
+    .dial[aria-pressed="true"] .end { display: block }
+    .dial[aria-pressed="true"] { background: #c9453c; box-shadow: 0 5px 15px #c9453c1f }
+    .dial:hover:not(:disabled) { filter: brightness(.94) }
+    .dial:active:not(:disabled) { transform: translateY(1px) }
+    .dial:focus-visible { outline: 3px solid #2cac98; outline-offset: 4px }
+    .dial:disabled { opacity: .68; cursor: wait }
+    .note { color: var(--muted); justify-content: center; font-size: 12px; text-align: center; margin-top: 12px }
+    @media (max-width: 790px) and (orientation: portrait), (max-width: 519px) {
+      body { display: block; align-content: start; padding: max(env(safe-area-inset-top), 12px) 12px 0 }
+      .shell { max-width: 520px }
+      header { margin: 0 5px 12px }
+      .brand { font-size: 16px; gap: 7px }
+      .mark { width: 29px; height: 29px; border-radius: 10px; padding: 5px }
+      .voice-only { font-size: 12px }
+      main { display: block; padding: 6px; border-radius: 28px }
+      .stage { min-height: 0; height: clamp(190px, 44vh, 488px); height: clamp(190px, min(44svh, 100svh - 484px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 488px); border-radius: 22px }
+      .timer { top: 11px; right: 11px; font-size: 12px; padding: 5px 9px }
+      figcaption { bottom: 16px; left: 18px; font-size: 12px }
+      figcaption b { font-size: 27px }
+      .console { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto; align-items: center; padding: 15px 10px 0; gap: 5px }
+      h1 { font-size: 21px; margin: 0; grid-row: 1; grid-column: 1 }
+      .badge { font-size: 12px; align-self: center; grid-column: 2; grid-row: 1; margin-right: 3px; gap: 6px }
+      #hint, .dialogue, .controls { grid-column: 1/-1 }
+      #hint { font-size: 14px }
+      .dialogue { padding: 8px 0 0; gap: 8px; grid-template-columns: 1fr }
+      .bubble { padding: 9px 13px; border-radius: 14px }
+      .speaker { margin-bottom: 2px; font-size: 12px }
+      .line { font-size: 16px; max-height: 3.1em }
+      .line:empty::before { font-size: 14px }
+      .controls { position: sticky; bottom: 0; z-index: 2; padding: 1px 0 max(9px,env(safe-area-inset-bottom)); background: white }
+      .dial { min-height: 50px; border-radius: 15px; font-size: 16px }
+      .note { margin: 8px 0 0; font-size: 11px }
+    }
+    @media (max-height: 706px) and (orientation: portrait) {
+      .stage { height: 37vh; height: clamp(140px, min(37svh, 100svh - 401px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 255px) }
+      body { padding: max(8px, env(safe-area-inset-top)) 8px 0 }
+      header { margin-bottom: 8px }
+      .console { padding: 9px 9px 0; gap: 3px }
+      #hint { font-size: 13px }
+      .dialogue { gap: 6px; padding-top: 5px }
+      .bubble { padding: 6px 10px }
+      .line, .line:empty::before { font-size: 14px }
+      .controls { padding: 0 0 max(5px, env(safe-area-inset-bottom)) }
+      .dial { min-height: 46px; padding: 9px 14px }
+      .note { margin: 4px 0 0 }
+    }
+    @media (min-width:520px) and (max-height:620px) and (orientation: landscape) {
+      body { padding-block: 8px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)) }
+      header { margin-bottom: 8px; font-size: 14px }
+      .brand { font-size: 15px }
+      .mark { width: 25px; height: 25px; padding: 4px; border-radius: 8px }
+      main { padding: 6px; border-radius: 24px; grid-template-columns: 44fr 56fr }
+      .stage { min-height: 0; border-radius: 19px }
+      figcaption { bottom: 16px; left: 18px; font-size: 12px }
+      figcaption b { font-size: 24px }
+      .timer { top: 8px; right: 8px; font-size: 12px }
+      .console { padding: 8px 14px; min-height: calc(100svh - 68px) }
+      .badge { font-size: 12px }
+      h1 { display: none }
+      #hint { font-size: 13px; margin-top: 5px }
+      .dialogue { padding: 10px 0; gap: 8px }
+      .bubble { padding: 6px 11px }
+      .speaker { margin-bottom: 0; font-size: 12px }
+      .line,.line:empty::before { font-size: 14px; max-height: 3.1em }
+      .dial { min-height: 44px; font-size: 15px; padding: 8px }
+      .note { margin-top: 6px; font-size: 11px }
+    }
+    @media (max-width: 900px), (max-height: 620px) {
+      .pace { min-height: 34px; font-size: 13px; gap: 6px }
+      .pace small { font-size: 11px }
+    }
+    @media (max-width: 369px), (max-width: 760px) and (orientation: landscape) {
+      .timer { font-size: 11px; padding: 4px 7px; top: 8px; right: 8px; gap: 4px }
+      .limit { display: none }
+      .pace { min-height: 30px; font-size: 12px; gap: 4px }
+    }
+    @media (min-width: 520px) and (max-height: 370px) and (orientation: landscape) {
+      body { padding-block: 4px }
+      header { margin-bottom: 3px }
+      .mark { width: 20px; height: 20px; border-radius: 7px; padding: 3px }
+      .console { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-content: center; padding: 3px 7px }
+      .dialogue, .controls { grid-column: 1 / -1 }
+      .pace { min-height: 25px; margin-bottom: 3px }
+      .brand { font-size: 13px }
+      #hint { font-size: 12px; line-height: 1.35; margin-top: 2px }
+      .dialogue { padding: 4px 0; gap: 4px }
+      .bubble { padding-block: 4px }
+      .speaker { font-size: 11px }
+      .line { line-height: 1.4; max-height: 2.8em }
+      .note { margin-top: 4px }
+      figcaption { bottom: 11px; left: 12px; font-size: 11px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .active .wave i { animation: none }
+      .dial:active:not(:disabled) { transform: none }
+    }
+  </style>
+  <script src="./audio.js" defer></script>
+</head>
+<body data-mode="idle">
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10m4.5-7v4" stroke-width="2.4"/></svg>
+        实时英语陪练
+      </div>
+      <span class="voice-only">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8 5h6a2 2 0 0 1 2 2v6l5-4v8m-6 2H5a2 2 0 0 1-2-2V8"/></svg>
+        仅语音，不开摄像头
+      </span>
+    </header>
+    <main>
+      <figure class="stage">
+        <img src="./mia.webp" alt="Mia 老师的静态肖像" draggable="false">
+        <div class="timer" role="timer" aria-label="通话时长，最长五分钟">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="clock">00:00</span><span class="limit">/ 05:00</span>
+        </div>
+        <figcaption><b>Mia</b>Jennifer 试验音色 · Qwen3.8 Omni</figcaption>
+      </figure>
+      <section class="console" aria-label="语音试用">
+        <div class="badge" role="status"><span class="dot"></span><span id="state">尚未开始</span></div>
+        <h1>和 Mia 聊英语</h1>
+        <p id="hint" aria-live="polite">接通后直接说英语，Mia 说话时也能插话。</p>
+        <div class="dialogue" aria-label="最近一句字幕">
+          <div class="bubble" id="teacher">
+            <div class="speaker">Mia<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+            <p class="line" aria-live="polite" dir="auto" data-empty="等待 Mia 开口"></p>
+          </div>
+          <div class="bubble" id="learner">
+            <div class="speaker">我<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+            <p class="line" aria-live="polite" dir="auto" data-empty="这里会显示你说的话"></p>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="pace">
+            <input type="checkbox" role="switch" id="patient" autocomplete="off" aria-labelledby="pace-label" aria-describedby="pace-hint">
+            <span id="pace-label">耐心等我说完</span>
+            <small id="pace-hint">慢说时等约 2 秒，普通模式更快</small>
+          </label>
+          <button class="dial" type="button" id="dial" aria-pressed="false" aria-describedby="notice">
+            <svg class="begin" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></svg>
+            <svg class="end" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 12c4-5.5 16-5.5 20 0 .7 1 .5 2-.3 2.6l-2.6 1.8c-.8.5-1.7.3-2.2-.6l-1.2-2.7a16 16 0 0 0-7.4 0l-1.2 2.7c-.5.9-1.4 1.1-2.2.6l-2.6-1.8c-.8-.6-1-1.6-.3-2.6Z"/></svg>
+            <span id="action">开始试音</span>
+          </button>
+          <p class="note" id="notice">每次最多 5 分钟，语音将发往云端处理。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const dial = byId('dial');
+    const patient = byId('patient');
+    const teacher = byId('teacher');
+    const learner = byId('learner');
+    const limit = 300;
+    let mode = 'idle', run = 0, began = 0, elapsed = 0;
+    let ticker, timeout;
+    let speaking = false, listening = false;
+
+    const running = () => mode === 'connecting' || mode === 'live';
+    function updateStatus() {
+      const states = {
+        idle: '尚未开始', connecting: '正在连接', closing: '正在结束',
+        closed: '通话结束', error: '连接中断',
+        live: listening ? '你在说话' : speaking ? 'Mia 在说话' : 'Mia 在听'
+      };
+      byId('state').textContent = states[mode];
+      teacher.classList.toggle('active', mode === 'live' && speaking);
+      learner.classList.toggle('active', mode === 'live' && listening);
+    }
+    function display(next, hint) {
+      mode = next;
+      document.body.dataset.mode = mode;
+      const stop = running() || mode === 'closing';
+      dial.setAttribute('aria-pressed', String(stop));
+      dial.disabled = mode === 'closing';
+      patient.disabled = stop;
+      byId('action').textContent = stop ? '结束试音' : mode === 'idle' ? '开始试音' : '重新试音';
+      byId('hint').textContent = hint;
+      updateStatus();
+    }
+    function showTime(seconds) {
+      elapsed = Math.min(limit, Math.max(0, seconds));
+      const two = n => String(n).padStart(2, '0');
+      byId('clock').textContent = two(Math.floor(elapsed / 60)) + ':' + two(elapsed % 60);
+      byId('clock').parentElement.classList.toggle('near', elapsed >= limit - 30);
+    }
+    function clearLines() {
+      for (const role of [teacher, learner]) role.querySelector('.line').textContent = '';
+    }
+    async function finish(message, error = false) {
+      if (!running()) return;
+      ++run;
+      clearInterval(ticker);
+      clearTimeout(timeout);
+      speaking = listening = false;
+      display('closing', '正在关闭麦克风…');
+      try {
+        await window.MiaTrial.stop();
+      } catch (_) {
+        display('error', '请关闭页面以停止试音。');
+        return;
+      }
+      display(error ? 'error' : 'closed', message);
+    }
+    function expire() {
+      showTime(limit);
+      void finish('已到 5 分钟，试音结束。');
+    }
+    function handle(event) {
+      if (!event) return;
+      const text = typeof event.text === 'string' ? event.text.trim() : '';
+      switch (event.type) {
+        case 'status':
+          if (text) byId('hint').textContent = text;
+          break;
+        case 'ready':
+          if (mode !== 'connecting') return;
+          clearTimeout(timeout);
+          display('live', '直接开口即可，也可以随时打断 Mia。');
+          began = performance.now();
+          ticker = setInterval(() => {
+            showTime(Math.floor((performance.now() - began) / 1000));
+            if (elapsed >= limit) expire();
+          }, 500);
+          timeout = setTimeout(expire, limit * 1000);
+          break;
+        case 'teacher':
+        case 'learner': {
+          if (!text) break;
+          const line = byId(event.type).querySelector('.line');
+          line.textContent = text;
+          line.scrollTop = line.scrollHeight;
+          break;
+        }
+        case 'speaking':
+          speaking = !!event.active;
+          updateStatus();
+          break;
+        case 'listening':
+          listening = !!event.active;
+          updateStatus();
+          break;
+        case 'error':
+          void finish(text || '连接出现问题，请稍后重试。', true);
+          break;
+        case 'closed':
+          void finish('本次试音已结束。');
+          break;
+      }
+    }
+    async function start() {
+      if (mode === 'closing' || running() || document.hidden) return;
+      if (!window.MiaTrial || typeof window.MiaTrial.start !== 'function' ||
+          typeof window.MiaTrial.stop !== 'function') {
+        display('error', '试音组件未能加载，请刷新页面。');
+        return;
+      }
+      const id = ++run;
+      clearLines();
+      showTime(0);
+      display('connecting', '请允许麦克风权限，正在接通 Mia…');
+      timeout = setTimeout(() => void finish('连接超时，请重试。', true), 30000);
+      try {
+        const started = await window.MiaTrial.start({
+          patient: patient.checked,
+          onEvent(event) {
+            if (run === id && running()) handle(event);
+          }
+        });
+        if (started === false && id === run) await finish('未能接通 Mia，请重试。', true);
+      } catch (err) {
+        if (run !== id || !running()) return;
+        const message = {
+          NotAllowedError: '请在浏览器中允许使用麦克风，然后重新试音。',
+          NotFoundError: '没有找到麦克风，请检查设备后重试。',
+          NotReadableError: '麦克风暂时无法使用，请关闭其他占用麦克风的应用。'
+        }[err?.name];
+        await finish(message || '未能接通 Mia，请检查网络后重试。', true);
+      }
+    }
+    dial.addEventListener('click', () => {
+      if (running()) void finish('本次试音已结束。');
+      else void start();
+    });
+    function leave() {
+      if (running()) void finish('离开页面后，试音已自动结束。');
+      clearLines();
+    }
+    window.addEventListener('pagehide', leave);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) leave();
+    });
+  }, {once: true});
+  </script>
+</body>
+</html>
