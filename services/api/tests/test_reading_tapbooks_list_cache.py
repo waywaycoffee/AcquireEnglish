@@ -180,7 +180,9 @@ def test_detail_revalidates_when_missing_oss_assets_become_local(tmp_path, monke
     monkeypatch.setattr(tb, "_tapbooks_root", lambda: tmp_path)
     monkeypatch.setattr(tb.settings, "media_public_base", "https://reader.test/")
     monkeypatch.setattr(
-        tb.cm, "public_url", lambda ns, rel: f"https://oss.test/{ns}/{rel}"
+        tb.cm,
+        "public_url",
+        lambda ns, rel, **_kwargs: f"https://oss.test/{ns}/{rel}",
     )
 
     remote = asyncio.run(tb.get_tapbook("lake", _req()))
@@ -193,12 +195,13 @@ def test_detail_revalidates_when_missing_oss_assets_become_local(tmp_path, monke
     assert restored.headers["etag"] != remote.headers["etag"]
     assert restored.headers["content-encoding"] == "gzip"
     payload = json.loads(gzip.decompress(restored.body))
-    base = "https://reader.test/media/reading/tapbooks/lake/v3"
-    assert payload["cover_url"] == f"{base}/cover.jpg"
-    assert payload["pages"][0]["image_url"] == f"{base}/page-001.jpg"
-    assert payload["pages"][0]["english_audio_url"].startswith("https://oss.test/")
+    base = "https://oss.test/reading/tapbooks/lake"
+    assert payload["cover_url"] == f"{base}/v3/cover.jpg"
+    assert payload["pages"][0]["image_url"] == f"{base}/v3/page-001.jpg"
+    assert payload["pages"][0]["english_audio_url"] == f"{base}/v3/voice.mp3"
     unchanged = _req({"If-None-Match": restored.headers["etag"]})
     assert asyncio.run(tb.get_tapbook("lake", unchanged)).status_code == 304
     (assets / "voice.mp3").touch()
-    local = asyncio.run(tb.get_tapbook("lake", unchanged))
-    assert json.loads(local.body)["pages"][0]["english_audio_url"] == f"{base}/voice.mp3"
+    # A local file appearing must not rewrite the URL off OSS.
+    still_oss = asyncio.run(tb.get_tapbook("lake", unchanged))
+    assert still_oss.status_code == 304
