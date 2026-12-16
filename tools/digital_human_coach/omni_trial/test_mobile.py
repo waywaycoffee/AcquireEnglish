@@ -2,7 +2,7 @@
 import asyncio
 import os
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import WSServerHandshakeError
 from aiohttp.test_utils import TestClient, TestServer
@@ -24,6 +24,7 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
         self.enterContext(patch.dict(os.environ, _ENV, clear=True))
         factory = self.enterContext(patch.object(mobile, "ClientSession"))
         self.auth = factory.return_value.__aenter__.return_value
+        self.auth.get = MagicMock()
         self.result = self.auth.get.return_value.__aenter__.return_value
         self.result.status = 200
         self.result.json = AsyncMock(return_value={"id": 42})
@@ -100,6 +101,26 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await second.receive_json(timeout=1), {"type": "ready"})
         self.assertEqual(self.calls[-1][2], {"patient": False, "greeting": True})
         await second.close()
+
+    async def test_cafe_uses_same_prompt_for_both_turn_settings(self):
+        browser = await self.client()
+        for patient in (False, True):
+            ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+            await ws.send_json({"type": "start", "patient": patient, "scenario": "cafe"})
+            self.assertEqual(await ws.receive_json(timeout=1), {"type": "ready"})
+            prompt, seconds, options = self.calls[-1]
+            self.assertEqual(prompt, mobile.CAFE_PROMPT)
+            self.assertTrue(0 < seconds <= 90)
+            self.assertEqual(options, {"patient": patient, "greeting": True})
+            await ws.close()
+
+    async def test_unknown_scenario_never_opens_audio(self):
+        browser = await self.client()
+        ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+        await ws.send_json({"type": "start", "scenario": "other"})
+        self.assertEqual((await ws.receive_json(timeout=1))["type"], "error")
+        self.assertEqual((await ws.receive_json(timeout=1))["type"], "closed")
+        self.assertFalse(self.calls)
 
     async def test_invalid_start_never_opens_audio(self):
         browser = await self.client()

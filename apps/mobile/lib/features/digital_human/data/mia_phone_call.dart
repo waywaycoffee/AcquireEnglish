@@ -77,7 +77,11 @@ class MiaPhoneCall extends ChangeNotifier {
     return '不用按住麦克风，直接说英语就好。';
   }
 
-  Future<void> start(String token, {required bool patient}) async {
+  Future<void> start(
+    String token, {
+    required bool patient,
+    bool cafe = false,
+  }) async {
     if (busy || _disposed) return;
     final id = ++_generation;
     phase = MiaCallPhase.connecting;
@@ -152,7 +156,11 @@ class MiaPhoneCall extends ChangeNotifier {
           if (_valid(id)) finish('实时连接已断开，可以重新拨打。');
         },
       );
-      socket.add(jsonEncode({'type': 'start', 'patient': patient}));
+      socket.add(jsonEncode({
+        'type': 'start',
+        'patient': patient,
+        if (cafe) 'scenario': 'cafe',
+      }));
     } on WebSocketException catch (e) {
       if (_valid(id)) {
         finish(switch (e.httpStatusCode) {

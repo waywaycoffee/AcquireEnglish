@@ -11,7 +11,9 @@ import 'widgets/coach_avatar_stage.dart';
 
 /// No microphone until an explicit call. The active route owns the whole call.
 class MiaPhoneScreen extends ConsumerStatefulWidget {
-  const MiaPhoneScreen({super.key});
+  const MiaPhoneScreen({super.key, this.cafe = false});
+
+  final bool cafe;
 
   @override
   ConsumerState<MiaPhoneScreen> createState() => _MiaPhoneScreenState();
@@ -51,7 +53,11 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
       call.finish();
     } else {
       unawaited(
-        call.start(ref.read(authSessionProvider).accessToken, patient: patient),
+        call.start(
+          ref.read(authSessionProvider).accessToken,
+          patient: patient,
+          cafe: widget.cafe,
+        ),
       );
     }
   }
@@ -106,9 +112,9 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                             color: Colors.white,
                           ),
                         ),
-                        const Text(
-                          'Mia',
-                          style: TextStyle(
+                        Text(
+                          widget.cafe ? '咖啡店点单' : 'Mia',
+                          style: const TextStyle(
                             fontSize: 21,
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
@@ -124,7 +130,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                           ),
                         ),
                         Text(
-                          live ? time : '实时通话',
+                          live ? time : (widget.cafe ? '90 秒' : '实时通话'),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 13,
