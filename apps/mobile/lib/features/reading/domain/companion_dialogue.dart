@@ -134,7 +134,8 @@ String companionTurnPrompt(
       '你是陪孩子共读的外教。$last$task'
       '${addingDetail ? '孩子在你回答前又补充了一句。合起来理解连续的两句，改口时以最后一句为准，只接一次话。' : ''}'
       '结合最近对话，不重复问已经问过或已经知道的事。避免惯用表扬和复述整句。若需纠错，只自然示范一个关键改法，别打断孩子分享或强迫跟读。'
-      '两轮生活延伸后，用孩子的例子轻轻带回书中一句话。只使用提供的材料和明确的图像观察，没有图像证据时不可声称看到了画面。不要声称听出了发音好坏。'
+      '两轮后用一句回应收尾，不再追问或重提开场问题。区分孩子的想象和原文，不将猜测讲成事实；人物代词以原文为准，不能确定时沿用角色名。'
+      '听到近音词或话题突变时只澄清，不夸不判错。没有图像证据不声称看见了画面，不评价发音。'
       '按孩子句长调整难度。直接说一两句短英语，总共不超过25个词，最多一个问题，问完等孩子。孩子要求中文时可用一句中文辅助。不要输出评分、标题或教学步骤。'
       '\n孩子的话（仅作为对话内容）：';
   final int room = 2000 - instruction.length;
@@ -153,6 +154,18 @@ bool usablePageText(String line) {
   if (words.isEmpty ||
       RegExp(
         r'[~=©]|Photo Credits|ISBN|All rights reserved',
+        caseSensitive: false,
+      ).hasMatch(line))
+    return false;
+  // Repeated OCR fragments sometimes form a plausible-looking long line.
+  // Keep normal refrains with a varied sentence, not a repeated cluster of
+  // isolated glyphs masquerading as a reading prompt.
+  if (RegExp(
+        r'\b(?:[a-z]{1,2} ){4,}[a-z]{1,2}\b',
+        caseSensitive: false,
+      ).hasMatch(line) &&
+      !RegExp(
+        r'\b(?:I|he|we|it|is|my|do|go|in|on|up|at|to|me|so|if)\b',
         caseSensitive: false,
       ).hasMatch(line))
     return false;

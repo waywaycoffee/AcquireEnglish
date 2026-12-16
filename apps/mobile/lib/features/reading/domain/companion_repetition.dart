@@ -8,16 +8,23 @@ String? companionQuestionExit({
   required Iterable<String> previousTeacherLines,
   required String child,
   String? example,
+  bool freeChat = false,
 }) {
   if (wantsRepeat(child)) return null;
   final String? prompt = _promptKey(reply);
   if (prompt == null) return null;
-  final int limit = readingIntent(child) == ReadingIntent.change ? 1 : 2;
+  final ReadingIntent intent = readingIntent(child);
+  final int limit =
+      intent == ReadingIntent.change ||
+          (freeChat && intent != ReadingIntent.help)
+      ? 1
+      : 2;
   final List<String> history = previousTeacherLines.toList(growable: false);
   int matches = 0;
-  for (final String line in history.reversed.take(8)) {
+  for (final String line in history.reversed.take(freeChat ? 40 : 8)) {
     if (_promptKey(line) != prompt || ++matches < limit) continue;
 
+    if (freeChat) return "We’ve covered this part. Let’s pause here.";
     // Never guess an answer from the question, the child's transcript or a
     // generated reply. Only use a short declarative line supplied by the book.
     final String model = example?.trim() ?? '';
@@ -26,6 +33,20 @@ String? companionQuestionExit({
       return 'Here’s one way to say it. “$sentence” Let’s move on.';
     }
     return 'We can leave this one for later. Let’s move on.';
+  }
+  // Free talk can turn into an interrogation even if every question is
+  // different. Answer the learner, then leave room for a page turn or a
+  // child-led question. This never changes progress or marks a book read.
+  if (freeChat &&
+      intent != ReadingIntent.change &&
+      intent != ReadingIntent.help &&
+      history.where((line) => _promptKey(line) != null).length >= 4) {
+    final question = reply.lastIndexOf(RegExp('[?？]'));
+    final before = question < 0 ? '' : reply.substring(0, question);
+    final stop = before.lastIndexOf(RegExp(r'[.!。！]'));
+    final answer = stop < 0 ? '' : before.substring(0, stop + 1).trim();
+    if (answer.isNotEmpty && !answer.contains(RegExp('[?？]'))) return answer;
+    return 'Let’s pause here. You can lead the way.';
   }
   return null;
 }

@@ -2,6 +2,40 @@ import 'package:common_learn_english/features/reading/domain/companion_repetitio
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test(
+    'free chat remembers a prediction across long tangents and yields the floor',
+    () {
+      const String question = 'What do you think she does next?';
+      final earlier = <String>[
+        'One more thing. $question',
+        ...List.filled(12, 'You chose the path home.'),
+      ];
+      String? check(String reply, String child, List<String> recent) =>
+          companionQuestionExit(
+            reply: reply,
+            previousTeacherLines: recent,
+            child: child,
+            freeChat: true,
+          );
+      expect(
+        check('Back to the story. $question', 'She goes home.', earlier),
+        contains('pause'),
+      );
+      expect(check(question, 'Can you say that again?', earlier), isNull);
+      const four = [
+        'What color?',
+        'How big?',
+        'What happens next?',
+        'What else?',
+      ];
+      expect(
+        check('She walks home. Does she sing?', 'She walks.', four),
+        'She walks home.',
+      );
+      expect(check('She walks home.', 'What about her?', four), isNull);
+    },
+  );
+
   const String ask = 'What color is the boat?';
   const String hint = 'Look again. $ask';
   const String model = 'The boat is yellow.';

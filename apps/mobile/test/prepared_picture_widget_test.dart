@@ -268,7 +268,7 @@ void main() {
     await room.say('I draw old trains.');
     await room.say('I draw old trains.');
     expect(room.heard.where((s) => s == _reply).length, lessThanOrEqualTo(2));
-    expect(room.heard.last, contains('move on'));
+    expect(room.heard.last, contains('pause here'));
     await tester.tap(find.text('提前下课'));
     await room.step();
     expect(find.text('结束并返回'), findsOneWidget);

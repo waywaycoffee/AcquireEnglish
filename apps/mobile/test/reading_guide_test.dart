@@ -4,6 +4,24 @@ import 'package:common_learn_english/features/reading/domain/companion_dialogue.
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
 
 void main() {
+  test(
+    'a glossary gets a meaning question without a story prediction or garbled echo',
+    () {
+      final guide = ReadingGuide(
+        'Glossary cultures (noun) the ideas and customs of different groups of people p. 7',
+      );
+      expect(guide.opening, contains('cultures'));
+      expect(guide.opening, isNot(contains('next')));
+      expect(guide.giveNudge(), isNull);
+      expect(guide.respond('give me a hint', guide.opening!), isNull);
+      expect(guide.changeQuestion(), isNot(contains('next')));
+      expect(
+        ReadingGuide('Glossary: word meanings.').opening,
+        contains('word'),
+      );
+    },
+  );
+
   const dog = 'This dog is light. I can lift it.';
   const actions = 'I read all by myself. I think all by myself.';
   test(
