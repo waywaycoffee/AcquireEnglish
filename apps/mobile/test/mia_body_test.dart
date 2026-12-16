@@ -2,6 +2,8 @@ import 'package:common_learn_english/features/digital_human/domain/coach_animati
 import 'package:common_learn_english/features/digital_human/domain/mia_body.dart';
 import 'package:common_learn_english/features/digital_human/domain/mia_body_cues.dart';
 import 'package:common_learn_english/features/digital_human/domain/semantic_motion.dart';
+import 'package:common_learn_english/features/digital_human/domain/face_grid_expression.dart';
+import 'package:common_learn_english/features/digital_human/domain/mia_gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -36,6 +38,43 @@ void main() {
     }
     return framePose;
   }
+
+  test('reader gain limits head travel without changing bone lengths', () {
+    final MiaGestures full = MiaGestures();
+    final MiaGestures compact = MiaGestures();
+    final MiaBodyRig rig = MiaBodyRig();
+    for (int i = 0; i < 90; i++) {
+      final double t = i / 60;
+      final FaceExpression intent = i < 42
+          ? FaceExpression.expect
+          : FaceExpression.demo;
+      final MiaGesture a = full.sample(t, intent);
+      final MiaGesture b = compact.sample(t, intent, motionScale: .4);
+      expect(b.tilt, closeTo(.4 * a.tilt, 1e-8));
+      expect(b.turn, closeTo(.4 * a.turn, 1e-8));
+      expect(b.lean, closeTo(.4 * a.lean, 1e-8));
+      expect(b.nod, closeTo(.4 * a.nod, 1e-8));
+      final MiaBodyFrame body = rig.sample(t, (
+        action: StageAction.welcome,
+        weight: i / 90,
+        phase: i / 90,
+        serial: 1,
+        side: 1,
+      ), motionScale: .4);
+      for (final MiaArm arm in <MiaArm>[body.left, body.right]) {
+        final double dz = arm.depth - arm.upperDepth;
+        expect(
+          (arm.elbow - arm.shoulder).distanceSquared +
+              arm.upperDepth * arm.upperDepth,
+          closeTo(535 * 535, .001),
+        );
+        expect(
+          (arm.wrist - arm.elbow).distanceSquared + dz * dz,
+          closeTo(465 * 465, .001),
+        );
+      }
+    }
+  });
 
   test('the active clavicle leads the hand and cloth follows the joint', () {
     final MiaBodyRig rig = MiaBodyRig();

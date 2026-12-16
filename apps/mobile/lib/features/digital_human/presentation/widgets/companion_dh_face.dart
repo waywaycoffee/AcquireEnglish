@@ -97,6 +97,7 @@ class CompanionDhFace extends StatelessWidget {
         mouth: viseme,
         expressionOverride: expressionOverride,
         enabled: motionEnabled && blinkEnabled && motionScale > 0,
+        motionScale: motionScale,
         fallback: fallbackFace,
       );
     }

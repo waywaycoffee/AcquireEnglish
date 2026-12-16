@@ -107,12 +107,14 @@ class MiaFace extends StatefulWidget {
     required this.fallback,
     this.personaId = 'mia',
     this.expressionOverride,
+    this.motionScale = 1,
     this.mouth = CoachViseme.closed,
   });
   final MiaSpeech speech;
   final CoachMotion motion;
   final Widget fallback;
   final String personaId;
+  final double motionScale;
   final FaceExpression? expressionOverride;
   final CoachViseme mouth;
 
@@ -125,6 +127,7 @@ class MiaFace extends StatefulWidget {
     required Widget fallback,
     FaceExpression? expressionOverride,
     bool enabled = true,
+    double motionScale = 1,
   }) {
     if (!enabled ||
         speech == null ||
@@ -137,6 +140,7 @@ class MiaFace extends StatefulWidget {
       key: ValueKey('speech-face-$personaId'),
       speech: speech,
       personaId: personaId,
+      motionScale: motionScale,
       mouth: mouth,
       motion: motion,
       expressionOverride: expressionOverride,
@@ -267,6 +271,7 @@ class _MiaFaceState extends State<MiaFace> with SingleTickerProviderStateMixin {
           _arms,
           _anchors[widget.personaId]!,
           widget.personaId == 'mia',
+          widget.motionScale,
           widget.expressionOverride,
           widget.mouth,
         ),
@@ -290,6 +295,7 @@ class _MiaPainter extends CustomPainter {
     this.arms,
     this.anchors,
     this.isMia,
+    this.motionScale,
     this.expressionHint,
     this.mouth,
   ) : super(repaint: ticker);
@@ -305,6 +311,7 @@ class _MiaPainter extends CustomPainter {
   final MiaArmLayer arms;
   final _FaceAnchors anchors;
   final bool isMia;
+  final double motionScale;
   final FaceExpression? expressionHint;
   final CoachViseme mouth;
   @override
@@ -364,11 +371,19 @@ class _MiaPainter extends CustomPainter {
               _ => FaceExpression.demo,
             },
     };
-    final gesture = gestures.sample(t, intent, phoneCall: speech.phoneCall);
+    // Apply the host's amplitude to head and secondary motion, never
+    // to the visemes or canvas. Both arms still use full-length bones.
+    final gain = isMia ? motionScale.clamp(0.0, 1.0) : 1.0;
+    final gesture = gestures.sample(
+      t,
+      intent,
+      phoneCall: speech.phoneCall,
+      motionScale: gain,
+    );
     // Blend both cues into a single nod. While listening, favor the one-off
     // acknowledgement so a long answer doesn't trigger a nod on every loop.
     final weight = .7 * (1 - expression.attention);
-    final reaction = expression.nod * (speech.phoneCall ? .4 : 1.0);
+    final reaction = expression.nod * gain * (speech.phoneCall ? .4 : 1.0);
     final nod = reaction + (gesture.nod - reaction) * weight;
     final MiaBodyFrame? body = isMia
         ? rig.sample(
@@ -386,6 +401,7 @@ class _MiaPainter extends CustomPainter {
               phoneCall: speech.phoneCall,
             ),
             phoneCall: speech.phoneCall,
+            motionScale: gain,
           )
         : null;
     final MiaHairPose? strands = body == null
@@ -452,7 +468,7 @@ class _MiaPainter extends CustomPainter {
     // Some three-frame packs hardly open at level 2. Their own vowel
     // close-ups provide a much clearer open / half-open distinction.
     String lip(String shape) => isMia
-        ? shape
+        ? (images.containsKey(shape) ? shape : 'half')
         : switch (shape) {
             'wide' => 'ae',
             'half' => 'i',
@@ -483,6 +499,7 @@ class _MiaPainter extends CustomPainter {
   @override
   bool shouldRepaint(_MiaPainter old) =>
       old.motion != motion ||
+      old.motionScale != motionScale ||
       old.speech != speech ||
       old.shader != shader ||
       old.mouth != mouth ||
